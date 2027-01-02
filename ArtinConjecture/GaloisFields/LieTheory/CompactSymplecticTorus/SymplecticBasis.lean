@@ -49,7 +49,7 @@ variable (hu : ∀ a, u a ∈ OrthogonalComplementFirstVector n) (h1 : ∀ a, �
 include hu h1 ho hj
 
 lemma fam_orth (a b : Fin (2 * n + 1)) : ⟪fam u a, fam u b⟫_ℂ = if a = b then 1 else 0 := by
-  have ha' := a.isLt; have hb' := b.isLt
+  have hb' := b.isLt
   have hjV : ∀ k, -quaternionicStructureMap (u k) ∈ OrthogonalComplementFirstVector n := fun k => (OrthogonalComplementFirstVector n).neg_mem (jv_mem_orthogonalComplementFirstVector _)
   rcases fam_cases u a with ⟨ha, ea⟩ | ⟨k, ha, ea⟩ | ⟨k, ha, ea⟩ <;>
   rcases fam_cases u b with ⟨hb, eb⟩ | ⟨l, hb, eb⟩ | ⟨l, hb, eb⟩ <;> rw [ea, eb]
@@ -61,11 +61,10 @@ lemma fam_orth (a b : Fin (2 * n + 1)) : ⟪fam u a, fam u b⟫_ℂ = if a = b t
     · subst hkl; rw [if_pos (Fin.ext (by omega)), h1]
     · have : k.val ≠ l.val := fun h => hkl (Fin.ext h)
       rw [if_neg (fun h => by rw [Fin.ext_iff] at h; omega), ho k l hkl]
-  · have := k.isLt; have := l.isLt
+  · have := l.isLt
     rw [if_neg (fun h => by rw [Fin.ext_iff] at h; omega), inner_neg_right, hj, neg_zero]
   · rw [if_neg (fun h => by rw [Fin.ext_iff] at h; omega), inner_e0 (hjV k)]
-  · have := k.isLt; have := l.isLt
-    rw [if_neg (fun h => by rw [Fin.ext_iff] at h; omega), inner_neg_left, ← inner_conj_symm, hj,
+  · have := k.isLt; rw [if_neg (fun h => by rw [Fin.ext_iff] at h; omega), inner_neg_left, ← inner_conj_symm, hj,
       map_zero, neg_zero]
   · rw [inner_neg_left, inner_neg_right, neg_neg, inner_jv_jv _ _ (hu k)]
     by_cases hkl : k = l
@@ -84,9 +83,8 @@ lemma fam_form (a b : Fin (2 * n + 1)) :
     | (rw [jv_e0_eq_zero, inner_zero_left, neg_zero, if_neg (by omega)])
     | skip
   · rw [if_neg (by omega), inner_e0 (jv_mem_orthogonalComplementFirstVector _), neg_zero]
-  · have := k.isLt; have := l.isLt
-    rw [if_neg (by omega), ← inner_conj_symm, hj, map_zero, neg_zero]
-  · have := k.isLt; have := l.isLt
+  · rw [if_neg (by omega), ← inner_conj_symm, hj, map_zero, neg_zero]
+  · have := l.isLt
     rw [inner_neg_right, neg_neg, inner_jv_jv _ _ (hu k)]
     by_cases hkl : k = l
     · subst hkl

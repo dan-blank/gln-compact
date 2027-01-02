@@ -219,7 +219,6 @@ lemma parts_lemma98 (ψ : S →+* Matrix ν ν k) (n d : ℕ) (hd : d ≤ n) (p 
     have hb : A.toSquareBlock Prod.fst b = c • (1 : Matrix _ _ k) := by
       ext ⟨x, hx⟩ ⟨x', hx'⟩
       have e : x.1 = x'.1 := hx.trans hx'.symm
-      have e' : (x.1 : ℕ) = x'.1 := by rw [e]
       simp only [Matrix.toSquareBlock_def, Matrix.of_apply]
       rw [hAe, if_pos (by omega)]
       have e2 : (x.1 : ℕ) + d - x'.1 = d := by omega

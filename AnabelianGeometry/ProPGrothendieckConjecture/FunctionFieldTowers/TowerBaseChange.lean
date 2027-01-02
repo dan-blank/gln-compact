@@ -18,7 +18,6 @@ theorem exists_action_on_constant_extension (h2 : ConstantExtensionMap k k') (ι
     (hu (d * e) _ ⟨fun z => by simp [(ht d).1, (ht e).1], fun c => by simp [(ht d).2, (ht e).2]⟩).symm
   let E : Q → RingAut U := fun d => RingEquiv.ofRingHom (t d) (t d⁻¹) (by rw [← hm, mul_inv_cancel, h1])
     (by rw [← hm, inv_mul_cancel, h1])
-  have hE : ∀ d z, E d z = t d z := fun _ _ => rfl
   refine ⟨MonoidHom.mk' E fun d e => RingEquiv.ext fun z => ?_, fun d c => (ht d).2 c, fun d z => ((ht d).1 z).symm⟩
   change t (d * e) z = t d (t e z)
   rw [hm]; rfl

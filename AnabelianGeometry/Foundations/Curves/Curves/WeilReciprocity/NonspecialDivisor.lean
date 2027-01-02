@@ -76,7 +76,6 @@ theorem exists_LSp_eq_bot_deg_add_one_eq_genus {g : ℤ} (hg : IsGenus k F g) (h
       rw [CPMove_deg_sub, CPMove_deg_single, hD1]; simp
     have hineq := (hg.1 (D - Finsupp.single P 1)).2
     rw [hdeg] at hineq
-    have hlt : Module.finrank k (LSp (D - Finsupp.single P 1)) < m + 1 := hl ▸ hP
     refine ih (D - Finsupp.single P 1) ?_ ?_
     · push_cast at hd; omega
     · rw [hdeg]; push_cast at hd ⊢; omega

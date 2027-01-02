@@ -52,8 +52,6 @@ theorem action_commutes_with_derivation_E {act : OpenInertiaAction p (d + 1 + e)
   obtain ⟨hmem, hadd, hsmul, ⟨Cd, hCd⟩, hleib⟩ := log_derivation_E_bounded_derivation hHT hL hc0 hc1
   have hYadd : ∀ σ f f', semilinearSeriesAction₂ p act σ (f + f') = semilinearSeriesAction₂ p act σ f + semilinearSeriesAction₂ p act σ f' := fun σ f f' => by
     rw [substActionRingHom_apply hY, map_add, ← substActionRingHom_apply hY, ← substActionRingHom_apply hY]
-  have hYsub : ∀ σ f f', semilinearSeriesAction₂ p act σ (f - f') = semilinearSeriesAction₂ p act σ f - semilinearSeriesAction₂ p act σ f' := fun σ f f' => by
-    rw [substActionRingHom_apply hY, map_sub, ← substActionRingHom_apply hY, ← substActionRingHom_apply hY]
   have hYmul : ∀ σ f f', semilinearSeriesAction₂ p act σ (f * f') = semilinearSeriesAction₂ p act σ f * semilinearSeriesAction₂ p act σ f' := fun σ f f' => by
     rw [substActionRingHom_apply hY, map_mul, ← substActionRingHom_apply hY, ← substActionRingHom_apply hY]
   have hY0 : ∀ σ, semilinearSeriesAction₂ p act σ 0 = 0 := fun σ => by rw [substActionRingHom_apply hY, map_zero]

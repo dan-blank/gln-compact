@@ -50,9 +50,7 @@ theorem depth_lt [HasField n] (α₀ : Profile (FarGroup n)) (cU : IsCompact U) 
   have cD := isCompact_sub cQ cQ
   obtain ⟨C₁, p₁, even⟩ := uniform_liouville α₀ (ε := 1 / 24) (by norm_num) cU cQ vol
   set C := 24 * C₁ / volume.real Q + 1
-  have pC : 0 < C := by positivity
   refine ⟨18432 * C, by positivity, fun W one => ?_⟩
-  have pW : 0 < W := by positivity
   obtain ⟨k, pk, many, few⟩ : ∃ k : ℕ, 0 < k ∧ C₁ * W / (1 / 24) < k * volume.real Q ∧ k ≤ C * W :=
     ⟨⌊C₁ * W / (1 / 24) / volume.real Q⌋₊ + 1, by simp, (div_lt_iff₀ vol).1 (Nat.lt_succ_floor _), by
       grw [Nat.cast_succ, Nat.floor_le (by positivity)]; simp only [C]; linear_combination one⟩

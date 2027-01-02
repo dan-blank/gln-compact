@@ -69,8 +69,6 @@ theorem action_log_one_add_X_eq_sum {h : ℕ} (act' : OpenInertiaAction p h)
   set φ := variableActionSeries act' σ with hφ
   have hq : HasSubst (fun _ : Fin 1 => φ i) :=
     hasSubst_of_constantCoeff_zero fun _ => variableActionSeries_const act' σ i
-  have hXi : HasSubst (fun _ : Fin 1 => (X i : padicComplexPowerSeries p h)) :=
-    hasSubst_of_constantCoeff_zero fun _ => constantCoeff_X i
   have h1 : semilinearSeriesAction₂ p act' σ (logOneAddX₂ p i) = subst (fun _ : Fin 1 => φ i) (mulFormalLog (Cp := ℂ_[p])) := by
     rw [action_eq_powerSeriesActionRingHom, powerSeriesActionRingHom, RingHom.comp_apply, map_inertia_log_one_add_X,
       AlgHom.toRingHom_eq_coe, RingHom.coe_coe, coe_substAlgHom, log_eq_renameToVariable_mulFormalLog, renameToVariable,

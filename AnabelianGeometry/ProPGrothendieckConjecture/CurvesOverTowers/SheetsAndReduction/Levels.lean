@@ -168,7 +168,6 @@ theorem commutator_stabilizer_mem_of_Op (v : IsPlaceTrivialOnConstants ℚ_[p] V
   replace n0 : n ≠ 0 := by omega
   obtain ⟨r, rfl⟩ := IsAlgClosed.exists_pow_nat_eq t (Nat.pos_of_ne_zero n0)
   have r0 : r ≠ 0 := fun e => t0 (by simp [e, n0])
-  have m : a * b * a⁻¹ * b⁻¹ = a * b * (b * a)⁻¹ := by group
   refine e1.le ((((q2 _ tL n (by simpa using hn)).2 n0).2 r rfl _ (le (mul_mem (mul_mem (mul_mem a1 b1) (inv_mem a1)) (inv_mem b1))) (by
     simp only [mul_smul, inv_smul_eq_iff.2 a2.symm, inv_smul_eq_iff.2 b2.symm, a2, b2])).2 ?_)
   obtain ⟨x, -, c⟩ := sl_mu n0 r0 (mem_Fx_insert_Cs_iff.1 (le (inv_mem a1))).1

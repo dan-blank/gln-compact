@@ -21,7 +21,6 @@ theorem lexDegreeSyn_C_le (a : k) (Q : MvPolynomial (Fin d) k) : lexDegreeSyn (C
 variable {u} (hu : AlgebraicIndependent k u)
 include hu
 theorem eq_zero_or_not_isRatioOfLexDegreeLe_inv {x : Ω} {P Q : MvPolynomial (Fin d) k} (q : Q ≠ 0) (e : x * aeval u Q = aeval u P) (l : P = 0 ∨ lexDegreeSyn P < lexDegreeSyn Q) : x = 0 ∨ ¬ isRatioOfLexDegreeLe k u x⁻¹ := by
-  have n : ∀ {Q : MvPolynomial (Fin d) k}, Q ≠ 0 → aeval u Q ≠ 0 := fun h e => h (hu.eq_zero_of_aeval_eq_zero _ e)
   refine or_iff_not_imp_left.2 fun x0 ⟨P', Q', q', e', l'⟩ => ?_
   have E : P * P' = Q * Q' := hu (by
     show aeval u _ = aeval u _

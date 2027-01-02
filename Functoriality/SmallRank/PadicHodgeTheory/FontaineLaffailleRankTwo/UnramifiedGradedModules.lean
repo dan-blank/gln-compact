@@ -394,7 +394,6 @@ theorem fix_F {c : Fl p} (h : c ^ p = c) (g : Γ p) : σF g c = c := by
   obtain ⟨a, rfl⟩ := fix_nat h
   exact map_natCast _ _
 theorem frob_pow {n : ℕ} (n0 : 0 < n) {z : Fl p} (hz : z ^ p ^ n = z) (g : Γ p) : ∃ e, σF g z = z ^ p ^ e := by
-  have hp := (Fact.out : p.Prime)
   obtain ⟨T, hT⟩ : ∃ T : Finset (Fl p), T = (range n).image fun e => z ^ p ^ e := ⟨_, rfl⟩
   have inj : Function.Injective (frobenius (Fl p) p) := frobenius_inj _ _
   have sub : T.image (frobenius (Fl p) p) ⊆ T := fun x hx => by
@@ -499,7 +498,6 @@ theorem tor {C B : Submodule R N} (h : C ≤ B) :
     Module.finrank R B ≤ Module.finrank R C ↔ ∀ c ∈ B, ∃ a : R, a ≠ 0 ∧ a • c ∈ C := by
   have e := (C.comap B.subtype).finrank_quotient_add_finrank
   rw [(Submodule.comapSubtypeEquivOfLe h).finrank_eq] at e
-  have m := Submodule.finrank_mono h
   rw [show Module.finrank R B ≤ Module.finrank R C ↔ Module.finrank R (B ⧸ C.comap B.subtype) = 0 by omega,
     Module.finrank_eq_zero_iff]
   refine ⟨fun H c hc => ?_, fun H x => ?_⟩

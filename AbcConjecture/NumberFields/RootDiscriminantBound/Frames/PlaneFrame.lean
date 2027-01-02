@@ -19,7 +19,6 @@ theorem dist_box_le_zero {h z V : X} {c : ℝ≥0} {κ : ℝ}
   have hsq : dist h V ^ 2 ≤ (c * nrm z) ^ 2 := pow_le_pow_left₀ dist_nonneg hhV 2
   rw [dist_sq_eq] at hsq
   have hd := dist_sq_eq h (c • z ⊞₂ V)
-  have hc : (0 : ℝ) ≤ c := c.2
   have hle : dist h (c • z ⊞₂ V) ^ 2 ≤ 0 := by
     rw [hd, hn]; nlinarith
   nlinarith [dist_nonneg (x := h) (y := c • z ⊞₂ V)]

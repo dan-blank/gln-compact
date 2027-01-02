@@ -23,7 +23,6 @@ theorem main (R : Type u) [CommRing R] [HenselianLocalRing R]
   set φ : AdjoinRoot f →+* ResidueField S := AdjoinRoot.lift (residue S) (residue S a₀) hroot with hφ
   have hφof : ∀ s : S, φ (AdjoinRoot.of f s) = residue S s := fun s => by
     rw [hφ, AdjoinRoot.lift_of]
-  have hφroot : φ (AdjoinRoot.root f) = residue S a₀ := by rw [hφ, AdjoinRoot.lift_root]
   have hφsurj : Function.Surjective φ := fun x => by
     obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective x
     exact ⟨AdjoinRoot.of f s, hφof s⟩

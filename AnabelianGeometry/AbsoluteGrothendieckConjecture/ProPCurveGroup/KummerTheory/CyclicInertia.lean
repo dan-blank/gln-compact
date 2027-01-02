@@ -72,8 +72,6 @@ theorem stabiliser_cyclic_mod_open_subgroup {O : ValuationSubring Ω} {V : Place
     simp only
     rw [zpow_mul, ← hjx, zpow_natCast, ← map_pow, hr, zpow_natCast]
     exact hv
-  have hepos : (0 : ℤ) < e := by exact_mod_cast he1
-  have hnpos : (0 : ℤ) < n := by exact_mod_cast hn
   have hj0 : 0 < j := by nlinarith
   obtain ⟨j, rfl⟩ := Int.eq_ofNat_of_zero_le hj0.le
   have hej : e = j * n := by exact_mod_cast hje.symm

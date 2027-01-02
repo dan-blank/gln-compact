@@ -14,7 +14,7 @@ theorem gm_val {n : ℕ} (M : Mx n 𝕜) (h : (of M).det ≠ 0) : (gm M).val = o
   unfold gm; rw [dif_pos hu]; rfl
 
 def FirstRowFactor (t : 𝕜) (y : Fin l → 𝕜) : Mx (l + 2) 𝕜 := fun a b =>
-  if a.val = 0 then (if b.val = 0 then t else if h : 0 + 2 ≤ b.val then y ⟨b.val - (0 + 2), by have := b.isLt; omega⟩ else 0) else if a = b then 1 else 0
+  if a.val = 0 then (if b.val = 0 then t else if h : 0 + 2 ≤ b.val then y ⟨b.val - (0 + 2), by omega⟩ else 0) else if a = b then 1 else 0
 def ElementaryUnipotentFactor (r : 𝕜) : Mx (l + 2) 𝕜 := fun i k => if i = k then 1 else if i.val = 0 ∧ k.val = 1 then r else 0
 
 theorem uj_zero_eq_gm_firstRowFactor (t : 𝕜) (y : Fin l → 𝕜) : (uj 0 t y : GL (Fin (l + 2)) 𝕜) = gm (FirstRowFactor t y) := rfl

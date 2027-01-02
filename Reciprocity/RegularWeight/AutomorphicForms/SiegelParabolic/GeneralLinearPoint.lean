@@ -302,7 +302,6 @@ namespace FramePointExistence
 open EsymmSmallMembership FrameSplitStatements
 theorem exU_anti {V : Type} {m : ℕ} (v₀ : V) (a : IxU m) (v : V) : Antitone (exU v₀ a v) := by
   intro i j h
-  have : i.val ≤ j.val := h
   cases a with
   | inl _ => simp only [exU]; omega
   | inr k =>
@@ -312,7 +311,6 @@ theorem exU_anti {V : Type} {m : ℕ} (v₀ : V) (a : IxU m) (v : V) : Antitone 
     · rw [if_neg h1]; split <;> omega
 theorem strictAnti_exponent {V : Type} {m : ℕ} (v : V × Bool) : StrictAnti (exG (V := V) (m := m) (.inl ()) v) := by
   intro i i' h
-  have : i.val < i'.val := h
   simp only [exG]
   split <;> omega
 variable [Rank] {l : ℕ} [Fact l.Prime] {L : Fld} [NumberField L] [IsCMField L] {q : ℕ} {U : Ultrafilter ℕ} {Λ : AuxiliaryLocalData L l q U}

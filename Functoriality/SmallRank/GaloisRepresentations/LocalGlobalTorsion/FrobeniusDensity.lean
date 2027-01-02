@@ -246,7 +246,6 @@ theorem galoisFamilyExists_of_ext_of_cft_of_galW (hext : Ext) (hcft : RayClassGa
   have hf : ∀ j (i : good D (X ∪ R)) (k : ℕ), (r j i.1.2.2.1⁻¹).val.charpoly.coeff k = b j (goodPlaceOf i, k) := by
     rintro j ⟨⟨w, P, φ, e⟩, hw, hc, ho, hφ⟩ k
     have nB : w ∉ D.B := fun h => hw (Finset.mem_union_left _ h)
-    have nZ : w ∉ X ∪ R := fun h => hw (Finset.mem_union_right _ h)
     have hs := (hPi j).2.2.1 w (by
         simp only [Finset.mem_union, not_or] at hw ⊢
         exact ⟨⟨fun h => hw.1 (hk.sub.2.1 h), hw.2.1⟩, hw.2.2⟩)

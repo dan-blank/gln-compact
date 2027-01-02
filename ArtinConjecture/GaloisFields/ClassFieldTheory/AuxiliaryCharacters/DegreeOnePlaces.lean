@@ -52,8 +52,7 @@ theorem ext_unit_rev {x y : LocalCorrespondence.LF} (e : LocalCorrespondence.Ext
   rcases lt_trichotomy ‖a‖ 1 with h | h | h
   · exact absurd ha (hlt a h).ne
   · exact h
-  · have h0 : a ≠ 0 := by rintro rfl; rw [norm_zero] at h; linarith
-    have h2 : ‖a⁻¹‖ < 1 := by rw [norm_inv]; exact inv_lt_one_of_one_lt₀ h
+  · have h2 : ‖a⁻¹‖ < 1 := by rw [norm_inv]; exact inv_lt_one_of_one_lt₀ h
     have h3 := hlt _ h2
     rw [map_inv₀, norm_inv, ha, inv_one] at h3
     exact absurd h3 (lt_irrefl 1)

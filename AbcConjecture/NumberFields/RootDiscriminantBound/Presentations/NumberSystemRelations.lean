@@ -351,7 +351,6 @@ theorem near_integral_of_digits {r a₁ a₃ a₄ : ℕ} (s : Fin r → 𝓞 F)
   have hBf : 0 ≤ Bf := by
     obtain ⟨cf, _, hcf⟩ := hfin 0
     exact (abs_nonneg _).trans (hcf ∅)
-  have hHT0 : 0 ≤ HT := (house_nonneg _).trans (hHT ∅)
   let q : Fin (finrank ℚ F) → ℚ := fun i => Algebra.trace ℚ F (b' i * (x : F))
   let x' : 𝓞 F := x - ∑ i, ⌊q i⌋ • value sc (c i)
   have hx'F0 : ((x' : 𝓞 F) : F) = (x : F) - ∑ i, ((⌊q i⌋ : ℤ) : ℚ) • ((value sc (c i) : 𝓞 F) : F) := by

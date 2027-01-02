@@ -222,7 +222,6 @@ theorem gauss_ne (D : LocalCorrespondence.Ms y) (ω : y.Kˣ →* ℂˣ) {f : ℕ
       have ha : ‖b * (D.ϖ : y.K) ^ f / d‖ ≤ 1 := by
         rw [norm_div, div_le_one (norm_pos_iff.2 d0), norm_mul]
         refine le_trans ?_ hdl
-        have hq : 0 < ‖(D.ϖ : y.K)‖ := norm_pos_iff.2 hϖ0
         calc ‖b‖ * ‖(D.ϖ : y.K) ^ f‖ ≤ ‖(D.ϖ : y.K)‖⁻¹ * ‖(D.ϖ : y.K) ^ f‖ := by
               refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
               rw [p_eq D.unif, inv_inv]; exact hb

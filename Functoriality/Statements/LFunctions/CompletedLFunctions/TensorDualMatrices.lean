@@ -150,7 +150,6 @@ theorem finrank_traceZero₂ (hn : 0 < n) : Module.finrank ℂ (traceZeroMatrice
   rw [hs] at h
   simp only [finrank_top, Module.finrank_matrix, Fintype.card_fin, Module.finrank_self] at h
   have e : Module.finrank ℂ (traceZeroMatrices n) = Module.finrank ℂ (LinearMap.ker (traceLinearMap (Fin n) ℂ ℂ)) := rfl
-  have h1 : 1 ≤ n * n := Nat.one_le_iff_ne_zero.2 (Nat.mul_ne_zero hn.ne' hn.ne')
   omega
 
 def eS (hn : 0 < n) : (Fin (n * n - 1) → ℂ) ≃ₗ[ℂ] traceZeroMatrices n :=

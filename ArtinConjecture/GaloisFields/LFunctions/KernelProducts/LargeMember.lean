@@ -92,7 +92,6 @@ theorem tail_member (M : Mem' W c i e₂ NB R h) (P : Choice W c i n₀ ψ η j)
     nlinarith [mul_le_mul_of_nonneg_left hjl hι.le,
       mul_le_mul_of_nonneg_right hι1 (by positivity : (0 : ℝ) ≤ 2 * h)]
   have hC0 : 0 ≤ C := (norm_nonneg _).trans (((hC 0 0 (by norm_num)).bd 0).1)
-  have hCz : 0 ≤ LargeMemberFactorialConstant W.N h := by unfold LargeMemberFactorialConstant; positivity
   have hZ0 : 0 ≤ ZPartSizeBound W i R h j := by unfold ZPartSizeBound; positivity
   obtain ⟨h1, h2⟩ := b.low_cutoff_bound
   have hc := hC ((2 * aa B + 3) * ArtinGalois.A9.lX W i + 1) (ArtinGalois.A9.lX W i / 20 + 1) (by positivity)
@@ -103,7 +102,6 @@ theorem tail_member (M : Mem' W c i e₂ NB R h) (P : Choice W c i n₀ ψ η j)
       ZPartSizeBound W i R h j * (Real.exp e₄ * (Kk * R)) ≤ W₀ * R ^ (h + 2) * W.T i ^ (1 / 20 : ℝ) := by
     calc _ ≤ C * (((2 * aa B + 4) * W.N + 2) * R) * (2 * Real.exp (W.N + 1) * W.T i ^ (1 / 20 : ℝ)) *
           (LargeMemberFactorialConstant W.N h * R ^ h) * (Real.exp e₄ * (Kk * R)) := by
-          have : 0 ≤ ArtinGalois.A9.lX W i / 20 + 1 - -((2 * aa B + 3) * ArtinGalois.A9.lX W i + 1) := sub_nonneg.2 hc.le
           gcongr
       _ = C * ((2 * aa B + 4) * W.N + 2) * (2 * Real.exp (W.N + 1)) * LargeMemberFactorialConstant W.N h *
           (Real.exp e₄ * Kk) * R ^ (h + 2) * W.T i ^ (1 / 20 : ℝ) := by ring
@@ -116,7 +114,6 @@ theorem tail_member (M : Mem' W c i e₂ NB R h) (P : Choice W c i n₀ ψ η j)
     fun x hx => by
       rw [Real.rpow_def_of_pos hT, show Real.log (W.T i) = W.𝓛 i from rfl, mul_comm (W.𝓛 i)]
       exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right hx (zero_le_one.trans b.one))
-  have hW0 : 0 ≤ W₀ := le_trans (by positivity) hWQ
   have hx := hexp (4 * ((h : ℝ) + 1) ^ 2) (by nlinarith)
   have hy := hexp (4 * (4 * ((h : ℝ) + 1) ^ 2)) (by nlinarith)
   rw [mul_assoc 4 (4 * ((h : ℝ) + 1) ^ 2)] at hy

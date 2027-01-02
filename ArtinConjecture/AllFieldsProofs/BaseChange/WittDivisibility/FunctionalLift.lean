@@ -19,7 +19,6 @@ theorem smul_toAddCircle {p : ℕ} (n : ℕ) [NeZero (p ^ n)] [NeZero (p ^ (n + 
     ZMod.toAddCircle_intCast, ← AddCircle.coe_nsmul]
   congr 1
   have hp0 : p ≠ 0 := fun h => NeZero.ne (p ^ (n + 1)) (by simp [h])
-  have hp : (p : ℝ) ≠ 0 := by exact_mod_cast hp0
   rw [nsmul_eq_mul]
   push_cast
   field_simp

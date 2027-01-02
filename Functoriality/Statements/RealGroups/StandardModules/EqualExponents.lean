@@ -287,7 +287,6 @@ theorem off3 (h : Card β a) {p : Adj n} {t} (ha : β.blk p.a = t) (hb : β.blk 
   rcases lt_or_gt_of_ne i1 with l | l
   · exact three h (x := i) (y := p.a) (z := p.b) (e.trans ha.symm) (e.trans hb.symm) l (by omega)
   · have l' : i.val ≠ p.b.val := fun z => i2 (Fin.ext z)
-    have l2 : p.a.val < i.val := l
     exact three h (x := p.a) (y := p.b) (z := i) (ha.trans hb.symm) (ha.trans e.symm) (by omega) (by omega)
 theorem onto_stdR_of_eq_off_block (h : Card β a) (t) (o : ∀ s, s ≠ t → ε₁ s = ε₂ s) : Onto (realStandardModule β a ε₂) (realStandardModule β a ε₁) := by
   by_cases H : ∀ c w, a t = (Sum.inr c, w) → ε₁ t % 2 = ε₂ t % 2

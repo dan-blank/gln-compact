@@ -8,7 +8,6 @@ variable (g : ℕ)
 
 theorem lTranslate : LTranslate g := by
   intro period ψ hψ N b θ θ' hN hθ hθ' u φ
-  have N0 : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hN
   have N1 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hN
   have shift {η} (h : IsTheta period 1 1 η) (a : HomologyBasisIndex g → ℤ) (z) : η (z + period fun i => a i) =
       Complex.exp (6 * π * inner ℂ (period fun i => a i) z + 3 * π * ‖period fun i => a i‖ ^ 2) * η z := by

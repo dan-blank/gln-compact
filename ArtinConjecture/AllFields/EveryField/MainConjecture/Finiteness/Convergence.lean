@@ -83,8 +83,6 @@ variable [IsDomain R] [IsDiscreteValuationRing R]
 theorem mem_conv (g0 : g ≠ 0) (h : ∀ k : ℕ, g * f ^ k ∈ conv R) : f ∈ conv R := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible R
   have mem {a : R} {e : ℕ} : a ∈ maximalIdeal R ^ e ↔ π ^ e ∣ a := by rw [hπ.maximalIdeal_eq, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
-  have π0 : C π ≠ 0 := (map_ne_zero_iff _ C_injective).2 hπ.ne_zero
-  have rπ : residue R π = 0 := (residue_eq_zero_iff _).2 hπ.not_isUnit
   have dvd {c : R⟦X⟧} (z : c.map (residue R) = 0) : C π ∣ c := by
     choose d hd using fun l => (mem (e := 1) (a := c.coeff l)).1 (by simpa using congrArg (coeff l) z)
     exact ⟨.mk d, by ext; simp [hd]⟩

@@ -146,7 +146,6 @@ theorem levelFieldsStatement_holds {p : ℕ} [Fact p.Prime] : LevelFieldsStateme
   intro hI hp Γ E _ _ _ _ _ _ π g n α β x k S N V X t hA h h3 c rk
   have cF := fam_mem_flags hI hp hA h.1 c
   have bV := fun v : Fin (S.r + 1) => isClosed_and_inf_normalizer_eq_of_vertex_or_flag hI hp hA h.1 (Or.inl (c.vt v))
-  have bX := fun b : GraphFlag k n => isClosed_and_inf_normalizer_eq_of_vertex_or_flag hI hp hA h.1 (Or.inr (cF b))
   have oN := normal_pResidual_of_normalLevel h
   have hR : ∀ v : Fin (S.r + 1), Op p N ≤ nz (V v) := fun v => (bV v).2.1.le.trans Subgroup.le_normalizer
   choose KK _ _ ac tw using fun v : Fin (S.r + 1) => (hI.tw hp Γ E π g n α β x hA N h.1 _ (c.vt v)).1

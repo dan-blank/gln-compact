@@ -16,7 +16,6 @@ theorem pow_le_q {q : ℝ} (hq : 1 < q) (D : ℕ) : ∃ K, 0 ≤ K ∧ ∀ x : �
   have h := Real.pow_div_factorial_le_exp (γ * (1 + x)) (by positivity) D
   rw [div_le_iff₀ (by positivity), mul_pow] at h
   rw [Real.rpow_def_of_pos hq0]
-  have hg : 0 < γ ^ D := by positivity
   calc (1 + x) ^ D = (γ ^ D * (1 + x) ^ D) / γ ^ D := by field_simp
     _ ≤ (Real.exp (γ * (1 + x)) * (D.factorial : ℝ)) / γ ^ D := by gcongr
     _ = _ := by rw [mul_add, mul_one, Real.exp_add]; ring
@@ -58,7 +57,6 @@ theorem W_bd (B : ℝ) : ∃ M : ℝ, 0 ≤ M ∧ ∀ (C : ℝ) (c : ℤ) (D : �
   have hq0 := residueCardAbove_pos₂ v
   set q := residueCardAbove v
   set m : ℝ := (Fintype.card (Ov v) : ℝ) * n
-  have hm : 0 ≤ m := by positivity
   set A : ℝ := (n : ℝ) + |B| + 1
   have hA : 0 ≤ A := by positivity
   refine ⟨A * m, by positivity, fun C c D => ?_⟩
@@ -68,7 +66,6 @@ theorem W_bd (B : ℝ) : ∃ M : ℝ, 0 ≤ M ∧ ∀ (C : ℝ) (c : ℤ) (D : �
   have hr0 : 0 < r := by linarith
   set L := Real.logb q r
   have hL : q ^ L = r := Real.rpow_logb hq0 hq.ne' hr0
-  have hL0 : 0 ≤ L := Real.logb_nonneg hq hr
   have hμ : ∀ w l, |(μ w l : ℝ)| ≤ L := fun w l => by
     obtain ⟨a1, a2⟩ := mu_bd hk hu e hr0.le h1 h2 w l
     rw [← hL, ← Real.rpow_intCast, Real.rpow_le_rpow_left_iff hq] at a1 a2
@@ -88,7 +85,6 @@ theorem W_bd (B : ℝ) : ∃ M : ℝ, 0 ≤ M ∧ ∀ (C : ℝ) (c : ℤ) (D : �
       rw [Finset.mul_sum]
       refine Finset.sum_le_sum fun i _ => ?_
       have hi : ((i : ℕ) : ℝ) + 1 ≤ n := by exact_mod_cast i.2
-      have hi0 : (0 : ℝ) ≤ (i : ℕ) := by positivity
       have hc : |-(((n : ℝ) - 1) / 2 - (i : ℕ))| ≤ n := abs_le.2 ⟨by linarith, by linarith⟩
       calc -(((n : ℝ) - 1) / 2 - (i : ℕ)) * (μ w i : ℝ) ≤ |-(((n : ℝ) - 1) / 2 - (i : ℕ)) * (μ w i : ℝ)| := le_abs_self _
         _ = |-(((n : ℝ) - 1) / 2 - (i : ℕ))| * |(μ w i : ℝ)| := abs_mul _ _
@@ -103,7 +99,6 @@ theorem W_bd (B : ℝ) : ∃ M : ℝ, 0 ≤ M ∧ ∀ (C : ℝ) (c : ℤ) (D : �
     exact mul_nonneg (Finset.prod_nonneg fun i _ => (Real.rpow_pos_of_pos (residueCard_pos₃ _) _).le) (Real.rpow_pos_of_pos (residueCard_pos₃ _) _).le
   have hP0 : 0 ≤ ∏ w : Ov v, δnh w.1 (μ w) * qv w.1 ^ (B * Sw w) := Finset.prod_nonneg fun w _ =>
     mul_nonneg (Finset.prod_nonneg fun i _ => (Real.rpow_pos_of_pos (residueCard_pos₃ _) _).le) (Real.rpow_pos_of_pos (residueCard_pos₃ _) _).le
-  have hD0 : 0 ≤ (1 + S) ^ D := by positivity
   have e1 : ‖W h‖ = ‖W (tA μ * k)‖ := by
     rw [e, mul_assoc, hW u hu, norm_mul, norm_semilocalAddChar, one_mul]
   rw [e1]
@@ -200,12 +195,10 @@ theorem exists_Sh (b : Skew n (SemilocalCompletion v)) : ∃ k, b ∈ Sh n v k :
 def InverseSquareGeometricSum (v : V E) : ℝ := ∑' k : ℕ, ((residueCardAbove v)⁻¹ ^ 2) ^ k
 theorem summable_qE_inv_sq_pow : Summable fun k : ℕ => ((residueCardAbove v)⁻¹ ^ 2) ^ k := by
   have h1 := one_lt_placeResidueCard v
-  have h0 := residueCardAbove_pos₂ v
   refine summable_geometric_of_lt_one (by positivity) ?_
   exact pow_lt_one₀ (by positivity) (inv_lt_one_of_one_lt₀ h1) (by norm_num)
 theorem shell_term (k : ℕ) : ((residueCardAbove v ^ (2 * k + 1))⁻¹) ^ (dv n v + 1) * residueCardAbove v ^ ((k + 1) * dv n v) ≤ ((residueCardAbove v)⁻¹ ^ 2) ^ k := by
   have h1 := one_lt_placeResidueCard v
-  have h0 := residueCardAbove_pos₂ v
   set d := dv n v
   have e : ((residueCardAbove v)⁻¹ ^ 2) ^ k = (residueCardAbove v ^ (2 * k))⁻¹ := by rw [inv_pow, inv_pow, ← pow_mul]
   rw [e, inv_pow, ← pow_mul, inv_mul_le_iff₀ (by positivity), ← div_eq_mul_inv, le_div_iff₀ (by positivity), ← pow_add]
@@ -313,7 +306,6 @@ theorem est (h : IsUnramifiedAdditiveDatum ψ) {M C' : ℝ} (hM : 0 ≤ M) (hC :
   · intro b
     obtain ⟨D, d0, d1, hb, hB⟩ := pt_bd h hM hC hf hK b y h1 h2 h3
     refine hB.trans (mul_le_of_le_one_right hA (Real.rpow_le_one d0.le d1 ?_))
-    have : (0 : ℝ) ≤ dv n v := by positivity
     linarith
   · intro k b hbk
     obtain ⟨D, d0, d1, hb, hB⟩ := pt_bd h hM hC hf hK b y h1 h2 h3

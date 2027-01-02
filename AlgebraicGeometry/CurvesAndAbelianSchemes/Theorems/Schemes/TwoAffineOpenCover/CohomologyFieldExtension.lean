@@ -32,10 +32,6 @@ theorem main
     | zero => simp
     | tmul a p =>
       obtain ⟨p0, p1⟩ := p
-      have ha0 : (a ⊗ₜ[k] p0 : k' ⊗[k] P0) = a • ((1 : k') ⊗ₜ[k] p0) := by rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-      have ha1 : (a ⊗ₜ[k] p1 : k' ⊗[k] P1) = a • ((1 : k') ⊗ₜ[k] p1) := by rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-      have ha01 : ∀ q : P01, (a ⊗ₜ[k] q : k' ⊗[k] P01) = a • ((1 : k') ⊗ₜ[k] q) := fun q => by
-        rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
       have hr0 : e01 (a ⊗ₜ[k] r0 p0) = s0 (e0 (a ⊗ₜ[k] p0)) := by
         have := h0 (a ⊗ₜ[k] p0); rwa [LinearMap.baseChange_tmul] at this
       have hr1 : e01 (a ⊗ₜ[k] r1 p1) = s1 (e1 (a ⊗ₜ[k] p1)) := by

@@ -211,7 +211,6 @@ lemma gap_le (D : TwistedTraceFormula.C.DegF K V) (k : ℕ) (hk1 : 1 ≤ k) (hkn
   have a : D.p k - D.p (k - 1) ≤ sInf ((fun U => slope D.deg U W) '' {U | U < W}) := by
     refine le_csInf (neA _ h0) ?_
     rintro _ ⟨U, hU, rfl⟩
-    have hd := den hU
     have hlt : finrank K U < finrank K W := Submodule.finrank_lt_finrank_of_lt hU
     obtain ⟨e, he⟩ : ∃ e, k = finrank K U + e + 1 := ⟨k - finrank K U - 1, by omega⟩
     have h2 := concave_mul_last_diff_le D.p _ hc (finrank K U) e (by omega)
@@ -230,7 +229,6 @@ lemma gap_le (D : TwistedTraceFormula.C.DegF K V) (k : ℕ) (hk1 : 1 ≤ k) (hkn
   have b : sSup (slope D.deg W '' {U | W < U}) ≤ D.p (k + 1) - D.p k := by
     refine csSup_le (neB _ h1) ?_
     rintro _ ⟨U, hU, rfl⟩
-    have hd := den hU
     have hlt : finrank K W < finrank K U := Submodule.finrank_lt_finrank_of_lt hU
     have hle : finrank K U ≤ finrank K V := Submodule.finrank_le U
     obtain ⟨e, he⟩ : ∃ e, finrank K U = k + e + 1 := ⟨finrank K U - k - 1, by omega⟩
@@ -457,7 +455,6 @@ theorem continuousAt_grayson_height {X : Type} [TopologicalSpace X] (D : X → T
       obtain ⟨a, b, -⟩ := small x hx U e
       have hd := den hU
       have hd0 := den (bot_lt_iff_ne_bot.2 h0)
-      have u0 : (0 : ℝ) ≤ finrank K U := by positivity
       simp only [slope, (D x).bot, finrank_bot, Nat.cast_zero, sub_zero] at hd0 ⊢
       calc (D x).deg W / (finrank K W : ℝ) ≤ ((D x).deg W - (D x).deg U) / (finrank K W : ℝ) := by gcongr; linarith
         _ ≤ _ := div_le_div_of_nonneg_left (by linarith) (by linarith) (by linarith)

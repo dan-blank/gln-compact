@@ -331,7 +331,7 @@ theorem place_L (hc : Chebotarev) {k L : Fld} [NumberField k] [NumberField L] (h
     (B : Finset ℕ) (hB : ∀ p ∈ B, p.Prime) : ∃ (P : Ideal Zb) (p : ℕ), P.IsMaximal ∧ p.Prime ∧ (p : Zb) ∈ P ∧ p ∉ B ∧
       (∀ P' : Ideal Zb, P'.IsMaximal → (p : Zb) ∈ P' → Dec P' ≤ Gal L ∧ GaloisComparison.qq k P' ≡ 1 [MOD 4 * m ^ 2]) ∧ TyD m k P := by
   have pos : 0 < 4 * m ^ 2 * (m ^ 2 * (PrimeOrderBound m).factorial) := by
-    have := hm.pos; have := (PrimeOrderBound m).factorial_pos; positivity
+    have := hm.pos; positivity
   obtain ⟨P, p, hP, pp, pP, pB, h⟩ := split_prime hc L inferInstance pos B hB
   have qq' : ∀ P' : Ideal Zb, P'.IsMaximal → (p : Zb) ∈ P' → GaloisComparison.qq k P' ≡ 1 [MOD 4 * m ^ 2 * (m ^ 2 * (PrimeOrderBound m).factorial)] := fun P' a b => by
     have e := placeNorm_eq_of_loc_le a (inf_le_left.trans (h P' a b).1) hkL

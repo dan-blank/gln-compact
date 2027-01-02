@@ -1259,7 +1259,6 @@ theorem per (hP : ∀ y a b, U y a b = ev y (Pm a b)) (hom : ∀ y y', U (y + y'
     (h : ∀ i z s, (U (b i)).mulVec (fun c => ev (z - b i) (φ (s, c))) = fun c => ev z (φ (s, c))) :
     φ = Phi Pm j (ev0 φ) := by
   funext ⟨s, a⟩
-  have hm : ∀ y, U (-y) * U y = 1 := fun y => by rw [← hom, neg_add_cancel, h0]
   have hm' : ∀ y, U y * U (-y) = 1 := fun y => by rw [← hom, add_neg_cancel, h0]
   have key : ∀ a', ∀ z, (U (-z)).mulVec (fun c => ev z (φ (s, c))) a' = ev 0 (φ (s, a')) := by
     intro a' z

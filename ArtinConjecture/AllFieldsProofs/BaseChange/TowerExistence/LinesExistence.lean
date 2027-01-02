@@ -47,8 +47,6 @@ theorem finite_homs (T : F.Lev) : {η : F.G → ZMod p | η ∈ T.homs (ZMod p)}
   obtain ⟨s, hs⟩ := (inferInstance : IsFiniteZpModule p T.LevelClassGroup).fg
   choose g hg using fun x : T.LevelClassGroup => QuotientGroup.mk'_surjective (clKer F.G T.set) x
   refine Set.Finite.of_finite_image (f := fun η : F.G → ZMod p => fun x : s => η (g x)) (Set.toFinite _) fun η hη η' hη' e => ?_
-  obtain ⟨f, hf⟩ := T.mem_homs_iff.1 hη
-  obtain ⟨f', hf'⟩ := T.mem_homs_iff.1 hη'
   let d : F.G → ZMod p := η - η'
   have hd : d ∈ T.homs (ZMod p) := sub_mem hη hη'
   obtain ⟨k, hk⟩ := T.mem_homs_iff.1 hd

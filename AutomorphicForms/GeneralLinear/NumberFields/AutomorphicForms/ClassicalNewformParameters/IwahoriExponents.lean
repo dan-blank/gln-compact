@@ -76,7 +76,6 @@ theorem exists_iwahori_exponents_eq (hf : Eigen f) (α : Multiset ℂ) (h0 : 0 �
   have q0 : 0 < q v := one_pos.trans hq
   obtain ⟨-, c, -⟩ := s_ComplexPlaces_signedRootCountBalance Unit Unit Finset.univ Finset.univ (q v) 1 1 (fun _ => l) (fun _ => p) (fun _ => α) hq (fun _ _ => ⟨one_pos, by simpa using l0, p0⟩)
     (fun _ _ => ⟨one_pos, h0⟩) fun z hz => by
-    have n := norm_pos_iff.2 hz
     have z' : q v / conj z ≠ 0 := div_ne_zero (ofReal_ne_zero.2 q0.ne') (by simpa using hz)
     have nz : ‖q v / conj z‖ ^ 2 < q v ↔ q v < ‖z‖ ^ 2 := by
       rw [norm_div, norm_conj, Complex.norm_of_nonneg q0.le, div_pow, div_lt_iff₀ (by positivity), sq, mul_lt_mul_iff_right₀ q0]

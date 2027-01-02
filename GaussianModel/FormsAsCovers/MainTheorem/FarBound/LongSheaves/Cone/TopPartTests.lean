@@ -128,8 +128,7 @@ theorem IsSound.exists_top {k' C'} (lifts : HasLifts d' k C) (twins : HasAgreein
     upper.lifted narrow suits (range k (by simp)).1 (range k (by simp)).2 lifts word lo close acts fracs value first (top.2.1 (range k (by simp)).1.2 suits)⟩,
     (abs_sub_le ..).trans (add_le_add ascent ?_)⟩
   · obtain ⟨Z, u, v, iso, near⟩ := (top.2.1 le_rfl suits).span
-    have le := (mem_Icc.1 mem).2; have big := z.le
-    obtain ⟨_, -, fair⟩ := upper.flawless r J a (by omega) (c := L.fits.mid (a • D.h)) (by rw [natCast_zsmul]; exact suits.gaps (by omega))
+    have le := (mem_Icc.1 mem).2; obtain ⟨_, -, fair⟩ := upper.flawless r J a (by omega) (c := L.fits.mid (a • D.h)) (by rw [natCast_zsmul]; exact suits.gaps (by omega))
     have size := (len_le_of_epi ((upper.sheet.mod.corner L.fits (z.period j)).proj (a • D.h))).trans ((J.len_obj _).ge.trans (fair 0 (by simp) _ (by simp)).2)
     have := iso (a • D.h) (nsmul_mem D.ample.nef a) (by rw [sub_eq_add_neg, ← sub_nsmul _ le]; exact nsmul_mem D.ample.nef _)
     rw [NNReal.coe_add, NNReal.coe_mul (growth z)]

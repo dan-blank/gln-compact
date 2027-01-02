@@ -18,7 +18,6 @@ theorem main : ReductionTheory.St_mat → ArchimedeanRankinSelberg.IwasawaDecomp
   rw [max_lt_iff] at s1
   have d1 : (0 : ℝ) < dd 𝕜 := by exact_mod_cast realDegree_pos₄
   have d2 : (dd 𝕜 : ℝ) ≤ 2 := by exact_mod_cast realDegree_le_two
-  have m0 : (0 : ℝ) < (m : ℝ) ^ 2 := by positivity
   obtain ⟨N, hN⟩ := exists_nat_ge (max ((m : ℝ) ^ 2 * (|dd 𝕜 * (s - σ)| + dd 𝕜 * (s - σ))) ((m : ℝ) ^ 2 * (|dd 𝕜 * (σ' - σ)| + 1 / (2 * m ^ 2))))
   rw [max_le_iff] at hN
   obtain ⟨C, Ω', hΩ', hg⟩ := gain 𝕜 m ν α₁ l N Ω hν h1 hΩ

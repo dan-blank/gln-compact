@@ -96,7 +96,6 @@ theorem trackWordsOf : TrackWordsOf := by
   have he : (0 : ℝ) ≤ 1 / (K.Q : ℝ) ^ 60 := by positivity
   refine TrackWords.tw_mono ops hN hS (TrackWords.tw_eval_of_all ops hN hS f U ϱ c x hx hc) ?_
     (Nat.sub_le _ _)
-  have hw : (1 : ℝ) ≤ wordSize₂ x := by exact_mod_cast one_le_wordSize₂ x
   nlinarith
 
 end AbcNumberFields.DegreeFree.Layer.Bounded

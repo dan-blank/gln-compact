@@ -15,7 +15,6 @@ theorem ab_index_ne_cusp_index {g m : ℕ} (i : Fin (g * 2)) (c : Fin m) : (ab m
   intro h
   rw [Fin.ext_iff] at h
   simp only [ab, cu, Fin.val_castAdd, Fin.val_natAdd] at h
-  have := i.2
   omega
 
 def handleVarEmbedding {g : ℕ} (m : ℕ) : Fin (g * 2) ↪ Fin (g * 2 + m) :=

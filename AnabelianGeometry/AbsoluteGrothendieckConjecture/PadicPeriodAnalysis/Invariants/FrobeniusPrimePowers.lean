@@ -34,8 +34,6 @@ theorem rpow_neg_padicValNat_choose_le (p : ℕ) (hp : p.Prime) (e k : ℕ) (hk1
         _ ≤ k * p ^ vc := Nat.mul_le_mul_right _ hpk
     exact_mod_cast this
   rw [Real.rpow_neg hp0.le, Real.rpow_natCast]
-  have h1 : (0 : ℝ) < (p : ℝ) ^ vc := by positivity
-  have h2 : (0 : ℝ) < (p : ℝ) ^ e := by positivity
   calc ((p : ℝ) ^ vc)⁻¹ = ((p : ℝ) ^ vc)⁻¹ * (p : ℝ) ^ e * ((p : ℝ) ^ e)⁻¹ := by
         field_simp
     _ ≤ ((p : ℝ) ^ vc)⁻¹ * ((k : ℝ) * (p : ℝ) ^ vc) * ((p : ℝ) ^ e)⁻¹ := by gcongr
@@ -45,20 +43,16 @@ theorem frobeniusPowerBinomialBound_thm : FrobeniusPowerBinomialBound := by
   intro p hp ε h0 h1 b
   obtain ⟨M, hM⟩ := (tendsto_self_mul_const_pow_of_lt_one h0 h1).bddAbove_range
   have hM' : ∀ k : ℕ, (k : ℝ) * ε ^ k ≤ M := fun k => hM ⟨k, rfl⟩
-  have hM0 : 0 ≤ M := le_trans (by simp) (hM' 0)
   have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.one_lt
   have hp0 : (0 : ℝ) < p := by linarith
   obtain ⟨e, he⟩ := pow_unbounded_of_one_lt (M * (p : ℝ) ^ b) hp1
   refine ⟨e, fun k hk1 hk => ?_⟩
   have h := rpow_neg_padicValNat_choose_le p hp e k hk1 hk
-  have hpe : (0 : ℝ) < (p : ℝ) ^ e := by positivity
-  have hpb : (0 : ℝ) < (p : ℝ) ^ b := Real.rpow_pos_of_pos hp0 b
   calc _ ≤ (k : ℝ) * ((p : ℝ) ^ e)⁻¹ * ε ^ k := mul_le_mul_of_nonneg_right h (pow_nonneg h0 k)
     _ = ((k : ℝ) * ε ^ k) * ((p : ℝ) ^ e)⁻¹ := by ring
     _ ≤ M * ((p : ℝ) ^ e)⁻¹ := mul_le_mul_of_nonneg_right (hM' k) (by positivity)
     _ ≤ (p : ℝ) ^ (-b) := by
         rw [Real.rpow_neg hp0.le]
-        have : M * (p : ℝ) ^ b ≤ (p : ℝ) ^ e := he.le
         calc M * ((p : ℝ) ^ e)⁻¹ = (M * (p : ℝ) ^ b) * ((p : ℝ) ^ e)⁻¹ * ((p : ℝ) ^ b)⁻¹ := by
               field_simp
           _ ≤ (p : ℝ) ^ e * ((p : ℝ) ^ e)⁻¹ * ((p : ℝ) ^ b)⁻¹ := by gcongr

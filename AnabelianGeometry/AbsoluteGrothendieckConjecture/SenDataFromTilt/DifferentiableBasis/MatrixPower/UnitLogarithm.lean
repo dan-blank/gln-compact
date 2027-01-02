@@ -91,8 +91,7 @@ theorem padicIntPowLogProps_holds : padicIntPowLogProps p := by
       simp only [norm_zero, zero_mul] at htail ⊢
       rw [zero_add]
       exact le_antisymm htail (norm_nonneg _)
-    · have ha0 : 0 < ‖a‖ := norm_pos_iff.mpr ha
-      have hlt : ‖∑' k : ℕ, Ring.choose a (k + 1 + 1) * (u - 1) ^ (k + 1 + 1)‖ < ‖a * (u - 1)‖ := by
+    · have hlt : ‖∑' k : ℕ, Ring.choose a (k + 1 + 1) * (u - 1) ^ (k + 1 + 1)‖ < ‖a * (u - 1)‖ := by
         rw [norm_mul]
         refine lt_of_le_of_lt htail ?_
         have : ‖a‖ * ‖u - 1‖ * (p : ℝ)⁻¹ < ‖a‖ * ‖u - 1‖ * 1 :=
@@ -142,9 +141,6 @@ theorem padicIntPowLogProps_holds : padicIntPowLogProps p := by
         _ < ε := hN
     rw [hcl.closure_eq] at hmem
     exact hmem
-  have hbij : ∀ x : B, ∃! a, padicIntBinomialPow p u a = x := fun x => by
-    obtain ⟨a, ha⟩ := hsurj x.1 x.2
-    exact ⟨a, ha, fun b hb => hinj (hb.trans ha.symm)⟩
   let e : ℤ_[p] ≃ B :=
     { toFun := fun a => ⟨padicIntBinomialPow p u a, hmemB a⟩
       invFun := fun x => Classical.choose (hsurj x.1 x.2)

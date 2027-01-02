@@ -18,7 +18,6 @@ theorem preserving_mark : MeasurePreserving fun g => (mark g, angle g) := ⟨by 
 
 scoped instance : (volume : Measure G).IsMulLeftInvariant := ⟨fun g => by
   have a : MeasurePreserving (toLin' g.1) := ⟨by fun_prop, by simpa using Real.map_matrix_volume_pi_eq_smul_volume_pi (M := g.1) (by simp)⟩
-  have m : Measurable (horo · 0) := by fun_prop
   have b := preserving_horo.comp (a.skew_product (g := fun y θ => angle (g * horo y 0) + θ) (by fun_prop) (.of_forall fun _ => map_add_left_eq_self _ _))
   refine .trans ?_ b.map_eq
   rw [← preserving_horo.map_eq, Measure.map_map (by fun_prop) measurable_horo]

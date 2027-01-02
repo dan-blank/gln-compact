@@ -36,7 +36,6 @@ theorem anchorTopOf : AnchorTopOf := by
   have hd2' : (2 : ℝ) ^ K.j₀ ≤ 2 * (K.Q : ℝ) ^ 42 := by exact_mod_cast hd2
   have hd3' : (K.j₀ : ℝ) ≤ (K.Q : ℝ) ^ 2 := by exact_mod_cast hd3
   have hs : (K.Q : ℝ) ^ 21 ≤ √2 ^ K.j₀ := pow_le_sqrt_two_pow hN.Q_pos.le hd1'
-  have hs0 : 0 < √2 ^ K.j₀ := (hN.pow_pos' 21).trans_le hs
   have hMv := hML.mv g y hMid.1
   have hMidg : K.Mid (g • y) := hMv.2.2.2.2 hMid
   have hY : 0 ≤ nrm y.ctr := nrm_nonneg _
@@ -176,7 +175,6 @@ theorem anchorTopOf : AnchorTopOf := by
     have f4 : 100 * (K.er 41 * K.J) ≤ K.er 40 * K.J := by
       rw [← mul_assoc]
       exact mul_le_mul_of_nonneg_right (hN.hundred_mul_geomScale_le (by norm_num)) hN.J_pos.le
-    have f5 : 0 ≤ K.er 41 * K.J := mul_nonneg (hN.geomScale_pos 41).le hN.J_pos.le
     linarith
   rw [c2] at main
   linarith [main, s1, c1, c3, c4, c5, c6, c7]

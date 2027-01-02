@@ -30,7 +30,6 @@ theorem main : ArchimedeanModels.TwistedEulerProductConvergence → CayleyRelati
     have hre : s₀.re = w₀.re - ((n : ℝ) - 1) / 2 := by
       have : ((n : ℂ) - 1) / 2 = (((n : ℝ) - 1) / 2 : ℝ) := by push_cast; ring
       rw [hs₀, this, Complex.sub_re, Complex.ofReal_re]
-    have hs2 : σ₂ < s₀.re := by rw [hre]; linarith
     refine ⟨s₀ + 2, ?_⟩
     have e1 : s₀ + 2 - 2 + ((n : ℂ) - 1) / 2 = s₀ + ((n : ℂ) - 1) / 2 := by ring
     have e2 : s₀ + ((n : ℂ) - 1) / 2 = w₀ := by rw [hs₀]; ring

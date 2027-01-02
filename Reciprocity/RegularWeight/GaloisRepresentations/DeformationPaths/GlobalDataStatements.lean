@@ -928,7 +928,6 @@ theorem eig {E : Cf l} {m : ℕ} (Q : Matrix (Fin m) (Fin m) (Ql l)) (hQ : ∀ i
 
 theorem val_ex {E : Cf l} {ϖ x' : OE E} (hϖ : Unif ϖ) (hx0 : (x' : Ql l) ≠ 0) (hx1 : ‖(x' : Ql l)‖ < 1) :
     ∃ e : ℕ, 0 < e ∧ Associated x' (ϖ ^ e) := by
-  have hϖ0 : (ϖ : Ql l) ≠ 0 := CoeffFieldArithmetic.ϖ_ne hϖ
   have hex : ∃ n : ℕ, ¬ ϖ ^ (n + 1) ∣ x' := by
     obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (norm_pos_iff.2 hx0) hϖ.1
     refine ⟨n, fun hd => ?_⟩

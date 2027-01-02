@@ -1382,7 +1382,6 @@ theorem regular_algebraic_of_arith_progression (π : Cusp K (Fin n)) {u : ℕ} (
   refine ⟨fun _ i => (1 - u : ℤ) * ((i : ℤ) - m), fun τ => ⟨fun a b hab => ?_,
     (h τ).trans (univ_map_eq u _ fun i => ?_).symm⟩⟩
   · have : (a : ℤ) ≤ b := by exact_mod_cast hab
-    have : (1 : ℤ) ≤ u := by exact_mod_cast hu
     dsimp only; nlinarith
   · simp only [AutomorphicRepresentationsGL.rhoB]; push_cast; ring
 

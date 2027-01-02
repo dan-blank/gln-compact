@@ -12,7 +12,6 @@ theorem params {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 1) {N : ℕ} (hN : 0 < N) :
   set t : ℝ := (1 - θ) / 4 with ht
   set ε : ℝ := t / (4 * N) with hε
   have t0 : 0 < t := by linarith
-  have t1 : t ≤ 1 / 4 := by linarith
   have e0 : 0 < ε := div_pos t0 (by linarith)
   have e1 : ε ≤ t / 4 := div_le_div_of_nonneg_left t0.le (by norm_num) (by linarith)
   refine ⟨ε, t, e0, by linarith, t0.le, ?_, ?_⟩

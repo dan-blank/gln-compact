@@ -69,7 +69,6 @@ theorem descend (K : IntermediateField ℚ_[p] (Qp p)) [FiniteDimensional ℚ_[p
   let L : IntermediateField ℚ_[p] (Qp p) := K ⊔ IntermediateField.adjoin ℚ_[p] S
   have SL : ∀ a ∈ S, a ∈ L := fun a ha =>
     (le_sup_right : _ ≤ L) (IntermediateField.subset_adjoin ℚ_[p] S ha)
-  have le : L.fixingSubgroup ≤ K.fixingSubgroup := IntermediateField.fixingSubgroup_antitone le_sup_left
   let U : Subgroup (Γ p) := L.fixingSubgroup
   have oU : IsOpen (U : Set (Γ p)) := L.fixingSubgroup_isOpen
   have := U.quotient_finite_of_isOpen oU

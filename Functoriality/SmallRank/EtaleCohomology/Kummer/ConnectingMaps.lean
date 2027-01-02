@@ -369,7 +369,6 @@ theorem ev_bij {Ω : Type} [Field Ω] [IsAlgClosed Ω] [IsFinite π] (hK : Bdd K
     obtain ⟨h, τ, a', b'⟩ := (he r).out_triv
     have hr : (E r).1 ≫ pullback.fst π x = r.1 := pullback.lift_fst _ _ _
     have hs := (E r).2
-    have hw : (E r).1 ≫ pullback.fst π x ≫ π = x := by rw [reassoc_of% hr, h]
     have hc := (DerivedArrowOver.cart_isCartesianOfDegree (E r).1 _).comp (DerivedArrowOver.cart_isCartesianOfDegree (pullback.fst π x) T.M) hr (add_zero 0)
     obtain ⟨i, hi⟩ := (hc.bij (𝟙 _) r.1 (Category.id_comp _) 0 0 rfl K₁).2 τ
     dsimp only at hi

@@ -206,12 +206,6 @@ theorem section_local_equation {X T : Scheme.{u}} (p : X ⟶ T) [IsSeparated p]
         rwa [hqG] at this
       · intro y hy
         exact ⟨hbW hy, show q.base (G.base y) ∈ T.basicOpen b by rwa [hqG]⟩
-    have hsat : X.basicOpen (ρ₁ b) ≤
-        q ⁻¹ᵁ (G ⁻¹ᵁ X.basicOpen (ρ₁ b)) := by
-      rw [hGU₂]
-      intro z hz
-      rw [hU₂eq] at hz
-      exact hz.2
     have hGU₂aff : IsAffineOpen (G ⁻¹ᵁ X.basicOpen (ρ₁ b)) :=
       hGU₂ ▸ hW₁.basicOpen b
     have hU₂U₁ : X.basicOpen (ρ₁ b) ≤ U₁ := X.basicOpen_le _

@@ -117,7 +117,6 @@ theorem SA_one {f : GL ι (R × B) → ℂ} (h : Mod f) : HasDifferenceBoundsAlo
     have hy : y = 1 := (a4 y (.head _)).1
     subst hy
     simp only [List.map_cons, IteratedDifference₅, mul_one, sub_self, norm_zero]
-    have := Real.exp_pos (p * r)
     positivity
 theorem HasDifferenceBoundsAlong.add {A : Set (GL ι (R × B))} {f g : GL ι (R × B) → ℂ} (hf : HasDifferenceBoundsAlong A f) (hg : HasDifferenceBoundsAlong A g) : HasDifferenceBoundsAlong A fun x => f x + g x := by
   intro Ω₁ Ω₂ h1 h2
@@ -137,7 +136,6 @@ theorem HasDifferenceBoundsAlong.add {A : Set (GL ι (R × B))} {f g : GL ι (R 
     Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (le_max_left _ _) ht.2.1)
   have eq' : Real.exp (q * r) ≤ Real.exp (max p q * r) :=
     Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (le_max_right _ _) ht.2.1)
-  have ee : 0 ≤ ε ^ J := by positivity
   calc _ ≤ _ := norm_add_le _ _
     _ ≤ C * ε ^ J * Real.exp (p * r) + D * ε ^ J * Real.exp (q * r) := add_le_add s1 s2
     _ ≤ C * ε ^ J * Real.exp (max p q * r) + D * ε ^ J * Real.exp (max p q * r) := by gcongr
@@ -230,7 +228,6 @@ theorem SA_step {j : H →* GL ι (R × B)} (hj : Continuous j) {μ : Measure H}
     · exact (ka.2.1.comp_homeomorph (Homeomorph.mulLeft w.1⁻¹)).mul_right
   rw [tr, e2, (iteratedDifference_integral hint _ _).2]
   set M0 : ℝ := 3 ^ J * (Bm * Cm * ε ^ J * Real.exp (p * h)) with hM0
-  have M00 : 0 ≤ M0 := by positivity
   have pt : ∀ z, ‖IteratedDifference₅ (sm L) (kk · z) (1, 1)‖ ≤ K2.indicator (fun _ => M0) z := fun z => by
     have e3 : IteratedDifference₅ (sm L) (kk · z) (1, 1) = ((T L).map fun c => IteratedDifference₅ (sm c.1) (fun v => α (v⁻¹ * z)) 1 *
         IteratedDifference₅ (sm c.2) (fun u => f (g * (u * j z))) 1).sum :=
@@ -261,9 +258,7 @@ theorem SA_step {j : H →* GL ι (R × B)} (hj : Continuous j) {μ : Measure H}
             simp only [hg, mul_assoc]
           rw [e4, norm_mul]
           have eJ : ε ^ (c.1.length + c.2.length) ≤ ε ^ J := pow_le_pow_of_le_one a1 (a2.trans e01) l3
-          have ex := Real.exp_pos (p * h)
           have ε1' : 0 ≤ ε ^ c.1.length := by positivity
-          have ε2' : 0 ≤ ε ^ c.2.length := by positivity
           calc _ ≤ (Bb c.1.length * ε ^ c.1.length) * (C c.2.length * ε ^ c.2.length * Real.exp (p * h)) :=
                 mul_le_mul b1 b2 (norm_nonneg _) (mul_nonneg (B0 _) ε1')
             _ = Bb c.1.length * C c.2.length * ε ^ (c.1.length + c.2.length) * Real.exp (p * h) := by rw [pow_add]; ring

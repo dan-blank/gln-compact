@@ -65,7 +65,6 @@ theorem parameterDominates_of_baseChange {K L : Fld} [NumberField K] [NumberFiel
   have ov := CyclicBaseChange.ExponentsOverExtension.over_placeBelow h x
   have o := _root_.AutomorphicRepresentationsGL.CM.liesOver_point_of_placeLiesOver ov
   intro θ
-  have a := (RL _ _ _ o ((isobaricFamily X).fin (und h x)) ((isobaricFamily Z).fin (und h x))).1 θ
   have b := (RL _ _ _ o ((isobaricFamily B).fin (und h x)) ((isobaricFamily Z).fin (und h x))).1 θ
   have t := (RL _ _ _ o ((isobaricFamily X).fin (und h x)) ((isobaricFamily Z).fin (und h x))).2.1
   have m := M θ

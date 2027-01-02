@@ -25,8 +25,6 @@ theorem cuspFormLiftOfConductorCompat_of (hRe : InfCharacterSumImaginary) (hCo :
   have hq1 : ∀ v : RamanujanSelberg.Pl k, 1 ≤ RamanujanSelberg.q v := fun v => by
     unfold RamanujanSelberg.q
     exact_mod_cast Nat.one_le_iff_ne_zero.2 (Ideal.absNorm_eq_zero_iff.not.2 v.ne_bot)
-  have hcard : 0 < Fintype.card (k →+* ℂ) := by
-    rw [NumberField.Embeddings.card]; exact Module.finrank_pos
   set S : ℂ := ∑ τ, (l τ).sum with hSdef
   set t : ℝ := -S.im / ((N : ℝ) * Fintype.card (k →+* ℂ)) with htdef
   refine ⟨(∏ v ∈ Sg, RamanujanSelberg.q v ^ B v) * ∏ τ, (((l τ).map (· + (t : ℂ) * Complex.I)).map fun z => 1 + ‖z‖).prod,
@@ -66,7 +64,6 @@ theorem cuspFormLiftOfConductorCompat_of (hRe : InfCharacterSumImaginary) (hCo :
     have hre : S.re = 0 := by
       rw [hSdef]; simp only [hlπ]; exact hRe k N π hN hU
     rw [← hSdef]
-    have hNc : ((N : ℝ) * Fintype.card (k →+* ℂ)) ≠ 0 := by positivity
     apply Complex.ext
     · simp [hre]
     · simp only [Complex.add_im, Complex.mul_im, Complex.natCast_re, Complex.natCast_im, Complex.mul_re,

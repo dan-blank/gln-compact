@@ -54,7 +54,6 @@ theorem test_columnAverage {n r j : ℕ} (hrj : r ≤ j) {ω : Q.x.Kˣ →* ℂ�
     funext z; simp only [η', LocalCorrespondence.hat, dotProduct_neg]; rfl
   have hcs : HasCompactSupport η' := by
     rw [e]; exact (hat_isLocallyConstant_and_hasCompactSupport Q.Dx h1 h2).2.comp_homeomorph (Homeomorph.neg _)
-  have hN : ∀ z, Q.nCol n r j z = Q.nUp n r j z := fun z => rfl
   have hT := ArtinGaloisProofs.TestFunctionAverage.test_weightedAverage_inert Q hrj hΦ hcs.isCompact (isClosed_tsupport η').measurableSet η'
     (Measure.pi fun _ => Q.Dx.dx)
   have hf : avC Q n r j η Φ = fun s => ∫ z in tsupport η', η' z * Φ (Q.act s (Q.nUp n r j z))

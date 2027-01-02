@@ -35,8 +35,6 @@ theorem entry3 (A B C : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) Q.x.K) (hB : 
 theorem supp_bound (hω : IsUnramifiedLocalCharacter ω) (g₁ g₂ : Q.x.G (2 * n + 1)) : ∃ R : ℝ, ∀ b : QL.Tri (2 * n + 1) → Q.x.K,
     conjugateMaximalCompactTestFunction Q n t c ω ((g₁.val)⁻¹ * (Q.uT b)⁻¹ * g₂.val) ≠ 0 → ∀ p, ‖b p‖ ≤ R := by
   set Δ : ℝ := ‖(g₂.val).det‖ * ‖((g₁⁻¹).val).det‖
-  have hΔ : 0 < Δ := mul_pos (norm_pos_iff.2 (Matrix.isUnits_det_units g₂).ne_zero)
-    (norm_pos_iff.2 (Matrix.isUnits_det_units g₁⁻¹).ne_zero)
   refine ⟨max 1 Δ⁻¹ * (EntryNormSum (g₂ * t).val * EntryNormSum (t⁻¹ * g₁⁻¹).val), fun b hb p => ?_⟩
   obtain ⟨z, hz⟩ := exists_congruent_of_basicFunction_ne_zero hb
   obtain ⟨κ, hκ, eκ⟩ := exists_mem_KO_val_eq_of_CongO_zero hz

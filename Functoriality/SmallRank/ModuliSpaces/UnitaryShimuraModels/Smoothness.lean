@@ -138,8 +138,7 @@ theorem tan (H : Hy) (zt : FirstOrderDeformationBound) {W : Type} [AddCommGroup 
   have hψ : ψ.comp φ₁ = ψ.comp φ₀ := RingHom.ext fun a => by simp [ψ, φ₁, φ₀]
   refine levelSection_eq_dualNumber h H sD rfl _ _ p₁ p₀ θ hθ.2.1 j ?_
   apply b₀.1.pb.hom_ext
-  · have hf : spm (algebraMap (DualNumber c.κ) (DualNumber c.κ)) = 𝟙 _ := Spec.map_id _
-    have e := hmod (Sp c.κ) (spm ψ ≫ sJ v₁ j) (𝟙 _) (by
+  · have e := hmod (Sp c.κ) (spm ψ ≫ sJ v₁ j) (𝟙 _) (by
       show (spm ψ ≫ sJ v₁ j) ≫ v₁.X.f = _
       rw [Category.assoc, sJ_comp_structureMap, Category.comp_id, Category.id_comp])
     simp only [Category.assoc] at e ⊢

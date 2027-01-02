@@ -812,8 +812,7 @@ theorem Hfilt_gr (p : Fin (D.N + 1)) :
               @Subsingleton.elim _ (D.hBound i.1.1 i.1.2 (Or.inl (hN0.le.trans (Nat.zero_le _)))) _ _⟩
           infer_instance
         infer_instance
-      · have hpN' : (↑p : ℕ) = D.N := le_antisymm (Nat.lt_succ_iff.mp p.2) hpN
-        have h0 : Hfilt D (↑p) p.castSucc = ⊤ := by
+      · have h0 : Hfilt D (↑p) p.castSucc = ⊤ := by
           unfold Hfilt
           rw [hpc, ite_eq_left hpN, ite_eq_right (by omega : ¬ (↑p : ℕ) = 0)]
         rw [h0, Submodule.comap_top]; exact inferInstance
@@ -837,7 +836,6 @@ theorem boundedSpectralSequence : BoundedSpectralSequence.{u} := by
     Bfilt_gr := Bfilt_gr D
     Hfilt := Hfilt D
     AbutmentFiltration_mono := fun n i j hij => by
-      have hij' : (i : ℕ) ≤ (j : ℕ) := hij
       unfold Hfilt
       split_ifs <;> first | rfl | exact bot_le | exact le_top | omega
     AbutmentFiltration_bot := fun n => by

@@ -70,10 +70,8 @@ theorem Tm.le {x : A p} (h : Tm x) : ‖x‖ ≤ 1 := by
 
 theorem Tm.eq {x y : A p} (hx : Tm x) (hy : Tm y) (h : ‖x - y‖ < 1) : x = y := by
   by_contra hne
-  have hd : ‖x - y‖ ≠ 0 := by simpa [sub_eq_zero] using hne
   have e1 : ‖(x ^ p) ^ p - (y ^ p) ^ p‖ = ‖x - y‖ := by
     rw [← pow_mul, ← pow_mul, ← sq, hx, hy]
-  obtain ⟨c, hc⟩ := sub_dvd_pow_sub_pow (⟨x, hx.le⟩ : O1 p) ⟨y, hy.le⟩ p
   have key : ∀ u v : A p, ‖u‖ ≤ 1 → ‖v‖ ≤ 1 → ‖u - v‖ < 1 → ‖u ^ p - v ^ p‖ ≤ ‖u - v‖ ∧
       (u ≠ v → ‖u ^ p - v ^ p‖ < ‖u - v‖) := by
     intro u v hu hv huv

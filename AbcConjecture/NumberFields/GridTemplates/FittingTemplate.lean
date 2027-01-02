@@ -85,7 +85,6 @@ theorem fitting_template_key_inequality (K R w c e c1 th mu ga ga' S : ℝ) (hK 
   have P5 : c1 * ga ≤ w * (K ^ 2 / 4) := mul_le_mul hc1 hga hga0 hw
   have P6 : th * ga ≤ w / 20 * (K ^ 2 / 4) := mul_le_mul hth hga hga0 (by linarith)
   have P7 : K * th ≤ K * (w / 20) := mul_le_mul_of_nonneg_left hth hK0.le
-  have P8 : th ≤ K * th := le_mul_of_one_le_left hth0 hK
   have P9 : 12 * K ^ 4 * w * ga' ≤ 12 * K ^ 4 * w * (ga + 2 * (1 / (12 * K ^ 2)) + 1 / R) :=
     mul_le_mul_of_nonneg_left hga' (mul_nonneg (by positivity) hw)
   have M0 : K ≤ K ^ 2 := by nlinarith

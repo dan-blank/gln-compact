@@ -37,7 +37,7 @@ variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algeb
 
 def shiftM {n r : ℕ} (h : 2 * r < n) (X : Matrix (Fin r) (Fin r) Q.x.K) (β : QL.Tri r → Q.x.K) :
     Fin r × Fin (n - r - 1) → Q.x.K := fun q =>
-  if hq : n - 2 * r - 1 ≤ q.2.val then (X * QL.uT0 β) q.1 ⟨q.2.val - (n - 2 * r - 1), by have := q.2.isLt; omega⟩ else 0
+  if hq : n - 2 * r - 1 ≤ q.2.val then (X * QL.uT0 β) q.1 ⟨q.2.val - (n - 2 * r - 1), by omega⟩ else 0
 
 def columnwiseInvMul {r L : ℕ} (a : Matrix (Fin r) (Fin r) Q.x.K) (zz : Fin r × Fin L → Q.x.K) : Fin r × Fin L → Q.x.K :=
   fun q => ∑ k, a⁻¹ q.1 k * zz (k, q.2)
@@ -55,9 +55,6 @@ theorem oneSidedChangeOfVariables_formula {n r : ℕ} (h : 2 * r < n) (a X : Mat
   rw [splitG_apply]
   refine Prod.ext rfl (funext fun q => ?_)
   simp only [oneSidedChangeOfVariables, outerCoordsOf]
-  have h1 := Fin.lt_def.1 q.2.1
-  have h2 := q.2.2.1
-  have h3 := q.2.2.2.1
   have h4 := q.2.2.2.2
   by_cases hi : q.1.1.val < r
   · by_cases hj : q.1.2.val = r

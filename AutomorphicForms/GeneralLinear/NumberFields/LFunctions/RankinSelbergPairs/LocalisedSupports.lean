@@ -119,7 +119,6 @@ theorem lastRow_up_mul_rows (lt : m < n + 1) (h : GLv v m) (x) : lastRow₄ (up 
 theorem rows_far (le : m ≤ n) (x) (i k : Fin n) (h : k.val ≤ i.val + 1) : ((weylUnit (kv v) le * transposeInverse₃ (rows le x) * weylUnit _ le).val - 1) i k = 0 := by
   rw [Matrix.sub_apply, Units.val_mul, Units.val_mul, weylUnit_val, mul_weyl le, weyl_mul le]
   show block n 1 (-x) (turn le k) (turn le i) - _ = 0
-  have := k.2; have := i.2
   have hi := turn_val le i; have hk := turn_val le k
   simp only [block, Units.val_one, one_apply, Fin.ext_iff]
   split_ifs at hi hk ⊢ <;> first | exact sub_self _ | (exfalso; omega)

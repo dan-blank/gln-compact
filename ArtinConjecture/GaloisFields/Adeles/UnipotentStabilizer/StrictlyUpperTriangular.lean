@@ -62,7 +62,7 @@ theorem geom_r {X : Matrix (Fin N) (Fin N) R} (hX : SU X) :
 theorem strictlyUpper_geom_sum_sub_one {X : Matrix (Fin N) (Fin N) R} (hX : SU X) : SU (∑ i ∈ Finset.range N, (-X) ^ i - 1) := by
   intro a b h
   rw [Matrix.sub_apply, Matrix.sum_apply, Finset.sum_eq_single 0 (fun i _ hi => strictlyUpper_pow (strictlyUpper_neg hX)
-    (Nat.pos_of_ne_zero hi) a b h) (fun h0 => absurd (Finset.mem_range.2 (by have := a.2; omega)) h0),
+    (Nat.pos_of_ne_zero hi) a b h) (fun h0 => absurd (Finset.mem_range.2 (by omega)) h0),
     pow_zero, sub_self]
 
 theorem strictlyUpper_inv_sub_one {u : GL (Fin N) R} (hu : SU (u.val - 1)) : SU ((u⁻¹).val - 1) := by

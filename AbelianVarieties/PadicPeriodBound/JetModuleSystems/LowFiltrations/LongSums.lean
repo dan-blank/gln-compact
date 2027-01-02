@@ -13,7 +13,6 @@ theorem LowFiltrationHypotheses.sum (g : LowFiltrationHypotheses G r m) (hm : ma
     {N : ℕ} {y : ℕ → Fil L} (R2 : 2 ≤ R) (NR : N ≤ R) (H1 : 1 ≤ H) (h : ∀ i < N, IsLowFiltrationFor G H R (y i)) : ∃ x, IsLowFiltrationFor G (R ^ (C * N) * H) (R ^ 7) x ∧
     x.mean = ∑ i ∈ Finset.range N, (y i).mean ∧ dist x (JetTheory.boxSum y N) ≤ R⁻¹ ∧ ∃ f : Nat.Primes → ℝ, HasTotalWeightAtMost (R ^ (C * N) * H) (fun q => f q ^ 2) ∧
       ∀ q, dist ((r q).fil x) (JetTheory.boxSum (fun i => (r q).fil (y i)) N) ≤ R⁻¹ + f q := by
-  have R0 : 0 < R := by linarith
   have R1 : 1 ≤ R := by linarith
   obtain ⟨δ, δ0, e⟩ : ∃ δ : ℝ, 0 < δ ∧ δ = (2 * R ^ 2)⁻¹ := ⟨_, by positivity, rfl⟩
   have δ1 : δ ≤ 1 := e ▸ inv_le_one_of_one_le₀ (by nlinarith)

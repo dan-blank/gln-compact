@@ -406,7 +406,6 @@ theorem twistedDeriv_trace_mul {X : Type} [Fintype X] [DecidableEq X] {k : GC N 
   have e : ∀ P Q, HasDerivAt (fun t => k ((SymmetricComplexGL N).ex Z t * x * (SymmetricComplexGL N).ex Z t) P Q) (entrywiseLeftDeriv Z k x P Q + dRm Z k x P Q) 0 := fun P Q => by
     obtain ⟨T, h1, h2, h3⟩ := (smE hk P Q).exT x
     have c : HasDerivAt (fun t => (SymmetricComplexGL N).r ((SymmetricComplexGL N).ex Z t * x * (SymmetricComplexGL N).ex Z t)) (Z.1 * (SymmetricComplexGL N).r x + (SymmetricComplexGL N).r x * Z.1) 0 := by
-      have := ((cL (L := (SymmetricComplexGL N).toLG) Z x)).mul ((SymmetricComplexGL N).toLG.ex_d Z 0)
       simp only [map_mul]
       refine (((SymmetricComplexGL N).toLG.ex_d Z 0).mul_const ((SymmetricComplexGL N).r x)).mul ((SymmetricComplexGL N).toLG.ex_d Z 0) |>.congr_deriv ?_
       simp [(SymmetricComplexGL N).toLG.ex_zero]

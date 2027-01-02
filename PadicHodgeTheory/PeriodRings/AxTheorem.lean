@@ -150,7 +150,6 @@ theorem ax_orbit (n : ℕ) (x : F) (r : ℝ) (S : Finset F) (hS : ∀ g : G, g �
   have h3 : 1 / (m : ℝ) ≤ 1 := by
     rw [div_le_one hm']
     exact_mod_cast hm
-  have h4 : 2 / (n : ℝ) ≤ 1 := hmn.trans h3
   refine ⟨z, hz, ?_⟩
   rw [← sub_add_sub_cancel x y z]
   refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hy'.trans ?_) (hyz.trans ?_))

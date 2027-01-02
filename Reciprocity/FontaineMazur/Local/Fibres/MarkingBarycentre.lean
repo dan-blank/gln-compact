@@ -256,7 +256,6 @@ theorem HasOrder.eta_le (h : z.HasOrder τ A) {X X' : Pt K} {r : ℝ} (near : g.
       have h₃ : (0 : ℝ) ≤ (strip (z.low - 1) (z.high + 1)).indicator 1 ((T.frob v)⁻¹ * X) :=
         indicator_nonneg (fun _ _ => zero_le_one) _
       have h₄ : 0 ≤ z.divisor i ((T.frob v)⁻¹ * X') := (z.isDivisor i).nonneg _
-      have r1 := sub_nonneg.2 le
       linear_combination (1 - r) * X.freq * h₁ + r * X.freq * h₂ + A * r * r * X.freq * h₃ +
         z.divisor i ((T.frob v)⁻¹ * X') * Gauge.le_frequency_of_dist_le near⟩
   refine le_def.2 fun c => ?_

@@ -314,7 +314,6 @@ theorem term_congr (h : L'.K ≤ L.K) (hχ : ∀ k : L'.K, (L'.χ k : S) = L.χ 
     term N L F g k₁ = term N L F g k₂ := by
   have hm := QuotientGroup.eq.1 hk
   have hm' : ((k₁⁻¹ * k₂ : L.K) : 𝒢) ∈ L'.K := Subgroup.mem_subgroupOf.1 hm
-  have e₂ : k₂ = k₁ * (k₁⁻¹ * k₂) := by group
   have h1 := hF ⟨_, hm'⟩ (g * k₁)
   have h2 : (L'.χ ⟨_, hm'⟩ : S) = L.χ (k₁⁻¹ * k₂) := hχ ⟨_, hm'⟩
   have h3 : F (g * k₂) = (L.χ (k₁⁻¹ * k₂)).val • F (g * k₁) := by
@@ -637,7 +636,6 @@ theorem exists_tors {V : Type} [AddCommGroup V] (l : ℕ) (r : ℕ) : ∀ y : V,
 theorem exists_fixed (l r : ℕ) [Fact l.Prime] (M : Rep.{0} ℤ G) [Finite M.V] (hk : ∀ x : M.V, (l ^ r : ℤ) • x = 0)
     (hp : ∀ g : G, ∃ k : ℕ, ∀ x, M.ρ (g ^ (l ^ k)) x = x) (h0 : Nontrivial M.V) :
     ∃ x : M.V, x ≠ 0 ∧ (l : ℤ) • x = 0 ∧ ∀ g, M.ρ g x = x := by
-  have hl : l.Prime := Fact.out
   have hQ : IsPGroup l (permHom M).range := by
     rintro ⟨_, g, rfl⟩
     obtain ⟨k, hk'⟩ := hp g
@@ -693,7 +691,6 @@ theorem devis (l : ℕ) [Fact l.Prime] (n : ℕ)
   intro M r hc hfin hk hp j
   by_cases h0 : Nontrivial M.V
   · obtain ⟨x, hx0, hx, hf⟩ := exists_fixed l r M hk hp h0
-    have hl : (l : ℕ).Prime := Fact.out
     let φ := line l M x hx hf
     have hinj : Function.Injective φ.l := by
       show Function.Injective (incl l M x hx)

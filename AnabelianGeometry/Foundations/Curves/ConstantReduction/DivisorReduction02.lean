@@ -38,7 +38,6 @@ theorem scale {k K F : Type} [Field k] [Field K] [Field F] [Algebra k K] [Algebr
     intro h0
     have := hp0 p1 (Finset.mem_univ _)
     rw [h0, map_zero, le_zero_iff, Valuation.zero_iff] at this; exact hp1 this
-  have hvc : V.valuation (A p0) ≠ 0 := by rw [Ne, Valuation.zero_iff]; exact hc
   have hmem : ∀ p, A p / A p0 ∈ V := fun p => by
     rw [← V.valuation_le_one_iff, map_div₀]
     exact div_le_one_of_le₀ (hp0 p (Finset.mem_univ _)) zero_le

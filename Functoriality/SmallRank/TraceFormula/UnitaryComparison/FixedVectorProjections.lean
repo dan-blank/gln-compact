@@ -449,7 +449,6 @@ def In (A : URep G) (a : A.E) (E : URep H) (j : G →* H) : Prop :=
 theorem co_smul {A : URep G} {a : A.E} {E : URep H} {j : G →* H} (a0 : a ≠ 0) {x : E.E} (x0 : x ≠ 0)
     (h : ∀ g, ⟪a, a⟫_ℂ * ⟪x, E.ρ (j g) x⟫_ℂ = A.co a a g * ⟪x, x⟫_ℂ) :
     ∃ s : ℂ, ∀ g, E.co (s • x) (s • x) (j g) = A.co a a g := by
-  have p : ((‖a‖ : ℝ) : ℂ) ≠ 0 := by simpa using a0
   have q : ((‖x‖ : ℝ) : ℂ) ≠ 0 := by simpa using x0
   refine ⟨((‖a‖ / ‖x‖ : ℝ) : ℂ), fun g => ?_⟩
   have := h g

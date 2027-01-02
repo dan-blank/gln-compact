@@ -374,8 +374,6 @@ variable {K : Fld} [NumberField K]
 theorem isobaricSatake_absTwist_eq_tens (I : In) {π Q : CF K} {Bm : Isob K} {v : Pl K} (hs : ((uu π).loc v).Sph) (hW : satI Bm v = tens (satI (dualI {U π}) v) (satI {Q} v))
     (s1 : SphI Bm v) (s2 : SphI (twA (-(yy π)) Bm) v) :
     satI (twA (-(yy π)) Bm) v = tens ((sat (π.f.loc v)).map (·⁻¹)) (sat (Q.f.loc v)) := by
-  have hq := BaseChangeAndInduction.UnitarityOfLifts.one_lt_residueCard₁₁ v
-  have h0 : (SymplecticTransfer.qv v : ℂ) ≠ 0 := by exact_mod_cast (show SymplecticTransfer.qv v ≠ 0 by linarith)
   have e1 : satI (dualI {U π}) v = (sat ((uu π).loc v)).map (·⁻¹) := by
     have := (BaseChangeAndInduction.UnitarityOfLifts.sat_dual I.glob I.exp (uu π) π.2 (unitaryNormalisation_unitary π) v hs).2
     have e0 : dualI {U π} = {cf (uu π).dual π.2} := rfl

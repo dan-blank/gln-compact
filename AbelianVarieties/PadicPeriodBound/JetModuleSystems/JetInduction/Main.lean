@@ -106,7 +106,6 @@ theorem jetInduction_of_shortJetLift (Tl : BasicLawsStatement) (hK : OneLevelLaw
   have σ2 : √(t / L ^ c') ^ 2 = t / L ^ c' := Real.sq_sqrt (by positivity)
   have σ1 : 18 ≤ √(t / L ^ c') := Real.le_sqrt_of_sq_le (by rw [le_div_iff₀ (by positivity)]; linarith [Lp (Nat.le_add_right c' 1), pow_nonneg (zero_le_one.trans L1) c'])
   have N₁ := ceil_le (one_le_pow₀ (n := c' + 1) L1)
-  have N₂ := one_le_pow₀ (n := c' + 1) L1
   have K₁ := Nat.ceil_lt_add_one (show 0 ≤ 3 * L by linarith)
   have K₂ := Nat.le_ceil (3 * L)
   have tS := tt (i := (Cs + 2) * 3 * (C + 1)) (by positivity)

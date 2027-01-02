@@ -21,7 +21,6 @@ theorem norm_one_add_pow_prime_sub_one (hp : p ≠ 2) (v : ℂ_[p]) (hv : ‖v�
   by_cases h0 : v = 0
   · subst h0; simp
   have hn : 0 < ‖v‖ := norm_pos_iff.mpr h0
-  have hv1 : ‖v‖ < 1 := hv.trans_lt hr1
   have e : (1 + v) ^ p - 1 = (p : ℂ_[p]) * v + ((1 + v) ^ p - 1 - (p : ℂ_[p]) * v) := by ring
   have hpv : ‖(p : ℂ_[p]) * v‖ = ‖v‖ * (p : ℝ)⁻¹ := by
     rw [norm_mul, norm_prime_padicComplex₅, mul_comm]
@@ -83,9 +82,7 @@ theorem dist_padicLogSeq_succ_le (hp : p ≠ 2) (x : ℂ_[p]) (hx : ‖x - 1‖ 
     ring
   rw [dist_eq_norm, norm_sub_rev, e, norm_mul, padicComplex_norm_inv_prime_pow]
   have hw := norm_one_add_pow_prime_sub_le hp v hv
-  have hT : ‖x - 1‖ ≤ 1 := hx.trans hr1
   have hT0 : 0 ≤ ‖x - 1‖ := norm_nonneg _
-  have hrk : (0 : ℝ) < (p : ℝ)⁻¹ ^ (k + 1) := by positivity
   calc ((p : ℝ)⁻¹ ^ (k + 1))⁻¹ * ‖(1 + v) ^ p - 1 - (p : ℂ_[p]) * v‖
       ≤ ((p : ℝ)⁻¹ ^ (k + 1))⁻¹ * (‖v‖ ^ 2 * (p : ℝ)⁻¹) :=
         mul_le_mul_of_nonneg_left hw (by positivity)

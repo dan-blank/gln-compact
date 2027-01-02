@@ -38,8 +38,6 @@ lemma sq_pow {P : Ideal Zb} {f : ℕ} (hq : GaloisComparison.qq K' P = GaloisCom
     sq K P e ^ f = sq K' P e := by
   unfold sq
   rw [hq, ← Complex.cpow_nat_mul]
-  have h1 : (1 : ℝ) < (GaloisComparison.qq K P : ℝ) := by have := hP; exact_mod_cast WeilDeligneTheory.one_lt_residueCard₁₃ K P
-  have h0 : (0 : ℝ) < (GaloisComparison.qq K P : ℝ) := zero_lt_one.trans h1
   rw [Complex.cpow_def_of_ne_zero (qc_ne K hP), Nat.cast_pow,
     Complex.cpow_def_of_ne_zero (pow_ne_zero _ (qc_ne K hP))]
   have : Complex.log ((GaloisComparison.qq K P : ℂ) ^ f) = f * Complex.log (GaloisComparison.qq K P : ℂ) := by

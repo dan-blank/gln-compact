@@ -672,7 +672,6 @@ theorem rig_eq {U : MiddleDegreeVanishing.SG.NaiveModuliObject₃ i T} {χ : T �
   have hti := ht.1
   have hti' := ht'.1
   have hθi := hθ.1
-  obtain ⟨ti, hti0⟩ := _root_.UnitaryShimuraModels.Lvc.exists_inv t
   obtain ⟨ti', hti0'⟩ := _root_.UnitaryShimuraModels.Lvc.exists_inv t'
   obtain ⟨θi, hθ0⟩ := _root_.UnitaryShimuraModels.Lvc.exists_inv θ
   let Θ : Hom v.X v.X := Hom.comp t (Hom.comp θi (Hom.comp ti' B))

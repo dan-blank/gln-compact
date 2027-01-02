@@ -34,7 +34,6 @@ theorem solution
   classical
 
   set x : ↥(U₀ : Scheme.{u}) := ⟨η, hηU⟩ with hx
-  have hU₀ι : ∀ u : ↥(U₀ : Scheme.{u}), U₀.ι.base u = u.1 := fun u => rfl
 
   have hQ : v ≫ pullback.fst z g ≫ z = U₀.ι ≫ pullback.fst z f ≫ z := by rw [← Category.assoc, hv₁, Category.assoc]
 

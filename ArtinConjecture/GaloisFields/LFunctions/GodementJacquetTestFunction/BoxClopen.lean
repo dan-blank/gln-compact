@@ -73,8 +73,6 @@ theorem boxIndicatorSchwartz_holds : BoxIndicatorSchwartz := by
         rw [one_apply]; split_ifs <;> simp
       have := norm_le_norm_add_norm_sub' (M i j) ((1 : Matrix (Fin n) (Fin n) x.K) i j)
       show ‖M i j‖ ≤ R
-      have h5 : ‖(1 : Matrix (Fin n) (Fin n) x.K) i j - M i j‖ = ‖M i j - (1 : Matrix (Fin n) (Fin n) x.K) i j‖ :=
-        norm_sub_rev _ _
       linarith
 
 end ArtinGaloisProofs.GodementJacquetBox

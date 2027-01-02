@@ -274,8 +274,6 @@ private lemma norm_chartDerivative_le (x : Fin g → ℝ) :
             abs_of_pos Real.pi_pos, mul_one]
           have h1 := norm_dotProduct_mulVec_ofReal_le (norm_siegelDirection_apply_le p) x
           have h2 := norm_le_pi_norm t p
-          have h3 : 0 ≤ ‖t p‖ := norm_nonneg _
-          have h4 := Real.pi_pos
           calc Real.pi * ‖(fun j => (x j : ℂ)) ⬝ᵥ siegelDirection p *ᵥ fun j => (x j : ℂ)‖ *
                 ‖t p‖ ≤ Real.pi * (2 * (∑ j, |x j|) ^ 2) * ‖t‖ := by gcongr
             _ = _ := by ring
@@ -304,8 +302,6 @@ private lemma norm_zDerivative_le (x : Fin g → ℝ) :
   rw [norm_mul, norm_mul, norm_mul, norm_mul, Complex.norm_I, Complex.norm_real, Complex.norm_real,
     Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos Real.pi_pos, Complex.norm_two, mul_one]
   have h1 := norm_le_pi_norm z j
-  have h2 := Real.pi_pos
-  have h3 := abs_nonneg (x j)
   calc 2 * Real.pi * |x j| * ‖z j‖ ≤ 2 * Real.pi * |x j| * ‖z‖ := by gcongr
     _ = _ := by ring
 
@@ -321,7 +317,6 @@ private lemma norm_jointDerivative_le (x : Fin g → ℝ) :
     ‖jointDerivative x‖ ≤
       ((Fintype.card (SiegelIndex g) : ℝ) * (2 * Real.pi) + 2 * Real.pi) *
         (1 + (∑ j, |x j|) ^ 2) := by
-  have hS : 0 ≤ ∑ j, |x j| := Finset.sum_nonneg fun _ _ => abs_nonneg _
   have h1 := norm_chartDerivative_le x
   have h2 := norm_zDerivative_le x
   have hsum : ‖jointDerivative x‖ ≤ ‖chartDerivative x‖ + ‖zDerivative x‖ := by
@@ -372,7 +367,6 @@ private lemma hasFDerivAt_jointTerm (M : ℕ) (c : Characteristic g M)
 
 private lemma mul_le_sq_div_add {c : ℝ} (hc : 0 < c) (b s : ℝ) :
     b * s ≤ b ^ 2 / (Real.pi * c) + Real.pi * c / 4 * s ^ 2 := by
-  have hpc : 0 < Real.pi * c := mul_pos Real.pi_pos hc
   have h : b ^ 2 / (Real.pi * c) + Real.pi * c / 4 * s ^ 2 - b * s =
       (Real.pi * c * s - 2 * b) ^ 2 / (4 * (Real.pi * c)) := by
     field_simp
@@ -387,7 +381,6 @@ private lemma norm_jointTerm_le {M : ℕ} (ch : Characteristic g M) {τ : Matrix
     ‖jointTerm M ch τ n p‖ ≤ Real.exp ((2 * Real.pi * R) ^ 2 / (Real.pi * c)) *
       Real.exp (-(Real.pi * c / 4 * (∑ j, |latticeShift M ch.1 n j|) ^ 2)) := by
   set S := ∑ j, |latticeShift M ch.1 n j| with hSdef
-  have hS : 0 ≤ S := Finset.sum_nonneg fun _ _ => abs_nonneg _
   have hA : ‖cexp (thetaExponent M ch (siegelChart τ p.1) n)‖ ≤
       Real.exp (-(Real.pi * c / 2 * S ^ 2)) := by
     rw [norm_exp_thetaExponent, Real.exp_le_exp]

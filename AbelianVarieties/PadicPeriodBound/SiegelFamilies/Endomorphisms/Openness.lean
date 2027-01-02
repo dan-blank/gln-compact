@@ -32,7 +32,6 @@ open B
 
 theorem opnRow_of (hS : Stk) (hP : SupRow) (hX : FixRow) (hE : EndsRow) (hT : TorStmt) (hM : ModStmt) : OpnRow := by
   intro g Ω s V hV
-  have hF := (hS.facts g).toFacts
   have cl : ∀ β, ∃ δ, nul Ω (β + δ + δ) ≠ 0 := fun β => thetaVector_zero (Ω := Ω) ▸ (hP g Ω s 0).1 β
   have ev : ∀ᶠ x in 𝓝 (nul Ω), ∀ β, ∃ δ, x (β + δ + δ) ≠ 0 := eventually_all.2 fun β => by
     obtain ⟨δ, h⟩ := cl β

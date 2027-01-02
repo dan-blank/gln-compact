@@ -121,8 +121,7 @@ theorem seriesToGroupAlgebraModPow_S {h ν N E : ℕ} (hE : h * (p ^ ν * N) + N
   have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast hp.out.one_le
   have hc : ‖coeff L s‖ ≤ (p : ℝ) ^ (-(N : ℤ)) := by
     refine hb.trans (zpow_le_zpow_right₀ hp1 ?_)
-    have : (L.degree : ℤ) ≤ (h * (p ^ ν * N) : ℕ) := by exact_mod_cast hdeg
-    push_cast at this ⊢
+    push_cast
     omega
   rw [toZModPow_eq_zero_of_norm_le _ hc, zero_smul]
 

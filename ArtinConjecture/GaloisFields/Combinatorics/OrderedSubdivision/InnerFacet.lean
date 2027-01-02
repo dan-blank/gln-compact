@@ -83,7 +83,7 @@ theorem facet_inner {Ω : Set E} {𝒜 : Set (Finset E)} (hF : SetFan Ω 𝒜) (
     ∀ A'' ∈ 𝒜, ∀ u'' : Fin n → E, Enum A'' u'' → (∀ i, i ≠ p → psum u'' i = psum u i) →
       psum u'' = psum u ∨ psum u'' = psum (u ∘ Equiv.swap p q) := by
   have hpq : p ≠ q := fun e => by rw [e] at hq; omega
-  have hn : 0 < n := by have := q.isLt; omega
+  have hn : 0 < n := by omega
   refine ⟨fun i hi => psum_swap u hq hi, ?_, ?_⟩
   · rw [det_psum, det_psum, det_swap b0 u hpq]
     have := det_ne b0 (h.li (hF.li A hA)) hn
@@ -93,7 +93,6 @@ theorem facet_inner {Ω : Set E} {𝒜 : Set (Finset E)} (hF : SetFan Ω 𝒜) (
     have hl : (⟨n - 1, hlt⟩ : Fin n) ≠ p := fun e => by
       have := congrArg Fin.val e
       simp only at this
-      have := q.isLt
       omega
     have hAA : A'' = A := by
       have hc := (carrier hF hΩ hA'' hA h'' h (hpre _ hl)).1

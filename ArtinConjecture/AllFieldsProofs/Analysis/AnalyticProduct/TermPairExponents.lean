@@ -186,7 +186,6 @@ theorem moving {R : Type} [CommRing R] {N M : ℕ} [NeZero N] [NeZero M] {w : Fi
   obtain ⟨N', rfl⟩ : ∃ N', N = N' + 1 := ⟨N - 1, by have := NeZero.pos N; omega⟩
   obtain ⟨M', rfl⟩ : ∃ M', M = M' + 1 := ⟨M - 1, by have := NeZero.pos M; omega⟩
   have aw := anti_left anti
-  have aw' := anti_right anti
   rw [tri_rev]
   simp only [leadingMinor_submatrix_finCongr]
   rw [Fintype.prod_equiv (finCongr (Nat.add_comm (N' + 1) (M' + 1))) _

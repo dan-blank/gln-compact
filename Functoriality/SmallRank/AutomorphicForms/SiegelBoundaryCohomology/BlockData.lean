@@ -59,16 +59,14 @@ theorem glue_updateFactorLinear {p m n : ℕ} (h : n = p + m) {W : Type} (a : Fi
     · subst e; simp
     · have : embSl h (Sum.inl c) ≠ embSl h (Sum.inl i) := fun q => e (Sum.inl_injective ((embSl h).injective q))
       simp [Function.update_of_ne e, Function.update_of_ne this]
-  · have : embSl h (Sum.inr c) ≠ embSl h (Sum.inl i) := fun q => by simpa using (embSl h).injective q
-    simp
+  · simp
 theorem glue_overwriteOn {p m n : ℕ} (h : n = p + m) {W : Type} (a : Fin p → W) (b : Fin m → W) (i : Fin m) (y : W)
     [DecidableEq (Fin m)] [DecidableEq (Fin n)] :
     glue h a (Function.update b i y) = Function.update (glue h a b) (embSl h (Sum.inr i)) y := by
   funext j
   obtain ⟨z, rfl⟩ := (embSl h).surjective j
   rcases z with c | c
-  · have : embSl h (Sum.inl c) ≠ embSl h (Sum.inr i) := fun q => by simpa using (embSl h).injective q
-    simp
+  · simp
   · by_cases e : c = i
     · subst e; simp
     · have : embSl h (Sum.inr c) ≠ embSl h (Sum.inr i) := fun q => e (Sum.inr_injective ((embSl h).injective q))
@@ -112,12 +110,9 @@ def PartialBlockData.cons {p m n : ℕ} {x : Fin σ} (G : BlockSegment ρ s p x)
     · simpa using (hx b).le
     · have h1 := embSl_inl h b
       have h2 := embSl_inr h a
-      have : (embSl h (Sum.inr a)).val ≤ (embSl h (Sum.inl b)).val := hij
-      have := b.2
       omega
     · have h1 := embSl_inr h a
       have h2 := embSl_inr h b
-      have h3 : (embSl h (Sum.inr a)).val ≤ (embSl h (Sum.inr b)).val := hij
       simpa using P.mono (show a ≤ b from by rw [Fin.le_def]; omega)
   φ := mulForm h G.D.toMultilinearMap P.φ
   proj := fun v => by
@@ -188,7 +183,7 @@ def componentBlock (i : Fin (k + 1)) : Fin (4 + k) := ⟨3 + i.val, by have := i
 def blkOf (i : Fin (k + 1)) (a b : Fin 2) : Fin (4 + k) :=
   if i.val = 0 then ⟨2 * a.val + b.val, by have := a.2; have := b.2; omega⟩ else componentBlock i
 theorem blkOf_ne {i : Fin (k + 1)} (hi : i.val ≠ 0) (a b : Fin 2) : blkOf i a b = componentBlock i := by simp [blkOf, hi]
-def blockComponent (t : Fin (4 + k)) : Fin (k + 1) := if h : t.val < 4 then 0 else ⟨t.val - 3, by have := t.2; omega⟩
+def blockComponent (t : Fin (4 + k)) : Fin (k + 1) := if h : t.val < 4 then 0 else ⟨t.val - 3, by omega⟩
 theorem eq_blockComponent_of_blockOf_eq {i : Fin (k + 1)} {a b : Fin 2} {t : Fin (4 + k)} (h : blkOf i a b = t) : i = blockComponent t := by
   subst h
   have := a.2

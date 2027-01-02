@@ -49,7 +49,6 @@ theorem exists_rpow_neg_one_div_sixteen_lt_norm {d : ℕ} (hd : 0 < d) (Q : Fins
     exact mul_le_mul (hcon i) (hcon j) (norm_nonneg _) hr0
   have hrr1 : r * r ≤ 1 := by nlinarith
   have h1 := norm_det_le_of_entries_le hd _ (by positivity) hrr1 hentry
-  have h2 : (p : ℝ) ^ (-ep) ≤ (p : ℝ) ^ (-(1 / 8 : ℝ)) := by rw [← hrr]; exact hdet.trans h1
   have h3 : (p : ℝ) ^ (-(1 / 8 : ℝ)) < (p : ℝ) ^ (-ep) :=
     Real.rpow_lt_rpow_of_exponent_lt hp1 (by linarith)
   linarith

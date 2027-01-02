@@ -79,7 +79,6 @@ theorem lGroupLifts_exact_at_finite_places : ExactLiftsAtFinitePlacesAllFields :
   have a : ∀ {F : Type} [Field F] [NumberField F] (x : F →+* Qbar), M.DefinesPadicEmbedding (z * y M x) (e.comp x) := fun x a => by
     rw [map_mul, AlgEquiv.mul_apply, hz, gal_y]; rfl
   let J : CompletionLanglandsSubgroup (e.comp (algebraMap K Qbar)) →* M.H K := .mk' (fun g => ⟨_, (Rules.mem (a _) g).2 g.2⟩) fun g h => Subtype.ext (by simp [mul_assoc])
-  have cj := (M.j p).continuous
   have cJ : Continuous J := Continuous.subtype_mk (by fun_prop) _
   have eJ : ∀ g, c M K (J g) = z⁻¹ * M.j p g * z := fun g => by simp [c, J, mul_assoc]
   refine ⟨P.comp J, cl'.comp cJ, (σ_cont M K).comp cJ, fun g => ⟨fun b => ?_, fun i x h => ?_, ?_⟩⟩

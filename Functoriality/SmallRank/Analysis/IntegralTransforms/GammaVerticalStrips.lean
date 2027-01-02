@@ -25,7 +25,6 @@ theorem gam_rec (C : ℝ) : ∀ (k : ℕ) (a b : ℝ), (∀ w : ℂ, a + k ≤ w
     rw [im1] at h'
     have hn : |w.im| ≤ ‖w‖ := Complex.abs_im_le_norm w
     have : (1 + |w.im|) ≤ 2 * ‖w‖ := by linarith
-    have g0 : 0 ≤ ‖Gamma w‖ * (1 + |w.im|) ^ k := by positivity
     calc ‖Gamma w‖ * (1 + |w.im|) ^ (k + 1) = ‖Gamma w‖ * (1 + |w.im|) ^ k * (1 + |w.im|) := by ring
       _ ≤ ‖Gamma w‖ * (1 + |w.im|) ^ k * (2 * ‖w‖) := by gcongr
       _ = 2 * (‖w‖ * ‖Gamma w‖ * (1 + |w.im|) ^ k) := by ring
@@ -75,7 +74,6 @@ theorem gammaReal_decay_vertical_strip (c : ℂ) (a b : ℝ) (N : ℕ) : ∃ e C
   rw [Gammaℝ_def, norm_mul]
   have e4 : (1 + |s.im|) ^ N ≤ 4 ^ N * (1 + |((s + c) / 2).im|) ^ N := by
     rw [← mul_pow]; exact pow_le_pow_left₀ (by positivity) hY N
-  have n0 : 0 ≤ ‖Gamma ((s + c) / 2)‖ := norm_nonneg _
   have n1 : 0 ≤ ‖(Real.pi : ℂ) ^ (-(s + c) / 2)‖ := norm_nonneg _
   calc ‖(Real.pi : ℂ) ^ (-(s + c) / 2)‖ * ‖Gamma ((s + c) / 2)‖ * (1 + |s.im|) ^ N
       ≤ ‖(Real.pi : ℂ) ^ (-(s + c) / 2)‖ * ‖Gamma ((s + c) / 2)‖ * (4 ^ N * (1 + |((s + c) / 2).im|) ^ N) := by
@@ -104,7 +102,6 @@ theorem gammaComplex_decay_vertical_strip (c : ℂ) (a b : ℝ) (N : ℕ) : ∃ 
   rw [Gammaℂ_def, e2, norm_mul, norm_mul]
   have e4 : (1 + |s.im|) ^ N ≤ 2 ^ N * (1 + |(s + c).im|) ^ N := by
     rw [← mul_pow]; exact pow_le_pow_left₀ (by positivity) hY N
-  have n0 : 0 ≤ ‖Gamma (s + c)‖ := norm_nonneg _
   have n1 : 0 ≤ ‖((2 * Real.pi : ℝ) : ℂ) ^ (-(s + c))‖ := norm_nonneg _
   calc ‖(2 : ℂ)‖ * ‖((2 * Real.pi : ℝ) : ℂ) ^ (-(s + c))‖ * ‖Gamma (s + c)‖ * (1 + |s.im|) ^ N
       ≤ ‖(2 : ℂ)‖ * ‖((2 * Real.pi : ℝ) : ℂ) ^ (-(s + c))‖ * ‖Gamma (s + c)‖ * (2 ^ N * (1 + |(s + c).im|) ^ N) := by
@@ -984,7 +981,6 @@ theorem rel (h : Pack Ψ Ψd σ P Pd ε) (d : Differentiable ℂ Ψd) (hg : Diff
     (s0 : σ ≠ 0) (fe : ∀ s, f s * b s = a s * ε s * g (1 - s)) :
     ∃ C : ℂ → ℂ, Differentiable ℂ C ∧ C ≠ 0 ∧ ∀ᶠ s in lR, C s * (a s * Ψ s - σ * Ψd (1 - s) * b s) = 0 := by
   obtain ⟨Q0', Q1, I, f', e, e', E, Ed, ⟨a1, a2, a3, a4, a5, a6, a7⟩, ⟨b1, b2, b3, b4⟩, c1, c2, k, fe'⟩ := h
-  have r1 := refl_d d
   have e1 := eventually_eq_of_isFinitePart c1 lf
   have e2 := eventually_eq_of_isFinitePart c2 lg
   have g0 : g ≠ 0 := ne_of_fr (((fr_ne (refl_d hQ) (refl_ne Q0)).and_eventually (e2.and c2.ne)).mono fun s z => by

@@ -34,7 +34,6 @@ theorem senOperator_at_place_atEveryPrime (ex : PadicExponentialAtEveryPrime) (l
     (f4 : ∀ (s : (X.PointwiseFixingSubgroup T).subgroupOf c'.G) (l : ℤ_[p]), ‖l‖ < (p : ℝ)⁻¹ → exp (l : ℚ_[p]) = (X.χ s.1.1 : ℤ_[p]) → u s * s • d.1 = d * exp ((c'.κ s.1.1 : ℚ_[p]) • θ) * exp ((l : ℚ_[p]) • Θ))
     (hb : ∀ a b, ‖θ a b‖ ≤ p ^ k * ((p : ℝ)⁻¹ ^ 2) ∧ ‖Θ a b‖ ≤ p ^ k * ((p : ℝ)⁻¹ ^ 2)) {β : ℂ_[p]} (hβ : ∀ s ∈ c'.G, s • V = V → zC p (c'.κ s) + zC p (X.χ s) * X.res s • β = β) :
     X.IsSenOperatorAtValuationAtEveryPrime ρ V (ψ (d.1 * Θ * d⁻¹.1) + -β • ψ (d.1 * θ * d⁻¹.1) : Mx (Fin n) ℂ_[p]) := by
-  have p1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   let _ : Algebra ℚ (Mx (Fin n) ℂ_[p]) := Matrix.instAlgebra
   have ψn : ∀ x, ‖ψ x‖ ≤ ‖x‖ := fun x => (Mx.le_iff _ (norm_nonneg _)).2 fun a b => hψ x a b ▸ (M.nm _ _).1 (Mx.ent x a b) _
   have ψc : Continuous ψ := AddMonoidHomClass.continuous_of_bound ψ 1 fun x => by simpa using ψn x
@@ -78,7 +77,6 @@ theorem senOperator_at_place_atEveryPrime (ex : PadicExponentialAtEveryPrime) (l
 theorem sn_of_ex_la_ev_ku_mo_be_cp_ch_atEveryPrime : PadicExponentialAtEveryPrime → LA → PlaceValuesAndConjugacyAtEveryPrime → KummerTowerGroupAtEveryPrime → CompletedChartRingExistsAtEveryPrime → KummerCocyclesCoboundaryAtEveryPrime → TateSenCompletion → ChartBasisAndOperatorsAtEveryPrime → SenOperatorsOnChartAtEveryPrime := by
   intro ex la ev ku mo be cp ch p _ X hp c n S ρ hρ hU
   classical
-  have p1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   obtain ⟨e, c', -, -, hY, hY0, -, h⟩ := ch p X hp c n S ρ ∅ ((p : ℝ)⁻¹ ^ 2) hρ hU Set.finite_empty (Set.empty_subset _) (by positivity)
   obtain ⟨M⟩ := mo p X hp c'
   obtain ⟨k, T, sT, fT, -, ok, -, h⟩ := (h M).exists

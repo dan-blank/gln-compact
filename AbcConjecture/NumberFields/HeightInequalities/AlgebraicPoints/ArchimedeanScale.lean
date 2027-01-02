@@ -65,7 +65,6 @@ theorem archimedeanScaleOf : ArchimedeanScaleOf := by
   have hD : 0 ≤ logRootDisc F := by
     unfold logRootDisc
     have h1 : (1 : ℝ) ≤ |(discr F : ℝ)| := by
-      have : (discr F : ℝ) ≠ 0 := by exact_mod_cast discr_ne_zero F
       have h := Int.one_le_abs (discr_ne_zero F)
       exact_mod_cast h
     exact div_nonneg (Real.log_nonneg h1) (by positivity)

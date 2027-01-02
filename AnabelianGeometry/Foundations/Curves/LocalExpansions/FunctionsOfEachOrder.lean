@@ -52,7 +52,6 @@ theorem riemannRoch_finrank_eq_of_le_deg (hL : B.IsFunField k L) (g : ℕ) (hg :
   rw [sub_zero] at e0
   rw [sub_self] at e1
   rw [V.CPMove_deg_zero] at e0
-  have hdK : B.HDiv.deg K = 2 * (g : ℤ) - 2 := by linarith
   have hz : B.LSp (K - E) = ⊥ := by
     apply riemannRochSpace_eq_bot_of_deg_neg hL
     rw [V.CPMove_deg_sub]; omega

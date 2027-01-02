@@ -149,7 +149,6 @@ lemma charpoly_conj_eq_charpoly_smul_inv {K : Fld} {T : Rep n (Ql l)} (hT : IsHo
   refine ka.charpoly_eq_of_trace_pow_eq₂ ι.toRingHom fun k => ?_
   have hk : g ^ k ∈ Gal K := pow_mem hg k
   have p1 := pol c₀ m0 n0 _ hk
-  have ne : eps l (g ^ k) ^ (n - 1) ≠ 0 := pow_ne_zero _ (AutomorphicRepresentationsGL.eps_ne _)
   have e1 : (T (c₀ * g * c₀⁻¹)).val ^ k = (T (c₀ * g ^ k * c₀⁻¹)).val := by
     rw [← Units.val_pow_eq_pow_val, ← hT.pow ((hsk g).1 hg), conj_pow]
   have e2 : (T g⁻¹).val ^ k = (T (g ^ k)⁻¹).val := by

@@ -822,8 +822,6 @@ theorem _root_.AlgebraicGeometry.Scheme.isLocalization_atPrime_stalk_of_speciali
       exact (hc₀u.mul (by rw [← hgerm]; exact hua.map _)).mul (by rw [← hgerm]; exact hub.map _)
     ·
       simp only
-      have ec' := congrArg (X.presheaf.germ U x hxU).hom ec
-      simp only [map_mul] at ec'
       calc (X.presheaf.germ U x hxU).hom c₀ * (X.presheaf.germ U x hxU).hom ua * (X.presheaf.germ U x hxU).hom ub * a
           = (X.presheaf.germ U x hxU).hom c₀ * ((a * (X.presheaf.germ U x hxU).hom ua) * (X.presheaf.germ U x hxU).hom ub) := by ring
         _ = (X.presheaf.germ U x hxU).hom c₀ * ((X.presheaf.germ U x hxU).hom a₀ * (X.presheaf.germ U x hxU).hom ub) := by rw [ea]

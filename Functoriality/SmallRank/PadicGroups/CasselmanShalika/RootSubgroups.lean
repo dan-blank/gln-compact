@@ -114,8 +114,7 @@ def τf (a b i : SymplecticIndex₂ n) : SymplecticIndex₂ n :=
   if i = a then b else if i = b then a else if i = b.swap then a.swap else if i = a.swap then b.swap else i
 theorem τ_inv (h : a ≠ b) : Function.Involutive (τf a b) := fun i => by
   have sa := swap_ne a; have sb := swap_ne b; have : a.swap ≠ b.swap := indexSwap_inj.not.2 h
-  have := @swap_eq n a b; have := @swap_eq n b a
-  unfold τf; grind
+  have := @swap_eq n a b; unfold τf; grind
 def τ (h : a ≠ b) : Equiv.Perm (SymplecticIndex₂ n) := (τ_inv h).toPerm
 theorem τ_apply (h : a ≠ b) (i) : τ h i = τf a b i := rfl
 theorem τ_τ (h : a ≠ b) (i) : τ h (τ h i) = i := τ_inv h i
@@ -127,13 +126,12 @@ theorem τ_swap (h : a ≠ b) (i) : τ h i.swap = (τ h i).swap := by
   simp only [τ_apply, τf]; grind
 theorem ε_swap (h : a ≠ b) (i) : ε a b i.swap = -ε a b i := by
   have sa := swap_ne a; have sb := swap_ne b; have : a.swap ≠ b.swap := indexSwap_inj.not.2 h
-  have := @swap_eq n a b; have := @swap_eq n b a; have := @swap_eq n i a; have := @swap_eq n i b
+  have := @swap_eq n i a; have := @swap_eq n i b
   have := @indexSwap_inj n i a; have := @indexSwap_inj n i b
   simp only [ε]; grind
 theorem P_τ (h : a ≠ b) {P : SymplecticIndex₂ n → ℤ} {C} (hP : ∀ i, P i.swap = C - P i) (i) :
     P (τ h i) = P i - (P a - P b) * ε a b i := by
-  have sa := swap_ne a; have sb := swap_ne b; have : a.swap ≠ b.swap := indexSwap_inj.not.2 h
-  have := @swap_eq n a b; have := @swap_eq n b a; have := hP a; have := hP b
+  have sb := swap_ne b; have := @swap_eq n a b; have := hP a; have := hP b
   simp only [τ_apply, τf, ε]; grind
 def Mon (g : Sp n (Fv F v)) (σ : Equiv.Perm (SymplecticIndex₂ n)) (d : SymplecticIndex₂ n → ℤ) : Prop :=
   (∀ i j, ‖g.val i j‖ = if j = σ i then qv v ^ (-d i) else 0) ∧ (∀ i, σ i.swap = (σ i).swap) ∧ ∀ i, d i.swap = -d i
@@ -281,7 +279,7 @@ theorem X_col (h : a ≠ b) (g : Sp n (Fv F v)) (c) (i) : (g * SymplecticRootEle
     rw [if_neg (fun z => e z.1), if_neg (fun z => e (by rw [z.1, z.2, Sum.swap_swap])), mul_zero]) (by simp)]
   simp
 def IsSimpleAffineRoot (a b : SymplecticIndex₂ n) (m : ℤ) : Prop := m = 0 ∧ pp a = pp b + 1 ∨ m = 1 ∧ pp a - pp b = 1 - 2 * n
-theorem IsSimpleAffineRoot.ne (r : IsSimpleAffineRoot a b m) : a ≠ b := fun e => by have := npos (n := n); subst e; unfold IsSimpleAffineRoot at r; omega
+theorem IsSimpleAffineRoot.ne (r : IsSimpleAffineRoot a b m) : a ≠ b := fun e => by subst e; unfold IsSimpleAffineRoot at r; omega
 theorem IsSimpleAffineRoot.eq (r : IsSimpleAffineRoot a b m) : pp a - pp b = 1 - 2 * n * m := by rcases r with ⟨rfl, r⟩ | ⟨rfl, r⟩ <;> omega
 theorem IsSimpleAffineRoot.exc (r : IsSimpleAffineRoot a b m) (i j : SymplecticIndex₂ n) : i = a ∧ j = b ∨ i = b.swap ∧ j = a.swap ∨
     (pp j ≤ pp i → 0 ≤ pp i - ε a b i - (pp j - ε a b j)) ∧ -(2 * n : ℤ) ≤ pp i - ε a b i - (pp j - ε a b j) ∧

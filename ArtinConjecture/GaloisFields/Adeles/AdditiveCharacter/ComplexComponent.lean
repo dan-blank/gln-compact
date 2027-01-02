@@ -90,7 +90,6 @@ theorem single_ne (ψ : AddChar (RamanujanSelberg.Ad k) Circle) (hc : Continuous
   have hinf : ∀ a : k, ψ (inI (algebraMap k _ a)) = 1 := fun a => by
     let b := integralBasis k
     let U : k := ((u : 𝓞 k) : k)
-    have hU : U ≠ 0 := by simp [U]
     let r : ℕ → Module.Free.ChooseBasisIndex ℤ (𝓞 k) → ℚ := fun n i => b.repr (a / U ^ n) i
     let q : ℕ → 𝓞 k := fun n => ∑ i, ⌊r n i / (m : ℚ)⌋ • RingOfIntegers.basis k i
     let e : ℕ → k := fun n => a / U ^ n - (m : k) * q n

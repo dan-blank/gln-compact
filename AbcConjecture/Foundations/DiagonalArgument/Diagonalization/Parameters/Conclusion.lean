@@ -33,7 +33,6 @@ theorem upperBound_card_cellBitIndex : Up (card (P.lay k ε ψ cn).CellFaceIndex
 theorem lowerBound_card_cellBitIndex : Lo (card (P.lay k ε ψ cn).CellFaceIndex) (g.Ω + 9 * g.ζ + g.ν) := by
   have : Lo P.H (P.b - 1) := by
     have e : P.H + 1 = 2 ^ (P.b - 1) * 2 := by rw [h.pw.H, ← pow_succ, Nat.sub_add_cancel (by par_lin h)]
-    have := Nat.two_pow_pos (P.b - 1)
     unfold Lo
     omega
   rw [card_cellBitIndex]

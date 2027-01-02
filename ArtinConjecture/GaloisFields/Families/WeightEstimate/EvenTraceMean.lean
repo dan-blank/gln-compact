@@ -72,8 +72,8 @@ theorem diag_tSp_mem (n : ℕ) (sp : Prop) (hsp : ¬ sp) (x : Fin n → ℂ) (hx
     · rw [if_pos h]
       have hprod : tSp x i * tSp x j = 1 := by
         unfold tSp
-        have hi0 : i.val ≠ 0 := by have := j.isLt; omega
-        have hj0 : j.val ≠ 0 := by have := i.isLt; omega
+        have hi0 : i.val ≠ 0 := by omega
+        have hj0 : j.val ≠ 0 := by omega
         rw [dif_neg hi0, dif_neg hj0]
         by_cases hi : i.val ≤ n
         · have hj : ¬ j.val ≤ n := by omega

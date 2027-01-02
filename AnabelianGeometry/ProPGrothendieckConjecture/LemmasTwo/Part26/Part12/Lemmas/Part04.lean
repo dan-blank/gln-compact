@@ -65,7 +65,6 @@ theorem t1_d8 (ls : T.L.AllLocalLayersSmooth) (kU : T.L.LocalKummerFormExists) (
     | succ i => rw [(η1 i).1, norm_neg, norm_mul]; exact (mul_le_of_le_one_right (norm_nonneg _) (η1 i).2.2.1.le).trans (p4 _ 2 (by omega)).le
   obtain ⟨c, hc⟩ : ∃ c, c = η (i + 1) ^ p / (ζ 1 - 1) ^ p := ⟨_, rfl⟩
   obtain ⟨c1, c4, c5⟩ := (η1 i).2.2.2 c hc
-  have S0 := v.ne_zero_iff.1 (vS ▸ one_ne_zero)
   have S1 := v.ne_zero_iff.1 (vm ▸ one_ne_zero)
   obtain ⟨κ, κ2⟩ := IsAlgClosed.exists_pow_nat_eq κ₀ (pow_pos hp.out.pos (k + (i + 1)))
   have κ1 : ‖κ‖ = 1 := (pow_eq_one_iff_of_nonneg (norm_nonneg _) (NeZero.ne _)).1 (by rwa [← norm_pow, κ2])

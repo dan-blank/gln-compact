@@ -77,7 +77,6 @@ theorem exists_lower (val : ∀ ε, HasValue φ (v ε) (u ε)) (n : ℤ)
   simpa [S.expand v c] using (HasValue.sum .univ fun j _ => e j ε).add (val ε)
 
 theorem hasValue_bend_weigh (a : IsHom (H D) (H D) d A) (e ε) : HasValue φ (correspondenceCycle (weigh e A) w ε) (e (walk D ε.1) * val φ (correspondenceCycle A w ε)) := by
-  have := h
   convert (hasValue_form φ (word_forms ((bend_mem_iff_isHom a.keeps hw).2 a) ε)).smul (e (walk D ε.1)) using 1
   subst hw
   obtain ⟨⟨i, j⟩, rfl⟩ := Sub.append.surjective ε

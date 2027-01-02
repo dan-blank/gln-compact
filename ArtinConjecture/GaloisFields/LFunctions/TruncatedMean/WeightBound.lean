@@ -86,7 +86,6 @@ theorem psi_le {θ Kd : ℝ} (hC : Cv W π θ Kd) (x : Fin m → ℂ) (ep : Fin 
   have h2 := norm_inv_prod_le_prod_inv ep c₀ hc₀ u hl
   have h3 := norm_asaiProduct_sum_shift_le_exp hC u fun a => (hu a).1
   have h4 := mono_le W π hC.nm1 μ u fun a => (hu a).2.1
-  have hP : 0 ≤ ∏ a, (1 + |(u a).im|) ^ (-2 : ℝ) := Finset.prod_nonneg fun a _ => by positivity
   unfold Psi wtG
   rw [norm_mul (g0 x u * EqualIndexDifferenceProduct π u * _ * _), norm_mul (g0 x u * EqualIndexDifferenceProduct π u * _), norm_mul (g0 x u * EqualIndexDifferenceProduct π u),
     norm_mul e]

@@ -21,7 +21,6 @@ theorem logRootDisc_nonneg : 0 ≤ logRootDisc F :=
 theorem log_coverRadius_le : Real.log (coverRadius F) ≤ 2 * fieldError F := by
   have hd : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast finrank_pos
   have hL := logRootDisc_nonneg (F := F)
-  have hl := Real.log_nonneg hd
   have h2 := Real.log_two_lt_d9
   rw [coverRadius, Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by positivity),
     Real.log_exp, Real.log_pow, fieldError]

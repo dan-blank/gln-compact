@@ -16,8 +16,6 @@ def tau (i : ℕ) (hi : i ≤ n) (p : Blk n (n - i)) : Blk n i :=
     obtain ⟨⟨a, b⟩, h1, h2⟩ := p
     show (Fin.rev b).val < i ∧ i ≤ (Fin.rev a).val
     dsimp only at h1 h2
-    have := a.isLt
-    have := b.isLt
     simp only [Fin.val_rev]
     omega⟩
 
@@ -39,7 +37,6 @@ theorem tinv_uni_eq_wl_mul_uni_mul_wl {A : Type} [CommRing A] (i : ℕ) (hi : i 
     simp only [blk, Matrix.sub_apply, Matrix.add_apply, Matrix.one_apply, Matrix.of_apply, Fin.rev_inj, tau]
     by_cases hab : a = b
     · subst hab
-      have := a.isLt
       rw [dif_neg (fun h => by omega), dif_neg (fun h => by omega)]
       simp
     · rw [if_neg (Ne.symm hab), if_neg hab, zero_add]

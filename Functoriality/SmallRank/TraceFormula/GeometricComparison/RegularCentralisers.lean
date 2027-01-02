@@ -234,7 +234,6 @@ theorem cyclicGlobalAlgebra_holds : CyclicGlobalAlgebra := by
   have hσ := gen hd ho
   refine ⟨fun β => part1 hd ho β, fun γ hirr => ?_⟩
   set g := GeneralLinearGroup.map (algebraMap F L) γ with hg
-  have hgv : g.val = mF F L n γ.val := rfl
   have hsep : (mF F L n γ.val).charpoly.Separable := by
     have := (hirr.separable).map (f := algebraMap F L)
     rwa [← Matrix.charpoly_map] at this

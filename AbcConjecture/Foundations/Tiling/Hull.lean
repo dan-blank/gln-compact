@@ -227,7 +227,6 @@ private theorem ex_link_tell {M Q : Type} [Fintype M] [Fintype Q] (lab : A → M
   refine (h₁.ex_le F hG).trans ((WeightedPlacedTensor.ex_labelTransfer_le F a S' c hc (mem_filter.2 ⟨mem_univ _, l₀, h₀, rfl⟩) q hG).trans ?_)
   rw [V1_eq_halfPerimeter, V1_eq_halfPerimeter, Set.Sum.elim_range, hS']
   have h₂ := WeightedPlacedTensor.ex_nonneg F G a
-  have h₃ := Real.log_natCast_nonneg (Fintype.card M)
   gcongr
   linarith
 

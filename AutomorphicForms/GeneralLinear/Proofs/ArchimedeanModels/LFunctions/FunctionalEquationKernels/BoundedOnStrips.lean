@@ -67,7 +67,6 @@ theorem GS_exp_sq_mul_of_boundedOnStrips {E : ℂ → ℂ} (h : IsEntireBoundedI
   refine ⟨((differentiable_id.pow 2).cexp).mul h.1, fun a b => ?_⟩
   obtain ⟨C, hC⟩ := h.2 a b
   refine ⟨Real.exp (max |a| |b| ^ 2) * C, fun s ha hb => ?_⟩
-  have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC s ha hb)
   rw [norm_mul, Complex.norm_exp]
   have e : (s ^ 2).re = s.re ^ 2 - s.im ^ 2 := by simp [sq, Complex.mul_re]
   have h1 : s.re ^ 2 ≤ max |a| |b| ^ 2 := by

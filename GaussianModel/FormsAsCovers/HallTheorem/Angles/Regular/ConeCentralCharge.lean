@@ -80,7 +80,6 @@ theorem exists_step (c : IsCompact Z) (adm : ∀ z ∈ Z, Admissible z) (n : Nar
   have η0 : (0 : ℝ) < η := mod_cast n.1
   obtain ⟨μ, μ0, ahead⟩ := exists_ahead c adm n K0 g0 G0
   obtain ⟨B, B1, B2⟩ : ∃ B, (K * quotBound r + G * K) * K ≤ B ∧ μ * g / 16 ≤ B := ⟨_, le_max_left .., le_max_right ..⟩
-  have B0 : 0 < B := lt_of_lt_of_le (by positivity) B2
   have κ1 (ν : Ioc 0 μ) : ν * g / 16 ≤ B := by grw [ν.2.2]; exact B2
   have κ0 (ν : Ioc 0 μ) : 0 < ν * g / 16 := by have := ν.2.1; positivity
   have mem (ν : Ioc 0 μ) := sectorAngle_mem (κ0 ν) (κ1 ν)

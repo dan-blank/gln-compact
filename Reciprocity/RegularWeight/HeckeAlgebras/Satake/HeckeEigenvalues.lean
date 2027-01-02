@@ -260,7 +260,7 @@ namespace WeightedShifting
 theorem heckeEigenvalueValues_holds : WeightedShifting.GenericElementValueAtEigensystem := by
   intro L _ _ m l _ E J S E₀ q n Q Y hm0 hE hJ hF hTw ι iw A B' ℓ wt R' π' θ' S' cv g hS hT hSS' hw hG
   obtain ⟨t, D, u, ht, hsp, heq⟩ := hG
-  have hm : 0 < m := by have := hS.one; omega
+  have hm : 0 < m := by omega
   have hov : UnitaryTraceFormula.ovP L l ⊆ S := fun w h => hS.good.ell w h
   have hu1 := NormFunctor.HeckePointExtension.cen_one Y θ' hTw hov hm hT
   have hu : ∀ y : centralHeckeMonoid Y, IsUnit (NormFunctor.HeckePointExtension.ptY Y θ' y) := fun y => isUnit_iff_ne_zero.2 fun h0 => by

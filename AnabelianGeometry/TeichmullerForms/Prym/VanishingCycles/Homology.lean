@@ -191,7 +191,6 @@ theorem le_of_tower (h : ∀ K : Subgroup G, ∃ genus, Γ.IsStableCover K A deg
       obtain ⟨d, hd⟩ := Dvd.intro _ ((h (K (m + 1 + 1))).degree_eq (Γ.source b)).symm
       rw [hd] at h₃ pos ⊢
       zify at lt
-      have := pos_of_mul_pos_right pos (Nat.cast_nonneg _)
       rw [mul_comm]
       gcongr
       exact lt_of_mul_lt_mul_right (a := (_ : ℤ)) (b := m) (h₃.trans_lt (by nlinarith)) (Nat.cast_nonneg _)

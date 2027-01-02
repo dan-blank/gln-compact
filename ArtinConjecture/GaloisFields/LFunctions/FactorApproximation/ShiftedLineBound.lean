@@ -44,7 +44,6 @@ lemma line_rep (hC : LabelledConfigurationBounds.CutInt) (hM : MeanValueSeriesPr
     have e : (α + (σ + t * I) + a.2 + b.2).re = α.re + σ + a.2.re + b.2.re := by simp
     have h1 := abs_le.1 (hl.2 a ha).2.2.1
     have h2 := abs_le.1 (hl'.2 b hb').2.2.1
-    have h3 : W.ι i ≤ (α + (σ + t * I) + a.2 + b.2).re := by rw [e]; linarith [h1.1, h2.1, show σ = 13 * W.ι i from rfl]
     exact ⟨by linarith, fun π hπ => hb.small π hπ _ (by linarith)⟩
   have hbd : ∀ f : B.P → ℂ, (∀ t : ℝ, (Summable fun p => ‖sh f (σ + t * I) p‖) ∧ ‖∑' p, sh f (σ + t * I) p‖ ≤ 4 * δ) →
       lengthTruncatedExponential f Y = (2 * Real.pi : ℂ)⁻¹ * ∫ t : ℝ, RealComplexPower Y (σ + t * I) * (g (σ + t * I) / (σ + t * I)) * exp (∑' p, sh f (σ + t * I) p) ∧
@@ -64,8 +63,6 @@ lemma line_rep (hC : LabelledConfigurationBounds.CutInt) (hM : MeanValueSeriesPr
       rw [norm_mul, norm_mul, norm_div, norm_realComplexPower, (line_re σ t).1]
       calc _ ≤ Real.exp (Real.log Y * σ) * ((K₀ / (1 + t ^ 2)) / σ) * Real.exp (4 * δ) := by gcongr
         _ = _ := by ring
-    have h0 : 0 ≤ Real.exp (Real.log Y * σ) * K₀ / σ * Real.exp (4 * δ) := by
-      simpa using (norm_nonneg _).trans (hp 0)
     refine (norm_integral_le_of_norm_le ?_ (Eventually.of_forall hp)).trans (le_of_eq ?_)
     · simpa [div_eq_mul_inv] using integrable_inv_one_add_sq.const_mul (Real.exp (Real.log Y * σ) * K₀ / σ * Real.exp (4 * δ))
     · simp only [div_eq_mul_inv]; rw [integral_const_mul, integral_univ_inv_one_add_sq]

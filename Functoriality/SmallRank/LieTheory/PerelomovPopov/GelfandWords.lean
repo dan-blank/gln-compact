@@ -307,7 +307,6 @@ theorem reorder {d : ℕ} (hlow : ∀ d' < d, Cl N d') {k : ℕ} (σ : Perm (Fin
     simpa using this
   | swap x y t =>
     intro p h1 h2
-    have hmem : ∀ z ∈ p ++ y :: x :: t, True := fun _ _ => trivial
     have hx : x ∈ p ++ y :: x :: t := by simp
     have hy : y ∈ p ++ y :: x :: t := by simp
     by_cases h0 : n y = 0 ∨ n x = 0
@@ -1150,7 +1149,6 @@ theorem core {H I P β : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] 
   obtain ⟨z, hz⟩ := hJ H (I ⊕ P) (I ⊕ I × Bool × Fin m) 𝒞 K hcl hcm hinv hinv' y (fun ε hε => by
     obtain ⟨v, hv, hv1, hv2⟩ := hy ε hε
     exact ⟨v, (hmem v).2 hv, hv1, hv2⟩)
-  have nn : ∀ (v : H) j, 0 ≤ ‖K j v - Sum.elim y z j • v‖ := fun _ _ => norm_nonneg _
   have split : ∀ v : H, ∑ j, ‖K j v - Sum.elim y z j • v‖ =
       (∑ i, ‖R i v - y (Sum.inl i) • v‖ + ∑ p, ‖T p v - y (Sum.inr p) • v‖) +
       (∑ i, ‖Kq i v - z (Sum.inl i) • v‖ + ∑ q, ‖Kz q v - z (Sum.inr q) • v‖) := by

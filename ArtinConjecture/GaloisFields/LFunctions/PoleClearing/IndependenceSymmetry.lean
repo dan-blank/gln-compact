@@ -235,7 +235,6 @@ theorem norm_dslope_exp {z : ℂ} (hz : z.re ≤ 1) : ‖dslope exp 0 z‖ ≤ 4
 
 theorem clearsLin (c : Consts) (W : TowerWithFamilies B) (hW : W.Ax c) :
     ClearsS W.S (Polynomial.X - 1) c.ϑ (c.C + 2) (BoundedRankForms B c.R) (BoundedRankForms B c.R) := by
-  have ht : 0 < c.ϑ := by unfold Consts.ϑ; positivity
   have ht1 : c.ϑ ≤ 1 := by
     unfold Consts.ϑ
     exact div_le_one_of_le₀ (by nlinarith [sq_nonneg (c.R : ℝ)]) (by positivity)

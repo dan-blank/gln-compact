@@ -83,7 +83,6 @@ theorem local_bounds (c : K) (hc0 : c ≠ 0) (hc1 : v c < 1) (ξ : Matrix n n K)
     exact pow_ne_zero B hπ0 (le_antisymm this zero_le')
   have hdetξ : π ^ (e₀ * N) ≤ v ξ.det := by
     have h1 : π ^ (e₀ * N) * v ξ⁻¹.det ≤ 1 := hvdetZ ▸ hZ1
-    have h2 : v ξ⁻¹.det ≠ 0 := fun h => by rw [h, mul_zero] at hvdd; exact zero_ne_one hvdd
     calc π ^ (e₀ * N) = π ^ (e₀ * N) * v ξ⁻¹.det * v ξ.det := by rw [mul_assoc, mul_comm (v ξ⁻¹.det), hvdd, mul_one]
       _ ≤ 1 * v ξ.det := mul_le_mul' h1 le_rfl
       _ = v ξ.det := one_mul _
@@ -145,7 +144,6 @@ theorem local_bounds (c : K) (hc0 : c ≠ 0) (hc1 : v c < 1) (ξ : Matrix n n K)
           mul_le_mul' (mul_le_mul' le_rfl hadj) hlow
       _ = π ^ B := by rw [mul_one, mul_assoc, inv_mul_cancel₀ hvΞ0, mul_one]
       _ ≤ 1 := pow_le_one' hπ1 _
-  have hinv'' : ξ' * ξ'⁻¹ = 1 := mul_nonsing_inv ξ' (isUnit_iff_ne_zero.2 hdet')
   have hinv''' : ξ'⁻¹ * ξ' = 1 := nonsing_inv_mul ξ' (isUnit_iff_ne_zero.2 hdet')
   have hdiff : ξ'⁻¹ - ξ⁻¹ = -(ξ'⁻¹ * δ * ξ⁻¹) := by
     have : ξ'⁻¹ - ξ⁻¹ = ξ'⁻¹ * (ξ * ξ⁻¹) - (ξ'⁻¹ * ξ') * ξ⁻¹ := by rw [hinv, hinv''', Matrix.mul_one, Matrix.one_mul]

@@ -869,8 +869,6 @@ theorem exists_basicOpen_localizedModule_equiv (z : (D.I * E.I).subscheme)
         intro y
         rw [Scheme.IdealSheafData.ideal_mul, Pi.mul_apply, hkerWt]
         exact (mul_mem_span_singleton_mul_iff hgtnzd (E.I.ideal Wt) y).symm
-      have hleWt : (D.I * E.I).ideal Wt ≤ E.I.ideal Wt :=
-        Scheme.IdealSheafData.le_def.mp (mul_le_snd D.I E.I) Wt
       have hK : (RingHom.ker πB'.toRingHom : Ideal Γ((D.I * E.I).subscheme, (D.I * E.I).subscheme.basicOpen h)) =
           LinearMap.ker (LinearMap.toSpanSingleton Γ((D.I * E.I).subscheme, (D.I * E.I).subscheme.basicOpen h)
             Γ((D.I * E.I).subscheme, (D.I * E.I).subscheme.basicOpen h) ghat) := by

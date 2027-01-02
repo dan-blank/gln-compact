@@ -277,7 +277,6 @@ theorem solution
   have hyC : y ∈ C := Algebra.self_mem_adjoin_singleton R y
   set y' : C := ⟨y, hyC⟩ with hy'
 
-  have hinj : Function.Injective (fun x : C => (x : Module.End R M)) := Subtype.coe_injective
   have hnat : ∀ n : ℕ, ((n : C) : Module.End R M) = n := fun n => rfl
   have htfC : ∀ x : C, (ℓ : C) * x = 0 → x = 0 := by
     intro x hx

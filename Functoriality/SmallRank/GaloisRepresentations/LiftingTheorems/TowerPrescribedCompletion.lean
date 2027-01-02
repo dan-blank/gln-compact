@@ -139,7 +139,6 @@ theorem field_condition_of_tower {l N : ℕ} {K K' : Fld} (h : IsDefiniteUnitary
     have f1 := fd'.1.fd
     have := LinearMap.finrank_le_finrank_of_injective (f := (IntermediateField.inclusion le).toLinearMap)
       (IntermediateField.inclusion le).injective
-    have := h.d
     omega
 
 theorem exists_tower_enlarge_split (hFl : PolarisedDeformation.K.Fl) {K X N : Fld} (hK : Fd K) (fX : FiniteDimensional ℚ X) (gX : GalOver (kp K) X)

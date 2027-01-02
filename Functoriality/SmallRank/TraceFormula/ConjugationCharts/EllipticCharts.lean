@@ -816,9 +816,8 @@ theorem side (qm : QuotientIntegralExistence) (cov : AddHaarDetScaling K) {A : T
   obtain ⟨s₀, hs₀, huq, hall⟩ := sideN qm μ Measure.addHaar (cov A _) h hr hn hu hχ hW P hWP
   refine ⟨s₀, hs₀, huq, fun l₁ hl₁ => ?_⟩
   obtain ⟨hu₁, h₁, hch, hv⟩ := hall l₁ hl₁
-  have eHL : normRingNorm L = rL := RingNorm.ext fun _ => rfl
   refine ⟨hu₁, h₁, fun V hV => (hch V hV).mono fun s hs => ?_, hv⟩
-  have : normRingNormCosetCount j W s = ringNormCosetCount j rL W s := by simp only [normRingNormCosetCount, ringNormCosetCount, eHL]; rfl
+  have : normRingNormCosetCount j W s = ringNormCosetCount j rL W s := by simp only [normRingNormCosetCount, ringNormCosetCount]; rfl
   rw [← this]; exact hs
 theorem measure_preimage_eq_zero_of_finite_lines (cov : AddHaarDetScaling K) {A : Type} [Ring A] [Algebra K A] [FiniteDimensional K A] [τ : TopologicalSpace A]
     [IsModuleTopology K A] [MeasurableSpace Aˣ] [LG Aˣ] (μ : Measure Aˣ) [IsTwoSidedHaarMeasure μ] (E : Set A)
@@ -889,7 +888,6 @@ noncomputable section
 namespace SimpleTraceFormula
 theorem orbitalIntegralLocallyConstant_holds : OrbitalIntegralLocallyConstant := by
   intro G _ _ _ _ μ _ z W hW f hf
-  have hfc : Continuous f := hf.1.continuous
   refine ⟨fun hK g₁ => ?_, fun c g => ?_⟩
   · have hlc : ∀ y : G, ∀ᶠ p : G × G in 𝓝 (g₁, y), f (p.2⁻¹ * p.1 * p.2) = f (p.2⁻¹ * g₁ * p.2) := by
       intro y

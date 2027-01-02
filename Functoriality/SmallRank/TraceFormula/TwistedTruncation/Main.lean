@@ -1184,7 +1184,6 @@ def Fr (N : ℕ) (R : ℝ) : ℝ := (1 + (N : ℝ) ^ 2 * Real.exp R) * Real.exp 
 theorem ht_ball (h : 1 ≤ N) {z : AdelicGeneralLinear E N} {R : ℝ} (hl : lip z⁻¹ ≤ R) : ht (jG z) ≤ Fr N R := by
   refine (ht_lip h z).trans ?_
   have e := Real.exp_le_exp.2 hl
-  have p := Real.exp_pos (lip z⁻¹)
   unfold Fr
   gcongr
 
@@ -1312,8 +1311,6 @@ theorem count_le_of_height (h1 : DegreeInvariance) (hN : 1 ≤ N) (B Bz c1 : ℝ
     set j : ℤ := p.2 - p0.2 with hj
     set dK : ℝ := Fintype.card (AutomorphicRepresentationsGL.RP E) + 2 * Fintype.card (AutomorphicRepresentationsGL.CP E) with hdK
     have dp : 0 < dK := card_realPlaces_add_two_mul_complexPlaces_pos E
-    have l0 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-    have l1 : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
     have n0 : (0 : ℝ) < N := by exact_mod_cast hN
     have jb : |(j : ℝ)| ≤ c1 * R := by
       have a1 : |dK * (N * ((j : ℝ) * Real.log 2))| ≤ N * R + N * R := by
@@ -1382,9 +1379,7 @@ theorem tsum_indicator_le_exp (h1 : DegreeInvariance) (hN : 1 ≤ N) {Ω : Set (
     ⟨hBz _ (Or.inl ⟨z, hz, rfl⟩), hBz _ (Or.inr (Set.inv_mem_inv.2 ⟨z, hz, rfl⟩))⟩
   obtain ⟨Cc, r, hcnt⟩ := UnitaryWhittaker.AdelicUnitaryHeight.ht_count (E := E) (ι := Fin N)
   have dp := card_realPlaces_add_two_mul_complexPlaces_pos E
-  have l0 : 0 < Real.log 2 := Real.log_pos (by norm_num)
   set c1 : ℝ := 2 / ((Fintype.card (AutomorphicRepresentationsGL.RP E) + 2 * Fintype.card (AutomorphicRepresentationsGL.CP E)) * Real.log 2) with hc1
-  have c10 : 0 ≤ c1 := by positivity
   have nn : (1 : ℝ) ≤ 1 + (N : ℝ) ^ 2 := by nlinarith [sq_nonneg (N : ℝ)]
   set a : ℝ := Real.log (1 + (N : ℝ) ^ 2) with ha
   have a0 : 0 ≤ a := Real.log_nonneg nn
@@ -1451,8 +1446,6 @@ theorem tsum_indicator_le_exp (h1 : DegreeInvariance) (hN : 1 ≤ N) {Ω : Set (
   have t3 : 2 * c1 * R ≤ 2 * c1 * Z := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
   have t4 : X ≤ (c0 + 2 + (4 + c1)) * Z := by
     have q1 : c0 ≤ c0 * Z := le_mul_of_one_le_right c00 Z1
-    have q2 : (4 + c1) * R ≤ (4 + c1) * Z := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-    have q3 : Tn ≤ Z := by linarith
     have e2 : (c0 + 2 + (4 + c1)) * Z = c0 * Z + 2 * Z + (4 + c1) * Z := by ring
     rw [e2, hX]
     linarith
@@ -1630,7 +1623,6 @@ theorem num_bd {C₀ Cm Bk Cp Cd Cc L cR R T rk : ℝ} (hC : 0 < C₀) (hCm : 0 
     (hrk : |Cp| * (|L| + 1) + |Cd| * |L| + |Cc| * (cR + |L|) + 1 ≤ rk / 4) :
     C₀ * (Cm * Real.exp (Cp * (|L| * T + R)) * Bk * Real.exp (-rk * (T / 4)) * Real.exp (Cd * (|L| * T + 1)) * Real.exp (Cc * (cR * R + (|L| * T + 1)))) ≤
       C₀ * Cm * Real.exp (|Cd| + |Cc|) * Real.exp (0 * R) * Bk * Real.exp (-T) := by
-  have hL : 0 ≤ |L| := abs_nonneg L
   have a1 : Cp * (|L| * T + R) ≤ |Cp| * ((|L| + 1) * T) := by
     have : |L| * T + R ≤ (|L| + 1) * T := by nlinarith
     have h0 : 0 ≤ |L| * T + R := by positivity

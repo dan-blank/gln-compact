@@ -44,7 +44,6 @@ theorem small_bounds {U : WD x n} (hU : ArtinGalois.Par.SmallF U) (Φ : x.W) (h�
       (U.Nᵀ *ᵥ a = 0 → (U.ρ Φ)ᵀ *ᵥ a = μ • a → (x.q : ℝ) ^ (-1 / 2 : ℝ) < ‖μ‖) := by
   obtain ⟨k, d, V, t, hV, ⟨hn, j, hsp, hj⟩, -⟩ := hU
   have hq := qR_one_lt x
-  have hq0 : (0 : ℝ) < x.q := by linarith
   let ψ : (∀ i, Fin (d i) → ℂ) →ₗ[ℂ] (Fin n → ℂ) := ∑ i, (j i).mulVecLin ∘ₗ LinearMap.proj i
   have hψ : ∀ c, ψ c = ∑ i, j i *ᵥ c i := fun c => by simp [ψ, LinearMap.sum_apply]
   have hs : Function.Surjective ψ := by

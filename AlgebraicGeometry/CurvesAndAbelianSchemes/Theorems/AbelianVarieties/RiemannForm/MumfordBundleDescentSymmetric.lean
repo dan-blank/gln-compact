@@ -91,8 +91,6 @@ theorem solution
   let S := Scheme.Modules.pullback s0
   let σ := (pullbackSymmetry f f).hom
   let Sσ := Scheme.Modules.pullback σ
-  let nℓ := pullback.lift (pullback.fst f f) (pullback.snd f f ≫ L.schemeNsmul ℓ)
-    (by rw [Category.assoc, RelativeGroupLaw.schemeNsmul_over]; exact pullback.condition)
   have hσσ : σ ≫ σ = 𝟙 _ := by
     apply pullback.hom_ext
     · rw [Category.assoc, pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd, Category.id_comp]
@@ -108,8 +106,6 @@ theorem solution
 
   obtain ⟨eP⟩ := AlgebraicGeometry.Polarisation.nonempty_pullback_oneProdNsmul_iso_tensorPow_of_birigidified
     k f L hc hA g hdim 𝓟 h𝓟 h₂ h₃ ℓ
-  obtain ⟨eP'⟩ := AlgebraicGeometry.Polarisation.nonempty_pullback_oneProdNsmul_iso_tensorPow_of_birigidified
-    k f L hc hA g hdim 𝓟' h𝓟' h₂' h₃' ℓ
   obtain ⟨eΛ⟩ := h₁
   obtain ⟨eΛσ⟩ := AlgebraicGeometry.Polarisation.nonempty_pullback_pullbackSymmetry_mumfordBundle_iso k f L hc 𝓛
   obtain ⟨epow⟩ := AlgebraicGeometry.Scheme.Modules.nonempty_pullback_tensorPow_iso_monoidalV2 σ 𝓟 ℓ

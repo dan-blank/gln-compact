@@ -179,7 +179,6 @@ theorem exists_mem_C_norm_btwn {a b : ℝ} (ha : 0 < a) (hab : a < b) :
   have hlog : Real.log ‖(x : Cp)‖ = -(q : ℝ) * Real.log p := by
     have h1 := congrArg Real.log hn
     rw [Real.log_pow, Real.log_zpow, Real.log_inv] at h1
-    have hd : (0 : ℝ) < q.den := by exact_mod_cast q.pos
     have hq : (q : ℝ) = q.num / q.den := by exact_mod_cast (Rat.num_div_den q).symm
     rw [hq]
     field_simp

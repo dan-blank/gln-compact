@@ -59,7 +59,6 @@ variable (p) in
 theorem unramifiedNormReduction_holds_atEveryPrime : UnramifiedNormReductionAtEveryPrime p := by
   intro _ hS hJZ X M y
   have hp3 : 2 ≤ p := by
-    have h2 := (Fact.out : p.Prime).two_le
     have h3 : 2 ≤ p := X.hyp.1.1
     omega
   refine ⟨fun hy => ?_, fun hy hab hD k W hW l hl => ?_⟩

@@ -45,7 +45,6 @@ theorem exists_affine_interpolates {J : Type} [Fintype J] (τ : J ↪ F) {o : J}
   have hN p : SmoothAt ℝ N p := .sum fun f _ => (smoothAt_value p f).real.norm_sq
   have hd p f (hf : f ∈ g) ξ : ‖diff (value f) p ξ‖ ≤ d * m * N p ^ (k + 1) * ‖ξ‖ := by
     obtain ⟨f', hf', he⟩ := exists_size_eq p hu.finite hu.nonempty
-    have := hN1 p
     rw [diff_value p (hR hf)]
     refine (norm_sum_le_of_le _ (n := fun _ => m * N p ^ (k + 1) * ‖ξ‖) fun i _ => ?_).trans_eq (by simp; ring)
     grw [norm_mul, norm_le_pi_norm ξ i, norm_value_le p (hu.pow _).finite (pow_subset_ring hR _) (hm f hf i ι),

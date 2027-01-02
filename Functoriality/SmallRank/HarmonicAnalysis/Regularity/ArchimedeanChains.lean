@@ -534,7 +534,6 @@ theorem sl_step (r0 : 0 < r) (C0 : 0 ≤ C) (H : ∀ h k, |h| ≤ r → |k| ≤ 
   have e3 : C * r / 2 / 2 ^ n = C * h := by rw [hh, pow_succ]; field_simp
   rw [e3]
   have q := mul_nonneg (mul_nonneg C0 h0.le) h0.le
-  have q2 : C * h * (2 * h) = 2 * (C * h * h) := by ring
   linarith
 theorem near_lin (r0 : 0 < r) (C0 : 0 ≤ C) (H : ∀ h k, |h| ≤ r → |k| ≤ r → ‖ψ (h + k) - ψ h - ψ k‖ ≤ C * |h| * |k|)
     (ψ0 : ψ 0 = 0) (hc : Continuous ψ) : ∃ L : ℂ, ∀ k, 0 < k → k ≤ r → ‖ψ k - k * L‖ ≤ C * k ^ 2 := by
@@ -546,7 +545,7 @@ theorem near_lin (r0 : 0 < r) (C0 : 0 ≤ C) (H : ∀ h k, |h| ≤ r → |k| ≤
   let m : ℕ → ℕ := fun n => ⌊k / (r / 2 ^ n)⌋₊
   have hp : ∀ n : ℕ, 0 < r / 2 ^ n := fun n => by positivity
   have le1 : ∀ n, (m n : ℝ) * (r / 2 ^ n) ≤ k := fun n =>
-    (le_div_iff₀ (hp n)).1 (Nat.floor_le (by have := hp n; positivity))
+    (le_div_iff₀ (hp n)).1 (Nat.floor_le (by positivity))
   have le2 : ∀ n, k - r / 2 ^ n ≤ (m n : ℝ) * (r / 2 ^ n) := fun n => by
     have := Nat.lt_floor_add_one (k / (r / 2 ^ n))
     have := (div_lt_iff₀ (hp n)).1 this
@@ -570,7 +569,7 @@ theorem near_lin (r0 : 0 < r) (C0 : 0 ≤ C) (H : ∀ h k, |h| ≤ r → |k| ≤
     (by rw [a0]; exact div_le_self r0.le (one_le_pow₀ (by norm_num)))
   rw [a0] at b
   refine b.trans (mul_le_mul_of_nonneg_left ?_ C0)
-  exact pow_le_pow_left₀ (by have := hp n; positivity) (le1 n) 2
+  exact pow_le_pow_left₀ (by positivity) (le1 n) 2
 theorem deriv_of_add (r0 : 0 < r) (C0 : 0 ≤ C) (H : ∀ h k, |h| ≤ r → |k| ≤ r → ‖ψ (h + k) - ψ h - ψ k‖ ≤ C * |h| * |k|)
     (ψ0 : ψ 0 = 0) (hc : Continuous ψ) : DifferentiableAt ℝ ψ 0 := by
   obtain ⟨L, hL⟩ := near_lin r0 C0 H ψ0 hc
@@ -977,7 +976,6 @@ theorem smooth_linear_combination {f1 f2 : GL ι (R × B) → ℂ} (h1 : Unitary
     Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (le_max_left _ _) hh)
   have q2 : Real.exp (p2 * h) ≤ Real.exp (max p1 p2 * h) :=
     Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (le_max_right _ _) hh)
-  have ε0 : 0 ≤ ε ^ J := by positivity
   refine (norm_add_le _ _).trans ?_
   rw [norm_mul, norm_mul, add_mul, add_mul]
   refine add_le_add ?_ ?_
@@ -1111,7 +1109,6 @@ theorem G0.phi_der (hn : 1 ≤ n) (D : Dir j) (H : G0 j l ν E F) (q : Symplecti
   · obtain ⟨h1, h2⟩ := hN (k + N) (Nat.le_add_left _ _)
     have e : f k y = c k * (constantTermOnLevi l ν E F (a * j (AutomorphicRepresentationsGL.matrixExpGL X (τ (k + N)))) y - constantTermOnLevi l ν E F a y) := by
       simp only [f]; ring
-    have p : 0 < |τ (k + N)| := abs_pos.2 h1
     rw [e, norm_mul]
     have n : ‖c k‖ = |τ (k + N)|⁻¹ := by simp [c]
     rw [n]
@@ -1388,7 +1385,6 @@ theorem differentiableAt_along_expG (D : Dir j) (hF : HUm F) (b : AutomorphicRep
       have := h1.trans (min_le_right _ _)
       rw [le_div_iff₀ c0] at this
       linarith
-    have k0 : 0 < |k| := abs_pos.2 h3
     have a := H (c * |h|) (c * |k|) (eX j X h) (eX j X k) (by positivity) (mul_le_mul_of_nonneg_left h2 c0.le) he
       ((D.cur X).fin h) ((D.cur X).fin k) (hc h hr) (hc k (h2.trans hr))
     have e : ψ (h + k) - ψ h - ψ k = (fG F (jG b * eX j X h * eX j X k) - fG F (jG b * eX j X h)) -
@@ -1550,7 +1546,6 @@ theorem r2_small (D : Dir j) (hp : ∀ g, pF (R := ArchimedeanCompletionProduct 
   by_cases t0 : t = 0
   · subst t0
     simp [AutomorphicRepresentationsGL.Loc.expG_zero]
-  have p0 : 0 < |t| := abs_pos.2 t0
   rw [Real.norm_eq_abs] at a1 a2 ⊢
   set z := jG (j (matrixExpGL (-Y) t * matrixExpGL (-X) t * matrixExpGL (X + Y) t)) with hz
   have dl : dL z ≤ δ / (C + 1) * |t| := by

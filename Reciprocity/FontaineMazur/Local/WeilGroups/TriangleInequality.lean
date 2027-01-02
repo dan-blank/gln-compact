@@ -79,7 +79,6 @@ theorem eventually_swallows (hC : IsCompact C) (hB : IsCompact B) (cE : Continuo
       (TowerGroup.continuous_frequency₂.comp continuous_snd) fun p => p.2.frequency_pos₂.ne')) (cE.comp continuous_mul)
   obtain ⟨U, V, oU, oV, hU, hV, sub⟩ := generalized_tube_lemma hC hB this fun p hp => lt _ hp.1 _ hp.2
   filter_upwards [eventually_tsupport_lipschitzCutoff hC oU hU, eventually_tsupport_lipschitzCutoff hB oV hV] with m h h' φ hφ x hx
-  have := x.frequency_pos₂
   grw [lipschitzCutoff_le f0, lipschitzCutoff_le D0]
   exact sub (a := (φ, x)) ⟨h f hφ, h' D hx⟩
 

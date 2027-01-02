@@ -14,7 +14,6 @@ theorem Piece.h0_le_of_embeds {P : Piece c U} {Y' Y : L.Sub ι} {X : L.Sub κ} {
     P.h0 p Y' Y 0 - P.ht p Y' ≤ P.ht p X + P.ht p E - P.ht p E' - P.ht p Y + (P.price p Y T + P.price p E' T + P.price p (P.bot : L.Sub κ) 0) +
       T * (dist Y (E.scalarMap₂ f ⊔ Y') + dist E' (E ⊓ Y'.scalarComap f) + dist E' (E ⊓ X.scalarComap g)) := by
   have ⟨_, _, _, _, _⟩ := And.intro y'.moving_of_has (And.intro y.moving_of_has (And.intro h.moving_of_has (And.intro e'.moving_of_has e.moving_of_has)))
-  have r := (P.has_bot (ι := κ)).rk_ev p
   rw [← (P.ev p).dist_eq y.moving_of_has (by in_class), ← (P.ev p).dist_eq e'.moving_of_has (by in_class), ← (P.ev p).dist_eq e'.moving_of_has (Y := E ⊓ X.scalarComap g) (by in_class),
     (P.ev p).map_sup (by in_class) y'.moving_of_has, (P.ev p).map_inf e.moving_of_has (by in_class), (P.ev p).map_inf e.moving_of_has (by in_class), Vars.eval_scalarMap e.moving_of_has, Vars.ev_kcomap y'.moving_of_has,
     Vars.ev_kcomap h.moving_of_has, sub_le_iff_le_add, P.h0_eq]

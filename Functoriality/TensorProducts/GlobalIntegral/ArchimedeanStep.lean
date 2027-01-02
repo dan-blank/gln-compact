@@ -79,7 +79,6 @@ theorem core2 (hI : IwasawaMeasureFormula) {k : CharactersWithLocalConditions.Fl
     {t : RP k → ℕ} {t' : CP k → ℕ} {s₀ : ℂ} (polR : ∀ v, Pol s₀ (t v) (PR v)) (polC : ∀ v, Pol s₀ (t' v) (PC v))
     (l2 : 2 * lam ≤ lam * η) (hs₀ : s₀ ∈ Metric.ball c₁ (2 * lam)) :
     ((∑ v, (t v : ℕ∞)) + ∑ v, (t' v : ℕ∞)) ≤ analyticOrderAt f s₀ := by
-  have l0 : 0 < lam := by linarith
   let Pf : RP k ⊕ CP k → ℂ → ℂ := Sum.elim PR PC
   let Qf : RP k ⊕ CP k → ℂ → G ℝ (m + d + 1) × G ℂ (m + d + 1) → ℂ :=
     Sum.elim (fun v s z => TranslatedZetaIntegral₂ hle (W v) (w v) s z.1) (fun v s z => TranslatedZetaIntegral₂ hle (W' v) (w' v) s z.2)
@@ -243,7 +242,6 @@ theorem core (hI : IwasawaMeasureFormula) (hG : PaddingTheorem) (hR : GlobalInte
     (fun i => Sum.rec (fun v => h0 v) (fun v => h0' v) i)
   have τ0 : 0 ≤ τ := T00.trans τ1
   have τle : τ ≤ γ * (lam * η) + α' + 2 := by rw [hT₀] at τ2; linarith
-  have τge : γ * (lam * η) + α' + 1 ≤ τ := by rw [hT₀] at τ1; exact τ1
   have cq1 : ∀ γv : ℝ, γv ≤ γ → α' + γv * (lam * η) < τ * (((0 : ℕ) : ℝ) + 1) := fun γv h => by
     have : γv * (lam * η) ≤ γ * (lam * η) := mul_le_mul_of_nonneg_right h lη.le
     simp only [Nat.cast_zero, zero_add, mul_one]; linarith

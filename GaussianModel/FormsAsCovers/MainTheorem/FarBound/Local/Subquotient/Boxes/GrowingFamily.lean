@@ -22,8 +22,7 @@ theorem Room.scale (h : Room b κ A) (cv : IsConvex a) {n : ℕ} (one : 1 ≤ n)
 
 theorem Total.gap (first : IsConvex T.a ∧ 0 ≤ T.a) (cv : IsConvex a) (a0 : 0 ≤ a) (θ0 : 0 ≤ θ) (l : b ≤ θ • a) (size : T.ρ * X.vol (T.a + a) ≤ M) :
     length V (T.row (a + b)) (T.row a) ≤ .ofReal (((1 + θ) ^ d - 1) * M) := by
-  have low := isConvex_add₂ first.1 cv; have top := isConvex_add₂ cv (isConvex_smul cv θ); have ρ0 := T.pos; have v0 := Free.vol_nonneg X low
-  have one := sub_nonneg.2 (one_le_pow₀ (n := d) (le_add_of_nonneg_right θ0 : (1 : ℝ) ≤ _))
+  have low := isConvex_add₂ first.1 cv; have top := isConvex_add₂ cv (isConvex_smul cv θ); have ρ0 := T.pos; have one := sub_nonneg.2 (one_le_pow₀ (n := d) (le_add_of_nonneg_right θ0 : (1 : ℝ) ≤ _))
   refine ((length V).mono_left (spanned_mono (add_le_add le_rfl l))).trans (ENNReal.le_of_add_le_add_right ((T.size cv).trans_ne ENNReal.ofReal_ne_top) ?_)
   grw [(length V).add_of_le (spanned_mono (le_add_of_nonneg_right (smul_nonneg θ0 a0))) bot_le, T.size top, T.size cv, ← size, ← ENNReal.ofReal_add_le,
     Free.vol_mono X (isConvex_add₂ first.1 top) (isConvex_smul low (1 + θ)) ((le_add_of_nonneg_right (smul_nonneg θ0 first.2)).trans_eq (by module)), X.vol_smul low (by positivity)]

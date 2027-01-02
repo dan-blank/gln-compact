@@ -19,7 +19,7 @@ theorem exists_drops (n : Regular.Narrow d K₀ a) : ∃ β, 0 < sin β ∧ ∀ 
 theorem sits_power {g} {N A : W.Sub} (m : Mult ι) (h : F.Null (term (F.deg g) N A)) : Sits g (.principal (N.pow m)) (.principal (A.pow m)) := by
   obtain ⟨C, l⟩ := m.le
   refine le_of_tendsto_of_tendsto' (tendsto_excess₂ ..) (by simpa using h.const_mul C) fun n => ?_
-  have := m.pos n; have := term_nonneg (F.deg g) N A n
+  have := term_nonneg (F.deg g) N A n
   grw [← (div_le_iff₀ (m.pos n)).2 (l n), term_eq, term_eq, div_mul_div_comm]
   exact congr($((relLength_pi₂ (fun _ : Fin (m.q n) => (N n).1 (F.deg g n)) fun _ => (A n).1 _).trans (Fin.sum_const .. |>.trans (nsmul_eq_mul ..))) / _).le
 

@@ -120,8 +120,6 @@ theorem ll (hE1 : E1) (ha : IsLegendreParameter a) {x y : L} (h : (LegendreAffin
       have e := congrArg (ord Q) hfac
       rw [pow_two, ord_mul hF Q hy0 hy0, ord_mul hF Q hx1 hG0, hoG] at e
       omega
-    have hoy : 0 < ord Q y := by
-      apply ord_pos_of_val hF Q hy0; exact hvy
     have hm : (y + algebraMap K L 0) / (x - algebraMap K L x0) ≠ 0 := by
       rw [map_zero, add_zero]; exact div_ne_zero hy0 hx1
     have hom : ord Q ((y + algebraMap K L 0) / (x - algebraMap K L x0)) = - ord Q y := by

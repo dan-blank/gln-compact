@@ -38,7 +38,6 @@ theorem LNormB_irr (P : HPlace K F') {t : F'} (ht : IsUnif P t) :
 theorem place_isDiscreteValuationRing₂ (hF : IsFunField K F') (P : HPlace K F') : IsDiscreteValuationRing P.1 := by
   obtain ⟨t, ht⟩ := PadicSections.Y.exists_isUnif_of_isFunField₆ hF P
   have hv0 := Voc_unif_ne_zero P ht
-  have ht0 : t ≠ 0 := fun h => hv0 (by rw [h, map_zero])
   apply IsDiscreteValuationRing.ofHasUnitMulPowIrreducibleFactorization
   refine ⟨⟨t, LNormB_mem P ht⟩, LNormB_irr P ht, fun {x} hx => ?_⟩
   have hx0 : (x : F') ≠ 0 := fun h => hx (Subtype.ext h)

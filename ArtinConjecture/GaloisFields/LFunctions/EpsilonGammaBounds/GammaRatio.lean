@@ -25,7 +25,6 @@ theorem fac_eq (M : ℕ) (s u : ℂ) : fac M s u = I ^ M * (2 * Real.pi : ℂ) ^
   set z' := 1 / 2 + u + s + (M : ℂ) / 2 with hz'
   have e : 2 * (u + s) = z' - z := by rw [hz, hz']; ring
   rw [e, Complex.cpow_sub _ _ hp, Complex.cpow_neg, Complex.cpow_neg]
-  have h1 := (Complex.cpow_ne_zero_iff_of_exponent_ne_zero (x := (2 * Real.pi : ℂ)) (y := 1) one_ne_zero).2 hp
   simp only [div_eq_mul_inv, mul_inv, inv_inv]
   field_simp
 

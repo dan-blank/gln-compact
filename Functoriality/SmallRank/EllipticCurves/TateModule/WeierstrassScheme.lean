@@ -272,7 +272,6 @@ lemma wt (hl : 5 < l) : ∃ t ∈ Tsub (H0 false 2 (iterateFrobenius k l 1)), t.
   have h2 : (2 : k) ≠ 0 := by simpa using nz (k := k) hl (n := 2) (by omega) (by omega)
   have h3 : (3 : k) ≠ 0 := by simpa using nz (k := k) hl (n := 3) (by omega) (by omega)
   have h5 : (5 : k) ≠ 0 := by simpa using nz (k := k) hl (n := 5) (by omega) (by omega)
-  have m2 : (2 : k) ∈ FrobeniusFixedSubfield₂ k l 1 := by simp
   let t : GL (Fin 2) k := GeneralLinearGroup.mkOfDetNeZero !![2, 0; 0, 2⁻¹] (by simp [h2])
   have ht : t.val = !![2, 0; 0, 2⁻¹] := rfl
   have m : ∀ a b, t.val a b ∈ FrobeniusFixedSubfield₂ k l 1 := by simp [Fin.forall_fin_two, ht]

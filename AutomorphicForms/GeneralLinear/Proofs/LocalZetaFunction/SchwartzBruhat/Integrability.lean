@@ -16,7 +16,6 @@ theorem core (hln : AdelicAnalysis.AllIdeleLogNormProperties) (hsbM : SchwartzBr
   obtain ⟨P₀, hP₀⟩ := hintg k n w.re hw
   obtain ⟨C, c', hC⟩ := hsbM k n P Ψ b hΨ hb' P₀
   obtain ⟨hFc, CF, hCF⟩ := hF
-  have hCF0 : 0 ≤ CF := le_trans (norm_nonneg _) (hCF 1)
   have cv : Continuous fun y : G k n => (y.val : Matrix (Fin n) (Fin n) (Ad k)) := Units.continuous_val
   have cvec : ∀ i : Fin (n * n), Continuous fun y : G k n => MatrixZetaIntegrals.vec y.val i := fun i => cv.matrix_elem _ _
   have hSBc : Continuous fun y : G k n => AdelicProductTestFunction P Ψ b (fun i => c.val * MatrixZetaIntegrals.vec y.val (τ i)) :=

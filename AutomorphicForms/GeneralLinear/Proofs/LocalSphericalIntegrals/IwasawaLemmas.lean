@@ -11,7 +11,6 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunct
 lemma ineq (Q A B : ℝ) (hQ : 0 < Q) (hB : 0 < B) (θ m i j c : ℤ) (hc : m + 2 * c = j + i)
     (h : A * Q ^ (-θ * m) ≤ B * Q ^ (-θ * i)) : A * (Q ^ (θ * c)) ^ 2 / B ≤ Q ^ (θ * j) := by
   rw [div_le_iff₀ hB]
-  have hp : 0 < Q ^ (θ * (j + i)) := zpow_pos hQ _
   calc A * (Q ^ (θ * c)) ^ 2 = A * Q ^ (-θ * m) * Q ^ (θ * (j + i)) := by
         rw [← hc, ← zpow_natCast, ← _root_.zpow_mul, mul_assoc A, ← zpow_add₀ hQ.ne']
         congr 2

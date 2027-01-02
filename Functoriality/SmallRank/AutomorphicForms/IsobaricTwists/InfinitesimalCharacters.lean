@@ -51,8 +51,6 @@ theorem inf_tw (π : Cusp E (Fin N)) (χ : Hecke E) (k : ℤ) (h : ∀ (w : CP E
 theorem mu_co {μ : Hecke E} (hμ : IsSplittingCharacter μ) (b : ℤ) (w : CP E) (y : ℂˣ) : ((μ.pow (-b)).co w y : ℂ) = chC b 0 y := by
   have e : ((μ.pow (-b)).co w y : ℂˣ) = (μ.co w y) ^ (-b) := rfl
   have e2 : (μ.co w y : ℂ) = ‖y.val‖ / y.val := hμ.inf w y
-  have y0 : y.val ≠ 0 := y.ne_zero
-  have n0 : (‖y.val‖ : ℂ) ≠ 0 := by simp [y0]
   rw [e, Units.val_zpow_eq_zpow_val, e2]
   simp only [chC, mul_zero, Complex.cpow_zero, mul_one]
   rw [zpow_neg, ← inv_zpow, inv_div]
@@ -99,7 +97,6 @@ theorem strict_gap {r : ℕ} (f : Fin r → ℤ) (hf : StrictMono f) (k : ℕ) :
   | zero => intro i j e; have : i = j := Fin.ext (by omega); simp [this]
   | succ k ih =>
     intro i j e
-    have hj := j.2
     have h1 := ih i ⟨(j : ℕ) - 1, by omega⟩ (by simp only; omega)
     have h2 : f ⟨(j : ℕ) - 1, by omega⟩ < f j := hf (Fin.lt_def.2 (by simp only; omega))
     push_cast
@@ -129,7 +126,7 @@ theorem exists_wt {r : ℕ} (M : Multiset ℂ) (hc : Multiset.card M = r) (hn : 
     exact (Multiset.map_id' M).symm.trans ((Multiset.map_congr rfl fun x m => hg x m).trans this)
   refine ⟨fun j => -f j - ((r : ℤ) - 1) + (j : ℕ), ?_, ?_⟩
   · intro i j h
-    have h1 := strict_gap f f.strictMono ((j : ℕ) - i) i j (by have : (i : ℕ) ≤ j := h; omega)
+    have h1 := strict_gap f f.strictMono ((j : ℕ) - i) i j (by omega)
     have h2 : (i : ℕ) ≤ j := h
     push_cast [Nat.cast_sub h2] at h1
     simp only
@@ -141,7 +138,6 @@ theorem uniq_wt {r : ℕ} {a a' : Fin r → ℤ} (h : Antitone a) (h' : Antitone
     (e : (Finset.univ.val.map fun i => -((a i : ℂ) + rhoB r i)) = Finset.univ.val.map fun i => -((a' i : ℂ) + rhoB r i)) : a = a' := by
   have sm : ∀ b : Fin r → ℤ, Antitone b → StrictMono fun j : Fin r => -(2 * b j) + 2 * (j : ℕ) := fun b hb i j hij => by
     have h1 := hb hij.le
-    have h2 : (i : ℕ) < j := hij
     simp only
     omega
   have key : ∀ b b' : Fin r → ℤ, (Finset.univ.val.map fun i => -((b i : ℂ) + rhoB r i)) = (Finset.univ.val.map fun i => -((b' i : ℂ) + rhoB r i)) →

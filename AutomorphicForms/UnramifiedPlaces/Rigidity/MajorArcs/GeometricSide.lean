@@ -162,8 +162,7 @@ theorem s_geometric (H : HilbertPeterssonConvolutionStatement) (Kr : St_ker) : S
     simp only [hκ, id]
     rw [MajorArcGeometricSide.swap (oΩ g hg) cA c1 (c1.integrable_of_hasCompactSupport s1) (fun x e => (cut_supp e).2) (i2 _) (fun y h e => dom hC t0 bA sA y e) eF]
     refine (norm_integral_le_of_norm_le ((iw x hx).const_mul _) (.of_forall (arc hr hC (abs_nonneg C) t0 aN hx hs (fun y hy u f f1 f2 f3 => ?_) tA bA sA))).trans ?_
-    · have p : 0 ≤ C₀ ^ rowOmega S y := pow_nonneg (zero_le_one.trans hC) _
-      have := den_pos (S := S) y
+    · have := den_pos (S := S) y
       refine (hV y hy g hg u f f1 f2 f3).trans ?_
       gcongr
       exact le_abs_self C

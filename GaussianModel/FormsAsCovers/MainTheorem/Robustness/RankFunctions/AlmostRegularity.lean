@@ -111,7 +111,6 @@ theorem same_wide (am : IsAmple (Y.wide.rich H) h) {y : Fin (d + 1) → Subring.
   refine (Ideal.span_le (I := Ideal.comap (Y.constantSectionMap H).alg (.span (.range (axesOf am y).x)))).2 (Set.range_subset_iff.2 fun k => ?_) m
   have sec := value_mem (old.axes.mem k)
   obtain ⟨b, m, e⟩ := gen _ sec
-  have all i : (y i).1 * b i ∈ Y.wide.sec ↑((d + 1) • h) := by simpa only [succ_nsmul', Submodule.coe_add] using! Y.wide.mul (mem i) (m i)
   suffices (Y.constantSectionMap H).alg (old.axes.x k) = ∑ i, Y.wide.of (d • h) (b i) * Y.wide.of h (y i) from
     Ideal.mem_comap.2 (this ▸ sum_mem fun i _ => Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, rfl⟩))
   rw [← of_value ((Y.constantSectionMap H).alg_mem _ _ (old.axes.mem k)), ← of_value (x := ∑ _, _) (g := (d + 1) • h)

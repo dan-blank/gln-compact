@@ -134,7 +134,7 @@ theorem minor_algebraMul_eq_mul_add_defect (j y y') : minor t j (triangularAlgeb
   simp only [blk, cross, of_apply, toMat_orderMul, Matrix.mul_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
   rw [← Fintype.sum_subtype_add_sum_subtype fun m : Fin (n + 1) => j.1 < m.1]
   refine congrArg _ (sum_congr rfl fun m _ => ?_)
-  rw [toMat_apply, toMat_apply, wt_update t ⟨not_lt.1 m.2, i.2⟩, wt_of_le t (i := m) (by have := m.2; have := k.2; omega)]; ring
+  rw [toMat_apply, toMat_apply, wt_update t ⟨not_lt.1 m.2, i.2⟩, wt_of_le t (i := m) (by omega)]; ring
 @[simp] theorem minor_one (j) : minor t j 1 = 1 := by
   rw [minor, show blk t j 1 = 1 by ext; simp [blk, one_apply, Subtype.ext_iff], det_one]
 theorem map_blk (j y) : (blk t j y).map f = blk (f ∘ t) j (y.map f) := by ext; simp [blk, ← map_toMat]

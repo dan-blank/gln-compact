@@ -48,8 +48,6 @@ theorem top_of {N M : Multiset (Cl x × ℕ)} (h : CentresDominated N M) {p : Cl
     positivity
   have g := Multiset.single_le_sum nn _ (Multiset.mem_map_of_mem _ m)
   have pos : 0 < (dm p.1 * (p.2 + 1) : ℝ) * max (nx p.1 - θ) 0 := by
-    have d' : (0 : ℝ) < dm p.1 := by exact_mod_cast d
-    have : 0 < max (nx p.1 - θ) 0 := lt_max_of_lt_left (by linarith)
     positivity
   have := h θ
   rw [z] at this
@@ -133,7 +131,6 @@ theorem step (I : In) (t : AutomorphicTensorProduct.T1) (h : Sh) (td : Nonunitar
     rw [rank_class_twist (cc_cont (by rw [dp]; exact one_pos)), dq]
     exact one_pos)
   have e0 : nx (tw (cc p.1) q.1) = nx p.1 + nx q.1 := CMBaseChange.nx_tw_eq_add dp dq
-  have hr' : nx p.1 + nx q.1 ≤ nx r.1 := e0 ▸ hr
   obtain ⟨a, ha, m⟩ := Multiset.mem_bind.1 mr
   obtain ⟨σ, hσ, rfl⟩ := Multiset.mem_map.1 ha
   obtain ⟨r', mr', er⟩ := seg_U I σ v (by rw [segments_singleton]; exact m)

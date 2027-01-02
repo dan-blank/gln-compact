@@ -31,9 +31,7 @@ theorem main : ConverseTheoremPreliminaries.SliceMeasureIntegration → ClassAdm
     have a1 := (bb p.2 hp).1
     have a2 := hCv (p.1 * jA A i p.2 * x)
     have a3 := hCφ p.1
-    have := norm_nonneg (bK p.2)
     have := norm_nonneg (v (p.1 * jA A i p.2 * x))
-    have := norm_nonneg (φ p.1)
     exact mul_le_mul (mul_le_mul a1 a2 (by positivity) (by positivity)) a3 (by positivity) (by nlinarith)
   have key : ∀ o : GL (Fin f.n) 𝕜, IsUnitaryGL o → bK o * ip (fun g => v (g * (jA A i o * x))) φ = bK o * ip (fun g => v (g * x)) φ := by
     intro o ho

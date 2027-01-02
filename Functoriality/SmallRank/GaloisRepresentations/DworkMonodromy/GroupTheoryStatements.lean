@@ -412,7 +412,6 @@ theorem ratio {q : ℕ} (hn : 0 < n) {c c' : Kˣ} {M : GL (Fin n) K} (h : DworkF
   have hX : M.val i j ^ q ≠ 0 := pow_ne_zero _ hij
   apply Units.ext
   rw [Units.val_pow_eq_pow_val, Units.val_mul, Units.val_inv_eq_inv_val, mul_pow, inv_pow]
-  have hc : (c : K) ≠ 0 := c.ne_zero
   have hc' : (c' : K) ≠ 0 := c'.ne_zero
   have key : (c : K) ^ q * c' = c * (c' : K) ^ q := by
     apply mul_right_cancel₀ hX

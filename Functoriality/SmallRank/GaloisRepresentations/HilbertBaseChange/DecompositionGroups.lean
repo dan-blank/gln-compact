@@ -129,7 +129,6 @@ theorem ind_step (F : AutomorphicTensorProduct.Fl) (n : ℕ) (IH : ∀ m < n, In
     ⟨le_rfl, fun g hg h' hh => mul_mem (mul_mem hg hh) (inv_mem hg)⟩ (fun v' hv' => by
       obtain rfl := Finset.mem_singleton.1 hv'
       exact ⟨e0 ▸ cη, e0 ▸ pw, fun _ => ⟨sp, fun h => sp (Finset.mem_singleton.1 h)⟩⟩)
-  have PL := F.places k k' d t σ ξ₁ C hd
   have el : ξ₁.loc v = η₁ := (loc v (by simp)).trans e0
   let w : AutomorphicTensorProduct.Pl k' := (pk k' P hP).v
   have ew : AutomorphicTensorProduct.und C.le w = v := UnitarySimilitudeShimura.FromSplitPrimes.und_pk_eq C.le hP

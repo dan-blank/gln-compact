@@ -27,8 +27,6 @@ theorem third_injective : Function.Injective (third (g := g)) := fun a b h => by
     push_cast
     linarith
   have h3 := Int.cast_injective h2
-  have := (a i).2
-  have := (b i).2
   apply Fin.ext
   omega
 

@@ -34,17 +34,12 @@ theorem exists_theta_mul_eq_chi_mul : ∀ (l : ℕ) [Fact l.Prime] (B : Type) [F
   obtain ⟨e0, he0, -⟩ := hT.sys ξ hξs
   have hsharpEqOne : sh e0 = 1 := by rw [he0 0 e0 (by simp), hξ0]
   have he0O : e0 ∈ O := by rw [hT.mem, hsharpEqOne, norm_one]
-  have overlapIso_one_tmul : e0 ≠ 1 := by
-    intro h; apply hξ1
-    rw [← he0 1 1 (by rw [h]; simp), map_one]
   let e0O : O := ⟨e0, he0O⟩
   have hθT : θ (te e0O : R) = 1 := (hB.1 e0O).2.trans hsharpEqOne
-  have hTA : ((te e0O : D.A) : R) - 1 ∈ D.A := sub_mem (te e0O).2 (one_mem _)
   obtain ⟨m, hm⟩ : ∃ m : ℕ, m = 1 := ⟨1, rfl⟩
   have hmspec : ¬ X ^ (m + 1) ∣ ((te e0O : D.A) : R) - 1 := by
     rw [hm]; exact LtL_P2_O.not_sq D te θ hB t ht X hX ξ hξ0 hξs hξ1 e0O he0
   have hXT : X ∣ ((te e0O : D.A) : R) - 1 := ((H2.1 _).2.1).mp (by rw [map_sub, hθT, map_one, sub_self])
-  have hm0 : 0 < m := by rw [hm]; exact one_pos
   have hmdvd : X ^ m ∣ ((te e0O : D.A) : R) - 1 := by rw [hm, pow_one]; exact hXT
   obtain ⟨b', hb'⟩ := hmdvd
   have hβ : θ b' ≠ 0 := by
@@ -155,7 +150,6 @@ theorem exists_theta_mul_eq_chi_mul : ∀ (l : ℕ) [Fact l.Prime] (B : Type) [F
   by_contra hne
   have hd : 0 < ‖θ (u σ) ^ m * σ (θ b') - chi σ * θ b'‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hne)
   have hρ := HilbertFormsHodgeTate.norm_natCast_prime_padicComplex_lt_one l
-  have hρ0 : 0 ≤ ‖(l : ℂ_[l])‖ := norm_nonneg _
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (div_pos hd (by positivity : (0:ℝ) < 1 + ‖θ b'‖)) hρ
   have hb := hmain (K + N) (Nat.le_add_right K N)
   rw [Nat.add_sub_cancel_left] at hb

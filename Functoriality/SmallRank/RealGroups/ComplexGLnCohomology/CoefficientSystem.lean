@@ -164,7 +164,6 @@ theorem nf_pos {x : Fin d → ℂ} (hx : x ≠ 0) (k : MaximalCompactGL ℂ n) :
     rw [e, mulVec_zero] at this; exact this.symm)
   obtain ⟨c, hc⟩ := Function.ne_iff.1 y0
   exact Finset.sum_pos' (fun _ _ => by positivity) ⟨c, Finset.mem_univ _, by
-    have : ‖(ξ k.1⁻¹ *ᵥ x) c‖ ≠ 0 := norm_ne_zero_iff.2 hc
     positivity⟩
 theorem Hi_pos (h : Alg ξ) : (AveragedHermitianMatrix₂ ξ).PosDef := .of_dotProduct_mulVec_pos (Hi_herm h) fun x hx => by
   have := hm_isHaarMeasure (MaximalCompactGL ℂ n)
@@ -218,7 +217,6 @@ theorem isHW_cjH (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) : DefiniteUn
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
   · have sb : ∀ u, P *ᵥ (P' *ᵥ u) = u := fun u => by rw [mulVec_mulVec, h1, one_mulVec]
-    have sb' : ∀ u, P' *ᵥ (P *ᵥ u) = u := fun u => by rw [mulVec_mulVec, h2, one_mulVec]
     have st : ∀ g, ∀ u ∈ V.comap P.mulVecLin, ξ g *ᵥ u ∈ V.comap P.mulVecLin := fun g u hu => by
       have := hV g _ hu
       show P.mulVecLin _ ∈ V

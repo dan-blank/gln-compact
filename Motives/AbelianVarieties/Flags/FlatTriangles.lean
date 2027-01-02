@@ -49,7 +49,6 @@ theorem Rotates.cycle (h : Rotates x y z) : GaussianFoundations.Flag.pair (y + z
   exact ge_of_tendsto ((c.tendsto' 0 _ (by simp)).mono_left nhdsWithin_le_nhds) (mem_of_superset (Ioc_mem_nhdsGT one_pos) key)
 theorem Rotates.assoc (h : Rotates x y z) : ((x + y) + z) = (x + (y + z)) := by
   refine eq_add_of_norm_sq_le_pair ?_
-  have e : GaussianFoundations.Flag.pair (x + y) z = _ := h
   linarith [h.cycle, (x + y).norm_add_sq z, x.norm_add_sq y, y.norm_add_sq z, x.pair_comm (y + z), x.pair_comm y, x.pair_comm z,
     GaussianFoundations.Flag.le_pair_add_right x (x + y) z, GaussianFoundations.Flag.le_pair_add_right y (x + y) z, GaussianFoundations.Flag.le_pair_add_left y z (x + y + z),
     z.pair_comm (x + y + z), pair_add_self_right (x + y) z, x.pair_comm (x + y), y.pair_comm (x + y), GaussianFoundations.Flag.pair_add_self x y,

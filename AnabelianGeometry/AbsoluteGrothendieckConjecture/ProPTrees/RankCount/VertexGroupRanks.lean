@@ -44,7 +44,6 @@ theorem rank_of (hFD : AbsoluteGrothendieck.ProPTreeDecomposition.FD_Cut p) : Ab
           (fun ω x _ y hy => by simp [hm0 ω y hy]) (fun _ _ _ _ => rfl)
       have hrk : finrank (ZMod p) (LinearMap.range (evalAtEdgeGenerators p c)) ≤
           finrank (ZMod p) (LinearMap.range (finLinearCombination (K := ZMod p) (edgeClassCrossingHom p hT))) := by
-        have := hch.2.2
         omega
       obtain ⟨bb, hbb⟩ := orthogonal_ker_spanned_of_finrank_le (homIntersectionForm p a b) (eq_zero_of_homIntersectionForm_eq_zero p hS) (edgeClassCrossingHom p hT) (evalAtEdgeGenerators p c)
         (fun l' hl' s => om_edgeClass_eq_zero p hS hT hR s l' (congrFun hl' s)) hrk m hperp

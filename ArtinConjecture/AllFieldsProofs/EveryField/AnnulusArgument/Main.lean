@@ -175,9 +175,6 @@ theorem near_main (hN : ¬ p ∣ n + 1) {S₀ S : A.Level} (le : S₀ ≤ S) (fu
     rw [← hmulρ g hg _ (inv_mem hg), mul_inv_cancel, hρ1]
   have hρinv' : ∀ g ∈ D.k, ρ g⁻¹ * ρ g = 1 := fun g hg => by
     rw [← hmulρ _ (inv_mem hg) g hg, inv_mul_cancel, hρ1]
-  have hρBinv : ∀ g ∈ D.k, (ρB g)⁻¹ = ρB g⁻¹ := fun g hg => by
-    apply Matrix.inv_eq_right_inv
-    simp only [ρB]; rw [← Matrix.map_mul, hρinv g hg, Matrix.map_one _ (map_zero _) (map_one _)]
   have hmemA : ∀ a, a ∈ 𝒜 ↔ a ∈ OrderSubmodule (D.Γ : Set (𝔾 p)) ρ β := fun a => Iff.rfl
   have hOrder : IsOrder D 𝒜 ρB xB := by
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩

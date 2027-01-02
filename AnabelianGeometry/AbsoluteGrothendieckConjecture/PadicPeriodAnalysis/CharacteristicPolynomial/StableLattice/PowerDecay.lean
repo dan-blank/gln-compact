@@ -54,8 +54,6 @@ theorem operatorIterateDecay_thm : operatorIterateDecay := by
         have h0 := hK w hw 0
         have h1 := hK w hw 1
         simp only [pow_zero, mul_one, pow_one, Function.iterate_zero_apply, Function.iterate_one] at h0 h1
-        have hK1 : 1 ≤ K := by
-          by_contra hc; push_neg at hc; nlinarith
         have h2 : 0 ≤ vectorGaussNorm r (shiftedConnection B x w) := Real.iSup_nonneg fun i => polyradiusGaussNorm_nonneg _ _
         nlinarith
       rw [hV, mul_zero]

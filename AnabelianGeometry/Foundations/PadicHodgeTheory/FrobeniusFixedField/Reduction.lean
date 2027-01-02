@@ -74,7 +74,6 @@ theorem P4_of (hdz : FixedFieldOfFrobeniusSq) : P4 := by
     have hone : N 1 ≤ 1 := by
       have h := hpow 1 2 two_pos
       rw [one_pow] at h
-      have h0 : 0 ≤ N 1 := apply_nonneg _ _
       nlinarith
     have _ : CompleteSpace R := D.uf.2.2.1
     refine ⟨ul N _ hρ0 hN1 hN2 (fun x y => hνna x y) hone, ?_, ?_, hU.2.1, ?_, ?_, ?_, hb0, hinj⟩

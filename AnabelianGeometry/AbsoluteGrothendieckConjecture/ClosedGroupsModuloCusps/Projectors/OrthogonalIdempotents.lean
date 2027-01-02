@@ -66,7 +66,6 @@ theorem one_add_conjugationNilpotentPart_mul_diagonal (h : pjO a b c) {P : A} (h
   have hM : pjM a b c P = P - idempotentDiagonalPart a b c P := eq_sub_of_add_eq' e
   rw [conjugationNilpotentPart, e, hM]
   generalize idempotentDiagonalPart a b c P = D at hD ⊢
-  have hD' : ∀ X, D * (D * X) = D * X := fun X => by rw [← mul_assoc, hD]
   simp only [two_mul, mul_add, add_mul, mul_sub, sub_mul, mul_assoc, one_mul, mul_one, hP, hP', hD]
   abel
 

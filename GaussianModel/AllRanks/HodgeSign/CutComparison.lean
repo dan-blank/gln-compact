@@ -189,7 +189,6 @@ theorem anchor_of_height : ∃ J, Pol J ∧ ∀ {N R c τ} {χ : AtomicBall n N 
   · rw [← sqrt_trace c N]
     exact sqrt_le_sqrt ((Finset.sum_le_card_nsmul _ _ R fun i _ => by simpa using m.2.blurLE (Pi.single i 1)).trans (by simp))
   obtain ⟨a, b, d⟩ := by simpa only [max_le_iff] using le_big (max R (max (R ^ n) (R ^ n * R ^ n)))
-  have p := (c.ball N t).density_nonneg
   have := hC N _ (two_le_big _) (l.trans a) c ⟨τ, m.1, m.2.mono a⟩ t ht
   by_cases le : t ≤ τ
   · exact this ((h.mono a).lower (by simpa [le] using ne)) (((precedes m.1 le).density_le.trans (m.2.shapeLE.density_le l)).trans d)

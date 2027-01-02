@@ -75,7 +75,6 @@ theorem analyticAt_tsum_mul_exp {E : Type} [NormedAddCommGroup E] [NormedSpace �
     intro n
     have := (hasSum_complex_exp_series (L n y)).mul_left (c n)
     convert this using 1; funext m; simp only [g]; ring
-  have hS := hgs.hasSum.prod_fiberwise hfib1
   have hgs' : Summable fun s : ℕ × ℤ => g s.swap := hgs.prod_symm
   have hfib2 : ∀ m, HasSum (fun n => g (n, m)) (p m fun _ => y) := by
     intro m

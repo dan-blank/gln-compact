@@ -37,8 +37,7 @@ theorem exists_isPrime_ne_bot_ne_maximalIdeal_not_mem
     subst hqb
     rw [Ideal.height_bot]
     exact zero_lt_one
-  · have hsm : s ∈ maximalIdeal R := (mem_maximalIdeal s).mpr hsu
-    have hstop : Ideal.span {s} ≠ ⊤ := by
+  · have hstop : Ideal.span {s} ≠ ⊤ := by
       rw [Ne, Ideal.span_singleton_eq_top]; exact hsu
 
     have key : ∀ x ∈ maximalIdeal R, x ∈ ⋃ p ∈ (Ideal.span {s}).minimalPrimes, (p : Set R) := by

@@ -45,7 +45,6 @@ theorem P1poly_liouville (M : ℕ) : ∀ (F : ℂ → ℂ) (C : ℝ), Differenti
       · rw [not_le] at hz
         have hzpos : 0 < ‖z‖ := by linarith
         have hC' : C ≤ max C 0 := le_max_left _ _
-        have hC'0 : 0 ≤ max C 0 := le_max_right _ _
         have hmul : ‖z‖ * ‖dslope F 0 z‖ ≤ ‖F z‖ + ‖F 0‖ := by
           rw [← norm_mul]
           have e : z * dslope F 0 z = F z - F 0 := by rw [hFG z]; ring

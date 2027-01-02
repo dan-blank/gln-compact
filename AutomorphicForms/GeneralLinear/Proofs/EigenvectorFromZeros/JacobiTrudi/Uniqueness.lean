@@ -43,7 +43,6 @@ theorem ms_sub_ind_lt_of_nonempty {ν : Fin J → ℤ} (h0 : (sp ν).Nonempty) :
     simp only [Pi.sub_apply, Finset.sum_sub_distrib, sum_ind]
   have h2 : (1 : ℤ) ≤ (sp ν).card := by exact_mod_cast h0.card_pos
   have h3 := card_indexSet_le_length ν
-  have h4 : (0 : ℤ) ≤ (sp (ν - ind (sp ν))).card := by positivity
   unfold ms
   rw [h1]
   nlinarith
@@ -75,7 +74,6 @@ theorem ms_sub_ind_add_ind_lt_of_antitone {ν : Fin J → ℤ} (ha : Antitone ν
       exact mem_filter.2 ⟨mem_univ _, by omega⟩
   have h2 := Finset.card_le_card hsub
   rw [Finset.card_insert_of_notMem hj] at h2
-  have h3 : ((sp ν).card : ℤ) + 1 ≤ (sp (ν - ind (sp ν) + ind I)).card := by exact_mod_cast h2
   unfold ms
   rw [h1]; linarith
 

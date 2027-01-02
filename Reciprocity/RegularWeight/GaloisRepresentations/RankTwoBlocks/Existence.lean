@@ -193,7 +193,6 @@ theorem symmetricFormDiscriminantPower_holds₂ : SymmetricFormDiscriminantPower
       have := congrArg Matrix.det hAJ'; rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at this
       rw [← this]; ring
     have nA' : A'.det ≠ 0 := fun h => by rw [h] at dA2; simp at dA2
-    have nA : A.det ≠ 0 := fun h => by rw [h] at dA; simp at dA
     have hu : IsUnit A'.det := isUnit_iff_ne_zero.2 nA'
     have hut : IsUnit A'ᵀ.det := by rwa [Matrix.det_transpose]
     have hJ'eq : J' = A'⁻¹ * (A'ᵀ)⁻¹ := by
@@ -239,7 +238,6 @@ theorem symmetricFormDiscriminantPower_holds₂ : SymmetricFormDiscriminantPower
     obtain ⟨Y, ν, hY, hYd, hν, -, hYJ, hYz⟩ := DworkFamily.ResidualMatchingAllRanks.exists_rational_similitude_det_class p (kl p) n f J J' hp2 hf hn ⟨c, hc⟩ hdv hJ hJ' sJ sJ'
       dJ dJ' (a ^ c) hxq hx 1 hz
     obtain ⟨b, hb⟩ := IsAlgClosed.exists_pow_nat_eq Y.det hn
-    have hb0 : b ≠ 0 := by rintro rfl; rw [zero_pow hn.ne'] at hb; exact hYd hb.symm
     have hYu : IsUnit Y.det := isUnit_iff_ne_zero.2 hYd
     refine ⟨⟨Y, Y⁻¹, Matrix.mul_nonsing_inv Y hYu, Matrix.nonsing_inv_mul Y hYu⟩, ν, b, hY, hν, hYJ, ?_, hb⟩
     have h1 : b ^ (p ^ f - 1) = 1 := by rw [← Nat.mul_div_cancel' hdv, pow_mul, hb, hYz]

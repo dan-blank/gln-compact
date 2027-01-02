@@ -43,7 +43,6 @@ theorem TameData.exists_gains (D : TameData L n) {u : E → _} (U : Volume.IsUni
   generalize (2 * Fintype.card β : ℝ) = c at g
   refine ⟨⌈c * b⌉₊ + C, fun t one => ?_⟩
   obtain ⟨s, s0, p, le, g⟩ := g t one
-  have t0 := one_pos.trans_le one
   exact ⟨s, p, ((size.flow scales_heights s0).pow p).mono (by grw [← Nat.le_add_right _ C, ← Nat.le_ceil, ← mul_assoc, le, mul_right_comm]), g.mono le_rfl (C.le_add_left _)⟩
 
 end

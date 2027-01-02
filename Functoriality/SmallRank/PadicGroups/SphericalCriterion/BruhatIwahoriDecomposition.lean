@@ -98,7 +98,6 @@ theorem bruhat_iwahori_decomposition (h : ¬ Split v) {I : Subgroup (LocalOddUni
     ∃ b ∈ UpperTriangularSubgroup₂ n v, ∃ π, CommutesWithReversal π ∧ ∃ i ∈ I, g = b * wp v π * i := by
   classical
   have := (isField h).isDomain
-  have nm : ∀ {a : FlagIndex n}, a ≠ mid n → a.rev ≠ mid n := fun h e => h (by rw [← rev_mid, ← e, Fin.rev_rev])
   refine Exists.elim (exists_mul_mul_monomial_rows (P := UpperTriangularSubgroup₂ n v) (Q := I)
     (good := fun x b0 => (∀ b, ‖x b‖ ≤ ‖x b0‖) ∧ ∀ b < b0, ‖x b‖ < ‖x b0‖) (good' := fun x b0 => ∀ b < b0, x b = 0)
     (fun x b0 a b c d => ?_) (fun x b0 a b c d => ?_) (fun g R hs ⟨a1, m1, n1⟩ H => ?_) _ ∅ g le_rfl (by simp) (by simp))
@@ -172,7 +171,7 @@ variable {n : ℕ}
 abbrev SR (n : ℕ) := {p : FlagIndex n // (p : ℕ) < n}
 namespace SR
 variable (r : SR n)
-def q : FlagIndex n := ⟨if (r.1 : ℕ) + 1 = n then n + 1 else r.1 + 1, by have := r.2; split_ifs <;> omega⟩
+def q : FlagIndex n := ⟨if (r.1 : ℕ) + 1 = n then n + 1 else r.1 + 1, by split_ifs <;> omega⟩
 theorem q_val : (r.q : ℕ) = if (r.1 : ℕ) + 1 = n then n + 1 else r.1 + 1 := rfl
 def sf (a : FlagIndex n) : FlagIndex n := if a = r.1 then r.q else if a = r.q then r.1 else if a = r.1.rev then r.q.rev else
   if a = r.q.rev then r.1.rev else a
@@ -181,7 +180,7 @@ theorem val_sf_eq_ite (a : FlagIndex n) : (r.sf a : ℕ) = if (a : ℕ) = r.1 th
   simp only [sf, Fin.ext_iff, Fin.val_rev, apply_ite Fin.val]
   simp only [show ∀ x, 2 * n + 1 - (x + 1) = 2 * n - x from fun x => by omega]
 theorem sf_involutive (a : FlagIndex n) : r.sf (r.sf a) = a := by
-  have := r.2; have := a.2; have := r.q_val; have := r.val_sf_eq_ite a; have := r.val_sf_eq_ite (r.sf a)
+  have := a.2; have := r.q_val; have := r.val_sf_eq_ite a; have := r.val_sf_eq_ite (r.sf a)
   ext; split_ifs at * <;> omega
 def s : Equiv.Perm (FlagIndex n) := ⟨r.sf, r.sf, r.sf_involutive, r.sf_involutive⟩
 theorem s_s (a) : r.s (r.s a) = a := r.sf_involutive a
@@ -191,34 +190,34 @@ def blk (a : FlagIndex n) : ℕ := if (a : ℕ) = r.q then r.1 else if (a : ℕ)
 theorem s_val (a : FlagIndex n) : (r.s a : ℕ) = if (a : ℕ) = r.1 then (r.q : ℕ) else if (a : ℕ) = r.q then (r.1 : ℕ) else
     if (a : ℕ) = 2 * n - r.1 then 2 * n - r.q else if (a : ℕ) = 2 * n - r.q then 2 * n - r.1 else a := r.val_sf_eq_ite a
 theorem sy : CommutesWithReversal r.s := fun a => by
-  have := r.2; have := a.2; have := r.q_val; have := r.s_val a; have := r.s_val a.rev
+  have := a.2; have := r.q_val; have := r.s_val a; have := r.s_val a.rev
   have := a.val_rev; have := (r.s a).val_rev
   ext; split_ifs at * <;> omega
 theorem s_p : r.s r.1 = r.q := if_pos rfl
 theorem s_q : r.s r.q = r.1 := by rw [← s_p, s_s]
 theorem pq : r.1 < r.q := by have := r.q_val; rw [Fin.lt_def]; split_ifs at * <;> omega
-theorem blk_q : r.blk r.q = r.blk r.1 := by have := r.q_val; have := r.2; unfold blk; split_ifs at * <;> omega
+theorem blk_q : r.blk r.q = r.blk r.1 := by have := r.q_val; unfold blk; split_ifs at * <;> omega
 theorem blk_s (a) : r.blk (r.s a) = r.blk a := by
-  have := r.2; have := a.2; have := r.q_val; have := r.s_val a; unfold blk; split_ifs at * <;> omega
+  have := a.2; have := r.q_val; have := r.s_val a; unfold blk; split_ifs at * <;> omega
 theorem blk_lt {a b : FlagIndex n} (h : r.blk a < r.blk b) : a < b := by
   have := r.2; have := a.2; have := b.2; have := r.q_val; rw [Fin.lt_def]; unfold blk at h; split_ifs at * <;> omega
 theorem blk_le {a b : FlagIndex n} (h : a ≤ b) : r.blk a ≤ r.blk b := not_lt.1 fun l => (r.blk_lt l).not_ge h
 theorem blk_flip {a b : FlagIndex n} (h : r.blk a = r.blk b) (l : a < b) : r.s b < r.s a := by
-  have := r.2; have := a.2; have := b.2; have := r.q_val; have := r.s_val a; have := r.s_val b
+  have := r.q_val; have := r.s_val a; have := r.s_val b
   rw [Fin.lt_def] at *; unfold blk at *; split_ifs at * <;> omega
 theorem blk_low {a b : FlagIndex n} (h : r.blk a = r.blk b) (l : b < a) : a = r.q ∨ b = r.q.rev := by
-  have := r.2; have := a.2; have := b.2; have := r.q_val; have := r.q.val_rev
+  have := r.q_val; have := r.q.val_rev
   rw [Fin.lt_def, Fin.ext_iff, Fin.ext_iff] at *; unfold blk at *; split_ifs at * <;> omega
 theorem blk_first {a : FlagIndex n} (h : r.blk a = r.blk r.1) : r.1 ≤ a ∧ a ≤ r.q := by
-  have := r.2; have := a.2; have := r.q_val
+  have := r.q_val
   rw [Fin.le_def, Fin.le_def]; unfold blk at *; split_ifs at * <;> omega
 theorem blk_one {a b : FlagIndex n} (l : a < mid n) (h1 : a ≠ r.1) (h2 : a ≠ r.q) (h : r.blk b = r.blk a) : b = a := by
-  have := r.2; have := a.2; have := b.2; have := r.q_val
+  have := b.2; have := r.q_val
   rw [Fin.lt_def, Ne, Fin.ext_iff] at *; simp only [mid] at l; unfold blk at *; split_ifs at * <;> omega
 theorem pairs {a b : FlagIndex n} : r.blk a = r.blk b ∧ a < b ↔ if (r.1 : ℕ) + 1 = n then
     (a = r.1 ∧ b = mid n) ∨ (a = r.1 ∧ b = r.q) ∨ (a = mid n ∧ b = r.q) else
     (a = r.1 ∧ b = r.q) ∨ (a = r.q.rev ∧ b = r.1.rev) := by
-  have := r.2; have := a.2; have := b.2; have := r.q_val; have := r.q.val_rev; have := r.1.val_rev
+  have := a.2; have := b.2; have := r.q_val; have := r.q.val_rev; have := r.1.val_rev
   simp only [Fin.lt_def, Fin.ext_iff, mid, blk]; split_ifs at * <;> omega
 theorem q_rev (h : (r.1 : ℕ) + 1 = n) : r.q = r.1.rev := by
   have := r.q_val; have := r.1.val_rev; ext; split_ifs at *; omega
@@ -501,7 +500,7 @@ theorem row_sum {g : LocalOddUnitary n v} (hN : g ∈ OddUnitaryBorelRadical n (
     · exact (x ⟨e, lt_of_le_of_ne (r.blk_first e.symm).1 y.symm⟩).elim
     · rw [hL _ _ e, zero_mul]
   have o : M g r.1 r.1 = 1 := by rw [mem_N.1 hN _ _ le_rfl, one_apply_eq]
-  have := r.2; have := r.q_val; have := r.q.val_rev
+  have := r.q_val; have := r.q.val_rev
   split_ifs with c
   · rw [← Finset.sum_subset (Finset.subset_univ {r.1, r.q, mid n}) fun x _ hx => z x (by
       simp only [r.pairs, if_pos c]; simp only [Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff, mid] at hx ⊢; omega)
@@ -569,7 +568,7 @@ theorem ex {x : FlagIndex n → SemilocalCompletion v} (hx : Iso x) (h1 : x r.1 
     · exact e (h0 b z).symm
     · exact e (by simpa using r.blk_rev (h0 _ z))
 def dl : FlagIndex n → ℤ := fun a => (if a = r.1 then 1 else 0) - if a = r.q then 1 else 0
-theorem q_mid : r.q ≠ mid n := by have := r.q_val; have := r.2; simp only [Ne, Fin.ext_iff, mid]; split_ifs at * <;> omega
+theorem q_mid : r.q ≠ mid n := by have := r.q_val; simp only [Ne, Fin.ext_iff, mid]; split_ifs at * <;> omega
 theorem dec (h : ¬ Split v) {j : ℤ} {u : LocalOddUnitary n v} (hu : u ∈ XX v r j) (hu' : u ∉ XX v r (j - 1)) :
     ∃ u' ∈ XX v r (-j), ∃ b ∈ UpperTriangularSubgroup₂ n v, (∀ a < mid n, nv b a = (j • dl r) a) ∧
       wp v r.s * u = b * (wp v r.s * u' * wp v r.s) := by

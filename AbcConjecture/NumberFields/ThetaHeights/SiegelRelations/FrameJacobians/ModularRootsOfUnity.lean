@@ -297,8 +297,6 @@ private theorem frameJacobian_transform (hReg : ThetaMomentRegular) (hDer : Thet
   have hQ : IsUnit (symplecticDenominator γ τ).det := (hAct g γ hγ τ hτ).1
   have hγτ : Siegel (symplecticAction γ τ) := (hAct g γ hγ τ hτ).2.1
   have hσc₀ : σ (σ.symm c₁) = c₁ := σ.apply_symm_apply c₁
-  have hu0 : ζ (σ.symm c₁) * thetaConstant M τ (σ (σ.symm c₁)) ≠ 0 :=
-    mul_ne_zero (hζ0 _) (by rwa [hσc₀])
   obtain ⟨Q, hQdef⟩ : ∃ Q, Q = symplecticDenominator γ τ := ⟨_, rfl⟩
   rw [← hQdef] at hQ hh2
   let a : SiegelIndex g → ℂ := fun p =>

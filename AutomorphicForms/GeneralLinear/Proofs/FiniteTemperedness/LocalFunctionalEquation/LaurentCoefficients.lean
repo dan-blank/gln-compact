@@ -26,7 +26,6 @@ theorem glob (hq : 1 < Q₀) (ζ : ℂ) (hζ : ζ ≠ 0) (E E₃ Λ : ℂ → �
   have e := (an d1).eq_of_eventuallyEq (an d2) (z₀ := ((-σ : ℝ) : ℂ)) (by
     have ho : IsOpen {u : ℂ | u.re < 1 - σ} := isOpen_lt Complex.continuous_re continuous_const
     filter_upwards [ho.mem_nhds (show (((-σ : ℝ) : ℂ)).re < 1 - σ by simp)] with u hu
-    have hu' : u.re < 1 - σ := hu
     have l := L (1 - u) (by simp only [sub_re, one_re]; linarith)
     have e1 : ζ⁻¹ * (Q₀ : ℂ) ^ (-((1 - u) - 1 / 2)) = (ζ * (Q₀ : ℂ) ^ (-(u - 1 / 2)))⁻¹ := by
       rw [mul_inv, ← cpow_neg]; congr 2; ring

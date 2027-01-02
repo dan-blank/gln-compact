@@ -64,7 +64,6 @@ theorem norm_fderiv_le {U : Set E} {f : E → ℂ} (hf : DifferentiableOn ℂ f 
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
   rcases eq_or_ne v 0 with rfl | v0
   · simp
-  have vp : 0 < ‖v‖ := norm_pos_iff.2 v0
   set R := ε / ‖v‖ with hR
   have R0 : 0 < R := by positivity
   have hin : ∀ t ∈ Metric.closedBall (0 : ℂ) R, μ + t • v ∈ Metric.closedBall μ ε := fun t ht => by

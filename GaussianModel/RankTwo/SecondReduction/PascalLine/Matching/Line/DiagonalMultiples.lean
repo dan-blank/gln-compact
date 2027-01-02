@@ -56,7 +56,7 @@ theorem card_triangle (a w) : (#(triangle a w) : ℝ) = (w - a : ℕ) * ((w - a 
 theorem independent_mon {a w n n'} (l : w ≤ n) (l' : w ≤ n') : LinearIndependent Qbar fun u : triangle a w => coeffs n n' (mon 1 0 0 u.1.1 u.1.2) := by
   refine Fintype.linearIndependent_iff.2 fun g e u => ?_
   have m : ∑ u, g u • mon (1 : Qbar) 0 0 u.1.1 u.1.2 ∈ terms (0 : Qbar) 0 0 (· < n ∧ · < n') := sum_mem fun u _ => Submodule.smul_mem _ _ fun i j h =>
-    mon_mem_terms _ _ i j fun k => h (by have := mem_triangle.1 u.2; have := k.2.1; omega)
+    mon_mem_terms _ _ i j fun k => h (by have := mem_triangle.1 u.2; omega)
   have z : ∑ u, g u • mon (1 : Qbar) 0 0 u.1.1 u.1.2 = 0 := by
     ext i j : 2
     by_cases h : i < n ∧ j < n'

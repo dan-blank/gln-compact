@@ -93,7 +93,6 @@ theorem pb (hD : ArtinGalois.OmegaClosedThetaDecay.ThD) (hP : PullbackHasSum)
         exact Finset.single_le_sum (f := fun a₀ => ∑ τ : Equiv.Perm (X.ι ⊕ Fin X.q), ∑ s : X.δ, ∑ t : X.δ,
           |cΘ a₀ τ s t|) (fun _ _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
             Finset.sum_nonneg fun _ _ => abs_nonneg _) ha₀
-    have hmin : 0 ≤ (min r r⁻¹) ^ M := pow_nonneg (le_min hr.le (inv_nonneg.2 hr.le)) _
     calc ‖cf X η v p.2.1 p.1 p.2.2.1 p.2.2.2 z‖ *
           ‖iteratedFDeriv ℝ k (Θf X (αf X P φ a z.2.out p.2.2.1 p.2.2.2) (wτ X v p.2.1) z.1) x‖
         ≤ (‖(cst X)⁻¹‖ * ((r⁻¹) ^ X.q * BT)) * (CT * (max 1 r) ^ (k + n) * (min r r⁻¹) ^ M) := by

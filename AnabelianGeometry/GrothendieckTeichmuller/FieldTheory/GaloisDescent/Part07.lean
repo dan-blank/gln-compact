@@ -106,7 +106,6 @@ private lemma per_near {Γ : Set (ℂ × ℂ)} (hΓ : IsCompact Γ) (g : ℂ[X][
   have hc : Continuous fun w : ℂ × ℂ => ∑ i ∈ range (g.natDegree + 1),
       ∑ j ∈ range ((g.coeff i).natDegree + 1), ‖w.1 ^ j * w.2 ^ i‖ := by fun_prop
   obtain ⟨M, hM⟩ := hΓ.bddAbove_image hc.continuousOn
-  have hp : 0 < |M| + 1 := by positivity
   refine ⟨ε / (|M| + 1), by positivity, fun g' h w hw => ?_⟩
   have hd : ∀ i, (g'.coeff i).natDegree < (g.coeff i).natDegree + 1 := fun i =>
     Nat.lt_succ_of_le (natDegree_le_iff_coeff_eq_zero.2 fun j hj =>

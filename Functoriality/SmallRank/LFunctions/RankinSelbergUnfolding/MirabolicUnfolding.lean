@@ -20,7 +20,7 @@ theorem eA_vecMul_eq_last_row {A : Type} [CommRing A] (hn : 0 < n) (M : Matrix (
 theorem lastBasisVector_vecMul_eq_iff (hn : 0 < n) {p : GL (Fin n) F} : eA n F ᵥ* p.val = eA n F ↔ p ∈ rowGrp n (n - 1) F := by
   have k : ∀ j : Fin n, (j : ℕ) + 1 = n ↔ j = ⟨n - 1, by omega⟩ := fun j => by rw [Fin.ext_iff]; simp only; omega
   refine ⟨fun h i j hi _ => ?_, fun h => funext fun j => ?_⟩
-  · have e : i = ⟨n - 1, by omega⟩ := Fin.ext (by have := i.2; simp only; omega)
+  · have e : i = ⟨n - 1, by omega⟩ := Fin.ext (by simp only; omega)
     rw [e, ← eA_vecMul_eq_last_row hn p.val, h, eA]; simp only [k]
   · rw [eA_vecMul_eq_last_row hn, h _ j le_rfl (Fin.le_def.2 (by have := j.2; simp only; omega)), eA]; simp only [k]
 theorem last_surj (hn : 0 < n) {ξ : Fin n → F} (h : ξ ≠ 0) : ∃ γ : GL (Fin n) F, eA n F ᵥ* γ.val = ξ := by
@@ -167,7 +167,6 @@ theorem lintegral_mirabolic_domain_ne_top (hn : 0 < n) (hD : IsRationalFundament
   refine lintegral_mono fun g => ?_
   have a0 := ad_pos g
   have aC := le_abs_self C
-  have a1 := abs_nonneg C
   rw [← ENNReal.ofReal_mul (by positivity)]
   rcases le_total (ad g) 1 with l | l
   · refine (k1 g).trans (ENNReal.ofReal_le_ofReal ((mul_le_mul_of_nonneg_left (b1 g l) p1).trans ?_))
@@ -225,7 +224,6 @@ theorem unfolding_power_estimate {a d d' v s M y : ℝ} {n r r0 t : ℕ} (a1 : 1
     s ^ (r + r0 + t) * M ^ r * a ^ y * v⁻¹ ^ r0 ≤ a⁻¹ := by
   have a0 : 0 < a := by linarith
   have A1 : a⁻¹ ≤ 1 := inv_le_one_of_one_le₀ a1
-  have A0 : 0 < a⁻¹ := by positivity
   rw [max_eq_left A1, min_eq_right A1, one_pow, mul_one] at hs
   have s0 : 0 ≤ s := by rw [hs]; positivity
   have s1 : s ≤ a⁻¹ := hs ▸ min_le_left _ _

@@ -58,7 +58,6 @@ theorem nice_sum (φ' : Fam F) (hφ' : Poly φ') :
     obtain ⟨θ, hθ⟩ := exists_ofForm hM hOps hL (hsph (Fin.last (k + 1)))
     obtain ⟨Z, hZ⟩ := (hEx.1 Y' θ).2.2.1
     have hZs : OfSum r (isobaricNoShift (k + 2) f) Z := ofSum_snoc r f Y' θ Z hY' hθ hZ
-    have hsum : IsSum (isobaricNoShift (k + 2) f) := ⟨fun _ => rfl, hsph⟩
     have hsum' : IsSum (isobaricNoShift (k + 1) fun i => f i.castSucc) := ⟨fun _ => rfl, fun i => hsph _⟩
     have hZY : IsLocallyIsomorphicFamily Z Y := by
       obtain ⟨-, -, -, h4⟩ := (hM.comp a ε r hL F _ hsph).2 Z hZs

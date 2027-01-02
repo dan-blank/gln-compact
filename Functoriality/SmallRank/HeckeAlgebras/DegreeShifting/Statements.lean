@@ -392,7 +392,7 @@ theorem dm_of_isDom_of_eq_iwahori (hK : L.K = TameTaylorWilesSystems.IwahoriSubg
   · by_cases hn : 2 ≤ n
     · exact absurd (hK.symm.trans h) (iwahori_ne_Kx hn)
     · intro i j _
-      have : i = j := Fin.ext (by have := i.2; have := j.2; omega)
+      have : i = j := Fin.ext (by omega)
       rw [this]
   · exact h
 

@@ -56,7 +56,6 @@ theorem frobenius_on_points_of_approxPowerPoint (hN1 : N1) (hW1 : W1) (hF3 : Fro
   have hρ0 : 0 ≤ ρ := (norm_nonneg _).trans hlρ
   have hGa := E.ok.2.2.2.2.2.2
   have hodd : Odd (l ^ (2 * f)) := (hp.odd_of_ne_two E.ok.1).pow
-  have hq0 : l ^ (2 * f) ≠ 0 := (pow_pos hp.pos _).ne'
   have hEC1 : ‖(1 : E.K)‖ ≤ 1 := E.C.toCe.um.2.2.1
   have hSC1 : ‖(1 : S.K)‖ ≤ 1 := S.C.toCe.um.2.2.1
   choose! Wf hWf1 hWfq U U' hU1 hU1' hUa hUb hUq using hw

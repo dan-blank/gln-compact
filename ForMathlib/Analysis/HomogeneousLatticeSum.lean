@@ -211,7 +211,6 @@ theorem IsHomogeneousFamily.exists_tendsto_sub_one_mul_integral (hn : finrank �
     (mul_pos (by exact_mod_cast hn0) (Real.log_pos one_lt_two)).ne'
   refine ⟨_, (hA.div hslope hne).congr' ?_⟩
   filter_upwards [Ioo_mem_nhdsGT (show (1 : ℝ) < 2 by norm_num)] with s hs
-  have hs0 : s - 1 ≠ 0 := by linarith [hs.1]
   have hden : 1 - (2 : ℝ) ^ ((n : ℝ) - n * s) ≠ 0 := (sub_pos.2
     (Real.rpow_lt_one_of_one_lt_of_neg one_lt_two
       (by have := lt_mul_of_one_lt_right (show (0 : ℝ) < n by exact_mod_cast hn0) hs.1; linarith))).ne'
@@ -264,7 +263,6 @@ theorem IsHomogeneousFamily.exists_tendsto_tsum_sub_integral_div (hn : finrank �
   have : VAddInvariantMeasure Λ V μ := (inferInstance : VAddInvariantMeasure Λ.toAddSubgroup V μ)
   have hP : IsAddFundamentalDomain Λ P μ := ZLattice.isAddFundamentalDomain b μ
   have hPb : Bornology.IsBounded P := ZSpan.fundamentalDomain_isBounded _
-  have hPm : MeasurableSet P := ZSpan.fundamentalDomain_measurableSet _
   have hPf : μ P ≠ ⊤ := hPb.measure_lt_top.ne
   have : IsFiniteMeasure (μ.restrict P) := isFiniteMeasure_restrict.2 hPf
   have hcov : ZLattice.covolume Λ μ = μ.real P := ZLattice.covolume_eq_measure_fundamentalDomain Λ μ hP

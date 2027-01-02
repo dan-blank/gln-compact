@@ -211,17 +211,10 @@ theorem solution
     exact RingHom.ext fun x => by
       show fstQ (Θ (Θ.symm x)) = fstQ x
       rw [RingEquiv.apply_symm_apply]
-  have hΘΘ : Θ.toRingHom.comp Θ.symm.toRingHom = RingHom.id _ :=
-    RingHom.ext fun x => by show Θ (Θ.symm x) = x; exact Θ.apply_symm_apply x
   have hΘΘ' : Θ.symm.toRingHom.comp Θ.toRingHom = RingHom.id _ :=
     RingHom.ext fun x => by show Θ.symm (Θ x) = x; exact Θ.symm_apply_apply x
-  have hSpecΘ : Spec.map (CommRingCat.ofHom Θ.toRingHom) ≫ Spec.map (CommRingCat.ofHom Θ.symm.toRingHom) = 𝟙 _ := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hΘΘ, CommRingCat.ofHom_id, Spec.map_id]
   have hSpecΘ' : Spec.map (CommRingCat.ofHom Θ.symm.toRingHom) ≫ Spec.map (CommRingCat.ofHom Θ.toRingHom) = 𝟙 _ := by
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hΘΘ', CommRingCat.ofHom_id, Spec.map_id]
-  have hSpecΘ_assoc : ∀ {Z : Scheme.{u}} (h : Spec (CommRingCat.of Q) ⟶ Z),
-      Spec.map (CommRingCat.ofHom Θ.toRingHom) ≫ Spec.map (CommRingCat.ofHom Θ.symm.toRingHom) ≫ h = h := fun h => by
-    rw [← Category.assoc, hSpecΘ, Category.id_comp]
   have hc1 : Spec.map (CommRingCat.ofHom (pairFst I C)) ≫ φ = u := by
     show Spec.map (CommRingCat.ofHom (pairFst I C)) ≫ Spec.map (CommRingCat.ofHom Θ.symm.toRingHom) ≫ φ₀ = u
     rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hfst', hφ₀1]

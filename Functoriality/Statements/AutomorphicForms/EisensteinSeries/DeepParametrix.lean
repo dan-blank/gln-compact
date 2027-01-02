@@ -48,7 +48,6 @@ theorem deep_parametrix_holds : SiegelParametrixOfInputs := by
   have hev : ∀ᶠ t in 𝓝 t₀, IsUnit (A t) :=
     hPolynomialPresentation.1.continuous.continuousAt.eventually (Units.isOpen.mem_nhds ⟨u, hu'⟩)
   set a₀ : ℂ → Vec d →L[ℂ] Vec d := fun t => Ring.inverse (A t) with ha₀def
-  have hn0 : (0 : ℝ) < ‖a₀ t₀‖ + 1 := by positivity
   have hε₀ : (0 : ℝ) < δ / (2 * (‖a₀ t₀‖ + 1)) := by positivity
   obtain ⟨T₁, L₀, hL₀, hL₀e⟩ := hParC K n j M Ω Ck c₀ c.re r o hS hSmo _ hε₀
   have hδ' : (0 : ℝ) < δ / (2 * ((D : ℝ) + 1)) := by positivity

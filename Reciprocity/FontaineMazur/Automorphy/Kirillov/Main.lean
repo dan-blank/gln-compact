@@ -61,7 +61,6 @@ theorem SmallNearSeries.smallPairing (h : SmallNearSeries a j θ) (ha : IsUnitar
       grw [l₃, ← low]; push_cast; linarith
     have p₁ : 0 ≤ c₁ * log (M ^ k : ℕ) := by positivity
     have p₂ : 0 ≤ c₂ * log (M ^ k : ℕ) := by positivity
-    have p₃ := log_natCast_nonneg N
     obtain ⟨le, stable⟩ := move _ ((hN.trans NM).trans (Nat.le_self_pow k0.ne' M)) r hr y (by linarith) stable
     obtain ⟨r₁, r₂⟩ := abs_le.1 le
     have deg := degree_mul y r

@@ -30,7 +30,6 @@ theorem card_prod (K : Ctx A n) (σ : Type) [Fintype σ] :
 
 theorem hat_bound {K : Ctx A n} (h : K.Nums) {c : ℝ} (hc : c ≤ (K.Q : ℝ) ^ 60 * 2 ^ K.r) :
     2 * c * Real.exp (n * K.S.lP - K.zX) ≤ K.π / 4 := by
-  have he := (Real.exp_pos (n * K.S.lP - K.zX)).le
   have hQ : 8 * (K.Q : ℝ) ^ 60 ≤ (K.Q : ℝ) ^ 80 := by
     linarith [h.mul_pow_le (i := 60) (j := 80) (by norm_num), h.pow_pos' 60]
   rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 4)]
@@ -45,7 +44,6 @@ theorem move_bound {K : Ctx A n} (h : K.Nums) {c : ℝ} (hc : c ≤ (K.Q : ℝ) 
     2 * c * Real.exp (-K.zX) ≤ K.π / (K.Q : ℝ) ^ 20 := by
   have hl : (0 : ℝ) ≤ n * K.S.lP := mul_nonneg (Nat.cast_nonneg n) h.zs.2.1
   have he : Real.exp (-K.zX) ≤ Real.exp (n * K.S.lP - K.zX) := Real.exp_le_exp.2 (by linarith)
-  have he0 := (Real.exp_pos (-K.zX)).le
   have hQ : 2 * (K.Q : ℝ) ^ 35 ≤ (K.Q : ℝ) ^ 80 := by
     linarith [h.mul_pow_le (i := 35) (j := 80) (by norm_num), h.pow_pos' 35]
   rw [le_div_iff₀ (h.pow_pos' 20)]

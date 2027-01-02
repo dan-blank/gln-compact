@@ -21,7 +21,6 @@ abbrev uP (p : Par Q n r) : Matrix (Fin n) (Fin n) Q.x.K := Q.uR n r p.1 p.2.1 p
 
 theorem shape (p : Par Q n r) : Shape Q (r := r) (uP Q p) where
   tri := fun i j (hji : j < i) => by
-    have hv : j.val < i.val := hji
     simp only [uP, QL.uR, Matrix.of_apply]
     rw [if_neg (ne_of_gt hji)]
     split_ifs <;> first | rfl | omega

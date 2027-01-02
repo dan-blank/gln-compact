@@ -49,7 +49,6 @@ theorem SS_totalDegreeBelow_subset_Pol (V : Subgroup F) (j : ℕ) : BidegreeFunc
   rcases List.eq_nil_or_concat l with rfl | ⟨l0, v, rfl⟩
   · simp at hlen
   simp only [List.concat_eq_append] at hl hlen ⊢
-  have hv : v ∈ V := hl v (by simp)
   rw [poly_dif_concat, ← poly_dif_sub]
   obtain ⟨l', rfl⟩ := poly_lift V l0 (fun w hw => hl w (by simp [hw]))
   have hlen' : l'.length = j := by simpa using hlen

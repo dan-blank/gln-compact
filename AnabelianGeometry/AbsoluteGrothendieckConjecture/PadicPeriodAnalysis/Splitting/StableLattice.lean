@@ -32,8 +32,6 @@ theorem norm_pow_pow_apply_le_of_stable_lattice {K E : Type*} [NontriviallyNorme
   have hmem : (U ^ k) ((V ^ j) (a • w)) ∈ No := hstab j k _ (hδN _ hsmall.le)
   have h1 : ‖a‖ * ‖(U ^ k) ((V ^ j) w)‖ ≤ Kb := by
     rw [← norm_smul, ← map_smul, ← map_smul]; exact hKb _ hmem
-  have hKb0 : 0 ≤ Kb := (norm_nonneg _).trans (hKb _ hmem)
-  have ha : 0 < ‖a‖ := norm_pos_iff.mpr ha0
   calc ‖(U ^ k) ((V ^ j) w)‖ = ‖a‖⁻¹ * (‖a‖ * ‖(U ^ k) ((V ^ j) w)‖) := by
         field_simp
     _ ≤ (δ⁻¹ * ‖c‖ * ‖w‖) * Kb := mul_le_mul hinv h1 (by positivity) (by positivity)

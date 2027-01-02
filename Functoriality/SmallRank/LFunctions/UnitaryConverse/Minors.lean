@@ -23,7 +23,7 @@ theorem bottomMinor_mul (a h : Matrix (Fin m) (Fin m) R) (k s) :
     lowerRowsMinor (a * h) k s = ∑ t : {i : Fin m // k ≤ i.1} → Fin m, (∏ j, h (t j) (s j)) * lowerRowsMinor a k t := by
   rw [lowerRowsMinor, CellEstimates.d_rows_mul, CellEstimates.d_det_mul_sum]; rfl
 theorem minor_eq_one_of_le (a : Matrix (Fin m) (Fin m) R) {k : ℕ} (hk : m ≤ k) (s) : lowerRowsMinor a k s = 1 := by
-  haveI : IsEmpty {i : Fin m // k ≤ i.1} := ⟨fun i => by have := i.1.2; have := i.2; omega⟩
+  haveI : IsEmpty {i : Fin m // k ≤ i.1} := ⟨fun i => by omega⟩
   exact det_isEmpty
 theorem bottomMinor_triangular_mul (ν a : Matrix (Fin m) (Fin m) R) (k : ℕ) (h : ∀ i j : Fin m, k ≤ i.1 → j < i → ν i j = 0) (s) :
     lowerRowsMinor (ν * a) k s = (∏ i : {i : Fin m // k ≤ i.1}, ν i.1 i.1) * lowerRowsMinor a k s := by
@@ -56,7 +56,7 @@ theorem minorSup_pos_of_det_ne_zero {a : Matrix (Fin m) (Fin m) R} (ha : a.det �
   obtain ⟨s, hs⟩ := CellEstimates.d_exists_minor a ha k
   exact (norm_pos_iff.2 hs).trans_le (norm_minor_le_minorSup a k s)
 theorem minorSup_eq_one_of_le (a : Matrix (Fin m) (Fin m) R) {k : ℕ} (hk : m ≤ k) : rh a k = 1 := by
-  haveI : IsEmpty {i : Fin m // k ≤ i.1} := ⟨fun i => by have := i.1.2; have := i.2; omega⟩
+  haveI : IsEmpty {i : Fin m // k ≤ i.1} := ⟨fun i => by omega⟩
   rw [rh, funext (minor_eq_one_of_le a hk), pi_norm_const, norm_one]
 theorem term_le (a : Matrix (Fin m) (Fin m) R) {h : Matrix (Fin m) (Fin m) R} {B : ℝ} (hB : 0 ≤ B)
     (hh : ∀ i j, ‖h i j‖ ≤ B) (k : ℕ) (s t : {i : Fin m // k ≤ i.1} → Fin m) :
@@ -253,7 +253,7 @@ theorem unitriangular_mul_inv_of_minors_eq {γ γ' : RationalUnitaryGroup K n} (
   · apply (cj K).injective
     have := conj_entry_eq_inv_entry_rev (γ' * γ⁻¹) i j
     rw [_root_.mul_inv_rev, inv_inv] at this
-    refine this.trans ((b j.rev (by have : j.1 ≤ i.1 := hij; simp; omega) i.rev (Fin.rev_le_rev.2 hij)).trans ?_)
+    refine this.trans ((b j.rev (by simp; omega) i.rev (Fin.rev_le_rev.2 hij)).trans ?_)
     simp [one_apply, eq_comm, apply_ite]
 theorem norm_pv_le_of_minorSup_le {R : Type} [NormedField R] (f : K →+* R) (γ : RationalUnitaryGroup K n) {B : ℝ}
     (h : ∀ k, n ≤ k → rh ((mq γ).map f) k ≤ B) (p) : ‖f (pv γ p)‖ ≤ B := by
@@ -442,8 +442,8 @@ theorem inv_entry (γ : RationalUnitaryGroup K n) (i j) : mq γ⁻¹ i j = cj K 
   rw [e, mul_antidiagonalMatrix_apply₂, JA_mul_apply]; rfl
 theorem rev_hi (i : Fin n) : (hi n i).rev = lo n i.rev := Fin.ext (by simp [hi, lo]; omega)
 def eh (n : ℕ) : Fin n ≃ TailIndex (2 * n + 1) (n + 1) :=
-  ⟨fun i => ⟨hi n i, by simp [hi]⟩, fun i => ⟨i.1.1 - (n + 1), by have := i.1.2; have := i.2; omega⟩,
-    fun i => Fin.ext (by simp [hi]), fun i => Subtype.ext (Fin.ext (by have := i.2; simp [hi]; omega))⟩
+  ⟨fun i => ⟨hi n i, by simp [hi]⟩, fun i => ⟨i.1.1 - (n + 1), by omega⟩,
+    fun i => Fin.ext (by simp [hi]), fun i => Subtype.ext (Fin.ext (by simp [hi]; omega))⟩
 theorem entry_eq_zero_of_isLeviEmbedding {a : GL (Fin n) K} {γ : RationalUnitaryGroup K n} (h : IsLeviEmbedding a γ) {k : ℕ} (hn : n ≤ k) (hk : k ≤ n + 1)
     (i j : Fin (2 * n + 1)) (hi : k ≤ i.1) (hj : j.1 < k) : mq γ i j = 0 := by
   rw [h.2 i j (by omega) (by omega), if_neg (by rintro rfl; omega)]
@@ -549,7 +549,6 @@ theorem Q_le (𝒢 : SemilocalUnitaryGroup S n) (CS : ℝ) (γ : RationalUnitary
   have h1 : ∏ v ∈ S, rh (mv v γ) (n + 1) ≤ ∏ v ∈ S, max 1 CS ^ n * rh (𝒢.mS (𝒢.ρ γ * (𝒢.mT t * g)) v) (n + 1) := by
     refine Finset.prod_le_prod₀ (fun _ _ => minorSup_nonneg _ _) fun v hv => ?_
     have e : ‖toV v (T : K)‖ = 1 := by rw [norm_toV_eq_absv]; simpa using hT.absValue_eq_one_of_primeTo hv
-    have e0 : toV v (T : K) ≠ 0 := norm_pos_iff.1 (by rw [e]; exact one_pos)
     have hd : ∀ i, ‖dT n (toV v (T : K)) i‖ = 1 := fun i => by unfold dT; split_ifs <;> simp only [norm_inv, e, inv_one, norm_one]
     have := minorSup_mul_le_of_ultrametric (𝒢.mS (𝒢.ρ γ * (𝒢.mT t * g)) v) (B := max 1 CS) (by positivity)
       (fun i j => (hg v hv i j).2.trans (le_max_right _ _)) (n + 1)
@@ -751,7 +750,6 @@ theorem t41 : UniformCellHeightBound := fun n d hn K _ _ _ S 𝒢 hd CS => by
   have p3 : (0 : ℝ) < (2 * n + 1 : ℕ) * max 1 CS := by positivity
   refine ⟨min (min C1⁻¹ C2⁻¹) ((2 * n + 1 : ℕ) * max 1 CS)⁻¹, by positivity, fun γ T t g ht hT hg => ?_⟩
   have T1 : 1 ≤ T := Nat.pos_of_ne_zero fun h0 => hT.1 (by simp [h0])
-  have T0 : (0 : ℝ) < T := by positivity
   have hG := 𝒢.one_le_groupNorm g
   have hq := Q_le 𝒢 CS γ T t g ht hT hg
   have rp : ∀ x : ℝ, 0 ≤ x → x ^ (-(n * Module.finrank ℚ K : ℝ)) = ((x ^ n) ^ Module.finrank ℚ K)⁻¹ := fun x hx => by
@@ -1462,8 +1460,6 @@ theorem term_estimate_height_decay (h : KernelMinorEstimate 𝒢 w Kx lev sg σ 
     (boundedAtPlaces_leviScalar_mul 𝒢 ht hT hg))
   rw [Hg_mul 𝒢 γ hu'.1] at this
   have g1 := 𝒢.one_le_groupNorm g
-  have g2 := 𝒢.one_le_groupNorm (𝒢.ρ u)
-  have g3 := 𝒢.one_le_groupNorm (𝒢.mT t)
   have g4 := 𝒢.one_le_groupNorm (𝒢.mT t * g)
   have g5 := 𝒢.one_le_groupNorm (𝒢.ρ u * (𝒢.mT t * g))
   have s : N * 𝒢.nG (𝒢.ρ u * (𝒢.mT t * g)) ≤ (9 * (2 * n + 1) ^ 2 * Cu) * (((N : ℝ) * T) ^ (3 : ℝ) * Λ) := by

@@ -23,7 +23,6 @@ theorem exists_target [NoncompactSpace G] [C.IsLine] {𝓢 : Set (Profile G)} (a
   have dis : Disjoint U.sites T.sites := by sites
   have rat := v.rational_base.div γ
   have dX : v.dom U X := ⟨x.1, by sites⟩
-  have dB : v.dom U (T.K (ψ.about v.pt)) := ⟨v.field_K m ψ, On.compl (T.on_K _) dis⟩
   have dK : v.dom U (T.K (γ.about v.base)) := ⟨v.const_le (v.const_K m rat), On.compl (T.on_K _) dis⟩
   obtain ⟨N, n, oN, i⟩ := v.rich.exists_isCompl_off (le_baseConstantPart (v.const_K_zero m)) U.countable (On.compl (T.on_K _) dis)
   have dN : v.dom U (T.K (γ.about v.base) ⊔ N) := (v.dom U).sup dK ⟨v.const_le n, oN⟩

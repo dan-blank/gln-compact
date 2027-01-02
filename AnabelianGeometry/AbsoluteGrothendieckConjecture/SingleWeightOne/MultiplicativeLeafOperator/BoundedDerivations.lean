@@ -182,7 +182,6 @@ theorem der_chain (hr0 : 0 < r)
   have hmemΔ : ∀ f ∈ tateAlgebraEqualRadius ℂ_[p] g r, Δ f ∈ tateAlgebraEqualRadius ℂ_[p] g r := fun f hf =>
     sub_mem (hmem f hf) (Subring.sum_mem _ fun i _ => mul_mem (hder i f hf).1 (hDX i))
   set M : ℝ := ∑ i, gs (D (X i)) with hM
-  have hM0 : 0 ≤ M := Finset.sum_nonneg fun i _ => (hnorm.1 _ (hDX i)).1
   set C' : ℝ := max (max Cd 0) (M / r) with hC'
   have hC'0 : 0 ≤ C' := le_trans (le_max_right _ _) (le_max_left _ _)
   have hbdΔ : ∀ f ∈ tateAlgebraEqualRadius ℂ_[p] g r, gs (Δ f) ≤ C' * gs f := by

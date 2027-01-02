@@ -230,7 +230,6 @@ theorem exists_godement_majorant_uniform (hI : IwasawaMeasureFormula) (b : Bool)
   obtain ⟨D₂, i₂, h₂⟩ := exists_godement_majorant_fixed_exponent hI b A α Φ R S W hB
   refine ⟨fun h => D₁ h + D₂ h, i₁.add i₂, fun g hg τ hτ χ ν hχ hν h => ?_⟩
   have d0 := norm_pos_iff.2 (SchwartzFiniteDifferences.glDet_ne_zero₃ h)
-  have dd : (0 : ℝ) ≤ dk 𝕜 := by positivity
   obtain ⟨l₁, l₂⟩ := abs_le.1 hν
   have e : ‖χ (dt h) * ab (dt h) (((n : ℂ) - 1) / 2)‖ = ‖dt h‖ ^ (dk 𝕜 * (ν + ((n : ℝ) - 1) / 2)) := by
     rw [norm_mul, hχ.nm _ (SchwartzFiniteDifferences.glDet_ne_zero₃ h), ab_norm (SchwartzFiniteDifferences.glDet_ne_zero₃ h), ← Real.rpow_add d0]
@@ -306,7 +305,6 @@ theorem nu_succ (hI : IwasawaMeasureFormula) {f : G 𝕜 (n + 1) → ℝ≥0∞}
   have := (hI 𝕜 n).1
   have e := @GaugeIntegrability₃.em_cont 𝕜 _ n
   have a := @continuous_aR 𝕜 _ n
-  have d := @continuous_expDiagonal₂ 𝕜 _ n
   have d' := @continuous_expDiagonal₂ 𝕜 _ (n + 1)
   have m : Measurable fun p : (ℝ × MaximalCompactGL 𝕜 (n + 1)) × G 𝕜 n => wt p.1.1 p.2 * f (GodementSections.em p.2 * (aR p.1.1 * p.1.2.1)) :=
     (wt_c.comp (f := fun p : (ℝ × MaximalCompactGL 𝕜 (n + 1)) × G 𝕜 n => (p.1.1, p.2)) (by fun_prop)).measurable.coe_nnreal_ennreal.mul

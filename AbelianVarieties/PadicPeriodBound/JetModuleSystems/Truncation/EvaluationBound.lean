@@ -128,7 +128,6 @@ theorem EvaluationBoundCondition.val (h : EvaluationBoundCondition χ u) : val (
   have l0 := sub_length_nonneg (W.L.e (u j))
   have h1 := (one_le_pow₀ (n := 2) (b.ge j)).trans g
   have v := RkLat.val_le_mass (u j)
-  have q : (0 : ℝ) < card (S.P j × Bool) := Nat.cast_pos.2 card_pos
   have e : S.r j * card (κ.ι j) / card (ι.ι j) * lg (W.L.e (u j)) = S.r j * card (κ.ι j × S.P j × Bool) * AbcFoundations.val (u j) := by
     rw [W.L.val_e]; erw [card_eq (S := S)]
     simp only [card_prod (κ.ι j), card_prod (ι.ι j)]; push_cast; field_simp

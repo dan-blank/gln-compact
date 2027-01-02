@@ -42,7 +42,6 @@ theorem exists_linearIndependent_periods₂ (hH : EtaExistsUnique p) (hC : Class
       Pi.zero_apply] at h4
     exact sub_eq_zero.1 h4.symm
   have hβ : z.β a ≠ 0 := fun h => ha (sz_beta_inj hC z (h.trans (by simp [Pt.β, form])))
-  obtain ⟨i0, hi0⟩ := Function.ne_iff.1 ha
   funext i k
   have h5 : z.β a * z.eta x i k = z.G.zp (a i) * ∑ j, z.G.θ j * z.E x j k := by
     simp only [Pt.β, Pt.E, AbsoluteGrothendieck.L0.GaussField₂.frm, form, map_sum, map_mul, Finset.sum_mul, Finset.mul_sum]

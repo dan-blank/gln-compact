@@ -102,7 +102,7 @@ theorem wC_eq_om_mul_levelMoment {g M : ℕ} [NeZero M] (τ : Pt g) (c : LevelCh
     show (((-c (.inr i) : Fin M) : ℕ) : ℝ) / M = _
     rcases val_neg_cases (c (.inr i)) with ⟨h1, h2⟩ | h
     · simp [h1, h2]
-    · have h0 : (c (.inr i) : ℕ) ≠ 0 := fun h0 => by have := (-c (.inr i)).2; omega
+    · have h0 : (c (.inr i) : ℕ) ≠ 0 := fun h0 => by omega
       have h' : (((-c (.inr i) : Fin M) : ℕ) : ℝ) + (c (.inr i) : ℕ) = M := by exact_mod_cast h
       simp only [if_neg h0]
       push_cast; field_simp

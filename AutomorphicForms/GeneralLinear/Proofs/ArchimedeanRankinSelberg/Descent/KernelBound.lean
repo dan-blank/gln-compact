@@ -83,8 +83,6 @@ theorem kB (k : 𝕜ˣ → ℂ) (Cs σ s ρ : ℝ) (hk : ∀ t, ‖k t‖ ≤ Cs
   have h1 := hk (b * d')
   rw [e0, Real.mul_rpow hb.le (Real.rpow_nonneg hm.le _), ← Real.rpow_mul hm.le] at h1
   rw [← Real.rpow_mul hm.le]
-  have p1 : 0 ≤ md b.val ^ σ := Real.rpow_nonneg hb.le _
-  have p2 : 0 ≤ md d.val ^ (s * σ) := Real.rpow_nonneg hm.le _
   have h2 : ‖k (b * d')‖ ≤ |Cs| * (A * md d.val ^ (s * σ)) :=
     h1.trans ((mul_le_mul_of_nonneg_right (le_abs_self Cs) (by positivity)).trans (by gcongr))
   have e2 : md d.val ^ (s * (1 / 2)) * md d.val ^ (s * σ) * md d.val ^ ρ = md d.val ^ Q := by

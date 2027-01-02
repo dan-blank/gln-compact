@@ -40,7 +40,6 @@ theorem locCont9_of (hSU : ArtinGalois.BaseChangeLemmaOfInputs.WeylSU) (hSp : Ar
   obtain ⟨hprob, hinv, -, -, -⟩ := hA3' Tw n gc ⟨fun _ _ _ => 0, fun _ _ => 0⟩ hk hTw (by rw [hTw]; omega)
   have hr' := Finset.mem_Icc.mp hr
   intro i μ hμ f hmono hone c
-  have hth := th_pos R
   have hsumπ : ∑ a, (base T).rank (c.2.1 a) ≤ R := by rw [c.2.2]; exact hr'.2
   have hrankπ : ∀ a, (base T).rank (c.2.1 a) ≤ R := fun a =>
     le_trans (Finset.single_le_sum (f := fun a => (base T).rank (c.2.1 a)) (fun _ _ => Nat.zero_le _)

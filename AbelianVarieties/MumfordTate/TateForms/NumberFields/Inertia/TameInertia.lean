@@ -136,7 +136,6 @@ theorem tameInertia_smul_sub_mem_pow_of_orderOf_notMem [P.IsMaximal] (ρ : G) (h
       induction j with
       | zero => simp
       | succ j ihj =>
-        have hx : ρ • x = x + (ρ • x - x) := by ring
         have e : (ρ ^ (j + 1)) • x - x - ((j + 1 : ℕ) : R) * (ρ • x - x)
             = ((ρ ^ j) • x - x - (j : R) * (ρ • x - x))
               + ((ρ ^ j) • (ρ • x - x) - (ρ • x - x)) := by

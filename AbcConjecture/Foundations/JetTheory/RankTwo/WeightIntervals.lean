@@ -22,15 +22,12 @@ theorem deltaStar_small_weight (h₁ : 2 ≤ (N.card : ℝ) * ω) (h₂ : ω ≤
     (deltaStar N ω : ℝ) = N.card * ω - 2 ∧ (0 < deltaStar N ω → phi N ω = id) := by
   have hd := RankTwoBounds.deltaStar_of_le_one N ω h₁ h₂
   refine ⟨hd, fun h => (RankTwoBounds.star_of_id N ω ?_).2⟩
-  have h₂' : (ω : ℝ) ≤ 1 := h₂
   rw [min_eq_left (by linarith), ← hd]
   exact h
 theorem deltaStar_small_weight' (h3 : N.card = 3) (h₁ : 1 ≤ ω) (h₂ : 3 * ω ≤ 4) :
     (deltaStar N ω : ℝ) = 4 - 3 * ω ∧ (0 < deltaStar N ω → phi N ω = id) := by
   have hd := RankTwoBounds.deltaStar_of_one_le N ω h3 h₁ h₂
   refine ⟨hd, fun h => (RankTwoBounds.star_of_id N ω ?_).2⟩
-  have h₁' : (1 : ℝ) ≤ ω := h₁
-  have h' : (0 : ℝ) < deltaStar N ω := h
   rw [min_eq_right (by linarith), h3]
   push_cast
   linarith

@@ -499,7 +499,6 @@ variable {T T' Y : Type} [TopologicalSpace T] [CHaus T] [TopologicalSpace T'] [C
 theorem exists_bound (φ : C(T', T)) {Z : Set T} (hZ : IsClosed Z) (g : C(T', ℂ)) (hg : ∀ t, φ t ∈ Z → g t = 0) :
     ∃ (h : C(T, ℝ)) (M : ℝ), (∀ z ∈ Z, h z = 0) ∧ (∀ t, 0 ≤ h t) ∧ 0 < M ∧ ∀ t, ‖g t‖ ≤ M * h (φ t) ^ 2 := by
   set M₀ : ℝ := ‖g‖ + 1 with hM₀
-  have hM₀p : 0 < M₀ := by positivity
   let ε : ℕ → ℝ := fun k => M₀ * (1 / 4) ^ k
   have hεp : ∀ k, 0 < ε k := fun k => by positivity
   let E : ℕ → Set T' := fun k => {t | ε k ≤ ‖g t‖}
@@ -554,7 +553,6 @@ theorem exists_bound (φ : C(T', T)) {Z : Set T} (hZ : IsClosed Z) (g : C(T', �
         nlinarith
       · obtain ⟨j, hj⟩ := Nat.exists_eq_succ_of_ne_zero hk0
         have hlt := Nat.find_min hex (m := j) (by show j < k; omega)
-        have hlt' : ‖g t‖ < ε j := not_le.1 hlt
         have : ε k * 4 = ε j := by
           simp only [ε]; rw [hj, pow_succ]; ring
         linarith

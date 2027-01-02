@@ -64,7 +64,6 @@ theorem dominated_rankinSelbergSuccRank_integrand {β β' : ℝ} {U} {W : ℂ �
     · have e1 := gg_le_gg_of_le β hN (em h)
       have e2 := gauge_nonneg_mellin β (max Na Nb) (em h)
       have e3 := gauge_nonneg_mellin β' 0 h
-      have e4 := Real.rpow_nonneg (norm_nonneg (dt h)) (dk 𝕜 * (σ - 1 / 2))
       rw [Real.norm_of_nonneg (by positivity)]
       calc _ = B * B' * (gg β (max Na Nb) (em h) * gg β' 0 h * ‖dt h‖ ^ (dk 𝕜 * (σ - 1 / 2))) := by ring
         _ ≤ _ := by gcongr
@@ -82,7 +81,6 @@ theorem dominated_rankinSelbergEqualRank_integrand {β β' : ℝ} {U} {W w : ℂ
   obtain ⟨T, hT⟩ := ArchimedeanWhittakerTheory.GaugeTorusIntegral.schwartz_norm_le_of_le_mul_norm Θ 1 (max Na Nb)
   have hT' : ∀ v, ‖Θ v‖ ≤ |T| * ((1 + ‖v‖) ^ max Na Nb)⁻¹ := fun v =>
     (hT v ‖v‖ (norm_nonneg _) (by rw [one_mul])).trans (mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity))
-  have T0 := abs_nonneg T
   have key : ∀ (σ : ℝ) N, N ≤ max Na Nb →
       Integrable (fun h => gg β N h * gg β' 0 h * ((1 + ‖lr h‖) ^ N)⁻¹ * ‖dt h‖ ^ (dk 𝕜 * σ)) (νS 𝕜 n) →
       Integrable (fun h => B * gg β (max Na Nb) h * (B' * gg β' 0 h) * (|T| * ((1 + ‖lr h‖) ^ max Na Nb)⁻¹) * ad h ^ (1 / 2 : ℝ) *
@@ -96,7 +94,6 @@ theorem dominated_rankinSelbergEqualRank_integrand {β β' : ℝ} {U} {W w : ℂ
     · have e1 := gg_le_gg_of_le β hN h
       have e2 := gauge_nonneg_mellin β (max Na Nb) h
       have e3 := gauge_nonneg_mellin β' 0 h
-      have e4 := Real.rpow_nonneg (norm_nonneg (dt h)) (dk 𝕜 * σ)
       have e5 : ((1 + ‖lr h‖) ^ max Na Nb)⁻¹ ≤ ((1 + ‖lr h‖) ^ N)⁻¹ :=
         inv_anti₀ (by positivity) (pow_le_pow_right₀ (by linarith [norm_nonneg (lr h)]) hN)
       rw [Real.norm_of_nonneg (by positivity)]
@@ -155,7 +152,6 @@ theorem UniformExponentialTypeOnStrips.mul {U f g} (a : UniformExponentialTypeOn
   obtain ⟨C, C0, hC⟩ := a R
   obtain ⟨D, D0, hD⟩ := b R
   refine ⟨C * D + C + D, by positivity, fun s hs τ hτ => ?_⟩
-  have y := abs_nonneg s.im
   have := mul_nonneg C0 D0
   rw [norm_mul]
   calc _ ≤ C * Real.exp (C * |s.im|) * (D * Real.exp (D * |s.im|)) := mul_le_mul (hC s hs τ hτ) (hD s hs τ hτ) (norm_nonneg _) (by positivity)
@@ -184,7 +180,6 @@ theorem UniformExponentialTypeOnStrips.both {U f g} (a : UniformExponentialTypeO
 theorem uniformExponentialType_invL_shift {C : CF 𝕜} (L : LF C) (j : C.I) {U : Set ℂ} {u : ℂ → ℂ} {K : ℝ} (hu : ∀ τ ∈ U, ‖u τ‖ ≤ K) :
     UniformExponentialTypeOnStrips U fun s τ => L.iL j (s + u τ) := fun R => by
   obtain ⟨B, hB⟩ := L.gr j (R + |K|)
-  have K0 := abs_nonneg K
   have B0 := abs_nonneg B
   refine ⟨|B| * Real.exp (|B| * |K|) + |B|, by positivity, fun s hs τ hτ => ?_⟩
   have h1 := (hu τ hτ).trans (le_abs_self K)
@@ -192,7 +187,6 @@ theorem uniformExponentialType_invL_shift {C : CF 𝕜} (L : LF C) (j : C.I) {U 
     rw [Complex.add_re]; exact (abs_add_le _ _).trans (add_le_add hs ((Complex.abs_re_le_norm _).trans h1))
   have i : |(s + u τ).im| ≤ |s.im| + |K| := by
     rw [Complex.add_im]; exact (abs_add_le _ _).trans (add_le_add le_rfl ((Complex.abs_im_le_norm _).trans h1))
-  have y := abs_nonneg s.im
   have e0 := Real.exp_pos (|B| * |K|)
   calc _ ≤ B * Real.exp (B * |(s + u τ).im|) := hB _ r
     _ ≤ |B| * Real.exp (|B| * (|s.im| + |K|)) := mul_le_mul (le_abs_self B)

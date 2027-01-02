@@ -54,7 +54,7 @@ lemma f_cont (f : GL (Fin n) 𝕜 → ℂ) (hf : SmoothAt (MonoidHom.id _) f) : 
   exact (Matrix.GeneralLinearGroup.det h).ne_zero
 
 lemma mp_norm (t : 𝕜) (ht : t ≠ 0) (s : ℂ) : ‖mp t s‖ = md t ^ s.re := by
-  have : 0 < md t := by unfold md; have := norm_pos_iff.2 ht; positivity
+  have : 0 < md t := by unfold md; positivity
   unfold mp
   rw [Complex.norm_exp, Real.rpow_def_of_pos this]
   congr 1

@@ -348,10 +348,6 @@ private theorem _root_.CoherentBaseChange.TwoTermComplex.fibre_euler [StrongRank
   have h0 := G.fibreH0_add_fibreRank 𝔭
   have h1 := G.fibreRank_add_fibreH1 𝔭
   rw [Module.finrank_baseChange] at h0 h1
-  have h0' : (G.fibreH0 𝔭 : ℤ) + (G.fibreRank 𝔭 : ℤ) = (Module.finrank R G.C0 : ℤ) := by
-    exact_mod_cast h0
-  have h1' : (G.fibreRank 𝔭 : ℤ) + (G.fibreH1 𝔭 : ℤ) = (Module.finrank R G.C1 : ℤ) := by
-    exact_mod_cast h1
   omega
 
 p2m_export "CoherentBaseChange.TwoTermComplex" "fibre_euler"

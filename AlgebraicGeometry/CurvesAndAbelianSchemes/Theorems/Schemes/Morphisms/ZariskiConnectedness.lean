@@ -127,8 +127,6 @@ lemma LiftsAt.restrict {I : Ideal A} {U V : X.Opens} (i : V ≤ U) {t : Γ(XI p 
     (h : LiftsAt p I U t c) : LiftsAt p I V t (X.presheaf.map (homOfLE i).op c) := by
   unfold LiftsAt at *
   have := (ι p I).naturality (homOfLE i).op
-  have h2 := congrArg (fun φ => φ.hom c) this
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h2
   change (ι p I).app V (X.presheaf.map (homOfLE i).op c) = _
   rw [← CommRingCat.comp_apply, this, CommRingCat.comp_apply, h, ← CommRingCat.comp_apply,
     ← Functor.map_comp]

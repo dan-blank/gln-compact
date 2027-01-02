@@ -110,7 +110,6 @@ theorem vars {β β' : ℕ} (h : 2 ≤ β') (h' : β' ≤ β) (l J M : ℕ) (I' 
       cases α <;> cases γ
       exacts [rfl, (ne _ e).elim, (ne _ e.symm).elim, congrArg _ (k₂ e)]
   obtain ⟨E, u, -, e⟩ := hats m U (Vars.indep_const U.1) fun α => by cases α; exacts [hm.trans h', hm]
-  have β0 : (0 : ℝ) < β' := Nat.cast_pos.2 (by omega)
   have e₀ : pr (fun ω => E none ω ≠ JetTheory.rs m (iv (coord β l)) ω) ≤ m / β' := (e none).trans (by change (m : ℝ) / β ≤ _; gcongr)
   refine ⟨E, u, e₀, fun i s d hs => ?_⟩
   have e₁ : pr (fun ω => E (some i) ω ≠ JetTheory.rs m (iv (coord β' (k i))) ω) ≤ m / β' := e (some i)

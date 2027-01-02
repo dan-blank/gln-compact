@@ -192,7 +192,6 @@ theorem conK_of_cosetActions (hC : IwahoriCosetAnalyticAction) (hT : TorusCosetA
   have hMb : ∀ c e (α x : UnipotentCoordinates.PositiveRoot L.m), algebraMap O B (M c e α x) ∈ Ideal.span {algebraMap A B ϖ ^ x.ht} := by
     intro c e α x
     have h1 : ((x.1.1 : ℕ)) < x.1.2 := x.2
-    have h2 := x.1.2.isLt
     have h := hM c e α x (L.ϖp ^ x.ht) (by
       show L.ϖp ^ (L.m - 1 - (x.1.2 : ℕ)) * L.ϖp ^ x.ht = L.ϖp ^ (L.m - 1 - (x.1.1 : ℕ))
       rw [← pow_add]; congr 1; unfold UnipotentCoordinates.PositiveRoot.ht; omega)
@@ -282,8 +281,6 @@ theorem good_of_mem_iwahoriGen (hc : 0 < c) (hNc : N ≤ c) (hϖ : ϖ ∈ IsLoca
       · obtain ⟨t, ht⟩ := hbel i m him
         rw [ht, show ϖ * t = ϖ ^ 1 * t by ring]
         refine ((uniDecay L ϖ c hY m j).decay_C_pow_mul t 1).mono ?_
-        have h1 : (i : ℕ) < N := i.2
-        have h2 : (m : ℕ) < i := him
         have : (N : ℤ) ≤ c := by exact_mod_cast hNc
         push_cast; omega
     · subst hij
@@ -488,7 +485,6 @@ theorem t0_chart [IsLocalRing O] [Fintype (PositiveRootVariables L S)] [IsAdicCo
   have hMb : ∀ (e : S) (α x : UnipotentCoordinates.PositiveRoot L.m), ∃ b : B, algebraMap O B (M e α x) = π * b := by
     intro e α x
     have h1 : ((x.1.1 : ℕ)) < x.1.2 := x.2
-    have h2 := x.1.2.isLt
     have h := hM e α x (L.ϖp ^ x.ht) (by
       show L.ϖp ^ (L.m - 1 - (x.1.2 : ℕ)) * L.ϖp ^ x.ht = L.ϖp ^ (L.m - 1 - (x.1.1 : ℕ))
       rw [← pow_add]; congr 1; unfold UnipotentCoordinates.PositiveRoot.ht; omega)

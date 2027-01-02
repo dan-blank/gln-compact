@@ -20,8 +20,7 @@ theorem damped_sums {ht : SL(n, ℂ) → ℝ} {X : ℕ → κ → Forms n} (θ :
     (step : DecaysGeometrically q u d fun j (a : SL(n, ℂ) × κ) => (ht a.1 : ℂ)⁻¹ • right a.1 (X (j + 1) a.2 - X j a.2)) : HasDecayingCoefs ht (d + (2⁻¹ - u)) fun i : ℕ × κ => X i.1 i.2 := fun L H => by
   obtain ⟨⟨B, b⟩, C, c⟩ := And.intro (first [] le_rfl L H) (step [] (by simp) L H)
   refine ⟨B + |C| / (1 - ratio u), fun ⟨j, i⟩ γ l x one nat => ?_⟩
-  have := pos γ; have := θ.1; have := sub_pos.2 θ.2; have := one_pos.trans_le one
-  replace b : ‖Tail.word l x L (right γ (X 0 i) x)‖ ≤ ht γ * (B * (1 / l ^ (d + (2⁻¹ - u)))) := by
+  have := pos γ; have := θ.1; replace b : ‖Tail.word l x L (right γ (X 0 i) x)‖ ≤ ht γ * (B * (1 / l ^ (d + (2⁻¹ - u)))) := by
     simpa [Tail.naturalDerivativeProd, abs_of_pos (pos γ), inv_mul_le_iff₀ (pos γ)] using b 0 (γ, i) l x one nat
   replace c j : ‖Tail.word l x L (right γ (X (j + 1) i - X j i) x)‖ ≤ ht γ * (C * (ratio u ^ j / l ^ (d + (2⁻¹ - u)))) := by
     simpa [Tail.naturalDerivativeProd, abs_of_pos (pos γ), inv_mul_le_iff₀ (pos γ), -map_sub] using c j (γ, i) l x one nat
@@ -89,8 +88,7 @@ theorem damped_remainder {ht : SL(n, ℂ) → ℝ} {O : ℕ → FormOperator n} 
   choose C le using fun e : Bool × Bool × Bool => third e.1 e.2.1 e.2.2 D H
   obtain ⟨B, big⟩ := Finite.exists_le C
   refine ⟨8 * B, fun ⟨j, ⟨b, k⟩, h, p, small⟩ γ l x one nat => ?_⟩
-  have := pos γ; have := one_pos.trans_le one
-  obtain ⟨Λ, eq⟩ : ∃ Λ : ExteriorFockSpace (Idx n) →L[ℂ] ℂ, ∀ V, Tail.word l x D (right γ V x) = Λ (V (rightAt γ x)) :=
+  have := pos γ; obtain ⟨Λ, eq⟩ : ∃ Λ : ExteriorFockSpace (Idx n) →L[ℂ] ℂ, ∀ V, Tail.word l x D (right γ V x) = Λ (V (rightAt γ x)) :=
     ⟨LinearMap.toContinuousLinearMap (Tail.word l x D ∘ₗ (rightF γ : _ →ₗ[ℂ] _)), fun V => by rw [right_apply]; rfl⟩
   rw [eq, Forms.smul_apply, map_smul, norm_smul, norm_inv, Complex.norm_of_nonneg (by positivity), inv_mul_le_iff₀ (by positivity)]
   refine le_of_eq_of_le (congrArg _ (by simp [remainder, toward]; ring)) (norm_taylor (fam j) ((rightAt_mem γ x).2 nat.mem) Λ (ne b k) h U fun s m => ?_)

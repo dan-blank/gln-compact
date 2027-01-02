@@ -46,7 +46,6 @@ theorem dec_one {Ω : Set ℂ} {f R : ℂ → ℂ} {q : Fm} {c : ℂ} (Z : Finse
   have := dec_pole (f := f) (insert (-c) Z) hN hp (fun z hz hZ => by
     rw [Finset.mem_insert, not_or] at hZ
     rw [h z hz hZ.2]
-    have h0 : z + c ≠ 0 := by intro h0; apply hZ.1; linear_combination h0
     rw [DLx, if_pos rfl, sub_neg_eq_add]; ring)
   simpa using this
 

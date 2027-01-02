@@ -25,14 +25,11 @@ theorem plus_poly (ha : Ana) (r : ℕ) {k : Fld} [NumberField k] [IsCMField k] {
   have hs : 0 < s := by positivity
   set δ : ℝ := s / 3 with hδdef
   have hδ : 0 < δ := by positivity
-  have hJ1 : (1 : ℝ) ≤ J + 1 := by linarith [(Nat.cast_nonneg J : (0:ℝ) ≤ J)]
   have hδθ : δ ≤ θ / 4 := by
     rw [hδdef, hsdef, div_div]
     exact div_le_div_of_nonneg_left hθ.le (by norm_num) (by nlinarith)
   set Bc : ℝ := max A 0 * max K₁ 0 * δ ^ (-(J : ℝ)) with hBc
   have hBc0 : 0 ≤ Bc := by
-    have := Real.rpow_nonneg hδ.le (-(J : ℝ))
-    have := le_max_right A 0; have := le_max_right K₁ 0
     positivity
   refine ⟨Bc * 2 ^ E, E, hE0, fun π' hπ' w hw1 hw2 => ?_⟩
   have hb41 := (ha.b41 k k' L K hS T gc hb).2 π'
@@ -101,8 +98,6 @@ theorem plus_poly (ha : Ana) (r : ℕ) {k : Fld} [NumberField k] [IsCMField k] {
           exact mul_le_mul (le_max_left _ _) (Real.rpow_le_rpow_of_nonpos hδ hρ1 (by simp))
             (Real.rpow_nonneg (by linarith) _) (le_max_right _ _)
     have hXa : 0 ≤ X ^ (max A' 0) := Real.rpow_nonneg (by linarith) _
-    have hXb : 0 ≤ X ^ (max A₁ 0) := Real.rpow_nonneg (by linarith) _
-    have hdp : 0 ≤ δ ^ (-(J : ℝ)) := Real.rpow_nonneg hδ.le _
     calc ‖g u‖ * ‖(gam Tw π u)⁻¹‖ ≤ (max A 0 * X ^ (max A' 0)) * (max K₁ 0 * δ ^ (-(J : ℝ)) * X ^ (max A₁ 0)) :=
           mul_le_mul hgu hgi (norm_nonneg _) (mul_nonneg (le_max_right _ _) hXa)
       _ = Bc * (X ^ (max A' 0) * X ^ (max A₁ 0)) := by rw [hBc]; ring

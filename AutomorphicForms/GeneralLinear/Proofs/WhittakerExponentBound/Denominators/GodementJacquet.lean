@@ -49,7 +49,6 @@ theorem exA [IsTotallyReal k] [AdeleTopologyProperties k] (v : Pl k) (μ : Measu
         rw [Multiset.mem_toFinset, Polynomial.mem_roots hQ]
         refine (Polynomial.rootMultiplicity_pos hQ).1 ?_
         have := hform w hw
-        have a1 : (0 : ℤ) ≤ (P.rootMultiplicity w⁻¹ : ℤ) := Int.natCast_nonneg _
         omega
       rw [if_pos hwF, Int.toNat_of_nonneg hpos.le, max_eq_left hpos.le]
     · have hwF : w ∉ F := fun h => hpos (Finset.mem_filter.1 h).2.2

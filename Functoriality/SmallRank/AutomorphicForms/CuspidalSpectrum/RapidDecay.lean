@@ -101,7 +101,6 @@ theorem tail {b cq B1 Ng c3 Cm s t D' nr : ℝ} {J p M n : ℕ} (b0 : 0 ≤ b) (
     have : (J : ℝ) = n * (M + p) := by rw [hJ]; push_cast; ring
     rw [this, ht]
     nlinarith [s0]
-  have B0 : 0 ≤ Real.sqrt B1 := Real.sqrt_nonneg _
   calc _ ≤ b * ((1 + Cm) * Real.exp (-(((J : ℝ) + 1) * s))) * (cq * (Real.sqrt B1 * Real.exp t ^ p) * nr) := by gcongr
     _ = b * cq * Real.sqrt B1 * (1 + Cm) * nr * (Real.exp (-(((J : ℝ) + 1) * s)) * Real.exp t ^ p) := by ring
     _ ≤ b * cq * Real.sqrt B1 * (1 + Cm) * nr * (Real.exp ((p + M) * D') * Real.exp (-(M * t))) := by gcongr
@@ -484,7 +483,6 @@ theorem pol_le_linear_siegel (h : C.DegreeSupermodularNorthcott) {N : ℕ} (hN :
     show jG (LocalHarmonicAnalysis.FlathNumberField.tG u) ∈ Q
     rwa [LocalHarmonicAnalysis.FlathNumberField.jG_tG_eq_self]
   set S₀ := ∑ k ∈ Finset.range (N + 1), |C.pol h (1 : GA K (Fin N)) k|
-  have S0 : 0 ≤ S₀ := Finset.sum_nonneg fun _ _ => abs_nonneg _
   refine ⟨S₀ + 8 * B * N, 2 * B * N + 1, by positivity, by linarith [show (0 : ℝ) ≤ B * N by positivity],
     fun y υ κ τ t hυ hκ t0 e ht k hk => ?_⟩
   set m : ℕ := ⌈t⌉₊ + 1
@@ -558,7 +556,6 @@ theorem lip_fin0 (hN : 0 < N) (z : GA K (Fin N)) (hz : z.2 = 1) :
   exact (finsum_congr this).trans finsum_zero
 theorem lip_inf (hN : 0 < N) (a : GA K (Fin N)) :
     C.lip ((a.1, 1) : GA K (Fin N)) ≤ ((Fintype.card (AutomorphicRepresentationsGL.RP K) + 2 * Fintype.card (AutomorphicRepresentationsGL.CP K)) * N : ℝ) * UnitaryConverseTheorem.hI a := by
-  have h1 := hI_ge a
   have Np : (0 : ℝ) ≤ N := Nat.cast_nonneg _
   have bR : ∀ w : AutomorphicRepresentationsGL.RP K, max 0 (Real.log (N * C.mxE ((a.1.1 w)⁻¹).val)) ≤ N * UnitaryConverseTheorem.hI a := fun w => by
     have m : C.mxE ((a.1.1 w)⁻¹).val ≤ UnitaryConverseTheorem.hI a := mxE_le_of_forall_norm_le hN fun i j => hI_inv a ▸ norm_real_entry_le a⁻¹ w i j
@@ -585,7 +582,6 @@ theorem pol_bd (hN : 1 ≤ N) {Ωc : Set (GA K (Fin N))} (hc : IsCompact Ωc) {�
   obtain ⟨B, B0, hB⟩ := C.Ch.lip_cpt C.deg1 hQ
   have L : ∀ u ∈ Q, IsDegreeChangeBounded u B := fun u hu x W => hB u hu x W
   set c1 : ℝ := (Fintype.card (AutomorphicRepresentationsGL.RP K) + 2 * Fintype.card (AutomorphicRepresentationsGL.CP K)) * N
-  have c10 : 0 ≤ c1 := by positivity
   set S0 := ∑ k ∈ Finset.range (N + 1), |C.pol C.deg2 (1 : GA K (Fin N)) k|
   have S00 : 0 ≤ S0 := Finset.sum_nonneg fun _ _ => abs_nonneg _
   have Np : (0 : ℝ) ≤ N := Nat.cast_nonneg _
@@ -644,8 +640,6 @@ theorem op_ae_eq_convolution (hf : μ D < ⊤) (m : Measurable φ) (hφ : Integr
   have : IsFiniteMeasure (μ.restrict D) := ⟨by simpa using hf⟩
   have mr := WhittakerL2Bounds.measurable_uncurry_mul_right (j := id) measurable_id f.2.1
   have hB := fun x (_ : φ x ≠ 0) => (WhittakerL2Bounds.eLpNorm_mul_right_restrict hD f.2.2.1 x).le
-  have p := WhittakerL2Bounds.pair_int hφ mr f.2.2.2.1.eLpNorm_ne_top hB (memLp_const (1 : ℂ))
-  simp only [mul_one] at p
   have mG : MemLp (fun y => ∫ g, φ g * f.1 (y * g) ∂μ) 2 (μ.restrict D) :=
     (WhittakerL2Bounds.cs hφ.1 mr hB).trans_lt (ENNReal.mul_lt_top hφ.2 f.2.2.2.1.eLpNorm_lt_top)
   have e : (Op (LC 𝒩 hD) μ φ (jH _ f)).1 = mG.toLp _ := ext_inner_left ℂ fun e => by
@@ -688,9 +682,6 @@ theorem le_two_mul_of_FT_ne_one (h2 : C.DegreeSupermodularNorthcott) {χ : ℝ �
     rw [div_le_one hT]
     unfold C.halfPolygonVector
     linarith
-  have i1 : (1 : ℝ) ≤ ((i : ℕ) : ℝ) + 1 := by
-    have : (0 : ℝ) ≤ ((i : ℕ) : ℝ) := by positivity
-    linarith
   have i2 : (1 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) - (((i : ℕ) : ℝ) + 1) := by
     have : (i : ℕ) + 1 + 1 ≤ n + 1 := by omega
     have : (((i : ℕ) + 1 + 1 : ℕ) : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by exact_mod_cast this
@@ -727,11 +718,9 @@ theorem norm_integral_cusp_form_le_exp_neg (d : LatticeDatumChoices E n) (h2 : C
   obtain ⟨c₀, c₁, c00, c11, P⟩ := pol_le_linear_siegel h2 (N := n + 1) (by omega) hω hΩ₁
   set M : ℕ := ⌈2 * c₁ * |A|⌉₊
   obtain ⟨Cc, C0, hC⟩ := H M a f ha hf subset_rfl
-  have c1p : 0 < c₁ := by linarith
   refine ⟨Cc * Real.exp (M * c₀ / c₁), by positivity, fun φ hφ g => ?_⟩
   obtain ⟨γ, hγ, υ, hυ, κ, hκ, τ, t, t0, e, ht, hb⟩ := hC φ hφ g
   set nr := (eLpNorm φ 2 (d.μ.restrict d.D)).toReal
-  have nr0 : 0 ≤ nr := ENNReal.toReal_nonneg
   have e1 : 1 ≤ Real.exp (M * c₀ / c₁) := Real.one_le_exp (by positivity)
   have tm : 0 ≤ (M : ℝ) * t := by positivity
   have e2 : Real.exp (-(M * t)) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)

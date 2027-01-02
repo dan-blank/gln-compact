@@ -97,7 +97,6 @@ theorem exists_kept [Nonempty I] : ∃ (m : ℕ) (w : Fin m → G) (A : Fin m �
     fun j => (univ.filter fun i => ∃ j' < (j : ℕ), w j' • i = w j • i)ᶜ,
     by omega, by omega, fun j => ?_, fun j j' i hj hj' h => ?_⟩
   · have := hw j j.2
-    have := j.2
     rw [compl_compl]
     omega
   · simp only [mem_compl, mem_filter, mem_univ, true_and, not_exists, not_and] at hj hj'

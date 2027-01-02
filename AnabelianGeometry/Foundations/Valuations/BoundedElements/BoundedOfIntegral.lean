@@ -22,12 +22,6 @@ theorem exists_bounded_of_isIntegralElem (p d : ℕ) [Fact p.Prime] (k : Type) [
   have hmu : 1 ≤ mu p d k w ^ E0 := one_le_pow₀ (one_le_boundingValue w)
   have hz1 : 1 < v z := lt_of_le_of_lt hmu hlt
   have hz0 : 0 < v z := lt_of_lt_of_le zero_lt_one hz1.le
-  have hn : 0 < n := by
-    by_contra h0
-    have : n = 0 := by omega
-    have hq1 : q = 1 := Polynomial.eq_one_of_monic_natDegree_zero hqm this
-    rw [hq1, eval₂_one] at hqz
-    exact one_ne_zero hqz
   have hsum := hqm.as_sum
   rw [hsum, eval₂_add, eval₂_X_pow, eval₂_finset_sum] at hqz
   have hzn : z ^ n = -∑ i ∈ Finset.range n, eval₂ (mvPolynomialToExtensionField p d k) z (C (q.coeff i) * X ^ i) := by

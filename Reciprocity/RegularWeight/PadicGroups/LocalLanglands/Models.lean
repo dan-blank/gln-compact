@@ -514,7 +514,6 @@ theorem int_of_pow {Q : ℕ} (hQ : 2 ≤ Q) (a : Qb) (h : a ^ Q = a) : IsIntegra
 theorem surj {L : Type} [Field L] (ι : Qb →+* L) {Q : ℕ} (hQ : 2 ≤ Q) (ζ : L) (h : ζ ^ Q = ζ) :
     ∃ ξ : Zb, ι ξ = ζ := by
   classical
-  have hd : (X ^ Q - X : Qb[X]).natDegree = Q := FiniteField.X_pow_card_sub_X_natDegree_eq Qb (by omega)
   have hle := Polynomial.map_roots_le_of_injective (X ^ Q - X : Qb[X]) ι.injective
   have hcard : (Polynomial.map ι (X ^ Q - X : Qb[X])).roots.card ≤ ((X ^ Q - X : Qb[X]).roots.map ι).card := by
     rw [Multiset.card_map, IsAlgClosed.card_roots_eq_natDegree (k := Qb)]
@@ -1290,7 +1289,6 @@ theorem extension_statement_of_pointAboveIsExtension (h1 : PointAboveIsExtension
   obtain ⟨f, hf, hu⟩ := WeilDeligneTheory.F.ext _ _ l2
   let E := LocalLanglandsCorrespondence.tr.eqv l2 hD hf
   have tE : AutomorphicRepresentationsGL.Ld.IsNormPreservingLocalIso E := LocalLanglandsCorrespondence.tr.tp l2 hD hf
-  have hE : ∀ a, E a = f a := fun a => rfl
   let c'' : z.K ≃+* y.K := E.symm.trans c'
   have tc : AutomorphicRepresentationsGL.Ld.IsNormPreservingLocalIso c'' := ⟨fun a => (H'.tp.nrm _).trans (tE.symm.nrm a), tE.symm.q.trans H'.tp.q⟩
   obtain ⟨e2, h6⟩ := h1 y pt' c' (e.up ι) z H' l2

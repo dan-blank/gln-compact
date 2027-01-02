@@ -182,7 +182,7 @@ theorem hn (N : ℕ) : UnlinkedBoundedSizeProperty ψ N := by
     have l3 : 3 ≤ (p :: q :: r :: t).length := by simp
     generalize p :: q :: r :: t = l at *
     have cm : l.Pairwise (IsUnlinkedPairBounded N) := (List.Pairwise.and_mem.1 (o.2.and (pairwise_add_length_le_size l))).imp fun h =>
-      ⟨o.1 _ h.1, o.1 _ h.2.1, h.2.2.1, by have := h.2.2.2; omega⟩
+      ⟨o.1 _ h.1, o.1 _ h.2.1, h.2.2.1, by omega⟩
     obtain ⟨m, m1, m2⟩ := l.toFinset.exists_max_image (fun p => ex p.1) (by simp; rintro rfl; simp at l3)
     have pm := (List.filter_append_perm (fun p => decide (ex p.1 = ex m.1)) l).symm
     have cm' := (pm.pairwise_iff fun h => ⟨h.2.1, h.1, h.2.2.1.symm, by have := h.2.2.2; omega⟩).1 cm
@@ -223,7 +223,7 @@ theorem comm_of (C : DescendingProductExponents.CuspIrr) (K : GKg) : Comm := fun
   have e : ClassEmbedsInProduct (cl (AutomorphicRepresentationsGL.parabolicProduct β π)) (l.map (Q ψ)) :=
     ⟨n, _, β, π, gi, rfl, d, (emb_of (AutomorphicComparison.rightInvariant_parabolicInducedSpace β π 0)).2 ⟨LinearMap.id, fun _ _ _ => rfl, Function.injective_id⟩⟩
   have cm : l.Pairwise (IsUnlinkedPairBounded (sz l + 2)) := (List.Pairwise.and_mem.1 (o.2.and (pairwise_add_length_le_size l))).imp fun h =>
-    ⟨o.1 _ h.1, o.1 _ h.2.1, h.2.2.1, by have := h.2.2.2; omega⟩
+    ⟨o.1 _ h.1, o.1 _ h.2.1, h.2.2.1, by omega⟩
   exact le_of_emb _ (LinkedSegments.ClassEmbedsInProduct.any gi (⟨g', e'⟩ : Dat β' π' _) (embeds_of_perm_of_pairwise_unlinked H (hn H _) p2.symm cm [] e))
 theorem gelfand_kazhdan_generic_holds : GKg := fun _ _ _ _ _ => DescendingProductExponents.gelfand_kazhdan_generic_dual
 theorem hy (G : GoodPsi x ψ) : RankOneResults x ψ := ⟨G, DescendingProductExponents.cuspIrr, gelfand_kazhdan_generic_holds⟩

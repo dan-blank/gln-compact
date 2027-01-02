@@ -132,7 +132,6 @@ theorem core' (Ps : Multiset (PadicAlgCl p)) (f c0 : ℕ) (hf : 0 < f) (hc : 0 <
 theorem slope_shift (P : PadicAlgCl p) (f c0 : ℕ) (hf : 0 < f) (hP : P ≠ 0) :
     Real.logb p ‖((p : PadicAlgCl p) ^ (f * c0))⁻¹ * P‖ / f = Real.logb p ‖P‖ / f + c0 := by
   have hp : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  have hp0 : (0 : ℝ) < p := by linarith
   have hf' : (f : ℝ) ≠ 0 := by exact_mod_cast hf.ne'
   have ht : 0 < ‖P‖ := norm_pos_iff.2 hP
   rw [norm_mul, norm_inv, norm_pow, norm_p, inv_pow, inv_inv, Real.logb_mul (by positivity) ht.ne',

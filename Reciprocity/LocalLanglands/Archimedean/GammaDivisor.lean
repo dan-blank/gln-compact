@@ -143,7 +143,7 @@ theorem strip (μ : Multiset ℂ) : ∃ (d : ℂ → ℤ) (B : ℝ), HasDiv (Gam
 theorem unique (μ μ' : Multiset ℂ) (d : ℂ → ℤ) (h : ∀ x ∈ μ, 0 ≤ x.re) (h' : ∀ x ∈ μ', 0 ≤ x.re) (H : HasDiv (GammaRealQuotient μ) d) (H' : HasDiv (GammaRealQuotient μ') d) : μ = μ' := by
   have key : ∀ ν : Multiset ℂ, (∀ x ∈ ν, 0 ≤ x.re) → HasDiv (GammaRealQuotient ν) d → ∀ s, GammaZeroOrder ν s = if 0 < s.re then 0 else d s := fun ν hν Hν s => by
     split_ifs with hs
-    · exact gammaZeroOrder_eq_zero fun x hx hh => by have := hh.2; have := hν x hx; simp at *; linarith
+    · exact gammaZeroOrder_eq_zero fun x hx hh => by have := hν x hx; simp at *; linarith
     · have e : d s = GammaZeroOrder ν s - GammaPoleOrder ν s := WithTop.coe_injective ((Hν.2 s).symm.trans ((hasDiv_gammaRealQuotient ν).2 s))
       rw [e, Dp_zero fun x hx hh => by have h2 := hh.2; have h3 := hν x hx; simp at h2; linarith, sub_zero]
   ext a

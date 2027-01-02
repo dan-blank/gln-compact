@@ -30,7 +30,6 @@ theorem locAlg {U V : Type} [CommRing U] [CommRing V] [Algebra O U] [Algebra O V
 
 theorem exists_gen {I : Ideal (Ser O τ)} [IsCNL (Ser O τ ⧸ I)] :
     ∃ (m : ℕ) (z : Fin m → Ser O τ), (∀ i, z i ∈ maximalIdeal _) ∧ ∀ r, ∃ g : Ser O (Fin m), r - Ser.ev O z g ∈ I := by
-  have hI : I ≠ ⊤ := Ideal.Quotient.nontrivial_iff.1 inferInstance
   have : IsLocalHom (Ideal.Quotient.mk I) := IsLocalHom.of_surjective _ mk_surjective
   obtain ⟨m, π, s, c⟩ := Smo.exists_pres (algebraMap O (Ser O τ ⧸ I)) (mk_surjective.forall.2 fun r =>
     ⟨Ser.const O r, by rw [← Ideal.Quotient.mk_algebraMap, ← map_sub]; exact map_nonunit _ _ (Ser.sub_const_mem_max r)⟩)

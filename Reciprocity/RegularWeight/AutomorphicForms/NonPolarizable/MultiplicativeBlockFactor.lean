@@ -226,7 +226,6 @@ variable {F : Fld} [NumberField F] [IsCMField F] {b c : ℕ} {S : Finset (Pl F)}
 
 theorem cne (i : Fin b) (j : Fin c) : Fin.castAdd c i ≠ Fin.natAdd b j := fun h => by
   have h1 := congrArg Fin.val h
-  have h2 := i.isLt
   simp only [Fin.val_castAdd, Fin.val_natAdd] at h1
   omega
 

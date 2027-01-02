@@ -32,7 +32,6 @@ theorem main (hWG : WGaugeUSt) (hHB : HaarBallSt) (hSupp : SplitOrbitalIntegrand
   obtain ⟨κ, hκ⟩ := hSupp G m r' hmr Q
   obtain ⟨γ, hγ⟩ := hHB Q.x Q.D
   have hq : 1 < (Q.x.q : ℝ) := q_gt Q.x
-  have hq0 : 0 < (Q.x.q : ℝ) := by linarith
   obtain ⟨γ', hγ'd⟩ : ∃ t : ℝ, t = |γ| + 1 := ⟨_, rfl⟩
   have hγ'1 : 1 ≤ γ' := by have := abs_nonneg γ; linarith
   have hball : ∀ j : ℕ, Q.D.dx {a : Q.x.K | ‖a‖ ≤ (Q.x.q : ℝ) ^ j} ≤ ENNReal.ofReal (γ' ^ (j + 1)) := by
@@ -89,7 +88,6 @@ theorem main (hWG : WGaugeUSt) (hHB : HaarBallSt) (hSupp : SplitOrbitalIntegrand
     rw [lintegral_tsum (fun μ₂ => (measurable_const.indicator (hZm μ₁ μ₂)).aemeasurable)]
     exact tsum_congr fun μ₂ => lintegral_indicator_const (hZm μ₁ μ₂) _
   rw [tsum_congr hin]
-  have hqc0 : 0 ≤ (‖(2 : Q.x.K) * Q.dv‖ ^ (-(1 / 2 : ℝ))) := by positivity
   refine series_fin r' _ ((|dk0| * |dk0| * B * (‖(2 : Q.x.K) * Q.dv‖ ^ (-(1 / 2 : ℝ))) ^ Fintype.card (QL.TA (m + 1) (r' + 1)) * C₁ * C₂ * γ' ^ ((β + 1) * (Fintype.card (QL.TA (m + 1) (r' + 1)) + 2 * Fintype.card (QL.UpperTriangularTailIndex (m + 1) (r' + 1)) + 2 * Fintype.card (Fin (r' + 1) × Fin (m + 1 - (r' + 1) - 1)) + 2 * (r' + 1)))) * (Q.x.q : ℝ) ^ ((ConeInequalityConstant r' (m + 1) c₁ c₂ β : ℝ) * σ / K)) ?_
   intro μ₁ μ₂
   split_ifs with hG

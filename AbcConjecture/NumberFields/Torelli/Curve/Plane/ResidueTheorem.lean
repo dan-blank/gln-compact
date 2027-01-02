@@ -87,7 +87,6 @@ theorem circleIntegral_eq_sum_planeResidue {s : ℝ} (hs : 0 < s) (T : Finset �
     Plane_circle_sum T P hs.le hPc, zero_add]
   rw [Finset.sum_congr rfl fun u hu => Plane_circle_polar (hT hu) (hH u hu).1,
     Finset.sum_congr rfl fun u hu => hres u hu, ← Finset.mul_sum]
-  have : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]
   field_simp
 
 end AbcNumberFields.Torelli

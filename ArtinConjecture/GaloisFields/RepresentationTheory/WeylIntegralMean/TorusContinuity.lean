@@ -105,7 +105,6 @@ theorem norm_tSp {n : ℕ} (θ : Fin n → ℝ) (a : Fin (2 * n + 1)) : ‖Artin
 
 theorem tSp_pair {n : ℕ} (θ : Fin n → ℝ) (a b : Fin (2 * n + 1)) (h : a.val + b.val = 2 * n + 1) :
     ArtinGalois.BaseChangeLemmaOfInputs.tSp (ep θ) a * ArtinGalois.BaseChangeLemmaOfInputs.tSp (ep θ) b = 1 := by
-  have ha := a.isLt; have hb := b.isLt
   unfold ArtinGalois.BaseChangeLemmaOfInputs.tSp
   by_cases ha0 : a.val = 0
   · omega

@@ -70,7 +70,6 @@ lemma ev_S (N a : ℕ) (Cκ ε : ℝ) (hε : 0 < ε) : ∀ᶠ T : ℝ in atTop,
         apply mul_le_mul (mul_le_mul_of_nonneg_right (le_abs_self _) hA) hfl (by positivity) (by positivity)
     _ ≤ |Cκ| * (2 + (3 * a + 4) * N) * y ^ 3 := by
         have e1 : (2 + (3 * a + 4) * (N * y)) * y ^ 2 ≤ (2 + (3 * a + 4) * N) * y ^ 3 := by
-          have : (0:ℝ) ≤ (3 * a + 4) * N := by positivity
           have hy3 : y ^ 2 ≤ y ^ 3 := pow_le_pow_right₀ hT (by norm_num)
           nlinarith
         calc |Cκ| * (2 + (3 * a + 4) * (N * y)) * y ^ 2 = |Cκ| * ((2 + (3 * a + 4) * (N * y)) * y ^ 2) := by ring
@@ -205,7 +204,6 @@ lemma ev_tau (N : ℕ) (ε : ℝ) (hε0 : 0 < ε) (hε : ε ≤ 1 / 60) (A1 : �
       _ ≤ _ := div_le_div_of_nonneg_left (by positivity) (by positivity) hden
   have hfin : T * TAU * (T ^ (ε / 10)) ^ 200 ≤ 1 := by
     rw [rpow_div_ten_pow_two_hundred T ε hT0]
-    have htauNonneg : 0 ≤ TAU := by rw [hTAU]; positivity
     calc T * TAU * T ^ (20 * ε) ≤ T * (8 * (1 + Kc) ^ 3 * T ^ (3 * q + 2) / T ^ (ε * L)) * T ^ (20 * ε) := by
           gcongr
       _ = 8 * (1 + Kc) ^ 3 * T ^ ((1 : ℝ) + (3 * q + 2) - ε * L + 20 * ε) := by

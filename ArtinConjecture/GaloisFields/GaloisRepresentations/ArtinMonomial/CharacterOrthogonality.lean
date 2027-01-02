@@ -77,13 +77,12 @@ theorem orth_one (hG : CharactersWithLocalConditions.GalOver F L) {η η' : AbsG
   haveI := lev_normal hG
   haveI := lev_fin F L
   haveI := Fintype.ofFinite (Gal F ⧸ lev F L)
-  have hΓ : (Nat.card (Gal F ⧸ lev F L) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 Nat.card_pos.ne'
   have hm : ∀ g ∈ Gal F, chi η' g * star (chi η' g) = 1 := fun g hg => by
     rw [(chi_unit hG h' h1' hg).1, ← chi_pow h' hg (inv_mem hg), mul_inv_cancel]
     simp [chi, rho_one η' h']
   split_ifs with he
   · rw [avg_congr (g := fun _ => 1) fun g hg => by rw [he g hg, hm g hg]]
-    simp [avg, finsum_eq_sum_of_fintype, ← Nat.card_eq_fintype_card, div_self hΓ]
+    simp [avg, finsum_eq_sum_of_fintype, ← Nat.card_eq_fintype_card]
   · push_neg at he
     obtain ⟨a, ha, hne⟩ := he
     let ψ : Gal F ⧸ lev F L → ℂ := fun x => chi η (x.out : AbsGaloisRat) * star (chi η' (x.out : AbsGaloisRat))

@@ -355,9 +355,6 @@ theorem hom_eq_of_weak_approximation {d : ℕ}
     refine ⟨fun a b => ?_, fun a b => ?_⟩
     · exact ((Set.mem_iInter.1 (Set.mem_iInter.1 hhV0 a) b)).1
     · exact ((Set.mem_iInter.1 (Set.mem_iInter.1 hhV0 a) b)).2
-  have hh'i : ∀ w : Pl k, (p : 𝓞 k) ∈ w.asIdeal → prW w (h'⁻¹).1 = 1 := by
-    intro w hw
-    rw [show (h'⁻¹).1 = (h'.1)⁻¹ from rfl, map_inv, hh' w hw, inv_one]
   have e1 : F1 g = F1 (rationalUnitaryInclusion γ) * F1 h := by rw [hg, map_mul, map_mul, hoff1 h' hh', Matrix.mul_one]
   have e2 : F2 g = F1 (rationalUnitaryInclusion γ) * F2 h := by rw [hg, map_mul, map_mul, hoff2 h' hh', Matrix.mul_one, hrat]
   have e3 : F1 (rationalUnitaryInclusion γ) = F1 g * F1 h⁻¹ := by

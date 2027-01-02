@@ -43,7 +43,6 @@ theorem ser_bd (Tw : Tower k) (Sig : Finset (RamanujanSelberg.Pl k)) (a : Dat k)
     (ha : ∀ w m, 0 < m → ‖a w m‖ ≤ Cb * RamanujanSelberg.q w ^ ((m : ℝ) / 2)) (u : ℂ) (p : PS Tw) :
     ‖ser Tw Sig a t u p‖ ≤ N * Cb * RamanujanSelberg.q p.1.1 ^ (-(u.re * (p.2 + 1))) := by
   have hq := qpos p.1.1
-  have hq1 := one_lt_residueCard₁₈ p.1.1
   unfold ser
   split_ifs
   · simp only [norm_zero]; positivity

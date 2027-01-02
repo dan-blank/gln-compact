@@ -336,7 +336,6 @@ theorem casselman_exists_map_principal_series_quotient (cn : CasselmanJacquetNon
     (fun f g u => pairing_one_add_left f.2.1 g.2.1 (S1 u).1) (fun z f u => pairing_one_smul_left z)
     (fun f u v => (pr_one_congr_on_KU (fun _ _ => rfl) fun k hk => by simp [S2 _ k hk]).trans (pairing_one_add_right f.2.1 (S1 u).1 (S1 v).1))
     (fun z f u => (pr_one_congr_on_KU (fun _ _ => rfl) fun k hk => by simp [S2 _ k hk]).trans (pairing_one_smul_right z))
-  have Ba : ∀ f u, B f u = pr f.1 (S u) 1 := fun _ _ => rfl
   have BK : ∀ (f : P) k (hk : k ∈ UnitaryMaximalCompact 𝕜 (Fin n)) u, B ⟨_, rightTranslate_mem_principalSeriesKFinite f.2 hk⟩ u = B f (kLin σ (inv_mem hk) u) := fun f k hk u =>
     (pairing_one_rightTranslate hk).trans (pr_one_congr_on_KU (fun _ _ => rfl) fun x hx => by
       rw [S2 _ x hx, k_mul]; exact S2 _ _ _)

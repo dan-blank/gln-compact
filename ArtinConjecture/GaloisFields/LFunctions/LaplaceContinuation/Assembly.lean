@@ -176,7 +176,6 @@ theorem assemble (hL : Lap) (hG : Glue) (hC : CondGe) (hAp : AsaiUniformBound) (
   have hxE : ∀ a : ℝ, a ≤ E → x ^ a ≤ x ^ E := fun a ha => Real.rpow_le_rpow_of_exponent_le hcond ha
   have hxE' : ∀ a : ℝ, x ^ a ≤ x ^ |a| := fun a => Real.rpow_le_rpow_of_exponent_le hcond (le_abs_self a)
   have hν := hJetProductMassStatement π hπ
-  have hν0 : 0 ≤ ((Ω'.ν ![π]) Set.univ).toReal := ENNReal.toReal_nonneg
   have hR' := hRes π hrk
   have t1 : (W0 T Tw n gc).Res π * Kap * ((Ω'.ν ![π]) Set.univ).toReal ≤ |Kr| * |Kap| * |Km| * x ^ E := by
     have a1 : (W0 T Tw n gc).Res π ≤ |Kr| * x ^ |Ar| := le_trans hR' (by
@@ -187,8 +186,6 @@ theorem assemble (hL : Lap) (hG : Glue) (hC : CondGe) (hAp : AsaiUniformBound) (
         _ ≤ |Km| * x ^ |Am| := mul_le_mul_of_nonneg_left (hxE' Am) (abs_nonneg _))
     have a3 : x ^ |Ar| * x ^ |Am| ≤ x ^ E := by
       rw [← Real.rpow_add (by linarith)]; apply hxE; simp only [E]; linarith [abs_nonneg Ac]
-    have p1 : 0 ≤ x ^ |Ar| := Real.rpow_nonneg hx0 _
-    have p2 : 0 ≤ x ^ |Am| := Real.rpow_nonneg hx0 _
     calc (W0 T Tw n gc).Res π * Kap * ((Ω'.ν ![π]) Set.univ).toReal
         ≤ (|Kr| * x ^ |Ar|) * Kap * (|Km| * x ^ |Am|) := by gcongr
       _ = |Kr| * |Kap| * |Km| * (x ^ |Ar| * x ^ |Am|) := by rw [abs_of_nonneg hKap0]; ring
@@ -198,7 +195,6 @@ theorem assemble (hL : Lap) (hG : Glue) (hC : CondGe) (hAp : AsaiUniformBound) (
       _ ≤ |Kc| * x ^ E := mul_le_mul_of_nonneg_left
           (hxE Ac (by simp only [E]; linarith [le_abs_self Ac, abs_nonneg Ar, abs_nonneg Am])) (abs_nonneg _)
   have t3 : y ^ (|Ac| + 2) ≤ y ^ E := Real.rpow_le_rpow_of_exponent_le hy (by simp only [E]; linarith [abs_nonneg Ar, abs_nonneg Am])
-  have p3 : 0 ≤ y ^ (|Ac| + 2) := Real.rpow_nonneg hy0 _
   rw [Real.mul_rpow hx0 hy0]
   calc c₀ * ((W0 T Tw n gc).Res π * Kap * ((Ω'.ν ![π]) Set.univ).toReal + Kc * x ^ Ac) * y ^ (|Ac| + 2)
       ≤ c₀ * (|Kr| * |Kap| * |Km| * x ^ E + |Kc| * x ^ E) * y ^ (|Ac| + 2) := by gcongr

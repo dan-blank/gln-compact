@@ -347,7 +347,6 @@ theorem main [IsSt p R] (X : Side p K) (δ : Fin N → (Af K)ˣ →* Rˣ) (h : I
   have hW : ∀ σ : ι → Equiv.Perm (Fin N),
       π (D.1 (op p g R (weylElementAtPrimes N g σ) c)) = π ((semiDisc (fun j => T1 j ∘ (σ j).symm) x : A).1 c) := fun σ => by
     let W := op p g R (weylElementAtPrimes N g σ)
-    let L : A → Prop := fun _ => True
     let f := MvPolynomial.aeval (R := R) fun a : ι × Fin N => T1 a.1 a.2
     let f' := MvPolynomial.aeval (R := R) fun a : ι × Fin N => T1 a.1 ((σ a.1).symm a.2)
     have comm : ∀ P, (f P).1 * W = W * (f' P).1 := fun P => by

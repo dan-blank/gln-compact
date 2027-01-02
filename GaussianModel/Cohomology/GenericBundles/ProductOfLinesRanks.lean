@@ -53,7 +53,7 @@ theorem Added.insert {I : Finset (Fin r)} {k} (mem : k ∈ I) (ih : Added R (I.e
   have p := pos.add mem fam L S add
   refine ⟨σ, h, p, fun z θ t c m l u => ?_⟩
   have sum := add_sum_erase I (fun i => low (z i) + π) mem
-  have := top_lt (z k); have := low_neg (z k); have := top_nonneg (z k)
+  have := top_lt (z k); have := top_nonneg (z k)
   have m₀ (i) : (if i ∈ I.erase k then 0 else -1) ≤ (t - Pi.single k 1 : Fin r → ℤ) i ∧ (t - Pi.single k 1 : Fin r → ℤ) i ≤ 0 := by
     have := m i; clear * - this mem; simp [Pi.single_apply]; grind
   have m₁ (i) : (if i ∈ I.erase k then 0 else -1) ≤ t i ∧ t i ≤ 0 := by have := m i; clear * - this; grind

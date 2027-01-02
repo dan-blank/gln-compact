@@ -95,7 +95,6 @@ theorem lem13b : DiscreteSeriesCoefficientBound := by
   have a2 : c ^ (1 + κ) * Real.exp (-weylVectorEval H * (1 + κ)) ≤ SymplecticTransfer.HarishChandraXi (SymplecticTransfer.dgR H) ^ (1 + κ) := by
     rw [Real.exp_mul, ← Real.mul_rpow hc.le (Real.exp_pos _).le]
     exact Real.rpow_le_rpow (by positivity) (hl H hH) (by linarith)
-  have c0 : 0 < c ^ (1 + κ) := Real.rpow_pos_of_pos hc _
   calc _ ≤ |C| * Real.exp (-κ₁ * weylVectorEval H - weylVectorEval H) *
         (q.factorial / δ ^ q * Real.exp δ * Real.exp (δ * weylVectorEval H)) := by
         gcongr; exact le_abs_self C

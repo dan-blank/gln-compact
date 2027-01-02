@@ -12,7 +12,6 @@ variable {p : ℕ} [Fact p.Prime] {G : Subgroup GQ} {S : Set QPlace} {f k χ : G
 theorem norm_char {K : IntermediateField ℚ Qb} [NumberField K] (h : IsChar K.fixingSubgroup S χ) {g : GQ}
     (hg : g ∈ K.fixingSubgroup) : ‖χ g‖ = 1 := by
   obtain ⟨C, hC⟩ := ((IntermediateField.fixingSubgroup_isClosed K).isCompact.image_of_continuousOn h.cont).isBounded.exists_norm_le
-  have hp : ∀ n : ℕ, χ (g ^ n) = χ g ^ n := PartialLFunctionIdentity.char_pow h hg
   have le : ∀ x ∈ K.fixingSubgroup, ‖χ x‖ ≤ 1 := fun x hx => le_of_not_gt fun lt => by
     obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt C lt
     have := hC _ ⟨x ^ n, pow_mem hx n, rfl⟩

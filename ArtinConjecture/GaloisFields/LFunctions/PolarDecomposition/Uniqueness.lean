@@ -63,10 +63,8 @@ theorem uniqueness_of_size_bounds (hW : W.Ax c) (hS : ArtinGalois.A6.Symm) {M : 
     obtain ⟨e1, e2⟩ := h41 _ _ _ _ _ (fr _ _ _ f1 f1' f2') (reg _ _ g1 g2 _ (by simp) _ (by simp)) a1 a2
     rw [e1, e2]
   · subst e
-    obtain ⟨e1, e2⟩ := h41 _ _ _ _ _ (fr _ _ _ f1 f1' f2) (reg _ _ g1 g2 _ (by simp) _ (by simp)) a1 b2
     exact absurd hM1 (ch1.1 hM2)
   · subst e
-    obtain ⟨e1, e2⟩ := h41 _ _ _ _ _ (fr _ _ _ f1' f1 f2') (reg _ _ g1 g2 _ (by simp) _ (by simp)) b1 a2
     exact absurd hM2 (ch2.1 hM1)
   · subst e
     obtain ⟨e1, e2⟩ := h41 _ _ _ _ _ (fr _ _ _ f1' f1 f2) (reg _ _ g1 g2 _ (by simp) _ (by simp)) b1 b2

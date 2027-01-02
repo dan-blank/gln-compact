@@ -246,8 +246,7 @@ theorem exists_sub_single_pos (u : Fin (n + 1) →₀ ℕ) (i : Fin (n + 1)) (hi
   by_cases h2 : 2 ≤ u i
   · refine ⟨i, hi, ?_⟩
     simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_eq_same]; omega
-  · have hui : u i = 1 := by omega
-    have hsum : u i + ∑ k ∈ Finset.univ.erase i, u k = u.degree := by
+  · have hsum : u i + ∑ k ∈ Finset.univ.erase i, u k = u.degree := by
       rw [Finsupp.degree_eq_sum]; exact Finset.add_sum_erase _ _ (Finset.mem_univ i)
     have hne : ∑ k ∈ Finset.univ.erase i, u k ≠ 0 := by omega
     obtain ⟨k, hk, hk0⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne
@@ -426,7 +425,6 @@ theorem Bplus_union_shift (w j δ : ℕ) (hj : j < n + 1) (hjw : j + 1 ≤ w)
       · have := degree_sub_single n u i hi; omega
       · simp only [Finsupp.coe_tsub, Pi.sub_apply, hsupp k hk, Nat.zero_sub]
     ·
-      have hu : u - var n j hj + var n j hj = u := sub_var_add_var n hj u h1
       refine ⟨⟨?_, fun i hi => ?_⟩, fun i hi => ?_⟩
       · have := degree_sub_var n hj u h1; omega
       · have h0 := hsupp i (by omega)

@@ -55,7 +55,7 @@ theorem mem_closedCone_of_mem {F : Finset E} {v : E} (hv : v ∈ F) : v ∈ Clos
   closedCone_mono (Finset.singleton_subset_iff.2 hv) ⟨1, by simp, by simp⟩
 
 theorem barycentre_mem_PC {F : Finset E} (h : F.Nonempty) : bc F ∈ PositiveCone₂ F :=
-  ⟨fun _ => (F.card : ℝ)⁻¹, fun v _ => by have := h.card_pos; positivity, rfl⟩
+  ⟨fun _ => (F.card : ℝ)⁻¹, fun v _ => by positivity, rfl⟩
 
 theorem mem_span_of_mem_closedCone {F : Finset E} {x : E} (h : x ∈ ClosedCone F) : x ∈ Submodule.span ℝ (↑F : Set E) := by
   obtain ⟨w, _, rfl⟩ := h

@@ -61,8 +61,6 @@ theorem period_frobenius_eigenvector (hC3 : C3) (hBd : Bd) (hG4 : G4) {l f : ℕ
     · simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe]
       rw [← LinearMap.comp_apply, hj i σ hσ, LinearMap.comp_apply]
       exact h3 σ hσ
-  have hJ := (hBd l f k ρ R M J P g (fun i : J => (E.V.lg (0, 0)).comp (j i).toAddMonoidHom) hg hPeE hLiJ).1
-  rw [Fintype.card_coe] at hJ
   have hnot : ¬ P.PeriodsIndependent (fun o : Option J => Option.casesOn' o w (fun i : J => (E.V.lg (0, 0)).comp (j i).toAddMonoidHom)) := by
     intro hL
     have h2 := (hBd l f k ρ R M (Option J) P g _ hg (fun o => by

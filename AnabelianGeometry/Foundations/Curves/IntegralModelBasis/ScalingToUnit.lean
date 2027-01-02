@@ -93,7 +93,6 @@ theorem LtL_holds {l : ℕ} [Fact l.Prime] {Ω κ F : Type} [Field Ω] [Field κ
   have key : ∀ j k, j ∈ P.support → k ∈ P.support → j < k → v (T k) = v (T j) →
       ∃ n, 0 < n ∧ ∃ e : Ω, v a ^ n = v (algebraMap Ω F e) := by
     intro j k hj hk hjk he
-    have hcj : P.coeff j ≠ 0 := mem_support_iff.1 hj
     have hck : P.coeff k ≠ 0 := mem_support_iff.1 hk
     obtain ⟨e, he'⟩ := hK (P.coeff j / P.coeff k)
     refine ⟨k - j, Nat.sub_pos_of_lt hjk, e, ?_⟩
@@ -115,8 +114,6 @@ theorem LtL_holds {l : ℕ} [Fact l.Prime] {Ω κ F : Type} [Field Ω] [Field κ
   have hda : v (algebraMap Ω F d) = v a := by
     apply LtL_powinj hn.ne'
     rw [he, ← hd, map_pow, map_pow]
-  have hd0 : d ≠ 0 := by
-    rintro rfl; rw [map_zero, map_zero] at hda; exact hva hda.symm
   refine ⟨d⁻¹, ?_⟩
   rw [map_mul, map_inv₀, map_inv₀, hda, inv_mul_cancel₀ hva]
 

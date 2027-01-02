@@ -37,8 +37,7 @@ private theorem h0_quot {A B : L.Sub ι} {Q : L.Sub Unit} {b : ℝ} (s : IsSubbu
   have d := p.ht_eq
   have d' := p'.ht_eq
   have z (Y Y' : L.Sub ι) : h1 Y Y' (a + b) = h0 Y Y' (a + b) - (ht Y - ht Y' + (a + b) * (rk Y' - rk Y)) := by linarith [h0_sub_h1 Y Y' (a + b)]
-  have n := h1_nonneg (isSubbundlePair_bot x) (a + b)
-  simp only [z, r] at a₂ a₄ n ⊢
+  simp only [z, r] at a₂ a₄ ⊢
   simp [rk_bot] at d d'
   rw [abs_le]; constructor <;> linarith
 

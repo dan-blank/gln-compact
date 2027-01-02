@@ -94,7 +94,6 @@ theorem solution
   change AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj _ L' R 𝓡 _
     (θ' ≫ Proj.map (AlgebraicGeometry.GradedOAlgebra.CompProjMap.ϑg 𝓡 𝓡' ϑ hϑdeg) hirr)
   set ϑg := AlgebraicGeometry.GradedOAlgebra.CompProjMap.ϑg 𝓡 𝓡' ϑ hϑdeg with hϑg
-  have hϑg_apply : ∀ x, ϑg x = ϑ x := fun x => rfl
   refine ⟨?_, ?_, ?_⟩
   ·
     rw [Category.assoc, AlgebraicGeometry.GradedOAlgebra.CompProjMap.w 𝓡 𝓡' ϑ hϑdeg hirr,
@@ -115,8 +114,6 @@ theorem solution
         = ⟨((⟨ϑ σ, hσ'⟩ : 𝓡' n) : R') ^ k, SetLike.pow_mem_graded k hσ'⟩ :=
       Subtype.ext (map_pow ϑ _ _)
 
-    have hV : (θ' ≫ Proj.map ϑg hirr) ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R)
-        = θ' ⁻¹ᵁ Proj.basicOpen 𝓡' ((⟨ϑ σ, hσ'⟩ : 𝓡' n) : R') := rfl
 
     have happ : (θ' ≫ Proj.map ϑg hirr).appLE (Proj.basicOpen 𝓡 (σ : R))
           ((θ' ≫ Proj.map ϑg hirr) ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R)) le_rfl

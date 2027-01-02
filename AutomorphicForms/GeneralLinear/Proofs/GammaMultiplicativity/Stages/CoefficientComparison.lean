@@ -66,7 +66,7 @@ theorem coef (A : ℤ → ℂ) (e₀ : ℤ) (hA : ∀ e < e₀, A e = 0) {N N' :
     have a0 := neg_abs_le e₀
     have hMz : (M : ℤ) = |e₀| + ∑ i, |m i| + ∑ i, |m' i| := by
       rw [hM]; exact Int.toNat_of_nonneg (by have := abs_nonneg e₀; omega)
-    rw [hA e (by have := abs_nonneg e₀; omega)]
+    rw [hA e (by omega)]
     have t1 : ∑ i, (if m i ≤ e then b i (e - m i).toNat else 0) = 0 := sum_eq_zero fun i _ => by
       rw [if_neg]; have := s1 i; have := neg_abs_le (m i); have := abs_nonneg e₀; omega
     have t2 : ∑ i, (if m' i = e then d i else 0) = 0 := sum_eq_zero fun i _ => by

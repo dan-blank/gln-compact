@@ -60,7 +60,6 @@ theorem scale {ι : Type} [Fintype ι] (w : ι → K) (hw : w ≠ 0) :
     exact (map_eq_zero _).1 (le_antisymm this zero_le)
   refine ⟨(w i0)⁻¹, inv_ne_zero hne, fun i => ?_, i0, inv_mul_cancel₀ hne⟩
   rw [← O.valuation_le_one_iff, map_mul, map_inv₀]
-  have h0 : O.valuation (w i0) ≠ 0 := (map_ne_zero _).2 hne
   exact inv_mul_le_one_of_le₀ (hi0 i (Finset.mem_univ _)) zero_le
 end
 end PhiModuleTheory.UniformizerMultiples
@@ -337,7 +336,6 @@ theorem isBlockUpperTriangularGL_apply_eq_zero {y : GL (Fin (2 * m)) K} (hy : Is
   obtain ⟨b, i, rfl⟩ := posB_surj r
   obtain ⟨b', j, rfl⟩ := posB_surj c
   have hi := i.2
-  have hj := j.2
   cases b
   · exfalso; have : ((posB m false i : Fin (2 * m)) : ℕ) = i := by simp [posB]
     omega
@@ -934,10 +932,6 @@ theorem cell_stable_of_localIwahori (hLI : T.LocalIwahoriFactorisation) : T.Cell
     by rw [sub_mul, one_mul, mul_add, mul_one, hNN v, add_zero, add_sub_cancel_right]⟩
   have hn1 : ∀ v, (n' v).val = 1 + N v := fun v => rfl
   have hn2 : ∀ v, ((n' v)⁻¹).val = 1 - N v := fun v => rfl
-  have hNd : ∀ v (i : Fin (2 * m)), N v i i = 0 := by
-    intro v i; by_cases hi : i ∈ (c v).1
-    · exact hNl v i i hi
-    · exact hNr v i i hi
   have hn'I : n' ∈ L.SemilocalIwahoriSubgroup (2 * m) := by
     refine (hIw _).2 fun v i j => ⟨?_, ?_, ?_⟩
     · rw [hn1, Matrix.add_apply]; exact add_mem (by rw [Matrix.one_apply]; split_ifs <;> simp) (hNO v i j)
@@ -1153,7 +1147,6 @@ theorem lowerTriangular_of_iwahoriFactorization {Kp Km : Subgroup (L.G N)} (hF :
   rw [conj_tor_inv] at h1
   refine mem_mono L v _ _ _ ?_ h1
   have : ((i : ℕ) : ℤ) + 1 ≤ (j : ℕ) := by exact_mod_cast hij'
-  have hn : (0 : ℤ) ≤ n := by positivity
   nlinarith
 theorem conj_mem {β : L.V → Fin N → Bool} (e : L.V → Fin N → ℤ)
     (he : ∀ v a b, ¬ (β v a = true ∧ β v b = false) → 0 ≤ e v a - e v b)
@@ -1700,7 +1693,6 @@ theorem sign_orientedCell_eq_zero_iff (v : L.V) (a b : Fin (2 * m)) :
 
 theorem sign_orientedCell_of_lt (v : L.V) (a b : Fin (2 * m)) (hab : a < b) :
     (o v = true → sgn m (cO L m o v).1 a b ≤ 0) ∧ (o v = false → 0 ≤ sgn m (cO L m o v).1 a b) := by
-  have hab' : (a : ℕ) < b := hab
   simp only [sgn, mem_orientedCell_iff]
   cases o v <;> by_cases ha : (a : ℕ) < m <;> by_cases hb : (b : ℕ) < m <;> simp [ha, hb] <;> omega
 

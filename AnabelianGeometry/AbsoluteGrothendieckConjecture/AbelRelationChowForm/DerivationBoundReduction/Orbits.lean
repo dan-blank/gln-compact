@@ -67,12 +67,10 @@ theorem natDegree_le_card_orbit {CC : Type} [NontriviallyNormedField CC] [IsUltr
     (hmin : ∀ q : CC[X], q ≠ 0 → (∀ n, q.coeff n ∈ K) → q.eval x = 0 → F.natDegree ≤ q.natDegree)
     (s : Finset CC) (hs : ∀ σ : isometricAutFixing K, σ.1 x ∈ s) : F.natDegree ≤ s.card := by
   classical
-  let K' : Type := K
   have hal : IsAlgebraic K x := GaussFieldAbelConverse.Mx.isAlgebraic_of_isAlgebraicOverSubfield K x ⟨F, hF0, hFK, hFx⟩
   have h1 := hmin ((minpoly K x).map K.subtype) ((Polynomial.map_ne_zero_iff K.subtype.injective).2
     (minpoly.ne_zero hal.isIntegral)) (fun n => by rw [coeff_map]; exact SetLike.coe_mem _) (by
       rw [eval_map]; exact minpoly.aeval K x)
-  obtain ⟨F', hF'⟩ := (mem_lifts F).1 ((lifts_iff_coeff_lifts (f := K.subtype) F).2 fun n => ⟨⟨_, hFK n⟩, rfl⟩)
   have hsep : ((minpoly K x).map K.subtype).Separable := (minpoly.irreducible hal.isIntegral).separable.map
   refine h1.trans ?_
   rw [← (IsAlgClosed.splits _).natDegree_eq_card_roots.symm, ← Multiset.toFinset_card_of_nodup (nodup_roots hsep)]

@@ -220,7 +220,6 @@ theorem ind_trans (b : Dat M) : EqAtAlmostAllPlaces (ind F (ind K b)) (ind F b) 
     finsum_mem_eq_finite_toFinset_sum _ (RamanujanSelberg.CuspFormVectorClauses.finite_setOf_under_eq₂ (K := M) v), sum_tower (K := K) (M := M) v]
   refine Finset.sum_congr rfl fun u hu => ?_
   rw [finsum_mem_eq_finite_toFinset_sum _ (RamanujanSelberg.CuspFormVectorClauses.finite_setOf_under_eq₂ (K := M) u)]
-  have hf : 0 < u.asIdeal.inertiaDeg (𝓞 F) := ArtinGaloisProofs.WeakTransferDataEquality.deg_pos u
   by_cases hd : u.asIdeal.inertiaDeg (𝓞 F) ∣ m
   · rw [if_pos hd, Finset.mul_sum]
     refine Finset.sum_congr rfl fun w hw => ?_

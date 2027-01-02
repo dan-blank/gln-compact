@@ -70,7 +70,6 @@ theorem lieDeriv_eq_sum_smul_basisField {f : GL (Fin n) 𝕜 → ℂ} (hf : Sm f
 theorem PBk_li_of_norm_apply_le {N : ℕ} {f : GL (Fin n) 𝕜 → ℂ} (hf : Sm f) {B : ℝ} (hB : PBk (N + 1) f B) (Z : Matrix (Fin n) (Fin n) 𝕜) (η : ℝ) (hZ : ∀ a b, ‖Z a b‖ ≤ η) :
     PBk N (li Z f) ((Fintype.card (Fin n × Fin n × Bool) : ℝ) * (η * B)) := by
   intro w hw x hx
-  have hB0 := derivBound_nonneg₂ hB
   rw [lieDeriv_eq_sum_smul_basisField hf, (Sm_sum_and_wdk_sum_smul _ _ _ (fun p => Sm_fld_of_Sm₂ hf p)).2 w, Finset.sum_apply]
   refine (norm_sum_le _ _).trans ?_
   refine (Finset.sum_le_sum (g := fun _ => η * B) fun p _ => ?_).trans (by simp)

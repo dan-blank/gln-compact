@@ -72,7 +72,6 @@ lemma IsDescFactorialPowerSequence.pop {I : Ideal A} {b : A} {p : ℕ} (hp : 1 �
 
 lemma descFactorial_mul_pow_mul_pow_le_factorial (k r : ℕ) {s : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) :
     (k.descFactorial r : ℝ) * (1 - s) ^ (k - r) * s ^ r ≤ r.factorial := by
-  have hs : 0 ≤ 1 - s := by linarith
   rcases lt_or_ge k r with h | h
   · rw [Nat.descFactorial_eq_zero_iff_lt.2 h]; simp
   · have key : (k.choose r : ℝ) * (s ^ r * (1 - s) ^ (k - r)) ≤ 1 := by
@@ -85,7 +84,6 @@ lemma descFactorial_mul_pow_mul_pow_le_factorial (k r : ℕ) {s : ℝ} (h0 : 0 �
       calc _ = s ^ r * (1 - s) ^ (k - r) * (k.choose r : ℝ) := by ring
         _ ≤ _ := this.trans e.ge
     rw [Nat.descFactorial_eq_factorial_mul_choose, Nat.cast_mul]
-    have hf : (0 : ℝ) ≤ r.factorial := by positivity
     calc _ = (r.factorial : ℝ) * ((k.choose r : ℝ) * (s ^ r * (1 - s) ^ (k - r))) := by ring
       _ ≤ (r.factorial : ℝ) * 1 := by gcongr
       _ = _ := by ring
@@ -911,8 +909,7 @@ theorem multi (C : ℕ) {G : Type} (d : G → ℂ) (x : G → T → Fin n → �
         by_cases e : x j v = y v
         · have : (∀ u ∈ insert v S, x j u = y u) ↔ ∀ u ∈ S, x j u = y u := by simp [e]
           simp only [this, e, if_true, hcdef]
-        · have : ¬ ∀ u ∈ insert v S, x j u = y u := fun h => e (h v (by simp))
-          simp [this, e]
+        · simp [ e]
       rw [e3]
       exact h1
   have := P Finset.univ (fun _ i => (C : ℤ) * ((i : ℕ) : ℤ)) (fun u i i' hi => by

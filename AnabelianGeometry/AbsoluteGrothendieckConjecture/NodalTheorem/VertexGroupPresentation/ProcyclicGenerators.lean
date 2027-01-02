@@ -61,7 +61,6 @@ theorem procyclicGeneratorExponent_holds : Exp_Cut := by
     exact mul_mem (pow_mem hu m) (pow_mem (grp_self _) a))
   have h2 : z ^ (1 - (a : ℤ) * b) ∈ Cyc (z ^ m) := by
     have h3 := mul_mem (h1 hb) (pow_mem hu b)
-    have hc' : Commute (u ^ b) ((z ^ a) ^ b) := hc.pow_pow b b
     have e : z * ((u * z ^ a) ^ b)⁻¹ * u ^ b = z ^ (1 - (a : ℤ) * b) := by
       rw [hc.mul_pow, mul_inv_rev, zpow_sub, zpow_one, zpow_mul, zpow_natCast, zpow_natCast]
       simp only [mul_assoc, inv_mul_cancel, mul_one]

@@ -44,7 +44,6 @@ theorem toV_lat (a : Fin S.h → ℤ_[p]) : toV p a ∈ S.lat 0 := by
 theorem subst_curve_ua (n : ℕ) (hn : L.n0 ≤ n) (a : padicRationalSpace p S.h) (ha : a ∈ S.lat 0) :
     MvPowerSeries.subst (levelCurve₂ Y n) (Y.ua a) = es (S.be a) := by
   rw [← curveRestriction_jt_eq_subst Y n hn _ (ua_mem_tateAlgebraEqualRadius (Y.rho_mem n) ha), Y.levelRestriction_unit n hn a ha, exponentialCurveRestriction_mono_apply]
-  have h1 : ((p : ℚ_[p]) ^ n)⁻¹ = (((p : ℚ_[p]) ^ n))⁻¹ := rfl
   rw [pow_mul_be_inv_pow_smul, map_one, map_one, mul_one]
 
 end

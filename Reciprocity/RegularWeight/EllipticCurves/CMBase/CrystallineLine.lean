@@ -77,29 +77,27 @@ theorem crystalline_line_holds : LineCharacterProperties.LineCharacterCrystallin
   let μ1 : Gal k →* Module.End (Ql l) (Fin 1 → Ql l) := Matrix.toLinAlgEquiv'.toMonoidHom.comp (AutomorphicRepresentationsGL.GaloisRepresentationBasics.toH hg1)
   let χa := L (Matrix.detMonoidHom.comp (AutomorphicRepresentationsGL.GaloisRepresentationBasics.toH hg1))
   have h00 : ∀ g : Gal k, (gen r g).val 0 0 = χ g := fun g => by rw [er g g.2]; simp [RegularReciprocity.chRep]
-  have h0d : ∀ g : Gal k, (gen r g).val default default = χ g := fun g => h00 g
-  have hdet : ∀ g : Gal k, (gen r g).val.det = χ g := fun g => by rw [Matrix.det_fin_one, h00]
   have hmv : ∀ g : Gal k, ∀ y, (gen r g).val *ᵥ y = (χ g : Ql l) • y := fun g y => by
     ext i; fin_cases i; simp [Matrix.mulVec, dotProduct, h00]
   have hμ1 : ∀ x y, L μ1 x y = χa x • y := fun x y => by
     induction x using MonoidAlgebra.induction_on with
-    | of g => simp [L, μ1, χa, AutomorphicRepresentationsGL.GaloisRepresentationBasics.toH, hdet, hmv, h0d]; exact congrArg (· • _) (h00 g).symm
+    | of g => simp [L, μ1, χa, AutomorphicRepresentationsGL.GaloisRepresentationBasics.toH, hmv]; exact congrArg (· • _) (h00 g).symm
     | add x z a b => simp only [map_add, LinearMap.add_apply, add_smul, a, b]
     | smul c x a => simp only [map_smul, LinearMap.smul_apply, a, smul_smul, smul_eq_mul]
   have hmu : ∀ x, L μ x v0 = χa x • v0 := fun x => by
     induction x using MonoidAlgebra.induction_on with
-    | of g => simp [L, μ, χa, AutomorphicRepresentationsGL.GaloisRepresentationBasics.toH, hdet, hL.eig g g.2, h0d]; exact congrArg (· • _) (h00 g).symm
+    | of g => simp [L, μ, χa, AutomorphicRepresentationsGL.GaloisRepresentationBasics.toH, hL.eig g g.2]; exact congrArg (· • _) (h00 g).symm
     | add x z a b => simp only [map_add, LinearMap.add_apply, add_smul, a, b]
     | smul c x a => simp only [map_smul, LinearMap.smul_apply, a, smul_smul, smul_eq_mul]
   have hc1 : χa ≠ L 1 := fun eq => by
     obtain ⟨g, hg', hne⟩ := hn1
     have := congrArg (fun f => f (MonoidAlgebra.of (Ql l) (Gal k) ⟨g, hg'⟩)) eq
-    simp [L, χa, AutomorphicRepresentationsGL.GaloisRepresentationBasics.toH, hdet, h00, h0d] at this
+    simp [L, χa, AutomorphicRepresentationsGL.GaloisRepresentationBasics.toH, h00] at this
     exact hne ((h00 ⟨g, hg'⟩).symm.trans this)
   have hc2 : χa ≠ L (Matrix.detMonoidHom.comp (AutomorphicRepresentationsGL.GaloisRepresentationBasics.toH hg)) := fun eq => by
     obtain ⟨g, hg', hne⟩ := hnd
     have := congrArg (fun f => f (MonoidAlgebra.of (Ql l) (Gal k) ⟨g, hg'⟩)) eq
-    simp [L, χa, AutomorphicRepresentationsGL.GaloisRepresentationBasics.toH, hdet, h00, h0d] at this
+    simp [L, χa, AutomorphicRepresentationsGL.GaloisRepresentationBasics.toH, h00] at this
     exact hne ((h00 ⟨g, hg'⟩).symm.trans this)
   obtain ⟨S, π, hπ, h⟩ := LineCharacterSeparation.core_char (L (rp hH (pullback.snd f (spectrumMap₂ ψ)) ShimuraTowerCohomology.gal_comp_localizedIntegers_toQ 1))
     (L (rp hH (pullback.snd f (spectrumMap₂ ψ)) ShimuraTowerCohomology.gal_comp_localizedIntegers_toQ 0)) (L (rp hH (pullback.snd f (spectrumMap₂ ψ)) ShimuraTowerCohomology.gal_comp_localizedIntegers_toQ 2)) (L μ) (L μ1)

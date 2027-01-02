@@ -1043,7 +1043,6 @@ theorem of_ring {A₀ T : Type u} [CommRing A₀] [CommRing T] (τ : A₀ →+* 
     GeometricallyConnected ((pullback.snd f (Spec.map (CommRingCat.ofHom τ))).fiberToSpecResidueField t) := by
   classical
 
-  let fT := pullback.snd f (Spec.map (CommRingCat.ofHom τ))
   let fR := pullback.snd f (Spec.map (CommRingCat.ofHom (φ.comp τ)))
 
   let K := FractionRing R

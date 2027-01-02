@@ -75,7 +75,6 @@ theorem form_small (Q : Form ι) (Q' : Form κ) (ε : ℝ) (h : Q.PosDef) (hε :
   obtain ⟨C, hC, b⟩ := exists_form_le_mul_euclideanForm Q'
   obtain ⟨D, hD, b'⟩ := form_dom h (euc ι)
   set K : ℝ := C * (Fintype.card κ * Fintype.card ι) * D with hK
-  have K0 : 0 ≤ K := by positivity
   refine ⟨√(ε / (K + 1)), by positivity, fun d hd x => ?_⟩
   have h1 := euclideanForm_mulVec_le d hd x
   rw [Real.sq_sqrt (by positivity)] at h1
@@ -129,7 +128,6 @@ theorem form_approx (Q : Form ι) (h : Q.PosDef) : ∃ g : Matrix ι ι ℚ, Fun
     have h2 := euclideanForm_add_le (re φ *ᵥ x) (((3 / 4 : ℝ) • g) *ᵥ x - re φ *ᵥ x)
     rw [QuadraticMap.map_neg, ← sub_eq_add_neg, sub_sub_cancel, e] at h1
     rw [add_sub_cancel, e] at h2
-    have := h.nonneg x
     constructor <;> linarith
   refine ⟨φ, (form_inj φ).2 fun x y e => ?_, key⟩
   by_contra hne
@@ -179,7 +177,6 @@ theorem exists_form_le_add_of_le_on_ker (Q F : Form ι) (b : Matrix ρ ι ℝ) (
   obtain ⟨D', hD', bD'⟩ := form_dom h (-G)
   obtain ⟨E, hE, bE⟩ := exists_form_le_mul_euclideanForm (Q.comp s : Form ρ)
   set T : ℝ := D + 2 * D' + 1 with hT
-  have T1 : 1 ≤ T := by linarith
   refine ⟨(T * T * T + D') * E, by positivity, fun x => ?_⟩
   obtain ⟨y, hy⟩ : ∃ y, y = s (b *ᵥ x) := ⟨_, rfl⟩
   have hk := hF (x - y) (by rw [mulVec_sub, hy, sec, sub_self])
@@ -203,7 +200,6 @@ theorem exists_form_le_add_of_le_on_ker (Q F : Form ι) (b : Matrix ρ ι ℝ) (
     have a1 := mul_le_mul_of_nonneg_left e3 hD'.le
     have a2 := mul_le_mul_of_nonneg_left e7 TT
     have a3 := mul_nonneg TT qy
-    have a4 : T * Q k = D * Q k + 2 * D' * Q k + Q k := by rw [hT]; ring
     have a5 : T * (T * T * Q y) = (D + 2 * D' + 1) * (T * T * Q y) := rfl
     nlinarith
   have p' : -(Q k + T * T * Q y) ≤ QuadraticMap.polar G k y :=

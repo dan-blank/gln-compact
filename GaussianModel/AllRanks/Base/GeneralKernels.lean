@@ -32,7 +32,6 @@ theorem exists_accuracy {k : SubField Ω} (r : k.Rich) (le : k ≤ neutralConsta
   filter_upwards [eventually_tilt H w0 η0 μ0 κ0 t1, u η η0, thin_mass_pos] with α tilt osc pos m A T f sharp cheap g B mem s o x size
   obtain ⟨S, cS, tilt⟩ := tilt f sharp cheap
   obtain ⟨τ, oB⟩ := exists_on_compl (cS.union T.countable) B
-  have t0 := zero_le_one.trans t1
   have oT : On T.sitesᶜ (perm τ B) := On.mono oB (by simp)
   replace size := (H.size_of_tilt x.1.1 μ0 size).perm τ
   replace osc := (osc B mem).perm x.1 pos τ

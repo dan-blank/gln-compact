@@ -319,7 +319,6 @@ theorem strip {G : ℂ → ℂ} {x : ℂ} {l a b : ℝ} (Gd : DifferentiableOn �
       nlinarith [Real.exp_pos (|c| * |s.im|)]
   set W := (|a| + |b| + |x.re|) ^ 2
   set C₃ := |D₀| + ‖G x‖ + |C|
-  have C₃0 : 0 ≤ C₃ := by positivity
   refine ⟨2 * C₃ * Real.exp (W + (|c| + 1) ^ 2 / 2 + x.im ^ 2), ?_, ?_, fun s h1 h2 => ?_⟩
   · refine ContinuousOn.mul (by fun_prop) (dd.continuousOn.mono fun s hs => ?_)
     have h1 : a ≤ s.re := hs.1

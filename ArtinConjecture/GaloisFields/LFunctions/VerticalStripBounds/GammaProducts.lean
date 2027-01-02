@@ -23,7 +23,6 @@ def complexGammaFactor₃ (u m : ℂ) : ℂ := 2 * (2 * Real.pi : ℂ) ^ (-(1 / 
 lemma gammaProduct_eq_prod_complexGammaFactor (μ : Multiset ℂ) (u : ℂ) : ArtinGalois.TwistedNonvanishingTowers₂.ComplexGammaProduct μ u = (μ.map fun m => complexGammaFactor₃ u m).prod := rfl
 
 lemma two_pi_ne : (2 * Real.pi : ℂ) ≠ 0 := by
-  have := Real.pi_pos
   exact_mod_cast (by positivity : (2 * Real.pi : ℝ) ≠ 0)
 
 lemma complexGammaFactor₃_inv_shift (u m : ℂ) (M : ℕ) :

@@ -86,7 +86,6 @@ theorem norm_eq_one_of_prod {ι : Type} (s : Finset ι) (g : ι → ℝ) (h0 : �
   have e := Finset.mul_prod_erase s g hi
   have hle : ∏ j ∈ s.erase i, g j ≤ 1 :=
     Finset.prod_le_one₀ (fun j hj => h0 j (Finset.mem_of_mem_erase hj)) fun j hj => h1 j (Finset.mem_of_mem_erase hj)
-  have hnn : 0 ≤ ∏ j ∈ s.erase i, g j := Finset.prod_nonneg fun j hj => h0 j (Finset.mem_of_mem_erase hj)
   rw [hp] at e
   have := h1 i hi
   nlinarith [h0 i hi]

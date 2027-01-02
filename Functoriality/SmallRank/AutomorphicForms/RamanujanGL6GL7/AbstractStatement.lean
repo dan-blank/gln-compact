@@ -1170,7 +1170,6 @@ theorem p7c : ∀ U : Multiset ℂ, U.card = 1 ∨ U.card = 2 → IsUnitaryMulti
     have he : ‖2 * (a * b)‖ = 2 := by simp [ha, hb]
     have := norm_sub_norm_le (2 * (a * b)) (g ^ 2)
     rw [he, norm_pow, norm_sub_rev] at this
-    have g0 := norm_nonneg g
     have p0 := norm_nonneg (g ^ 2 - 2 * (a * b))
     by_cases hg : 1 ≤ ‖g‖ ^ 2
     · nlinarith [sq_nonneg ‖g ^ 2 - 2 * (a * b)‖]
@@ -1511,7 +1510,6 @@ theorem div3' : Div3 := by
   by_contra h3
   have h1 := hall I h3 u hu
   have hlt' : dI I u < 1 / (2 * (K + 1)) := hlt
-  have hK1 : 0 < K + 1 := by linarith
   rw [lt_div_iff₀ (by positivity)] at hlt'
   nlinarith [hd0 I u]
 
@@ -1638,8 +1636,7 @@ theorem p4' : P4 := by
     have h3 := mul_le_mul_of_nonneg_left h2 hε.le
     simp only [L] at h1
     linarith
-  · have hg' := (not_le.mp hg).le
-    have hb := abs_norm_pow_four_add_sub_le (g := pw (TripleMultiset u) 1) (e := u 0 * u 1 * u 2) (by simp [hu 0, hu 1, hu 2])
+  · have hb := abs_norm_pow_four_add_sub_le (g := pw (TripleMultiset u) 1) (e := u 0 * u 1 * u 2) (by simp [hu 0, hu 1, hu 2])
     have hp : pw (TripleMultiset u) 2 = pw (TripleMultiset u) 1 ^ 2 - 2 * (u 0 * u 1 * u 2) * conj (pw (TripleMultiset u) 1) := by
       simp only [pw_Um_eq_add_pow, pow_one]; exact e2_id (hu 0) (hu 1) (hu 2)
     rw [← hp] at hb

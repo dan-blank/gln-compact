@@ -30,7 +30,6 @@ theorem psi_inv (P0 : Subgroup G) (ψ0 : G → ℂ) (hmul : ∀ p ∈ P0, ∀ q 
     (hn : ∀ p ∈ P0, ‖ψ0 p‖ = 1) (p : G) (hp : p ∈ P0) : ψ0 p⁻¹ = (ψ0 p)⁻¹ := by
   have h := hmul p hp p⁻¹ (P0.inv_mem hp)
   rw [mul_inv_cancel, psi_one P0 ψ0 hmul hn] at h
-  have h0 : ψ0 p ≠ 0 := by intro h'; have := hn p hp; rw [h', norm_zero] at this; exact zero_ne_one this
   exact (eq_inv_of_mul_eq_one_right h.symm)
 
 theorem inv_eq_conj (z : ℂ) (hz : ‖z‖ = 1) : z⁻¹ = (starRingEnd ℂ) z := by

@@ -55,7 +55,7 @@ theorem H_zero (g : GlobalChoices k) (N : ℕ) (Φ : RamanujanSelberg.G k N → 
     · simp [hij]
     · rw [if_neg hij, if_neg hij]
       by_cases hlt : i < j
-      · have hc : i < j ∧ ¬ j.val < 0 ∧ ¬ N - 0 ≤ i.val := ⟨hlt, by omega, by have := i.2; omega⟩
+      · have hc : i < j ∧ ¬ j.val < 0 ∧ ¬ N - 0 ≤ i.val := ⟨hlt, by omega, by omega⟩
         have hc' : 0 ≤ i.val ∧ j.val < N - 0 := ⟨Nat.zero_le _, by have := j.2; omega⟩
         rw [dif_pos hc, dif_pos hc', dif_pos hlt]; rfl
       · have hc : ¬ (i < j ∧ ¬ j.val < 0 ∧ ¬ N - 0 ≤ i.val) := fun h => hlt h.1

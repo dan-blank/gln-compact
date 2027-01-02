@@ -76,7 +76,6 @@ theorem tr_exp : ∃ A : ℝ, 0 < A ∧ ∀ (k : ℕ) (ρ : Fin g ⊕ Fin m → 
   obtain ⟨α, A, hA, hα, hpair⟩ := tr_alpha B
   refine ⟨A, hA, fun k ρ hρ y hy => ?_⟩
   have hp1 := one_lt_prime_cast_real₅ (p := p)
-  have hp0 : (0 : ℝ) < p := by linarith
   have hP : (0 : ℝ) < (p : ℝ) ^ (k + 2) := by positivity
   have hr1 : invPrimeCubeRadius p ≤ 1 := invPrimeCubeRadius_le_q.trans inv_prime_cast_real_lt_one.le
   have hL : ∀ l, ∃ L : G.CC, ‖L‖ ≤ invPrimeCubeRadius p ∧ normedFieldExpSeries L = G.io (y l) ^ p ^ (k + 2) := fun l => by

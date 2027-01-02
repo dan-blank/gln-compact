@@ -54,7 +54,6 @@ private lemma exists_small_mem {D ε : ℝ} (hD : 2 * differentSize F + 5 ≤ D)
     simpa [FractionalIdeal.coeIdeal_eq_zero] using hJ
   have hsummult : (∑ w : InfinitePlace F, (w.mult : ℝ)) = finrank ℚ F := by
     exact_mod_cast InfinitePlace.sum_mult_eq
-  have hD5 : 5 ≤ D := by linarith
   have h4 : 4 * Real.exp (4 * D) ≤ Real.exp (7 * D) := by
     have he : Real.exp (7 * D) = Real.exp (3 * D) * Real.exp (4 * D) := by
       rw [← Real.exp_add]; ring_nf
@@ -253,8 +252,6 @@ private lemma witness_sum {S : Set F} {D ε : ℝ} (hD : 2 * differentSize F + 5
   classical
   induction t using Finset.induction_on with
   | empty =>
-    have h5 : (5 : ℝ) ≤ D := by obtain ⟨h1, -, h2, -⟩ := size_facts hD; linarith
-    have hd0 : (0 : ℝ) ≤ finrank ℚ F := by positivity
     obtain ⟨z, hz⟩ := hB ∅ (by simp) (by simp; nlinarith)
     have h0 : IsBoundedDenominatorBudget (Real.exp (7 * D)) ε D ((0 : F) + 0) z := by simpa using hz
     have := budget_approximant_add_eq hD hε hε1 hz hz h0

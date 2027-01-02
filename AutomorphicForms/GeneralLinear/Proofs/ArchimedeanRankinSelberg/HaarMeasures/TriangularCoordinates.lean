@@ -137,8 +137,6 @@ theorem fR_dep {p : GL (Fin n) 𝕜} (hp : IsUpperTriangularGL p) (t : Fin n →
   · congr 2
     rcases lt_trichotomy i.1.1 c with h2 | h2 | h2
     · rw [NM_apply_of_lt _ h2, NM_apply_of_lt _ h2]; refine h _ ?_
-      have := i.1.2.isLt
-      have : c.val < i.1.2.val := h1
       simp only; omega
     · rw [h2, NM_apply_diag, NM_apply_diag]
     · rw [NM_apply_eq_zero_of_gt _ h2, NM_apply_eq_zero_of_gt _ h2]

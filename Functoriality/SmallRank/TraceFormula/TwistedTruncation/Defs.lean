@@ -933,7 +933,6 @@ theorem cov (h1 : DegreeInvariance) (h : DegreeSupermodularNorthcott) (K : Type)
       refine div_le_div_of_nonneg_right ?_ dpos.le
       nlinarith [mul_nonneg a00 hQ]
     have u2 : |c| ≤ |c| * (Q + 1) := le_mul_of_one_le_right (abs_nonneg _) (by linarith)
-    have u3 : D * (Q + 1) = |c| * (Q + 1) + (1 + a0) / dK * (Q + 1) := by rw [hD]; ring
     have u4 : ((N : ℝ) + 1) * (|c| + (Q + a0) / dK) ≤ ((N : ℝ) + 1) * (D * (Q + 1)) :=
       mul_le_mul_of_nonneg_left (by linarith) (by positivity)
     have u5 : (((N : ℝ) + 1) * D + 3) * (Q + 1) = ((N : ℝ) + 1) * (D * (Q + 1)) + 3 * (Q + 1) := by ring

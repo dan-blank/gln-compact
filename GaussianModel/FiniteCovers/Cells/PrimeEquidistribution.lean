@@ -151,7 +151,6 @@ theorem sum_log_div_mul_integral_le_mass_add : ∃ n : ℕ, ∀ b > 0, ∃ K : �
             (Continuous.integrable_of_hasCompactSupport (by fun_prop) o.compact.mul_left.mul_right) fun x => ?_) (Real.log_natCast_nonneg _)
           obtain l | l := le_or_gt (2 * r) (dist x 1)
           · simp only [out l, zero_mul, mul_zero, le_rfl]
-          have : 0 ≤ φ x := φ0 x
           change _ ≤ Z.exp x * φ x * G _
           grw [le p m v x l, ← eG, mul_assoc x]
           simp only [Z.exp_mul, Z.exp_inv]

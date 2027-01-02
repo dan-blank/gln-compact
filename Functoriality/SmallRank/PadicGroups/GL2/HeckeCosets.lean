@@ -102,7 +102,6 @@ theorem step_two {k : GLv (Fin 2) v} (hk : k ∈ IntegralGLSubgroup v (Fin 2)) (
   refine int2 v ?_ (kEntry v hk _ _) (kEntry v hk _ _) (inv_le_one' v h)
   rw [norm_mul]; exact mul_le_one₀ (kEntry v hk _ _) (norm_nonneg _) (pi_le v)
 theorem rep_inj {b c : Fv F v} (h : (heckeCosetRep v b)⁻¹ * heckeCosetRep v c ∈ IntegralGLSubgroup v (Fin 2)) : ‖b - c‖ < 1 := by
-  have hp := uniformiser_ne_zero₂ v
   have e : ((heckeCosetRep v b)⁻¹ * heckeCosetRep v c).val 0 1 = (piV v)⁻¹ * (c - b) := by
     rw [Units.val_mul]
     exact mat_three _ _ _
@@ -111,7 +110,6 @@ theorem rep_inj {b c : Fv F v} (h : (heckeCosetRep v b)⁻¹ * heckeCosetRep v c
   have q1 := one_lt_residueCard₇ v
   rw [norm_sub_rev]
   by_contra hc
-  have hc' := not_lt.1 hc
   nlinarith
 theorem rep_low (b : Fv F v) : (dLow v)⁻¹ * heckeCosetRep v b ∉ IntegralGLSubgroup v (Fin 2) := fun h => by
   have e : ((dLow v)⁻¹ * heckeCosetRep v b).val 1 1 = (piV v)⁻¹ := by

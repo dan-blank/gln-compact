@@ -34,7 +34,6 @@ theorem surj_τ (B : Base p) {ϖ : OE E} (hE : IsSplittingCoefficientField B E �
   let D : Set (Fl p) := {y | ∃ c : Qp p, c ∈ B.𝒦 ∧ ∃ hc : ‖c‖ ≤ 1, rs c hc = y}
   have hD : D.Finite := (BreuilKisin.FreenessAndGeneration.finite_residueField₂ BreuilKisin.wkR inferInstance).subset fun y ⟨c, hc, hc1, e⟩ => e ▸ kk_rs_of_mem_of_norm_le_one hc hc1
   have := hD.to_subtype
-  have hKE := le_of_split hE.split
   have img : ∀ c : B.𝒦, ‖(c : Qp p)‖ ≤ 1 → ∃ h1 : ‖((τ c : E) : Qp p)‖ ≤ 1, rs _ h1 ∈ D := fun c hc => by
     have h1 : ‖((τ c : E) : Qp p)‖ ≤ 1 := by rw [norm_τ]; exact hc
     refine ⟨h1, ?_⟩
@@ -61,7 +60,6 @@ theorem surj_τ (B : Base p) {ϖ : OE E} (hE : IsSplittingCoefficientField B E �
 
 theorem lies_j (B : Base p) {ϖ : OE E} (hE : IsSplittingCoefficientField B E ϖ) {σ σ' : Sg E} {τ : SgK B.𝒦 E}
     (h : Lies σ τ) (h' : Lies σ' τ) : jS σ = jS σ' := by
-  have hKE := le_of_split hE.split
   refine AlgHom.ext fun a => ?_
   obtain ⟨b, hbK, hb1, hab⟩ := hE.res a
   obtain ⟨c, hc1, hbc⟩ := surj_τ B hE τ hbK hb1

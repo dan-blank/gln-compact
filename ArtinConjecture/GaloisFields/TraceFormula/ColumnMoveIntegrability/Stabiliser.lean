@@ -58,8 +58,7 @@ theorem orbitPointNilpotentPart_mul_columnMatrix_eq_zero (c : Fin (j - 1 + r - n
 theorem columnNilpotent_mul_orbitNilpotent (c : Fin (j - 1 + r - n + 1) → Q.x.K) : NCm Q n r j (-(cHat Q r c)) * OrbitPointNilpotentPart Q n r j = -CornerNilpotentPart Q n r c := by
   refine Matrix.ext fun i k => ?_
   rw [Matrix.mul_apply, Finset.sum_eq_single ⟨j, hjn⟩]
-  · have hdv : Q.dv ≠ 0 := right_ne_zero_of_mul (tw_ne Q)
-    simp only [OrbitPointNilpotentPart, NCm, CornerNilpotentPart, ColumnNilpotentPart, Matrix.of_apply, map_shiftedIndicatorMatrix_apply, Pi.neg_apply, Matrix.neg_apply, cHat, true_and]
+  · simp only [OrbitPointNilpotentPart, NCm, CornerNilpotentPart, ColumnNilpotentPart, Matrix.of_apply, map_shiftedIndicatorMatrix_apply, Pi.neg_apply, Matrix.neg_apply, cHat, true_and]
     split_ifs <;> first | (exfalso; omega) | simp | skip
     all_goals first
       | (exfalso; omega)

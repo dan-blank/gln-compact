@@ -42,7 +42,6 @@ theorem fn_beta_le (hio : ∀ a, ‖io a‖ = ‖a‖) (hβ : ∀ a, β a = ∑ 
 theorem fn_near (hio : ∀ a, ‖io a‖ = ‖a‖) (hβ : ∀ a, β a = ∑ i, io (GaussFieldAbelConverse.zc p (a i)) * β (Pi.single i 1))
     {c : ℝ} (hc : 0 < c) : ∃ N, ∀ a, ∃ a' ∈ padicResidueNet (p := p) h N, ‖β (a - a')‖ < c := by
   set M := ∑ i, ‖β (Pi.single i 1)‖
-  have hM : 0 ≤ M := Finset.sum_nonneg fun i _ => norm_nonneg _
   have hp1 : (p : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (by exact_mod_cast hp.out.one_lt)
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (show 0 < c / (M + 1) by positivity) hp1
   refine ⟨N, fun a => ?_⟩

@@ -180,7 +180,6 @@ lemma comm_conj {n : ℕ} {K : Type} [Field K] (Y R : GL (Fin n) K) (M : Matrix 
     (h : M * (Y⁻¹ * R * Y).val = (Y⁻¹ * R * Y).val * M) :
     (Y.val * M * Y⁻¹.val) * R.val = R.val * (Y.val * M * Y⁻¹.val) := by
   have h1 : Y.val * Y⁻¹.val = 1 := by rw [← Units.val_mul]; simp
-  have h2 : Y⁻¹.val * Y.val = 1 := by rw [← Units.val_mul]; simp
   simp only [Units.val_mul] at h
   calc (Y.val * M * Y⁻¹.val) * R.val = Y.val * (M * (Y⁻¹.val * R.val * Y.val)) * Y⁻¹.val := by
         simp only [mul_assoc, h1, mul_one]

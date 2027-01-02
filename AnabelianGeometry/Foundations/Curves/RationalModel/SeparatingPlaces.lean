@@ -36,7 +36,6 @@ theorem formSeparatesPlaces_holds : FormSeparatesPlaces := by
   intro V W hVW
   by_contra hne
   obtain ⟨ti, hti⟩ := (PadicSections.V.CBaseT_base Ω C.F hF).2.1 C.inf
-  have hpos : (0 : ℤ) < ((2 * C.g : ℕ) : ℤ) := by push_cast; omega
   obtain ⟨f, hf0, hfn, hfL, hv⟩ := exists_rational_function_exact_pole_at_inf C hF hg hsp hti (2 * C.g) (by push_cast; linarith)
   have norms_le_uniformBound : 1 < C.inf.1.valuation f := by
     rw [hv]

@@ -53,7 +53,6 @@ theorem t1e_finrank_thm (k : Type) [Field k] [IsAlgClosed k] [CharZero k] (k0 : 
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
-  have hι : ∀ y : 𝔾, ((ι y : 𝔾₀) : Ω) = y := fun _ => rfl
   have hcompΩ : (𝔾₀).val.toRingHom.comp ((algebraMap (RatFunc k0) 𝔾₀).comp (constExt k k0)) =
       (𝔾).val.toRingHom.comp (algebraMap (RatFunc k) 𝔾) := by
     apply ratFunc_ringHom_ext₂

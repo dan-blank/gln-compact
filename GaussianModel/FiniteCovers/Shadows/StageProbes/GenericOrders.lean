@@ -36,7 +36,6 @@ theorem exists_normal [Uncountable I] (c : GaussianFoundations.Curve L Z) {V : I
   · exact ⟨i, (GaussianFoundations.Curve.normal (c := c)).exists.imp fun _ n => ⟨n, by simp [z]⟩⟩
   obtain ⟨v, p, k⟩ := ((pure i).and (ae_all_iff.2 fun n => ae_all_iff.2 fun g => (ae_ball_iff (cD _)).2 fun K m => ae_all_iff.2 (k n g K m))).exists
   obtain ⟨y, dom, e⟩ := c.exists_point l one ⟨const i, fun n g z K hg m => by
-    have co := c.continuous
     have con : Continuous fun z : Fin n → Z => Lin.Sub.pi fun k => perm (g k) (c.A (z k)) := by fun_prop
     have d := congrFun ((denseRange_denseSeq _).equalizer (((val v).continuous.comp con).dist continuous_const) (con.dist continuous_const)
       (funext (k n (fun k => ⟨g k, hg k⟩) K m))) fun k => z k * (σ i v)⁻¹

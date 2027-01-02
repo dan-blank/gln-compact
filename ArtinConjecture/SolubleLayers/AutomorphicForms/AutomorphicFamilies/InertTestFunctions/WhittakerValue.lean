@@ -115,7 +115,7 @@ theorem key' (μ : Fin n → ℤ) (b : Tri n → Q.y.K) (p : Tri n)
     rw [trace_rec, norm_neg]
     refine SymplecticTransfer.norm_sum_le_of_le_local _ _ r0 fun t ht => ?_
     obtain ⟨h1, h2⟩ := Finset.mem_Ioo.1 ht
-    have a1 := h ⟨(p.1.1, t), h1⟩ (by simp only [len]; have := p.2; omega)
+    have a1 := h ⟨(p.1.1, t), h1⟩ (by simp only [len]; omega)
     have a2 := h ⟨(t, p.1.2), h2⟩ (by simp only [len]; have := p.2; omega)
     rw [norm_mul, norm_σ]
     refine (mul_le_mul a1 a2 (norm_nonneg _) (zpow_pos (SymplecticTransfer.residueCard_pos₃ _) _).le).trans_eq ?_

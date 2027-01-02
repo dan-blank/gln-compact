@@ -47,7 +47,7 @@ theorem isInr {i b : Fin m} (h : i < b) (e : β.blk b = β.blk i) : ∃ c, (a (�
   · exact ⟨c, rfl⟩
 theorem next {i b : Fin m} (h : i < b) (e : β.blk b = β.blk i) : b.val = i.val + 1 := by
   by_contra hn
-  have h1 : i.val + 1 < b.val := by have : i.val < b.val := h; omega
+  have h1 : i.val + 1 < b.val := by omega
   let t : Fin m := ⟨i.val + 1, by omega⟩
   have l1 : i ≤ t := by show i.val ≤ i.val + 1; omega
   have l2 : t ≤ b := by show i.val + 1 ≤ b.val; omega
@@ -58,8 +58,6 @@ theorem next {i b : Fin m} (h : i < b) (e : β.blk b = β.blk i) : b.val = i.val
 theorem not_fst {i b : Fin m} (h : i < b) (e : β.blk b = β.blk i) : ¬ Fst β b := by
   rintro ⟨b', hb', e'⟩
   have := next hc (h.trans hb') (e'.trans e)
-  have := next hc h e
-  have : b.val < b'.val := hb'
   omega
 theorem other {i : Fin m} {c} (h : (a (β.blk i)).1 = .inr c) (hF : ¬ Fst β i) : ∃ j, j < i ∧ β.blk j = β.blk i := by
   have : 1 < Fintype.card (β.B (β.blk i)) := by rw [hc, h]; simp [RI.dim]
@@ -107,7 +105,7 @@ omit hc in
 theorem st_snd {k : Fin m → ℕ} {i j : Fin m} (h : j.val + 1 = i.val) (hk : 0 < k j) : st k i = j := by
   have hx : ∃ j : Fin m, j.val + 1 = i.val ∧ 0 < k j := ⟨j, h, hk⟩
   simp only [st]; rw [dif_pos hx]
-  exact Fin.ext (by have := hx.choose_spec.1; omega)
+  exact Fin.ext (by omega)
 theorem st_blk (i : Fin m) : β.blk (st (kB β a) i) = β.blk i := by
   by_cases h : ∃ j : Fin m, j.val + 1 = i.val ∧ 0 < kB β a j
   · obtain ⟨j, h1, h2⟩ := h

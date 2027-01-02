@@ -200,13 +200,11 @@ theorem Full.le_rawHull {ν : ℝ} (h : Full w m δ (A ⊔ I)) (b : Bdl A) (a : 
     (x : Neutral N) (iN : Indep N I) (large : 1 - rk N ≤ δ * ν * (1 - rk A)) :
     (1 - 5 * ε) * m * (1 - rk (A ⊔ I)) ≤ rawHull (constants Ω) m N (A ⊔ I) := by
   have ⟨w0, m1, z, z1, _, _, _⟩ := h
-  have m0 := one_pos.trans_le m1
   have r0 := target_pos.2 n
   have σ0 := target_pos.2 (ne_top_of_le_ne_top n le_sup_left)
   have s₂ : 9 * δ ≤ ε ^ 2 := small.trans (pow_le_pow_of_le_one ε0.le ε1 (by simp))
   have s₁ : 9 * δ ≤ ε := by nlinarith
   have d0 : 0 < 1 - δ := by linarith
-  have e0 : 0 ≤ 1 - ε := by linarith
   obtain ⟨K₁, k₁⟩ : ∃ K, IsMinimiser (constants Ω) ((1 - ε) * m) N (A ⊔ I) K := ⟨_, isMinimiser x (by positivity) _⟩
   obtain ⟨K₂, k₂⟩ : ∃ K, IsMinimiser (constants Ω) ((1 + ε ^ 2) * m) N (A ⊔ I) K := ⟨_, isMinimiser x (by positivity) _⟩
   obtain ⟨ρ, hρ⟩ : ∃ ρ, exc K₁ (A ⊔ I) = ρ * (1 - rk (A ⊔ I)) := ⟨_, (div_mul_cancel₀ _ r0.ne').symm⟩
@@ -216,7 +214,6 @@ theorem Full.le_rawHull {ν : ℝ} (h : Full w m δ (A ⊔ I)) (b : Bdl A) (a : 
     (by linear_combination h.share_le k₂ (pow_le_one₀ ε0.le ε1) + (1 - rk (A ⊔ I)) * small) (pow_pos ε0 2)) y₁ l₁
   have top : m * potential t A N ≤ ν * w * (1 - rk A) := by
     rw [potential, exc]; linear_combination deg + m * ht_nonneg (Bdl.sup x.1 b) + m * t * rk_le_one (N ⊔ A)
-  have p₁ := potential_nonneg b y₁ p.le
   have p₂ := potential_nonneg b y₂ p.le
   rw [exc] at sh₁ sh₂
   have gain : ε * ((1 - δ) * (rk N - rk Y₁)) ≤ ε * (3 * ε * ν * (1 - rk A)) := by

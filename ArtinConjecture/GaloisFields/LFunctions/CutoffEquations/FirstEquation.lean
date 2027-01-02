@@ -62,8 +62,6 @@ theorem firstEquationOfFactorization_holds : FirstEquationOfFactorization := by
   set L := lX W i with hLdef
   have ha0 : (0 : ℝ) ≤ aa B := Nat.cast_nonneg _
   have haL : 0 ≤ (aa B : ℝ) * L := mul_nonneg ha0 (by linarith)
-  have hσ0 : 0 ≤ σ W := by
-    simp only [σ, δ₁]; positivity
   have hσ1 : σ W ≤ 1 := by
     simp only [σ, δ₁, A₁]
     rw [div_le_one (by linarith)]
@@ -117,7 +115,6 @@ theorem firstEquationOfFactorization_holds : FirstEquationOfFactorization := by
     have hρ0 : ρ ≤ 0 := by nlinarith
     nlinarith [mul_le_mul_of_nonpos_left hσ1 hρ0]
   have hZ0 : 0 ≤ W.X i ^ ((2 * aa B + 5 / 2 : ℝ)) * (2 * Cd * (KT * W.X i ^ (-(M' : ℝ)))) := by
-    have := hXpos.le
     positivity
   calc _ ≤ ∑ ρ ∈ s, ‖R ρ * exp (-(ρ * u)) * act W i (fun ν => ηP W i (aa B) (ν + ρ)) TwistedPartialEulerProduct u (W.ev i τ)‖ :=
         norm_sum_le _ _
@@ -125,7 +122,7 @@ theorem firstEquationOfFactorization_holds : FirstEquationOfFactorization := by
         refine Finset.sum_le_sum fun ρ hρ => ?_
         rw [norm_mul, norm_mul, mul_assoc]
         exact mul_le_mul_of_nonneg_left (mul_le_mul (hexp ρ hρ) (hact ρ hρ) (norm_nonneg _)
-          (by have := hXpos.le; positivity)) (norm_nonneg _)
+          (by positivity)) (norm_nonneg _)
     _ = (∑ ρ ∈ s, ‖R ρ‖) * (W.X i ^ ((2 * aa B + 5 / 2 : ℝ)) * (2 * Cd * (KT * W.X i ^ (-(M' : ℝ))))) :=
         (Finset.sum_mul _ _ _).symm
     _ ≤ (KQ * W.X i ^ C') * (W.X i ^ ((2 * aa B + 5 / 2 : ℝ)) * (2 * Cd * (KT * W.X i ^ (-(M' : ℝ))))) :=

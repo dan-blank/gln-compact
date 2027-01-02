@@ -78,7 +78,7 @@ theorem cyclicCover_split_of_power (M : GaussModel b F) (M' : GaussModel b F') {
   have cp : CharP κ l := ((hM0 l Ω F).2 κ b).1
   have qκ : (q : κ) ≠ 0 := fun z => ql ((Nat.prime_dvd_prime_iff_eq Fact.out hq).1 ((CharP.cast_eq_zero_iff κ l q).1 z)).symm
   have pq : (⟨ζ, ζm⟩ : b.O) ^ q = 1 := Subtype.ext hζ.pow_eq_one
-  refine c1_mu b.r qκ (μ := (⟨ζ, ζm⟩ : b.O) ^ t) (by rw [← pow_mul, mul_comm, pow_mul, pq, one_pow]) (fun e => hζ.pow_ne_one_of_pos_of_lt t0 (by have := k.2; omega) (congrArg Subtype.val e)) ?_
+  refine c1_mu b.r qκ (μ := (⟨ζ, ζm⟩ : b.O) ^ t) (by rw [← pow_mul, mul_comm, pow_mul, pq, one_pow]) (fun e => hζ.pow_ne_one_of_pos_of_lt t0 (by omega) (congrArg Subtype.val e)) ?_
   have rz : b.r ⟨ζ, ζm⟩ ≠ 0 := fun z => by
     have := congrArg b.r pq
     rw [map_pow, z, zero_pow hq.ne_zero, map_one] at this

@@ -89,7 +89,7 @@ theorem exists_smoothed {κ : Type} [Fintype κ] {Y : X.Over} {H} {h : Deg H} {F
       y ∈ Set.Icc 1 2 ∧ ((sites Y H).Keeps R ∧ ∃ γ, p.Follows (y • h) γ (losses Q) T R ∧ ∀ x ∈ Set.Icc (-1 : ℝ) (3 / 4), γ (x • h) ≤ .ofReal η) ∧
         ∀ k, p.Smoothed (y • h) (Y.all.rich H) ε (Q k) (E k) ∧ Stands (p.w • y • h) ε (E k) (N k) := by
   intro hK fine good graph keeps letters small
-  have c₁ := cost_twist_constant_pos d 1; have c₂ := cost_twist_constant_pos d 2
+  have c₂ := cost_twist_constant_pos d 2
   choose A tri band using fun k => (good k).1.1
   obtain ⟨s, le⟩ := (eventually_all.2 fun k => (eventually_ge_atTop (size (y • h) (A k))).and (eventually_ge_atTop (size (y • h) (Q k)))).exists
   obtain ⟨V, has, main⟩ := exists_factors Y (sites Y H) am ⟨m.1.le, m.2⟩ (by rw [smul_smul, inv, one_smul]) (0 : Empty → Empty → _) letters

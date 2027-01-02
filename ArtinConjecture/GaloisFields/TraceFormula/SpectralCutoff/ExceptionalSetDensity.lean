@@ -145,7 +145,6 @@ theorem qBad : QBad := by
   have hstar : ∀ π, (ArtinGalois.PW.base T).rank (ArtinGalois.PW.conjugateDualForm π) = (ArtinGalois.PW.base T).rank π ∧
       (ArtinGalois.PW.base T).cond (ArtinGalois.PW.conjugateDualForm π) = (ArtinGalois.PW.base T).cond π := fun π => ⟨(hb41 π).2.1, (hb41 π).2.2.1⟩
   have hth : 0 < th (2 * A + 1) := by unfold th; positivity
-  have hy0 : 0 < th (2 * A + 1) / 20 := by positivity
   set y := th (2 * A + 1) / 20 with hy
   set P₀ := |CA| * (2 * y) + 1 + 3 + 2 * |C4| with hP₀
   set P₁ := 2 * |CL| + 2 * |C4| with hP₁

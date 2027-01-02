@@ -139,7 +139,7 @@ def lamOf (χ : Arith D) : RegularWeightTuple D where
   mono τ := by
     intro i j h
     have h1 := (basic D).mono τ h
-    have hi : i.val + 1 ≠ D.N := by have := j.2; omega
+    have hi : i.val + 1 ≠ D.N := by omega
     simp only [hi, if_false, add_zero]
     split_ifs <;> omega
 end arith

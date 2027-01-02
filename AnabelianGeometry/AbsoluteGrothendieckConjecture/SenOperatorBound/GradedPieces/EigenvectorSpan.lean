@@ -16,7 +16,7 @@ def seriesOfLengthGe (d : ℕ) : Submodule ℂ_[p] (W0 R 4 → ℂ_[p]) where
   smul_mem' := fun c x hx w hw => by simp [show x w = 0 from hx w hw]
 
 theorem gr_low_five {d : ℕ} (hd : 5 ≤ d) {y : W0 R 4 → ℂ_[p]} (hy : Low p d y) : y = 0 := by
-  funext w; exact hy w (by have := w.2; omega)
+  funext w; exact hy w (by omega)
 
 def gr_E : Set (W0 R 4 → ℂ_[p]) := {z | ∃ e, IsLowWeightEigenvectorModLength3 p Θ z e}
 

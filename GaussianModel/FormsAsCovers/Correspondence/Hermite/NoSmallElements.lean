@@ -66,7 +66,6 @@ theorem eventually_mem_spec : r ∈ spec R Fr g → ∀ᶠ T in tiny Z, ∀ t �
   have d : Continuous f := m.1
   obtain ⟨_, ⟨σ, M, rfl⟩, n⟩ : ∃ p ∈ polys Z, ∫ h, p h * f h ∂haar Z ≠ 0 := by
     by_contra! h; exact n (eq_zero_of_polys (u := fun h : Z.ker => f h) (by fun_prop) h 1)
-  have c := σ.continuous_coeff M
   filter_upwards [eventually_le_ker (σ.hom.codRestrict _ σ.mem_unitary) (σ.continuous.subtype_mk _)] with T le t k p
   have one : σ.hom t = 1 := congrArg Subtype.val (le k)
   refine ⟨fun z => ∫ h, σ.coeff M h * f (z * h) ∂haar Z, ⟨continuous_mean (by fun_prop), m.2.mono fun v k a b => ?_⟩, by simpa using n, fun z => ?_⟩

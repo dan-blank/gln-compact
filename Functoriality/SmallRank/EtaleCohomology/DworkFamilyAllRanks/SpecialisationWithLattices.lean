@@ -243,15 +243,12 @@ theorem genericAut_actsByPermSubstitution_of_data {g : DworkFamily.GK} {σ : G} 
 
 theorem genericAut_mul {n' u' : ℕ} {g g' : DworkFamily.GK} {σ σ' : G} {a a' : ZMod (M + 1)} {z z' : Qb} (h : MonodromyElementData (M := M) n u g σ a z)
     (h' : MonodromyElementData (M := M) n' u' g' σ' a' z') : aG hM (g * g') = aG hM g ≫ aG hM g' := by
-  have hz0 := z_ne h.zz
-  have hz0' := z_ne h'.zz
   have e1 : (g * g') DworkFamily.tt = DworkFamily.kc (z * σ z') * DworkFamily.tt := by
     change g (g' DworkFamily.tt) = _
     rw [h'.gt, map_mul, h.gt, h.ov z', ← constantHom_apply, ← constantHom_apply, ← constantHom_apply, map_mul]
     ring
   have e2 : (z * σ z') ^ (M + 1) = 1 := by
     rw [mul_pow, h.zz, one_mul, ← map_pow, h'.zz, map_one]
-  have := (iK hM)
   have hm := (hK hM).1
   have c := (genericAut_actsByPermSubstitution_of_data hM h).comp (genericAut_actsByPermSubstitution_of_data hM h')
   have t := genericAut_actsByPermSubstitution hM (g * g') e2 e1
@@ -494,7 +491,6 @@ theorem mem_k0 {σ : G} (h : σ ∈ Gal (DworkFamily.K0 (M + 1) n u)) {c τ : Qb
     refine sup_le (fun y hy => ?_) (IntermediateField.adjoin_le_iff.2 ?_)
     · rintro ⟨f, hf⟩
       obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.1 hf
-      have e : σ y = y := mem_Gal.1 h y hy
       have : ∀ k : ℤ, (σ ^ k) y = y := fun k => by
         have : (σ ^ k) ∈ Gal (DworkFamily.K0 (M + 1) n u) := zpow_mem h k
         exact mem_Gal.1 this y hy

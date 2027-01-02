@@ -118,7 +118,6 @@ theorem arc_frame [Big D W] (𝔣 : RankInduction₂.Frame W (2 * D.b) S) {B C :
       rw [← dmul_zero_assoc, ← hmul h2 (inv_mem σm), dmul_zero_assoc, ← f, ← dmul_zero_assoc, ← hmul (inv_mem σm) (mem g).2]
       congr 3
       group
-    have hβα (r) : ψ (β r) = α r := (hα r).symm
     refine j_clause (b := An.inP u) (α ∘ P.t) (α ∘ P.l) (fun g => (P.x ((D.B.loc D.K.K u.emb).toMonoidHom g)).y.map α)
       (fun g => ((P.c v (g' g)).y.map β).map ψ) (jb.map ψ) (fun g => ?_) (fun g i k h => ?_) (fun g => ?_) ?_ |>.imp fun J hJ => ⟨hJ.1, fun g => ?_⟩
     · have := congrArg (fun M => M.map ψ) (frame g)

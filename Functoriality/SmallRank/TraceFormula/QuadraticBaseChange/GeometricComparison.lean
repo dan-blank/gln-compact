@@ -18,7 +18,6 @@ theorem gc : LF → QuadraticUnitFundamentalLemma → QuadraticDescentAtOne → 
   have hre := QuadraticAdelicEmbedding.reP_of_isArchimedeanInclusion hσ1 hW
   have hAP := AP_holds
   have hp : (m + 1).Prime := by rw [hm]; exact Nat.prime_two
-  have hm0 : ((m : ℝ) + 1) ≠ 0 := by positivity
   refine ⟨((1 / (m + 1) : ℝ) : ℂ), Complex.ofReal_ne_zero.2 (by positivity), ?_⟩
   intro T N b hU c μF μL DF DL m₀ mF mL sF sL hc hm₀ hmF hmL hsF' hsL' hμF hμL hDF hDL v φ₀ φ f a A B hφ₀ hell hloc hA hB hOMI
   have hsF := hsoft F n; have hsL := hsoft L n

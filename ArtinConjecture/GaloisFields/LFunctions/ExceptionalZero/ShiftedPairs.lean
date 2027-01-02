@@ -161,7 +161,6 @@ theorem core {Fm : Type} (gf : Fm → Fm → ℂ → ℂ) (p : Fin 3 → Fm) (t 
   have h20 : hh gf p t 2 0 (z₂.re : ℂ) = 0 := by simp only [hh]; rw [hw2', hconj 0 2, hz2, map_zero]
   have hn1 : ‖(z₁.re : ℂ)‖ ≤ r₀ := by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonpos hre1]; linarith
   have hn2 : ‖(z₂.re : ℂ)‖ ≤ r₀ := by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonpos hre2]; linarith
-  have hsmall : r₀ + ε < δ * x := by linarith
   have hb1 : ‖(z₁.re : ℂ)‖ ≤ δ * x := by linarith
   have hb2 : ‖(z₂.re : ℂ)‖ ≤ δ * x := by linarith
   have hz1n : ‖z₁‖ ≤ r₀ + |t 0 - t 1| := by

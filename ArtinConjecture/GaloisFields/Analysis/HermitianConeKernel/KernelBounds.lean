@@ -43,8 +43,6 @@ theorem kerBdS : ArtinGalois.ConeSegmentHomotopy.KerBdS := by
   have hW := wt_one X x'
   have hS := one_le_sz X x'
   have hdp := ArtinGaloisProofs.z6quo.coneDeterminant_pos_of_mem X hx'
-  have hA : 0 ≤ X.detProduct₂ x' ^ s.re * Real.exp (-c * ∑ σ, ∑ i, x' σ i i) :=
-    mul_nonneg (Real.rpow_nonneg hdp.le _) (Real.exp_pos _).le
   have hWk : (1 + ‖x'‖) ^ k ≤ (1 + ‖x'‖) ^ (k + (∑ _σ : X.Φ, Dd + 1)) := pow_le_pow_right₀ hW (by omega)
   have hWk2 : (1 + ‖x'‖) ^ (∑ _σ : X.Φ, Dd + 1) ≤ (1 + ‖x'‖) ^ (k + (∑ _σ : X.Φ, Dd + 1)) :=
     pow_le_pow_right₀ hW (by omega)

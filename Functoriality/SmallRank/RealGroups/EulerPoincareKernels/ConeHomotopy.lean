@@ -273,7 +273,6 @@ theorem sm_LL_fl (a : IsLocallySmoothRestriction (LL N) A) (x) : IsLocallySmooth
     simpa only [mul_assoc] using this
   exact (sm_LL_wW w).mul this
 theorem isEquivariantForm_leftForm (a : Ker w A) (x) : IsEquivariantForm₂ (SymmetricComplexGL N) lL (fl w A x) := fun k hk g => by
-  have o := (SymmetricComplexGL N).adjointP_orthogonal k hk
   have e1 : kA w k⁻¹ = rho (Lam ((SymmetricComplexGL N).adp k))ᵀ * wW w k⁻¹ := by
     rw [kA_eq_rho_exteriorAdjoint_mul, (SymmetricComplexGL N).adp_inv_eq_transpose hk, Lam_transpose]
   have e2 : (g * k)⁻¹ * x * 1 = k⁻¹ * (g⁻¹ * x * 1) := by group

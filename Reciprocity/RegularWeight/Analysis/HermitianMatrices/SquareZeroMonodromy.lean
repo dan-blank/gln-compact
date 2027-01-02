@@ -17,7 +17,6 @@ theorem chain_zero {a b C K : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (hC : 0 < C)
   set t : ℝ := 1 + L / a with ht
   have hLa : 0 ≤ L / a := div_nonneg hL0 ha.le
   have ht1 : 1 ≤ t := by linarith
-  have ht0 : 0 < t := by linarith
   have h1 := h t ht1
   have e1 : (K / t) ^ 2 * ((K / t) ^ 2 * (C * t * b)) = C⁻¹ * t⁻¹ * (L / t ^ 2) := by
     rw [hL]; field_simp
@@ -195,7 +194,6 @@ theorem cmp_up (z₀ z : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) ℂ) (hz
     (h : ∀ x, majorantNormSq z₀ (z *ᵥ x) ≤ K * -(hS (z *ᵥ x) (z *ᵥ x)).re) (v : BlockIndex₅ → ℂ) :
     majorantNormSq z v ≤ (1 + 2 * K) * majorantNormSq z₀ v := by
   obtain ⟨x, -, e1, e2⟩ := majorantNormSq_decomposition z hz v
-  have hq := re_form_mulVec_nonpos z hz x
   have hcs := hS_cs z₀ hz₀ v (z *ᵥ x)
   have hre := re_sq_le (hS v (z *ᵥ x))
   have hm := majorantNormSq_nonneg z₀ (majorantPosDef_holds z₀ hz₀) v
@@ -222,7 +220,6 @@ theorem cmp_low (z₀ z : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) ℂ) (h
   have hre := re_sq_le (hS v y)
   have hy := h y
   rw [majorantNormSq_splitForm_majorantMatrix z₀ hz₀] at hy
-  have hm := majorantNormSq_nonneg z₀ (majorantPosDef_holds z₀ hz₀) v
   have hmz := majorantNormSq_nonneg z (majorantPosDef_holds z hz) v
   rw [e1] at hre
   apply q_le hmz hK
@@ -292,7 +289,6 @@ theorem refl_lt (c : ℝ) (u₀ u : ℂ) (hc : c < u₀.im) (hu : c < u.im) : �
 theorem schwarz_halfPlane (f : ℂ → ℂ) (c : ℝ) (u₀ : ℂ) (hc : c < u₀.im) (hf : DifferentiableOn ℂ f {u | c < u.im})
     (hb : ∀ u, c < u.im → ‖f u‖ ≤ 1) (h0 : f u₀ = 0) (u : ℂ) (hu : c < u.im) :
     ‖f u‖ * ‖u - refl c u₀‖ ≤ ‖u - u₀‖ := by
-  have hO : IsOpen {u : ℂ | c < u.im} := isOpen_lt continuous_const Complex.continuous_im
   have hmaps : Set.MapsTo (cay c u₀) (ball 0 1) {u | c < u.im} := fun q hq =>
     lt_im_cayley c u₀ q hc (by simpa using hq)
   have hd : DifferentiableOn ℂ (f ∘ cay c u₀) (ball 0 1) := by
@@ -530,14 +526,12 @@ theorem schwarz_ball_coordinate_plane (u₁ : ℂ) (hu₁ : c < u₁.im) (x₁ :
     rw [← majorantNormSq_eq_form_of_orthogonal z₀ hz₀ b hb]; exact majorantNormSq_nonneg z₀ (majorantPosDef_holds z₀ hz₀) b
   have hnn : (hS n n).re ≤ 0 := re_form_mulVec_nonpos (z u₁) (hn u₁ hu₁) x₁
   have hsp := (majorantNormSq_and_form_orthogonal_split z₀ hz₀ n).2
-  have hαβ : β ≤ α := by simp only [β, α, a, b] at *; linarith
   rcases hβ0.eq_or_lt with h0 | hpos
   · rw [← h0, zero_mul]; exact mul_nonneg (by linarith) (by positivity)
   have hαp : 0 < α := by linarith
   set R := Real.sqrt (β * α)
   have hR : 0 < R := Real.sqrt_pos.mpr (mul_pos hpos hαp)
   have hR2 : R ^ 2 = β * α := Real.sq_sqrt (mul_pos hpos hαp).le
-  have hRc : (R : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hR.ne'
   have hdiff : DifferentiableOn ℂ (fun u => hS b (mf u) / (R : ℂ)) {u | c < u.im} :=
     (hS_diff hdf b).div_const _
   have hbound : ∀ u, c < u.im → ‖hS b (mf u) / (R : ℂ)‖ ≤ 1 := fun u hu => by
@@ -866,8 +860,6 @@ theorem blk_B (p : BlockIndex₅ → ℂ) (hp : ((z u)ᴴ * Sfm ℂ) *ᵥ p = 0)
     have := re_form_mulVec_nonpos (z u) hz ((gN (z u))⁻¹ *ᵥ (((z u)ᴴ * Sfm ℂ) *ᵥ m))
     change (hS a a).re ≤ 0 at this
     linarith
-  have hβ : 0 ≤ (hS b b).re := by
-    rw [← majorantNormSq_eq_form_of_orthogonal (z u) hz b hb]; exact majorantNormSq_nonneg _ (majorantPosDef_holds _ hz) b
   have hγ : 0 ≤ (hS q q).re := by
     rw [← majorantNormSq_eq_form_of_orthogonal (z u) hz q hq]; exact majorantNormSq_nonneg _ (majorantPosDef_holds _ hz) q
   have hπ : 0 ≤ (hS p p).re := by
@@ -877,7 +869,6 @@ theorem blk_B (p : BlockIndex₅ → ℂ) (hp : ((z u)ᴴ * Sfm ℂ) *ᵥ p = 0)
   set β := (hS b b).re
   set γ := (hS q q).re
   set K := 4 * (u.im - c) ^ 2
-  have hK : 0 ≤ K := by positivity
   have h1 : α ^ 2 ≤ β * γ := hre.trans hcs
   have h2 : (1 + K) * α ^ 2 ≤ α * γ := by
     calc (1 + K) * α ^ 2 ≤ (1 + K) * (β * γ) := mul_le_mul_of_nonneg_left h1 (by positivity)

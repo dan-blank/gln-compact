@@ -34,7 +34,6 @@ theorem hypZeta : HypZeta := by
   intro p _ _ W _ D S U lam m ι l _ _ ok
   set E := fm ι (eA l : AA p m)
   set I₀ := nms (p ^ (m + 1)) ι l
-  set B := finsetBoxSum (Finset.range l) fun k => S.co (gam U) lam (m + 1) (fm ι (eA k : AA p m))
   have coE := co_mem S ok.pf (unif_form_basisVector (ι := ι) (m := m) l) lam
   have onE : DependsOn E ({nam p m ι l} : Finset Name) := dependsOn_fm_eA_of_nam_mem (Finset.mem_singleton_self _)
   have bB := normal_and_fix_boxSum_range (fun k => co_mem S ok.pf (unif_form_basisVector (ι := ι) (m := m) k) lam) l

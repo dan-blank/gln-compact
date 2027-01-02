@@ -47,7 +47,6 @@ theorem pderiv_aeval_mvPowerSeries {a : σ → MvPowerSeries τ K} (i : τ) (q :
 theorem pderiv_subst_chain_rule₃ {a : σ → MvPowerSeries τ K} (ha : ∀ s, constantCoeff (a s) = 0) (i : τ)
     (f : MvPowerSeries σ K) :
     CompatibilityTheory.MvPowerSeries.pderiv (R := K) i (subst a f) = ∑ s, subst a (CompatibilityTheory.MvPowerSeries.pderiv (R := K) s f) * CompatibilityTheory.MvPowerSeries.pderiv (R := K) i (a s) := by
-  have hs : HasSubst a := hasSubst_of_constantCoeff_zero ha
   ext e
   set k := e.degree + 2 with hk
   set P : MvPolynomial σ K := truncTotal k f with hP

@@ -44,7 +44,6 @@ lemma isNetworkOnWiring_of_isPatch {n Q ℓ : ℕ} {F : List ℕ → ℕ} (h : I
       refine (card_le_card_of_injOn (t := ({a} ×ˢ insert a (nb a) ∪ insert a (nb a) ×ˢ {a}) ×ˢ (univ : Finset (Fin n)))
         (Prod.map Subtype.val id) ?_ (Subtype.val_injective.prodMap Function.injective_id).injOn).trans ?_
       · rintro ⟨⟨⟨u, v⟩, h⟩, i⟩ h'
-        have := hs u v
         simp only [mem_coe, mem_filter, mem_product, mem_union, mem_insert, mem_singleton, mem_univ, Prod.map_apply,
           Sym2.mem_iff, e.apply_eq_iff_eq] at h h' ⊢
         grind

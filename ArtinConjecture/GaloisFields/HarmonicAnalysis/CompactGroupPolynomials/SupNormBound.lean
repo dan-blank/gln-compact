@@ -90,7 +90,6 @@ theorem sup_gen (hAx : B.toPlaces.HasBoundedNormMultiplicity) (hp : ∀ v, IsPro
           mul_le_mul_of_nonneg_left (hsA.trans (mul_le_mul_of_nonneg_left hprod (sq_nonneg l))) hI0
       _ = _ := by ring
   rw [lpNorm_two_eq_sqrt_integral]
-  have hl0 : (0 : ℝ) ≤ l := by linarith
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 hsq
 
 end ArtinGaloisProofs.CompactGroupHaarGrading

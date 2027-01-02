@@ -24,7 +24,6 @@ theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnaly
   obtain ⟨c, hc, hvol⟩ := vol_lb n hq hB hC hL
   obtain ⟨δ, hδ, hdisc⟩ := disc hB (hbox k) (hsa k).2.2.2.2.2
   set N1 := ‖(1 : Matrix (Fin n) (Fin n) (EE k))‖
-  have hN1 : 0 ≤ N1 := norm_nonneg _
   set κ := min 1 (δ / (4 * N1 + 1))
   have hκ : 0 < κ := lt_min one_pos (by positivity)
   have hκ1 : κ ≤ 1 := min_le_left _ _

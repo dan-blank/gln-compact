@@ -66,7 +66,6 @@ theorem abs_wP_le_add (k : Fin Ks) (δ : Γ p) (l : Fin (n₀ * m)) : |wP I k δ
   have h1 := aS_abs I k.val (oS I k l).1 δ
   have h2 : (((oS I k l).2.val * G : ℕ) : ℤ) ≤ m * G := by
     have := (oS I k l).2.2; push_cast; nlinarith
-  have h3 : (0 : ℤ) ≤ (((oS I k l).2.val * G : ℕ) : ℤ) := by positivity
   unfold wP
   rw [abs_le] at h1 ⊢; constructor <;> linarith [h1.1, h1.2]
 
@@ -138,16 +137,12 @@ theorem wt_abs (k : Fin Ks) (k' : ℕ) (hk : k' ≤ 1) (δ : Γ p) (l : Fin (n�
   have h1 := abs_wP_le_add I k δ l
   have h2 := abs_dth_le_two_mul_bA I k ((step I k).blk l) δ
   have h3 : (bA I : ℤ) ≤ weightBound₂ I := by exact_mod_cast bA_le_bnd I
-  have h4 : ((m * G : ℕ) : ℤ) ≤ weightBound₂ I := by exact_mod_cast mul_le_bound₂ I
-  have hk' : (k' : ℤ) ≤ 1 := by exact_mod_cast hk
   have hk0 : (0 : ℤ) ≤ k' := by positivity
   simp only [SemistableCompatibility.WeightChangeStepData.wt]
   change |wP I k δ l + k' * auxiliaryDerivationDatum cls I.a' I.a k ((step I k).blk l) δ| ≤ _
   have h5 : |(k' : ℤ) * auxiliaryDerivationDatum cls I.a' I.a k ((step I k).blk l) δ| ≤ 2 * bA I := by
     rw [abs_mul, abs_of_nonneg hk0]; nlinarith [abs_nonneg (auxiliaryDerivationDatum cls I.a' I.a k ((step I k).blk l) δ)]
-  push_cast at h4
-  have h6 : (bA I : ℤ) + m * G ≤ weightBound₂ I := by have := bound_eq_add I; push_cast [this]; have : (0 : ℤ) ≤ bZ I := by positivity
-                                                      linarith
+  have h6 : (bA I : ℤ) + m * G ≤ weightBound₂ I := by have := bound_eq_add I; push_cast [this]; linarith
   calc _ ≤ |wP I k δ l| + |(k' : ℤ) * auxiliaryDerivationDatum cls I.a' I.a k ((step I k).blk l) δ| := abs_add_le _ _
     _ ≤ 3 * (weightBound₂ I : ℤ) := by linarith
 
@@ -176,7 +171,6 @@ theorem abs_sw_le {N : ℕ} (w : Fin N → ℤ) (i : ℕ) (M : ℤ) (hM : 0 ≤ 
 theorem abs_wP_le_bound (k : Fin Ks) (δ : Γ p) (l : Fin (n₀ * m)) : |wP I k δ l| ≤ weightBound₂ I := by
   have h1 := abs_wP_le_add I k δ l
   have := bound_eq_add I
-  have h0 : (0 : ℤ) ≤ bZ I := by positivity
   push_cast [this]; linarith
 
 theorem g_eq : ((step I k).g : ℤ) = (n₀ * m : ℕ) * (8 * (weightBound₂ I : ℤ) + 2 * (n₀ * m : ℕ) + 2) := by
@@ -186,7 +180,6 @@ theorem base_nonneg (k : Fin Ks) (i : ℕ) (δ : Γ p) : 0 ≤ ((gS I : ℕ) : �
   have h1 := abs_sw_le (wP I k δ) i (weightBound₂ I) (by positivity) (abs_wP_le_bound I k δ)
   have h2 := abs_etaWeight_le I k i δ
   have hN : (0 : ℤ) ≤ (n₀ * m : ℕ) := by positivity
-  have hb : (0 : ℤ) ≤ weightBound₂ I := by positivity
   rw [abs_le] at h1 h2
   simp only [gS]; push_cast at *
   nlinarith
@@ -210,7 +203,6 @@ theorem abs_ewt_le (k : Fin Ks) (k' : ℕ) (hk : k' ≤ 1) (i : ℕ) (δ : Γ p)
       k' * ∑ l ∈ Finset.univ.filter (fun l : Fin (n₀ * m) => l.val < i), (step I k).dθ ((step I k).blk l) δ := by
     simp only [SemistableCompatibility.WeightChangeStepData.shiftedStepWeight]; rw [cnt_sum]; rfl
   rw [e]
-  have hk' : (k' : ℤ) ≤ 1 := by exact_mod_cast hk
   have hk0 : (0 : ℤ) ≤ k' := by positivity
   have h3 : |(k' : ℤ) * ∑ l ∈ Finset.univ.filter (fun l : Fin (n₀ * m) => l.val < i), (step I k).dθ ((step I k).blk l) δ|
       ≤ (n₀ * m : ℕ) * (2 * (weightBound₂ I : ℤ)) := by
@@ -226,8 +218,6 @@ theorem pole_strong (k : Fin Ks) (k' : ℕ) (hk : k' ≤ 1) (i : ℕ) (δ : Γ p
   have h2 := sum_abs_le T' ((step I k).wt k' δ) (3 * (weightBound₂ I : ℤ)) (by positivity) fun l _ => wt_abs I k k' hk δ l
   rw [g_eq I]
   rw [abs_le] at h1 h2
-  have hN : (0 : ℤ) ≤ (n₀ * m : ℕ) := by positivity
-  have hb : (0 : ℤ) ≤ weightBound₂ I := by positivity
   nlinarith
 
 theorem pole_off (k : Fin Ks) (i : ℕ) (δ : Γ p) (hi' : i ≤ n₀ * m) :
@@ -238,9 +228,6 @@ theorem pole_off (k : Fin Ks) (i : ℕ) (δ : Γ p) (hi' : i ≤ n₀ * m) :
   rw [g_eq I]
   simp only [step]
   have hi : (i : ℤ) ≤ (n₀ * m : ℕ) := by exact_mod_cast hi'
-  have hN : (0 : ℤ) ≤ (n₀ * m : ℕ) := by positivity
-  have hb : (0 : ℤ) ≤ weightBound₂ I := by positivity
-  have hi0 : (0 : ℤ) ≤ i := by positivity
   nlinarith
 
 theorem box (k : Fin Ks) (δ : Γ p) (l : Fin (n₀ * m)) :

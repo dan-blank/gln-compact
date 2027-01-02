@@ -99,7 +99,6 @@ theorem valuation_parameter_value_lt_one (hZ : DiscUnitReductionVanishing) {E : 
     {V : HPlace E F} (hVW : G.RedAt V W) {ta : E} (hta : ta ∈ O)
     (hVt : V.1.valuation (t - algebraMap E F ta) < 1) : O.valuation ta < 1 := by
   by_contra hv
-  have hv1 : O.valuation ta = 1 := le_antisymm ((O.valuation_le_one_iff _).2 hta) (not_lt.1 hv)
   have hr0 : IsLocalRing.residue O ⟨ta, hta⟩ ≠ 0 := by
     intro h0
     rw [IsLocalRing.residue_eq_zero_iff, ValuationSubring.valuation_lt_one_iff] at h0

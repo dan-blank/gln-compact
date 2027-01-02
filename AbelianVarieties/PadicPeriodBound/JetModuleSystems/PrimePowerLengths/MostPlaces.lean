@@ -47,8 +47,6 @@ theorem most_of {H : ℕ → ℝ} (f : ∀ j, Plc (F.L j) → ℝ) (f0 : ∀ j v
     ∀ᶠ v in Most b F fun j => H j / (d j : ℕ), Tendsto (fun j => (card (ι.ι j) : ℝ)⁻¹ * (cw (v j) (d j) * f j (v j))) b.U (𝓝 0) :=
   Filter.CountableGenerateSets.basic ⟨fun j v => (card (ι.ι j) : ℝ)⁻¹ * (cw v (d j) * f j v),
     ⟨fun j v => mul_nonneg (by positivity) (mul_nonneg (levelWeight_nonneg _ _) (f0 j v)), C, h.mono fun j h Q => by
-      have g : (0 : ℝ) < card (B (F.L j)) := Nat.cast_pos.2 card_pos
-      have n := ι.pos j
       beta_reduce
       rw [Finset.sum_congr rfl (g := fun v => ((d j : ℝ)⁻¹ * (card (ι.ι j × B (F.L j)) : ℝ)⁻¹) * (Real.log v.p.1 * f j v)) fun v _ => by
         have := lq v

@@ -330,7 +330,6 @@ theorem core (hI : DeRhamInputs) (hD : DeRhamIsomorphism) (hMV : MayerVietorisGe
     exact cl_eq w hC hG hcl f₀.1 (heck_phiModuleDegree _ hd₀) (by rw [f₀.2.1, h0₀, heckeActionForm_zero₂]) b1 b2 b3 b5
   rw [ex] at hy0 hy
   have fb := form_heck_and_dExt_comm_and_cptS w hC hG hop b1
-  have hzero : ∀ t, heckeActionForm (a.op t) (dExt w β) = 0 := fun t => by rw [b3, heckeActionForm_zero₂]
   refine ⟨_, fb.1, heck_phiModuleDegree _ b2, by rw [fb.2.1, b3, heckeActionForm_zero₂], fb.2.2 b4, fun hex => ?_, fun t => ?_⟩
   · have e := (hcl.ker _ fb.1 (heck_phiModuleDegree _ b2) (by rw [fb.2.1, b3, heckeActionForm_zero₂])).2 hex
     rw [hcl.hk β τ b1 b2 b3, hy τ] at e

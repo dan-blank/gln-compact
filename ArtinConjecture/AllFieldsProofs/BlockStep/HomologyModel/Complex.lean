@@ -39,11 +39,6 @@ theorem refine_complex (Y : CochainComplex (ModuleCat.{0} R) ℤ) (r : ℤ →�
   have hcc : ∀ j ∈ D, c j * κ j = cc := fun j hj => Finset.mul_prod_erase D c hj
   have hx : x cc ≠ 0 := by
     simp only [cc, map_prod]; exact Finset.prod_ne_zero_iff.2 fun j _ => hc j
-  have inc_out : ∀ j ∉ D, inc (R := R) D m j = 0 := by
-    intro j hj
-    have := blk_inc (R := R) D m j
-    rw [blk_out D m hj, LinearMap.zero_comp] at this
-    exact this.symm
   have res_out : ∀ j ∉ D, res (R := R) D m j = 0 := by
     intro j hj; refine LinearMap.ext fun v => funext fun q => ?_; simp [res, hj]
   refine ⟨hh D m, dg D m, cc, fun i => κ i • (inc D m i ∘ₗ s₁ i), fun i => t₁ i ∘ₗ res D m i, hx, ?_, ?_, ?_, ?_, ?_, ?_⟩

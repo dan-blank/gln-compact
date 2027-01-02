@@ -94,7 +94,6 @@ theorem exists_bounded_off_hyperplane_of_no_short_vector {ι : Type} [Fintype ι
     have e1 : ∑ j, y j * n j = s := rfl
     have e2 : ∑ j, n j * n j = 1 := nn
     rw [e1, e2]
-    have := a1
     field_simp
     rw [ha]
     field_simp

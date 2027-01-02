@@ -1374,7 +1374,6 @@ theorem relA (hW : PolarisedDeformation.D.TWb) (hS : PolarisedDeformation.D.Schu
         ∀ j ∈ RingHom.ker π, w j = 0 := by
   obtain ⟨g, y, hy, hm, hc⟩ := exists_generators_maximalIdeal_card_eq (D := D) f
   obtain ⟨⟨R, f', x, hcop⟩, h2⟩ := hCop l E T Rv g hR.fd
-  have hmR := (h2 R f' x hcop).1
   obtain ⟨π, ⟨hπf, hπx⟩, -⟩ := hcop.up C f y hy
   have hπ : Function.Surjective π := PolarisedDeformation.ca1.surj_hom π (by
     rw [hm]

@@ -506,7 +506,7 @@ theorem epsteinOrbitSummability_of_epstein_bound (hE : EpsteinPluckerBound F) : 
   have hk2 : k / 2 = h := by omega
   rw [hk2]
   refine Summable.of_nonneg_of_le (fun q => ?_) (fun q => ?_) (hS.mul_left ((c ^ h)⁻¹ * K ^ k))
-  · have := hN0p q; have := hg q
+  · have := hg q
     exact inv_nonneg.mpr (pow_nonneg (by nlinarith) h)
   · have h1 := hN0p q
     have h2 : (gdet Z₀ (q.out.1.val * L) ^ h)⁻¹ ≤ ((c * N0 q ^ 2) ^ h)⁻¹ :=

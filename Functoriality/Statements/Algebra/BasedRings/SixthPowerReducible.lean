@@ -64,7 +64,6 @@ theorem decompositionAtSymSixth_holds : DecompositionAtSymSixth := by
   have mωp : ∀ n : ℕ, ∀ x ∈ B.C, ω ^ n * x ∈ B.C := fun n => (L.chr _ (pω n)).2.2.1
   have mup : ∀ n : ℕ, ∀ x ∈ B.C, u ^ n * x ∈ B.C := fun n => (L.chr _ (pu n)).2.2.1
   have hup : ∀ n : ℕ, ω ^ n * u ^ n = 1 := fun n => by rw [← mul_pow, hu, one_pow]
-  have ru : B.rk u = 1 := cu.2
   have rX3 : B.rk X = 3 := by push_cast at rX; omega
   have rX4 : B.rk X' = 4 := by push_cast at rX'; omega
   have eX5 : π * X = ω * S 5 := eX

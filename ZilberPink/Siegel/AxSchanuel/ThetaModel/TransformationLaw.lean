@@ -52,7 +52,6 @@ private lemma thetaFirstMoment_transformation (m0b : M0b) (γ : Sp g) {v v' : Sy
   set A := spR ℂ γ with hA
   set Jc := Matrix.J (Fin g) ℂ with hJc
   let L : (NN g → ℂ) →L[ℂ] (NN g → ℂ) := LinearMap.toContinuousLinearMap (Matrix.mulVecLin A)
-  have hL : ∀ y, L y = A *ᵥ y := fun y => rfl
   have hd' : HasFDerivAt (thC (sym v')) (fderiv ℂ (thC (sym v')) (L y)) (L y) :=
     (analyticAt_thC m0b hv' (L y)).differentiableAt.hasFDerivAt
   have hder : ∀ η, fderiv ℂ (thC (sym v)) y η = κ * fderiv ℂ (thC (sym v')) (A *ᵥ y) (A *ᵥ η) := by

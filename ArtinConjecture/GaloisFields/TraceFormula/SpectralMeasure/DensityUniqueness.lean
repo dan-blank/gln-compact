@@ -86,15 +86,12 @@ theorem ae_average_eq (uniformSliceProperty : SMa') (hRA : RightAvg)
     have hPb := isCompactMirabolicDatum_tr e.symm hes he _ _ _ _ (isCompactMirabolicDatum_Vq _ V₀ P0 _ hP2)
     rw [hψbb] at hPb
     have hHb := haarOnSubgroup_map e.symm hes he P0 μ0 hH
-    have memP : ∀ κ, κ ∈ P0.map (Φe (n := r' + 1) e.symm).toMonoidHom ↔ (Φe e.symm).symm κ ∈ P0 := by
-      intro κ; rw [Subgroup.mem_map_equiv]
     have hinv2 : ∀ y (κ : (LocalCorrespondence.lf (i2 g v h).1).G (r' + 1)),
         κ.val ∈ {M : Matrix (Fin (r' + 1)) (Fin (r' + 1)) (LocalCorrespondence.lf (conjOf (g.Qs v h).w)).K | M.map e.symm.symm ∈ QuotientNeighbourhood P0 V₀} →
         κ ∈ P0.map (Φe (n := r' + 1) e.symm).toMonoidHom →
         av1 g v h e μ0 ψ0 f (Function.update y (i2 g v h) (y (i2 g v h) * κ)) = av1 g v h e μ0 ψ0 f y :=
       fun y κ hκV hκP => by
         rw [update_snd_mul_eq_mul_embS_map g v h e]
-        have hκ0 : (Φe e.symm).symm κ ∈ P0 := (memP κ).1 hκP
         refine fstAverage_invariant_snd g v h e μ0 ψ0 f _ (fun y' => ?_) y
         exact (inv_single g v h e P0 V₀ f hinv c hcP hcV ((Φe e.symm).symm κ) hκV y').2
     have := hj S₀ (ArtinGalois.AutomorphicHeckeAnalysis.SliceRegularity.PlacesAbove₄ g v) h₀ (i2 g v h) _ _ _ _ (av1 g v h e μ0 ψ0 f) hT hUnr hmeas hh0 hPb hHb

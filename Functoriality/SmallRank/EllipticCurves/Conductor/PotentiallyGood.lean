@@ -44,7 +44,6 @@ theorem q_mem (x : Pt) : ((x.q : ℕ) : Zb) ∈ x.P := by
   simpa using h
 
 theorem pow_qc {t : Qb} {q : ℕ} (h : t ^ (q + 1) = 1) (c : ℕ) : t ^ (q ^ c) = if Even c then t else t⁻¹ := by
-  have t0 : t ≠ 0 := fun e => by rw [e, zero_pow (Nat.succ_ne_zero q)] at h; exact zero_ne_one h
   have tq : t ^ q = t⁻¹ := eq_inv_of_mul_eq_one_left (by rw [← pow_succ, h])
   induction c with
   | zero => simp
@@ -177,9 +176,6 @@ theorem good12 {k : Fld} [NumberField k] (W : WeierstrassCurve k) (hΔ : W.Δ �
   have a1 : V.a₁ = 0 := by rw [hV, map_a₁, sn.a₁, map_zero]
   have a2 : V.a₂ = 0 := by rw [hV, map_a₂, sn.a₂, map_zero]
   have a3 : V.a₃ = 0 := by rw [hV, map_a₃, sn.a₃, map_zero]
-  have ΔV : V.Δ ≠ 0 := by
-    rw [hV, map_Δ, variableChange_Δ]
-    exact (map_ne_zero ι).2 (mul_ne_zero (pow_ne_zero _ (Units.ne_zero _)) hΔ)
   have δ0 : δ ≠ 0 := fun e => by
     rw [e, zero_pow (by norm_num), map_Δ] at hδ
     exact hΔ ((map_eq_zero ι).1 hδ.symm)

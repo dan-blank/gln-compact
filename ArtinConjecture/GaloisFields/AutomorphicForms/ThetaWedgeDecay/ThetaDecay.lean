@@ -32,7 +32,6 @@ theorem thDec (hD : ArtinGalois.OmegaClosedThetaDecay.ThD) {α : Frac X.ι} (hα
   have hs1 : 1 ≤ max 1 r := le_max_left _ _
   have ht1 : 1 ≤ max 1 r⁻¹ := le_max_left _ _
   have hrt : r⁻¹ ≤ max 1 r⁻¹ := le_max_right _ _
-  have hm0 : 0 ≤ min r r⁻¹ := le_min hr.le (inv_nonneg.2 hr.le)
   obtain ⟨hΨ, hdΨ⟩ := hB y hy (nw X w) (norm_nw_le_one X w)
   have hH : (Ψj X x (y, nw X w)).1 ∈ CH := ⟨y, hy, rfl⟩
   have hA : ‖(ThetaPieceScaling X r (Ψj X x (y, nw X w))).2‖ ≤ 2 * B := by
@@ -96,7 +95,6 @@ theorem thDec (hD : ArtinGalois.OmegaClosedThetaDecay.ThD) {α : Frac X.ι} (hα
     funext y'; exact thetaf_eq_prod_norm_mul_nw X α w y' x
   have hPn : ‖(∏ i, ((‖w i‖ : ℝ) : ℂ))‖ = ∏ i, ‖w i‖ := by
     rw [norm_prod]; simp
-  have hW0 : 0 ≤ ∏ i, ‖w i‖ := Finset.prod_nonneg fun _ _ => norm_nonneg _
   have hE : (max 1 r) ^ Fintype.card X.ι ≤ (max 1 r) ^ (Fintype.card X.ι + 1) * max 1 r⁻¹ := by
     rw [pow_succ, mul_assoc]
     exact le_mul_of_one_le_right (by positivity) (one_le_mul_of_one_le_of_one_le hs1 ht1)

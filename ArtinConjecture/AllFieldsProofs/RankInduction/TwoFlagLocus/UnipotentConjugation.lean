@@ -18,14 +18,14 @@ theorem cross_eq_zero_of_up {j : Fin n} {y y' : Mat n R} (hy : y ∈ tri n R tru
   ext i l
   simp only [cross, Matrix.of_apply, Matrix.zero_apply]
   refine Finset.sum_eq_zero fun m _ => ?_
-  rw [hy i.1 m.1 (by simp only [Out, if_true]; exact Fin.lt_def.2 (by have := m.2; have := i.2; omega))]
+  rw [hy i.1 m.1 (by simp only [Out, if_true]; exact Fin.lt_def.2 (by omega))]
   ring
 
 theorem cross_eq_zero_of_down {j : Fin n} {y y' : Mat n R} (hy' : y' ∈ tri n R false) : cross t j y y' = 0 := by
   ext i l
   simp only [cross, Matrix.of_apply, Matrix.zero_apply]
   refine Finset.sum_eq_zero fun m _ => ?_
-  rw [hy' m.1 l.1 (by simp only [Out]; exact Fin.lt_def.2 (by have := m.2; have := l.2; omega))]
+  rw [hy' m.1 l.1 (by simp only [Out]; exact Fin.lt_def.2 (by omega))]
   ring
 
 theorem defect_eq_zero {up : Bool} {j : Fin n} {y y' : Mat n R} (hy : y ∈ tri n R up) (hy' : y' ∈ tri n R up) :

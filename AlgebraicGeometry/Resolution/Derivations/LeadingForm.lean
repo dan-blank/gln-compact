@@ -265,8 +265,6 @@ private theorem multiDeriv_mul_notMem {k R : Type*} [CommRing k] [CommRing R]
           show β i + (α i - β i) = α i
           have := hβle i
           omega)
-      have hγlt : baseVal (r + s + 1) (fun i => α i - β i) < baseVal (r + s + 1) γ₀ := by
-        omega
       have hgmem : multiDeriv D (fun i => α i - β i) g ∈ IsLocalRing.maximalIdeal R := by
         by_contra hcon2
         exact absurd (hγ₀min _ hγsum hcon2) (by omega)

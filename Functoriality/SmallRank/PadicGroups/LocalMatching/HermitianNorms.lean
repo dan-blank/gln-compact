@@ -757,7 +757,6 @@ theorem fac_core {J : Subgroup (GL ι (Fv F v))} (hJ : J ≤ IntegralGLSubgroup 
       rw [e, norm_neg, pow_one]
       refine norm_sum_le_of_le_local _ _ (inv_residueCard_pos₂ v).le fun e _ => ?_
       rw [norm_mul]
-      have hb := b.2; have he := e.2
       exact (mul_le_mul (hP _ (inv_mem hj) b.1 e.1 (by omega)) ((mem_integralGLSubgroup.1 (hJ hj)).1 _ _)
         (norm_nonneg _) (inv_residueCard_pos₂ v).le).trans_eq (mul_one _)
     obtain ⟨k, hk, ek⟩ := Cong.exists_gl one_pos hc
@@ -1023,7 +1022,6 @@ theorem JL_ne_JL_zero {w : AdelicSymplecticBasics.Pl E} [StarRing (AdelicSymplec
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (b1 a b) ?_)
     rw [norm_neg, one_apply]; split_ifs <;> simp
   have hP' := h ▸ hP
-  have a0 : (⟨0, hn⟩ : Fin n) = ⟨0, hn⟩ := rfl
   rcases he with ⟨j, hj, rfl⟩ | rfl
   · rw [mem_normCongruenceLevel_const_iff] at hP'
     have := hP'.2.2 (.inl (.inl ⟨0, hn⟩)) (.inl (.inl ⟨0, hn⟩))

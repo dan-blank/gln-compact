@@ -24,7 +24,7 @@ theorem superdiagonalSum_eq_sum_range {n : ℕ} (M : Matrix (Fin n) (Fin n) K) :
     · intro j _ hj; rw [if_neg]; intro e; exact hj (Fin.ext e.symm)
     · simp
   · refine Finset.sum_eq_zero fun j _ => ?_
-    rw [if_neg]; intro e; have := j.isLt; omega
+    rw [if_neg]; intro e; omega
 
 theorem superdiagonalSum_sub {n : ℕ} (A B : Matrix (Fin n) (Fin n) K) : sdM (A - B) = sdM A - sdM B := by
   simp only [sdM, ← Finset.sum_sub_distrib, Matrix.sub_apply]

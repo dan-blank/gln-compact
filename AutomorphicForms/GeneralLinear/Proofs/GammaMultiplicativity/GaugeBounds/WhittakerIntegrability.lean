@@ -12,7 +12,6 @@ variable {k : Type} [Field k] [NumberField k] {m : ℕ}
 
 theorem fac (N e e' ρ : ℕ) (M : (Ad k)ˣ) (r L : ℝ) (a : Ad k) (h : IsIntegralAdele₂ (M.val * a)) :
     gz (N + e * ρ) M a * Real.exp (-r * L) * ((1 + ‖pinf a‖) ^ e * Real.exp (-e' * L)) ^ ρ = gz N M a * Real.exp (-(r + e' * ρ) * L) := by
-  have hX : (0 : ℝ) < 1 + ‖pinf a‖ := by positivity
   have hE : Real.exp (-(r + e' * ρ) * L) = Real.exp (-r * L) * Real.exp (-e' * L) ^ ρ := by
     rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; ring
   unfold gz

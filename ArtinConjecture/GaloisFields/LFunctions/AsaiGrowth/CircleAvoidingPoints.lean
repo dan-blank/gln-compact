@@ -9,7 +9,6 @@ theorem good_radius (ρ : ℝ) (hρ : 0 < ρ) (Z : Finset ℂ) (s : ℂ) :
   classical
   set N := Z.card with hN
   set δ : ℝ := ρ / (8 * (N + 1)) with hδ
-  have hN1 : (0 : ℝ) < N + 1 := by positivity
   have hδ0 : 0 < δ := by positivity
   let r : Fin (N + 1) → ℝ := fun j => ρ / 2 + (j.val + 1) * (4 * δ)
   have hr4 : ∀ j : Fin (N + 1), (j.val + 1 : ℝ) * (4 * δ) ≤ ρ / 2 := by

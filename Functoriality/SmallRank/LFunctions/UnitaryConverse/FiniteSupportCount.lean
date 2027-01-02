@@ -23,11 +23,7 @@ theorem num {n d m : ℕ} {b1 C1 ς A κ c P H h br τ q G N T e : ℝ} (hn : 1 
     (h6 : T ≤ (q ^ n * (q ^ n * P)) ^ n) :
     τ ^ (-κ) * (P ^ (-(ς + 1 + n / 2)) * T ^ b1) ≤ c ^ (e + (ς - (C1 + n * b1)) + C1 + A) *
       (H ^ (-(ς - (C1 + n * b1))) * (N * G) ^ (d * e + m * C1) * h ^ (-C1) * br ^ (-A)) := by
-  have c0 : 0 < c := by linarith
-  have τ0 : 0 < τ := by linarith
   have q0 : 0 < q := by linarith
-  have G0 : 0 < G := by linarith
-  have N0 : 0 < N := by linarith
   have n1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
   have e0 : 0 ≤ e := by rw [he]; positivity
   have l1 := Real.log_nonneg h1

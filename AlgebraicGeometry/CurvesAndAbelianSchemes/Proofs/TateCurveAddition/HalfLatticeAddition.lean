@@ -323,14 +323,6 @@ theorem symAdd_sum_of_offLocus_of_sq_eq_zpow (hq0 : q ≠ 0) (hq : ‖q‖ < 1)
         (by rw [norm_mul_mul_norm_mul, hu2, hv2]; rw [show (2 : ℤ) * 1 = 1 + 1 by norm_num,
           zpow_add₀ (ne_of_gt ht0), zpow_one])) hcon.1
 
-    have hyp277 := hS1 (u * v) u⁻¹ hPaux hnotloc
-
-    have he2 : u * v * u⁻¹⁻¹ = q ^ k * v := by
-      rw [inv_inv]
-      calc u * v * u = u ^ 2 * v := by ring
-        _ = q ^ k * v := by rw [hk]
-    rw [hcancel, he2, pointX_zpow_mul hq0,
-      pointX_inv hq0 hp.u_ne_zero hp.offLattice_u] at hyp277
 
     have hnsU : (curve q).toAffine.Nonsingular (pointX q u) (pointY q u) :=
       nonsingular_point hq0 hq' hp.u_ne_zero hp.offLattice_u
@@ -405,38 +397,6 @@ theorem symAdd_sum_of_offLocus_of_sq_eq_zpow (hq0 : q ≠ 0) (hq : ‖q‖ < 1)
         rw [← h5, zpow_neg, zpow_one]
         exact inv_mul_cancel₀ hq0
 
-    have hsum := WeierstrassCurve.Affine.addX_add_addX_negY_mul_sq' (W := curve q)
-      hnsUV.left hnsU.left hXuvu
-    rw [← symSumNum_eq_b] at hsum
-
-    have hnegYu : (curve q).toAffine.negY (pointX q u) (pointY q u) = pointY q u := by
-      show -pointY q u - (curve q).a₁ * pointX q u - (curve q).a₃ = pointY q u
-      rw [curve_a₁, curve_a₃]
-      linear_combination -hψu
-    rw [hnegYu] at hsum
-
-    have hd2 : (pointX q (u * v) - pointX q u) ^ 2 ≠ 0 :=
-      pow_ne_zero 2 (sub_ne_zero.mpr hXuvu)
-    have haddX : (curve q).toAffine.addX (pointX q (u * v)) (pointX q u)
-        ((curve q).toAffine.slope (pointX q (u * v)) (pointX q u)
-          (pointY q (u * v)) (pointY q u)) = pointX q v := by
-      have h2 : (2 : K) ≠ 0 := by norm_num
-      apply mul_left_cancel₀ h2
-      apply mul_right_cancel₀ hd2
-      calc 2 * ((curve q).toAffine.addX (pointX q (u * v)) (pointX q u)
-            ((curve q).toAffine.slope (pointX q (u * v)) (pointX q u)
-              (pointY q (u * v)) (pointY q u))) * (pointX q (u * v) - pointX q u) ^ 2
-          = ((curve q).toAffine.addX (pointX q (u * v)) (pointX q u)
-              ((curve q).toAffine.slope (pointX q (u * v)) (pointX q u)
-                (pointY q (u * v)) (pointY q u)) +
-             (curve q).toAffine.addX (pointX q (u * v)) (pointX q u)
-              ((curve q).toAffine.slope (pointX q (u * v)) (pointX q u)
-                (pointY q (u * v)) (pointY q u))) * (pointX q (u * v) - pointX q u) ^ 2 := by
-            ring
-        _ = symSumNum q (pointX q (u * v)) (pointX q u) := hsum
-        _ = (pointX q v + pointX q v) * (pointX q (u * v) - pointX q u) ^ 2 := by
-            linear_combination -hyp277
-        _ = 2 * pointX q v * (pointX q (u * v) - pointX q u) ^ 2 := by ring
 
     have hsumGoal := WeierstrassCurve.Affine.addX_add_addX_negY_mul_sq' (W := curve q)
       hnsU.left hnsV.left hxuv

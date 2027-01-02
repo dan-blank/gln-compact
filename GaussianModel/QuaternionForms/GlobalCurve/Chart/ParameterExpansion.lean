@@ -177,7 +177,7 @@ theorem exists_factor (k : S.Hom Ψ) : ∃ r, ∀ v ∈ S.M, Ψ v = r * Φ v := 
     let s : (Const L)⟦X⟧ →ₗ[(Const L)ᵐᵒᵖ] (Const L)⟦X⟧ := ⟨⟨fun f => .mk fun n => coeff (n + 1) f, fun _ _ => by ext1; simp⟩, fun _ _ => by ext1; simp⟩
     obtain ⟨Ψ', d⟩ : ∃ Ψ' : _ →ₗ[(Const L)ᵐᵒᵖ] _, ∀ v ∈ S.M, X * Ψ' v = Ψ v - C (π 1) * Φ v := ⟨s ∘ₗ (Ψ - times (C (π 1)) ∘ₗ Φ), fun v m => by
       ext1 (_ | n)
-      · have a := e v m; have b := π.map_smul (op (coeff 0 (Φ v))) 1
+      · have b := π.map_smul (op (coeff 0 (Φ v))) 1
         simp_all
       · simp [s]⟩
     refine ⟨π 1, ⟨Ψ', fun m => PowerSeries.X_mul_cancel ?_, fun m => PowerSeries.X_mul_cancel ?_⟩, by simp +contextual [d]⟩

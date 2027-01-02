@@ -104,7 +104,7 @@ theorem columnUnipotent_add (h : k < n) (u w : Fin k → A) : xk h (u + w) = xk 
 theorem xk_map_zero (h : k < n) : xk h (0 : Fin k → A) = 1 := Units.ext (xM_map_zero h)
 theorem columnUnipotent_inv (h : k < n) (u : Fin k → A) : (xk h u)⁻¹ = xk h (-u) := Units.ext rfl
 theorem uniT_xk (h : k < n) (u : Fin k → A) : UniT (xk h u) := fun a b l => by
-  rw [xk_val_eq_xM, xM_apply_eq_dite, dif_neg (by have : b.val ≤ a.val := l; omega)]
+  rw [xk_val_eq_xM, xM_apply_eq_dite, dif_neg (by omega)]
 theorem supA_xk_eq_dotProduct (h : k < n) (u : Fin k → A) : supA (xk h u).val = u ⬝ᵥ eA k A := by
   rw [superdiagonalSum_eq_sum, dotProduct]
   refine (Finset.sum_of_injOn (Fin.castLE h.le) (Fin.castLE_injective _).injOn (by simp) (fun a _ e => ?_)
@@ -851,7 +851,7 @@ theorem embed_torus_one_eq_fundamentalCoweight (h : k ≤ n) : emb h (tμ k v fu
 theorem rad_dec (h : k < n) {w : GG n v} (hw : w ∈ unipotentRadicalGL (om n k) (Fv F v)) :
     ∃ u w', IsUnipotentTrivialColumns (k + 1) w' ∧ supA w'.val = 0 ∧ w = xk h u * w' := by
   have r := mem_unipotentRadicalGL.1 hw
-  have y : IsUnipotentTrivialColumns k w := ⟨fun a b l => r a b (by have : b.val ≤ a.val := l; simp only [om]; split_ifs <;> omega),
+  have y : IsUnipotentTrivialColumns k w := ⟨fun a b l => r a b (by simp only [om]; split_ifs <;> omega),
     fun a b l => r a b (by simp only [om]; split_ifs <;> omega)⟩
   obtain ⟨u, w', a, b, e⟩ := exists_xk_mul_Yk_succ h y
   refine ⟨u, w', a, ?_, b⟩

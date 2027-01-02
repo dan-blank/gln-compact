@@ -150,7 +150,6 @@ theorem gal_iso {ρ : Gal(AlgebraicClosure F/F) →* GL (Fin N) ℂ} {φ₁ φ :
     rw [← hY w g hg z]
     exact hw.symm
 theorem ne1 (u : GL (Fin 1) ℂ) : u.val 0 0 ≠ 0 := fun e => by
-  have := inv1 u
   have h := congrArg (fun M : GL (Fin 1) ℂ => M.val 0 0) (mul_inv_cancel u)
   simp only [Units.val_mul, matrix_fin_one_mul_apply₅, Units.val_one, Matrix.one_apply_eq, e, zero_mul] at h
   exact zero_ne_one h
@@ -505,7 +504,6 @@ theorem epsilon_eq_rootNumber_mul_cpow (χ : DirichletCharacter ℂ N) (hχ : χ
     nhdsWithin_le_nhds ((t1.eventually (Filter.mem_of_superset o2 fun t ht => ht)).mono fun s hs => u2 _ hs)
   have n2 : χ⁻¹.completedLFunction 2 ≠ 0 := by
     have hl := DirichletCharacter.LFunction_eq_completed_div_gammaFactor χ⁻¹ 2 (Or.inl (by norm_num))
-    have hg := gam_ne χ⁻¹ (s := 2) (by norm_num)
     have hn := DirichletCharacter.LFunction_ne_zero_of_one_le_re χ⁻¹ (s := 2) (Or.inr (by norm_num)) (by norm_num)
     intro h0
     rw [h0, zero_div] at hl

@@ -130,9 +130,6 @@ theorem frame {O R A : Type} [CommRing O] [Algebra ℤ_[l] O] [CommRing R] [IsDo
   subst hd
   let σ : Fin pb.dim → (O →ₐ[ℤ_[l]] R) := fun i => pb.lift (z i) (hz i)
   have hσ : ∀ i, σ i pb.gen = z i := fun i => pb.lift_gen _ _
-  have hinj : Function.Injective z := fun i j h => by
-    by_contra hij
-    exact (hu i j hij).ne_zero (sub_eq_zero.2 h)
   have hexp : ∀ (x : O) i, σ i x = ∑ j, algebraMap ℤ_[l] R (pb.basis.repr x j) * z i ^ (j : ℕ) := fun x i => by
     conv_lhs => rw [← pb.basis.sum_repr x]
     rw [map_sum]
@@ -1502,7 +1499,6 @@ def blockComponentUnramified (k f : ℕ) (t : Fin (4 * (f + 1) + k * (f + 1))) :
   if h : t.val < 4 * (f + 1) then (0, ⟨t.val / 4, by omega⟩)
   else (⟨(t.val - 4 * (f + 1)) / (f + 1) + 1, by
       have : (t.val - 4 * (f + 1)) / (f + 1) < k := Nat.div_lt_of_lt_mul (by
-        have := t.2
         have := Nat.mul_comm (f + 1) k
         omega)
       omega⟩, ⟨(t.val - 4 * (f + 1)) % (f + 1), Nat.mod_lt _ (by omega)⟩)
@@ -1534,7 +1530,6 @@ theorem blockIndex_inj {k f : ℕ} {y : Fin (f + 1)} {a b : Fin 2} (j : Fin (k +
     (h : blockIndex₄ k f j a' b' = blockIndex₄ k f (0, y) a b) : j = (0, y) ∧ a' = a ∧ b' = b := by
   have e0 := blockIndex_val_of_eq_zero (k := k) (i := (0, y)) rfl a b
   have hv := congrArg Fin.val h
-  have := a.2; have := b.2; have := a'.2; have := b'.2; have := y.2
   simp only at e0
   by_cases hj : j.1.val = 0
   · rw [blockIndex_val_of_eq_zero hj, e0] at hv

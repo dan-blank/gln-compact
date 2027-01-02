@@ -119,7 +119,6 @@ theorem mem_jointApproxPointSpectrum_restrict_of_ne_zero (𝒞 : Submodule ℂ V
       intro i; rw [map_smul, smul_comm, ← smul_sub, norm_smul, htn]
     rw [Finset.sum_congr rfl (fun i _ => e1 i), ← Finset.mul_sum]
     have hinv2 : ‖v‖⁻¹ ≤ 2 / c := by rw [← inv_div]; exact inv_anti₀ (by positivity) hv
-    have hsu : 0 ≤ ∑ i, ‖K i u - x i • u‖ := Finset.sum_nonneg (fun i _ => norm_nonneg _)
     calc ‖v‖⁻¹ * ∑ i, ‖K i v - x i • v‖ ≤ (2 / c) * (‖K i₀‖ * ∑ i, ‖K i u - x i • u‖) :=
           mul_le_mul hinv2 hS (Finset.sum_nonneg (fun i _ => norm_nonneg _)) (by positivity)
       _ ≤ (2 / c) * (L * ∑ i, ‖K i u - x i • u‖) := by gcongr; linarith

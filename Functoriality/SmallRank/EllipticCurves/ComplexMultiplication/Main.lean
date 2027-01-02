@@ -886,7 +886,6 @@ theorem oppositeSignHeckeCharsExist₂ : T.OppositeSignHeckeCharsExist := by
     have l1 : |T| ≤ L := Int.le_ceil _
     have l0 : 0 ≤ L := by exact_mod_cast (abs_nonneg T).trans l1
     have e : l φ = N * L := by simp [l, a, c]
-    have n1 : (1 : ℤ) ≤ N := by exact_mod_cast N0
     have : L ≤ l φ := by rw [e]; nlinarith
     have : (L : ℝ) ≤ l φ := by exact_mod_cast this
     linarith [le_abs_self T]

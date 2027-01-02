@@ -80,7 +80,6 @@ theorem memLattice_of_valuation_le {x : Matrix (Fin (2 * n)) (Fin (2 * n)) (Fv F
     have hmL : m ≤ L := by
       by_contra hc
       have : 2 * (n : ℤ) * L ≤ 2 * n * (m - 1) := mul_le_mul_of_nonneg_left (by omega) hN.le
-      have hb : (0 : ℤ) ≤ pos n b := by positivity
       linarith
     exact (h a b).trans (exp_le_exp.2 (by omega))
 
@@ -88,7 +87,6 @@ theorem valuation_le_of_memLattice {x : Matrix (Fin (2 * n)) (Fin (2 * n)) (Fv F
     (hr : 2 * n * (L : ℤ) ≤ r) (a b : Fin (2 * n)) : Valued.v (x a b) ≤ exp (-(L : ℤ)) := by
   refine hx a b L ?_
   have hb : (pos n b : ℤ) < 2 * n := by exact_mod_cast pos_lt b
-  have ha : (0 : ℤ) ≤ pos n a := by positivity
   nlinarith
 
 theorem mem_congruenceSubgroup_iff₃ (N m : ℕ) (g : GLv (Fin N) w) :

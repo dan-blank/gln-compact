@@ -328,10 +328,6 @@ theorem to_img (hI : In p) (hyy : LimitPointProperties p) (hcnt : OrbitCountBoun
     let γ := fun i => RingEquiv.ofBijective (γ0 i) ⟨(γ0 i).injective, g4 i (mul_one _)⟩
     have hs : ∀ i s, γ0 i (algebraMap (Qb p) (Φ.C 0) s) = algebraMap (Qb p) (Φ.C 0) (gl (e i) s) := fun i s =>
       (g2 i _).trans (congrArg _ (padicAbsGalois_smul_coe _ _))
-    have hι : ∀ m j, τ (f m (Φ.ι0 m j)) = τ (f 0 j) := fun m j => by
-      induction m with
-      | zero => rfl
-      | succ m ih => exact ((hch m).2 _).trans ih
     let y : Fin (Φ.M l).R → ∀ m, Φ.J m → Φ.C 0 := fun i m => Φ.nv m (e i) fun j => γ0 i (τ (f m j))
     have hy : ∀ i, Φ.Chain a (y i) := fun i m => by
       have h1 := (hyy X A hG Φ a m).2 _ (hch m).1

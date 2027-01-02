@@ -69,7 +69,6 @@ theorem coords_add_of_line_through_origin {lam w xt yt xq yq : F} (hw : w ≠ 0)
     mul_left_cancel₀ hq0 (by linear_combination (xq - w * yq) * hq + w ^ 2 * eq)
   have key : w ^ 2 * (xt + xq - 1 - lam) = 1 :=
     mul_left_cancel₀ (sub_ne_zero.2 hne) (by linear_combination e2 - e1)
-  have hy : yt - yq ≠ 0 := fun h => hne (by rw [ht, hq, sub_eq_zero.1 h])
   have hs : (yt - yq) / (xt - xq) = -w⁻¹ := by
     rw [div_eq_iff (sub_ne_zero.2 hne), ht, hq]
     field_simp

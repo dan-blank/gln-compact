@@ -28,8 +28,6 @@ theorem integ (μ : Measure (kv v)) [μ.IsAddHaarMeasure] {t : kv v} (t0 : t ≠
   obtain ⟨t', t0', ht', htt⟩ := small hb numberFieldPlaces_residueCard_holds t t0
   obtain ⟨δ₀, R, hδ₀, hR, u1, u2⟩ := GeneralLinearForms.GodementJacquet.FinitePlaceLocalConstancy.uniform_local_constancy Ψ hΨ.1 hΨ.2
   have q0 := one_pos.trans (q1 v)
-  have hρ : 0 < q v ^ (-e) := zpow_pos q0 _
-  have tp : 0 < ‖t'‖ := norm_pos_iff.2 t0'
   obtain ⟨δ, hδ, d1, d2⟩ : ∃ δ : ℝ, 0 < δ ∧ δ < δ₀ ∧ (q v ^ (-e))⁻¹ * max R 1 ^ n * δ ≤ ‖t'‖ := by
     refine ⟨min (δ₀ / 2) (‖t'‖ * q v ^ (-e) / max R 1 ^ n), by positivity, (min_le_left _ _).trans_lt (by linarith), ?_⟩
     exact (mul_le_mul_of_nonneg_left (min_le_right _ _) (by positivity)).trans_eq (by field_simp)

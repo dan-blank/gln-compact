@@ -16,7 +16,6 @@ theorem comp_commutator_sub_mem_coboundaries (ct : ∀ k, Continuous (r k)) (f :
     (hB : ∀ v ∈ ContinuousTwistedCocycles ψ, ∀ c ∈ ContinuousTwistedCocycles χ, (∃ b, IsCupProductPrimitive₂ ψ χ v c b) ↔ B c v = 0) (pe : pq χ (ContinuousTwistedCocycles ψ) = TwistedCoboundaries χ) (e : ∀ y, ψ y * χ y = 1) {W c} (w : ∀ k, ∀ v ∈ ContinuousTwistedCocycles ψ, v ∘ r k - v ∈ W) (m : c ∈ pq χ W) :
     ∀ k ∈ commutator K, c ∘ r k - c ∈ TwistedCoboundaries χ := by
   obtain ⟨z, m⟩ := (mem_pq_iff_of_mul_eq_one e).1 m
-  have cp : ∀ (v : U → ℂ_[p]) k l, (v ∘ r k) ∘ r l = v ∘ r (k * l) := fun v k l => by rw [map_mul]; rfl
   have c1 : ∀ v : U → ℂ_[p], v ∘ r 1 = v := fun v => by rw [map_one]; rfl
   have bk : ∀ k, ∀ v ∈ TwistedCoboundaries χ, v ∘ r k ∈ TwistedCoboundaries χ := fun k v o => (comp_eq_self_of_mem_bc (f' k) o).symm ▸ o
   have ev : ∀ k, ∃ a : ℂ_[p], c ∘ r k - a • c ∈ TwistedCoboundaries χ := fun k => by

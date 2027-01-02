@@ -47,9 +47,6 @@ theorem per_bound (g : ℕ) : ∃ C : ℝ, 1 ≤ C ∧ ∀ s : Mat ℝ (g + g), 
       have s2 : nm A * nm (D * (per (cx s)).map re) ≤
           (nm A ^ 2 + nm (D * (per (cx s)).map re) ^ 2) / 2 := by
         nlinarith [sq_nonneg (nm A - nm (D * (per (cx s)).map re))]
-      have s3 : nm A ^ 2 + nm (D * (per (cx s)).map re) ^ 2 ≤
-          ((g : ℝ) * g) * (entrySquareSum A + entrySquareSum (D * (per (cx s)).map re)) := by
-        rw [mul_add]; linarith
       have s5 := sq_nonneg (nm (D * (per (cx s)).map re))
       have s6 := mul_nonneg hG (sq_nonneg (nm s))
       linarith
@@ -175,7 +172,6 @@ theorem exists_near (g : ℕ) : ∃ (r₀ C : ℝ), 0 < r₀ ∧ 1 ≤ C ∧ ∀
         _ ≤ (g : ℝ) * g * (4 * g * (g + 1) * nm (T - 1)) ^ 2 :=
             mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (entryNorm_nonneg _) hY1 2) hgg
         _ = ((g : ℝ) * (4 * g * (g + 1) * nm (T - 1))) ^ 2 := by ring
-    have h4 := entryNorm_nonneg (A - 1)
     nlinarith [mul_nonneg hG hKε0]
   have hAt : Aᵀ - 1 = (A - 1)ᵀ := by rw [transpose_sub, transpose_one]
   have hAt1 : nm (Aᵀ - 1) ≤ 1 / 2 := by rw [hAt, matrixNorm_transpose]; linarith

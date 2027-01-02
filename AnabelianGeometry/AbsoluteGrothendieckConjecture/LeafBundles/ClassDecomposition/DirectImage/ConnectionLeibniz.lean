@@ -89,7 +89,6 @@ theorem directImageConnection_mem (N : leafBundle S L Y) (hW : W4Norm S) (j : �
   obtain ⟨h1, h2, -, h4⟩ := directImageLevel_spec (Y := Y) j (radii_pos' hr).2
   set n := directImageLevel Y j r
   have hr0 : 0 < r := (radii_pos' hr).1
-  have h0 : 0 < Y.rho L.n0 := (radii_pos' (Y.rho_mem _)).1
   have hgsec := fun l => scaledConnectionRecompose_col_sec N hW j n h1 h4 l
   rw [directImageConnection_sec_eq N hW j hr hw]
   refine ⟨fun x => ?_, ?_⟩

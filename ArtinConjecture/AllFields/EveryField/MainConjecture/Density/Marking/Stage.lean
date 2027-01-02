@@ -150,8 +150,6 @@ theorem isPair_stage {K : LimitField p} {v : QPlace} {τ φ : GQ} {e : ℕ} (hv 
   have hbD := (Place.bijOn_ofQ (p := p) v).1
   have hbI := (Place.bijOn_ofQ (p := p) v).2
   have hτI : ofAbsGaloisRat p τ ∈ w.I := Place.ofAbsGaloisRat_mem_I_ofQ.2 ht.1
-  have hτD : ofAbsGaloisRat p τ ∈ w.D := w.I_le_D hτI
-  have hφD : ofAbsGaloisRat p φ ∈ w.D := Place.ofAbsGaloisRat_mem_D_ofQ.2 hφ.mem_D
   have invD : ∀ y ∈ w.D, ofAbsGaloisRat p (toAbsoluteGalois p y) = y := fun y hy => Place.ofAbsGaloisRat_toGQ_of_mem_decomposition hy
   have invDK : ∀ y ∈ w.D ⊓ (K : Subgroup (𝔾 p)), ofAbsGaloisRat p (toAbsoluteGalois p y) = y := fun y hy => invD y hy.1
   have invIK : ∀ y ∈ w.I ⊓ (K : Subgroup (𝔾 p)), ofAbsGaloisRat p (toAbsoluteGalois p y) = y := fun y hy => invD y (w.I_le_D hy.1)

@@ -45,7 +45,6 @@ theorem grow (ϑ : ℝ) (hϑ : 0 < ϑ) (hϑ1 : ϑ ≤ 1) (G I M A : ℂ → ℂ)
       filter_upwards [this] with u hu
       rw [hIM u hu, hGF u hu]
     exact hfa.eqOn_of_preconnected_of_eventuallyEq hga hU h1 hev
-  have hC'0 : 0 ≤ C' := le_trans (norm_nonneg _) (hA 1 (by simp))
   refine ⟨max C' (C ^ 2 * Real.exp 1), fun u hu => ?_⟩
   have hE0 : 0 < Real.exp (‖u‖ ^ (3 / 2 : ℝ)) := Real.exp_pos _
   rcases le_or_gt u.re 1 with h1 | h1

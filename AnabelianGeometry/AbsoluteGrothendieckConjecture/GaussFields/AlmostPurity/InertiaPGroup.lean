@@ -67,11 +67,6 @@ theorem inertiaIsPGroup_holds : inertiaIsPGroup := by
   have hld : l ∣ orderOf σ := hnm ▸ Dvd.dvd.mul_left hlm _
   set τ := σ ^ (orderOf σ / l) with hτ
   have hτo : orderOf τ = l := orderOf_pow_orderOf_div hn0 hld
-  have hvpow : ∀ k : ℕ, ∀ x, v ((σ ^ k) x) = v x := by
-    intro k
-    induction k with
-    | zero => intro x; rfl
-    | succ k ih => intro x; rw [pow_succ, AlgEquiv.mul_apply, ih, hvσ]
   have hinpow : ∀ k : ℕ, ∀ w, 0 ≤ v w → 0 < v ((σ ^ k) w - w) := by
     intro k
     induction k with
@@ -84,8 +79,6 @@ theorem inertiaIsPGroup_holds : inertiaIsPGroup := by
       have : (σ ^ k) (σ w) - w = ((σ ^ k) (σ w) - σ w) + (σ w - w) := by ring
       rw [this]
       exact lt_of_lt_of_le (lt_min h1 h2) (AddValuation.map_add v _ _)
-  have hvτ : ∀ j : ℕ, ∀ x, v ((τ ^ j) x) = v x := by
-    intro j x; rw [hτ, ← pow_mul]; exact hvpow _ x
   have hinτ : ∀ j : ℕ, ∀ w, 0 ≤ v w → 0 < v ((τ ^ j) w - w) := by
     intro j w hw; rw [hτ, ← pow_mul]; exact hinpow _ w hw
   have hτ1 : τ ≠ 1 := by

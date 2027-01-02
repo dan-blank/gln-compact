@@ -10,7 +10,6 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunct
 theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → ReductionTheory.St_mat → ReductionTheory.ReductionTheoryDef3 → ReductionTheory.St_mod → ReductionTheory.St_vol → MellinIntegralSlabBound →
     UnipotentCompactSetClopen → LogDetSmallNearIdentity → FirstFactorTorusTranslate → TorusTranslationIntegrability → GaugeBoundedProductIntegral → RamifiedIntegralOfTestFamily := by
   intro _ _ hcmp _ hmat hom _ hvol hmel hnks hlnd0 hendS hendT hendI k _ _ _ m κ R hm hκ hR
-  have hRκ : 0 < R + κ := by linarith
   obtain ⟨δ, hδdef⟩ : ∃ d : ℝ, d = 1 / (5 * (R + κ)) := ⟨_, rfl⟩
   have hδ : 0 < δ := by rw [hδdef]; positivity
   have hδ5 : (R + κ) * δ = 1 / 5 := by rw [hδdef]; field_simp
@@ -127,7 +126,6 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysi
   have hb₀ : b₀ ≠ 0 := by intro h; rw [h, norm_zero] at hβb; linarith
   have hb₀n : 0 < ‖b₀‖ := norm_pos_iff.2 hb₀
   have hZ : W₀ * b₀ ≠ 0 := mul_ne_zero hW₀ hb₀
-  have hZn : 0 < ‖W₀ * b₀‖ := norm_pos_iff.2 hZ
   have hPW : ∀ g ∈ N, ‖a 0 (dg t * g) * b (dg t * g)‖ ≤
       5 * ‖W₀ * b₀‖ * (a 0 (dg t * g) * b (dg t * g) * exp ((s - κ) * lnd g) / (W₀ * b₀)).re := by
     intro g hg

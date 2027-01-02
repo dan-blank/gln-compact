@@ -86,8 +86,6 @@ theorem Dat.map {B Y B' Y' : Type} [Group B] [Group Y] [TopologicalSpace Y] [Gro
     (D : Dat r' (β γ)) : Dat r γ := by
   have cY : ∀ {x : Y}, Commute x (r γ) → Commute (e x) (r' (β γ)) := fun {x} hx => by
     rw [← h]; exact hx.map e
-  have cY' : ∀ {x : Y}, Commute (e x) (r' (β γ)) → Commute x (r γ) := fun {x} hx => by
-    rw [← h] at hx; exact e.injective (by simpa [Commute, SemiconjBy] using hx)
   have cB : ∀ {l : B'}, Commute l (β γ) → Commute (β.symm l) γ := fun {l} hl => by
     have := hl.map β.symm
     simpa using this

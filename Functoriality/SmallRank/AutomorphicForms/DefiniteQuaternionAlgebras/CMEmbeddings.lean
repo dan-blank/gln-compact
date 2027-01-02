@@ -72,7 +72,6 @@ theorem ternary_form_represents_totally_negative {a b δ : F} (ha : ∀ w, reE w
   have : NumberField E := NumberField.of_module_finite F E
   have a0 : a ≠ 0 := fun h => by simpa [h] using ha w
   have b0 : b ≠ 0 := fun h => by simpa [h] using hb w
-  have inj := (algebraMap F E).injective
   obtain ⟨x, y, e⟩ := hasse (K := E) ⟨fun φ => by
       obtain ⟨w, hw⟩ := exists_realPlace_eq_embedding (φ.comp (algebraMap F E))
       have := hδ w

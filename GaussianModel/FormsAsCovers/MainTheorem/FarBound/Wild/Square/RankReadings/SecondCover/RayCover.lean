@@ -94,7 +94,7 @@ theorem isAimed_of {ι : Type} {𝒰 : Ultrafilter ι} {C : ι → Inner.Cover X
     (fixed : ∀ᶠ i in 𝒰, Dom (C i).A (l • v i) (C i).q) (first : ∀ i, Dom (C i).A ((1 : ℝ) • v i) (o i) ∧ Dom (C i).A ((1 : ℝ) • v i) (R i) ∧ Dom (C i).A ((2 : ℝ) • v i) (Z i))
     (second : ∀ i, letI q := (C i).q; Dom (C i).A ((1 : ℝ) • q) (Q i) ∧ Dom (C i).A ((1 : ℝ) • q) (R i) ∧ Dom (C i).A ((2 : ℝ) • q) (Z i)) :
     letI α (o : InteriorAlongRays.Degs C) i := y • o i + (a - a / 8) • ϑ i + (a / 8) • R i - (θ • (C i).q + e • Z i); Fine.IsAimed 𝒰 C δ x v u (α o) (α Q) := by
-  have := abs_nonneg y; have := le_mul_of_one_le_right θ0 one; have := inner.nonneg; have := inner.le
+  have := le_mul_of_one_le_right θ0 one; have := inner.nonneg; have := inner.le
   refine ⟨pos, small, am, flat, close, fixed.mono fun i fixed => ?_, ((near.smul (abs_nonneg y)).add (inner.edge.smul (x := (1 - |y|) * x) (mul_nonneg (by linarith) pos.le))).le fun i p => ?_⟩
   · have key {p o} {l : ℝ} (h : Dom (C i).A ((1 : ℝ) • p) o ∧ Dom (C i).A ((1 : ℝ) • p) (R i) ∧ Dom (C i).A ((2 : ℝ) • p) (Z i)) (fixed : Dom (C i).A (l • p) (C i).q) :
         Dom (C i).A ((|y| + |a / 8| + |θ| * l + |e| * 2) • p) (y • o + (a - a / 8) • ϑ i + (a / 8) • R i - (θ • (C i).q + e • Z i)) :=

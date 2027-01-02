@@ -173,7 +173,6 @@ theorem step6 (hv : d.Valid) (hR : d.Rest) (p : Fin m → Fin m → K × ℝ →
     Phi ν m (fun ξ => ENNReal.ofReal ((∏ x, ∏ y, if x < y then p x y (ξ x) (ξ y) else 1) * (∏ a, q a (ξ a)) *
       (∏ j, ℓ j (ξ (car d j))) * ∏ a, w (ξ a))) ≤
       ENNReal.ofReal (B ^ (m * m + m) * B ^ (r + n) * (Fintype.card (Set (Fin m) → Fin 4) : ℝ) * (2 * κ) ^ m) := by
-  have hB0 : 0 ≤ B := zero_le_one.trans hB
   set Cst := B ^ (m * m + m) * B ^ (r + n)
   have hC : 0 ≤ Cst := by positivity
   have hFb := majorant_nonneg₅ hR p q u v w (fun x y ξ η => (hp x y ξ η).1) (fun a ξ => (hq a ξ).1) hw

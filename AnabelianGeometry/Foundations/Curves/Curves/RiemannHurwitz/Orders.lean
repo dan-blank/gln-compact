@@ -120,7 +120,6 @@ theorem order_eq_mul_order_of_nonneg_iff {R : Type} [Field R] (o₁ o₂ : R →
     (hs : ∀ x : R, x ≠ 0 → (0 ≤ o₁ x ↔ 0 ≤ o₂ x)) {s : R} (s0 : s ≠ 0) (s1 : o₁ s = 1) :
     0 < o₂ s ∧ ∀ x : R, x ≠ 0 → o₂ x = o₂ s * o₁ x := by
   have hpos : 0 < o₂ s := by
-    have a1 : 0 ≤ o₂ s := (hs s s0).1 (by rw [s1]; norm_num)
     have a2 : ¬ 0 ≤ o₂ (s ^ (-1 : ℤ)) := by
       intro h
       have := (hs _ (zpow_ne_zero _ s0)).2 h

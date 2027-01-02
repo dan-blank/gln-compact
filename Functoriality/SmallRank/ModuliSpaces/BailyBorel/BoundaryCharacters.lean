@@ -506,8 +506,7 @@ theorem isSiegelStandardSeq_scaleFrame {ζ : ℕ → PlacewiseMatrixTwo F} (h : 
     IsSiegelStandardSeq (fun m => scaleFrame false (t m) (ζ m)) := by
   have tpos : ∀ m, 0 < t m := fun m => ha.trans_le (ht m).1
   have hab : ∀ m, a ^ 2 ≤ t m ^ 2 ∧ t m ^ 2 ≤ b ^ 2 := fun m => by
-    have := (ht m).1; have := (ht m).2; have := tpos m
-    constructor <;> nlinarith
+    have := (ht m).1; have := (ht m).2; constructor <;> nlinarith
   refine ⟨fun m => inDom_scaleFrame (h.dom m) _ (tpos m).ne', ?_, fun w R => ?_⟩
   · obtain ⟨C, hC⟩ := h.bdd
     refine ⟨b ^ 2 * |C|, fun m w i j => ?_⟩
@@ -592,7 +591,6 @@ theorem lev_act (g : GL RankFourIndex F) (one : Bool) {T : ℕ} (hT : 0 < T) (ζ
     actF (leviElement g one T) (actF g.val (standardFrame₂ ζ)) =
       changeFrame₃ (actF g.val (standardFrame₂ (scaleFrame one T ζ))) (fun _ => scMat one (T : ℝ)⁻¹) := by
   have hT' : (T : ℝ) ≠ 0 := by exact_mod_cast hT.ne'
-  have hTc : (T : ℂ) ≠ 0 := by exact_mod_cast hT.ne'
   funext w
   simp only [actF, changeFrame₃, leviElement]
   have e2 : (g⁻¹).val.map w.embedding * g.val.map w.embedding = 1 := by

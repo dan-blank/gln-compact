@@ -53,7 +53,6 @@ theorem detProduct_le_of_posSemidef_sub (X : Setup K N) {x y : X.H} {b : ℝ} (h
     (h : ∀ σ, ((b : ℂ) • hm (x σ) - hm (y σ)).PosSemidef) :
     X.detProduct₂ y ≤ b ^ (N * Fintype.card X.Φ) * X.detProduct₂ x := by
   unfold Setup.detProduct₂
-  have hbc : (0 : ℂ) < (b : ℂ) := by exact_mod_cast hb
   have key : ∀ σ : X.Φ, (hm (y σ)).det.re ≤ b ^ N * (hm (x σ)).det.re := by
     intro σ
     have := det_mono (hy σ) (h σ)
@@ -102,7 +101,6 @@ theorem scaleFreeLength_le (X : Setup K N) {z z' : X.Z} (hz : z.2 = z'.2) {α β
       _ = β * (X.detProduct₂ z.1 * A) ^ (k : ℝ)⁻¹ := by
           rw [Real.mul_rpow (by positivity) hmx, Real.pow_rpow_inv_natCast hβ.le hk0]
   have hv := vector_length_le_of_posSemidef X hα hx h1 v
-  have hv0 := vector_length_nonneg X hy v
   have hvx := vector_length_nonneg X hx v
   have hp0 : 0 ≤ (X.detProduct₂ z'.1 * A) ^ (k : ℝ)⁻¹ := Real.rpow_nonneg hm0 _
   calc X.columnLength z'.1 v * (X.detProduct₂ z'.1 * A) ^ (k : ℝ)⁻¹

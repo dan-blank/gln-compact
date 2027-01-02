@@ -69,7 +69,6 @@ theorem existsFiniteRationalPoint_holds : ExistsFiniteRationalPoint := by
     simp only [Nat.cast_one, mul_one] at hd1
     omega
   obtain ⟨x, hx⟩ := hzero
-  have htx : e i ∈ x.1 := (mem_place_iff_nonneg_of_isDivOf₂ hF hDt x).2 hx.le
   have htxv : x.1.valuation (e i) < 1 := (valuation_lt_one_iff_pos_of_isDivOf hF hDt x).2 hx
   have hy : rp x ≠ C.inf := by
     intro h

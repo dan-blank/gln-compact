@@ -207,7 +207,6 @@ lemma Wf_sc (κ : ℕ) (r a b c d : ℝ) {z : ℝ} (hz : z ≠ 0) :
   have hz2 : 0 < |z| := abs_pos.2 hz
   by_cases h : 0 < a * d - b * c
   · rw [Wf_pos (by rw [hd]; positivity), Wf_pos h, hd]
-    have hj := automorphyFactor_at_I_ne_zero h.ne'
     have hzc : (z : ℂ) ≠ 0 := by exact_mod_cast hz
     have e1 : (((z * a : ℝ) : ℂ) * I + ((z * b : ℝ) : ℂ)) / (((z * c : ℝ) : ℂ) * I + ((z * d : ℝ) : ℂ)) =
         ((a : ℂ) * I + b) / ((c : ℂ) * I + d) := by
@@ -235,7 +234,7 @@ lemma Wf_sc (κ : ℕ) (r a b c d : ℝ) {z : ℝ} (hz : z ≠ 0) :
         simp
     rw [e3, ← e4]
     ring
-  · rw [Wf_nonpos (by rw [hd]; have := not_lt.1 h; nlinarith [sq_nonneg |z|]), Wf_nonpos (not_lt.1 h), mul_zero]
+  · rw [Wf_nonpos (by rw [hd]; nlinarith [sq_nonneg |z|]), Wf_nonpos (not_lt.1 h), mul_zero]
 
 lemma im_div {a b c d : ℝ} : (((a : ℂ) * I + b) / ((c : ℂ) * I + d)).im = (a * d - b * c) / (c ^ 2 + d ^ 2) := by
   rw [Complex.div_im]
@@ -415,8 +414,6 @@ lemma f2_eval (L e : ℕ) (r t : ℝ) (s : ℂ) {a b c d η y : ℝ} (hη : η =
   have e2 := eps_sq hη
   have hy0 : (y : ℂ) ≠ 0 := by exact_mod_cast hy.ne'
   have hηc : (η : ℂ) ≠ 0 := by exact_mod_cast hη0
-  have hD : a * d - b * c ≠ 0 := fun h => by simp [h] at hp
-  have hpz := pne hD
   have hdet : c * (b / (η * y)) - d * (a / (η * y)) = (-(η * (a * d - b * c))) * y⁻¹ := by
     rcases hη with rfl | rfl <;> field_simp <;> ring
   rw [Wf_pos (by rw [hdet]; positivity), hdet, ofReal_mul_cpow_of_pos hp (inv_pos.2 hy), ofReal_inv_cpow_of_pos hy]
@@ -454,7 +451,6 @@ lemma Cre {ε a b c d : ℝ} (hp : 0 < ε * (a * d - b * c)) :
   have : 2 * Real.pi * ε * ((a * d - b * c) / (c ^ 2 + d ^ 2)) = 2 * Real.pi * ((ε * (a * d - b * c)) / (c ^ 2 + d ^ 2)) := by
     ring
   rw [this]
-  have := Real.pi_pos
   positivity
 
 lemma Z1 (L e : ℕ) (r t : ℝ) (s : ℂ) {a b c d ε : ℝ} (hε : ε = 1 ∨ ε = -1) (hp : 0 < ε * (a * d - b * c))
@@ -707,7 +703,6 @@ lemma hG_one (g : GL (Fin 2) ℝ) : 1 ≤ hG g := by
 
 lemma hG_mul (g h : GL (Fin 2) ℝ) : hG (g * h) ≤ 2 * hG h * hG g := by
   have hH := hG_one h
-  have hg := hG_one g
   have e1 (i j : Fin 2) : |(g * h).val i j| ≤ hG h * (|g.val i 0| + |g.val i 1|) := by
     rw [mul_ent]
     have a0 := (hG_ent h 0 j).1
@@ -735,9 +730,6 @@ lemma hG_mul (g h : GL (Fin 2) ℝ) : hG (g * h) ≤ 2 * hG h * hG g := by
   rw [hs']
   have := e1 0 0; have := e1 0 1; have := e1 1 0; have := e1 1 1
   have := e2 0 0; have := e2 0 1; have := e2 1 0; have := e2 1 1
-  have hS : hG h * (hG g - 1) * 2 ≥ 0 := by
-    have : 0 ≤ hG g - 1 := by linarith
-    positivity
   nlinarith
 
 lemma q_bd (g : GL (Fin 2) ℝ) :
@@ -752,7 +744,6 @@ lemma q_bd (g : GL (Fin 2) ℝ) :
   simp only [Matrix.one_apply_eq, Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by norm_num)] at m00 m10
   have b1 := (hG_ent g 1 0).1
   have b2 := (hG_ent g 1 1).1
-  have b3 := (hG_ent g⁻¹ 0 0).1
   have b3' := (hG_ent g 0 0).2
   have b4 := (hG_ent g 1 0).2
   have hp := hG_one g
@@ -1079,7 +1070,6 @@ namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction BaseChangeAndInduction.QuadraticCharacterInduction ArchimedeanEmbeddingFactors
 
 theorem ArchimedeanEmbeddingFactors.pow_sign {ε : ℂ} (h : ε * ε = 1) (a : ℤ) : ε ^ a = ε ^ a.natAbs := by
-  have h0 : ε ≠ 0 := fun e => by simp [e] at h
   have hi : ε⁻¹ = ε := inv_eq_of_mul_eq_one_left h
   obtain ⟨m, rfl | rfl⟩ := Int.eq_nat_or_neg a
   · simp
@@ -1088,7 +1078,6 @@ theorem ArchimedeanEmbeddingFactors.pow_sign {ε : ℂ} (h : ε * ε = 1) (a : �
 theorem ArchimedeanEmbeddingFactors.complex_character_real_mul_sign (a : ℤ) (b : ℝ) (y : ℝˣ) :
     chC a (b * I) ((y : ℝ) : ℂ) * chR 1 0 y = chR (a.natAbs + 1) (2 * b * I) y := by
   have y0 : (y : ℝ) ≠ 0 := y.ne_zero
-  have a0 : 0 < |(y : ℝ)| := abs_pos.2 y0
   have n : ‖((y : ℝ) : ℂ)‖ = |(y : ℝ)| := by simp
   have d : (((y : ℝ) : ℂ) / ((|(y : ℝ)| : ℝ) : ℂ)) = ((SignType.sign (y : ℝ) : ℝ) : ℂ) := by
     have yc : ((y : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.2 y0

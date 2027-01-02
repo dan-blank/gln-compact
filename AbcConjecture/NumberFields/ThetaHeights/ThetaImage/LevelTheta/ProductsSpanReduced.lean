@@ -56,8 +56,6 @@ private def nearIndex (a b : ℕ) (s : Fin g → ℤ) : Fin g → ℤ :=
 private lemma abs_nearIndex_le (a b : ℕ) (ha : 0 < a) (hb : 0 < b) (s : Fin g → ℤ) (j : Fin g) :
     |((nearIndex a b s j : ℤ) : ℝ) / a - (((s - nearIndex a b s) j : ℤ) : ℝ) / b| ≤
       1 / (2 * ((a * b : ℝ) / (a + b))) := by
-  have ha' : (0 : ℝ) < a := by exact_mod_cast ha
-  have hb' : (0 : ℝ) < b := by exact_mod_cast hb
   set x : ℝ := (a : ℝ) * s j / (a + b) with hx
   have hu : ((nearIndex a b s j : ℤ) : ℝ) = ((round x : ℤ) : ℝ) := rfl
   have key : ((nearIndex a b s j : ℤ) : ℝ) / a - (((s - nearIndex a b s) j : ℤ) : ℝ) / b =
@@ -138,7 +136,6 @@ private lemma sum_norm_row_lt_diag {S : Type*} [Fintype S] [DecidableEq S]
     congr 1
     funext d
     by_cases hd : d = 0 <;> simp [hd]
-  have hR0 : 0 ≤ R := tsum_nonneg fun d => by split_ifs <;> simp
   have hA : ‖(∑' d, if cls d = t then c d else 0) - c 0‖ ≤ R := by
     rw [(hs t).tsum_eq_add_tsum_ite 0]
     simp only [h0, ↓reduceIte, add_sub_cancel_left]

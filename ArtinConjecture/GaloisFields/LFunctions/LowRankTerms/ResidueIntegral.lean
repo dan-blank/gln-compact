@@ -94,8 +94,6 @@ theorem res_core (hRE : ResExp2) (m k₀ : ℕ) (E : Fin m → Fin k₀ → Prop
     have hdpos : 0 < d ^ (m * k₀) := pow_pos hd _
     by_cases hI : ∀ a a', μ a = μ a' → (μ a).isSome → a = a'
     · have hv := hval μ hE hI t
-      have hprod : 0 ≤ ∏ a : {a // μ a = none}, (1 + |t a|) ^ (-2 : ℝ) :=
-        Finset.prod_nonneg fun _ _ => Real.rpow_nonneg (by positivity) _
       rw [div_le_iff₀ (hdpos.trans_le hden)]
       calc ‖Ψ (uμ μ p κ' t)‖ ≤ Q * ∏ a : {a // μ a = none}, (1 + |t a|) ^ (-2 : ℝ) := hv
         _ = (1 / d) ^ (m * k₀) * Q * (∏ a : {a // μ a = none}, (1 + |t a|) ^ (-2 : ℝ)) * d ^ (m * k₀) := by

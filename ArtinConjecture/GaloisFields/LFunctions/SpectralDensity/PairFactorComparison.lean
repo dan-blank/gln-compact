@@ -19,7 +19,6 @@ theorem pairFactor_eq_entireRankinSelberg_mul_ite (hWD : W.DD = ArtinGalois.PW.D
   set x₀ : ℝ := -2 / ((max (B.rank ρ) (B.rank ρ') : ℝ) ^ 2 + 1)
   have hx₀ : -1 ≤ x₀ := x0_ge ρ ρ' hr
   set U : Set ℂ := {z | x₀ < z.re}
-  have hU : IsOpen U := isOpen_lt continuous_const Complex.continuous_re
   have hUc : IsPreconnected U := (convex_halfSpace_re_gt x₀).isPreconnected
   set G' : ℂ → ℂ := fun z => DEz W ρ ρ' z * (if ρ = ρ' then 1 / (z + 1) else 1)
   have hne : ∀ w ∈ U, w + 1 ≠ 0 := fun w hw h0 => by

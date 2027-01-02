@@ -571,7 +571,6 @@ theorem contract {ρ : ℕ} (D : Matrix (Fin ρ) (Fin ρ) ℚ_[p]) (δ : ℝ) (h
   set m := ‖z i0‖ with hm
   have hmr : r < m := hi1.trans_le (hi0 i1)
   have hr0 : 0 ≤ r := (norm_nonneg _).trans (hz i0)
-  have hm0 : 0 < m := hr0.trans_lt hmr
   have hE : ‖((D - 1) *ᵥ z) i0‖ ≤ (ρ : ℝ) * δ * m := by
     simp only [Matrix.mulVec, dotProduct]
     refine (norm_sum_le _ _).trans ?_

@@ -243,11 +243,11 @@ theorem heckeProdI : HeckeProdI := by
         rename (Sum.map Sum.inl Sum.inl) (ProductHeckeRing.dlt p a b (sPlus S v) (X x)) := by simp [iwahoriLeviRestriction]
     rw [e4, e1, e2, e5, e3]
   · have hk1 := kOne_le c (k : ℕ)
-    have hk2 := sub_kOne_le c hc (k : ℕ) (by have := k.isLt; omega)
+    have hk2 := sub_kOne_le c hc (k : ℕ) (by omega)
     simp only [AlgHom.comp_apply]
     have e1 : twistedIwahoriSiegelSatake p (a + b) S v 0 (X (Sum.inr k)) =
         C ((((qu p v : (Ol p)ˣ) ^ ((k : ℤ) * ((a + b : ℕ) : ℤ) + 0 * k)) : (Ol p)ˣ) : Ol p) * X (Sum.inr k) := by
-      have hk3 : (k : ℕ) ≤ a + b := by have := k.isLt; omega
+      have hk3 : (k : ℕ) ≤ a + b := by omega
       simp [twistedIwahoriSiegelSatake, uVar, hk3]
     have e3 : satI p a b S v c (X (Sum.inr k)) = C ((qu p v : Ol p) ^ (kOne c k * (b - (k - kOne c k)))) *
         rename Sum.inl (uVar p a S v (kOne c k)) * rename Sum.inr (uVar p b S v (k - kOne c k)) := by

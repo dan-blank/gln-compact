@@ -172,7 +172,7 @@ theorem ratio_at (C : Const p) (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦
   refine ⟨g, (U : IntegerSubring₂ E) - 1, fun hc => ?_, ?_⟩
   · have hU : U = 1 := Units.ext (sub_eq_zero.1 hc)
     have hM : M - 1 ≠ 0 := by
-      have h1 : (1 : ℤ) ≤ (j.val : ℤ) - i.val := by have := Fin.lt_def.1 hij; omega
+      have h1 : (1 : ℤ) ≤ (j.val : ℤ) - i.val := by omega
       have h2 : (2 : ℤ) ≤ C.κ := by
         have hp := (Fact.out (p := p.Prime)).two_le
         have h3 : 4 ≤ p ^ 2 := by nlinarith

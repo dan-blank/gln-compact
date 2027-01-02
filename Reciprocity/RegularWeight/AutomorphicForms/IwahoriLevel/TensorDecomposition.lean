@@ -575,7 +575,6 @@ theorem wt_bd {r : ℕ} (s : Fin r → T ⊕ T) (hs : Function.Injective s) (a b
   rw [← Finset.mul_sum, Finset.sum_boole]
   have h3 := card_two s hs c
   push_cast
-  have h4 : ((Finset.univ.filter fun l => cof (s l) = c).card : ℤ) ≤ 2 := by exact_mod_cast h3
   nlinarith
 end TensorWeightBound
 end WeightedShifting

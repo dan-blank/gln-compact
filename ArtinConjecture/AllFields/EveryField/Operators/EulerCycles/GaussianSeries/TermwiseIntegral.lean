@@ -66,7 +66,6 @@ theorem Van.bound (h : Van Z m fun u z => P.eval (u + z)) {C : ℝ} (C0 : 0 < C)
   rw [Finset.prod_mul_distrib, ← Real.exp_sum, show ∑ i, -(q i / 2) * t i = (∑ i, t i * q i) / 2 + -∑ i, t i * q i by
     rw [Finset.sum_div, ← Finset.sum_neg_distrib, ← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun _ _ => by ring]
   generalize ∑ i, t i * q i = s at s0 le ⊢
-  have B : 2 + C * s ≤ (2 + 2 * C) * (1 + s / 2) := by nlinarith
   have a : ‖P.eval (∑ i, (t i : ℂ) • v i)‖ ≤ n⁻¹ ^ m * ((2 + 2 * C) * (1 + s / 2)) ^ (m + D) := by
     rw [← Finset.sum_filter_not_add_sum_filter _ (v · ∈ Z), pow_add, ← mul_assoc, ← mul_pow]
     refine (h ((2 + 2 * C) * (1 + s / 2)) _ _ ⟨by nlinarith, sum_mem fun i hi => Z.smul_mem _ (Finset.mem_filter.1 hi).2,

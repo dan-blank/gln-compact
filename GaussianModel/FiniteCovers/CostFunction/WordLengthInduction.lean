@@ -109,7 +109,6 @@ theorem Climbs.top (h : Climbs Q ρ A) : ∃ C : ℕ, ∀ ε ∈ Ioc (0 : ℝ) (
   refine ⟨_, s1', ?_, h.mono ((r _ (s0.trans ge)).2 (ε / 2) ⟨by positivity, by linarith [m.2]⟩ n ((Nat.mul_le_mul_left _ s1').trans ln) ?_ _
     ⟨by positivity, ?_⟩ _ ⟨by positivity, by linarith [m.2]⟩ low) ?_ (by simp)⟩
   · have a : (t : ℝ) < 2 * 2 ^ k * (s + 1) := by exact_mod_cast s2
-    have b : (2 * 2 ^ k * s : ℝ) ≤ t := by exact_mod_cast s1
     have c : 1 ≤ ε * s := (inv_le_iff_one_le_mul₀' εp).1 (by simpa using us (i := 1) (Nat.succ_le_of_lt (by positivity)))
     push_cast; nlinarith [mul_le_mul_of_nonneg_left c (by positivity : (0 : ℝ) ≤ 2 ^ k)]
   · have a : (ε / 2)⁻¹ ^ A ≤ ε⁻¹ ^ (A + A) := by rw [inv_div, div_eq_mul_inv, mul_pow]; exact two ..

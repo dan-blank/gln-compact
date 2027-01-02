@@ -83,7 +83,6 @@ theorem exists_primes_one_mod_log_prod_le (p : ℕ) (hp : p.Prime) : ∃ C : ℝ
   have hlM : Real.log M ≤ M := by
     have := Real.log_le_sub_one_of_pos (by exact_mod_cast hM1 : (0 : ℝ) < M)
     linarith
-  have hlM0 : 0 ≤ Real.log M := Real.log_nonneg (by exact_mod_cast hM1)
   calc Real.log ((∏ ℓ ∈ P, ℓ : ℕ) : ℝ) ≤ Real.log (((M ^ E) ^ n : ℕ) : ℝ) :=
         Real.log_le_log (by exact_mod_cast hpos) (by exact_mod_cast hprod)
     _ = n * (E * Real.log M) := by

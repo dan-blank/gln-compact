@@ -50,7 +50,6 @@ theorem hf_top (sl : ∀ g ∈ G, ∃ σ : K ≃+* K, ∀ c v, g (c • v) = σ 
     (DFunLike.congr_fun (b.ext (f₁ := toModuleEnd (End A H) H x) (f₂ := toModuleEnd (End A H) H y) (congrFun o)))
   have m := finrank_mul_finrank K (End A H) H
   rw [finrank_pi_fintype, Finset.sum_const, Finset.card_fin, smul_eq_mul] at d
-  have p := finrank_pos (R := K) (M := H)
   have : finrank K (End A H) ≤ 1 := by_contra fun z => by nlinarith
   have : Module.Finite K (End A H) := .of_injective (LinearMap.restrictScalarsₗ K A H H K) (LinearMap.restrictScalars_injective K)
   have u := (finrank_eq_one_iff_of_nonzero' (1 : End A H) one_ne_zero).1 (le_antisymm ‹_› finrank_pos)

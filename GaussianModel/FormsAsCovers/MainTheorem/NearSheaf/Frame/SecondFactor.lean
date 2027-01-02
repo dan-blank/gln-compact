@@ -163,7 +163,6 @@ theorem cancels [𝒰.NeBot] {t H₀} (cH : IsConvex H₀) (lim : Tendsto M 𝒰
   rw [lifted_sub, map_smul, Choices.Frame.scaled, LinearMap.smul_apply, smul_smul, smul_eq_mul]
   generalize t (F.L n) H _ = y, Transport.size _ O = m at key z
   clear * - key z ratio le small pw ps pN pN' pb
-  have := legUnit_pos
   replace ratio : legUnit * ⌈exp (F.L n / 9)⌉₊ * F.N n ≤ 4 * ((M (F.L n) + 1) * F.N' n) := by
     grw [← ratio, legUnit_mem.2, Nat.ceil_le_two_mul (le_trans (by norm_num) (Real.one_le_exp (by positivity)))]; exact le_of_eq (by ring)
   rw [abs_mul, abs_of_pos (by positivity), pow_succ', ← mul_assoc (legUnit * _)]

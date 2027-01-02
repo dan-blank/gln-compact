@@ -55,7 +55,6 @@ theorem exp_bd (d : Fin n → (Fv F v)ˣ) : ∃ r : ℕ, ∀ (μ b : Fin n → �
     ∀ i, b i ≤ μ i + r ∧ μ i ≤ b i + r := by
   set Dd : ℝ := ∑ l, ‖(d l).val‖
   set Di : ℝ := ∑ l, ‖((d l)⁻¹ : (Fv F v)ˣ).val‖
-  have hDd : 0 ≤ Dd := Finset.sum_nonneg fun _ _ => norm_nonneg _
   have hDi : 0 ≤ Di := Finset.sum_nonneg fun _ _ => norm_nonneg _
   set RX : ℝ := n * ((n * (Dd * 1)) * Di)
   have hRX : 0 ≤ RX := by positivity

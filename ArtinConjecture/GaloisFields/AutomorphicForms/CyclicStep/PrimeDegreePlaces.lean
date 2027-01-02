@@ -30,7 +30,6 @@ theorem dicho : PrimeDegreePlaceDichotomy := by
     simp only [ArtinGaloisProofs.e_adj.fd, h1, h2, t]
   rw [Finset.sum_congr rfl hconst, Finset.sum_const, smul_eq_mul] at hsum
   have hwS : w ∈ S := (hmem w).2 rfl
-  have hcard : 1 ≤ S.card := Finset.card_pos.2 ⟨w, hwS⟩
   by_cases hc : S.card = 1
   · left
     refine ⟨fun w' hw' => ?_, by rw [hc, one_mul] at hsum; exact hsum⟩

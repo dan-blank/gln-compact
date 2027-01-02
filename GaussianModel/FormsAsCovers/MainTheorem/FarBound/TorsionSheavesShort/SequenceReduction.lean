@@ -172,7 +172,6 @@ theorem HasTilts.hasParts (tilts : HasTilts ι X₀ turn w mid) (sound : IsSound
   obtain ⟨K, sums, K1, N', N1, c', c1, tilts⟩ := (sums.and ((eventually_ge_atTop 1).and (tilts N))).exists
   obtain ⟨size, size0, hosts⟩ := exists_averaging_hypotheses₂ (C := C) (turn := turn) X N'
   obtain ⟨⟨W, hosts⟩, M, tilts, l₁, l₂, l₃⟩ := And.intro hosts.exists (tilts.and ((eventually_ge_atTop K).and ((eventually_ge_atTop N').and (eventually_ge_atTop (u.z.N + u.z.L))))).exists
-  have bound_nonneg₂_cost := cost_twist_constant_pos d 1
   obtain ⟨γ, γ₁, γ₂⟩ := (tendsto_natCast_atTop_atTop.eventually ((eventually_ge_atTop ((d + 1) * 2 ^ Fintype.card ι * c * 4 ^ Fintype.card ι * (cost d 1 * (u.z.L * (2 * (c * size)))))).and
     (eventually_ge_atTop (c * size)))).exists
   have cm : IsConvex (majorant (P := P)) := Divisors.majorant_mem

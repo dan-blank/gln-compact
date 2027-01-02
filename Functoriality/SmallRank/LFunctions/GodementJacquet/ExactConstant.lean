@@ -677,7 +677,6 @@ theorem character_det_one_add_eq_psi_trace_div (h : IsGaussParameter v ω γ) (h
       _ = (qv v)⁻¹ ^ (2 * m) := by rw [← pow_mul, mul_comm]
       _ ≤ (qv v)⁻¹ ^ localCharacterConductorExponent v ω := inv_qv_pow_le_inv_qv_pow_of_le v (by omega))
   rw [this, dv, dd, show 1 + (of z).trace + e - 1 = (of z).trace + e by ring, add_div, AddChar.map_add_eq_mul, Circle.coe_mul]
-  have g0 := g_ne h
   have : psi v (e / γ) = 1 := (psi_eq_one_of_norm_le_dpsi_and_exists_ne_one v).1 _ (by
     rw [norm_div, h.1, div_le_iff₀ (zpow_pos (residueCard_pos₃ v) _), ← zpow_add₀ (residueCard_ne_zero₄ v)]
     refine e2.trans ?_
@@ -806,7 +805,6 @@ theorem det_shift {r m : ℕ} (hr : 1 ≤ r) (hm : r ≤ m) {x z : LocalMatrix�
     ∃ e, (of (x + z)).det = (of x).det * (1 + (of z).trace + e) ∧ ‖e‖ ≤ (qv v)⁻¹ ^ (m + r) := by
   obtain ⟨w, hw, hw1⟩ := inv_ent hr hx
   let Z : Matrix (Fin n) (Fin n) (Fv K v) := of z
-  have hq : (qv v)⁻¹ ^ r ≤ 1 := (inv_qv_pow_lt_one v hr).le
   have e0 : of (x + z) = of x * (1 + w * Z) := by
     rw [mul_add, mul_one, ← mul_assoc, hw, one_mul]; rfl
   have hd : ∀ a b, ‖((w - 1) * Z) a b‖ ≤ (qv v)⁻¹ ^ (m + r) := fun a b => by
@@ -849,7 +847,6 @@ theorem character_det_add_eq_mul_psi_trace_div {ω : (Fv K v)ˣ →* ℂˣ} {γ 
     calc ‖(u : Fv K v) - 1‖ ^ 2 ≤ ((qv v)⁻¹ ^ m) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hu 2
       _ = (qv v)⁻¹ ^ (m + m) := by rw [← pow_mul, mul_two]
       _ ≤ _ := inv_qv_pow_le_inv_qv_pow_of_le v (by omega)
-  have g0 : (γ : Fv K v) ≠ 0 := γ.ne_zero
   have hpe : psi v (e / γ) = 1 := by
     refine (psi_eq_one_of_norm_le_dpsi_and_exists_ne_one v).1 _ ?_
     rw [norm_div, hG.1, div_le_iff₀ (zpow_pos (residueCard_pos₃ v) _), ← zpow_add₀ (residueCard_ne_zero₄ v)]

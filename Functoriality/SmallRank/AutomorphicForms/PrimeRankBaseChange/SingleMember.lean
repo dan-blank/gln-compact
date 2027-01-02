@@ -290,7 +290,6 @@ theorem eulerFactor_add (c c' : Multiset ℂ) (x : ℂ) : eu (c + c') x = eu c x
   simp only [eu, Multiset.map_add, Multiset.prod_add, mul_inv]
 theorem one_fac {z : ℂ} {x : ℝ} (hz : ‖z‖ ≤ x) (hx : x ≤ 1 / 2) :
     ∃ r, ‖(1 - z)⁻¹‖ = Real.exp r ∧ |r - z.re| ≤ x ^ 2 := by
-  have z0 := norm_nonneg z
   have ne : 1 - z ≠ 0 := fun e => by
     have : z = 1 := by linear_combination -e
     rw [this, norm_one] at hz; linarith

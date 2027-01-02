@@ -73,7 +73,7 @@ theorem series {d : ℕ → ℂ} (hd : d =O[⊤] ⇑ArithmeticFunction.vonMangol
   let e (n : ℕ) : ℝ := C * if ¬n.Prime then ArithmeticFunction.vonMangoldt n else 0
   have powers : LSeriesSummable (fun n => e n) (11 / 20) := by
     refine LSeriesSummable_of_sum_norm_bigO_and_nonneg (r := 1 / 2) ?_
-      (fun n => by have := @ArithmeticFunction.vonMangoldt_nonneg n; positivity) (by norm_num) (by norm_num)
+      (fun n => by positivity) (by norm_num) (by norm_num)
     refine ((Chebyshev.isBigO_psi_sub_theta_sqrt.comp_tendsto
       tendsto_natCast_atTop_atTop).const_mul_left C).congr (fun n => ?_) fun n => Real.sqrt_eq_rpow _
     simp only [Function.comp, Pi.sub_apply, Chebyshev.psi_sub_theta_eq_sum_not_prime,

@@ -74,8 +74,6 @@ theorem comb_bounds {x : ℝ} (h : 0 ≤ x) : 0 ≤ comb x ∧ comb x ≤ Real.e
   unfold comb cubicSum
   generalize (⌊Real.exp x⌋₊ : ℝ) = N at *
   generalize Real.exp (-x) = u at *
-  have a := sub_nonneg.2 h1
-  have b := sub_nonneg.2 h2
   have c : u ≤ N * u := by nlinarith
   have key : N * (N + 1) * u / 2 * (1 - N * u) * ((N + 1) * u - 1) ≤ 1 - N * u := calc
     _ ≤ N * 2 / 2 * (1 - N * u) * u := by rw [mul_assoc N]; gcongr <;> linarith

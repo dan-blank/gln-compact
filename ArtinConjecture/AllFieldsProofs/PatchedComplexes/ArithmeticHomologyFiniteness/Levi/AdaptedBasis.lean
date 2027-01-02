@@ -64,7 +64,6 @@ theorem exists_adapted_basis (ch : IsChain (· ≤ ·) σ) : ∃ v : Module.Basi
   have : Fintype B := Fintype.ofFinite B
   have hcard : Fintype.card B = N := (Module.finrank_eq_card_basis bB).symm.trans (Module.finrank_fin_fun K)
   let v := bB.reindex (Fintype.equivFinOfCardEq hcard)
-  have hv : ∀ j, v j ∈ B := fun j => by simp [v, bB]
   have hB' : ∀ x ∈ B, ∃ j, v j = x := fun x hx =>
     ⟨Fintype.equivFinOfCardEq hcard ⟨x, hx⟩, by simp [v, bB]⟩
   refine ⟨v, fun F hF => ?_⟩

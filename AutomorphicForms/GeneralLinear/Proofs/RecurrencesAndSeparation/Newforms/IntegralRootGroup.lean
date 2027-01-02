@@ -59,7 +59,7 @@ theorem conj12 (M : MatApi R m) (hm : 1 < m) {b : GL (Fin m) R} (hb : IsUnipoten
   · rw [en, Matrix.one_apply]
     by_cases ha : 1 ≤ a.val
     · rw [b0 a ha]; simp
-    · have hc : c.val = 0 := by have := Fin.le_def.1 hac; omega
+    · have hc : c.val = 0 := by omega
       have : b⁻¹.val ⟨1, hm⟩ c = 0 := by
         rw [hb' _ c le_rfl (Fin.le_def.2 (by show c.val ≤ 1; omega)), if_neg (fun e => by rw [← e] at hc; simp at hc)]
       rw [this]; simp

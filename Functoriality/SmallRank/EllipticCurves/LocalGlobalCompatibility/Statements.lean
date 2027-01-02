@@ -172,7 +172,6 @@ theorem cong {u a b c : Ql l} {m : ℕ} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (h
     rcases hc with rfl | rfl
     · rw [norm_pow, hu, one_pow]
     · rw [norm_pow, norm_div, norm_mul, ha, hb, hu]; simp
-  have c0 : c ≠ 0 := norm_ne_zero_iff.1 (by rw [cm]; exact one_ne_zero)
   rcases hc with e | e
   · rcases h with h | h
     · left; rw [div_pow, ← e]; exact div_near am h

@@ -20,7 +20,6 @@ theorem cl_eqOfTendstoConst {E : Type} [NormedAddCommGroup E] {a b : E} (h : Ten
 theorem cl_pow_neg : Tendsto (fun t : ℕ => (p : ℝ) ^ (-(t : ℝ))) NonprincipalUltrafilter (𝓝 0) := by
   refine Tendsto.mono_left ?_ level_ultrafilter_le_atTop
   have hp : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  have h := tendsto_rpow_neg_atTop (show (0 : ℝ) < 1 by norm_num)
   have h2 : Tendsto (fun t : ℕ => ((p : ℝ) ^ (t : ℝ))) atTop atTop :=
     (tendsto_rpow_atTop_of_base_gt_one _ hp).comp tendsto_natCast_atTop_atTop
   have h3 := (tendsto_inv_atTop_zero).comp h2

@@ -30,7 +30,6 @@ theorem as_tr (k' k : Type) [Field k'] [CharZero k'] [Field k] [CharZero k] (e :
         exact this
       map_one' := rfl
       map_mul' := fun _ _ => rfl }
-  have hT : ∀ (δ : L ≃ₐ[RatFunc k'] L) (z : L), T δ z = δ z := fun _ _ => rfl
   have hTs : Function.Surjective T := fun δ =>
     ⟨AlgEquiv.ofRingEquiv (f := δ.toRingEquiv) fun z => δ.commutes (E z), rfl⟩
   obtain ⟨D, g, hD, hg, hcl⟩ := h L (D1.image e.symm)

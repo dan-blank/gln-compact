@@ -47,8 +47,6 @@ theorem ct_mem_ppS (hct : ConstantTermModerateGrowth) {r : ℕ} {Φ : G k (i + l
 theorem ct_mem_cuS_of_lower_eq_zero (hA : St_avg) (hct : ConstantTermModerateGrowth) (hctc : ConstantTermTransitivity) (hb : BlockMatrixIdentities (Ad k) i l) {r : ℕ} {Φ : G k (i + l) → ℂ}
     (hr : HasModerateGrowthOfOrder r Φ) (hq : IsInvariantRationalUnipotentFromRow (i + l) Φ) (hlow : ∀ i', 0 < i' → i' < i → ct i' Φ = 0) : ct i Φ ∈ cuS hA := by
   have hP := (hct k i l r Φ hr hq).2.1
-  have e : ∀ (a : G k i) (d : G k l), (bl a d : G k (i + l)) = bl a 1 * bl 1 d := fun a d => by
-    rw [← hb.mul.2, mul_one, one_mul]
   refine ⟨(hct k i l r Φ hr hq).1.1, fun d => ⟨fun γ g _ => ?_, fun i' h1 h2 g => ?_⟩⟩
   · show ct i Φ (bl (rat γ * g) d) = ct i Φ (bl g d)
     have := hP.2.1 γ 1 (bl g d)

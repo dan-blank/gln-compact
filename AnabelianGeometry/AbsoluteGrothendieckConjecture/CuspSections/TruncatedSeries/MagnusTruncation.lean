@@ -54,7 +54,7 @@ theorem exists_truncMul_right_inverse (u : W0 R n → K) (hu : u emptyWord = 1) 
     rw [← Finset.sum_sub_distrib, Finset.sum_range_sub']
     have h0 : (truncMul t)^[n + 1] truncOne = 0 := by
       funext w
-      exact iterate_truncMul_apply_eq_zero_of_length_lt t ht0 _ w (by have := w.2; omega)
+      exact iterate_truncMul_apply_eq_zero_of_length_lt t ht0 _ w (by omega)
     rw [h0]; simp
   refine ⟨_, ?_, h1⟩
   have := congrFun h1 emptyWord

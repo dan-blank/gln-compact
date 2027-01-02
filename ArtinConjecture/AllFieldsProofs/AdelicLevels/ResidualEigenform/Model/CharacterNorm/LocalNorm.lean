@@ -26,15 +26,12 @@ theorem norm_modelCompletionExtension_of_valued_eq_one (σ : k →+* AutomorphyL
 theorem norm_modelCompletionExtension_eq_zpow (σ : k →+* AutomorphyLiftingStatement.Ql p) {x : k} (hx : valuation k (DefiniteUnitaryGroup.placeOfEmbedding₄ σ) x = WithZero.exp (-1))
     {y : Fv k (DefiniteUnitaryGroup.placeOfEmbedding₄ σ)} {m : ℤ} (hm : Valued.v y = WithZero.exp m) :
     ‖ArtinAllFieldsProofs.ResidualEigenfunction.ModelCoefficientSystem.modelCompletionExtension σ y‖ = ‖σ x‖ ^ (-m) := by
-  have hx0 : x ≠ 0 := by
-    intro h; rw [h, map_zero] at hx; exact (WithZero.exp_ne_zero hx.symm).elim
   set u := y * algebraMap k (Fv k (DefiniteUnitaryGroup.placeOfEmbedding₄ σ)) x ^ m with hu
   have hv : Valued.v u = 1 := by
     rw [hu, map_mul, map_zpow₀, v_alg, hx, hm, ← WithZero.exp_zsmul, ← WithZero.exp_add]
     simp
   have h := norm_modelCompletionExtension_of_valued_eq_one σ hv
   rw [hu, map_mul, map_zpow₀, ArtinAllFieldsProofs.ResidualEigenfunction.ModelCoefficientSystem.modelCompletionExtension_algebraMap, norm_mul, norm_zpow] at h
-  have hs : ‖σ x‖ ≠ 0 := norm_ne_zero_iff.2 ((map_ne_zero σ).2 hx0)
   rw [zpow_neg]
   exact eq_inv_of_mul_eq_one_left h
 

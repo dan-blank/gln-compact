@@ -45,7 +45,6 @@ theorem core {c : Consts} (hW : W.A3 c) (hB : B.toPlaces.HasBoundedNormMultiplic
   set δ := B₀ - σ - θ - 1 + ϑ / 2 with hδ
   have hδ0 : 0 < δ := by rw [hδ]; linarith
   have hδx : δ < x := by rw [hδ, hx]; linarith
-  have hxB : x ≤ B₀ := by rw [hx]; linarith
   set κ := ϑ / (4 * (σ + 1)) with hκ
   have hκ0 : 0 < κ := by positivity
   have hκσ : κ * σ ≤ ϑ / 4 := by
@@ -84,12 +83,7 @@ theorem core {c : Consts} (hW : W.A3 c) (hB : B.toPlaces.HasBoundedNormMultiplic
       _ (hsPre ζ hζ) p (hnm p) (hbar p)
     simp only [add_re, hu a]; linarith
   have hshb : ∀ w : ℂ, sh b w = bdW W π (fun a => u a + w) := fun w => bdW_sh W π u w hnm
-  have hpair0 : ∀ ζ ∈ Ω, ∀ p, ‖b p‖ * ‖JdW W π' (sP σ s ζ) (bar p)‖ ≤ uP p := by
-    intro ζ hζ p
-    have := hpair ζ hζ 0 (by simp; linarith) p
-    simpa using this
   have hθ8 : θ < ϑ / 8 := by linarith
-  have hBx : 0 ≤ B₀ - x := by rw [hx]; linarith
   have action_mem_openSubgroup : ∀ ζ ∈ Ω, ∀ w : ℂ, -x < w.re →
       (∃ σ' ≥ (0 : ℝ), Reg ϑ σ' (pathIntegrandPoint σ s (fun a => u a + w) ζ)) ∧ ‖G1 (pathIntegrandPoint σ s (fun a => u a + w) ζ)‖ ≤ K₄ := by
     intro ζ hζ w hw
@@ -220,7 +214,6 @@ theorem core {c : Consts} (hW : W.A3 c) (hB : B.toPlaces.HasBoundedNormMultiplic
     have h3 := (action_mem_openSubgroup ζ hζ _ hw.1).2
     have h4 : δ ≤ ‖(-(δ : ℂ) + t * I)‖ := by
       have := Complex.abs_re_le_norm (-(δ : ℂ) + t * I); rw [ere, abs_neg, abs_of_pos hδ0] at this; exact this
-    have hY' : 0 ≤ Y ^ (-δ) := Real.rpow_nonneg hY0.le _
     rw [div_le_iff₀ (by linarith)]
     calc Y ^ (-δ) * ‖KernelEntireNumerator (-δ + t * I)‖ * ‖D (sh b (-δ + t * I)) (J ζ)‖ * ‖HH ζ (-δ + t * I)‖
         ≤ Y ^ (-δ) * (KG * (1 + t ^ 2)⁻¹) * Real.exp (∑' p, uP p) * K₄ := by gcongr
@@ -271,7 +264,6 @@ theorem core {c : Consts} (hW : W.A3 c) (hB : B.toPlaces.HasBoundedNormMultiplic
   have hgint : ∫ t, g t = Y ^ (-δ) * KG * Real.exp (∑' p, uP p) * K₄ / δ * ∫ t : ℝ, (1 + t ^ 2)⁻¹ := by
     simp only [hg]; rw [integral_const_mul]
   rw [hgint] at hint
-  have hI0 : 0 ≤ ∫ t : ℝ, (1 + t ^ 2)⁻¹ := integral_nonneg fun t => by positivity
   calc ‖(2 * Real.pi : ℂ)⁻¹‖ * ‖∫ t : ℝ, VerticalLineIntegrand Y b (J 1) (HH 1) (-δ + t * I) / (-δ + t * I)‖
       ≤ 1 * (Y ^ (-δ) * KG * Real.exp (∑' p, uP p) * K₄ / δ * ∫ t : ℝ, (1 + t ^ 2)⁻¹) := by
         gcongr

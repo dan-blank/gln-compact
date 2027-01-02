@@ -251,8 +251,7 @@ theorem pol_bd (h : DegreeSupermodularNorthcott) (hN : 1 ≤ N) {χ : ℝ → �
     have b := pol_nonneg h hN x (k := N - k) (by omega)
     linarith
   · have a := sum_bd h hχ hT hF (m := N - k) (by omega) (by omega)
-    have b := pol_nonneg h hN x (k := N - (N - k)) (by omega)
-    rw [show N - (N - k) = k by omega] at a b
+    rw [show N - (N - k) = k by omega] at a
     have b' := pol_nonneg h hN x (k := N - k) (by omega)
     linarith
 
@@ -271,9 +270,6 @@ theorem truncationEqOneOnCompact_holds : TruncationEqOneOnCompact := by
   have q : halfPolygonVector h2 y i / T ≤ 1 := by
     rw [div_le_one hT]
     unfold halfPolygonVector
-    linarith
-  have i1 : (1 : ℝ) ≤ ((i : ℕ) : ℝ) + 1 := by
-    have : (0 : ℝ) ≤ ((i : ℕ) : ℝ) := by positivity
     linarith
   have i2 : (1 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) - (((i : ℕ) : ℝ) + 1) := by
     have : (i : ℕ) + 1 + 1 ≤ n + 1 := by omega
@@ -294,7 +290,6 @@ theorem truncationInvariantCompactSupport_holds : TruncationInvariantCompactSupp
     set L : ℝ := ((n + 1 : ℕ) : ℝ) * AntidiagonalForm.dK E with hL
     have Lp : 0 < L := by positivity
     set B : ℝ := T * (((n + 1 : ℕ) : ℝ) * ((n + 1 : ℕ) : ℝ) + 1) with hB
-    have Bp : 0 ≤ B := by positivity
     obtain ⟨Ω, hΩ, hc⟩ := cpt deg1 E (n + 1) h2 (B + L) hN
     refine ⟨Ω, hΩ, fun x hx => ?_⟩
     set z : ℤ := -⌊deg x ⊤ / L⌋ with hz
@@ -302,7 +297,6 @@ theorem truncationInvariantCompactSupport_holds : TruncationInvariantCompactSupp
       rw [AntidiagonalForm.deg_sc, finrank_top, fr, Int.fract, hz, mul_sub, mul_div_cancel₀ _ Lp.ne', hL]
       push_cast
       ring
-    have f0 := Int.fract_nonneg (deg x ⊤ / L)
     have f1 := Int.fract_lt_one (deg x ⊤ / L)
     obtain ⟨γ, hγ⟩ := hc (sc2 E z * x) (fun k h1 h2' => by
         rw [FiniteTestFunction₂.pol_sc h2 hN z x h2'.le]

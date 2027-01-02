@@ -28,7 +28,6 @@ theorem main : GaussianIsSchwartz → WeightedGaussianFourier → GaussianTateIn
   have z2 := hz (-x.1) (1 - x.2) (by simp; linarith)
   have hI : I ^ (-(wt 𝕜 x.1 : ℤ)) * I ^ wt 𝕜 x.1 = 1 := by
     rw [zpow_neg, zpow_natCast]; exact inv_mul_cancel₀ (pow_ne_zero _ I_ne_zero)
-  have hx : x = (x.1, x.2) := rfl
   unfold iR
   apply mul_right_cancel₀ hc
   set A := Z1 μ Φ x

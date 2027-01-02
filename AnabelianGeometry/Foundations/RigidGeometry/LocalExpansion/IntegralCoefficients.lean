@@ -36,7 +36,6 @@ theorem reduction_eq_taylor_sum_add_remainder {x : F} (hx : IsRegularOverDisc M 
   induction N with
   | zero => simp
   | succ N ih =>
-    have hyV := (iterate_stp_mem_and_cf_mem h1 h2 hCn hH hx hxV N).1
     have hsyV := (iterate_stp_mem_and_cf_mem h1 h2 hCn hH hx hxV (N + 1)).1
     rw [Function.iterate_succ_apply'] at hsyV
     have hcO := (iterate_stp_mem_and_cf_mem h1 h2 hCn hH hx hxV N).2

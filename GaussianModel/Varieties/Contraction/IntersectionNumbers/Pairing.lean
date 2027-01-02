@@ -103,8 +103,7 @@ theorem eventually_weighs : ∀ᶠ n : ℕ in atTop, ∀ {G : Local A} {L : Layo
   intro E m
   have r := (h E m).regular
   replace room p l := abs_le.1 (room p l)
-  have r₁ := room 1 (by simp); have r₀ := room 0 (by simp); have r₂ := room 2 le_rfl
-  obtain ⟨x, -, len⟩ := K.exists_len (z := 0) (b := d - tw 1) (p := 1) (L.regular_plain r un (by omega)).exists.choose_spec
+  have r₁ := room 1 (by simp); have r₀ := room 0 (by simp); obtain ⟨x, -, len⟩ := K.exists_len (z := 0) (b := d - tw 1) (p := 1) (L.regular_plain r un (by omega)).exists.choose_spec
   have mat p (l : p < 2) := have := room p l.le; have := room (p + 1) l
     K.exists_mat (w := w) (L.plain r un) (p := p) (a := g) (b := d - tw 1) (L.isPiece_plain r un (by omega)).1 (L.isPiece_plain r un (by omega)).1 (place_eq (by omega)) (place_eq (by omega))
   obtain ⟨⟨m₀, h₀⟩, m₁, h₁⟩ := And.intro (mat 0 two_pos) (mat 1 one_lt_two)

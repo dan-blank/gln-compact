@@ -140,7 +140,6 @@ theorem shriek_section_iso_naturality {m : ℤ} (u : DerivedArrowOver g m M' M) 
   have q4 : G'.σ ≫ d.ja = g ≫ G.σ ≫ Q.j := by rw [← d.h₁, ← Category.assoc]; exact q3
   have q5 : (g ≫ G.σ) ≫ Q.j = g ≫ G.σ ≫ Q.j := Category.assoc _ _ _
   have q6 : (g ≫ G.σ ≫ Q.j) ≫ Q.p = g := by rw [Category.assoc, q2, Category.comp_id]
-  have q7 : 𝟙 S' ≫ g = g := Category.id_comp _
   have key : (G'.ψ.comp G'.y.e (G'.σ ≫ Q'.j) 0).comp ξ' (g ≫ G.σ ≫ Q.j) m q3 =
       u.comp (G.ψ.comp G.y.e (G.σ ≫ Q.j) 0) (g ≫ G.σ ≫ Q.j) m := by
     calc _ = G'.ψ.comp (G'.y.e.comp ξ' d.ja m d.h₁) (g ≫ G.σ ≫ Q.j) m q4 := DerivedArrowOver.comp_assoc _ _ _ _ _ _ _ _ _

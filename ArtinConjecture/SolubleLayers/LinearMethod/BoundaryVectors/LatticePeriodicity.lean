@@ -164,7 +164,6 @@ theorem eventually_periodic {I : Type} [Fintype I] (b₀ : I → Mat K N) : ∀�
     ∀ᶠ M : ℕ in atTop, ∀ k k' : I → ℕ, (∀ i, k i ≡ k' i [MOD p ^ M]) →
       ext0 h (latPt (fun i => (p : ℚ_[p]) ^ (2 * j) • b₀ i) k).det = ext0 h (latPt (fun i => (p : ℚ_[p]) ^ (2 * j) • b₀ i) k').det := by
   let f (y : ℚ_[p] × (I → ℤ_[p])) : K := (1 + ∑ i, (y.2 i : ℚ_[p]) • y.1 • b₀ i).det
-  have hc : Continuous ((↑) : ℤ_[p] → ℚ_[p]) := continuous_subtype_val
   have hf : Continuous f := Continuous.matrix_det (by fun_prop)
   have lim := tendsto_pow_atTop_nhds_zero_of_norm_lt_one (Padic.norm_p_lt_one (p := p))
   filter_upwards [(lim.comp (tendsto_id.const_mul_atTop' two_pos)).eventually (isCompact_univ.eventually_forall_of_forall_eventually

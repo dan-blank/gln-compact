@@ -132,7 +132,6 @@ theorem pl1 (hstd : ArtinGalois.BaseChangeLemmaOfInputs.ConjStd) (g : GlobalChoi
     have e := congrFun (congrFun hx (pt h p)) j
     have hsg : (⟨sg N r (pt h p).val, blockSwapIndex_lt h (pt h p).2⟩ : Fin N) = pc h p :=
       Fin.ext (by
-        have := p.2
         show sg N r (p.val + (N - r)) = p.val
         unfold sg
         rw [if_neg (by omega), if_pos (by omega)]

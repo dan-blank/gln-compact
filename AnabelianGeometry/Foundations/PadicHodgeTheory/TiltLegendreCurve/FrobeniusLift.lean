@@ -47,7 +47,6 @@ theorem norm_parameter_sub_pow_sq_le (hM0 : M0) (Y : TiltedEllipticCover E B) (x
   have hl2 := E.ok.1
   have hS := E.ok.2.1
   have hl : l.Prime := Fact.out
-  have hρl : (l : ℝ)⁻¹ ≤ ρ := P.ul.2.2.1
   have hρ1 : ρ < 1 := P.ul.2.2.2.1
   have hUl := Y.tt.1.ul.1
   have hNsh := Y.tt.1.ul.2.2.1

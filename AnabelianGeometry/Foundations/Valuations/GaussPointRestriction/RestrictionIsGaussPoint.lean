@@ -28,15 +28,11 @@ theorem exists_residue_not_mem_range_constants {b : ConstantFieldWithResidueMap 
   obtain ⟨hAlg, -⟩ := PadicSections.G.HR.of_transc M.ff.1 hy
   obtain ⟨s, hs, -⟩ := (M.rd i).1.2.1
   obtain ⟨x0, hx0⟩ := (M.rd i).2.2.1 s
-  have hs0 : s ≠ 0 := fun h => hs (h ▸ isAlgebraic_zero)
-  have hxu : IsUnit x0 := isUnit_of_componentResidue_ne_zero M i x0 (by rw [hx0]; exact hs0)
-  have hvx : V.valuation (x0 : F) = 1 := (V.valuation_eq_one_iff x0).1 hxu
   obtain ⟨P, hP0, hPx⟩ := hAlg.isAlgebraic (x0 : F)
   set e : ℕ → F := fun k => algebraMap Ω⟮y⟯ F (P.coeff k) with he
   have hS : P.support.Nonempty := nonempty_support_iff.2 hP0
   obtain ⟨j, hj, hmax⟩ := P.support.exists_max_image (fun k => V.valuation (e k)) hS
   have hej : e j ≠ 0 := by simpa [he] using mem_support_iff.1 hj
-  have hvej : V.valuation (e j) ≠ 0 := (Valuation.ne_zero_iff _).2 hej
   set β : ℕ → F := fun k => e k / e j with hβdef
   have hβ : ∀ k, β k ∈ V := by
     intro k

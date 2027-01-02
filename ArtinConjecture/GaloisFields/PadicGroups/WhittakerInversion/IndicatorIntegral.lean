@@ -13,9 +13,6 @@ local instance (priority := high) : MeasurableSpace (Mx x m) := MeasurableSpace.
 variable {χ : AddChar x.K Circle} {t : ℕ → x.K}
 theorem det_near {f g : Mx x m} (hf : f ∈ Lat x m 1) (hfg : g - f ∈ Lat x m (qv x.v)⁻¹) (hd : ‖(of f).det‖ = 1) :
     ‖(of g).det‖ = 1 := by
-  have hle : (qv x.v)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (one_lt_residueCard₇ x.v).le
-  have hg : g ∈ Lat x m 1 := fun i j => by
-    simpa using norm_add_le_of_le_local ((hfg i j).trans hle) (hf i j)
   have f0 : (of f).det ≠ 0 := norm_pos_iff.1 (by rw [hd]; exact one_pos)
   have hk : GeneralLinearGroup.mkOfDetNeZero (of f) f0 ∈ IntegralGLSubgroup x.v (Fin m) := mem_integralGL_iff_norm_det.2 ⟨hf, hd⟩
   set k := GeneralLinearGroup.mkOfDetNeZero (of f) f0

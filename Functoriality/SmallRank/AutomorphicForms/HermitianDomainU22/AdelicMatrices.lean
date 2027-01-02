@@ -173,7 +173,6 @@ theorem uni_inv {g : GL RankFourIndex F} (hg : IsUni g) : IsUni g⁻¹ := by
   have hM := row_place hg w
   have h1 : Mi * M = 1 := by
     rw [← Matrix.map_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.map_one _ (map_zero _) (map_one _)]
-  have h2 : M * Mi = 1 := mul_eq_one_comm.1 h1
   have e : Mi * Sfm ℂ * Miᴴ = Mi * (M * Sfm ℂ * Mᴴ) * Miᴴ := by rw [hM]
   rw [e]
   calc Mi * (M * Sfm ℂ * Mᴴ) * Miᴴ = (Mi * M) * Sfm ℂ * (Mi * M)ᴴ := by
@@ -655,7 +654,6 @@ theorem shifted_minors_pos {α β γ d0 d1 R a g B T : ℝ} (ha : 0 < a) (hg : 0
     (hT0 : 1 ≤ T) (h0 : T ≤ d0) (h1 : T ≤ d1) :
     0 < d0 * α + d1 * β - R ∧ β * γ * d1 ^ 2 < (d0 * α + d1 * β - R) * (d1 * γ - R) := by
   have hR := le_abs_self R
-  have hR' := neg_abs_le R
   have hd0 : 0 < d0 := by linarith
   have hd1 : 0 < d1 := by linarith
   have hαpos : 0 < α := by linarith

@@ -49,7 +49,6 @@ theorem norm_eval_upsilon_eq_mvGaussNorm₂_atEveryPrime (P : MvPolynomial (Fin 
       mvGaussNorm P := by
   classical
   set e : Fin s.S.e ≃ Fin M.e := finCongr s.O.he
-  have he : ∀ l, Fin.cast s.O.he l = e l := fun l => rfl
   have hinj : Function.Injective e := e.injective
   have hev : MvPolynomial.eval (fun l : Fin s.S.e => s.G.θ (Fin.natAdd (M.d + 1) (Fin.cast s.O.he l))) P =
       MvPolynomial.eval (fun l : Fin M.e => s.G.θ (Fin.natAdd (M.d + 1) l)) (rename e P) := by

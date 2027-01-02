@@ -108,7 +108,6 @@ theorem count [Fintype F] [DecidableEq F] (hF : ringChar F ≠ 2) (b : F) (hb : 
   set m := (Fintype.card F - 1) / 2 with hm
   have hm2 : Fintype.card F / 2 = m := by omega
   have hqm : Fintype.card F - 1 = 2 * m := by omega
-  have hm1 : 1 ≤ m := by omega
   have hdf : f.natDegree ≤ 3 := by rw [hf]; compute_degree
   have hdfm : (f ^ m).natDegree ≤ 3 * m := by
     have := natDegree_pow_le_of_le m hdf; rw [mul_comm]; exact this

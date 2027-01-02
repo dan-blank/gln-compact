@@ -111,7 +111,6 @@ theorem quo_free {g m : ℕ} (α β : Fin g → F) (x : Fin (m + 1) → F) (h : 
       simp only [← hi, Equiv.apply_symm_apply]
   · rintro t1 ⟨h10, h1v⟩
     let t2 : F →* P := t1.comp (Subgroup.topEquiv (G := F)).symm.toMonoidHom
-    have ht2 : ∀ y : F, t2 y = t1 ⟨y, Subgroup.mem_top _⟩ := fun y => rfl
     have h2a : ∀ j, t2 (α j) = a j := by
       intro j
       have := h1v (e (Sum.inl j))

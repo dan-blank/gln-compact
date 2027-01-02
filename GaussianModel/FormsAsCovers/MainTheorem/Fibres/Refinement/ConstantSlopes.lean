@@ -90,10 +90,9 @@ structure IsEven (e : G → Axes.Form 𝒜) : Prop where
 variable {e : G → Axes.Form 𝒜} {θ : ℝ × ℝ} {M₁ M₂ : ℕ → GrMod 𝒜 (GenericFibreTheory.Rational.Spaces R)}
 
 theorem IsEven.twist (k : IsEven y j M (c + a) z z' ζ e) : IsEven y j ((GrMod.twistF 𝒜 _ a).obj M) c z z' ζ e := by
-  have row (c) : len (((GrMod.twistF 𝒜 _ a).obj M).obj c) = len (M.obj (c + a)) := rfl
   refine ⟨k.deg, fun {u x} p m => ?_, ?_, ?_, ?_⟩
   · have := k.inj p m; rwa [add_right_comm c, add_right_comm _ a] at this
-  · simpa only [row, add_right_comm _ a] using k.slope
+  · simpa only [ add_right_comm _ a] using k.slope
   · simpa only [IsFast, joint_twist, add_right_comm _ a, add_sub_right_comm _ a] using k.slow
   simpa only [IsFast, joint_twist, add_right_comm _ a] using k.fast
 

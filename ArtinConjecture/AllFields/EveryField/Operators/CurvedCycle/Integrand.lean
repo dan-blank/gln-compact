@@ -53,7 +53,6 @@ theorem form_eq (ρ) : G.form c s ρ τ *ᵥ star z = lin (Sum.elim s (Sum.elim 
 
 theorem diff : Differentiable ℝ fun p : (L ⊕ I ⊕ I → ℝ) × (D → ℝ) => lin p.1 (mv G p.2 *ᵥ z) ᵥ* mv G p.2 := by
   refine differentiable_pi.2 fun j => ?_
-  have : Differentiable ℝ Complex.ofReal := Complex.ofRealCLM.differentiable
   simp only [vecMul, mulVec, dotProduct, lin, mv, Matrix.sub_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
   fun_prop
 

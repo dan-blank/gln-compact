@@ -34,7 +34,6 @@ theorem norm_of_integral {x : K} (h : IsIntegral (oK K) x) : ‖x‖ ≤ 1 := by
   rw [Polynomial.eval₂_eq_sum_range, Finset.sum_range_succ] at e
   simp only [hQ.coeff_natDegree, map_one, one_mul] at e
   have h1 : ‖∑ i ∈ Finset.range Q.natDegree, (algebraMap (oK K) K) (Q.coeff i) * x ^ i‖ < ‖x‖ ^ Q.natDegree := by
-    have hp : 0 < ‖x‖ ^ Q.natDegree := by positivity
     refine lt_of_le_of_lt (IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg
       (C := ‖x‖ ^ (Q.natDegree - 1)) (by positivity) fun i hi => ?_) ?_
     · rw [norm_mul, norm_pow]
@@ -57,7 +56,6 @@ theorem coeff_of_integral {t : Matrix (Fin n) (Fin n) K} (h : IsIntegral (oK K) 
     have hn : Nonempty (Fin n) := by
       by_contra hn
       have : IsEmpty (Fin n) := not_nonempty_iff.1 hn
-      have h1 : tL.charpoly = 1 := by rw [Matrix.charpoly]; exact Matrix.det_isEmpty
       simp at ha
     refine ⟨Q, hQ, ?_⟩
     have hs : a ∈ spectrum L tL := Matrix.mem_spectrum_iff_isRoot_charpoly.2 ((mem_roots'.1 ha).2)
@@ -396,7 +394,6 @@ theorem int_D {T Γ U S : Subgroup G} (hU : IsOpen (U : Set G)) [Countable Γ] {
     (Nat.card (Γ ⊓ S : Subgroup G) : ℝ≥0∞) * ∫⁻ w in {w | ∃ t ∈ T, ∃ u ∈ U, w = t * x * u}, a w ∂μ =
       ((Γ ⊔ S).relIndex T : ℝ≥0∞) * μ U := by
   have cΓS : ∀ s ∈ Γ, ∀ t ∈ S, s * t = t * s := fun s hs t ht => hc s (hΓ hs) t (hST ht)
-  have hHT : Γ ⊔ S ≤ T := sup_le hΓ hST
   have : ((Γ ⊔ S).subgroupOf T).FiniteIndex := ⟨hidx⟩
   have : Finite (T ⧸ (Γ ⊔ S).subgroupOf T) := inferInstance
   let _ : Fintype (T ⧸ (Γ ⊔ S).subgroupOf T) := Fintype.ofFinite _
@@ -797,7 +794,6 @@ theorem ex_δ {γ : GL (Fin N) E} (hP : IsUnitCircleSeparable N γ.val.charpoly)
     set Q2 := ((γ⁻¹).val.charpoly).map φ with hQ2
     set p := γ.val.charpoly.map φ with hp
     have hps : p.Separable := hs.map
-    have hpm : p.Monic := hm.map φ
     have hpd : p.natDegree = N := by rw [hp, hm.natDegree_map, hd]
     let S := p.roots.toFinset
     have hS : S.card = N := by

@@ -17,7 +17,6 @@ theorem vector_norm_le_and_level (hfmT : TranslateMeanProperties) (hC : St_cmp) 
   have FT := hfmT k k n d.X.toExt d.S (c.M ^ c.e) c.T hcc.kf.1
   have hxV := (hcc.ki.mem x).1
   have hMe : IsModulus₂ (d.S : Set (Pl k)) (c.M ^ c.e) := L_c69.isModulus_pow₂ hcc.compatibleChoice.md c.e
-  have hcard : ∀ u ∉ placesOver₉ k (d.S : Set (Pl k)), True := fun _ _ => trivial
   have hK := hcc.kf.2 _ (hV hd hcc _ hxV).1 (hV hd hcc _ hxV).2
   have hinv : IsInvariantRationalUnipotentFromRow n (c.T (c.vv x)) := by
     obtain ⟨J, i, y, a, h1, -, -⟩ := hcc.kf.1

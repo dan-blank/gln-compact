@@ -27,8 +27,6 @@ theorem conj_k {g : 𝔾 p} (hg : g ∈ D.k) : complexConjugation p * g * comple
   refine ⟨mul_mem (mul_mem hF hg'.1) hF, ?_⟩
   change complexConjugation p * g * complexConjugation p ∈ (D.E.E : Subgroup (𝔾 p))
   rw [Subgroup.mul_mem_iff_of_index_two h2, Subgroup.mul_mem_iff_of_index_two h2]
-  have : complexConjugation p ∉ (D.E.E : Subgroup (𝔾 p)) := hE
-  have hg2 : g ∈ (D.E.E : Subgroup (𝔾 p)) := hg'.2
   tauto
 
 theorem mem3 {I : Ideal R} {a b d : Mat n R} (ha : a ∈ I • 𝒜.toSubmodule) (hb : b ∈ I • 𝒜.toSubmodule)
@@ -249,7 +247,6 @@ theorem Hyp.lift_unr (hU : Unr D Z ((IsLocalRing.maximalIdeal R * 𝔟) • 𝒜
   have h1Γ : (1 : 𝔾 p) ∈ D.Γ := one_mem _
   have hx1 : x 1 ∈ 𝒜 := H.hx.memΓ 1 h1Γ
   have hx1u : IsUnit (x 1).det := H.det_x (one_mem _)
-  have hx1i : (x 1)⁻¹ ∈ 𝒜 := matInv_mem 𝒜 hx1 hx1u
   rw [hj, hxg]
   set S := sec (u 1)
   have hd1 : x ((1 : D.k.toSubgroup) * 1) * (x ((1 : D.k.toSubgroup) : 𝔾 p) * x ((1 : D.k.toSubgroup) : 𝔾 p))⁻¹ - 1
@@ -334,7 +331,6 @@ theorem Hyp.lift_chart {w : Place p} {τ φ : D.k.toSubgroup} (hφ : (φ : 𝔾 
     (hN : (1 • t - u) τ ∈ PolyImageInKernel 𝒜 𝔟 (IsLocalRing.maximalIdeal R) (x φ)) :
     ∃ E' ∈ 𝔠 w • (Algebra.adjoin R {cochainLiftedSolution D x u φ}).toSubmodule,
       Cong ((IsLocalRing.maximalIdeal R * 𝔟) • 𝒜.toSubmodule) (cochainLiftedSolution D x u τ) (1 + E') := by
-  have hτk := τ.2
   rw [cochainLiftedSolution_coe τ, cochainLiftedSolution_coe φ]
   set S := sec (u τ)
   set T := sec (t τ)

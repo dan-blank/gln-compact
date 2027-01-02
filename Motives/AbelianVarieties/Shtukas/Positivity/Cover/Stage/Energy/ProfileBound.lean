@@ -190,7 +190,6 @@ theorem low [Arith c] (n : 0 ≤ u) (m : w ∈ Icc 0 1) :
   · have E : c.square.E (u • P ∘ π) ≤ u ^ 2 * (e + mass (P ∘ π) * comass (P ∘ π)) :=
       (B.bd.fin.smul n).2.trans_le (mul_le_mul_of_nonneg_left B.bd.le (sq_nonneg u))
     rw [max_eq_left (sub_nonneg.2 le)] at k
-    have := k.2
     rw [mass_smul, comass_smul] at *
     linarith
 

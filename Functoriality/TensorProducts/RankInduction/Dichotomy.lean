@@ -180,7 +180,6 @@ theorem top_or_top_dual (S : BlockSystem L) {s₀ : ℂ} {A B : List S.β} {d : 
     obtain ⟨Y₁, hY₁, i1⟩ := nf S f
     obtain ⟨Y₂, hY₂, i2⟩ := firstAuxCondition S e f'
     have a1 := cen_last_le_of_ok S hA e X (List.mem_cons_self)
-    have a2 := center_le_center_first S hA Z (by rw [← List.mem_reverse, e]; exact List.mem_cons_self)
     have b1 := abs_lt.1 (abs_cen_lt_half_of_ok S hB hY₁)
     have b2 := abs_lt.1 (abs_cen_lt_half_of_ok S hB hY₂)
     linarith

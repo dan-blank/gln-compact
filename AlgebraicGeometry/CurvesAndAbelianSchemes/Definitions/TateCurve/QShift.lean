@@ -121,7 +121,6 @@ lemma nnnorm_lt_one_of_norm_lt_one {x : K} (h : ‖x‖ < 1) : ‖x‖₊ < 1 :=
 
 lemma annulus_at_u (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     ‖q * u‖₊ < 1 ∧ ‖q * u⁻¹‖₊ < 1 := by
-  have hq1 : ‖q‖ < 1 := norm_lt_one_of_norm_mul_norm_lt_one hu hqu
   constructor
   · refine nnnorm_lt_one_of_norm_lt_one ?_
     rw [norm_mul]; exact hqu
@@ -245,7 +244,6 @@ private lemma lineCoeff_eq_zero_of_diamond {M k₀ : ℕ} (hk₀1 : 1 ≤ k₀) 
   have hx0 : x ≠ 0 := ne_zero_of_one_lt_norm hx
   have hxinv : ‖x⁻¹‖ < 1 := norm_inv_lt_one_of_one_lt_norm hx
   set v : ℕ → K := fun t => x ^ (t + 1) with hv
-  have hv0 : ∀ t, v t ≠ 0 := fun t => pow_ne_zero _ hx0
   have hvnorm : ∀ t, ‖v t‖ = ‖x‖ ^ (t + 1) := fun t => by rw [hv]; exact norm_pow x (t + 1)
   have hvbig : ∀ t, 1 < ‖v t‖ := by
     intro t
@@ -302,7 +300,6 @@ private lemma lineCoeff_eq_zero_of_diamond {M k₀ : ℕ} (hk₀1 : 1 ≤ k₀) 
         intro t
         rw [hv]
         simp only []
-        have hxp : x ^ (t + 1) ≠ 0 := pow_ne_zero _ hx0
         field_simp
         ring
       rcases lt_trichotomy k k₀ with hlt | heq | hgt
@@ -510,7 +507,6 @@ lemma coeff_eq_zero_step {c : ℕ → K} {q₀ : K} (hq₀0 : q₀ ≠ 0) (hq₀
     have htermbound : ∀ i, ‖c (i + 1 + N₀) * q ^ (i + 1 + N₀)‖
         ≤ B / ‖q₀‖ ^ (N₀ + 1) * ‖q‖ ^ (N₀ + 1) := by
       intro i
-      have hq₀j : (0 : ℝ) < ‖q₀‖ ^ (i + 1 + N₀) := pow_pos hq₀norm _
       have h1 : ‖c (i + 1 + N₀) * q ^ (i + 1 + N₀)‖
           = ‖c (i + 1 + N₀) * q₀ ^ (i + 1 + N₀)‖ * (‖q‖ / ‖q₀‖) ^ (i + 1 + N₀) := by
         rw [norm_mul, norm_mul, norm_pow, norm_pow, div_pow]
@@ -675,7 +671,6 @@ lemma qShiftDoubleSeriesTerm_eq (hq0 : q ≠ 0) (hu0 : u ≠ 0) (p : ℕ × ℕ)
   · rw [ite_eq_left hg, ite_eq_left hg, ite_eq_left hg, ite_eq_left hg]
     obtain ⟨j, hj⟩ : ∃ j, p.1 = j + p.2 := ⟨p.1 - p.2, by omega⟩
     rw [Fz_natCast, hj]
-    have hqp : q ^ p.2 ≠ 0 := pow_ne_zero _ hq0
     have hup : u ^ p.2 ≠ 0 := pow_ne_zero _ hu0
     have h1 : (j + p.2) - p.2 = j := by omega
     rw [h1, mul_pow, pow_add, pow_add, inv_pow, inv_pow]
@@ -940,7 +935,6 @@ lemma summable_qShift_series (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
         nlinarith [norm_nonneg (qShiftAlpha u M + qShiftBeta u M + qShiftGamma M)]
 
     _ ≤ (((M : ℝ) + 1) * ‖u‖ ^ M + 1 + 2 * ((M : ℝ) + 1)) * ‖q‖ ^ M := by
-        have h1 : (0 : ℝ) ≤ (M : ℝ) + 1 := by positivity
         nlinarith [norm_nonneg (qShiftAlpha u M), norm_nonneg (qShiftBeta u M),
           norm_nonneg ((qShiftGamma M : K)), pow_nonneg (norm_nonneg u) M]
     _ = ((M : ℝ) + 1) * (‖q‖ * ‖u‖) ^ M + ‖q‖ ^ M + 2 * ((M : ℝ) + 1) * ‖q‖ ^ M := by

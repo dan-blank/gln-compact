@@ -214,7 +214,6 @@ theorem main {E : PField p} (X : Dom E) (hX : ArtinAllFieldsProofs.CrystallinePa
   have fwd : ∀ z : PolarisedDeformation.Pt R, ∃ y : Y.Pt, back y = z := fun z => by
     obtain ⟨y, hy⟩ := Y.exists_pt (desc z) fun a => z.commutes (ofI E a)
     exact ⟨y, AlgHom.ext fun r => RingHom.congr_fun hy (π r)⟩
-  have eval : ∀ (y : Y.Pt) u (a : X.R), y.f (g u a) = (back y).comp (f u) a := fun _ _ _ => rfl
   refine ⟨Y, g, fun u => ⟨fun a => congrArg π ((f u).commutes (ofI E a)), ⟨fun a ha => ?_⟩⟩, fun x => ?_,
     fun y y' e => ?_, fun Z hZ a ha => ?_⟩
   · by_contra hu

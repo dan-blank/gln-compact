@@ -133,8 +133,7 @@ lemma disc_gen_ne {g : Matrix (Fin n) (Fin n) ℂ} (hg : g.det ≠ 0) : disc (ge
   have h4 : A'.map (MvPolynomial.eval 0) ∣ X ^ n := by
     have := Polynomial.map_dvd (MvPolynomial.eval (0 : Fin n → ℂ)) ((dvd_mul_right _ _).trans hd)
     rw [← charpoly_map, gen_eval] at this
-    have e : diagonal (0 : Fin n → ℂ) * g = 0 := by ext i j; simp
-    simpa [e] using this
+    simpa using this
   have h5 : IsUnit (A'.map (MvPolynomial.eval 0)) := by
     obtain ⟨i, -, hi⟩ := (dvd_prime_pow prime_X n).1 h4
     rcases i with _ | i
@@ -308,7 +307,6 @@ lemma exists_L (n D : ℕ) {ε : ℝ} (hε : 0 < ε) : ∃ L : ℕ, 1 < L ∧ (1
   rw [one_pow] at h
   obtain ⟨L, h1, h2⟩ := ((eventually_gt_atTop 1).and (h.eventually_const_lt (sub_lt_self 1 hε))).exists
   refine ⟨L, h1, ?_⟩
-  have : (0 : ℝ) < L := by exact_mod_cast (by omega : 0 < L)
   rw [div_pow, lt_div_iff₀ (by positivity)] at h2
   exact_mod_cast h2.le
 

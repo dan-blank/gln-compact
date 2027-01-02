@@ -45,7 +45,6 @@ theorem red_eq_red {i : ℕ} (hi : i ≤ j) {x y : ZMod (p ^ j)} :
     fun e => eq_of_digit_eq fun l hl => by rw [digit_red hl hi, digit_red hl hi, e l hl]⟩
 theorem div_eq_div {i : ℕ} (hi : i ≤ j) {x y : ZMod (p ^ j)} :
     x.val / p ^ i = y.val / p ^ i ↔ ∀ l, i ≤ l → l < j → dig p l x = dig p l y := by
-  have pos : ∀ n, 0 < p ^ n := fun n => pow_pos (Fact.out : p.Prime).pos n
   have high : ∀ (l : ℕ) (z : ZMod (p ^ j)), dig p (i + l) z = ((z.val / p ^ i / p ^ l : ℕ) : ZMod p) := fun l z => by
     rw [dig, Nat.div_div_eq_div_mul, pow_add]
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hi

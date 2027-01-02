@@ -774,7 +774,6 @@ theorem fourCharacters_pairwise_ne_on_units (θ : RC F (OE E')) (σ : D.S →+* 
     rw [hz] at h'
     exact (Subtype.ext (mul_left_cancel₀ (loc_ne θ _ y) (inv_injective h'))).symm
   obtain ⟨y, hy, hne⟩ := hc
-  have hy0 : y ≠ 0 := fun h => by simp [h] at hy
   have hκy : Valued.v (κ y) = 1 := by rw [hκ, hy]
   have hκ0 : κ y ≠ 0 := fun h => by simp [h] at hκy
   have pc : ∀ a b : Fin 4, (a = 0 ∨ a = 1) → (b = 2 ∨ b = 3) → ∃ z, Valued.v z = 1 ∧

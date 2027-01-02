@@ -100,7 +100,6 @@ theorem growth {B : ℕ → Ω.Sub Unit} (h : Steady B) (b : ∀ n, Bdl (B n)) (
     obtain ⟨b, n, r, o, v⟩ := H (x₀ + x) (by simp) a ha
     rw [copy]
     exact ⟨perm (g a) b, by simpa, by simpa, fun S h => on_perm.2 (o _ (on_perm.1 h)), by simpa⟩
-  have s0 : 0 < s := by linarith
   obtain ⟨n, n1, lo, hi⟩ : ∃ n : ℕ, 0 < n ∧ s / (δ * μ) ≤ n ∧ n < s / (δ * μ) + 1 :=
     ⟨_, Nat.ceil_pos.2 (by positivity), Nat.le_ceil _, Nat.ceil_lt_add_one (by positivity)⟩
   have N : Neutral ((range n).inf K) := Neutral.finsetInf fun x _ => k x

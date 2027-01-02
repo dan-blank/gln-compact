@@ -38,10 +38,6 @@ theorem b1_le (hn : ∀ p : B.P, 2 ≤ nm p) (hι : 0 ≤ W.ι i) (y' : ℝ) (hy
   have e1 := norm_Θ_le W i ψ hn y' u t.1 p hy hι
   have e2 := norm_Θ_le W i ψ hn y' u' t.2 (bar p) hy hι
   rw [ArtinGaloisProofs.A6Flat.norm_bar₃] at e2
-  have hA : 0 ≤ PlaceDataMajorant W ψ p * (nm p : ℝ) ^ (-(y' + W.ι i)) :=
-    mul_nonneg (majorant_nonneg₅ W ψ p) (by positivity)
-  have hB : 0 ≤ PlaceDataMajorant W ψ (bar p) * (nm p : ℝ) ^ (-(y' + W.ι i)) :=
-    mul_nonneg (majorant_nonneg₅ W ψ _) (by positivity)
   have f1 : ‖l₁‖ * ‖ArtinGalois.CoefficientwiseIntegralClaims.Θ W i ψ y' u t.1 p‖ ≤ 2 * (PlaceDataMajorant W ψ p * (nm p : ℝ) ^ (-(y' + W.ι i))) :=
     (mul_le_of_le_one_left (norm_nonneg _) hl₁).trans e1
   have f2 : ‖l₂‖ * ‖ArtinGalois.CoefficientwiseIntegralClaims.Θ W i ψ y' u' t.2 (bar p)‖ ≤ 2 * (PlaceDataMajorant W ψ (bar p) * (nm p : ℝ) ^ (-(y' + W.ι i))) :=

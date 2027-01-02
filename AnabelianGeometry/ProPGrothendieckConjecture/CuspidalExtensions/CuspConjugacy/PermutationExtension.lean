@@ -76,7 +76,7 @@ theorem cl_last {R X : Type} [AddCommMonoid R] (b : Fin n) (f : (Fin (n + 1) →
     have h' := h ⟨c.1, by omega⟩ le_rfl (by simp only; omega)
     exact absurd (Fin.is_lt _) (not_lt.2 h')
   · intro h
-    exact ⟨fun l _ _ => by have := l.2; omega, fun l _ _ => Fin.is_lt _⟩
+    exact ⟨fun l _ _ => by omega, fun l _ _ => Fin.is_lt _⟩
 
 theorem cl_first {R X : Type} [AddCommMonoid R] (b : Fin n) (f : (Fin (n + 1) → X) → R) (x : X) (t : Fin n → X) :
     ∑ π ∈ BlockShuffles (n + 1) (b + 1), f ((Fin.cons x t : Fin (n + 1) → X) ∘ π) =
@@ -110,8 +110,7 @@ theorem cl_iter {X : Type} (x : X) (τ : (Fin n → X) → Fin n → X) (lo hi :
     rw [Function.iterate_succ_apply']
     by_cases h : i.1 = lo
     · exact h0 _ _ h
-    · have := i.2
-      rw [h1 _ i ⟨i.1 - 1, by omega⟩ (by omega) b (by simp only; omega)]
+    · rw [h1 _ i ⟨i.1 - 1, by omega⟩ (by omega) b (by simp only; omega)]
       exact ih _ _ (by simp only; omega) (by simp only; omega) (by simp only; omega)
 
 theorem cl_pow {Y R : Type} [TopologicalSpace Y] (ν : LocallyConstant Y R → R) (τ : C(Y, Y)) (h : ∀ ψ, ν ψ = ν (ψ.comap τ)) (r : ℕ) :

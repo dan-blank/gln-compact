@@ -55,7 +55,6 @@ lemma wt_gen (hAx : W.Ax c) (hs : Sm W c i) (hnu : ArtinGalois.MeanValueSeriesPr
   have hχ : Continuous (W.χ c i) := (hnu B c W hAx i).2.1.continuous
   have hy := hs.ιy
   have ht' : c.y = c.ϑ / 20 := rfl
-  have := th_pos c
   have := hs.ι0
   have hω : ∀ (π : B.Form), B.rank π ≤ c.R → ∀ u : P → ℂ, Continuous u →
       (∀ q, W.ι i ≤ (u q).re ∧ (u q).re ≤ 3 * W.ι i) →

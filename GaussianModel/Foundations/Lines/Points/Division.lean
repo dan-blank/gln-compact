@@ -116,7 +116,6 @@ theorem isCompl_steps (inj : Set.InjOn a s) (hc : ∀ n ∈ s, 0 ≤ c n) :
     IsCompl ((A.tripod k).deg (∑ n ∈ s, c n)) (⨅ n ∈ s, (a n).step k (c n)) := by
   have H := fun w => rank_steps k s a c w inj hc
   have hI : Lies {(r, k)} (⨅ n ∈ s, (a n).step k (c n)) := by legs
-  have hu := Finset.sum_nonneg hc
   generalize ⨅ n ∈ s, (a n).step k (c n) = I, ∑ n ∈ s, c n = u at *
   have d : Disjoint ((A.tripod k).deg u) I := disjoint_iff.2 ((rank_eq_zero {(r, k)}).1 (by simp [H]))
   refine ⟨d, codisjoint_iff_le_sup.2 ((A.tripod k).union.ge.trans (iSup_le fun t => ((A.tripod k).mono (le_max_left t u)).trans ?_))⟩

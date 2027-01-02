@@ -224,7 +224,7 @@ lemma pow_succ_eq_sum_companion {A : Type} [Ring A] [Algebra F A] {P : F[X]} (hm
       have : (b : ℕ) ≠ (j : ℕ) + 1 := fun h => hb (Fin.ext h)
       simp [comp, hj, this]
     · simp
-  · have hjN : (j : ℕ) + 1 = N := by have := j.2; omega
+  · have hjN : (j : ℕ) + 1 = N := by omega
     have h1 := hm.as_sum
     rw [hn] at h1
     rw [h1, map_add, map_sum] at hx

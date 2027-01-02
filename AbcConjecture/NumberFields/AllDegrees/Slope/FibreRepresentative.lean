@@ -85,8 +85,6 @@ theorem fibreRepOf : FibreRepOf := by
   have hcurve := cont.curve E M a top bot k N y (P.2 s) hU hfr hinj hint hinjN hunit
   have hd : ∀ v, dist (y v) (S.ξ P.1 E (shearRows top bot (N v : Witt P.1) M) a) = 0 := fun v => dist_self _
   simp only [hd, sub_zero, hn0, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hcurve
-  have hip : k * r ^ 2 - μ ≤ ip h Y := by nlinarith
-  have hr : 0 ≤ r := Real.sqrt_nonneg _
   have hnh : nrm h ≤ k * r := lip0.trans_eq (by simp [hny])
   have hfar : dist h ((k : ℝ≥0) • Y) ≤ √(2 * k * μ) := by
     apply Real.le_sqrt_of_sq_le

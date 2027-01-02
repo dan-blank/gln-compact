@@ -152,7 +152,6 @@ theorem fubini_compact_prod {ξ : X → Gc n} {κ : X → ℂ} (hm : AEStronglyM
   have cH : Continuous fun k : MaximalCompactGL ℂ n => h k.1 := hh.comp continuous_subtype_val
   obtain ⟨B1, hB1⟩ := (isCompact_univ (X := MaximalCompactGL ℂ n)).exists_bound_of_continuousOn cM.continuousOn
   obtain ⟨B2, hB2⟩ := (isCompact_univ (X := MaximalCompactGL ℂ n)).exists_bound_of_continuousOn cH.continuousOn
-  have b20 : 0 ≤ B2 := (norm_nonneg _).trans (hB2 1 (mem_univ _))
   have b10 : 0 ≤ B1 := (norm_nonneg _).trans (hB1 1 (mem_univ _))
   set Ψ : MaximalCompactGL ℂ n × X → ℂ := fun p => κ p.2 * f (p.1.1 * ξ p.2) * h p.1.1 with hΨ
   have mΨ : AEStronglyMeasurable Ψ ((LocalHarmonicAnalysis.Lr.hm (MaximalCompactGL ℂ n)).prod ν) := by
@@ -212,7 +211,6 @@ theorem fubini_prod_mirabolic (hI : IwasawaMeasureFormula) (hG : GT2) {ξ : X �
     have e3 := (h2 (em p.2)).trans (mul_le_mul_of_nonneg_right (le_abs_self C2) (whittakerGauge_nonneg _ _ _))
     have e5 := pow_pos (hM_pos (ξ p.1)) r
     have e6 := whittakerGauge_nonneg β N (em p.2)
-    have e7 := whittakerGauge_nonneg β 0 (em p.2)
     simp only [hΦ, norm_mul]
     calc ‖κ p.1‖ * ‖W (em p.2 * ξ p.1)‖ * ‖W' (em p.2)‖
         ≤ ‖κ p.1‖ * (|C1| * (|C| * hM (ξ p.1) ^ r * gg β N (em p.2))) * (|C2| * gg β 0 (em p.2)) := by
@@ -299,7 +297,6 @@ theorem act_one (x : SquareArraySpace ℂ n) : act 1 x = x := by
   show ((1 : Gc n).val * of x : Matrix (Fin n) (Fin n) ℂ) = x
   rw [Units.val_one, Matrix.one_mul]; rfl
 theorem act_le (y : Gc n) (x : SquareArraySpace ℂ n) : ‖act y x‖ ≤ hM y * ‖x‖ := by
-  have hx := norm_nonneg x
   have h1 := hM_pos y
   refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun a => (pi_norm_le_iff_of_nonneg (by positivity)).2 fun b => ?_
   have e : act y x a b = ∑ k, y.val a k * x k b := rfl
@@ -319,8 +316,6 @@ theorem ph0_act_le (M : ℕ) (y : Gc n) (x : SquareArraySpace ℂ n) : ph0 M (ac
   have H1 := hM_ge y⁻¹
   set H := hM y⁻¹
   have hA : 0 < 1 + ‖x‖ := by positivity
-  have hB : 0 < 1 + ‖act y x‖ := by positivity
-  have hn := norm_nonneg (act y x)
   have key : 1 + ‖x‖ ≤ H * (1 + ‖act y x‖) := by nlinarith
   unfold ph0
   rw [← inv_pow, ← inv_pow, ← mul_pow]
@@ -332,7 +327,6 @@ def HasShiftedGauge (T : Gc n) (β : ℝ) (φ : Fn n) : Prop := Continuous φ �
 theorem whittakerGauge_mono {β β' : ℝ} (h : β ≤ β') (N : ℕ) (g : Gc n) : gg β N g ≤ gg β' N g := by
   unfold gg
   have dp := fun a => LocalHarmonicAnalysis.Lr.B.iwasawaDiag_pos g a
-  have dk0 : (0 : ℝ) ≤ dk ℂ := by positivity
   refine mul_le_mul_of_nonneg_right (Finset.prod_le_prod₀ (fun a _ => ?_) fun a _ => ?_) (Finset.prod_nonneg fun p _ => inv_nonneg.2 (pow_nonneg (by have := dp p.1.1; have := dp p.1.2; positivity) _))
   · have := dp a
     positivity
@@ -375,10 +369,6 @@ theorem ga_of_lsec {l μ} {α : ℝ} {f : Fn n} (hS : ∀ a < n, |(μ a).re| ≤
     rw [mul_add, Real.rpow_add p, mul_comm]
     refine mul_le_mul_of_nonneg_left ?_ (Real.rpow_pos_of_pos p _).le
     have na : |ν a| ≤ α := hS _ a.rev.2
-    have m1 : 1 ≤ max (dI g a) (dI g a)⁻¹ := by
-      by_cases c : 1 ≤ dI g a
-      · exact c.trans (le_max_left _ _)
-      · exact (one_le_inv₀ p).2 (not_le.1 c).le |>.trans (le_max_right _ _)
     by_cases c : 1 ≤ dI g a
     · calc dI g a ^ (dk ℂ * ν a) ≤ dI g a ^ (dk ℂ * α) := Real.rpow_le_rpow_of_exponent_le c
             (mul_le_mul_of_nonneg_left ((le_abs_self _).trans na) dk0)

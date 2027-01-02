@@ -46,7 +46,6 @@ theorem exists_inside (hι : ¬ComplexEmbedding.IsReal ι) (c : ℂ) {r u : ℝ}
 theorem gauge_disc (hι : ¬ComplexEmbedding.IsReal ι) (hb : 0 < b) (c : σ → ℂ) {r : σ → ℝ} (hr : ∀ l, 0 < r l) : Gauge ι α b (discNorm c r) where
   word {t t'} h := by
     obtain ⟨ε, hε, rfl⟩ : ∃ ε > 0, t' = t + 3 * ε := ⟨(t' - t) / 3, by linarith, by ring⟩
-    have hσ : 0 < card σ := Fintype.card_pos
     have hu : 0 < ε / (card σ * b) := by positivity
     choose a ρ hρ h1 h2 using fun l => exists_inside hι (c l) (hr l) hu
     obtain ⟨G, hG⟩ := body_lemma4 α hι hb a ρ hρ (show t + 2 * ε < t + 3 * ε by linarith)

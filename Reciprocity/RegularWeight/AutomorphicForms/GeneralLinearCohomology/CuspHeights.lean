@@ -209,7 +209,6 @@ theorem ht_lip (hG : GraysonHeightProperties) (h1 : DegreeInvariance) (h2 : Degr
       have := Submodule.finrank_le U
       rw [Module.finrank_fin_fun] at this
       exact_mod_cast this
-    have r0 : (0 : ℝ) ≤ finrank E U := by positivity
     rw [abs_le]; constructor <;> nlinarith
   obtain ⟨w0, w1⟩ := HeightDegreeRational.std_ne (K := E) (N := n + 1) (k := j.val + 1) (by omega) (by omega)
   unfold GeneralLinearCuspStatements.ht
@@ -290,7 +289,6 @@ theorem bound_linear_L2_norm_decay [NeZero (Fintype.card ι)] (P : KD D ι) [Cou
   obtain ⟨b, b0, Hc⟩ := Hc (J + 1 + J0 - 1 + 0)
   have hJe : J + 1 + J0 - 1 + 0 + 1 = (J + 1) + J0 := by omega
   set B2 := B1 * Real.exp D' ^ p with hB2
-  have B20 : 0 ≤ B2 := by positivity
   have key : ∀ c0 : ι, (∃ b, c0 < b) → ∃ B', ∀ φ ∈ C2 Γ 𝒩 μ S, ∀ g : H, ∀ υ ∈ ω, ∀ k ∈ Ω, ∀ τ s, j g = υ * aT τ * k →
       0 ≤ s → (∀ i, |τ i| ≤ D' + n * s) → (∀ a b, a ≤ c0 → c0 < b → s ≤ τ a - τ b) →
       ‖LocalHarmonicAnalysis.CuspFormDecay.cv μ a φ g‖ * Real.exp (J0 * s) ≤ B' * fundamentalDomainL2Norm μ S φ := fun c0 hc0 => by
@@ -434,8 +432,6 @@ theorem convolution_exponential_decay (hn : 0 < N) (s : SimpleTraceFormula.Soft 
       |b j (x * q) - b j x| ≤ c1 := fun j x q h => (hCq j x q h).trans (le_abs_self _)
   set n : ℝ := ((Fintype.card (Fin N) : ℕ) : ℝ) with hnn
   set D' : ℝ := |r| + n * (2 * n * |c'|) with hD'
-  have n0 : 0 ≤ n := by positivity
-  have D0 : 0 ≤ D' := by positivity
   obtain ⟨J0, hJ0⟩ := exists_nat_ge (M * (n * c1))
   have : NeZero (Fintype.card (Fin N)) := ⟨by simp; omega⟩
   obtain ⟨M', hM'⟩ := GapDecayL2Bound.bound_linear_L2_norm_decay (D := LocalHarmonicAnalysis.FlathNumberField.adK χ) (j := LocalHarmonicAnalysis.FlathNumberField.jG (K := K) (ι := Fin N)) P μ hD
@@ -751,7 +747,6 @@ theorem diff_le (q : ℕ → ℝ) (N : ℕ) (T : ℝ) (hT : 0 ≤ T) (h0 : q 0 =
     simp only [Nat.add_sub_cancel] at this ⊢
     push_cast
     nlinarith) k hk
-  have c' : q k - T * ((k : ℝ) * ((N : ℝ) - k)) / 2 ≤ 0 := c
   have k0 : (0 : ℝ) ≤ k := by positivity
   have kN : (k : ℝ) ≤ N := by exact_mod_cast hk
   have : (k : ℝ) * ((N : ℝ) - k) ≤ (N : ℝ) ^ 2 := by nlinarith
@@ -799,7 +794,6 @@ theorem pol_le (hG : GraysonHeightProperties) (d2 : DegreeSupermodularNorthcott)
   rw [fr] at pN
   have gp := (hG E (Fin N → E) (adelicDegreeFunction d2 y) (adelicDegreeFunction d2 y)).2.2.2.2 T hT h
   have N0 : (N : ℝ) ≠ 0 := by
-    have : 0 < N := hN
     positivity
   refine RankConvexity.diff_le (fun k => pol d2 y k) N T hT ?_ ?_ (fun k a b => ?_) k h2.le
   · simp only [pol]
@@ -819,9 +813,6 @@ theorem pol_le (hG : GraysonHeightProperties) (d2 : DegreeSupermodularNorthcott)
 theorem exists_set_ratG_mul_mem_of_gray_le (hG : GraysonHeightProperties) (d1 : DegreeInvariance) (d2 : DegreeSupermodularNorthcott) (hN : 1 ≤ N) (T : ℝ) : ∃ Ω : Set (AutomorphicRepresentationsGL.GA E (Fin N)), IsCompact Ω ∧
     ∀ x : AutomorphicRepresentationsGL.GA E (Fin N), (∀ W : Submodule E (Fin N → E), W ≠ ⊥ → W ≠ ⊤ → gray (deg x) W ≤ T) →
       ∃ (η : GL (Fin N) E) (z : ℤ), AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ η * (sc2 E z * x) ∈ Ω := by
-  have N0 : (0 : ℝ) < N := by
-    have : 0 < N := hN
-    positivity
   have dp : 0 < AntidiagonalForm.dK E := LocallySymmetricDeRham.UpperTriangularParabolicGL2.zero_lt_dK
   set L : ℝ := N * AntidiagonalForm.dK E with hL
   have Lp : 0 < L := by positivity
@@ -837,7 +828,6 @@ theorem exists_set_ratG_mul_mem_of_gray_le (hG : GraysonHeightProperties) (d1 : 
     rw [AntidiagonalForm.deg_sc, rt, Int.fract, hz, mul_sub, mul_div_cancel₀ _ Lp.ne', hL]
     push_cast
     ring
-  have f0 := Int.fract_nonneg (deg x ⊤ / L)
   have f1 := Int.fract_lt_one (deg x ⊤ / L)
   obtain ⟨γ, hγ⟩ := hc (sc2 E z * x) (fun k h1 h2' => by
       have := pol_le hG d2 hN (sc2 E z * x) T0 t0 (fun W a b => by
@@ -919,7 +909,6 @@ theorem grayson_deg_rational_mul (hG : GraysonHeightProperties) (d1 : DegreeInva
     {W : Submodule E (Fin (n + 1) → E)} (h0 : W ≠ ⊥) (h1 : W ≠ ⊤) :
     gray (deg (gE η m * y)) W = gray (deg y) (W.map (lq η).toLinearMap) := by
   have e : gE η m * y = AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ η * (sc2 E m * y) := by rw [sc2_eq, mul_assoc]
-  have r := rk_lq η W
   have a0 : W.map (lq η).toLinearMap ≠ ⊥ := fun h => h0 ((map_eq_bot_iff (Submodule.orderIsoMapComap (lq η))).1 h)
   have a1 : W.map (lq η).toLinearMap ≠ ⊤ := fun h => h1 ((map_eq_top_iff (Submodule.orderIsoMapComap (lq η))).1 h)
   rw [e, gray_deg_ratG_mul d1, gray_deg_sc2_mul hG d1 d2 y m _ a0 a1]
@@ -1199,7 +1188,7 @@ theorem ctr (t : ℝ) (ht : 0 ≤ t) (y y' : ι → ℝ) (Z : S.g) (hZ : Z.1 ∈
   exact ent_le (Z.1 i) (W i) _ _ (hZ i) t ht hWi (herm_eq _ _ (herm y i) sk1) (herm_eq _ _ (herm y' i) sk2) b a
 def upT (H : MM N) : MM N := fun a b => if a < b then 2 * H a b else if a = b then H a b else 0
 theorem upperTriangularPart_block (H : MM N) : Blk σ (upT H) := fun m hm a b h1 h2 => by
-  have e1 : ¬ a < b := fun e => by have : a.val < b.val := e; omega
+  have e1 : ¬ a < b := fun e => by omega
   have e2 : a ≠ b := fun e => by subst e; omega
   simp [upT, e1, e2]
 theorem upperTriangularPart_sub_skewHermitian (H : MM N) (hH : Hᴴ = H) : (upT H - H)ᴴ = -(upT H - H) := by
@@ -1327,7 +1316,6 @@ theorem log_bd (m : ℕ) (τ : ℝ) (hτ : 0 ≤ τ) (A : Matrix (Fin N) (Fin k)
       Real.log (auxiliaryConstruction₅ (dL (N := N) (fI m (-τ)) * A)) ≤ -(2 * τ * c1) + Real.log (auxiliaryConstruction₅ A) := by
   obtain ⟨h1, h2⟩ := gram_expDiagonal_bounds m τ hτ A c1 c2 h
   have p1 : 0 < Real.exp (-(2 * τ * c2)) * auxiliaryConstruction₅ A := mul_pos (Real.exp_pos _) hA
-  have p2 : 0 < Real.exp (-(2 * τ * c1)) * auxiliaryConstruction₅ A := mul_pos (Real.exp_pos _) hA
   have p3 := lt_of_lt_of_le p1 h1
   have l1 := Real.log_le_log p1 h1
   have l2 := Real.log_le_log p3 h2

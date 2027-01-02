@@ -166,7 +166,6 @@ theorem mulRow_of (hE : ExpRow) (hA : AddRow) (hU : UniRow) (hX : ExRow) : MulRo
     rw [u1, map_one, one_pow, one_mul] at c
     rw [← one_mul (Y.X.d s _), ← c, mul_assoc, (hv i j).2, ← one_mul (_ - _), ← c, mul_assoc]
     congr 1
-    obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero (Fact.out : q.Prime).ne_zero
     have pw : Y.X.u j i ^ q = Y.X.u j i ^ (q - 1) * Y.X.u j i := (pow_sub_one_mul (Fact.out : q.Prime).ne_zero _).symm
     rw [Derivation.leibniz, Derivation.leibniz_pow, J]
     simp only [du, map_mul, map_sub, smul_eq_mul, nsmul_eq_mul, mul_assoc, ← Finset.mul_sum, sub_mul, Finset.sum_sub_distrib]

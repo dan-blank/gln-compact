@@ -14,7 +14,6 @@ theorem eigensectionMemKerOnTranslate_holds_atEveryPrime (hEx : GenusZeroDataExi
     (hSh : TorsionTranslationRingHom p) (hHy : EtaExistsUnique p) : eigensectionMemKerOnTranslateAtEveryPrime p := by
   intro X M M' z k' π _ hL hV hπ ζ hζ x hx
   have hp : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le
     have h2 : 2 ≤ p := X.hyp.1.1
     omega
   obtain ⟨c', ι, hwt, hind, hcι⟩ := pt_forms_atEveryPrime hEx z k' π hV hπ

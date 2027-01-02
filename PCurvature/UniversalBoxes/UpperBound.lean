@@ -34,7 +34,6 @@ theorem IsInitial.upper (hs : IsInitial e s word) (he : 0 < e) (o : Disc P ν) (
   refine ⟨Z, ho, exp (-L') / 2, by positivity, fun W => ?_⟩
   obtain ⟨T, hW, hT⟩ := exists_border s W
   obtain ⟨l, hl⟩ : ∃ l : ℕ, ∀ g ∈ T, (word g).length ≤ l := ⟨_, fun g => T.le_sup (f := fun g => (word g).length)⟩
-  have log : 0 < log (4 / 3) := log_pos (by norm_num)
   refine ⟨min δ (Real.log (4 / 3) / (l + 1)), by positivity, ?_⟩
   filter_upwards [H, (tendsto_pow_atTop_atTop_of_one_lt (r := (3 / 2 : ℝ)) (by norm_num)).eventually_ge_atTop T.card] with N H card G V _ _ _ _ _ _ M hM norm f hf v hv
   set Λ := exp (min δ (Real.log (4 / 3) / (l + 1)) * N)

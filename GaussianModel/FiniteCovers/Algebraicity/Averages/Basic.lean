@@ -95,9 +95,7 @@ theorem average_add_whole {b : ℕ × G → ℝ} (h : IsMarking W.Split C) (hb :
       have v := GaussianFoundations.Flag.le_pair_add_left x (W.whole Ω a) (W.whole Ω (-b))
       rw [W.pair_whole] at u v
       linarith [pair_opposite_le (o b) (x + W.whole Ω a : GaussianFoundations.Flag _), s b]
-    have u := GaussianFoundations.Flag.le_pair_add_left (W.whole Ω (-a)) (W.whole Ω (-b)) x
     have v := GaussianFoundations.Flag.le_pair_add_left x (W.whole Ω a) (x + W.whole Ω (a + b) : GaussianFoundations.Flag _)
-    simp only [W.whole_add_whole, ← neg_add, GaussianFoundations.Flag.pair_comm _ x] at u
     simp only [GaussianFoundations.Flag.pair_comm _ (x + W.whole Ω (a + b) : GaussianFoundations.Flag _), l, GaussianFoundations.Flag.pair_add_self] at v
     refine (eq_add_of_norm_sq_le_pair ?_).symm
     simp only [GaussianFoundations.Flag.pair_comm _ (x + W.whole Ω (a + b) : GaussianFoundations.Flag _), l, GaussianFoundations.Flag.norm_add_sq, W.size_whole_sq]

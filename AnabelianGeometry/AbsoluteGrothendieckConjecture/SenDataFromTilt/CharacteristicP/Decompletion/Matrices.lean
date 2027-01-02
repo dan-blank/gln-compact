@@ -15,7 +15,6 @@ theorem nullColMatrix_norm_inv_le_one (b b' : nullColMatrix K I) (h : b' * b = 1
     ‖b'‖ ≤ 1 := by
   have e : b' = 1 - b' * (b - 1) := by rw [mul_sub, h, mul_one]; abel
   by_contra hc'
-  have hc := not_le.mp hc'
   have h1 : ‖b'‖ ≤ max ‖(1 : nullColMatrix K I)‖ ‖b' * (b - 1)‖ := by
     conv_lhs => rw [e]
     rw [sub_eq_add_neg]

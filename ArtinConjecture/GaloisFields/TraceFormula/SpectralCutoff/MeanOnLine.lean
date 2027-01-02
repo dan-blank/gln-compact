@@ -87,7 +87,6 @@ theorem perR (c : Consts) (i : ArtinGalois.PW.Fam Tw) (f : (W0 T Tw n gc).K → 
   set B₀ := Real.exp (c.y ^ 2) with hB₀
   set ε := B₀ * Real.sqrt 2 * Real.exp (-(H ^ 2 / 2)) with hε
   have hB1 : 1 ≤ B₀ := Real.one_le_exp (by positivity)
-  have hε0 : 0 ≤ ε := by positivity
   set cut : Cf (ArtinGalois.PW.base T) r → ℂ := fun c' =>
     if ∀ a, (W0 T Tw n gc).Pool c i (c'.2.1 a) then truncatedConfigurationIntegral T Tw n gc c i f c'.1 c'.2.1 else 0 with hcutdef
   have hsum : Summable cut := by

@@ -46,8 +46,7 @@ theorem unique_aux {B : Base p} (z : ArtinAllFieldsProofs.Z.G.KatzMeasureTheorem
   have hk₀ := z.isKatz π₀ S h₀ le₀ m₀
   have key : B.IsKatz false π₀ S (B.P false) (B.katz false π₀ S + D) := by
     refine ⟨fun f hf r hr => ?_, fun χ π' hc t crit => ?_⟩
-    · have r0 : 0 ≤ r := (norm_nonneg _).trans (hr 1 π₀.G.one_mem)
-      rw [hG] at hf
+    · rw [hG] at hf
       have hM : IsFn π.G S (A * f) := isFn_mul cA hf
       have hb : ∀ g ∈ π.G, ‖(A * f) g‖ ≤ r := fun g x => by
         rw [Pi.mul_apply, norm_mul, nA g x, one_mul]; exact hr g (hG ▸ x)

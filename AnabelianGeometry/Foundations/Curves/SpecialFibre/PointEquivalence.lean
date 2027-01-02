@@ -37,7 +37,6 @@ theorem chart_eq_of_samePoint {w w' : M.SpecialFibrePlace} (h : M.SameChartValue
       have hi : (M.red w'.1 M.t)⁻¹ ∈ w'.2.1 := mem_of_val' h2
       have hne : M.red w'.1 M.t ≠ 0 := by
         intro h0'; have := red_tt M w'.1; rw [h0', zero_mul] at this; exact zero_ne_one this
-      have hv := vunit (mul_inv_cancel₀ hne) hm hi
       have hv' := vunit (inv_mul_cancel₀ hne) hi hm
       unfold Val PadicSections.V.IsValueAtPlace at h2
       rw [map_zero, sub_zero] at h2

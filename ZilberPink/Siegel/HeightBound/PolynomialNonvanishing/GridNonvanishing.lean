@@ -148,7 +148,6 @@ theorem bp1 [Fintype d] (h : MvPolynomial (Option d) ℤ) (X : ℝ) (hX : 2 ≤ 
     rw [(Finset.mem_filter.1 hm).2]
     ring
   set B : ℝ := Real.exp X ^ N with hB
-  have hB1 : 1 ≤ B := one_le_pow₀ (Real.one_le_exp (by linarith))
   have hT : ‖T‖ ≤ ‖z‖ ^ (k0 + 1) * B * Real.exp X := by
     rw [hT]
     refine (norm_sum_le _ _).trans ?_

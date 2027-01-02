@@ -36,7 +36,7 @@ theorem eventually_large (X : Cross S f) (q0 : 0 < q) : ∀ᶠ w in atTop, IsLar
 theorem count {M q : ℝ} (big : 100 ≤ M) (le : M ≤ q) {c t σ : ℝ} (c0 : 0 ≤ c) (δ0 : 0 ≤ δ) (low : 1 ≤ M * σ) (high : σ ≤ M) (l : t ≤ δ + 30 * M * c / q) : letI x := σ + 6 * M ^ 2 / q
     (1 + 4 / q ^ 5) * (t / σ * x + c / q * (10 * x + 36 * M + 96 * M ^ 3)) ≤ δ + (δ + c) * M ^ 6 / q := by
   have M1 : 1 ≤ M := by linarith
-  have q1 := M1.trans le; have M0 := one_pos.trans_le M1; have q0 := M0.trans_le le; have σ0 := pos_of_mul_pos_right (one_pos.trans_le low) M0.le
+  have q1 := M1.trans le; have M0 := one_pos.trans_le M1; have σ0 := pos_of_mul_pos_right (one_pos.trans_le low) M0.le
   have ratio : (σ + 6 * M ^ 2 / q) / σ ≤ 1 + 6 * M ^ 3 / q := by rw [div_le_iff₀ σ0]; linear_combination 6 * M ^ 2 / q * low
   have pow (i j) (l : i ≤ j := by simp) := pow_le_pow_right₀ M1 l
   have first : t / σ * (σ + 6 * M ^ 2 / q) ≤ δ + 6 * M ^ 3 * δ / q + 210 * M ^ 4 * c / q := by

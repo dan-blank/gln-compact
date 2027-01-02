@@ -188,7 +188,6 @@ theorem exists_limit : ∃ C > 0, ∀ ⦃N : Set R⦄ ⦃D t⦄, IsRow X N → P
     simpa only [real_nsmul, smul_smul, div_div, ← mul_pow, ← Nat.cast_mul, scaled] using this
   have prods (m a : ℕ) : IsProduct (fun _ : Unit => N) (m • a • 1) (pow (pow N m) a) := smul_comm a m (1 : Unit → ℕ) ▸ product_pow (fun _ => r.finite) (pows m) a
   refine ⟨v, fun {a} ne => by simpa only [mul_comm] using lim ne (prods · a), fun a w lt => ?_⟩
-  have gap := sub_pos.2 lt
   filter_upwards [H.bogomolov (fun _ => r) (pos_nsmul a.succ_ne_zero p) (times a.succ_ne_zero) (show 0 < (a + 1) ^ 𝔫 * ((w - v) / (a + 1)) by positivity),
     eventually_ne_atTop 0] with m bog ne Y y fin le up
   have row := isRow_product (fun _ => r) (pows m)

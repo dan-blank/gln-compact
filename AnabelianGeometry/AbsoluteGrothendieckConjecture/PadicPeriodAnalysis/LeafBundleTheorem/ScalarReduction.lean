@@ -93,7 +93,6 @@ end Gen
 theorem mul_le_mul_mul_of_chain_bounds (d w c A Kf Kw K e : ℝ) (hd : d ≤ e * c) (hc : c ≤ A * Kf) (hw : w ≤ Kw)
     (hK : Kf * Kw ≤ K) (hd0 : 0 ≤ d) (he : 0 ≤ e) (hA : 0 ≤ A) (hKf : 0 ≤ Kf) (hw0 : 0 ≤ w) :
     d * w ≤ e * K * A := by
-  have hKw : 0 ≤ Kw := hw0.trans hw
   calc d * w ≤ (e * (A * Kf)) * Kw :=
         mul_le_mul (hd.trans (mul_le_mul_of_nonneg_left hc he)) hw hw0
           (mul_nonneg he (mul_nonneg hA hKf))

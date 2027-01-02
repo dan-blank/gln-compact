@@ -24,7 +24,6 @@ theorem fin_arith (T X y₀ e₄ CJ KD KJ K₀ Ee Ec A E I₁ I₂ m : ℝ) (hT 
       (KD * KJ * Ee * (K₀ * A * Ec / (3 * y₀)) ^ 2) * T ^ (CJ + 2 * (e₄ * (3 * y₀ + 1) + 1)) *
         X ^ (y₀ * (m / 5 + 1 / 10)) := by
   set Q := K₀ * (T ^ (e₄ * (3 * y₀ + 1)) * (A * T) * Ec * X ^ (y₀ / 20) / (3 * y₀))
-  have hQ : 0 ≤ Q := by positivity
   have h1 : KD * (KJ * T ^ CJ) * E * (I₁ * I₂) ≤ KD * (KJ * T ^ CJ) * (Ee * X ^ (y₀ * (m / 5))) * (Q * Q) := by
     gcongr
   refine h1.trans (le_of_eq ?_)

@@ -26,7 +26,6 @@ theorem Mild.phragmen {E Q : ℂ → ℂ} {a b : ℝ} (h : Mild E) (d : Differen
 theorem inv_gammaℝ (z : ℂ) : ‖Gammaℝ z‖⁻¹ ≤ ‖z‖ * ‖Gammaℝ (z + 2)‖⁻¹ := by
   obtain rfl | n := eq_or_ne z 0
   · simp [Gammaℝ_def]
-  have := norm_pos_iff.2 n
   refine (le_mul_of_one_le_left (by positivity) (by linarith [Real.pi_gt_three] : 1 ≤ 2 * Real.pi)).trans_eq ?_
   simp [Gammaℝ_add_two n, abs_of_pos Real.pi_pos]; field_simp
 
@@ -36,7 +35,6 @@ theorem norm_logDeriv_le {E : ℂ → ℂ} {c s : ℂ} {r δ M : ℝ} (d : Diffe
   rw [dist_eq_norm] at near
   have r₀ : 0 < r := by linarith [norm_nonneg (s - c)]
   have mem {z} (h : z ∈ Metric.ball 0 r) : c + z ∈ Metric.ball c r := by simpa using h
-  have := d.deriv
   obtain ⟨g, g₀, dg⟩ := (DifferentiableOn.isExactOn_ball (f := fun z => deriv E (c + z) / E (c + z))
     (.div (by fun_prop) (by fun_prop) fun z h => ne _ (mem h))).with_val_at 0 0
   have k (z) (h : z ∈ Metric.ball 0 r) := (dg z h).fun_neg.cexp.fun_mul ((d _).hasDerivAt.comp_const_add c z)

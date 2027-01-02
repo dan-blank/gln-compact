@@ -415,7 +415,6 @@ theorem res_sep (I : SpectralInputs) (hb : UnitarySimilitudeShimura.Base k E₀)
   have hres := congrArg (fun M : GL (Fin 1) (kl p) => M.val.trace) (H φ⁻¹ (inv_mem hφ.1))
   simp only [res_tr1] at hres
   have Kq := loc_q hκ x (SymplecticTransfer.unif x)
-  have qv : ∀ y : (Fv k x)ˣ, True := fun _ => trivial
   have Ei : ((χi.loc x (SymplecticTransfer.unif x) : ℂˣ) : ℂ) = (χ.loc x (SymplecticTransfer.unif x) : ℂˣ) * ((κ.loc x (SymplecticTransfer.unif x) : ℂˣ) : ℂ) ^ i := by
     rw [hχi, LocalCoefficients.Lift.mul_loc, LocalCoefficients.Lift.pow_loc]; simp
   have Ej : ((χj.loc x (SymplecticTransfer.unif x) : ℂˣ) : ℂ) = (χ.loc x (SymplecticTransfer.unif x) : ℂˣ) * ((κ.loc x (SymplecticTransfer.unif x) : ℂˣ) : ℂ) ^ j := by

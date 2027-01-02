@@ -239,7 +239,6 @@ theorem H0_props (hB : B.toPlaces.HasBoundedNormMultiplicity) {K θ : ℝ} (hK :
           refine le_trans (Finset.sum_le_sum fun a _ => (hsh s a).2.2) ?_
           simp
         refine le_trans (norm_inv_asaiProduct_le_exp_tsum hB (-1) _ (m * K) hs2 hb) (Real.exp_le_exp.2 ?_)
-        have h0 : 0 ≤ ∑' p, ‖(∑ a, sh (W.dat (π a)) (ln lo s a)) p‖ := tsum_nonneg fun p => norm_nonneg _
         have hmK : 0 ≤ (m : ℝ) * K := by positivity
         nlinarith
       have := ((((((PolynomiallyBoundedOnBox.const (2 ^ m : ℂ)).mul h1).mul h2).mul (PolynomiallyBoundedOnBox.const (∏ a, (W.Res (π a) : ℂ)))).mul h3).mul h4)

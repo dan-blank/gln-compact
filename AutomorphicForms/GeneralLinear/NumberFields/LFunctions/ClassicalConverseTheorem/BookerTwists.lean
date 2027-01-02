@@ -71,7 +71,6 @@ lemma twist (ψ : DirichletCharacter ℂ q) : ∃ g ν, ν ≠ 0 ∧ (ψ = 1 →
       ex_congr (fricke h3 h1 h2 A (by rw [hQ]; push_cast; rfl)) fun n => by simp [e]⟩
   have dil : ∀ {f c}, Expands κ f c → Expands κ (act κ f (dg q 1)) (dl q c) := fun a => ((h3.1 _ _ a).2.2.2 q hq.pos).1
   have q0 : (0 : ℚ) < q := by exact_mod_cast hq.pos
-  have N1 : (0 : ℚ) < N := by exact_mod_cast N0
   have sw : ∀ f (M : ℕ), 0 < M → act κ (act κ f (dg q 1)) (om (M * q)) = act κ f (om M) ∧ act κ f (om (M * q)) = act κ (act κ f (om M)) (dg q 1) := fun f M M0 => by
     have : (0 : ℚ) < M := by exact_mod_cast M0
     constructor

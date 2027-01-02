@@ -122,7 +122,6 @@ theorem exists_eigenvalue {C : Type} [Field C] {t : Matrix (Fin g) (Fin (g + g))
       rw [h1, htA, Matrix.zero_apply, if_neg]
       intro h
       have h' : (a : ℕ) = g + (i : ℕ) := congrArg Fin.val h
-      have := a.isLt
       omega
     · have h1 : (t * v) i (Fin.natAdd g b) = (t * f) i b := by
         simp only [Matrix.mul_apply, hvR]
@@ -216,7 +215,6 @@ theorem exists_eigenvalue {C : Type} [Field C] {t : Matrix (Fin g) (Fin (g + g))
     rw [← e1, hUL]
   have hB' : ∀ p q : Fin (g + g), g ≤ (p : ℕ) → U p q = if q = p then 1 else 0 := by
     intro p q hp
-    have hp2 := p.isLt
     have e1 : Fin.natAdd g (⟨p.val - g, by omega⟩ : Fin g) = p :=
       Fin.ext (show g + ((p : ℕ) - g) = (p : ℕ) by omega)
     rw [← e1, hUR]

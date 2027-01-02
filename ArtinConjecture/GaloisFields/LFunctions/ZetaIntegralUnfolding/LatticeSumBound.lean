@@ -31,7 +31,6 @@ theorem latticeSumPointwiseBound_holds : LatticeSumPointwiseBound := by
   set Bα := ∑ a ∈ SA', max (Bη' a) 0 with hBαdef
   set Bβ0 := ∑ a ∈ SA, max (Bη a) 0 with hBβdef
   have hBα0 : 0 ≤ Bα := Finset.sum_nonneg fun _ _ => le_max_right _ _
-  have hBβ00 : 0 ≤ Bβ0 := Finset.sum_nonneg fun _ _ => le_max_right _ _
   have hBα' : ∀ a ∈ SA', ∀ x ∈ K1, ‖η' x a‖ ≤ Bα := fun a ha x hx =>
     (hBη' a x hx).trans ((le_max_left _ _).trans
       (Finset.single_le_sum (f := fun a => max (Bη' a) 0) (fun _ _ => le_max_right _ _) ha))
@@ -131,7 +130,6 @@ theorem latticeSumPointwiseBound_holds : LatticeSumPointwiseBound := by
       Real.rpow_natCast]
   refine ⟨(X.q : ℝ) + MA + 1, fun s hs => ?_⟩
   have hsre : 0 < s.re := by
-    have : (0 : ℝ) ≤ X.q + MA := by positivity
     linarith
   set a := (L : ℝ) * s.re with hadef
   have ha1 : (X.q : ℝ) + MA ≤ a := by nlinarith
@@ -221,7 +219,6 @@ theorem latticeSumPointwiseBound_holds : LatticeSumPointwiseBound := by
       refine Real.rpow_le_rpow_of_nonpos (by positivity) ?_ (by linarith [(Nat.cast_nonneg D : (0:ℝ) ≤ D)])
       have := (hsr w.1 hw1).2
       linarith [le_max_left isMaximal_smul_of_isMaximal 0]
-    have hP0 : 0 ≤ ((1 + t) ^ (D + 1))⁻¹ := by positivity
     calc t ^ a * (Dm * Am) ^ s.re * (‖c0 X‖ * BL * Bα * (Bβ0 * (t⁻¹) ^ X.q) * (NT * (G * (1 + t) ^ pA * (t ^ M)⁻¹)))
         = ((Dm * Am) ^ s.re * (‖c0 X‖ * BL * Bα * Bβ0 * NT * G)) *
           (t ^ a * (t⁻¹) ^ X.q * (1 + t) ^ pA * (t ^ M)⁻¹) := by ring

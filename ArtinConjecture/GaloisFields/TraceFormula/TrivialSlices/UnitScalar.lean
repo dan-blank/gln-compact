@@ -64,7 +64,6 @@ theorem norm_det_eq_one_of_mem_integralGL₃ (w : RamanujanSelberg.Pl k) {N : �
     rw [← Matrix.det_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.det_one]
   have d4 : ‖m.val.det‖ * ‖(m⁻¹).val.det‖ = 1 := by rw [← norm_mul, d3, norm_one]
   have := norm_nonneg m.val.det
-  have := norm_nonneg (m⁻¹).val.det
   nlinarith
 
 theorem mem_KO_of_smul_mem_KO (w : RamanujanSelberg.Pl k) {N : ℕ} (m m' : GL (Fin N) (w.adicCompletion k)) (z : w.adicCompletion k) (hz : ‖z‖ = 1)
@@ -103,7 +102,6 @@ theorem alpha_one {α β A Ab : ℝ} {N r : ℕ} (hα : 0 < α) (hA : 0 < A) (hA
   have e5 : α ^ (N - 2 * r) = 1 := by
     have hp : α ^ N = α ^ (N - 2 * r) * (α ^ r * α ^ r) := by
       rw [← pow_add, ← pow_add]; congr 1; omega
-    have hpos : 0 < α ^ r * α ^ r := by positivity
     rw [hp] at e4
     have := e4
     field_simp at this

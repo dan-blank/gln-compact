@@ -169,7 +169,6 @@ namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
 variable {k k' : Fld} [NumberField k] [NumberField k']
 theorem below_aut_surj (σ : k ≃+* k) : Function.Surjective (below σ.toRingHom : AutomorphicTensorProduct.Pl k → AutomorphicTensorProduct.Pl k) := fun v => by
-  obtain ⟨u, hu⟩ := (AutomorphicRepresentationsGL.plE σ).symm.surjective v
   refine ⟨(AutomorphicRepresentationsGL.plE σ).symm v, ?_⟩
   have e := (over_below σ ((AutomorphicRepresentationsGL.plE σ).symm v)).eq
   rw [Equiv.apply_symm_apply] at e

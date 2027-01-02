@@ -42,7 +42,6 @@ theorem exists_le_addValuation_mul_pow_sub_one (p : ℕ) [hp : Fact p.Prime] (C 
   set g := min δ' η with hg
   have hg0 : 0 < g := lt_min hδ'0r hη
   set A := min τ δ' with hA
-  have hA0 : 0 < A := lt_min hτ hδ'0r
   have iter : ∀ n : ℕ, ∃ s ∈ K, s ≠ 0 ∧
       (((min τ (A + n * g) : ℚ) : ℝ) : WithTop ℝ) ≤ v (w * s ^ p - 1) := by
     intro n

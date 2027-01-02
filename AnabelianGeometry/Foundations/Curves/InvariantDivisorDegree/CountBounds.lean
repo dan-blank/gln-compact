@@ -12,7 +12,6 @@ theorem low (Q g h c m : ℕ) (hQ : 2 ≤ Q) (hh : 1 ≤ h) (hm : g ≤ m)
   have hE : m + 1 - g = (m - g) + 1 := by omega
   rw [hE, pow_succ] at e
   have hu : (1 : ℤ) ≤ (Q : ℤ) ^ (m - g) := one_le_pow₀ (by exact_mod_cast (by omega : 1 ≤ Q))
-  have hQ' : (2 : ℤ) ≤ Q := by exact_mod_cast hQ
   have hh' : (1 : ℤ) ≤ h := by exact_mod_cast hh
   have hcu : (Q : ℤ) ^ (m - g) ≤ c := by
     generalize (Q : ℤ) ^ (m - g) = u at e hu ⊢
@@ -33,7 +32,6 @@ theorem up (Q g h c r n : ℕ) (hQ : 2 ≤ Q) (hr : 1 ≤ r) (hh : 1 ≤ h) (hn 
   have hQ' : (2 : ℤ) ≤ Q := by exact_mod_cast hQ
   have hP : (2 : ℤ) ≤ (Q : ℤ) ^ r :=
     hQ'.trans (le_self_pow₀ (by omega) (by omega))
-  have hh' : (1 : ℤ) ≤ h := by exact_mod_cast hh
   have hE : n + 1 - g = (n - g) + 1 := by omega
   have hv1 : (1 : ℤ) ≤ ((Q : ℤ) ^ r) ^ (n - g) := one_le_pow₀ (by omega)
   have hv2 : ((Q : ℤ) ^ r) ^ (n - g) ≤ ((Q : ℤ) ^ r) ^ n := pow_le_pow_right₀ (by omega) (by omega)
@@ -49,7 +47,6 @@ theorem up (Q g h c r n : ℕ) (hQ : 2 ≤ Q) (hr : 1 ≤ r) (hh : 1 ≤ h) (hn 
   have s1 : (c : ℤ) ≤ c * (P - 1) := le_mul_of_one_le_right (by positivity) (by linarith)
   have s2 : (h : ℤ) * (v * P - 1) ≤ h * (P ^ n * P) :=
     mul_le_mul_of_nonneg_left (by nlinarith) (by positivity)
-  have s3 : (h : ℤ) * (P ^ n * P) = h * P * P ^ n := by ring
   linarith
 
 end SchmidtCountBounds

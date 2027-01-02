@@ -565,7 +565,6 @@ theorem fin1B (hI : UnitaryLift.IwasawaPropertiesAll) (hL : LocalSectionProperti
   have hx : -ς ≠ s0 := by have := (abs_le.1 hs0).1; intro e; linarith
   obtain ⟨hc, C, hC⟩ := continuous_and_bounded_tprod_vertical_line pk.hB (Or.inr rfl) hς'
   obtain ⟨Cγ, cγ, hCγ⟩ := hγb
-  have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC 0)
   have hh : Integrable (fun τ : ℝ => h0 s0 j (-ς + τ * Complex.I) * γB τ *
       ∏' v, pk.ℓB v (-ς + τ * Complex.I)) := by
     have := h0_int s0 (-ς) j hx (H := fun τ : ℝ => γB τ * ∏' v, pk.ℓB v (((-1 : ℤ) : ℂ) * ς + τ * Complex.I))

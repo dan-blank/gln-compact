@@ -67,7 +67,7 @@ theorem lastBasisVector_vecMul_eq_iff_mem_mirabolic {p : GL (Fin n) K} : Symplec
       if_pos (by simp only [l]; omega), one_mul]
   have k : ∀ j : Fin n, (j : ℕ) + 1 = n ↔ j = l := fun j => by rw [Fin.ext_iff]; simp only [l]; omega
   refine ⟨fun h i j hi _ => ?_, fun h => funext fun j => ?_⟩
-  · obtain rfl : i = l := Fin.ext (by have := i.2; simp only [l]; omega)
+  · obtain rfl : i = l := Fin.ext (by simp only [l]; omega)
     rw [← e, h, SymplecticTransfer.eA]; simp only [k]
   · rw [e, h l j le_rfl (Fin.le_def.2 (by have := j.2; simp only [l]; omega)), SymplecticTransfer.eA]; simp only [k]
 theorem ex_row {y : Fin n → K} (hy : y ≠ 0) : ∃ a : GL (Fin n) K, SymplecticTransfer.eA n K ᵥ* a.val = y := by
@@ -273,7 +273,7 @@ theorem main {μ : Measure (G K n)} [μ.IsHaarMeasure] {μ₁ : Measure (G1 K (F
       c * ∫ g in D₁, F g.1 * E0c Φ (nd K (Fin n) * s + z) g.1 ∂μ₁ := by
   obtain ⟨Φc, N, hN, hb⟩ := hΦ.1
   have n0 := archimedeanDimension_pos (K := K) (ι := Fin n)
-  have p : 0 < nd K (Fin n) * (s.re - 1) / 2 := by have := sub_pos.2 hs; positivity
+  have p : 0 < nd K (Fin n) * (s.re - 1) / 2 := by positivity
   set ε := nd K (Fin n) * (s.re - 1) / 2 with hε
   obtain ⟨C, hC⟩ := hb (nd K (Fin n) * s.re + ε)
   obtain ⟨M1, h1⟩ := Fb (nd K (Fin n) + ε) (by linarith)
@@ -394,7 +394,7 @@ theorem jl (hd : Decay) : EqualRankIntegral.EqualRankIntegrandBound := by
   obtain ⟨hD, hc⟩ := hc D₁ (hD₁ μ₁)
   have fin := (LocalHarmonicAnalysis.reductionTheoryStatement_numberField K n μ₁ D₁ inferInstance (hD₁ μ₁)).1
   have n0 := archimedeanDimension_pos (K := K) (ι := Fin n)
-  have p : 0 < nd K (Fin n) * (x - 1) / 2 := by have := sub_pos.2 hx; positivity
+  have p : 0 < nd K (Fin n) * (x - 1) / 2 := by positivity
   set ε := nd K (Fin n) * (x - 1) / 2 with hε
   obtain ⟨k0, hk0⟩ := exists_nat_ge (nd K (Fin n) * |y| + ε + (nd K (Fin n) + ε))
   obtain ⟨kd, Cd, hCd⟩ := hd K n U k0 hn hU

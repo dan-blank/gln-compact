@@ -51,7 +51,6 @@ theorem IsEntropy.shearer_compact (h : IsEntropy V f) (oV : IsOpen V) (b : Borno
 
 theorem IsEntropy.shearer (h : IsEntropy V f) (oV : IsOpen V) (b : Bornology.IsBounded V) (oc : IsOpen c) (fin : volume c ≠ ⊤) (i : Integrable F)
     (l : ∀ z, f (V ∩ (· * z⁻¹) ⁻¹' c) ≤ F z) : volume.real c * f V ≤ ∫ z, F z := by
-  have n : 0 ≤ f V := h.empty ▸ h.mono isOpen_empty oV (by simp) le_rfl
   refine mul_le_of_forall_lt_of_nonneg (by simp) (by simpa using h.shearer_compact oV b oc i l isCompact_empty) fun x px lx y py ly => ?_
   obtain ⟨K, s, k, big⟩ := oc.exists_lt_isCompact ((ENNReal.ofReal_lt_iff_lt_toReal px fin).2 lx)
   exact (mul_le_mul ((ENNReal.ofReal_le_iff_le_toReal k.measure_ne_top).1 big.le) ly.le py (by simp)).trans (h.shearer_compact oV b oc i l k s)

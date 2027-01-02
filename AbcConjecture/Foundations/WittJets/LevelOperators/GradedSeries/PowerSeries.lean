@@ -125,8 +125,7 @@ theorem mul (h : Ser G A f c) (h' : Ser G A g d) : Ser G A (f * g) (c * d) where
       mul_eq_sum G ((antidiagonal k).image fun l => a + l.1) fun e he => out h h' τ ?_, sum_image ?_]
     · refine sum_congr rfl fun l hl => ?_
       have second := h'.poly τ (a + l.1) l.2
-      have commute := h'.π_mul_hom τ (a + l.1) l.2
-      rw [add_assoc, ← Nat.cast_add, mem_antidiagonal.1 hl] at second commute
+      rw [add_assoc, ← Nat.cast_add, mem_antidiagonal.1 hl] at second
       rw [h.poly, mul_assoc, ← mul_assoc (G.π _), second, mul_assoc]
     · intro l hl l' hl' e
       have := mem_antidiagonal.1 (mem_coe.1 hl)

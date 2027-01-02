@@ -365,8 +365,6 @@ theorem zero' [Fintype ι] (valid : ∀ j, (g j).Valid p) (deep : ∀ j, Loc.IsD
     rcases ha with ha | ha
     · simp only [chartRel, Set.mem_iUnion] at ha
       obtain ⟨j, i, f, rfl⟩ := ha
-      have ht (k) : (Pi.mulSingle i (cu (g j).w (g j).τ) : Fin N → (Fv K (g j).w)ˣ) k ∈ Loc.units (Fv K (g j).w) := by
-        rw [Pi.mulSingle_apply]; split_ifs; exacts [unitComponent_mem_units (valid j).τ_unit _, one_mem _]
       rw [Pi.zero_apply, map_zero, sub_zero]
       refine πhk _ (mem_sph.2 fun k => ?_) (fun f => ?_) f
       · rw [show atPlace₂ (g k).w (diag (Pi.mulSingle i (g j).τ)) = _ from cmp_diag _]

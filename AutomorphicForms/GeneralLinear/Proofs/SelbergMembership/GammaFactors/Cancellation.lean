@@ -63,7 +63,6 @@ lemma ord_rec (u : ℂ) : analyticOrderAt g u = analyticOrderAt g (u + 2) + if u
     funext z; exact g_rec z
   have a1 : AnalyticAt ℂ (fun z : ℂ => z / (2 * Real.pi)) u := by fun_prop
   have a2 : AnalyticAt ℂ (fun z => g (z + 2)) u := (g_diff.comp (differentiable_id.add_const 2)).analyticAt u
-  have := hpi
   conv_lhs => rw [e]
   rw [analyticOrderAt_mul a1 a2, ord_sh, add_comm]
   congr 1

@@ -133,7 +133,6 @@ theorem exists_wide [Complete L] [Nonempty κ] {F : GaussianFoundations.Flag (L.
     (h : ∀ b, displacement F (unimodular_shears κ P b) ≤ ε) : ∃ S, displacement F unimodular_swap ^ 2 ≤ 160 * mixSet F S + 40 * ε := by
   obtain ⟨E, best⟩ := Finite.exists_max fun S => mixSet F S
   obtain ⟨n, pos, en⟩ : ∃ n > (0 : ℝ), Fintype.card (P → Bool) = n := ⟨_, by simp, rfl⟩
-  have k : (0 : ℝ) < Fintype.card κ := by simp [Fintype.card_pos]
   have wide S : Flag.Integrates (fun t => unsplit (F t) S) (n * mixSet F S) :=
     ((F.integrates_mean.sub (F.integrates_meanOn (summands S))).sub (F.integrates_meanOn (summands Sᶜ))).congr (fun t => by
       simp only [unsplit, rk_summands, rk_top, ← S.ncard_add_ncard_compl, Nat.cast_add]; split <;> ring) (by rw [mixSet, en]; field_simp)

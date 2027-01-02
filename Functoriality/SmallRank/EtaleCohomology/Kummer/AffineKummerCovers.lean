@@ -315,7 +315,6 @@ theorem h1_gen (g : Polynomial Ω) (hg : g ≠ 0) (ι : Localization.Away g →+
     (h1_act_zero_iff (DerivedArrowOver.cart_isCartesianOfDegree _ _) (DerivedArrowOver.cst_isCartesianOfDegree _) q ξ).1 h0
   obtain ⟨⟨h, hh⟩, hint⟩ := IsLocalization.exist_integer_multiples_of_finset (nonZeroDivisors (Polynomial Ω)) j
   have hh0 : h ≠ 0 := nonZeroDivisors.ne_zero hh
-  have hgh : g * h ≠ 0 := mul_ne_zero hg hh0
   obtain ⟨θ, hθ⟩ := h1_exists_hom (g * h) (algebraMap _ (FractionRing (Polynomial Ω)))
     (IsUnit.mk0 _ (by simpa using ⟨hg, hh0⟩))
   have hθ' : ∀ p, θ (algebraMap (Polynomial Ω) _ p) = algebraMap _ _ p := RingHom.congr_fun hθ

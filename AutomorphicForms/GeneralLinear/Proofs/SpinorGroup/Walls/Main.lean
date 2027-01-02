@@ -85,8 +85,6 @@ theorem count_lt {n : ℕ} {d : Bool} {i j : Fin n} (h : i < j) :
     ext m; simp only [mem_filter, mem_univ, true_and, mem_Ioo]
     rw [add_lt_add_iff_right, W_lt]; exact and_comm
   rw [e1, e2, e3, e4, Fin.card_Ioi, card_empty, card_or, Fin.card_Ioo]
-  have := j.isLt
-  have : i.val < j.val := h
   generalize d.toNat = t
   push_cast
   omega

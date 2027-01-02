@@ -80,11 +80,9 @@ theorem eF_bijective {a : Fin (j + l) → ℝ} (s : Sp a) : Function.Bijective (
       · exact Fin.castAdd_injective _ _ e.1
       · exact Fin.castAdd_injective _ _ e.2
     · simp only [eF, Sum.elim_inl, Sum.elim_inr, Subtype.mk.injEq, Prod.mk.injEq] at e
-      have := h'.2; have := p.2
       rw [← e.1] at h'
       simp at h'; omega
     · simp only [eF, Sum.elim_inl, Sum.elim_inr, Subtype.mk.injEq, Prod.mk.injEq] at e
-      have := h.2; have := p'.2
       rw [e.1] at h
       simp at h; omega
     · simp only [eF, Sum.elim_inr, Subtype.mk.injEq] at e

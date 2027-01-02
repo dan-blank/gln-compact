@@ -207,7 +207,6 @@ theorem unit_factor (S : SU a b e π s p r W) (hd : Dec (F := F) a b e π s) {i 
     (h1 : r0 * e i = r0) (h0 : r0 ≠ 0) : ∃ (m : ℤ) (u v : A), IsIntegral (oF F) u ∧ IsIntegral (oF F) v ∧ u * v = e i ∧
       r0 = ((r i ^ m : Aˣ) : A) * u := by
   have he := hd.idem i
-  have hpe := hd.pe i hi
   have hxc : ∀ c : A, c * e i = c → (r i : A) * c = π i * c := by
     intro c hc
     rw [S.hr i hi]; linear_combination (-1 : A) * hc
@@ -223,8 +222,7 @@ theorem unit_factor (S : SU a b e π s p r W) (hd : Dec (F := F) a b e π s) {i 
   rcases h with h | h
   · refine ⟨n, u * e i, v * e i, hu.mul hei, hv.mul hei, by linear_combination e i * e i * huv + (e i + 1) * he, ?_⟩
     rw [zpow_natCast, Units.val_pow_eq_pow_val, hxn n _ (by linear_combination u * he), ← mul_assoc, ← h, h1]
-  · have hue : u * e i = u := by rw [← h]; linear_combination π i ^ n * h1
-    refine ⟨-n, u, v, hu, hv, huv, ?_⟩
+  · refine ⟨-n, u, v, hu, hv, huv, ?_⟩
     have e1 : ((r i ^ (n : ℤ) : Aˣ) : A) * r0 = u := by
       rw [zpow_natCast, Units.val_pow_eq_pow_val, hxn n _ h1, mul_comm, h]
     rw [← e1, zpow_neg, ← mul_assoc, Units.inv_mul, one_mul]
@@ -330,7 +328,6 @@ theorem all_int (hF : LF F q ϖ) (hq : IsUnramifiedQuadratic F a b) (S : SU a b 
     exact ((mem_integralUnits.1 (T0_int (pow_mem (inv_mem hT) j))).1).mul P.int
   obtain ⟨c, hc, hci⟩ : ∃ c : ℤ, c ≤ m ∧ IsIntegral (oF F) (iA a b ((r i ^ c : Aˣ) : A) * p i) := by
     have hm1 : -m ≤ (m.natAbs : ℤ) := by omega
-    have hm0 : (0 : ℤ) ≤ m.natAbs := by omega
     rcases lt_or_gt_of_ne hne with hlt | hgt
     · refine ⟨n i * m.natAbs, by nlinarith, ?_⟩
       have := hg' m.natAbs

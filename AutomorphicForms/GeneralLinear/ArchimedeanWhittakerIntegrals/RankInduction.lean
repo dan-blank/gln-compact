@@ -10,9 +10,9 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunct
 section
 variable {𝕜 : Type} [RCLike 𝕜] {n r : ℕ}
 def jt (t : 𝕜) (z : Fin r → 𝕜) (b' : Tri r → 𝕜) : Tri (r + 1) → 𝕜 := fun p =>
-  if h0 : p.1.1.val = 0 then (if h1 : p.1.2.val = 0 then t else z ⟨p.1.2.val - 1, by have := p.1.2.isLt; omega⟩)
-  else b' ⟨(⟨p.1.1.val - 1, by have := p.1.1.isLt; omega⟩, ⟨p.1.2.val - 1, by have := p.1.2.isLt; have h2 : p.1.1.val ≤ p.1.2.val := p.2; omega⟩),
-    by have h2 : p.1.1.val ≤ p.1.2.val := p.2; exact Fin.mk_le_mk.2 (by omega)⟩
+  if h0 : p.1.1.val = 0 then (if h1 : p.1.2.val = 0 then t else z ⟨p.1.2.val - 1, by omega⟩)
+  else b' ⟨(⟨p.1.1.val - 1, by omega⟩, ⟨p.1.2.val - 1, by omega⟩),
+    by exact Fin.mk_le_mk.2 (by omega)⟩
 def zc (h : r + 1 < n) (t : 𝕜) (Y' : Fin r → Fin (n - r - 1) → 𝕜) : Fin r → 𝕜 := fun a => t * Y' a ⟨n - r - 2, by omega⟩
 def yy (h : r + 1 < n) (y : Fin (n - 2 - r) → 𝕜) (Y' : Fin r → Fin (n - r - 1) → 𝕜) : Fin (r + 1) → Fin (n - (r + 1) - 1) → 𝕜 := fun a c =>
   if h0 : a.val = 0 then y ⟨c.val, by have := c.isLt; omega⟩

@@ -39,7 +39,6 @@ theorem u2 (p) [Fact p.Prime] : U2 p := by
   intro ρ ρ' U _ hρ hρ' hU hUt hdt hc hL hL'
   let R : PadicHodge.Γ p →* GL (Fin 2) (kl p) := MonoidHom.mk' ρ fun a b => hρ a trivial b trivial
   let R' : PadicHodge.Γ p →* GL (Fin 2) (kl p) := MonoidHom.mk' ρ' fun a b => hρ' a trivial b trivial
-  have eR : ∀ g, R g = ρ g := fun _ => rfl
   have eR' : ∀ g, R' g = ρ' g := fun _ => rfl
   have hc' : ∀ g, Deg g 0 0 → ∀ n : ℕ, (∀ ζ : Qp p, ζ ^ p = 1 → g ζ = ζ ^ n) → (R' g)⁻¹.val.det = n := fun g d n h => by
     have := hc g d n h

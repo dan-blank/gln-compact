@@ -117,7 +117,6 @@ theorem minCount_le_card_filter (a : ℕ) (s : Idx n i) : ml n i a ≤ (s.1.filt
     have h2 := Finset.card_filter_add_card_filter_not (s := s.1) (fun l : Fin n => l.val < a)
     have h3 : (s.1.filter fun l => ¬ l.val < a).card ≤ (Finset.univ.filter fun l : Fin n => ¬ l.val < a).card :=
       Finset.card_le_card (Finset.filter_subset_filter _ (Finset.subset_univ _))
-    have := s.2
     omega
 
 theorem exists_compound_step_diagonal_eq_pow_smul (d : R) (a : ℕ) : ∃ f : Idx n i → R,

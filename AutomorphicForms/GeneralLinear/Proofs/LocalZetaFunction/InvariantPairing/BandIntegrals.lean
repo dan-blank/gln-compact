@@ -56,8 +56,6 @@ theorem slice_null (l : AllIdeleLogNormProperties) (hR : St_right) (hb : BandVol
     intro i j hij
     refine Set.disjoint_left.2 fun g (h1 : lnd g = _) (h2 : lnd g = _) => hij ?_
     rw [h1] at h2
-    have p1 : (0 : ℝ) < (i : ℝ) + 1 := by positivity
-    have p2 : (0 : ℝ) < (j : ℝ) + 1 := by positivity
     field_simp at h2
     exact_mod_cast (by linarith : (i : ℝ) = j)
   have h1 := measure_iUnion hd (fun i => slice_meas l _) (μ := qm k n n)

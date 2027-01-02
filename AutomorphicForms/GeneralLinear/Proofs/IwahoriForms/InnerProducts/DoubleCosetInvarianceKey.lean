@@ -27,8 +27,7 @@ theorem partialDiagonal_conj_integralUpperTriangular {ϖ : (v.adicCompletion k)�
   refine ⟨fun hab => by rw [(hM a b).1 hab]; simp, ?_⟩
   by_cases hab : b < a
   · rw [(hM a b).1 hab]; simp
-  · have hle : a.val ≤ b.val := not_lt.1 hab
-    have hm := (hM a b).2
+  · have hm := (hM a b).2
     by_cases ha : a.val < i <;> by_cases hb : b.val < i
     · simp only [ha, hb, if_true, norm_mul, Units.val_inv_eq_inv_val, norm_inv]
       rw [mul_right_comm, mul_inv_cancel₀ h0, one_mul]; exact hm

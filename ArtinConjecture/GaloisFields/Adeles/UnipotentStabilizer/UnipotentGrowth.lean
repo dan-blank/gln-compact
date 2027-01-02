@@ -117,7 +117,6 @@ theorem grow (b : Bool) {A Y : AdelicMatrix₄ k N} (hA : SU A) (hY : cond b A Y
             refine norm_nsmul_le.trans ?_
             have h1 := hR i (Finset.mem_range.1 hi) a b' w
             have h2 := choose_le n i (Finset.mem_range.1 hi)
-            have R0 : 0 ≤ R := (norm_nonneg _).trans h1
             calc (n.choose i : ℝ) * ‖evI w (act b (A ^ i) Y a b')‖ ≤ ((n : ℝ) + 1) ^ N * R :=
                   mul_le_mul h2 h1 (norm_nonneg _) (by positivity)
               _ = _ := mul_comm _ _

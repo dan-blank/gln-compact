@@ -19,7 +19,6 @@ theorem shift1 (F : ℂ → ℂ) (a b δ : ℝ) (hab : a ≤ b) (hδ : 0 < δ)
   · subst h; rfl
   set z₀ : ℂ := (((a + b) / 2 : ℝ) : ℂ) with hz₀def
   have hz₀ : z₀.re = (a + b) / 2 := by simp [z₀]
-  have hz₀i : z₀.im = 0 := by simp [z₀]
   have han : AnalyticOnNhd ℂ (fun z => F z * (z - z₀)) {z : ℂ | a ≤ z.re ∧ z.re ≤ b} := by
     have h1 : DifferentiableOn ℂ (fun z => F z * (z - z₀)) {z : ℂ | a - δ < z.re ∧ z.re < b + δ} :=
       hd.mul (differentiableOn_id.sub_const z₀)

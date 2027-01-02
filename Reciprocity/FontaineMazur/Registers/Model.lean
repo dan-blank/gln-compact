@@ -110,7 +110,6 @@ theorem pos (hp : p.Prime) (v : V.Place p) : 0 < V.depth v := (V.nonneg v).lt_of
 
 theorem mul_expect_div (hp : p.Prime) (f : V.Place p → ℝ) : log p * 𝔼 v, f v / size (V.depth v) = ∑ v, f v := by
   have : 0 < log p := log_pos (mod_cast hp.one_lt)
-  have : (0 : ℝ) < Fintype.card (V.Place p) := mod_cast Fintype.card_pos
   simp only [V.size_eq hp, Fintype.expect_eq_sum_div_card, ← sum_div]
   field_simp
 

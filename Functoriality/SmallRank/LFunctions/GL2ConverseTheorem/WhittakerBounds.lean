@@ -225,12 +225,9 @@ theorem gauge_bd (φ : CD S 2) (hv : v ∉ S) {W : AutomorphicComparison.GLv (Fi
     rw [hd] at e
     rw [hn]
     exact zpow_le_zpow_right₀ q1 (by have := hm m k₀ hk e; omega)
-  · have : 0 < SymplecticTransfer.qv v := SymplecticTransfer.residueCard_pos₃ v
-    have : 0 < A₁ := by linarith
-    positivity
+  · positivity
   · obtain ⟨m, k₀, hk, hn, hd⟩ := diag_eq_torus_mul_integral x
     have qp : 0 < SymplecticTransfer.qv v := SymplecticTransfer.residueCard_pos₃ v
-    have A1 : 0 < A₁ := by linarith
     rw [hn, hd]
     by_cases e : LocalHarmonicAnalysis.MirabolicRankinSelberg.Wf (rho φ v).π Λ y (SymplecticTransfer.tμ 2 v ![m, 0] * k₀) = 0
     · rw [e, norm_zero]
@@ -486,21 +483,15 @@ theorem ent_co (g : G2 k) (w) (i j : Fin 2) : ‖(g.1.2 w).val i j‖ ≤ Unitar
 theorem hG_re (g : G2 k) (w) : hG (g.1.1 w) ≤ 4 * UnitaryConverseTheorem.hI g := by
   have a := fun i j => ent_re g w i j
   have b := fun i j => ent_re g⁻¹ w i j
-  have c := hI_one_le g
   have e : (g⁻¹).1.1 w = (g.1.1 w)⁻¹ := rfl
   rw [e] at b
-  have a' := norm_nonneg (fun i j : Fin 2 => (((LocalHarmonicAnalysis.FlathNumberField.jG g).val i j).1 : LocalHarmonicAnalysis.FlathNumberField.ArchimedeanCompletionProduct k))
-  have b' := norm_nonneg (fun i j : Fin 2 => (((LocalHarmonicAnalysis.FlathNumberField.jG g⁻¹).val i j).1 : LocalHarmonicAnalysis.FlathNumberField.ArchimedeanCompletionProduct k))
   simp only [hG, Fin.sum_univ_two, UnitaryConverseTheorem.hI]
   linarith [a 0 0, a 0 1, a 1 0, a 1 1, b 0 0, b 0 1, b 1 0, b 1 1]
 theorem hG_co (g : G2 k) (w) : hG (g.1.2 w) ≤ 4 * UnitaryConverseTheorem.hI g := by
   have a := fun i j => ent_co g w i j
   have b := fun i j => ent_co g⁻¹ w i j
-  have c := hI_one_le g
   have e : (g⁻¹).1.2 w = (g.1.2 w)⁻¹ := rfl
   rw [e] at b
-  have a' := norm_nonneg (fun i j : Fin 2 => (((LocalHarmonicAnalysis.FlathNumberField.jG g).val i j).1 : LocalHarmonicAnalysis.FlathNumberField.ArchimedeanCompletionProduct k))
-  have b' := norm_nonneg (fun i j : Fin 2 => (((LocalHarmonicAnalysis.FlathNumberField.jG g⁻¹).val i j).1 : LocalHarmonicAnalysis.FlathNumberField.ArchimedeanCompletionProduct k))
   simp only [hG, Fin.sum_univ_two, UnitaryConverseTheorem.hI]
   linarith [a 0 0, a 0 1, a 1 0, a 1 1, b 0 0, b 0 1, b 1 0, b 1 1]
 theorem prod_bd {ι : Type} [Fintype ι] {f C m h : ι → ℝ} {B : ι → ℕ} {H : ℝ} (f0 : ∀ i, 0 ≤ f i) (c0 : ∀ i, 0 ≤ C i)
@@ -553,12 +544,10 @@ theorem maj (D : Dat k) (hF : UnitaryConverseTheorem.LocFam (WhittakerSpan D.φ)
       (∏ w, ‖D.WC w (SymplecticTransfer.dg ![a.1.2 w, 1] * g.1.2 w)‖) * ‖UnitaryConverseTheorem.productOutside W (dA a.2 * g.2)‖ := by
     simp only [GlobalWhittakerFunction, norm_mul, norm_prod]; rfl
   rw [e]
-  have n0 : 0 ≤ nS D.S a.2 ^ (-A) := Real.rpow_nonneg (finprod_nonneg fun _ => norm_nonneg _) _
   have mR : 0 ≤ ∏ w, mj A N ‖(a.1.1 w : ℝ)‖ := Finset.prod_nonneg fun _ _ => mj_nonneg_of_nonneg _ _ (norm_nonneg _)
   have mC : 0 ≤ ∏ w, mj A N ‖(a.1.2 w : ℂ)‖ := Finset.prod_nonneg fun _ _ => mj_nonneg_of_nonneg _ _ (norm_nonneg _)
   have c1 : 0 ≤ ∏ w, CR w := Finset.prod_nonneg fun w _ => cR w
   have c2 : 0 ≤ ∏ w, CC w := Finset.prod_nonneg fun w _ => cC w
-  have H1 : 0 ≤ 4 * UnitaryConverseTheorem.hI g := by linarith
   calc _ ≤ ((∏ w, CR w) * (4 * UnitaryConverseTheorem.hI g) ^ (∑ w, BR w) * ∏ w, mj A N ‖(a.1.1 w : ℝ)‖) *
         ((∏ w, CC w) * (4 * UnitaryConverseTheorem.hI g) ^ (∑ w, BC w) * ∏ w, mj A N ‖(a.1.2 w : ℂ)‖) * (CF * nS D.S a.2 ^ (-A)) := by
         gcongr
@@ -608,7 +597,6 @@ theorem summable_rpow_neg_of_finrank_lt {ι : Type} (d : 𝓞 k) (f : ι → k) 
     (inj : Function.Injective f) {M : ℝ} (hM : (Module.finrank ℚ k : ℝ) < M) : Summable fun i => Pw (f i) ^ (-M) := by
   have d0' : (d : k) ≠ 0 := by simpa using d0
   have zi : Function.Injective z := fun i j e => inj (mul_left_cancel₀ d0' ((hz i).symm.trans ((congrArg _ e).trans (hz j))))
-  have M0 : 0 ≤ M := (Nat.cast_nonneg _).trans hM.le
   have s0 : Summable fun a : 𝓞 k => ‖mixedEmbedding k (a : k)‖ ^ (-M) := by convert ClassFieldsTheory.Th.summable_norm_mixedEmbedding_rpow_neg₂ (K := k) hM
   have s := (s0.comp_injective zi).mul_left (‖mixedEmbedding k (d : k)‖ ^ M)
   refine .of_nonneg_of_le (fun i => Real.rpow_nonneg (by linarith [one_le_Pw (f i)]) _) (fun i => ?_) s
@@ -842,8 +830,6 @@ theorem moderateGrowth_add {f f' : G2 k → ℂ} (h : UnitaryConverseTheorem.Has
   have h1 := hI_one_le a
   have e1 : UnitaryConverseTheorem.hI a ^ A ≤ UnitaryConverseTheorem.hI a ^ max A A' := Real.rpow_le_rpow_of_exponent_le h1 (le_max_left _ _)
   have e2 : UnitaryConverseTheorem.hI a ^ A' ≤ UnitaryConverseTheorem.hI a ^ max A A' := Real.rpow_le_rpow_of_exponent_le h1 (le_max_right _ _)
-  have p : 0 ≤ UnitaryConverseTheorem.hI a ^ A := Real.rpow_nonneg (by linarith) _
-  have p' : 0 ≤ UnitaryConverseTheorem.hI a ^ A' := Real.rpow_nonneg (by linarith) _
   calc ‖f a + f' a‖ ≤ C * UnitaryConverseTheorem.hI a ^ A + C' * UnitaryConverseTheorem.hI a ^ A' := (norm_add_le _ _).trans (add_le_add (b a ha) (b' a ha))
     _ ≤ |C| * UnitaryConverseTheorem.hI a ^ A + |C'| * UnitaryConverseTheorem.hI a ^ A' := by
         gcongr <;> exact le_abs_self _

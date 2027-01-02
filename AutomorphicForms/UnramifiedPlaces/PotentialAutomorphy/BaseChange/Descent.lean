@@ -202,7 +202,6 @@ theorem mackey [IsGalois ℚ K] (le : Module.finrank ℚ K ≤ N) (e3 : (N : ℝ
   have e : (((Fintype.card Gal(K/ℚ) : ℕ) : ℂ) * ((0 : ℕ) : ℂ) + (1 / 2 : ℂ) * 1).re = 1 / 2 := by norm_num
   rw [e, natCast_re] at l
   have a' : (1 : ℝ) ≤ a := by exact_mod_cast a1
-  have r : (N : ℝ) * ((2 * N * n : ℝ) ^ 2 / 2) * ε = 2 * ((N : ℝ) ^ 3 * n ^ 2 * ε) := by ring
   linarith
 end
 

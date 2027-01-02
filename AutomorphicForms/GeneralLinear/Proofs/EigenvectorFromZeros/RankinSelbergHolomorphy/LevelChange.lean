@@ -78,7 +78,7 @@ theorem k1_dec (hb : St_bas) (hc : St_cmp) {M' : (Ad k)ˣ} (hε : ‖pv u M'.val
   refine ⟨γ * (⟨1 + E, 1 - s • E, h1, h2⟩ : GL (Fin (J + 1)) (u.adicCompletion k))⁻¹, ⟨1 + E, 1 - s • E, h1, h2⟩,
     (inv_mul_cancel_right _ _).symm, mul_mem hγ.1 (inv_mem hy), ?_, hy, fun a b => ?_⟩
   · intro a b ha _
-    have hal : a = Fin.last J := Fin.ext (by have := a.isLt; simp; omega)
+    have hal : a = Fin.last J := Fin.ext (by simp; omega)
     subst hal
     show (γ.val * (1 - s • E)) (Fin.last J) b = _
     have row : ∀ c, γ.val (Fin.last J) c = (1 + E) (Fin.last J) c := fun c => by

@@ -401,7 +401,6 @@ theorem isobaricParam_eq_tensor (S : SupercuspidalCorrespondenceExists) (hs : To
     (uc : c.f.Unitary) (uA : AutomorphicTensorProduct.Unit A) (W : IsWeakTensorProduct₂ {ρ} {c} A) (T : ∀ v, ∀ a ∈ c.f.par (ptV k v), a.2 = 0) (v : AutomorphicTensorProduct.Pl k) :
     LocalLanglandsCorrespondence.parI (ptV k v) A = tenP (ρ.f.par (ptV k v)) (c.f.par (ptV k v)) := by
   have S' := hs S
-  have H := LocalCoefficients.wlf.laws (ptV k v)
   have t := (h3 (ptV k v) {ρ} {c} A hk (InfiniteExponentShift.one_unit uρ) (InfiniteExponentShift.one_unit uc) W).2
   have s1 : LocalLanglandsCorrespondence.parI (ptV k v) {ρ} = ρ.f.par (ptV k v) := Multiset.singleton_bind _ _
   have s2 : LocalLanglandsCorrespondence.parI (ptV k v) {c} = c.f.par (ptV k v) := Multiset.singleton_bind _ _

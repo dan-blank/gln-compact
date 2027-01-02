@@ -2724,7 +2724,7 @@ theorem pow_apply_zero (y : {x : Fin N × Fin N // x.1 < x.2} → R) :
     refine Finset.sum_eq_zero fun c _ => ?_
     rw [oneSubUnipotent_apply]
     split_ifs with hcb
-    · rw [ih a c (by have := Fin.lt_def.1 hcb; omega), zero_mul]
+    · rw [ih a c (by omega), zero_mul]
     · rw [mul_zero]
 
 theorem pow_N (y : {x : Fin N × Fin N // x.1 < x.2} → R) : oneSubUnipotent y ^ N = 0 := by
@@ -2763,7 +2763,7 @@ theorem ninv_apply_diag_eq_one (y : {x : Fin N × Fin N // x.1 < x.2} → R) (a 
 
 theorem ninv_apply_eq_zero_of_lt (y : {x : Fin N × Fin N // x.1 < x.2} → R) {a b : Fin N} (h : b < a) : unipotentInverse y a b = 0 := by
   rw [unipotentInverse, Matrix.sum_apply]
-  exact Finset.sum_eq_zero fun k _ => pow_apply_zero y k a b (by have := Fin.lt_def.1 h; omega)
+  exact Finset.sum_eq_zero fun k _ => pow_apply_zero y k a b (by omega)
 end UnipotentMatrixInverse
 end Classicality
 end
@@ -2805,7 +2805,6 @@ theorem pow_hom (y : {x : Fin N × Fin N // x.1 < x.2} → MvPolynomial V O)
         · rw [pow_apply_zero y k a c (by omega), zero_mul]
           exact zero_hom w _
         · have h1 := (ih a c).mul ((hy ⟨(c, b), hcb⟩).neg)
-          have hcb' := Fin.lt_def.1 hcb
           convert h1 using 1
           simp only
           omega
@@ -2848,7 +2847,6 @@ theorem subPol_isWeightedHomogeneous (T : Set L.V) (x : L.Var N) : IsWeightedHom
       x.2.1.2.rev x.2.1.1.rev
     convert this using 1
     have h1 := x.2.2
-    have h2 := x.2.1.2.2
     simp only [wt, Fin.val_rev]
     omega
   · exact isWeightedHomogeneous_X O wt x

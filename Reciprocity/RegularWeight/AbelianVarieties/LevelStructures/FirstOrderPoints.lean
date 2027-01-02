@@ -479,7 +479,6 @@ theorem onto (K : IwahoriModel.LocalIsogenyCalculus) (hl : (L.l : κ) = 0) {w : 
       ∃ z : Z.X.P κ, L.KernelAtPlace w (L.mul Z 1) κ z ∧ Hom.app ρ' _ (Hom.app τ.F _ z) = y := by
   have hT := (K.tw O W L g κ hl).2.2 1 Z Z' τ
   have hfm := (hT.2.2.2.2.2.2.2 Z₁ Z₁' τ₁).2.2 ρ ρ' hm
-  have hT₁ := (K.tw O W L g κ hl).2.2 1 Z₁ Z₁' τ₁
   have hl' : IsOrderLinearHom Z'.i Z₁'.i ρ' := ConstantKernelTransport.tw_lin K hl τ τ₁ hm hρ
   have key : ∀ z : Z.X.P κ, Hom.app ρ' _ (Hom.app τ.F _ z) = Hom.app τ₁.F _ (Hom.app ρ _ z) := fun z => by
     rw [← Hom.comp_app, ← Hom.comp_app, hfm.1]
@@ -501,7 +500,6 @@ theorem onto (K : IwahoriModel.LocalIsogenyCalculus) (hl : (L.l : κ) = 0) {w : 
   have c1 : Nat.card {z : Z.X.P κ // L.KernelAtPlace w (L.mul Z 1) κ z} ≤ Nat.card {y : Z₁'.X.P κ // L.KernelAtPlace w τ₁.V κ y} :=
     Nat.card_le_card_of_injective φ hφ
   have c0 : primaryTorsionPointCard L w Z κ = Nat.card {z : Z.X.P κ // L.KernelAtPlace w (L.mul Z 1) κ z} := rfl
-  have c2 := hfs.2.2.1
   have hb := hφ.bijective_of_nat_card_le (by omega)
   refine ⟨by omega, fun y hy => ?_⟩
   obtain ⟨z, hz⟩ := hb.2 ⟨y, hy⟩

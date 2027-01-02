@@ -821,8 +821,6 @@ theorem pre_split {w : W} {n : ℕ} {c : O} (hc : Proj L w n c) {X Y Z : Abelian
     (hH : Ord X.X (KernelAwayFromPlace c f) H) : D = N * H := by
   obtain ⟨e, he⟩ := hc.sq
   have e2 : (1 - c) * (1 - c) - (1 - c) = e * n := by linear_combination he
-  have hcf : ∀ (T : Type) [CommRing T] [Algebra R T] (x : X.X.P T), Hom.app f _ x = 0 → n • x = 0 :=
-    fun T _ _ x hx => hk T x (by rw [Hom.comp_app, hx]; exact map_zero _)
   have hA : ∀ (T : Type) [CommRing T] [Algebra R T] (x : X.X.P T), L.KernelAtPlace w f' T (Hom.app f _ x) →
       Hom.app (Hom.comp f' f) _ x = 0 := fun T _ _ x hx => by rw [Hom.comp_app]; exact hx.1
   refine ord_dec he hD hN hH (fun T _ _ x hx => hk T x (hA T x hx)) (fun T _ _ x hx => ?_) (fun T _ _ x hx => ?_)
@@ -919,7 +917,6 @@ theorem isogenyAt_symm_of_comp_eq_mul (hA : AdjCalc) {r : ℕ} {f : Hom X.X Y.X}
   obtain ⟨hq, e'⟩ := q_flip lp h.lin e
   refine ⟨hq.1, ⟨f, e'⟩, ((hA R g X.X Y.X c c').1 f f' _ lp h.mult e).2, fun u h1 h2 => ?_⟩
   obtain ⟨⟨b, ρ, hU, he⟩, ⟨b', σ, hU', he'⟩⟩ := h.off u h1 h2
-  have hr := pow_pos (l_pos L) r
   refine ⟨⟨b', σ, hU', cancel (isQuasiInvertible_of_isogenyAtPlace h).2 ?_⟩, ⟨b, ρ, hU, cancel (isQuasiInvertible_of_isogenyAtPlace h).2 ?_⟩⟩
   · rw [Hom.comp_assoc, Hom.comp_assoc, ← h.lin b', he', e, Hom.comp_nsmul_id, Hom.nsmul_id_comp, Hom.comp_nsmul_id, two_mul, pow_add, mul_smul]
   · rw [Hom.comp_assoc, Hom.comp_assoc, ← h.lin b, ← Hom.comp_assoc, e, Hom.nsmul_id_comp, Hom.nsmul_id_comp,
@@ -929,7 +926,6 @@ theorem cop_pow {t : ℕ} (ht : ¬ L.l ∣ t) (n : ℕ) : Nat.Coprime t (L.l ^ n
 theorem isogenyAt_of_comp (hA : AdjCalc) {r s t : ℕ} {f : Hom X.X Y.X} {f' : Hom Y.X Z.X} (h : L.AtW w r c c' f) (ht : ¬ L.l ∣ t)
     (hP : IsPol Y c' t) (h2 : L.AtW w (r + s) c c'' (Hom.comp f' f)) : L.AtW w s c' c'' f' := by
   have hq := isQuasiInvertible_of_isogenyAtPlace h
-  have hq2 := isQuasiInvertible_of_isogenyAtPlace h2
   have hM := pow_pos (l_pos L) (2 * r)
   have hS := pow_pos (l_pos L) (2 * (r + s))
   have lp := pow_pos (l_pos L) s

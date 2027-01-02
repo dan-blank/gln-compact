@@ -45,8 +45,7 @@ theorem AgreeAtLevelZero.eYb (g : AgreeAtLevelZero P P') (a b : Fin (n - r)) (hb
     ProductLowerRightBlock Q h j L P a b = ProductLowerRightBlock Q h j L P' a b := by
   obtain ⟨_, _, _, _, _⟩ := id o
   rcases lt_trichotomy a b with hab | hab | hab
-  · have hab' : a.val < b.val := hab
-    by_cases hbox : j - 1 - r ≤ a.val ∧ n - 2 * r + (j - 1 + r - n) ≤ b.val
+  · by_cases hbox : j - 1 - r ≤ a.val ∧ n - 2 * r + (j - 1 + r - n) ≤ b.val
     · rw [Yb_apply_in_box P a b hab hbox, Yb_apply_in_box P' a b hab hbox, g.k _ (by show j ≤ a.val + r; omega)]
     · rw [Yb_apply_outside_box P a b hab hbox, Yb_apply_outside_box P' a b hab hbox, g.d _ (by show b.val + r < j; omega)]
   · subst hab; rw [productLowerRightBlock_diag o.1, productLowerRightBlock_diag o.1]
@@ -135,7 +134,6 @@ theorem Om_apply_eq_im_sub_im_sub_sum (p : TYd n r j) :
 theorem Cm_D (p : TYd n r j) : MatchedSourceCoordinate Q o P (.inl (.inr (.inl p))) = im Q (ProductLowerRightBlock Q h j L P p.1.1 p.1.2) := by
   obtain ⟨_, _, _, _, _⟩ := id o
   have hp := p.2
-  have hab : p.1.1.val < p.1.2.val := hp.1
   simp only [MatchedSourceCoordinate, indexMatchingEquiv, Equiv.coe_fn_mk, e21, fD]
   split_ifs with h1
   · rw [negatedCoordinateEquiv_symm_inr, baseFieldCoordEquiv_symm_inr_inl, Yb_apply_outside_box P _ _ hp.1 (by omega), ArtinGaloisProofs.QuadraticExtensionCoordinates.im_delta_mul_embedding]
@@ -145,7 +143,6 @@ theorem Cm_Xhi (p : Fin (j - r) × Fin r) (h1 : ¬ p.1.val < j - 1 - r) (h2 : ¬
     MatchedSourceCoordinate Q o P (.inl (.inl p)) =
       re Q (ProductLowerRightBlock Q h j L P (a0 o) ⟨n - 2 * r + p.2.val, by obtain ⟨_, _, _, _, _⟩ := o; omega⟩) := by
   obtain ⟨_, _, _, _, _⟩ := id o
-  have := p.1.isLt
   simp only [MatchedSourceCoordinate, indexMatchingEquiv, Equiv.coe_fn_mk, e21, fX]
   rw [dif_neg h1, dif_neg h2, negatedCoordinateEquiv_symm_inr, (baseFieldCoordEquiv_symm_inr_inr_inl Q _ _ _).1,
     Yb_apply_in_box P (a0 o) _ (by simp only [a0, Fin.lt_def]; omega) (by simp only [a0]; omega)]

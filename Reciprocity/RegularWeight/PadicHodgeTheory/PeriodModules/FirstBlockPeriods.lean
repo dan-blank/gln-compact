@@ -440,7 +440,6 @@ theorem inv_close {F E : PadicCoeffField p} (u : (OE F)ˣ) (u₀ : (OE E)ˣ) {ε
   rw [e, norm_mul, norm_mul, norm_sub_rev]
   have a1 := norm_coe_integers_le_one₇ (((u⁻¹ : (OE F)ˣ) : OE F))
   have a2 := norm_coe_integers_le_one₇ (((u₀⁻¹ : (OE E)ˣ) : OE E))
-  have a3 := norm_nonneg ((((u : OE F) : Qp p) - ((u₀ : OE E) : Qp p)))
   calc _ ≤ 1 * ‖((u : OE F) : Qp p) - ((u₀ : OE E) : Qp p)‖ * 1 := by gcongr
     _ ≤ ε := by simpa using hu
 

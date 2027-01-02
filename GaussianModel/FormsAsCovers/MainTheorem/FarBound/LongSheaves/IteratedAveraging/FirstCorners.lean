@@ -77,7 +77,7 @@ theorem exists_corners (d least : ℕ) [NeZero d] : ∃ o, ∀ᶠ k : ℕ in atT
   obtain ⟨Y, ⟨y₁, y₂⟩, y₃, y₄⟩ := (((eventually_ge_atTop (C * (2 * C))).and (eventually_ge_atTop (8 * C + 3 + 6 * C₃))).and ((eventually_ge_atTop (2 * C₃ : ℝ≥0)).and (eventually_ge_atTop 6))).exists
   obtain ⟨W, eW⟩ : ∃ W : ℝ≥0, W = (d + 1) * 9 + C₂ * C := ⟨_, rfl⟩
   obtain ⟨D, d₁, d₂, d₃⟩ := ((eventually_ge_atTop 30).and ((eventually_ge_atTop C).and (eventually_ge_atTop (4 * W + 4)))).exists
-  have D1 : 1 ≤ D := d₁.trans' (by simp); have Y0 : 0 < Y := y₄.trans_lt' (by simp); have W0 : 0 < W := by rw [eW]; positivity
+  have D1 : 1 ≤ D := d₁.trans' (by simp); have W0 : 0 < W := by rw [eW]; positivity
   refine ⟨D * (A₀ * Y), by positivity, fun δ pδ m η pη tiny => ?_⟩
   obtain ⟨z, ez⟩ : ∃ z, A₀ * (Y * η) = z := ⟨_, rfl⟩
   have total : D * (A₀ * Y) * η = D * z := by rw [← ez]; ring

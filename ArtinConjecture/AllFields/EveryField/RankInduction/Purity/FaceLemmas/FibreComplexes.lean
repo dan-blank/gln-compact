@@ -22,7 +22,6 @@ theorem up_desc {n} (β : ∀ b, ((tens f).cx.obj P).X (n - b) →ₗ[k] ((tens 
   let _ := f.toAlgebra
   let _ := Module.compHom N f
   have : IsScalarTower A k N := .of_algebraMap_smul fun _ _ => rfl
-  have sm (a : A) (x : N) : a • x = f a • x := rfl
   obtain ⟨F, e⟩ := tensorObj_exists_lift (P := P) (Q := Q) (n := n) fun b => .mk₂ A (fun v w => β b (up f v) (up f w)) (fun _ _ _ => by simp only [map_add, LinearMap.add_apply])
     (fun _ _ _ => by rw [(up f).map_smulₛₗ, map_smul]; rfl) (fun _ _ _ => by simp only [map_add]) fun _ _ _ => by rw [(up f).map_smulₛₗ, map_smul]; rfl
   exact ⟨F.liftBaseChange k, fun b v w => (F.liftBaseChange_one_tmul k _).trans (e b v w)⟩

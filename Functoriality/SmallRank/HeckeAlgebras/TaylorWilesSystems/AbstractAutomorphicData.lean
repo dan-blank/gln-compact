@@ -1281,7 +1281,6 @@ theorem free_idem {A : Type} [CommRing A] [IsLocalRing A] {D : ℕ} (e : Matrix 
     (he : e * e = e) : ∃ (d : ℕ) (C : Matrix (Fin D) (Fin d) A) (R : Matrix (Fin d) (Fin D) A),
       R * C = 1 ∧ C * R = e := by
   set P := LinearMap.range (Matrix.toLin' e)
-  have mem : ∀ x, Matrix.toLin' e x ∈ P := fun x => ⟨x, rfl⟩
   have fix : ∀ y ∈ P, Matrix.toLin' e y = y := by
     rintro _ ⟨x, rfl⟩
     show Matrix.toLin' e (Matrix.toLin' e x) = _

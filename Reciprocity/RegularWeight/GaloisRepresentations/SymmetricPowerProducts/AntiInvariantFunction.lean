@@ -359,7 +359,7 @@ variable (n Bd : ℕ) (q : ℤ)
 def dg (x : ∀ t : Fin (n - 1), Fin (t.val + 1 + 1)) (t : Fin (n - 1)) : ℤ := ((x t : ℕ) : ℤ)
 
 theorem dg_nonneg_and_lt_bet (x : ∀ t : Fin (n - 1), Fin (t.val + 1 + 1)) (t : Fin (n - 1)) : 0 ≤ dg n x t ∧ dg n x t < bet n Bd := by
-  unfold dg bet; have := (x t).isLt; have := t.isLt; omega
+  unfold dg bet; have := (x t).isLt; omega
 
 theorem SS_eq_mul_sum (x : ∀ t : Fin (n - 1), Fin (t.val + 1 + 1)) :
     WeightedIndexSum n Bd x = bet n Bd * ∑ t, dg n x t * bet n Bd ^ (t : ℕ) := by
@@ -798,8 +798,7 @@ theorem exists_antiInvariant_weights {act : X → Γ → X} (ha : IsFreeRightAct
         simp only [Function.comp, DeltaSum]; ring
     rw [fW, fM, multisetSumset_assoc₂]
     exact ⟨rfl, tot_nodup n B q hn (μ x) (h3 x).1 (hBm x)⟩
-  · have hq : q = wθ - e := rfl
-    rw [phs_act_eq_ite ha hs dM]
+  · rw [phs_act_eq_ite ha hs dM]
     unfold clM
     split_ifs with hx
     · refine ⟨μl (sec x) ((eM n).symm (ix H σ (ws act W sec x * σ i))).2, ?_, ?_⟩
@@ -812,8 +811,7 @@ theorem exists_antiInvariant_weights {act : X → Γ → X} (ha : IsFreeRightAct
         have := dl_add_dl_succ n (Bf x) q (((eM n).symm (ix H σ (ws act W sec x * σ i * c))).1 + ε (sec x))
         unfold DeltaSum at this
         linarith
-  · have hq : q = wθ - e := rfl
-    rw [phs_act_eq_ite ha hs dM']
+  · rw [phs_act_eq_ite ha hs dM']
     unfold clW
     split_ifs with hx
     · refine ⟨WeightedIndexSum n (Bf x) ((eW n hn).symm (ix H' σ' (ws act W sec x * σ' i))).2, (SS_nonneg_and_le_setMax _ _ _).1,

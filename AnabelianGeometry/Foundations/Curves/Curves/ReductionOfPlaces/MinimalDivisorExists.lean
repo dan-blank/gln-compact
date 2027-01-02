@@ -38,7 +38,6 @@ theorem RPlaceKEx_pole {f : L} {D : HDiv K L} (hD : IsDivOf K L f D) :
   apply zpow_le_zpow_right_of_le_one₀ h0 ht.1.le
   simp only [PadicSections.O.DivisorPolePart₂, Finsupp.mapRange_apply]
   have := le_max_left (-D W) 0
-  have := le_max_right (-D W) 0
   omega
 
 theorem exists_effective_mem_riemannRochSpace (hP : PadicSections.O.PoleDegreeEqFieldDegree.{0}) [IsAlgClosed K] (hF : IsFunField K L) (g : L) :
@@ -92,7 +91,6 @@ theorem RPlaceKEx_min (S : Submodule K L) (h : ∃ X : HDiv K L, (∀ W, 0 ≤ X
     rw [Finsupp.sum_sub_index (fun _ _ _ => rfl), Finsupp.sum_single_index rfl]
   have hpos : 0 ≤ (X - Finsupp.single W 1).sum (fun _ m => m) := by
     unfold Finsupp.sum; exact Finset.sum_nonneg fun W' _ => hY0 W'
-  have hn1 : 1 ≤ Nat.find hex := by omega
   refine Nat.find_min hex (m := Nat.find hex - 1) (by omega) ⟨_, hY0, hY, ?_⟩
   rw [hsum, hn]
   omega

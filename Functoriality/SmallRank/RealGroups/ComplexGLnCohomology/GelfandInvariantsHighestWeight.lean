@@ -300,7 +300,6 @@ theorem eval_QM_eq_pow_mul_eval_PM_inv (N : Multiset ℂ) {z : ℂ} (hz : z ≠ 
   induction N using Multiset.induction_on with
   | empty => simp [ProdXSubC₂, ProdOneSubMulX₂]
   | cons c N ih =>
-    have e : ∀ (a : ℂ[X]), True := fun _ => trivial
     simp only [ProdXSubC₂, ProdOneSubMulX₂, Multiset.map_cons, Multiset.prod_cons, eval_mul, Multiset.card_cons] at ih ⊢
     rw [ih, pow_succ]
     simp only [eval_sub, eval_X, eval_C, eval_one, eval_mul]

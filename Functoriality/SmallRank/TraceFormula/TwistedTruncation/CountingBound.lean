@@ -85,10 +85,8 @@ theorem cnt : PolynomialLatticeCount := by
   obtain ⟨M, hM0, hM⟩ := bound μ ((RationalLeviTwoPowerGroup E (N := N) ∅).subgroupOf (AdelicLevi₂ E (N := N) ∅)) hα.1 hα.2.1 hα.2.2
     (cl.isCompact_preimage hU) (cl.isCompact_preimage hS)
   set c0 : ℝ := 2 * (A * ((N : ℝ) ^ 2 + 2)) + 3 with hc0
-  have c00 : 0 ≤ c0 := by positivity
   refine ⟨M * c0 ^ N, N, fun T hT => ?_⟩
   set Q : ℝ := T * ((N : ℝ) ^ 2 + 1) with hQ
-  have T0 : 0 < T := by linarith
   have Q0 : 0 ≤ Q := by positivity
   set R : ℕ := ⌈A * (Q + 1)⌉₊ with hR
   let box : Finset (Fin N → ℤ) := Fintype.piFinset fun _ => Finset.Icc (-(R : ℤ)) R

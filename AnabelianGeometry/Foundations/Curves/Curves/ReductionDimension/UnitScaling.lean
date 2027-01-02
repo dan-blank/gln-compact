@@ -57,7 +57,6 @@ theorem reductionSpan_unit_scaling (G : GoodRed E O F Fb) : RDimCut_Scale G := b
     have := (G.res_eq_zero ⟨h, hA⟩).1 h0
     change G.A.valuation h < 1 at this
     rw [hvh] at this; exact lt_irrefl _ this
-  have hcE : c ≠ 0 := fun h0 => hc0 (by rw [h0, map_zero])
   have hmap : L.map (LinearMap.mulLeft E g) = L.map (LinearMap.mulLeft E h) := by
     ext x
     simp only [Submodule.mem_map, LinearMap.mulLeft_apply]

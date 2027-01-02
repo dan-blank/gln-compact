@@ -63,7 +63,6 @@ theorem abs_height_sub_exactHeight_le (H : HtLaws dg C) {g : Matrix ι ι ℚ} {
   have a := H.le_Ht g S Q h p gi fun x => (hg x).1
   have b := H.Ht_le g S Q h p fun x => (hg x).2
   have := mul_le_mul_of_nonneg_left (mu_two_mul (card ι)) C0
-  have := mul_nonneg C0 (mu_nonneg (card ι))
   rw [← two_mul] at a
   rw [hv, abs_le]; constructor <;> linarith
 theorem pos_pi {Q : Form ι} {Q' : Form (ι × ν)} (p : Q.PosDef) (e : ∀ x, Q' x = ∑ q, Q fun i => x (i, q)) : Q'.PosDef := fun x n => by

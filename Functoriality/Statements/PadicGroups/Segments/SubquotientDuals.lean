@@ -153,7 +153,7 @@ theorem up_u : AdmissibleField.UnramifiedLineDominance.UpU := by
     have h1 := hi a; have h2 := hi b
     simp only [om] at l; split_ifs at l with k1 k2 <;> try omega
     have := hm _ _ (h2.2 ‹_›) (fun k => k1 (h1.1 k))
-    simp only [AutomorphicRepresentationsGL.Red.mu]; have : (β.blk b).val < (β.blk a).val := this; omega
+    simp only [AutomorphicRepresentationsGL.Red.mu]; omega
   have hx : ∀ a b, β.blk a = β.blk b → om n c a = om n c b := fun a b e => by
     have h1 := hi a; have h2 := hi b
     rw [e] at h1

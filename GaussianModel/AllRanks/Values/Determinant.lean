@@ -85,7 +85,7 @@ theorem eventually_rks_lt (h : HasMean m) (h' : HasMean m') {s ε : ℝ} (l : s 
   rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_natCast k, ← ENNReal.ofReal_mul (by simp), ← ENNReal.ofReal_mul (by simp),
     ← ENNReal.ofReal_add (by positivity) (by positivity), ENNReal.ofReal_le_ofReal_iff (by positivity)] at this
   rw [div_le_iff₀ (by positivity)] at o
-  have g : 0 < (k : ℝ) * n * (mean m + mean m' - s) := by have := sub_pos.2 l; positivity
+  have g : 0 < (k : ℝ) * n * (mean m + mean m' - s) := by positivity
   refine lt_of_mul_lt_mul_left ?_ g.le
   subst d
   linarith [mul_le_mul_of_nonneg_left o k.cast_nonneg, mul_pos g p]

@@ -36,9 +36,6 @@ theorem riemann_deg_sub_finrank_bddAbove (hF : IsFunField E FE) (hP : PlacesDisc
     have hle : l • P ≤ l • P + C := le_add_of_nonneg_right hC0
     have h2 := (finrank_le_add_deg_sub_deg hP hle (finiteDimensional_riemannRochSpace hF hP _)).2
     rw [CPMove_deg_add] at h2
-    have h1' : (((l + 1) * n : ℕ) : ℤ) ≤
-        (Module.finrank E (PadicSections.K.RiemannRochSubspace₂.RiemannRochSpace₃ (l • P + C)) : ℤ) := by exact_mod_cast h1
-    push_cast at h1'
     linarith
   refine ⟨1 - n + HDiv.deg C, fun A => ?_⟩
   set A1 := DivisorPosPart₃ A with hyp82
@@ -51,7 +48,6 @@ theorem riemann_deg_sub_finrank_bddAbove (hF : IsFunField E FE) (hP : PlacesDisc
   have s2 := (finrank_le_add_deg_sub_deg hP hle2 (finiteDimensional_riemannRochSpace hF hP _)).2
   rw [CPMove_deg_sub] at s2
   have s3 := hlow l
-  have hln : ((l : ℤ) + 1) * n = l * n + n := by ring
   have hn1' : (1 : ℤ) ≤ n := by exact_mod_cast hn1
   have hlnl : (l : ℤ) * 1 ≤ l * n := mul_le_mul_of_nonneg_left hn1' (by positivity)
   have hpos : 0 < Module.finrank E (PadicSections.K.RiemannRochSubspace₂.RiemannRochSpace₃ (l • P - A1)) := by
@@ -90,8 +86,6 @@ theorem riemann_deg_sub_finrank_bddAbove (hF : IsFunField E FE) (hP : PlacesDisc
     exact Subtype.ext (mul_left_cancel₀ (inv_ne_zero hz0) h')
   have := finiteDimensional_riemannRochSpace hF hP A1
   have s5 := LinearMap.finrank_le_finrank_of_injective hφ
-  have s5' : (Module.finrank E (PadicSections.K.RiemannRochSubspace₂.RiemannRochSpace₃ A2) : ℤ) ≤
-      (Module.finrank E (PadicSections.K.RiemannRochSubspace₂.RiemannRochSpace₃ A1) : ℤ) := by exact_mod_cast s5
   rw [divisor_deg_nsmul₄, hdegP] at s2 s4
   linarith
 

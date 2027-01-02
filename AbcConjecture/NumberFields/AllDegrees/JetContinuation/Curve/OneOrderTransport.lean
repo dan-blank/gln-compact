@@ -84,7 +84,6 @@ theorem dist_sq_le {M : FiniteLengthSystem.{0} (JetTheory.Kb p)} (T : Finset (Je
     have s := Finset.sum_le_sum each
     rw [Finset.sum_const, nsmul_eq_mul] at s
     have dg0 : 0 ≤ h.dg := ENNReal.toReal_nonneg
-    have n0 := nrm_nonneg h
     nlinarith [mul_nonneg hm.le hr]
   set u := ((T.card : ℝ≥0)⁻¹) • h
   have nu : nrm u ≤ r := by

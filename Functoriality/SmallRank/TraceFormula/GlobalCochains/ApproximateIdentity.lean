@@ -116,7 +116,6 @@ theorem exists_intertwiner_of_commute_kernels [Nonempty (CochainIndex N δ)] (Z 
   let a0 : CochainIndex N δ := Classical.arbitrary _
   let pr : CH π δ →L[ℂ] π.E := (ContinuousLinearMap.proj a0).comp
     (PiLp.continuousLinearEquiv 2 ℂ (fun _ : CochainIndex N δ => π.E)).toContinuousLinearMap
-  have hpr : ∀ c, pr c = c a0 := fun c => rfl
   let A : π.E →L[ℂ] π.E := pr.comp (Z.comp (sg π a0))
   have hA : ∀ v, A v = Z (sg π a0 v) a0 := fun v => rfl
   have h1 : ∀ (a a' : CochainIndex N δ) (f : GC N → ℂ), Integrable f μ → ∀ v,

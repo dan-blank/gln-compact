@@ -34,7 +34,6 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysi
   intro hb hc _ _ _ _ _ _ _ _ hsp _ hslz cv1 god sa2 hs k _ _ _ m η S a M α w₀ hm hη hz hcard hM hK hIn hL hne
   have C := hc k m
   have fin := (hslz k m hm).1
-  have hMu : IsModulus₂ Set.univ M := ⟨hM.1, hM.2.1, fun v hv => absurd (Set.mem_univ v) hv⟩
   obtain ⟨⟨V, clV, hV⟩, -⟩ := hsp k m η S Set.univ a M hcard
   obtain ⟨Cg, hg⟩ := god k m M α hm hK
   have zi : ∀ w : AdelicBoundedContinuous k m, In η S a w → IsPositiveScalarInvariant w := fun w hw x g => by rw [hw.2.1, hz, one_mul]

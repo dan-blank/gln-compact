@@ -61,8 +61,7 @@ theorem extend_chi (E : Y.Cx H) : extend ν E.obj.chi = ν (Grand.GradedComplexe
 theorem lifted_eq (E : Y.Cx H) (a) : First.lifted ν E a = extend ν (shift a E.obj.chi) := by unfold extend; exact ((exists_extension ν).choose_spec _).symm
 
 theorem isThick_of_below {C} (am : IsAmple (Y.all.rich H) h) (b : Transport.Frame.Below (Y.all.rich H) h C 1 E F) (t : IsThick F) : IsThick E := by
-  have := b.nonneg; have := size_nonneg h F
-  refine (isThick_iff am).2 (squeeze_zero' (.of_forall fun _ => thin_nonneg ..) (g := fun δ => C * (thinAt h δ F + δ * size h F)) ?_
+  have := b.nonneg; refine (isThick_iff am).2 (squeeze_zero' (.of_forall fun _ => thin_nonneg ..) (g := fun δ => C * (thinAt h δ F + δ * size h F)) ?_
     (by simpa using ((t.tendsto am.nef).add ((tendsto_id'.2 nhdsWithin_le_nhds).mul_const (size h F))).const_mul C))
   filter_upwards [Ioo_mem_nhdsGT one_pos] with δ i
   exact thin_le_of (mul_nonneg b.nonneg (gauge_nonneg i.1.le)) fun s u m => by

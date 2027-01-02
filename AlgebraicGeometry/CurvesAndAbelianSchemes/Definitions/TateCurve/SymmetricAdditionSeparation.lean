@@ -228,8 +228,6 @@ theorem pointX_ne_of_addParams_of_psiTwo
 
       have hu'0 : q ^ k * u ≠ 0 := mul_ne_zero (zpow_ne_zero k hq0) h.u_ne_zero
       have hv'0 : q ^ m * v ≠ 0 := mul_ne_zero (zpow_ne_zero m hq0) h.v_ne_zero
-      have hu'pos : (0 : ℝ) < ‖q ^ k * u‖ := norm_pos_iff.mpr hu'0
-      have hv'pos : (0 : ℝ) < ‖q ^ m * v‖ := norm_pos_iff.mpr hv'0
       have hu'lat : OffLattice q (q ^ k * u) := h.offLattice_u.zpow_mul hq0 k
       have hv'lat : OffLattice q (q ^ m * v) := h.offLattice_v.zpow_mul hq0 m
       have hXu' : pointX q (q ^ k * u) = pointX q u := pointX_zpow_mul hq0 k
@@ -471,7 +469,6 @@ theorem symAddHyps_of_sum_diff_of_isAlgClosed [IsAlgClosed K] (hq0 : q ≠ 0) (h
   refine symAddHyps_of_sum_diff_of_exists hq0 hq ?_ hsum hdiff
 
   obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq q (n := 4) (by norm_num)
-  have hqR : ‖q‖ < 1 := by exact_mod_cast hq
   have hz0 : z ≠ 0 := by
     intro h0
     apply hq0

@@ -33,7 +33,6 @@ theorem continuous_diagonal_dg_zero : Continuous (dg 0) := by
 theorem cartan (g : RealGL2) (h : 0 < g.val.det) : ∃ a s r b, g = rot a * dg s r * rot b := by
   obtain ⟨s, hs⟩ : ∃ s, Real.exp (s / 2) ^ 2 = g.val.det :=
     ⟨Real.log g.val.det, by rw [sq, ← Real.exp_add, add_halves, Real.exp_log h]⟩
-  have he := Real.exp_pos (s / 2)
   obtain ⟨r, hr⟩ : ∃ r, Real.exp (s / 2) * Real.sinh r = ‖qq g‖ :=
     ⟨Real.arsinh (‖qq g‖ / Real.exp (s / 2)), by rw [Real.sinh_arsinh]; field_simp⟩
   have p1 : (pp g).re = (g.val 0 0 + g.val 1 1) / 2 := by simp [pp]

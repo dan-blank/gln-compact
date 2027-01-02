@@ -509,7 +509,6 @@ theorem jac_int (hc : Continuous ψ) (hs : Smooth ρ)
       obtain ⟨m', e'⟩ := r ⟨_, m⟩
       simp only [map_mul, Module.End.mul_apply]
       exact ⟨m', by rw [e', e, superdiagonalSum_mul p q, AddChar.map_add_eq_mul, Circle.coe_mul, mul_assoc]⟩
-    have h' : p.val < q.val := h
     have := q.2
     by_cases c : q.val < b + 1
     · have l' : (⟨p, by omega⟩ : Fin (b + 1)) < ⟨q, c⟩ := h

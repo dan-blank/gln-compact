@@ -65,7 +65,6 @@ theorem descent (hl : l.Prime) (he : 0 < e) [CharP κ l] (hFb : ∀ x : κ, IsIn
     ∀ x ∈ Subfield.closure (Set.range (ZarhinThetaJacobians.cK (k := κ) : fixF (κ := κ) hl e → F) ∪ S), t.σ x = x := by
   set K := fixF (κ := κ) hl e
   set F₀ := Subfield.closure (Set.range (ZarhinThetaJacobians.cK (k := κ) : K → F) ∪ S) with hF₀
-  have hcK : ∀ c : K, ZarhinThetaJacobians.cK (k := κ) c = algebraMap K F c := fun c => rfl
   have hcF₀ : ∀ c : K, algebraMap K F c ∈ F₀ := fun c => Subfield.subset_closure (Or.inl ⟨c, rfl⟩)
   have hSF₀ : ∀ z ∈ S, z ∈ F₀ := fun z hz => Subfield.subset_closure (Or.inr hz)
   have htF₀ : ∀ x ∈ F₀, t.σ x = x := by

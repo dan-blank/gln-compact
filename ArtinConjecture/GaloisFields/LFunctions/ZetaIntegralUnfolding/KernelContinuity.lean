@@ -153,7 +153,6 @@ lemma kerAt (X : Setup K N) (l : GL (Fin N) K) (A : X.H × X.H → X.H [⋀^Fin 
 
 theorem kerCont : KerCont := by
   intro K _ _ N X l A B hA hB p hp
-  have ho : IsOpen (X.cone ×ˢ X.cone) := (cone_open X).prod (cone_open X)
   refine (kerAt X l (fun p => A p.1) (fun p => B p.2) p hp ?_ ?_).continuousWithinAt
   · exact ContinuousAt.comp (f := Prod.fst) ((hA.continuousAt ((cone_open X).mem_nhds hp.1))) continuous_fst.continuousAt
   · exact ContinuousAt.comp (f := Prod.snd) ((hB.continuousAt ((cone_open X).mem_nhds hp.2))) continuous_snd.continuousAt

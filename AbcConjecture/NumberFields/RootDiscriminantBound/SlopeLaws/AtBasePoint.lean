@@ -69,7 +69,6 @@ theorem index_bound_div_of_one_place {Lu g σ J Gr lP dO len io X Γ Ψ₁ Ψ₀
   have h2 : Gr * (Lu - lP) * X ≤ dO * X := mul_le_mul_of_nonneg_right hsh hX0
   have h3 : (Gr * lP + Lu) * X ≤ Gr * lP + Lu :=
     mul_le_of_le_one_right (add_nonneg (mul_nonneg hG hlP) hLu) hX1
-  have e1 : Lu * (Gr + 1) * X = Gr * (Lu - lP) * X + (Gr * lP + Lu) * X := by ring
   have key : Lu * (g * σ) * X - Γ * σ * J * X ≤ len - Ψ₁ - Ψ₀ + ε * (σ * J) := by linarith
   refine le_of_mul_le_mul_left ?_ hc
   have eL : σ * J * ((Lu / J * g - Γ) * X) = Lu * (g * σ) * X - Γ * σ * J * X := by field_simp
@@ -130,8 +129,6 @@ theorem slope_err {m : ℕ} (h : K.Nums) (hQ : K.Q = 100 * m ^ 3) :
     have b2 : K.er 2 * K.J ≤ 2 / (K.Q : ℝ) ^ 2 * K.sig * K.J := mul_le_mul_of_nonneg_right b1 hJ.le
     have b3 : 3 * (2 / (K.Q : ℝ) ^ 2) * (K.sig * K.J) ≤ 1 / (1200 * (m : ℝ) ^ 6) * (K.sig * K.J) :=
       mul_le_mul_of_nonneg_right a3 hc.le
-    have e : 3 * (2 / (K.Q : ℝ) ^ 2 * K.sig * K.J) = 3 * (2 / (K.Q : ℝ) ^ 2) * (K.sig * K.J) := by
-      ring
     linarith
   · have b1 : 4 ≤ 2 / (K.Q : ℝ) ^ 2 * (K.sig * K.J) := (div_le_iff₀ hc).1 a2
     have b2 : 2 / (K.Q : ℝ) ^ 2 * (K.sig * K.J) ≤ 1 / (1200 * (m : ℝ) ^ 6) * (K.sig * K.J) :=

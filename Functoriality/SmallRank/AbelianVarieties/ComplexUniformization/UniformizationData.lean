@@ -507,7 +507,6 @@ theorem ex_w (f : c.B →+ p.X.P ℂ) (tor : ∀ y, ∃ n : ℕ, 0 < n ∧ n •
   choose s hs using sj
   obtain ⟨w, -, hw⟩ := lim (Bd.isCompact_comapAdelicLattice c.b) (fun m => m • s (m : c.B)⁻¹) fun m n hm hn =>
     ⟨n • s ((m * n : ℕ) : c.B)⁻¹ - s (m : c.B)⁻¹, (et_zero p).1 (by
-      have : (m : c.B) ≠ 0 := Nat.cast_ne_zero.2 hm.ne'
       have : (n : c.B) ≠ 0 := Nat.cast_ne_zero.2 hn.ne'
       rw [map_sub, map_nsmul, hs, hs, ← map_nsmul, Nat.cast_mul, mul_inv_rev, nsmul_eq_mul, mul_inv_cancel_left₀ this,
         sub_self]), by rw [smul_sub, mul_smul]; abel⟩

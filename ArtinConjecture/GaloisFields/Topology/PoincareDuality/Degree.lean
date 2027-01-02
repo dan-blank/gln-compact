@@ -233,18 +233,6 @@ theorem degree (hS : X.Std) {c : ℝ} {ch : (Fin (Fintype.card X.ι) → X.Z) �
     rw [e]
     refine (map_sum (ArtinGaloisProofs.z6quo.coneActionLinear₂ X g⁻¹) (fun i => t i • (σ i).1) Finset.univ).trans (Finset.sum_congr rfl fun i _ => ?_)
     rw [map_smul, ArtinGaloisProofs.z6quo.coneActionLinear_apply]
-  have hAc : ArtinGaloisProofs.SlabIntegralUnfolding.A X σ ⊆ X.cone := fun y hy => by
-    obtain ⟨t, ht, rfl⟩ := hy.1
-    by_contra h
-    have hne : (Finset.univ : Finset (Fin (Fintype.card X.ι))).Nonempty :=
-      Finset.univ_nonempty_iff.2 (Fin.pos_iff_nonempty.1 (ArtinGaloisProofs.SlabIntegralUnfolding.card_pos X))
-    have hT : 0 < ∑ i, t i := Finset.sum_pos (fun i _ => ht i) hne
-    refine h ?_
-    have := (ArtinGaloisProofs.SlabIntegralUnfolding.cone_convex X).sum_mem (t := (Finset.univ : Finset (Fin (Fintype.card X.ι))))
-      (w := fun i => t i / ∑ i, t i) (z := fun i => (σ i).1) (fun i _ => (div_pos (ht i) hT).le)
-      (by rw [← Finset.sum_div, div_self hT.ne']) fun i _ => hcσ i
-    have := ArtinGaloisProofs.z6quo.smul_cone X hT this
-    simpa [Finset.smul_sum, smul_smul, mul_div_cancel₀ _ hT.ne'] using this
   have hAm : MeasurableSet (ArtinGaloisProofs.SlabIntegralUnfolding.A X σ) := ArtinGaloisProofs.SlabIntegralUnfolding.A_meas X σ
   obtain ⟨C, hC, hC', hAC⟩ := ArtinGaloisProofs.SlabIntegralUnfolding.A_cover X (ArtinGaloisProofs.SlabIntegralUnfolding.card_pos X) σ hcσ
   have hint2 : ∀ g : GL (Fin N) K, IntegrableOn (fun y => bq X q (X.act g⁻¹ y) * (X.detProduct₂ y ^ N)⁻¹) (ArtinGaloisProofs.SlabIntegralUnfolding.A X σ) := fun g =>

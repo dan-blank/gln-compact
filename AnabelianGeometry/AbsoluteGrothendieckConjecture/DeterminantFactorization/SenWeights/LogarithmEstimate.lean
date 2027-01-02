@@ -42,8 +42,6 @@ theorem norm_padicLogSeries_one_add_sub_le (x : ℂ_[p]) (hx4 : ‖x‖ ≤ 1 / 
     linarith
   have h2 : ‖x‖ ^ k ≤ (1 / 4) ^ k := pow_le_pow_left₀ (norm_nonneg _) hx4 _
   have h3 := add_two_mul_quarter_pow_le_two k
-  have hxn : 0 ≤ ‖x‖ := norm_nonneg x
-  have hp1 : 0 ≤ ‖x‖ ^ k := by positivity
   have hk2 : (0 : ℝ) ≤ (k : ℝ) + 2 := by positivity
   calc ‖logOneAddCoeff p (k + 1 + 1)‖ * ‖x‖ ^ (k + 1 + 1)
       = ‖logOneAddCoeff p (k + 1 + 1)‖ * (‖x‖ ^ k * ‖x‖ ^ 2) := by ring

@@ -16,7 +16,6 @@ theorem mulVec_vm_sum_smul {R S : Type} [CommRing R] [CommRing S] (ψ : R →+* 
 theorem eq_of_mulVec_vm_eq {R S : Type} [CommRing R] [CommRing S] (ψ : R →+* S) (hψ : Function.Injective ψ)
     (B : Matrix (Fin r) (Fin r) S) (hB : IsUnit B.det) {w w' : Fin r → R}
     (h : B *ᵥ vectorMapRingHom ψ w = B *ᵥ vectorMapRingHom ψ w') : w = w' := by
-  have hB' : IsUnit B := (Matrix.isUnit_iff_isUnit_det B).2 hB
   have h2 : B⁻¹ *ᵥ (B *ᵥ vectorMapRingHom ψ w) = B⁻¹ *ᵥ (B *ᵥ vectorMapRingHom ψ w') := by rw [h]
   rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul B hB, Matrix.one_mulVec,
     Matrix.one_mulVec] at h2

@@ -87,8 +87,7 @@ theorem HasScales.realisable {K : Type} [Field K] [Algebra ℝ K] {k : Subfield 
       fun j hj => .inr ⟨σ.t, rfl, lg, (all j hj).2 _ (inv_mul_eq_div ..).le⟩, t.trans (mod_cast a.t_le_level), lg, ?_⟩
     · simp only [σ.cap_reading_eq_card_mul_log]; gcongr; exact ab j.zero_le
     · rw [σ.cap_reading_eq_card_mul_log, bd]; gcongr; exact (div_le_iff₀' (by positivity)).1 m
-  · have e0 : 0 ≤ e := nonneg_of_mul_nonneg_left ((Nat.cast_nonneg _).trans dW) (mod_cast d0)
-    have hη : 2 * #(gens W) * log 2 < δ * d * log 2 := by
+  · have hη : 2 * #(gens W) * log 2 < δ * d * log 2 := by
       rw [(sp W fW).card]; gcongr ?_ * _; push_cast at lt; nlinarith [show (0 : ℝ) < d by positivity, show _ ≤ e * d from dW]
     simp only [cap]
     by_cases f : FiniteDimensional k U

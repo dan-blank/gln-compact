@@ -31,7 +31,7 @@ theorem supercuspidal_rep_of_supercuspidal {σ : LocalCorrespondence.Irr x n} (h
     show (1 + RamanujanSelberg.blk u) i j = _
     rw [Matrix.add_apply, RamanujanSelberg.blk, of_apply, dif_neg, add_zero]
     rintro ⟨h1, h2⟩
-    rw [if_pos (Fin.le_def.2 (by omega)), if_neg (fun hj => by have := Fin.le_def.1 hj; omega)] at hij
+    rw [if_pos (Fin.le_def.2 (by omega)), if_neg (fun hj => by omega)] at hij
     omega
 
 theorem lc_act (σ : LocalCorrespondence.Irr x n) (a : σ.V) : IsLocallyConstant fun g : x.G n => σ.π g a := by
@@ -112,7 +112,6 @@ theorem Nice.summable {D : LocalCorrespondence.Ms y} {f : y.G m → ℂ} (h : Ni
 theorem unipotentQuotientIntegral_add₂ {D : LocalCorrespondence.Ms y} {f g : y.G m → ℂ} (hf : Nice D f) (hg : Nice D g) :
     LocalCorrespondence.iwasawaIntegral₂ D (fun h => f h + g h) = LocalCorrespondence.iwasawaIntegral₂ D f + LocalCorrespondence.iwasawaIntegral₂ D g := by
   have := D.haarK m
-  have := LocalCorrespondence.LocalFunctionalEquation.KO_eq_integralGL y m
   have : CompactSpace (RamanujanSelberg.KO y.v m) := by
     rw [LocalCorrespondence.LocalFunctionalEquation.KO_eq_integralGL]; exact inferInstanceAs (CompactSpace (SymplecticTransfer.IntegralGLSubgroup y.v (Fin m)))
   rw [LocalCorrespondence.iwasawaIntegral₂, LocalCorrespondence.iwasawaIntegral₂, LocalCorrespondence.iwasawaIntegral₂, ← hf.summable.tsum_add hg.summable]

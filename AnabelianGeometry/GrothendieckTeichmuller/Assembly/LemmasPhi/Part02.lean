@@ -74,7 +74,6 @@ theorem exists_joined_not_bad (z : TubeAboutPowerCurve D ι) : ∃ w : TubeAbout
     · exact ((continuous_fv₂ ι g).comp (Continuous.prodMk_left z.1.1.2)).continuousAt.eventually_ne (z.1.2 g hg)
     · simp only [eventually_all_finset, eventually_all]
       intro g hg hn
-      have := continuous_polynomial_eval2_complex ι g
       exact ContinuousAt.eventually_lt (f := fun t : ℂ => ‖z.1.1.2 - t ^ d‖)
         (g := fun t : ℂ => ‖g.eval₂ ι t - t ^ d‖) (by fun_prop) (by fun_prop) (z.2 g hg hn)
   obtain ⟨r, hr, h⟩ := Metric.eventually_nhds_iff_ball.1 ev
@@ -130,7 +129,6 @@ theorem exists_up_norm_lt_of_inn (sq : SquarePathsHomotopic) {t g} (h : n.IsInne
   set c := ε / (ε + C) with hc
   have c0 : 0 < c := by positivity
   have c1 : c * (ε + C) = ε := by rw [hc]; field_simp
-  have c2 : c ≤ 1 := by rw [hc, div_le_one (by positivity)]; linarith
   have key : ∀ s k : unitInterval,
       DiscMeetsSingleCurve D ι (om K d) (t s) (t s ^ d) ‖((1 - k * (1 - c) : ℝ) : ℂ) * w s‖ := fun s k => by
     have k0 := k.2.1

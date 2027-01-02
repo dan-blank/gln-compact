@@ -77,7 +77,6 @@ theorem good_lower (x0 : 0 < x) (y : F Y) (m : Bdl M) (u0 : 0 ≤ u) (l : v ≤ 
   filter_upwards [good_moved h x0 y M δ0, (isFrame h x).mem] with P ⟨B, b, i, d, rB, d', ev, _, H⟩ a S s
   have tw := hc ▸ le_ht_twist m b i (Bdl.sup (h.neutral s).1 b) le_sup_right u v x
   have fs := h.le s
-  have l' := sub_nonneg.2 l
   have e₀ : -(δ * P.r * |c|) ≤ (1 - rk B - P.r) * c := (abs_le.1 (by rw [abs_mul]; gcongr)).1
   have e₁ := excess_sup_le₂ (h.emb S) B (M ⊔ B)
   have e₂ := excess_triangle₄ (h.emb S) (h.emb (Y ⊔ P.A)) (M ⊔ B)

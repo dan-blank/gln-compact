@@ -156,7 +156,6 @@ theorem exists_pole_order_on_disc (ρ : ℝ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (
         have := h2.trans (max_le h3 le_rfl)
         linarith
     obtain ⟨e, he⟩ : ∃ e, dx = 2 * e := ⟨dx / 2, by omega⟩
-    have hdy3 : dy = 3 * e := by omega
     refine ⟨e, fun n hn => lt_of_le_of_lt (tx n (by omega)) hρ1,
       fun n hn => lt_of_le_of_lt (ty n (by omega)) hρ1, fun _ => ?_⟩
     have := lx (by omega)

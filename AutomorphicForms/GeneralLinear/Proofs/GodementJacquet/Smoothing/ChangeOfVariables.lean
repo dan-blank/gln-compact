@@ -55,7 +55,6 @@ theorem bd (h2 : ConverseTheoremPreliminaries.St_r2) {χ : ℕ → ℝˣ → ℂ
   have hC'0 : 0 ≤ C' := by positivity
   obtain ⟨K, hK⟩ := GeneralLinearForms.GodementJacquet.ConvolutionRealPlace.exists_iwasawa_factor_bound h2 hm C' (n := n)
   set D : ℝ := n.factorial * C' ^ n with hD
-  have hD0 : 0 ≤ D := by positivity
   refine ⟨max K 0 * D ^ n * max Mκ 0, C', by positivity, fun f hf B hB x h hh => ?_⟩
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB [] le_rfl 1 tinv_real_one)
   by_cases h0 : κ (uv (h.inv * of x)) = 0

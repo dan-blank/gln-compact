@@ -222,7 +222,6 @@ theorem perTheta (hvd : d.Valid) (hR : d.Rest) (S : Fin r ⊕ Fin n → Finset B
           mul_le_mul (mul_le_mul_of_nonneg_left e4 h0) e5 (norm_nonneg _)
             (mul_nonneg h0 (mul_nonneg (pow_nonneg hKw _) (Finset.prod_nonneg fun a _ => hw0 _)))
       _ = Prod ξ * (Km * Kw ^ m) := by simp only [hPartsDef24]; ring
-  have hBp0 : 0 ≤ Bp := zero_le_one.trans hBp
   have hbd : 0 ≤ Bp ^ (m * m + m) * Bp ^ (r + n) * (Fintype.card (Set (Fin m) → Fin 4) : ℝ) * (2 * κ₀) ^ m := by positivity
   have h1 : ‖∑ᶠ (κ : Fin m → Kind B) (_ : (∀ a, IsAdmissibleKind W c i M (κ a)) ∧ ∑ a, kindRank (κ a) ≤ c.R),
       ∫ t in Set.univ.pi fun a => rng W c i (κ a), diagramIntegrand W c i e₁ a₀ med lg d (fun a => pt W i M (κ a) (t a)) α‖ₑ ≤

@@ -211,7 +211,6 @@ theorem lattice {S : Set (Pl L)} (e : below i ⁻¹' T = S) (u : IsUnram C S) {a
   choose c _ hc using st
   let χ (σ : C) : 𝓞 L →+* integralFiniteAdeles₈ L := (((algebraMap L (Af L)).comp (algebraMap (𝓞 L) L)).codRestrict _ ArtinSoluble.Z.K.Ad.alg_mem).comp
     (RingOfIntegers.mapRingHom (gal L σ))
-  have hχ σ y : (χ σ y).1 = algebraMap L _ (σ • (y : L)) := rfl
   let X (y : Fin N → 𝓞 L) := ∑ σ, (c σ).val * diagonal fun k => χ σ (y k)
   have hX y k l : avg C (part Sᶜ a) (fun k => (y k : 𝓞 L)) k l = (integralFiniteAdeles₈ L).subtype (X y k l) := by
     simp only [h.avg_part _ e', ← hc, X, Matrix.sum_apply, mul_diagonal, map_sum]; rfl

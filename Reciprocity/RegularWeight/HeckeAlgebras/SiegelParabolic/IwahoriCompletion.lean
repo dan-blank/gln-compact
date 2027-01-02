@@ -715,7 +715,7 @@ theorem prA_mem_prodGL_of_mem_unitaryLevelFamily (hL : Classicality.IsLoc Lc pv 
       · rw [dblk]
         refine h0.2 _ _ ?_
         rw [Fin.lt_def, siegelIndex_inr_val, siegelIndex_inr_val]
-        have := a.isLt; have := b.isLt; simp only [Fin.val_rev]
+        simp only [Fin.val_rev]
         rw [Fin.lt_def] at hab
         omega
   · by_cases hS : w ∈ S

@@ -98,7 +98,6 @@ theorem solution
   have hskf : sk ≫ fk = 𝟙 _ := by rw [hsk, hfk, pullback.lift_snd]
   set zK : Spec (CommRingCat.of K) ⟶ pullback fk κ := pullback.lift (κ ≫ sk) (𝟙 _)
     (by rw [Category.assoc, hskf, Category.comp_id, Category.id_comp]) with hzK
-  have hzKf : zK ≫ fK = 𝟙 _ := by rw [hzK, hfK, pullback.lift_snd]
   have hzKp : zK ≫ p = κ ≫ sk := by rw [hzK, hp, pullback.lift_fst]
 
   have : Subsingleton ↥(Spec (CommRingCat.of k)) := by show Subsingleton (PrimeSpectrum k); infer_instance

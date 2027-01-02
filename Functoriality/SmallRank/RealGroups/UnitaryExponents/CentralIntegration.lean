@@ -304,12 +304,10 @@ theorem key (hD : IsRationalFundamentalDomain 0 μ DN) (hn : 0 < n) (mΦw : Meas
   have lΦ2 : IsLeftInvariantUnder₂ (Zs w) (Φ2 (n := n) Φ') := leftInvariant_leftInvarianceSetComplex w (fun γ hγ g => Φ2_rat w hΦ hn hγ g) (fun u g => Φ2_z w hΦ hn u g)
   have lq : IsLeftInvariantUnder₂ (Zs w) (qq w (n := n) (σ - τ)) := leftInvariant_leftInvarianceSetComplex w (fun γ hγ g => qq_rational_mul_complexPlace w hn _ hγ g) (fun u g => qq_zw_mul_complexPlace w _ u g)
   have lH1 : IsLeftInvariantUnder₂ (Zs w) H1 := ((lHs σ).mul lΦ2).mul (lhw _)
-  have lH2 : IsLeftInvariantUnder₂ (Zs w) H2 := ((lHs σ).mul lΦ2).mul (lhw _)
   have lWt : IsLeftInvariantUnder₂ (Zs w) Wt := (lHs σ).mul lΦ2
   have kFs : IsRightInvariantUnder₄ (jC w) (LocalHarmonicAnalysis.Lr.MaximalCompactGL ℂ n) Fs := fun k hk x => by simp only [Fs, compactAverageNormSqComplex_mul_jC w W hk]
   have kGs : IsRightInvariantUnder₄ (jC w) (LocalHarmonicAnalysis.Lr.MaximalCompactGL ℂ n) Gs := fun k hk x => by simp only [Gs, compactAverageNormSqComplex_mul_jC w W' hk]
   have kH1 : IsRightInvariantUnder₄ (jC w) (LocalHarmonicAnalysis.Lr.MaximalCompactGL ℂ n) H1 := fun k hk x => by simp only [H1, Hs_K w hn σ hk, Phi2_mul_jC w hΦ hn, radialWeight_mul_maximalCompact w hn _ hk]
-  have kH2 : IsRightInvariantUnder₄ (jC w) (LocalHarmonicAnalysis.Lr.MaximalCompactGL ℂ n) H2 := fun k hk x => by simp only [H2, Hs_K w hn σ hk, Phi2_mul_jC w hΦ hn, radialWeight_mul_maximalCompact w hn _ hk]
   have kWt : IsRightInvariantUnder₄ (jC w) (LocalHarmonicAnalysis.Lr.MaximalCompactGL ℂ n) Wt := fun k hk x => by simp only [Wt, Hs_K w hn σ hk, Phi2_mul_jC w hΦ hn]
   have kq : IsRightInvariantUnder₄ (jC w) (LocalHarmonicAnalysis.Lr.MaximalCompactGL ℂ n) (qq w (σ - τ)) := fun k hk x => qq_mul_jC_of_mem_KU w _ hk x
   have hWW : ∀ x, Wt x ^ 2 ≤ H1 x * H2 x := fun x => le_of_eq (by

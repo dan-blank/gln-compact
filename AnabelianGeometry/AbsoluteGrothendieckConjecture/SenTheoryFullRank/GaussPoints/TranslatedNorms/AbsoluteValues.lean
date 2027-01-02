@@ -176,8 +176,6 @@ theorem exists_lt_one_and_one_lt_of_absValue_ne (h : agreeingAbsoluteValuesHyp F
     · rw [map_div₀, div_lt_one pc]; exact hc1
     · rw [map_div₀, ← h.agree i j c hcF, one_lt_div pc]; exact hc2
   · obtain ⟨c, hcF, hc1, hc2⟩ := h.dense i _ _ pj hgt
-    have hc0 : c ≠ 0 := by rintro rfl; simp at hc1; linarith
-    have pc := (w i).pos hc0
     refine ⟨c / x, ?_, ?_⟩
     · rw [map_div₀, div_lt_one pi]; exact hc2
     · rw [map_div₀, ← h.agree i j c hcF, one_lt_div pj]; exact hc1
@@ -256,8 +254,6 @@ theorem exists_eq_one_and_forall_ne_lt_one (h : agreeingAbsoluteValuesHyp F w) (
   have hz0 : z ≠ 0 := by rintro rfl; rw [map_zero] at hzi; linarith
   have hi1 : w i 1 < w i z := by rw [map_one]; exact hzi
   have hzi' := isUltrametricAbsoluteValue_eq (h.na i) hi1
-  have h10 : 1 + z ≠ 0 := by
-    intro h0; rw [h0, map_zero] at hzi'; linarith
   refine ⟨z / (1 + z), ?_, fun j hj => ?_⟩
   · rw [map_div₀, hzi', div_self ((w i).pos hz0).ne']
   · have hj1 := hzJ j (Finset.mem_erase.2 ⟨hj, Finset.mem_univ j⟩)

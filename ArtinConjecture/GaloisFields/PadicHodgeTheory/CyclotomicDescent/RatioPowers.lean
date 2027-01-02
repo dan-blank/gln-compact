@@ -66,7 +66,6 @@ theorem inV'_mul_inV {z x a : Fl p} (hz : IsZeta z) (hx : MemFractionalPowerSpan
   rw [e]; exact hN.mul_right _
 
 theorem σ_pi {z : Fl p} (hz : IsZeta z) {h : Γ p} (hh : chi h = 1) : σF h (piT z) = piT z := by
-  have := ArtinGaloisProofs.CyclotomicDescentTrace.sigmaF_zr_eq_of_chi_eq_one hz 0 h hh
   rw [← iterateFrobeniusEquiv_symm_sub_one_pow, map_pow]
   have e : (iterateFrobeniusEquiv (Fl p) p 1).symm (z - 1) = zr z 1 - 1 := by
     unfold zr; rw [map_sub, map_one]

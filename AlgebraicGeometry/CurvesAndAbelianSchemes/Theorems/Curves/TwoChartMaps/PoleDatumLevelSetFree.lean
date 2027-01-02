@@ -674,8 +674,6 @@ theorem isLocalization_away_baseChange {U W : C.Opens} (hU : IsAffineOpen U) (f 
   have : IsScalarTower R Γ(C, U) Γ(C, W) := IsScalarTower.of_algebraMap_eq fun r =>
     ((Scheme.TwoAffineOpenCover.restrictAlgHom c hW).commutes r).symm
   have : IsLocalization.Away f Γ(C, W) := isLocalization_away_of_eq_basicOpen hU f hW h
-  have hρ : Scheme.TwoAffineOpenCover.restrictAlgHom c hW = IsScalarTower.toAlgHom R Γ(C, U) Γ(C, W) := by
-    ext x; rfl
   let alg : Algebra (L ⊗[R] Γ(C, U)) (L ⊗[R] Γ(C, W)) :=
     (Algebra.TensorProduct.map (AlgHom.id L L)
       (Scheme.TwoAffineOpenCover.restrictAlgHom c hW)).toRingHom.toAlgebra

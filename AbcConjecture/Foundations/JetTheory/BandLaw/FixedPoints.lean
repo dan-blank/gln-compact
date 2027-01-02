@@ -76,7 +76,6 @@ theorem keptAll_off {y : W.M.F} (hy : LivesOffEvenAndOddNames p j y) : O.Z.KeptA
     exact (inner_eq_zero_of_inN_of_livesOn (disj _) (hyperplanePoint_inN_and_livesOn h hG hφ).1 on hI).ge.trans (O.inner_le_inner_gr _ _)
 
 theorem opp_Gop (g : FinitaryGLZModPow p j) (i : ℕ) : Fil.Opp (O.G' (fr g i)) (O.Gop g i) := by
-  have hG' := G_basic h hG (reduceVecModP_fr_ne g i)
   have admV : Adm (StandardFrameSum G) (StandardFrameSum G) := (adm_box (StandardFrameSum G) 0).congr (Eventually.of_forall fun _ => zero_box _)
   have e : ∀ᶠ n in atTop, StandardFrameSum G n = FrameBlockSum G g ((Finset.range n).erase i) ⊞₂ G.up (j + 1) (fE (fr g i)) :=
     (V_split h hG g i).mono fun _ hn => hn.trans (box_comm _ _)

@@ -57,7 +57,6 @@ theorem u4_of_pm_t4_tu_hs (pm : AssemblyPremises) (h4 : T4) (htu : TubeProperty)
   obtain ⟨-, -, -, s1, s2, s3⟩ := S _ dH
   have d1 : (h * k * z * (h * k)⁻¹ * c⁻¹).1 = 1 := by simp [p1, c1, z1, mul_assoc]
   have d2 : (h * k * z * (h * k)⁻¹ * c⁻¹).2.1 = 1 := by
-    have ne : (⟨X ^ d + 1, m3⟩ : D.Gr) ≠ ⟨X ^ d, m2⟩ := by simp
     obtain ⟨⟨w, hw⟩, W⟩ := l.p3.wd.2 (Option D.Gr) none (some ⟨_, m2⟩) (some ⟨_, m3⟩) (some ⟨_, m2⟩)
       (by simp) (by simp)
     have tn := e4.hn.1 ⟨_, m2⟩ rfl

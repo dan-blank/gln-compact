@@ -157,7 +157,6 @@ theorem der_euler_ne {ρ : MatRep F.G (Fin n) O} {φ : F.G} (h0 : (ρ φ).charpo
   rw [Matrix.eval_charpoly]
   have : Matrix.scalar (Fin n) (χ φ : O) - ρ φ = (χ φ : O) • e.mapMatrix (1 - ρ.twistBy (toG T) φ) := by
     ext i j
-    have k : (χ φ : O) * (χ⁻¹ φ : O) = 1 := by simp [MonoidHom.inv_apply]
     simp [AlgHom.mapMatrix_apply, MatRep.twistBy_apply, he0, Matrix.one_apply, Matrix.diagonal_apply, mul_sub, ← mul_assoc]
   rw [this, Matrix.det_smul, h, mul_zero]
 

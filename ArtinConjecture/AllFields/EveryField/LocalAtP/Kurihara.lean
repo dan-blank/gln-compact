@@ -239,7 +239,6 @@ theorem Γ_map (f : R →ₐ[E.κ] R') : τ.Γ χ (x.map f).sol.mat α = f.toLin
 
 theorem Γ_sub (j : Fin n) (t : x.sol.t j = 0) (r : IsRoot τ.q ((x.pt.comp (subSolutionHom O D n 0 j)).comp (plainDataHom O D j)) α) :
     τ.Fits χ (x.pt.comp (subSolutionHom O D n 0 j)) α ∧ τ.Γ χ x.sol.mat α = τ.Γ χ (x.comp (subSolutionHom O D n 0 j)).sol.mat α := by
-  have hk : j.1 ≤ n := j.2.le
   have lT : S ≤ τ.T := le_sup_right.trans τ.le.le
   have l' : τ.T ≤ τ.T' := τ.le'.le
   obtain ⟨B, _, _, _, _, y, _, ρ, ρ₁, hρ, hρ₁, e, eS, ef, ef₁, split⟩ := ArtinAllFieldsProofs.KuranishiAtP.c3_sub_family k lT τ.ne x l j t

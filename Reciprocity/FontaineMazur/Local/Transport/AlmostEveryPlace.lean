@@ -211,7 +211,6 @@ theorem ae_frequently_stable (hq : q.Prime) {N : ℕ → Level Ω} (mild : T.IsM
     obtain ⟨φ, d, degree, h⟩ := exists_u_eq_mul_log_of_returns (kernel hv) compares
     obtain ⟨W, hW, h⟩ := eventually_smallSets.1 h
     obtain ⟨A, sub, band, part, nice, excess⟩ := typical W hW
-    have w0 := margin_nonneg k
     let r (a : ℕ) := 1 + 2 * margin k * (m + 1 - a)
     have range (a : ℕ) (le : a ≤ m + 1) : 1 ≤ r a ∧ r a ≤ 1 + √k := by
       have : (a : ℝ) ≤ m + 1 := mod_cast le

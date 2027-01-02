@@ -11,7 +11,6 @@ variable {ℓ : ℕ} [hℓ : Fact ℓ.Prime] {ι : Type} [Fintype ι] [Decidable
 
 theorem unit_pos (h : 0 < s) : 0 < unit ℓ ι n s := by
   have := hℓ.out.pos
-  have := Fintype.card_pos (α := Tors ℓ ι n)
   unfold unit; positivity
 
 theorem card_mul : Fintype.card (Tors ℓ ι n) * s = ℓ ^ Fintype.card ι * unit ℓ ι n s := by
@@ -74,7 +73,6 @@ theorem sum_le {f : Tors ℓ ι n → ℕ → ℝ} {α β : ℝ} (hn : n ≠ 0) 
     (div_nonneg hs.le q.cast_nonneg)).trans ?_
   simp only [sum_add_distrib, ← mul_sum, ← sum_mul, sum_boole, sum_const, card_range, card_univ, nsmul_eq_mul]
   have w := card_window (grid G q s).m L hq hη
-  have u := unit_pos (ℓ := ℓ) (ι := ι) (n := n) hs
   rw [mul_add, mul_add]
   refine add_le_add ?_ (le_of_eq ?_)
   · grw [w]; rw [← card_cls hn]; exact le_of_eq (by field_simp)

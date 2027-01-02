@@ -23,7 +23,7 @@ theorem exists_length [Monoid G] (M : Cochain P G) (m : ℕ) :
       ⟨insert 1 (Finset.univ.image fun p : _ × _ × W => M p.1 p.2.1 * p.2.2), by simp,
         fun i j g h => Finset.mem_insert_of_mem (Finset.mem_image.2 ⟨(i, j, ⟨g, h⟩), by simp, rfl⟩)⟩
     refine ⟨W', fun g => if g ∈ W' then l g else m + 1, by simp [*], by grind, by grind, fun i j g => ?_⟩
-    have := step i j g; have := le g; have := out g; have := h i j g
+    have := step i j g; have := out g; have := h i j g
     grind
 
 abbrev Sums (G : Type) := lp (fun _ : G => ℂ) 1

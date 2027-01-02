@@ -126,7 +126,7 @@ theorem nodes_mix (h : Par p η l) {α : ℝ} (hα : 2 * Real.exp (wd η) / k �
   · have same : nrm (x v) ^ 2 = nrm ((lo η l).toNNReal •
         lab (mix (T.G j) (T.G (j + 1)) α) (T.G j) E₁ E₂ (node p s)) ^ 2 := by
       rw [hx, label, nrm_smul, nrm_smul, mul_pow, mul_pow, nrm_label isNormalPoint₂ low.eqv hE, nrm_label isNormalPoint₂ low.eqv hE, loNNReal]
-    have gap : 0 ≤ 2 * k * lo η l * (hi η l - lo η l) := by have := sub_nonneg.2 lohi; positivity
+    have gap : 0 ≤ 2 * k * lo η l * (hi η l - lo η l) := by positivity
     rw [mul_pow, same, norm]
     nlinarith [mul_le_mul_of_nonneg_left hα₁ gap, pow_le_pow_left₀ lo₀ lohi 2]
   · obtain ⟨npt₁, -, -⟩ := T.mix_normalPoint j hj (α - (k : ℝ≥0)⁻¹) (tsub_le_self.trans le)

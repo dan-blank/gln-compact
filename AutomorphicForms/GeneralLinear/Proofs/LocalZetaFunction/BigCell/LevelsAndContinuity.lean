@@ -97,17 +97,17 @@ theorem uni_mem (hq : 2 ≤ q v) {r : ℤ} {J : Subgroup (GL (Fin (i + 1)) (v.ad
   rw [hJ]
   constructor
   · rintro ⟨-, h⟩ p
-    have hp : p.1.1 < p.1.2 := by have := p.2.1; have := p.2.2; exact Fin.lt_def.2 (by omega)
+    have hp : p.1.1 < p.1.2 := by exact Fin.lt_def.2 (by omega)
     have := h p.1.1 p.1.2 hp
     rw [uni_apply, if_neg hp.ne, zero_add, blk_apply, dif_pos p.2] at this
-    have e : (p.1.1.val : ℤ) = 0 := by have := p.2.1; omega
+    have e : (p.1.1.val : ℤ) = 0 := by omega
     rwa [e, sub_zero] at this
   · intro h
     refine ⟨uni_uni x, fun a b hab => ?_⟩
     rw [uni_apply, if_neg hab.ne, zero_add, blk_apply]
     split_ifs with hh
     · have := h ⟨(a, b), hh⟩
-      have e : (a.val : ℤ) = 0 := by have := hh.1; omega
+      have e : (a.val : ℤ) = 0 := by omega
       rwa [e, sub_zero]
     · rw [norm_zero]; exact zpow_nonneg (by linarith) _
 

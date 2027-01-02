@@ -67,7 +67,6 @@ theorem main : FiniteTemperedness.RecurrenceSequenceGrowth := by
   have a1 : aeval sh p a = 0 := funext fun j => by
     rw [ev_sh p h2.le]
     simpa [a, add_assoc] using h3 (k₀ + j) (by omega)
-  have Q0 : Q ≠ 0 := by rintro rfl; exact q1 0 (by simpa using hr) (by simp)
   have a2 : aeval sh (X ^ (j₁ - k₀).toNat * Q.reverse) a = 0 := funext fun j => by
     rw [map_mul, Module.End.mul_apply, aeval_X_pow, sh_pow, ev_sh _ Q.reverse_natDegree_le, ← Finset.sum_range_reflect, Pi.zero_apply,
       ← q2 (k₀ + j + (j₁ - k₀).toNat + Q.natDegree) (by omega)]

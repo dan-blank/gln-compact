@@ -83,7 +83,6 @@ theorem exists_contact_le : ∃ C : ℕ, ∀ {K : Type} [Group K] [SheetGroup K]
   have x0 : 0 ≤ x := by simpa using (one_le_pow₀ M1).trans far
   have logM := log_nonneg M1
   have θ0 : 0 < 1 / M ^ 16 := by positivity
-  have θ1 : 1 / M ^ 16 ≤ 1 := div_le_one_of_le₀ (one_le_pow₀ M1) (by positivity)
   have short : 1 / M ^ 32 ≤ 1 / 10 := by gcongr; linarith [self (j := 32) (by omega)]
   have thin := mul_le_mul_of_nonneg_left short θ0.le
   have four := self (j := 4) (by omega)

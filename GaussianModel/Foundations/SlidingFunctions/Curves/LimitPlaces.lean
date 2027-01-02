@@ -113,7 +113,7 @@ theorem sharp_copy (s : Span L' L) (div : ∀ p, ∃ U, s.i.div U = D'.div p ∧
       (t₁ (a / D.ord p v) o o' m') (H.mono fun y H => by simp only [← mul_div_assoc, excessUpToDepth, ← integral_const_mul, H.twist x o o' m m'])
     simpa [← mul_div_assoc, pos.ne'] using this
   have co : Continuous fun u => ∫ z, Z.exp z * φ z * α (z * u) := continuousOn_univ.1 (continuousOn_integral_of_compact_support o.compact
-    (Continuous.continuousOn (by have := Z.continuous_exp; fun_prop)) fun _ z _ h => by simp [image_eq_zero_of_notMem_tsupport h])
+    (Continuous.continuousOn (by fun_prop)) fun _ z _ h => by simp [image_eq_zero_of_notMem_tsupport h])
   have := tendsto_nhds_unique_of_eventuallyEq ((t₁ (d * Real.log p) o o' m).const_sub (d * Real.log p * mass α))
       (((co.tendsto _).comp lim).const_mul (Real.log p)) <| by
     filter_upwards [H, lim.eventually (eventually_zpow (IsCompact.mul (IsCompact.inv o.compact) o'.compact) ((C.pos_frob (p, v)).symm ▸ P))] with x H near

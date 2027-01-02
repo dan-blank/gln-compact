@@ -26,7 +26,6 @@ theorem field_even_plain (H : HtLaws dg C) {κ : Type} [Fintype κ] (S : A.M.Sub
     linarith [euclideanForm_nonneg x]
   rw [H.scale S _ r hS euclideanForm_posDef] at h1 h2
   have := length_le_mu S
-  have := mu_nonneg (card κ)
   have e : (Obj.plain S).len dg r = HeightForForm dg S (euc κ + Real.exp (2 * r) • normSqForm (1 : Matrix κ κ ℝ)) -
     HeightForForm dg S (euc κ) := rfl
   rw [e, abs_le]; constructor <;> linarith
@@ -85,7 +84,6 @@ theorem field_even (F : FormLaws) (T : TauLaws dg) (H : HtLaws dg C) (K : ChartL
   have kk : ∀ τ, (1 + if ab τ then Real.exp r ^ 2 / 2 else 0) ≤ 16 * ‖τ α‖ ^ 2 ∧
       ‖τ α‖ ^ 2 ≤ 16 * (1 + if ab τ then Real.exp r ^ 2 / 2 else 0) := fun τ => by
     obtain ⟨b1, b2⟩ := b τ
-    have n0 := norm_nonneg (τ α)
     by_cases c : ab τ
     · rw [show wt τ = r from if_pos c] at b1 b2
       rw [if_pos c]

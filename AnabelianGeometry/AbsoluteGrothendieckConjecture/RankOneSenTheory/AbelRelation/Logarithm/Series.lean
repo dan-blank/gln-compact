@@ -27,7 +27,6 @@ theorem scaledLogCoeff_norm_le (k : ℕ) : ‖scaledLogCoeff p k‖ ≤ ((k : �
   unfold scaledLogCoeff
   rw [norm_div, norm_mul, norm_pow, norm_pow, norm_neg, norm_one, one_pow, one_mul,
     Padic.norm_p, div_le_iff₀ hpos, inv_pow]
-  have hk : (0 : ℝ) < (k : ℝ) + 1 := by positivity
   calc ((p : ℝ) ^ k)⁻¹ = ((k : ℝ) + 1) * ((p : ℝ) ^ k)⁻¹ * ((k : ℝ) + 1)⁻¹ := by
         field_simp
     _ ≤ ((k : ℝ) + 1) * ((p : ℝ) ^ k)⁻¹ * ‖((k : ℚ_[p]) + 1)‖ :=

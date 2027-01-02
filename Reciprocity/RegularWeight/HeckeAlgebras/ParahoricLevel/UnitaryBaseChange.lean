@@ -511,7 +511,6 @@ theorem core (hP : ChangeOfWeight.T.LiftingWithWeightChange) (hA : SemistableCom
     ∃ (L : Fld) (_ : NumberField L) (π : Cusp L (Fin (n₀ * m))) (wt : (L →+* ℂ) → Fin (n₀ * m) → ℤ),
       DeRhamReciprocity.Ext K L Y ∧ IsAttachedHalfExponent π ι (hf (n₀ * m)) R ∧ π.Wt wt ∧ ChangeOfWeight.T.WeightMatchesHodgeTate ι L (hf (n₀ * m)) μ wt := by
   have : FiniteDimensional ℚ K := fK.1.fd
-  have irrK : Irr (Gal K) (gen R') := FramedDeformation.IrreducibleOfSpan.irr_of_span (S := DeRhamReciprocity.RegularElements K R') (fun x hx => hx.1.1) span.2
   obtain ⟨repR', BA, hBA⟩ := aut.att
   obtain ⟨Cμ, hCμ⟩ := DeRhamWeightBounds.mu_bdd rep drR
   obtain ⟨Cμ', hCμ'⟩ := DeRhamWeightBounds.mu_bdd repR' drR'
@@ -755,7 +754,6 @@ theorem corePhi (hP : ChangeOfWeight.T.LiftingWithWeightChange) (hA : Semistable
     ∃ (L : Fld) (_ : NumberField L) (π : Cusp L (Fin (n₀ * m))) (wt : (L →+* ℂ) → Fin (n₀ * m) → ℤ),
       DeRhamReciprocity.Ext K L Y ∧ IsAttachedHalfExponent π ι (hf (n₀ * m)) R ∧ π.Wt wt ∧ ChangeOfWeight.T.WeightMatchesHodgeTate ι L (hf (n₀ * m)) μ wt ∧ Φ L π := by
   have : FiniteDimensional ℚ K := fK.1.fd
-  have irrK : Irr (Gal K) (gen R') := FramedDeformation.IrreducibleOfSpan.irr_of_span (S := DeRhamReciprocity.RegularElements K R') (fun x hx => hx.1.1) span.2
   obtain ⟨repR', BA, hBA⟩ := aut.att
   obtain ⟨Cμ, hCμ⟩ := DeRhamWeightBounds.mu_bdd rep drR
   obtain ⟨Cμ', hCμ'⟩ := DeRhamWeightBounds.mu_bdd repR' drR'

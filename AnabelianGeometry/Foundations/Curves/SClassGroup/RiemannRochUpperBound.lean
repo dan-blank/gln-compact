@@ -67,8 +67,6 @@ theorem finrank_riemannRochSpace_le_deg_add_one₂ (hF : IsFunField ka K) (hfd :
     have h2 := finrank_riemannRochSpace_add_nsmul_single_le hF hfd a b.toNat f
     rw [e] at ⊢
     rw [divisor_deg_add₁₅, divisor_deg_nsmul₃, divisor_deg_single₈]
-    have h2' : (Module.finrank ka (LSp (f + b.toNat • Finsupp.single a (1 : ℤ))) : ℤ) ≤
-        Module.finrank ka (LSp f) + (b.toNat : ℤ) * a.deg := by exact_mod_cast h2
     rw [one_mul]
     linarith
 

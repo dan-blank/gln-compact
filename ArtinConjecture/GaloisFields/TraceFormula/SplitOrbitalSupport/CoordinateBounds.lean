@@ -30,7 +30,6 @@ theorem pB (hr : r ≤ n) (p : QL.UpperTriangularTailIndex n r) :
     bB p = (Q.splitUnipotentSection n r bA bB Z * upperLeftBlockEmbed n a * Q.nUp n r r z) ⟨r + p.1.1.val, by omega⟩ ⟨r + p.1.2.val, by omega⟩ := by
   have h1 : p.1.1 < p.1.2 := p.2.1
   have h1' : p.1.1.val < p.1.2.val := h1
-  have h2 : n - 2 * r ≤ p.1.2.val := p.2.2
   rw [G_low Q bA bB Z a z hr (by simp)]
   have hne : (⟨r + p.1.1.val, by omega⟩ : Fin n) ≠ ⟨r + p.1.2.val, by omega⟩ := fun e => by
     simp [Fin.ext_iff] at e; omega
@@ -62,7 +61,6 @@ end coords
 theorem expo {q δ Z c : ℝ} {a l : ℤ} {β n : ℕ} (hq : 1 < q) (hδ : 0 < δ) (hZ0 : 0 ≤ Z) (hc : 0 ≤ c)
     (hZ : Z ≤ c * q ^ l) (h : δ ≤ Z ^ n * q ^ (-a)) (hX : c ^ n / δ ≤ q ^ β) : a ≤ n * l + β := by
   by_contra hlt
-  have hlt : (n : ℤ) * l + β < a := lt_of_not_ge hlt
   have hq0 : 0 < q := zero_lt_one.trans hq
   have h1 : Z ^ n ≤ c ^ n * q ^ ((n : ℤ) * l) := by
     calc Z ^ n ≤ (c * q ^ l) ^ n := pow_le_pow_left₀ hZ0 hZ n

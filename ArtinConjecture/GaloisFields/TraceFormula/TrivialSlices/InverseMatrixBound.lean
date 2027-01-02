@@ -110,7 +110,6 @@ theorem det_bound (X : Matrix (Fin N) (Fin N) K) (R : ℝ) (h0 : 0 ≤ R) (hR : 
 
 theorem inv_bound (M : Matrix (Fin N) (Fin N) K) (R δ : ℝ) (h1 : 1 ≤ R) (hR : ∀ a b, ‖M a b‖ ≤ R) (hδ : 0 < δ)
     (hd : δ ≤ ‖M.det‖) (a b : Fin N) : ‖M⁻¹ a b‖ ≤ N.factorial * R ^ N / δ := by
-  have hd0 : M.det ≠ 0 := norm_pos_iff.1 (lt_of_lt_of_le hδ hd)
   rw [Matrix.inv_def, Matrix.smul_apply, smul_eq_mul, Ring.inverse_eq_inv', norm_mul, norm_inv,
     Matrix.adjugate_apply]
   have hu : ‖(M.updateRow b (Pi.single a 1)).det‖ ≤ N.factorial * R ^ N := by
@@ -120,7 +119,6 @@ theorem inv_bound (M : Matrix (Fin N) (Fin N) K) (R δ : ℝ) (h1 : 1 ≤ R) (hR
     · rw [Pi.single_apply]; split_ifs <;> simp <;> linarith
     · exact hR c d
   rw [div_eq_inv_mul]
-  have hpos : 0 ≤ (N.factorial : ℝ) * R ^ N := by positivity
   calc ‖M.det‖⁻¹ * ‖(M.updateRow b (Pi.single a 1)).det‖ ≤ δ⁻¹ * (N.factorial * R ^ N) :=
         mul_le_mul (inv_anti₀ hδ hd) hu (norm_nonneg _) (inv_nonneg.2 hδ.le)
     _ = δ⁻¹ * (N.factorial * R ^ N) := rfl

@@ -25,7 +25,6 @@ theorem u3_zero (x : E) (hx : ∀ c : Qb p, x ≠ algebraMap _ E c) : ∃ U : Pl
     rw [AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.ord_inv]
     have := (AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.val_lt_one_iff V x).not.1 (not_lt.2 (hc V))
     push Not at this
-    have := this.2
     omega
   have h1 : Module.finrank (Qb p) (Submodule.span (Qb p) (LL (0 : Dv (Qb p) E))) = 1 := AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.dim_riemannRoch_zero
   have m1 : (1 : E) ∈ LL (0 : Dv (Qb p) E) := Or.inr fun V => by simp [AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.ord_one]

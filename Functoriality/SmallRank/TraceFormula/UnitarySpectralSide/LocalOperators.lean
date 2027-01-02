@@ -727,7 +727,6 @@ theorem st_in {w} (hw : cP w = w) (ht : trK (ρ w) (UnitaryTraceFormula.one w _)
   have iJ := fun a (ha : a ∈ Kw w (n + 1)) => action_mul_eJ_eq_of_mem_JJ W m ν D hm (iw_mem_JJ W m (by rwa [hw]) ha fun z => (wW z).elim)
   have dl := doubleCoset_locConstCompact ho hc
   have r0 := L.rop (mu w _) dl
-  have k0 := L.biInvariant_operator (mu w _) dl subgroupIndicator_biInvariant
   have fe : IsFiniteRankMap (eJ W m ν N) := op_fd D.hS.tdF D.ad (lcc_dcf_JJ W m D hm)
   have e1 := (L.eps (mu w _) ho hc).1 fun a ha => (iJ a ha).1
   have e2 := (L.eps (mu w _) ho hc).2 fun a ha => (iJ a ha).2

@@ -140,7 +140,6 @@ theorem dilate {N : Type} [CommRing N] [IsDomain N] [Algebra (MvPowerSeries σ O
           exact List.pairwise_ofFn.2 fun a b hab => l.strictMono hab
         exact List.pairwise_ofFn.1 hp hij
       refine hlij.not_ge fun x hx => ?_
-      have hQi : ∀ k, Q ≤ (L k).asIdeal.comap ev := fun k => Ideal.comap_mono (L.strictMono.monotone (Fin.zero_le k))
       simp only [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap] at hx ⊢
       rw [← hh] at hx ⊢
       exact hle hx

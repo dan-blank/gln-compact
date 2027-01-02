@@ -79,8 +79,7 @@ theorem lift_split (hβ : ψ₀ (βW O k) = 0) {b₀ : ℕ} (l' : (split D b₀ 
     refine locusPoint_of_nonZeroDivisor sol H.tri (reg_dual hτ) (fun v g => ?_) (fun v g => ?_) fun v i l => ?_
     · ext1 i l
       rw [zero_smul, Matrix.zero_apply, upperRightBlock₆, Matrix.of_apply, hat]
-      have := i.2; have := l.2
-      split_ifs
+      have := i.2; split_ifs
       · exact H _ (.cut v.1 g _ _ ⟨k, ⟨v.2, rfl⟩, by rw [FlaggedLoci.sh_val _ (by omega), FlaggedLoci.sh_val _ (by omega)]; omega⟩)
       · rw [Matrix.transpose_apply]; exact H _ (.cut v.1 g _ _ ⟨k, ⟨v.2, rfl⟩, by rw [FlaggedLoci.sh_val _ (by omega), FlaggedLoci.sh_val _ (by omega)]; omega⟩)
     · ext1 i l

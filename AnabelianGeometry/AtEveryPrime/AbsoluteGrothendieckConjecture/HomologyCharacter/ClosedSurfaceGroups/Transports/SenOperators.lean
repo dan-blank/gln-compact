@@ -236,7 +236,7 @@ theorem tr_core_atEveryPrime (hEx : BasicObjectsExist₂AtEveryPrime p) (hCL : C
         (PowerSeries.C (z1.G.io (chi p t.y.σ) * t.γ (∑ j, z.G.θ j * z.G.io (t.a j))) * PowerSeries.X :
           PowerSeries z1.G.CC) • tr_G (tr_Γ_atEveryPrime t) (Φ.map (tr_k z1.G.io z1.β)) w ∈ z1.C := by
   have h3 : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le; have h2 : 2 ≤ p := X.hyp.1.1; omega
+    have h2 : 2 ≤ p := X.hyp.1.1; omega
   obtain ⟨act, c, up, U, hP, hF, hB, hc, hG⟩ := (((hEx.2.2.2 X).2.2 M).2.2.2.2 z).2
   obtain ⟨act1, c1, up1, U1, hP1, hF1, hB1, hc1, hG1⟩ := (((hEx.2.2.2 X1).2.2 M1).2.2.2.2 z1).2
   have hD : Up.TransportRankOne.DataAtEveryPrime p M.up act c up U := ⟨hF.1, hF.2, hB⟩

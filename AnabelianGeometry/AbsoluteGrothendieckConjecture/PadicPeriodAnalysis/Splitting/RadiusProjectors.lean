@@ -51,7 +51,6 @@ theorem step_projs (x la' : C') (hla : la' ≠ 0) (P₀ : Polynomial C') (ε' : 
   have hπ : ∀ (b : C') (hb : b ∈ R) (v) (hv : v ∈ idempotentBundleSections (B.e r) r),
       π b v = (internalSumComponent hI ⟨b, hb⟩ (normedSections.mk hr v hv)).vec := by
     intro b hb v hv; simp only [π, dif_pos hb, dif_pos hv]
-  have hgr0 : 0 ≤ t := le_trans (by positivity) ht
   have hcompgr : ∀ (c : R) (w : bundleSectionSpace B hr), (internalSumComponent hI c w).vec ∈ sectionsOfGrowthLe B (x + la' * c) t r :=
     fun c w => (hA c _).1 (internalSumComponent_mem hI c w)
   refine ⟨π, fun b hb => ⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩

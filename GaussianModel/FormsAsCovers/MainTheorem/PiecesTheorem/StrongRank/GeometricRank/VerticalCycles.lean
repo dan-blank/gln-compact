@@ -88,7 +88,7 @@ theorem part_apart (v : IsVertical ζ w) (b : IsDivisor u) (h : ∀ᶠ p in almo
 theorem part_bound (v : IsVertical ζ w) (v' : IsVertical ζ u) (n : Nef x) : ∃ C, ∀ e, IsDivisor e → ∀ ε ≥ 0, (∀ p, w p ≠ 0 → |e p| ≤ ε * u p) → B w (cl e * x) ≤ ε * C := by
   obtain ⟨A, a, b⟩ : ∃ A, IsConvex A ∧ IsConvex fun p => A p - w p := v.divisor.elim fun A k => ⟨A, k.convex, k.convex_sub⟩
   refine ⟨2 * B u (cl A * x) - B w (cl u * x), fun e div ε pos le => ?_⟩
-  have z (p) := mul_nonneg pos (v'.nonneg p); have du := v'.divisor
+  have du := v'.divisor
   have top := vertical_of (u := (2 * ε) • u) v' (du.const_mul _) (smul_nonneg (by positivity) v'.nonneg) _ fun _ => le_rfl
   have g := (vertical_le (u := fun p => min (max (e p + ε * u p) 0) (2 * ε * u p)) top (by fun_prop) (fun p => le_min (le_max_right ..) (top.nonneg p)) fun _ => min_le_right ..).1
   have x₁ := part_zero hB v (g.divisor.sub (div.add (du.const_mul ε))) (fun p => or_iff_not_imp_left.2 fun ne => by have := le p ne; clear * - this; grind) x
@@ -168,13 +168,11 @@ theorem sharp_of_split [Fintype ι] {Q : (P → ℝ) → Prop} (poly : ∀ x, Ma
   | one => simp +contextual [h]
   | @cons K x k m ih =>
   intro y q
-  have old := m; have div := v.divisor; have m0 (p : P) := majorant_pos p
-  replace m := m.mul (poly y q)
+  have old := m; have div := v.divisor; replace m := m.mul (poly y q)
   obtain ⟨s, ne, units, e⟩ := id k
   have := ne.to_subtype
   choose φ sum mem pencil using fun u : s => split u (units u u.2)
-  have b (a i) := IsDivisor.of_unit (mem a i); have b' := IsDivisor.of_unit unit; have top : IsDivisor (majorant : P → ℝ) := .majorant
-  let c (k : ℕ) p := min (w p) (max (min (k * z p - ∑ j : s × ι, |φ j.1 j.2 p|) (k * w p - majorant p)) 0)
+  have b (a i) := IsDivisor.of_unit (mem a i); have b' := IsDivisor.of_unit unit; let c (k : ℕ) p := min (w p) (max (min (k * z p - ∑ j : s × ι, |φ j.1 j.2 p|) (k * w p - majorant p)) 0)
   have d (k) := vertical_le (u := c k) v (by fun_prop) (fun p => le_min (v.nonneg p) (le_max_right ..)) fun _ => min_le_left ..
   have inside (k p) (ne : c k p ≠ 0) := (lt_min_iff.1 (((d k).1.nonneg p).lt_of_ne' ne)).imp_right fun l => lt_min_iff.1 ((lt_max_iff.1 l).resolve_right (lt_irrefl _))
   refine ge_of_tendsto' (tendsto_deg (d · |>.2.divisor) (d · |>.2.nonneg) (fun i j l p => ?_) (.of_forall fun p => ?_) (m.cons k)) fun j => ?_

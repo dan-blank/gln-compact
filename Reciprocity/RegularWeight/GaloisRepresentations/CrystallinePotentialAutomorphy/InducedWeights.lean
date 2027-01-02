@@ -163,7 +163,6 @@ theorem crystallineInducedWeights_holds : CrystallineInducedWeights := by
     push_neg at hcon
     have h0 := abs_le.1 hcon
     have k1 := le_abs_self κ
-    have k2 := neg_abs_le κ
     by_cases hxx : xa = xa'
     · subst hxx
       have hyy : y ≠ y' := fun h => hne (by rw [h])

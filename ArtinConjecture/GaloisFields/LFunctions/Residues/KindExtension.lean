@@ -103,7 +103,6 @@ theorem kind_new_a (E : Env W c i) (bb a : Fr mt) (ha : ∀ b', mt b' ≠ some a
     kindOf W c i π (Function.update mt bb.1 (some a.1)) ⟨a.1, h'⟩ =
       .inr (π a.1, π bb.1, zc W c i (π a.1) (π bb.1)) := by
   have hzc := couple_zc hz
-  have hab : a.1 ≠ bb.1 := fun e => hzc.1 (by rw [e])
   unfold kindOf
   split_ifs with h1
   · obtain ⟨⟨x, w⟩, hx, hc⟩ := id h1

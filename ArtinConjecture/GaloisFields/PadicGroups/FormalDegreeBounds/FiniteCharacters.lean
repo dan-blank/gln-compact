@@ -87,9 +87,6 @@ theorem decomp (D : LocalCorrespondence.Ms x) (z : x.Kˣ) : ∃ (m : ℤ) (u : U
   have hz : Valued.v (z : x.K) ≠ 0 := by simp
   obtain ⟨m, hm⟩ : ∃ m : ℤ, Valued.v (z : x.K) = WithZero.exp m :=
     ⟨WithZero.log (Valued.v (z : x.K)), (WithZero.exp_log hz).symm⟩
-  have hϖ : Valued.v (((D.ϖ ^ (-m) : x.Kˣ)) : x.K) = WithZero.exp m := by
-    rw [Units.val_zpow_eq_zpow_val, map_zpow₀, D.unif, ← WithZero.exp_zsmul]
-    simp
   refine ⟨-m, ⟨D.ϖ ^ m * z, ?_⟩, ?_⟩
   · show Valued.v (((D.ϖ ^ m * z : x.Kˣ)) : x.K) = 1
     rw [Units.val_mul, map_mul, hm, Units.val_zpow_eq_zpow_val, map_zpow₀, D.unif, ← WithZero.exp_zsmul,

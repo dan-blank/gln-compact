@@ -82,7 +82,6 @@ theorem main : InducedSpaceStability → SmoothNormPolynomialGrowth → St_cell 
     obtain ⟨_, _, hk⟩ := h3 𝕜 n L 0 N
     obtain ⟨B, hB⟩ := (hk L (fun i _ => by simp) φ hφ).1
     obtain ⟨C', hC'0, hC'⟩ := cs_bound Dβ hDB.1.continuous hDB.2 K
-    have hBn := derivBound_nonneg₂ hB
     rw [hu _ d1 (fun g hg => TT_v0 _ _ _ _ hg) ⟨C' * B, fun y w hw x hx => by
       rw [d2, GeneralLinearForms.Proofs₂.JacquetOperatorBound.wordDeriv_smul₂ hφ.1, Pi.smul_apply, norm_smul]
       calc ‖Dβ y‖ * ‖wordDerivative w φ x‖ ≤ (C' * nx y ^ (-K)) * B := mul_le_mul (hC' y) (hB w hw x hx) (norm_nonneg _) ((norm_nonneg _).trans (hC' y))

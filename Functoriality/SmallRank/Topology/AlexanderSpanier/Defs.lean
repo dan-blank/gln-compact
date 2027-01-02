@@ -458,8 +458,7 @@ theorem cup_zero_cons {q : ℕ} (h : 0 + q = q) (f : (Fin 1 → D) → Λ) (c : 
   unfold cup
   congr 2
   · funext i
-    have e : (⟨(i : ℕ), by omega⟩ : Fin (q + 2)) = 0 := by ext; simp
-    simp [e]
+    simp
   · funext i
     congr 1
     ext; simp
@@ -499,7 +498,7 @@ theorem leib (p : ℕ) : ∀ (q r : ℕ) (h : p + q = r) (h₁ : p + 1 + q = r +
       unfold con
       congr 1
       funext i
-      have : i = 0 := Fin.ext (by have := i.isLt; simp)
+      have : i = 0 := Fin.ext (by simp)
       simp [this]
     rw [tupleDifferential_cons r (cup h f c) a y, hc, tupleDifferential_smul, cup_zero_left h₁ _ c a y rfl, cup_zero_cons h₂,
       tupleDifferential_cons r c a y, tupleDifferential_cons 0 f a _, hd]
@@ -1229,9 +1228,6 @@ theorem pushP_zero {q : ℕ} {z : AlexanderSpanierCochain₂ Unit (X × ℝ) Λ 
   rw [pushP_apply]
   refine Finset.sum_eq_zero fun k hk => ?_
   have hkN : k < N := Finset.mem_range.1 hk
-  have hs : ∀ j : ℕ, j ≤ N → lo + (j : ℝ) * η ≤ hi := fun j hj => by
-    rw [← hN]; have : (j : ℝ) ≤ N := by exact_mod_cast hj
-    nlinarith
   have out : ∀ j : ℕ, j ≤ N → psh (lo + (j : ℝ) * η) (p k₀) ∉ Az := fun j hj h' => by
     rcases hk₀ with h1 | h1
     · exact h1 ⟨_, h', rfl⟩
@@ -1327,7 +1323,6 @@ theorem exists_uniform_cocycle_sub_Sc_mem_coboundary [ProperSpace X] (hA : Alg) 
         rw [e, if_neg (by linarith)]; ring
       · have hl := hpt (Fin.last q); rw [abs_lt] at hl
         rw [hPS p hpδ ⟨k, Or.inr (by linarith)⟩, if_pos (by linarith)]; ring
-  have h11 := neg_one_pow_mul_self (Λ := Λ) q
   have hS : SuspensionCochain lo q ((-1 : Λ) ^ q • c) = (-1 : Λ) ^ q • SuspensionCochain lo q c := by
     rw [← Sl_apply (Λ := Λ), map_smul, Sl_apply]
   have hdP2 : dif q P2 = dif q P - pmap (fun _ => Prod.fst) (q + 1) (dif q c) +

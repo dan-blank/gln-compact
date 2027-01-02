@@ -106,7 +106,6 @@ theorem exists_fold {x : Matrix α β (UltraPower B.E 𝒰)} (loc : ∀ i j, B.I
 theorem norm_spectator (c : B.Cell 𝒰) (m) (loc : B.IsLocal w) {b : B.seqs I} (i : B.generic 𝒰 (b * b) = B.generic 𝒰 b) (s : S.Countable) (l : Lies S w) (o : Lies Sᶜ b.1) :
     ‖c.loc m w * c.ρ m b‖ = ‖B.generic 𝒰 b‖ * ‖c.loc m w‖ := by
   let μ q := ‖c.loc m w * c.ρ m q‖
-  have comm {S} {q b : B.seqs I} (k : Lies S q.1) (o : Lies Sᶜ b.1) : Commute q b := Subtype.ext (funext fun i => Apart.commute ⟨S, k.apply i, o.apply i⟩)
   have split {S} {q b : B.seqs I} (i : B.generic 𝒰 (b * b) = B.generic 𝒰 b) (l : Lies S w) (o : Lies Sᶜ b.1) (k : Commute q b) : μ q = μ (q * b) + μ (q * (1 - b)) := by
     have k := (h.loc_mk (c := c) (m := m) b ▸ Commute.map (x := (⟨w, loc⟩ : h.ring)) (y := ⟨_, h.isLocal b⟩) (Subtype.ext (Apart.commute ⟨S, l, UltraPower.lies_mk 𝒰 o.apply⟩)) (h.loc c m) :
       Commute (c.loc m w) (c.ρ m b)).mul_left (k.map (c.ρ m))

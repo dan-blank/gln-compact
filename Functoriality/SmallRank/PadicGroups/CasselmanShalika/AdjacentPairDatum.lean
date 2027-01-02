@@ -61,7 +61,6 @@ theorem xA_I {c : Fv F v} (hc : ‖c‖ ≤ 1) : xA (hne hw) (nsw hw) c ∈ Unit
 set_option maxHeartbeats 4000000 in
 theorem conj_adjacentRootElement_mem_unitaryIwahori {c : Fv F v} (hc : ‖c‖ ≤ (qv v)⁻¹) :
     sA (hne hw) (nsw hw) * xA (hne hw) (nsw hw) c * (sA (hne hw) (nsw hw))⁻¹ ∈ UnitaryIwahori n v := by
-  have := position_adjacent_pair hw
   have c1 : ‖c‖ ≤ 1 := hc.trans (qInv_lt (v := v)).le
   rw [sA_inv]
   refine mem_unitaryIwahori_of_matrix_eq_blockEmbedding (quadrupleIndex_injective (hne hw) (nsw hw)) (M := YAm c) (by

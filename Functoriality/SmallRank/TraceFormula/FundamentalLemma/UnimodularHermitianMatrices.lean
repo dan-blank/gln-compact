@@ -65,7 +65,6 @@ theorem herm_diag {q : ℕ} {ϖ : K} (h : IsUnramifiedQuadratic₂ K q ϖ) {a : 
       have hi' : x i ≠ 0 := hi
       refine ⟨(x i)⁻¹ * ϖ⁻¹, fun hm => ?_⟩
       have h1 := hm i
-      have e : ((x i)⁻¹ * ϖ⁻¹) • x = ((x i)⁻¹ * ϖ⁻¹) • x := rfl
       have e2 : (((x i)⁻¹ * ϖ⁻¹) • x) i = ϖ⁻¹ := by
         rw [Pi.smul_apply, smul_eq_mul]; field_simp
       rw [e2, norm_inv] at h1
@@ -198,7 +197,6 @@ lemma charpoly_inv_eq_map_star [Infinite K] {M M' : Matrix (Fin N) (Fin N) K} (h
       haveI : Invertible t⁻¹ := invertibleOfNonzero (inv_ne_zero ht)
       have := eval₂_reverse_mul_pow (RingHom.id K) t⁻¹ P
       simp only [eval₂_id, invOf_eq_inv, inv_inv, hn] at this
-      have hp : (t⁻¹) ^ N ≠ 0 := pow_ne_zero _ (inv_ne_zero ht)
       rw [← this, mul_left_comm, ← mul_pow, mul_inv_cancel₀ ht, one_pow, mul_one]
     rw [e2, e4, e5, neg_pow t]
     have : ((-1 : K) ^ N) * ((-1) ^ N) = 1 := by rw [← mul_pow]; simp
@@ -389,7 +387,6 @@ lemma sep_res {γ : Matrix (Fin N) (Fin N) K} (hγ : IsIntegralMatrix₁₁ γ) 
     rw [show (lift hγ).map (oK K).subtype = γ from lift_map hγ, hc]
   have e2 : (rM γ).charpoly = P₀.map red := by
     rw [rM_eq_map_lift hγ, Matrix.charpoly_map]
-  have hm₀ : P₀.Monic := γ₀.charpoly_monic
   have hn₀ : P₀.natDegree = N := by
     have := γ₀.charpoly_natDegree_eq_dim
     rwa [Fintype.card_fin] at this

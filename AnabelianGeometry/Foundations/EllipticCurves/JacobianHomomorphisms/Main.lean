@@ -40,8 +40,6 @@ theorem b2_main (hZE : H.FrobeniusPointsStatement) (hSM : H.PadicMatrixUniformBo
     change (((mkZ (M i j) (hMint i j)) - (k0 : ℤ_[p]) * (1 : Matrix (Fin T.w) (Fin T.w) ℤ_[p]) i j : ℤ_[p]) : ℚ_[p]) = _
     rw [PadicInt.coe_sub, PadicInt.coe_mul, coe_mkZ, PadicInt.coe_intCast, Matrix.one_apply, Matrix.one_apply]
     split_ifs <;> simp
-  have hAmap : A.map PadicInt.Coe.ringHom = M - (k0 : ℚ_[p]) • 1 := by
-    ext i j; rw [Matrix.map_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]; exact hA i j
   obtain ⟨c, hc⟩ := hSM p T.w A
   refine ⟨c, fun x n hxn hpu => ?_⟩
   obtain ⟨v, hv⟩ := T.rng x n hxn

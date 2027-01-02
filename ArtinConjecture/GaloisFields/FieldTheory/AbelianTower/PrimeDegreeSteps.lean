@@ -76,7 +76,6 @@ theorem ab_refine : ∀ (d : ℕ) (A B : IntermediateField ℚ Ω) (h : A ≤ B)
         hd ▸ Module.finrank_mul_finrank A Mf B
       have e2 : Module.finrank A M * Module.finrank M B = d :=
         hd ▸ Module.finrank_mul_finrank A M B
-      have hl0 : 0 < l := hl.pos
       have hAMpos : 0 < Module.finrank A M := Module.finrank_pos
       have hfB : Module.finrank Mf B = l := by
         rw [fM, hMB] at *

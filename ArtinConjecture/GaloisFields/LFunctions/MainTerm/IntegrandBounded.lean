@@ -227,8 +227,6 @@ theorem leftSideIntegrand_int (T : ArtinGalois.TwistedNonvanishingTowers₂.Twis
     linarith
   set Ctot := Real.exp (m * m * (2 * M) + (∑ a, (M ^ 2 + ‖x a‖ * M) + ∑ a : Fin m, β ^ 2 / 4)) *
     ‖∏ a, (W.Res (π a) : ℂ)‖ * (∏ a, ∏ b, Dm a b) * Real.exp (2 * ∑' p, u p) with hCtot
-  have hDp : 0 ≤ ∏ a, ∏ b, Dm a b := Finset.prod_nonneg fun a _ => Finset.prod_nonneg fun b _ =>
-    le_trans zero_le_one (le_max_right _ _)
   have hbound : ∀ t, ‖LeftSideIntegrand T Tw n gc π M x t‖ ≤ Ctot := by
     intro t
     have hg0 := g0_bound x M (by linarith) t

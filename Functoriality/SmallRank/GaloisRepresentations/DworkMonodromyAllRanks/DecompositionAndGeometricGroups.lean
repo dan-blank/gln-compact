@@ -353,7 +353,6 @@ lemma sum_shift (f : ℕ → Qb) (n : ℕ) (hf : ∀ m, f (m + n) = f m) (i : �
 
 lemma mem_gal_of_actsOnRootsOfUnityByPow₃ (P : IsDworkParameterAnyRank N n u) {σ : G} {a : ZMod N} (ha : MemPowersMod N n u a) (hO : ActsOnRootsOfUnityByPow N σ a) :
     σ ∈ Gal (K0 N n u) := by
-  have h0 : 0 < N := by have := P.three; omega
   have key : ∀ z : Qb, z ^ N = 1 → σ (∑ j ∈ Finset.range n, z ^ (u ^ j)) =
       ∑ j ∈ Finset.range n, z ^ (u ^ j) := fun z hz => by
     obtain ⟨i, -, rfl⟩ := ha

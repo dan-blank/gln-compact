@@ -33,7 +33,7 @@ theorem norm_mul_diag_sub_le_of_isLowerEntriesBounded {r : ℝ} (hr : 0 ≤ r) {
   · exact (mul_le_of_le_one_left (norm_nonneg _) (hy _ _)).trans (hzl _ _ h)
 
 theorem blk_low {i : ℕ} (β : Blk n i → K) (a b : Fin n) (h : b ≤ a) : blk β a b = 0 := by
-  have h1 : ¬(a.val < i ∧ i ≤ b.val) := fun h' => by have : b.val ≤ a.val := h; omega
+  have h1 : ¬(a.val < i ∧ i ≤ b.val) := fun h' => by omega
   simp [blk, h1]
 
 theorem LT_one_sub_blk {r : ℝ} (hr : 0 ≤ r) {i : ℕ} (β : Blk n i → K) : IsLowerEntriesBounded r (1 - blk β) := fun a b hab => by
@@ -55,7 +55,6 @@ theorem wT {r : ℝ} (hr : 0 ≤ r) {i : ℕ} (τ : Kˣ) (hτ : ‖(τ : K)‖ �
   have D2 := fun a => norm_mul_diag_sub_le_of_isLowerEntriesBounded hr (Ig_one_sub_blk lb') (LT_one_sub_blk hr β') I1 L1 a
   constructor
   · intro a b hab
-    have hab' : b.val < a.val := hab
     rw [W_val, partialDiagonal_inv_mul_mul_apply, e1]
     by_cases ha : a.val < i <;> by_cases hb : b.val < i
     · rw [if_pos ha, if_pos hb, c1]; exact L2 a b hab

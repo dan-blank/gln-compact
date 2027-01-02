@@ -25,7 +25,6 @@ theorem exists_completed {a : ℝ → ℂ} {d : ℝ} {r : ℕ} {n : ℝ → ℕ}
     Real.exp_pos B.re, by simp [norm_exp], fun s p => (mul_div_cancel₀ _ (ne p)).symm, ⟨entire, order⟩, fun s => ?reflect⟩
   case prod =>
     intro s l
-    have p := one_pos.trans l
     refine (congrArg (HasProd _ ·) ?_).mp (hasProd_factorAt h.bound l N)
     have := slitPlane_ne_zero (slit l).1
     have := slitPlane_ne_zero (slit l).2

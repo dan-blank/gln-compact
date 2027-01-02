@@ -226,7 +226,6 @@ theorem Marking.IsLevel.le_step_eta {N : ℝ → ℝ} (hV : z.IsLevel S V N θ e
   refine (le_sup_step key ?_).trans (sup_le_sup_right (G.tensor.left_mono
     (h.anti (hN.add hD) (hN.add ((Gauge.isDivisor_plateau r0).smul s0)) (add_le_add le_rfl fun x => ?_))) _)
   · grw [z.size_rangeDepth_le]
-    have := X.frequency_pos₂
     apply le_of_eq; field_simp; ring
   · rcases le_or_gt (D x) 0 with hx | hx
     · exact hx.trans (mul_nonneg s0 Gauge.plateau_nonneg)

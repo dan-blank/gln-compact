@@ -9,7 +9,6 @@ theorem exists_homeo_zero (W : Set V) (ho : IsOpen W) (hc : Convex ℝ W) (h0 : 
     Nonempty (W ≃ₜ V) := by
   have hn : W ∈ nhds (0 : V) := ho.mem_nhds h0
   have hg : Continuous (gauge W) := continuous_gauge hc hn
-  have hab : Absorbent ℝ W := absorbent_nhds_zero hn
   have hnn : ∀ x, 0 ≤ gauge W x := gauge_nonneg
   have hlt : ∀ x, gauge W x < 1 ↔ x ∈ W := fun x => by
     have := setOfPred_gauge_lt_one_eq_self_of_isOpen hc h0 ho

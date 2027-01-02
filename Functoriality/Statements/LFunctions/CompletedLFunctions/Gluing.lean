@@ -93,7 +93,6 @@ theorem glue : Glue := by
     apply growth_of E' hE'd.continuous
     intro x y
     obtain ⟨T, C, hC⟩ := hPE (1 - y) (1 - x)
-    have hm : 0 < min (B ^ (1 - y)) (B ^ (1 - x)) := lt_min (Real.rpow_pos_of_pos hB _) (Real.rpow_pos_of_pos hB _)
     refine ⟨T, C / (‖a‖ * min (B ^ (1 - y)) (B ^ (1 - x))), fun s hx hy hT => ?_⟩
     have h1 := hC (1 - s) (by simp; linarith) (by simp; linarith) (by simpa using hT)
     simp only [zpow_zero, mul_one] at h1 ⊢
@@ -105,7 +104,6 @@ theorem glue : Glue := by
       · exact le_trans (min_le_right _ _)
           (Real.rpow_le_rpow_of_exponent_ge hB (le_of_not_ge hB1) (by simp; linarith))
     have hC0 : 0 ≤ C := le_trans (norm_nonneg _) h1
-    have hpos : 0 < ‖a‖ * min (B ^ (1 - y)) (B ^ (1 - x)) := mul_pos (norm_pos_iff.2 ha) hm
     rw [hE'def, norm_div]
     calc ‖E (1 - s)‖ / ‖c (1 - s)‖ ≤ C / ‖c (1 - s)‖ := by gcongr
       _ ≤ C / (‖a‖ * min (B ^ (1 - y)) (B ^ (1 - x))) := by gcongr

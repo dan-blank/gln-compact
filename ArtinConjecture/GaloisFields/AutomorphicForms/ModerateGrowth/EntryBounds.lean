@@ -84,7 +84,6 @@ theorem bound (hc : ∀ p, Continuous fun a => G a p) (linv : ∀ γ ∈ d.g.Γ,
   have K0t : v⁻¹ * (c * (r * Rc)) ≠ ⊤ := ENNReal.mul_ne_top (ENNReal.inv_ne_top.2 v0)
     (ENNReal.mul_ne_top ct (ENNReal.mul_ne_top rt hRc))
   refine ⟨(v⁻¹ * (c * (r * Rc))).toReal * c1, r1, mul_nonneg ENNReal.toReal_nonneg c10, fun a ha => ?_⟩
-  have h1 := UnitaryTraceFormula.PolynomialHeightBounds₂.hI_ge a
   set A : Set d.g.H := (fun b => a⁻¹ * b) ⁻¹' Ωc
   have mA : MeasurableSet A := measurable_const_mul _ mΩ
   have gm : Measurable fun z : d.g.H => S1t G (a * z) := (meas_S1' hc).comp (measurable_const_mul _)

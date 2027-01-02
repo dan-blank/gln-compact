@@ -52,8 +52,6 @@ theorem Samples.exists_chain (h : Samples p A l a) (k : IsSublattice p) (bot : �
     (f : ∃ᶠ y in l, g (a y) ≤ s) {z : ℝ} (z1 : 1 ≤ z) (J : Finset (ℝ × α)) (n : ℕ) : ∃ c : ℕ → α, Monotone c ∧ (∀ j, c j ∈ p) ∧ c 0 = ⊥ ∧ c (n + 1) = N ∧
       ∑ j ∈ range n, g (c (j + 1)) ≤ n * s ∧ ∀ q ∈ J, 0 ≤ q.1 → IsStep p A q.1 q.2 →
         ∑ j ∈ range (n + 1), z ^ j * exc q.2 (c j) ≤ (n + 1) * (rk N + 1) * (1 + (z - 1) * q.1) ^ n := by
-  have z0 : 0 ≤ z - 1 := by linarith
-  have z0' : 0 ≤ z := by linarith
   induction n with
   | zero =>
     exact ⟨fun j => if j = 0 then ⊥ else N, monotone_nat_of_le_succ fun j => by cases j <;> simp, fun j => by cases j <;> simp [bot, top.1], rfl, rfl,

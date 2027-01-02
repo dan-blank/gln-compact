@@ -29,7 +29,6 @@ theorem solution
       Φ.hom ≫ pullback.fst f fY = sliceAt f (⟨j, hjf⟩ : SchemeHomOver fY f) ≫ addMor f L ∧
       Φ.hom ≫ pullback.snd f fY = pullback.snd f fY := by
 
-  set P := pullback f fY with hP
   let tP : pullback f fY ⟶ Spec (CommRingCat.of k) := pullback.fst f fY ≫ f
   let a : SchemeHomOver tP f := ⟨pullback.fst f fY, rfl⟩
   let b : SchemeHomOver tP f := ⟨pullback.snd f fY ≫ j, by rw [Category.assoc, hjf]; exact pullback.condition.symm⟩

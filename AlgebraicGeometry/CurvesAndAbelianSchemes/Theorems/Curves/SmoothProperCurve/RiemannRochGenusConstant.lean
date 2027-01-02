@@ -270,10 +270,6 @@ theorem _root_.CoherentBaseChange.TwoTermComplex.natCast_finrank_ker_baseChange_
   have h1 := rk_add_h1 G K
   rw [Module.finrank_baseChange] at h0 h1
   show _ = (Module.finrank R G.C0 : ℤ) - (Module.finrank R G.C1 : ℤ)
-  have h0' : (Module.finrank K (LinearMap.ker (G.d.baseChange K)) : ℤ) + (rk G K : ℤ) =
-      (Module.finrank R G.C0 : ℤ) := by exact_mod_cast h0
-  have h1' : (rk G K : ℤ) + (Module.finrank K ((K ⊗[R] G.C1) ⧸
-      LinearMap.range (G.d.baseChange K)) : ℤ) = (Module.finrank R G.C1 : ℤ) := by exact_mod_cast h1
   omega
 
 end CoherentBaseChange.TwoTermComplex.ChiFieldAux

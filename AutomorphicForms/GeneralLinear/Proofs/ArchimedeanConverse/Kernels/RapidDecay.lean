@@ -28,15 +28,11 @@ theorem main : ArchimedeanWhittakerIntegrals.St_hg → ConvolvedWhittakerFunctio
   have hI : 0 ≤ I0 := integral_nonneg fun x => mul_nonneg (norm_nonneg _) (pow_nonneg (le_trans zero_le_one (groupNorm_ge_one _)) _)
   have hC := C_nn hW
   set K : ℝ := (1 + 2 * (n : ℝ) ^ 2) ^ 2 with hKd
-  have hK1 : 1 ≤ K := by
-    have : (1 : ℝ) ≤ 1 + 2 * (n : ℝ) ^ 2 := by nlinarith [sq_nonneg (n : ℝ)]
-    exact one_le_pow₀ this
   set A : ℝ := 2 + (n : ℝ) ^ 2 * K ^ 2 / |c| with hA
   have hA1 : 1 ≤ A := by
     have : 0 ≤ (n : ℝ) ^ 2 * K ^ 2 / |c| := by positivity
     linarith
   set L : ℝ := (1 + 2 * n) * K with hL
-  have hL0 : 0 ≤ L := by positivity
   refine ⟨V_cont ν hc hW hm hK, fun y g hy => V_eq ν hU y g hy, r,
     fun N => C * L ^ r * (|CN (N * n)| + I0) * A ^ (N * n), fun N => r + 2 * (N * n), ?_⟩
   intro g C' hC' hgB N y t o hy ho
@@ -91,7 +87,6 @@ theorem main : ArchimedeanWhittakerIntegrals.St_hg → ConvolvedWhittakerFunctio
     split_ifs with hi
     · rw [← pow_mul]
       refine (key ν hc0 hc hW hm hK hU (N * n) (CN (N * n)) (hD (N * n)) t h (K * C') hhB i hi).trans ?_
-      have hq : 0 ≤ (n : ℝ) ^ 2 * (K * C') ^ 2 / |c| := by positivity
       exact hgen _ (by positivity) (pow_le_pow_left₀ (by positivity) hAA _)
     · rw [one_pow, mul_one]
       have ha := (integrable_and_norm_integral_mul_kernel_le ν hc hW hm hK (dg t * h)).2

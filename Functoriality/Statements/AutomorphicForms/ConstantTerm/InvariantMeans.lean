@@ -151,7 +151,6 @@ theorem blockTransform_blockTransform_inv (G : GL (Fin n) A) (h1 : Cut j G.val) 
   show (G.val * blk (blockTwoSidedProduct (G⁻¹).val G.val x) * (G⁻¹).val) p.1.1 p.1.2 = x p
   have e : G.val * ((G⁻¹).val * blk x * G.val) * (G⁻¹).val = blk x := by
     have a1 : G.val * (G⁻¹).val = 1 := Units.mul_inv G
-    have a2 : G.val * (G⁻¹).val = 1 := a1
     calc G.val * ((G⁻¹).val * blk x * G.val) * (G⁻¹).val
         = (G.val * (G⁻¹).val) * blk x * (G.val * (G⁻¹).val) := by simp only [Matrix.mul_assoc]
       _ = blk x := by rw [a1, Matrix.one_mul, Matrix.mul_one]

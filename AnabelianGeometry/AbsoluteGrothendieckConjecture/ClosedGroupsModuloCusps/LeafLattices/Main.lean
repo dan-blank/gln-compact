@@ -15,7 +15,6 @@ theorem exists_inv_norm_coeff_one_le_bounds {CC : Type} [NontriviallyNormedField
     ∀ Q : DiscCoordinates (lev j β), (p : ℝ) ^ (1 / 2 : ℝ) * ‖PowerSeries.coeff 1 (Q.l 0)‖⁻¹ ≤ μ ∧
       ∀ i : Fin m, (p : ℝ) ^ (1 / 2 : ℝ) * ‖PowerSeries.coeff 1 (Q.l i.succ)‖⁻¹ ≤ B := by
   have hp1 := c1_p_one (p := p)
-  have hp : (0 : ℝ) < p := zero_lt_one.trans hp1
   obtain ⟨B, hB0, hB⟩ := exists_norm_linearForm_le (β := β) hL.1 fun i => (hL.2 i).2
   have hq : 1 ≤ (p : ℝ) ^ (1 / 2 : ℝ) := Real.one_le_rpow hp1.le (by norm_num)
   obtain ⟨j, hj, hn⟩ := ((eventually_le_prime_pow_mul (p := p) ((p : ℝ) ^ (1 / 2 : ℝ) * (p * B)) μ hμ).and

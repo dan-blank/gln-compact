@@ -358,8 +358,6 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.IsInvertible.pullback_map_cocycl
   have et : ∀ {X Y Z W : T''.Modules} (h₁ : X = Y) (h₂ : Y = Z) (γ : Z ≅ W),
       eqToIso h₁ ≪≫ eqToIso h₂ ≪≫ γ = eqToIso (h₁.trans h₂) ≪≫ γ := by
     intro X Y Z W h₁ h₂ γ; cases h₁; cases h₂; simp
-  have er : ∀ {X W : T''.Modules} (h : X = X) (γ : X ≅ W), eqToIso h ≪≫ γ = γ := by
-    intro X W h γ; simp
   have key : (Scheme.Modules.pullback q₁).mapIso α ≪≫
       ((pullbackComp q₁ p).app M ≪≫ (pullbackCongr hq).app M ≪≫ ((pullbackComp q₂ p).app M).symm) =
       ((pullbackComp q₁ p).app L ≪≫ (pullbackCongr hq).app L ≪≫ ((pullbackComp q₂ p).app L).symm) ≪≫
@@ -917,7 +915,6 @@ theorem _root_.AlgebraicGeometry.PolarisedAbelianScheme.iso_of_iso_of_isPullback
     (h : PolarisedAbelianScheme.Iso v₁ v₂) :
     PolarisedAbelianScheme.Iso u₁ u₂ := by
   classical
-  have REFL := (@AlgebraicGeometry.PolarisedAbelianScheme.Iso.refl_symm_trans g d n)
 
   refine PolarisedIsoFlatDescent.step hn hn' u₁ u₂ fun P _ _ _ a₁ a₂ ha₁ ha₂ hrig₁ => ?_
 

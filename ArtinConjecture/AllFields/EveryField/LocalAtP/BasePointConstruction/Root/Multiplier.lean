@@ -330,7 +330,6 @@ theorem subst_parameterSeries {a n c k M M' : ℕ} (hck : c + k ≤ n) (Q : R0 O
     MvPowerSeries.subst (sig O D a n c k Q) (fv (O := O) D (a + c) k M' x) = fv (O := O) D a n M (sh c x) := by
   have hσ := hasSubst_sig (O := O) (D := D) a n c k Q
   have hv := sh_val (n := n) hck x
-  have hk := x.2
   unfold fv
   by_cases h1 : 3 * D.N ≤ a + c + k ∧ a + c + x.1 < 3 * D.N
   · rw [if_pos h1, if_pos (by omega), ← MvPowerSeries.substAlgHom_apply hσ, map_mul, map_pow,

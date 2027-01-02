@@ -612,7 +612,6 @@ theorem eq_of_le_of_over [Algebra.IsAlgebraic E F] (O : ValuationSubring E)
   intro x hx₂
   by_contra hx₁
   have hx0 : x ≠ 0 := ne_zero_of_not_mem O₁ hx₁
-  have hy₁ : x⁻¹ ∈ O₁ := (O₁.mem_or_inv_mem x).resolve_left hx₁
   have hvy : O₁.valuation x⁻¹ < 1 := by
     rw [map_inv₀]; exact inv_lt_one_of_one_lt₀ (one_lt_valuation_of_not_mem O₁ hx₁)
   have hy0 : x⁻¹ ≠ 0 := inv_ne_zero hx0
@@ -1277,8 +1276,6 @@ theorem exists_algebraMap_eq_of_mem [Algebra.IsAlgebraic K Ω] (A : ValuationSub
     exact (IsLocalRing.mem_maximalIdeal _).mp hrmax (hru ▸ u.isUnit)
   set ι : R →+* Ω := (algebraMap K Ω).comp (algebraMap R K) with hιdef
   have hι : ∀ r : R, ι r ∈ A := fun r => hA r
-  have hιinj : Function.Injective ι :=
-    (algebraMap K Ω).injective.comp (IsFractionRing.injective R K)
 
   have hπninv : (ι π ^ n)⁻¹ ∈ A := by
     have h1 : ι π ^ n = ι (↑u⁻¹ : R) * (algebraMap K Ω y)⁻¹ := by
@@ -2063,9 +2060,6 @@ theorem liesOverPrime_of_ne_top
     exact (IsLocalRing.mem_maximalIdeal _).mp hp (hpe ▸ u.isUnit)
   set ι : R →+* Ω := (algebraMap K Ω).comp (algebraMap R K) with hιdef
   have hι : ∀ r : R, ι r ∈ A := fun r => hA r
-  have hιinj : Function.Injective ι :=
-    (algebraMap K Ω).injective.comp (IsFractionRing.injective R K)
-  have hπ0 : ι π ≠ 0 := (map_ne_zero_iff ι hιinj).mpr hπ.ne_zero
 
   have hpinvA : (p : Ω)⁻¹ ∈ A := (A.valuation_le_one_iff _).mp (by rw [map_inv₀, hvp, inv_one])
   have hπeinv : (ι π ^ e)⁻¹ ∈ A := by

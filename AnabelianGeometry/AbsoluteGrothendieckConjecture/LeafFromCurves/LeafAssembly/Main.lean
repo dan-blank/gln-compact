@@ -153,7 +153,6 @@ theorem as_concl (hN : W4Norm S) (hd : DiscAll S) (Pua : D.Pua) (Pds : D.Pds) (P
         congr 1
         exact hjtkf n hn f
       tau_i := hti }
-  have hLn0 : L.n0 = n0 := rfl
   let Y : leafFunctionData S L :=
     { gc := fun i => C cs⁻¹ * D.dX i
       gc_int := hgcint

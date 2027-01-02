@@ -125,9 +125,6 @@ theorem abs_log_card_labels [Nonempty A] (hm : m ≠ 0) (hk : Fintype.card K = m
   rw [Nat.cast_mul, Real.log_mul hF.ne' hS.ne', log_prod_card c hω] at h₁ h₂
   rw [Nat.cast_pow, Real.log_pow] at h₂
   have h₃ := le_log_card_words hm hk
-  have h₄ : 0 ≤ Fintype.card A * (1 + Real.log m) := by
-    have := Real.log_natCast_nonneg m
-    positivity
   rw [abs_le]
   constructor <;> linarith
 

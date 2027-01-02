@@ -790,7 +790,6 @@ theorem ne2 (j i : Fin q) : Fin.castAdd q j ≠ Fin.natAdd q i := by
   intro hj
   have h1 := congrArg Fin.val hj
   rw [Fin.val_castAdd, Fin.val_natAdd] at h1
-  have := j.isLt
   omega
 theorem sum_split {V : Type} [AddCommMonoid V] (f : NormFunctor.WQ (q + q) m → V) :
     ∑ s, f s = ∑ s₁ : NormFunctor.WQ q m, ∑ s₂ : NormFunctor.WQ q m, f (Fin.append s₁ s₂) := by

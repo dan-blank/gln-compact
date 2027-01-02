@@ -84,8 +84,6 @@ theorem step (ℓ : X →ₗ[ℂ] ℂ) (hR : SmoothVectorSpace R 𝒱 𝔑) (hc 
   have hw0 : 0 ≤ w := norm_nonneg _
   set x := |RCLike.re (rt t i).val|
   set y := |RCLike.im (rt t i).val|
-  have hx : 0 ≤ x := abs_nonneg _
-  have hy : 0 ≤ y := abs_nonneg _
   calc ‖(rt t i).val‖ * w ≤ (x + y) * w := mul_le_mul_of_nonneg_right h3 hw0
     _ ≤ (2 * |Real.pi| * dd 𝕜) * ((x + y) * w) := le_mul_of_one_le_left (by positivity) h2
     _ = _ := by ring

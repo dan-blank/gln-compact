@@ -201,7 +201,6 @@ theorem main
   have hinj : Function.Injective (fun z : ↥(q.fiber x) => (⟨w z, hwS z⟩ : ↥((D.I.subschemeι ≫ q).base ⁻¹' {x}))) := by
     intro z₁ z₂ h12
     have h' : w z₁ = w z₂ := congrArg Subtype.val h12
-    have := (hw z₁).symm.trans ((congrArg (fun v => D.I.subschemeι.base v) h') ▸ (hw z₂))
     exact (q.fiberι x).isEmbedding.injective (by rw [← hw z₁, ← hw z₂, h'])
   have := Finite.of_injective _ hinj
   exact not_finite ↥(q.fiber x)
@@ -460,7 +459,6 @@ theorem solution
       obtain ⟨O, hwO, ⟨τO⟩⟩ := (hM.pullback W.ι).exists_trivialization w
       exact ⟨O, hwO, ⟨(Scheme.Modules.pullback O.ι).mapIso θ.symm ≪≫ τO⟩⟩
 
-    have hsec : ∀ (i : Fin 2), True := fun _ => trivial
     have hs' : ∀ {L : (pullback c t).Modules} (sL : 𝟙_ _ ⟶ L) {dd : ℕ} (DD : RelEffCartierDiv c dd t)
         (hZ : Scheme.Modules.zeroSchemeIdeal sL = DD.I) (hL : Scheme.Modules.IsInvertible L)
         (φ : (Scheme.Modules.pullback W.ι).obj L ≅ (Scheme.Modules.pullback W.ι).obj M),

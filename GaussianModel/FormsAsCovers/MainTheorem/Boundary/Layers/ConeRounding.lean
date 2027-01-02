@@ -198,7 +198,6 @@ theorem eventually_killed (d : ℕ) [NeZero d] (K : ℝ) : ∀ᶠ c : ℝ in atT
     eventually_ge_atTop ((∑ i ∈ I, |(u i.1).coeff i.2|) * coneLimitCostConstant d (2 * partCostConstant d m C * cost d (26 * k + 1 + d)))] 
     with c c₂ c₃ P _ X Y H h Z D A B E big am pos supports a b t dead
   obtain ⟨σ, f⟩ : ∃ σ : Stability (Y.Cx H), IsSharp (Y.all.rich H) h C z σ := all ⟨Y.all.rich H, ⟨Y.Cᵐᵒᵖ⟩⟩ _ am
-  have c0 := (inv_pos.2 κ0).trans_le c₂
   have small {D} (s : AreSmall Y D (c⁻¹ • h)) : AreSmall Y D (tiny d C • h) := fun Z m => (s Z m).imp_right (.imp fun _ => .imp_right (·.of_le f.ample.nef (inv_le_of_inv_le₀ κ0 c₂)))
   have nef := (f.ample.smul κ0).nef
   obtain ⟨σ', f'⟩ : ∃ σ' : Stability (Y.Cx H), IsSharp (Y.all.rich H) ((m : ℝ) • h) C z σ' := all ⟨Y.all.rich H, ⟨Y.Cᵐᵒᵖ⟩⟩ _ (f.ample.smul (one_pos.trans_le m1))

@@ -71,7 +71,6 @@ theorem bd {f : GL (Fin n) ℝ → ℂ} (hf : Continuous f) {κ : V n → ℂ} (
   have hC'0 : 0 ≤ C' := by positivity
   obtain ⟨K, hK⟩ := (isCompact_setOf_bn (n := n) C').exists_bound_of_continuousOn hf.continuousOn
   set D : ℝ := n.factorial * C' ^ n with hD
-  have hD0 : 0 ≤ D := by positivity
   refine ⟨max K 0 * D ^ n * max Mκ 0, C', fun x h hh => ?_⟩
   by_cases h0 : κ (uv (h.inv * of x)) = 0
   · rw [kc, h0, mul_zero, norm_zero]

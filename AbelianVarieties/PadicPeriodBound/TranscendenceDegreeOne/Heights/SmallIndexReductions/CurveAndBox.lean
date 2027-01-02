@@ -15,7 +15,7 @@ theorem indexMapMatrix_map {k k' ι κ : Type} [CommRing k] [CommRing k'] (f : k
 theorem hs_ite {L ι κ : Type} [Field L] {θ : Matrix κ ι (𝓞 L)} (h : ∀ a c, θ a c = 1 ∨ θ a c = 0) (H : ℝ) : HasEntriesOfHouseLe (0 * H) θ :=
   fun a c σ => by rcases h a c with e | e <;> simp [e]
 theorem sim_cancel (h : (ι.mul Ω).Sim (κ.mul Ω)) : ι.Sim κ := Tendsto.congr (fun j => by
-  have := ι.pos j; have := Ω.pos j; simp only [card_prod, Nat.cast_mul]; field_simp) h
+  simp only [card_prod, Nat.cast_mul]; field_simp) h
 theorem quasiIso_of_val_ker_nonpos (s : ι.Sim κ) (h : val ((S.U ι).cls fun j => cmT S (θ j) ⊥) ≤ 0) : S.AsymptoticMatrixCondition θ := UltrafilterModuleSystem.AsymptoticMatrixCondition.iff.2 ⟨s, by
   refine Tendsto.congr (fun j => ?_) (h.antisymm (RkLat.val_nonneg _) ▸ (S.U ι).tendsto_val fun j => cmT S (θ j) ⊥)
   have := length_eq_map_add_ker (θ j) (⊤ : (S.M j).Sub _)
@@ -26,7 +26,6 @@ theorem quasiIso_of_one_le_val_map_top (s : ι.Sim κ) (h : 1 ≤ val ((S.U κ).
   have t := ((S.U κ).tendsto_val fun j => S.mp (θ j) ⊤).const_sub 1
   rw [← h.antisymm ((RkLat.val_le_mass _).trans_eq S.mass_N), sub_self] at t
   refine (ExponentialSizeIndexSets.Lil.add s (s.isNegligibleSize (f := fun j => card (κ.ι j) - S.rk (θ j)) (t.congr fun j => ?_))).congr fun j => by ring
-  have := κ.pos j
   rw [S.val_e, S.e_mp, OrderIso.map_top, ← S.rk_eq]; field_simp⟩
 theorem rel_map_eq_of_inf {L L' : Type} [RkLat L] [RkLat L'] {f : LengthPreservingMonotoneMap L L'} (h : f.Inf) (x y) : rel (f.f x) (f.f y) = rel x y := by rw [rel, rel, ← h, f.hv, f.hv]
 theorem card_sub_card_le_length_vanishingOnSubmodule {k ι : Type} [CommRing k] [Fintype ι] {M : FiniteLengthSystem.{0} k} (m : M.mass = 1) (E : ι → Prop) : card ι - card {a // E a} ≤ lg (vanishingOnSubmodule M E) := by
@@ -92,7 +91,7 @@ theorem rel_le {x y z ε} (h : d.wt j * card (d.ix.ι j) * rel ((i.D.v (ι.mul d
   refine (rel_e _ (i.vl ι j _) _).trans_le ?_
   rw [value_eq_valueOnModule, value_eq_valueOnModule, rel_e]
   refine (mul_le_mul_of_nonneg_left rel_valueOnModule_le (inv_pos.2 ((ι.mul i.ϱ.Ω).pos j)).le).trans_eq ?_
-  have := ι.pos j; have := i.ϱ.Ω.pos j; have := d.ix.pos j
+  have := d.ix.pos j
   rw [card_prod (ι.ι j), card_prod (ι.ι j), Nat.cast_mul, Nat.cast_mul]; field_simp
 section
 variable {ι κ : Type} [Fintype ι] [Fintype κ]

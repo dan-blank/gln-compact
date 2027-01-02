@@ -20,14 +20,13 @@ variable [IsAlgClosed K] (hM : M.mass = 1) (X : Member a)
 include hM
 theorem exists_finFib {ε : ℝ} (hε : 0 < ε) : ∃ j₀ ϱ₀, ∀ j ≥ j₀, ∀ ϱ ≥ ϱ₀, ∀ θ ∈ Set.Ico (0 : ℝ) 1,
     ∃ Φ : Fib X ε, Φ.H = X.finiteLevelFiber j θ ϱ ∧ (∀ Z, Φ.Pos 0 Z) ∧ (∀ Y, Φ.Var ε Y) ∧ Φ.Stable 0 := by
-  have hS := nrm_nonneg X.lineStar
   obtain ⟨η, small₁, small₂, hη⟩ := ((eventually_le (E := fun η => 4 * (p + 1) * η * nrm X.lineStar)
     (by fun_prop) (by simp) hε).and ((eventually_le (E := fun η =>
       (p + 1) * (2 * η * nrm X.lineStar) + p * (2 * η * nrm (X.f 0) + η ^ 2) +
         2 * ((2 * p + 1) * η) * ((p + 1) * nrm X.lineStar + p * nrm (X.f 0)) + ((2 * p + 1) * η) ^ 2)
     (by fun_prop) (by simp) hε).and self_mem_nhdsWithin)).exists
   have hη : 0 < η := hη
-  have small₃ : 2 * η * nrm X.lineStar ≤ ε := by nlinarith [mul_nonneg hη.le hS, Nat.cast_nonneg (α := ℝ) p]
+  have small₃ : 2 * η * nrm X.lineStar ≤ ε := by nlinarith [ Nat.cast_nonneg (α := ℝ) p]
   have mesh : Tendsto (fun j : ℕ => 2 / (p : ℝ) ^ j) atTop (𝓝 0) :=
     (tendsto_pow_atTop_atTop_of_one_lt (Nat.one_lt_cast.2 (Fact.out : p.Prime).one_lt)).const_div_atTop 2
   obtain ⟨j₀, hj₀⟩ := eventually_atTop.1 (mesh.eventually (eventually_le_nhds (half_pos hη)))

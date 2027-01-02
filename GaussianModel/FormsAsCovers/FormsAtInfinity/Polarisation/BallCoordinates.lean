@@ -187,7 +187,6 @@ theorem exists_ball_le : ∃ k : ℕ, ∃ C > 0, ∀ {ψ : Vec n → ℝ} {c U l
   let b (s : Atom n) := 2 ^ N * ((1 + ‖atomVec s‖) ^ N)⁻¹
   have sum : Summable b := .mul_left _ <| sum.of_norm_bounded_eventually <| (eventually_le_atom 1).mono fun s b => by
     rw [Real.norm_of_nonneg (by positivity), inv_pow]; gcongr; simp
-  have b0 : 0 ≤ ∑' s, b s := tsum_nonneg fun _ => by positivity
   refine ⟨N + 1 + 12, C * ∑' s, b s + 1, by positivity, fun {ψ c U l ρ R τ t a} s o p R1 t1 a1 ap => ?_⟩
   have c0 := s.nonneg
   have each (v) : Reg U 3 (fun y => a v * term ψ l τ (t + atomVec v) y) (C * c * R ^ (N + 1 + 12) / l ^ 2 * exp τ * b v) := by

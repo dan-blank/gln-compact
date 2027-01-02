@@ -16,8 +16,6 @@ theorem eq_zero_of_mvPolynomialGaussNorm_eq_zero₄ {CC : Type} [NormedField CC]
     rw [nnnorm_pos]
     exact fun h => hm (Subtype.ext h)
   unfold mvPolynomialGaussNorm at hQ
-  have h3 := lt_of_lt_of_le h2 h1
-  have h4 : ((Q.support.sup fun m => ‖((Q.coeff m : C') : CC)‖₊ : NNReal) : ℝ) > 0 := by exact_mod_cast h3
   linarith
 
 theorem gaussField_algebraicIndependent_theta {g : ℕ} (G : GaussField₂ p g) : AlgebraicIndependent ℂ_[p] G.θ := by

@@ -143,7 +143,6 @@ theorem qv_locally_eq_deg_add_deg_sub_deg_top {h2 : DegreeSupermodularNorthcott}
     (d : deg x W = (adelicDegreeFunction h2 x).p ((i : ℕ) + 1)) (d' : deg x W' = (adelicDegreeFunction h2 x).p (N - ((i : ℕ) + 1))) :
     (fun s : ℝ => halfPolygonVector h2 (x * AutomorphicRepresentationsGL.jC w (AutomorphicRepresentationsGL.matrixExpGL Y s)) i) =ᶠ[𝓝 0] fun s =>
       deg (x * AutomorphicRepresentationsGL.jC w (AutomorphicRepresentationsGL.matrixExpGL Y s)) W + deg (x * AutomorphicRepresentationsGL.jC w (AutomorphicRepresentationsGL.matrixExpGL Y s)) W' - deg (x * AutomorphicRepresentationsGL.jC w (AutomorphicRepresentationsGL.matrixExpGL Y s)) ⊤ := by
-  have hi := i.2
   have l1 : (i : ℕ) + 1 < N := by omega
   have l2 : (i : ℕ) + 1 ≤ N := l1.le
   filter_upwards [stab hY x w (by omega) l1 g1 r d, stab hY x w (by omega) (by omega) g2 r' d'] with s e1 e2
@@ -204,7 +203,7 @@ theorem low_card {N : ℕ} (P : Fin N → Prop) [DecidablePred P] (hP : ∀ a b 
     constructor
     · intro h
       by_contra hc
-      have hlt : n < N := by have := a.2; omega
+      have hlt : n < N := by omega
       exact h1 ⟨hlt, hP ⟨n, hlt⟩ a (by simpa [Fin.le_def] using not_lt.1 hc) h⟩
     · intro h
       obtain ⟨_, q⟩ := h2 a h
@@ -299,7 +298,6 @@ theorem term_bd {n1 n2 a b a' b' S : ℝ} {M : ℝ} (h1 : 0 ≤ n1) (h1' : n1 �
     |n2 * (a - b) - n1 * (a' - b')| ≤ 2 * M * S := by
   have x : |a - b| ≤ S := abs_le.2 ⟨by linarith, by linarith⟩
   have y : |a' - b'| ≤ S := abs_le.2 ⟨by linarith, by linarith⟩
-  have hS : 0 ≤ S := ha.trans ha'
   have u : |n2 * (a - b)| ≤ M * S := by
     rw [abs_mul, abs_of_nonneg h2]
     exact mul_le_mul h2' x (abs_nonneg _) (h2.trans h2')

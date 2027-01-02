@@ -92,7 +92,7 @@ theorem adds_square : Adds S (square l) 0 where
     have := Module.Finite.of_injective f.hom i; have := Module.Finite.of_surjective g.hom s
     rw [projDimLE_zero_iff] at a b
     have c := a.extension b (.of_injective i) (.of_exact e) (.of_surjective s)
-    let ff := Mod.tensorMap f f; let gg := Mod.tensorMap g g; let f₁ := Mod.tensorMap f (𝟙 V); let f₂ := Mod.tensorMap (𝟙 U) f
+    let gg := Mod.tensorMap g g; let f₁ := Mod.tensorMap f (𝟙 V); let f₂ := Mod.tensorMap (𝟙 U) f
     let alt := 𝟙 _ - (U.tensorComm U).hom
     have two {M : X.Mod} (x : M) : (2⁻¹ : k) • (x + x) = x := by module
     have swap {M : X.Mod} (x) : (M.tensorComm M).hom ((M.tensorComm M).hom x) = x := TensorProduct.comm_comm ..

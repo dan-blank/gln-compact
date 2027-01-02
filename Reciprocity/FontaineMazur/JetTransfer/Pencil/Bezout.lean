@@ -69,7 +69,6 @@ theorem contact_line_le (inj : c.Injective) (room : Fintype.card T * a ≤ n) (h
   generalize (univ.inf fun γ => L.sub (c γ) (s γ)) = S at *
   generalize (univ.inf fun γ => L.sub (c γ) (s' γ)) = S' at *
   set b := Fintype.card T * (Fintype.card T * (2 * σ * C))
-  have hb : 0 ≤ b := by positivity
   set Y := S.red (d • V 𝔩) ⊔ S'.red (d • V 𝔩)
   have below : Y ≤ G.o := sup_le (S.red_le_o hδ) (S'.red_le_o hδ)
   have above : -(d • V 𝔩) +ᵥ G.o ≤ Y := le_sup_of_le_left (S.le_red _)

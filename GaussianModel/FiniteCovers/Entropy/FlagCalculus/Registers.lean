@@ -75,7 +75,7 @@ theorem Within.set_comm {N : Model G A} (h : M.Within S) (k : N.Within T) (d : D
 
 theorem Within.exists_prod {N : Model G A} (h : M.Within S) (k : N.Within T) (d : Disjoint S T) :
     ∃ P : Model G (Ω × A), P.restrict .fst = M ∧ P.restrict .snd = N := by
-  have a := h.get_set k d; have b := k.get_set h d.symm; have c := h.set_comm k d
+  have b := k.get_set h d.symm; have c := h.set_comm k d
   refine ⟨⟨⟨fun s => (M.lens.get s, N.lens.get s), fun x s => M.lens.set x.1 (N.lens.set x.2 s), by simp [b], by simp, by simp [c]⟩,
     S ∪ T, fun s s' e => Prod.ext (h.get (by grind)) (k.get (by grind)), fun x => ((h.set _).mono (by simp)).comp ((k.set _).mono (by simp))⟩,
     Model.ext (lens_ext (fun _ => rfl) (by simp [restrict])), Model.ext (lens_ext (fun _ => rfl) (by simp [restrict, ← c]))⟩

@@ -23,7 +23,6 @@ theorem norm_pow_prime_pow_sub_le_max (f : ℕ) (x y : ℂ_[l]) (hy : ‖y‖ �
   set q := l ^ f
   set h := x - y
   have hx : x = y + h := by simp [h]
-  have hq : 0 < q := pow_pos hl.out.pos f
   have e : x ^ q - y ^ q = ∑ m ∈ Finset.range q, y ^ m * h ^ (q - m) * (q.choose m : ℂ_[l]) := by
     rw [hx, add_pow, Finset.sum_range_succ]; simp
   rw [e]

@@ -162,7 +162,6 @@ theorem e2 : bE w * strictUpperColumn j (ye j y) = bE (xw j w) * strictUpperColu
   split_ifs with hb
   · by_cases hc : c < j
     · congr 1
-      have hc' : c.val < j.val := hc
       simp only [bE, Matrix.of_apply]
       by_cases h1 : a.val < i ∧ i ≤ c.val ∧ c.val ≤ j.val
       · rw [dif_pos h1, dif_pos ⟨h1.1, h1.2.1, by omega⟩]; rfl

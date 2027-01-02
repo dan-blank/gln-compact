@@ -225,7 +225,6 @@ lemma unramifiedHeckeOperator_basis_mem_span (k : c.κ) (A' : Type) [CommRing A'
   rw [(c.b0_spec k A' φ).2]; exact c.unramifiedHeckeOperator_mem_forms k A' φ hw _ (c.b0_mem k A' φ i)
 lemma T0_map (k : c.κ) (j : c.J0) (A' : Type) [CommRing A'] (φ : OE c.E →+* A') :
     (c.T0 k j).map φ = mat (fun i => pf φ (c.b0 k i)) (c.UnramifiedHeckeOperator₂ A' j.1.1) := by
-  have hb := (c.b0_spec k (OE c.E) (RingHom.id _)).1
   refine (mat_map φ ⟨⟨pf φ, by ext; simp [pf]⟩, by intros; ext; simp [pf]⟩ (fun _ _ => by ext; simp [pf]) (c.b0 k) (c.b0_spec k A' φ).1
     (c.UnramifiedHeckeOperator₂ (OE c.E) j.1.1) (c.UnramifiedHeckeOperator₂ A' j.1.1) (fun i => c.unramifiedHeckeOperator_basis_mem_span k (OE c.E) (RingHom.id _) j.2.1 i) ?_).symm
   intro i
@@ -1121,8 +1120,7 @@ lemma blockIndex_monotone_and_lt₃ (v : Pl c.L) (h : ∃ i, d.w i = v) : Monoto
   split_ifs with e
   · exact ⟨fun _ _ _ => le_rfl, fun i => by have := i.2; simp; omega⟩
   · refine ⟨fun i j hij => ?_, fun i => ?_⟩
-    · have := Fin.le_def.1 hij
-      simp only [b2]; split_ifs <;> omega
+    · simp only [b2]; split_ifs <;> omega
     · have := i.2
       simp only [b2]; split_ifs <;> omega
 lemma ℓ_spec (v : Pl c.L) (h : ∃ i, d.w i = v) :

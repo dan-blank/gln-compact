@@ -146,7 +146,7 @@ theorem exists_far : ∃ C ≥ (0 : ℝ), ∀ ⦃P : Type⦄ [Divisors P] ⦃X :
     obtain ⟨y, ⟨y0, k⟩, strict⟩ := ((eventually_dom (F.posPart mR) (slight_pos d)).and (s.eventually strict (F.posPart mR) (posPart_nonneg R) (one_smul ..).ge)).exists
     refine (HasDeepNormOnLayer.add ⟨y, y0, times (s.add (smul_nonneg y0.le (posPart_nonneg R)) k) mK G0 dG a0 (.of strict)⟩
       ⟨x, x0, smul (times s' (sub_mem mG mR) (sub_nonneg.2 le) gap w0 wall) (-K)⟩ s mR).imp fun _ => .imp_right (imp · (by simp; linarith) fun i Y E f => ⟨f, ?_⟩)
-    have p := value_times (t := t) g gap (-1) E; have q := value_times (t := t) dR gap 1 E; have r := value_times (t := t) g g (K - 1) E
+    have q := value_times (t := t) dR gap 1 E; have r := value_times (t := t) g g (K - 1) E
     rw [one_smul, add_sub_cancel] at q; rw [sub_smul, one_smul, sub_add_cancel] at r
     change (K : ℝ) * value _ E = value _ E + -(K : ℝ) * value _ E
     rw [r, q]; ring

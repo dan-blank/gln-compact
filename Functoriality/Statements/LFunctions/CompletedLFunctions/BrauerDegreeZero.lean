@@ -58,8 +58,6 @@ theorem twist_eq_zero_of_dual_trivial_of_isOfFinOrder {L : Fld} [NumberField L] 
   have e2 : Hecke.abs L (t * Complex.I) = η.pow (-1) := η.cusp.dual.cc_unique (e1 ▸ c2) c1
   obtain ⟨r, r0, hr⟩ := isOfFinOrder_iff_pow_eq_one.1 f
   by_contra ht
-  have dk : (dK L : ℝ) ≠ 0 := by exact_mod_cast (dK_pos (K := L)).ne'
-  have rr : (r : ℝ) ≠ 0 := by exact_mod_cast r0.ne'
   let s : ℝ := Real.pi / (t * dK L * r)
   let x : IdeleGroup₃ L := aI s
   have a1 : (((Hecke.abs L (t * Complex.I)).χ x : ℂˣ) : ℂ) = Complex.exp ((t * Complex.I) * dK L * s) :=
@@ -118,9 +116,7 @@ theorem hasCh_ind (S : SupercuspidalCorrespondenceExists) (h : k ≤ L) {φ : Au
   obtain ⟨T, _, r, R⟩ := AutomorphicRepresentationsGL.CM.reps_gal k L
   rw [Tg_indFin_eq_sum_reps h φ t hQ R, ind_th χ R hg, mul_sum]
   refine sum_congr rfl fun τ _ => ?_
-  have ri : (r τ)⁻¹ ∈ Gal k := inv_mem (R.mem τ)
   have hQ' : ((r τ)⁻¹ • Q).IsMaximal := WeilDeligneTheory.max_smul _ hQ
-  have hg' : (r τ)⁻¹ * g * r τ ∈ Gal k := mul_mem (mul_mem ri hg) (R.mem τ)
   by_cases m : (r τ)⁻¹ * g * r τ ∈ Gal L
   · rw [H t _ hQ' _ m, I1_res S h t hQ' m]
     exact congrArg (· * _) (transportedLocalInvariant_conj _ t hQ (R.mem τ) g)

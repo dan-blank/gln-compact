@@ -309,8 +309,6 @@ theorem minimal_eq {t : ι → PS p a} {σ : ι → Fin a} (hker : RingHom.ker �
       rw [← map_pow]; exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _)
     let C' : K →+* B := mkB.comp Polynomial.C
     let N : Ideal B := Ideal.span {τ ^ 2}
-    have hτN : Ideal.Quotient.mk N (τ * τ) = 0 := by
-      rw [← sq]; exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _)
     have hN : IsNilpotent N := ⟨e + 1, by
       rw [Ideal.span_singleton_pow, ← pow_mul, mul_comm, pow_mul, hτ, zero_pow two_ne_zero]
       exact Ideal.span_singleton_eq_bot.2 rfl⟩

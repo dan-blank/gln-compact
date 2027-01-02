@@ -74,8 +74,6 @@ theorem extendedNorm_smul (H : NormedLatticeData ι n N) (x : Φ) (w : Fin m →
   rw [extendedNorm_eq_div H (d := b * d) (v := a • v) hbd (fun i => by
       simp only [Pi.smul_apply, smul_eq_mul, map_mul, hv]; field_simp), extendedNorm_eq_div H hd hv,
     H.smul, ← H.nrm a, ← H.nrm (b * d), ← H.nrm d, map_mul, norm_mul, norm_div]
-  have p1 : 0 < ‖ι b‖ := norm_pos_iff.mpr hb
-  have p2 : 0 < ‖ι d‖ := norm_pos_iff.mpr hd
   field_simp
 
 theorem extendedNorm_add_le_max (H : NormedLatticeData ι n N) (w w' : Fin m → Φ) :

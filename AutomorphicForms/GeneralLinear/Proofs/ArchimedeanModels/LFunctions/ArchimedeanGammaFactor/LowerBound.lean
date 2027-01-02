@@ -33,7 +33,6 @@ theorem lower (μ : Measure 𝕜) [μ.IsAddHaarMeasure] (V : GL (Fin n) 𝕜 →
   have hβi : Integrable β₀ (muM μ n n) := hc.integrable_of_hasCompactSupport hs
   have hn1 : 0 < ‖V 1‖ := norm_pos_iff.2 hV1
   set κ : ℝ := 1 / 2 * ((2 : ℝ) ^ (-E) / 2 ^ n) with hκ
-  have hκ0 : 0 < κ := by positivity
   refine ⟨‖V 1‖ * (κ * ∫ x, β₀ x ∂muM μ n n), by positivity, fun e he => ?_⟩
   unfold GeneralLinearIntegral
   set G : GL (Fin n) 𝕜 → ℂ := fun y => (β₀ y.val : ℂ) * V y * ((md (dt y).val ^ e : ℝ) : ℂ) with hG
@@ -79,7 +78,6 @@ theorem lower (μ : Measure 𝕜) [μ.IsAddHaarMeasure] (V : GL (Fin n) 𝕜 →
         rw [e5, Complex.re_ofReal_mul]
         have q1 : (2 : ℝ) ^ (-E) / 2 ^ n ≤ m ^ e * (m ^ n)⁻¹ := by
           rw [div_eq_mul_inv]; exact mul_le_mul t1 p2 (by positivity) hme.le
-        have q0 : 0 ≤ (2 : ℝ) ^ (-E) / 2 ^ n := by positivity
         calc κ * β₀ x = β₀ x * ((2 : ℝ) ^ (-E) / 2 ^ n) * (1 / 2) := by rw [hκ]; ring
           _ ≤ β₀ x * (m ^ e * (m ^ n)⁻¹) * (V h.unit / V 1).re := by
             apply mul_le_mul (mul_le_mul_of_nonneg_left q1 (h0 x)) s1 (by norm_num)

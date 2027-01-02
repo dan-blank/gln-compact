@@ -19,7 +19,7 @@ theorem dim_riemannRochSpace_single_le_dim_zero (g : 1 ≤ gen k F) (P : Place k
   push Not at n
   obtain ⟨f0, R, r⟩ := n
   have m := m.resolve_left f0
-  have o : ord P f = -1 := by have := m R; have := m P; by_cases e : P = R <;> simp [Finsupp.single_apply, e] at * <;> omega
+  have o : ord P f = -1 := by have := m R; by_cases e : P = R <;> simp [Finsupp.single_apply, e] at * <;> omega
   have st (n : ℕ) : n + 1 ≤ dm k (LL (Finsupp.single P n : FunctionFieldAdelesRiemannRoch.Dv k F)) := by
     induction n with
     | zero => simp [dim_riemannRoch_zero]

@@ -19,9 +19,6 @@ theorem inv_gammaReal_add_two_mul (s : ℂ) : (Gammaℝ (s + 2))⁻¹ * s = (2 *
 theorem core (z w : ℂ) (hw : w = 0 ∨ w = 1) :
     (Gammaℝ (1 - (z + 2) + w))⁻¹ * (Gammaℝ (z + w))⁻¹ =
       -(z * (z + 1)) / (2 * Real.pi) ^ 2 * ((Gammaℝ (1 - z + w))⁻¹ * (Gammaℝ (z + 2 + w))⁻¹) := by
-  have hpi : (2 * Real.pi : ℂ) ≠ 0 := by
-    have : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-    simpa using this
   have e1 := inv_gammaReal_add_two_mul (z + w)
   have e2 := inv_gammaReal_add_two_mul (1 - (z + 2) + w)
   rw [show 1 - (z + 2) + w + 2 = 1 - z + w by ring] at e2

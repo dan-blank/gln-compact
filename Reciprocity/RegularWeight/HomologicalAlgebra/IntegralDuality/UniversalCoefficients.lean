@@ -343,7 +343,6 @@ theorem localZMod (p k : ℕ) [hp : Fact p.Prime] (hk : 0 < k) :
   refine IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => ?_
   by_contra h
   rw [not_or] at h
-  have f := ZMod.castHom (dvd_pow_self p hk.ne') (ZMod p)
   have e1 := zmod_val_cast_eq_zero_of_not_isUnit p k hk a h.1
   have e2 := zmod_val_cast_eq_zero_of_not_isUnit p k hk (1 - a) h.2
   have c : ∀ b : ZMod (p ^ k), ZMod.castHom (dvd_pow_self p hk.ne') (ZMod p) b = ((b.val : ℕ) : ZMod p) := by

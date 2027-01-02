@@ -99,7 +99,6 @@ theorem continuous_translate_family_derivNorm (k1b : LieDerivativeRules) (k1d : 
   obtain ⟨A, r, h3⟩ := k3 𝕜 (n + 1) L 0 N
   set C : ℝ := 2 + ‖κ y₀‖ with hC
   have C0 : 0 < C := by positivity
-  have D0 : 0 < (|A| + 1) * C ^ r := by positivity
   have t1 : ∀ᶠ y in 𝓝 y₀, ‖κ y‖ < 1 + ‖κ y₀‖ := (hκ.norm.tendsto y₀).eventually (gt_mem_nhds (by linarith))
   filter_upwards [t1, hc y₀ (ε / 2 / ((|A| + 1) * C ^ r)) (by positivity), (hκ.tendsto y₀).eventually (trc k1d k3 k4 (hG y₀) N (κ y₀) (half_pos e0))] with y h1 h2 h4
   have a1 := (h3 L (nr_self _ L) _ (inducedSpace_sub_mem k1d (hG y) (hG y₀))).2 _ (ur (κ y)) (1 + ‖κ y‖) (by linarith [norm_nonneg (κ y)]) (Bn_one_add_norm_ur _) h2

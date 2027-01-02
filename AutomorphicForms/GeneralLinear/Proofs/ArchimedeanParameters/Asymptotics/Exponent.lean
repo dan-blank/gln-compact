@@ -33,7 +33,6 @@ lemma e2 (T : Fin n → 𝕜ˣ) (u : {p : Fin n × Fin n // p.1 < p.2} → 𝕜)
 
 lemma e3 (t : 𝕜ˣ) (u : {p : Fin n × Fin n // p.1 < p.2} → 𝕜) : sc t.val (fun p => cf (T1 t) p * u p) = u := by
   funext p
-  have hp : p.1.1.val < p.1.2.val := p.2
   simp only [sc, cf, T1]
   by_cases h : p.1.1.val = 0
   · have h1 : p.1.1.val < 1 := by omega

@@ -136,7 +136,6 @@ theorem Acts.has_of (i : T.Acts ρ) (k : Keeps 𝒜 ρ N) (h : IsNearlyRegularLa
     (e : ∀ δ ≥ η, ∀ y, T.Has ρ ((r + 2) * width r) N δ y → |y - x| ≤ (sumCost r + 1) * (δ + δ)) : T.Has ρ b N (next r b * η) x := by
   obtain ⟨-, l, m⟩ := le_next (r := r) (b := b)
   obtain ⟨y, o⟩ := i.exists_has k (h.mono m le_rfl)
-  have := cost_filtration_const_pos (r := r)
   have k := e _ (by
     rw [← mul_assoc]; exact le_mul_of_one_le_left' (mod_cast Nat.mul_pos (by omega) (by positivity))) y (o.mono le_add_self le_rfl)
   refine (o.congr (δ := ‖y - x‖₊) le_rfl).mono le_self_add (NNReal.coe_le_coe.1 ?_)

@@ -62,7 +62,7 @@ theorem diagonalPoint_mem_continuationRegion (ϑ : ℝ) (hϑ : 0 < ϑ) {m : ℕ}
 theorem reg_zero_dg_neg_dg (ϑ : ℝ) {m : ℕ} (t : Fin m → ℝ) {w : ℂ} (hw : |w.re| < ϑ / 8) : Reg ϑ 0 (dg w t, -dg w t) := by
   refine ⟨fun a => ?_, fun a => ?_⟩
   · simp [dg]; exact hw
-  · simp [dg]; have := neg_abs_le w.re; have := le_abs_self w.re; linarith
+  · simp [dg]; have := le_abs_self w.re; linarith
 
 theorem differentiable_dg_neg_dg {m : ℕ} (t : Fin m → ℝ) : Differentiable ℂ fun w : ℂ => (dg w t, -dg w t) := by
   have h : Differentiable ℂ fun w : ℂ => dg w t := by

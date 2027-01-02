@@ -323,7 +323,6 @@ variable (p) in
 theorem noUniversalUnramifiedNorm_of_abelRelationHypotheses_atEveryPrime : CompleteCurveLocalTheorem₂.Q.S0_Of_atEveryPrime p := by
   intro h X M z _ hlev y hy k W hW l hl
   have hp3 : 2 ≤ p := by
-    have h2 := (Fact.out : p.Prime).two_le
     have h3 : 2 ≤ p := X.hyp.1.1
     omega
   obtain ⟨y, rfl⟩ := X.pr_surjective₅ y

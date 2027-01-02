@@ -32,7 +32,7 @@ def Plan.cost (p : Plan) (r : ℕ) : ℝ := Transport.cost r 1 * (Transport.cost
 theorem Plan.cost_errorConstant_nonneg (p : Plan) (r) : 0 ≤ p.cost r := by have := cost_twist_constant_pos r 1; have := cost_twist_constant_pos r 2; unfold Plan.cost; positivity
 
 theorem Plan.Smoothed.below {p : Plan} (s : p.Smoothed (y • k) A ε Q E) (m : y ∈ Set.Icc 1 2) (d : Dom A k g) : Below A k (p.cost r) 1 ((tw _ _ g).obj E) Q := by
-  have := cost_twist_constant_pos r 1; have := cost_twist_constant_pos r 2; have pos := one_pos.trans_le m.1; have nef := A.nef.smul_mem pos.le d.nef
+  have := cost_twist_constant_pos r 1; have pos := one_pos.trans_le m.1; have nef := A.nef.smul_mem pos.le d.nef
   have u : Dom A ((1 : ℝ) • y • k) k := (Dom.of_abs (x := 1) d.nef (abs_one.trans_le m.1)).congr
   have v := Dom.of_abs d.nef ((abs_of_pos pos).trans_le m.2)
   refine ⟨one_pos, p.cost_errorConstant_nonneg r, ?_, fun {δ _} t z _ _ => le_trans ?_ (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (mul_nonneg z (size_nonneg ..))) (p.cost_errorConstant_nonneg r))⟩

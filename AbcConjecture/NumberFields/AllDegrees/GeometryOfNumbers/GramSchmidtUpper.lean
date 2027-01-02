@@ -36,7 +36,6 @@ theorem gramSchmidtUpper : GramSchmidtUpper := by
   have h1 := hρ y hyspan hy0 hydual
   have hρpos : 0 < ρ := by
     by_contra h
-    have := not_lt.mp h
     nlinarith
   have hmd : (m : ℝ) ≤ d := by exact_mod_cast Nat.sub_le d i
   calc A ≤ A * (ρ * ‖y‖) := le_mul_of_one_le_right hA h1

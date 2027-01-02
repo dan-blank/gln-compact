@@ -15,8 +15,7 @@ variable {x : LocalCorrespondence.LF} {n : ℕ}
 abbrev μN (x : LocalCorrespondence.LF) (n : ℕ) : Measure (GL (Fin n) (Fv x.F x.v)) := LocalHarmonicAnalysis.MirabolicRankinSelberg.mN n x.v
 
 theorem unipotentQuotientIntegral_eq_of_integrable {f : x.G n → ℂ} (h : Integrable f (μN x n)) : AutomorphicRepresentationsGL.intN (v := x.v) f = ∫ g, f g ∂μN x n := by
-  have h1 := h.1
-  unfold μN LocalHarmonicAnalysis.MirabolicRankinSelberg.mN at h h1 ⊢
+  unfold μN LocalHarmonicAnalysis.MirabolicRankinSelberg.mN at h ⊢
   rw [integral_sum_measure h]
   refine tsum_congr fun μ => ?_
   have hc : ((δnh x.v μ ^ 2)⁻¹).toNNReal ≠ 0 := by

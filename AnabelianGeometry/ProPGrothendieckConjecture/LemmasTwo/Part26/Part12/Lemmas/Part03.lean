@@ -29,7 +29,6 @@ theorem t1_d5 (ls : AllLocalLayersSmooth) (ku : LocalKummerFormExists) (pt : Loc
   subst hm
   have Ds : D s = D S := by simp [hs]
   have d0 : D S ≠ 0 := v.pos_iff.1 (vm ▸ one_pos)
-  have S0 : S ≠ 0 := v.pos_iff.1 (vS ▸ one_pos)
   have wm : W.valuation (D S / D s) = 1 := by rw [Ds, div_self d0, map_one]
   have lv := fun {k U} h => exists_form_near_level_of_tower ls pt mx ky c2 c3 p Y T v D x ζ O na vc sx dx iv inn hz ϱ τ T₀ _ r1 r2 r3 mL vm ld t1 W s co wm r4 k U _ _ h rfl rfl
   obtain ⟨R, eR, sR, dR, zR⟩ := exists_subring_localDiscRegularFunctions pt p Y T v D x ζ O na vc sx dx iv inn hz W s co

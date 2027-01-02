@@ -46,8 +46,7 @@ theorem last_sub_zero_le_four_mul_weighted_sum {m : ℕ} {H : Fin (m + 1) → �
   simp only [Fin.rev_last, Fin.val_last, ← r2] at s
   have D : 0 ≤ H (Fin.last m) - H 0 := by linarith [hH (Fin.zero_le (Fin.last m))]
   rcases Nat.eq_zero_or_pos m with rfl | hm
-  · have : 0 ≤ 2 * T := r2 ▸ sum_nonneg fun a _ => t a
-    have e : H (Fin.last 0) = H 0 := rfl
+  · have e : H (Fin.last 0) = H 0 := rfl
     linarith
   · have : (1 : ℝ) ≤ m := by exact_mod_cast hm
     nlinarith
@@ -364,7 +363,6 @@ theorem lat (𝕜 : Type) [RCLike 𝕜] : Lat 𝕜 := by
   intro n R
   obtain ⟨c, hc⟩ := adj_bound 𝕜 n
   set B : ℝ := 2 * n * (|R| + 1) with hB
-  have hB0 : 0 ≤ B := by positivity
   let a : Fin n → Fin n → ℝ := fun i j => if i < j then (2 * B + 1) ^ dk 𝕜 else 1
   refine ⟨∏ i, ∏ j, a i j, BoundedWithInverse 𝕜 n (max c 2), isCompact_Ub _, fun H hH => ?_⟩
   have hch : ∀ i j : Fin n, ∃ T : Finset 𝕜,

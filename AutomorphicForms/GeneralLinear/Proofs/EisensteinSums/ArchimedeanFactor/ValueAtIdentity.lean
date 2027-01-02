@@ -45,7 +45,7 @@ theorem sup_uni_eq (Z : Blk n l → R) : sup 0 (uni Z : GL (Fin n) R) = if h : 0
       rw [dif_neg]; intro e; exact ha (Fin.ext (by simp; omega))
     · simp
   · refine Finset.sum_eq_zero fun a _ => Finset.sum_eq_zero fun b _ => ?_
-    rw [dif_neg]; intro e; exact h ⟨by omega, by have := b.2; omega⟩
+    rw [dif_neg]; intro e; exact h ⟨by omega, by omega⟩
 end
 
 variable {k : Type} [Field k] [NumberField k] {i l : ℕ}

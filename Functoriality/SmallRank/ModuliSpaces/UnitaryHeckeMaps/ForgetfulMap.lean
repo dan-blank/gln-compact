@@ -271,7 +271,6 @@ theorem inj_pt' (ob : ObjectBaseChangeCompatibility) (S : Sh (i.full M hM) s₀)
   let x₂ : Sp E ⟶ u₂.X.A := (u₂.Q (Fin.natAdd i.r j)).1
   let g₁' : u₁.X.A ⟶ vC.X.A := g₁
   let g₂' : u₂.X.A ⟶ vC.X.A := g₂
-  let qq : Sp E ⟶ vC.X.A := spm ζ₁ ≫ (q j).1
   calc spm ζ₁ ≫ (q j).1 ≫ gC = (x₁ ≫ g₁') ≫ gC := by
         rw [← Category.assoc]; exact congrArg (· ≫ gC) c₁'.symm
     _ = x₁ ≫ g₁' ≫ gC := Category.assoc _ _ _
@@ -586,7 +585,6 @@ theorem surj_gen [IsDedekindDomain R] [CharZero R] (lc : LevelStructureCalculus)
     rw [Scheme.Hom.comp_apply]
     exact Scheme.fromSpecResidueField_apply _ _
   have hinj : Function.Injective σ := by
-    have e : (σ.comp (RingHom.id R)) = σ := rfl
     have h0 : ((spm σ).base (IsLocalRing.closedPoint Ω)).asIdeal = ⊥ := by
       rw [hσ, ← Category.assoc, Scheme.Hom.comp_apply, hpt]; exact hy
     have h1 : ((spm σ).base (IsLocalRing.closedPoint Ω)).asIdeal = (⊥ : Ideal Ω).comap σ := by

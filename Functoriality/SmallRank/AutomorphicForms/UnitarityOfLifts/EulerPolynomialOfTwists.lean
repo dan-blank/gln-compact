@@ -88,7 +88,6 @@ theorem eul_eq_prod_eulerPolynomial_twists (hG : Glob) (hE : LocalExponentBounds
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [← enum_prod A]
   refine Finset.prod_congr rfl fun i' _ => ?_
-  have m1 := Multiset.mem_of_mem_toEnumFinset i.2
   have m2 := Multiset.mem_of_mem_toEnumFinset i'.2
   show (prr _ _ _ _).eul v = _
   rw [eulerFactor_pair_eq_eulerPoly_tensor, satake_dual_twist_pow hG hE _ (uA _ m2) j v (h1 _ m2) (h2 _ m2 j)]

@@ -981,7 +981,6 @@ theorem twist_single (B : Basic) (L : W.Laws) (hk : Nice k) {χ π : W.C k} (hT 
     rw [e, rank_single, rank_single] at this
     have p1 := (L.bas k hk χ).1
     have p2 := (L.bas k hk π).1
-    have p3 : 0 < W.rk χ * W.rk π := Nat.mul_pos p1 p2
     simp [rank] at this
     omega
   exact eq_singleton_of_multiplicityInner_eq_one h0 hone

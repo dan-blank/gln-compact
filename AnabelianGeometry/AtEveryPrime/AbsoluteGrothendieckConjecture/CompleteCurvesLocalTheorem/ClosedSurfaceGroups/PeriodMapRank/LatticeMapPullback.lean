@@ -109,7 +109,6 @@ theorem r1_onto_atEveryPrime {X : CtxAtEveryPrime p} (M : ModAtEveryPrime X) (a 
   M.ex.2.2.choose_spec.choose_spec.choose_spec.choose_spec.1.2.2.2.1 a
 
 theorem two_le_prime_periodMapRank_atEveryPrime (X : CtxAtEveryPrime p) : 2 ≤ p := by
-  have h2 : 2 ≤ p := X.hyp.1.1
   have h3 := (Fact.out : p.Prime).two_le
   omega
 

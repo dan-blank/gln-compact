@@ -37,9 +37,7 @@ theorem sup_conj {R : Type} [CommRing R] (i : ℕ) (τ : Rˣ) (y : GL (Fin n) R)
       have h2 : ¬ a.val = i := by omega
       have h3 : ¬ i + 1 ≤ a.val := by omega
       simp [h1, h2, h3]
-    · have h1 : i ≤ a.val := by omega
-      have h3 : ¬ i + 1 ≤ a.val := by omega
-      have h4 : ¬ b.val = i := by omega
+    · have h4 : ¬ b.val = i := by omega
       simp [h, h4]
     · have h1 : i ≤ a.val := by omega
       have h2 : ¬ a.val = i := by omega

@@ -27,7 +27,6 @@ theorem main : InducedSpaceStability → PartitionOfUnityLeibnizRule → St_left
   have h1 : ∀ l, k ≤ l → (if a.val + 1 = l.val then γ else 0) * J (fun x => vv l x * g x) = P + A l := by
     intro l hl
     have hal : a < l := by
-      have : k.val ≤ l.val := hl
       exact Fin.lt_def.mpr (by omega)
     rw [← hb _ (hF l) a l hal, v3 a l l]
     have e : (fun x => (if l = l then vv a x * g x else 0) + vv l x * dH a l g x) = (fun x => vv a x * g x) + fun x => vv l x * dH a l g x := by

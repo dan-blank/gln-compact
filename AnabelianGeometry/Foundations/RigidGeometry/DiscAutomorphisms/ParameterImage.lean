@@ -37,9 +37,6 @@ theorem inv_mem_valuationRing_of_reduction_ne_zero (i : Fin M.n) {x : F} (hx : x
   have hu : IsUnit (M.R i ⟨x, hx⟩) := isUnit_iff_ne_zero.2 h0
   haveI := (M.rd i).2.1
   obtain ⟨u, hu'⟩ := (isUnit_of_map_unit (M.R i) _ hu)
-  have hx0 : x ≠ 0 := by
-    intro h; subst h; apply h0
-    exact (congrArg (M.R i) (Subtype.ext rfl : (⟨0, hx⟩ : M.V i) = 0)).trans (map_zero _)
   have : ((u⁻¹ : (M.V i)ˣ) : M.V i).1 = x⁻¹ := by
     have h1 : (u : M.V i).1 * ((u⁻¹ : (M.V i)ˣ) : M.V i).1 = 1 := by
       rw [← Subring.coe_mul, Units.mul_inv]; rfl

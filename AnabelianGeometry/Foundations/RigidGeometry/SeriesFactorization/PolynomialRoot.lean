@@ -29,9 +29,6 @@ theorem exists_root_norm_lt_one [IsAlgClosed S] (p : S[X]) (hp : ∃ n, ‖p.coe
   by_contra hno
   push Not at hno
   obtain ⟨n, hn⟩ := hp
-  have h0 : p.coeff 0 ≠ 0 := fun h => by
-    have hr0 : p.IsRoot 0 := by simp [IsRoot.def, ← coeff_zero_eq_eval_zero, h]
-    have := hno 0 hr0; rw [norm_zero] at this; norm_num at this
   have hr : ∀ β ∈ p.roots, β ≠ 0 := fun β hβ h => by
     have hb := hno β (isRoot_of_mem_roots hβ); rw [h, norm_zero] at hb; norm_num at hb
   have hfac := C_leadingCoeff_mul_prod_multiset_X_sub_C (IsAlgClosed.card_roots_eq_natDegree (p := p))

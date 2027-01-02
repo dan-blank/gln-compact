@@ -68,8 +68,7 @@ variable {K : Type} [Field K] [NumberField K]
 theorem log_minor (n : ℕ) : ∃ a e : ℝ, 0 ≤ a ∧ 0 ≤ e ∧ ∀ (M : GL (Fin n) (AdeleRingProduct K)) {j : ℕ}, j ≤ n → ∀ (u v : Fin j → Fin n)
     (z : IdeleGroup₃ K), ideleToAdele z = (M.val.submatrix u v).det → Real.log (abI z) ≤ a + e * Real.log (ht M) := by
   set c := Fintype.card (RP K) + 2 * Fintype.card (CP K) with hc
-  have m1 : (1 : ℝ) ≤ n.factorial := by exact_mod_cast Nat.factorial_pos n
-  refine ⟨c * Real.log n.factorial, ((n * c + n : ℕ) : ℝ), by have := Real.log_nonneg m1; positivity, by positivity, ?_⟩
+  refine ⟨c * Real.log n.factorial, ((n * c + n : ℕ) : ℝ), by positivity, by positivity, ?_⟩
   intro M j hj u v z hz
   have hb := UnitaryWhittaker.B1.minor_bd M hj u v z hz
   have h1 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht M

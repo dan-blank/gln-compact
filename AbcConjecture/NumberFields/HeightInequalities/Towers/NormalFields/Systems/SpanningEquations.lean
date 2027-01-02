@@ -281,7 +281,6 @@ variable [DecidableEq σ]
 
 theorem bounded_eqns (hγ : card γ ≤ g) (hW : Sized g g 𝒮.W) (hB : Sized g g 𝒮.B) (hA : ∀ l, Sized g g (𝒮.A l))
     (j : Unit ⊕ Unit ⊕ (σ × σ)) : Bounded (16 * (card σ + r + s + g + 2) ^ 2) (eqns (n := n) 𝒮 j) := by
-  have hN : 2 ≤ card σ + r + s + g + 2 := by omega
   have hsq : 2 * (card σ + r + s + g + 2) ≤ (card σ + r + s + g + 2) ^ 2 := by nlinarith
   rcases j with _ | _ | ⟨i, i'⟩
   · refine bounded_mono ?_ (bounded_subst_lift (σ := σ) (r := r) (n := n) hW)

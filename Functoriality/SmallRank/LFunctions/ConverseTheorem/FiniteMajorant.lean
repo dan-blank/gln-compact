@@ -132,7 +132,6 @@ theorem summable_integral_norm_Fl {cc : Pl F → ℕ} {EE : Pl F → ℝ} (hE : 
   rw [Real.norm_of_nonneg (by linarith)]
   have a4 := pow_one_add_le n (y := 2 * x) (by linarith) (by linarith)
   have a5 : ((1 - x)⁻¹) ^ n ≤ (1 + 2 * x) ^ n := pow_le_pow_left₀ (by linarith) a2 n
-  have a6 : (0 : ℝ) < 2 ^ n := by positivity
   nlinarith
 theorem loc_le {A : ℕ} {s : ℝ} (hs : A + n + 2 ≤ s) (c : ℕ) {μ b : Fin n → ℤ} (h1 : ∀ i, -(c : ℤ) ≤ μ i)
     (h2 : ∀ i, b i ≤ μ i + c) :

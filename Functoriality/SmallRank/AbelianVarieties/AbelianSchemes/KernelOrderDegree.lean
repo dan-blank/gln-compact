@@ -300,9 +300,6 @@ theorem ord_field {Ω : Type} [Field Ω] [IsAlgClosed Ω] (X : AbS Ω D.g) (ι :
   have hC0 : l.p ^ t ≠ 0 := pow_ne_zero _ l.prime.ne_zero
   have v1 : padicValNat l.p (X.L.endDegree (End.h β).1) = t := by
     rw [hdeg, padicValNat.mul hC0 hE0, padicValNat.prime_pow, padicValNat.eq_zero_of_not_dvd hEp, add_zero]
-  have hn0 : (Algebra.norm ℤ l.b₀).natAbs ≠ 0 := fun h0 =>
-    (Algebra.norm_ne_zero_iff.2 (b₀_ne l)) (Int.natAbs_eq_zero.1 h0)
-  have hdeg0 : X.L.endDegree (End.h β).1 ≠ 0 := by rw [hdeg]; exact mul_ne_zero hC0 hE0
   have v2 := congrArg (padicValNat l.p) hD
   rw [padicValNat.pow, padicValNat.pow, padicValNat.pow, norm_b₀ l, hf,
     padicValNat.prime_pow, v1] at v2

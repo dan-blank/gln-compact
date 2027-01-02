@@ -117,7 +117,6 @@ theorem famMix_holds : ArtinGalois.MonomialIntegralShift.FamMix := by
   refine ⟨1, T₀, one_pos, fun i hi vdm ψ η j hadm => ?_⟩
   have G := hT₀ i hi vdm ψ η j hadm
   set H : ℝ := ((hh B p.natDegree : ℕ) : ℝ) with hH
-  have hH0 : 0 ≤ H := Nat.cast_nonneg _
   refine ⟨Real.exp (lX W i / 20 + 1 + H * (2 * (H + j + H))), Real.one_le_exp (by
     have := G.n5; have := G.n6; positivity), fun u κ μ₁ μ₂ hu hlen => ?_⟩
   obtain ⟨N, _, cf, fr, hq, hs⟩ := isSummableExponentialFamily_Bs_mul_Mx W i G vdm u κ μ₁ μ₂

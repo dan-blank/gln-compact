@@ -83,7 +83,6 @@ theorem ideal_count : ∃ C : ℝ, 0 < C ∧ ∀ Y : ℝ, 1 ≤ Y → {I : Ideal
       Set.ncard_le_ncard (fun I hI => le_trans hI hYY.le) (hfin Y1 hYOnePos.le)
     have : ({I : Ideal (𝓞 k) | (Ideal.absNorm I : ℝ) ≤ Y}.ncard : ℝ) ≤ (c0 + 1) * Y1 := by
       exact (Nat.cast_le.mpr hmono).trans h1.le
-    have hpos : 0 ≤ (c0 + 1) * Y1 := by positivity
     nlinarith
 
 end ArtinGaloisProofs.SliceMinorEstimates

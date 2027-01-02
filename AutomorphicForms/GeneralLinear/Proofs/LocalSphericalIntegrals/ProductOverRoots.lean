@@ -40,11 +40,9 @@ theorem prodAlt {n : ℕ} (b : Fin n → ℂ) (g : ℂ → ℂ) :
   · rintro ⟨x, y⟩ h ⟨x', y'⟩ h' e
     simp only [mem_filter, mem_univ, true_and] at h h'
     simp only at e
-    have e1 : x ∈ ({x', y'} : Finset (Fin n)) := e ▸ (by simp)
-    have e2 : y ∈ ({x', y'} : Finset (Fin n)) := e ▸ (by simp)
     have e3 : x' ∈ ({x, y} : Finset (Fin n)) := e ▸ (by simp)
     have e4 : y' ∈ ({x, y} : Finset (Fin n)) := e ▸ (by simp)
-    simp only [mem_insert, mem_singleton] at e1 e2 e3 e4
+    simp only [mem_insert, mem_singleton] at e3 e4
     ext <;> simp only <;> omega
   · intro s hs
     rw [Finset.mem_powersetCard] at hs

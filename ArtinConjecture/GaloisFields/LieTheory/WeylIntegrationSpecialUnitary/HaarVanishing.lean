@@ -133,7 +133,6 @@ theorem key (μ : Measure (GG n)) [IsProbabilityMeasure μ] [μ.IsMulLeftInvaria
   obtain ⟨d, hd⟩ := deg_J (n := n) Q
   have hcurve : ∀ τ : ℝ, ∃ r : GG n, gm r = QuadraticRotationMatrix x ((2 * τ / (1 + τ ^ 2) : ℝ) : ℂ) ((2 * τ ^ 2 / (1 + τ ^ 2) : ℝ) : ℂ) :=
     fun τ => by
-    have hpos : (0:ℝ) < 1 + τ ^ 2 := by positivity
     have hab : (2 * τ / (1 + τ ^ 2)) ^ 2 + (2 * τ ^ 2 / (1 + τ ^ 2)) ^ 2 = 2 * (2 * τ ^ 2 / (1 + τ ^ 2)) := by
       field_simp <;> ring
     exact mem_G _ (Rm_mul_star_eq_one x hx _ _ hab) (det_rotation_eq_one x hx _ _ (by exact_mod_cast hab))

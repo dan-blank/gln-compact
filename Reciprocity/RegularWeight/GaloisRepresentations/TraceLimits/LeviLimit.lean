@@ -447,7 +447,6 @@ theorem norm_det_rho (hE : E ≤ E') (R' : H →* Matrix (Fin m) (Fin m) (OE E))
   simp only [Subring.coe_mul, norm_mul, Subring.coe_one, norm_one] at h2
   have a1 := LocalLiftingRing.nle ((repExtendIntegers hE R' σ).det)
   have a2 := LocalLiftingRing.nle ((repExtendIntegers hE R' σ⁻¹).det)
-  have a3 := norm_nonneg (((repExtendIntegers hE R' σ⁻¹).det : OE E') : Ql p)
   have a4 := mul_le_mul_of_nonneg_left a2 (norm_nonneg (((repExtendIntegers hE R' σ).det : OE E') : Ql p))
   exact le_antisymm a1 (by nlinarith)
 

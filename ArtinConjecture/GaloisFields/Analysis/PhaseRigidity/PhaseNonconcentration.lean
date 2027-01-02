@@ -105,7 +105,6 @@ lemma disk {g : ℕ → ℂ → ℂ} {c : ℂ} {M ρ ρ' : ℝ} (h1 : 1 ≤ ρ) 
     norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le k hρ0
       ((hd e).mono closure_ball_subset_closedBall).diffContOnCl
       fun z hz => hM e z (sphere_subset_closedBall hz)
-  have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM 0 c (mem_closedBall_self hρ0.le))
   have hbd : ∀ (a : ℂ) (k : ℕ), ‖a‖ ≤ k.factorial * M / ρ ^ k → ∀ u ∈ ball c ρ',
       ‖(k.factorial : ℂ)⁻¹ • (u - c) ^ k • a‖ ≤ M * (ρ' / ρ) ^ k := by
     intro a k ha u hu
@@ -150,7 +149,6 @@ lemma exists_lim {g : ℕ → ℂ → ℂ} {b C : ℝ} (hC : 0 ≤ C) (hb : 0 < 
       have := (abs_le.1 (h1.trans hz)).1
       simp only [Set.mem_ofPred_eq]; linarith
     have := le_abs_self u.re
-    have := abs_nonneg u.re
     have hu' : u ∈ ball (R : ℂ) (R + b - 2 * η) := by
       have hn : 0 ≤ R + b - 2 * η := by linarith
       rw [mem_ball_iff_norm, ← abs_norm, ← abs_of_nonneg hn, ← sq_lt_sq, Complex.sq_norm,

@@ -26,7 +26,6 @@ theorem norm_k1 (k : RamanujanSelberg.KO x.v 1) : ‖k.1.val 0 0‖ = 1 := by
 
 theorem norm_uniformizer_zpow_mul_unit (D : Ms x) (a : ℤ) (k : RamanujanSelberg.KO x.v 1) :
     ‖(D.ϖ ^ a).val * k.1.val 0 0‖ = (x.q : ℝ) ^ (-(a : ℝ)) := by
-  have hq : (0 : ℝ) < x.q := by have := q_gt_one x; linarith
   rw [norm_mul, norm_k1, mul_one, Units.val_zpow_eq_zpow_val, norm_zpow, norm_unif', _root_.inv_zpow',
     ← Real.rpow_intCast, Int.cast_neg]
 

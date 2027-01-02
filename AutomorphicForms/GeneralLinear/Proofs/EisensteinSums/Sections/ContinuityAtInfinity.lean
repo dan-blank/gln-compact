@@ -94,7 +94,6 @@ theorem cont_y (hb : St_bas) (hc : St_cmp) (hl : AllIdeleLogNormProperties) (hF 
     have ρ0 : 0 ≤ ρ := by rw [hρ]; positivity
     have cN : Continuous fun y => ((m y)⁻¹).val := Units.continuous_val.comp cm.inv
     obtain ⟨K, hK⟩ : ∃ K : ℝ, K = (‖((m y₀)⁻¹).val‖ + 1) * (1 + ρ) := ⟨_, rfl⟩
-    have K0 : 0 < K := by rw [hK]; positivity
     have hV : {y | ‖((m y)⁻¹).val‖ < ‖((m y₀)⁻¹).val‖ + 1 ∧ ‖mC (m y).val - mC (m y₀).val‖ * K < 1} ∈ 𝓝 y₀ := by
       refine ((isOpen_lt cN.norm continuous_const).inter (isOpen_lt ((cC.sub continuous_const).norm.mul continuous_const) continuous_const)).mem_nhds ⟨by simp, by simp⟩
     have zero : ∀ y ∈ {y | ‖((m y)⁻¹).val‖ < ‖((m y₀)⁻¹).val‖ + 1 ∧ ‖mC (m y).val - mC (m y₀).val‖ * K < 1}, sec S M b Φ Φ' z (D.el * jE y) = 0 := by

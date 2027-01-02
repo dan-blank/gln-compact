@@ -24,7 +24,6 @@ theorem continuous_of_trace (ρ : Γ →* unitaryGroup (Fin m) ℂ) (h : Continu
   refine continuous_of_continuousAt_one ρ (tendsto_subtype_rng.2 (tendsto_pi_nhds.2 fun i => tendsto_pi_nhds.2 fun j => ?_))
   have c : Continuous fun g => √(((ρ g).1 - (1 : ℂ) • 1) * ((ρ g).1 - (1 : ℂ) • 1)ᴴ).trace.re := by
     simp only [ST.trace_sub_scalar]
-    have := Complex.continuous_conj.comp h
     fun_prop
   refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun _ => norm_nonneg _) (fun g => ?_) (c.tendsto' 1 0 (by simp)))
   exact (le_of_eq (by simp)).trans (entry_le ((ρ g).1 - (1 : ℂ) • 1) i j)

@@ -59,7 +59,6 @@ theorem main : CutoffWhittakerIntegral := by
     posJ ν _ _ hK hν.2.1 (fun V hV => nu_pos hν hK (fun o ho => (hUK o o ho ho).2.1) hV) _ c1 s1 s₁ (W' 1) hW1 ?_ ?_⟩
   · set I : ℝ := ∫ p, ‖ParametrisedIntegrand (IwasawaIntegrand a W') 0 p‖ ∂((ν.prod (Measure.pi fun _ : Fin r => (volume : Measure ℝ))).prod (muM volume r 0))
       with hI
-    have hI0 : 0 ≤ I := integral_nonneg fun _ => norm_nonneg _
     refine ⟨max 1 I, fun s => ?_⟩
     have h1 := norm_integral_le_of_norm_le ((hint 0).norm.const_mul (Real.exp ‖s‖))
       ((ae_unitary_prod_prod ν _ _ hν.2.1).mono fun p hp => norm_iwasawaIntegrand_le_exp_mul a W' hL s p hp)

@@ -474,12 +474,7 @@ theorem rel_fwd (un0 : DifferentialInducesHom) (hs : s = 1 ∨ s = -1) (u : PtDa
     (by rw [← Matrix.map_mul, ← Units.val_mul, mul_inv_cancel]; simp) (det_unit (hZ' w)) (hw w)
   choose h h0 h1 using fr
   have a0 : (n' * u'.r * m ^ 2 : ℚ) ≠ 0 := by
-    have : (0 : ℚ) < n' := Nat.cast_pos.2 hn'
-    have : (0 : ℚ) < m := Nat.cast_pos.2 hm
     positivity
-  have n0 : (0 : ℚ) < n := Nat.cast_pos.2 hn
-  have n0' : (0 : ℚ) < n' := Nat.cast_pos.2 hn'
-  have m0 : (0 : ℚ) < m := Nat.cast_pos.2 hm
   refine ⟨γ, ⟨(n * u.r) / (n' * u'.r * m ^ 2), by positivity, sim_of_form c a0 hf⟩,
     ⟨h, Finset.prod_ne_zero_iff.2 fun w _ => h0 w, funext h1⟩, ?_⟩
   rw [hγ]

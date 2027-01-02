@@ -45,7 +45,6 @@ theorem ordinaryDegreeOnePlaces_holds : OrdinaryDegreeOnePlaces := by
     have := hp.two_le; omega
   have nd : ¬ (p : ℤ) ∣ a := fun c => by
     have := Int.le_of_dvd (by positivity) (pow_dvd_pow_of_dvd c 2)
-    have : (5 : ℤ) ≤ p := by exact_mod_cast p5
     nlinarith
   exact ⟨P, p, a, φ, hm, fun q h => off q (by simp [h]), hp, pP, q, ha, hφk, Gal_anti le_sup_right φN, nd,
     b.lt_of_ne fun c => nd ((Nat.prime_iff_prime_int.1 hp).dvd_of_dvd_pow (c ▸ dvd_mul_left _ _))⟩
@@ -391,7 +390,6 @@ theorem gal_aux : GaloisFrobeniusCombinationOnTorsion := by
     exact ⟨2 * D ^ 2 - 2 * D - 2 * t₁ ^ 2 * D₀, by rw [hn₀, hDD]; ring⟩
   · rintro ⟨r, hr⟩
     have hr' : (r : ℤ) * r = n₀ ^ 2 - D := by rw [← hN]; exact_mod_cast hr.symm
-    have n0 : 0 < n₀ := by omega
     have h1' : n₀ < r := by nlinarith
     nlinarith
   obtain ⟨P, p, a, φ, hm, off, pr, mem, q, good, fr, ga, nd, lt⟩ :=
@@ -399,8 +397,6 @@ theorem gal_aux : GaloisFrobeniusCombinationOnTorsion := by
   have h : Pl k K W P p a φ := ⟨hm, pr, mem, q, good, fr, ga, nd, lt⟩
   have nB : ∀ x ∈ B ∪ {p₀, p₁} ∪ D₀.natAbs.primeFactors ∪ N.primeFactors, x ≠ p :=
     fun x hx e => off x hx (e ▸ pr) (e ▸ mem)
-  have pp0 : p₀ ≠ p := nB _ (by simp)
-  have pp1 : p₁ ≠ p := nB _ (by simp)
   have pD0 : ¬ (p : ℤ) ∣ D₀ := fun d => nB p (by
     simp [Nat.mem_primeFactors, pr, Int.natCast_dvd.1 d, D₀n.ne]) rfl
   have N0 : N ≠ 0 := by

@@ -47,10 +47,6 @@ theorem integral_mul_conj_cuspForm_eq_zero (d : ArtinGalois.ArchimedeanStandardD
     exact ⟨cφ, invφ, MemLp.of_bound cφ.aestronglyMeasurable M (ae_of_all _ hM), cusp⟩
   have mem := (SimpleTraceFormula.CuspidalSpectrum.c2_iff d.hS L0 hD h1 hs csφ).2 mem1
   have memS : φ' ∈ C2S d.g.Γ d.g.μ d.g.D ∅ := ⟨mem.1, mem.2.1, mem.2.2.1, fun U hU => absurd hU (Set.notMem_empty U)⟩
-  have bd : ∀ a, ‖φ' a‖ ≤ M := fun a => by
-    show ‖SimpleTraceFormula.CuspidalSpectrum.ex κ φ a‖ ≤ M
-    rw [SimpleTraceFormula.CuspidalSpectrum.ex_ap, norm_mul, nrm1, one_mul]
-    exact hM _
   have key := orth φ' memS ((SimpleTraceFormula.CuspidalSpectrum.cusp_iff d.hS L0 csφ).2 (by rw [rφ]; exact cusp))
   let Ψ : AutomorphicRepresentationsGL.G1 E (Fin (n + 1)) → ℂ := fun y => AutomorphicRepresentationsGL.res1 F y * conj (φ y)
   have cΨ : Continuous Ψ := (cF.comp continuous_subtype_val).mul (Complex.continuous_conj.comp cφ)

@@ -25,7 +25,6 @@ theorem mem_of_twisted_coboundaries_atEveryPrime (h : InAtEveryPrime p) (htw : T
       form (z.c j) (M.ab c1) = chi p ((σ : padicInertiaSubgroup p) : padicAbsGaloisGroup p) * ((σ : padicInertiaSubgroup p) : padicAbsGaloisGroup p) • a1 j - a1 j) :
     γ ∈ W := by
   have hp : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le
     have h2 : 2 ≤ p := Y.hyp.1.1
     omega
   have hle0 : M.V ≤ M0.V := fun v hv => ((hW v).mp (hle hv)).1

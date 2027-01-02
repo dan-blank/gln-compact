@@ -30,8 +30,6 @@ theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → Jac
   set N' := Nt + 2 * r₁ + dd 𝕜 * L with hN'
   set K₁ : ℝ := |B₀ (r * (2 * r₀ + N'))| * ((n : ℝ) + 1) ^ M₀ (r * (2 * r₀ + N')) with hK₁
   set K₂ : ℝ := |B₁ 0| * (max R 1) ^ M₁ 0 with hK₂
-  have k1 : 0 ≤ K₁ := by positivity
-  have k2 : 0 ≤ K₂ := by positivity
   have := hν.1
   refine ⟨fun p => K₁ * K₂ * ∏ i, md (p.2 i) ^ (e i - 1) * ((1 + ‖p.2 i‖) ^ Nt)⁻¹, M₀ (r * (2 * r₀ + N')),
     (hI.comp_snd ν).const_mul _, fun W W' hW hW' y z B s hB hy hz has hsb p hp => ?_⟩
@@ -45,8 +43,6 @@ theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → Jac
     simp only [Units.val_mk0] at w1 w2
     have g0 : 0 ≤ ∏ i : Fin r, md (p.2 i) ^ (s.re - ((n : ℝ) - r) / 2 + (2 * (i.val : ℝ) - r)) :=
       Finset.prod_nonneg fun i _ => Real.rpow_nonneg (hmd0 _) _
-    have a0 : 0 ≤ ∏ i, (‖p.2 i‖ ^ r₀)⁻¹ * ((1 + ‖p.2 i‖) ^ N')⁻¹ := Finset.prod_nonneg fun i _ => by positivity
-    have hB0 : 0 ≤ B := by linarith
     refine (mul_le_mul_of_nonneg_right (mul_le_mul w1 w2 (norm_nonneg _) (by positivity)) g0).trans ?_
     have hfin : ∏ i, ((‖p.2 i‖ ^ r₀)⁻¹ * ((1 + ‖p.2 i‖) ^ N')⁻¹ * ((1 + ‖p.2 i‖) ^ 2 * ‖p.2 i‖⁻¹) ^ r₁ *
         md (p.2 i) ^ (s.re - ((n : ℝ) - r) / 2 + (2 * (i.val : ℝ) - r))) ≤
@@ -63,7 +59,6 @@ theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → Jac
   · have : inI (archZetaIntegrand hr.le (fun g => W (g * y)) (fun g => W' (g * z)) s) p.1 p.2 = 0 := by
       unfold inI; rw [dif_neg ht]
     rw [this, norm_zero]
-    have hB0 : 0 ≤ B := by linarith
     positivity
 
 end GeneralLinearForms.Proofs₂.RightMajorant

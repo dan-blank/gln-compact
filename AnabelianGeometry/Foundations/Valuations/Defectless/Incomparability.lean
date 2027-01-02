@@ -37,8 +37,6 @@ theorem exists_valuation_pow_lt_archimedean (i : Fin M.n) {x y : F} (hy : y ≠ 
   have ex : ∀ {c : Ω} {x : F}, c ≠ 0 → (M.V i).valuation (algebraMap Ω F c * x) = 1 →
       (M.V i).valuation x = (M.V i).valuation (algebraMap Ω F c⁻¹) := by
     intro c x hc h
-    have hc' : (M.V i).valuation (algebraMap Ω F c) ≠ 0 := by
-      rw [Valuation.ne_zero_iff]; exact (_root_.map_ne_zero _).2 hc
     rw [map_mul] at h
     rw [map_inv₀, map_inv₀]; exact eq_inv_of_mul_eq_one_right h
   rw [ex hc0 hc] at hx ⊢
@@ -68,7 +66,6 @@ theorem gaussPlace_eq_of_subset {i j : Fin M.n} (h : ∀ x ∈ M.V i, x ∈ M.V 
     intro x hx
     by_contra hxi
     have hx0 : x ≠ 0 := by rintro rfl; exact hxi (M.V i).zero_mem
-    have hinv : x⁻¹ ∈ M.V i := ((M.V i).mem_or_inv_mem x).resolve_left hxi
     have hlt : (M.V i).valuation x⁻¹ < 1 := by
       rw [map_inv₀]
       have : 1 < (M.V i).valuation x := lt_of_not_ge (fun h' => hxi (((M.V i).valuation_le_one_iff _).1 h'))

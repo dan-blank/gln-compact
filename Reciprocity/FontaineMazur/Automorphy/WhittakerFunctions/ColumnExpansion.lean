@@ -70,7 +70,7 @@ private theorem exists_row (hbc : (c : ℕ) = b + 1) {ξ : IndexBelow c → K} (
     exact mul_ne_zero (Int.cast_ne_zero.2 (Units.ne_zero _)) ((dif_pos i.2).trans_ne hi)
   have le (k) := Finset.single_le_sum (f := fun k => Height.mulHeight₁ (ξ k)) (fun _ _ => by positivity) (Finset.mem_univ k)
   refine ⟨.mkOfDetNeZero M d, fun p q hp _ => ?_, funext fun j => ?_, fun p q => ?_⟩
-  · have h1 : p ≠ i.1 := by have := i.2; omega
+  · have h1 : p ≠ i.1 := by omega
     simp [M, Equiv.swap_apply_of_ne_of_ne h1 (by omega : p ≠ b), h1, one_apply, eq_comm]
   · simp [LocalHarmonicAnalysis.Four.row, M, x, Fin.lt_def.2 j.2]
   · change Height.mulHeight₁ (M p q) ≤ _

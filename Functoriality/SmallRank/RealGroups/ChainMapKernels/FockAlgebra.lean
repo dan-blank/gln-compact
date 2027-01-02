@@ -1327,7 +1327,6 @@ theorem Tf_translate_K (h : Aff S) (e : HomotopyKernelHypotheses S Ψ) (cs : Has
     (hk : k ∈ S.K) (hL : ∀ y, Ψ (k * y) = Lam (S.adp k) * Ψ y) {g : G → V} (eg : IsEquivariantForm₂ S l g) (cg : Continuous g)
     (Bf : V →L[ℝ] V) (cm : ∀ m v, Bf (l m v) = l m (Bf v)) :
     FormHomotopyOperator S Ψ μ l se (fun x => Bf (g (k⁻¹ * x))) = Bf (l (Lam (S.adp k)) (FormHomotopyOperator S Ψ μ l se g)) := by
-  have o := S.adjointP_orthogonal k hk
   let T : I × G → I × G := fun z => (z.1, k * z.2)
   have mp : MeasurePreserving T (volume.prod μ) (volume.prod μ) :=
     (MeasurePreserving.id _).prod (measurePreserving_mul_left μ k)

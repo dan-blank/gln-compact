@@ -338,7 +338,6 @@ theorem ex_col (f : F →+ p.X.P ℂ) (tor : ∀ a, ∃ n : ℕ, 0 < n ∧ n •
   choose s hs using sj
   obtain ⟨w, -, hw⟩ := UnitaryShimuraModels.Un.lim c.Λ_cpt (fun m => m • s (m : F)⁻¹) fun m n hm hn =>
     ⟨n • s ((m * n : ℕ) : F)⁻¹ - s (m : F)⁻¹, (adelicMarking_eq_zero_iff c p).1 (by
-      have : (m : F) ≠ 0 := Nat.cast_ne_zero.2 hm.ne'
       have : (n : F) ≠ 0 := Nat.cast_ne_zero.2 hn.ne'
       rw [map_sub, map_nsmul, hs, hs, ← map_nsmul, Nat.cast_mul, mul_inv_rev, nsmul_eq_mul, mul_inv_cancel_left₀ this,
         sub_self]), by rw [smul_sub, mul_smul]; abel⟩
@@ -524,8 +523,6 @@ theorem form_core (ξ : F) (hξ : star ξ = -ξ) (h0 : ξ ≠ 0) (B : (UnitaryLi
   have hγs : ∀ k l, γ k l = -star (γ l k) := fun k l => by
     rw [← sub_eq_zero, sub_neg_eq_add]
     refine tr_inj fun a => ?_
-    have e1 := hγ k l a
-    have e2 := hγ l k (star a)
     have e : Algebra.trace ℚ F (γ k l * a) = -Algebra.trace ℚ F (γ l k * star a) := by
       rw [← hγ, ← hγ, sk, ps l a, adj, ← ps]
     rw [add_mul, map_add, e, ← tr_star (γ l k * star a), star_mul, star_star, mul_comm a, neg_add_cancel]

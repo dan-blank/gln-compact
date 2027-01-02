@@ -45,7 +45,6 @@ theorem projected_frame_fixed_by_level_subgroup (hp3 : 3 ≤ p) (hKB : augmentat
   obtain ⟨d, g, Y1, Λ, lam0, lg, i0, F', hgb, hgc, hlam, hY1, hlg0, hact, hΛt, hlim, hFm, hF'm,
     hFF', hF'F, hF'n⟩ := hF
   refine ⟨d, g, i0, F', hgb, hgc, ?_, hFm, hF'm, hFF', hF'F, hF'n⟩
-  have hp0 : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   set c := sharpRadiusElement p TD vb ν with hcdef
   set V := untiltCocycleMatrix p TD a (fun _ => (1 : Matrix (Fin 1) (Fin 1) (padicIntMvPowerSeries p h))) vb ν with hVdef
   have hK : ∀ x b, ‖scaledAugmentationCoeff (p := p) (h := h) ν c x b‖ ≤ (p : ℝ) ^ h := scaledAugmentationCoeff_le hKB hc0 hc

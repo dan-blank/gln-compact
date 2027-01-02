@@ -9,8 +9,7 @@ open ArtinGalois.Z
 theorem norm_deriv_inv_pow_le (w : ℂ) (hw : w ≠ 0) (n : ℕ) : ‖-(↑n * w ^ (n - 1)) / (w ^ n) ^ 2‖ ≤ n * ‖w⁻¹‖ ^ (n + 1) := by
   rcases n with _ | m
   · simp
-  · have hw' : 0 < ‖w‖ := norm_pos_iff.2 hw
-    simp only [norm_div, norm_neg, norm_mul, norm_pow, norm_inv, Nat.add_sub_cancel, Complex.norm_natCast]
+  · simp only [norm_div, norm_neg, norm_mul, norm_pow, norm_inv, Nat.add_sub_cancel, Complex.norm_natCast]
     apply le_of_eq
     rw [inv_pow]
     field_simp
@@ -57,7 +56,6 @@ theorem Q_bd2 {n : ℕ} {R : ∀ σ : X.Φ, Fin (X.d σ) → Fin (X.d σ) → Mv
   set CS : ℝ := ∑ a, ∑ b, CG a b
   have hCS : 0 ≤ CS := Finset.sum_nonneg fun a _ => Finset.sum_nonneg fun b _ => hCG a b
   set F : ℝ := (N.factorial : ℝ) ^ Fintype.card X.Φ
-  have hF : 0 ≤ F := by positivity
   refine ⟨F ^ n * CS + CS * (n * (F ^ (n + 1) * Cd)), by positivity, fun x hx x' hx' a b => ?_⟩
   have hxc := hBc hx
   set Dc : X.H → ℂ := fun y => ∏ σ : X.Φ, (hm (y σ)).det with hDcdef

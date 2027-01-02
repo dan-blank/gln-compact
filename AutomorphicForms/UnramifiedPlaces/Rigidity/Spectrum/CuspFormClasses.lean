@@ -19,7 +19,6 @@ namespace Classes
 def lis (n : ℕ) (a : Sys ℚ) (v : Pl ℚ) (i : Fin n) : ℂ := (a v).toList.getD i 0
 
 lemma map_lis_eq_of_card_eq {a : Sys ℚ} {v : Pl ℚ} (h : (a v).card = n) : Finset.univ.val.map (lis n a v) = a v := by
-  have hl : (a v).toList.length = n := by simpa using h
   rw [Fin.univ_val_map]
   refine Eq.trans (congrArg _ ?_) (Multiset.coe_toList (a v))
   refine List.ext_getElem (by simp [h]) fun i h1 h2 => ?_
@@ -250,7 +249,6 @@ lemma inner_component_eq_of_decomposition (H : HilbertSpaceProperties n) (C : �
   have t : Tendsto (fun F : Finset (Class n) => e (∑ σ ∈ F, φ σ)) atTop (𝓝 (e Φ)) := by
     refine Metric.tendsto_nhds.2 fun ε hε => ?_
     set K := √((slabMeasure n).real Set.univ)
-    have K0 : 0 ≤ K := Real.sqrt_nonneg _
     have p : 0 < ε / (K + 1) := by positivity
     filter_upwards [Metric.tendstoUniformly_iff.1 D.2 _ p] with F hF
     obtain ⟨h1, h2, -⟩ := he (-1) Φ _ (isFlatAutomorphic_of_decomposition D) (s F)

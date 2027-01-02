@@ -56,7 +56,6 @@ lemma sub_alg {ι : Type} (L : Module.End ℤ_[p] (Lat p ι)) (z w : Lat p ι) (
 lemma norm_two_le (κ : ℕ) (a b : ℤ_[p]) :
     ‖(p : ℤ_[p]) ^ κ * a + (p : ℤ_[p]) ^ (κ + 1) * b‖ ≤ (p : ℝ) ^ (-(κ : ℤ)) := by
   have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast hp.out.one_lt.le
-  have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.out.pos
   refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
   · rw [norm_mul, PadicInt.norm_p_pow]
     exact mul_le_of_le_one_right (by positivity) (PadicInt.norm_le_one _)
@@ -68,7 +67,6 @@ lemma norm_two_le (κ : ℕ) (a b : ℤ_[p]) :
 lemma norm_two_eq (κ : ℕ) (a b : ℤ_[p]) (ha : ‖a‖ = 1) :
     ‖(p : ℤ_[p]) ^ κ * a + (p : ℤ_[p]) ^ (κ + 1) * b‖ = (p : ℝ) ^ (-(κ : ℤ)) := by
   have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.out.one_lt
-  have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.out.pos
   have h1 : ‖(p : ℤ_[p]) ^ κ * a‖ = (p : ℝ) ^ (-(κ : ℤ)) := by
     rw [norm_mul, PadicInt.norm_p_pow, ha, mul_one]
   have h2 : ‖(p : ℤ_[p]) ^ (κ + 1) * b‖ < (p : ℝ) ^ (-(κ : ℤ)) := by

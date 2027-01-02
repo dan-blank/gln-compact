@@ -1093,8 +1093,7 @@ theorem core (TF : TwF) (g : TotallyRealExtensionOverTowers) (x : CMExtensionExa
         refine ⟨hq', ?_⟩
         rw [← this]
         exact (Gal E).mul_mem ((Gal E).inv_mem pE) gE
-    · have n2 : τ⁻¹ ∉ Gal E := fun m => nτ (by simpa using inv_mem m)
-      have pτ : (p : G) * τ ∈ Gal E := by
+    · have pτ : (p : G) * τ ∈ Gal E := by
         have := quad C (a := (p : G)⁻¹) (b := τ) (fun m => pE (by simpa using inv_mem m)) nτ
         simpa using this
       refine ⟨(p : G) * τ, ?_, ?_⟩

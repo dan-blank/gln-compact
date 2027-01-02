@@ -159,7 +159,6 @@ variable {p : ℕ} [Fact p.Prime]
 
 theorem norm_nullColMatrix_pow_prime_sub_one_le {J : Type} [Nonempty J] (Y : nullColMatrix ℂ_[p] J)
     (hY : ‖Y - 1‖ ≤ (p : ℝ)⁻¹) : ‖Y ^ p - 1‖ ≤ ((p : ℝ) ^ 2)⁻¹ := by
-  have hp0 : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   have hp2 : 2 ≤ p := (Fact.out : p.Prime).two_le
   set Z := Y - 1 with hZ
   have hZ1 : ‖Z‖ ≤ 1 := hY.trans (inv_le_one_of_one_le₀ (by exact_mod_cast (Fact.out : p.Prime).one_lt.le))

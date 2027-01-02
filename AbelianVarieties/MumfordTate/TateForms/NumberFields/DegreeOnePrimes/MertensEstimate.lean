@@ -226,9 +226,7 @@ theorem mertensOf (a Λ : ℕ → ℝ) (ρ C : ℝ) (hρ : 0 < ρ) (ha : ∀ n, 
     filter_upwards [hlim.eventually (lt_mem_nhds hbl), eventually_ge_atTop 2] with x h1 hx
     refine lt_of_lt_of_le h1 ?_
     have hxR : (2:ℝ) ≤ x := by exact_mod_cast hx
-    have hx0 : (0:ℝ) < x := by linarith
     have hl0 : 0 < Real.log x := Real.log_pos (by linarith)
-    have hρη : 0 < ρ + η := by linarith
     have hk := (abs_le.1 (hK x)).2
     have e : ((∑ n ∈ Finset.Icc 1 x, Λ n / n) / Real.log x)
         - ((∑ n ∈ Finset.Icc 1 x, a n * Real.log n) / (x * Real.log x) - K / Real.log x) / (ρ + η)
@@ -242,7 +240,6 @@ theorem mertensOf (a Λ : ℕ → ℝ) (ρ C : ℝ) (hρ : 0 < ρ) (ha : ∀ n, 
     linarith
   · intro b hb
     obtain ⟨η, hηd⟩ : ∃ η : ℝ, η = ρ * (b - 1) / (2 * b) := ⟨_, rfl⟩
-    have hb0 : 0 < b := by linarith
     have hη : 0 < η := by
       rw [hηd]
       exact div_pos (mul_pos hρ (by linarith)) (by linarith)
@@ -251,9 +248,6 @@ theorem mertensOf (a Λ : ℕ → ℝ) (ρ C : ℝ) (hρ : 0 < ρ) (ha : ∀ n, 
       field_simp
       ring
     have hρη : 0 < ρ - η := by
-      have : 0 < b * (ρ - η) := by
-        rw [hbe]
-        exact div_pos (mul_pos hρ (by linarith)) two_pos
       nlinarith
     obtain ⟨K, hK⟩ := abs_sum_mul_log_sub_mertens_sum_le a Λ ρ C hρ.le hΛ conv hA hψ hη
     have hlim : Tendsto (fun x : ℕ => ((∑ n ∈ Finset.Icc 1 x, a n * Real.log n) / (x * Real.log x)
@@ -265,7 +259,6 @@ theorem mertensOf (a Λ : ℕ → ℝ) (ρ C : ℝ) (hρ : 0 < ρ) (ha : ∀ n, 
     filter_upwards [hlim.eventually (gt_mem_nhds hbu), eventually_ge_atTop 2] with x h1 hx
     refine lt_of_le_of_lt ?_ h1
     have hxR : (2:ℝ) ≤ x := by exact_mod_cast hx
-    have hx0 : (0:ℝ) < x := by linarith
     have hl0 : 0 < Real.log x := Real.log_pos (by linarith)
     have hk := (abs_le.1 (hK x)).1
     have e : ((∑ n ∈ Finset.Icc 1 x, a n * Real.log n) / (x * Real.log x) + K / Real.log x) / (ρ - η)

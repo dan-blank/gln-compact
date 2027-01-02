@@ -22,7 +22,7 @@ theorem exists_rt_sp_castLE_eq_map_rt_mul (h : m ≤ n) (f : R →+* R') (s : Fi
     rw [dif_pos h1, dif_pos h2, dif_pos h3, dif_pos hm, mul_one, map_mul, map_inv]
     rfl
   · have hmn : m < n := by omega
-    have e : i.val + 1 = m := by have := i.2; omega
+    have e : i.val + 1 = m := by omega
     refine ⟨_, Or.inr rfl, ?_⟩
     have h3 : ¬ (⟨(Fin.castLE h i).val + 1, h1⟩ : Fin n).val < m := hm
     unfold rt sp

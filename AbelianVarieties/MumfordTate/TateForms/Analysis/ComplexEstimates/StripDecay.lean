@@ -93,7 +93,6 @@ lemma complex_two_pi_mul_I_ne_zero : (2 * π * I : ℂ) ≠ 0 :=
 
 lemma integral_inv_stripKernelDenominator_of_neg (t : ℝ) (ht : t < 0) :
     ∫ x in (-1/2 : ℝ)..(1/2), 1 / stripKernelDenominator (x + t * I) = 1 := by
-  have hpi : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 Real.pi_ne_zero
   have hq : ∀ x : ℝ, ‖Complex.exp (-2 * π * I * (x + t * I))‖ < 1 := fun x => by
     rw [norm_exp_neg_two_pi_I_mul, ← Real.exp_zero]; exact Real.exp_lt_exp.2 (by nlinarith [Real.pi_pos])
   have hd : ∀ x ∈ Set.uIcc (-1/2 : ℝ) (1/2), HasDerivAt
@@ -121,7 +120,6 @@ lemma integral_inv_stripKernelDenominator_of_neg (t : ℝ) (ht : t < 0) :
 
 lemma integral_inv_stripKernelDenominator_of_pos (t : ℝ) (ht : 0 < t) :
     ∫ x in (-1/2 : ℝ)..(1/2), 1 / stripKernelDenominator (x + t * I) = 0 := by
-  have hpi : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 Real.pi_ne_zero
   have hq : ∀ x : ℝ, ‖Complex.exp (2 * π * I * (x + t * I))‖ < 1 := fun x => by
     rw [norm_exp_two_pi_I_mul_add_mul_I, ← Real.exp_zero]; exact Real.exp_lt_exp.2 (by nlinarith [Real.pi_pos])
   have hd : ∀ x ∈ Set.uIcc (-1/2 : ℝ) (1/2), HasDerivAt
@@ -133,8 +131,6 @@ lemma integral_inv_stripKernelDenominator_of_pos (t : ℝ) (ht : 0 < t) :
     refine h4.congr_deriv ?_
     have hne := slitPlane_ne_zero (one_sub_mem_slitPlane_of_norm_lt_one _ (hq x))
     have hp0 := Complex.exp_ne_zero (2 * π * I * ((x : ℂ) + t * I))
-    have hne' : Complex.exp (2 * π * I * ((x : ℂ) + t * I)) - 1 ≠ 0 := fun h =>
-      hne (by linear_combination -h)
     unfold stripKernelDenominator
     rw [show -2 * π * I * ((x : ℂ) + t * I) = -(2 * π * I * ((x : ℂ) + t * I)) by ring,
       Complex.exp_neg]

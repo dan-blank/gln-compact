@@ -42,7 +42,6 @@ theorem gam_strip {qn : ℕ} (hq : 2 ≤ qn) {θ K : ℝ} (hθ : 0 < θ) (hK : 0
   have hq0 : (0 : ℝ) < qn := by linarith
   set ρ := (qn : ℝ) ^ (-(7 / 8 * θ)) with hρ
   have hρ1 : ρ < 1 := Real.rpow_lt_one_of_one_lt_of_neg hq1 (by linarith)
-  have hρ0 : 0 ≤ ρ := (Real.rpow_pos_of_pos hq0 _).le
   have hY : ∀ s ∈ strip K θ, A₂ * ‖(qn : ℂ) ^ (-(1 - (1 / 2 + s)))‖ ≤ ρ := by
     intro s hs
     rw [norm_natCast_cpow_of_two_le hq]

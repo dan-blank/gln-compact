@@ -906,9 +906,6 @@ theorem height_field {Ω : Type} [Field Ω] [IsAlgClosed Ω] {g : ℕ} (w : W) (
   have hC0 : L.l ^ t ≠ 0 := pow_ne_zero _ L.prime.ne_zero
   have v1 : padicValNat L.l (X.X.L.endDegree (End.h β).1) = t := by
     rw [hdeg, padicValNat.mul hC0 hE0, padicValNat.prime_pow, padicValNat.eq_zero_of_not_dvd hEp, add_zero]
-  have hn0 : (Algebra.norm ℤ z).natAbs ≠ 0 := fun h0 =>
-    (Algebra.norm_ne_zero_iff.2 hz) (Int.natAbs_eq_zero.1 h0)
-  have hdeg0 : X.X.L.endDegree (End.h β).1 ≠ 0 := by rw [hdeg]; exact mul_ne_zero hC0 hE0
   have hD := degCen_holds O Ω g X.X X.i z
   have v2 := congrArg (padicValNat L.l) hD
   rw [padicValNat.pow, padicValNat.pow, val_norm L w hz h1 h2 h3, v1] at v2

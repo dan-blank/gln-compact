@@ -194,13 +194,6 @@ theorem solution
   let 𝒞 : Over (Spec (CommRingCat.of R)) := Over.mk fC
   let P : 𝒜 ⟶ ℬ := Over.homMk p hp
   let G : 𝒜 ⟶ 𝒞 := Over.homMk g hg
-  have hPl : P.left = p := rfl
-  have hGl : G.left = g := rfl
-  have inj : ∀ {Y X : Scheme.{u}} {gY : Y ⟶ Spec (CommRingCat.of R)} {fX : X ⟶ Spec (CommRingCat.of R)}
-      (u v : Over.mk gY ⟶ Over.mk fX), overHomToSchemeHomOver u = overHomToSchemeHomOver v → u = v := by
-    intro Y X gY fX u v h
-    have := congrArg schemeHomOverToOverHom h
-    rwa [schemeHomOverToOverHom_overHomToSchemeHomOver, schemeHomOverToOverHom_overHomToSchemeHomOver] at this
 
   have oneL : ∀ {X : Scheme.{u}} {fX : X ⟶ Spec (CommRingCat.of R)} (LX : RelativeGroupLaw R fX) [gX : GrpObj (Over.mk fX)]
       (hXone : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)),

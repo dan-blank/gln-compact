@@ -79,7 +79,6 @@ theorem exists_continuous_approx (p : IsProfile B) (o : ∀ {z}, B z ≠ 0 → �
 
 theorem abs_sub_min_le (a b c d : ℝ) : |a - min a b - (c - min c d)| ≤ |a - c| + |b - d| := by
   have := le_abs_self (a - c); have := neg_abs_le (a - c); have := le_abs_self (b - d); have := neg_abs_le (b - d)
-  have := abs_nonneg (a - c); have := abs_nonneg (b - d)
   rw [min_def, min_def, abs_le]
   split_ifs <;> constructor <;> linarith
 

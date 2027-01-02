@@ -77,7 +77,6 @@ theorem upper (μ : Measure 𝕜) [μ.IsAddHaarMeasure] (W : GL (Fin n) 𝕜 →
       rw [eP, pow_add] at hΨ'
       have hΨ2 : ‖Ψ x‖ * P x ^ Q ≤ D * (P x ^ L)⁻¹ := by
         rw [← div_eq_mul_inv, le_div_iff₀ (by positivity)]; linarith
-      have hmt : 0 ≤ m ^ τ := Real.rpow_nonneg hm.le _
       unfold ex0
       rw [dif_pos h, norm_div, norm_pow, Complex.norm_real, Real.norm_of_nonneg hm.le]
       calc ‖F h.unit‖ / m ^ n ≤ ‖Ψ x‖ * ‖W h.unit‖ * m ^ τ := hF'

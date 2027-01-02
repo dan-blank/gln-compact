@@ -58,7 +58,6 @@ theorem Markov.exists_step (h : Markov 𝓕 t) (n : (i :: t).Nodup) (q0 : 0 < q)
       b * u - 𝓕.hullOver (i :: t).toFinset X (b * u) ≤ 2 * ζ ∧ u - 𝓕.hullOver (i :: t).toFinset X u ≤ γ * u + 2 * ζ ∧
       Below (i :: t).toFinset (𝓕.cls X + δ • 𝓕.ruling i) (𝓕.cls Y + ζ • 𝓕.rulings) ∧ q ^ 2 * γ * u ≤ δ * w t (𝓕.cls Y + η • 𝓕.rulings) := by
   have q2 := sub_pos.2 q1
-  have b2 := sub_pos.2 b1
   obtain ⟨σ, s0, s1⟩ := exists_pos_mul_lt q2 (t.length + 1)
   obtain ⟨γ, g0, g1⟩ := exists_pos_mul_lt (show 0 < (1 - q) * σ * (1 - b) by positivity) 2
   refine ⟨γ, g0, fun {Y u ζ} y u0 z deficit => ?_⟩
@@ -106,7 +105,6 @@ def Holds (l : List ι) (η θ ρ b : ℝ) : Prop := ∀ ⦃α : Type⦄ ⦃J : 
 theorem Markov.layer (h : Markov 𝓕 t) (n : (i :: t).Nodup) (e : 0 < η) (t1 : 1 < θ) : ∃ κ > 0, ∀ {b r}, Holds 𝓕 (i :: t) η θ ρ b → 0 < r → r ≤ ρ →
     ∃ ζ > 0, ∀ Y, 𝓕.Rational Y → r ^ (t.length + 1) - 𝓕.hullOver (i :: t).toFinset Y (r ^ (t.length + 1)) < ζ →
       θ * root (i :: t) (𝓕.cls Y + η • 𝓕.rulings) ≤ r → (1 + κ) * r ≤ θ * root (i :: t) (𝓕.cls Y + η • 𝓕.rulings) + b := by
-  have t0 : 0 < θ := by linarith
   obtain ⟨q, gap, q0, q1⟩ : ∃ q : ℝ, 0 < θ * q ^ 2 - (q ^ t.length)⁻¹ ∧ q ∈ Set.Ioo 0 1 :=
     (((ContinuousAt.tendsto (x := (1 : ℝ)) (f := fun q : ℝ => θ * q ^ 2 - (q ^ t.length)⁻¹) (by fun_prop (disch := simp))).eventually_const_lt
       (by simpa)).filter_mono nhdsWithin_le_nhds |>.and (Ioo_mem_nhdsLT one_pos)).exists

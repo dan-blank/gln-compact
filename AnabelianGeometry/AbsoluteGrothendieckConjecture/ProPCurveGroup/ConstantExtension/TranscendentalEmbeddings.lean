@@ -41,7 +41,6 @@ theorem exists_algHom_extend_toConstantExtension (K : Type) [Field K] [CharZero 
       exact transcendentalEmbedding_X _ hφ
   have hr : eval₂ (b : RatFunc K →+* L) (φ (functionFieldPowerBasis k M).gen) (constExtMinpoly k K M) = 0 := by
     rw [constExtMinpoly, eval₂_map, hb]
-    have hint : IsIntegral (RatFunc k) (functionFieldPowerBasis k M).gen := IsIntegral.of_finite _ _
     have h0 := minpoly.aeval (RatFunc k) (functionFieldPowerBasis k M).gen
     rw [aeval_def] at h0
     have h1 := Polynomial.hom_eval₂ (minpoly (RatFunc k) (functionFieldPowerBasis k M).gen) (algebraMap (RatFunc k) M)

@@ -94,7 +94,7 @@ theorem asaiProduct_bounded_continuous_differentiableOn (hB : B.toPlaces.HasBoun
     rw [norm_mul]
     have h2 := hb u hu (bar p); rw [primeNorm_conjugate_of_ax hB] at h2
     calc ‖scaledShiftDatum d c u p‖ * ‖scaledShiftDatum d c u (bar p)‖ ≤ (Q * (nm p : ℝ) ^ (-σ₀)) * (Q * (nm p : ℝ) ^ (-σ₀)) :=
-          mul_le_mul (hb u hu p) h2 (norm_nonneg _) (by have := hnb p; positivity)
+          mul_le_mul (hb u hu p) h2 (norm_nonneg _) (by positivity)
       _ ≤ Q * Q * (nm p : ℝ) ^ (-σ₀) := by
           have h0 : 0 ≤ (nm p : ℝ) ^ (-σ₀) := by positivity
           have := mul_le_mul_of_nonneg_left (hnb p) (mul_nonneg (mul_nonneg hQ hQ) h0)

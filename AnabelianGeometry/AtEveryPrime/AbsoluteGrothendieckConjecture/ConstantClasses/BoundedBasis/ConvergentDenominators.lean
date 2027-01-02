@@ -14,7 +14,6 @@ theorem norm_beta_pow_smul_atEveryPrime (D : PBAtEveryPrime p h) (k : ℕ) (a : 
 theorem exists_Tn_pow_smul_atEveryPrime (D : PBAtEveryPrime p h) (n : ℕ) (a : Fin h → ℤ_[p]) : ∃ k : ℕ, D.InLevelSublattice n ((p : ℤ_[p]) ^ k • a) := by
   have hom : 0 < expConvergenceRadius p := denominators_expConvergenceRadius_pos p
   have hr := D.r_pos n
-  have hb : 0 ≤ ‖D.β a‖ := norm_nonneg _
   have hp1 : (p : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (by exact_mod_cast (Fact.out : p.Prime).one_lt)
   have hp0 : 0 ≤ (p : ℝ)⁻¹ := inv_nonneg.2 (Nat.cast_nonneg p)
   obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (div_pos hom (by positivity : 0 < D.r n * ‖D.β a‖ + 1)) hp1

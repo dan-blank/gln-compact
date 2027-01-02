@@ -229,7 +229,6 @@ theorem cv_lex_lt_of_lex_lt {M : ℕ} {x y : ℕ → ℕ} (hy : Antitone y) (hyM
   obtain ⟨p, hp, hlt⟩ := h
 
   set t := y p with ht
-  have ht1 : 1 ≤ t := by simp only [ht]; omega
   have htM : t ≤ M := (hy (Nat.zero_le p)).trans hyM
   refine ⟨⟨M - t, by omega⟩, fun j hj => ?_, ?_⟩
   ·

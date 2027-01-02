@@ -141,7 +141,6 @@ theorem exists_word {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResData p} {n : ℕ
         · have : k + 1 = n := by omega
           rw [this]
       have qpos : (0 : ℝ) < q (k + 1) := by exact_mod_cast (by linarith [hq2 (k + 1)] : 0 < q (k + 1))
-      have Jpos : (0 : ℝ) < J := by linarith
       have wrap : m / q (k + 1) ≤ J⁻¹ ^ 5 := by
         rw [div_le_iff₀ qpos, inv_pow, ← div_eq_inv_mul, le_div_iff₀ (by positivity)]
         linarith
@@ -208,7 +207,6 @@ theorem per_of {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResData p} {n : ℕ} {q 
     show x ∘ variableMap₂ γ₁ Z = x ∘ variableMap₂ γ Z
     rw [hγ₁Z]
   have unifX : Unif (c.X i) := Vars.unif_coord_one (hq2 i) _
-  have hJ0 : (0 : ℝ) < J := by linarith
   refine ⟨γ₁⁻¹ * τ * γ₁, ⟨?_, ?_⟩, ?_⟩
   · rw [FreshCopies.varMove_mul_eq_comp, FreshCopies.varMove_mul_eq_comp, hγ₁T, hτT, hinvT]
   · have eG : sh (c.X i) (S ∘ T) = variableMap₂ γ₁⁻¹ (sh (variableMap₂ γ₁ (c.X i)) (S ∘ T)) := by
@@ -248,7 +246,6 @@ theorem per_of {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResData p} {n : ℕ} {q 
       linarith
     rw [smul_comm _ a u, HCone.dist_smul]
     have a0 : (0 : ℝ) ≤ a := a.2
-    have ne0 : 0 ≤ (n : ℝ) * e := by positivity
     calc (a : ℝ) * dist ((γ₁⁻¹ * τ * γ₁) • u) u ≤ a * (2 * (n * e)) := mul_le_mul_of_nonneg_left hd a0
       _ ≤ 2 * (2 * (n * e)) := mul_le_mul_of_nonneg_right ha (by positivity)
       _ = 4 * n * e := by ring

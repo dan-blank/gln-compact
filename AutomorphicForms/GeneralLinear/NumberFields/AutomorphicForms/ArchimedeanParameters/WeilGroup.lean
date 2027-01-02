@@ -12,7 +12,6 @@ open GeneralLinearForms.ExactTransfers (HasIsobaricInfinitesimalCharacter₂ IsU
 theorem val_e (ζ : ℂ) : (eW ζ).1.1 = (exp ζ : ℂ) := rfl
 
 theorem outer_iff (w : RealWeilGroup) : Outer w ↔ w.1.1.re = 0 ∧ w.1.1.imI = 0 := by
-  have : ((‖w.1.1‖ : ℝ) : ℂ) ≠ 0 := by simp
   simp [Outer, QuaternionForms.WeilReal.phase, Complex.ext_iff]
 
 theorem inner (w : RealWeilGroup) : ¬ Outer w ↔ ∃ ζ, w = eW ζ := by

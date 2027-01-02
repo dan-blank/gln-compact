@@ -225,14 +225,12 @@ theorem twist {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {O K0 : Set 
           exact (pow_le_pow_left₀ (abs_nonneg t) (by linarith [abs_nonneg t]) l).trans
             (pow_le_pow_right₀ (by linarith [abs_nonneg t]) (hl.trans hi)))
         fun l l1 hl => (hD l (hl.trans hi) x hx).trans (le_self_pow₀ D1 (by omega))).trans ?_
-      have := (1 + |t|) ^ N
       calc (i.factorial : ℝ) * (1 + |t|) ^ N * D ^ i ≤ N.factorial * (1 + |t|) ^ N * D ^ N := by
             gcongr
         _ = _ := rfl
   have := norm_iteratedFDeriv_smul_le_two_pow hO hΦ.contDiffOn (g t) (hKO hx) (n := j) (fun i hi => hA i (hi.trans hj) x hx)
     fun i hi => c i (hi.trans hj)
   refine this.trans ?_
-  have : (0 : ℝ) ≤ 1 + |t| := by positivity
   calc 2 ^ j * A * (N.factorial * (1 + |t|) ^ N * D ^ N) ≤ 2 ^ N * A * (N.factorial * (1 + |t|) ^ N * D ^ N) := by
         gcongr; exact one_le_two
     _ = _ := by ring
@@ -1306,7 +1304,6 @@ theorem exists_sem_lift_TE (Q : SmoothParametrisationData O K0 q) (P : Polynomia
   set D := max 1 ‖(A' : W →L[ℝ] V)‖
   refine ⟨k2, N1 + N2, C0 * C1 * C2 * D ^ M, fun t y φ B s hB => ?_⟩
   have B0 := RightDerivativesBounded.nn hB
-  have t0 : (0 : ℝ) ≤ 1 + |t| := by positivity
   have := h0 (Φ t) (C1 * (1 + |t|) ^ N1) _ _ (P.bp t) (by positivity) (h1 t) ((sb0 ((hT.good t).sc φ s)))
     (h2 t φ B s hB) (A'.symm y)
   rw [lift_fourierTwistedOperator]
@@ -1518,8 +1515,7 @@ theorem kirillovKernelEqualRank_holds : KirillovKernelEqualRank := by
       simp only
       rw [pr, inv_mul_cancel_right]
       exact mul_nonneg (Φn _) e2
-  · have ps := L2.ps_χb (K := K) b
-    have sc := (hT.good t).sc φ s
+  · have sc := (hT.good t).sc φ s
     set ψ := lift (op (eK K (k + 1)) (T t)) φ
     have inner : ∀ g : G K (k + 1), ∫ y, lift (FourierTwistedOperator (eK K (k + 1)) T (fun t x => Φt t (a x)) (euclideanGLParametrisation (eK K (k + 1)) hk1 (sS k)) A' t y) φ g *
         ak _ Φ1sm' Φ1cs' (ArchimedeanPairing b (k + 1)) y (inf (lr g)) ∂μI K (Fin (k + 1)) =

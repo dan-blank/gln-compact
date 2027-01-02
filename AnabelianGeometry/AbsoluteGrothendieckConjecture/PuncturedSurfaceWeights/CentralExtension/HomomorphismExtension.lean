@@ -57,10 +57,6 @@ theorem vertexPreimageHomsExtend_holds : vertexPreimageHomsExtend p := by
       rw [← hθG _ _ _ hy]; congr 1; group
     show θ (ωf w) (xf w) - θ (ωf w) (g⁻¹ * xf w) = _
     rw [e1, e2]; ring
-  have hZ1 : ∀ w, Z 1 w = 0 := by
-    intro w
-    show θ _ _ - θ _ (1⁻¹ * _) = 0
-    rw [inv_one, one_mul, sub_self]
   have hZc : ∀ g g' w, Z (g * g') w = Z g w + Z g' ((π g)⁻¹ • w) := by
     intro g g' w
     rw [hZ g' ((π g)⁻¹ • w) (ωf w) (g⁻¹ * xf w) (by rw [map_mul, map_inv, mul_smul, hxf w])]
@@ -110,10 +106,6 @@ theorem vertexPreimageHomsExtend_holds : vertexPreimageHomsExtend p := by
     show Z (g * g') (t e) - Z (g * g') (o e) =
       Z g (t e) - Z g (o e) + (Z g' (t ((π g)⁻¹ • e)) - Z g' (o ((π g)⁻¹ • e)))
     rw [hZc, hZc, het, heo]; ring
-  have hD1 : ∀ e, D 1 e = 0 := fun e => by
-    show Z 1 _ - Z 1 _ = 0
-    rw [hZ1, hZ1, sub_self]
-  have hDg : ∀ e, IsLocallyConstant (fun g => D g e) := fun e => (hZg _).sub (hZg _)
   have hDe : ∀ i, ∀ y ∈ (Cyc (c i)).comap π, D y (baseEdge c i) = 0 := by
     intro i y hy
     have hfix : π y • baseEdge c i = baseEdge c i := smul_baseEdge_of_mem_cyc c i (π y) hy

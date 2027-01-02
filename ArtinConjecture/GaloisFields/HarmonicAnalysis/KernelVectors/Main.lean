@@ -75,7 +75,6 @@ theorem kern_holds : ArtinGalois.MeanValueTheory.Kern := by
       rw [← prod_localGradedTrace_eq_sum]
       refine s2_le hq hgbL hgb₂ (by omega) M hG.dim hG.zero ς hς η hη.le ?_ (hLt L₂)
       rw [hηd]; field_simp
-      have : (0 : ℝ) ≤ Fintype.card V := by positivity
       linarith
     have := trace_part hq hgbL hgb₂ hG.mul hG.cj Y hY (by omega) ς hς S hS hS₂ σ k hk hlin2 I 𝒲 h𝒲
     simpa using this

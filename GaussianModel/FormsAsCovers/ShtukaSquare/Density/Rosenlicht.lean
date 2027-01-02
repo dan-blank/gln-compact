@@ -34,8 +34,7 @@ theorem IsMean.exists_best (h : IsMean H f K c) (bd : ∀ x, f x ∈ Icc 0 B) : 
   let S : Super α := ⟨fun _ => True, (-c ·), ⟨⊥, trivial⟩, by simp, by simp, fun {x y} _ _ => by linarith [h.sub x y],
     ⟨0, fun x _ => neg_nonpos.2 (h.mem x _ _ fun _ => bd _).1⟩, fun b => by simpa using isClosed_le (continuous_const (y := b)) k.neg⟩
   have e := S.H_eq 0
-  have d (x) : S.d x = -c x := rfl
-  exact ⟨S.best 0, fun y => by linarith [S.le_H (x := y) trivial 0, d y, d (S.best 0)], fun y l => S.le_best trivial (by rw [Super.gap]; linarith [d y, d (S.best 0)])⟩
+  exact ⟨S.best 0, fun y => by linarith [S.le_H (x := y) trivial 0], fun y l => S.le_best trivial (by rw [Super.gap]; linarith [])⟩
 
 theorem exists_fixed (sup : ∀ (h : H) (x y : α), h • (x ⊔ y) = h • x ⊔ h • y) (inf : ∀ (h : H) (x y : α), h • (x ⊓ y) = h • x ⊓ h • y)
     (rank : ∀ (h : H) (x : α), rk (h • x) = rk x) (sub : ∀ x y, f (x ⊔ y) + f (x ⊓ y) ≤ f x + f y) (lip : ∀ x y, f x ≤ f y + K * dist x y) (bd : ∀ x, f x ∈ Icc 0 B) :

@@ -98,7 +98,6 @@ private theorem norm_ne_of_lt {ζ : AutomorphyLiftingStatement.Ql p} (hζ : IsPr
   have hL0 : 0 < L := norm_pos_iff.2 (lam_ne hζ)
   have hL : L ^ (p - 1) = (p : ℝ)⁻¹ := norm_lam_pow hζ
   obtain ⟨d, rfl⟩ : ∃ d, j = i + d := ⟨j - i, by omega⟩
-  have hd : 0 < d := by omega
   rw [pow_add] at h
   have hi : 0 < L ^ i := pow_pos hL0 i
   have e1 : (p : ℝ) ^ (-a.valuation) = (p : ℝ) ^ (-b.valuation) * L ^ d :=

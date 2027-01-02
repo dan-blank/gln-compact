@@ -30,7 +30,6 @@ theorem decayWeight_le_mul_of_integral (N : ℕ) (M : (Ad k)ˣ) (a u : Ad k) (hu
       rw [map_mul]
       have := norm_mul_le (pinf a) (pinf u)
       have h2 : ‖pinf a‖ * ‖pinf u‖ ≤ ‖pinf a‖ * 4 := mul_le_mul_of_nonneg_left h4 (norm_nonneg _)
-      have := norm_nonneg (pinf a)
       linarith
     have hp : (0 : ℝ) < (1 + ‖pinf (a * u)‖) ^ N := by positivity
     have hq : (0 : ℝ) < (1 + ‖pinf a‖) ^ N := by positivity

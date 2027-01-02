@@ -18,7 +18,6 @@ theorem Ig_Ed (i : ℕ) : IsIntegralMatrix₁₄ (TailDiagonalProjector K n i) :
 
 theorem Ig_dia_and_inv_and_Lw (i : ℕ) (ε : Kˣ) (h : ‖(ε : K)‖ = 1) :
     IsIntegralMatrix₁₄ (blockScalarDiagonal i ε : GL (Fin n) K).val ∧ IsIntegralMatrix₁₄ (blockScalarDiagonal i ε : GL (Fin n) K).inv ∧ Lw (blockScalarDiagonal i ε : GL (Fin n) K).val := by
-  have h' : ‖(↑ε⁻¹ : K)‖ = 1 := by rw [Units.val_inv_eq_inv_val, norm_inv, h, inv_one]
   refine ⟨fun a b => ?_, fun a b => ?_, fun a b hab => ?_⟩
   · show ‖(diagonal _ : Matrix (Fin n) (Fin n) K) a b‖ ≤ 1
     rw [diagonal_apply]; split_ifs <;> simp [h]

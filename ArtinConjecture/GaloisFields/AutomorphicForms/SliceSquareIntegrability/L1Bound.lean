@@ -97,7 +97,6 @@ theorem l1_bound (hr : 1 ≤ r) (Z : Fix k r) : ∃ K₀ O : ℝ, ∀ K ≥ K₀
   have hKK : Z.μ (CompactEntrySet k r 2) ≠ ⊤ := (isCompact_compactEntrySet k r 2).measure_lt_top.ne
   set m0 := (Z.μ (CompactEntrySet k r 2)).toReal with hm0
   have hm0' : Z.μ (CompactEntrySet k r 2) = ENNReal.ofReal m0 := (ENNReal.ofReal_toReal hKK).symm
-  have hm0n : 0 ≤ m0 := ENNReal.toReal_nonneg
   refine ⟨2 * P + 1, ((4 * f : ℕ) : ℝ), fun K hK => ⟨m0 * ((4 * r * r + 5) ^ P * 4 ^ P) * 2, fun R hR => ?_⟩⟩
   haveI : NeZero (R ^ 4) := ⟨pow_ne_zero _ (by omega)⟩
   have hK0 : 0 ≤ K := le_trans (by positivity) hK
@@ -125,7 +124,6 @@ theorem l1_bound (hr : 1 ≤ r) (Z : Fix k r) : ∃ K₀ O : ℝ, ∀ K ≥ K₀
           ← ENNReal.ofReal_mul hQ]
         refine ENNReal.ofReal_le_ofReal ?_
         have hs := real_step2 P K (by exact_mod_cast hK) (4 * r * r + 5) (by positivity) j
-        have hb : ((R : ℝ) ^ (4 * f) * ((4 * r * r + 5) * ((2 : ℝ) ^ (j + 1)) ^ 2) ^ P) ≥ 0 := by positivity
         calc (2 : ℝ) ^ (-((j : ℝ) * K)) * (_ * m0)
             ≤ (2 : ℝ) ^ (-((j : ℝ) * K)) * (((R : ℝ) ^ (4 * f) * ((4 * r * r + 5) * ((2 : ℝ) ^ (j + 1)) ^ 2) ^ P) * m0) := by
               gcongr

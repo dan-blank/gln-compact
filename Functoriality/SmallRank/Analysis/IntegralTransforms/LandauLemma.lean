@@ -155,7 +155,6 @@ theorem landau (hL : Measurable L) (hL0 : ∀ a, 0 ≤ L a) {c y r : ℝ} (hcy :
     · exact ((int_real hL hL0 hy n hcy).const_mul _).const_mul _
     · exact Eventually.of_forall fun b => by
         have : 0 ≤ L b ^ n * Real.exp (c * L b) := mul_nonneg (pow_nonneg (hL0 b) n) (Real.exp_pos _).le
-        have : 0 ≤ (x - c) ^ n := pow_nonneg (by linarith) n
         positivity
   simp_rw [each]
   rw [← ENNReal.ofReal_tsum_of_nonneg tnn Tr.summable]

@@ -71,7 +71,6 @@ theorem exists_ext (L : Dom E) {U : Type} [CommRing U] [Algebra L U] [ArtinSolub
     rwa [mul_zero, map_zero, zero_mul] at this
   set π₂ : Smo.PS (m + 1) L →+* U := π.comp e₀ with hπ₂
   set t₂ : Smo.PS (m + 1) L → U ⧸ 𝔓 := fun g => u * t (e₀ g) + φ₀ (e₀ (δ g)) with ht₂
-  have K₂e : ∀ g, g ∈ RingHom.ker π₂ ↔ e₀ g ∈ RingHom.ker π := fun g => Iff.rfl
   have ht₂F : Smo.Fn ((Ideal.Quotient.mk 𝔓).comp π₂) (RingHom.ker π₂) t₂ := by
     refine ⟨fun x hx y hy => ?_, fun x y hy => ?_, fun x hx => ?_⟩
     · simp only [ht₂, map_add, ht.add _ hx _ hy, mul_add]; ring

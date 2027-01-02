@@ -60,7 +60,6 @@ theorem eq_and_abs_sub_lt_of_complexCharacter_close {k k' : ℤ} {t t' d : ℝ} 
       rw [complexCharacter_exp₄, complexCharacter_exp₄, exp_diff] at h
       convert h using 4; push_cast; ring
     rw [abs_mul, abs_two] at this
-    have := abs_nonneg (t' - t)
     linarith
 
 end ArtinGaloisProofs.HeckeCharacterApproximation₂

@@ -241,7 +241,6 @@ theorem character_on_ideals_of_lemmas : ExistsNonnegWeightOnIntegers → Dedekin
     · obtain ⟨A, hA, rfl⟩ := hA
       obtain ⟨C, hC⟩ := eq_shift m A J hA.1 hJ f hf hb (fun a => eq_c m d (Ideal.span {if a = 0 then (m : 𝓞 K) else a}))
         (fun a => eq_c_norm _) (fun a h hh => by
-          have m0 : (m : 𝓞 K) ≠ 0 := by exact_mod_cast hm
           have z : ∀ a : 𝓞 K, (if a = 0 then (m : 𝓞 K) else a) ≠ 0 ∧ (m : 𝓞 K) ∣ (if a = 0 then (m : 𝓞 K) else a) - a := fun a => by
             split_ifs with e
             · simp [e, hm]

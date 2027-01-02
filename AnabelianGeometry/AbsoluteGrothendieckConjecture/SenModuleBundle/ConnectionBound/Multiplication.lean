@@ -121,7 +121,6 @@ theorem snorm_ge (hW : W4Norm S) {φ : S.PS} (hφ : φ ∈ S.PolydiscTateAlgebra
   have h2 := qnorm_ge S hW (pow_mem hφ (k + 1)) (tateRepresentableSubring_rep S (pow_mem hx (k + 1)))
   rw [gauss_pow_of_mem_OP S hφ] at h2
   have hq0 := zero_le_qnorm S (x ^ (k + 1))
-  have hk : (0 : ℝ) < (k : ℝ) + 1 := by positivity
   have hroot : S.gauss φ = (S.gauss φ ^ (k + 1)) ^ (1 / ((k : ℝ) + 1)) := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hg]
     rw [show ((k + 1 : ℕ) : ℝ) * (1 / ((k : ℝ) + 1)) = 1 by push_cast; field_simp, Real.rpow_one]

@@ -24,7 +24,6 @@ theorem _root_.AbcNumberFields.Lifts.ev_window : ∀ᶠ s : Sc in AbcNumberField
 theorem _root_.AbcNumberFields.Lifts.ev_spread {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in AbcNumberFields.Lifts.adm, ∀ p : PrimeWindow₂ C₀ s.J,
     Spread (succNode (AlgebraicClosure (ZMod (p.1 : ℕ))) (m := s.nS C₀)) s.J⁻¹ := by
   filter_upwards [AbcNumberFields.Lifts.ev_J_ge 2 (AbcNumberFields.Lifts.T_num (by norm_num))] with s hJ p c
-  have pos : 0 < s.J := by linarith
   have hp : 2 * s.J ≤ (p.1 : ℕ) := le_trans (by nlinarith) (sq_le_prime h₀ (by linarith) p)
   have hm : 2 * s.J ≤ (s.nS C₀ + 1 : ℕ) :=
     calc 2 * s.J ≤ s.J ^ 2 := by nlinarith
@@ -104,7 +103,6 @@ theorem _root_.AbcNumberFields.Lifts.ev_mesh : ∀ᶠ s : Sc in AbcNumberFields.
     AbcNumberFields.Lifts.ev_J 80 60 (AbcNumberFields.Lifts.T_num (by norm_num)) (AbcNumberFields.Lifts.lv (by intro _ _; omega)),
     AbcNumberFields.Lifts.eventually_mul_pow_mul_ti_le 324 4 11 (AbcNumberFields.Lifts.T_num (by norm_num)),
     AbcNumberFields.Lifts.eventually_mul_pow_mul_ti_le 2 0 16 (AbcNumberFields.Lifts.T_num (by norm_num))] with s hl hJ h₁ h₂
-  have pos : 0 < s.lam := by linarith
   have posJ : 0 < s.J := lt_of_lt_of_le (by positivity) hJ
   have ti₀ : ∀ c, 0 < s.ti c := fun c => by unfold Sc.ti; positivity
   have ti₁ : ∀ c, s.ti c ≤ 1 := fun c => pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ hl)

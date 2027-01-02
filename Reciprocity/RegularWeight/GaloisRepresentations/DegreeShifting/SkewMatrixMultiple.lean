@@ -61,7 +61,6 @@ theorem unipotent_component_mem_iwahori (w : Pl F) (y : UUa F) (z : Matrix (Fin 
     · exfalso
       have h1 := NilpotentBlockIndices.val_blockIndex_inl i
       have h2 := NilpotentBlockIndices.rank_le_val_blockIndex_inr j
-      have h3 : (ix4 (Sum.inr j)).val < (ix4 (Sum.inl i)).val := hab
       omega
     · simp
     · simp
@@ -121,7 +120,6 @@ theorem mem_pow_lattice_of_norm_le {iw : Prop} {p : ℕ} [Fact p.Prime] {k : ℕ
   have hsg : a0 ∈ siegel F := by
     show (UnitaryLift.mat a0).toBlocks₂₁ = 0
     rw [hm0, toBlocks_fromBlocks₂₁]
-  have hw0S : w₀ ∈ S := hy.ovp hy.wzero
   have hf := hy.isCuspidalType₂
   have hE : NilpotentMatrixAdditive.nilM w₀ z ∈ X := by
     rw [hzdef, NilpotentMatrixAdditive.E_nsmul, ← Nat.cast_smul_eq_nsmul (Fv F w₀)]
@@ -141,7 +139,6 @@ theorem mem_pow_lattice_of_norm_le {iw : Prop} {p : ℕ} [Fact p.Prime] {k : ℕ
     rw [pow_zero, ← ArithmeticGroupCohomology.alg_star F (z j i)] at h1
     exact h1
   have hintc := hstar w₀ hint0
-  have hwS : w ∈ S := hy.ovp hy.wover
   have hintw : ∀ i j, ‖toV w (z i j)‖ ≤ 1 := fun i j =>
     (hzb w i j).trans (by rw [inv_mul_le_iff₀ (hpos w), mul_one]; exact hw i j)
   have hintwc := hstar w hintw
@@ -556,7 +553,7 @@ theorem one_add_smul_mem_iwahori {u : Pl F} {g g' : GL (Fin (2 * Rank.r)) (Fv F 
     (hm : g ∈ AutomorphicRepresentationsGL.Iw u (2 * Rank.r)) : g' ∈ AutomorphicRepresentationsGL.Iw u (2 * Rank.r) := by
   refine Subgroup.subset_closure ⟨one_add_smul_mem_integralGL hN hc hg hg' (UnitaryCusps.IwahoriOpenLevel.iwahori_le_integralGL₁₁ u _ hm), fun a b hab => ?_⟩
   have h0 : (c • N) a b = 0 := upperRightBlock_smul hN c a b (by
-    intro h; have : b.val < a.val := hab; omega)
+    intro h; omega)
   rw [hg', Matrix.add_apply, h0, add_zero, Matrix.one_apply_ne (ne_of_gt hab), norm_zero]
   exact zero_lt_one
 end CongruenceSubgroupScaling
@@ -689,7 +686,6 @@ theorem unipotent_factor_mem_level (hy : SiegelIwahoriStatements.SiegelIwahoriHy
     revert hg; unfold unitaryLocalLevel; split_ifs
     · intro hg
       refine Subgroup.subset_closure ⟨unipotent_factor_mem_integralGL g v (UnitaryCusps.IwahoriOpenLevel.iwahori_le_integralGL₁₁ u _ hg) hU hM, fun a b hab => ?_⟩
-      have hb : b.val < a.val := hab
       rw [hU a b (by omega), Matrix.one_apply_ne (ne_of_gt hab), norm_zero]
       exact zero_lt_one
     · exact fun hg => unipotent_factor_mem_integralGL g v hg hU hM

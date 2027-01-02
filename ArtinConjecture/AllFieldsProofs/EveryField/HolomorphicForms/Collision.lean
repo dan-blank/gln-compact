@@ -99,7 +99,7 @@ theorem coll_rel (Fr : Blk.Frame K) {k : Emb p K → ℤ} (δ : Kˣ →ₜ* C.C�
   have ker : ∀ σ ∈ cmType K t, Fr.shift h' (Fr.exp δ σ) = 0 := fun σ hσ =>
     Blk.Sen.shift_exp_zero Fr hp h' (n := (k σ).toNat)
       (by rw [wk, ← Int.cast_natCast, Int.toNat_of_nonneg (by have := rig σ hσ; omega)])
-      (by simp only [Pi.add_apply, one, M', if_pos hσ]; have := rig σ hσ; omega)
+      (by simp only [Pi.add_apply, one, M', if_pos hσ]; omega)
   obtain ⟨χ, a, b⟩ := Blk.Sen.shift_split h'
   have _ := Blk.BlockBundleRank.finite_H hp χ
   have wχ : ∀ σ ∈ cmType K t, ArtinSoluble.L.wt (⇑χ) σ = 1 := fun σ hσ => by

@@ -77,7 +77,6 @@ theorem weight_le_conductor_power (y t c : ℝ) (Eg A1 A2 : ℂ) (Res : ℝ) (hy
     have hb1 : 0 < c * (1 + |t|) := by positivity
     have e2 : Kw * (c * (1 + |t|)) ^ (-q) = Kw * 3 ^ q * v ^ (-q) := by
       rw [hv, Real.mul_rpow (by norm_num) hb1.le, Real.rpow_neg (by norm_num : (0:ℝ) ≤ 3)]
-      have h3q : (0 : ℝ) < 3 ^ q := by positivity
       field_simp
     exact (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hb1 hb (by linarith)) hKw).trans_eq e2
   have h10 : (1 : ℝ) + |(0 : ℝ)| = 1 := by simp

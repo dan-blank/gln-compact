@@ -561,7 +561,6 @@ theorem K_small (i : UnitaryShimuraModels.Lev D) {U : Subgroup (UnitarySimilitud
     exact hc.continuousAt.preimage_mem_nhds h3
   obtain ⟨n₀, hn₀⟩ := (eventually_smul_adelicLattice_mem b nat_tend hS).exists
   have hi : 0 < i.n := lt_of_lt_of_le (by norm_num) i.hn
-  have hn₁ : 0 < n₀ ! := Nat.factorial_pos _
   set n₁ := n₀ ! with hn₁d
   have hc : 0 < i.m := i.hm
   let N := i.n * (M * n₁ * i.m)
@@ -830,7 +829,6 @@ theorem sim_step {δ : D.G} {c : ℚ} (hc : 0 < c) {u : UnitaryShimuraModels.Rat
   set A := algebraMap k (Ad k) (c : k) with hA
   set d₀ := c.den with hd₀
   set a₀ := c.num.toNat with ha₀
-  have hd0 : 0 < d₀ := c.den_pos
   have hcd : (c : ℚ) * d₀ = a₀ := by
     have h1 : ((a₀ : ℕ) : ℤ) = c.num := Int.toNat_of_nonneg (Rat.num_nonneg.2 hc.le)
     have h2 : ((a₀ : ℕ) : ℚ) = (c.num : ℚ) := by exact_mod_cast h1
@@ -839,7 +837,7 @@ theorem sim_step {δ : D.G} {c : ℚ} (hc : 0 < c) {u : UnitaryShimuraModels.Rat
     have : (algebraMap k (Ad k) ((c * d₀ : ℚ) : k)) = (a₀ : Ad k) := by rw [hcd]; simp
     rw [← this, hA]; simp
   set N := M * d₀ * n ! with hNd
-  have hN : 0 < N := by have := Nat.factorial_pos n; positivity
+  have hN : 0 < N := by positivity
   obtain ⟨m, hm⟩ := uN u hN
   set s : Ad k := algebraMap k (Ad k) ((N : k)⁻¹) * (M : Ad k) with hs
   have hNs : (N : Ad k) * s = M := by

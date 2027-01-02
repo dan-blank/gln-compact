@@ -28,12 +28,10 @@ lemma horizontalEnds_integrable_and_bound {J : Type*} [Fintype J] (Ib : J → Se
   have hP : ∀ e, IntegrableOn (P e) (Set.univ.pi Ib) ∧
       ∫ t in Set.univ.pi Ib, P e t = ∏ j, ∫ τ in Ib j, (1 + |τ - e| ^ (-(1 - θ))) :=
     fun e => pi_prod_int Ib (fun j τ => 1 + |τ - e| ^ (-(1 - θ))) (fint e)
-  have hIx0 : 0 ≤ Ix := intervalIntegral.integral_nonneg hab fun x _ => by unfold SingularPowerMajorant; positivity
   have one : ∀ (F : (J → ℝ) → ℝ → ℂ) (e : ℝ), (∀ t ∈ Set.univ.pi Ib, (∀ j, t j ≠ e) → ∀ x ∈ Set.Icc a b,
       (∀ j, x ≠ c1 j ∧ x ≠ c2 j) → ‖F t x‖ ≤ C * (∏ j, (1 + |x - c1 j| ^ (-θ) + |x - c2 j| ^ (-θ))) * P e t) →
       ∀ t ∈ Set.univ.pi Ib, (∀ j, t j ≠ e) → ‖∫ x in a..b, F t x‖ ≤ C * Ix * P e t := by
     intro F e hF t ht hte
-    have hPt : 0 ≤ P e t := Finset.prod_nonneg fun j _ => by positivity
     have hb : IntervalIntegrable (fun x => C * SingularPowerMajorant (Fintype.card J) θ Finset.univ c1 c2 x * P e t) volume a b :=
       (hGi.const_mul C).mul_const _
     refine (intervalIntegral.norm_integral_le_of_norm_le hab ?_ hb).trans (le_of_eq ?_)

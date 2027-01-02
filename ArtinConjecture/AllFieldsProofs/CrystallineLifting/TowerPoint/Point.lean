@@ -154,8 +154,6 @@ theorem resDeg_towerField (j : ℕ) : resDeg (RamifiedTowerField C π j) = 2 := 
   rw [← zpow_natCast, ← zpow_natCast, ← zpow_mul, inv_zpow', zpow_right_inj₀ p_pos
     (ne_of_gt (Nat.one_lt_cast.2 (Fact.out : p.Prime).one_lt))] at e2
   have v0 : 0 < v := by
-    have : (0 : ℤ) < (F : ℤ) := by exact_mod_cast Fpos
-    have : (0 : ℤ) < ((C.N ^ j : ℕ) : ℤ) := by exact_mod_cast N0
     by_contra hv
     nlinarith
   lift v to ℕ using v0.le with n hn

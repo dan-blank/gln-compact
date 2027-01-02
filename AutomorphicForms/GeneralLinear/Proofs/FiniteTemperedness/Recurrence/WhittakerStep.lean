@@ -105,8 +105,6 @@ theorem IsDominantDiagonal₆.mul (hm : St_mat) {a a' : GL (Fin n) (v.adicComple
 
 theorem dominant_dia_of_norm_le_one (hm : St_mat) (i : ℕ) {z : (v.adicCompletion k)ˣ} (hz : ‖z.val‖ ≤ 1 ∨ n ≤ i) : IsDominantDiagonal₆ (blockScalarDiagonal i z : GL (Fin n) _) := by
   refine ⟨_, (hm _ n).dg.2.2.1 i z, fun a b h => ?_⟩
-  have := Fin.le_def.1 h
-  have := b.2
   split_ifs
   · exact le_rfl
   · rcases hz with hz | hz

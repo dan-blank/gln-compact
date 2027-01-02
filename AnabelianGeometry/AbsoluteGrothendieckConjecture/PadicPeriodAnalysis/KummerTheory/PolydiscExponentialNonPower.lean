@@ -209,7 +209,6 @@ theorem w_notPow_OP (lam : Fin S.g → Cp) (hlam : ∀ j, S.rad j * ‖lam j‖ 
     (hDmem v hv)))) (hDmem M hM) hA hB hC
   rw [← hid, w_gauss_mul_eq S (mul_mem (C_mem_restricted_top S _) hE) (pow_mem hv p),
     gauss_C_mul₂, hEn, w_gauss_pow S hv, hK, lt_div_iff₀ hr] at hsum
-  have : ‖lam i0‖ * 1 * V ^ p * S.rad i0 = Y * V ^ p := by rw [hY]; ring
   linarith
 
 theorem w_notPow {F : Subfield Cp} (lam : Fin S.g → Cp) (hF : ∀ j, lam j ∈ F)

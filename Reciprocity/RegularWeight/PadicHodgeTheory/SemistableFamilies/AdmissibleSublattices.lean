@@ -808,7 +808,6 @@ theorem modBox (hT : ∀ (p : ℕ) [Fact p.Prime], TorsionLiu p) (hN : ∀ (p : 
     (fun i => co_inj (by rw [cm_sum]; exact (hz i).trans (map_zero _).symm)) t
   have e1 := congrFun (cm_sum (j := j) x' c r 1) t
   simp only [Matrix.one_mulVec] at e1
-  have e2 : (fun l => co N (x' l)) = x := rfl
   have e3 : (c.sum fun g y => (localPullbackRep j r g).val *ᵥ ∑ l, y l • x l) t =
       (((cm j x' c).sum fun g v => (r g).val *ᵥ v) t : Ol p) := e1.symm
   rw [e3]

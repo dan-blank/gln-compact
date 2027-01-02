@@ -53,7 +53,6 @@ theorem rayPt : RayPt := by
   simp only [← tsum_mul_left]
   congr 1
   funext l
-  have hr0 : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
   have hc := core X η hη hz z.2.out x (r • z.1) l b e' v'
   simp only [PairedFormValue] at hc
   set cl : ℂ := φ (a⁻¹ * iK K N l * z.2.out).val * ArtinGaloisProofs.OmegaSignIdentity.ex X x (r • z.1) l with hcl

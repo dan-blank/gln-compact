@@ -147,7 +147,6 @@ theorem uX_mem_KN_of_norm_le {N : ℕ} (hN : N ≠ 0) (h2 : 2 ∣ N) {x : Fin n 
     exact mul_le_of_le_one_right (norm_nonneg _) (norm_natCast_completion_le_one w M)
   have hq : ∀ i j, ‖evO w ((⅟(2 : SemilocalCompletion v) • vecMulVec (star x) x) i j)‖ ≤ ‖(N : Fv E w.1)‖ := fun i j => by
     rw [Matrix.smul_apply, vecMulVec_apply, smul_eq_mul, map_mul, map_mul, e2, norm_mul, norm_mul, norm_inv]
-    have p2 : 0 < ‖(2 : Fv E w.1)‖ := norm_pos_iff.2 h20
     calc _ ≤ ‖(2 : Fv E w.1)‖⁻¹ * (‖(N : Fv E w.1)‖ * ‖(N : Fv E w.1)‖) := by
           gcongr
           · exact hs i

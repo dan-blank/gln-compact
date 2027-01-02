@@ -9,7 +9,7 @@ open ArtinGalois.Z ArtinGalois.RayForm
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 def slotOf (k : Fin (X.q + X.q')) : Fin X.q ⊕ Fin X.q' ⊕ Unit :=
-  if h : k.val < X.q then .inl ⟨k.val, h⟩ else .inr (.inl ⟨k.val - X.q, by have := k.isLt; omega⟩)
+  if h : k.val < X.q then .inl ⟨k.val, h⟩ else .inr (.inl ⟨k.val - X.q, by omega⟩)
 
 lemma slotOf_ne (k : Fin (X.q + X.q')) : slotOf X k ≠ .inr (.inr ()) := by
   unfold slotOf; split_ifs <;> simp

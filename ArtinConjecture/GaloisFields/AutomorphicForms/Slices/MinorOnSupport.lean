@@ -25,7 +25,6 @@ abbrev adelicSliceBasePoint (N r : ℕ) : Matrix (Fin N) (Fin N) (RamanujanSelbe
 
 theorem adelicSliceBasePoint_apply {N r : ℕ} (h : 2 * r ≤ N) (i j : Fin N) :
     (adelicSliceBasePoint (k := k) N r) i j = if j.val = sg N r i.val then 1 else 0 := by
-  have := i.isLt; have := j.isLt
   rw [adelicSliceBasePoint, Matrix.map_apply]
   simp only [ArtinGalois.EllipticWhittakerLocal.blockSwapMatrix, of_apply, sg]
   split_ifs with h1 h2 h3 h4 <;> first | (exfalso; omega) | (exfalso; simp only [Fin.ext_iff] at *; omega) | simp

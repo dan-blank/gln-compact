@@ -764,7 +764,6 @@ theorem core (h2 : AdmissibleLeftTranslate) (h6 : SeparationAwayFromFinitePlaces
     (geo : ∀ φ, Adm (AdelicUnipotentRadicals L n) s.hD φ → HasCompactSupport φ → (∀ y, φ y ≠ 0 →
       Ell ((List.ofFn fun k : Fin m => (e k.succ).symm (cp (w k.succ) y.2)).prod * cp (w 0) y.2)) → HasTr (s.R φ * cl J) 0) :
     False := by
-  have so := soft L n
   have bg := cuspidalSpectrumComparison_of_adelicGroupProperties soft (smoothedCuspFormsBounded_of_adelicGroupProperties soft)
   have gd := Side.loc_good hn hc s τ t (w 0)
   obtain ⟨-, φ, φ0, φZ, φi⟩ := (bg L n c s.μ s.D s.hD hn hc).2.2.2.2.2.2.1 τ t (w 0)

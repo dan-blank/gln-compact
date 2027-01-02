@@ -117,7 +117,6 @@ include eh d2
 theorem eigenvector_mul_regular_iff_mem_differentials (tL : A.t ∈ L) : dx (Qb p) L ⟨A.t, tL⟩ ≠ 0 ∧ ∀ f : L, cwR A (Y * f) ↔ f * dx (Qb p) L ⟨A.t, tL⟩ ∈ AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.FormSubspaceOfDivisor D := by
   let τ : L := ⟨A.t, tL⟩
   have fx : X.PointwiseFixingSubgroup L = co_sub A.mp O.toSubgroup := hL ▸ fx_LO_eq_co_sub hp O
-  have jo : ∀ s, s ∈ X.PointwiseFixingSubgroup L ↔ s ∈ A.LayerAutomorphismSet O.toSubgroup := fun s => by rw [fx]; rfl
   obtain ⟨-, ψ, -, -, pl⟩ := SurfaceActionWeightCriterion.curveGroupComparison_holds p X hp L _ ⟨_, ‹_›, ‹_›, rfl⟩
   have rc : IsUnramifiedContinuousRep X τ.1 A.B (X.PointwiseFixingSubgroup L) (n := 0) 1 := fx ▸ co_rc0 A.mp O
   have q0 := prime_pow_ne_zero₂ (p := p) M

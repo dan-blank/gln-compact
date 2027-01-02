@@ -107,7 +107,6 @@ theorem rootOfValuesHeight : RootOfValuesHeight := by
   set S := ∑ j, logHeight₁ (c j)
   have hS : 0 ≤ S := Finset.sum_nonneg fun j _ => zero_le_logHeight₁ _
   have hl2 : Real.log 2 < 1 := by have := Real.log_two_lt_d9; norm_num at this ⊢; linarith
-  have hl2' : 0 < Real.log 2 := Real.log_pos one_lt_two
   have hBx : (B : ℝ) * logHeight x ≤ B * S := mul_le_mul_of_nonneg_left hx (Nat.cast_nonneg B)
   have hdl : ((B : ℝ) + 1) * d * Real.log 2 ≤ (B + 1) * d :=
     mul_le_of_le_one_right (by positivity) hl2.le

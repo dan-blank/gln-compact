@@ -23,8 +23,6 @@ theorem zeta_comb (lev : IsLev p T) (le : S ⊆ T) (nil : IsNilpotent (p : R)) (
     rw [Oper.zeta_linear (Side.isStdZ lev nil (ArtinAllFields.Zeta.isKernel κ n n) h) (Side.isStdZ lev nil (ArtinAllFields.Zeta.isKernel κ n n) h') le q, nat_linear]
   have c0 : IsClassFn T (0 : (Af K)ˣ → R) := fac fun _ _ _ _ => rfl
   have z0 : Z 0 = 0 := by
-    have := lin 0 0 c0 c0 (-1)
-    simp only [smul_zero, add_zero, neg_smul, one_smul] at this
     have h2 : Z 0 = Z 0 + Z 0 := by simpa using lin 0 0 c0 c0 1
     simpa using h2
   let ℓ : Fin (r + 1) → (Af K)ˣ → R := fun a z => ((ψ a z).toAdd.val : R) * (χ z⁻¹ : R)

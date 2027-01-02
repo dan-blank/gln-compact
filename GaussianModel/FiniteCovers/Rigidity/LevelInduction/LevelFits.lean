@@ -117,7 +117,6 @@ theorem Frame.exists_fine (g : IsGauge d) (A : ℕ) : ∃ (Z' : Flow) (_ : Linea
   obtain ⟨d', g', b⟩ := exists_row_gauge M; obtain ⟨B, _, b⟩ := b A
   obtain ⟨e, ⟨Z', _, q, Q, _, k⟩, l⟩ := exists_gauge (d := ![d, d', (|Z.pos ·|)]) (by simp [Fin.forall_fin_succ, g, g', isGauge_pos])
   obtain ⟨v, iv, pv, ov⟩ := exists_integrable_eq_one_of_abs_pos_le Z A
-  have : 0 ≤ ∫ ζ, v ζ := integral_nonneg pv
   let r (s : ℝ) := Q * exp (-s ^ 2)
   let w (s : ℝ) := perturbationRadius c ((M.D * B * ℓ + 1) * Q * exp ((1 + ℓ) * s - s ^ 2))
   have t : Tendsto (fun s => exp (A * s) * (r s + (∫ ζ, v ζ) * w s) / exp (-2 * s)) atTop (𝓝 0) := by

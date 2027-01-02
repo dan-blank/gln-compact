@@ -30,7 +30,6 @@ theorem orbits_of {Φ : β → Lin} [∀ i, Tensor (Φ i)] (x : ∀ i, c.Valued 
   obtain ⟨E, k, o, e⟩ : ∃ E, c.C E ∧ On f.Sᶜ E ∧ (f.factor.copy g).Γ X ⊔ (f.factor.copy g).Γ Y = perm g (pack f.Φ E) := by
     obtain ⟨E, k, o, e⟩ := ex (perm g⁻¹ X); obtain ⟨E', k', o', e'⟩ := ex (perm g⁻¹ Y)
     exact ⟨_, Class.sup _ k k', Class.sup _ o o', by rw [pack_sup f.packing (f.indep o) (f.indep o'), Hom.map_sup, ← e, ← e']; rfl⟩
-  have := f.pos
   rw [e]
   change ∑ i, ∑ j, (f.k : ℝ) * (1 - rk (x i _ ⊔ x i (perm g (pack f.Φ (c.K f.k (A i j)))))) ≤ f.k * _ + ε
   refine le_of_eq_of_le (Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_) ((h E k).trans_eq ?_)

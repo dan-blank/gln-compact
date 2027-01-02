@@ -171,8 +171,7 @@ theorem bk_rev_add_bk_eq_card {I : Finset ℕ} (hI : IsThetaStableBreakSet N I) 
     · intro i hi
       have hi' := Finset.mem_coe.1 hi
       simp only [Finset.mem_filter] at hi'
-      have := hI.1 i hi'.1; have := a.2
-      simp only [Finset.coe_filter, Set.mem_setOf_eq, Fin.val_rev]
+      have := hI.1 i hi'.1; simp only [Finset.coe_filter, Set.mem_setOf_eq, Fin.val_rev]
       exact ⟨hI.2 i hi'.1, by omega⟩
     · intro i hi
       have hi' := Finset.mem_coe.1 hi

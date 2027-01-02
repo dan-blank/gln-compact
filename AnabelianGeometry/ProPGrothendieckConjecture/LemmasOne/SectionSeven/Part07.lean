@@ -74,8 +74,6 @@ theorem quaternion_order_eq_zero_of_functional_vanishing (I0 I1 : Module.End K Z
   · obtain ⟨a0, a1, a2, a3, rfl⟩ := rep x hx
     exact ⟨a0, by simp only [map_add, map_zsmul, c1, c2, c3, c4, smul_zero, add_zero]; simp⟩
   · obtain ⟨a0, a1, a2, a3, rfl⟩ := rep x hx
-    have mK : (m : K) ≠ 0 := Int.cast_ne_zero.2 hm
-    have nK : (n : K) ≠ 0 := Int.cast_ne_zero.2 hn
     simp only [mul_add, mul_smul_comm, mul_one, h0, h1, q1, q2, q3, mul_neg, smul_neg, map_add, map_neg, map_zsmul, c1, c2, c3, c4, smul_zero, neg_zero, add_zero, zero_add] at e0 e1 e2 e3
     have z0 : a0 = 0 := by simpa using e0
     have z1 : a1 = 0 := by simpa [hm] using e1

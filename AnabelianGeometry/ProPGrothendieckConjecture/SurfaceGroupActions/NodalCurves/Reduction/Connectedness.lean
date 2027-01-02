@@ -12,7 +12,6 @@ theorem con_fun {K : Type} [Field K] [CharZero K] [IsAlgClosed K] {M : Coordinat
   have hdeg : deg D = gen K M.F + 1 := by rw [hD, deg_add, deg_single, deg_single]; ring
   have h1 := (AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.rr (k := K) (F := M.F) D).2.2.1
   have h2 : 1 ≤ dm K (LL D) := by
-    have : (0 : ℤ) ≤ dm K (WW D) := Nat.cast_nonneg _
     omega
   obtain ⟨f, hf, hf0⟩ : ∃ f ∈ LL D, f ≠ 0 := by
     by_contra hc

@@ -49,7 +49,6 @@ theorem residualImage_of_monomial {F M : Fld} {ρ : Rep 2 ℤ_[l]} {θ : G → �
     (mon : Mon F M (fun g => um l (θ g)) (md ρ)) : ImB F (AutomorphyLiftingStatement.red (du ρ)) := by
   obtain ⟨X, s, sF, sM, hX⟩ := mon
   have hp : l.Prime := Fact.out
-  have hm := isHom_modReduction₂ hom
   have hMF : ∀ {g}, g ∈ Gal M → g ∈ Gal F := fun hg => Gal_anti hQ.le hg
   have iM : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Ine P ≤ Gal M := fun P hP lP g hg =>
     spl P hP lP (Ideal.inertia_le_stabilizer P hg)

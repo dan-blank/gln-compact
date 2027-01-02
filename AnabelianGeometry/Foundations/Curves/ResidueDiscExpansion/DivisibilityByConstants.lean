@@ -65,7 +65,6 @@ theorem discExpansionIsometry_of_unitReductionVanishing (hZ : DiscUnitReductionV
     have hdF : algebraMap E F d ≠ 0 := by
       intro h0; rw [h0, map_zero] at hd; exact hfv hd
     have hdE : d ≠ 0 := fun h0 => hdF (by rw [h0, map_zero])
-    have hdv : G.A.valuation (algebraMap E F d) ≠ 0 := (Valuation.ne_zero_iff _).2 hdF
     set h := (algebraMap E F d)⁻¹ * (f : F) with hh
     have hhv : G.A.valuation h = 1 := by
       rw [hh, map_mul, map_inv₀, ← hd, inv_mul_cancel₀ hfv]

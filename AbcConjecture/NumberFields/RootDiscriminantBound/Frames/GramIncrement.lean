@@ -195,7 +195,6 @@ theorem gramGainOf : GramGainOf := by
     have := mul_pos hK.Q_pos hK.lam_pos
     nlinarith
   · rw [gam_extend K.S R.base_inj]
-    have hκ := K.S.κ_nonneg
     have hc0 : 0 ≤ (K.Q : ℝ) * (2 / 5 * K.lam ^ 2) * (5 / 2 * (K.J / (K.Q : ℝ) ^ 12)) :=
       mul_nonneg (mul_nonneg hK.Q_pos.le (by positivity)) (mul_nonneg (by norm_num)
         (div_nonneg hK.J_pos.le (hK.pow_pos' 12).le))

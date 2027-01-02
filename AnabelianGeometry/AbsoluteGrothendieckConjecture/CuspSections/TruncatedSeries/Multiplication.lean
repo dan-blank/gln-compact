@@ -46,7 +46,7 @@ theorem truncMul_apply (x y : W0 R n → K) (w : W0 R n) : truncMul x y w =
   rw [Finset.sum_congr rfl (fun u _ => Finset.sum_comm), Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_eq_single (⟨w.1.take i, (List.length_take_le' i w.1).trans w.2⟩ : W0 R n)]
-  · rw [Finset.sum_eq_single (⟨w.1.drop i, by have := w.2; simp; omega⟩ : W0 R n)]
+  · rw [Finset.sum_eq_single (⟨w.1.drop i, by simp; omega⟩ : W0 R n)]
     · simp
     · intro v _ hv
       rw [if_neg]

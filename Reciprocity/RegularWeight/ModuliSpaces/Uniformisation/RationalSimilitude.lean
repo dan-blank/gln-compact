@@ -282,7 +282,6 @@ theorem phiHb (pd : PhiData) (wd : ValueIndependentOfDatum) : PhiHodgeBound := b
   set Q : ℝ := 1 + ∑ t ∈ S.image (chartSectionsTensorHom u a), ‖evalAt _ _ h t‖ with hQ
   set P : ℝ := 1 + ∑ s ∈ S, ‖evalAt _ _ h (chartSectionsTensorHom u a s)‖ with hP
   have hQ0 : 0 ≤ ∑ t ∈ S.image (chartSectionsTensorHom u a), ‖evalAt _ _ h t‖ := Finset.sum_nonneg fun _ _ => norm_nonneg _
-  have hQ1 : 1 ≤ Q := le_add_of_nonneg_right hQ0
   have hP1 : 1 ≤ P := le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => norm_nonneg _)
   have hPQ : P ≤ (1 + (S.card : ℝ)) * Q := by
     have h1 : ∑ s ∈ S, ‖evalAt _ _ h (chartSectionsTensorHom u a s)‖ ≤ ∑ _s ∈ S, Q := Finset.sum_le_sum fun s hs => by

@@ -11,7 +11,6 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunct
 theorem abs_le_of_sub_le_of_abs_sum_le {m : ℕ} (m0 : 0 < m) (x : Fin m → ℝ) (B S : ℝ) (hx : ∀ i j, x i - x j ≤ B) (hS : |∑ i, x i| ≤ S) (j : Fin m) :
     |x j| ≤ B + S := by
   have hm : (1 : ℝ) ≤ m := by exact_mod_cast m0
-  have hB : 0 ≤ B := by simpa using hx j j
   have hS0 : 0 ≤ S := (abs_nonneg _).trans hS
   obtain ⟨s1, s2⟩ := abs_le.1 hS
   have h1 : ∑ i : Fin m, (x j - x i) ≤ m * B := by
@@ -42,7 +41,6 @@ theorem fin_bd {E c G A0 Cd Cc HK tT tg U φn : ℝ} {d m r r' : ℕ} (d0 : 0 < 
   set P := (r + r') * m * d
   set s := r + r' with hs
   set X := E * Real.exp ((2 * c - G) / d)
-  have hX0 : 0 ≤ X := by positivity
   have e1 : (3 * Real.exp (m * G + c + A0)) ^ s = 3 ^ s * Real.exp ((s : ℝ) * A0) * Real.exp ((s : ℝ) * (m * G + c)) := by
     rw [mul_pow, ← Real.exp_nat_mul, mul_assoc, ← Real.exp_add]; congr 2; ring
   calc φn * tg ^ r' ≤ (Cd * X ^ P * (Cc * tT ^ r)) * (tT * HK) ^ r' := by

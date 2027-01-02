@@ -48,7 +48,6 @@ theorem nameLaws {Ω : Type} [Fintype Ω] {w : ℕ} (ν : UniformizingLabelling 
         ((probability_mono_of_imp fun ω h e => h (funext fun i => congrFun e i.1)).trans hp)).trans ?_
       have : card (∀ i : J, Γ i) ≤ card (∀ i, Γ i) := card_le_of_surjective (fun x i => x i) fun y =>
         ⟨fun i => if h : i ∈ J then y ⟨i, h⟩ else Classical.arbitrary _, funext fun i => dif_pos i.2⟩
-      have p0 : (0 : ℝ) < card (∀ i : J, Γ i) := by exact_mod_cast Fintype.card_pos
       gcongr
 
 theorem uniform_variable_laws : MonomialMatrixLimitStatement := by

@@ -174,9 +174,7 @@ private lemma riemannRoch_of_forall [Infinite X] {g : ℕ} (hg : 0 < g) (K : X �
   rw [e1, V.places_riemannRochDim_add_divisor (inv_ne_zero hf), V.places_riemannRochDim_add_divisor hf, map_add, V.deg, add_zero, sub_zero,
     map_zero, V.l_zero] at i1
   have i2 := low K
-  have i3 := sum 0
   rw [sub_self, V.l_zero] at i2
-  simp only [sub_zero, sub_self, map_zero, V.l_zero] at i3
   refine ⟨by omega, fun D => ?_⟩
   have j1 := low D
   have j2 := low (K - D)

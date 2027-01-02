@@ -231,7 +231,6 @@ theorem eulerPoincare_lefschetz_one : EulerPoincareLefschetz := by
       linarith [(hb _ e).1]
     · simpa [q, χ4 _ (not_le.1 e).le]
   have qb : ∀ x, q x ⬝ᵥ q x < T.a := fun x => by
-    have : 0 ≤ q x ⬝ᵥ q x := Finset.sum_nonneg fun i _ => mul_self_nonneg _
     linarith [qa x]
   have hQ : IsCompact {x | p S x ⬝ᵥ p S x ≤ b} := S.proper _ (fun y hy => T.sub y (hb y hy).2.2.le) (ball_cpt b)
   have cp := contDiff_dotProduct_self.continuous.comp (p_cont S)

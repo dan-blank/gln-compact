@@ -75,7 +75,6 @@ theorem Z_bounds (Z W A B T δ Dd C₁ : ℝ) (k r n : ℕ) (hn : n = k + 2 * r)
         calc Z ^ n * T = (Z ^ n * B) * A := by rw [← hT]; ring
           _ ≤ (Dd * A) * A := mul_le_mul_of_nonneg_right h4' hA.le
       have hDd : 0 ≤ Dd := by
-        have : 0 ≤ Z ^ n * B / A := div_nonneg (mul_nonneg (pow_pos hZ n).le hB.le) hA.le
         linarith
       have e2 : Dd * A * A ≤ Dd * (Z ^ r * C₁) * (Z ^ r * C₁) := by
         apply mul_le_mul (mul_le_mul_of_nonneg_left hAZ hDd) hAZ hA.le (mul_nonneg hDd (mul_nonneg hZr.le hC₁.le))

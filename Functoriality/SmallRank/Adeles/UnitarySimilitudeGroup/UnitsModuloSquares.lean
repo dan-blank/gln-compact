@@ -341,7 +341,6 @@ lemma principalIdele_mem_central_of_norm_rat {t : kˣ} {q : ℚ} (h : (t : k) * 
   have q0 : q ≠ 0 := fun e => by
     rw [e, Rat.cast_zero] at h
     exact (mul_ne_zero t.ne_zero ((map_ne_zero _).2 t.ne_zero)) h
-  have q0' : (q : k) ≠ 0 := by exact_mod_cast q0
   let ν : (RationalFiniteAdeles k)ˣ := ⟨⟨_, rat_mem q⟩, ⟨_, rat_mem q⁻¹⟩, Subtype.ext (by
       change algebraMap k (Ad k) (q : k) * algebraMap k (Ad k) ((q⁻¹ : ℚ) : k) = 1
       rw [← map_mul, ← Rat.cast_mul, mul_inv_cancel₀ q0, Rat.cast_one, map_one]), Subtype.ext (by

@@ -81,12 +81,10 @@ theorem short : AppellHumbertInputs → StShort := by
   intro _ g n d C hd
   have d0 : (0 : ℝ) < d / 3 := by positivity
   have hc := Real.sqrt_pos.2 d0
-  have K0 : 0 < 64 * (|C| + |C| + 1) := by positivity
   refine ⟨√(64 * (|C| + |C| + 1))⁻¹ / √(d / 3), by positivity, fun F h a ha => ?_⟩
   have := PeriodLatticeShortestVectorBound.bound F (b := |C|) hc (by rw [Real.sq_sqrt d0.le]; ring) (fun z w => (h z w).trans
     (mul_le_mul_of_nonneg_right (by linarith [Real.add_one_le_exp |C|, le_abs_self C]) (PeriodLatticeShortestVectorBound.nrm_pos F w).le)) ha
   have ne : lat F.Ω a ≠ 0 := fun e => ha <| funext fun i => by simpa using congrFun (F.Ω.map_eq_zero_iff.1 e) i
-  have n0 := norm_pos_iff.2 ne
   rw [div_le_iff₀' hc]
   exact Real.sqrt_le_iff.2 ⟨by positivity, inv_le_of_inv_le₀ (by positivity) this⟩
 

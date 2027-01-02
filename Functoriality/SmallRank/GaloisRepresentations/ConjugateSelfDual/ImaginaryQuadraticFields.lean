@@ -40,10 +40,6 @@ theorem eq_of_neg {y : Qb} (h : y = -y) : y = 0 := by
 theorem not_sq {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (r : ℚ) : r ^ 2 ≠ ((p * q : ℕ) : ℚ) := by
   intro h
   have := Fact.mk hp
-  have r0 : r ≠ 0 := by
-    rintro rfl
-    have : ((p * q : ℕ) : ℚ) = 0 := by simpa using h.symm
-    exact Nat.mul_ne_zero hp.ne_zero hq.ne_zero (by exact_mod_cast this)
   have e := congrArg (padicValRat p) h
   rw [padicValRat.pow r, padicValRat.of_nat, padicValNat.mul hp.ne_zero hq.ne_zero, padicValNat_self,
     padicValNat.eq_zero_of_not_dvd (fun c => hpq ((Nat.prime_dvd_prime_iff_eq hp hq).1 c))] at e

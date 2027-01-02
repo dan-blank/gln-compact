@@ -26,7 +26,6 @@ theorem exists_dec : ∃ δ, ∀ a, ∃ p q, a = eF Q p + δ * eF Q q := by
     refine linearIndependent_fin2.2 ⟨fun z => hδ (by simp at z; simp [z]), fun a e => hδ ?_⟩
     simp at e
     refine Algebra.mem_bot.2 ⟨a⁻¹, ?_⟩
-    have a0 : a ≠ 0 := by rintro rfl; simp at e
     rw [map_inv₀]
     exact inv_eq_of_mul_eq_one_right (by simpa [Algebra.smul_def] using e)
   refine ⟨δ, fun a => ?_⟩

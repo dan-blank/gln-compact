@@ -73,7 +73,6 @@ theorem exists_rest : ∀ᶠ S in atTop, ∃ R : ℂ → ℂ, (∀ s : ℂ, 1 �
     dsimp only [Function.comp_apply]
     by_cases i : (v, k) ∈ A
     · rw [Set.indicator_of_notMem (not_not.2 i), norm_zero, zero_div]; positivity
-    have p := rootSize_pos f v
     grw [Set.indicator_of_mem i, Complex.norm_of_nonneg (logCoeff_nonneg ..), logCoeff, div_le_self (sq_nonneg _) (mod_cast k.pos),
       norm_sym_le (r := rootSize f v ^ (k : ℕ)) (by grw [norm_pow, norm_α_le]) (by grw [norm_pow, norm_β_le]), ← le_abs_self, one_div_pow, mul_one_div,
       ← b v v.2 k k.ne_zero (by simpa [A] using i), Nat.cast_pow, ← Real.rpow_pow_comm (by positivity)]

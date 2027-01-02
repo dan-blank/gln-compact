@@ -327,8 +327,6 @@ theorem killDir (hn : 0 < n) {π π' : Cusp K (Fin n)} {Q : ℂ → ℂ} (hQ : I
           nlinarith [abs_nonneg x, abs_nonneg y, le_abs_self x, neg_abs_le x, le_abs_self y, neg_abs_le y]
       have r2 : |s.im - t₀| ≤ |s.im| + |t₀| := abs_sub _ _
       have h1 : 0 ≤ |s.im| := abs_nonneg _
-      have h2 := abs_nonneg t₀
-      have h3 := abs_nonneg (1 / nd K (Fin n))
       have h4 : 1 / |nd K (Fin n)| = |1 / nd K (Fin n)| := by rw [abs_div, abs_one]
       rw [h4]
       nlinarith [mul_nonneg (by positivity : (0 : ℝ) ≤ |x| + |y| + |t₀| + |1 / nd K (Fin n)|) h1]
@@ -438,7 +436,6 @@ theorem dirEq (hKE : KirillovKernelEqualRank) (hF : FacEx) (hD : Decay) (hC : Ch
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity))
       (mul_nonneg (Real.rpow_pos_of_pos (rp y) _).le P0)
   obtain ⟨K₀, Nb, K0, hKb⟩ := Hbd x y
-  have I0 : 0 ≤ ∫ y, (1 + ‖y‖) ^ (-(r : ℝ)) ∂μI K (Fin n) := integral_nonneg fun y => (Real.rpow_pos_of_pos (rp y) _).le
   refine ⟨fun t s => ∫ y, H t y s ∂μI K (Fin n), 1, K₀ * (∫ y, (1 + ‖y‖) ^ (-(r : ℝ)) ∂μI K (Fin n)) * |P₀|, Nb + 1,
     fun t => ?_, fun s ha hb => ?_, fun s hs1 => ?_⟩
   · refine int_ent (Hd t) (fun s hs1 => ?_) fun a b => ?_

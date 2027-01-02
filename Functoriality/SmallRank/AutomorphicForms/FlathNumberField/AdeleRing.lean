@@ -174,7 +174,6 @@ theorem iwasawa_exists_unitary_mul_upperTriangular {𝕜 : Type} [RCLike 𝕜] {
     obtain ⟨a, b⟩ := RCLike.pos_iff.1 (hd i)
     have e : LDL.diagEntries hG i = (RCLike.re (LDL.diagEntries hG i) : ℝ) := RCLike.ext (by simp) (by rw [b, RCLike.ofReal_im])
     have h2 := Real.mul_self_sqrt a.le
-    have h3 := Real.sqrt_pos.2 a
     rw [Pi.star_apply, RCLike.star_def, RCLike.conj_ofReal]
     conv_lhs => enter [2, 1]; rw [e]
     rw [← RCLike.ofReal_mul, ← RCLike.ofReal_mul, ← RCLike.ofReal_one]
@@ -243,9 +242,6 @@ def tG (g : GL ι (AdeleRingProduct K)) : GA K ι := ((fun w => GeneralLinearGro
 theorem tG_jG_eq_self (g : GA K ι) : tG (jG g) = g := rfl
 theorem jG_tG_eq_self (g : GL ι (AdeleRingProduct K)) : jG (tG g) = g := Units.ext rfl
 theorem continuous_vG : Continuous (adelicMatrixHom₂ : GA K ι → Matrix ι ι (AdeleRingProduct K)) := continuous_matrix fun a b => by
-  have c1 := SymplecticTransfer.gl_entry_cont (A := ℝ) a b
-  have c2 := SymplecticTransfer.gl_entry_cont (A := ℂ) a b
-  have c3 := SymplecticTransfer.gl_entry_cont (A := FiniteAdeles₄ K) a b
   show Continuous fun g : GA K ι => (((fun w => (g.1.1 w).val a b, fun w => (g.1.2 w).val a b), g.2.val a b) : AdeleRingProduct K)
   fun_prop
 theorem isClosedEmbedding_jG : IsClosedEmbedding (jG : GA K ι → GL ι (AdeleRingProduct K)) :=

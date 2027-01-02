@@ -160,7 +160,6 @@ theorem exists_ringEquiv_of_eq_unit_mul (I : Ideal A) (a b : A) (u : Aˣ) (hb : 
     ∃ e : Ring I a ≃+* Ring I b,
       e.toRingHom.comp (algebraMap A (Ring I a)) = algebraMap A (Ring I b) := by
   have hb' : a = (u⁻¹ : Aˣ) * b := by rw [hb, ← mul_assoc, Units.inv_mul, one_mul]
-  have hbI : b ∈ I := by rw [hb]; exact I.mul_mem_left _ ha
 
   have reg : ∀ (c d : A) (w : Aˣ), d = w * c → ∀ x y : Ring I c,
       algebraMap A (Ring I c) d * x = algebraMap A (Ring I c) d * y → x = y := by

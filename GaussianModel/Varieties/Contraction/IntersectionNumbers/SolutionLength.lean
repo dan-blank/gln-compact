@@ -131,9 +131,7 @@ theorem meet_near [Transfer.Rational A] [FinLen Λ Q] (sp : ∀ i, E.Splits (L.u
     (lim : Tendsto (fun i => finrank Qbar (E.baseChangeToQbar (L.u i) b) / S.vol (L.u i ·) ^ (E.word.length + 1)) G.filter (𝓝 r)) (W : Problem S G.Coef α) :
     rlen Λ (L.solUp X b Q (raised E.word W T)) - L.meet X Q (L.sol X Q ⊤ W b) b E ∈
       Set.Icc 0 (Fintype.card α * (rlen Λ (L.solUp X b Q (raised (α := Unit) E.word ∅ T)) - r * rlen Λ Q)) := by
-  have pE := L.isPiece_ord sp
   choose F π eq pr using sp
-  simp only [eq] at pE
   let get' i : (𝕐).A →ₗ[A] _ := .pi (get X (L.u i) E.word)
   obtain ⟨put', hput⟩ : ∃ f : ∀ i, _ →ₗ[A] (𝕐).A, ∀ i x, f i x = ∑ r, put X (L.u i) E.word r (x r) := ⟨fun i => ∑ r, put X _ _ r ∘ₗ .proj r, fun _ _ => LinearMap.sum_apply ..⟩
   have inv i : LeftInverse (get' i) (put' i) := fun x => funext fun r => by simp [get', hput, get_put]

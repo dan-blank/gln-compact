@@ -26,7 +26,6 @@ theorem halvedLabels : HalvedLabels := by
   rw [pow_one] at h8
   have hlo : 0 ≤ lo (AbcNumberFields.LiftsT.eta s) s.lam := by linarith [hw.lo_ge]
   have e : (loNNReal (AbcNumberFields.LiftsT.eta s) s.lam : ℝ) = lo (AbcNumberFields.LiftsT.eta s) s.lam := Real.coe_toNNReal _ hlo
-  have hJ : 1 ≤ s.J := by linarith
   obtain ⟨w, hw₀, -, hred⟩ := hbox U.y₁ U.y₂ _ _ _ _ U.rat₁ U.rat₂ (by linarith) (by linarith)
     (by nlinarith) (by nlinarith)
   set c := loNNReal (AbcNumberFields.LiftsT.eta s) s.lam

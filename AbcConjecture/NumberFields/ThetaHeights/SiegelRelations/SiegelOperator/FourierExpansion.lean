@@ -151,8 +151,7 @@ theorem tendsto_fourier_cuspLine {g L : ℕ} (hL : 0 < L) {a : (SiegelIndex g �
       simp only [fourierTerm_cuspLine]
       split_ifs with h0
       · simp [h0]
-      · have hpos : (0 : ℝ) < T ⟨(j, j), le_rfl⟩ := by exact_mod_cast lt_of_le_of_ne hd (Ne.symm h0)
-        have hk : 0 < 2 * Real.pi * (T ⟨(j, j), le_rfl⟩ : ℝ) / L := by positivity
+      · have hk : 0 < 2 * Real.pi * (T ⟨(j, j), le_rfl⟩ : ℝ) / L := by positivity
         have hlin : Tendsto (fun y : ℝ => -(2 * Real.pi * (T ⟨(j, j), le_rfl⟩ : ℝ) * y) / L)
             atTop atBot := by
           refine (tendsto_neg_atTop_atBot.comp ((tendsto_id (α := ℝ)).const_mul_atTop hk)).congr

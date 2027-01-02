@@ -104,7 +104,6 @@ theorem nonempty_latticeSystem : Nonempty (StableSubobjectLattices W rp b) := by
     obtain ⟨f, hf, -⟩ := (U ι).exists_map (U κ) (fun j => mp (θ j)) 2 (h.two.mono fun j a => ⟨(mp _).monotone, fun x y l => by
       have d := d1_map (M := (W j).M) ((rp j).m (θ j)) y.1 x.1
       rw [ValLat.d1_of_le (Sub.map_mono ((rp j).m (θ j)) (show y.1 ≤ x.1 from l)), ValLat.d1_of_le (show y.1 ≤ x.1 from l)] at d
-      have p := sub_nonneg.2 (subobject_length_mono (show y.1 ≤ x.1 from l))
       have n : (0 : ℝ) < card (ι.ι j × (rp j).B) := Nat.cast_pos.2 card_pos
       have n' : (0 : ℝ) < card (κ.ι j × (rp j).B) := Nat.cast_pos.2 card_pos
       refine (mul_sub _ _ _).symm.trans_le (((mul_le_mul ?_ d (sub_nonneg.2 (subobject_length_mono (Sub.map_mono _ l)))

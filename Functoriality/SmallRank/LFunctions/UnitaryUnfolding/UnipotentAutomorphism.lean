@@ -63,7 +63,7 @@ theorem sup_α {a : LA E n} (h : UniT (jG a)) : supA (jG (αA a)).val = star (su
   rw [this, superdiagonalSum_starGL h, star_neg, neg_neg]
 theorem mem_V1 {u : AutomorphicRepresentationsGL.G1 E (Fin n)} : u ∈ AdelicColumnRadical n E 1 ↔ UniT (jG u.1) := by
   have hw : StrictAnti (LocalHarmonicAnalysis.Four.wV n 1) := fun a b h => by
-    simp only [LocalHarmonicAnalysis.Four.wV]; have : (a : ℕ) < b := h; omega
+    simp only [LocalHarmonicAnalysis.Four.wV]; omega
   rw [LocalHarmonicAnalysis.StrongMultiplicityOne₂.mem_adelicUnipotentRadicalGL]
   exact (isUnitriangular_iff_radical hw).symm
 theorem mem_G1_of_unitriangular {x : LA E n} (h : UniT (jG x)) : x ∈ AutomorphicRepresentationsGL.G1 E (Fin n) := by
@@ -513,7 +513,6 @@ theorem pure_T {fv : LocalSectionFamily₃ E n} {f FR : AdelicUnitaryNN E n → 
 theorem right_inv {v : V E} (hG : StGSec ψ n) {P} {g : LocalEvenUnitary n v → FnL n v} (hg : IsSec P 0 g) {k : LocalEvenUnitary n v}
     (h : ∀ y, g (y * k) 1 = g y 1) (y : LocalEvenUnitary n v) : g (y * k) = g y := by
   funext a
-  have e0 : UnitaryLift.nH (0 : Skew n (SemilocalCompletion v)) = 1 := Subtype.ext (Units.ext (by simp [UnitaryLift.nH, mkU]))
   have e := h (UnitaryLift.mH a * UnitaryLift.nH 0 * y)
   rw [mul_assoc, hg.2.1, hg.2.1] at e
   simp only [Pi.smul_apply, SymplecticTransfer.rt, one_mul, smul_eq_mul] at e

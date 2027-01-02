@@ -61,7 +61,6 @@ section consts
 variable {k s : ℕ}
 
 private theorem stageConstant_pos_of_one_le (hk : 1 ≤ k) : 0 < eC k := by
-  have : (1 : ℝ) ≤ k := by exact_mod_cast hk
   unfold eC; positivity
 
 theorem stageConstant_le_one (hk : 1 ≤ k) : eC k ≤ 1 := by
@@ -111,7 +110,6 @@ theorem muC_le_one_add_two_mul (hk : 1 ≤ k) (hs : s ≤ k) (j : ℕ) : muC k s
   unfold muC
   have h1 : ((s - j : ℕ) : ℝ) ≤ k := by exact_mod_cast (Nat.sub_le s j).trans hs
   have h0 : (0 : ℝ) ≤ ((s - j : ℕ) : ℝ) := Nat.cast_nonneg _
-  have h2 := thC_nonneg (s := s) hk
   have h3 := thC_le_one (s := s) hk
   nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + 2 * ((s - j : ℕ) : ℝ)) (by linarith : (0 : ℝ) ≤ 1 - thC k s)]
 

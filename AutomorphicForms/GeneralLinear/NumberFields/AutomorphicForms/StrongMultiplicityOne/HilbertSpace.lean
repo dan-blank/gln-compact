@@ -60,7 +60,6 @@ theorem hil (hn : 0 < n) (hreg : St_reg k n) : HilbertSpaceRealization₂ k n :=
     rfl
   clear_value J
   let T : G k n → V →ₗ[ℂ] V := fun y => (RightTranslationOperator₂ y).toLinearMap.restrict fun w hw => hG.2.1 w hw y
-  have hT : ∀ y (w : V), (T y w).1 = RightTranslationOperator₂ y w.1 := fun _ _ => rfl
   have TT : ∀ y y' w, T y (T y' w) = T (y * y') w := fun y y' w => Subtype.ext (rightTranslate_rightTranslate₁₂ y y' w.1)
   have T1 : ∀ w, T 1 w = w := fun w => Subtype.ext (rightTranslate_one_apply₂ w.1)
   let E : G k n → V ≃ₗ[ℂ] V := fun y => LinearEquiv.ofLinear (T y) (T y⁻¹)

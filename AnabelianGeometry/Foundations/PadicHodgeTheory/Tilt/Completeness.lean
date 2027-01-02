@@ -12,7 +12,6 @@ theorem completeSpace_tiltNormedField (sh : B →*₀ C)
     (hsys : ∀ ξ : ℕ → C, (∀ n, ξ (n + 1) ^ l = ξ n) → ∃! a : B, ∀ n b, b ^ l ^ n = a → sh b = ξ n) :
     letI := TiltNormedField sh (norm_sharp_add_le_max (one_le_prime_cast_real sh hadd hn hp) sh hadd); CompleteSpace B := by
   letI := TiltNormedField sh (norm_sharp_add_le_max (one_le_prime_cast_real sh hadd hn hp) sh hadd)
-  have hl1 := one_le_prime_cast_real sh hadd hn hp
   have hl : (1 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).one_lt
   set lam : ℝ := (l : ℝ)⁻¹ with hlam
   have hlam0 : 0 < lam := inv_pos.mpr (by linarith)

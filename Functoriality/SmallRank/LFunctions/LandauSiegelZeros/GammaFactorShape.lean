@@ -99,15 +99,12 @@ theorem ord_le {C D : ℂ} (C0 : C ≠ 0) (D0 : D ≠ 0)
   have e3 := ((tendsto_rpow_atTop_of_base_gt_one _ q).comp t).eventually (eventually_gt_atTop (‖D‖ / ‖C‖ + 1))
   have e4 := t.eventually (eventually_ge_atTop 0)
   obtain ⟨s, es, h1, h2, h3, h4⟩ := cod_far e (e1.and (e2.and (e3.and e4)))
-  have c0 : 0 < ‖C‖ := norm_pos_iff.2 C0
-  have d0 : 0 < ‖D‖ := norm_pos_iff.2 D0
   simp only [Function.comp_apply] at h3
   simp only [Pi.div_apply] at h1
   have n := congrArg (fun w : ℂ => ‖w‖) es
   simp only [norm_mul, nq, Complex.neg_re, Complex.mul_re, Complex.intCast_re, Complex.intCast_im, zero_mul, sub_zero] at n
   set a := (SymplecticTransfer.qv x.v : ℝ) ^ (-((f : ℝ) * s.re)) with ha
   set b := (SymplecticTransfer.qv x.v : ℝ) ^ (-((f' : ℝ) * s.re)) with hb
-  have a0 : 0 < a := Real.rpow_pos_of_pos q0' _
   have b0 : 0 < b := Real.rpow_pos_of_pos q0' _
   have k : (SymplecticTransfer.qv x.v : ℝ) ^ s.re ≤ a / b := by
     rw [ha, hb, ← Real.rpow_sub q0']

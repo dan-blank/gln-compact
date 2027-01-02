@@ -51,8 +51,6 @@ theorem noRatio {ι : Type*} [Fintype ι] (m : ℕ) (lam : ι → Fin m → K) (
   have hxT : ∀ x, p.IsRoot x → ‖x‖ ≤ T := fun x hx => by
     have h1 := IsRoot.norm_lt_cauchyBound hp0 hx
     have h2 := cauchyLe p hp (C₀ + 1) (by linarith) hcp
-    have h3 : ‖x‖ < (cauchyBound p : ℝ) := by
-      have := NNReal.coe_lt_coe.2 h1; rwa [coe_nnnorm] at this
     linarith
   have key : ∀ z : K, ‖z‖ ≤ T → ‖p.eval z - p₀.eval z‖ < d ^ m := by
     intro z hz
@@ -60,8 +58,6 @@ theorem noRatio {ι : Type*} [Fintype ι] (m : ℕ) (lam : ι → Fin m → K) (
     have e2 := sumLe (m + 1) ε ‖z‖ T hεpos.le (norm_nonneg z) hz hT1
     have e4 : ε ≤ d ^ m / (2 * (((m + 1 : ℕ) : ℝ) * T ^ (m + 1))) := min_le_right _ _
     rw [le_div_iff₀ hK] at e4
-    have e5 : (((m + 1 : ℕ) : ℝ)) * (ε * T ^ (m + 1)) = ε * (2 * (((m + 1 : ℕ) : ℝ) * T ^ (m + 1))) / 2 := by
-      ring
     have := pow_pos hdpos m
     linarith
   have near : ∀ x, p.IsRoot x → ∃ a, ‖x - lam c a‖ < d := by

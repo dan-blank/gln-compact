@@ -78,7 +78,6 @@ theorem base (h2 : St_k2) (L : List CharacterEntry) (R : ℝ) : ∃ k : ℕ, ∀
   refine ⟨⌈(dd 𝕜 : ℝ) * (ρ + n)⌉₊, fun M hM f hf B hB g C hg x hx => ?_⟩
   obtain ⟨y, t, x', hy, hx', e, ht⟩ := (h2 𝕜 n).2.2 (x * g) _ (entryBound_mul₆ x g C ((h2 𝕜 n).2.1 x x hx hx).1 hg)
   rw [e, hf.2 y t x' hy, norm_mul, norm_prod]
-  have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB x' hx')
   refine mul_le_mul ?_ (hB x' hx') (norm_nonneg _) ?_
   · refine (Finset.prod_le_prod₀ (g := fun _ => ((n : ℝ) * (n * C)) ^ ⌈(dd 𝕜 : ℝ) * (ρ + n)⌉₊) (fun _ _ => norm_nonneg _) fun i _ => ?_).trans (by simp)
     have hp : 0 < ‖(t i).val‖ := norm_pos_iff.2 (t i).ne_zero
@@ -157,7 +156,6 @@ theorem step (h2 : St_k2) (hk1d : InducedSpaceStability) (L : List CharacterEntr
     obtain ⟨A, r, hA, ih⟩ := ih
     refine ⟨((Fintype.card (Fin n × Fin n × Bool) : ℝ) + 1) * A, r + 2, by positivity, fun M hM f hf B g C hC hg hp w hw x hx => ?_⟩
     set K : ℝ := (Fintype.card (Fin n × Fin n × Bool) : ℝ) with hK
-    have hK0 : 0 ≤ K := Nat.cast_nonneg _
     have hB0 := derivBound_nonneg₂ hp
     have hC0 : 0 ≤ C := zero_le_one.trans hC
     have hT : 0 ≤ A * C ^ r * B := by positivity

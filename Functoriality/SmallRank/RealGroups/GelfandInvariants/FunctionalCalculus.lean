@@ -187,7 +187,6 @@ theorem peak_abs {q C c : ℝ} (hq0 : 0 ≤ q) (hq : q < 1) (hC : 0 ≤ C) (hc :
   have ht : 0 < t₁ := div_pos (by linarith) (by linarith)
   set e : ℝ := t₁ / 2 with he
   have hee : 0 < e := by positivity
-  have h2e : 2 * e = t₁ := by rw [he]; ring
   have hCt : C * t₁ ≤ (1 - q) / 2 := by
     rw [ht₁, ← mul_div_assoc, div_le_div_iff₀ (by linarith) (by norm_num)]
     nlinarith
@@ -549,7 +548,6 @@ theorem Dom.fix₀ (h : Dom C V Y D R R₀) {x : H} (hx : x ∈ C) (e : R x = x)
   have h3 : ‖R₀ x - x‖ ^ 2 = ‖R₀ x‖ ^ 2 - 2 * RCLike.re ⟪R₀ x, x⟫_ℂ + ‖x‖ ^ 2 := by
     exact @norm_sub_sq ℂ _ _ _ _ _ _
   have h4 : ‖R₀ x‖ ^ 2 ≤ ‖x‖ ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h2 2
-  have h5 : ‖R₀ x - x‖ ^ 2 ≤ 0 := by rw [h3]; linarith
   have h6 : ‖R₀ x - x‖ = 0 := by nlinarith [norm_nonneg (R₀ x - x)]
   exact sub_eq_zero.1 (norm_eq_zero.1 h6)
 theorem mul_starProjection_pow_apply_of_mem [C.HasOrthogonalProjection] (pC : ∀ c ∈ C, P c ∈ C) (n : ℕ) {z : H} (hz : z ∈ C) :
@@ -764,7 +762,6 @@ theorem z_b1 {W : H →L[ℂ] H} {c u v y : H} {e : ℝ} (he : 0 < e) (n1 : ‖c
   have c4 := norm_add_le (W (R c) - W u - a • y) ((a * κ) • v)
   have c5 := norm_sub_le (W (R c) - W u) (a • y)
   have c6 := norm_sub_le (W (R c)) (W u)
-  have : (‖W‖ + 1 + ‖κ‖) * e = ‖W‖ * e + 1 * e + ‖κ‖ * e := by ring
   linarith
 theorem z_d3 {c u : H} {e : ℝ} (hC : ∀ x ∈ C, R x ∈ C) (hA : ∀ x ∈ C, ‖A x‖ ≤ ‖x‖) (hc : c ∈ C) (n1 : ‖c‖ = 1)
     (hu : u = R c - a • c) (e1 : ‖u‖ < e) {X : ℝ} (hX : X ≤ RCLike.re ⟪A (c - R c), A (R c)⟫_ℂ) :
@@ -782,7 +779,6 @@ theorem z_d3 {c u : H} {e : ℝ} (hC : ∀ x ∈ C, R x ∈ C) (hA : ∀ x ∈ C
     rw [norm_smul, n1, mul_one]
     linarith
   refine hX.trans ((RCLike.re_le_norm _).trans ((norm_inner_le_norm (𝕜 := ℂ) _ _).trans ?_))
-  have he : 0 ≤ ‖a‖ + e := (norm_nonneg (R c)).trans d1
   exact mul_le_mul ((hA _ (C.sub_mem hc (hC c hc))).trans d2) ((hA _ (hC c hc)).trans d1) (norm_nonneg _) ((norm_nonneg _).trans d2)
 theorem z_bd (hC : ∀ x ∈ C, R x ∈ C) (hA : ∀ x ∈ C, ‖A x‖ ≤ ‖x‖) (h1 : ‖a‖ ≤ 1)
     (hB : ∀ x ∈ C, ‖(Z - κ • A) (R x)‖ ^ 2 ≤ RCLike.re ⟪A (x - R x), A (R x)⟫_ℂ)
@@ -806,7 +802,6 @@ theorem t_le {η ρ : ℝ} (hη : 0 < η) (hρ : ρ ≤ η ^ 4 / 8) (h1 : ‖a�
       rw [Complex.sq_norm, Complex.normSq_apply]; simp
     have : ‖a‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg a]
     nlinarith
-  have s0 := norm_nonneg (1 - a)
   have k : 3 / 4 * t ^ 2 ≤ ‖1 - a‖ := by
     have p : 0 < ‖a‖ := by linarith
     have : ‖a‖ * (‖a‖ * t ^ 2) ≤ ‖a‖ * ‖1 - a‖ := by nlinarith

@@ -106,7 +106,6 @@ theorem alt_bd (N : ℕ) : ∀ (m : Fin N → ℤ) (y : Fin N → ℂ), Monotone
       prod_const_one, one_mul] at z
     have p : ∀ i, 0 < ‖y i‖ := fun i => norm_pos_iff.2 (h0 i)
     let R : ℝ := ∏ i : Fin N, ∏ j ∈ Ioi i, (1 + (m j.succ : ℝ) - m i.castSucc)
-    have mm : ∀ {i j}, i ≤ j → (m i : ℝ) ≤ m j := fun h => by exact_mod_cast hm h
     have bd : ∀ ν ∈ Fintype.piFinset (fun i : Fin N => Icc (m i.castSucc) (m i.succ)),
         ‖(∏ i : Fin N, y 0 ^ (m i.succ - ν i)) * alt (fun i => ν i + i) fun k => y k.succ‖ ≤
           ‖alt (fun i : Fin N => i) fun k => y k.succ‖ * (R * ∏ i : Fin N, ‖y i.succ‖ ^ m i.succ) := by

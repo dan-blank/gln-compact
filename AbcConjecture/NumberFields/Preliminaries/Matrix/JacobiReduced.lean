@@ -41,7 +41,6 @@ private lemma le_two_pow_mul_of_le {g : ℕ} {d : Fin g → ℝ} (hd : ∀ i, 0 
       simp
     | succ n ih =>
       intro i j h
-      have hj := j.isLt
       have hk : (i : ℕ) + n < g := by omega
       have h1 := ih i ⟨i + n, hk⟩ rfl
       have h2 := hs ⟨i + n, hk⟩ j (by simp only; omega)
@@ -49,8 +48,6 @@ private lemma le_two_pow_mul_of_le {g : ℕ} {d : Fin g → ℝ} (hd : ∀ i, 0 
         _ ≤ 2 ^ n * (2 * d j) := mul_le_mul_of_nonneg_left h2 (by positivity)
         _ = 2 ^ (n + 1) * d j := by ring
   intro i j hij
-  have hij' : (i : ℕ) ≤ j := hij
-  have hj := j.isLt
   calc d i ≤ 2 ^ ((j : ℕ) - i) * d j := key _ i j (by omega)
     _ ≤ 2 ^ g * d j :=
       mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) (by omega)) (hd j).le
@@ -171,7 +168,6 @@ theorem JacobiReduced.bounds_of_jacobiDenom {g : ℕ} {Y : Matrix (Fin g) (Fin g
       induction n with
       | zero =>
         intro j hj
-        have := j.isLt
         omega
       | succ n ih =>
         intro j hj
@@ -182,14 +178,13 @@ theorem JacobiReduced.bounds_of_jacobiDenom {g : ℕ} {Y : Matrix (Fin g) (Fin g
           have := Finset.card_filter_le (Finset.univ : Finset (Fin g)) (fun m => j < m)
           rw [Finset.card_univ, Fintype.card_fin] at this
           exact_mod_cast this
-        have hBn : 0 ≤ B ^ n := pow_nonneg hB0.le n
         have hmem : ∀ m ∈ F, d j * (N j m * x m) ^ 2 ≤ 2 ^ g * B ^ n * Q := by
           intro m hm
           have hjm : j < m := (Finset.mem_filter.1 hm).2
           have h1 : N j m ^ 2 ≤ 1 := by
             rw [← sq_abs]
             nlinarith [habs j m, abs_nonneg (N j m)]
-          have h2 := ih m (by have : (j : ℕ) < m := hjm; omega)
+          have h2 := ih m (by omega)
           have h3 := hgeo j m hjm.le
           calc d j * (N j m * x m) ^ 2 = N j m ^ 2 * (d j * x m ^ 2) := by ring
             _ ≤ 1 * (d j * x m ^ 2) :=
@@ -217,8 +212,6 @@ theorem JacobiReduced.bounds_of_jacobiDenom {g : ℕ} {Y : Matrix (Fin g) (Fin g
                   (mul_nonneg hF0 hP) hg0
             _ = (g : ℝ) ^ 2 * (2 ^ g * B ^ n * Q) := by ring
         have hsq : d j * x j ^ 2 ≤ 2 * (d j * (N *ᵥ x) j ^ 2) + 2 * (d j * S ^ 2) := by
-          have e : 2 * (d j * (N *ᵥ x) j ^ 2) + 2 * (d j * S ^ 2) - d j * ((N *ᵥ x) j - S) ^ 2 =
-              d j * ((N *ᵥ x) j + S) ^ 2 := by ring
           have := mul_nonneg (hd j).le (sq_nonneg ((N *ᵥ x) j + S))
           rw [hxj]
           linarith

@@ -71,9 +71,7 @@ theorem split (L : B.Lem) {Y : R} (hY : Y ∈ B.Pos) (r : B.rk Y = 4) (hn : 2 �
     rw [decomp, inner_basis_self _ h2]
     have := L.nonneg _ (L.ofC _ h2) _ (L.ofC _ hcC)
     omega
-  have h4 := hle.1
   have r2 : B.rk c = 2 := by
-    rw [r] at h4
     omega
   have rd : B.rk (Y - c) = 2 := by rw [hrd, r2]; norm_num
   have d0 : Y - c ≠ 0 := by
@@ -90,8 +88,6 @@ theorem split (L : B.Lem) {Y : R} (hY : Y ∈ B.Pos) (r : B.rk Y = 4) (hn : 2 �
     have := L.nonneg _ (L.ofC _ heC) _ (L.ofC _ hcC)
     omega
   have r3 : B.rk e = 2 := by
-    have := hle2.1
-    rw [rd] at this
     omega
   have e' := hle2.2 (by rw [r3, rd])
   exact ⟨c, hcC, e, heC, r2, r3, by rw [← e']; ring⟩
@@ -129,7 +125,6 @@ theorem tensorGL2GL2EqualAdjoint_holds : TensorGL2GL2EqualAdjoint := by
   obtain ⟨x, hx, y, hy, rx, ry, e⟩ := split L hY (by rw [map_mul, r1, r2]; norm_num) (by omega) hocc'
   obtain ⟨δ, δ', ψ, hδ, hδ', hψ, t1, t2, t3⟩ := H x hx y hy rx ry e
   have cψ := L.chr ψ hψ
-  have cδ := L.chr δ hδ
   have hη : B.Char (B.θ ψ * δ) := (L.chr _ cψ.2.1).2.2.2.1 _ hδ
   have tw1 : B.ip δ (ψ * (A + A)) = B.ip (B.θ ψ * δ) A + B.ip (B.θ ψ * δ) A := by
     have e1 : δ = ψ * (B.θ ψ * δ) := by linear_combination (-δ) * cψ.1

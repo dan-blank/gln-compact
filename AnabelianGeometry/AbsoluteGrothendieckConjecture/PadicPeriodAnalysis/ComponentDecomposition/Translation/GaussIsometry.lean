@@ -85,7 +85,6 @@ theorem expSumGaussNorm_translate_single_le (hpC : ‖(p : Cp)‖ = (p : ℝ)⁻
     (hsm : ∀ i ∈ s, ∀ j, ‖lam i j‖ * ρ j < expConvergenceRadius p) (j0 : σ) {d : Cp} (hd : ‖d‖ ≤ ρ j0) :
     expSumGaussNorm ρ s (fun i => a i * normedFieldExpSeries (lam i j0 * d)) lam ≤ expSumGaussNorm ρ s a lam := by
   have hg0 := expSumGaussNorm_nonneg hρ s a lam
-  have hbdd := expSumGaussNorm_bdd hpC hρ (a := a) hsm
   refine Real.iSup_le (fun M => ?_) hg0
   have hP : 0 < ∏ j, ρ j ^ M j := prod_pos fun j _ => pow_pos (hρ j) _
   rw [← le_div_iff₀ hP]

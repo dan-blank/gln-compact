@@ -50,7 +50,7 @@ theorem J_lb (z : h ≠ 0) : ∃ c > 0, ∀ g ≠ 0, LaurentIntegrabilityConditi
   rw [← integral_div]
   refine integral_mono_of_nonneg (.of_forall fun t => by positivity) (p.re.congr (.of_forall fun t => by simp only [fr_sq]; exact Complex.ofReal_re _)) ?_
   filter_upwards [ae_ne z] with t e
-  have := norm_pos_iff.2 e; have := k t
+  have := k t
   gcongr; linarith
 end
 variable {D : BasedRingWithPoints n} (L : D.Lat n)

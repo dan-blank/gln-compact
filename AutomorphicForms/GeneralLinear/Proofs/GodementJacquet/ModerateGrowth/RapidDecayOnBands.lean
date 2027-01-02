@@ -128,7 +128,6 @@ theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPrelimina
           _ = Real.exp (D + c0) * hh y ^ c0 := by
             rw [Real.exp_add, show (c0 : ℝ) * Real.log (hh y) = Real.log (hh y ^ c0) by rw [Real.log_pow],
               Real.exp_log (pow_pos hy0 _)]
-      have hE0 : 0 ≤ Real.exp (D + c0) := (Real.exp_pos _).le
       have key : hh (rat γ * g) ≤ (6 * Real.exp (D + c0)) * hh y ^ (c0 + 1) * hh (rat γ' * X) := by
         have s1 : hh (blockScalarDiagonal n (zr k s) : G k n) * hh (rat γ' * X) * hh y ≤ 3 * Real.exp |s| * hh (rat γ' * X) * hh y :=
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hhd (by linarith)) (by linarith)

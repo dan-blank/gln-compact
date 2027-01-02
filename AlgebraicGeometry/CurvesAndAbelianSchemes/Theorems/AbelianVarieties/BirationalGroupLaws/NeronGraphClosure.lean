@@ -409,7 +409,6 @@ theorem dense_preimage_rho (O : (pullback y y).Opens)
     Spec.map (Scheme.descResidueField (Scheme.stalkClosedPointTo β))
   have heβ : e ≫ ιx = β := Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K Y β
 
-  let F := pullback (pullback.fst y y) ιx
   let G' := pullback (pullback.snd (pullback.fst y y) ιx) e
 
   let θ : YK y k₀ ≅ G' :=

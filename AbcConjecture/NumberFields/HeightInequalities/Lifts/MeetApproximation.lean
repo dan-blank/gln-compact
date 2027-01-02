@@ -17,7 +17,6 @@ theorem dist_smul_FZ_le_one {n Q : ℕ} [NeZero Q] {l θ R : ℝ≥0} {t J : ℝ
     rw [inv_pow]
     have h4 : (4 : ℝ) ≤ J ^ 3 := le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hJ 3)
     exact inv_le_of_inv_le₀ (by norm_num) (by rw [one_div, inv_inv]; exact h4)
-  have hτ0 : 0 ≤ 2 * J⁻¹ ^ 3 := by positivity
   have h := mod_fano (x := fun E : NameSampleSpace → ZMod Q => l • FZ W E) (eqv_smul equivariant_varFiltration l) (le_iff.1 (varFiltration_le_self.smul l)) hA hB hAB (by linarith)
   rw [ZMod.card] at h
   have hs : √(Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * Real.log Q) ≤

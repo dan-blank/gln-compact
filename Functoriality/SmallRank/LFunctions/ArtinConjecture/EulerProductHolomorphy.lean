@@ -127,7 +127,6 @@ lemma hasProdLocallyUniformlyOn_euler (N : ℕ) (A : Pl F → Multiset ℂ) (hA 
   · have h := bound (A v) (norm_x_le v (le_of_lt hs)) (norm_rpow_le v hc) (hA v).2
     refine h.trans ?_
     have : (3 : ℝ) ^ (A v).card ≤ 3 ^ N := pow_le_pow_right₀ (by norm_num) (hA v).1
-    have h0 : (0 : ℝ) ≤ (Ideal.absNorm v.asIdeal : ℝ) ^ (-c) := by positivity
     gcongr
     linarith
 
@@ -147,7 +146,6 @@ theorem hol : Hol := by
   have key : Set.EqOn (fun s => ∏' v, EulerProductHolomorphy.H A v s) f {s : ℂ | c < s.re} := by
     let y : ℝ := max c x₀ + 1
     have hy1 : c < y := by have := le_max_left c x₀; simp only [y]; linarith
-    have hy2 : x₀ < y := by have := le_max_right c x₀; simp only [y]; linarith
     refine (hP.analyticOnNhd hU).eqOn_of_preconnected_of_eventuallyEq
       (hf.differentiableOn.analyticOnNhd hU) (convex_halfSpace_re_gt c).isPreconnected
       (z₀ := (y : ℂ)) (by simpa using hy1) ?_

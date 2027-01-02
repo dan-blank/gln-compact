@@ -64,7 +64,6 @@ theorem vol (L : LF μ d Kp) (m : Measure (SL n K)) [m.IsHaarMeasure] (U : Set (
   obtain ⟨c', c1, hc'⟩ := sl_tr m _ ((cV.mul cV.inv).mul hU)
   have hM := (((L.cpt n).1.mul cV).measure_lt_top (μ := nu d μ)).ne
   have b0 : μ (closedBall 0 ε) ≠ 0 := (measure_closedBall_pos _ _ ε0).ne'
-  have b1 : μ (closedBall 0 ε) ≠ ⊤ := (isCompact_closedBall _ _).measure_lt_top.ne
   set q := c * (μ (closedBall 0 ε) ^ n) ^ n with hq
   have q0 : q ≠ 0 := mul_ne_zero c0 (pow_ne_zero _ (pow_ne_zero _ b0))
   refine ⟨c' * nu d μ ((Kp n : Set _) * V) / q, ENNReal.div_ne_top (ENNReal.mul_ne_top c1 hM) q0, fun a => ?_⟩

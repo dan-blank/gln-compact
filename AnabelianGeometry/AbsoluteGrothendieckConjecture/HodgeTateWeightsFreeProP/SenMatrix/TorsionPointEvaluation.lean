@@ -18,7 +18,6 @@ theorem torsionRadius_lt_one (n : ℕ) : torsionPointRadius p n < 1 := by
   have hp : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   refine Real.rpow_lt_one_of_one_lt_of_neg hp ?_
   have h1 : (0 : ℝ) < (p : ℝ) ^ (n + 1) * ((p : ℝ) - 1) := by
-    have : (0 : ℝ) < (p : ℝ) - 1 := by linarith
     positivity
   exact div_neg_of_neg_of_pos (by norm_num) h1
 

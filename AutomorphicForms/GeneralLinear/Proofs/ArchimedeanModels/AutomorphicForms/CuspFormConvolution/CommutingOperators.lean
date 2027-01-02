@@ -32,7 +32,6 @@ theorem pure (hje : ConverseTheoremPreliminaries.JointEigenvectorsSpan) {V : Typ
     simp only [Module.End.mul_apply] at this
     rw [← this, hx, map_smul]
   let A' : ι → Module.End ℂ (eigenspace T d) := fun i => (A i).restrict (hk i)
-  have hA' : ∀ i x, ((A' i x : eigenspace T d) : V) = A i x.1 := fun i x => rfl
   have H := hje (eigenspace T d) (b.domRestrict₁₂ (eigenspace T d) (eigenspace T d)) (insert 1 (Set.range A'))
     (fun x hx => Subtype.ext (hb x.1 hx))
     (by

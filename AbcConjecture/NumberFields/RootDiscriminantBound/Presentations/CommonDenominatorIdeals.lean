@@ -379,7 +379,6 @@ lemma sum_powerset_posLog_ge (s : Finset F) (ζ : F → F) (b : F) (w : Infinite
       rw [AbsoluteValue.map_neg] at h1
       rw [heq]
       exact h1
-    have hw0 : 0 ≤ w (ζ g) := by positivity
     have hl : -1 ≤ c * w (ζ g) / 2 := by
       have : 0 ≤ c * w (ζ g) / 2 := by positivity
       linarith
@@ -389,8 +388,7 @@ lemma sum_powerset_posLog_ge (s : Finset F) (ζ : F → F) (b : F) (w : Infinite
     · have : c * w (ζ g) / 2 ≤ c * w x := by nlinarith
       have := Real.monotoneOn_posLog hl (by simp only [Set.mem_Ici]; linarith) this
       linarith
-    · have h2 : w (ζ g) / 2 ≤ w x' := by linarith
-      have : c * w (ζ g) / 2 ≤ c * w x' := by nlinarith
+    · have : c * w (ζ g) / 2 ≤ c * w x' := by nlinarith
       have := Real.monotoneOn_posLog hl (by simp only [Set.mem_Ici]; linarith) this
       linarith
   have hsum := Finset.sum_le_sum key

@@ -91,7 +91,6 @@ theorem charpolyHeight : CharpolyHeight := by
     have hmul : (finrank ℚ M : ℝ) * ht ((LinearMap.charpoly (Algebra.lmul F E x)).coeff k) ≤
         finrank ℚ M * (d * (ht x + Real.log 2)) := hbound.trans_eq (by ring)
     exact le_of_mul_le_mul_left hmul hM
-  have hx0 : 0 ≤ ht x := div_nonneg (zero_le_logHeight₁ x) (Nat.cast_nonneg _)
   have h2 : Real.log 2 ≤ 1 := by
     have := Real.log_le_sub_one_of_pos (x := 2) (by norm_num)
     linarith

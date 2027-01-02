@@ -59,7 +59,6 @@ theorem et_chain (S : gaussFieldSetting p CC) (S' : gaussFieldSetting p CC') (φ
   suffices h : ∀ a ∈ S.FF, E a = 0 by
     intro a ha
     exact sub_eq_zero.1 (h a ha)
-  have hFFD : ∀ i, ∀ a ∈ S.FF, D i a ∈ S.FF := fun i => (hD i).1
   have hDominant_add : ∀ i, ∀ a ∈ S.FF, ∀ b ∈ S.FF, D i (a + b) = D i a + D i b := fun i => (hD i).2.1
   have hDmul : ∀ i, ∀ a ∈ S.FF, ∀ b ∈ S.FF, D i (a * b) = a * D i b + b * D i a :=
     fun i => (hD i).2.2.1
@@ -102,7 +101,6 @@ theorem et_chain (S : gaussFieldSetting p CC) (S' : gaussFieldSetting p CC') (φ
   obtain ⟨hb1, -, hde1, -⟩ := logDerivationsBoundedCommuting_thm p CC S D hD
   obtain ⟨hb2, -, hde2, -⟩ := logDerivationsBoundedCommuting_thm p CC' S' D' hD'
   set M : ℝ := ‖S'.de‖⁻¹ ^ 3 + ∑ j, ‖S.de‖⁻¹ ^ 3 * ‖c j‖ with hM
-  have hM0 : 0 ≤ M := by positivity
   have hEb : ∀ a ∈ S.FF, ‖E a‖ ≤ M * ‖a‖ := by
     intro a ha
     simp only [hE]

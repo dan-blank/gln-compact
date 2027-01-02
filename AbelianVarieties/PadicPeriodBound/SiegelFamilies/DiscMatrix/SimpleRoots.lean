@@ -46,7 +46,6 @@ theorem IsBuiltBySimpleRoots.hom (h : IsBuiltBySimpleRoots y) {B : Type} [Normed
   have e2 : f θ - g θ = (-(g' v * k)).1 * ((f θ - g θ) * (f θ - g θ)) := congrArg Subtype.val this
   have := (congrArg norm e2).le.trans ((norm_mul_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _) (-(g' v * k)).2).trans (norm_mul_le _ _)))
   have h1 := near θ
-  have h2 := norm_nonneg (f θ - g θ)
   exact sub_eq_zero.1 (norm_le_zero_iff.1 (by nlinarith))
 
 theorem IsBuiltBySimpleRoots.der (h : IsBuiltBySimpleRoots y) {B : Type} [CommRing B] [TopologicalSpace B] [T2Space B] (f : L →+* B) (δ : L →+ B) (c : Continuous δ)

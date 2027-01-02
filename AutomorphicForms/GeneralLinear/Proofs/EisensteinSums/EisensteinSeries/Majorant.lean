@@ -17,8 +17,6 @@ theorem arith (C c K X h Y e : ℝ) (B s R : ℕ) (hR : B + s ≤ R) (C0 : 0 ≤
     obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hR
     rw [div_le_iff₀ (by positivity), pow_add, pow_add]
     have : 1 ≤ X ^ t := one_le_pow₀ X1
-    have x1 : 0 < X ^ s := by positivity
-    have x2 : 0 ≤ X ^ B := by positivity
     field_simp
     nlinarith
   calc C * (K * X * h) ^ B * e ^ R ≤ C * (K * X * h) ^ B * ((c * Y) ^ R / X ^ R) := mul_le_mul_of_nonneg_left e2 (by positivity)

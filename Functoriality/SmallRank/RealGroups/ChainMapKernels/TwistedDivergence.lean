@@ -430,7 +430,6 @@ theorem exists_ch_ex_eq_exp (I : Finset ℕ) : ∃ C0 : ℝ, 0 ≤ C0 ∧ ∀ Z 
     refine abs_le.2 ⟨?_, up t ht⟩
     have := up (-t) (by simpa using ht)
     have e := hn t
-    have : a (-t) ≤ Real.log (Kb + 1) := this
     linarith
   refine ⟨a 1, hb' 1 (by simp), fun t => ?_⟩
   rw [mul_comm, ← add_lin a ha hb' t]
@@ -456,7 +455,6 @@ theorem ch_eq_one_of_mem_K (I : Finset ℕ) {g : GC N} (hg : g ∈ (SymmetricCom
   have h2 := key g⁻¹ (inv_mem hg) (inv_mem_blockLevi hm)
   have h3 := ch_mul_ch_inv hm
   have p := ch_pos_of_inM hm
-  have p' := ch_pos_of_inM (inv_mem_blockLevi hm)
   nlinarith
 end ComplexConstantTerm
 end TwistedTraceFormula

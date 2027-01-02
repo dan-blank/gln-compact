@@ -134,7 +134,6 @@ theorem finsum_log_le {φ : Type} [Fintype φ] (A : ℕ) (R : ℝ) {U Θ : F} {n
           Finset.sum_congr rfl fun f _ => Finset.sum_congr rfl fun w hw => by rw [(Finset.mem_filter.1 hw).2]
       _ ≤ ∑ _f : φ, R := Finset.sum_le_sum fun f _ => hfin f _ fun w hw => (Finset.mem_filter.1 hw).2
       _ = Fintype.card φ * R := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  have hA : (0 : ℝ) ≤ A := Nat.cast_nonneg A
   calc ∑ w ∈ S, Real.log (w U)
       ≤ ∑ w ∈ S, (-(A * Real.log (w (n (b w)))) + Real.log (w (β (b w))) + Real.log (w Θ)) :=
         Finset.sum_le_sum fun w _ => hpt w
@@ -174,7 +173,6 @@ theorem constants_le {A k p c E J : ℝ} (hA : 0 ≤ A) (hk : 0 ≤ k) (hp : 0 �
   have e1 : p * (p + 2) * E ≤ p * (p + 2) * J := mul_le_mul_of_nonneg_left hEJ (by positivity)
   have e2 : (p + 5) * E ≤ (p + 5) * J := mul_le_mul_of_nonneg_left hEJ (by positivity)
   have e3 : p * p ≤ p * p * J := le_mul_of_one_le_right (by positivity) (by linarith)
-  have e4 : (p + 2) * E ≤ (p + 2) * J := mul_le_mul_of_nonneg_left hEJ (by positivity)
   have e5 : 2 * A ≤ 2 * A * E := le_mul_of_one_le_right (by positivity) hE
   have j1 := mul_le_mul_of_nonneg_right m1 hJ0
   have j2 := mul_le_mul_of_nonneg_right m2 hJ0

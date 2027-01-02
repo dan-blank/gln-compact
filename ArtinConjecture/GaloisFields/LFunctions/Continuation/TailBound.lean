@@ -100,7 +100,6 @@ theorem tail : ArtinGalois.MeanValueTheory.BasicEstimatesConjunction → ArtinGa
     ring
   have hK : |K0| * 5 ^ q * (2 ^ (q + 2) * (2 * (A₁ B : ℝ))) * Real.pi ≤
       |K0| * 5 ^ q * (2 ^ (q + 2) * (2 * (A₁ B : ℝ))) * Real.pi + 1 := by linarith
-  have hE0 : 0 ≤ E₀ := by positivity
   calc P * (2 ^ (q + 2) * (2 * (E₀ * (hi - lo)))) * Real.pi
       ≤ P * (2 ^ (q + 2) * (2 * (E₀ * (A₁ B * X)))) * Real.pi := by gcongr
     _ = |K0| * 5 ^ q * (2 ^ (q + 2) * (2 * (A₁ B : ℝ))) * Real.pi * (X ^ (2 * (B.C₀ * (M + 1))) * E₀ * X) := by

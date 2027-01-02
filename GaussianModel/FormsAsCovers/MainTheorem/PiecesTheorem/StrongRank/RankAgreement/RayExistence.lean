@@ -18,7 +18,6 @@ theorem IsDeep.onto (h : IsDeep S.toTwin N.Φ) {k l} {U : T.Sited L N.order a k}
   obtain ⟨n, pos, low⟩ := exists_rat_btwn (mul_pos z m.cast_add_one_pos)
   rw [Rat.cast_pos] at pos
   have local' := mat.isLocal t₁ t₂
-  have ar : 0 < area (n, n) := by rw [area_diag (mod_cast pos.le)]; positivity
   have step {α : Type} [Fintype α] {y : Matrix (Fin l) (Fin l) (Up F)} {z : Matrix (Fin l) α (Up F)} (a : N.Local y) (b : N.Local z) (f : S.Frac (n, n) t y z) :
       Mx.rk (N.on c m y) ≤ Mx.rk (N.on c m z) + ε / 2 := by
     obtain ⟨q, p, i, j, e, large⟩ := f

@@ -114,7 +114,6 @@ theorem N_of_bdd {n : ℕ} (V : WD x n) (hB : ArtinGalois.ConverseMainTheoremsRe
   obtain ⟨C, hC⟩ := hB
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · ext i; exact i.elim0
-  have hC0 : 0 ≤ C := le_trans (norm_nonneg _) (hC 1 ⟨0, hn⟩ ⟨0, hn⟩)
   have hq : (1 : ℝ) < x.q := by exact_mod_cast q_gt_one x
   have key : ∀ k : ℕ, V.N = ((x.q : ℂ) ^ (k : ℕ))⁻¹ • (V.ρ (Φ ^ k)⁻¹ * V.N * V.ρ (Φ ^ k)) := by
     intro k

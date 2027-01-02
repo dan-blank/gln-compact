@@ -77,7 +77,6 @@ theorem exists_stabiliser_logarithm_identity_frame (F : Type) [RCLike F] (g : �
       have h1 := matrixNorm_mul_le₄ (StandardAlternatingMatrix₂ F g * Yᵀ) (StandardAlternatingMatrix₂ F g)
       have h2 := matrixNorm_mul_le₄ (StandardAlternatingMatrix₂ F g) Yᵀ
       rw [matrixNorm_transpose] at h2
-      have h3 := matrixNorm_nonneg₅ (StandardAlternatingMatrix₂ F g * Yᵀ)
       calc nm (StandardAlternatingMatrix₂ F g * Yᵀ * StandardAlternatingMatrix₂ F g) ≤ nm (StandardAlternatingMatrix₂ F g * Yᵀ) * cE := h1
         _ ≤ (cE * nm Y) * cE := mul_le_mul_of_nonneg_right h2 hcE0
         _ = cE ^ 2 * nm Y := by ring

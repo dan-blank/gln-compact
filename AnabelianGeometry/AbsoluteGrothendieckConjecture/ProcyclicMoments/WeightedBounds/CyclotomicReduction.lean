@@ -52,7 +52,6 @@ theorem levelBinomialFunction_eq_sum_modByMonic {e e' : ℕ} (he : e ≤ e') (om
     rw [map_smul, modByMonicHom_apply, coeff_smul, smul_eq_mul, mul_comm]
     rfl
   rw [hsum]
-  have hq : 0 < p ^ e := pow_pos (Fact.out : p.Prime).pos _
   have hmod : (1 + X : ℂ_[p][X]) ^ a' %ₘ om = (1 + X) ^ (ap p e x) := by
     have hdvd : om ∣ (1 + X : ℂ_[p][X]) ^ a' - (1 + X) ^ (ap p e x) := by
       have hsplit : a' = ap p e x + p ^ e * (a' / p ^ e) := by

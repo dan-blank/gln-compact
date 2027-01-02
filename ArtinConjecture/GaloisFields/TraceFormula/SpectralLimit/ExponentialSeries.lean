@@ -32,7 +32,6 @@ theorem geom_tail (κ Y₀ : ℝ) (hκ : 0 < κ) (hY₀ : 0 < Y₀) (S : Finset 
     rw [hr, ← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), ← Real.rpow_mul (by norm_num),
       mul_comm]
   simp only [hpow]
-  have hden : 0 < 1 - r := by linarith
   rcases S.eq_empty_or_nonempty with h | h
   · subst h; simp only [Finset.sum_empty]; positivity
   set j₀ := S.min' h
@@ -111,7 +110,6 @@ theorem triv_block (B : Places) (hB : B.HasBoundedNormMultiplicity) (M s ε : �
     refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
     have h1 := jOf_lt μ (len_pos hB μ)
     rw [hF μ hμ] at h1
-    have hl0 : (0 : ℝ) < len μ := by exact_mod_cast (len_pos hB μ)
     have h2 : (2 : ℝ) ^ j / 2 ≤ len μ := by linarith
     calc (len μ : ℝ) ^ (-s) ≤ ((2 : ℝ) ^ j / 2) ^ (-s) :=
           Real.rpow_le_rpow_of_nonpos (by positivity) h2 (by linarith)
@@ -216,7 +214,7 @@ theorem hasSum_quadraticExpSeries_exp (B : Places) (hB : B.HasBoundedNormMultipl
         exact Real.rpow_le_one_of_one_le_of_nonpos this (by linarith)
       have hnp : 0 < (nm p : ℝ) ^ (-s) := Real.rpow_pos_of_pos (by exact_mod_cast primeNorm_pos_of_ax hB p) _
       have hM : 0 ≤ M := by
-        by_contra h; have h' := not_le.mp h; have := hbd p; nlinarith
+        by_contra h; have := hbd p; nlinarith
       have e2 : ‖aF F (bar p)‖ ≤ M := by
         simp only [aF, truncF]; split_ifs
         · have := ha (bar p); rw [primeNorm_conjugate_of_ax hB] at this

@@ -846,7 +846,7 @@ theorem cover (g : GL (Fin (a + b)) (Fv F v)) : ∃ (i : Fin (cellCount a b)) (h
   have e2 : ∀ x y, y < cR a b i x → ‖M' x y‖ < 1 := fun x y hy => by
     rw [ent, ← hYn]; exact mul_lt_mul_of_pos_left (g1.2 _ (key_update_lt _ x hy)) hpos
   let G : Matrix (Fin (a + b)) (Fin (a + b)) (Fv F v) := Matrix.of fun x y' =>
-    if hx : (x : ℕ) < a then (if x = cS a b i y' then 1 else 0) else M' ⟨(x : ℕ) - a, by have := x.isLt; omega⟩ y'
+    if hx : (x : ℕ) < a then (if x = cS a b i y' then 1 else 0) else M' ⟨(x : ℕ) - a, by omega⟩ y'
   have hG1 : ∀ y y', y ∈ cA a b i → G (cS a b i y) y' = (1 : Matrix (Fin (a + b)) (Fin (a + b)) (Fv F v)) y y' :=
     fun y y' hy => by
       have : (cS a b i y : ℕ) < a := (cS_mem a b i y).1 hy
@@ -1167,7 +1167,7 @@ theorem block_projection_identity (p : AutomorphicCohomology.parJ (Fv F v) (a + 
     have hb := blk_iff (k := k) si.2 sj.2
     have h1 : bOne A k (σ.symm (Fin.castAdd b i)) (σ.symm (Fin.castAdd b j)) ↔
         blk k (σ.symm (Fin.castAdd b i)) (σ.symm (Fin.castAdd b j)) := by
-      unfold bOne; have := si.1; have := sj.1; tauto
+      unfold bOne; tauto
     rw [conjMaskedUnipotentTorus, conj_val hw, Units.val_mul, Units.val_mul, uniformizerTorus_val_eq_diagonal, uniformizerTorus_val_eq_diagonal, Matrix.mul_diagonal, Matrix.mul_diagonal,
       maskedUnipotent_val, maskedUnipotent_val, Matrix.add_apply, Matrix.add_apply, Matrix.one_apply, Matrix.one_apply, mask_apply, mask_apply,
       mask_apply]
@@ -1182,7 +1182,7 @@ theorem block_projection_identity (p : AutomorphicCohomology.parJ (Fv F v) (a + 
     have hb := blk_iff (k := k) si.2 sj.2
     have h1 : bOne A k (σ.symm (Fin.natAdd a i)) (σ.symm (Fin.natAdd a j)) ↔
         blk k (σ.symm (Fin.natAdd a i)) (σ.symm (Fin.natAdd a j)) := by
-      unfold bOne; have := si.1; have := sj.1; tauto
+      unfold bOne; have := sj.1; tauto
     rw [conjMaskedUnipotentTorus, conj_val hw, Units.val_mul, Units.val_mul, uniformizerTorus_val_eq_diagonal, uniformizerTorus_val_eq_diagonal, Matrix.mul_diagonal, Matrix.mul_diagonal,
       maskedUnipotent_val, maskedUnipotent_val, Matrix.add_apply, Matrix.add_apply, Matrix.one_apply, Matrix.one_apply, mask_apply, mask_apply,
       mask_apply]

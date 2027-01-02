@@ -111,7 +111,6 @@ lemma num_bd (g : Gd W c i Q) {β ρ : B.Form} (pβ : W.Pool c i β) (pρ : W.Po
   have eb := g.eb
   have H1 := g.H1
   rw [dl_eq_bb] at hs2 hv2
-  have hι : 0 < W.ι i := by linarith
   have a3 := abs_le.1 hs3
   have a4 := abs_le.1 hv3
   have hre : ∀ w : ℂ, (w.re = -(s.re + v.re) ∨ w.re = s.re + v.re) → w.im = -(s.im + v.im) ∨ w.im = s.im + v.im →

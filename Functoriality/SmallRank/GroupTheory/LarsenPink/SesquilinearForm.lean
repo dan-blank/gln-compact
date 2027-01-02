@@ -81,7 +81,6 @@ theorem mv1 (F : Fld φ) {H : Subgroup (GL (Fin m) k)} (hH : HasRefl φ H) {T : 
     have : φ a * ((x - y) * (x - z) * (y - z)) = 0 := by
       linear_combination (y - z) * h x hx - (x - z) * h y hy + (x - y) * h z hz
     simp [sub_eq_zero, xy, xz, yz, ha] at this
-  have c0 : c ≠ 0 := left_ne_zero_of_mul_eq_one c1
   have c2 : φ c = c⁻¹ := eq_inv_of_mul_eq_one_right c1
   have c3 : φ (φ c) = c := by rw [c2, map_inv₀, c2, inv_inv]
   have hu : Rat φ (v - c • e) := fun i => by simp [hv i, he i, c3]

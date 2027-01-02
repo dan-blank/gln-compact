@@ -14,7 +14,6 @@ variable {F : Type} [Field F] [NumberField F]
 theorem scal_par {a : ℕ} (b : Fin a → ℕ) (w : Pl F) (d : (Fv w)ˣ) (hd : Valued.v (d : Fv w) = 1) :
     GeneralLinearGroup.scalar (Fin a) d ∈ TameTaylorWilesSystems.Par w b := by
   apply Subgroup.subset_closure
-  have hi : Valued.v ((d⁻¹ : (Fv w)ˣ) : Fv w) = 1 := by simp [hd]
   have e : (GeneralLinearGroup.scalar (Fin a) d)⁻¹ = GeneralLinearGroup.scalar (Fin a) d⁻¹ := (map_inv _ _).symm
   refine ⟨fun i j => ?_, fun i j hij => ?_⟩
   · rw [e]
@@ -28,9 +27,6 @@ theorem valued_det_eq_one_of_mem_maximalCompact {w : Pl F} {g : TameTaylorWilesS
 theorem cmp_scal (w : Pl F) (g : GL (Fin 2) (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) : localComponentGL w (GeneralLinearGroup.scalar (Fin 2) (GeneralLinearGroup.det g)) =
     GeneralLinearGroup.scalar (Fin 2) (GeneralLinearGroup.det (localComponentGL w g)) := by
   apply Units.ext
-  have e : ((GeneralLinearGroup.det (localComponentGL w g) : (Fv w)ˣ) : Fv w) = AutomorphicRepresentationsGL.ev w g.val.det := by
-    show ((localComponentGL w g).val).det = _
-    exact (RingHom.map_det (AutomorphicRepresentationsGL.ev w) g.val).symm
   have e' : (g.val.map (AutomorphicRepresentationsGL.ev w)).det = AutomorphicRepresentationsGL.ev w g.val.det := (RingHom.map_det (AutomorphicRepresentationsGL.ev w) g.val).symm
   ext i j
   by_cases h : i = j

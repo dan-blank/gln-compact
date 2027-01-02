@@ -572,7 +572,6 @@ theorem crDim {K : PadicCoeffField p} (hK : FiniteDimensional ℚ_[p] K)
   let J := Σ i : ι, {ab : Fin n × Fin n // (lam i ab.1 : ℤ) < lam i ab.2}
   let β : Matrix (Fin n) (Fin n) (BmaxPlusWithCoefficients p (OE F)) →ₗ[F] (J → F) := LinearMap.pi fun x =>
     l (lam x.1 x.2.1.1) ∘ₗ Matrix.entryLinearMap F _ x.2.1.1 x.2.1.2 ∘ₗ U x.1
-  have hβ : ∀ Y x, β Y x = l (lam x.1 x.2.1.1) (U x.1 Y x.2.1.1 x.2.1.2) := fun _ _ => rfl
   have lk : ∀ a b (κ : F) u, a < b → Z.tD p ^ b ∣ u - Z.tD p ^ a * fD p κ → l a u = κ :=
     fun a b κ u h e => by
       have := l2 a _ ((pow_dvd_pow _ h).trans e)
@@ -1031,7 +1030,6 @@ theorem scale (z : FiniteExtensionPoint R) {I : Ideal R.R} (hz : I ≤ RingHom.k
       ∀ r ∈ maximalIdeal R.R, ∃ m, (p : IntegerDualNumber z.F) ∣ f r ^ m := by
   have := z.fd
   have inj : Function.Injective (toE z.F) := fun a b h => Subtype.ext (congrArg (fun x : z.F => (x : Qp p)) h)
-  have p0 : ∀ N, (p : z.F) ^ N ≠ 0 := fun N => pow_ne_zero _ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
   obtain ⟨m, e, he⟩ := exists_finite_family_derivation_eq_sum z.x (toE z.F).toRingHom (algebraMap_mem_derivationVanishingSet I)
   choose k a ha using fun i => exists_OE_coe_eq_pow_mul (D (e i))
   obtain ⟨N, hN⟩ := (Set.finite_range k).bddAbove

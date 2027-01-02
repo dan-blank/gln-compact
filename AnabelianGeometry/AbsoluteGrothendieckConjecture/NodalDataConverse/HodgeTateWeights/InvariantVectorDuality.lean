@@ -88,7 +88,6 @@ theorem ht_dual (hp : p ≠ 2) (hH : IsOpen (H0 : Set (padicInertiaSubgroup p)))
     | add a b _ _ ha hb => rw [hadd]; exact P.add_mem ha hb
     | smul c a _ ha => rw [hsm]; exact P.smul_mem _ ha
   let L : M →ₗ[ℂ_[p]] (Fin r → ℂ_[p]) := LinearMap.pi fun j => B.flip (b j)
-  have hL : ∀ a j, L a j = B a (b j) := fun a j => rfl
   have hLT : ∀ σ : H0, ∀ a ∈ P, ∀ j, L (T σ a) j = (σ : padicInertiaSubgroup p)⁻¹ • L a j := by
     intro σ a ha j
     have h := hB σ a (hPV ha) _ (hbV j)

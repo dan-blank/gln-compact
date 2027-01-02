@@ -32,7 +32,6 @@ theorem fiber_eq_pair_of_card_two {i : Fin β.r} (h : (fb β i).card = 2) : ∃ 
   have main : ∀ x y : Fin n, x < y → fb β i = {x, y} → ∃ a b : Fin n, a.val + 1 = b.val ∧ fb β i = {a, b} := fun x y l e => by
     refine ⟨x, y, ?_, e⟩
     by_contra c
-    have l' : x.val < y.val := l
     let m : Fin n := ⟨x.val + 1, by have := y.2; omega⟩
     have mx : x ≤ m := by simp [Fin.le_def, m]
     have my : m ≤ y := by simp only [Fin.le_def, m]; omega
@@ -147,7 +146,6 @@ theorem exists_ne_zero_mem_standard_generators (hc : ∀ i, Fintype.card (β.B i
       have : d ∈ fb β i := by simp [q1, hd, ← hi]
       rw [e] at this
       simp only [Finset.mem_insert, Finset.mem_singleton] at this
-      have l1 : b.val < d.val := l
       have l2 : a'.val + 1 = b'.val := hab'
       have : d.val = a'.val ∨ d.val = b'.val := by rcases this with rfl | rfl <;> simp
       rcases ma with rfl | rfl <;> rcases mb with rfl | rfl <;> omega

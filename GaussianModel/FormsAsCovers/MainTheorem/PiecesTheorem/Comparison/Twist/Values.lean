@@ -83,7 +83,7 @@ theorem bracket (poly : D.IsPoly) {x : Fin (r + 1) → ι → ℝ} (values : ∀
     have le : reach r + (k + j) ≤ reach r + (k + r) := by have := j.2; omega
     have reads : D.Reads (R := R) (N * η) (fun i => ((X i).mod ⊥).twist ((k + j) • D.h i)) fun i => D.t ((tw 𝔸 (R i) ((k + j) • D.h i)).obj (Q i)) :=
       ⟨fun i => (σ.mod X ⊥ i).twist ((k + j) • D.h i), _, Scale.deep_twisted deep _, round.mono fun i l => ⟨l.1.twisted le, l.2.twisted (D.ample i) le, rfl⟩⟩
-    have mem {n} (m : n ∈ Icc 1 (reach r)) : n + (k + j) ∈ Ioc k (k + r + N) := by have := j.2; have := long.le; simp at m ⊢; omega
+    have mem {n} (m : n ∈ Icc 1 (reach r)) : n + (k + j) ∈ Ioc k (k + r + N) := by have := long.le; simp at m ⊢; omega
     have inf {i} (U V : Part (M.V i)) (a) : gap (l := D.stage (R i) i) U (U ⊓ V) a = gap (l := D.stage (R i) i) U V a ∧
         gap (l := D.stage (R i) i) U (V ⊓ U) a = gap (l := D.stage (R i) i) U V a :=
       ⟨congrArg _ ((congrArg _ (inf_comm (U.row a) _)).trans (QuaternionForms.Gauge.inf_self ..)), congrArg _ (QuaternionForms.Gauge.inf_self ..)⟩

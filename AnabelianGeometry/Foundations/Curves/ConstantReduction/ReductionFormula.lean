@@ -31,7 +31,6 @@ theorem exists_sum_eq_algebraMap_mul_reduction_ne_zero {F₀ : Subfield F} {s : 
     intro i
     rw [← ValuationSubring.valuation_le_one_iff]
     simp only [c', map_div₀]
-    have hv : s.w.valuation (c j) ≠ 0 := by simpa using hj0
     exact div_le_one_of_le₀ (hj i (Finset.mem_univ _)) zero_le'
   obtain ⟨hm, hred⟩ := hH n b c' hb hc'
   refine ⟨c j, ⟨_, hm⟩, ?_, ?_⟩

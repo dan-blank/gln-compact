@@ -225,7 +225,6 @@ theorem lcsClass_commutator_jacobi (p q r : ℕ) (g h i : E) (hg : g ∈ lcsTerm
           lcsClass E (p + q + r + 2) ⁅h, ⁅g, i⁆⁆ := by
   have hc := lcsClass_commutator_cyclic_sum_eq_zero E hg hh hi
   have mhi := commutator_mem_lcsTerm_add_succ E hh hi
-  have mgi := commutator_mem_lcsTerm_add_succ E hg hi
   have mig := commutator_mem_lcsTerm_add_succ E hi hg
   have s1 : lcsClass E (p + q + r + 2) ⁅g, ⁅h, i⁆⁆ =
       - lcsClass E (p + q + r + 2) ⁅⁅h, i⁆, g⁆ :=

@@ -9,7 +9,7 @@ variable {L : Lin} [World L] {Z : Flow} {C : Square L Z} {F G : Factor C} {φ α
 
 theorem Composes.shift_adj (h : Composes φ (Z.adj α) Ψ) (u : Z) : Composes (Z.shift u φ) (Z.adj (Z.shift u α)) Ψ := by
   intro σ τ p q
-  have := Z.exp_pos σ; have := Z.exp_pos τ; have := Z.exp_pos u
+  have := Z.exp_pos σ; have := Z.exp_pos u
   have e : Z.adj α (u * τ) = (Z.exp u)⁻¹ * Z.adj (Z.shift u α) τ := by simp only [Flow.adj, Flow.shift, mul_inv_rev, Z.exp_mul]; ring
   convert h (σ * u⁻¹) (u * τ) p (by rw [e]; positivity) using 2
   · rfl

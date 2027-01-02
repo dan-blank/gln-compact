@@ -251,7 +251,6 @@ theorem act_int {H : Type} [Group H] (ρ : AutomorphicComparison.Rp H) (K : Subg
   refine Finset.sum_congr rfl fun c _ => ?_
   rw [MonoidAlgebra.mapRingHom_single, map_one]
 theorem omg_antitone₂ (N k : ℕ) : Antitone (NonPolarizableAndCovers.fundamentalCoweight N k) := fun i j hij => by
-  have := Fin.le_iff_val_le_val.1 hij
   simp only [NonPolarizableAndCovers.fundamentalCoweight]; split_ifs <;> omega
 end IntegralActionAntitoneCoweight
 open IntegralActionAntitoneCoweight

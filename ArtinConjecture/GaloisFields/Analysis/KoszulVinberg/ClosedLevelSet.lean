@@ -39,7 +39,6 @@ lemma G_eq_top {Ω : Set E} (h : OpenCone Ω) {p : E} (hp : p ∉ Ω) : G Ω p =
   obtain ⟨ξ₁, ρ, hρ, hball⟩ := dual_ball h
   have hv : coord E ξ₀ ≠ 0 := by
     intro h0; exact hξ₀ ((LinearIsometryEquiv.map_eq_zero_iff (coord E)).mp h0)
-  have hc : 0 ≤ 2 * ρ / ‖coord E ξ₀‖ := by positivity
   have key : ∀ y ∈ ⋃ k : ℕ, ball (coord E ξ₁ + ((k : ℝ) * (2 * ρ / ‖coord E ξ₀‖)) • coord E ξ₀) ρ,
       ∃ w : E, w ∈ ball ξ₁ ρ ∧ ∃ s : ℝ, 0 ≤ s ∧ (coord E).symm y = w + s • ξ₀ := by
     intro y hy

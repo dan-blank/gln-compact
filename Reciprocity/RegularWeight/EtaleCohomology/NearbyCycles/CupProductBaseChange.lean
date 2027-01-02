@@ -408,7 +408,6 @@ theorem torsionFree_open {T : Scheme} (q : T ⟶ Sp O) [Flat q] (W : T.Opens) (a
     have : rT W (q.appTop ((Scheme.ΓSpecIso (.of O)).inv a)) = rT W (globalConstant q a) := rfl
     rw [this, hs, map_zero]
   have e1 := TopCat.Presheaf.germ_res_apply T.presheaf (homOfLE hle) x hxW' s
-  have e2 := TopCat.Presheaf.germ_res_apply T.presheaf (homOfLE hle) x hxW' 0
   rw [h0, map_zero] at e1
   rw [map_zero]
   exact e1.symm

@@ -194,7 +194,6 @@ open ArtinAllFields ArtinAllFields.EisensteinLadder ArtinSoluble Iwasawa Fld.Lev
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F F' : Fld E} {S T : F.Lev} {γ : 𝔾 p → ℤ_[p]}
 
 theorem live_eq_and_isStable (h : (fun g : F.G => γ g) ∈ S.homs ℤ_[p]) (le : F' ≤ F) : nonvanishingPlaces γ F' = nonvanishingPlaces γ F ∧ IsStable F.G (nonvanishingPlaces γ F) := by
-  obtain ⟨f, hf⟩ := S.mem_homs_iff.1 h
   refine ⟨Set.ext fun w => ⟨fun ⟨g, hg, ne⟩ => ⟨g, ⟨hg.1, le hg.2⟩, ne⟩, fun ⟨g, hg, ne⟩ => ?_⟩, fun a ha w ⟨g, hg, ne⟩ => ?_⟩
   · obtain ⟨n, hn, -, hm⟩ := F'.G.exists_pow_mem_of_index_ne_zero Subgroup.FiniteIndex.index_ne_zero g
     refine ⟨g ^ n, ⟨w.D.pow_mem hg.1 n, hm⟩, ?_⟩

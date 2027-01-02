@@ -324,7 +324,6 @@ lemma isQuasicoherent_F' : (F' I q).IsQuasicoherent := by
       ((P' I q).presheaf.map (homOfLE hle).op).hom a₀ at h
     rw [← map_mul, h, g_appLE_res]
   · intro y hy
-    obtain ⟨x, hx⟩ := F'_exists I q y
     have h0 : (P₁ I q).presheaf.map (homOfLE ((g I q).preimage_mono hle)).op (F'val I q y) = 0 :=
       congrArg Subtype.val hy
     set f₁ : Γ(P₁ I q, g I q ⁻¹ᵁ U.1) := ((g I q).appLE U.1 (g I q ⁻¹ᵁ U.1) le_rfl).hom f with hf₁

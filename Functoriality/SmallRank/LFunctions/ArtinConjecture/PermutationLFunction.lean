@@ -15,9 +15,6 @@ theorem finrank_inv (G X : Type) [Group G] [MulAction G X] [Finite X] [Nonempty 
       rw [Submodule.mem_span_singleton]
       refine ⟨h x₀, ?_⟩
       funext y
-      obtain ⟨g, hg⟩ := ht y x₀
-      have h1 := congrFun (hh g) y
-      have h2 : (perm G X) g h y = h (g⁻¹ • y) := rfl
       obtain ⟨g', hg'⟩ := ht x₀ y
       have h3 := congrFun (hh g') y
       have h4 : (perm G X) g' h y = h (g'⁻¹ • y) := rfl

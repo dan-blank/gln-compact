@@ -64,7 +64,6 @@ theorem rho_main : RhoProperty p := by
   set v := padicValNat p u with hv
   have hdvd : p ^ v ∣ u := pow_padicValNat_dvd
   obtain ⟨w, hw⟩ := hdvd
-  have hw0 : w ≠ 0 := by rintro rfl; simp at hw; omega
   have hcop : ¬ p ∣ w := by
     intro hpw
     have : p ^ (v + 1) ∣ u := by rw [hw, pow_succ]; exact Nat.mul_dvd_mul_left _ hpw

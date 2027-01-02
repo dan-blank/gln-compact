@@ -118,7 +118,6 @@ theorem norm_groupIntegral_mul_le₂ {F Φ : GL (Fin n) 𝕜 → ℂ} (hF : Cpt 
   split_ifs with hm
   · rw [norm_div, norm_div, norm_mul]
     have := hB hm.unit
-    have h0 : 0 ≤ ‖F hm.unit‖ := norm_nonneg _
     rw [div_mul_eq_mul_div]
     gcongr
   · simp

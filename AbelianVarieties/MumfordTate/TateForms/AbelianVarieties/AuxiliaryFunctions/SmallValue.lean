@@ -130,7 +130,6 @@ theorem core_small (hF : Facts g) (hg : 0 < g) (J : Type) [Fintype J] [Decidable
       omega
     obtain ⟨hPn, hPr⟩ := hper s hs
     have hns1 : 1 ≤ nm s := IsSymplecticMatrix.one_le_matrixNorm_of_isSymplectic hs hg
-    have hQa : 1 ≤ Q ^ a := one_le_pow₀ hQ1
     have hΩn : nm (per (cx s)) ≤ Q ^ a' := by
       calc nm (per (cx s)) ≤ Cp * nm s ^ 4 := hPn
         _ ≤ Q * (Q ^ a) ^ 4 :=

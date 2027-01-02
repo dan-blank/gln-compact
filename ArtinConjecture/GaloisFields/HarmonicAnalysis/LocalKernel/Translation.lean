@@ -94,7 +94,7 @@ theorem transl (E : ℕ → Submodule ℂ (G → ℂ)) (hE : Monotone E) (j : Fi
     have h2 : ∫ x, e a (φ x) * conj (e b (φ x)) ∂μ = ∑ c, U a c * conj (U b c) := by
       simp_rw [hexp a]
       simp_rw [Finset.sum_mul]
-      rw [integral_finset_sum _ (fun i _ => intg μ (by have := hc b; have := hc i; fun_prop))]
+      rw [integral_finset_sum _ (fun i _ => intg μ (by have := hc i; fun_prop))]
       refine Finset.sum_congr rfl (fun c _ => ?_)
       simp_rw [mul_assoc]; rw [integral_const_mul]; congr 1
       rw [← integral_conj]; congr 1; ext x; simp [mul_comm]

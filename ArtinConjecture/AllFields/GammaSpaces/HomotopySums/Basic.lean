@@ -65,7 +65,6 @@ theorem acyclic_of_stableHomologyEquivalences {X Y : I ⥤ GSp} {f : X ⟶ Y} (h
 def point {X : GSp} (h : Reduced X) : 𝟙_ GSp ⟶ X where
   app n := { app K := ↾fun _ => (X.obj n).map (FinPt.null .nil K) (Classical.choice (h n)).default
              naturality K L f := ConcreteCategory.hom_ext _ _ fun _ => by
-               have e : FinPt.null .nil L = FinPt.null .nil K ≫ f := FinPt.hom_ext fun k => k.elim
                exact (X.obj n).map_comp_apply (FinPt.null .nil K) f _ }
   naturality n m θ := GammaSet₂.hom_ext fun K _ => by
     haveI := Classical.choice (h m)

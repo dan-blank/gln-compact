@@ -41,7 +41,6 @@ theorem one (n q : ℕ) (t : ℝ) (ht : (q : ℝ) ≤ t) : ∃ (K : ℝ) (A : �
   have h1 : 1 + m ≤ 2 * K0 * p ^ (n * dd 𝕜) := by
     have : 1 ≤ K0 * p ^ (n * dd 𝕜) := one_le_mul_of_one_le_of_one_le hK (one_le_pow₀ hp1)
     linarith
-  have hp0 : 0 ≤ p := by linarith
   calc (p * (1 + m⁻¹)) ^ q * m ^ t = p ^ q * ((1 + m⁻¹) ^ q * m ^ t) := by rw [mul_pow]; ring
     _ ≤ p ^ q * (1 + m) ^ M := by gcongr; exact r1 hm0 q t ht
     _ ≤ p ^ q * (2 * K0 * p ^ (n * dd 𝕜)) ^ M := by gcongr

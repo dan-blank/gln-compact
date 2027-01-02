@@ -72,8 +72,6 @@ theorem tw_local (f g : RamanujanSelberg.Form k) (hf : Sph f.φ) (hg : Sph g.φ)
   subst hn
   have hcuf : ArtinGalois.Fam.IsAlmostSphericalCuspForm φ := ⟨cu, hf⟩
   have hcug : ArtinGalois.Fam.IsAlmostSphericalCuspForm ψ := ⟨cu', hg⟩
-  have hSmf : ∀ χ ∈ ArtinGalois.Aut.SatakeSpan φ, χ ≠ 0 → ArtinGalois.Fam.IsAlmostSphericalCuspForm χ := fun χ hχ h0 =>
-    (ArtinGalois.Fam.nonzeroMembersCuspidalSameSpace_holds k n' φ pos hcuf χ hχ h0).1
   have hSmg : ∀ χ ∈ ArtinGalois.Aut.SatakeSpan ψ, χ ≠ 0 → ArtinGalois.Fam.IsAlmostSphericalCuspForm χ := fun χ hχ h0 =>
     (ArtinGalois.Fam.nonzeroMembersCuspidalSameSpace_holds k n' ψ pos hcug χ hχ h0).1
   obtain ⟨πf, -, hLf⟩ : ∃ π : AutomorphicRepresentationsGL.Cusp k (Fin n'), π.Unitary ∧ RamanujanSelberg.Link φ π := RamanujanSelberg.down k (ArtinGaloisProofs.StrongMultiplicityOneSatake₂.mkF pos φ cu)

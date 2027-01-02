@@ -139,7 +139,6 @@ theorem reps [FiniteDimensional F K] [IsGalois F K] : ∃ s : Finset AbsGaloisRa
       exact (R_eq_one hal _).1 h1
     · rintro t ⟨ht, htg⟩
       obtain ⟨σ, -, rfl⟩ := Finset.mem_image.1 ht
-      have hm : ((L σ)⁻¹ * g' : F.fixingSubgroup) = ⟨_, F.fixingSubgroup.mul_mem (F.fixingSubgroup.inv_mem (L σ).2) hg⟩ := rfl
       have h1 := (R_eq_one hal ((L σ)⁻¹ * g')).2 htg
       rw [map_mul, map_inv, hL, inv_mul_eq_one] at h1
       rw [h1]

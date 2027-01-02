@@ -300,8 +300,7 @@ theorem bz_mul_dg_lam {b : GL (Fin n) ℂ} (hb : b.val.BlockTriangular id) (z : 
     Units.val_zpow_eq_zpow_val]
   by_cases h : j < i
   · simp [hb h]
-  · have : (i : ℕ) ≤ j := not_lt.1 h
-    rw [← zpow_natCast, mul_assoc, ← zpow_add₀ z.ne_zero, mul_comm]
+  · rw [← zpow_natCast, mul_assoc, ← zpow_add₀ z.ne_zero, mul_comm]
     congr 2
     omega
 
@@ -333,7 +332,7 @@ theorem Alg.tri {ξ : GL (Fin n) ℂ →* Mat d ℂ} (h : Alg ξ) {μ v} (hv : I
     ext i j
     rw [scaledTriangular_val, diagonalGL_val₃]
     rcases lt_trichotomy i j with h | rfl | h
-    · have : (j : ℕ) - i ≠ 0 := by have : (i : ℕ) < j := h; omega
+    · have : (j : ℕ) - i ≠ 0 := by omega
       simp [this, h.ne]
     · simp
     · simp [hb h, h.ne']
@@ -392,7 +391,7 @@ theorem Alg.hw {ξ : GL (Fin n) ℂ →* Mat d ℂ} (h : Alg ξ) (hi : WeilDelig
   · exact le_rfl
   · have h1 := hm' _ _ (ne_of_ne hv0 _) (hv.swap i j)
     have h2 := hh_comp_swap_sub μ hlt.ne
-    have h3 : (0 : ℤ) < ((j : ℕ) : ℤ) - (i : ℕ) := by have : (i : ℕ) < j := hlt; omega
+    have h3 : (0 : ℤ) < ((j : ℕ) : ℤ) - (i : ℕ) := by omega
     nlinarith
 
 end Wt

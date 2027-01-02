@@ -18,7 +18,6 @@ theorem split {n : ℕ} (β : Fin n → ℂ) (a b : Fin n) (h : a.val + 1 = b.va
     have hb : a.val + 1 < (List.ofFn β).length := by simp [h]
     conv_lhs => rw [← List.take_append_drop a.val (List.ofFn β)]
     rw [List.drop_eq_getElem_cons ha, List.drop_eq_getElem_cons hb]
-    have hbn := b.isLt
     simp [h]
     omega
 

@@ -87,7 +87,6 @@ theorem exists_eq_div_of_gaussNorm_denominator_one {r : ℝ} (hr : 0 < r) [Fact 
   have hln : ‖l‖ = polyradiusGaussNorm (fun _ : Fin g => r) (b : MvPowerSeries (Fin g) C') := by
     rw [← hI, hl, norm_mul, norm_pow, hc, finsupp_prod_const_pow_eq_pow_sum]
   have hpos : 0 < ‖l‖ := hln ▸ polyradiusGaussNorm_pos (fun _ => hr) b.2 hb0
-  have hl0 : l ≠ 0 := norm_pos_iff.1 hpos
   have hk0 : algebraMap (polyradiusTateAlgebra C' g (fun _ : Fin g => r)) (tateGaussField C' g (fun _ : Fin g => r))
       (tateConst _ l⁻¹) ≠ 0 := by
     rw [← norm_pos_iff, norm_algebraMap_tateConst, norm_inv]

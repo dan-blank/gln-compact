@@ -713,7 +713,6 @@ theorem ratio {m : ℕ} (k : ℕ) (hk : k + 2 = m) (B : GL (Fin m) (Ql l)) (N c�
 
 
 theorem norm_l_lt : ‖(l : Ql l)‖ < 1 := by
-  have h := (Fact.out : l.Prime)
   rw [← map_natCast (algebraMap ℚ_[l] (Ql l)), PadicAlgCl.norm_extends]
   exact Padic.norm_p_lt_one
 
@@ -789,7 +788,7 @@ theorem apx_tY_succ (V : WeightedShifting.WeightedPointLevelData D q) {r : ℝ} 
   have ht : WeightedShifting.tY V.Y u (j.val + 1) = X (Sum.inl h.choose) := by
     unfold WeightedShifting.tY; rw [if_neg (Nat.succ_ne_zero _), dif_pos h]
   have hc' : V.Y.inj h.choose = (⟨u, hu⟩, j) :=
-    Prod.ext (Subtype.ext h.choose_spec.1) (Fin.ext (by have := h.choose_spec.2; show _ = j.val; omega))
+    Prod.ext (Subtype.ext h.choose_spec.1) (Fin.ext (by show _ = j.val; omega))
   rw [ht]
   have := hP.near h.choose (Or.inl (by rw [hc']; exact ⟨hsp, hc⟩))
   rwa [hc'] at this

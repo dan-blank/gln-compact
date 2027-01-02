@@ -163,7 +163,6 @@ variable (deg : ∀ i, (z i).1 ∈ 𝒜 f)
 
 omit [DecidableEq G] [AddSubgroupClass S B] [GradedRing 𝒜] in
 theorem diff_apply (v U) : diff M z f g v U = ∑ i ∈ U, Koszul.sign i U • M.act _ (g + #U • f) (z i) (v (U.erase i)) := by
-  have k T (y : Subring.center B) := AddMonoidHom.mk'_apply (fun y : Subring.center B => M.act (g + #T • f) (g + #U • f) y.1 (v T)) (by simp)
   simp only [block_apply, Koszul.coef, AddSubmonoidClass.coe_finsetSum, map_sum, ModuleCat.hom_sum, LinearMap.sum_apply]
   rw [sum_comm]; refine sum_congr rfl fun i _ => ?_
   rw [Fintype.sum_eq_single (U.erase i) fun T n => by simp [n.symm], ite_eq_left rfl, AddSubgroupClass.coe_zsmul, map_zsmul]; rfl

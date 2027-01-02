@@ -990,10 +990,8 @@ lemma eq_one_of {p : ℕ} (hp : p.Prime) (hpl : p ≠ l) {M : GL (Fin n) (Ol l)}
     refine pow_ne_zero _ ?_
     rw [Nat.cast_pow]
     refine pow_ne_zero _ fun z => ?_
-    have l0 : (l : kl l) = 0 := by
-      rw [← map_natCast (residue (Ol l))]; exact res_zero (by simpa using norm_natCast_lt_one_and_ne_zero.1)
     obtain ⟨x, y, e⟩ := Nat.isCoprime_iff_coprime.2 ((Nat.coprime_primes hp Fact.out).2 hpl)
-    simpa [z, l0] using congrArg (Int.cast : ℤ → kl l) e)
+    simpa [z] using congrArg (Int.cast : ℤ → kl l) e)
   obtain ⟨S', hS⟩ := u.exists_right_inv
   have e : M.val - 1 = ((M ^ p ^ j).val - 1) * S' := by
     rw [Units.val_pow_eq_pow_val, ← mul_geom_sum, mul_assoc, hS, mul_one]

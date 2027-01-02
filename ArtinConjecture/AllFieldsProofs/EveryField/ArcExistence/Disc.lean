@@ -40,7 +40,6 @@ theorem isDisc {S : D.K.Lev} {𝔣 : RankInduction₂.Frame W (2 * D.b) S} {𝔓
     omega
   · intro i j hij
     have hκ : (0 : ℤ) < D.κ := by exact_mod_cast D.κ_pos
-    have hij' : (i : ℕ) < (j : ℕ) := hij
     simp only [Const.h]
     have : ((D.b : ℤ) - ((j : ℕ) : ℤ)) < (D.b : ℤ) - ((i : ℕ) : ℤ) := by omega
     exact mul_lt_mul_of_pos_left this hκ
@@ -48,9 +47,7 @@ theorem isDisc {S : D.K.Lev} {𝔣 : RankInduction₂.Frame W (2 * D.b) S} {𝔓
     rw [hrep g]
     simp only [ArtinAllFields.Gal.toMat, Matrix.of_apply, map_mul]
     have hk : (k : ℕ) < 2 * D.b := by
-      have := i.isLt
       have hN : D.N = 2 * D.b + 1 := rfl
-      have : (k : ℕ) < (i : ℕ) := hki
       show (k : ℕ) < 2 * D.b
       omega
     have : PowerSeries.constantCoeff (ArtinAllFields.Gal.wt (ι₀ ∘ z.sol.t) i k) = 0 := by

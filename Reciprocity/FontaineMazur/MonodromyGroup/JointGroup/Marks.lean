@@ -105,7 +105,6 @@ theorem isMoving (moving : IsMoving P 𝓜 volume) (m : ∀ γ, Measurable (φ �
 
 theorem separated {p : ℕ} (good : law.Good p) (h : Separated P 𝓜 (pure p)) (m : ∀ γ, Measurable (φ γ)) :
     Separated P ((𝓜 ×ˢ atTop).map (product M φ)) (pure p) := fun Ω hΩ ε pos => by
-  have card := one_le_card Γ
   refine ((eventually_all.2 fun γ => h (m γ hΩ) (ε / 2 / Fintype.card Γ) (by positivity)).prod_mk
     ((hM _ (half_pos pos)).and (eventually_ge_atTop p))).mono fun i ⟨a, b, le⟩ u t ht => ?_
   have hδ := depth_nonneg P p ht.le

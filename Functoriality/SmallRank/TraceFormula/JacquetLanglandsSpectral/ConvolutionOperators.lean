@@ -439,7 +439,6 @@ theorem eQ_ne {q : ℚ} (h : (q : AddCircle (1 : ℚ)) ≠ 0) : eQ (q : AddCircl
   change Additive.ofMul (Circle.exp (2 * Real.pi * q)) = 0 at e
   obtain ⟨n, hn⟩ := Circle.exp_eq_one.1 e
   have : (q : ℝ) = n := by
-    have := Real.pi_pos
     field_simp at hn; linarith
   have hq : q = n := by exact_mod_cast this
   rw [hq, AddCircle.coe_eq_zero_iff]
@@ -528,7 +527,6 @@ theorem phi_int {A A' : ℝ × ℝ → ℂ} (hA : IsContinuousCompactSupport₈ 
       obtain ⟨-, b2⟩ := hR' _ h2
       apply hq
       rw [mem_closedBall_zero_iff, Prod.norm_def, Prod.norm_def, Real.norm_eq_abs, Real.norm_eq_abs, Real.norm_eq_abs]
-      have := hR' _ h2
       exact max_le (max_le (ab3 b2 a2) (by linarith [abs_nonneg (q.1.1 - q.2)]))
         (by linarith [abs_nonneg (q.1.1 - q.2)]))
   have e : (Function.uncurry fun r s' => (Real.cosh r : ℂ) * ∫ r', A (s', r') * A' (s - s', r - r')) =

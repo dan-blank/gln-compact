@@ -63,7 +63,6 @@ theorem blockIndex_rev_eq (hI : IsThetaStableBreakSet N I) {a b : Fin N} (e : bk
   have := (bk_eq_iff_of_le h).1 e (N - i) (hI.2 i hi)
   have hi' := (hI.1 i hi)
   simp only [Fin.val_rev] at h1 h2
-  have := a.2; have := b.2
   exact (bk_eq_iff_of_le h).1 e (N - i) (hI.2 i hi) (by omega) (by omega)
 end mat
 end FundamentalDomainFolding

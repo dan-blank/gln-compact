@@ -67,7 +67,6 @@ theorem thetaValue_bound (h1 : T1a) (h2 : ThetaDecayAtZero) (hP : PullbackHasSum
   have hry := smul_cone X hr (thirdComplexityCondition hy)
   set R := (r⁻¹) ^ X.q * (max 1 r) ^ Fintype.card X.ι * (min r r⁻¹) ^ M
   have hR : 0 ≤ R := by
-    have : 0 ≤ min r r⁻¹ := le_min hr.le (inv_nonneg.2 hr.le)
     positivity
   have hterm : ∀ τ s t, ‖cτ X τ * X.dlog x (ev X (τ (.inl ()))).1 *
       (η' x a (fun i => (ev X (τ (.inr (.inl i)))).1) s * η (r • y) a' (fun i => (ev X (τ (.inr (.inr (.inr i))))).2) t) *
@@ -90,7 +89,6 @@ theorem thetaValue_bound (h1 : T1a) (h2 : ThetaDecayAtZero) (hP : PullbackHasSum
         c5 s t a a' * (max 1 r * max 1 (B4 τ)) ^ Fintype.card X.ι * (min r r⁻¹) ^ M := by
       refine ((congrArg (fun H : X.ι → X.ι → ℂ => ‖theta (X.frac P φ a a' (Pi.single s 1) (Pi.single t 1)) H
         (fun i => X.formDerivative x (r • y) (ev X (τ (.inr (.inr (.inl i))))))‖) (form_smul X x y r)).trans_le hθ).trans ?_
-      have : 0 ≤ min r r⁻¹ := le_min hr.le (inv_nonneg.2 hr.le)
       gcongr
       exact hc5p s t a a'
     rw [norm_mul, norm_mul, norm_mul, norm_mul]
@@ -99,7 +97,6 @@ theorem thetaValue_bound (h1 : T1a) (h2 : ThetaDecayAtZero) (hP : PullbackHasSum
     have p1 := hB1p τ
     have p2 := hB2p τ s a
     have p3 := hB3p τ t a'
-    have p4 : 0 ≤ r⁻¹ ^ X.q := by positivity
     calc _ ≤ ‖cτ X τ‖ * B1 τ * (B2 τ s a * ((r⁻¹) ^ X.q * B3 τ t a')) *
           (c5 s t a a' * (max 1 r * max 1 (B4 τ)) ^ Fintype.card X.ι * (min r r⁻¹) ^ M) := by
           refine mul_le_mul (mul_le_mul (mul_le_mul_of_nonneg_left h1' (norm_nonneg _))

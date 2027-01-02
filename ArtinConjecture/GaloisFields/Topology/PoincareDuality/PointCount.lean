@@ -20,7 +20,6 @@ lemma signedIntersection_cone {d : ℕ} (u : Fin (d + 1) → Vec d) :
     have a : ¬ ∀ l, 0 < sgn d l * rel u l := fun h => by simpa [h0] using h (Fin.last d)
     have b : ¬ ∀ l, sgn d l * rel u l < 0 := fun h => by simpa [h0] using h (Fin.last d)
     simp [signedIntersection, a, b, hΔ]
-  have hne : ¬ ((∀ l, 0 < sgn d l * rel u l) ∧ ∀ l, sgn d l * rel u l < 0) := fun h => lt_asymm (h.1 0) (h.2 0)
   set R := rel u (Fin.last d) with hR
   have hiff : (∃ t : Fin d → ℝ, (∀ l, 0 < t l) ∧ u (Fin.last d) = ∑ l, t l • u (Fin.castSucc l)) ↔
       ∀ l : Fin d, 0 < -rel u (Fin.castSucc l) / R := by

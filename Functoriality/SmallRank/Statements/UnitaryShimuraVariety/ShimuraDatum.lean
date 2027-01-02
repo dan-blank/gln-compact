@@ -755,7 +755,6 @@ theorem exists_spl (ψ : Spl B N w) (h : UnitarySimilitudeGroupType B C) : ∃ �
   have : ∀ x : UnitarySimilitudeGroupType B C, cw (ψ.trans (matrixConjAlgEquiv (cwG ψ h)⁻¹)) x = ((cwG ψ h)⁻¹).val * cw ψ x * (((cwG ψ h)⁻¹)⁻¹).val := fun x => rfl
   rw [this, localComponent_conj₂, ← val_splitComponentGL ψ h, ← val_splitComponentGL ψ h⁻¹, map_inv, inv_inv]
   have e1 : ((cwG ψ h)⁻¹).val * (cwG ψ h).val = 1 := (cwG ψ h).inv_mul
-  have e2 : ((cwG ψ h)⁻¹).val * (cwG ψ h).val = 1 := (cwG ψ h).inv_mul
   calc _ = (((cwG ψ h)⁻¹).val * (cwG ψ h).val) * cw ψ δ * (((cwG ψ h)⁻¹).val * (cwG ψ h).val) := by
         simp only [mul_assoc]
     _ = _ := by rw [e1, one_mul, mul_one]

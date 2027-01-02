@@ -222,7 +222,6 @@ theorem hasExponentialStripGrowth_exp_mul_of_bounded {M : ℂ → ℂ} (hM : ∀
     have r := mul_le_mul_of_nonneg_left hs (abs_nonneg α.re)
     linarith
   have e2 := hC (1 - s - e) (by simp only [Complex.sub_re, Complex.one_re]; linarith) (by simp only [Complex.sub_re, Complex.one_re]; linarith)
-  have C0 : 0 ≤ C := (norm_nonneg _).trans e2
   rw [norm_mul, norm_mul, Complex.norm_exp]
   calc ‖c‖ * Real.exp (α * s).re * ‖M (1 - s - e)‖
       ≤ ‖c‖ * (Real.exp (|α.re| * (|a| + |b|)) * Real.exp (|α.im| * |s.im|)) * C := by
@@ -414,7 +413,6 @@ theorem closed (Av : CuspidalMeasureAveraging) (Hi : ArchimedeanWhittakerTheory.
     obtain ⟨x₀, hx₀⟩ : ∃ x₀ : ℝ, x₀ = y.re + (ee j).re - 1 := ⟨_, rfl⟩
     obtain ⟨k, C, hC⟩ := hI K 1 (1 + 1 + j) h true U μ Df r x₀ (x₀ + 2) one_pos Uo hμ hD
     obtain ⟨ε', hε'⟩ : ∃ ε' : ℝ, ε' = ε / ((|C| + 1) * (|B'| + 1)) := ⟨_, rfl⟩
-    have den : 0 < (|C| + 1) * (|B'| + 1) := by positivity
     have ε'0 : 0 < ε' := by rw [hε']; positivity
     obtain ⟨B₁, hB₁⟩ := s0.bd (k + 1)
     obtain ⟨δ, δ0, hδ⟩ := rightDerivativesBounded_translate_sub s0.sm hB₁ ε'0

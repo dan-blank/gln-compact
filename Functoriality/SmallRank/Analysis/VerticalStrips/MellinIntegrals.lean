@@ -87,7 +87,6 @@ theorem bd_mul {u v : ℂ} {K C y : ℝ} (hu : ‖u‖ ≤ K) (hv : ‖v‖ ≤ 
   rw [norm_mul]
   calc ‖u‖ * ‖v‖ ≤ K * (|C| * Real.exp (|C| * y)) := by gcongr
     _ ≤ (K * |C| + |C|) * Real.exp ((K * |C| + |C|) * y) := by
-      have := Real.exp_pos (|C| * y)
       calc K * (|C| * Real.exp (|C| * y)) = (K * |C|) * Real.exp (|C| * y) := by ring
         _ ≤ (K * |C| + |C|) * Real.exp (|C| * y) := by gcongr; linarith
         _ ≤ _ := by gcongr
@@ -327,7 +326,6 @@ theorem phragmenLindelof_half_strip_polynomial {F : ℂ → ℂ} {Xr T T' C B : 
           refine le_trans ?_ rhs0
           have y0 : 0 ≤ z.im := by linarith
           set v := 1 + z.im with hv
-          have v1 : 1 ≤ v := by linarith
           have f1 : ‖F1 z‖ ≤ C * Real.exp (C * z.im ^ 2) := (n2 z y0).trans (hg z h1' (by linarith))
           have c1 : C * Real.exp (C * z.im ^ 2) ≤ Real.exp (2 * |C| * v ^ 2) := by
             have a1 : C ≤ Real.exp |C| := (le_abs_self C).trans (by linarith [Real.add_one_le_exp |C|])
@@ -386,7 +384,6 @@ theorem phragmenLindelof_half_strip_polynomial {F : ℂ → ℂ} {Xr T T' C B : 
     simpa using this
   have u0 := uu_ne_zero_of_im_nonneg y0
   have e : ‖F s‖ = ‖F1 s‖ * ‖uu s‖ ^ N := by simp only [hF1, norm_div, norm_pow]; field_simp
-  have b0 : 0 ≤ B3 := (norm_nonneg _).trans b1
   rw [e]
   have : ‖uu s‖ ≤ 1 + Xr + s.im := (norm_uu_le_one_add_abs_re_add_im y0).trans (by linarith)
   gcongr
@@ -463,7 +460,6 @@ theorem continuation_polynomial_growth_in_strips {Z Zd aa bb G : ℂ → ℂ} {x
   have xx : |x| ≤ Xr - 2 := by simp only [hXr]; linarith [le_max_right (max |a| |b|) |x|]
   have X0 : 0 < Xr := by linarith [abs_nonneg a]
   have xlt : x < Xr := by linarith [le_abs_self x]
-  have xlt2 : -Xr < -x := by linarith [le_abs_self x]
   set T1 := max T 0 + 1 with hT1
   set T2 := T1 + 1 with hT2
   have T10 : 0 ≤ T1 := by simp only [hT1]; linarith [le_max_right T 0]
@@ -473,7 +469,6 @@ theorem continuation_polynomial_growth_in_strips {Z Zd aa bb G : ℂ → ℂ} {x
     obtain ⟨C, hC⟩ := inv (s.re - 1) (s.re + 1)
     exact nz_of_inv as az hC s (by linarith) (by linarith) hs
   set F : ℂ → ℂ := fun s => G s / aa s with hF
-  have oT : IsOpen {s : ℂ | T1 < |s.im|} := isOpen_lt continuous_const Complex.continuous_im.abs
   have dF : DifferentiableOn ℂ F {s : ℂ | T1 < |s.im|} :=
     hG.1.differentiableOn.div as.differentiableOn fun s hs => ne s (T1T.trans hs)
   obtain ⟨B, N, H1⟩ : ∃ (B : ℝ) (N : ℕ), ∀ s : ℂ, |s.re| = Xr → T2 ≤ |s.im| → ‖F s‖ ≤ B * (1 + |s.im|) ^ N := by
@@ -483,7 +478,6 @@ theorem continuation_polynomial_growth_in_strips {Z Zd aa bb G : ℂ → ℂ} {x
     refine ⟨|C1| + |C2| * |C3|, N, fun s hs h2 => ?_⟩
     have hT' : T ≤ |s.im| := by simp only [hT2] at h2; linarith
     have n0 := ne s (by simp only [hT2] at h2; linarith)
-    have y0 := abs_nonneg s.im
     have o1 : 1 ≤ (1 + |s.im|) ^ N := one_le_pow₀ (by linarith)
     have o2 : |s.im| ^ N ≤ (1 + |s.im|) ^ N := by gcongr; linarith
     have q0 : 0 ≤ |C2| * |C3| := by positivity
@@ -514,12 +508,10 @@ theorem continuation_polynomial_growth_in_strips {Z Zd aa bb G : ℂ → ℂ} {x
     have hb := abs_le.1 hs
     have b5 : ‖(aa s)⁻¹‖ ≤ K2 * Real.exp (K2 * s.im ^ 2) := by
       refine bd_sq (abs_nonneg _) ((c5 s hb.1 hb.2 hT').trans ?_)
-      have y0 := abs_nonneg s.im
       have e1 : Real.exp (C5 * |s.im|) ≤ Real.exp (|C5| * |s.im|) := Real.exp_le_exp.2 (by gcongr; exact le_abs_self C5)
       calc C5 * Real.exp (C5 * |s.im|) ≤ |C5| * Real.exp (C5 * |s.im|) := by gcongr; exact le_abs_self C5
         _ ≤ _ := by gcongr
     have b4 : ‖G s‖ ≤ |C4| * Real.exp (|C4| * s.im ^ 2) := (c4 s hs).trans (by
-      have y2 := sq_nonneg s.im
       have e1 : Real.exp (C4 * s.im ^ 2) ≤ Real.exp (|C4| * s.im ^ 2) := Real.exp_le_exp.2 (by gcongr; exact le_abs_self C4)
       calc C4 * Real.exp (C4 * s.im ^ 2) ≤ |C4| * Real.exp (C4 * s.im ^ 2) := by gcongr; exact le_abs_self C4
         _ ≤ _ := by gcongr)
@@ -527,7 +519,6 @@ theorem continuation_polynomial_growth_in_strips {Z Zd aa bb G : ℂ → ℂ} {x
     rw [div_eq_mul_inv, norm_mul]
     exact mul_exp_sq (abs_nonneg _) (by positivity) (norm_nonneg _) (norm_nonneg _) b4 b5
   have im_abs : ∀ s : ℂ, T2 ≤ s.im → |s.im| = s.im := fun s h => abs_of_nonneg (by simp only [hT2] at h; linarith)
-  have T2p : 0 < T2 := by simp only [hT2]; linarith
   obtain ⟨B1, P1⟩ := phragmenLindelof_half_strip_polynomial (F := F) (T := T2) (T' := T1) (C := C) (B := B) (N := N) X0 T10 (by simp only [hT2]; linarith)
     (dF.mono fun s hs => by
       have : T1 < s.im := hs
@@ -560,7 +551,6 @@ theorem continuation_polynomial_growth_in_strips {Z Zd aa bb G : ℂ → ℂ} {x
     linarith)
   have y0 := abs_nonneg s.im
   have o1 : 1 ≤ (1 + |s.im|) ^ N := one_le_pow₀ (by linarith)
-  have o3 : 0 ≤ (1 + Xr) ^ N := by positivity
   have fin : ∀ B' : ℝ, |B'| ≤ |B1| + |B2| → ‖F s‖ ≤ B' * (1 + Xr + |s.im|) ^ N →
       ‖F s‖ ≤ ((|B1| + |B2|) * (1 + Xr) ^ N + |b3|) * (1 + |s.im|) ^ N := fun B' hB h => by
     have a1 : (1 + Xr + |s.im|) ^ N ≤ (1 + Xr) ^ N * (1 + |s.im|) ^ N := by

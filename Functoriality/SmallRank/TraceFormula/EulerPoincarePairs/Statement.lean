@@ -230,7 +230,6 @@ theorem det_scalarExp_mul (s : ℝ) (g : RealGL2) : (dg s 0 * g).val.det = Real.
 theorem logDet_scalarExp_mul {g : RealGL2} (s : ℝ) (h : 0 < g.val.det) : ls (dg s 0 * g) = s + ls g := by
   rw [ls, ls, det_scalarExp_mul, Real.log_mul (Real.exp_pos s).ne' h.ne', Real.log_exp]
 theorem radialCoord_scalarExp_mul (s : ℝ) (g : RealGL2) : uu (dg s 0 * g) = uu g := by
-  have hd' := det_ne g
   have e : Real.exp (s / 2) ^ 2 = Real.exp s := by rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
   rw [uu, uu, qq_dg_mul, det_scalarExp_mul, norm_mul, Complex.norm_real, Real.norm_eq_abs, mul_pow, sq_abs, e,
     mul_div_mul_left _ _ (Real.exp_pos s).ne']
@@ -277,11 +276,9 @@ theorem continuous_realGL2_det : Continuous fun g : RealGL2 => g.val.det :=
   Continuous.matrix_det Units.continuous_val
 theorem cpp : Continuous pp := by
   unfold pp
-  have h := continuous_realGL2_entry
   fun_prop
 theorem continuous_antilinear_coeff : Continuous qq := by
   unfold qq
-  have h := continuous_realGL2_entry
   fun_prop
 def PositiveDeterminantSet : Set RealGL2 := {g | 0 < g.val.det}
 theorem isClopen_Pz : IsClopen PositiveDeterminantSet := by
@@ -443,8 +440,7 @@ theorem hasCompactSupport_profilePair {G : ℝ × ℝ → ℂ} (hG : IsContinuou
   obtain ⟨K, hK, hg⟩ := cmp R
   refine HasCompactSupport.intro hK fun g hgK => ?_
   by_cases hd : 0 < g.val.det
-  · have hu := radialCoord_nonneg hd
-    have : R < |ls g| ∨ R < uu g := by
+  · have : R < |ls g| ∨ R < uu g := by
       by_contra h0
       push Not at h0
       exact hgK (hg g hd h0.1 h0.2)
@@ -1004,15 +1000,9 @@ lemma profilePair_true_diagonalExp_mul_unipotent (G : ℝ × ℝ → ℂ) (s r x
       (Real.exp (s / 2) : ℂ) * ((Real.cosh r : ℂ) - (Real.exp r * x / 2 : ℝ) * I) := by
     rw [pp_dg_mul_nx, map_mul, map_add, map_mul, conj_ofReal, conj_ofReal, conj_ofReal, conj_I]
     ring
-  have hE : (Real.exp (s / 2) : ℂ) ≠ 0 := by exact_mod_cast (Real.exp_pos _).ne'
-  have hD : ((Real.cosh r ^ 2 + (Real.exp r * x / 2) ^ 2 : ℝ) : ℂ) ≠ 0 := by
-    have : 0 < Real.cosh r ^ 2 + (Real.exp r * x / 2) ^ 2 := by
-      have := Real.cosh_pos r
-      positivity
-    exact_mod_cast this.ne'
   rw [fG, if_pos (by rw [det_dn]; exact Real.exp_pos s), logDet_diagonalExp_mul_unipotent, radialCoord_diagonalExp_mul_unipotent, if_pos rfl, hc, pp_dg_mul_nx, nsq]
   congr 1
-  push_cast at hD ⊢
+  push_cast
   field_simp
 
 lemma Ab_of (f : RealGL2 → ℂ) (P : ℝ → ℂ) (s r : ℝ) (h : ∀ x, f (dg s r * nx x) = P (Real.exp r * x / 2)) :
@@ -1247,7 +1237,6 @@ lemma ab_int {k : ℝ → ℂ} (hk : Continuous k) (hs : HasCompactSupport k) (r
     continuous_iff_continuousAt.2 fun u => (tail_deriv hk hs u).continuousAt
   have hpos : ∀ t : ℝ, ((Real.cosh r ^ 2 + t ^ 2 : ℝ) : ℂ) ≠ 0 := fun t => by
     have : 0 < Real.cosh r ^ 2 + t ^ 2 := by
-      have := Real.cosh_pos r
       positivity
     exact_mod_cast this.ne'
   have hpos2 : ∀ t : ℝ, ((1 + (Real.sinh r ^ 2 + t ^ 2) : ℝ) : ℂ) ≠ 0 := fun t => by
@@ -1837,7 +1826,6 @@ theorem exists_cartan_decomposition_of_det_pos (g : RealGL2) (h : 0 < g.val.det)
   have hdet : g.val.det = A ^ 2 - B ^ 2 := det_eq_norm_sq_sub_norm_sq g
   set s := ls g with hs
   set D := Real.exp (s / 2) with hD
-  have hDpos : 0 < D := Real.exp_pos _
   have hD2 : D ^ 2 = g.val.det := by
     rw [hD, ← Real.exp_nat_mul, show ((2 : ℕ) : ℝ) * (s / 2) = s by push_cast; ring, hs, ls, Real.exp_log h]
   set w := √(uu g) with hw
@@ -1845,7 +1833,6 @@ theorem exists_cartan_decomposition_of_det_pos (g : RealGL2) (h : 0 < g.val.det)
     rw [uu]; positivity
   have hw2 : w ^ 2 = B ^ 2 / g.val.det := by
     rw [hw, Real.sq_sqrt huu, uu]
-  have hw0 : 0 ≤ w := Real.sqrt_nonneg _
   set r := Real.arsinh w with hr
   have hsinh : Real.sinh r = w := Real.sinh_arsinh w
   have hDw : D * w = B := by
@@ -1857,7 +1844,7 @@ theorem exists_cartan_decomposition_of_det_pos (g : RealGL2) (h : 0 < g.val.det)
       rw [mul_pow, Real.cosh_sq, hsinh, hw2, hD2]
       field_simp
       linarith
-    exact (sq_eq_sq₀ (by have := Real.cosh_pos r; positivity) hA0).1 h1
+    exact (sq_eq_sq₀ (by positivity) hA0).1 h1
   have hE1 : Real.exp (s / 2 + r) = A + B := by
     rw [Real.exp_add, ← hD, ← Real.cosh_add_sinh r, hsinh, mul_add, hcosh, hDw]
   have hE2 : Real.exp (s / 2 - r) = A - B := by

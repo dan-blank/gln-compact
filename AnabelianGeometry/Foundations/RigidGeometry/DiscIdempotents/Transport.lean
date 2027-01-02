@@ -68,9 +68,6 @@ theorem LtL_SyN_A_main (hs : Function.Surjective π) (hπe : ∀ x, π x = 0 ↔
   obtain ⟨v₁, hv₁K, hv₁π⟩ := exists_lift_of_mem_systemKernel π e hs hπe he1 E1 _ hw1
   have hv₁e : c e * CoeffCombination c g v₁ = c e * CoeffCombination c g s₁ := (hP v₁ s₁).1 (funext hv₁π)
   obtain ⟨y', hy'Z, hy'⟩ := T12 v₁ ((hE1 v₁).1 hv₁K)
-  have hεy : c e * CoeffCombination c g y' = CoeffCombination c g y' := by
-    rw [hy']; calc c e * (c e * γi * CoeffCombination c g v₁) = (c e * c e) * γi * CoeffCombination c g v₁ := by ring
-      _ = _ := by rw [hεε]
   have h0 : ∀ v : I → Pk, c e * CoeffCombination c g v = 0 → (fun p => π (v p)) = 0 := by
     intro v hv
     have := (hP v (fun _ => 0)).2 (by rw [hv, coeffCombination_zero, mul_zero])

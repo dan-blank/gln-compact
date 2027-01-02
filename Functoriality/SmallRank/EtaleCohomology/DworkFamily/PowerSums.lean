@@ -693,10 +693,6 @@ theorem DworkFamily.G.js : DworkFamily.G.T.WeightedAffineCountEqJacobiCount := b
   have hm0 : (m : Ql l) ≠ 0 := by
     rw [← map_natCast j m]
     exact (map_ne_zero j).2 (Nat.cast_ne_zero.2 (NeZero.ne m))
-  have hQ0 : (Q : Ql l) - 1 ≠ 0 := by
-    have : (Q : Qb) - 1 ≠ 0 := sub_ne_zero.2 (by exact_mod_cast hQ.ne')
-    have := (map_ne_zero j).2 this
-    rwa [map_sub, map_natCast, map_one] at this
   rw [fermatJacobiTwistedCount_eq a P Q η hmP hη, map_mul, map_inv₀, map_mul, map_pow, map_natCast, map_sub, map_natCast,
     map_one, map_sum, mul_inv, ← mul_assoc, ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ hm0), one_mul,
     Finset.mul_sum]
@@ -1118,7 +1114,6 @@ lemma conj_inv {c : G} (hc : PolarisedDeformation.GreenbergWilesCohomology.Conj 
   rw [h, map_inv₀]
   have h1 : φ z ^ m = 1 := by rw [← map_pow, hz, map_one]
   have h2 : ‖φ z‖ = 1 := Complex.norm_eq_one_of_pow_eq_one h1 (NeZero.ne m)
-  have h3 : φ z ≠ 0 := fun e => by simp [e] at h2
   refine eq_inv_of_mul_eq_one_left ?_
   rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, h2]
   simp

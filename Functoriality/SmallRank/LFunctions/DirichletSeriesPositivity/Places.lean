@@ -385,7 +385,6 @@ theorem traceLower5 : TraceLowerBoundRankLeFive := by
     refine le_max_of_le_left ?_
     have b := low α (trPow T1 1)
     rw [trPow_cons, pow_one]
-    have c : ‖α‖ / 2 ≤ ‖α + trPow T1 1‖ := by linarith
     nlinarith
   · obtain ⟨β, hb, hβ⟩ := Multiset.countP_pos.1 (Nat.pos_of_ne_zero h0)
     obtain ⟨T2, rfl⟩ := Multiset.exists_cons_of_mem hb

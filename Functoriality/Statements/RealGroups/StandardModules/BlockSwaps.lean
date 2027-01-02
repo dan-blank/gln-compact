@@ -210,7 +210,7 @@ theorem dj (h : ∀ i, Fintype.card (β.B i) = (a i).1.dim) : ∀ p ∈ AA β, �
   have y' : β.blk q.a = β.blk q.b := y
   have hp := p.h; have hq := q.h
   refine ⟨fun e => ne (adj_ext e), fun e => ?_, fun e => ?_, fun e => ne (adj_ext (Fin.ext (by
-    have := congrArg Fin.val e; omega)))⟩
+    omega)))⟩
   · exact three h (x := q.a) (y := q.b) (z := p.b) y' (by rw [y', ← e, x']) (by omega) (by rw [← e]; omega)
   · exact three h (x := p.a) (y := p.b) (z := q.b) x' (by rw [x', e, y']) (by omega) (by rw [e]; omega)
 end InducedModule.Flat

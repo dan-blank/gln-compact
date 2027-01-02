@@ -31,7 +31,6 @@ theorem spectral_side_dyadic_estimate (hB : B.toPlaces.HasBoundedNormMultiplicit
   obtain ⟨Kt, hKt0, hKt⟩ := triv_block B.toPlaces hB M s ε (by linarith) hε
   obtain ⟨Ks, hKs0, hKs⟩ := sum_bound B.toPlaces hB M s ε hε (by linarith)
   have hκ' : 0 < s - 1 - ε - w := by linarith
-  have hr' : (2 : ℝ) ^ (-(s - 1 - ε - w)) < 1 := Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)
   refine ⟨max (Kt / (1 - (2 : ℝ) ^ (-(s - 1 - ε - w)))) Ks, le_max_of_le_right hKs0, ?_⟩
   intro i hprob hLen hmeas hmono mw A hA hΨ hx a ha haS ω hω Y₀ hY₀ hωY
   have hsumg : ∀ g, Summable (fun μ => ‖mono a μ * cfn W i μ g‖) := fun g =>

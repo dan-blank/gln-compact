@@ -76,8 +76,6 @@ theorem zpow_fix {s : PadicAbsoluteGaloisGroup₂ p} {y : PadicAlgCl p} (h : s y
     induction n with
     | zero => simp
     | succ n ih => rw [pow_succ', AlgEquiv.mul_apply, ih, h]
-  have hi : s⁻¹ y = y := by
-    rw [AlgEquiv.aut_inv, AlgEquiv.symm_apply_eq]; exact h.symm
   rcases k with n | n
   · simpa using hn n
   · rw [zpow_negSucc, AlgEquiv.aut_inv, AlgEquiv.symm_apply_eq, hn]

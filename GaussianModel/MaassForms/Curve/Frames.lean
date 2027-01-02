@@ -165,7 +165,7 @@ theorem about (ψ : Profile G) : Uniform (.range (ψ.about : P → _)) := by
       fun v _ => ContinuousAt.eventually_lt (by fun_prop) continuousAt_const (by simpa)] with u m h
     rintro _ ⟨x, rfl⟩ y
     have r (v) : (u⁻¹ • ψ) v ≤ (ψ + ε • χ) v ∧ ψ v ≤ (u⁻¹ • ψ + ε • χ) v := by
-      have := e u m v; have := e₁ v; have := ψ.nonneg v; have := ψ.nonneg (u * v); have := mul_nonneg p.le (χ.nonneg v)
+      have := ψ.nonneg v; have := ψ.nonneg (u * v); have := mul_nonneg p.le (χ.nonneg v)
       simp only [translate_apply, inv_inv, smul_eq_mul, Divisor.add_apply, Divisor.smul_apply, max_eq_left p.le]
       by_cases z : χ v = 1
       · have := abs_lt.1 (h v (subset_tsupport χ (by simp [z]))); rw [z]; constructor <;> linarith

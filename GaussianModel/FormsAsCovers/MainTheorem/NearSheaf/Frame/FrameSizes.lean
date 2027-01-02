@@ -32,7 +32,6 @@ theorem eventually_total : ∀ᶠ x in large, letI D := ∑ i, (1 : ℝ) • par
   refine (eventually_large 2).mono fun x l => ?_
   have a := (plus_legs C).1.2; have b := (plus_legs C).2.2
   have le : majorant ∘ C.place 0 + majorant ∘ C.place 1 + (x.N • C.pencils + x.w • C.slow ∘ C.place 0) ≤ ∑ i, (1 : ℝ) • parts C i x := by
-    have := add_nonneg a b
     simp only [Fin.sum_univ_four, parts, Matrix.cons_val, lines, one_smul]
     grw [← l.2.1]; any_goals exact le_sup_right
     exact fun q => le_of_eq (by simp only [Choices.pencils, Choices.points, Choices.farPoints, Pi.add_apply, Pi.smul_apply, Pi.sup_apply, Function.comp, smul_eq_mul, Pi.zero_apply]; ring)

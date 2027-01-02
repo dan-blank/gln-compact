@@ -105,7 +105,6 @@ theorem young {b H θ r ρ : ℝ} (hb : 0 ≤ b) (hH : 1 ≤ H) (h0 : 0 < θ) (h
   have hH0 : 0 < H := by linarith
   have h1θ : 0 < 1 - θ := by linarith
   set w := (r * θ + ρ) / (1 - θ) with hw
-  have hwn : 0 ≤ w := by positivity
   by_cases hc : b ≤ H ^ (-w)
   · have : b ^ (1 - θ) ≤ (H ^ (-w)) ^ (1 - θ) := Real.rpow_le_rpow hb hc h1θ.le
     rw [← Real.rpow_mul hH0.le] at this
@@ -164,10 +163,6 @@ theorem tcB {f : ℂ → ℂ} {c : ℂ} {R K b : ℝ} (hf : Differentiable ℂ f
     have htθ : t ≤ θ := by
       rw [ht, hθ, hRR]
       refine div_le_div_of_nonneg_right (Real.log_le_log (by positivity) (by linarith)) (hL5.trans hLR).le
-    have ht0 : 0 ≤ t := by
-      rw [ht, hRR]
-      refine div_nonneg (Real.log_nonneg ?_) (hL5.trans hLR).le
-      rw [le_div_iff₀ (by norm_num)]; linarith
     refine key.trans ?_
     have e1 : A ^ (1 - t) = A ^ (1 - θ) * A ^ (θ - t) := by
       rw [← Real.rpow_add' hA0 (by linarith)]; congr 1; ring
@@ -259,7 +254,6 @@ theorem auxiliary_statement : ∀ c : ℝ, ∃ R : ℝ, ∀ r : ℕ, ∃ η₀ :
   have hc' : 1 ≤ c' := by have := abs_nonneg c; linarith
   set R : ℝ := (5 : ℝ) ^ (1 + 2 * c') / 2 with hRdef
   have h2R : 2 * R = (5 : ℝ) ^ (1 + 2 * c') := by rw [hRdef]; ring
-  have hL5 : 0 < Real.log 5 := Real.log_pos (by norm_num)
   have hlog : Real.log (2 * R) = (1 + 2 * c') * Real.log 5 := by
     rw [h2R, Real.log_rpow (by norm_num)]
   have h125 : (125 : ℝ) ≤ 2 * R := by
@@ -274,7 +268,6 @@ theorem auxiliary_statement : ∀ c : ℝ, ∃ R : ℝ, ∀ r : ℕ, ∃ η₀ :
   have hθ1 : θ < 1 := by
     rw [hθ, div_lt_one (by positivity)]; linarith
   refine ⟨R, fun r => ⟨r / c' + 4, fun η hη x ρ' hρ0 hρ Y _ ν κ D H I B C hκ hD hH hB hI hy hint => ?_⟩⟩
-  have hc0 : 0 < c' := by linarith
   have hη4 : 4 ≤ η := by
     have : 0 ≤ (r : ℝ) / c' := by positivity
     linarith
@@ -335,9 +328,6 @@ theorem auxiliary_statement : ∀ c : ℝ, ∃ R : ℝ, ∀ r : ℕ, ∃ η₀ :
     have hH0 : 0 < H y := by linarith
     by_cases hk : κ y = 0
     · simp only [hk, zero_mul, norm_zero]; positivity
-    have hk' : 0 < ‖κ y‖ := norm_pos_iff.2 hk
-    have hP : 0 < P y := add_pos (Real.rpow_pos_of_pos hD0 _) (Real.rpow_pos_of_pos hD0 _)
-    have hHη : 0 < H y ^ η := Real.rpow_pos_of_pos hH0 _
     have hw : 0 < ‖κ y‖ * P y * H y ^ η := by positivity
     have hBf : B₁ y + B₂ y ≠ ∞ := by
       intro h
@@ -379,7 +369,6 @@ theorem auxiliary_statement : ∀ c : ℝ, ∃ R : ℝ, ∀ r : ℕ, ∃ η₀ :
       rw [Complex.norm_cpow_eq_rpow_re_of_pos hD0]
       exact rpow_between hD0 (by rw [ha]; linarith [hre'.1]) (by rw [hb]; linarith [hre'.2])
     have h7 : (E y).toReal = ‖κ y‖ * P y * H y ^ η * bb + ‖κ y‖ * P y * H y ^ (-ρ') := by
-      have hHρ : 0 ≤ H y ^ (-ρ') := hHa y _
       simp only [E]
       rw [ENNReal.toReal_add (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hBf) ENNReal.ofReal_ne_top,
         ENNReal.toReal_mul, ENNReal.toReal_ofReal hw.le, ENNReal.toReal_ofReal (by positivity)]
@@ -729,10 +718,6 @@ theorem tcG {f : ℂ → ℂ} {r₁ r' r₂ K b : ℝ} (h1 : 0 < r₁) (h2 : r�
     have htθ : t ≤ θ := by
       rw [ht, hθ]
       refine div_le_div_of_nonneg_right (Real.log_le_log (div_pos (by linarith) h1) (by gcongr)) hL3.le
-    have ht0 : 0 ≤ t := by
-      rw [ht]
-      refine div_nonneg (Real.log_nonneg ?_) hL3.le
-      rw [le_div_iff₀ h1]; linarith
     refine key.trans ?_
     have e1 : A ^ (1 - t) = A ^ (1 - θ) * A ^ (θ - t) := by
       rw [← Real.rpow_add' hA0 (by linarith)]; congr 1; ring
@@ -775,9 +760,6 @@ theorem hartogs {a : ℕ → ℂ → ℂ} {R r M₀ B₀ R' S : ℝ} (hr : 0 < r
   obtain ⟨N, hN1, hN⟩ := unif_small (a := a) (r := r) (M₀ := M₀) (B₀ := B₀) hr (fun n => (hd n).mono hrb) hM hB
     (fun n τ hτ => hb n τ (hrb hτ)) hs hT1
   refine ⟨N * M₀, fun n τ hτ => ?_⟩
-  have hM0 : 0 < M₀ := by linarith
-  have hB0 : 0 < B₀ := by linarith
-  have hS0 : 0 < S := by linarith
   have hN0 : 0 < N := by linarith
   have hcl : closedBall (0 : ℂ) R₂ ⊆ ball 0 R := closedBall_subset_ball h2R
   have hτ1 : ‖τ‖ ≤ R₁ := hτ.trans (le_max_left _ _)
@@ -1178,7 +1160,6 @@ theorem key {X Y : Multiset (ℤ × ℂ)} (h : ∀ y ∈ Y, |y.2.re| < 1 / 2) (h
   have l2 : (y'.1 : ℝ) + 1 ≤ x.1 := by exact_mod_cast lt_of_le_of_ne (mx y' hy') c'
   have r1 := congrArg Complex.re e
   have r2 := congrArg Complex.re e'
-  have d2 : ((2 : ℂ)).re = 2 := rfl
   simp only [Complex.add_re, Complex.sub_re, Complex.div_ofNat_re, Complex.intCast_re] at r1 r2
   have b1 := abs_lt.1 (h y hy)
   have b2 := abs_lt.1 (h y' hy')

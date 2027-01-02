@@ -29,7 +29,6 @@ theorem roots_le {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] (hMSd : 
 
 theorem main (hT : ArtinGalois.AutomorphicAnalyticInputs.Tree) (hMSd : ArtinGalois.PW.MSd) : ArtinGalois.EulerProductComparison.I3 := by
   intro k _ _ a ε r hL R
-  have hcR : (0 : ℝ) < (R : ℝ) ^ 2 + 1 := by positivity
   set c : ℝ := 1 / ((R : ℝ) ^ 2 + 1) with hc_def
   have hc : 0 < c := by positivity
   have hy1 : (2 : ℝ) ^ (-c) < 1 := Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)

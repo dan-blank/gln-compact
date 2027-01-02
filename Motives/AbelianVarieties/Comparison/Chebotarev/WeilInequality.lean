@@ -90,7 +90,7 @@ theorem upper (on : ∀ γ t, ∃ z, Z.pos z = t ∧ c z = γ) {M : ℝ} (one : 
   have hH : H.Nonempty := Finset.nonempty_iff_ne_empty.2 (by rintro rfl; norm_num at hu)
   obtain ⟨a0, a1⟩ := frac A
   obtain ⟨-, η1⟩ := frac H
-  have η0 : (0 : ℝ) < H.card / Fintype.card G := have := hH.card_pos; by positivity
+  have η0 : (0 : ℝ) < H.card / Fintype.card G := by positivity
   let I (B : Finset G) := B.map (Equiv.inv G).toEmbedding
   have mem (B : Finset G) (z : Z) : z ∈ c ⁻¹' (I B) ↔ (c z)⁻¹ ∈ B := by simp [I]
   have i : 1 / 4 + δ ∈ Ioc (0 : ℝ) (1 / 2) := ⟨by linarith, by linarith⟩

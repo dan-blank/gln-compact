@@ -27,7 +27,6 @@ theorem sqrt_errors_le (hK : K.Nums) :
   have hsq : (36 : ℝ) * K.ρ₀ ≤ K.er 60 ^ 2 := by
     have h6 := Real.sq_sqrt hρ0
     nlinarith [Real.sqrt_nonneg (K.ρ₀ : ℝ)]
-  have hη := K.S.η_pos
   have hη1 := hK.eta_le_one
   have hkE : 0 ≤ K.k * K.er 60 / 3 := by positivity
   refine ⟨Real.sqrt_le_iff.2 ⟨hkE, ?_⟩, Real.sqrt_le_iff.2 ⟨hkE, ?_⟩⟩
@@ -56,7 +55,6 @@ theorem sqrt_errors_le (hK : K.Nums) :
           gcongr
         _ = (K.Q : ℝ) ^ 122 * K.er 60 ^ 2 := by rw [e122]
         _ ≤ K.k * K.er 60 ^ 2 := by gcongr
-    have hk0 : (0 : ℝ) ≤ K.k := by positivity
     calc 2 * K.k * (n * K.S.κ) = K.k * (18 * (n * K.S.κ)) / 9 := by ring
       _ ≤ K.k * (K.k * K.er 60 ^ 2) / 9 := by gcongr
       _ = (K.k * K.er 60 / 3) ^ 2 := by ring
@@ -88,7 +86,6 @@ theorem lost_le (hK : K.Nums) :
     nlinarith
   have h2 : 2 * K.k * (5 * K.J) ≤ K.μ / 2 := by
     have : (K.k : ℝ) * K.J ≤ K.ρ * K.D₀ := by
-      have hJ := hK.J_pos
       nlinarith
     nlinarith
   linarith
@@ -108,7 +105,6 @@ theorem curveRpOf : TranslateCurveRepOf := by
   have hsum : ∑ v, A.D (g v • y) = K.k * A.D y := by simp [hzD]
   refine ⟨C, hsum, fun s hs hsN => ?_⟩
   have hJ := hK.one_le_J
-  have hD₀ := hK.D₀_pos
   have hJD := hK.low.2.2.1
   have hρ1 : (1 : ℝ) ≤ K.ρ := by exact_mod_cast hK.one_le_rho
   have hkρ' : (K.k : ℝ) * K.ρ₀ ≤ K.ρ := by exact_mod_cast hkρ

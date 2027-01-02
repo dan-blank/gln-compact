@@ -589,7 +589,6 @@ theorem fam : CurveFamilyExistence := by
   have x3 : x ≠ 3 := fun e => hx (by rw [e, c3])
   have y2 : c x ≠ 2 := fun e => x2 (by rw [← hcc x, e, c2])
   have y3' : c x ≠ 3 := fun e => x3 (by rw [← hcc x, e, c3])
-  have t23 : (2 : F) ≠ 3 := by norm_num
   have hinj : Function.Injective ![(2 : F), 3, x, c x] := by
     intro i j e
     fin_cases i <;> fin_cases j <;> first

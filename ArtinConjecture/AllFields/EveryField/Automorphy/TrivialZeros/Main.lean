@@ -18,7 +18,6 @@ theorem eventually_conditionSolutionIdeal_le₂ (B : Bases O A) : ∀ᶠ S in fa
   (Lo.eventually_far_un (B.isBase 0 (2 * D.b + 2 * D.b + 1))).mono fun _ U => (U.isLocus (Lo.par_z (by omega)) (Lo.z_core.trans U.core)).min.1.2
 
 theorem eventually_mostly_tests_zeta {ζ : OrdinaryEigenvalueData 𝔜} {V} (ok : Ok C ζ.toKind) (H : Auto C B 𝔈 ζ V) : ∀ᶠ S in high A, CriticalPoints₂.Mostly fun v₀ : _ →ₐ[O] C => ζ.HasTestPoints S B V v₀ := by
-  have s : IsSeg D 0 (2 * D.b) 0 := ⟨dvd_zero _, dvd_rfl, dvd_zero _, by omega⟩
   have lv : ∀ᶠ S in far A, D.IsLevel A.set S := eventually_map.2 (.of_forall fun S => S.2)
   choose σ hσ using fun u : {u : DistinguishedWildPrimes D // up u.1.1 = ζ.dual} => exists_site C B 𝔈 ok u.2
   filter_upwards [eventually_all.2 fun u => H.crit (σ u), eventually_all.2 fun u => H.ord (σ u),

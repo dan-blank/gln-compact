@@ -41,7 +41,6 @@ theorem quadratic_step_prescribed_character (hPl : Places) (hSF : SplitF) : Quad
   have := hQ
   let t := placeUnderMaximalIdeal₃ (kp k) Q
   have ht : t ∉ insert (uv t₀) ((B ∪ U).image uv) := (@hB' Q hQ hQB).1
-  have tsp : SplitAt Q (kp k) k := fun g hg => Gal_anti hXN' (hQs hg)
   let S' : Finset (Pl (kp k)) := insert t (Rn.image uv)
   have h₀S' : uv t₀ ∉ S' := fun h => by
     rcases Finset.mem_insert.1 h with e | h

@@ -97,7 +97,6 @@ theorem dict (C : Ctx F W) {𝔯 : Rings p W} {B : Blk n M C.D.K} (𝔫 : NeatLe
         ∀ z, ((C.D.stageCharacter₂ y i (.last n) (part (C.D.lev C.S i.2) z) : (𝔯.R i.1)ˣ) : 𝔯.R i.1) -
           ((χS i (part (C.D.lev C.S i.2) z) : (𝔯.R i.1)ˣ) : 𝔯.R i.1) ∈ Ideal.span (Set.range (gens C y uS i)) := by
   classical
-  have hp : p.Prime := Fact.out
   obtain ⟨D⟩ := nonempty_stageUnitBasis C pos ok tors ha ind
   obtain ⟨X⟩ := nonempty_stageCharacters C pos ok tors ha D
   have polarization_condition := exists_polar_stage_approximants C pos ok tors ha D X

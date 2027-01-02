@@ -83,8 +83,7 @@ theorem bound (h : Means F β) (h' : Means S β') (hm : 1 ≤ m) : artin (WeilGr
   have c := (s_mass s_codim p 2 F β t.hf h).2.1
   have k : (m + 1 : ℝ) - β'.card ≤ m * (2 - β.card) := by
     obtain c | c | c : β.card = 0 ∨ β.card = 1 ∨ β.card = 2 := by omega
-    · have : (0 : ℝ) ≤ β'.card := by positivity
-      simp [c]; linarith
+    · simp [c]; linarith
     · have := t.inl.one_le Fields.isCompact_inertia (mt (mean_zero t.hf h).1 (by rintro rfl; simp at c))
       have : (1 : ℝ) ≤ β'.card := by
         exact_mod_cast Multiset.card_pos.2 fun z => by rw [(mean_zero t.hS h').2 z] at this; norm_num at this
@@ -98,7 +97,6 @@ theorem bound (h : Means F β) (h' : Means S β') (hm : 1 ≤ m) : artin (WeilGr
 theorem none (γ) : 1 < artin (WeilGroup.inertia p) F 0 ∧ artin (WeilGroup.inertia p) δ γ < artin (WeilGroup.inertia p) F 0 := by
   have := swan_det_le t
   have := swan_nonneg t.hf
-  have : (0 : ℝ) ≤ γ.card := by positivity
   simp only [artin, t.hδ.map_one, t.hf.map_one, natCast_re, Multiset.card_zero]
   push_cast
   constructor <;> linarith

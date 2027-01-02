@@ -13,7 +13,6 @@ theorem ord_eq_P' {X : Multiset (ℤ × ℂ)} (hX : Ok X) {t : ℂ} (ht : t.re <
   refine congrArg Multiset.sum (Multiset.map_congr rfl fun x hx => ?_)
   have b := abs_lt.1 (hX x hx).1
   have c := one_le_abs (hX x hx).2
-  have c' : (1 : ℝ) ≤ x.1.natAbs := by exact_mod_cast (hX x hx).2
   have : pole (1 - t - x.2 + (x.1.natAbs : ℂ) / 2) = 0 := pole_of_pos (by simp; linarith)
   rw [this, sub_zero]
 theorem P_eq_zero' {X : Multiset (ℤ × ℂ)} (hX : Ok X) {t : ℂ} (ht : 1 / 2 ≤ t.re) : P X t = 0 := by
@@ -22,7 +21,6 @@ theorem P_eq_zero' {X : Multiset (ℤ × ℂ)} (hX : Ok X) {t : ℂ} (ht : 1 / 2
   obtain ⟨x, hx, rfl⟩ := Multiset.mem_map.1 ha
   have b := abs_lt.1 (hX x hx).1
   have c := one_le_abs (hX x hx).2
-  have c' : (1 : ℝ) ≤ x.1.natAbs := by exact_mod_cast (hX x hx).2
   exact pole_of_pos (by simp [yv]; linarith)
 theorem core' {X Y : Multiset (ℤ × ℂ)} (hX : Ok X) (hY : Ok Y) {C : ℂ} (hC : C ≠ 0)
     (e : BaseChangeAndInduction.MeromorphicEq (gR X) fun s => C * gR Y s) : X.map yv = Y.map yv := by

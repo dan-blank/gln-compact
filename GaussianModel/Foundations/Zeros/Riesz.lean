@@ -20,7 +20,6 @@ theorem linear_of_additive {f : ℝ → ℝ} (add : ∀ s ≥ 0, ∀ t ≥ 0, f 
     have h1 := mono _ _ (Nat.cast_nonneg _) a; have h2 := mono _ _ q b
     have e := nat ⌊k * t⌋₊ 1 zero_le_one; rw [mul_one] at e
     rw [add _ (Nat.cast_nonneg _) _ zero_le_one] at h2; rw [e, nat k t p] at h1 h2
-    have := n 1 zero_le_one
     rcases abs_cases (f t - t * f 1) with h | h <;> rw [h.1] <;> nlinarith
   by_contra ne
   obtain ⟨k, h⟩ := exists_lt_nsmul (abs_pos.2 (sub_ne_zero.2 ne)) (f 1)

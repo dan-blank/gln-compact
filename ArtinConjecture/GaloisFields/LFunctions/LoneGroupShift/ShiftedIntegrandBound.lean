@@ -61,7 +61,6 @@ theorem norm_shiftedIntegrand_le (X : Ctx W c i e₁ M a₀ med lg) (hκ : ∀ a
   have hbd : ∀ a, Bdd W c i (ξ a) := fun a => bdd_pt X.ax hs (hκ a) _
   have hre : ∀ a a', |(gam W i d l w z.1 a a').re| ≤ 1 ∧ |(α a).re| ≤ 1 := gam_re X l hw1 hw2 z.1
   obtain ⟨hoL, hoM⟩ := other_legs_notMem_comp hl
-  have hb0 : 0 ≤ b := by linarith
   have hbb : b ≤ 2 * b := by linarith
   have h2 : 1 ≤ 2 * b := by linarith
   have hm' : Fintype.card (Fin m) ≤ c.R := by simpa using hm
@@ -115,7 +114,6 @@ theorem norm_shiftedIntegrand_le (X : Ctx W c i e₁ M a₀ med lg) (hκ : ∀ a
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast hm) (by positivity)
-  have hKm : 0 ≤ Km := (norm_nonneg _).trans hK
   unfold FlippedIntegrand diagramIntegrand
   simp only [integral_prod_members_eq_one X, mul_one, norm_mul]
   calc _ ≤ (2 * b) ^ (c.R * c.R) * (2 * b) ^ c.R * b ^ c.R * q ^ nB * (b ^ c.R * ∏ a, (rho W (κ a))⁻¹) * Km := by

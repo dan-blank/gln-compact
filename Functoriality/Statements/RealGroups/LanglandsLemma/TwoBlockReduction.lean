@@ -26,7 +26,6 @@ def two (j l : ℕ) (hj : 0 < j) (hl : 0 < l) : SymplecticTransfer.Blocks (j + l
   r := 2
   blk := tb j l
   mono := fun x y h => by
-    have h' : x.val ≤ y.val := h
     unfold tb
     split_ifs <;> first | exact le_rfl | omega
   surj := fun i => by

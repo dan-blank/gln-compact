@@ -39,7 +39,6 @@ theorem abs_share_le (l : f.lines.Within T h) (l' : f.lines.Within T h') {x : �
   induction (univ : Finset ι) using cons_induction with
   | empty => simp
   | cons i s _ ih =>
-  have x0 := (abs_nonneg _).trans (near i)
   rw [prod_cons, prod_cons, card_cons]
   refine (abs_sub_le _ (f.lines.breadth i h' / (T : ℕ) * ∏ i ∈ s, f.lines.breadth i h / (T : ℕ)) _).trans ?_
   grw [← mul_sub, ← sub_mul, abs_mul, abs_mul, one l', ih, abs_prod, prod_le_one₀ (fun _ _ => abs_nonneg _) fun i _ => one l i, ← sub_div,

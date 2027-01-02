@@ -91,7 +91,7 @@ theorem s_trace (hil : HilbertPeterssonConvolutionStatement) (dec : St_dec) (pro
       ((hB _ (hser w hw _).2.2.2.2.2).trans (le_abs_self _)) (nrm_nonneg _) (abs_nonneg _))) (mass_nonneg _)
   have mom := moments (S := S) (K := K) (c := only w c) hz (ι := {j // 1 ≤ j ∧ Shift j (T j)}) (φ := fun j => ψ j)
     (M := fun j => Real.exp (C₁ * (4 * j.1 : ℕ)) * nrm (Ψ j)) (fun j => (dΨ j).1) fun β hβ => (hK K β m₀ hβ).imp fun C h j =>
-      (h (4 * j.1) (by have := j.2.1; omega) _ _ (dΨ j) (lΨ j j.2.2)).imp fun J e => ⟨e.1, fun s hs F => (e.2.2 s hs F).trans_eq (mul_assoc _ _ _)⟩
+      (h (4 * j.1) (by omega) _ _ (dΨ j) (lΨ j j.2.2)).imp fun J e => ⟨e.1, fun s hs F => (e.2.2 s hs F).trans_eq (mul_assoc _ _ _)⟩
   have hJ : ∀ᶠ j : ℕ in atTop, ∃ J : Class (r + 1) → ℂ → ℂ, ∀ σ, Cont (zI S K (only w c) (sm β (ψ j σ))) (J σ) := by
     obtain ⟨C₀, h₀⟩ := hK K β m₀ n₁.1
     filter_upwards [hT, eventually_ge_atTop 1] with j h j1

@@ -60,7 +60,7 @@ theorem centreMirabolic_mul_blockEmbed₂ {R : Type} [CommRing R] {m : ℕ} {A :
   refine Finset.sum_eq_zero fun c _ => ?_
   by_cases hc : c.val < m
   · rw [hA c hc, zero_mul]
-  · have : c = Fin.last m := Fin.ext (by have := c.isLt; simp; omega)
+  · have : c = Fin.last m := Fin.ext (by simp; omega)
     rw [this, up_last x b hb, mul_zero]
 
 variable {k : Type} [Field k] [NumberField k] {m : ℕ}

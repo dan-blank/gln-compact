@@ -67,7 +67,6 @@ private theorem separate_arch : ∀ᶠ M : ℕ in divisible, ∃ u : Module.Free
     simp [mul_comm y.1, show trace (x * y.1) = 0 from congr($this y.1)]
   filter_upwards [large 1, large C, large (2 * ‖L.toContinuousLinearMap‖), eventually_all.2 fun k => large ‖RankinSelbergTheory.bR K k‖]
     with M h1 h2 h3 h4
-  have pos : (0 : ℝ) < M := by linarith
   refine ⟨fun k => ((M : ℝ) ^ 2)⁻¹ • RankinSelbergTheory.bR K k, fun k => ?_, fun x up low => ?_⟩
   · rw [norm_smul, norm_of_nonneg (by positivity), inv_mul_le_iff₀ (by positivity)]; nlinarith [h4 k]
   obtain ⟨k, hk⟩ : ∃ k, ((M : ℝ) ^ 2)⁻¹ < |L x.1 k| := by

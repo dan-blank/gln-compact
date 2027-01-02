@@ -176,8 +176,6 @@ private theorem num_height {C t l k R₀ X : ℝ} (C0 : 0 ≤ C) (hC : 198 * C �
 private theorem num_arg {t l J H k R₀ : ℝ} (t1 : 1 ≤ t) (tl : t ^ 6 ≤ l) (l6 : 10 ^ 6 ≤ l) (lJ : l ^ 20 ≤ J)
     (hH : H ≤ 9 * J ^ 10) (k0 : 0 ≤ k) (hk : k ≤ 2 * l) (R0 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
     2 * H * (k * R₀) ≤ J ^ 11 := by
-  have t0 : 0 ≤ t := by linarith
-  have l0 : 0 ≤ l := by linarith
   have t2 : t ^ 2 ≤ l := le_trans (pow_le_pow_right₀ t1 (by norm_num)) tl
   have hkR : k * R₀ ≤ 6 * l ^ 3 := by
     calc k * R₀ ≤ (2 * l) * (3 * l * t ^ 2) := mul_le_mul hk hR R0 (by positivity)
@@ -217,7 +215,6 @@ private theorem num_eps {l k : ℝ} (l6 : 10 ^ 6 ≤ l) (k0 : 0 ≤ k) (hk : k �
   have x0 : 0 < l⁻¹ := inv_pos.2 l0
   have x1 : l⁻¹ ≤ 1 / 10 := by rw [inv_le_comm₀ l0 (by norm_num)]; linarith
   have kx : k * l⁻¹ ≤ 2 := by rw [← div_eq_mul_inv, div_le_iff₀ l0]; linarith
-  have kx0 : 0 ≤ k * l⁻¹ := by positivity
   have hx2 : l⁻¹ ^ 2 ≤ 1 / 100 := by nlinarith
   have a1 : l⁻¹ ^ 5 ≤ l⁻¹ ^ 3 / 100 := by
     have := mul_le_mul_of_nonneg_left hx2 (pow_pos x0 3).le
@@ -271,7 +268,6 @@ theorem stateStep_of (hExistsNodes : ExistsNodes) (hPrimeNumbers : PrimeNumbers)
   have l1 : (1 : ℝ) ≤ s.lam := by linarith only [l6]
   have J20 : s.lam ^ 20 ≤ s.J := (pow_le_pow_right₀ l1 (by norm_num)).trans lJ
   have J1 : (1 : ℝ) ≤ s.J := (one_le_pow₀ l1).trans J20
-  have lJ1 : s.lam ≤ s.J := (le_self_pow₀ l1 (by norm_num)).trans J20
   have hJ2 : 2 * s.lam ≤ s.J := by
     have : 2 * s.lam ≤ s.lam ^ 20 := by
       calc 2 * s.lam ≤ s.lam * s.lam := by gcongr; linarith only [l6]
@@ -420,7 +416,6 @@ theorem stateStep_of (hExistsNodes : ExistsNodes) (hPrimeNumbers : PrimeNumbers)
     have hred : Z.IsRed P E' := ⟨fun _ => rfl, fun _ => rfl, rfl⟩
     have wu : dist (A.reduceFiltration P w) ((𝒮 p).inc (uo p)) ≤ 2 + e :=
       (dist_triangle _ (A.reduceFiltration P u) _).trans (add_le_add ((lipschitz_dist_reduction_le P w u).trans (by linarith only [wdist])) hd)
-    have e0 : 0 ≤ e := dist_nonneg.trans hd
     refine ⟨hq, ?_, ?_⟩
     · have e1 : dist (A.reduceFiltration P y.ctr) (A.reduceFiltration P y) ≤ 2 := by
         refine (lipschitz_dist_reduction_le P _ _).trans ?_

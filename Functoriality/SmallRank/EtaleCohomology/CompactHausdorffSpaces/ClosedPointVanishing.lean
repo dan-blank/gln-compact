@@ -310,7 +310,7 @@ theorem exists_not_mem {L : Type} [Finite L] (h : L → C(T', ℂ)) (hc : ∀ y,
       rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq]
       push_cast; rfl
     rw [e, Complex.ofReal_ne_zero]
-    exact (Finset.sum_pos' (fun _ _ => by positivity) ⟨l, Finset.mem_univ _, by have := norm_pos_iff.2 hl; positivity⟩).ne'
+    exact (Finset.sum_pos' (fun _ _ => by positivity) ⟨l, Finset.mem_univ _, by positivity⟩).ne'
   exact hp.ne_top (Ideal.eq_top_of_isUnit_mem _ hg hu)
 end CoverFunctionFamily
 end UniformisedCohomology

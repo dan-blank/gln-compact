@@ -83,7 +83,6 @@ theorem mem_fil_one {x : DeRhamPeriodRingPlus₂ p R} : x ∈ fil p R 1 ↔ thet
 
 theorem thetaP_surjective : Function.Surjective (thetaP p R C) := by
   intro c
-  have hp : (p : C) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   have lim : Filter.Tendsto (fun k : ℕ => ‖(p : C)‖ ^ k * ‖c‖) Filter.atTop (nhds (0 * ‖c‖)) :=
     (tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg _) (IsC.norm_p R)).mul_const _
   obtain ⟨k, hk⟩ := (lim.eventually_le_const (u := 1) (by simp)).exists

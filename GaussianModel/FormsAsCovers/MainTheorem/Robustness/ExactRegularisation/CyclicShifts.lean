@@ -77,7 +77,6 @@ theorem Nearly.exists_turn (h : Nearly M n γ ω g w v) (T : Rel M) {E : Φ → 
   · exact le_add_left ((Gauge.map_left ..).trans_le (Gauge.mono _ le_top bot_le))
   have val l : ((j + Pi.single k 1 : Φ) l).1 = (j l).1 + if l = k then 1 else 0 := by
     obtain rfl | h := eq_or_ne l k <;> simp [Fin.val_add_one, *]
-  have next : d (j + Pi.single k 1) = d j + e k := by simp only [d, val]; simp [add_smul, sum_add_distrib]
   have step y : pw y (j + Pi.single k 1) = pw y j * y k := by simp only [pw, val]; simp only [pow_add, prod_mul_distrib]; simp
   obtain ⟨-, p, q, eq⟩ := mem k
   rw [add_zero]

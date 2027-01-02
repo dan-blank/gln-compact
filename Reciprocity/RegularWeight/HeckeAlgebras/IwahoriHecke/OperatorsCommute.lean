@@ -132,7 +132,6 @@ theorem heckePolynomial_pow_apply_eq_zero (im : NonPolarizableAndCovers.IwahoriO
     | inr j =>
       show HeckeUOperatorAt q w M j (Λ A z) = Λ (IwahoriHeckeOperator ρ (NonPolarizableAndCovers.fundamentalCoweight (n + 1) j) * A) z
       rw [opW j _ (upA A hA), L.mul, Module.End.mul_apply]
-  have trV : ∀ A ∈ VFix ρ, ∀ i, TrOp ρ lam i * A ∈ VFix ρ := fun A hA i u => heckeOperator_mem_iwahoriFixed im lam i (hA u)
   have hρ := stabC_trOp_iwahori_fixed im ρ lam
   obtain ⟨hst, key⟩ := gen_sub hρ T ev (VFix ρ) (fun A => Iff.rfl) opS
   have e0 : Λ (UnitaryDescentAscent.ext Fx 1) z = z := (L.congr (A := UnitaryDescentAscent.ext Fx 1) (B := 1) (fun u hu => by

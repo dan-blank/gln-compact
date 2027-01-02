@@ -70,7 +70,6 @@ theorem res_triv (ω : Hecke k)
   obtain ⟨ga, r, rs, rv, rk⟩ := ClassFieldsTheory.I.gal_res hG
   have : IsGalois (kp k) k := ga
   have : FiniteDimensional (kp k) k := Module.Finite.of_restrictScalars_finite ℚ (kp k) k
-  have er : IsCMField.complexConj k = (IsCMField.complexConj k) := rfl
   have es : (r ⟨s, hs⟩).toRingEquiv = (IsCMField.complexConj k).toRingEquiv :=
     RingEquiv.ext fun a => Subtype.ext ((rv ⟨s, hs⟩ a).trans (conj_eq k hs hs' a))
   have cd : Nat.card (k ≃ₐ[kp k] k) = 2 :=

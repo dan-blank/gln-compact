@@ -100,8 +100,7 @@ theorem Error.of_heart (h : IsLength f) (heart : ∀ X, σ.Between (-(π / 2)) (
     generalize σ.lo (k * π + π / 2) X = A, σ.hi (k * π + π / 2) X = B at *
     have d := Total.of_shift (f := fun X => |f X - σ.rk 0 X|) (fun e => by rw [h.iso e, σ.rk_iso e]) (heart _ (b.shift (k + 1)))
     refine (ih.add (d.add ((d.move 1).add (d.move (-1))))).mono (fun j => ?_) (by rw [σ.mass_cuts c, σ.mass_shift]; linarith)
-    have x := h.long c.1 j; have y := h.nonneg (X⟦j⟧)
-    have z : σ.rk 0 (X⟦j⟧) = σ.rk 0 (A⟦j⟧) + σ.rk 0 (B⟦j⟧) := by simp only [σ.rk_shift, σ.rk_cuts c]
+    have x := h.long c.1 j; have z : σ.rk 0 (X⟦j⟧) = σ.rk 0 (A⟦j⟧) + σ.rk 0 (B⟦j⟧) := by simp only [σ.rk_shift, σ.rk_cuts c]
     obtain l | l := le_or_gt j k
     · have u := rk_high c.3 l; have v := rk_high (j := j + -1) c.3 (by omega)
       rw [z, u, v, ite_eq_right (by omega), ite_eq_right (by omega)]; simp only [add_zero, sub_zero, abs_of_nonneg (h.nonneg _)]

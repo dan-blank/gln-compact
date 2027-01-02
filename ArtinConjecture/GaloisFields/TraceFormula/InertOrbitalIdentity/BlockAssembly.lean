@@ -37,8 +37,7 @@ theorem Asm_Sh {n r : ℕ} (h : r < n) (b : Tri r → Q.y.K) (xr : Fin r → Q.y
   obtain ⟨q, rfl⟩ := (idx h).surjective p
   simp only [Asm, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_apply]
   rcases q with q | c | ic | q
-  · have := Fin.lt_def.1 q.2
-    simp [BlockShearMap, ConjugatedQuotientCoords, idx, MeasurableEquiv.coe_sumPiEquivProdPi_symm]
+  · simp [BlockShearMap, ConjugatedQuotientCoords, idx, MeasurableEquiv.coe_sumPiEquivProdPi_symm]
   · simp [BlockShearMap, ConjugatedQuotientCoords, idx, MeasurableEquiv.coe_sumPiEquivProdPi_symm]
     rw [dif_neg (by omega)]
     simp [QuotientOffDiagonalBlock, OneSubScaledSquare, Matrix.mul_apply, Matrix.vecMul, dotProduct, Xof]
@@ -46,6 +45,6 @@ theorem Asm_Sh {n r : ℕ} (h : r < n) (b : Tri r → Q.y.K) (xr : Fin r → Q.y
     rw [dif_neg (by omega)]
     simp [QuotientOffDiagonalBlock, OneSubScaledSquare, Matrix.mul_apply, Matrix.vecMul, dotProduct, Xof]
   · simp [BlockShearMap, ConjugatedQuotientCoords, idx, MeasurableEquiv.coe_sumPiEquivProdPi_symm]
-    intro h1; exfalso; have := q.1.1.2; omega
+    intro h1; exfalso; omega
 
 end ArtinGaloisProofs.a5_x2

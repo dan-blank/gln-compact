@@ -149,7 +149,6 @@ theorem keyM (hGR : GoodRed) (hEO : ExtObj) (hOB : ModuliObjectBaseChange) (hLv 
   set sK := (algebraMap O' K').comp φ
   have hinjK : Function.Injective sK := (IsFractionRing.injective O' K').comp (inj_charZero φ)
   obtain ⟨u, hu⟩ := S.pt_surj sK (x ≫ S.c) (by rw [Category.assoc]; exact hx)
-  have KK := kott_and_kEq_of_point hDI hOB hLv S sK hinjK (level_ok_comp sK hok) u x hu.symm
   set Ω := AlgebraicClosure K'
   obtain ⟨u', gA, hbc⟩ := (hOB k D K' Ω (algebraMap K' Ω)).1 i u
   have hadm := adm_of_pt S sK u x hu.symm (algebraMap K' Ω) u' gA hbc ((algebraMap K' Ω).injective.comp hinjK)

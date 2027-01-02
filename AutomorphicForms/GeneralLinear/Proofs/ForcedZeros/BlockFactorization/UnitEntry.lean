@@ -60,7 +60,7 @@ theorem unipotent_mul_partialScalar_inv (b : GL (Fin n) R) (hb1 : IsUnipotentFro
     · simp
     · simp
   · have ha0 : a.val = 0 := by omega
-    have he0 : e = a := Fin.ext (by have := Fin.le_def.1 hae; omega)
+    have he0 : e = a := Fin.ext (by omega)
     rw [he0, hτ a ha0, if_pos (by omega), if_pos rfl, Units.mul_inv]
 
 end pure

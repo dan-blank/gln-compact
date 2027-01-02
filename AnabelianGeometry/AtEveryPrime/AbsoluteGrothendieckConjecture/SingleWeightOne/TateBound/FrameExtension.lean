@@ -48,7 +48,6 @@ theorem tateBound_frameExtension_atEveryPrime (hp3 : 2 ≤ p) (I : Type) [Nonemp
   set Y1 := mY ^ p with hY1def
   have hY1 : ‖Y1 - 1‖ ≤ (p : ℝ)⁻¹ := nullColMatrix_norm_pow_prime_sub_one_le mY hmY
   have hY1' : ‖Y1 - 1‖ < 1 := lt_of_le_of_lt hY1 (inv_lt_one_of_one_lt₀ hp1)
-  have hl1 : 1 ≤ l := by omega
   have hchi1 : ‖cyclotomicCharValue p g0 - 1‖ ≤ ((p : ℝ) ^ 2)⁻¹ := hchi.trans_le (AbsoluteGrothendieck.Q2.prime_zpow_neg_le_inv_prime_sq (by omega))
   set g1 := g0 ^ p with hyp410
   set u := cyclotomicCharValue p g1 with hudef
@@ -162,9 +161,6 @@ theorem tateBound_frameExtension_atEveryPrime (hp3 : 2 ≤ p) (I : Type) [Nonemp
     show ∑' j', ((toCzeroMatrixRing Y hY ^ p).1 j' j) * g j' i =
       ∑' j', (matrixPadicPow p Y1 (a g1)).1 j' j * g j' i
     rw [ha1, hmpow1]
-  have hupinv : (p : ℝ) ^ (-((l + 1 : ℕ) : ℤ)) ≤ (p : ℝ)⁻¹ := by
-    rw [← zpow_neg_one]
-    exact zpow_le_zpow_right₀ hp1.le (by push_cast; omega)
   have hall : ∀ σ ∈ H'', σ ∈ S := by
     intro σ hσ
     refine dense_closed_atEveryPrime hp3 hSclosed hSH hSmul hSker hg1S ?_ σ hσ ?_
@@ -178,8 +174,6 @@ theorem tateBound_frameExtension_atEveryPrime (hp3 : 2 ≤ p) (I : Type) [Nonemp
     intro h; rw [h, norm_zero] at hlam; exact hun0 hlam.symm
   have hpl : ((p : ℝ) ^ (-((l + 1 : ℕ) : ℤ)))⁻¹ = (p : ℝ) ^ ((l : ℝ) + 1) := by
     rw [zpow_neg, inv_inv, ← Real.rpow_intCast]; push_cast; ring_nf
-  have hlaminv : ‖lam⁻¹‖ = (p : ℝ) ^ ((l : ℝ) + 1) := by
-    rw [norm_inv, hlam, hu, hpl]
   refine ⟨lam, lg, Λ, hlam0, hlgc, hY1, fun σ h => ha0 σ h, fun σ hσ j i => (hall σ hσ).2 j i, hΛt, ?_⟩
   · intro ε hε
     set q : ℤ_[p] → ℂ_[p] := fun x => (((x : ℚ_[p]) : ℂ_[p]))⁻¹ *

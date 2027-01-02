@@ -48,7 +48,6 @@ theorem exists_weight_bound_on_line (R r : ℕ) (hrR : r + 1 ≤ R) (σ : ℝ) (
   set KA' := max KA 0
   refine ⟨KW' * (KA' * KA') * (4 : ℝ) ^ (|CA| + 4) / (σ * σ) / Kb, by positivity, fun i ρ t hρ => ?_⟩
   have hθ : th R ≤ 1 := by unfold th; rw [div_le_one (by positivity)]; nlinarith [sq_nonneg (R : ℝ)]
-  have hσ1 : σ ≤ 1 / 2 := by linarith
   have hσ2 : 2 * σ ≤ 1 / (((r + 1 : ℕ) : ℝ) ^ 2 + 1) := by
     have h1 : ((r + 1 : ℕ) : ℝ) ≤ R := by exact_mod_cast hrR
     have h2 : 1 / ((R : ℝ) ^ 2 + 1) ≤ 1 / (((r + 1 : ℕ) : ℝ) ^ 2 + 1) :=

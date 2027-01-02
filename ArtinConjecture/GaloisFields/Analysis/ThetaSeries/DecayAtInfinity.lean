@@ -90,7 +90,6 @@ lemma decay [Nonempty J] {α : Frac J} {w : (J → ℂ) → ℝ} (hw : IsMajoran
   set G : ℝ := K * ((N.factorial : ℝ) * (N : ℝ) ^ N) * ((m.factorial : ℝ) * (2 / c) ^ m)
   have hs := hw.summableWeighted (d + N) (2 * m) (c / 2) (by linarith)
   refine ⟨G * ∑' l, gm (d + N) (2 * m) (c / 2) l * w l, fun H hH A hA r hr => ?_⟩
-  have hr0 : 0 < r := by linarith
   refine tsum_of_norm_bounded (g := fun l => G / r ^ M * (gm (d + N) (2 * m) (c / 2) l * w l))
     (by simpa [mul_div_right_comm] using hs.hasSum.mul_left (G / r ^ M)) fun l => ?_
   have hw0 := hw.nonneg l

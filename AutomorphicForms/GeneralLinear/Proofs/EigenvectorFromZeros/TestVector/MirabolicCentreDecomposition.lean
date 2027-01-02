@@ -27,7 +27,7 @@ theorem last_last_ne_zero_of_centreMirabolic {R : Type} [Field R] {x : GL (Fin (
 theorem mirabolic_scalar_inv_mul_of_centreMirabolic {R : Type} [Field R] {x : GL (Fin (m + 1)) R} (h : HasLastRowZeroOffDiagonal x) :
     IsUnipotentFromRow m ((blockScalarDiagonal (m + 1) (Units.mk0 _ (last_last_ne_zero_of_centreMirabolic h)))⁻¹ * x) := by
   intro a b ha hb
-  have ea : a = Fin.last m := Fin.ext (by have := a.2; simp only [Fin.val_last]; omega)
+  have ea : a = Fin.last m := Fin.ext (by simp only [Fin.val_last]; omega)
   subst ea
   show ((diagonal fun a : Fin (m + 1) => if a.val < m + 1 then
     ((Units.mk0 _ (last_last_ne_zero_of_centreMirabolic h))⁻¹ : Rˣ).val else 1) * x.val) (Fin.last m) b = _

@@ -92,7 +92,6 @@ theorem same : CurveUniqueness k F := by
       finsum_nonneg fun V' => sub_nonneg.mpr ((h2 (π V') _ (ht _)).2.1 V' (hπ V'))
     have h5 : 0 < Module.finrank F F' := Module.finrank_pos
     rw [hgg] at h3
-    have h6 : (2 : ℤ) ≤ gen k F := by exact_mod_cast hg
     by_contra hn
     have h7 : (2 : ℤ) ≤ Module.finrank F F' := by omega
     nlinarith

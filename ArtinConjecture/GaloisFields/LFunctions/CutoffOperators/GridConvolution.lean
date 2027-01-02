@@ -25,7 +25,6 @@ lemma cutoffOperator_eq_sum_exp (η : ℝ → ℂ) (hint : Integrable (fun θ : 
   · rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [integral_const_mul, hinv (ν a)]
-    have : (2 * (π : ℂ)) ≠ 0 := by exact_mod_cast (by positivity : (2 * π : ℝ) ≠ 0)
     field_simp
   · intro a _
     refine Integrable.const_mul ?_ _

@@ -511,7 +511,6 @@ theorem at_place (pk : PlaceDerivativeProperties j) {W V : Submodule ℂ (Fa K n
     exact ⟨_, hm, eI_mem_typ hFl hχ hk hc (cont u (hUQ hu)) (hQP (hUQ hm)), hun⟩
   refine ⟨N, Q, hQ.trans hQP, hirr, fun M hM => ?_⟩
   obtain ⟨T', ⟨f, hfM, hfn⟩, hT'⟩ := hM
-  have gQ' := hirr.2.1
   have hNle : N ≤ Q₀ := hNQ.le
   have wN : ∀ a ∈ N, L a ∈ W := fun a ha => (hLN a (hNle ha)).2 ha
   refine ⟨L ∘ₗ T', ⟨f, hfM, fun h => hfn ((hLN _ (hQ (hT' f hfM).1)).1 h)⟩, fun f hf => ?_⟩

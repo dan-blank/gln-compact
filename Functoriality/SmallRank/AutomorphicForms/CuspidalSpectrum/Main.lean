@@ -90,7 +90,6 @@ theorem sph (E : URep (GA K (Fin n))) (ca : CompactApproximateIdentity (ur E) μ
   classical
   have pk := fun v => pk1 (NumberFieldFlath.isLocalProductRight_finitePlace v) E μ ca (ρ v) (hρ v).1 _ (hρ v).2.choose_spec.1 (hρ v).2.choose_spec.2
     (IntegralGLSubgroup v (Fin n)) integralGLSubgroup_open
-  have jv : ∀ v (g : GL (Fin n) (Fv K v)), finitePlaceEmbeddingGL v g = ((1, (finitePlaceEmbeddingGL v g).2) : GA K (Fin n)) := fun _ _ => rfl
   refine ⟨fun h => ?_, fun ⟨x, x0, hx⟩ v hv => ?_⟩
   swap
   · exact (pk v).1 x x0 fun k hk =>

@@ -308,7 +308,6 @@ theorem surj_of {V : Rep.{0} R (GroupTimesTorus n M K)} (E : V ≅ 𝔫.basic R 
     (hsupp : ∃ C, IsCompact C ∧ ∀ a, part Sᶜ a ∉ C → ∀ c, phi X S δ fin g a c = 0) :
     ∃ f ∈ coef S (cong p K n) (indSub (torRel X S δ B id) V), ∀ a, (E.hom.hom (f a)).1 1 = g a := by
   let Φ : GA K n → 𝔫.basic R S F := fun x => ⟨phi X S δ fin g x, phi_mem_basic le hVS hg hδ hw x⟩
-  have hΦ (x : GA K n) (c : GroupTimesTorus n M K) : (Φ x).1 c = phi X S δ fin g x c := rfl
   have Φz {x : GA K n} (h : ∀ c, phi X S δ fin g x c = 0) : E.inv.hom (Φ x) = 0 := by
     rw [show Φ x = 0 from Subtype.ext (funext h)]; exact map_zero _
   have Φ0 {x x' : GA K n} (h : ∀ c, phi X S δ fin g x c = phi X S δ fin g x' c) : Φ x = Φ x' := Subtype.ext (funext h)

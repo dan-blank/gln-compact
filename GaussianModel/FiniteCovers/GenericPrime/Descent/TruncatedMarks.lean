@@ -32,13 +32,12 @@ theorem d2_bar_clip_le_tol (r : rk (⊤ : α) = 1) {b : ℕ} (p : 0 < b) : d2 (b
   have t := tolerance_pos₂ p
   rw [d2, bar, clip, integral_joint_comp_self _ _ _ (fun p => (p.1 - p.2) ^ 2), Real.sqrt_le_left t.le]
   refine (integral_mono_of_nonneg (.of_forall fun _ => sq_nonneg _) (integrable_const (toleranceBound b ^ 2)) (.of_forall fun x => sq_le_sq.2 ?_)).trans (by simp [r])
-  have m := (barFun_score b).mono
   obtain ⟨_, _⟩ := barFun_mem b x
   have := abs_barFun_sub_le p x
   obtain h | h := le_total (b : ℝ) x
-  · have := m h; have := abs_barFun_sub_le p b; grind
+  · grind
   obtain k | k := le_total x (-b)
-  · have := m k; have := abs_barFun_sub_le p (-b); grind
+  · grind
   · grind
 
 variable {y z} in

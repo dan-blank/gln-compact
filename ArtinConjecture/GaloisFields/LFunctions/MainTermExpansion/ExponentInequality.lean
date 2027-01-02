@@ -108,6 +108,5 @@ theorem final_arith (Err card fpi Dm A Xr Kc fpi' Dm' P Cp Tc Xe K0a : ℝ) (hEr
   have h5 : K0a * Xe ≤ K0a * (Tc * Xe) * Cp := by
     have : Xe ≤ Tc * Xe * Cp := by nlinarith [mul_nonneg hXe0 (by linarith : (0:ℝ) ≤ Tc - 1), mul_nonneg (mul_nonneg hXe0 (by linarith : (0:ℝ) ≤ Tc)) (by linarith : (0:ℝ) ≤ Cp - 1)]
     nlinarith
-  have e : Kc * (fpi' * Dm' * (P * (Cp * Tc)) * Xe) = Kc * (fpi' * Dm' * P) * (Tc * Xe) * Cp := by ring
   nlinarith
 end ArtinGaloisProofs.ResidueExpansionBound

@@ -350,7 +350,6 @@ theorem solution
   have hoQ : ⊤ ≤ ((Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k).toRingHom)) ≫ Q) ⁻¹ᵁ U₀ := fun y _ => by
     show Q.base ((Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k).toRingHom)).base y) ∈ U₀
     rw [Subsingleton.elim y (IsLocalRing.closedPoint k), hox₀, hQP]; exact haU₀
-  have hfstHom : ∀ x : (DualNumber k), (TrivSqZeroExt.fstHom k k k).toRingHom x = x.fst := fun _ => rfl
 
   let φP : Γ(X, U₀) →+* (DualNumber k) := ((Scheme.ΓSpecIso (CommRingCat.of (DualNumber k))).hom.hom).comp (P.appLE U₀ ⊤ hPU₀).hom
   let φQ : Γ(X, U₀) →+* (DualNumber k) := ((Scheme.ΓSpecIso (CommRingCat.of (DualNumber k))).hom.hom).comp (Q.appLE U₀ ⊤ hQU₀).hom
@@ -415,9 +414,6 @@ theorem solution
     have hoPU : ⊤ ≤ ((Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k).toRingHom)) ≫ P) ⁻¹ᵁ U := fun y _ => by
       show P.base ((Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k).toRingHom)).base y) ∈ U
       exact hPU trivial
-    have hoQU : ⊤ ≤ ((Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k).toRingHom)) ≫ Q) ⁻¹ᵁ U := fun y _ => by
-      show Q.base ((Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k).toRingHom)).base y) ∈ U
-      exact hQU trivial
     refine ⟨fst_ΓSpecIso_appLE_eq U D P hDU hPU hoDU hoPU hbase g, ?_⟩
 
     have haU : P.base (IsLocalRing.closedPoint (DualNumber k)) ∈ U := hPU trivial

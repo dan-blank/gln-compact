@@ -140,12 +140,6 @@ theorem tsum_mul_tsum_mul_eq_tsum_tsum_mul {I J : Type} {g : J → I → ℂ_[p]
     (i : I) :
     ∑' j', c j' * ∑' j'', D j'' j' * g j'' i = ∑' j'', (∑' j', D j'' j' * c j') * g j'' i := by
   obtain ⟨CD, hCD0, hCD⟩ := isNullColMatrix_exists_bound hD
-  have hsum : ∀ j', Summable (fun j'' => D j'' j' * g j'' i) := fun j' => by
-    refine NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero ?_
-    have h := isNullColMatrix_tendsto_column hD j'
-    rw [tendsto_zero_iff_norm_tendsto_zero] at h ⊢
-    refine squeeze_zero (fun _ => norm_nonneg _) (fun j'' => ?_) h
-    rw [norm_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (hg1 j'' i)
   have h1 : ∀ j', c j' * ∑' j'', D j'' j' * g j'' i = ∑' j'', g j'' i * (c j' * D j'' j') := by
     intro j'
     rw [← tsum_mul_left]

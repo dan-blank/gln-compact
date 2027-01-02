@@ -26,8 +26,7 @@ theorem exists_onLong : ∃ J ≥ (1 : ℝ), ∀ (S : Summit.Boundary.Scale X) {
       OnLong S.fits.family (fun i => S.N i ^ k.length • Scales.global k S.H) W z b L e ((8 * (J * c)) ^ k.length * (cost d |o| * cost d 1) * a) := by
   refine (exists_le X K o).imp fun J ⟨J1, main⟩ => ⟨J1, fun S β k H Z W z b L e a c t x₀ big pZ pz cb mz mW vars fixed base c1 a0 x0 bound => ?_⟩
   obtain ⟨⟨r, r0, long⟩, v, v0, narrow⟩ := And.intro (exists_dom S mz) (exists_dom S mW)
-  have J0 := one_pos.trans_le J1; have c0 := one_pos.trans_le c1
-  filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds ((eventually_mul_le (8 * (J * c)) x0).and (eventually_mul_le v (Layers.slight_pos d)))] with x (pos : 0 < x) ⟨thin, slight⟩ ω lim
+  have J0 := one_pos.trans_le J1; filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds ((eventually_mul_le (8 * (J * c)) x0).and (eventually_mul_le v (Layers.slight_pos d)))] with x (pos : 0 < x) ⟨thin, slight⟩ ω lim
   obtain ⟨T, late⟩ := main (ω := fun θ => |ω θ|) big pZ pz cb vars bound (by simpa using lim.abs)
   clear main bound vars
   obtain ⟨T', far⟩ := exists_nat_ge (T / x)

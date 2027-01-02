@@ -68,7 +68,6 @@ theorem kummerExtensionStructure_of_embedding (hfin : latticeQuotientFinite S) (
   obtain ⟨ι, hι⟩ : ∃ ι : S.PolydiscTateAlgebra F →+* FractionRing (S.PolydiscTateAlgebra F),
       ι = algebraMap (S.PolydiscTateAlgebra F) (FractionRing (S.PolydiscTateAlgebra F)) := ⟨_, rfl⟩
   simp only [← hmk, ← hι] at hmono
-  have hιinj : Function.Injective ι := hι ▸ IsFractionRing.injective (S.PolydiscTateAlgebra F) (FractionRing (S.PolydiscTateAlgebra F))
   have hclear : ∀ zz : AddMonoidAlgebra (FractionRing (S.PolydiscTateAlgebra F)) (S.lat n),
       ∃ d ∈ nonZeroDivisors (S.PolydiscTateAlgebra F), ∃ Y : S.A n F,
         Ψ Y = mk (AddMonoidAlgebra.single 0 (ι d)) * mk zz := by

@@ -43,8 +43,7 @@ theorem hecke_inv {φ : RamanujanSelberg.G F n → ℂ} (hne : φ ≠ 0) {a : Mu
   set c : GL (Fin n) (v.adicCompletion F) := RamanujanSelberg.blockScalarDiagonal n ϖ⁻¹ with hc
   have hw : (w0 n (v.adicCompletion F)) ∈ RamanujanSelberg.KO v n := ⟨w0 n _, map_w0 _⟩
   obtain ⟨J, hJ⟩ := ArtinGaloisProofs.a12_satake.ex_reps (F := F) (n := n) (v := v) (c * d)
-  obtain ⟨J', hJ'⟩ := ArtinGaloisProofs.a12_satake.ex_reps (F := F) (n := n) (v := v) d
-  rw [← RamanujanSelberg.HeckeCosetSatake.integralGeneralLinearAt_eq_integralGL] at hJ hJ'
+  rw [← RamanujanSelberg.HeckeCosetSatake.integralGeneralLinearAt_eq_integralGL] at hJ
   have e1 : RamanujanSelberg.hecke v (RamanujanSelberg.blockScalarDiagonal i ϖ)⁻¹ φ x = RamanujanSelberg.hecke v (c * d) φ x := by
     rw [ArtinGaloisProofs.a12_satake.hecke_J hk hw hw (blockScalar_inv_eq_longElement_conj i hi ϖ) hJ x,
       ArtinGaloisProofs.a12_satake.hecke_J hk (one_mem _) (one_mem _) (show c * d = 1 * (c * d) * 1 by group) hJ x]

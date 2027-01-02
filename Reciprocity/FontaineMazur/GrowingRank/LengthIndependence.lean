@@ -157,7 +157,6 @@ theorem similar {Q : ℝ → Type*} [∀ h, AddCommGroup (Q h)] [∀ h, Module (
   have eq := (first τ).symm.trans (graph true τ)
   simp only [same] at eq
   rw [← graph false τ, second τ] at eq
-  have : 0 < min θ 1 := by positivity
   field_simp at eq
   linarith
 

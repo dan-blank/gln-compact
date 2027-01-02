@@ -138,7 +138,6 @@ theorem mass_low {n m p T l : ℕ} (hp : 0 < p) {x : ℝ≥0∞} (hx : x ^ T = 2
     ((m + 2 : ℕ) : ℝ≥0∞) * mass (m := m) x (jetSigmaWeight p) (fun a => a.wt (jetTowerWeight p i) < l * T) ≤
       2 * 2 ^ l * mass (n := n) (m := m) x (jetSigmaWeight p) (fun _ => True) := by
   classical
-  have hT0 : 0 < T := lt_of_lt_of_le (by positivity) hT
   have hx1 : x < 1 := by
     by_contra h
     push Not at h
@@ -173,7 +172,6 @@ theorem mass_low {n m p T l : ℕ} (hp : 0 < p) {x : ℝ≥0∞} (hx : x ^ T = 2
     by_cases hi : i' = i
     · subst hi
       simp only [jetSigmaWeight, jetTowerWeight, ↓reduceIte]
-      have hpj : 0 < p ^ (j : ℕ) := pow_pos hp _
       have hg := geo_ratio_ge hx1 (α := (j + 1) * p ^ (j : ℕ)) (β := (j + 2) * p ^ (j : ℕ))
         (by positivity) (by positivity)
       have heq : (j.val + 1) * p ^ j.val + p ^ j.val = (j.val + 2) * p ^ j.val := by ring

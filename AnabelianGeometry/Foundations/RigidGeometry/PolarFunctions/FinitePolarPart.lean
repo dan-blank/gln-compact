@@ -72,7 +72,6 @@ theorem finite_polar_part_regular_of (hN : N1) (hR : PolarFunctionsRegular) : Fi
         ∑ e, cs e • algebraMap (M.Fb (X.w j).1) (L (X.w j).1) (M.red (X.w j).1 (xs j e)) ∧
       (∀ n : ℤ, C.co x0 j n = if n + N < 0 then 0 else PowerSeries.coeff (n + N).toNat (∑ e, cs e • DiscPowerSeries X rd j (xs j e))) := by
     intro j
-    have hVb : ∀ y ∈ M.V (X.w j).1, ∀ n, ‖S.C.co (X.ex y) j n‖ ≤ 1 := fun y hy n => ((X.xp.2.2 y).2.2.2 j).1.1 hy n
     have hVi : ∀ y, (∀ n, ‖S.C.co (X.ex y) j n‖ ≤ 1) → y ∈ M.V (X.w j).1 := fun y hy => ((X.xp.2.2 y).2.2.2 j).1.2 hy
     have reduction_mul₂ : ∀ y ∈ M.V (X.w j).1, ∀ y' ∈ M.V (X.w j).1, M.red (X.w j).1 (y * y') = M.red (X.w j).1 y * M.red (X.w j).1 y' :=
       fun y hy y' hy' => by

@@ -30,7 +30,6 @@ theorem add_two_le {a : ℕ} {G : ℕ → ℕ} (hG : IsMonotoneDominating a G) (
 theorem thousand_le {a : ℕ} {G : ℕ → ℕ} (hG : IsMonotoneDominating a G) (b : ℕ) : 1000 ≤ G b := by
   have h1 := pow_hundred_le_of_fair hG b
   have h2 : 2 ^ 100 ≤ (a + b + 2) ^ 100 := Nat.pow_le_pow_left (by omega) 100
-  have h3 : 1000 ≤ 2 ^ 100 := by norm_num
   omega
 
 theorem le_iterate {a : ℕ} {G : ℕ → ℕ} (hG : IsMonotoneDominating a G) : ∀ (k b : ℕ), b ≤ G^[k] b
@@ -175,7 +174,6 @@ theorem trace_bound_le {a : ℕ} {G G' : ℕ → ℕ} (h : Step a G G') (g m r s
   have h1P : 1 + (eS ^ M + M + (G (G g) + 1) ^ ((m + r) ^ s + 1) + 2) ^ 6 * eS ^ 3 * (1 + G g ^ 2) ≤
       2 ^ (E + 1) := by
     have : 1 ≤ 2 ^ E := Nat.one_le_two_pow
-    have e2 : 2 ^ (E + 1) = 2 * 2 ^ E := by rw [pow_succ, mul_comm]
     omega
   have hGQ : G g ≤ 2 ^ Q := by
     have : Q < 2 ^ Q := Nat.lt_two_pow_self

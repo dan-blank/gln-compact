@@ -57,14 +57,10 @@ theorem local_step (f : ℂ → ℂ) (c z : ℂ) (R U l : ℝ) (hR : 0 < R) (hR1
       intro v hv
       rw [frontier_ball c hR.ne', mem_sphere, dist_eq_norm] at hv
       have hvζ : R / 2 ≤ ‖v - ζ‖ := by
-        have := norm_sub_le (v - ζ) (c - ζ)
-        have h2 : ‖c - ζ‖ = ‖ζ - c‖ := norm_sub_rev _ _
-        have h3 : v - ζ - (c - ζ) = v - c := by ring
         have h4 := norm_sub_norm_le (v - c) (ζ - c)
         have h5 : v - c - (ζ - c) = v - ζ := by ring
         rw [h5] at h4
         linarith
-      have hv0 : 0 < ‖v - ζ‖ := by linarith
       have hfv : ‖f v‖ ≤ U := hU v (by rw [mem_closedBall, dist_eq_norm]; linarith)
       have : ‖f v‖ = ‖v - ζ‖ * ‖F v‖ := by rw [hfF v, norm_mul]
       rw [le_div_iff₀ hR]
@@ -125,7 +121,6 @@ theorem local_step (f : ℂ → ℂ) (c z : ℂ) (R U l : ℝ) (hR : 0 < R) (hR1
     have hs : |Real.log ‖f z‖ - Real.log ‖f c‖| ≤ s := by
       refine hln.trans ?_
       show 4 * (Real.log (U / ‖f c‖) + 1) * ‖z - c‖ / (R / 2) ≤ 8 * (Real.log (2 * U / (R * l)) + 1) * ‖z - c‖ / R
-      have h0 : 0 ≤ Real.log (U / ‖f c‖) := Real.log_nonneg (by rw [le_div_iff₀ hfc]; linarith)
       rw [div_div_eq_mul_div, div_le_div_iff₀ hR hR]
       have : 0 ≤ (Real.log (2 * U / (R * l)) - Real.log (U / ‖f c‖)) * ‖z - c‖ * R := by
         apply mul_nonneg (mul_nonneg (by linarith) hzc0) hR.le

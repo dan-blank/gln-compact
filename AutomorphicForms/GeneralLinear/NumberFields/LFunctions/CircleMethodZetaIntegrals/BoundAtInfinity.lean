@@ -60,7 +60,6 @@ theorem point (ξ : Mat r r E) {x : GA r E} (hx : Fits 1 x.1) {I C p : ℝ} {Z K
   have hl := length_pos x.1
   have hD := norm_nonneg (realMat x.1 - realMat ξ)
   set D := 1 + ‖realMat x.1 - realMat ξ‖ with hD'
-  have D1 : 1 ≤ D := by linarith
   have e : Real.exp (-p * detPos x) ≤ (6 * D) ^ (r * Module.finrank ℚ E * Z) * htInf ξ ^ p := by
     rw [show -p * detPos x = -detPos x * p by ring, Real.exp_mul, ← detNorm_eq_exp]
     refine (Real.rpow_le_rpow (detNorm_pos x).le h2 hp).trans ?_
@@ -190,7 +189,6 @@ theorem s_inf (heu : St_euler E) : St_inf E := by
   set p := -s'.re - (r + 1) / 2 with hp
   rw [show ((r * r * K : ℕ) : ℝ) - (r + 1) / 2 - s'.re = p + (r * r * K : ℕ) by rw [hp]; ring]
   set H := htInf ξ ^ (p + (r * r * K : ℕ))
-  have H0 : 0 ≤ H := by positivity
   have ht : ‖s - s'‖ ≤ Z + 1 := by
     refine (Complex.norm_le_abs_re_add_abs_im _).trans (add_le_add ?_ (by rwa [Complex.sub_im, abs_sub_comm]))
     rw [Complex.sub_re, abs_of_nonneg (by linarith)]; linarith

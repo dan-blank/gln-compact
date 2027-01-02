@@ -40,7 +40,6 @@ theorem Pulls.abs_sub_le {L : Energy G Γ ϖ Δ} {B : Energy G β ϖ Δ₁} {π 
     rw [smul_comm]
     congr 2; funext b
     rw [Pi.smul_apply, ← filt_relabel_perm, relabel_lift (f' := f (π γ b)) _ fun v z => by simp [hσ]]
-  have nonneg := Real.log_natCast_nonneg (Nat.card Z)
   have := IsTame.abs_extend_sub_le h (y := 0) (y' := μ • fun γ => (lift (f γ) α ∔ block G _ (-1)).filt)
     (ε := μ * √(2 * (‖α‖ ^ 2 + Real.log (Nat.card Z)))) le_rfl (fun _ => isInterleaved_self 0 le_rfl) fun γ =>
       (EuclideanCone.norm_smul μ _).trans_le (mul_le_mul_of_nonneg_left (Real.le_sqrt_of_sq_le (norm_lift_neg (f γ) α)) μ.2)

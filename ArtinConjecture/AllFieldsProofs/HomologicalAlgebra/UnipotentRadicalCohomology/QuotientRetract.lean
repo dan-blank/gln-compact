@@ -47,8 +47,6 @@ theorem ArtinAllFieldsProofs.P3_11.cutQuoRet_holds : ArtinAllFieldsProofs.P3_11.
   have hpe : ∀ u, p (e u) = u := fun u => LinearMap.congr_fun hp u
   let u : J → ((δ → U) →ₗ[ℂ] (δ → ℂ)) := fun j => (LinearMap.proj j ∘ₗ e).compLeft δ
   let P : (J → δ → ℂ) →ₗ[ℂ] (δ → U) := LinearMap.pi fun r => p ∘ₗ (LinearMap.proj r).compLeft J
-  have hu : ∀ j v r, u j v r = e (v r) j := fun j v r => rfl
-  have hP : ∀ y r, P y r = p (fun j => y j r) := fun y r => rfl
   refine ⟨J, (AddMonoidHom.pi fun j => push a (u j)).comp Φ.toAddMonoidHom,
     Φ.symm.toAddMonoidHom.comp (join a P), ?_, ?_, ?_, ?_⟩
   · intro x

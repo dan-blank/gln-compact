@@ -97,7 +97,6 @@ theorem exists_tame : ∃ v, T.IsTame full v := by
       have := Divisors.majorant_pos p; have := g.gauge_nonneg k; grw [units, le_abs_self A, g.gauge_mono more]; exact le_of_eq (by ring)
     have size i p : |B.val p (f i)| ≤ Build.size o (ψ i) * (q * |A|) * majorant p := (le (pos p) (all p) i).trans_eq (by ring)
     have s p := (Summable.of_nonneg_of_le (fun _ => abs_nonneg _) (le (pos p) (all p)) (sum.summable.mul_right _)).hasSum
-    have Z0 := sum.nonneg fun i => (Test.gauge_nonneg ..).trans (Build.gauge_le_size ..)
     have key {p x} (x0 : 0 ≤ x) (h : BoundsTestsByGauge o x (T.place p).1.det) : (2 * |A| + 1) * ∑' i, |B.val p (f i)| ≤ x := by
       grw [hasSum_le (le x0 h) (s p) (sum.mul_right _)]; linarith [mul_le_mul_of_nonneg_right small.le x0]
     have m0 p := (s p).nonneg fun _ => abs_nonneg _

@@ -623,7 +623,6 @@ theorem fermat_eigenspace_eq_bot_of_ne_middle (l : ℕ) [Fact l.Prime] (j : Qb �
       have : (EtaleCohomologyTheory.W l).pull (D.h (Function.update 1 j₀ ζ)) r = LinearMap.id := hρ
       rw [pb, this, LinearMap.baseChange_id]
     rw [hp, LinearMap.id_apply] at e
-    have c0 : chi j a (Function.update 1 j₀ ζ) ≠ 0 := chi_ne a _
     by_contra hne
     have : (1 - (chi j a (Function.update 1 j₀ ζ))⁻¹) • pb l σ' r v = 0 := by
       rw [sub_smul, one_smul, ← e, sub_self]

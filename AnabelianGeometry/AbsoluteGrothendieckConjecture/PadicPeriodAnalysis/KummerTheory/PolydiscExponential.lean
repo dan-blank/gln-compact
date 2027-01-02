@@ -42,7 +42,6 @@ lemma w_factor_le (x r : ℝ) (hx : 0 ≤ x) (hr : x < expConvergenceRadius p) (
 include S in
 lemma w_factor_le' (x : ℝ) (hx : 0 ≤ x) (hr : x < expConvergenceRadius p) (n : ℕ) (hn : n ≠ 0) :
     x ^ n / ‖(n.factorial : Cp)‖ ≤ x := by
-  have hom : 0 < expConvergenceRadius p := componentDecomposition_lemma1
   have hf := norm_factorial (w_padic S) (p := p) n
   rw [← expConvergenceRadius_defs_eq] at hf
   have hfpos : 0 < ‖(n.factorial : Cp)‖ := norm_pos_iff.2 (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))

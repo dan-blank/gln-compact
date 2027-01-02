@@ -91,7 +91,6 @@ theorem spans_of {A : Set G} {r s : Rep n (Ql p)} {X : GL (Fin n) (Ql p)}
   have hc : Function.Surjective c := fun M => ⟨X⁻¹.val * M * X.val, by
     simp only [c, LinearMap.comp_apply, LinearMap.mulLeft_apply, LinearMap.mulRight_apply]
     have a1 : X.val * X⁻¹.val = 1 := X.mul_inv
-    have a2 : X.val * X⁻¹.val = 1 := X.mul_inv
     calc X.val * (X⁻¹.val * M * X.val * X⁻¹.val)
         = (X.val * X⁻¹.val) * M * (X.val * X⁻¹.val) := by simp only [mul_assoc]
       _ = M := by rw [a1, one_mul, mul_one]⟩

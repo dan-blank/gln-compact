@@ -61,8 +61,6 @@ theorem finrank_add_le_add_deg (hP : PlacesDiscretePosDegree E FE) :
     obtain ⟨h1f, h1⟩ := ih hf0 (D + Finsupp.single a (nb : ℤ)) h2f
     rw [← add_assoc, CPMove_deg_add, CPMove_deg_single]
     refine ⟨h1f, ?_⟩
-    have h2' : (Module.finrank E (PadicSections.K.RiemannRochSubspace₂.RiemannRochSpace₃ (D + Finsupp.single a (nb : ℤ))) : ℤ) ≤
-        Module.finrank E (PadicSections.K.RiemannRochSubspace₂.RiemannRochSpace₃ D) + (nb : ℤ) * (a.deg : ℤ) := by exact_mod_cast h2
     linarith
 
 theorem finrank_le_add_deg_sub_deg (hP : PlacesDiscretePosDegree E FE) {D D' : HDiv E FE} (h : D ≤ D')

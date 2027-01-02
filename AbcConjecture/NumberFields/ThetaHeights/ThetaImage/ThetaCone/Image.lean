@@ -139,7 +139,6 @@ private theorem cone_nhds_subset {g M d : ℕ} (hsm : ThetaConstantSmooth)
   have hΦ0 : Φ (s, 0) = s • thetaVector M τ := by rw [hΦ, hchart0]
   have hdiff : ∀ c, HasFDerivAt (θ c) (fderiv ℂ (θ c) 0) 0 := fun c =>
     (((hsmooth c).contDiffAt (Metric.ball_mem_nhds 0 hε)).differentiableAt one_ne_zero).hasFDerivAt
-  have h2pi : (2 * Real.pi * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]
   have hline : ∀ c p, fderiv ℂ (θ c) 0 (Pi.single p 1) =
       2 * Real.pi * I * thetaConstantDeriv M τ c p := fun c p => by
     have hl : HasDerivAt (fun z : ℂ => z • (Pi.single p 1 : SiegelIndex g → ℂ))

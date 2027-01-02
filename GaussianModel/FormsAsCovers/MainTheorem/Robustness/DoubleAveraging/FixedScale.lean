@@ -130,7 +130,6 @@ theorem twice_scaled (once : FirstSmoothing c) (moved : GradesMoved c) (stencils
             (mul_le_mul_of_nonneg_left (add_le_add le_rfl (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _))) (mul_pos pg pr).le)
     rw [eq, mul_div_cancel₀ _ (one_pos.trans_le pB).ne']; linarith only [mul_pos pε pS]
   have len (j) : (Formal.mk 0 U (C j)).len (J.side true) G T ≤ _ := (first j).upper T (mem m₂ eT)
-  have := room.pos
   rw [Fintype.sum_bool, gain]
   linear_combination ν * ε₂ * (len true + len false) + ν * r * (tiny.le + tiny'.le)
 

@@ -19,7 +19,6 @@ private theorem _root_.AbcNumberFields.Lifts.ev_copies (c : ℕ)
     AbcNumberFields.Lifts.ev_J_ge 1 (AbcNumberFields.Lifts.T_num (by norm_num)),
     AbcNumberFields.Lifts.ev_J 64 (14 * c + 6) (AbcNumberFields.Lifts.T_num (by norm_num)) (AbcNumberFields.Lifts.lv (by intro _ _; omega))] with s hl hJ₁ hJ
   clear hbe0
-  have pos : 0 < s.lam := by linarith
   have one : 1 ≤ s.lam ^ (4 * c + 2) := one_le_pow₀ (by linarith)
   have low := Nat.le_ceil (s.lam ^ (4 * c + 2))
   have up : (⌈s.lam ^ (4 * c + 2)⌉₊ : ℝ) ≤ 2 * s.lam ^ (4 * c + 2) := by

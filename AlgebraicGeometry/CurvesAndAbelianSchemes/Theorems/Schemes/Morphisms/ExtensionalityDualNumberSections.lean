@@ -263,7 +263,6 @@ theorem main
   let 𝒱 : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k))))).OpenCover :=
     𝒱₀.copy 𝒰.I₀ (fun j => Spec (CommRingCat.of ((𝒰.X j) ⊗[k] k[ε])))
     (fun j => (e₂ j).hom ≫ 𝒱₀.f j) (Equiv.refl _) e₂ (fun _ => rfl)
-  have hVf : ∀ j, 𝒱.f j = (e₂ j).hom ≫ 𝒱₀.f j := fun _ => rfl
   have hg1 : ∀ j, ((e₂ j).hom ≫ 𝒱₀.f j) ≫ pullback.fst f _ =
       Spec.map (CommRingCat.ofHom (algebraMap (𝒰.X j) ((𝒰.X j) ⊗[k] k[ε]))) ≫ 𝒰.f j := by
     intro j

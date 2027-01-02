@@ -64,7 +64,6 @@ theorem inner_curve_label_lower_bound {u L K ν D μ S Iγ Iq nh : ℝ} (hu0 : 0
     (2 + K / 2) * ν ^ 2 - D - L ^ 2 * u ^ 4 ≤ Iq := by
   set M := L * u with hMdef
   set δ := D / (ν - 1) with hδ
-  have hν2 : 2 ≤ ν := by nlinarith
   have hνδ : ν * δ = D + δ := by
     rw [hδ]
     field_simp [show ν - 1 ≠ 0 by linarith]
@@ -77,7 +76,6 @@ theorem inner_curve_label_lower_bound {u L K ν D μ S Iγ Iq nh : ℝ} (hu0 : 0
   set B := k * ν - (K + 2) * (6 * u) - δ with hB
   have hB0 : 0 ≤ B := by
     have h1 : K * M / 4 ≤ k * ν := by nlinarith
-    have h2 : (K + 2) * (6 * u) ≤ 18 * K := by nlinarith
     nlinarith
   have hBk : B ≤ k * ν := by nlinarith
   have hμ0 : 0 ≤ μ := by nlinarith
@@ -103,10 +101,8 @@ theorem final_bound {t u L K A B : ℝ} (ht : 0 < t) (hu : u = t⁻¹) (hKu : 1 
   have hu0 : 0 < u := hu ▸ inv_pos.2 ht
   have hs : (u ^ 5 / √t) ^ 2 = u ^ 11 := by
     rw [div_pow, Real.sq_sqrt ht.le, div_eq_mul_inv, ← hu]; ring
-  have hs0 : 0 ≤ u ^ 5 / √t := by positivity
   set W := K / 2 with hW
   have hWu : 1 / 2 ≤ W * u ^ 7 := by rw [hW]; linarith
-  have hW0 : 0 ≤ W := by positivity
   have hA' : A ≤ (2 + W) * (3 * L * (u ^ 5 / √t)) := by
     refine le_of_sq_le (by positivity) (hA.trans ?_)
     rw [mul_pow, mul_pow, hs]
@@ -182,7 +178,6 @@ theorem scale {p n j : ℕ} {t η l : ℝ} (hR : Room p n t η l) (hj : j < n) :
     nlinarith
   have hKp : halves t + 2 ≤ p := by
     have h20 : t ^ 7 ≤ t ^ 20 := pow_le_pow_right₀ (by linarith [hR.big]) (by norm_num)
-    have h3 : (3 : ℝ) ≤ t ^ 7 := by linarith
     have : (halves t : ℝ) + 2 ≤ p := by linarith [hR.pow, hR.par.lp]
     exact_mod_cast this
   exact ⟨hu0, hu2, hKu, hK, hM3, hM, hL0, hνlo, hνhi, hD0, hDw, hD, hw1, hKp⟩

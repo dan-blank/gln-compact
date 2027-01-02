@@ -72,10 +72,9 @@ lemma exT (hk1d : InducedSpaceStability) (halg1 : JacquetIntegralRecursion) (γ 
       rw [hk0, ha g hg]
       congr 1
       simp [ev, holomorphicFieldWord]
-    · have hkn := k.2
-      let a : Fin (n + 1) := ⟨m - 1, by omega⟩
+    · let a : Fin (n + 1) := ⟨m - 1, by omega⟩
       have hak : a.val + 1 = k.val := by show m - 1 + 1 = k.val; omega
-      have hex : ∀ l : Fin (n + 1), l < k → ∃ T, FunctionalOperatorRelation 𝕜 γ l T := fun l hl => ih l.val (by have : l.val < k.val := hl; omega) l rfl
+      have hex : ∀ l : Fin (n + 1), l < k → ∃ T, FunctionalOperatorRelation 𝕜 γ l T := fun l hl => ih l.val (by omega) l rfl
       choose! Tl hTl using hex
       let c : ℂ[X] := C γ⁻¹ * (C ((n : ℂ) + 1 - k.val) + X)
       let Fl : Fin (n + 1) → List (Tm n) := fun l => if l < k then

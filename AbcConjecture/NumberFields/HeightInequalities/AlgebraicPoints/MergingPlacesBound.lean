@@ -22,7 +22,6 @@ theorem mergeConstant_le (ζ φ : Type) [Fintype ζ] [Fintype φ] (A g : ℕ) (C
     have : max C 0 ≤ g := max_le hC hg
     linarith
   have hs₀ : (0 : ℝ) ≤ ((Fintype.card ζ + Fintype.card φ + 2 : ℕ) : ℝ) := Nat.cast_nonneg _
-  have hm₀ : (0 : ℝ) ≤ max C 0 + 1 := by have := le_max_right C 0; linarith
   calc 100 * ((A : ℝ) + 2) * ((Fintype.card ζ + Fintype.card φ + 2 : ℕ) : ℝ) ^ 2 * (max C 0 + 1)
       ≤ 100 * ((g : ℝ) + 2) * ((g : ℝ) + 2) ^ 2 * ((g : ℝ) + 2) := by gcongr
     _ = ((100 * (g + 2) ^ 4 : ℕ) : ℝ) := by push_cast; ring

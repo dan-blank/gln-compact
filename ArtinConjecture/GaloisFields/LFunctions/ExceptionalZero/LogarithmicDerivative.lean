@@ -36,9 +36,7 @@ theorem term_le (a b : B.P → ℂ) (p : B.P) (hq : 0 < nm p) (y : ℝ) (w : ℂ
     apply Real.rpow_le_rpow_of_exponent_le h1
     simp
     linarith
-  have hpos : 0 ≤ (nm p : ℝ) ^ (-w.re) := by positivity
   set e := (nm p : ℝ) ^ (-((y / 2 : ℝ) : ℂ).re)
-  have he : 0 ≤ e := by positivity
   calc ‖a p‖ * ‖b p‖ * (nm p : ℝ) ^ (-w.re) ≤ ‖a p‖ * ‖b p‖ * (e * e) :=
         mul_le_mul_of_nonneg_left hy (by positivity)
     _ ≤ ((‖a p‖ * e) ^ 2 + (‖b p‖ * e) ^ 2) / 2 := by nlinarith [sq_nonneg (‖a p‖ * e - ‖b p‖ * e)]

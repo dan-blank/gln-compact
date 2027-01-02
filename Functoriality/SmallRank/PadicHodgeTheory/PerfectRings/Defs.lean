@@ -222,8 +222,6 @@ abbrev AmaxRing : Type := (Pf.O p).M
 instance : Algebra (Ainf p) (AmaxRing p) := inferInstanceAs (Algebra (WittVector p (Pf.O p).T) (Pf.O p).M)
 instance (B : Pf p) : Algebra (AmaxRing p) B.M := (Pf.mM B.perfectStructureMap.f B.perfectStructureMap.tI).toAlgebra
 theorem associated_pb_galois_pb (g : Γ p) : Associated (pb p) (σF g (pb p)) := by
-  have h : ∀ g : Γ p, pb p ∣ σF g (pb p) := fun g => by
-    rw [((fl1 (p := p)).kum g).1]; exact dvd_mul_left _ _
   refine ⟨(?_ : IsUnit (kummerCocycle₃ g)).unit, by rw [((fl1 (p := p)).kum g).1, mul_comm]; rfl⟩
   refine isUnit_iff_dvd_one.2 (((fl1 (p := p)).dvd _ _).2 ?_)
   simp [nF, ((fl1 (p := p)).kum g).2]

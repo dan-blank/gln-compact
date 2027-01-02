@@ -101,8 +101,6 @@ theorem picardFrobeniusEigenpartVanishing_of (hU5 : U5) (hG3 : G3) (hY0 : Y0) (h
     (hN1 : N1) (hU2 : U2) (hX2 : X2) (hT0 : T0) (hT1 : T1) (hIz : H.PointMapFibreStatement) (hG4 : G4) : PicardFrobeniusEigenpartVanishing := by
   intro l f r _ k ρ R Ω κ F B _ _ _ _ _ _ _ P b a ε E Y M τ S X k₀ γ ζ e gE s z n u u' N
     hA0 hk0 hIn hWm hSr hBl hζ1 hζt hγt hcomm hLf hInz hform φ hφ x hx hxP i0 u₀
-  have hRa : M.IsRationalAction k τ := X.pl.1
-  have hA := hRa.1
   have : IsAlgClosed κ := b.ok.1.2.1
   have hok : IsLegendreParameter a := E.ok.2.1.1
   have hγ0 : IsIsometryFixingField k₀ γ := hIn.1

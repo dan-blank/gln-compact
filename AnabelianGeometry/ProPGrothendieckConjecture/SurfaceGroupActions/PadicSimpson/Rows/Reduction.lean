@@ -109,7 +109,6 @@ namespace ProPGrothendieck.PadicSimpsonCocycles
 open Filter ProPGrothendieck.SenTheoryCharts ProPGrothendieck.SeriesGrowthTranscendence NormedSpace
 theorem rw_num {P r z k a : ℝ} (n e : ℕ) (P1 : 1 < P) (r0 : 0 < r) (_k0 : 0 ≤ k) (z0 : 0 ≤ z) (a0 : 0 ≤ a) (hz : z ≤ P ^ n) (ha : a ≤ P⁻¹ ^ (n / (e + 1) + 25) * r)
     (hk : k * r ^ (e + 1) ≤ P ^ 12 * a ^ e) : P⁻¹ ^ (n / (e + 1) + 25) * r * (k * z) * P ^ 12 ≤ 1 := by
-  have P0 := zero_lt_one.trans P1
   set m := n / (e + 1) + 25 with hm
   have hn : n + 24 ≤ m * (e + 1) := by
     have := Nat.lt_div_mul_add (a := n) (Nat.succ_pos e)
@@ -124,7 +123,6 @@ theorem rw_num {P r z k a : ℝ} (n e : ℕ) (P1 : 1 < P) (r0 : 0 < r) (_k0 : 0 
     _ = P ^ (n + 24) / P ^ (m * (e + 1)) := by rw [pow_mul, div_eq_mul_inv, ← inv_pow, ← inv_pow]; ring
     _ ≤ 1 := div_le_one_of_le₀ (pow_le_pow_right₀ P1.le hn) (by positivity)
 theorem mul_le_pow_mul_rpow_of_inv_pow_mul_le {P r k : ℝ} (n e : ℕ) (P1 : 1 < P) (H : P⁻¹ ^ (n / (e + 1) + 25) * r * k ≤ P ^ 12) : r * k ≤ P ^ 37 * P ^ ((n : ℝ) * (1 / (e + 1))) := by
-  have P0 := zero_lt_one.trans P1
   rw [mul_assoc, inv_pow, inv_mul_le_iff₀ (by positivity)] at H
   refine H.trans ?_
   have : P ^ (n / (e + 1)) ≤ P ^ ((n : ℝ) * (1 / (e + 1))) := by

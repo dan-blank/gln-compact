@@ -99,7 +99,7 @@ theorem wq1 [AdeleTopologyProperties k] (hb : AdeleComponentProperties k) (hC : 
       · simp
       · simp
     · have ha0 : a.val = 0 := by omega
-      have he0 : e = a := Fin.ext (by have := Fin.le_def.1 hae; omega)
+      have he0 : e = a := Fin.ext (by omega)
       rw [he0, hτ a ha0, if_pos (by omega), if_pos rfl, Units.mul_inv]
   have hsup : sup 0 nb = sup 0 b := by
     unfold sup

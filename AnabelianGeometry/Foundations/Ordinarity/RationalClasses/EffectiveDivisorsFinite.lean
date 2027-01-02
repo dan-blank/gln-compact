@@ -35,14 +35,12 @@ theorem support_periodic_and_le_of_effective_fixed (s : ConstantPreservingAut₃
   · obtain ⟨i, hi, hic, h⟩ := exists_iterate_eq_self_le_card_of_injective (HPlace.push s) (HPlace.push_injective s)
       E.support hstab V (Finsupp.mem_support_iff.2 hV)
     refine ⟨i, hi, ?_, ?_⟩
-    · have : (i : ℤ) ≤ E.support.card := by exact_mod_cast hic
-      omega
+    · omega
     · rw [place_push_pow_eq_iterate_push]; exact h
   · by_cases hV : V ∈ E.support
     · rw [← h3, hsum]
       exact Finset.single_le_sum (fun W _ => h2 W) hV
     · rw [Finsupp.notMem_support_iff.1 hV]
-      have : (0 : ℤ) ≤ E.support.card := by positivity
       omega
 
 theorem finite_fixed_effective_divisors_of_deg (s : ConstantPreservingAut₃ k F) (hdeg : ∀ V : HPlace k F, V.deg = 1)

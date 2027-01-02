@@ -87,7 +87,6 @@ theorem tsum_energy_part_le_of_hump (G : S.Gives 𝓔) (c : Continuous χ) (C₀
   have : IsProbabilityMeasure (volume.restrict (Ioc (0 : ℝ) 1)) := ⟨by simp⟩
   let F g (t : ℝ) := {z | t < φ (Z.pos z) ∧ s z = g}.indicator χ
   set M := C * max C₀ 1 * Real.exp (a + 1 / 2) with eM
-  have M0 : 0 ≤ M := by positivity
   have jensen g : energy 𝓔 (Trace.part s g fun z => χ z * φ (Z.pos z)) ≤ ∫⁻ t in Ioc 0 1, energy 𝓔 (F g t) := by
     have B := Local.isOpenProfile_constIndicatorProfile_Icc ((b 1).1.trans (b 1).2) ((isOpen_Ioo (a := a) (b := a + 1 / 2)).preimage Z.continuous_pos) (preimage_mono Ioo_subset_Icc_self)
     refine energy_mean_le G (Trace.isOpenProfile_part loc (hump.isOpen c b) g) B

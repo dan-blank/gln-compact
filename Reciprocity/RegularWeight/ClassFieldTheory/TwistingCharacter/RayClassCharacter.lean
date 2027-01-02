@@ -821,7 +821,6 @@ theorem choice (l : ℕ) [Fact l.Prime] (M E₀ : Fld) (S : Finset (AdelicSymple
   have pm : ∀ a ∈ T, a ∉ P.under (𝓞 L) → ∃ z : 𝓞 L, a - z ^ l₂ ∈ P.under (𝓞 L) := fun a ha haP =>
     AuxiliaryPrimeChoice.pow_mod P hφ hl₂0 hdvd a haP fun α hα => fix α (Or.inr ⟨a, ha, hα⟩)
   set q₂ := WeightedShifting.PlaceUnderConjugate.plU L P
-  have hq₂ : q₂.asIdeal = P.under (𝓞 L) := rfl
   have hqov : q₂ ∉ UnitaryTraceFormula.ovP L l := fun h' => hlP ((nat_mem_under L P l).1 h')
   have hunits := WeightedShifting.UnitRootsFiniteSet.all_units L (P.under (𝓞 L)) l₂ U hU fun u hu =>
     pm u (Finset.mem_union_left _ (Finset.mem_image.2 ⟨u, hu, rfl⟩)) fun h' =>

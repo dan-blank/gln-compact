@@ -19,7 +19,7 @@ theorem magnusExpansion_holds₂ : MagnusExpansion p := by
     · intro l hl
       rw [AbsoluteGrothendieck.SenOperatorTraceBound.MagnusExpansion₂.dif_fun_sub, AbsoluteGrothendieck.SenOperatorTraceBound.MagnusExpansion₂.dif_fun_sum, h0 l hl, zero_sub, neg_eq_zero]
       refine Finset.sum_eq_zero fun s _ => ?_
-      rw [AbsoluteGrothendieck.SenOperatorTraceBound.MagnusExpansion₂.dif_const_mul, dif_magnusCoeff_eq_zero_of_length_lt p hμ l s.1 (by have := s.2; omega), mul_zero]
+      rw [AbsoluteGrothendieck.SenOperatorTraceBound.MagnusExpansion₂.dif_const_mul, dif_magnusCoeff_eq_zero_of_length_lt p hμ l s.1 (by omega), mul_zero]
     · intro s hs
       rw [AbsoluteGrothendieck.SenOperatorTraceBound.MagnusExpansion₂.dif_fun_sub, AbsoluteGrothendieck.SenOperatorTraceBound.MagnusExpansion₂.dif_fun_sum, sub_eq_zero]
       simp only [AbsoluteGrothendieck.SenOperatorTraceBound.MagnusExpansion₂.dif_const_mul, dif_generators_magnusCoeff p hμ]

@@ -27,7 +27,6 @@ theorem basePoint_eq_antidiagBlock {N r : ℕ} (hN : 2 * r < N) :
   refine Matrix.ext fun i j => ?_
   simp only [blockSwapMatrix, adb, of_apply, map_apply, one_apply, Fin.ext_iff]
   have hi := i.isLt
-  have hj := j.isLt
   split_ifs <;> first | rfl | (exfalso; omega)
 
 theorem blockDiagonalMatrix_inv_mul {N r : ℕ} (hN : 2 * r < N) (x : RamanujanSelberg.G k r) :
@@ -40,8 +39,6 @@ theorem bd_val {N r : ℕ} (hN : 2 * r < N) (x : RamanujanSelberg.G k r) :
       else if i = j then (1 : RamanujanSelberg.Ad k) else 0) = dgM N (x : Matrix (Fin r) (Fin r) (RamanujanSelberg.Ad k)) 1 := by
     refine Matrix.ext fun i j => ?_
     simp only [dgM, of_apply, one_apply, Fin.ext_iff]
-    have hi := i.isLt
-    have hj := j.isLt
     split_ifs <;> first | rfl | (exfalso; omega)
   unfold bd
   rw [hm]

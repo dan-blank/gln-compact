@@ -12,7 +12,6 @@ theorem Integers.long_or_low (C : ℕ) {N : ℕ} (pos : 0 < N) {c₁ : ℝ} (h :
   · exact ⟨_, ⟨le, le_rfl⟩, .inl l⟩
   have p := (exp_pos _).trans l
   have big := (lt_log_iff_exp_lt p).2 l
-  have y0 := log_natCast_nonneg (N * t)
   set y := log (N * t : ℕ)
   refine ⟨c₁, ⟨le_rfl, le⟩, .inr (le_of_mul_le_mul_left (a := (N : ℝ)) ?_ (by positivity))⟩
   calc _ = 2 * N * (y / 2) * exp (c₁ * s) ^ C := by ring

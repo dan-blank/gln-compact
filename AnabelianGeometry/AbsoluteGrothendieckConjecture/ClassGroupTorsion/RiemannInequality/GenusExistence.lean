@@ -38,14 +38,11 @@ theorem exists_bound_deg_add_one_sub_dim : ∃ c : ℤ, ∀ D : Dv k F, deg D + 
       simp only [Function.mem_support] at hV ⊢
       intro h; apply hV; rw [h]; rfl)) with hEdef
   have hEV : ∀ V, E V = max 0 (D V) := fun V => rfl
-  have hE0 : 0 ≤ E := Finsupp.le_def.2 fun V => by rw [hEV]; simp
   have hDE : ∀ V, D V ≤ E V := fun V => by rw [hEV]; exact le_max_right _ _
-  have hEd := divisor_deg_nonneg₄ hE0
-  have hCd := divisor_deg_nonneg₄ hC
   set m := (deg C + deg E).toNat with hmdef
   have hm : deg C + deg E ≤ (m : ℤ) := by rw [hmdef]; omega
   have hle : (m : ℤ) • B - E ≤ (m : ℤ) • B := Finsupp.le_def.2 fun V => by
-    simp only [Finsupp.sub_apply]; linarith [Finsupp.le_def.1 hE0 V, hEV V, le_max_left 0 (D V)]
+    simp only [Finsupp.sub_apply]; linarith [ hEV V, le_max_left 0 (D V)]
   have h3 := riemannRochDim_sub_le_deg_sub hle
   rw [deg_sub] at h3
   have h4 := hl m

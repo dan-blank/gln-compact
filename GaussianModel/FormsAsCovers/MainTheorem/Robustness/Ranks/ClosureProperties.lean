@@ -154,8 +154,7 @@ theorem loose_span (nef : ∀ y ∈ κ.unit, y.g ∈ A.nef) {M} {v : M ⟶ coh 0
 
 theorem test_cone {t} (add : κ.IsAdditive h t) (bound : κ.Bounds h t ((4 * C) • (η + η')) ε) (f : X ⟶ Y) (x : κ.Has h X) (y : κ.Has h Y) (u : Band σ X) (v : Band σ Y)
     (p : κ.Under h η X) (q : κ.Under h η' Y) : |t Y - t X| ≤ C * σ.mass (cone f) + 2 * ε := by
-  have := pi_gt_three; have := w.one_le
-  have c := σ.isCut (-(9 / 4)) (cone f)
+  have := pi_gt_three; have c := σ.isCut (-(9 / 4)) (cone f)
   obtain ⟨I, i, first⟩ := IsTri.cocone (toCone f ≫ σ.hiπ (-(9 / 4)) _)
   obtain ⟨_, _, second, -⟩ := (tri_cone f).octahedral_cocone c.1 first
   have lo := (w.loose_cut small.2 c.cuts (x.loose.of_le y.loose fun _ m => m.le₃ (ext_cone f))).1

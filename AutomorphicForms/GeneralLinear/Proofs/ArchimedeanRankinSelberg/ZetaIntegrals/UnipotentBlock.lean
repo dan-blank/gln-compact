@@ -19,7 +19,7 @@ theorem upperLeftEmbedding_apply₂ (h : r ≤ n) (g : GL (Fin r) 𝕜) (a b : F
   · rw [if_neg h', dif_neg h']; simp only [Fin.ext_iff]
 
 def UnipotentBlockMatrix₃ (n : ℕ) {r : ℕ} (Y : Fin r → Fin (n - r - 1) → 𝕜) : Matrix (Fin n) (Fin n) 𝕜 := of fun a b =>
-  if h : a.val < r ∧ r < b.val then Y ⟨a, h.1⟩ ⟨b.val - r - 1, by have := b.isLt; omega⟩ else 0
+  if h : a.val < r ∧ r < b.val then Y ⟨a, h.1⟩ ⟨b.val - r - 1, by omega⟩ else 0
 
 theorem hYv (hr : r ≤ n) (g : GL (Fin r) 𝕜) (Y : Fin r → Fin (n - r - 1) → 𝕜) : (hY g Y : GL (Fin n) 𝕜).val = (up hr g).val + UnipotentBlockMatrix₃ n Y := by
   have hu : IsUnit (of fun a b : Fin n => if ha : a.val < r then (if hb : b.val < r then g.val ⟨a, ha⟩ ⟨b, hb⟩ else if hc : r < b.val then Y ⟨a, ha⟩ ⟨b.val - r - 1, by omega⟩ else 0)

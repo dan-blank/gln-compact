@@ -284,7 +284,6 @@ theorem limit_mul_eps_eq_one {L : Fld} [NumberField L] {U : Ultrafilter ℕ} (hU
     have e2 := eps_inv (l := l) (γ n)
     rw [e1, hse n, LocalLiftingRing.B.eps_mul, LocalLiftingRing.B.eps_mul, LocalLiftingRing.B.eps_mul] at e2
     have e3 := eps_inv (l := l) σ
-    have hne : eps l (hs n) ≠ 0 := fun h0 => by rw [h0] at e2; simp at e2
     refine eq_inv_of_mul_eq_one_left ?_
     calc (ℓ n : Ql l) * eps l g * eps l (hs n) = (ℓ n : Ql l) * (eps l σ * (eps l g * eps l (hs n)) * eps l σ⁻¹) := by
           linear_combination (-((ℓ n : Ql l) * eps l g * eps l (hs n))) * e3

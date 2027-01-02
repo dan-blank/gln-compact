@@ -85,15 +85,12 @@ theorem placeDivisorSixthStatement_of_genericValues (hGv : GenericValuesStatemen
       rw [Finsupp.sum_single_index (by simp), hdeg1]
       push_cast; ring
     rw [hd] at h2
-    have h3 : (Module.finrank Ω (B.LSp (C.nInf ((C.g + 1 : ℕ) : ℤ))) : ℤ) ≤ 1 := by
-      exact_mod_cast h1
     omega
   have hzero : ∀ c : Ω, ∃ V : C.CurvePlace₂, V.1.valuation (t - algebraMap Ω C.F c) < 1 := by
     intro c
     have hu0 : t - algebraMap Ω C.F c ∉ Set.range (algebraMap Ω C.F) := by
       rintro ⟨a, ha⟩
       exact htc ⟨a + c, by rw [map_add, ha]; ring⟩
-    have hune : t - algebraMap Ω C.F c ≠ 0 := fun h => hu0 ⟨0, by rw [h, map_zero]⟩
     by_contra hno
     push Not at hno
     have hL : (t - algebraMap Ω C.F c)⁻¹ ∈ B.LSp (0 : C.Dv) := by

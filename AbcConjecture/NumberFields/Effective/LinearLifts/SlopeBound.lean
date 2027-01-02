@@ -9,7 +9,6 @@ private theorem large_of_small {u L : ℝ} (hu0 : 0 < u) (hu : u ≤ 1 / 1000) (
   by_contra h
   push Not at h
   have small : u ^ 10 ≤ (1 / 1000) ^ 10 := pow_le_pow_left₀ hu0.le hu 10
-  have split : L * u ^ 40 = L * u ^ 30 * u ^ 10 := by ring
   have pos : 0 < u ^ 10 := by positivity
   nlinarith [mul_le_mul_of_nonneg_right h.le pos.le]
 
@@ -94,9 +93,6 @@ private theorem factor_bound {u L w ν e K D : ℝ} (hu0 : 0 < u) (hu : u ≤ 1 
   have shift (k m : ℕ) : L * u ^ (k + m) ≤ L * u ^ k * (1 / 1000) ^ m := by
     rw [pow_add, ← mul_assoc]
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hu0.le hu m) (by positivity)
-  have p1 := lower 1 (by norm_num)
-  have p2 := lower 2 (by norm_num)
-  have p9 := lower 9 (by norm_num)
   have p10 := lower 10 (by norm_num)
   have p18 := lower 18 (by norm_num)
   have s2 := shift 2 8
@@ -104,7 +100,6 @@ private theorem factor_bound {u L w ν e K D : ℝ} (hu0 : 0 < u) (hu : u ≤ 1 
   have s1 := shift 1 9
   norm_num at s2 s9 s1
   have e3 : e ≤ 3 * L * u ^ 10 := by linarith
-  have e1 : e + 14 ≤ ν := by linarith
   have hν : 10 ≤ ν := by linarith
   refine ⟨hν, by linarith, ?_⟩
   have M0 : L ^ 2 * u ^ 4 / 2 ≤ L ^ 2 * w := by
@@ -116,7 +111,6 @@ private theorem factor_bound {u L w ν e K D : ℝ} (hu0 : 0 < u) (hu : u ≤ 1 
   have ratio : ν + e + 14 - (ν - 1) ≤ 4 * u ^ 7 * (ν - 1) := by
     have h1 := mul_le_mul_of_nonneg_left hν1 (by positivity : (0 : ℝ) ≤ 4 * u ^ 7)
     have u7 : u ^ 7 ≤ 1 := pow_le_one₀ hu0.le u1
-    have h2 : 4 * u ^ 7 * (L * u ^ 2 / 2) = 2 * (L * u ^ 9) := by ring
     linarith
   have termA := degree_term hu0 hu Mnn hD0 hD (by linarith) ratio
   have termB := error_term hu0 hu L0 X3 he0 e3 M0
@@ -148,7 +142,6 @@ private theorem degree_le {η l : ℝ} (h0 : 0 < η) (h1 : η < 1 / 4) (hl : 0 �
   have b0 : 0 < 1 - η / 4 := by linarith
   have hw := (width_bounds h0 h1).1
   refine le_of_mul_le_mul_right ?_ b0
-  have L0 : 0 ≤ lo η l := by unfold lo; positivity
   have h2 := mul_le_mul_of_nonneg_left hw (sq_nonneg (lo η l))
   have h3 : 0 ≤ lo η l ^ 2 * wd η * (η / 4 - η ^ 2 / 4) := by
     have w0 : 0 ≤ wd η := by nlinarith
@@ -227,7 +220,6 @@ theorem slopeBound : SlopeBound := by
     have h2 : 0 ≤ (halves t : ℝ) * (lo η l * ε + 6) ^ 2 / lineNorm η l j :=
       div_nonneg (by positivity) (by linarith [key.1])
     have h4 : 0 ≤ lo η l * ε := by positivity
-    have h5 : 0 ≤ (halves t : ℝ) := by positivity
     linarith
   unfold normLoss
   rw [h3, mul_assoc]

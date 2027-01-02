@@ -879,7 +879,6 @@ noncomputable instance (priority := 1001) [Module.Finite A B] [FiniteDimensional
     ext x
     apply w.tensorAdicCompletionIntegersToAdicCompletion_range_eq_integers K L B v |> Set.ext_iff.mp
   have := Module.Finite.range (w.tensorAdicCompletionIntegersToAdicCompletion K L B v).toLinearMap
-  have := w.tensorAdicCompletionIntegersToAdicCompletion_range_eq_integers K L B v
   exact Module.Finite.equiv <| LinearEquiv.ofEq
     (LinearMap.range (w.tensorAdicCompletionIntegersToAdicCompletion K L B v).toLinearMap) _ heq
 

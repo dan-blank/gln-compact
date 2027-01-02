@@ -36,9 +36,6 @@ theorem main : GeneralLinearForms.GammaMultiplicativity.ExistsDenominatorPolynom
   have hB : Differentiable ℂ B := hR.2.2.1
   have hA0 : A ≠ 0 := hR.2.2.2.1
   have hB0 : B ≠ 0 := hR.2.2.2.2.1
-  have hqc : (q : ℂ) ≠ 0 := by
-    have : (0 : ℝ) < q := by linarith
-    exact_mod_cast this.ne'
   obtain ⟨Q, hQ0, hQ⟩ := hO q A B hR
   obtain ⟨E, hEd, hEe⟩ := hD (fun s => Q.eval ((q : ℂ) ^ (-s)) * A s) B ((differentiable_eval_cpow_neg q hq Q).mul hA) hB hB0 hQ
   obtain ⟨P, N, hP⟩ := hE q A B Q E hR hEd hEe

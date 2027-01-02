@@ -62,12 +62,12 @@ theorem dIrr : InducedModule.OneBlockAndEqualRealPartSimple := by
     · have : PD (fun i => (LocalHarmonicAnalysis.Lr.G.InducingCharacterData β a ε i).1) (fun i => (LocalHarmonicAnalysis.Lr.G.InducingCharacterData β a ε i).2) (InducedModule.Flat.AA β) (InducedModule.Flat.kap β a) =
           PrincipalSeriesSubmodule₂ (ch (fun i => (LocalHarmonicAnalysis.Lr.G.InducingCharacterData β a ε i).1) (fun i => (LocalHarmonicAnalysis.Lr.G.InducingCharacterData β a ε i).2)) := by
         refine _root_.le_antisymm (fun f h => h.1) fun f h => ⟨h, fun q => ?_⟩
-        have := q.h; have := q.a.2; have := q.b.2; omega
+        have := q.h; omega
       rw [this]
       exact simple_principalSeries_of_re_eq _ _ (x := (LocalHarmonicAnalysis.Lr.G.InducingCharacterData β a ε 0).2.re) fun i => by rw [Subsingleton.elim i 0]
     · let p : Adj 2 := ⟨0, 1, rfl⟩
       have hp : p ∈ InducedModule.Flat.AA β := Fin.ext (by
-        have := (β.blk 0).2; have := (β.blk 1).2; omega)
+        omega)
       refine ⟨discreteSubmodule_ne_bot gd hp (principalSeries_ne_bot _ _), fun N le gk => ?_⟩
       by_cases z : N = ⊥
       · exact .inl z

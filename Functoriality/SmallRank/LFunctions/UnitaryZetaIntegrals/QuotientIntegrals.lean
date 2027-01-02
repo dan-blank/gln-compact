@@ -317,7 +317,6 @@ theorem stage_c {Φ : G → ℂ} (hΦ : Measurable Φ) (hinv : ∀ n ∈ N₁, �
   obtain ⟨_, h2⟩ := normalizedHaar_spec_of_isCompact_isOpen hK₁c hK₁o ⟨1, K₁.one_mem⟩
   have a0 : normalizedHaar G K J ≠ ⊤ := hJc.measure_lt_top.ne
   have b0 : normalizedHaar H K₁ {h | ι h ∈ J} ≠ 0 := ((hJo.preimage hι).measure_pos _ ⟨1, by simp⟩).ne'
-  have b1 : normalizedHaar H K₁ {h | ι h ∈ J} ≠ ⊤ := ((measure_mono hC).trans_lt (by rw [h2]; simp)).ne
   have mA : Measurable fun p : H × J => ι p.1 * p.2.1 := Continuous.measurable (by fun_prop)
   have mB : Measurable fun p : G × X => u p.2 * p.1 := (hu.comp measurable_snd).mul measurable_fst
   have key : ∀ t : ℂ → ℝ≥0∞, Measurable t → t 0 = 0 →

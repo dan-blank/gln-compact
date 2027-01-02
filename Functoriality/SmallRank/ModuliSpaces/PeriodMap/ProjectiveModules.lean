@@ -84,7 +84,6 @@ theorem _root_.UnitaryShimuraModels.PeriodMap₃.chart_localisation_holds : Char
   have hne : ∀ z ∈ ball (0 : Fin n → ℂ) r₀, c.σ z f ≠ 0 := fun z hz =>
     hb z (ball_subset_ball (min_le_right _ _) hz)
   have hsub : ball (0 : Fin n → ℂ) r₀ ⊆ ball 0 c.r := ball_subset_ball (min_le_left _ _)
-  have h00 : (0 : Fin n → ℂ) ∈ ball (0 : Fin n → ℂ) r₀ := mem_ball_self hr₀p
   let E : (Fin n → ℂ) → (T' →ₐ[ℂ] ℂ) := fun z =>
     if h : c.σ z f ≠ 0 then extA f (c.σ z) h else σ₀'
   have hE : ∀ z (h : z ∈ ball (0 : Fin n → ℂ) r₀) t, E z (algebraMap T T' t) = c.σ z t := fun z h t => by

@@ -10,7 +10,7 @@ variable {V : Type} [Group V] [TopologicalSpace V] {b : Fin R → (⊤ : Subgrou
 theorem log_l3_zero (x : W0 R 2 → ℂ_[p]) (hx : x emptyWord = 0) : log_l3 p x = 0 := by
   have h : truncMul x (truncMul x x) = 0 := by
     funext w
-    have h := iterate_truncMul_apply_eq_zero_of_length_lt x hx 3 w (by have := w.2; omega)
+    have h := iterate_truncMul_apply_eq_zero_of_length_lt x hx 3 w (by omega)
     simpa [Function.iterate_succ_apply', truncMul_truncOne] using h
   rw [log_l3, h, smul_zero]
 

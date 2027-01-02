@@ -51,7 +51,6 @@ theorem exists_lift [IsGalois K Ω] (Q : Ideal (integralClosure R L)) [Q.IsPrime
   have : IsGalois L Ω := .tower_top_of_isGalois K L Ω
   let i : integralClosure R L →ₐ[R] integralClosure R Ω := (IsScalarTower.toAlgHom R L Ω).mapIntegralClosure
   let := (i : integralClosure R L →+* integralClosure R Ω).toAlgebra
-  have hi (x : integralClosure R L) : (algebraMap _ (integralClosure R Ω) x : Ω) = algebraMap L Ω x := rfl
   have : IsScalarTower R (integralClosure R L) (integralClosure R Ω) := .of_algebraMap_eq fun x => (i.commutes x).symm
   have : Algebra.IsIntegral (integralClosure R L) (integralClosure R Ω) := .tower_top R
   have : SMulCommClass (Ω ≃ₐ[L] Ω) (integralClosure R L) (integralClosure R Ω) := ⟨fun g a x => Subtype.ext (by

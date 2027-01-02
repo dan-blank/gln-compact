@@ -60,7 +60,6 @@ theorem sum_le_of_agreesOn {f : V → T.Place → ℝ} (nonneg : ∀ k v, 0 ≤ 
     have := size_nonneg (pos k m)
     grw [le k v ne _ (pos k m), abs_pairing_sub_le_dist (pos k m), hu k, (near k v ne).2, add_mul]
   have r₂ : R ^ 2 * ε ≤ 1 / 200 := by nlinarith [pow_le_pow_right₀ hR (show 2 ≤ 4 by norm_num)]
-  have r₁ : R * ε ≤ 1 / 200 := by nlinarith [le_self_pow₀ hR two_ne_zero]
   have ge B : 0 ≤ ∫ v in B, (∑ k, f k) v := integral_nonneg (Finset.sum_nonneg fun k _ => nonneg k)
   have good i (hi : i ∈ s) : ∑ k, Ψ k (d k (B i)) ≤ (a + 1 / 5) * ∫ v in B i, (∑ k, f k) v := by
     obtain ⟨m, -, close, small⟩ := each i hi

@@ -39,15 +39,6 @@ theorem fixLoc : ArtinGaloisProofs.TensorFunctionalEquation.FixLoc := by
   have hr1 : r0 ≤ 1 := by
     rw [hyp473, norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (norm_int_le v _ (unif_int v ϖ hϖ))
-  have hcond : ∀ g : GL (Fin f.n) (v.adicCompletion k), (∀ i j, ‖(g : Matrix (Fin f.n) (Fin f.n) _) i j -
-      (1 : Matrix (Fin f.n) (Fin f.n) (v.adicCompletion k)) i j‖ ≤ r0) →
-      ∀ i j : Fin f.n, i.val + 1 = f.n →
-        Valued.v ((g : Matrix (Fin f.n) (Fin f.n) (v.adicCompletion k)) i j -
-          if j = i then (1 : v.adicCompletion k) else 0) ≤ Valued.v (ϖ.val ^ Tw.e₀) := by
-    intro g hg i j _
-    have := hg i j
-    rw [Matrix.one_apply, hyp473, norm_le_iff_v] at this
-    simpa [eq_comm] using this
   have hcond1 : ∀ (y : v.adicCompletion k) (i j : Fin f.n),
       ‖y - (1 : Matrix (Fin f.n) (Fin f.n) (v.adicCompletion k)) i j‖ ≤ r0 →
       Valued.v (y - if j = i then (1 : v.adicCompletion k) else 0) ≤ Valued.v (ϖ.val ^ Tw.e₀) := by

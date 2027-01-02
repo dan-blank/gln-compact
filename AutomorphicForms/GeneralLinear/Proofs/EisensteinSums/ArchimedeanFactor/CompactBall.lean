@@ -16,7 +16,6 @@ variable {k : Type} [Field k] [NumberField k] {i l : ℕ}
 theorem supp (hc : St_cmp) (hF : BigCellSectionWellDefined) (S : Finset (Pl k)) M b (W : G k i → ℂ) (W' : G k l → ℂ) (hS : SecD S M b W W') : ∃ ε₀ R₁ : ℝ, 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧ 0 ≤ R₁ ∧
     ∀ (t : GL (Fin (i + l)) (EE k)) (X : Blk (i + l) l → Ad k) (z : ℂ), ‖t.val - 1‖ ≤ ε₀ → sec S M b W W' z (wb i l * uni X * jE t) ≠ 0 → ∀ p, ‖pinf (X p)‖ ≤ R₁ := by
   obtain ⟨ρ₀, hρ₀⟩ := isBounded_iff_forall_norm_le.1 hS.cpt.isCompact.isBounded
-  have r0 : 0 ≤ max ρ₀ 0 := le_max_right _ _
   obtain ⟨ε₀, R₁, e0, e1, r1, H⟩ := bound_x (k := k) (i := i) (l := l) (i * max ρ₀ 0) (by positivity)
   refine ⟨ε₀, R₁, e0, e1, r1, fun t X z ht hne p => ?_⟩
   have hD : ∃ D : BigCellDecomposition₂ k i l, D.IsAdaptedToPlaces S ∧ D.el = wb i l * uni X * jE t := by

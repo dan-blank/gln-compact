@@ -101,7 +101,6 @@ theorem xiClauseEight_holds : Z.xiClauseEight := fun _ fh K _ ι d f _ _ _ _ _ D
         simp only [Z.fa, add_zero] at e
         rw [← hc t ht, sub_eq_zero.1 e]⟩)))
     have cc : ContinuousAt (fun w : ℂ × ℂ => (w.2, c w.2 + w.1)) (0, t) := by
-      have := continuous_polynomial_eval2_complex ι D.j0.1.2
       simp only [c]; fun_prop (disch := exact sl)
     refine cc.eventually (p := fun u => Z.MemBoxAtRoot d z ε δ u ∧ ∀ g ∈ D.SurfaceFormSet, g ≠ g0 → fv ι g u ≠ 0)
       (Eventually.and (IsOpen.mem_nhds (IsOpen.inter (isOpen_lt (f := fun u : ℂ × ℂ => ‖u.1 - z‖) (by fun_prop) continuous_const)
@@ -142,7 +141,6 @@ theorem xiClauseEight_holds : Z.xiClauseEight := fun _ fh K _ ι d f _ _ _ _ _ D
     · exact (okc a s).2 g hg k
   have cc : Continuous fun w : unitInterval × unitInterval =>
       ((W w.1).1, c (W w.1).1 + (W w.1).2 * unitCirclePoint₂ w.2) := by
-    have := continuous_polynomial_eval2_complex ι D.j0.1.2
     simp only [c]
     fun_prop (disch := exact fun w => sub_ne_zero_of_norm_sub_lt gb (hQ _ (hW _)) _ D.j0.2)
   let F : C(unitInterval × unitInterval, TubeAboutPowerCurve D ι) :=

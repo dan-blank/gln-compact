@@ -38,8 +38,6 @@ theorem uni_triv (x : RamanujanSelberg.Blk n j → A) (h : ¬ (0 < j ∧ j < n))
 theorem uni_ent (x : RamanujanSelberg.Blk n j → A) (p : RamanujanSelberg.Blk n j) : (RamanujanSelberg.uni x).val p.1.1 p.1.2 = x p := by
   show (1 + RamanujanSelberg.blk x : Matrix (Fin n) (Fin n) A) p.1.1 p.1.2 = x p
   have hne : p.1.1 ≠ p.1.2 := fun e => by
-    have h := p.2
-    rw [e] at h
     omega
   rw [Matrix.add_apply, one_apply_ne hne, zero_add]
   simp only [RamanujanSelberg.blk, of_apply]
@@ -151,9 +149,7 @@ theorem arch_part (hj : 0 < j) (hjn : j < n) {Ω C : Set (GL (Fin n) (AdeleRingP
   obtain ⟨Mu, hMu0, hMu⟩ := bound2 hΩ
   obtain ⟨Mk, hMk0, hMk⟩ := bound2 hC
   set m : ℝ := (Fintype.card (Fin n) : ℝ) with hm
-  have hm0 : 0 ≤ m := Nat.cast_nonneg _
   set P : ℝ := m * (m * (Mk * (m * (m * (Mu * (1 + b)) * Mu))) * Mk) with hP
-  have hP0 : 0 ≤ P := by positivity
   refine ⟨Real.log ((P + 1) / δ), fun z hz u hu k hk τ hτ => ?_⟩
   set X := RamanujanSelberg.uni (fun p => (z p, (0 : AutomorphicRepresentationsGL.FiniteAdeles₄ K))) with hXd
   set Y := u⁻¹ * X * u with hYd

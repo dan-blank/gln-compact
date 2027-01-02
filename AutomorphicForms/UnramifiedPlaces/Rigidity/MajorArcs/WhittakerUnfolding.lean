@@ -19,7 +19,7 @@ theorem lastRow_unipotent_mul₁₁ {i : ℕ} (hi : i < n) (x : Blk n i → R) (
   funext b
   show ((1 + blk x) * g.val) _ b = _
   rw [add_mul, one_mul, Matrix.add_apply, mul_apply, Finset.sum_eq_zero fun c _ => ?_, add_zero]
-  rw [blk, of_apply, dite_eq_right (fun h => by have := h.1; simp only at this; omega), zero_mul]
+  rw [blk, of_apply, dite_eq_right (fun h => by omega), zero_mul]
 theorem det_uni {i : ℕ} (x : Blk n i → R) : GeneralLinearGroup.det (uni x : GL (Fin n) R) = 1 := by
   refine Units.ext ?_
   show (1 + blk x).det = 1
@@ -34,7 +34,7 @@ theorem inc_apply (M : Matrix (Fin r) (Fin r) R) (a b : Fin n) :
       Finset.sum_eq_single ⟨a, h.1⟩ (fun c _ hc => ite_eq_right fun e => hc (Fin.ext e.symm)) (by simp), ite_eq_left rfl]
   · refine Finset.sum_eq_zero fun c _ => ?_
     split_ifs with e
-    · exact Finset.sum_eq_zero fun d _ => ite_eq_right fun e' => h ⟨by have := d.2; omega, by have := c.2; omega⟩
+    · exact Finset.sum_eq_zero fun d _ => ite_eq_right fun e' => h ⟨by omega, by omega⟩
     · rfl
 theorem up_col (h : r ≤ n) {p : ℕ} (hp : p < r) (x : Fin p → R) : up h (RankinSelbergDefinitions.col p x) = RankinSelbergDefinitions.col p x := by
   refine Units.ext ?_

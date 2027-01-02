@@ -97,7 +97,7 @@ theorem tendsto_step {a₀ a} (r : γ.RegularFrom a₀ W) (l : a₀ + S.room ≤
   have m (k) : (δ k : ℝ) ∈ Set.Ioc 0 1 := ⟨mod_cast (δ k).2.1, mod_cast (δ k).2.2⟩
   have z : Tendsto (fun k => (δ k : ℝ)) atTop (𝓝 0) := by simpa [δ] using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
   have c : Continuous S.jetRank := continuous_finsetProd _ fun i _ => by split_ifs <;> fun_prop
-  exact ⟨_, fun k => S.jetRank (δ k), fun k => ⟨h _ _ (n0 _ (m k)) _ (sm _ (m k)), Finset.prod_pos fun _ _ => have := (m k).1; by positivity⟩, (c.tendsto 0).comp z,
+  exact ⟨_, fun k => S.jetRank (δ k), fun k => ⟨h _ _ (n0 _ (m k)) _ (sm _ (m k)), Finset.prod_pos fun _ _ => by positivity⟩, (c.tendsto 0).comp z,
     (lim.comp (tendsto_nhdsWithin_iff.2 ⟨z, .of_forall (m · |>.1)⟩)).congr fun k => by rw [comp_apply, shift (sm _ (m k)).regular]⟩
 
 theorem remove_steps {P : (Λ X γ →ₗ[ℝ] ℝ) → Λ X γ → Prop} {Ω : ℕ → Module.End ℝ (Λ X γ)} (step : ∀ ℓ {a₀ a} {V : Problem S F Unit}, γ.RegularFrom a₀ V → a₀ + S.room ≤ a → 2 * S.room ≤ a →

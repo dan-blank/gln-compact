@@ -60,8 +60,6 @@ theorem main {a : ArtinMapFamily} {ε : EpsilonFactorFunction} {r : Rec} (hL : I
     apply mul_nonneg (by positivity)
     have : (j2 : ℤ) ≤ j1 := by exact_mod_cast r3
     linarith
-  have t4 : (i2 : ℤ) ≤ i1 := by exact_mod_cast r1
-  have t5 : (i1 : ℤ) ≤ p := by exact_mod_cast r2
   have t6 := abs_le.1 (le_of_eq t1)
   rw [Int.natCast_natAbs] at t6
   have hX : ((A : ℤ) - f * B) = (i1 - i2) + f * m * d' - f * (j1 - j2) := by linear_combination kz

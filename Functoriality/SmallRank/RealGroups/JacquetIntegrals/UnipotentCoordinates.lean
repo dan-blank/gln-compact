@@ -133,7 +133,7 @@ section col
 variable {h : n ≤ n + 1}
 def cat (y : AboveDiagonalIndex₃ n → 𝕜) (z : Fin n → 𝕜) : AboveDiagonalIndex₃ (n + 1) → 𝕜 := fun p =>
   if h : p.1.2.val < n then y ⟨(⟨p.1.1.val, (Fin.lt_def.1 p.2).trans h⟩, ⟨p.1.2.val, h⟩), Fin.lt_def.2 (Fin.lt_def.1 p.2)⟩
-  else z ⟨p.1.1.val, by have := Fin.lt_def.1 p.2; have := p.1.2.2; omega⟩
+  else z ⟨p.1.1.val, by omega⟩
 def ct1 (y : AboveDiagonalIndex₃ (n + 1) → 𝕜) : AboveDiagonalIndex₃ n → 𝕜 := fun p => y ⟨(p.1.1.castSucc, p.1.2.castSucc), Fin.castSucc_lt_castSucc_iff.2 p.2⟩
 def ct2 (y : AboveDiagonalIndex₃ (n + 1) → 𝕜) : Fin n → 𝕜 := fun a => y ⟨(a.castSucc, Fin.last n), Fin.castSucc_lt_last a⟩
 theorem topBlock_appendColumn (y : AboveDiagonalIndex₃ n → 𝕜) (z) : ct1 (cat y z) = y := funext fun p => by simp [ct1, cat]
@@ -142,7 +142,7 @@ theorem appendColumn_topBlock_lastColumn (y : AboveDiagonalIndex₃ (n + 1) → 
   obtain ⟨⟨a, b⟩, hp⟩ := p
   by_cases hb : b.val < n
   · simp only [cat, hb, dif_pos, ct1]; rfl
-  · have : b = Fin.last n := Fin.ext (by have := b.2; simp; omega)
+  · have : b = Fin.last n := Fin.ext (by simp; omega)
     subst this
     simp only [cat, ct2]; simp
 theorem e11 (y : AboveDiagonalIndex₃ n → 𝕜) (z) (a b : Fin n) : (uG (cat y z)).val a.castSucc b.castSucc = (uG y).val a b := by

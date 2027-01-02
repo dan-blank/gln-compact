@@ -34,7 +34,6 @@ theorem memResiduePoleSpace_mono (M : GaussModel b F) (i : Fin M.n) {k k' : ℕ}
   refine ⟨hh.1, fun P hP => ?_⟩
   have hinv : (M.red i M.t)⁻¹ ∈ P.1 := (P.1.mem_or_inv_mem _).resolve_left hP
   have : h / M.red i M.t ^ k' = h / M.red i M.t ^ k * ((M.red i M.t)⁻¹) ^ (k' - k) := by
-    have ht0 : M.red i M.t ≠ 0 := by rintro h0; rw [h0] at hP; exact hP P.1.zero_mem
     rw [div_eq_mul_inv, div_eq_mul_inv, mul_assoc, ← inv_pow, ← inv_pow, ← pow_add,
       Nat.add_sub_cancel' hk]
   rw [this]

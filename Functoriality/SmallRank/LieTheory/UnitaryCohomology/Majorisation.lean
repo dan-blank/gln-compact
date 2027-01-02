@@ -55,7 +55,6 @@ theorem maj : RealMajorisation := by
       simp [zq]
     obtain ⟨I, cI, hI⟩ := h1 Jᶜ
     have c2 : (Iᶜ.map e.toEmbedding).card = m := by
-      have := card_le_univ J
       rw [card_map, card_compl, cI, card_compl, cJ]; omega
     have l := low (Iᶜ.map e.toEmbedding)
     rw [c2, sum_map] at l
@@ -78,7 +77,6 @@ theorem maj : RealMajorisation := by
   rw [tot] at A
   rw [sum_range_succ] at tot
   simp only [sum_range_one, d, Nat.cast_zero] at r0
-  have dn : d n = z n - (a + k * n) := rfl
   have sq : ∑ j ∈ range (n + 1), d j ^ 2 = 2 * ∑ j ∈ range (n + 1), z j * d j -
       (∑ j ∈ range (n + 1), z j ^ 2 - ∑ j ∈ range (n + 1), (a + k * j) ^ 2) := by
     rw [mul_sum, ← sum_sub_distrib, ← sum_sub_distrib]

@@ -112,11 +112,6 @@ private lemma hasTemperateGrowth_thetaCharExponent (τ : Matrix (Fin g) (Fin g) 
     convert h using 1
     ext x
     simp
-  have hs : ∀ i : Fin g,
-      (fun x : Fin g → ℝ => ∑ k, τ i k * ((x k : ℂ) + α k)).HasTemperateGrowth := by
-    intro i
-    exact Function.HasTemperateGrowth.sum
-      (fun k _ => (Function.HasTemperateGrowth.const _).mul (hc k))
   unfold thetaCharExponent
   simp only [dotProduct, mulVec]
   fun_prop
@@ -203,7 +198,6 @@ private lemma integrable_iteratedFDeriv_thetaCharTerm {τ : Matrix (Fin g) (Fin 
   refine (hint.const_mul (M * |C|)).mono' hcont.aestronglyMeasurable
     (Eventually.of_forall fun x => ?_)
   rw [norm_norm]
-  have hE : 0 ≤ ∏ j, Real.exp (-c * x j ^ 2) := by positivity
   calc ‖iteratedFDeriv ℝ n (thetaCharTerm τ α β) x‖
       ≤ M * (1 + ‖x‖) ^ k * ‖thetaCharTerm τ α β x‖ := hder x
     _ ≤ M * (∏ j, (1 + |x j|)) ^ k * (|C| * ∏ j, Real.exp (-c * x j ^ 2)) := by
@@ -324,7 +318,6 @@ private lemma summable_latticeFourier_thetaCharTerm {τ : Matrix (Fin g) (Fin g)
             gcongr
             · exact h0 m
             · exact (hB m j0).trans (le_max_left _ _)
-    have hpos : 0 < (1 + M) ^ (2 * g) := by positivity
     calc ‖latticeFourier (thetaCharTerm τ α β) m‖
         = ‖latticeFourier (thetaCharTerm τ α β) m‖ * (1 + M) ^ (2 * g) *
             ((1 + M) ^ (2 * g))⁻¹ := by field_simp

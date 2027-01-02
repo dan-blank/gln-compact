@@ -203,7 +203,6 @@ theorem sum_initial_segment_le_of_strictMono (T I S : Finset α) (f : α → ℤ
       have hpos : 0 < (I \ S).card := Finset.card_pos.2 hne
       rw [hcd] at h2
       simp only [nsmul_eq_mul, mul_add, mul_one] at h1 h2
-      have : (0 : ℤ) < ((I \ S).card : ℤ) := by exact_mod_cast hpos
       linarith
     refine ⟨by rw [eS, eI]; linarith, fun h => ?_⟩
     rw [eS, eI] at h

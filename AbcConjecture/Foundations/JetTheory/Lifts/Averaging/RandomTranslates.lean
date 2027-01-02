@@ -62,7 +62,6 @@ theorem reduction_translates (P) {S : Subgroup Ren} {N : ℕ} (θ : Fin N → S)
 
 private theorem three_mul_div_le {l R N : ℝ} {c : ℕ} (hl : 3 ≤ l) (h0 : 0 ≤ R) (hR : R ≤ l ^ c)
     (hN : l ^ (5 * c + 1) ≤ N) : 3 * (R ^ 2 / N) / l⁻¹ ^ c ≤ (l⁻¹ ^ c) ^ 2 := by
-  have hl0 : 0 < l := by linarith
   have hN0 : 0 < N := lt_of_lt_of_le (by positivity) hN
   calc 3 * (R ^ 2 / N) / l⁻¹ ^ c ≤ l * ((l ^ c) ^ 2 / l ^ (5 * c + 1)) / l⁻¹ ^ c := by gcongr
     _ = (l⁻¹ ^ c) ^ 2 := by

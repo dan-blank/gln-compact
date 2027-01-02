@@ -241,7 +241,6 @@ theorem den_mul (g h : GL (Fin 2) ℝ) (hh : 0 < h.val.det) (hs : 0 < s.im) :
   ring
 theorem moebius_mul₃ (g h : GL (Fin 2) ℝ) (hh : 0 < h.val.det) (hs : 0 < s.im) : moebiusAction₃ (g * h) s = moebiusAction₃ g (moebiusAction₃ h s) := by
   have hD := den_ne h hs
-  have hD2 := den_ne g (moebius_im_pos h hh hs)
   have e := den_mul g h hh hs
   have : moebiusAction₃ (g * h) s = ((g * h).val 0 0 * s + (g * h).val 0 1) / (((g.val 1 0 : ℂ) * moebiusAction₃ h s + g.val 1 1) * ((h.val 1 0 : ℂ) * s + h.val 1 1)) := by
     rw [← e]; rfl

@@ -150,7 +150,6 @@ theorem exists_levels (τ : Tensor S W Q) {α w : ℝ} {n : ℕ} (F : Window J x
         𝔼 κ, above (eta V b (mix A z z' (x + k * θ ^ 2)) (x + k * θ ^ 2) κ) (t + α - 1)) ≤
       (exp y * ∑ p ∈ A, log p) * (relVal (τ.left (J.twist t) ⊓ U) N - relVal (τ.left (J.twist (t + α)) ⊓ U) N) := by
   have pos := H.old.pos; have hb := H.old.scale_pos; have hs₀ : 0 ≤ s := by linarith
-  have hs₃ := sub_nonneg.2 hs
   choose! steps spec using fun y : RealFiltration W.Sub => exists_steps (y := y) (b := b) H.old.dim_eq pos
   have old (c κ) := spec _ (H.old.htLE c κ) (H.old.le_zero c κ)
   have both (c κ) := spec _ (H.both.htLE c κ) (H.both.le_zero c κ)

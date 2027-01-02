@@ -79,7 +79,6 @@ theorem col_inv2 {ω : Q.x.Kˣ →* ℂˣ} {Φ : Matrix (Fin n) (Fin n) Q.x.K �
   intro h hh
   have hrc : r ≤ c := h₀.trans hc.le
   set R : ℝ := (Q.x.q : ℝ) ^ l with hR
-  set μ := mu Q.D (Fin r)
   have hp : ∀ g : Q.x.G n, Pre r c δ 1 R (g.val - 1) → AveragedInvarianceShape r c₀ δ 1 R₀ (g.val - 1) := fun g hg =>
     shp_of_pre h₀ hc hδ.le one_pos (zero_lt_one.trans_le hR₀) hl hg
   refine ⟨fun A => ?_, fun B => ?_⟩
@@ -123,7 +122,6 @@ theorem splitOrbital_columnAverage_step {ρ : ℝ} (hρ : 0 < ρ) (hψ1 : ∀ b,
   have hT : 0 < (Q.x.q : ℝ) ^ l := pow_pos hq l
   set s₀ : ℝ := ρ / (Q.x.q : ℝ) ^ l with hsdef
   have hs : 0 < s₀ := div_pos hρ hT
-  have hR0 : 0 < R := zero_lt_one.trans_le hR
   set B := VectorClosedBall Q.x r s₀
   let ind : (Fin r → Q.x.K) → ℂ := B.indicator fun _ => 1
   let η : (Fin r → Q.x.K) × (Fin r → Q.x.K) → ℂ := fun p => ind p.1 * ind p.2

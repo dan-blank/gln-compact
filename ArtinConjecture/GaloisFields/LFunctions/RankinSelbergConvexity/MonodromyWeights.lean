@@ -124,7 +124,6 @@ theorem norm_frobenius_eigenvalue_ker_monodromy_le {Φ : x.W} {θ : ℝ} {U : WD
 
 theorem weightBound_zero_of_ess {U : WD x n} (hU : U.IsEssentiallyDiscreteParameter 0) {Φ : x.W} (hΦ : deg Φ = -1) : Gd Φ 0 U := by
   obtain ⟨⟨m, k, V, hV, hn, j, hsp, hρ⟩, hdet⟩ := hU
-  have hq := qR_one_lt x
   have htop := monodromy_pow_mul_eq_zero hV hn hρ
   have hb := comb_bij hn hsp htop
   have hd : ‖(V.ρ Φ).det‖ = 1 := norm_det_base hV hn hb hρ Φ hΦ (by rw [hdet, norm_nrm]; simp)

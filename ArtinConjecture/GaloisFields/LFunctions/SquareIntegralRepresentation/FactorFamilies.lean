@@ -36,7 +36,6 @@ theorem Θ_bdd (hn : ∀ p : B.P, 2 ≤ nm p) (hι : 0 ≤ W.ι i) (hϑ : 0 ≤ 
   have h2 := rpow_le_one' hn p (x := -c.ϑ) (by linarith)
   have h3 := majorant_nonneg₅ W ψ p
   have h4 : PlaceDataMajorant W ψ p ≤ K := (hFb p).trans (by nlinarith)
-  have h5 : 0 ≤ (nm p : ℝ) ^ (-(y' + W.ι i)) := by positivity
   nlinarith
 
 theorem fam_side (hn : ∀ p : B.P, 2 ≤ nm p) (hι : 0 ≤ W.ι i) (hϑ : 0 ≤ c.ϑ) (K : ℝ) (hK : 0 ≤ K)

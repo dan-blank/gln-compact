@@ -43,7 +43,6 @@ theorem block_map {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R') (P :
 
 theorem sh_sh {c k b : ℕ} (hc : c + k ≤ n) (hb : b + 2 * D.b ≤ k) (i : Fin (2 * D.b + 1)) :
     (sh c (sh b i : Fin (k + 1)) : Fin (n + 1)) = sh (c + b) i := by
-  have := i.2
   ext
   rw [FlaggedLoci.sh_val _ hc, FlaggedLoci.sh_val _ hb, FlaggedLoci.sh_val _ (by omega)]
   omega
@@ -121,9 +120,9 @@ theorem blockMap_sub_mem_tied_locus {𝔶 : Ideal (𝒰 O D.K (k + k + 1))} {S :
     have hl := l.2
     have e := mem _ (Cond.Eqn.tie v.1 g (⟨b + i, by omega⟩ : Fin ((k + k + 1) / 2 + 1)) ⟨b + l, by omega⟩ v.2)
     have s1 : ∀ x : Fin (2 * D.b + 1), (sh 0 (⟨b + x, by omega⟩ : Fin ((k + k + 1) / 2 + 1)) : Fin (k + k + 1 + 1)) = sh b x := by
-      intro x; have := x.2; exact sh_eq _ _ (by omega) (by omega) (by dsimp only; omega)
+      intro x; exact sh_eq _ _ (by omega) (by omega) (by dsimp only; omega)
     have s2 : ∀ x : Fin (2 * D.b + 1), (sh ((k + k + 1) / 2 + 1) (⟨b + x, by omega⟩ : Fin ((k + k + 1) / 2 + 1)) : Fin (k + k + 1 + 1)) = sh (k + 1 + b) x := by
-      intro x; have := x.2; exact sh_eq _ _ (by omega) (by omega) (by dsimp only; omega)
+      intro x; exact sh_eq _ _ (by omega) (by omega) (by dsimp only; omega)
     rwa [s1, s1, s2, s2] at e
   refine Ser.sub_mem (blockMap O D (k + k + 1) b) (blockMap O D (k + k + 1) (k + 1 + b)) (fun a => ?_) z
   rw [blockMap_X (by omega), blockMap_X (by omega)]
@@ -138,8 +137,6 @@ theorem blockMap_sub_mem_tied_locus {𝔶 : Ideal (𝒰 O D.K (k + k + 1))} {S :
     simp only [map_sub] at c1 c2 t1 ⊢
     linear_combination t1 - c1 + c2
   | c v g i l =>
-    have hi := i.2
-    have hl := l.2
     have v1 := sh_val (n := k + k + 1) (c := b) i (by omega)
     have v2 := sh_val (n := k + k + 1) (c := b) l (by omega)
     have v3 := sh_val (n := k + k + 1) (c := k + 1 + b) i (by omega)
@@ -200,8 +197,6 @@ theorem deriv_blockMap {𝔶 : Ideal (𝒰 O D.K n)} {S : D.K.Lev} (U : IsUnobst
     rw [map_sub, hv _ v.2, zero_sub, neg_eq_zero] at c
     exact c
   | c v g i l =>
-    have hi := i.2
-    have hl := l.2
     have v1 := sh_val (n := n) (c := b) i (by omega)
     have v2 := sh_val (n := n) (c := b) l (by omega)
     have hone : d ((1 : Gal.Mat (2 * D.b) (𝒰 O D.K n)) i l) = 0 := by

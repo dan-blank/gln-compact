@@ -9,7 +9,6 @@ universe u w
 variable {X : Type u} [MetricSpace X] [Hadamard X] [HCone X] {x y F a b h d d₁ R : X} {η : ℝ}
 
 theorem assoc' (p : 0 ≤ ip x F) (q : 0 ≤ ip y F) (r : ip (x ⊞₂ y) F ≤ 0) : (x ⊞₂ y) ⊞₂ F = (x ⊞₂ F) ⊞₂ y := eq_of_sq (by
-  have a := coneInner_box_superadditive F x y
   have b := coneInner_box_superadditive ((x ⊞₂ F) ⊞₂ y) (x ⊞₂ y) F
   have c := coneInner_box_superadditive ((x ⊞₂ F) ⊞₂ y) x y
   have d := coneInner_box_superadditive x (x ⊞₂ F) y

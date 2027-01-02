@@ -260,7 +260,6 @@ theorem one (i : Fin m) (h : ¬ UnitaryWhittaker.GammaStripBound.sc (kB β a) i)
     ((if h : 0 < kB β a i then (.inr (⟨kB β a i, h⟩, (cB β a i).im) : RI)
       else .inl (decide (Odd (eB β a ε i)), (cB β a i).im)), (cB β a i).re) = a (β.blk i) := by
   rw [re_cB_eq_snd, im_cB_eq_tB]
-  obtain ⟨x, hx0⟩ : ∃ x, (a (β.blk i)).2 = x := ⟨_, rfl⟩
   rcases hx : (a (β.blk i)).1 with c | c
   · have hk : kB β a i = 0 := by simp [kB, hx]
     have he : eB β a ε i = c.1.toNat := by simp [eB, hx]

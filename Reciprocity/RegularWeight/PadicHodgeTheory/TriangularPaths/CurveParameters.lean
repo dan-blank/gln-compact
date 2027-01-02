@@ -33,7 +33,6 @@ theorem exists_factorisation_parameters (L : PadicCoeffField p) (Xn : ℕ → Qp
     (hM' ⟨l, by omega⟩) else 0
   have ha0 : ∀ l ≤ m, (a0 l : Qp p) = (p : Qp p) ^ M * sig Xn l := fun l hl => by simp [a0, hl, liftToRingOfIntegers]
   have hb0 : ∀ l ≤ m, (b0 l : Qp p) = (p : Qp p) ^ M' * (sig Xn l)⁻¹ := fun l hl => by simp [b0, hl, liftToRingOfIntegers]
-  have pne := p_ne (p := p)
   refine ⟨fun l => (p : OE L) ^ (g - M) * a0 l, fun l => (p : OE L) ^ (g - M') * b0 l, fun l hl => ?_,
     fun l hl => ⟨Subtype.ext ?_, dvd_mul_of_dvd_left (dvd_pow_self _ (by omega)) _,
       dvd_mul_of_dvd_left (dvd_pow_self _ (by omega)) _⟩, Subtype.ext ?_, Subtype.ext ?_⟩
@@ -65,7 +64,6 @@ include hg hs
 theorem point_alphaSequence_eq (l : ℕ) (hl : l ≤ m) :
     ((S₂.pt x (alphaSequence d S₂ Nc q g l) : OE (S₂.fld x)) : Qp p) = (p : Qp p) ^ g * sig (xn d) l := by
   have hs' : ((S₂.pt x S₂.s : OE (S₂.fld x)) : Qp p) = 0 := by rw [hs]; rfl
-  have hm1 : 1 ≤ m ∨ l = 0 := by omega
   have hk : l * auxNatConstant d S₂ Nc q ≤ g := by
     have : l * auxNatConstant d S₂ Nc q ≤ m * (auxNatConstant d S₂ Nc q + kQ' d S₂ Nc q) :=
       (Nat.mul_le_mul_right _ hl).trans (Nat.mul_le_mul_left _ (Nat.le_add_right _ _))

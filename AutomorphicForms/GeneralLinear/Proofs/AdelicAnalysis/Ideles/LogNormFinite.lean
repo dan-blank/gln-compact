@@ -22,7 +22,6 @@ theorem norm_pv_eq_one_of_le_one_of_inv_le_one (a : (Ad k)ˣ) (v : Pl k) (h1 : �
     ‖pv v a.val‖ = 1 := by
   have h := norm_mul_inv a v
   have := norm_nonneg (pv v a.val)
-  have := norm_nonneg (pv v (a⁻¹ : (Ad k)ˣ).val)
   refine le_antisymm h1 ?_
   nlinarith
 

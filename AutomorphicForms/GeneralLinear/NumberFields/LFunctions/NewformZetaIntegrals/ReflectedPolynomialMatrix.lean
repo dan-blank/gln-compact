@@ -14,7 +14,6 @@ theorem s_det : St_det := by
   have h2 : ∀ X : ℂ, M.det.eval X ≠ 0 := fun X hX => by
     have hl : 1 < Q * ‖X‖ ^ 2 := not_le.1 fun hl => h0 X hl hX
     have hX0 : X ≠ 0 := by rintro rfl; norm_num at hl
-    have hn := norm_pos_iff.2 hX0
     have := h1 X hX0
     rw [hX, zero_mul, mul_eq_zero, star_eq_zero] at this
     refine this.elim (pow_ne_zero _ (pow_ne_zero _ hX0)) (h0 _ ?_)

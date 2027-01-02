@@ -63,7 +63,6 @@ theorem sizes_at_prime : SizesAtPrime := by
   have hsN : 0 < sN := by
     by_contra h; push_neg at h; nlinarith
   have hKF : (2:ℝ) * k ≤ 2 * k * F := by nlinarith
-  have hσ2 : (2:ℝ) ≤ σ := by linarith
   have hsσ : sN * (2 * k * F) ≤ sN * σ := mul_le_mul_of_nonneg_left hσ hsN.le
   have hk1 : (k:ℝ) ≤ sN * σ := by
     nlinarith [mul_le_mul_of_nonneg_left hFs (show (0:ℝ) ≤ 2 * k by linarith)]

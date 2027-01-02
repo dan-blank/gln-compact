@@ -38,7 +38,6 @@ theorem polarisedBlocks_holds : RankTwoBlockInclusionAndAscent := by
   have fM : FiniteDimensional ℚ M := hM.1.fd
   constructor
   · intro B₀ hU hB
-    have rY : IsRep (Gal M) Y := hB.aut.att.1
     have hIrr : Irr (Gal M) (gen Y) := irr_of_big hB.big
     have sph : IsSphericalOverP p π := fun P hP hp => hB.sph P hP fun hPU => hU P hPU hp
     have aut2 : Aut M ι (AutomorphyLifting.E.hf 2) (fun _ => {a, b}) Y π := by rw [hf_two]; exact hB.aut

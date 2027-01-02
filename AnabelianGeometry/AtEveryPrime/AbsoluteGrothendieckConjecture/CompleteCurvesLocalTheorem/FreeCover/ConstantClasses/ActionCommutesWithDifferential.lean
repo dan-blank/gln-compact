@@ -41,7 +41,6 @@ noncomputable section
 theorem action_commutes_deriv_atEveryPrime (p : ℕ) [Fact p.Prime] (hD : ClosedSurfaceClasses.UnconditionalSenOperator.EquivariantMapCommutesSenOperatorAtEveryPrime p) : Dth_Cut_atEveryPrime p := by
   intro X M z s t u hl r
   have hp : 2 ≤ p := by
-    have h1 := X.hyp.1.1
     have h2 := (Fact.out : p.Prime).two_le
     omega
   have h := hD hp M.d M.e M.R s.act s.c s.up s.U M.T (isFreeSenModule_of_isFreeSenModuleWith ⟨s.ht, s.H0, s.H1, s.n1, s.c', s.gal, s.sen⟩)

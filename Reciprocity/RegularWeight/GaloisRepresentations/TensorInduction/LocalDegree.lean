@@ -584,8 +584,6 @@ theorem ratio_norm {q T : ℝ} (hq : 0 < q) {z₁ z₂ : ℂ} (hz₁ : z₁ ≠ 
     (hT : ‖z₁‖ = q ^ T * ‖z₂‖ ∨ ‖z₂‖ = q ^ T * ‖z₁‖) (f : ℕ) :
     (‖z₂‖ / ‖z₁‖) ^ f = (q ^ f) ^ T ∨ (‖z₂‖ / ‖z₁‖) ^ f = (q ^ f) ^ (-T) := by
   have n1 : 0 < ‖z₁‖ := norm_pos_iff.2 hz₁
-  have n2 : 0 < ‖z₂‖ := norm_pos_iff.2 hz₂
-  have hqT : 0 < q ^ T := Real.rpow_pos_of_pos hq T
   rcases hT with h | h
   · right
     have e : ‖z₂‖ / ‖z₁‖ = (q ^ T)⁻¹ := by rw [h]; field_simp
@@ -611,8 +609,6 @@ theorem ratio_abs {p : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ} {w : Pl k} {a :
   have i0 := diagonalEntry_mul_inv hs hrK hφK 0
   have i1 := diagonalEntry_mul_inv hs hrK hφK 1
   have hrw : dd v r 0 φ / dd v r 1 φ = dd v r 1 φ⁻¹ / dd v r 0 φ⁻¹ := by
-    have a0 : dd v r 0 φ⁻¹ ≠ 0 := right_ne_zero_of_mul_eq_one i0
-    have a1 : dd v r 1 φ⁻¹ ≠ 0 := right_ne_zero_of_mul_eq_one i1
     rw [eq_inv_of_mul_eq_one_left i0, eq_inv_of_mul_eq_one_left i1, inv_div_inv]
   have hqu : 0 < SymplecticTransfer.qv u := by
     unfold SymplecticTransfer.qv
@@ -870,8 +866,6 @@ theorem stIrr_core (hGL : SemistableCompatibility.T.CharacterStatementSplitPlace
         (ratio_abs hfd0 hg hw hs hr hkK hKfd hQ hp hu hsp hlu (left_ne_zero_of_mul hz) (right_ne_zero_of_mul hz) hT hφ'))
     hPm hpP hKN hNfd hunr φ hφ
   have hq := one_lt_residueCard₆ N hNfd hPm hpP
-  have e1 : (GaloisComparison.qq N P : ℝ) = (GaloisComparison.qq N P : ℝ) ^ (1 : ℝ) := (Real.rpow_one _).symm
-  have e2 : (GaloisComparison.qq N P : ℝ)⁻¹ = (GaloisComparison.qq N P : ℝ) ^ (-1 : ℝ) := by rw [Real.rpow_neg_one]
   rcases hval with h | h <;> rcases key with k' | k' <;> rw [h] at k'
   · exact hT1 (rpow_inj' hq (a := T) (b := 1) (by rw [Real.rpow_one]; exact k'.symm))
   · exact hTm1 (by have := rpow_inj' hq (a := 1) (b := -T) (by rw [Real.rpow_one]; exact k'); linarith)

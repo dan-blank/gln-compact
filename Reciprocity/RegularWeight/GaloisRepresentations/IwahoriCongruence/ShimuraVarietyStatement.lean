@@ -208,7 +208,6 @@ def tailNegOneExponents (N m : ℕ) : Fin N → ℤ := fun i => if (i : ℕ) < m
 theorem antitone_tailNegOneExponents (N m : ℕ) : Antitone (tailNegOneExponents N m) := by
   intro i i' h
   simp only [tailNegOneExponents]
-  have h' : (i : ℕ) ≤ i' := h
   split_ifs with h1 h2 h2 <;> omega
 
 theorem iwahoriDoubleCoset_tailNegOneExponents (m : ℕ) : EichlerShimuraIwahori.J.IwT w N (tailNegOneExponents N m) = V.IwahoriDoubleCoset₂ w N m := by

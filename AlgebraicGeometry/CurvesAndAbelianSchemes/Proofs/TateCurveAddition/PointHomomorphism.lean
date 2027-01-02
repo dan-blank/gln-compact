@@ -87,7 +87,6 @@ theorem eq_or_of_pointX_eq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) {a b : K}
     (hqa : ‖q‖ < ‖a‖) (ha1 : ‖a‖ ≤ 1) (hqb : ‖q‖ < ‖b‖) (hb1 : ‖b‖ ≤ 1)
     (ha : OffLattice q a) (hb : OffLattice q b) (hside : ‖q‖ < ‖a * b‖ ∨ ‖a‖ ≠ ‖b‖)
     (hX : pointX q a = pointX q b) : a = b ∨ a * b = 1 ∨ a * b = q := by
-  have hq1 : ‖q‖ < 1 := by exact_mod_cast hq
   have hqpos : (0 : ℝ) < ‖q‖ := norm_pos_iff.mpr hq0
   have ha0 : a ≠ 0 := ne_zero_of_norm_lt hqa
   have hb0 : b ≠ 0 := ne_zero_of_norm_lt hqb
@@ -233,9 +232,6 @@ theorem main_of_le [IsAlgClosed K] (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
   have hu0 : u ≠ 0 := mul_ne_zero hv0 hw0
   have hvpos : (0 : ℝ) < ‖v‖ := norm_pos_iff.mpr hv0
   have hwpos : (0 : ℝ) < ‖w‖ := norm_pos_iff.mpr hw0
-  have hv20 : v ^ 2 ≠ 0 := pow_ne_zero 2 hv0
-  have hv2w0 : v ^ 2 * w ≠ 0 := mul_ne_zero hv20 hw0
-  have hvwi0 : v * w⁻¹ ≠ 0 := mul_ne_zero hv0 (inv_ne_zero hw0)
 
   obtain ⟨s, n, hn0, hsn, hs⟩ := exists_pow_eq_one_forall_ne
     [((1 : K), (1 : K), 1), (v, 1, 1), (1, v, 1), (v, 1, 2), (1, 1, 2), (u, 1, 1), (1, u, 1),

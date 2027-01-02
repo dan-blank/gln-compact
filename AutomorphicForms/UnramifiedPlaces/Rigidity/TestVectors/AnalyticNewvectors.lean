@@ -57,7 +57,6 @@ theorem ord_le (n : ℕ) (v : Pl ℚ) : ∃ A : ℝ, 0 ≤ A ∧ ∀ pos φ₀ h
   obtain ⟨D, hD⟩ := adelic_analysis_aux_one ℚ
   obtain ⟨ϖ, hϖ⟩ := Proofs₂.RankinSelbergHolomorphy.unif_ex v
   have q2 := (numberFieldPlaces_residueCard_holds ℚ).1 v
-  have q0 : 0 < q v := by linarith
   refine ⟨((‖pv v D.val‖ + 1) * q v) ^ n, by positivity, fun pos φ₀ h₀ φ m a μ _ c gs o cl fx => ?_⟩
   have nt : ‖ϖ.val ^ (m + 1)‖ = (q v ^ (m + 1))⁻¹ := by rw [norm_pow, Proofs₂.TorusLaurentExpansion.nrm_unif adelic_analysis_basis_statement v hϖ, inv_pow]
   have := s_LevelFunctionalEquation_St_up ℚ v μ ⟨n, pos, φ₀, h₀⟩ c a φ (ϖ.val ^ (m + 1)) D hD gs o cl (fun κ hκ g => fx κ ⟨hκ.1, fun i j => ?_⟩ g)

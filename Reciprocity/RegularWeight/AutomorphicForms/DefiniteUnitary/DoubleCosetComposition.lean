@@ -346,7 +346,6 @@ open scoped Classical
 noncomputable section
 namespace NonPolarizableAndCovers.IwahoriFundamentalCoweightAntitone
 theorem fundamentalCoweight_antitone₂ (N k : ℕ) : Antitone (fundamentalCoweight N k) := fun i j hij => by
-  have := Fin.le_iff_val_le_val.1 hij
   simp only [fundamentalCoweight]; split_ifs <;> omega
 theorem residueCard_cpow_neg_ne_zero {F : Type} [Field F] [NumberField F] {v : Pl F} (z : ℂ) : (qv v : ℂ) ^ (-z) ≠ 0 := by
   rw [Complex.cpow_def_of_ne_zero q0]; exact Complex.exp_ne_zero _

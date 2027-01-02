@@ -398,7 +398,6 @@ theorem sum_inner_DL_add_sum_inner_eq_zero {F : Frm G Gf ι δ} (sm : IsSmoothFo
           rw [abs_neg] at h1
           exact (norm_le_pi_norm (F ((g.e x).1 * S.ex (S.Y j) (-t), (g.e x).2) - F (g.e x)) p).trans h1
         rw [norm_mul, norm_mul, RCLike.norm_conj, Complex.norm_real, Real.norm_eq_abs, abs_inv]
-        have ht' : 0 < |t| := abs_pos.2 ht
         calc ‖E j p q‖ * |t|⁻¹ * _ ≤ ‖E j p q‖ * |t|⁻¹ * (C j * |t|) := by gcongr
           _ = ‖E j p q‖ * C j := by field_simp
       · refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => (norm_sum_le _ _).trans (Finset.sum_le_sum fun p _ => ?_))

@@ -84,7 +84,6 @@ theorem cmp (hz : ArchimedeanConverse.SatakeParameterCrudeBound) (hchi : ExistsI
   intro z hz
   have h1 := hcore' z⁻¹ (inv_ne_zero hz)
   rw [Polynomial.rootMultiplicity_mul (mul_ne_zero hPΓ hPg), Polynomial.rootMultiplicity_mul (mul_ne_zero hQΓ hQg)] at h1
-  have h3 : ((PΓ.rootMultiplicity z⁻¹ : ℤ) + Pg.rootMultiplicity z⁻¹) = (QΓ.rootMultiplicity z⁻¹ : ℤ) + Qg.rootMultiplicity z⁻¹ := by exact_mod_cast h1
   rw [hD z hz, ← hdiv2 z hz, ← hE', hdiv z hz]
   linarith
 

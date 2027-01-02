@@ -49,7 +49,6 @@ theorem pole : Q.R 1 1 ≠ 0 := fun z => by
   replace := this.comp_injective (i := fun v => (v, k v)) fun _ _ => congrArg Prod.fst
   refine Opposite.not_summable_weight (S.summable_compl_iff.1 ((this.mul_left 4).of_nonneg_of_le (fun _ => (weight_pos _).le) fun v => ?_))
   have p := pnorm_pos v.1
-  have := (k v).pos
   simp only [Function.comp, logCoeff, sym_one]
   grw [← o, pow_le_pow_right₀ (Real.one_le_rpow (x := pnorm v.1) (z := 1 / 4) (mod_cast (one_lt_pnorm _).le) (by simp)) (l v),
     l v, Real.log_le_rpow_div p.le one_half_pos, div_right_comm, ← Real.rpow_sub_one p.ne', ← Real.rpow_mul_natCast p.le]

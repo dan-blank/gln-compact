@@ -66,7 +66,6 @@ theorem exists_wide_le : ∃ l C : ℕ, ∀ {N} {R T a : ℝ} {B : AtomicBall n 
   refine ⟨l, D, fun {N R T a B θ} s e t p k => ?_⟩
   have r := N.size.cast_nonneg.trans e
   have g := θ.gauge_nonneg l
-  have y := big_pos (exp (2 * a) * R)
   obtain ⟨j, f, rfl⟩ := B.exists_frame
   replace s := spaced_move s r p
   rw [move_ball] at s ⊢

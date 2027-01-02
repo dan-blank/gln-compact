@@ -73,7 +73,6 @@ theorem chi_one (g : x.G n) : distribHaarChar (Fin n → Fin n → x.K) (toGener
       exact (b.mul hM).mul a'
   · have comm : ∀ M : Fin n → Fin n → x.K, toGeneralLinearSynonym (SymplecticTransfer.tμ n x.v fun _ => 1) • M = M := fun M => by
       rw [smul_eq]
-      have e := SymplecticTransfer.tμ_const_comm (F := x.F) (v := x.v) (n := n) 1
       have hs : ∀ A : Matrix (Fin n) (Fin n) x.K, (SymplecticTransfer.tμ n x.v fun _ => 1).val * A = A * (SymplecticTransfer.tμ n x.v fun _ => 1).val :=
         fun A => by
           ext i j

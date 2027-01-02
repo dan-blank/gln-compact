@@ -211,7 +211,6 @@ theorem ArtinAllFieldsProofs.Z.X.headSteps2_holds : ArtinAllFieldsProofs.Z.X.Hea
   unfold ArtinAllFieldsProofs.Z.X.HeadSteps2
   intro p _ ι E _ _ ιE hstd K _ _ _ n u ε hdom k h hh
   have := countable_numberField_units (K := K)
-  let ΦK := Φ E ιE K
   have hd : Fintype.card (GaussianIndexRankOne (Φ E ιE K)) = n + 1 := by
     have := card_embeddingIndex_mul_two (K := K) hstd
     have := hh.top

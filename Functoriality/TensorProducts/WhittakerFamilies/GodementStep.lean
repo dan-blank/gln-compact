@@ -71,7 +71,6 @@ theorem integral_dominated_uniform_family (hI : IwasawaMeasureFormula) (b : Bool
   obtain ⟨D₂, i₂, h₂⟩ := godement_integrand_dominated_family hI b A α Φ R S W hB
   refine ⟨fun h => D₁ h + D₂ h, i₁.add i₂, fun g hg τ hτ χ ν hχ hν h => ?_⟩
   have d0 := norm_pos_iff.2 (SchwartzFiniteDifferences.glDet_ne_zero₃ h)
-  have dd : (0 : ℝ) ≤ dk 𝕜 := by positivity
   obtain ⟨l₁, l₂⟩ := abs_le.1 hν
   have e : ‖χ (dt h) * ab (dt h) (((n : ℂ) - 1) / 2)‖ = ‖dt h‖ ^ (dk 𝕜 * (ν + ((n : ℝ) - 1) / 2)) := by
     rw [norm_mul, hχ.nm _ (SchwartzFiniteDifferences.glDet_ne_zero₃ h), ab_norm (SchwartzFiniteDifferences.glDet_ne_zero₃ h), ← Real.rpow_add d0]

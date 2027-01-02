@@ -17,13 +17,11 @@ theorem exists_fixesRoots_right_eq_atEveryPrime {ν : X.F} (hν : T.Gen ⊤ O ν
   haveI := finiteDimensional_fixedField_top₅_atEveryPrime T
   haveI := isGalois_over_fixedField₂_atEveryPrime T ⊤
   haveI := compactSpace_inf_of_isOpen₅_atEveryPrime T ⊤ isOpen_univ
-  have hp : p.Prime := Fact.out
   choose ζ hζ0 hζ using exists_act_div_root_congruentToConstant_atEveryPrime T O hs0 hs hsc hK het
   have hrel : ∀ k, ζ (k + 1) ^ p = ζ k := fun k => by
     have e1 := congruentToConstant_pow O.2.1 (hζ (k + 1)) p
     have h2 : (T.act e (s (k + 1)) / s (k + 1)) ^ p = (T.act e (s (k + 1) ^ p / s k) / (s (k + 1) ^ p / s k)) *
         (T.act e (s k) / s k) := by
-      have hq0 : s (k + 1) ^ p / s k ≠ 0 := div_ne_zero (pow_ne_zero _ (hs _)) (hs k)
       have e2 : s (k + 1) ^ p = (s (k + 1) ^ p / s k) * s k := by rw [div_mul_cancel₀ _ (hs k)]
       rw [div_pow, ← map_pow, e2, map_mul, mul_div_cancel_right₀ _ (hs k)]
       field_simp

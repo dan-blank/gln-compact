@@ -80,7 +80,6 @@ theorem sheared_le {γ : ∀ i, Ω i → A i} {v : I → ℕ × G} {u η : I.K} 
       simpa [k] using (L.red (v i)).dist_flag_add_sq_le (translateAverage (C.marks.flag i) (Real.exp (ξ i)) σ) (W.whole _ (mass (C.twist.val i)))
   have m := (h ξ σ).sum (Flag.mor_one γ (le_refl (-C.twist.total)))
   rw [Flag.one_add_one, show C.twist.total - u + -C.twist.total = -u by ring] at m
-  have w := Fibre.is_one (φ := L.place v) (Ω := Ω) u.is_out.neg
   have z := (Flag.is_zero (Ω := Ω)).oplus is
   refine le_of_sq_lt ((z.move (Ω' := Ω.prod A) fun i => gate (γ i)).representsFlag_sqDist z) pos (lt_of_le_of_lt ?_ lt)
   refine (Flag.sqDist_le_two_mul_add _ (Flag.oplus (Fibre.one _ Ω (-u)) ((((C.marks.turn σ).av ξ).red (L.reduce v)).flag +

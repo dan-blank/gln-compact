@@ -62,7 +62,6 @@ theorem traceAmGmLemmas_holds : TraceAmGmLemmasOf := by
     have h2 : (1 : ℝ) ≤ m := by
       have : (0 : ℤ) < m := by exact_mod_cast h1
       exact_mod_cast this
-    have h3 : 1 ≤ (∏ i, ev i) ^ 2 := by rw [← hdet, hm]; exact h2
     nlinarith
   have hlog : 0 ≤ ∑ i, Real.log (ev i) := by
     rw [← Real.log_prod (fun i _ => (hpos i).ne')]

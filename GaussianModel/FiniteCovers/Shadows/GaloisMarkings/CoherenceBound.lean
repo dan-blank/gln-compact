@@ -93,7 +93,6 @@ theorem tendsto_remoteBandCoherence : Tendsto (fun n => ‖T.mixed W m (Z.pos (z
 theorem net_le (f : A.height ≠ ∞) : Γ.net A W m P ≤ T.remoteBandCoherence W m := by
   have r := W.price_pos; have a₀ := A.norm_nonneg; have o := (jordan_zone (Z := Z) B).1
   let N := √(C + 1); let K := W.index.card * (N + W.price)
-  have k₀ : 0 ≤ K := by positivity
   refine (le_at_zero (f := fun ε => (√(T.remoteBandCoherence W m + ε) + K * ε) ^ 2 + (W.price * (2 * N)) ^ 2 * ε * P.μ.real univ + 2 * (K * ‖A‖ * ε))
     (by fun_prop) fun ε e => ?_).trans_eq (by simp [T.remoteBandCoherence_nonneg W g.1])
   obtain ⟨t, x, k, mk, j, small, bd, i, i'⟩ := F.exists_cells (f := datum W m) (.pi fun i =>

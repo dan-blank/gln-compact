@@ -46,7 +46,6 @@ theorem exists_tensorBump_integral_ne_zero (ν : Measure (ArchimedeanGL₃ K m))
     ∃ (a : ArchimedeanMatrixAlgebra₂ K m → ℂ) (κ : RP K → Fn ℝ m) (κ' : CP K → Fn ℂ m), (glL (RP K) (CP K) m).Test a ∧
       (∀ y, a (rI y) = archimedeanPureTensor κ κ' y) ∧ (∀ w, Cc (κ w) ∧ RightConvolution₅ (κ w) (h w) 1 ≠ 0) ∧ (∀ w, Cc (κ' w) ∧ RightConvolution₅ (κ' w) (h' w) 1 ≠ 0) ∧
       ∫ g, a (rI g) • E.ρ g x ∂ν ≠ 0 := by
-  have p1 : 0 < ‖x‖ := norm_pos_iff.2 x0
   have c1 : Continuous fun g => E.ρ g x := E.cont x
   have u1 : ∀ᶠ g in 𝓝 (1 : ArchimedeanGL₃ K m), ‖E.ρ g x - x‖ ≤ ‖x‖ / 2 :=
     ((c1.sub continuous_const).norm.tendsto' 1 0 (by simp)).eventually_le_const (by positivity)

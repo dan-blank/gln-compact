@@ -91,9 +91,6 @@ theorem outLoc_of (hD : ConjugationLimitDoubleCoset.PlaceDictionary₂) (hK : Co
     have a3 := abs_le.mp (hBw (rp δ) (hrp δ).1 k).1
     have a4 := abs_le.mp (hBw (rp δ) (hrp δ).1 k').2
     have k1 : (k.val : ℤ) < Rank.r := by exact_mod_cast k.isLt
-    have k2 : (0 : ℤ) ≤ k'.val := by positivity
-    have b0 : 0 ≤ Bw := (abs_nonneg _).trans (hBw (rp δ) (hrp δ).1 k).1
-    have b1 : 0 ≤ Bb := (abs_nonneg _).trans (hBb (em' δ, false) k)
     constructor <;> linarith [a1.1, a1.2, a2.1, a2.2, a3.1, a3.2, a4.1, a4.2]
   · refine hC l _ fv T _ Rank.r M (Rank.r + Rank.r) (fun g => 𝒢.rj j (PadicHodge.res 𝒢.j g)) E₁
       (fun h => PeriodModule.cyclotomicTwist₂ (-((Rank.r : ℤ) + j)) (fun h => Matrix.reindex finSumFinEquiv finSumFinEquiv

@@ -931,7 +931,7 @@ theorem main
 
     change (⟨c, hc⟩ : LinearMap.ker (dTot T (m + 1))) ∈ (LinearMap.range (dTot T m)).comap (LinearMap.ker (dTot T (m + 1))).subtype
     rw [Submodule.mem_comap, LinearMap.mem_range]
-    let b : Tot T m := fun i => s i.1.1 i.1.2 (c ⟨(i.1.1 + 1, i.1.2), by have := i.2; omega⟩)
+    let b : Tot T m := fun i => s i.1.1 i.1.2 (c ⟨(i.1.1 + 1, i.1.2), by omega⟩)
     refine ⟨b, ?_⟩
     change dTot T m b = c
     funext i
@@ -1050,7 +1050,7 @@ theorem main
   | succ m =>
     change (⟨c, hc⟩ : LinearMap.ker (dTot T (m + 1))) ∈ (LinearMap.range (dTot T m)).comap (LinearMap.ker (dTot T (m + 1))).subtype
     rw [Submodule.mem_comap, LinearMap.mem_range]
-    let b : Tot T m := fun i => ((-1 : ℤ) ^ i.1.1) • s i.1.1 i.1.2 (c ⟨(i.1.1, i.1.2 + 1), by have := i.2; omega⟩)
+    let b : Tot T m := fun i => ((-1 : ℤ) ^ i.1.1) • s i.1.1 i.1.2 (c ⟨(i.1.1, i.1.2 + 1), by omega⟩)
     refine ⟨b, ?_⟩
     change dTot T m b = c
     funext i

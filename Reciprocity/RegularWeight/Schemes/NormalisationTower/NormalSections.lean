@@ -84,8 +84,6 @@ theorem openV {U : Z.Opens} {G : Finset Γ(Z, U)} (hq : UniformisedCompactificat
   have hrp : r ≤ p := hrle p (hW.primeIdealOf _).2 hpq
   have hpr : p ≤ r := by
     have hy := memD hW ⟨r, hr⟩
-    have hyW : hW.fromSpec ⟨r, hr⟩ ∈ Z.basicOpen g := by
-      rw [← SetLike.mem_coe, ← hW.range_fromSpec]; exact ⟨_, rfl⟩
     have hsp : hW.fromSpec ⟨r, hr⟩ ⤳ ζ := specializes_of_forall_basicOpen hW _ _ hζW fun a ha => by
       rw [hy]; intro har; exact (mem_primeIdealOf_iff_notMem_basicOpen hW ζ hζW a).1 (hrp har) ha
     have he := hg _ hsp

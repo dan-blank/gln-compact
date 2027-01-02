@@ -24,7 +24,6 @@ theorem locallyIsoOver_pullback_iso (q : X ⟶ T) (e : X' ≅ X) (M M' : X.Modul
   obtain ⟨U, hτ, ⟨φ⟩⟩ := h τ
   refine ⟨U, hτ, ⟨?_⟩⟩
 
-  have hle : (e.hom ≫ q) ⁻¹ᵁ U = e.hom ⁻¹ᵁ (q ⁻¹ᵁ U) := rfl
   let r : ((e.hom ≫ q) ⁻¹ᵁ U).toScheme ⟶ (q ⁻¹ᵁ U).toScheme := e.hom ∣_ (q ⁻¹ᵁ U)
   have hr : r ≫ (q ⁻¹ᵁ U).ι = ((e.hom ≫ q) ⁻¹ᵁ U).ι ≫ e.hom := morphismRestrict_ι _ _
 

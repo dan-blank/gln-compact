@@ -35,7 +35,6 @@ theorem dist_fibres_le (f : M.IsFibre σ η e ν h) (f' : M.IsFibre σ η' e' ν
   refine le_of_forall_pos_le_add fun ε hε => ?_
   obtain ⟨p, hp, h₁, h₂, h₃, h₄⟩ := exists_prime_of_eventually (ev.and (ev'.and
     ((M.eventually_pair_le hm ht ht' (half_pos hε)).and (M.eventually_pair_le hm ht' ht (half_pos hε)))))
-  have d : 0 ≤ dist h h' := dist_nonneg
   have each (v : M.Place p) : ‖h‖ ^ 2 + ‖h'‖ ^ 2 ≤ (M.atDepth v (min δ δ')).pair h h' +
       (M.atDepth v (min δ δ')).pair h' h + dist h h' * ((M.atDepth v δ).dis (η (p * ν)) (M.relabel (σ p v) h) +
         c + (M.atDepth v δ').dis (η' (p * ν)) (M.relabel (σ p v) h')) := by

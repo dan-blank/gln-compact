@@ -299,7 +299,6 @@ theorem thetaAt_of_dvd {g N M c : ℕ} {L : Type} [Field L] [NumberField L] {k :
   rw [Fintype.card_option, Fintype.card_fin] at h
   push_cast at h
   rw [hc] at h h4
-  have : (0 : ℝ) ≤ finrank ℚ L := by positivity
   linarith
 
 end AbelianMotives.ClassicalResults₂.CanonicalLiftHeight

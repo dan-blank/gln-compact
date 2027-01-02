@@ -91,8 +91,7 @@ theorem strictMono_succ (d : ℕ) : ∀ a b : ℕ, a < b → macaulayPow (d + 1)
     have e2 : d + 1 + 2 = d + 3 := rfl
     simp only [e1, e2]
     have hka := top_choose_le (d + 1) a
-    have hkb := top_choose_le (d + 1) b
-    simp only [e1] at hka hkb
+    simp only [e1] at hka
     have hmono : top (d + 1) a ≤ top (d + 1) b := top_mono (d + 1) hab.le
     rcases hmono.lt_or_eq with hlt | heq
     ·

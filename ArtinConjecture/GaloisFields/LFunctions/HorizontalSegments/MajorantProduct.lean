@@ -19,9 +19,7 @@ lemma norm_omega_le_rpow_on_strip (ax : W.Ax c) : ∃ K T₀ : ℝ, 0 < K ∧ �
   have T0 := sz.T0
   have T1' := sz.T1
   have L0 := sz.L0
-  have hι : 0 < W.ι i := by rw [TowerWithFamilies.ι]; positivity
   have g := sz.geom
-  have C1 := ax.A1.2.1
   have C2 := ax.A1.2.2.1
   have H0 : 0 ≤ W.H c i := by rw [TowerWithFamilies.H]; positivity
   have hy := sz.y2
@@ -50,7 +48,6 @@ lemma norm_omega_le_rpow_on_strip (ax : W.Ax c) : ∃ K T₀ : ℝ, 0 < K ∧ �
       · have : (0 : ℝ) ≤ B.rank π := Nat.cast_nonneg _
         nlinarith
     rw [Real.rpow_add T0, Real.rpow_one]
-    have : 0 ≤ W.T i ^ (c.C * x.re) := by positivity
     calc K1 * W.T i * W.T i ^ (c.C * x.re) * W.X i ^ (-(B.rank π : ℝ) * x.re)
         ≤ K1 * W.T i * W.T i ^ (c.C * x.re) * 1 := by gcongr
       _ ≤ K1 * W.T i * W.T i ^ c.C * 1 := by gcongr

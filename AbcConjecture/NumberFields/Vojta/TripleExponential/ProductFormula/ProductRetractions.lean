@@ -199,7 +199,6 @@ private theorem pow_nine_le_of_step {A : ℕ} {G G' : ℕ → ℕ} (hG : Step A 
 
 private theorem quartic_le_pow_nine {S : ℕ} (hS : 2 ≤ S) :
     4 * S ^ 4 + 5 * S ^ 3 + 10 * S ^ 2 + 4 * S + 2 ≤ S ^ 9 := by
-  have h1 : 1 ≤ S := by omega
   have h2 : S ≤ S ^ 2 := by nlinarith
   have h3 : S ^ 2 ≤ S ^ 3 := by nlinarith
   have h4 : S ^ 3 ≤ S ^ 4 := by nlinarith
@@ -207,7 +206,6 @@ private theorem quartic_le_pow_nine {S : ℕ} (hS : 2 ≤ S) :
     calc 32 = 2 ^ 5 := by norm_num
       _ ≤ S ^ 5 := Nat.pow_le_pow_left hS 5
   have h9 : S ^ 9 = S ^ 4 * S ^ 5 := by ring
-  have h4' : 1 ≤ S ^ 4 := by nlinarith
   rw [h9]
   nlinarith
 

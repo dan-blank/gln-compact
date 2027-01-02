@@ -153,15 +153,6 @@ theorem ct4 (l d : ℕ) [Fact l.Prime] (E V W : Type) [AddCommGroup E] [AddCommG
     show WordOperator T a P N k k' (RightComp₂ H x) = RightComp₂ H (WordOperator T a P N k k' x)
     simp only [WordOperator, evV, LinearMap.smul_apply]
     rw [e1, map_smul]
-  have hH : ∀ k k' (j : W →ₗ[ℚ_[l]] E), EW k k' (j ∘ₗ a') = (EW k k' j) ∘ₗ a' := by
-    intro k k' j
-    rw [← sub_eq_zero]
-    apply hB
-    intro q
-    rw [LinearMap.sub_comp, ← hA]
-    have e1 : (j ∘ₗ a') ∘ₗ φ q = κl (AdjoinRoot.root _) (j ∘ₗ φ q) := by
-      rw [hκX, LinearMap.comp_assoc, LinearMap.comp_assoc, (hφ q).1]
-    rw [e1, hG, hA, hκX, LinearMap.comp_assoc, LinearMap.comp_assoc, (hφ q).1, sub_self]
   have hI : ∀ x ∈ S0, ∃ c, WordOperator T a P N 0 0 x = κl c (e 0) := by
     intro x hx
     induction hx using Submodule.span_induction with

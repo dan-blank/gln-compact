@@ -129,18 +129,16 @@ theorem ties_and_tops_of_near {V A D e τ} (nums : 𝒮.π.Reads 𝒮.𝒬.M.C A
         ∀ g Q, t.T.Rounds dividingLine U g Q → |(t.test pos).val c U - (t.label j V c.slow - t.label j Q c.slow)| ≤ 2 * quotientValueConstCost d * (t.T.error U + δ) + 2 * gap) :
     letI gap := 𝒮.gap w (D * 𝒮.π.bulk 𝒮.𝒬.M.C A + 1) j; t.QuotientRoundingBound fixed pos j gap V ∧ t.WholeQuotientBound pos j gap V := by
   have ε0 := (𝒮.late.margins.2.1.1.trans_le 𝒮.late.margins.2.1.2).le; have α0 := 𝒮.π.pos.2.2.1
-  have c0 : 0 ≤ quotientValueConstCost d := by have := roundingConstCost_nonneg (d := d); unfold quotientValueConstCost; positivity
   obtain ⟨z, small, top, unit⟩ : ∃ z, 384 * quotientValueConstCost d * z ≤ 𝒮.π.α ∧ t.T.error ⊤ ≤ z ∧ (x.job 𝒮.late).M.ε * t.T.m' ≤ z := ⟨_, nums.small.2,
     whole_le (K := (x.job 𝒮.late).K) (by linarith only [(x.job 𝒮.late).le_K, (x.job 𝒮.late).margins.1]) nums.pos.1 ε0 t.mass_mem.1 (add_le_add level le_rfl) t.T.top⟩
   obtain ⟨irr, e0⟩ := t.irr_whole fixed
-  have z0 := mul_nonneg c0 (e0.trans top)
   obtain ⟨b0, bulk⟩ := (x.job 𝒮.late).bulk_mem (r := 2 * 𝒮.π.rows) (add_le_add level le_rfl) nums.pos.1 nums.small.1
   replace bulk : _ ≤ D * 𝒮.π.bulk 𝒮.𝒬.M.C A + 1 := add_le_add (mul_le_mul_of_nonneg_left bulk D0) le_rfl
   have rest N := rest_le 𝒮.π.pos.1.le t.mass_mem.1 (𝒮.gapAt_mem w bulk j N) ⟨add_nonneg (mul_nonneg D0 b0) zero_le_one, bulk⟩ flat.1 flat.2
   replace near := near (add_le_add ((t.T.V.termSharedConstants t.T.V.poles).irr_whole (irr.trans top) (e0.trans top)) le_rfl)
   constructor
   · refine t.ties_of_continuous_of_near fixed pos j cont fun c power => (near power).imp fun _ near U g Q sub inner rounds => ((near sub inner).2 g Q rounds).trans ?_
-    unfold gap; linarith only [mul_le_mul_of_nonneg_right nums.pos.2 ((mul_nonneg ε0 t.mass_mem.1.1).trans rounds.le_error.2.1.le), rest c.slow, small, fine, α0, z0]
+    unfold gap; linarith only [mul_le_mul_of_nonneg_right nums.pos.2 ((mul_nonneg ε0 t.mass_mem.1.1).trans rounds.le_error.2.1.le), rest c.slow, small, fine, α0]
   refine t.top_bound_of_near pos j fun c power => (((near power).choose_spec (Tuple.isSub_whole _) (by simp)).1 z rfl (irr.trans top) unit).trans ?_
   have g0 := 𝒮.gap_nonneg (w := w) (D * 𝒮.π.bulk 𝒮.𝒬.M.C A + 1) j c.slow
   unfold gap at g0 ⊢; linarith only [mul_nonneg pos e0, rest c.slow, small, fine, g0]

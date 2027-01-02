@@ -64,7 +64,7 @@ theorem exists_sec (S : Values k L) (p : 0 < ξ.deg) (l : ξ.deg = T.card) (x : 
   choose y m e using a
   refine ⟨fun z => y _ (T.subset_insert z) ⟨z, by simp⟩, fun U => ?_, fun i => e _ _ i⟩
   refine (S.eq_map (T := T ∪ U) ξ fun i : U => by simp).ge ⟨_, m _ Finset.subset_union_left, funext fun z => ?_⟩
-  have s (i : (insert z.1 T : Finset _)) : i.1 ∈ T ∪ U := by have := i.2; grind
+  have s (i : (insert z.1 T : Finset _)) : i.1 ∈ T ∪ U := by grind
   simpa using congrFun (determined p l.le (T.subset_insert z.1) ((S.eq_map ξ s).ge ⟨_, m _ Finset.subset_union_left, rfl⟩) (m _ (T.subset_insert z.1))
     fun i => by simp only [Mat.pull_app]; exact (e _ _ i).trans (e _ _ i).symm) ⟨z, by simp⟩
 

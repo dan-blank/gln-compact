@@ -76,7 +76,6 @@ theorem act_comm {T : Type} [CommRing T] [Algebra ℚ T] (a : (ArithmeticGroupCo
   have h1 := a.mul p p'
   have h2 := a.mul p' p
   rw [mul_comm p' p] at h2
-  have := Ideal.sub_mem _ h1 h2
   have e : a.op p * a.op p' - a.op p' * a.op p = (a.op (p * p') - a.op p' * a.op p) - (a.op (p * p') - a.op p * a.op p') := by
     abel
   rw [e]; exact Ideal.sub_mem _ h2 h1

@@ -27,7 +27,6 @@ theorem slopeTop_of : SlopeTop_of := by
   induction j with
   | zero =>
     intro y ρ D e m fy ly hD hρ hDm _ _ _
-    have hD0 := d.D_nonneg fy
     simp only [pow_zero, one_mul] at hρ hDm
     have low : S.Low y := ⟨fy, ly.mono hρ, by linarith⟩
     have h1 := hΦ.le y low
@@ -87,7 +86,6 @@ theorem slopeTop_of : SlopeTop_of := by
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hs32 hY) ha'
     have k5 : t * (4 * e + S.tr) ≤ a * (4 * e + S.tr) := mul_le_mul_of_nonneg_right htle hc
     have k6 : 0 ≤ (a + 2 * a') * (4 * e + 7 * S.tr) := mul_nonneg (by linarith) (by linarith)
-    have k7 : 0 ≤ a' * Y := mul_nonneg ha' hY
     have k8 : 0 ≤ (j : ℝ) * (a + 2 * a') * (e + S.tr) :=
       mul_nonneg (mul_nonneg (Nat.cast_nonneg j) (by linarith)) (by linarith)
     nlinarith

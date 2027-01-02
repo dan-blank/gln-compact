@@ -114,7 +114,6 @@ private theorem intSeries_of_hasSum (hM : 0 < M) (c : Characteristic g M) {d K E
     generalize 8 * M ^ 2 = N at hpos ⊢
     have h0 : (0 : ℤ) < N := by exact_mod_cast hpos
     have := Int.emod_lt_of_pos (e n) h0
-    have := Int.emod_nonneg (e n) h0.ne'
     omega
   let r : (Fin g → ℤ) → Fin (8 * M ^ 2) := fun n => ⟨(e n % (8 * M ^ 2 : ℕ)).toNat, hr n⟩
   refine ⟨fun j => ∑ n ∈ S with r n = j, w n, ?_, ?_⟩

@@ -43,8 +43,6 @@ theorem mem_of {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] 
     simp [rL]
   set U := Submodule.span ℂ ((fun k => π.ρ k x) '' K)
   have : FiniteDimensional ℂ U := hx
-  have UK : ∀ k ∈ K, ∀ y ∈ U, π.ρ k y ∈ U := fun k hk => (Submodule.span_le (p := U.comap (rL π k).toLinearMap)).2 (by
-    rintro _ ⟨k', h, rfl⟩; exact Submodule.subset_span ⟨k * k', mul_mem hk h, (ur π).mul _ _ _⟩)
   let b := stdOrthonormalBasis ℂ U
   have e : ∀ k : K, ∑ i, ⟪π.ρ k (b i).1, x⟫_ℂ • π.ρ k (b i).1 = x := fun k => by
     have m : π.ρ (k⁻¹ : K) x ∈ U := Submodule.subset_span ⟨_, (k⁻¹).2, rfl⟩

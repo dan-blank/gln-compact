@@ -46,7 +46,6 @@ theorem fin_bound (T C₁ C : ℝ) (N R q m : ℕ) (hT : 1 ≤ T) (hN : 1 ≤ N)
     linarith
   rw [e1, e2, Real.rpow_neg hX.le (q : ℝ)]
   have h5 : 0 < (T ^ N) ^ (q : ℝ) := Real.rpow_pos_of_pos hX _
-  have h6 : 0 ≤ (T ^ N) ^ (-(m : ℝ)) := (Real.rpow_pos_of_pos hX _).le
   calc T ^ (C₁ * C * R) * ((T ^ N) ^ (-(m : ℝ)) * ((T ^ N) ^ (q : ℝ))⁻¹)
       = (T ^ N) ^ (-(m : ℝ)) * (T ^ (C₁ * C * R) / (T ^ N) ^ (q : ℝ)) := by ring
     _ ≤ (T ^ N) ^ (-(m : ℝ)) * 1 := by

@@ -137,7 +137,6 @@ theorem uEl_of (tX : EllipticTateModule.T.TateModuleExistence) (mZ : TotallyReal
   set P₁ := c • P₀ with hP₁def
   have hP₁ : P₁.IsMaximal := LocalLiftingRing.smul_max c hP₀
   have hp₁ : (p : Zb) ∉ P₁ := nat_ne c hp₀
-  have hP₀P : c • P₁ = P₀ := by rw [hP₁def, ← mul_smul, hcc, one_smul]
   have j₀ : ¬ TotallyRealModularity.IsJIntegralAt W P₀ := (hL.curveCondition.mul P₀ hP₀ hp₀).2 hP₀U
   have cU₀ := InvariantLineCharacter.chi_U mZ eI hL hP₀ hp₀ j₀
   by_cases hU1 : P₁ ∈ U

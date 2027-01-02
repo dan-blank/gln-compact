@@ -72,8 +72,7 @@ lemma unit_le {m n l c : ℕ} (hn : 0 < n) (h : m * n = 2 ^ l) :
 
 lemma two_mul_le {m c K : ℕ} (hc : 0 < c) (h1 : 3 * c ≤ K) (h2 : K ≤ m) : 2 * m ≤ K * (m / c) := by
   have h3 := Nat.lt_mul_div_succ m hc
-  have h4 : 3 ≤ m / c := (Nat.le_div_iff_mul_le hc).2 (h1.trans h2)
-  nlinarith [Nat.mul_le_mul_right (m / c) h1, Nat.mul_le_mul_left c h4]
+  nlinarith [Nat.mul_le_mul_right (m / c) h1]
 
 lemma small_le {m n κ K C : ℕ} (hK : 0 < K) (hC : 1 ≤ C) (h1 : 2 * m ≤ K * κ) (h2 : 2 * K ≤ n) :
     C * (m * n) / K + 2 * m ≤ C * n * κ := by

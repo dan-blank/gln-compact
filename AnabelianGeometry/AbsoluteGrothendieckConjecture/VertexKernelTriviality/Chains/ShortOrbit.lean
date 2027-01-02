@@ -45,7 +45,6 @@ theorem ch0_short (hC : Cnt_Cut p) {l : ℕ} [Fact l.Prime] (hl : l ≠ p) (ok :
     { smul := fun (h : H) (v : V) => ⟨a.ev M h v.1, hst h (hG h.2) v.1 v.2⟩
       one_smul := fun v => Subtype.ext (vertexOperator_one ok v.1)
       mul_smul := fun h h' v => Subtype.ext (ok.ev_mul M _ _ (hG h.2).1 (hG h'.2).1 v.1) }
-  have hs : ∀ (h : H) (v : V), (h • v).1 = a.ev M h v.1 := fun _ _ => rfl
   have hn : (N'.subgroupOf H).Normal := (Subgroup.normal_subgroupOf_iff_le_normalizer le_sup_right).2
     (sup_le (Subgroup.zpowers_le.2 (Subgroup.mem_normalizer_iff.2 fun x => ⟨by
       rintro ⟨f, hf, rfl⟩

@@ -657,7 +657,6 @@ theorem Q_R (hsc : ∀ T, HFn (KOs w N) T → ∃ s : ℂ, ∀ x ∈ subgroupFix
     · have := h0 j; omega
   have hμa : Antitone μ := fun x y hxy => by
     have hlx : l y ≤ l x := hl hxy
-    have hv : x.val ≤ y.val := Fin.le_def.1 hxy
     simp only [hμ, Pi.sub_apply, om]
     by_cases ey : y.val < i
     · rw [if_pos ey, if_pos (by omega)]; omega
@@ -736,7 +735,7 @@ theorem Or_iff {l : Fin N → ℤ} (hl : Antitone l) {j : Fin N} {g : GLw w N} :
     have hseg : ∀ m, l j + 1 ≤ l m ↔ m.val < i := anti_seg hl _
     have a1 := (hseg j').1 e
     have a2 : ¬ j.val < i := fun c => by have := (hseg j).2 c; omega
-    have hN : i < N := by have := j.2; omega
+    have hN : i < N := by omega
     have h1 : 1 ≤ i := by omega
     have hj : l ⟨i, hN⟩ < l ⟨i - 1, by omega⟩ := by
       have b1 := (hseg ⟨i - 1, by omega⟩).2 (by simp; omega)
@@ -1075,7 +1074,7 @@ theorem hU (i : Fin N) {x : V} (hx : x ∈ subgroupFixedVectors (KOs w N) ρ) :
     rfl
   · have hN : i.val + 1 = N := by omega
     rw [hN, f_top, smul_zero]
-    exact (Finset.sum_eq_zero fun b _ => if_neg fun c => by have := b.2; omega).symm
+    exact (Finset.sum_eq_zero fun b _ => if_neg fun c => by omega).symm
 theorem hS (i : Fin N) {x : V} (hx : x ∈ subgroupFixedVectors (KOs w N) ρ) :
     sS ρ (fF ρ (i.val + 1) x) = sg N (qw w) t i • x := by
   have hi := i.2

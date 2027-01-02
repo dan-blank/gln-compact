@@ -112,7 +112,6 @@ theorem ModPoly.of_dvd {p g : I → ℤ[X]} (h : ModPoly p) (d : ∀ᶠ i in I.�
   refine ⟨dg', fun k => ?_⟩
   obtain ⟨u, e⟩ := d
   let c := Int.castRingHom ℂ
-  have H0 : 0 ≤ H i := (abs_nonneg _).trans (co 0)
   have a := norm_coeff_le_choose_mul_mahlerMeasure k ((g i).map c)
   have b : ((g i).map c).mahlerMeasure ≤ ((p i).map c).mahlerMeasure := by
     rw [e, Polynomial.map_mul, mahlerMeasure_mul]

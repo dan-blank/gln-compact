@@ -78,7 +78,6 @@ theorem norm_charpoly_coeff_shift_sub_le {K : Type} [NontriviallyNormedField K] 
       pow_le_pow_left₀ (by positivity) (mul_le_of_le_one_right (norm_nonneg _) ht) _
     have e4 : ‖la'‖ ^ k = ‖la'‖ ^ (k - j) * ‖la'‖ ^ j := by rw [← pow_add]; congr 1; omega
     rw [e4]
-    have h3 : 0 ≤ (‖la'‖ * ‖t‖) ^ (k - j) := by positivity
     calc ‖(((m - j).choose (k - j) : ℕ) : K)‖ * (‖la'‖ * ‖t‖) ^ (k - j) * (‖la'‖ ^ j * ‖x‖)
         ≤ 1 * ‖la'‖ ^ (k - j) * (‖la'‖ ^ j * ‖x‖) := by gcongr
       _ = ‖la'‖ ^ (k - j) * ‖la'‖ ^ j * ‖x‖ := by ring

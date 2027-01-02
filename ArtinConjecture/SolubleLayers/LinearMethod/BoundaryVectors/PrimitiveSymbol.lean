@@ -142,7 +142,6 @@ theorem IsKernel.exists_one_le {u : I → X → ℂ_[p]} {g : X → ℂ_[p]} {C 
     (hux : ∀ i, ‖u i x‖ * C ^ (Fintype.card I + 1) < 1) : ∃ a, 1 ≤ ‖κ 0 a‖ := by
   obtain ⟨c, hc, cC, hκ⟩ := h
   by_contra! H
-  have C0 : 0 < C := by linarith
   have k0 : Symbol.kap c 0 = c.det := by
     rw [Symbol.kap, MvPowerSeries.coeff_zero_eq_constantCoeff_apply, map_prod, Finset.prod_eq_one, mul_one]
     have (F : MvPowerSeries I (BanachLaurentSeries ℂ_[p] ρ)) (h : F.constantCoeff = 1) : (Ring.inverse F).constantCoeff = 1 := by

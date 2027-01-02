@@ -62,7 +62,7 @@ theorem exists_tilde_le : ∃ C ≥ 0, ∀ X ≥ 2, ∀ h ∈ Ioc (0 : ℝ) 1, �
   obtain ⟨C, le⟩ := exists_laplace_le s k
   have C₀ : 0 ≤ C := by simpa using (norm_nonneg _).trans (le 0 (by simp))
   refine ⟨6 * C, by positivity, fun X big h ⟨p, l⟩ t => ?_⟩
-  have i (X) {h} (p : 0 < h) := integrable_laplace (f := fun ξ => deriv smoothTransition ((ξ - X) / h) / h) (by have := s.continuous; fun_prop)
+  have i (X) {h} (p : 0 < h) := integrable_laplace (f := fun ξ => deriv smoothTransition ((ξ - X) / h) / h) (by fun_prop)
     (k.comp_homeomorph ((Homeomorph.subRight X).trans (.mulRight₀ h⁻¹ (by positivity)))).mul_right (1 / 2 + t * I)
   have D (X h ξ) : HasDerivAt (fun ξ => smoothTransition ((ξ - X) / h)) (deriv smoothTransition ((ξ - X) / h) / h) ξ :=
     (((smoothTransition.contDiff (n := 1)).differentiable (by simp) _).hasDerivAt.comp ξ (((hasDerivAt_id ξ).sub_const X).div_const h)).congr_deriv (mul_one_div ..)

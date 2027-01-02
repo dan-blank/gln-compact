@@ -142,12 +142,9 @@ theorem zeros_le {g : ℕ} (hg : IsGenus k F (g : ℤ)) (h0 : Module.finrank k (
   have hup := upper hg h0 hdeg hunif P ((g + 1) * n)
   have hlo := (hg.1 ((g + 1) • ∑ x ∈ S, Finsupp.single x (1 : ℤ))).2
   rw [deg_nsmul, deg_sum hdeg] at hlo
-  have h3 : (Module.finrank k (LSp ((g + 1) • ∑ x ∈ S, Finsupp.single x (1 : ℤ))) : ℤ) ≤
-      ((g + 1) * n : ℕ) + 1 := by exact_mod_cast hle.trans hup
   by_contra hc
   push_neg at hc
-  have h4 : (n : ℤ) + 1 ≤ S.card := by exact_mod_cast hc
-  push_cast at h3 hlo
+  push_cast at hlo
   nlinarith
 
 theorem exact_val {P : HPlace k F} {t : F} (ht : IsUnif P t) (j : ℤ) {f : F}

@@ -128,7 +128,6 @@ theorem numSmall : NumSmall := by
           _ ≤ w ^ 8 := hwt
           _ = 1 * w ^ 8 := by ring
   show 4 * (S.lam : ℝ) * Real.sqrt (Real.binEntropy p + p * (n * S.lP)) ≤ S.lam / t ^ 6
-  have hlam : (0:ℝ) ≤ S.lam := S.lam.2
   calc 4 * (S.lam : ℝ) * Real.sqrt (Real.binEntropy p + p * (n * S.lP))
       ≤ 4 * S.lam * (1 / (4 * t ^ 6)) := by gcongr
     _ = S.lam / t ^ 6 := by ring

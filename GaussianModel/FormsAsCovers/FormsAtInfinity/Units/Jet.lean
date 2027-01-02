@@ -205,7 +205,6 @@ theorem jet (h : Cubic f C) (z : 0 ≤ C) (x : W) {η : ℝ} (p : 0 < η) (l : �
   have all (v) : |ℓ v| ≤ 2 * (C * η ^ 2) * ‖v‖ ∧ |Q v| ≤ 3 * (C * η) * ‖v‖ ^ 2 := by
     obtain rfl | n := eq_or_ne v 0
     · simpa using a 0 0
-    have n := norm_pos_iff.2 n
     have k : 0 < η / ‖v‖ := by positivity
     obtain ⟨u, w⟩ := ball ((η / ‖v‖) • v) (by rw [norm_smul, Real.norm_of_nonneg k.le]; field_simp)
     rw [map_smul, smul_eq_mul, abs_mul, abs_of_pos k] at u

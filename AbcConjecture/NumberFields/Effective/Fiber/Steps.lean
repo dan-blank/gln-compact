@@ -9,7 +9,6 @@ theorem geo {L : Type} [RkLat L] (v : Place L) (x0 x1 z : Fil L) (m : ℝ≥0) (
     (hX0 : nrm x0.ctr = X) (hX1 : nrm x1.ctr = X) (hz : dist z x0 ≤ 2)
     (hb : (m : ℝ) * (X ^ 2 - 2 * X) - c ≤ v.b x1 (v.nu (m • z))) :
     dist (v.nu (m • x0)) (v.nu (m • x1)) ≤ 2 * m + √(m ^ 2 * (8 * X + 4) + 2 * m * c) := by
-  have X0 : 0 ≤ X := hX0 ▸ nrm_nonneg _
   have m0 : (0 : ℝ) ≤ m := m.2
   have near : dist (v.nu (m • x0)) (v.nu (m • z)) ≤ 2 * m := by
     refine (v.nu_ray_laws _ _).1.trans ?_

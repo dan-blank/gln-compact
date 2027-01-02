@@ -195,7 +195,6 @@ theorem solution
       have hp := (Set.ext_iff.mp hlocR p).mp (hab p)
       exact hp)
   let alg01 : Algebra ↥S₀ ↥S₁ := (Subalgebra.inclusion h01).toRingHom.toAlgebra
-  have halg01 : algebraMap ↥S₀ ↥S₁ = (Subalgebra.inclusion h01).toRingHom := rfl
   have hcomp : (algebraMap ↥S₁ R).comp (algebraMap ↥S₀ ↥S₁) = algebraMap ↥S₀ R := RingHom.ext fun _ => rfl
   have hbb : Spec.map (CommRingCat.ofHom (algebraMap ↥S₀ R)) =
       Spec.map (CommRingCat.ofHom (algebraMap ↥S₁ R)) ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥S₀ ↥S₁)) := by

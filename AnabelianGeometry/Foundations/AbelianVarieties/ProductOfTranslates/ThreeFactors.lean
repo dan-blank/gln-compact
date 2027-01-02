@@ -38,7 +38,6 @@ theorem ratioIncrement_spec (hb : b ≠ 0) (hH : H3 f t c b) (hA : TranslatesAvo
   have k1 := kk hb hH hA (e := e) (Z := W) hU hUe w0 we w1
   have k2 := kk hb hH hA (e := e) (Z := W) hZ hZe w0 we w2
   have rW := rh_ne_zero hb hH hA w0
-  have rU := rh_ne_zero hb hH hA hU
   have rZ := rh_ne_zero hb hH hA hZ
   have e1 : rh f t (U + e) = rh f t U * rh f t (W + e) / rh f t W := eq_div_of_mul_eq rW k1
   have e2 : dl t hA e = rh f t (W + e) / rh f t W := by

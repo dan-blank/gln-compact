@@ -91,7 +91,6 @@ theorem sol_le {W : HeightedPlaceSystem} {V : Type} [AddCommGroup V] [Finite V] 
   obtain ⟨κ, _, r, ρ, c, hr, hΛ, hc, ramp⟩ := exists_rampFunction_chart W.toSystem D kill m.indep
   obtain ⟨E⟩ := exists_events W hr
   set N : ℝ := Fintype.card ι + 1 with hN
-  have N1 : 1 ≤ N := by simp [N]
   set f := W.red ω Δ
   have mono : Monotone (f.sub (Ω := V × (ι → V))) := (f.subFlagMap₂ (Ω := V × (ι → V))).monotone
   set err := ‖f.flag y + ((W.R ω Δ).quot D)‖ + 3

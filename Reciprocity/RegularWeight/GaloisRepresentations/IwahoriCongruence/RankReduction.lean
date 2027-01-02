@@ -158,7 +158,7 @@ theorem polynomialAt_down (I : SpectralInputs) (hU : Up) (hGW : WeakGaloisRepres
   obtain ⟨L, hLw⟩ := exists_algebraicWeight_of_antitone I (k := k) (n := n + 1) f fa
   obtain ⟨l', hl'⟩ := exists_algebraicWeight_of_antitone I (k := k) (n := n) (fun i => sub (f i) {pos i}ᶜ (n + 1)) fun i => sub_anti (fa i) _
   obtain ⟨l₁, hl₁⟩ := exists_algebraicWeight_of_antitone I (k := k) (n := 0) (fun i => sub (f i) {pos i} 1) fun i a b h =>
-    le_of_eq (congrArg _ (Fin.ext (by have := a.2; have := b.2; omega)))
+    le_of_eq (congrArg _ (Fin.ext (by omega)))
   obtain ⟨DL⟩ := ex_df I L
   have ap0 : IsArithmeticProgressionAt k₀ (wt L) i₀ := ⟨0, k₀, le_rfl, fun j => by rw [hLw]; exact f0 j⟩
   have ap1 : IsArithmeticProgressionAt k₀ (wt L) i₁ := ⟨0, k₀, le_rfl, fun j => by rw [hLw]; exact f1 j⟩
@@ -201,7 +201,6 @@ theorem sub_single {N : ℕ} (f : Fin N → ℤ) (s : Fin N) : UnitaryTraceFormu
 theorem prog_anti (N k₀ : ℕ) (hk : 1 ≤ k₀) : Antitone fun j : Fin N => (0 : ℤ) - ((k₀ : ℤ) - 1) * (j : ℕ) :=
   fun a b h => by
     have : ((a : ℕ) : ℤ) ≤ (b : ℕ) := by exact_mod_cast h
-    have : (0 : ℤ) ≤ (k₀ : ℤ) - 1 := by omega
     simp only
     nlinarith
 
@@ -221,7 +220,6 @@ theorem wtFam {C : Type} [Fintype C] [DecidableEq C] (n k₀ : ℕ) (hk : 1 ≤ 
       · simp only [c, if_true]; exact pa
       · intro a b hab
         simp only [c, if_false]
-        have : (a : ℕ) ≤ b := hab
         split_ifs with h1 h2 h2 <;> first | exact le_rfl | positivity |
           (exfalso; exact h2 ⟨h1.1, Fin.ext (by have := h1.2; simp only [Fin.ext_iff, Fin.val_zero] at this ⊢; omega)⟩)
     · simp only [Finset.mem_compl, Finset.mem_singleton] at hj
@@ -237,7 +235,6 @@ theorem wtFam {C : Type} [Fintype C] [DecidableEq C] (n k₀ : ℕ) (hk : 1 ≤ 
       · simp only [c, if_true]; exact pa
       · intro a b hab
         simp only [c, if_false]
-        have : (a : ℕ) ≤ b := hab
         have : (t : ℕ) < n + 2 := t.2
         split_ifs <;> omega
     · rw [Finset.prod_eq_single i₂ (fun b _ hb => by simp [hb]) (by simp)]

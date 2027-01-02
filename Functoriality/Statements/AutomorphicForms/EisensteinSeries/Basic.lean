@@ -125,8 +125,6 @@ theorem adelicHeight_mul_le (a b : G K n) : IsobaricSumTheory.Hgt (a * b) ≤ Is
   have h2 := UnitaryWhittaker.AdelicUnitaryHeight.ht_mul (jG b)⁻¹ (jG a)⁻¹
   have a1 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht (jG a)
   have a2 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht (jG b)
-  have a3 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht (jG a)⁻¹
-  have a4 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht (jG b)⁻¹
   have a5 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht ((jG b)⁻¹ * (jG a)⁻¹)
   calc _ ≤ (UnitaryWhittaker.ht (jG a) * UnitaryWhittaker.ht (jG b)) * (UnitaryWhittaker.ht (jG b)⁻¹ * UnitaryWhittaker.ht (jG a)⁻¹) :=
         mul_le_mul h1 h2 (by linarith) (by positivity)

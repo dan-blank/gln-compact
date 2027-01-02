@@ -73,7 +73,6 @@ theorem ht_ind (x : On A X) (b : Bdl X) : ht (ind B₂ T₂ X) = (rk T' - rk B')
 
 theorem vol_ind (u : ¬A.Countable) (D : ι → L.Div) (x : On A X) :
     vol D (ind B₂ T₂ X) - vol D (B₂.pow ι) = (rk T' - rk B') * (vol D (ind B T X) - vol D (B.pow ι)) := by
-  have := continuous_vol D
   refine Set.EqOn.closure (f := fun X => vol D (ind B₂ T₂ X) - _) (g := fun X => _ * (vol D (ind B T X) - _)) (fun X x => ?_)
     (by fun_prop) (by fun_prop) (mem_closure_on u x)
   have := h.deg_ind D x.2 x.1
@@ -136,7 +135,7 @@ theorem deg_bot_sup (D : ι → L.Div) (E : κ → L.Div) (x : On A X) (y : On A
   have s {X' X : L.Sub ι} {Y' Y : L.Sub κ} (l : X' ≤ X) (k : Y' ≤ Y) (x' : On A X') x y' y a' a b' b := (World.slopes_tens D E x' x y' y a' a b' b l k).1
   have m {X Y : L.Sub (ι × κ)} := deg_sup_add_inf (X := X) (Y := Y) fun p => D p.1 + E p.2
   have p := m n z; have q := m (Bdl.sup n z) (Bdl.tens a b); have r := m (Bdl.sup n (Bdl.tens a b)) (Bdl.tens a (Bdl.pow t'))
-  have := tens_mono u (le_refl (T'.pow κ)); have := tens_mono (le_refl X) u'; have k := tens_mono (le_refl X) v'
+  have k := tens_mono (le_refl X) v'
   rw [show B₂.pow _ ⊓ Z = B₂.pow _ ⊓ X.tens Y by order] at p
   rw [sup_assoc, sup_eq_right.2 l', show (B₂.pow _ ⊔ Z) ⊓ X.tens Y = Z by rw [sup_comm, sup_inf_assoc_of_le _ l', sup_eq_left.2 l]] at q
   rw [show B₂.pow _ ⊔ X.tens Y ⊔ X.tens (T'.pow κ) = X.tens (T'.pow κ) ⊔ (T.pow ι).tens (B'.pow κ) by order,

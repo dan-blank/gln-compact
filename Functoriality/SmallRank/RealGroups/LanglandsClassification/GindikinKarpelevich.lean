@@ -97,7 +97,6 @@ theorem row_integrand_le_majorant {ε : ℝ} (hε : 0 < ε) (y : Fin j → 𝕜)
   have p1 : 0 < 1 + ‖y i‖ ^ 2 := by positivity
   rw [show -(dk 𝕜 * (1 + ε / j) : ℝ) / 2 = -(dk 𝕜 : ℝ) / 2 + -(dk 𝕜 * (ε / j)) / 2 by ring, Real.rpow_add p1]
   have a1 : 0 ≤ (dk 𝕜 : ℝ) * (ε / j) := by positivity
-  have a2 : 0 ≤ (dk 𝕜 : ℝ) := by positivity
   refine mul_le_mul (Real.rpow_le_rpow_of_nonpos p1 ?_ (by linarith)) (Real.rpow_le_rpow_of_nonpos p1 ?_ (by linarith))
     (Real.rpow_nonneg p.le _) (Real.rpow_nonneg p1.le _)
   · simpa [cT] using one_add_norm_sq_le_DD (cT (i + 1) (replicateRow Unit y)) () i
@@ -241,7 +240,7 @@ theorem lintegral_sphericalVector_lt_top (j : ℕ) (μ : Measure (LowerLeftBlock
       (by exact (zE (𝕜 := 𝕜)).toLinearMap.continuous_of_finiteDimensional.measurable.aemeasurable)).trans_lt ?_)
     simp only [sphericalVector_oppositeUnipotent]
     exact lintegral_matrixIntegrand_lt_top hε μ0 q
-  · have : IsEmpty (LowerLeftBlockIndex n j) := ⟨fun p => by have := p.2.2; omega⟩
+  · have : IsEmpty (LowerLeftBlockIndex n j) := ⟨fun p => by omega⟩
     rw [lintegral_unique]
     exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top isCompact_univ.measure_lt_top
 theorem oppositeUnipotent_continuous (j) : Continuous (nb j : (LowerLeftBlockIndex n j → 𝕜) → G 𝕜 n) := by

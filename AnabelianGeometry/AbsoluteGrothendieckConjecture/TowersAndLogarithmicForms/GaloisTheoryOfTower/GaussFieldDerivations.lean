@@ -50,7 +50,6 @@ theorem isLogDerivations_apply_eq_of_mem {L L' : Subfield G.CC} {x0 x1 : G.CC} {
     refine ⟨hA a ha, ?_⟩
     show D' k a - D k a = 0
     by_contra hne
-    have hpos : 0 < ‖D' k a - D k a‖ := norm_pos_iff.mpr hne
     have hcl : a ∈ closure (Subfield.closure ((G.C' : Set G.CC) ∪ Set.range G.θ) : Set G.CC) := G.FF_eq ▸ ha
     obtain ⟨b, hb, hab⟩ := Metric.mem_closure_iff.mp hcl (‖D' k a - D k a‖ / (M + M' + 1)) (by positivity)
     have hbF : b ∈ G.FF := by

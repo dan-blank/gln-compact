@@ -40,7 +40,6 @@ theorem antitone_excess : Antitone (excess y z) := fun _ _ l => (integrates_exce
 
 theorem continuous_excess : Continuous fun p : Flag α × Flag α => excess p.1 p.2 c := by
   have : Continuous fun y : Flag α => y.shift (-c) := (Isometry.of_dist_eq (by simp)).continuous
-  have := this.fst'.dist continuous_snd
   simp only [excess_eq]; fun_prop
 
 theorem ofReal_excess : .ofReal (excess y z c) = ∫⁻ p, .ofReal (p.1 - p.2 - c) ∂joint y z := by

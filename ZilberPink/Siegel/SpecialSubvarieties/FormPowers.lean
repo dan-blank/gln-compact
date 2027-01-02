@@ -13,7 +13,7 @@ variable {g : ℕ}
 def thetaExp (g M : ℕ) : ℕ := 8 * M ^ 2 * (Fintype.card (LevelCharacteristic g M)).factorial
 
 theorem thetaExp_pos {M : ℕ} (hM : 0 < M) : 0 < thetaExp g M := by
-  unfold thetaExp; have := Nat.factorial_pos (Fintype.card (LevelCharacteristic g M)); positivity
+  unfold thetaExp; positivity
 
 theorem thetaExp_even (g M : ℕ) : Even (thetaExp g M) :=
   ⟨4 * M ^ 2 * (Fintype.card (LevelCharacteristic g M)).factorial, by unfold thetaExp; ring⟩

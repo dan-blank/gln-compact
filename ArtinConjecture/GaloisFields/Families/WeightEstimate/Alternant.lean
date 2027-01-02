@@ -80,7 +80,6 @@ theorem integral_Ioc_exp_two_pi_I_zpow (a : ℤ) :
   · subst ha; simp
   · rw [if_neg ha, ← intervalIntegral.integral_of_le zero_le_one]
     have hc : (2 * Real.pi * Complex.I * a : ℂ) ≠ 0 := by
-      have := Real.pi_pos
       simp [ha, Real.pi_ne_zero, Complex.I_ne_zero]
     rw [integral_exp_mul_complex hc]
     have h1 : Complex.exp (2 * Real.pi * Complex.I * a * ((1 : ℝ) : ℂ)) = 1 := by

@@ -164,7 +164,6 @@ theorem diag_unitary (g : Matrix k k ℂ) (hg : g ∈ unitaryGroup k ℂ) :
     refine ⟨(Circle.exp (1 / ((z : ℝ) + 1)) : ℂ), Circle.norm_coe _, fun h0 => hz ?_⟩
     rw [Multiset.mem_toFinset, Polynomial.mem_roots (charpoly_monic g).ne_zero]
     exact h0
-  have hc0 : c ≠ 0 := fun h => by simp [h] at hc
   have hcc : star c * c = 1 := by
     rw [Complex.star_def, Complex.conj_mul', hc]; simp
   rw [eval_charpoly] at hne

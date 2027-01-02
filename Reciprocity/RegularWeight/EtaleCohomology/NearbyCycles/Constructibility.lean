@@ -52,7 +52,6 @@ theorem glC_holds (Λ : Type) [Field Λ] (l : ℕ) [Coef Λ l 1] : GlC Λ l := b
   obtain ⟨c, hc⟩ := Finite.exists_le bi
   obtain ⟨K₁, K, R, h₁, h₃, h₁g, -⟩ := exists_trunc E c
   have := h₁g _ ha
-  have cK : IsConstructibleComplex K₁ := isConstructibleComplex_of_triangle_isLE hCD hB R c a fun i _ => hall' i
   have vK : VanOn K {x | ¬ IsClosed ({x} : Set X)} := van_cov P γ hcov K fun i => by
     have := qc i
     obtain ⟨R₁, -⟩ := Tri.exists_pull R (γ i) (DerivedArrowOver.cartesianArrow (γ i) K₁) (DerivedArrowOver.cartesianArrow (γ i) E) (DerivedArrowOver.cartesianArrow (γ i) K) (DerivedArrowOver.cart_isCartesianOfDegree _ _)

@@ -105,7 +105,6 @@ theorem unr_nu {v : AutomorphicTensorProduct.Pl k} {χ : Chr (ptV k v)} (h : Loc
     have := (norm_lt_one_iff' (v := v) (u : (ptV k v).K)).1 e; erw [h1] at this; exact lt_irrefl _ this
   have a2 : ¬ ‖((u⁻¹ : (ptV k v).Kˣ) : (ptV k v).K)‖ < 1 := fun e => by
     have := (norm_lt_one_iff' (v := v) _).1 e; erw [h2] at this; exact lt_irrefl _ this
-  have hu0 : ‖(u : (ptV k v).K)‖ ≠ 0 := norm_ne_zero_iff.2 u.ne_zero
   rw [Units.val_inv_eq_inv_val, norm_inv] at a2
   rw [not_lt] at a1 a2
   have : ‖(u : (ptV k v).K)‖ ≤ 1 := by

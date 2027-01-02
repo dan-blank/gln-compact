@@ -25,7 +25,6 @@ theorem hfd (F : GL (Fin n) 𝕜 → ℂ) (P Q : Fin n → Fin n → GL (Fin n) 
     HasFDerivAt (ex0 F) (Lam (fun a b => ex0 (P a b)) (fun a b => ex0 (Q a b)) (vl g)) (vl g) := by
   rw [hasFDerivAt_iff_isLittleO_nhds_zero]
   set K : ℝ := ∑ a, ∑ c, ‖(g⁻¹).val a c‖ with hK
-  have hK0 : 0 ≤ K := by positivity
   refine (Asymptotics.IsBigO.of_bound (|C| * (n * n * K) ^ 2) ?_).trans_isLittleO (Asymptotics.isLittleO_norm_pow_id one_lt_two)
   have ev1 : ∀ᶠ H : Mx n 𝕜 in 𝓝 0, vl g + H ∈ U n 𝕜 := by
     have : Tendsto (fun H : Mx n 𝕜 => vl g + H) (𝓝 0) (𝓝 (vl g)) := by

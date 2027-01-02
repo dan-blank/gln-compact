@@ -108,7 +108,6 @@ theorem norm_mul_four_sub_mul_le {a b x y : Qp p} {r : ℝ} (ha : ‖a‖ ≤ 1)
   have e : a * x * y * b - a * b = a * b * (x * y - 1) := by ring
   rw [e, norm_mul, norm_mul]
   have := PrincipalUnitRoots.mul_near hx hy hr
-  have h0 := norm_nonneg (x * y - 1)
   calc ‖a‖ * ‖b‖ * ‖x * y - 1‖ ≤ 1 * 1 * ‖x * y - 1‖ := by gcongr
     _ ≤ r := by simpa using this
 

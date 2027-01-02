@@ -196,7 +196,6 @@ theorem finiteDigits : FiniteDigits := by
   have hP'lt : ∀ g k, P' g k < H ^ 2 ^ (digits F) := by
     intro g k
     have h1 : Pz g k % (M : ℤ) < M := Int.emod_lt_of_pos _ (by exact_mod_cast hM0)
-    have h2 : 0 ≤ Pz g k % (M : ℤ) := Int.emod_nonneg _ (by exact_mod_cast hM0.ne')
     refine lt_trans ?_ hMH
     simp only [P']
     omega

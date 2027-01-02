@@ -41,9 +41,6 @@ theorem pairFormDerivative_holds : PairFormDerivative := by
       have d1 : HasFDerivAt (fun p : X.H × X.H => ev i.2.2 j.2.2 (Hs i.1 p.2))
           ((ev i.2.2 j.2.2).comp ((Hs i.1).comp (ContinuousLinearMap.snd ℝ _ _))) (x, x') :=
         (ev i.2.2 j.2.2).hasFDerivAt.comp (x, x') ((Hs i.1).hasFDerivAt.comp (x, x') hasFDerivAt_snd)
-      have dinv := hasFDerivAt_ringInverse (𝕜 := ℝ) u
-      rw [hu'] at dinv
-      have hx1 : (Hs i.1) (x, x').1 = hm (x i.1) := rfl
       have d2 : HasFDerivAt (fun p : X.H × X.H => ev j.2.1 i.2.1 (Ring.inverse (Hs i.1 p.1)))
           ((ev j.2.1 i.2.1).comp ((-ContinuousLinearMap.mulLeftRight ℝ (OperatorNormMatrix N)
             (@Ring.inverse (OperatorNormMatrix N) _ (hm (x i.1))) (@Ring.inverse (OperatorNormMatrix N) _ (hm (x i.1)))).comp

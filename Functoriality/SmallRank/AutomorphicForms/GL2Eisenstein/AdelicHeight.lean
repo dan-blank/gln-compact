@@ -298,11 +298,9 @@ theorem exists_decay_bound_linear_L2_norm (P : KD D (Fin 2)) [Countable Γ] (μ 
   have Bp : ∀ s : ℝ, 0 ≤ s → ∀ φ ∈ C2 Γ 𝒩 μ S, ∀ g : H, ∀ υ ∈ ω, ∀ k ∈ Ω, ∀ τ, j g = υ * aT τ * k → (∀ i, |τ i| ≤ D' + s) →
       N g ≤ (B1 * Real.exp D' ^ p) * Real.exp s ^ p := by
     intro s s0 φ _ g υ hυ k hk τ eg h
-    have hD0 : 0 ≤ D' := by positivity
     refine (hB1 g υ hυ k hk τ _ (by positivity) h eg).trans_eq ?_
     rw [Real.exp_add, mul_pow, mul_assoc]
   set B2 := B1 * Real.exp D' ^ p with hB2
-  have B20 : 0 ≤ B2 := by positivity
   refine ⟨b * C0 * B2 ^ (1 / 2 : ℝ) + b * c3 * c3 ^ J * C0 * B2 ^ ((1 / 2 : ℝ) + (0 : ℕ)) *
       (1 : ℝ) ^ ((p : ℝ) * ((1 / 2 : ℝ) + (0 : ℕ)) - J), fun φ hφ g υ hυ t d hd k hk ht hr eg => ?_⟩
   have kΩ : dU d * k ∈ Ω := ⟨_, ⟨d, hd, rfl⟩, k, hk, rfl⟩
@@ -718,7 +716,6 @@ theorem exists_compact_of_height_le (d1 : DegreeInvariance) (d2 : DegreeSupermod
     rw [AntidiagonalForm.deg_sc, rk_top, Int.fract, hz, mul_sub, mul_div_cancel₀ _ Lp.ne', hL]
     push_cast
     ring
-  have f0 := Int.fract_nonneg (deg x ⊤ / L)
   have f1 := Int.fract_lt_one (deg x ⊤ / L)
   obtain ⟨γ, hγ⟩ := hc (sc2 K z * x) (fun k h1 h2' => by
       obtain rfl : k = 1 := by omega

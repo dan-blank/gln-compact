@@ -84,7 +84,6 @@ theorem flat_aux (G : Grd c n) (hc : Chn c n) (T : Fil L) (M : Finset ℝ) (hM :
     D ≤ dist (G.e.fil (x.clip A)) (G.e.fil (y.clip A)) := by
   classical
   obtain ⟨g, hg⟩ : ∃ g : ℝ, g = 2 * A := ⟨_, rfl⟩
-  have A0 : (0 : ℝ) ≤ A := A.2
   have g0 : 0 ≤ g := by linarith
   let j : ℝ → ℝ → ℝ := fun t s => if t ≤ s then g else 0
   let r : ℕ → ℝ → ℝ → ℝ := fun a t s => max 0 (min g (a * (s - t) + g))

@@ -181,7 +181,6 @@ theorem Rf_surjective (b : Basis (Fin n) K L) : Function.Surjective (FiniteFrame
   obtain ⟨a, ha⟩ := strongApproximation_finiteAdeles.exists_mem_open (s := {z | y - z ∈ IntegralFiniteAdeles₃ L})
     (isOpen_integralFiniteAdeles₄.preimage (continuous_const.sub continuous_id)) ⟨y, by simp [zero_mem]⟩
   obtain ⟨x, hx, e⟩ := N_Lam b hN ha
-  have hK : (N : K) ≠ 0 := by exact_mod_cast h0
   have hL : (N : L) ≠ 0 := by exact_mod_cast h0
   have i1 : algebraMap L (FiniteAdeles₄ L) (algebraMap K L (N : K)⁻¹) * algebraMap L (FiniteAdeles₄ L) (N : L) = 1 := by
     rw [← map_mul, map_inv₀, map_intCast, inv_mul_cancel₀ hL, map_one]

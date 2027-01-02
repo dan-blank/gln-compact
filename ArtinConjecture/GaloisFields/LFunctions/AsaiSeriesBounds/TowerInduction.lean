@@ -32,7 +32,6 @@ theorem towInd : ArtinGaloisProofs.a12_s3a.TowInd := by
     have h2 : pl p ∉ (W0 T Tw' n' gc).S := fun h => hp (Finset.mem_union_right _ h)
     simp [TowerWithFamilies.dat, off, place_conjugate_prime, h1, h2]
   have hz : -(3 * θ / 4) < (z / 2).re := by
-    have : -θ ≤ z.re := by rw [← hθeq]; exact hz1
     simp only [div_ofNat_re]; linarith
   have htr := asc_transfer hq M hM hθ hK0 (ha.as k k' L K hS T gc hb Tw' n' c π).1 (ha.as k k' L K hS T gc hb Tw n c π).1
     hr hr (off_bd _ _ hK0 hxb) (off_bd _ _ hK0 hxb) F hrel (z / 2) hz

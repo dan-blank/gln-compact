@@ -84,7 +84,6 @@ theorem T_ne (K : KernelsHeckeCharacters.Ker M α) (v : AdelicBoundedContinuous 
     by_contra e
     push Not at e
     exact h (BoundedContinuousFunction.ext e)
-  have hA : 0 ≤ ∫ x, ‖(α x : ℂ)‖ ∂Measure.haar := integral_nonneg fun _ => norm_nonneg _
   have h0 := norm_pos_iff.2 hg
   refine ⟨‖T K v g‖ / ((∫ x, ‖(α x : ℂ)‖ ∂Measure.haar) + 1), by positivity, fun s hs e => ?_⟩
   have := bd (kernel_integrable K) (fun y => (s - v) (g * y)) _ fun y _ => ((s - v).norm_coe_le_norm _).trans hs

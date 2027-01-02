@@ -26,8 +26,7 @@ theorem exists_hodge (k : IsShtukas X χ) (Θ : Thetas n) (M0 : 0 < M) (low : �
           Deep X.line atTop (H := fun _ => H) t 𝒵 (u + N · • Z) A ∧
             ∀ ⦃W : Deg H⦄, IsConvex W.1 → 0 ≤ W.1 → Deep X.line atTop (H := fun _ => H) t (insert W.1 <| 𝒵 ·) (u + A • W + N · • Z) ν := by
   obtain ⟨m, size⟩ := cU.exists_size
-  have m0 := size.nonneg; have := cost_twist_constant_pos (d + 1 + 1) 1
-  have cM {P : Type} [Divisors P] : IsConvex (majorant : P → ℝ) := Divisors.majorant_mem
+  have m0 := size.nonneg; have cM {P : Type} [Divisors P] : IsConvex (majorant : P → ℝ) := Divisors.majorant_mem
   obtain ⟨B, B0, B', key⟩ := Robustness.Fine.exists_bounded k Θ X.toLine ⟨0, {W | IsConvex W ∧ 0 ≤ W}, ∅, ⊥, ∅, ∅, slack⟩ (M := (2 * m + 1) * M) (by positivity) b0
   obtain ⟨A, A0, A₁, A₂, A₃⟩ := ((eventually_gt_atTop 0).and ((eventually_ge_atTop (B * (2 * (cost (d + 1 + 1) 1 * a) + 1))).and
     ((eventually_ge_atTop slack).and (eventually_ge_atTop (Hecke.supportFrameCostConst (d + 1 + 1)))))).exists

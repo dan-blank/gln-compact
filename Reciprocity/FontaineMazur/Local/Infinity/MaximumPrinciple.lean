@@ -124,7 +124,6 @@ theorem exists_places {N M} (regular : T.IsRegularFamily N M y) (conductor : T.L
   obtain ⟨c, c0, analytic⟩ := ((eventually_gt_atTop 0).and (regular.eventually_isAnalytic fun _ => .inr conductor)).exists
   obtain ⟨k₀, analytic⟩ := eventually_atTop.1 analytic
   let θ (k : ℕ) : ℝ := (1 / (k + 1) ^ c) ^ C * m / c
-  have θ0 k : 0 < θ k := by positivity
   have each k j : ∀ᶠ B in bands T.toSites, ∀ᶠ l in atTop, ∀ v ∈ B, ∀ Φ : Set (Pt K), (∀ φ ∈ Φ, φ.u ∈ Icc 1 (R k)) →
       .ofReal (m * exp (-o j k)) ≤ T.kernel v Φ → ∀ u, ∃ φ ∈ Φ, k₀ ≤ k → ⟪u, y k (.central (l + o j k) * φ)⟫ -
         (G.pairingAt ((exp l * θ k) • T.depth B)).pair u (y k (.central (l + o j k))) ≤ 321 * c * ‖u‖ + 1 := by

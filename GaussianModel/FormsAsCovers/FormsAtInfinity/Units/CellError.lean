@@ -181,7 +181,6 @@ theorem jet_error (h : Reg p φ) (hR : 0 < R) (t : Atom n) {ε : ℝ} (hε : 0 <
   let B (s : Atom n) := (if s = 0 then D * (1 + A) * (1 + (R + ‖p‖) ^ 2) else 0) + C * ‖atomVec s‖⁻¹ ^ latticePower n
   have sB : Summable B := (hasSum_ite_eq _ _).summable.add ((summable_atoms n).mul_left C)
   let I := max 1 (∑' s, B s)
-  have I0 : 0 < I := by simp [I]
   have lim : Tendsto (fun M : ℕ => exp (-(log M / 4)) * (∫ τ : ℝ, exp (-|τ| / 2)) * I) atTop (𝓝 0) := by
     simpa using ((tendsto_exp_neg_atTop_nhds_zero.comp ((tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).atTop_div_const four_pos)).mul_const (∫ τ : ℝ, exp (-|τ| / 2))).mul_const I
   filter_upwards [lim.eventually_le_const hε, eventually_gt_atTop 1, tendsto_natCast_atTop_atTop.eventually_ge_atTop (2 * N),

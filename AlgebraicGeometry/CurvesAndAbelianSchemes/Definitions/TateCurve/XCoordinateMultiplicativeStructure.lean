@@ -162,11 +162,9 @@ theorem nodal_symSum (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv1 : v �
   have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
   have h1v : (1 : K) - v ≠ 0 := sub_ne_zero.mpr (Ne.symm hv1)
   have h1uv : (1 : K) - u * v ≠ 0 := sub_ne_zero.mpr (Ne.symm huv)
-  have h1uv' : (1 : K) - u * v⁻¹ ≠ 0 := sub_ne_zero.mpr (Ne.symm huv')
   have hne : u ≠ v := by
     intro h
     exact huv' (by rw [h, mul_inv_cancel₀ hv0])
-  have hsub : u - v ≠ 0 := sub_ne_zero.mpr hne
   have hsub' : v - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hne)
   unfold tateXTerm
   field_simp

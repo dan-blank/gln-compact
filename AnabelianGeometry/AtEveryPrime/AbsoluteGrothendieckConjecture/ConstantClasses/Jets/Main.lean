@@ -19,7 +19,6 @@ theorem exists_basis_of_jets_atEveryPrime (hJ : ThetaEigenvalueOnJetsAtEveryPrim
         coeff I (x r - ∑ l, C (a l) * V l r) = 0 := by
   classical
   have hp3 : 2 ≤ p := by
-    have h1 := X.hyp.1.1
     have h2 := (Fact.out : p.Prime).two_le
     omega
   obtain ⟨Hz, hHzo, -, -, Nk, Kk, cc, mm, w, -, heigJ, hspanJ⟩ :=

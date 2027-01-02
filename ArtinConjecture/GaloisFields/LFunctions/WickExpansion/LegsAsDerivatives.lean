@@ -152,7 +152,6 @@ lemma wick_fin (hM : MeanValueSeriesProperties.Mono) (hP : MeanValueSeriesProper
     obtain ⟨K, hK0, hK⟩ := ih (2 * |M|)
     obtain ⟨K1, hK1⟩ := hW.l32 (2 * |M|)
     refine ⟨3 * K * 2 ^ r + |K1| * r.factorial, by positivity, fun i Y L Θ l hY hL hlen hΘ hΘb hl => ?_⟩
-    have hY0 : (0 : ℝ) < Y ^ (-c.ϑ / 2) := Real.rpow_pos_of_pos (by linarith) _
     have hLp : L ^ r ≤ L ^ (r + 1) := pow_le_pow_right₀ hL r.le_succ
     cases l with
     | nil =>
@@ -258,7 +257,6 @@ theorem wick_main : MeanValueTheory.Wick := by
   rintro ⟨⟨hM, -, hP, -, hMe, -, -⟩, -⟩ B c W hW hB M r
   obtain ⟨K, hK0, hK⟩ := wick_fin W hM hP hMe c hW hB r M
   refine ⟨K, fun i Y L Θ l hY hL hlen hΘ hl => ?_⟩
-  obtain ⟨hϑ, hmean⟩ := hMe B c W hB hW
   obtain ⟨K1, hK1⟩ := hW.l32 M
   obtain ⟨n, hn, hFn⟩ := prod_mem W i hM hB l fun x hx => ⟨(hl x hx).1, fun p hp => ((hl x hx).2.1 p).2 hp |>.2⟩
   have t1 := (((hK1 i).2 n hn _ hFn).1.tendsto_at (x := Θ) hΘ)

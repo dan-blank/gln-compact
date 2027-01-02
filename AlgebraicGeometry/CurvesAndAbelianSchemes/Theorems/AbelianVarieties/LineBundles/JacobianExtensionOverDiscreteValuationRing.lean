@@ -1080,8 +1080,6 @@ theorem main [UniqueFactorizationMonoid B] (g : Y ⟶ Spec (CommRingCat.of B)) [
     rw [γ_res]
     show _ = γ ⊤ trivial ((Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom ((Scheme.ΓSpecIso (CommRingCat.of B)).hom.hom f))
     rw [CategoryTheory.Iso.hom_inv_id_apply]
-  have toΓ_hom : ∀ a : Γ(S B, ⊤), toΓ ((Scheme.ΓSpecIso (CommRingCat.of B)).hom.hom a) = a := fun a =>
-    CategoryTheory.Iso.hom_inv_id_apply (Scheme.ΓSpecIso (CommRingCat.of B)) a
   have hom_toΓ : ∀ b : B, (Scheme.ΓSpecIso (CommRingCat.of B)).hom.hom (toΓ b) = b := fun b =>
     CategoryTheory.Iso.inv_hom_id_apply (Scheme.ΓSpecIso (CommRingCat.of B)) b
 

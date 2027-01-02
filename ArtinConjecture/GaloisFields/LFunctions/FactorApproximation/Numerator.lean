@@ -73,7 +73,6 @@ theorem ArtinGalois.MeanValueTheory.numeratorApproximation_holds : ArtinGalois.M
   obtain rfl : n' = n := hn'
   set Kd := (2 * Real.pi)⁻¹ * ((4 / c.ϑ) * Kb * Kg * Real.pi) with hKd
   set K4 := K2 * Real.exp (12 * e₁) * K' with hK4
-  have hKdp : 0 < Kd := by positivity
   have hK4p : 0 < K4 := by positivity
   set K5 := K1 / K4 with hK5
   have hK5p : 0 < K5 := by positivity
@@ -81,7 +80,6 @@ theorem ArtinGalois.MeanValueTheory.numeratorApproximation_holds : ArtinGalois.M
   have hK6p : 0 ≤ K6 := add_nonneg (Real.log_nonneg (by linarith)) (abs_nonneg _)
   set IwahoriPowerSubgroup := (2 * Real.pi)⁻¹ * (Real.exp (13 * e₁) * K₀ / 13 * Real.pi) / ε' with hIwahoriPowerSubgroup
   set Kc := 4 * (K4 * ((4 * K6 + 4 * Real.pi) / ε')) with hKc
-  have hKcp : 0 ≤ Kc := by positivity
   set M0 := max 1 (200 / c.ϑ) with hM0
   refine ⟨max IwahoriPowerSubgroup (Kd * K1 + 8 * Kc), max (max T1 T2) (max T3 (Real.exp M0)), lt_max_of_lt_left (by positivity),
     fun i hTi M hM' α hα h h₁ hh hh₁ ξ hξ => ?_⟩
@@ -100,7 +98,6 @@ theorem ArtinGalois.MeanValueTheory.numeratorApproximation_holds : ArtinGalois.M
   obtain ⟨hι, -⟩ := hb.iota
   set E := W.T i ^ ε' with hE
   have hE1 : 1 ≤ E := Real.one_le_rpow hT1' hε'0.le
-  have hE0 : 0 < E := by linarith
   have hTruncatedThetaExponent : Real.exp (4 * δ) = E := by
     rw [hE, Real.rpow_def_of_pos hT0]; congr 1; rw [hδ]; unfold TowerWithFamilies.𝓛; ring
   have hLE : W.𝓛 i ≤ E / ε' := Real.log_le_rpow_div hT0.le hε'0
@@ -117,7 +114,6 @@ theorem ArtinGalois.MeanValueTheory.numeratorApproximation_holds : ArtinGalois.M
     · simp; positivity
     · exact ⟨by linarith, v⟩
   have hY : 0 < W.T i ^ e₁ := Real.rpow_pos_of_pos hT0 _
-  have hTε : 0 ≤ W.T i ^ ε := by positivity
   refine ⟨fun ξ₁ hξ₁ => ?_, ?_⟩
   · obtain ⟨hgl', -⟩ := half_good hA M ξ₁ hξ₁ hL1 (hrho _ hξ₁.1) h₁ hh₁
     obtain ⟨-, b1, b2⟩ := line_rep hC hM hg hA hb hgl hgl' α hα0.1 _ hY hK₀
@@ -137,7 +133,6 @@ theorem ArtinGalois.MeanValueTheory.numeratorApproximation_holds : ArtinGalois.M
   set φ : Kind B → ℝ → ℝ := fun κ t =>
     ((h ξ).map fun a => ((L κ).map fun o => cap (A κ) (α.im + a.2.im + o + s κ * t)).sum).sum with hφ
   set Bd := Kc * (E * E) with hBd
-  have hBd0 : 0 ≤ Bd := by positivity
   have hone : ∀ κ : {κ : Kind B // IsAdmissibleKind W c i M κ},
       (∫⁻ t in rng W c i κ.1, ENNReal.ofReal ((min 1 ‖ContinuedListDirichletProduct W (h ξ) (h₁ (pt W i M κ.1 t)) α -
           numReg (sh (hv W (h ξ)) α) (hv W (h₁ (pt W i M κ.1 t))) (W.T i ^ e₁)‖) / rho W κ.1)) ≤

@@ -31,7 +31,6 @@ theorem CRank_num {c K L : ℝ} {n ν : ℕ} (hc : 0 < c) (hc1 : c ≤ 1) (hK : 
     have h4 : 1 * x ≤ x ^ 2 * x := mul_le_mul_of_nonneg_right (by nlinarith) (by linarith)
     rw [hM]; linarith [show x ^ 3 = x ^ 2 * x by ring]
   have hMpos : 0 < M := by linarith
-  have hK80 : 80 * K ≤ c * x := by linarith
   have hMc : 8 * K ≤ M * c := by
     have := mul_le_mul_of_nonneg_right hxM hc.le
     linarith
@@ -78,7 +77,6 @@ theorem CRank_num {c K L : ℝ} {n ν : ℕ} (hc : 0 < c) (hc1 : c ≤ 1) (hK : 
     rw [this]
     exact mul_le_mul_of_nonneg_left he hupos.le
   have hMK : 0 ≤ M + K := by linarith
-  have hb0 : 0 ≤ M * √(1 - c) + K := by positivity
   have a3 : (M * √(1 - c) + K) * (M + K) ^ (S - 1) ≤
       Real.exp (-(c / 4) + S * (4 * K / M)) * u ^ S := by
     have hp : (M + K) ^ (S - 1) ≤ (u * Real.exp (4 * K / M)) ^ (S - 1) :=

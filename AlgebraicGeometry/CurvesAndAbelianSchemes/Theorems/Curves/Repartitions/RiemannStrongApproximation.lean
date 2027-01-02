@@ -28,7 +28,6 @@ theorem strongApprox_aux {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurv
       intro v hv
       have h1 : (-(v.ord (α v)) - D v).toNat ≤ c :=
         Finset.le_sup (f := fun v => (-(v.ord (α v)) - D v).toNat) hv
-      have h2 : ((-(v.ord (α v)) - D v).toNat : ℤ) ≤ (c : ℤ) := by exact_mod_cast h1
       omega
     let E : Divisor K F := D + T.sum fun w => (c : ℤ) • Finsupp.single w 1
     have hE : ∀ v, E v = D v + if v ∈ T then (c : ℤ) else 0 := by

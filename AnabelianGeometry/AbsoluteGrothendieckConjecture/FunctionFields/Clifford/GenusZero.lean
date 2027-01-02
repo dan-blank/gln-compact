@@ -81,7 +81,6 @@ theorem cl_gen_of_top {u : F} (h : k⟮u⟯ = ⊤) : gen k F = 0 := by
   have hD0 : 0 ≤ D := cl_le fun V => by rw [hDV]; exact le_max_left _ _
   have hu0 : u ≠ 0 := by
     rintro rfl
-    have := hDV; simp [ord_zero] at this
     have h0 : D = 0 := Finsupp.ext fun V => by rw [hDV, ord_zero]; simp
     rw [h0, deg_zero] at hdeg; exact zero_ne_one hdeg
   obtain ⟨W, hW⟩ : ∃ W, D W ≠ 0 := by

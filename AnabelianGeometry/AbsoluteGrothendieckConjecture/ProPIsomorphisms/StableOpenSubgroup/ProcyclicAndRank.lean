@@ -59,9 +59,8 @@ theorem euler_char_le_index_mul_of_markSys (X : Ctx p) (V : Subgroup X.F) (hV : 
   obtain ⟨k, a, ha, hk⟩ := AbsoluteGrothendieck.CuspedSurfaceGroupWeights.RankFormulas.schreier_exists_freeSys_rank p hyp.1.2.2.1 _ (AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.WeightOneMultiplicity₂.iso0_free p hyp.2.1) V hV
   have h1 := CurveSurfaceGroup.as_rank_eq (freeSys_top_of_freeSys ha) (AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.WeightOneMultiplicity₂.iso0_free p hM)
   subst h1
-  have h2 : ((g + g + m + V.index : ℕ) : ℤ) = ((1 + V.index * (g0 + g0 + m0) : ℕ) : ℤ) := by rw [hk]
   change _ ≤ (V.index : ℤ) * (2 * (g0 : ℤ) - 2 + (m0 + 1 : ℕ))
-  push_cast at h2 ⊢
+  push_cast
   linarith
 
 theorem exists_open_normal_stable_le {X : Ctx p} (A : Arith X) (N : Subgroup X.F) (hN : IsOpen (N : Set X.F)) :

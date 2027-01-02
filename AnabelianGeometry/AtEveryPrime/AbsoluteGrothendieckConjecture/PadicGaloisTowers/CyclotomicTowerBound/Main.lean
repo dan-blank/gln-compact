@@ -86,7 +86,6 @@ theorem twistedOperatorLowerBound_holds_atEveryPrime (p : ℕ) [hp : Fact (Nat.P
   simp only [Nat.add_sub_cancel' hnm, add_zero, hRm] at htele
   have ht' : t = R n + ∑ k ∈ range (m - n), (R (n + (k + 1)) - R (n + k)) := by
     rw [htele]; ring
-  have hs0 := norm_nonneg s
   have h3 : (p : ℝ) ^ 3 ≤ (p : ℝ) ^ (n + 3) := pow_le_pow_right₀ hp1.le (by omega)
   have h1 : (p : ℝ) ^ (n + 1) ≤ (p : ℝ) ^ (n + 3) := pow_le_pow_right₀ hp1.le (by omega)
   rw [ht']

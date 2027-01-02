@@ -136,7 +136,6 @@ lemma box_step (D : Data E n) : ∃ C ≥ (1 : ℝ), ∀ (a : Place E → ℂ) (
   have z2 := (norm_le_pi_norm _ i).trans (D.ball _ h2)
   have e : algebraMap E _ c * y' i = algebraMap E _ c * (y' - x.1 *ᵥ y) i + ∑ j, x.1 i j * (algebraMap E _ c * y j) := by
     simp only [Pi.sub_apply, mulVec, dotProduct, mul_sub, Finset.mul_sum, mul_left_comm]; simp
-  have M0 : 0 ≤ M := (norm_nonneg _).trans hc.1
   rw [e]
   refine ⟨?_, add_mem (mul_mem hc.2 (z1 i)) (sum_mem fun j _ => mul_mem (x1 i j) (hy j).2)⟩
   rw [map_add, map_mul, map_sum]

@@ -191,7 +191,6 @@ theorem finiteLocalCNL_holds : FramedDeformation.DilatationStatements.FiniteDoma
   have : IsLocalRing (PS E e) := (LocalLiftingRing.A.mvPowerSeriesCompleteLocal fd (Fin e)).lr
   have : IsAdicComplete (maximalIdeal (PS E e)) (PS E e) := (LocalLiftingRing.A.mvPowerSeriesCompleteLocal fd (Fin e)).complete
   let := (ψ : PS E e →+* C).toAlgebra
-  have hal : algebraMap (PS E e) C = (ψ : PS E e →+* C) := rfl
   have : Module.Finite (PS E e) C := hf
   have hw : Function.Surjective ((z : C →+* OE E).comp (ψ : PS E e →+* C)) := fun o =>
     ⟨algebraMap _ _ o, by simp⟩
@@ -496,7 +495,6 @@ theorem reps_iwahoriPowerSubgroup_of_reps_iwahori {ϖ : (Fv v)ˣ} {n : Fin m →
 theorem anti_first (k : ℕ) : Antitone (fun i : Fin m => if i ∈ TameTaylorWilesSystems.firstS m k then (1 : ℤ) else 0) := by
   intro i j hij
   simp only [TameTaylorWilesSystems.firstS, Finset.mem_filter, Finset.mem_univ, true_and]
-  have : (i : ℕ) ≤ j := hij
   split_ifs <;> omega
 
 theorem heckeOp_iwahoriPower_eq_heckeOp_iwahori (hu : Valued.v (u : Fv v) = 1) (ha : ∀ j, Adm u M (a j))

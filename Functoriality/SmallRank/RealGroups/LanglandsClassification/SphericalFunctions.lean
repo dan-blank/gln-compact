@@ -846,7 +846,6 @@ theorem laplaceU {X Y : Type} [NormedAddCommGroup X] [ProperSpace X] [Measurable
     · have : 0 ≤ r ^ N * (‖h y x‖ + B * w x) := by positivity
       nlinarith [mul_le_mul_of_nonneg_left (hδ x hx y).le p2]
     · have a : q x ^ N ≤ r ^ N := pow_le_pow_left₀ (q0 x) ((q2 x).trans (inv_anti₀ (by positivity) (by
-        have := not_lt.1 hx
         nlinarith))) N
       have b : ‖h y x - h y 0 * w x‖ ≤ ‖h y x‖ + B * w x := (norm_sub_le _ _).trans (by
         rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg p3.le]
@@ -977,8 +976,6 @@ theorem int_kap {Ψ : G 𝕜 j → ℂ} (h : Continuous Ψ) :
   rfl
 theorem dual_mul_eq_emb_kap_mul {f v : G 𝕜 (j + 1) → ℂ} (d : InDualPrincipalSeries f v) (k : MaximalCompactInterLevi 𝕜 (j + 1) j) (x y) :
     f (k * x) * v (k * y) = f (emb 1 (kap k) * x) * v (emb 1 (kap k) * y) := by
-  have e := kap_eq k 1
-  rw [map_one, mul_one, mul_one] at e
   have hz : (k.1 * (emb 1 (kap k))⁻¹).val = bm 1 (br k.1) := by
     rw [← map_inv]
     show k.1.val * bm (tl k.1)ᴴ 1 = _

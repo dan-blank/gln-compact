@@ -70,7 +70,6 @@ theorem val_bounds (ι : Type) [Fintype ι] : ∃ e : ℕ, ∀ (F : Type) [Field
   obtain ⟨_, ⟨x₀, rfl⟩, h₀⟩ := Set.exists_min_image _ id hfin (Set.range_nonempty μ)
   have h₁' : ∀ x, μ x ≤ μ x₁ := fun x => h₁ _ ⟨x, rfl⟩
   have h₀' : ∀ x, μ x₀ ≤ μ x := fun x => h₀ _ ⟨x, rfl⟩
-  have hθ0 : 0 ≤ θ := by linarith
   have hA0 : 0 ≤ A := by linarith
   rw [pow_mul, pow_mul]
   set G := (θ * A) ^ (4 * c + 2) with hG

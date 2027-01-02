@@ -11,7 +11,6 @@ theorem chordPointShift_holds (hL3 : L3) : ChordPointShift := by
   intro l f r r' _ k ρ R Ω κ _ _ _ P b a ε E S S' T W
   haveI := S.C.um.1
   haveI := W.C.um.1
-  have hρ0 := heightTwoPeriodRing_radius_nonneg P
   have hρ1 : ρ < 1 := P.ul.2.2.2.1
   set c := W.C.c with hc
   set X := W.ψ T.x with hX

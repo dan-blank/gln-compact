@@ -25,7 +25,6 @@ theorem sum_le {g : Matrix (Fin (m + 1)) (Fin (m + 1)) K} {C : ℝ} (h : ∀ a b
 theorem exists_nd_mul_le_of_isCompact (Ω : Set (GL (Fin (m + 1)) K)) (hΩ : IsCompact Ω) : ∃ a : ℝ, 0 < a ∧ ∀ z ∈ Ω, ∀ g, nd (z * g) ≤ a * nd g := by
   obtain ⟨B, hB⟩ := hΩ.exists_bound_of_continuousOn (continuous_nd (K := K) (m := m)).continuousOn
   set N : ℝ := ((m + 1 : ℕ) : ℝ) with hN
-  have N0 : 0 < N := by positivity
   refine ⟨(N * N * N) ^ (m + 1) * (|B| + 1), by positivity, fun z hz g => ?_⟩
   have h1 := sum_le (mat_mul z.val g.val (ent_le _) (ent_le _))
   have h2 : nd (z * g) ≤ (N * N * N) ^ (m + 1) * nd z * nd g := by

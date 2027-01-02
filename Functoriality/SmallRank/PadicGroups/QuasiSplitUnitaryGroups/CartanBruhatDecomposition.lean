@@ -583,7 +583,6 @@ theorem stSecPsiCut : StSecPsiCut := fun E _ _ _ n v ψ h => by
   have hT : 0 < 1 + ∑ w, ‖t w‖ := by positivity
   have hTw : ∀ w, ‖t w‖ ≤ 1 + ∑ w, ‖t w‖ := fun w => by
     have := Finset.single_le_sum (f := fun w => ‖t w‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ w)
-    have h2 : ‖t w‖ ≤ ∑ w, ‖t w‖ := this
     linarith
   generalize 1 + ∑ w, ‖t w‖ = T at hT hTw
   refine ⟨T, hT, fun L hL r hr => ?_⟩

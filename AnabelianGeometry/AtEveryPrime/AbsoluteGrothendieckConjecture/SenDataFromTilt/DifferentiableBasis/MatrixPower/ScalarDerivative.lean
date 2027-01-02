@@ -21,7 +21,6 @@ theorem exists_padicPow_diff_quotient_limit_atEveryPrime (hp3 : 2 ≤ p) (u : �
   let Y : nullColMatrix ℂ_[p] Unit := padicScalarMatrixHom u
   have hY1 : Y - 1 = padicScalarMatrixHom (u - 1) := by simp [Y, map_sub]
   have hYn : ‖Y - 1‖ ≤ ‖u - 1‖ := by rw [hY1]; exact padicScalarMatrixHom_norm _
-  have hYT : ‖Y - 1‖ < 1 := lt_of_le_of_lt hYn hT1
   have hmp : ∀ a, matrixPadicPow p Y a = padicScalarMatrixHom (padicIntBinomialPow p u a) := by
     intro a
     have hs := summable_ringChoose_mul_pow (RingHom.id ℤ_[p]) (fun x => PadicInt.norm_le_one x) hT1 a

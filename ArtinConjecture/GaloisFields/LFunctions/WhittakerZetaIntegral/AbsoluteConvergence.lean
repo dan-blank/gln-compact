@@ -114,7 +114,6 @@ theorem point_bd (hn : 1 ≤ n) {D : Ms x} {W : x.G n → ℂ} {C : ℝ} {Mx : �
     have := (zpow_le_zpow_iff_right₀ hq).1 h1
     omega
   refine ⟨hae, hkN, ?_⟩
-  have hR1 : (1 : ℝ) ≤ (x.q : ℝ) ^ |k| := one_le_zpow₀ hq.le (abs_nonneg k)
   have hui : ∀ i, ‖((u i : x.Kˣ) : x.K)‖ ≤ (x.q : ℝ) ^ |k| := fun i => by
     rw [hnu]
     refine zpow_le_zpow_right₀ hq.le ?_

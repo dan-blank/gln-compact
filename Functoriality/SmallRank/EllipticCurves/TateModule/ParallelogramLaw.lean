@@ -31,7 +31,6 @@ lemma q3 (x y z : A) :
 
 lemma polarForm_add_left (x y z : A) : QuadraticPolarForm Q (x + y) z = QuadraticPolarForm Q x z + QuadraticPolarForm Q y z := by
   have h := q3 Q hQ x y z
-  have h' : Q (y + z) = Q (z + y) := by rw [add_comm]
   unfold QuadraticPolarForm
   linarith
 
@@ -249,12 +248,6 @@ lemma one_lt_val_x_of_mem_E1 {w : Pt W} (h : E1 v w) (h0 : w ≠ 0) : 1 < v (xc 
 lemma hv_eq {w w' : Pt W} (h : E1 v w) (h0 : w ≠ 0) (h' : E1 v w')
     (e : v (xc w')⁻¹ = v (xc w)⁻¹) : LocalNaiveHeight v w' = LocalNaiveHeight v w := by
   have l := one_lt_val_x_of_mem_E1 h h0
-  have n : v (xc w) ≠ 0 := (zero_lt_one.trans l).ne'
-  have h1 : w' ≠ 0 := by
-    rintro rfl
-    simp [xc0] at e
-    exact n e.symm
-  have l' := one_lt_val_x_of_mem_E1 h' h1
   simp only [map_inv₀, inv_inj] at e
   simp only [LocalNaiveHeight, max_eq_right l.le, e]
 end val
@@ -340,7 +333,6 @@ theorem cnt {G G₀} (h : InducedConstantPointHom D G G₀) (hc : ContractsInvX 
   set Φ := m • AddMonoidHom.id (Pt (W.map D.j)) + G with hΦ
   set Φ₀ := m • AddMonoidHom.id (Pt W) + G₀ with hΦ₀
   have ap : ∀ x, Φ x = m • x + G x := fun x => rfl
-  have ap₀ : ∀ x, Φ₀ x = m • x + G₀ x := fun x => rfl
   have hl : ∀ i, D.ev i (Φ D.g) = 0 → WithZero.log (LocalNaiveHeight (D.v i) (Φ D.g)) = 2 := by
     intro i hi
     rw [h1.ev] at hi
@@ -528,7 +520,6 @@ theorem frobenius_charEq_and_degree_eq (H : Hy D) (hG : T.FormalGroupFirstOrder)
   have hb : QuadraticPolarForm D.dg D.g (G D.g) = 2 * a := by
     have := c1.1
     rw [qf, k1] at this
-    have : (Nat.card {P // G₀ P = P} : ℤ) = q + 1 - a := by linarith
     linarith
   have qf' : ∀ m n : ℤ, D.dg (m • D.g + n • G D.g) = 2 * (m ^ 2 + a * m * n + q * n ^ 2) :=
     fun m n => by

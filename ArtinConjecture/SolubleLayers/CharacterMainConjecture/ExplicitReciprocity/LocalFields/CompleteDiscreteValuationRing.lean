@@ -154,7 +154,6 @@ theorem inv_mem_Wf {x : ℂ_[p]} (h : x ∈ CompletedUnramifiedField p K) : x⁻
   · simp
   obtain ⟨ϖ, h0, -, hm, hv⟩ := exists_unif_Wf p K
   obtain ⟨j, hj⟩ := hv x h x0
-  have u0 : x * ϖ ^ (-j) ≠ 0 := mul_ne_zero x0 (zpow_ne_zero _ h0)
   have := (tendsto_pow_factorial (x := x * ϖ ^ (-j)) (by simp [← hj, x0])).mul_const x⁻¹
   rw [one_mul] at this
   refine isClosed_Wf.mem_of_tendsto this (.of_forall fun n => ?_)

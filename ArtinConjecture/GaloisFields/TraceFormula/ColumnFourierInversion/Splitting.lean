@@ -40,7 +40,6 @@ theorem det_upperLeftEmbedSplit {a r : ℕ} (U : QL.Tri a → Q.x.K) : (Q.upperL
     split_ifs <;> simp_all
   · simp only [QS.upperLeftEmbedSplit, QS.uT, Matrix.of_apply]
     have h1 : i ≠ j := fun e => by subst e; exact lt_irrefl _ hji
-    have hv : j.val < i.val := hji
     have h1' : i.val ≠ j.val := fun e => h1 (Fin.ext e)
     simp only [Fin.mk.injEq, Fin.mk_lt_mk]
     split_ifs <;> first | rfl | (exfalso; omega) | (simp_all; done)

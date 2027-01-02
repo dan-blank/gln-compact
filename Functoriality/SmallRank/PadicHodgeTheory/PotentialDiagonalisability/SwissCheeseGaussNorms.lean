@@ -241,7 +241,6 @@ theorem exists_norm_rationalFunctionWithPoles_le (P : K[X]) (k : ℕ) : ∃ M, �
   refine ⟨M / (∏ _z ∈ Z, δ) ^ k, fun x => ?_⟩
   rw [rationalFunctionWithPoles, norm_div, norm_pow, norm_prod]
   have := hM _ x.2.1
-  have h0 : 0 < ∏ _z ∈ Z, δ := Finset.prod_pos fun _ _ => hδ
   gcongr with z hz
   · exact (norm_nonneg _).trans this
   · exact x.2.2 z hz
@@ -801,7 +800,6 @@ theorem zlift : T.FrobeniusMatrixLifting p := by
     rfl
   let c' : _ →+ I → Fl p := QuotientAddGroup.lift (span {aR p A ϖ}).toAddSubgroup c
     fun r hr => (hc.ker r).2 (mem_span_singleton.1 hr)
-  have hc' : ∀ r, c' (f r) = c r := fun _ => rfl
   have W : NullSequenceCoordinates φ' τ c' :=
     { inj := fun r hr => by
         obtain ⟨r, rfl⟩ := hs r; exact (hk r).2 ((hc.ker r).1 hr)
@@ -993,7 +991,6 @@ theorem as_step (hi : ∀ r, a ξ ∣ a r → ξ ∣ r) (hu : ∀ z : A, IsUnit 
     (c κ N : ℕ) (hN : κ * (c + 2) < N) (hw : w ^ p ^ N - p * w = s ^ c * a α + a ξ ^ κ * d₀)
     (h0 : a ξ ∣ w - a x) (i : ℕ) (hi' : i < κ) :
     ∃ z d, w = a x + s ^ (c + 1) * a (ξ * z) + a ξ ^ (i + 1) * d := by
-  have hp : p.Prime := Fact.out
   induction i with
   | zero => obtain ⟨d, hd⟩ := h0; exact ⟨0, d, by simp; linear_combination hd⟩
   | succ i ih =>

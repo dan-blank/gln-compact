@@ -217,7 +217,6 @@ theorem poly_ex (P : MvPolynomial (κ ⊕ κ) ℂ) : ∃ f ∈ GaussianGenerated
     exact ⟨f + f', add_mem a b, fun g h x => by simp [a' g h, b' g h, add_mul]⟩
   | mul_X P i a =>
     obtain ⟨f, a, a'⟩ := a
-    have pI : (Real.pi * Complex.I : ℂ) ≠ 0 := mul_ne_zero (by simp) Complex.I_ne_zero
     rcases i with i | i <;> by_cases hz : z i
     · refine ⟨O.a (.inl i) f, a_mem O _ a, fun g h x => ?_⟩
       have := congrArg (fun T : Module.End ℂ (PolynomialGaussianSpace κ) => (T f).1 x) (O.Ωa g (.inl i))
@@ -712,9 +711,7 @@ theorem FG_norm (hG : Gr O r A) (f : PolynomialGaussianSpace κ) (g) : ‖Weight
 theorem FG_cont (r0 : 0 ≤ r) (hG : Gr O r A) (f : PolynomialGaussianSpace κ) : Continuous (WeightedOscillatorAction hG f) := by
   refine continuous_iff_continuousAt.2 fun g0 => Metric.continuousAt_iff'.2 fun ε hε => ?_
   set Cn := GrowthConstant hG f * (nrm g0 + 1) ^ r with hCn
-  have Cn0 : 0 ≤ Cn := mul_nonneg (growthConstant_nonneg hG f) (Real.rpow_nonneg (by linarith [nrm_pos g0]) _)
   set R := 4 * Cn / ε with hR
-  have R0 : 0 ≤ R := by positivity
   let Fc : C(UC (SplitHermitianForm₃ κ) × (κ → ℂ), ℂ) := ⟨_, continuous_wt_mul_oscillator_prod f (A := A) (O := O)⟩
   have t := ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.1
     ((ContinuousMap.curry Fc).continuous.tendsto g0) _ (isCompact_closedBall (0 : κ → ℂ) R)

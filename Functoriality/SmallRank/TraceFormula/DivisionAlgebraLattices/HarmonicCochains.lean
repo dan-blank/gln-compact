@@ -217,7 +217,6 @@ theorem gl_surj {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {�
   ⟨Units.map (Z.ψ w hw).symm.toRingEquiv.toRingHom.toMonoidHom u, Units.ext (by simp)⟩
 theorem mu_anti {n i : ℕ} (hi : i ≤ n) : Antitone (μ3 n i 1 1) := by
   intro p q h
-  have h' : (p : ℕ) ≤ q := h
   simp only [μ3]
   split_ifs <;> omega
 theorem mu_sum {n i : ℕ} (hi : i ≤ n) : ∑ a, |(μ3 n i 1 1 a : ℝ)| = 2 * i := by
@@ -257,7 +256,6 @@ theorem expl : JacquetExponentBound := by
     push_cast
     ring
   rw [e] at key
-  have hQ : 0 ≤ q ^ ((i : ℝ) * θ) := Real.rpow_nonneg q0 _
   have : ‖lam‖ ^ 2 ≤ (g * q ^ ((i : ℝ) * θ)) ^ 2 := by
     have g0 : g ≠ 0 := hg.ne'
     have e2 : (‖lam‖ / g ^ 2) ^ 2 * (g ^ 2) ^ 2 = ‖lam‖ ^ 2 := by field_simp

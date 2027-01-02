@@ -29,9 +29,7 @@ private lemma card_le_of_proportional {m m' ρ : ℕ} {X : Type} [Nonempty X] (v
     simp only [Ne.symm hne, ↓reduceIte]
     rw [hc j hj, hc j' hj', hjj]
     module)
-  have h1 := hsum j (by simp)
   have h2 := hsum j' (by simp)
-  simp only [↓reduceIte] at h1
   simp only [Ne.symm hne, ↓reduceIte, neg_eq_zero] at h2
   exact hv.ne_zero j (by rw [hc j hj, h2, zero_smul])
 

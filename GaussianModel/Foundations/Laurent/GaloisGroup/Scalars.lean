@@ -110,11 +110,6 @@ theorem AlgClosed.scalar_surjective [AlgClosed R] (K : Type) [Field K] [Algebra 
     rw [(q a d ad _ (fun y => ((left ab y _).mul_right (k _ y)).symm) (fun y => ((l _ y).mul_right (right bd y _)).symm) C).eq, ← e, ← mul_assoc,
       Label.mul _ .of_discrete .of_discrete, inter_singleton_of_mem (s (mul_mem_mul (mem_toFinset.1 i) (mem_toFinset.1 j)))]
   obtain ⟨u, s⟩ := Cover.iso_one_iff.1 (AlgClosed.iso_one ⟨m, this⟩)
-  have cu a y A : Commute (ι a y) (u a A) := by
-    obtain ⟨b, h⟩ := Frame.exists_fresh a
-    rw [← (s.isMul h.symm).eq]
-    refine In.mul (S := .centralizer {ι a y}) (fun B => ?_) (fun B => ?_) (Set.isClosed_centralizer _) A _ rfl <;> rintro _ rfl
-    exacts [by simpa [m, h.symm] using! left h.symm y B, (ap (by apart) y).commute]
   let x a := ∑ g : Gal(K/Scalar R), ι a (g y) * u a {g}
   have val a g : x a * u a {g} = ι a (g y) * u a {g} := by
     rw [Finset.sum_mul, Fintype.sum_eq_single g] <;> simp +contextual [mul_assoc, Label.mul _ .of_discrete .of_discrete]

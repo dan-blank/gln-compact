@@ -22,7 +22,6 @@ theorem eq_of_mono {a b : Fin m → ℤ} (ha : Monotone a) (hb : Monotone b)
 
 theorem monotone_rev_add_of_antitone {ν : Fin m → ℤ} (h : Antitone ν) : Monotone fun l : Fin m => ν l.rev + (l.val : ℤ) := fun a b hab => by
   have h1 : ν a.rev ≤ ν b.rev := h (Fin.rev_le_rev.2 hab)
-  have h2 : (a.val : ℤ) ≤ b.val := by exact_mod_cast hab
   show ν a.rev + (a.val : ℤ) ≤ ν b.rev + (b.val : ℤ)
   omega
 
@@ -362,10 +361,9 @@ theorem p_ne : (p : Qp p) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_ze
 
 theorem prime_pow_dvd_of_norm_le {E : PadicCoeffField p} {x : OE E} {d : ℕ} (h : ‖(x : Qp p)‖ ≤ ‖(p : Qp p)‖ ^ d) : (p : OE E) ^ d ∣ x := by
   have hp : (p : Qp p) ^ d ≠ 0 := pow_ne_zero _ p_ne
-  have hn : 0 < ‖(p : Qp p)‖ ^ d := by rw [← norm_pow]; exact norm_pos_iff.2 hp
   have hx : (x : Qp p) ∈ E := x.2.1
   refine ⟨⟨(x : Qp p) / (p : Qp p) ^ d, div_mem hx (pow_mem (natCast_mem E p) d), ?_⟩, ?_⟩
-  · rw [norm_div, norm_pow, div_le_one (by rw [← norm_pow]; exact norm_pos_iff.2 hp)]; rw [← norm_pow] at hn ⊢; exact h.trans (by rw [norm_pow])
+  · rw [norm_div, norm_pow, div_le_one (by rw [← norm_pow]; exact norm_pos_iff.2 hp)]; rw [← norm_pow]; exact h.trans (by rw [norm_pow])
   · apply Subtype.ext
     have cp : ((p : OE E) : Qp p) = (p : Qp p) := map_natCast (OE E).val p
     simp only [Subalgebra.coe_mul, Subalgebra.coe_pow, cp]

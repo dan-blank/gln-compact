@@ -64,7 +64,6 @@ theorem steepChord_point_near_origin {la m x x₂ y X Y : S} {δ : ℝ} (hla : �
   have hx2O : x₂ ∈ ClosedUnitBallSubring₄ S := hx2
   have hlO : la ∈ ClosedUnitBallSubring₄ S := hla.le
   have hc : ‖(1 + la) - x - x₂‖ ≤ 1 := (show (1 + la) - x - x₂ ∈ ClosedUnitBallSubring₄ S by aesop)
-  have hm0 : 0 ≤ ‖m‖ := norm_nonneg m
   have hm2 : 1 < ‖m‖ ^ 2 := by nlinarith
   have hm3 : 1 < ‖m‖ ^ 3 := by nlinarith
   have hXn : ‖X‖ = ‖m‖ ^ 2 := by

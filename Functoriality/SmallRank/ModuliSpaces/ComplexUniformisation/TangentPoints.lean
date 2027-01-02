@@ -59,7 +59,6 @@ theorem zero_val (H : UnitarySimilitudeShimura.Unif X.f X.L g Λ e) : (0 : X.P �
   rw [E, ← one_eq H]
   have : ∀ t : Sp ℂ ⟶ Sp ℂ, t = 𝟙 _ → (X.L.one t).1 = (X.L.one (𝟙 _)).1 := by rintro _ rfl; rfl
   exact this _ (by
-    have : algebraMap ℂ ℂ = RingHom.id ℂ := rfl
     simp)
 
 abbrev dualNumberReductionAlgHom : DualNumber ℂ →ₐ[ℂ] ℂ := TrivSqZeroExt.fstHom ℂ ℂ ℂ
@@ -318,7 +317,6 @@ theorem ev_id {R : Type} [CommRing R] (u : R →+* ℂ) (s : Γ(Sp R, ⊤)) :
   rw [ev_eq' h]
   change evalAt (spm u) ⊤ h s = _
   have h' : ⊤ ≤ (𝟙 (Sp R)) ⁻¹ᵁ (⊤ : (Sp R).Opens) := le_top
-  have e : spm u = spm u ≫ 𝟙 (Sp R) := (Category.comp_id _).symm
   have := evalAt_spm_comp u (𝟙 (Sp R)) ⊤ h' (by simpa using h) s
   simp only [Category.comp_id] at this
   rw [this]
@@ -1313,7 +1311,6 @@ theorem abs_chart (π : W ⟶ Sp ℂ) {m : ℕ} {V : W.Opens} (hV : IsAffineOpen
       ∀ r' : ℝ, 0 < r' → ∃ (S : Finset Γ(W, V)) (ε : ℝ), 0 < ε ∧ ∀ x : Sp ℂ ⟶ W, x ≫ π = 𝟙 _ → pt x ∈ V →
         (∀ s ∈ S, ‖ev x V s - ev x₀ V s‖ < ε) → ∃ y ∈ ball (0 : Fin m → ℂ) (min r r'), ψ y = x := by
   letI := (toSec π V).toAlgebra
-  have hal : ∀ c : ℂ, algebraMap ℂ Γ(W, V) c = toSec π V c := fun _ => rfl
   let τ₀ : Γ(W, V) →ₐ[ℂ] ℂ := { evHom x₀ hm with
     commutes' := fun c => by
       change evHom x₀ hm (toSec π V c) = c

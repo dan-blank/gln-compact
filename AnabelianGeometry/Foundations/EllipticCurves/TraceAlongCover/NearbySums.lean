@@ -36,7 +36,6 @@ theorem tor_not {a : ℂ_[l]} (hE : EbC a) (ha0 : a ≠ 0) (ha1 : a ≠ 1) {δ :
     WeierstrassCurve.Affine.Point.some e 0 (nonsingular_two_torsion_of_cubic_root ha0 ha1 he) ∉ NearOriginSubgroup a δ := by
   intro hm
   have hgr : g * (g - 1) * (g - a) = 0 := by
-    have key : ∀ x : ℂ_[l], x * (x - 1) * (x - a) = x ^ 3 - (1 + a) * x ^ 2 + a * x := fun x => by ring
     rcases mul_eq_zero.1 he with he' | he'
     · rcases mul_eq_zero.1 he' with he'' | he''
       · subst hg
@@ -95,7 +94,6 @@ theorem int_not {a : ℂ_[l]} (hE : EbC a) (ha0 : a ≠ 0) (ha1 : a ≠ 1) (hn0 
     calc ‖y‖ ^ 2 ≤ δ ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hy 2
       _ ≤ δ := by nlinarith
   have hx1 : ‖x - 1‖ ≤ 1 := APCl.ns hx APCl.n1
-  have hxa : ‖x - a‖ ≤ 1 := APCl.ns hx hn0.le
   have key : ∀ (e : ℂ_[l]) (he : e * (e - 1) * (e - a) = 0), ‖x - e‖ ≤ δ →
       WeierstrassCurve.Affine.Point.some e 0 (nonsingular_two_torsion_of_cubic_root ha0 ha1 he) ∈ NearOriginSubgroup a δ := by
     intro e he hxe

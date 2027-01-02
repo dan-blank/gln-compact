@@ -42,7 +42,6 @@ theorem inr_z (K : Type) [Field K] [NumberField K] (r : Ideal (𝓞 K)) [r.IsPri
 
 theorem star_root {η : ℂ} {m : ℕ} (hm : 0 < m) (h : η ^ m = 1) : star (η + η ^ (m - 1)) = η + η ^ (m - 1) := by
   have hn : ‖η‖ = 1 := Complex.norm_eq_one_of_pow_eq_one h hm.ne'
-  have h0 : η ≠ 0 := by rintro rfl; simp at hn
   have hi : η ^ (m - 1) = η⁻¹ := by
     exact eq_inv_of_mul_eq_one_left (by rw [← pow_succ, Nat.sub_add_cancel hm, h])
   have hs : star η = η⁻¹ := by

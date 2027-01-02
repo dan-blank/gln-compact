@@ -355,7 +355,7 @@ theorem up {β : Blocks n} {π : ∀ i, Rp (GLv (β.B i) x.v)} {ρ : Rp (GLv (Fi
     have h1 := hi a; have h2 := hi b
     simp only [om] at l; split_ifs at l with k1 k2 <;> try omega
     have := hm _ _ (h2.2 ‹_›) (fun k => k1 (h1.1 k))
-    simp only [AutomorphicRepresentationsGL.Red.mu]; have : (β.blk b).val < (β.blk a).val := this; omega
+    simp only [AutomorphicRepresentationsGL.Red.mu]; omega
   have hx : ∀ a b, β.blk a = β.blk b → om n c a = om n c b := fun a b e => by simp only [om, ← hi, e]
   obtain ⟨z, zq, zn⟩ := LocalHarmonicAnalysis.SquareIntegrableExponents.exists_QE_norm_eq_of_radGL_le (κ := om n c) (x := om n c) q0 hq he' hx
     (fun u hu => mem_unipotentRadicalGL.2 fun a b e => mem_unipotentRadicalGL.1 hu a b (not_lt.1 fun k => (rf _ _ k).not_ge e))

@@ -62,7 +62,6 @@ lemma alg (Cj t s T S C1 C2 : ℝ) (M0 j : ℕ) (ht : 0 ≤ t) (hs : 0 ≤ s) (h
     (hsS : s ≤ C2 * S) (hCj : 0 ≤ Cj) :
     Cj * s ^ (M0 + j) * t ^ j ≤ Cj * C1 ^ j * C2 ^ M0 * (S ^ M0 * T ^ j) := by
   have h1 : 0 ≤ C1 * T := (mul_nonneg ht hs).trans hts
-  have h2 : 0 ≤ (C1 * T) ^ j := pow_nonneg h1 j
   calc Cj * s ^ (M0 + j) * t ^ j = Cj * ((t * s) ^ j * s ^ M0) := by ring
     _ ≤ Cj * ((C1 * T) ^ j * (C2 * S) ^ M0) := by gcongr
     _ = _ := by ring

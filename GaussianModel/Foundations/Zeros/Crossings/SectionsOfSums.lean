@@ -45,8 +45,7 @@ theorem exists_mix (c : S.Countable) (r : C.Reg B) (r' : C.Reg B') (b : Bdl B) (
       (∀ w, h1 ⊥ M w ≤ (h1 ⊥ B w + h1 ⊥ B' w) / 2) ∧ ∃ T ⊆ Sᶜ, T.Countable ∧ ∀ F : Factor C, Disjoint T F.sites →
         On F.sitesᶜ B → On F.sitesᶜ B' → On F.sitesᶜ M ∧ F.Γ M ⊔ X = F.Γ B ⊔ F.Γ B' ⊔ X := by
   obtain ⟨e, f, X, ⟨ce, oe⟩, ⟨cf, of⟩, ⟨cx, ox⟩, ef, ex, fx⟩ := exists_frame C c
-  have be := C.subbundle_of_const ce; have bf := C.subbundle_of_const cf; have bx := C.subbundle_of_const cx
-  have rk' {e f : L.Sub Unit} (h : IsCompl e f) : rk e + rk f = 1 := by simp [← rk_sup_add_inf, h.sup_eq_top, h.inf_eq_bot, rk_bot]
+  have be := C.subbundle_of_const ce; have bf := C.subbundle_of_const cf; have rk' {e f : L.Sub Unit} (h : IsCompl e f) : rk e + rk f = 1 := by simp [← rk_sup_add_inf, h.sup_eq_top, h.inf_eq_bot, rk_bot]
   have r₁ := rk' ef; have r₂ := rk' ex; have r₃ := rk' fx
   obtain ⟨T, s, cT, oT⟩ := On.exists_countable_family (S := Sᶜ) (X := ![e, f, X]) (by simp [Fin.forall_fin_succ, oe, of, ox])
   have te : On T e := oT 0; have tf : On T f := oT 1; have tx : On T X := oT 2

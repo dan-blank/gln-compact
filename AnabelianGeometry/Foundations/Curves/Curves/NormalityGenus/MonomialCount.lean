@@ -90,8 +90,7 @@ theorem card_weight_le_eq_sub_poleOrderGapCount (m : ℕ) (d : Fin (m + 1) → �
     omega
   unfold PoleOrderGapCount
   rw [hcard]
-  have h6 := congrArg (fun n : ℕ => (n : ℤ)) hnat
-  push_cast at h6 ⊢
+  push_cast
   linarith
 
 end V

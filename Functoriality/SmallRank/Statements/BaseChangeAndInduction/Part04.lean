@@ -127,7 +127,6 @@ theorem wint {a b : ℝ} (ha : -2 < a) (hb : a - b < -2) :
     Integrable fun y : ℂ => ‖y‖ ^ a * (1 + ‖y‖) ^ (-b) := by
   refine (integrable_fun_norm_addHaar volume (f := fun r : ℝ => r ^ a * (1 + r) ^ (-b))).2 ?_
   simp only [Complex.finrank_real_complex, smul_eq_mul]
-  have hb0 : 0 < b := by linarith
   have hm : Measurable fun r : ℝ => r ^ (2 - 1) * (r ^ a * (1 + r) ^ (-b)) := by fun_prop
   rw [← Ioc_union_Ioi_eq_Ioi (zero_le_one' ℝ)]
   refine IntegrableOn.union ?_ ?_
@@ -360,7 +359,6 @@ theorem gs_one : ∫ x, gs π x ∂μ1 = 1 := by
   simp [chC] at this
   simp only [neg_mul]
   rw [this, Gammaℝ_def]
-  have p : (π : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero
   norm_num [cpow_neg_one, Complex.Gamma_one]
 theorem ft_tau (m : ℕ) (y : ℂ) : FT (tau m) y = I ^ m * (2 * y) ^ m * cexp (-π * (‖2 * y‖ : ℂ) ^ 2) := by
   have := ft tauC μ1 ((X (false, p0) : PP Bool 1) ^ m) (eM (2 * y))
@@ -554,7 +552,6 @@ theorem iC_ne (l : ℤ) {s : ℂ} (h : 0 < s.re) : RankinSelbergTheory.iC l s �
     have := abs_nonneg (l : ℝ)
     simp; linarith
   have g := Complex.Gamma_ne_zero_of_re_pos this
-  have p : (2 * (π : ℂ)) ≠ 0 := by simp [Real.pi_ne_zero]
   simp only [RankinSelbergTheory.iC, ne_eq, inv_eq_zero, Gammaℂ_def]
   refine mul_ne_zero (mul_ne_zero two_ne_zero ?_) g
   simp [cpow_eq_zero_iff, Real.pi_ne_zero]
@@ -675,7 +672,6 @@ theorem Bdec (M : ℕ) : ∃ (m : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ (Ψ : 𝓢(C2,
   refine ⟨m + M, C * 2 ^ (m + M), by positivity, fun Ψ B hB x y => ?_⟩
   have a := h _ _ (sl_Sn hB x) (-y)
   rw [norm_neg] at a
-  have p : 0 < (1 + ‖x‖) ^ M := by positivity
   rw [Bf]
   calc _ = (‖FT (sl x Ψ) (-y)‖ * (1 + ‖y‖) ^ M) * (1 + ‖x‖) ^ M := by ring
     _ ≤ (C * (2 ^ (m + M) * B / (1 + ‖x‖) ^ M)) * (1 + ‖x‖) ^ M := by gcongr
@@ -770,7 +766,6 @@ theorem Phi_dec (Φ : 𝓢(C2, ℂ)) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (g : G2) (x 
   have h1 := one_le_hG g
   have c := le_Rf g (x, z)
   have d : ‖z‖ ≤ ‖((x, z) : C2)‖ := le_max_right _ _
-  have n0 := norm_nonneg (Rf g.val (x, z))
   have e : 1 + ‖z‖ ≤ hG g * (1 + ‖Rf g.val (x, z)‖) := by nlinarith
   calc _ ≤ ‖Φ (Rf g.val (x, z))‖ * (hG g * (1 + ‖Rf g.val (x, z)‖)) ^ 3 := by gcongr
     _ = ((1 + ‖Rf g.val (x, z)‖) ^ 3 * ‖Φ (Rf g.val (x, z))‖) * hG g ^ 3 := by ring
@@ -808,7 +803,6 @@ theorem dom_gen {X : Type} [TopologicalSpace X] [FirstCountableTopology X] {F : 
   have hnb : ∀ᶠ q : X in 𝓝 q0, h q < h q0 + 1 :=
     hc.continuousAt.eventually_lt continuousAt_const (by simp)
   have := wint (a := 0) (b := 3) (by norm_num) (by norm_num)
-  have h0 := h1 q0
   refine continuousAt_of_dominated (F := fun q z => F (q, z))
     (bound := fun z => (C * (h q0 + 1) ^ 3) * (‖z‖ ^ (0 : ℝ) * (1 + ‖z‖) ^ (-((3 : ℕ) : ℝ)))) ?_ ?_ ?_ ?_
   · exact .of_forall fun q => (cF.comp (by fun_prop : Continuous fun z : ℂ => (q, z))).aestronglyMeasurable
@@ -899,7 +893,6 @@ theorem unf {D : C2 → ℂ} (hm : Measurable D) {M : ℕ} {A : ℝ} (hD : Dec D
   have P := (wM_int M k₂ a2 b2).mul_prod (wM_int M k₁ a1 b1)
   have mK : Measurable fun p : ℂ × ℂ => D (p.2, p.1) * χ₁ p.2 * χ₂ p.1 :=
     ((hm.comp (by fun_prop)).mul (m1.comp measurable_snd)).mul (m2.comp measurable_fst)
-  have A0 : 0 ≤ A := le_trans (by positivity) (hD 0 0)
   have K : Integrable (fun p : ℂ × ℂ => D (p.2, p.1) * χ₁ p.2 * χ₂ p.1) (volume.prod volume) := by
     refine Integrable.mono' (P.norm.const_mul A) mK.aestronglyMeasurable (.of_forall fun p => ?_)
     simp only [norm_mul]
@@ -948,7 +941,6 @@ theorem alg2 (s t q : ℝ) (K : ℕ) : s ^ (K + 2) * s ^ 3 * t ^ (K + 5) * q = s
 theorem ker_le {D : C2 → ℂ} {K : ℕ} {A : ℝ} (hD : Dec D (K + 5) A) {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
     ‖D (x / y, y)‖ ≤ A * ((1 + ‖x‖) ^ K)⁻¹ * (‖x‖ ^ 2)⁻¹ * (‖y‖ ^ 2 * ((1 + ‖y‖) ^ 5)⁻¹) := by
   have h := hD (x / y) y
-  have x0 : 0 < ‖x‖ := norm_pos_iff.2 hx
   have y0 : 0 < ‖y‖ := norm_pos_iff.2 hy
   set r := ‖x / y‖ with hr
   have r1 : r * ‖y‖ = ‖x‖ := by rw [hr, norm_div]; field_simp
@@ -965,7 +957,6 @@ theorem ker_le {D : C2 → ℂ} {K : ℕ} {A : ℝ} (hD : Dec D (K + 5) A) {x y 
           gcongr
       _ = _ := alg2 _ _ _ _
   have d0 : 0 < (1 + ‖x‖) ^ K * ‖x‖ ^ 2 * (1 + ‖y‖) ^ 5 := by positivity
-  have n0 := norm_nonneg (D (x / y, y))
   rw [show A * ((1 + ‖x‖) ^ K)⁻¹ * (‖x‖ ^ 2)⁻¹ * (‖y‖ ^ 2 * ((1 + ‖y‖) ^ 5)⁻¹) =
     A * ‖y‖ ^ 2 / ((1 + ‖x‖) ^ K * ‖x‖ ^ 2 * (1 + ‖y‖) ^ 5) by field_simp, le_div_iff₀ d0]
   calc _ ≤ ‖D (x / y, y)‖ * ((1 + r) ^ (K + 5) * (1 + ‖y‖) ^ (K + 5) * ‖y‖ ^ 2) := by gcongr
@@ -1151,7 +1142,6 @@ theorem dom_gen2 {X : Type} [TopologicalSpace X] [FirstCountableTopology X] {F :
   intro q0
   have hnb : ∀ᶠ q : X in 𝓝 q0, h q < h q0 + 1 :=
     hc.continuousAt.eventually_lt continuousAt_const (by simp)
-  have h0 := h1 q0
   refine continuousAt_of_dominated (F := F) (bound := fun y => (C * (h q0 + 1) ^ b) * bd y) ?_ ?_ (hi.const_mul _) ?_
   · exact .of_forall fun q => (hm q).aestronglyMeasurable
   · filter_upwards [hnb] with q hq
@@ -1198,7 +1188,6 @@ theorem Wf_bd (hu : |u₁.re| < 1 / 2) (hη : |(u₂ - u₁).re| < 1) (Φ : 𝓢
   obtain ⟨h3, h4⟩ := abs_lt.1 hu
   set v := u₂ - u₁ - 1 with hv
   have vr : v.re = (u₂ - u₁).re - 1 := by simp [hv]
-  have W0 : 0 ≤ Wt v := integral_nonneg fun y => by positivity
   refine ⟨C * Wt v, b + 4, fun x g hx => ?_⟩
   rw [Wf_d1 _ _ _ _ Φ hx g, norm_mul, norm_mul]
   have k := ker_int (hC g) (l₂ - l₁) (v := v) (by linarith) (by linarith) hx
@@ -1238,7 +1227,6 @@ theorem Wf_int {α σ : ℝ} (hσ : α < σ) (h1 : |u₁.re| ≤ α) (h2 : |u₂
   set v₂ := u₂ + (σ : ℂ) - 1 with h₂
   have r1 : v₁.re = u₁.re + σ - 1 := by simp [h₁]
   have r2 : v₂.re = u₂.re + σ - 1 := by simp [h₂]
-  have σ0 : 0 ≤ α := le_trans (abs_nonneg _) h1
   have U := (unf (Bf_ms Φ) hD l₁ l₂ (v₁ := v₁) (v₂ := v₂) (by rw [r1]; linarith) (by rw [r2]; linarith)
     (by rw [r1]; linarith) (by rw [r2]; linarith)).1
   refine U.norm.congr ?_
@@ -1314,7 +1302,6 @@ theorem chR_mul' (e v a b) : chR e v (a * b) = chR e v a * chR e v b := by
 theorem wintR {a b : ℝ} (ha : -1 < a) (hb : a - b < -1) : Integrable fun y : ℝ => |y| ^ a * (1 + |y|) ^ (-b) := by
   refine (integrable_fun_norm_addHaar (E := ℝ) volume (f := fun r : ℝ => r ^ a * (1 + r) ^ (-b))).2 ?_
   simp only [Module.finrank_self, smul_eq_mul, Nat.sub_self, pow_zero, one_mul]
-  have hb0 : 0 < b := by linarith
   have hm : Measurable fun r : ℝ => r ^ a * (1 + r) ^ (-b) := by fun_prop
   rw [← Ioc_union_Ioi_eq_Ioi (zero_le_one' ℝ)]
   refine IntegrableOn.union ?_ ?_
@@ -1471,7 +1458,6 @@ theorem FF_powR (m : ℕ) (hm : m < 2) : RankinSelbergTheory.E1.FF (n := 1) (dR 
     rw [one_mul, h0] at this
     simp only [pow_one]
     rw [this]
-    have p : (π : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero
     simp [DF, DD_apply, dR, rv2, p0, smul_smul]
 def tuR (m : ℕ) (x : ℝ) : ℂ := (x : ℂ) ^ m * cexp (-π * (‖x‖ : ℂ) ^ 2)
 theorem gs_eMR (x : ℝ) : gs π (eMR x) = cexp (-π * (‖x‖ : ℂ) ^ 2) := by
@@ -1518,8 +1504,7 @@ theorem pow_eq_chR (m : ℕ) {x : ℝ} (hx : x ≠ 0) : (x : ℂ) ^ m = chR m m 
     simp [h]
   · simp [h, abs_of_pos h]
 theorem tt_tuR (e : ℕ) {w : ℂ} (h : 0 < w.re) : TTR e w (tuR (e % 2)) = Gammaℝ (w + (e % 2 : ℕ)) := by
-  have m0 : (0 : ℝ) ≤ ((e % 2 : ℕ) : ℝ) := by positivity
-  have t := tateR' 0 (v := w - 1 + (e % 2 : ℕ)) (by simp; push_cast at m0; linarith)
+  have t := tateR' 0 (v := w - 1 + (e % 2 : ℕ)) (by simp; linarith)
   rw [if_pos (by simp)] at t
   rw [show w - 1 + ((e % 2 : ℕ) : ℂ) + 1 = w + (e % 2 : ℕ) by ring] at t
   rw [← t, TTR]
@@ -1529,8 +1514,7 @@ theorem tt_tuR (e : ℕ) {w : ℂ} (h : 0 < w.re) : TTR e w (tuR (e % 2)) = Gamm
   ring
 theorem tt_ft_tuR (e : ℕ) {w : ℂ} (h : w.re < 1) :
     TTR e (1 - w) (FTR (tuR (e % 2))) = I ^ (e % 2) * Gammaℝ (1 - w + (e % 2 : ℕ)) := by
-  have m0 : (0 : ℝ) ≤ ((e % 2 : ℕ) : ℝ) := by positivity
-  have t := tateR' 0 (v := ((e % 2 : ℕ) : ℂ) - w) (by simp; push_cast at m0; linarith)
+  have t := tateR' 0 (v := ((e % 2 : ℕ) : ℂ) - w) (by simp; linarith)
   rw [if_pos (by simp)] at t
   rw [show ((e % 2 : ℕ) : ℂ) - w + 1 = 1 - w + (e % 2 : ℕ) by ring] at t
   rw [← t, TTR, ← integral_const_mul]
@@ -1546,9 +1530,7 @@ theorem tate_integral_gaussian_real_fe {f : ℝ → ℂ} (hf : TCR f) (hf' : TCR
   have hm := Nat.mod_lt e two_pos
   have key := tate_swapR hf (tc_tuR (e % 2)) hf' (TC_fourier_of_schwartz_tuR _ hm) e h0 h1
   rw [tt_tuR e h0, tt_ft_tuR e h1] at key
-  have m0 : (0 : ℝ) ≤ ((e % 2 : ℕ) : ℝ) := by positivity
-  have g0 : Gammaℝ (w + (e % 2 : ℕ)) ≠ 0 := Gammaℝ_ne_zero_of_re_pos (by simp; push_cast at m0; linarith)
-  have g1 : Gammaℝ (1 - w + (e % 2 : ℕ)) ≠ 0 := Gammaℝ_ne_zero_of_re_pos (by simp; push_cast at m0; linarith)
+  have g0 : Gammaℝ (w + (e % 2 : ℕ)) ≠ 0 := Gammaℝ_ne_zero_of_re_pos (by simp; linarith)
   simp only [gR, RankinSelbergTheory.iR, add_zero, sub_zero]
   field_simp
   linear_combination -key

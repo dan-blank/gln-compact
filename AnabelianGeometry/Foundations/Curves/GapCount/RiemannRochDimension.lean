@@ -76,7 +76,6 @@ theorem poleSpaceDimensionBound_holds : PoleSpaceDimensionBound := by
     rw [divisor_deg_nsmul, ← hn]
   have hmn : (m : ℤ) ≤ m * Module.finrank Ω⟮M.t⟯ F := by
     exact_mod_cast Nat.le_mul_of_pos_right m hn1
-  have hm' : (2 * g : ℤ) ≤ m := by exact_mod_cast hm
   have hr := hRR (m • PadicSections.O.DivisorPolePart₂ E) (by rw [hdm]; omega)
   rw [hspan]
   refine ⟨?_, ?_⟩

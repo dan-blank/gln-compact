@@ -68,7 +68,6 @@ theorem continuous_phase₂ (j : ℤ) : Continuous (ph j) := by
   · exact (Complex.continuous_conj).pow _
 theorem phase_one (j : ℤ) : ph j 1 = 1 := by unfold ph; split_ifs <;> simp
 theorem phase_mul_of_norm_eq_one (j : ℤ) {z : ℂ} (hz : ‖z‖ = 1) (w : ℂ) : ph j (z * w) = z ^ j * ph j w := by
-  have z0 : z ≠ 0 := by intro h; simp [h] at hz
   unfold ph; split_ifs with h
   · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le h
     simp [mul_pow]
@@ -317,7 +316,6 @@ theorem bt_rt_av_eq_integral (hI : ArchimedeanWhittakerTheory.GodementSections.I
       have b1 : ‖W (em q.1 * (y * q.2.1 * x))‖ ≤ D1 * gg (α + ε) N (em q.1) := d1 _ _
       have b2 : ‖w (em q.1 * x')‖ ≤ D2 * gg (α + ε) 0 (em q.1) := d2 _ q.2
       have g1 := gg_nonneg₂ (α + ε) N (em q.1)
-      have g2 := gg_nonneg₂ (α + ε) 0 (em q.1)
       calc ‖p q.2‖ * ‖W (em q.1 * (y * q.2.1 * x))‖ * ‖w (em q.1 * x')‖
           ≤ P * (D1 * gg (α + ε) N (em q.1)) * (D2 * gg (α + ε) 0 (em q.1)) := by gcongr
         _ = _ := by ring
@@ -501,7 +499,6 @@ theorem psc (b : Bool) : Continuous (ps b : ℂ → ℂ) := by
   have : (ps b : ℂ → ℂ) = fun z => Complex.exp (2 * Real.pi * Complex.I * ((SchwartzFourierTransform.sg b * dk ℂ * RCLike.re z : ℝ) : ℂ)) :=
     funext fun z => SchwartzFourierTransform.ps_eq b z
   rw [this]
-  have : Continuous (RCLike.re : ℂ → ℝ) := RCLike.continuous_re
   fun_prop
 theorem dot_cont (η : ι → ℂ) : Continuous fun y : ι → ℂ => η ⬝ᵥ y := by
   unfold dotProduct; fun_prop
@@ -816,7 +813,6 @@ theorem exists_polynomialGaussian_fderiv_mul {Φ : (Fin n → Fin m → ℂ) →
   let F : (Fin n → Fin m → ℂ) →L[ℝ] (Fin n × Fin m → ℂ) :=
     ContinuousLinearMap.pi fun a => (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin m => ℂ) a.2).comp
       (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => Fin m → ℂ) a.1)
-  have hF : ∀ x, F x = fl x := fun x => rfl
   refine ⟨fun x => ∑ a, NRAIPg.co a (fl (X * of x : Matrix _ _ ℂ)) * D a (fl x),
     ⟨fun z => ∑ a, NRAIPg.co a (fl (X * of (uf z) : Matrix _ _ ℂ)) * D a z, pg_sum _ fun a => parts_lemma116 ?_ (hD a), fun x => rfl⟩, fun x => ?_⟩
   · refine (Pf.co a).pull' _ fun b => ?_

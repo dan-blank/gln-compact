@@ -219,7 +219,6 @@ theorem exBump {U : Set (ArchimedeanGL₃ K n)} (hU : U ∈ 𝓝 1) : ∃ ε > 0
     have h2 := (Real.sqrt_lt' (by positivity)).2 hx
     rw [lt_div_iff₀' n1] at h2
     have h3 := Real.sqrt_nonneg (qnorm (rI x - 1))
-    have h4 : ((n : ℝ) + 1) * √(qnorm (rI x - 1)) = n * √(qnorm (rI x - 1)) + √(qnorm (rI x - 1)) := by ring
     rw [Metric.mem_closedBall, dist_eq_norm]
     linarith [norm_le_qnorm (rI x - 1)]
   refine ⟨(δ / (n + 1)) ^ 2, by positivity, ⟨contDiff_bumpAtOne, HasCompactSupport.of_support_subset_isCompact cK fun g hg =>

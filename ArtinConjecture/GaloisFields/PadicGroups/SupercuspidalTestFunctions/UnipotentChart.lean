@@ -92,8 +92,6 @@ theorem leftTranslate_mem_box {u : x.G n} (h : UniT u) {R : ℝ} (R1 : 1 ≤ R) 
       refine (mul_le_mul (hu i k) (show ‖nM b k j‖ ≤ R ^ (j.val - k.val) by simpa [nM, lk] using this)
         (norm_nonneg _) (zero_le_one.trans R1)).trans ?_
       rw [← pow_succ']
-      have a' : i.val < k.val := a
-      have lk' : k.val < j.val := lk
       exact pow_le_pow_right₀ R1 (show j.val - k.val + 1 ≤ j.val - i.val by omega)
   · simpa [nM, lk] using pow_nonneg (zero_le_one.trans R1) _
 

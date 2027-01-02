@@ -338,8 +338,6 @@ theorem key_bound (hL : Lor Q) (Γ : Subgroup (GL (Fin N) ℂ))
   set B₁ := N * N * (Cu * K * Ca * (‖a‖ + ta + ‖a‖) / ta) +
     N * N * ((Ca * K * (Cu * K * Ca * ‖a‖) * (‖z₀‖ + r + r) + Ca) / r)
   set B₂ := 1 + L / ‖qf Q a a‖
-  have hB₁ : 0 ≤ B₁ := by positivity
-  have hB₂ : 0 < B₂ := by positivity
   have hball : Metric.ball z₀ r ⊆ Neg Q := fun z hz =>
     hρ'N (Metric.mem_ball.mpr ((Metric.mem_ball.mp hz).trans_le ((min_le_right _ _).trans (by linarith))))
   refine ⟨B₁ + B₂, by positivity, r, hr, hball, fun z hz γ hγ => ?_⟩
@@ -383,7 +381,6 @@ theorem key_bound (hL : Lor Q) (Γ : Subgroup (GL (Fin N) ℂ))
       have e1 := h2 _ hm
       have e2 := h2 a ha
       rw [div_le_iff₀ hta]
-      have hφ : 0 ≤ φ := norm_nonneg _
       have : Cu * K * Ca * ‖a + (ta : ℂ) • Pi.single j 1‖ * φ ≤ Cu * K * Ca * (‖a‖ + ta) * φ := by gcongr
       have e3 : Cu * K * Ca * (‖a‖ + ta + ‖a‖) / ta * φ * ta = Cu * K * Ca * (‖a‖ + ta + ‖a‖) * φ := by
         field_simp
@@ -411,7 +408,6 @@ theorem key_bound (hL : Lor Q) (Γ : Subgroup (GL (Fin N) ℂ))
             _ ≤ _ := norm_add_le _ _
         linarith [norm_add_le z ((r:ℂ) • Pi.single j 1)]
       have e1 := h3 _ hm
-      have hφ : 0 ≤ φ := norm_nonneg _
       have e2 : Ca * K * (Cu * K * Ca * ‖a‖ * φ) * ‖z + (r : ℂ) • Pi.single j 1‖ ≤
           Ca * K * (Cu * K * Ca * ‖a‖ * φ) * (‖z₀‖ + r + r) := by gcongr
       rw [div_mul_eq_mul_div]
@@ -425,7 +421,6 @@ theorem key_bound (hL : Lor Q) (Γ : Subgroup (GL (Fin N) ℂ))
     have h4 : ‖qf Q a a‖ ≤ L * φ ^ 2 := by
       rw [e]; refine (norm_hermitianForm_le Q _ _).trans ?_
       have := h2 a ha
-      have h0 : 0 ≤ ‖(γ⁻¹).val *ᵥ a‖ := norm_nonneg _
       calc K * ‖(γ⁻¹).val *ᵥ a‖ * ‖(γ⁻¹).val *ᵥ a‖ ≤
             K * (Cu * K * Ca * ‖a‖ * φ) * (Cu * K * Ca * ‖a‖ * φ) := by gcongr
         _ = L * φ ^ 2 := by ring
@@ -435,9 +430,7 @@ theorem key_bound (hL : Lor Q) (Γ : Subgroup (GL (Fin N) ℂ))
     · have : 0 ≤ L / ‖qf Q a a‖ * φ := by positivity
       nlinarith
     · push Not at hφ
-      have hL0 : 0 ≤ L := by positivity
       have : L * φ ^ 2 ≤ L * φ := by nlinarith
-      have h5 : ‖qf Q a a‖ ≤ L * φ := h4.trans this
       have : 1 ≤ L / ‖qf Q a a‖ * φ := by rw [div_mul_eq_mul_div, le_div_iff₀ hqa]; linarith
       nlinarith
   calc sz γ = 1 + ns γ.val + ns (γ⁻¹).val := rfl
@@ -698,7 +691,6 @@ theorem lim_other {Γ : Subgroup (GL (Fin N) ℂ)} (h : Hyp Q Γ) {k₀ : ℕ}
     (hne : ∀ γ ∈ Γ, ∀ c : ℂ, γ.val *ᵥ w ≠ c • x) :
     Tendsto (fun k => Real.sqrt (‖qf Q x x‖ * ‖qf Q w w‖) ^ k * ‖poincareSeries₂ Q Γ k x w‖) atTop (𝓝 0) := by
   set ρ := Real.sqrt (‖qf Q x x‖ * ‖qf Q w w‖)
-  have hρ : 0 ≤ ρ := Real.sqrt_nonneg _
   set b : Γ → ℝ := fun γ => ρ * ‖qf Q x ((γ : GL (Fin N) ℂ).val *ᵥ w)‖⁻¹
   have hb0 : ∀ γ, 0 ≤ b γ := fun γ => by positivity
   have hb1 : ∀ γ, b γ < 1 := by

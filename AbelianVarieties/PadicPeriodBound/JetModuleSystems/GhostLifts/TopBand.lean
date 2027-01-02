@@ -85,10 +85,7 @@ include H F
 theorem prime : (∃ p : ℕ, p.Prime ∧ T * t ^ C ≤ p ∧ p ≤ T * t ^ (C + 1)) ∧ 2 ≤ t ^ (C + 1) ∧ 2 * T ≤ Q ∧
     ∀ r r', r < r' → (Q : ℝ) ^ (i + r) * T ≤ Q ^ (i + r') * a := by
   obtain ⟨l₁, l₂, l₃, Q1, l₄⟩ := F.l
-  have t0 : 0 < t := by linarith
   have t1 : 1 ≤ t := by linarith
-  have x1 : 1 ≤ log t := by linarith
-  have pw := fun {n n'} (h : n ≤ n') => pow_le_pow_right₀ t1 h
   have aT := H.aT
   have ta := F.ta
   have n1 : 1 ≤ T * t ^ C := one_le_mul_of_one_le_of_one_le (by linarith) (one_le_pow₀ t1)
@@ -108,9 +105,7 @@ theorem topBand_aux_first {Ck c₄ c₁ n J : ℕ} (jw : j ≤ w) (hk : Ck ≤ K
     (((t ^ c₄) ^ Ck) ^ Ck) ^ Ck * (Ck * (((t ^ c₄) ^ Ck) ^ (Ck * (J + 1)) * ((t ^ c₄) ^ (Ck * j) * Q ^ (w + 1)))) ≤ 𝓛.card := by
   obtain ⟨l₁, l₂, l₃, Q1, l₄⟩ := F.l
   have t0 : 0 < t := by linarith
-  have t1 : 1 ≤ t := by linarith
   have x1 : 1 ≤ log t := by linarith
-  have pw := fun {n n'} (h : n ≤ n') => pow_le_pow_right₀ t1 h
   have s1 : log t ≤ √t := (le_self_pow₀ x1 (by omega)).trans g₂
   have st := mul_self_sqrt t0.le
   have J₂ : (J + 1 : ℕ) ≤ 2 * log t ^ c₁ := by push_cast; linarith [one_le_pow₀ (n := c₁) x1]
@@ -130,9 +125,6 @@ theorem topBand_aux_first {Ck c₄ c₁ n J : ℕ} (jw : j ≤ w) (hk : Ck ≤ K
 theorem topBand_aux_second (hZ : JetSumStatement) : (∀ r, |om (Q ^ (i + r) * a) (Q ^ (i + r) * T) - om a T| ≤ 2) ∧ om a T ≤ t := by
   obtain ⟨l₁, l₂, l₃, Q1, l₄⟩ := F.l
   have t0 : 0 < t := by linarith
-  have t1 : 1 ≤ t := by linarith
-  have x1 : 1 ≤ log t := by linarith
-  have pw := fun {n n'} (h : n ≤ n') => pow_le_pow_right₀ t1 h
   have aT := H.aT
   have ta := F.ta
   have TQ := (prime H F).2.2.1
@@ -171,9 +163,7 @@ theorem topBand_aux_third {Ck} (k : HeightReductionLaws dg Ck) (hF : JetLimitLaw
 theorem topBand_aux_fourth (hM : JetProductMassStatement) {P} (d : P ∈ 𝓛) (b₁ : 2 * P.1 ^ 2 ≤ β) {x y : ℝ} (b₂ : 2 * y ≤ P.1) (h7 l E) (c₁ : JetTheory.Unif E)
     (c₂ : JetTheory.pr (fun ω => E ω ≠ JetTheory.rs _ (iv (coord β l)) ω) ≤ (P.1 : ℝ)⁻¹) : om x y - 1 ≤ ip (FZ (A.res P) (coord β l)) (z1 (𝒮₁ P h7).1 x y 1 E) := by
   obtain ⟨l₁, l₂, l₃, Q1, l₄⟩ := F.l
-  have t0 : 0 < t := by linarith
   have t1 : 1 ≤ t := by linarith
-  have x1 : 1 ≤ log t := by linarith
   have pw := fun {n n'} (h : n ≤ n') => pow_le_pow_right₀ t1 h
   simpa only [Nat.cast_one, one_mul] using hM _ 1 _ (𝒮₁ P h7).1 (t ^ 2) _ _ β l 1 E (by push_cast; nlinarith)
     ((log_le_log (Nat.cast_pos.2 P.2.pos) (Nat.cast_le.2 (H.l P d).2)).trans (by nlinarith [F.lL]))

@@ -84,7 +84,6 @@ theorem constExt_unr (hB : B) (hU : U) (hC : ConstExt) (hk : #kb ≤ 𝔠) (hF :
 theorem trdeg_eq_one [Algebra.IsAlgebraic F L] (hF : IsCurve K F) : Algebra.trdeg Kb L = 1 := by
   obtain ⟨t, ht, -⟩ := hF.finite
   have h0 : Transcendental K (algebraMap F L t) := (transcendental_algebraMap_iff (algebraMap F L).injective).2 ht
-  have h1 : Transcendental Kb (algebraMap F L t) := h0.extendScalars Kb
   have h2 := hF.isAlgebraic_adjoin h0
   have h3 : IsTranscendenceBasis K ![algebraMap F L t] := by
     refine (algebraicIndependent_iff_transcendental.2 h0).isTranscendenceBasis_iff_isAlgebraic.2 ?_

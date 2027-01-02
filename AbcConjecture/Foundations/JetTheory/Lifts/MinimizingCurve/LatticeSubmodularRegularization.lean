@@ -78,7 +78,6 @@ private theorem abs_integral_sub_le (hf : LipSub N f) (hN : 0 ≤ N) (hm : mass 
 
 theorem integral_box_le (hf : LipSub N f) (hN : 0 ≤ N) (hm : mass L = 1) (hx : InRange x R) (hy : InRange y R) :
     ∫ a, f ((x ⊞₂ y).step a) ≤ (∫ a, f (x.step a)) + ∫ a, f (y.step a) := by
-  have hR := hx.nonneg hm
   have key : ∀ δ > 0, ∫ a, f ((x ⊞₂ y).step a) ≤ (∫ a, f (x.step a)) + (∫ a, f (y.step a)) + 4 * N * δ := by
     intro δ hδ
     have hx' := hx.round hδ

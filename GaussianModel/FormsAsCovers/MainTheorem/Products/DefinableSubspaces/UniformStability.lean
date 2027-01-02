@@ -40,8 +40,7 @@ theorem exists_pow (m : Mult ι) (pos : 0 < ε) : ∃ δ > 0, ∀ {W : Stage F} 
   obtain ⟨C, c⟩ := m.le
   obtain ⟨δ, p, l⟩ := exists_pos_mul_lt pos C
   refine ⟨δ, p, fun {W n _ _} h => (kernels_power _ h).mono ?_⟩
-  have := W.pos n; have := m.pos n
-  grw [Fintype.card_fin, c n]; nlinarith [mul_pos (m.pos n) (W.pos n)]
+  have := W.pos n; grw [Fintype.card_fin, c n]; nlinarith [mul_pos (m.pos n) (W.pos n)]
 
 theorem excess_kernel (z : W.Scalar e) (g) (I B : W.Part) : exc g (I ⊓ z.endo.comap B) B = exc g I B - exc (g + e) (z.endo.map I) B := by
   rw [z.scalar_excess_map_eq_comap, eq_sub_iff_add_eq', ← excess_inf_right₂, inf_of_le_right (z.endo.gc.le_u (z.map_le B))]

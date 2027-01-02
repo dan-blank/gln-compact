@@ -65,7 +65,6 @@ theorem norm_b {x : Pt} (b : BoundedIrreducibleWeilCharacter x.k x.P) (b1 : b.1 
   have l1 := le _ hg
   have l2 := le _ (inv_mem hg)
   have n1 := norm_nonneg (b.1 g)
-  have n2 := norm_nonneg (b.1 g⁻¹)
   nlinarith
 
 theorem st_val {x : Pt} (b : BoundedIrreducibleWeilCharacter x.k x.P) {t : ℝ} {g : G} (hd : deg x.k x.P g = 1) {ε : ℂ} (hq : 1 < x.q)
@@ -74,7 +73,6 @@ theorem st_val {x : Pt} (b : BoundedIrreducibleWeilCharacter x.k x.P) {t : ℝ} 
   have Q0 : (0 : ℝ) < x.q := by exact_mod_cast (by omega : 0 < x.q)
   have hQ : ((x.q : ℕ) : ℂ) ≠ 0 := by exact_mod_cast (by omega : x.q ≠ 0)
   set r : ℝ := √(x.q : ℝ) with hr
-  have r0 : 0 < r := Real.sqrt_pos.2 Q0
   have hC : ((r : ℝ) : ℂ) = (x.q : ℂ) ^ (1 / 2 : ℂ) := by
     have := Complex.ofReal_cpow Q0.le (1 / 2 : ℝ)
     rw [hr, Real.sqrt_eq_rpow, this]
@@ -162,7 +160,6 @@ theorem finMOf (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExis
   obtain ⟨hE, -, hD, -⟩ := (hA K π w0.2.2).1 P hP
   have hq : 1 < x.q := (Wl.phi x).2.2.1
   have Q0 : (0 : ℝ) < x.q := by exact_mod_cast (by omega : 0 < x.q)
-  have r0 : ((√(x.q : ℝ) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 Q0).ne'
   have rq : ((√(x.q : ℝ) : ℝ) : ℂ) ^ 2 = (x.q : ℂ) := by
     exact_mod_cast Real.sq_sqrt Q0.le
   have fr : ∀ φ, IsFrob K P φ → φ ∈ x.W ∧ deg x.k x.P φ = 1 ∧ ∃ a : ℂ, a ≠ 0 ∧

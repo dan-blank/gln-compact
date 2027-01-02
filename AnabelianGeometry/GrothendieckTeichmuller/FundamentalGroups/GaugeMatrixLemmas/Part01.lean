@@ -199,8 +199,7 @@ theorem exists_lift_isGoodVectorFamily {K K' : Type} [Finite K] (j : K' ↪ K) (
   refine ⟨fun t i => M (3 * t - 1) i + planeComplexSmul (α.extend (1 - 3 * t)) (A i - M 0 i) +
     planeComplexSmul (β.extend (3 * t - 2)) (B i - M 1 i), continuous_pi fun i => ?_, fun t => ?_,
     fun t ht => ?_, fun t ht => ?_, fun t k => ?_⟩
-  · have := Mc i
-    have c1 : Continuous fun t : ℝ => M (3 * t - 1) i := (Mc i).comp (by fun_prop)
+  · have c1 : Continuous fun t : ℝ => M (3 * t - 1) i := (Mc i).comp (by fun_prop)
     unfold planeComplexSmul
     fun_prop
   · by_cases a : 3 * t - 1 ≤ 0

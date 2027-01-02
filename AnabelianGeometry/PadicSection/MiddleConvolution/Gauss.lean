@@ -182,7 +182,6 @@ theorem eq_of_fst_snd (h : g • V = V) (h' : g' • V = V) (h₁ : S.fst g = S.
   rw [mul_smul, h] at h'
   refine right_eq_mul.2 <| eq_one_of_wild (w := V) (fun q => by simpa using hV.right_mem q) fun f hf => ?_
   obtain ⟨a, ha⟩ := hV.exists_valuation_eq_left f
-  have ha0 : S.left a ≠ 0 := fun h => by simp [h, hf] at ha
   have := (hV.inertial_iff.2 ⟨h', h₂⟩).2 (f / S.left a) <| by
     rw [← V.valuation_le_one_iff, map_div₀, ha]
     exact div_self_le_one _

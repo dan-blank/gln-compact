@@ -51,7 +51,6 @@ theorem exists_function_simple_pole_in_chart (hM1 : M1) (hM2 : M2) (hM3 : M3) (h
     have hRs := Finset.mem_filter.1 hR
     have hOv : M.PlaceReducesTo₂ R ⟨i0, W⟩ := hRw ▸ hwR R
     have := hE1w R hRs.2.1 hOv
-    have := hRs.2.2.1
     omega
   have hZT : ∀ W' ∈ Zr ∪ T0, M.red i0 M.t ∈ W'.1 := fun W' hW' =>
     (Finset.mem_union.1 hW').elim (hZr W') (hT0 W')
@@ -107,7 +106,6 @@ theorem exists_function_simple_pole_in_chart (hM1 : M1) (hM2 : M2) (hM3 : M3) (h
   have hKz : ∀ R ∈ Zs, E1 R ≤ K := by
     intro R hR
     have h1 : (E1 R).toNat ≤ Zs.sup fun R => (E1 R).toNat := Finset.le_sup (f := fun R => (E1 R).toNat) hR
-    have h2 : (Zs.sup fun R => (E1 R).toNat) ≤ K := le_max_left _ _
     omega
   have hKs : ∀ i, Ki i + 1 ≤ K := fun i => by
     have h1 : Ki i ≤ Finset.univ.sup Ki := Finset.le_sup (f := Ki) (Finset.mem_univ i)
@@ -142,7 +140,6 @@ theorem exists_function_simple_pole_in_chart (hM1 : M1) (hM2 : M2) (hM3 : M3) (h
     intro R c hc
     exact ArchimedeanComponentValuation.value_mul₂ R _ _ _ _ (ArchimedeanComponentValuation.value_pow₂ R _ _ hc _)
       (ArchimedeanComponentValuation.value_prod₂ R _ _ _ fun R' _ => ArchimedeanComponentValuation.value_pow₂ R _ _ (ArchimedeanComponentValuation.value_sub_const₂ R _ _ _ hc) _)
-  have hunitc : ∀ c : b.O, b.r c ≠ 0 → IsUnit c := fun c hc => isUnit_of_map_unit b.r c (Ne.isUnit hc)
   have hηne : ∀ c : b.O, b.r c ≠ 0 → (c : Ω) ^ K * ∏ R' ∈ Zs, ((c : Ω) - cR R') ^ K ≠ 0 := by
     intro c hc
     have hc0 : (c : Ω) ≠ 0 := fun h0 => hc (by have : c = 0 := Subtype.ext h0; rw [this, map_zero])

@@ -380,8 +380,6 @@ theorem solution
           ((mem_homogeneousSubmodule _ _).mp (mulX N d i G').2)
         have h3 := he (G' : MvPolynomial (Fin (n + 1)) A) hG'
 
-        have eG' : (Submodule.Quotient.mk G' : M) = Submodule.Quotient.mk ⟨(G' : MvPolynomial (Fin (n + 1)) A), G'.2⟩ := by
-          rfl
         rw [show (Submodule.Quotient.mk (mulX N d i G') : piece p.I (N + d)) =
             Submodule.Quotient.mk ⟨(mulX N d i G' : MvPolynomial (Fin (n + 1)) A),
               (mem_homogeneousSubmodule _ _).mpr ((mem_homogeneousSubmodule _ _).mp (mulX N d i G').2)⟩ from rfl]

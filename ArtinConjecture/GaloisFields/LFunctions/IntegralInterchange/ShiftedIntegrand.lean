@@ -32,8 +32,6 @@ theorem HS_HC (Dt : Dat W c i legs A₀ L M₀ Λ Mb Cl nmax) {K₁ : ℝ} (hK�
       (c.R * L) ^ la.length := by
     have := Dt.Cl0
     have := Dt.Λ1
-    have : (0 : ℝ) ≤ Λ := by linarith
-    have : (0 : ℝ) ≤ L := by linarith
     positivity
   intro Y _ _ V L0 hlen hG
   cases L0 with

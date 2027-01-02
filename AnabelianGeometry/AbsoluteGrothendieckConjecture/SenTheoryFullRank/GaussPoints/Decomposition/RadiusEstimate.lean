@@ -25,11 +25,6 @@ theorem torsionCharacterNearOne_thm (S : W4Base p Cp G) : TorsionCharacterNearOn
   obtain ⟨n0, hn0⟩ := hW.T_sub
   obtain ⟨N1, N2, hN1, hN2, hNid⟩ := exists_hodgeTate_matrix_dual S
   set Kψ : ℝ := ∑ i, (∑ j, ‖N1 i j‖ + ∑ l, ‖N2 i l‖) + 1 with hKψ
-  have hK0 : 0 < Kψ := by
-    have : 0 ≤ ∑ i, (∑ j, ‖N1 i j‖ + ∑ l, ‖N2 i l‖) :=
-      Finset.sum_nonneg fun i _ => add_nonneg (Finset.sum_nonneg fun _ _ => norm_nonneg _)
-        (Finset.sum_nonneg fun _ _ => norm_nonneg _)
-    linarith
   have hN1le : ∀ j, ∑ i, ‖N1 i j‖ ≤ Kψ := by
     intro j
     refine le_trans ?_ (le_add_of_nonneg_right zero_le_one)

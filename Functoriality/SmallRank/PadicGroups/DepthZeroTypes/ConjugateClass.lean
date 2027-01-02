@@ -84,7 +84,6 @@ theorem galoisConjUnramifiedTwist_pull {c : y.K ≃+* x.K} (tp : AutomorphicRepr
     refine ⟨z, ?_⟩
     rw [conjClass_pull, e, BaseChangeAndInduction.tw_pull, BaseChangeAndInduction.nu_pull tp]
   · rw [BaseChangeAndInduction.cc_pull tp ha]
-    have : ‖((Units.map c.toRingHom.toMonoidHom u : x.Kˣ) : x.K)‖ = ‖(u : y.K)‖ := tp.nrm u
     exact h.2 _ (by
       have o := BaseChangeAndInduction.od_units_map_eq tp u
       have : u ∈ F.CompletionUnits y.v := F.mem_completionUnits_iff_valued.2 hu

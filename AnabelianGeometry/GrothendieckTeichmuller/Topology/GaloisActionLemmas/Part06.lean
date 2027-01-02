@@ -15,7 +15,6 @@ private theorem subset_of_puncturedLine_inclusion {S S' : Set ℂ} (i : C(Lf S',
 
 theorem finiteFillingImplication_holds : finiteFillingImplication := by
   intro hFi S S' i x N hS' hi hN _ hnorm hcirc g hg hgi
-  have hsub := subset_of_puncturedLine_inclusion i hi
   have : Finite S' := hS'.to_subtype
   let a : PlaneConfiguration S' := ⟨Subtype.val, Subtype.val_injective⟩
   let j : {s : S' // s.1 ∈ S} ↪ S' := ⟨Subtype.val, Subtype.val_injective⟩

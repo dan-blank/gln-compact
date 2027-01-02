@@ -94,7 +94,6 @@ theorem tenDih : CuspidalityInputs → AdjunctionInExtensions → PrimeCyclicExt
   have h1 : 1 ≤ homPoleOrder Y Y := TensorWithDihedral.self_pos LK DK PK hY hn hrY
   choose c hc using fun s => L2.ex s Y
   have hc1 : Iso Y (c 1) := (L2.one _ _).1 (hc 1)
-  have hcσ : Aut (c σ) := ((AD.conj σ Y _ (hc σ)).1 hY)
   have hsum : homPoleOrder (automorphicInductionSatake F Y) (automorphicInductionSatake F Y) = homPoleOrder Y Y + homPoleOrder Y (c σ) := by
     rw [AD.gal hgal Y Y c hY hY hc, Fintype.sum_eq_add 1 σ hσ.symm
       (fun x h => absurd (hx x) (by tauto)), PK.iso Y (c 1) Y Y (LK.refl Y) (LK.symm _ _ hc1)]
@@ -102,7 +101,6 @@ theorem tenDih : CuspidalityInputs → AdjunctionInExtensions → PrimeCyclicExt
   · intro hC
     have e1 := (PF.crit _ hAY).1 hC
     have hYY : homPoleOrder Y Y = 1 := by omega
-    have hYc : homPoleOrder Y (c σ) = 0 := by omega
     have hCY : IsCuspidalFamily Y := (PK.crit Y hY).2 hYY
     refine ⟨DK.isoC _ _ (TensorWithDihedral.tw_inv hz' _) ((hO' Y hCY).2.2.1 _ hμi), fun hcon => ?_⟩
     have hi : Iso (c σ) Y := ((L2.uniq σ Y (c σ) Y (hc σ)).1 hcon)

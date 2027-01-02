@@ -62,7 +62,6 @@ theorem eventually_inner [NeZero d] (z : 0 < δ) : ∀ᶠ η in 𝓝[>] 0, ∀ {
     Inner.IsInner (K + 1) (δ / 3) a E.T.𝒰 (A.cover V.window j) → V.IsEven j (δ / 3) → δ ≤ 8⁻¹ → c.η ≤ η → cost d 1 * c.s ≤ 1 → cost d 1 * (cost d 1 * c.s) ≤ 1 → K + d + 6 ≤ c.K →
       ∀ ξ, Inner.IsInner K δ a E.T.𝒰 (V.covers j ξ) ∧ Inner.IsCover E.T.𝒰 (A.covers V.window j ξ) K (δ / 3) := by
   obtain ⟨Λ, _, grows⟩ := exists_grows X K
-  have l : δ / 3 / (Λ + 1) ≤ δ := (div_le_self (by positivity) (by linarith)).trans (by linarith)
   have p : 0 < δ / 3 / (Λ + 1) := by positivity
   filter_upwards [Level.eventually_true K X (div_pos z three_pos), eventually_fits (𝔠 := 𝔠) X K z, eventually_fits (𝔠 := 𝔠) X (K + 1) p]
     with η wide fits fine _ _ _ c _ _ _ H _ E A V j a inner even tiny small one two far ξ

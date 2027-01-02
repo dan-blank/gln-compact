@@ -96,8 +96,7 @@ theorem mem_parahoric_indicesExcept_iff (h : LevelDoubleCosetDecomposition) (hd 
     k ∈ ParahoricSubgroup u l hl (indicesExcept i) ↔ k ∈ KLf u ∧ SmallBelowDiagonalExcept i k.val := by
   rw [(h E u l hl hd (indicesExcept i)).1 k]
   refine and_congr_right fun _ => ⟨fun H a b hab hm => ?_, fun H b hb x y hy hx => ?_⟩
-  · have := a.isLt
-    by_cases hx : a.val = i
+  · by_cases hx : a.val = i
     · exact H (b.val + 1) ⟨by omega, by omega, fun e => hm ⟨e, hx⟩⟩ a b (by omega) (by omega)
     · exact H a.val ⟨by omega, a.isLt, hx⟩ a b hab le_rfl
   · exact H x y (by omega) (fun e => hb.2.2 (by obtain ⟨e1, e2⟩ := e; omega))
@@ -484,7 +483,7 @@ theorem exists_swapped_upperRep_coset (h : LevelDoubleCosetDecomposition) (hd : 
   rw [sub_sub_cancel] at hsum
   have ht := valued_lt_one_of_sum_lt_one _ (indexOfLt hi2) hsum fun c hc => by
     by_cases c1 : c.val < i
-    · rw [cutMatrix_eq_zero_of_not _ (fun e => by have := e.2; omega)]; simp
+    · rw [cutMatrix_eq_zero_of_not _ (fun e => by omega)]; simp
     · have c2 : i < c.val := by
         have : c.val ≠ i := fun e => hc (Fin.ext (by simp [indexOfLt, e]))
         omega
@@ -539,7 +538,7 @@ theorem distAB (h : LevelDoubleCosetDecomposition) (hd : DegOne u l) (N : PairAc
       (localPermutationMatrix₂ u (adjacentTransposition i) * upU i (fun x => ((N' x).val : DefiniteUnitaryGroup.Ew E u))).val c (indexOfLt hi2) = 0 := by
     refine Finset.sum_eq_zero fun c _ => ?_
     by_cases c1 : c.val < i
-    · rw [cutMatrix_eq_zero_of_not _ (fun e => by have := e.2; omega)]; simp
+    · rw [cutMatrix_eq_zero_of_not _ (fun e => by omega)]; simp
     · rw [hY]
       by_cases c2 : c = indexOfLt hi2
       · subst c2
@@ -549,7 +548,7 @@ theorem distAB (h : LevelDoubleCosetDecomposition) (hd : DegOne u l) (N : PairAc
         rw [hx, hN' _ ⟨by simp [idxIm]; omega, rfl⟩]; simp
       · have c3 : c ≠ idxIm hi2 := fun e => c1 (by rw [e]; simp [idxIm]; omega)
         rw [Equiv.swap_apply_of_ne_of_ne c3 c2, Matrix.one_apply_ne c2,
-          cutMatrix_eq_zero_of_not (fun x => ((N' x).val : DefiniteUnitaryGroup.Ew E u)) (fun e => by have := e.1; omega)]; simp
+          cutMatrix_eq_zero_of_not (fun x => ((N' x).val : DefiniteUnitaryGroup.Ew E u)) (fun e => by omega)]; simp
   rw [hz, hY, Equiv.swap_apply_left, Matrix.one_apply_eq,
     cutMatrix_eq_zero_of_not _ (fun e => by have := e.1; simp [indexOfLt] at this), add_zero, sub_zero] at hme
   simp at hme
@@ -1689,7 +1688,7 @@ variable {E : Type} [Field E] [NumberField E] {u : AutomorphyLiftingStatement.Pl
 abbrev CommonPair (τ : Ixh → Fin 3) (i : ℕ) : Type := {x : Ixh × Ixh // x.1.val + 2 ≤ i ∧ i + 1 ≤ x.2.val ∧ τ x.1 = τ x.2}
 
 def restrictCommonPairs (τ : Ixh → Fin 3) {i j : ℕ} (hj1 : i ≤ j + 1) (hj2 : j ≤ i + 1) (N : PairAcrossCut j → Fin l) (x : CommonPair τ i) : Fin l :=
-  N ⟨x.1, by have := x.2.1; omega, by have := x.2.2.1; omega⟩
+  N ⟨x.1, by omega, by omega⟩
 
 def extC (hl : l ≠ 0) (τ : Ixh → Fin 3) (i : ℕ) (c : CommonPair τ i → Fin l) (x : PairAcrossCut i) : Fin l :=
   if h : x.1.1.val + 2 ≤ i ∧ i + 1 ≤ x.1.2.val ∧ τ x.1.1 = τ x.1.2 then c ⟨x.1, h⟩ else ⟨0, Nat.pos_of_ne_zero hl⟩
@@ -1956,7 +1955,7 @@ theorem innerS {X : LocalGL₃ u} {c₁ : CommonPair τ i → Fin l} (hX : InPar
       rw [hτs]
       exact ⟨fun h x hx => hx.elim (h.1 x) (h.2 x), fun h => ⟨fun x hx => h x (Or.inl hx), fun x hx => h x (Or.inr hx)⟩⟩)
     (fun x hx hz => hz.elim (fun hz => by rw [hx.2.2] at hz; exact lt_irrefl _ hz)
-      (fun hm => by have := hx.1; unfold Mid at hm; omega))
+      (fun hm => by unfold Mid at hm; omega))
     (fun N => F (g * X * (localPermutationMatrix₂ u (adjacentTransposition i) * upR u l hl i N * localPermutationMatrix₂ u (adjacentTransposition i))))
     (fun c₂ => F (g * upR u l hl i (extC hl τ i c₁) * upR u l hl i (extC hl τ i c₂)))
     (fun N hN => term_eq hF hg hX
@@ -1989,7 +1988,7 @@ theorem idU : stT u l hl τ i (stT u l hl τ i F) g =
       rw [hτs]
       exact ⟨fun h x hx => hx.elim (h.1 x) (h.2 x), fun h => ⟨fun x hx => h x (Or.inl hx), fun x hx => h x (Or.inr hx)⟩⟩)
     (fun x hx hz => hz.elim (fun hz => by rw [hx.2.2] at hz; exact lt_irrefl _ hz)
-      (fun hm => by have := hx.1; unfold Mid at hm; omega))
+      (fun hm => by unfold Mid at hm; omega))
     (fun N => stT u l hl τ i F (g * (localPermutationMatrix₂ u (adjacentTransposition i) * upR u l hl i N * localPermutationMatrix₂ u (adjacentTransposition i))))
     (fun c₁ => (l ^ exFree τ i (fun x : PairAcrossCut i => τ x.1.2 < τ x.1.1) +
       l ^ exFree τ i (fun x : PairAcrossCut i => τ x.1.2 < τ x.1.1 ∨ Mid x)) •
@@ -2043,7 +2042,7 @@ theorem innerK {X : LocalGL₃ u} {c₁ : CommonPair τ i → Fin l} (hX : InPar
         rw [hτs]
         exact ⟨fun h x hx => hx.elim (h.1 x) (h.2 x), fun h => ⟨fun x hx => h x (Or.inl hx), fun x hx => h x (Or.inr hx)⟩⟩)
       (fun x hx hz => hz.elim (fun hz => by rw [hx.2.2] at hz; exact lt_irrefl _ hz)
-        (fun hm => by have := hx.1; unfold Mid at hm; omega))
+        (fun hm => by unfold Mid at hm; omega))
       (fun N => F (g * X * (localPermutationMatrix₂ u (adjacentTransposition i) * loR u l hl i N * localPermutationMatrix₂ u (adjacentTransposition i))))
       (fun c₂ => F (g * loR u l hl i (extC hl τ i c₁) * loR u l hl i (extC hl τ i c₂)))
       (fun N hN => term_eq hF hg hX
@@ -2068,7 +2067,7 @@ theorem idK : stK u l hl τ i (stK u l hl τ i F) g =
       rw [hτs]
       exact ⟨fun h x hx => hx.elim (h.1 x) (h.2 x), fun h => ⟨fun x hx => h x (Or.inl hx), fun x hx => h x (Or.inr hx)⟩⟩)
     (fun x hx hz => hz.elim (fun hz => by rw [hx.2.2] at hz; exact lt_irrefl _ hz)
-      (fun hm => by have := hx.1; unfold Mid at hm; omega))
+      (fun hm => by unfold Mid at hm; omega))
     (fun N => stK u l hl τ i F (g * (localPermutationMatrix₂ u (adjacentTransposition i) * loR u l hl i N * localPermutationMatrix₂ u (adjacentTransposition i))))
     (fun c₁ => (l ^ exFree τ i (fun x : PairAcrossCut i => τ x.1.1 < τ x.1.2) +
       l ^ exFree τ i (fun x : PairAcrossCut i => τ x.1.1 < τ x.1.2 ∨ Mid x)) • ∑ c₂, F (g * loR u l hl i (extC hl τ i c₁) * loR u l hl i (extC hl τ i c₂)))
@@ -2111,7 +2110,7 @@ theorem ex_zero (d : InnerVertexIndex ι → ℕ) (a : ι) : extendedDegree d a 
 theorem ex_top (d : InnerVertexIndex ι → ℕ) (a : ι) : extendedDegree d a (2 * Rank.r) = Rank.r := by
   have := Rank.pos; simp [extendedDegree]; omega
 theorem ex_dMin (a : ι) (k : ℕ) (hk : k ≤ 2 * Rank.r) : extendedDegree (dMin ι) a k = k - Rank.r := by
-  have := Rank.pos; unfold extendedDegree dMin; split_ifs <;> simp_all <;> omega
+  unfold extendedDegree dMin; split_ifs <;> simp_all <;> omega
 theorem ex_le_add {d : InnerVertexIndex ι → ℕ} (hd : d ∈ cells ι) (a : ι) (k n : ℕ) (h : k + n ≤ 2 * Rank.r) :
     extendedDegree d a k ≤ extendedDegree d a (k + n) ∧ extendedDegree d a (k + n) ≤ extendedDegree d a k + n := by
   induction n with

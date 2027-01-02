@@ -215,7 +215,6 @@ theorem solution
   have hyF₀ : algebraMap O₀ F₀ y ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective O₀ F₀)).mpr hy0
   have hx0 : x ≠ 0 := by
     intro h0; apply ha; rw [← hxy, h0, map_zero, zero_div]
-  have hxF₀ : algebraMap O₀ F₀ x ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective O₀ F₀)).mpr hx0
   have hay : a * algebraMap O₀ F₀ y = algebraMap O₀ F₀ x := by
     rw [← hxy, div_mul_cancel₀ _ hyF₀]
 
@@ -696,7 +695,6 @@ theorem _root_.NeronModelInfra.MinimalComponentData.exists_ringHom_stalk_chart_c
   let eφm := ((V c).ι.stalkMap y0) ≫ inv ((j c).1.stalkMap y0)
   have : IsIso eφm := IsIso.comp_isIso' hιI inferInstance
   let φ : ((D.C c).Y.presheaf.stalk (D.C c).y) →+* (X.presheaf.stalk ((j c).1.base y0)) := eφm.hom
-  have heφ : CommRingCat.ofHom φ = ((V c).ι.stalkMap y0) ≫ inv ((j c).1.stalkMap y0) := CommRingCat.ofHom_hom _
   have hφbij : Function.Bijective φ := (asIso eφm).commRingCatIsoToRingEquiv.bijective
   have hφloc : IsLocalHom φ := IsLocalHom.of_surjective φ hφbij.2
 
@@ -911,7 +909,6 @@ theorem bijective_map_comp_mapBaseChange_stalk_of_isOpenImmersion
         KaehlerDifferential.mapBaseChange R O₀ (U.presheaf.stalk u)) := by
   subst hζ
   subst hg
-  have hpt : (ι ≫ pullback.fst z f).base u = (pullback.fst z f).base (ι.base u) := rfl
 
   have hA' : ∀ a, algebraMap (Z.presheaf.stalk ((ι ≫ pullback.fst z f).base u)) (U.presheaf.stalk u) a =
       (ι.stalkMap u).hom (((pullback.fst z f).stalkMap (ι.base u)).hom a) := by
@@ -943,7 +940,6 @@ theorem bijective_map_comp_mapBaseChange_stalk_of_isOpenImmersion
 
   let φₐ : O₀ ≃ₐ[R] (X.presheaf.stalk ((pullback.snd z f).base (ι.base u))) :=
     AlgEquiv.ofBijective { toRingHom := φ, commutes' := fun r => RingHom.congr_fun hφR r } hφ
-  have hφₐ : ∀ b, φₐ b = φ b := fun _ => rfl
   let Ψ : ((Z.presheaf.stalk ((pullback.fst z f).base (ι.base u))) ⊗[R] O₀) ≃ₐ[R] ((Z.presheaf.stalk ((pullback.fst z f).base (ι.base u))) ⊗[R] (X.presheaf.stalk ((pullback.snd z f).base (ι.base u)))) := Algebra.TensorProduct.congr AlgEquiv.refl φₐ
   have hΨ : ∀ (a : (Z.presheaf.stalk ((pullback.fst z f).base (ι.base u)))) (b : O₀), Ψ (a ⊗ₜ[R] b) = a ⊗ₜ[R] φ b := fun a b => by
     show Algebra.TensorProduct.map (AlgEquiv.refl : (Z.presheaf.stalk ((pullback.fst z f).base (ι.base u))) ≃ₐ[R] (Z.presheaf.stalk ((pullback.fst z f).base (ι.base u)))).toAlgHom φₐ.toAlgHom (a ⊗ₜ[R] b) = _

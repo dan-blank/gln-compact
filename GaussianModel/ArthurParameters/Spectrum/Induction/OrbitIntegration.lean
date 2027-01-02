@@ -88,7 +88,6 @@ theorem IsSplit.exists_unfolding {P : Subgroup G} {pr : P →* H} (S : IsSplit (
   obtain ⟨ν, _, _, eq⟩ := S.exists_haar m
   refine ⟨ν, ‹_›, ‹_›, fun F V c mF mV fibre => ?_⟩
   have mw := h.1
-  have mi : Measurable (V.indicator (1 : G → ℝ≥0∞)) := measurable_one.indicator mV
   calc _ = ∫⁻ g, ∫⁻ ρ, w g * F g * V.indicator 1 (g * ρ.1⁻¹) ∂ν ∂μ := lintegral_congr fun g => by
         rw [lintegral_const_mul _ (by fun_prop)]
         exact congrArg _ (lintegral_indicator_one (mV.preimage (f := fun ρ : P => g * ρ.1⁻¹) (by fun_prop))).symm

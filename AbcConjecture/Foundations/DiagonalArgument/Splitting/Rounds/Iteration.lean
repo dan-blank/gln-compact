@@ -111,7 +111,6 @@ lemma step : RoundSide ((𝒜.next e).up q) C e I (nR + c * ((c + 8) * B) * 𝒜
   load := load_step (𝒜 := 𝒜) hc sd
   orbits := (orbits_step hc).trans_lt sd.orbits
   nodes := by
-    have hx : 0 ≤ x := (Nat.cast_nonneg _).trans sd.heavy
     linarith [sd.nodes]
   index := (index_step hc _).trans sd.index
   size :=

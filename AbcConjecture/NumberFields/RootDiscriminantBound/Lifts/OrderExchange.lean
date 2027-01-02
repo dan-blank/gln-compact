@@ -47,7 +47,6 @@ theorem liftGainOf : LiftGainOf := by
   obtain ⟨small, rlam, -⟩ := un.norm (gd L.S (orders o) 0) (Real.sqrt_nonneg _)
     (sq ▸ le_mul_of_one_le_left k0 (by exact_mod_cast Nat.one_le_of_lt less)) (sq ▸ mul_le_mul_of_nonneg_right oU' k0)
   have obj : A.Obj L.ρ L.top y := ⟨fin, lab, hD.trans (below D c room.ht (by linarith))⟩
-  have T0 := h0.trans hT
   have K0 : 0 < L.U ^ 13 := pow_pos (by omega) 13
   have K1 : (1 : ℝ) ≤ (L.U ^ 13 : ℕ) := by exact_mod_cast K0
   have Kne : ((L.U ^ 13 : ℕ) : ℝ≥0) ≠ 0 := Nat.cast_ne_zero.2 K0.ne'

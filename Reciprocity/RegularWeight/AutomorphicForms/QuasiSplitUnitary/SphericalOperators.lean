@@ -251,7 +251,7 @@ theorem InP.smul {r : ℤ} {c : Fv F w} (hc : Valued.v c ≤ 1) {x : Matrix (Fin
   exact (mul_le_of_le_one_left' hc).trans (hx a b m hm)
 theorem InP.lt_one {r : ℤ} (hr : 2 * (n : ℤ) ≤ r) {x : Matrix (Fin (2 * n)) (Fin (2 * n)) (Fv F w)} (hx : InP w n r x)
     (a b : Fin (2 * n)) : Valued.v (x a b) < 1 := by
-  have := pos_lt a; have := pos_lt b
+  have := pos_lt b
   refine lt_of_le_of_lt (hx a b 1 (by push_cast; linarith)) ?_
   rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
 
@@ -261,8 +261,7 @@ abbrev IwI : Subgroup (GLv (Fin (2 * n)) w) := TameTaylorWilesSystems.ParahoricH
 
 theorem inP_zero_of_mem_IwI (hn : 0 < n) {g : GLv (Fin (2 * n)) w} (h : g ∈ IwI w n) : InP w n 0 g.val := by
   intro a b m hm
-  have := pos_lt a; have := pos_lt b
-  by_cases e : pos n b < pos n a
+  have := pos_lt a; by_cases e : pos n b < pos n a
   · have hlt := (TameTaylorWilesSystems.ParahoricHeckeTheory.mem_Pb'.1 h).2 a b e
     have : m - 1 < 1 := cancel2 hn (by linarith)
     exact (ArithmeticGroupCohomology.FintzenShinCharacter.lt_one_le hlt).trans (WithZero.exp_le_exp.2 (by omega))

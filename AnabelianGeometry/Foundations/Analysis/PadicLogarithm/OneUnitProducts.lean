@@ -39,7 +39,6 @@ theorem oneUnit_mul [IsUltrametricDist K] (u v : K) (hu : U1 u) (hv : U1 v) : U1
   rw [e]
   refine lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt (lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ?_ hu)) hv)
   refine lt_of_le_of_lt (norm_mul_le _ _) ?_
-  have := norm_nonneg (u - 1)
   nlinarith [norm_nonneg (v - 1)]
 end LtL_N3_Lsec
 end PadicSections.G.LocalCurveModels

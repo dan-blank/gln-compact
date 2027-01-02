@@ -37,7 +37,7 @@ theorem exists_scalar_column_block_of_centreMirabolic {R : Type} [CommRing R] (M
     · simp
   let z : Rˣ := Units.mkOfMulEqOne _ _ h1
   have q : IsUnipotentFromRow m ((blockScalarDiagonal (m + 1) z)⁻¹ * p) := fun a b ha hb => by
-    have ea : a = Fin.last m := Fin.ext (by have := a.2; simp; omega)
+    have ea : a = Fin.last m := Fin.ext (by simp; omega)
     subst ea
     show ((diagonal fun a : Fin (m + 1) => if a.val < m + 1 then ((z⁻¹ : Rˣ) : R) else 1) * p.val) (Fin.last m) b = _
     rw [Matrix.diagonal_mul, if_pos (by simp)]

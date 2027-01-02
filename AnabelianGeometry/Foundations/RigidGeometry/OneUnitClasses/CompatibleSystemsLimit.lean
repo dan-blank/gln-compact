@@ -56,7 +56,6 @@ theorem compatibleSystemsLimit_holds : N2 := by
   intro l K _ C ρ x hl hl1 hρ0 hρ1 hx
   have hθ0 : 0 ≤ max ρ ‖(l : K)‖ := (norm_nonneg _).trans (le_max_right _ _)
   have hθ1 : max ρ ‖(l : K)‖ < 1 := max_lt hρ1 hl1
-  have hq : ∀ m, 0 ≤ max ρ ‖(l : K)‖ ^ m * ρ := fun m => mul_nonneg (pow_nonneg hθ0 m) hρ0
   have hqm : ∀ m, max ρ ‖(l : K)‖ ^ (m + 1) * ρ ≤ max ρ ‖(l : K)‖ ^ m * ρ := fun m =>
     mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one hθ0 hθ1.le (Nat.le_succ m)) hρ0
   have hstep : ∀ n m, l ^ (m + 1) • x (n + (m + 1)) - l ^ m • x (n + m) ∈

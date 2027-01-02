@@ -88,7 +88,6 @@ theorem member : St_member := by
     have e2 : (1 / 2 : ℝ) ^ (2 * (1 / 2 : ℝ)) = 1 / 2 := by norm_num
     rw [deg, e, Multiset.map_map, Real.rpow_natCast]
     simp only [Function.comp_def, e2, Multiset.map_const', Multiset.prod_replicate]
-    have := Real.pi_pos
     rw [mul_pow, one_div, inv_pow]
     field_simp
   · intro s hs

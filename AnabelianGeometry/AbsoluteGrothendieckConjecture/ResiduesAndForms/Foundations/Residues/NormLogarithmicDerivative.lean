@@ -127,7 +127,6 @@ theorem norm_trace_logDeriv (y : F) (hy : y ≠ 0) :
   set M := Algebra.leftMulMatrix b y with hM
   set C := Matrix.of (fun i l => b.repr (dx k F (b l)) i) with hC
   have hdet : Algebra.norm (RatFunc k) y = M.det := Algebra.norm_eq_matrix_det b y
-  have hdet0 : M.det ≠ 0 := by rw [← hdet]; exact Algebra.norm_ne_zero_iff.mpr hy
   have hinv : Algebra.leftMulMatrix b y⁻¹ = M⁻¹ := by
     refine (Matrix.inv_eq_right_inv ?_).symm
     rw [hM, ← map_mul, mul_inv_cancel₀ hy, map_one]

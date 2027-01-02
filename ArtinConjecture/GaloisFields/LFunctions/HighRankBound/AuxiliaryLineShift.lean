@@ -154,8 +154,6 @@ theorem aux_shift (hcut : LabelledConfigurationBounds.CutInt) {Y a₁ b₁ δ : 
           refine (hkkb w hw0 (by linarith)).trans ?_
           gcongr
         have e3 := hHb w hw
-        have := X.Kn
-        have := BdI_nonneg H
         calc Y ^ w.re * ‖kk w‖ * ‖Hf w‖ ≤ Y * (Kk / a₁ * (1 + w.im ^ 2)⁻¹) *
             (Kν * (BdI Km M P₀ nla nlo * (Kν * Lb) ^ k)) := by gcongr
           _ = _ := by ring)

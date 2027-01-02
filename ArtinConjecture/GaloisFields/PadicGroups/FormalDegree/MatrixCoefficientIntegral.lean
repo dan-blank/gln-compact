@@ -22,7 +22,6 @@ theorem mem_maximalCompact_of_mem_centreCompact (hn : 0 < n) {k : x.G n} (hk : k
   have a1 := (zpow_lt_zpow_iff_right₀ (ArtinGaloisProofs.DualInductionDeterminantParts.q_one x)).1 h1
   have a2 : j * (n : ℤ) ≤ 0 := by
     rwa [← zpow_le_zpow_iff_right₀ (ArtinGaloisProofs.DualInductionDeterminantParts.q_one x), zpow_zero]
-  have hn' : (0 : ℤ) < n := by exact_mod_cast hn
   have hj0 : j = 0 := by
     rcases lt_trichotomy j 0 with h | h | h
     · nlinarith

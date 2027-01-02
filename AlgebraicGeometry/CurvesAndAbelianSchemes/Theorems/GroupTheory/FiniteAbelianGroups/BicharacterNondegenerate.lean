@@ -10,7 +10,6 @@ theorem mem_zmultiples_of_smul_eq_zero {q m : ℕ} (hq : 0 < q) (hqm : q ∣ m) 
     (y : ZMod m) (hy : q • y = 0) : y ∈ AddSubgroup.zmultiples (((m / q : ℕ) : ZMod m)) := by
   have : NeZero m := ⟨hm⟩
   obtain ⟨d, hd⟩ := hqm
-  have hd0 : d ≠ 0 := by rintro rfl; exact hm (by simpa using hd)
   have hdq : m / q = d := by rw [hd, Nat.mul_div_cancel_left _ hq]
   have h1 : ((q * y.val : ℕ) : ZMod m) = 0 := by
     rw [Nat.cast_mul, ZMod.natCast_zmod_val, ← nsmul_eq_mul, hy]

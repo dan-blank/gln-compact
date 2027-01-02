@@ -34,7 +34,6 @@ theorem boundedInStrips_div_gaussian (hplg : PhragmenLindelofGaussianGrowth) (E�
       apply Real.exp_le_exp.mpr
       have : 0 ≤ (m : ℝ) * z.re ^ 2 := by positivity
       nlinarith
-    have hp : 0 < ‖q‖ * ‖c‖ ^ m := by positivity
     rw [← mul_assoc, mul_inv]
     calc ‖E₀ z‖ * ((‖q‖ * ‖c‖ ^ m)⁻¹ * (Real.exp (z ^ 2 / 4).re ^ m)⁻¹) ≤ |C₀| * ((‖q‖ * ‖c‖ ^ m)⁻¹ * Real.exp ((m : ℝ) / 4 * z.im ^ 2)) := by gcongr
       _ = _ := by ring

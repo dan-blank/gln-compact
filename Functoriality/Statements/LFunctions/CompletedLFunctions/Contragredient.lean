@@ -95,7 +95,6 @@ theorem abs_iff {σ : k ≃+* K} {ρ : Rep K n} {ρ' : Rep K n'} {π : Cusp k (F
     have e : contra t a v = {1} := (sat_eq L' y).trans (sat_eq L' z).symm
     rw [contra, Multiset.map_eq_singleton] at e
     obtain ⟨c, hc, hc1⟩ := e
-    have hq : ((RamanujanSelberg.q v : ℝ) : ℂ) ^ ((t : ℂ) * I) ≠ 0 := q_ne v t
     have c0 : c ≠ 0 := by
       rintro rfl
       simp at hc1

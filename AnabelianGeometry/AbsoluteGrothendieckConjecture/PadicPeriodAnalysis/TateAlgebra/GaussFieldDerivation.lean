@@ -137,7 +137,6 @@ theorem fracTatePartialDeriv_le {rh : Fin g → ℝ} (hrh : ∀ i, 0 < rh i) (i 
   have hzw : z * w = algebraMap _ _ a := IsLocalization.mk'_spec _ a s
   have hw0 : w ≠ 0 := IsLocalization.to_map_ne_zero_of_mem_nonZeroDivisors _ le_rfl s.2
   have hvw : 0 < v w := v.pos hw0
-  have hri := hrh i
   have hda : v (algebraMap _ _ (tatePartialDeriv C' hrh i a)) ≤ v (algebraMap _ _ a) / rh i := by
     rw [fracGaussAbsoluteValue_alg, fracGaussAbsoluteValue_alg, tatePartialDeriv_coe]
     exact polyradiusGaussNorm_powerSeriesPartialDeriv_le hrh i a.2

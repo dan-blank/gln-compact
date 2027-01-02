@@ -49,7 +49,6 @@ theorem stokesCP : ArtinGalois.ConeSegmentHomotopy.StokesCP := by
           have h1 := mul_nonneg (pow_nonneg (zero_le_one.trans (one_le_sz X x')) P)
             (Real.rpow_nonneg (ArtinGaloisProofs.z6quo.coneDeterminant_pos_of_mem X hx').le t)
           have h2 := hexp x' hx'
-          have h3 := le_max_right C 0
           gcongr
       _ = _ := by ring
   set Ft : X.H → X.δ → ℂ := X.cone.indicator (fun x' => fderiv ℝ G x' w) with hFt

@@ -74,7 +74,7 @@ theorem freePointLengthStatement_holds : FreePointLengthStatement := by
   have ρr : ρ₀ ≤ r j := by exact_mod_cast (by linarith [mul_le_mul_of_nonneg_right e4 r0'.le] : (ρ₀ : ℝ) ≤ r j)
   obtain ⟨J, hJ⟩ : ∃ J : ℝ, J = n * δ * card (B K) := ⟨_, rfl⟩
   have J0 : 0 < J := hJ ▸ mul_pos nd d0
-  have u0 : 0 < (t + 2) * Real.log 2 * J := by have := l2.1; positivity
+  have u0 : 0 < (t + 2) * Real.log 2 * J := by positivity
   have v0 : 0 ≤ (r j - ρ₀ : ℝ) * card Ω * Real.log q := by have := sub_nonneg.2 (Nat.cast_le (α := ℝ).2 ρr); positivity
   set D := ⌊(r j - ρ₀ : ℝ) * card Ω * Real.log q / ((t + 2) * Real.log 2 * J)⌋₊ with hD
   have D₁ := (le_div_iff₀ u0).1 (Nat.floor_le (div_nonneg v0 u0.le))

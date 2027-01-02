@@ -141,7 +141,6 @@ theorem PolynomialBoundInStrip.lin (x y : ℝ) (z : ℂ) : PolynomialBoundInStri
   have h2 : ‖s‖ ≤ |s.re| + |s.im| := Complex.norm_le_abs_re_add_abs_im s
   have h3 : |s.re| ≤ |x| + |y| := by
     rw [abs_le]; constructor <;> cases abs_cases x <;> cases abs_cases y <;> linarith
-  have h4 := abs_nonneg s.im
   have h5 := norm_nonneg z
   rw [zpow_one]
   nlinarith [abs_nonneg x, abs_nonneg y]
@@ -164,11 +163,6 @@ theorem PolynomialBoundInStrip.gam (hD : Decay) (u : ℂ) (x y : ℝ) (M : ℕ) 
   have him : (1 + |s.im|) / 2 ≤ |(s + u).im| := by
     simp only [add_im]
     have := abs_sub_abs_le_abs_add s.im u.im
-    have := abs_nonneg u.im
-    have : |s.im| - |u.im| ≤ |s.im + u.im| := by
-      have := abs_add_le (s.im + u.im) (-u.im)
-      simp only [add_neg_cancel_right, abs_neg] at this
-      linarith
     linarith
   have h1 : 1 ≤ |(s + u).im| := by have := abs_nonneg u.im; linarith
   have hb := hC (s + u) hre1 hre2 h1

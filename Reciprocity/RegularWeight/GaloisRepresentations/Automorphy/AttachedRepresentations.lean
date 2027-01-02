@@ -63,8 +63,6 @@ theorem unitaryTwistExponentHalfIntegral_holds : UnitaryTwistExponentHalfIntegra
   have hz' : z ∈ AutomorphicRepresentationsGL.pz ((π : AutomorphicRepresentationsGL.UC k).1.2.parameterAtEmbedding τ) := by rw [← AutomorphicRepresentationsGL.GaloisRepresentationBasics.inf_eq]; exact hz
   obtain ⟨b, hb, rfl⟩ := Multiset.mem_map.1 hz'
   have re0 := TensorDualLaws.exps T τ b hb
-  have im0 := congrArg Complex.im hz0
-  simp at im0
   have re1 := congrArg Complex.re hz0
   simp [AutomorphicRepresentationsGL.rhoB, re0] at re1
   refine ⟨-2 * a τ i0 - ((N : ℤ) - 1) - b.1 + 2 * (i0 : ℕ), ?_⟩

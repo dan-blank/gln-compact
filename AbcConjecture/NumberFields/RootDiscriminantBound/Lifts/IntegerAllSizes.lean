@@ -88,7 +88,6 @@ private theorem lift_count (hB : LiftBasic) (hD : IntDouble) (hU : L.Units) (hN 
   induction p with
   | zero =>
     intro _ z j hz _ hleaf
-    have hz' : 10 * L.x ≤ z := by simpa using hz
     have hmem : z ∈ LiftScale.leaves L.x 0 z := by simp [LiftScale.leaves]
     have hb := (hB L hU).1 z (by linarith) (hleaf z hmem) j
     rw [show 6 * (0 + 1) ^ ((j : ℕ) + 1) - 5 = 1 by simp]

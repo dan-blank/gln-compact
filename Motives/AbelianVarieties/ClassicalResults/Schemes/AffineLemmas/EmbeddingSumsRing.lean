@@ -100,7 +100,6 @@ theorem fullSystem {W : Type} [CommRing W] [IsDomain W] [Algebra P W] [FaithfulS
   let := FractionRing.liftAlgebra P (FractionRing A)
   have h := fullSystem_field (FractionRing P) (FractionRing A) (fun i => ι'.comp (b i))
     (fun i j h => hb (AlgHom.ext fun a => hι (AlgHom.congr_fun h a))) hD
-  have hc (i a) : ι'.comp (b i) a = ι (b i a) := rfl
   refine ⟨fun f => (h.sum f).imp fun p hp => hι ?_, fun I hI => h.part I fun f => (hI f).imp fun p hp => ?_, fun a S hS => ?_⟩
   · rw [map_sum]; exact hp
   · rw [hΩ, hp, map_sum]; rfl

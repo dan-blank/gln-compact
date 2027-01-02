@@ -64,7 +64,6 @@ theorem numClasses_eq (o : ArtinSoluble.LocEuler.Onto (r.comp H.subtype) (v.D �
       exact this
     · rintro ⟨m, hm⟩
       exact ⟨m, o.all.2 fun k => by rw [Se]; exact hm k k.2⟩
-  have eq1 := oneCoboundary_sub_equivalence S (v.D ⊓ U) {h | ArtinSoluble.PoitouTate₃.Z1 S (v.D ⊓ U) h}
   let Φ : Quot (fun x y : {h | ArtinSoluble.PoitouTate₃.Z1 S (v.D ⊓ U) h} => ArtinSoluble.PoitouTate₃.OneCoboundary S (v.D ⊓ U) (x.1 - y.1)) →
       Quot (fun x y : {h | ArtinSoluble.PoitouTate₃.Z1 σ H h} => ArtinSoluble.PoitouTate₃.OneCoboundary σ H (x.1 - y.1)) :=
     Quot.map φ fun x y h => (rel x y).1 h

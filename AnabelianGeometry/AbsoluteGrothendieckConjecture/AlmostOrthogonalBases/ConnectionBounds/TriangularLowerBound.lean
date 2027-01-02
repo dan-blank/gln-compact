@@ -18,8 +18,6 @@ theorem triangular_lower_bound_quotient : triangularLowerBoundQuotient := by
   have he0 : S.mono 0 (MvPowerSeries.C γ0) ∈ S.A n ⊤ := AbsoluteGrothendieck.SenOperatorRankOne.ConnectionEigenvectors.mono_C_mem n γ0
   have he : S.mono 0 (MvPowerSeries.C γ) ∈ S.A n ⊤ := AbsoluteGrothendieck.SenOperatorRankOne.ConnectionEigenvectors.mono_C_mem n γ
   have he' := sub_mem he0 he
-  have he'' : S.mono 0 (MvPowerSeries.C (γ0 - γ)) ∈ S.A n ⊤ :=
-    AbsoluteGrothendieck.SenOperatorRankOne.ConnectionEigenvectors.mono_C_mem n (γ0 - γ)
   have hdmem : ∀ j, d j ∈ S.A n ⊤ := fun j => (hd j).1
   have hemem : ∀ j, e j ∈ S.A n ⊤ := fun j => (hd j).2.2.1
   have hpos : ∀ x ∈ S.A n ⊤, x ≠ 0 → 0 < S.snorm x := fun x hx h0 =>

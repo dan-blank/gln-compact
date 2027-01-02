@@ -486,7 +486,6 @@ theorem rig_eq {U : IwahoriModel.SG.NaiveModuliObject i T} {χ : T →+* ℂ} {v
   have hti := ht.1
   have hti' := ht'.1
   have hθi := hθ.1
-  obtain ⟨ti, hti0⟩ := _root_.UnitaryShimuraModels.Lvc.exists_inv t
   obtain ⟨ti', hti0'⟩ := _root_.UnitaryShimuraModels.Lvc.exists_inv t'
   obtain ⟨θi, hθ0⟩ := _root_.UnitaryShimuraModels.Lvc.exists_inv θ
   let Θ : Hom v.X v.X := Hom.comp t (Hom.comp θi (Hom.comp ti' B))
@@ -594,10 +593,9 @@ theorem frame_eq (D D' : PhiDat c ε o a y Z x) (θ : Hom D.p.X D'.p.X) (Dθ : D
   have htan' : _root_.UnitaryShimuraModels.IsTangentBaseChange D.χ (o.d a) D'.e₁ D'.g (o.f a) D'.bs := by rw [hχ]; exact D'.htan
   have h1 := congrArg Subtype.val (D.hD (DualNumber ℂ) _root_.UnitaryShimuraModels.dualNumberIdeal _root_.UnitaryShimuraModels.dualNumberIdeal_mul_self epA (D.bs' r))
   have h2 := congrArg Subtype.val (hD (DualNumber ℂ) _root_.UnitaryShimuraModels.dualNumberIdeal _root_.UnitaryShimuraModels.dualNumberIdeal_mul_self epA (D.bs' r))
-  have h3 := congrArg Subtype.val (D'.hD (DualNumber ℂ) _root_.UnitaryShimuraModels.dualNumberIdeal _root_.UnitaryShimuraModels.dualNumberIdeal_mul_self epA (Dθ (D.bs' r)))
   have h4 := congrArg Subtype.val (D'.hD (DualNumber ℂ) _root_.UnitaryShimuraModels.dualNumberIdeal _root_.UnitaryShimuraModels.dualNumberIdeal_mul_self epA (D'.bs' r))
   rw [_root_.UnitaryShimuraModels.AbS.Hom.app_val, D.hb] at h1
-  rw [_root_.UnitaryShimuraModels.AbS.Hom.app_val] at h2 h3
+  rw [_root_.UnitaryShimuraModels.AbS.Hom.app_val] at h2
   rw [_root_.UnitaryShimuraModels.AbS.Hom.app_val, D'.hb] at h4
   have t1 := D.htan (DualNumber ℂ) _root_.UnitaryShimuraModels.dualNumberIdeal _root_.UnitaryShimuraModels.dualNumberIdeal_mul_self epA r
   have t2 := htan' (DualNumber ℂ) _root_.UnitaryShimuraModels.dualNumberIdeal _root_.UnitaryShimuraModels.dualNumberIdeal_mul_self epA r

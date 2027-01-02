@@ -212,7 +212,6 @@ theorem integralMonodromy_eq_conj_specialisation (t0 : Qb) (p : MoretBaillyTheor
   refine ⟨X, fun g σ hg hdc => ?_⟩
   obtain ⟨a', z, D⟩ := g0_of p hdc hg
   have hσ := dec_t p hdc D.gt
-  have hz0 := z_ne D.zz
   have hσc : σ c = c := by
     rw [hcdef, map_inv₀, map_pow, hσ, mul_pow, D.zz, one_mul]
   have hgal : σ ∈ Gal (k0 (M := M) n u c 1) := mem_k0 (mem_gal_K0_succ_of_actsOnRootsOfUnityByPow hp D.ia D.om) hσc (map_one σ)
@@ -239,7 +238,6 @@ theorem spec0O (p : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) :
   refine ⟨X, fun g σ z hg hdc hgz => ?_⟩
   obtain ⟨a', z', D⟩ := g0_of p hdc hg
   obtain rfl : z' = z := constantHom_injective (mul_right_cancel₀ tt_ne (D.gt.symm.trans hgz))
-  have hz0 := z_ne D.zz
   have hgal : σ ∈ Gal (k0 (M := M) n u 1 0) := mem_k0 (mem_gal_K0_succ_of_actsOnRootsOfUnityByPow hp D.ia D.om) (map_one σ) (map_zero σ)
   have Eg := (fibre_galoisAction_statement_allRanks l hM n u 1 0 hp).1 σ hgal
   have sd : IsSub (iq hM n u 1 0) (up z'⁻¹) 1 ((fA hM n u 1 0).d z'⁻¹) :=
@@ -313,7 +311,6 @@ theorem integralMonodromy_trace_polarised (h : DworkFamily.GK) (σ : G) (a : ZMo
     fun b _ x y => by
       have s := isSub_dwork_permAction (hK hM) kcH b
       exact hB1 _ s.1 s.2.1 x y
-  have cy1 : cy l 1 = 1 := by simp [cy, show (1 : G).toRingEquiv = 1 from rfl]
   intro g σ'' hg hσ''
   obtain ⟨s, t, z, D⟩ := g0_data hg
   obtain ⟨t', ett, D'⟩ := g0_inv hp D

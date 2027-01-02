@@ -54,7 +54,6 @@ theorem dens_triv (I : AutomorphicTensorProduct.In) : ∃ C : ℝ, ∀ᶠ s : �
   rw [Real.log_inv]
   rw [abs_le] at c ⊢
   have b' := abs_lt.1 b
-  have := le_abs_self (Real.log ‖f 1‖)
   constructor <;> linarith [c.1, c.2, b'.1, b'.2]
 theorem tsum_re_eventually_le_of_nontrivial_char (I : AutomorphicTensorProduct.In) (μ : Hecke k) (um : μ.cusp.Unitary) (hμ : μ ≠ Hecke.one k) (t : AutomorphicTensorProduct.Pl k → ℂ)
     (ht : ∀ v, ‖t v‖ ≤ 1) (S : Finset (AutomorphicTensorProduct.Pl k)) (e : ∀ v ∉ S, LocalCoefficients.BaseChangeRankOne.IsUnramifiedLocalChar (μ.loc v) ∧ t v = μ.loc v (SymplecticTransfer.unif v)) :

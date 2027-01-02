@@ -78,8 +78,6 @@ theorem weightedCoeffLeOne_prod {r : ℝ} (hr : 0 < r) {ι : Type*} (s : Finset 
 omit [NormedAlgebra C Φ] in
 theorem weightedCoeffLeOne_basisDivisor {r : ℝ} (hr : 0 < r) (x y : Φ) (hxy : r ≤ ‖x - y‖)
     (hy : ‖y‖ ≤ r) : weightedCoeffLeOne r (Lagrange.basisDivisor x y) := by
-  have hxy0 : x - y ≠ 0 := by
-    intro h; rw [h, norm_zero] at hxy; linarith
   have hinv : ‖(x - y)⁻¹‖ ≤ r⁻¹ := by
     rw [norm_inv]; exact inv_anti₀ hr hxy
   intro k

@@ -106,7 +106,6 @@ def qd {δ : CharactersWithLocalConditions.Qb} {d : ℕ} (hd : 0 < d) (h : δ ^ 
       have hn' : ((a ^ 2 + d * b ^ 2 : ℚ) : CharactersWithLocalConditions.Qb) ≠ 0 := by exact_mod_cast hn
       have hm : ((a : CharactersWithLocalConditions.Qb) + b * δ) * (a - b * δ) = ((a ^ 2 + d * b ^ 2 : ℚ) : CharactersWithLocalConditions.Qb) := by
         push_cast; linear_combination (-(b : CharactersWithLocalConditions.Qb) ^ 2) * h
-      have h0 : (a : CharactersWithLocalConditions.Qb) + b * δ ≠ 0 := fun e => hn' (by rw [← hm, e, zero_mul])
       apply inv_eq_of_mul_eq_one_right
       rw [Rat.cast_div, Rat.cast_div, Rat.cast_neg]
       rw [show ((a : CharactersWithLocalConditions.Qb) + b * δ) * ((a : CharactersWithLocalConditions.Qb) / ((a ^ 2 + d * b ^ 2 : ℚ) : CharactersWithLocalConditions.Qb) +
@@ -704,7 +703,6 @@ theorem norm_unit {v : L.V} {x : (L.K v)ˣ} (hx : (x : L.K v) ∈ L.Ov v) (hx' :
   have h3 : ‖Algebra.norm ℚ_[p] (x : L.K v)‖ * ‖Algebra.norm ℚ_[p] ((x⁻¹ : (L.K v)ˣ) : L.K v)‖ = 1 := by
     rw [← norm_mul, ← map_mul, Units.mul_inv, map_one, norm_one]
   have h4 := norm_nonneg (Algebra.norm ℚ_[p] (x : L.K v))
-  have h5 := norm_nonneg (Algebra.norm ℚ_[p] ((x⁻¹ : (L.K v)ˣ) : L.K v))
   nlinarith
 
 theorem det_mem {K : Type} [Field K] (S : ValuationSubring K) {n : ℕ} (M : Matrix (Fin n) (Fin n) K)
@@ -854,7 +852,6 @@ theorem localTwistCharacter_torus (Lc : Classicality.LocalDataAtPrime l (LocalLi
   set q : ℚ_[l]ˣ := Units.map (Algebra.norm ℚ_[l] : Lc.K v →* ℚ_[l]) (Lc.ϖ v) with hq
   have hq0 : (q : ℚ_[l]) ≠ 0 := q.ne_zero
   have hN := pow_val hq0 hU
-  have hN0 : (N : ℚ_[l]) ≠ 0 := by rw [← hN]; exact zpow_ne_zero _ (by exact_mod_cast (Fact.out : l.Prime).ne_zero)
   have hpi : ∏ e ∈ Finset.univ.filter (Lc.pl · = v), Classicality.piE Lc e = algebraMap ℚ_[l] (AutomorphyLiftingStatement.Ql l) (q : ℚ_[l]) := by
     have := Lc.nrm v (fun v => (Lc.ϖ v : Lc.K v))
     have h2 := congrArg E.val this

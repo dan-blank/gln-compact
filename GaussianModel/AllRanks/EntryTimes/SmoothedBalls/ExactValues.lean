@@ -95,8 +95,6 @@ theorem exists_exact : ∃ C > 0, ∀ {c : Chain n} (B : Blurred c) {M : ℕ} [N
   replace H (b hb r) := H B S w1 wk kM sp ap ht b hb rfl r
   simp only [← bump_add, abs_le] at H
   have hw : 0 < w := by linarith
-  have hk : 0 < k := by linarith
-  have ν1 := S.one_le
   have p := B.z_pos
   have β := isBump_round (E := Euc (Fin n)) hw
   have T {b} (hb : ‖b‖ ≤ 2 * w) := hasTotal_gap (M := M) (u := B.atom t + vec b 0) c 1 β <| by_contra fun z => by

@@ -49,7 +49,7 @@ theorem exists_isJacobiReduced_act (τ : Pt g) (hτ : τ ∈ siegel g) : ∃ γ 
     rw [f₂, Matrix.add_apply, add_re, Matrix.map_apply, intCast_re, Matrix.of_apply, Int.cast_neg, ← sub_eq_add_neg]
     exact abs_sub_round _
   refine ⟨⟨_, m₂'⟩, s₂, r₂, ν, d, j1, j2, j3, j4, j5, fun i hi => ?_, i₂.trans j6⟩
-  obtain ⟨g, rfl⟩ : ∃ n, g = n + 1 := ⟨g - 1, by have := i.2; omega⟩
+  obtain ⟨g, rfl⟩ : ∃ n, g = n + 1 := ⟨g - 1, by omega⟩
   obtain rfl : i = 0 := Fin.ext hi
   obtain ⟨γ₃, m₃, e₃⟩ := ThetaHeightTheory.Fresh.inversion_holds g
   have h1 := det_im_mobius m₃ s₂

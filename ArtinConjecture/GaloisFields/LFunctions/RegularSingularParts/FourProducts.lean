@@ -82,7 +82,6 @@ lemma generalPairFactor_eq_four_products (hs : A6.Symm) (hx : W.Ax c) (h2 : 2 �
   refine congrArg List.prod (List.map_congr_left fun b hb => ?_)
   obtain ⟨ra, -, la, ua⟩ := rank_and_re_bounds_of_mem_mems_pt hx h2 hκ t ha
   obtain ⟨rb, -, lb, ub⟩ := rank_and_re_bounds_of_mem_mems_pt hx h2 hκ₁ t₁ hb
-  have h0 : 0 ≤ W.ι i := by unfold TowerWithFamilies.ι; positivity
   simp only [id, (hx.a4.star b.1).1]
   rw [DL_star_star hs hx ra rb (by simp; linarith)]
   simp only [TowerWithFamilies.pf, sub_eq_add_neg]
@@ -99,7 +98,6 @@ lemma generalPairFactor_comm_of_onContour (hs : A6.Symm) (hx : W.Ax c) (h2 : 2 �
   refine congrArg _ (Multiset.map_congr rfl fun a ha => congrArg _ (Multiset.map_congr rfl fun b hb => ?_))
   obtain ⟨ra, ra', la, ua⟩ := rank_and_re_bounds_of_mem_mems_pt hx h2 hκ t ha
   obtain ⟨rb, rb', lb, ub⟩ := rank_and_re_bounds_of_mem_mems_pt hx h2 hκ₁ t₁ hb
-  have h0 : 0 ≤ W.ι i := by unfold TowerWithFamilies.ι; positivity
   have e1 : W.DL (B.star b.1) a.1 (α - a.2 - b.2) = W.DL (B.star a.1) b.1 (α - a.2 - b.2) := by
     have := DL_star_star hs hx ra rb' (z := α - a.2 - b.2) (by simp; linarith)
     rw [(hx.a4.star b.1).1] at this

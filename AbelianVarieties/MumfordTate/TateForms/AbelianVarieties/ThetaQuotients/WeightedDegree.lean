@@ -116,7 +116,6 @@ theorem l1Norm_iteratedDerivativeNumerator_le (o : ι) (N₀ : MvPolynomial (Cha
       refine (mul_le_mul_of_nonneg_right (mvPolynomialL1Norm_mul_le _ _) (mvPolynomialL1Norm_nonneg _)).trans ?_
       rw [mvPolynomialL1Norm_C, abs_of_nonneg (Nat.cast_nonneg _)]
       have h4 := l1Norm_coordinateDerivation_le_one j (BaseJetVariable o)
-      have h5 := mvPolynomialL1Norm_nonneg (CoordinateDerivation j (BaseJetVariable o))
       have h3 : 0 ≤ ((m + L.length : ℕ) : ℤ) * MvPolynomialL1Norm N := mul_nonneg (Nat.cast_nonneg _) n0
       nlinarith
     have hK2 : ((b₁ + L.length : ℕ) : ℤ) + ((m + L.length : ℕ) : ℤ) ≤ K := by

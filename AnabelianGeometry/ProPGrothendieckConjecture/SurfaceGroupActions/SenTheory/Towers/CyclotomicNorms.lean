@@ -73,7 +73,6 @@ theorem norm_aeval_uniformizer_eq_zpow_and_coeff_le {π : Qb p} {e : ℕ} (h : �
       rw [Padic.norm_le_one_iff_val_nonneg]
       have : (i : ℤ) < e := by exact_mod_cast lt i hi
       by_contra h4
-      have : (q.coeff i).valuation ≤ -1 := by omega
       nlinarith
     · rw [notMem_support_iff.1 hi]
       simp

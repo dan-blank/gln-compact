@@ -35,7 +35,6 @@ theorem blockStart_next {K : Fin m → ℕ} (hK : RealPlaceBlocks K) {i : Fin m}
   have e : ∃ j : Fin m, j.val + 1 = (nx i).val ∧ 0 < K j := ⟨i, (next_val_eq_succ hK hi).symm, hi⟩
   unfold ArchimedeanWhittakerTheory.R.st; rw [dif_pos e]
   apply Fin.ext
-  have := e.choose_spec.1
   have h := next_val_eq_succ hK hi
   omega
 
@@ -66,7 +65,7 @@ theorem prod_blocks_eq_prod_characters {M : Type} [CommMonoid M] (E K : Fin m �
     · simp only [Finset.coe_filter, Set.mem_ofPred_eq] at hi hj
       have a := next_val_eq_succ hK hi.2
       have b := next_val_eq_succ hK hj.2
-      exact Fin.ext (by have := congrArg Fin.val e; omega)
+      exact Fin.ext (by omega)
     · simp only [Finset.coe_filter, Set.mem_ofPred_eq, Finset.mem_univ, true_and] at hj
       obtain ⟨i, hi1, hi2⟩ := hj
       refine ⟨i, ?_, ?_⟩

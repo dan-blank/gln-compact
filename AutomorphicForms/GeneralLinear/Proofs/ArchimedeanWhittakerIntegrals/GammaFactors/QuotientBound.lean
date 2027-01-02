@@ -26,7 +26,6 @@ theorem main : GammaQuotientPolynomialGrowth := by
   have hG : ‖Gamma (1 - s - a)‖ = ‖Gamma u‖ := by
     rw [hu, Gamma_conj, Complex.norm_conj]
   have ha := abs_re_le_norm a
-  have ha' := abs_im_le_norm a
   have k1 : |u.re| ≤ 3 + 2 * (|σ₁| + |σ₂|) + ‖a‖ + ‖b‖ := by
     rw [hre, abs_le]
     have := abs_le.1 hs

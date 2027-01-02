@@ -58,7 +58,6 @@ theorem _root_.Subalgebra.faithfullyFlat_of_faithfullyFlat_range_baseChange
   have := hff
 
   let algKK' : Algebra ↥K ↥(K' K k') := (ι K k').toRingHom.toAlgebra
-  have hsmulK' : ∀ (x : ↥K) (κ : ↥(K' K k')), x • κ = ι K k' x * κ := fun _ _ => rfl
   have towerk : IsScalarTower k ↥K ↥(K' K k') := by
     refine IsScalarTower.of_algebraMap_eq fun c => ?_
     apply Subtype.ext
@@ -116,7 +115,6 @@ theorem _root_.Subalgebra.faithfullyFlat_of_faithfullyFlat_range_baseChange
   have : Module.FaithfullyFlat ↥K ↥(K' K k') := Module.FaithfullyFlat.of_linearEquiv ↥K (↥K ⊗[k] k') e.symm
 
   let modKH' : Module ↥K (k' ⊗[k] H) := Module.compHom (k' ⊗[k] H) (ι K k').toRingHom
-  have hsmulH' : ∀ (x : ↥K) (z : k' ⊗[k] H), x • z = ((ι K k' x : ↥(K' K k')) : k' ⊗[k] H) * z := fun _ _ => rfl
   have : IsScalarTower ↥K ↥(K' K k') (k' ⊗[k] H) :=
     ⟨fun x κ z => by
       show (((ι K k' x * κ : ↥(K' K k')) : k' ⊗[k] H)) * z = ((ι K k' x : ↥(K' K k')) : k' ⊗[k] H) * ((κ : k' ⊗[k] H) * z)
@@ -579,7 +577,6 @@ theorem solution
     exact tmul_mem_span (ha i) (hb_mem i)
 
   let a' : ↥t → C := fun l => cR (ψ l) (Coalgebra.comul (R := k) x)
-  have ha'K : ∀ l, a' l ∈ K := fun l => contractRight_mem_of_mem_span_tmul (ψ l) K _ _ hΔx
   have hdag : Coalgebra.comul (R := k) x = ∑ l, a' l ⊗ₜ[k] e l := eq_sum_contractRight_tmul e ψ hψ K _ hΔx
 
   have hx_eq : x = ∑ l, Coalgebra.counit (R := k) (e l) • a' l := by
@@ -604,7 +601,6 @@ theorem solution
       zero_smul, Finset.sum_ite_eq, Finset.mem_univ, ite_true] at h2
     exact h2
   let N : Submodule k C := Submodule.span k (Set.range a')
-  have hNK : N ≤ K := Submodule.span_le.mpr (by rintro _ ⟨l, rfl⟩; exact ha'K l)
   have hxN : x ∈ N := by
     rw [hx_eq]
     exact Submodule.sum_mem _ fun l _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨l, rfl⟩)
@@ -1796,11 +1792,6 @@ theorem orderOf_ne_of_cast_ne_zero [ConnectedSpace (PrimeSpectrum H)] (g : Group
     calc s * s = ∑ j : Fin q, x ^ (j : ℕ) * s := by rw [Finset.sum_mul]
       _ = ∑ _j : Fin q, s := Finset.sum_congr rfl fun j _ => hxs j
       _ = (q : H) * s := by simp
-  have hqH : (q : H) ≠ 0 := by
-    intro h0
-    apply hqk
-    apply (algebraMap k H).injective
-    rw [map_natCast, h0, map_zero]
   have : Invertible (q : H) := invertibleOfNonzero (α := k) hqk |>.map (algebraMap k H) |>.copy _
     (by rw [map_natCast])
   let e : H := ⅟(q : H) * s

@@ -71,7 +71,6 @@ theorem elementaryDeriv_character_det (x : CharacterEntry) (a b : Fin n) (g : GL
     rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕜) with h0 | h0
     · simp [h0]
     · rw [h0]
-      have : I * I = -1 := Complex.I_mul_I
       push_cast
       field_simp
       have hI : I ^ 2 = -1 := Complex.I_sq

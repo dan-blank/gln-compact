@@ -140,7 +140,6 @@ structure Apart (V : α → L.Div) : Prop where
 theorem vol_lift (a : Apart V) (f : ∀ l, Fits T b (m l)) (X) :
     vol (-twist V T b ·) (lift (fun l (τ : T) => m l τ) X) - vol (-twist V T b ·) (lift (fun l (τ : T) => m l τ) ⊥) =
       ∑ l, (resp (V l) (m l) (ind X) - b * ddeg (V l) * rk X) := by
-  have c := Degrees.continuous_vol (-twist V T b ·)
   have c' (l) := continuous_resp (a.nonneg l) (m l)
   refine Degrees.dense.induction (fun X (x : Bdl X) => ?_) (isClosed_eq (by fun_prop) (by fun_prop)) X
   have q (l) (τ : T) := (f l).bdl τ

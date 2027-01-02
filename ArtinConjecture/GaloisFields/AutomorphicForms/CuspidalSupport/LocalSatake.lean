@@ -107,7 +107,6 @@ theorem cuspidalSupportLocal_holds : CuspidalSupportLocal := by
     refine ⟨hc, ⟨a0, ha0⟩, heq, fun t' p a hp => ?_⟩
     rw [eq_of_isArchimedeanSplitCentral₂ hp, hexp φ0 hφ0 t' a]
     have e : TwistedTraceFormula.S.eA K l z t' = ∑ i, s i * t' i := Finset.sum_congr rfl fun i _ => by
-      have h2 : ((Module.finrank ℚ K : ℂ) * l.m i) ≠ 0 := mul_ne_zero hd (Nat.cast_ne_zero.2 (m_pos l i).ne')
       have hm : (l.m i : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (m_pos l i).ne'
       simp only [z]
       field_simp

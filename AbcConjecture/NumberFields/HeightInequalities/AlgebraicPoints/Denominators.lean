@@ -172,7 +172,6 @@ theorem coverRadius_pos : 0 < coverRadius F := by
 
 theorem log_cover_le : Real.log (3 * coverRadius F) ≤ 2 * fieldError F := by
   have hd : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos (R := ℚ) (M := F)
-  have hl := Real.log_nonneg hd
   have hr := logRootDisc_nonneg (F := F)
   have hd0 : (finrank ℚ F : ℝ) ≠ 0 := by linarith
   have : Real.log (3 * coverRadius F) = Real.log 6 + 2 * Real.log (finrank ℚ F) + logRootDisc F := by
@@ -183,7 +182,7 @@ theorem log_cover_le : Real.log (3 * coverRadius F) ≤ 2 * fieldError F := by
     push_cast
     ring
   rw [this, fieldError]
-  nlinarith [log_six_le, mul_nonneg hl hr]
+  nlinarith [log_six_le]
 
 end DenominatorsOf
 

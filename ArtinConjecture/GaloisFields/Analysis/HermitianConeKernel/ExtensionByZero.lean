@@ -104,7 +104,6 @@ theorem ext_cont {E : Type} [NormedAddCommGroup E] {G : X.H → E} (hG : Continu
         congr 2; ring
       calc ‖G x‖ ≤ C * X.sz x ^ P * X.detProduct₂ x ^ t := hb x hx
         _ ≤ max C 0 * X.sz x ^ P * X.detProduct₂ x ^ t := by
-          have hp1 := Real.rpow_nonneg hd.le t
           have hp2 := pow_nonneg (zero_le_one.trans (one_le_sz X x)) P
           have hp3 := le_max_left C 0
           gcongr

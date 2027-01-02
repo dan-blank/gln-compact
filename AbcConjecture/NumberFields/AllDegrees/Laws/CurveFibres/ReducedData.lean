@@ -12,7 +12,6 @@ theorem not_dvd_sub {P H : ℕ} {a b : ℤ} (hab : a ≠ b) (ha : |a| ≤ H) (hb
   intro h
   have hpos : 0 < |a - b| := abs_pos.2 (sub_ne_zero.2 hab)
   have hle : (P : ℤ) ≤ |a - b| := Int.le_of_dvd hpos ((dvd_abs _ _).2 h)
-  have hPz : 2 * (H : ℤ) < P := by exact_mod_cast hP
   linarith [abs_sub a b]
 
 theorem injective_mod {P H k : ℕ} {N : Fin k → ℤ} (hN : Function.Injective N) (hle : ∀ v, |N v| ≤ H)

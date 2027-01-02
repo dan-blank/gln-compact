@@ -32,10 +32,8 @@ theorem pre_flags {n k : ℕ} (J : Fin (n + (k + k)) × Bool → Prop)
       have h2 := congrArg Prod.snd h
       simp only [Sum.elim_inl, Sum.elim_inr, Fin.val_natAdd, Fin.val_castAdd] at h1 h2
     · rw [h2, (Fin.ext (by omega) : e = e')]
-    · have := j'.2
-      omega
-    · have := j.2
-      omega
+    · omega
+    · omega
     · rw [Fin.ext h1]
   · rintro ⟨s, t⟩
     constructor

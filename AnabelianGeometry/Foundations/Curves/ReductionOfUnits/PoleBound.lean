@@ -95,7 +95,6 @@ theorem singlePoleReductionBound_of_poleDegree (hP : PadicSections.O.PoleDegreeE
     (G.redPt2 h V₀ hV₀)
   rw [hW₀.2] at hFb
   have hge := PadicSections.O.pole_ge Db (G.redPt2 h V₀ hV₀)
-  have hle := hDD.2
   rw [hDb _ t ht]
   exact (valuation_zpow_le_zpow_iff_of_isUnif ht).2 (by push_cast at *; omega)
 

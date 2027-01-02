@@ -173,7 +173,6 @@ theorem pow_bd {b0 b1 b2 : ℝ} (h0 : 1 ≤ b0) (h1 : 1 ≤ b1) (h2 : 1 ≤ b2) 
   have e0 : b0 ≤ b0 ^ (m + 1) := le_self_pow₀ h0 (by omega)
   have e2 : b2 ≤ b2 ^ (m + 1) := le_self_pow₀ h2 (by omega)
   have e1 : b1 ^ (a * m + 1) ≤ b1 ^ ((a + 1) * (m + 1)) := pow_le_pow_right₀ h1 (by nlinarith)
-  have p1 : 0 ≤ b1 ^ (a * m + 1) := by positivity
   calc b0 * (b1 ^ (a * m + 1) * b2) ≤ b0 ^ (m + 1) * (b1 ^ ((a + 1) * (m + 1)) * b2 ^ (m + 1)) := by gcongr
     _ = _ := by ring
 theorem growth (hK : ChainMapKernelAlgebra (N := N)) (hL : L1Conv (N := N)) (hμ : μ.IsHaarMeasure) {S Φ' Φ'' : GC N → CochainMatrix N δ}

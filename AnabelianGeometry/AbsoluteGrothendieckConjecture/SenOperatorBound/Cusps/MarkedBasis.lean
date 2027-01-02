@@ -32,7 +32,6 @@ theorem handleGeneratorIndex_ne_of_ne {g m : ℕ} (q q' : Fin g × Fin 2) (h : q
 theorem cu_ne_ab {g m : ℕ} (c : Fin m) (j : Fin (g * 2)) : cu g c ≠ ab m j := by
   intro h
   have := congrArg Fin.val h
-  have := j.isLt
   simp at *
   omega
 

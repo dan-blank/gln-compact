@@ -16,7 +16,6 @@ variable {p : ℕ} [Fact p.Prime] {O : Type} [Group O] [TopologicalSpace O] {h :
 theorem lev_quo (z : Ix h → O) (hz : IsProPSurfaceGroup p (z ∘ .inl) (z ∘ .inr)) : ∃ t : O →* Multiplicative (Ix h → ZMod p), IsLocallyConstant t ∧ Function.Surjective t ∧
     (∀ i, t (z i) = .ofAdd (Pi.single i 1)) ∧ (∀ φ : O →* Multiplicative (ZMod p), IsLocallyConstant φ → ∀ q, (φ q).toAdd = (t q).toAdd ⬝ᵥ fun i => (φ (z i)).toAdd) ∧
     ∀ q, t q = 1 ↔ ∀ φ : O →* Multiplicative (ZMod p), IsLocallyConstant φ → φ q = 1 := by
-  have hp : p.Prime := Fact.out
   have P1 : IsPGroup p (Multiplicative (Ix h → ZMod p)) := IsPGroup.of_card (n := Fintype.card (Ix h)) (by simp [Nat.card_pi])
   have P2 : IsPGroup p (Multiplicative (ZMod p)) := IsPGroup.of_card (n := 1) (by simp)
   obtain ⟨t, ⟨t1, t2, t3⟩, -⟩ := hz.2.2 _ P1 (fun i => .ofAdd (Pi.single (.inl i) 1)) (fun i => .ofAdd (Pi.single (.inr i) 1)) (lev_rel _ _)

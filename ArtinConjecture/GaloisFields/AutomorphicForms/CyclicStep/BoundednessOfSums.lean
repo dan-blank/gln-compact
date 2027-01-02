@@ -63,9 +63,6 @@ theorem unit_isoE (A : RamanujanSelberg.RealIsobaricSum k) : AutomorphicTensorPr
 
 theorem mem_isobaricSupport_iff_exists (A : RamanujanSelberg.RealIsobaricSum k) (v : AutomorphicTensorProduct.Pl k) (c : LocalHarmonicAnalysis.LinkedSegments.Cl (WeilDeligneTheory.ptV k v)) :
     c ∈ AutomorphicTensorProduct.isobaricSupport (isoE A) v ↔ ∃ i, c ∈ LocalHarmonicAnalysis.LinkedSegments.supp (AutomorphicTensorProduct.localComponentClass (cuspCondition₂ A i) v) := by
-  have e : ∀ i, AutomorphicTensorProduct.isobaricSupport {AutomorphicTensorProduct.cf (cuspCondition₂ A i) (A.f i).pos} v = LocalHarmonicAnalysis.LinkedSegments.supp (AutomorphicTensorProduct.localComponentClass (cuspCondition₂ A i) v) :=
-    fun i => ArtinGaloisProofs.SphericalBaseChange.isobaricSupport_singleton₆ _ _ _
-  simp only [AutomorphicTensorProduct.isobaricSupport, Multiset.singleton_bind] at e
   simp only [AutomorphicTensorProduct.isobaricSupport, isoE, Multiset.bind_map, Multiset.mem_bind, Finset.mem_val, Finset.mem_univ, true_and]
 
 theorem isobaricSatake_eq_total (A : RamanujanSelberg.RealIsobaricSum k) (v : RamanujanSelberg.Pl k) (h : ∀ i, ∃ b, RamanujanSelberg.Sat v (A.f i).φ b) :

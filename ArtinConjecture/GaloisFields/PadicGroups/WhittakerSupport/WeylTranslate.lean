@@ -62,7 +62,7 @@ theorem blk_sig {n : ℕ} (hn : 2 ≤ n) (h : x.G 1) (θ : x.K) (hθ : h.val 0 0
       · rw [dif_neg hj, dif_pos (by simp [Fin.val_rev]; omega), neg_zero]
   · have hb0 : ¬ b.val = 0 := by omega
     have hs : (sig b).val = n - b.val := by simp [sig, hb0]
-    have hs1 : ¬ (sig b).val < 1 := by rw [hs]; have := b.isLt; omega
+    have hs1 : ¬ (sig b).val < 1 := by rw [hs]; omega
     simp only [blk, dif_neg hs1, ShiftMatrixInverse, of_apply]
     by_cases hr : (Fin.rev a).val + 1 < n
     · rw [dif_pos hr]

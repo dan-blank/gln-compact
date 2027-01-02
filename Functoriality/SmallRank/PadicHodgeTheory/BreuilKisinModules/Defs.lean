@@ -1217,7 +1217,6 @@ theorem ub (hI : T.PeriodRingInvariantsAll p) (hS : T.BreuilKisinRingAll p) (hD 
   let G : GL (Fin N) (B0 p) →* GL (Fin N) (B0 p) := Matrix.GeneralLinearGroup.map πB
   let F : GL (Fin N) (B0 p) →* GL (Fin N) (B0 p) := Matrix.GeneralLinearGroup.map (fB _)
   have GF : ∀ y, G (F y) = F (G y) := fun y => Units.ext (Matrix.ext fun _ _ => π_f _)
-  have GG : ∀ y, G (G y) = G y := fun y => Units.ext (Matrix.ext fun _ _ => πB_π _)
   have GA : G π.A0 = π.A0 := Units.ext (Matrix.ext fun i j => fx _ (π.k0 i j).1)
   have ZY : b.Z.map (iB ℤ_[p]) * b.Y.map (iB _) = iB ℤ_[p] (mu p) ^ h • (1 : Matrix _ _ (B0 p)) := by
     rw [← Matrix.map_mul, b.ZY, map_smul', map_pow]
@@ -1644,7 +1643,6 @@ theorem tm_dvd_of_forall_mem_J0_pow {x : Fl p} (hx : x ≠ 0) (a : Ainf p)
     rwa [tiltRoot_apply_pow, mul_assoc, ← pow_succ, map_mul, tiltRoot_apply_pow] at this
   have h2 : x ∣ c0 a := by
     have hy : pb p ^ (c + 1) ≠ 0 := pow_ne_zero _ pFlat_ne_zero₇
-    obtain ⟨N, hN⟩ := exists_dvd_pFlat_pow₂ hx
     rw [tilt_dvd_iff_nF_le]
     by_contra h3
     rw [not_le] at h3

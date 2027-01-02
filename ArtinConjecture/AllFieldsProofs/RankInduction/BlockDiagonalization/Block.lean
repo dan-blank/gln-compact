@@ -29,8 +29,6 @@ theorem blk_mul {c k : ℕ} (hck : c + k ≤ n) (a b : MatrixVectorAlgebra n R) 
     · intro M _ hM
       have hi := hv i
       have hl := hv l
-      have := i.2
-      have := l.2
       rw [if_neg, zero_mul, zero_mul]
       intro hc
       apply hM

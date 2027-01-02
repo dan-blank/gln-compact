@@ -91,7 +91,6 @@ theorem RUnitSPole_main (hP : PadicSections.O.PoleDegreeEqFieldDegree.{0}) : RUn
     (G.redPt2 h V₀ hV₀)
   rw [hW₀.2] at hFb
   have hge := PadicSections.O.pole_ge Db (G.redPt2 h V₀ hV₀)
-  have hle := hDD.2
   rw [hDb _ t ht]
   exact (RUnitSPole_iff ht).2 (by push_cast at *; omega)
 

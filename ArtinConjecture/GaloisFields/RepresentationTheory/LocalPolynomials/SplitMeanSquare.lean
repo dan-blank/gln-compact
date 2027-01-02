@@ -26,11 +26,9 @@ theorem continuedMeanSU_bd (n : ℕ) : ∃ K₀ : ℝ, 0 ≤ K₀ ∧ ∀ {sp : 
   set Ω := (Finset.univ : Finset (Finset (Fin (2 * n + 1) × Fin n))) ×ˢ
     (Finset.univ : Finset (Finset (Fin (2 * n + 1) × Fin n))) with hΩ
   set Z : ℝ := C₀ ^ 2 * C₂ * sig n * Q ^ (2 * Kc) with hZ
-  have hZ0 : 0 ≤ Z := by have := sig_nonneg n; positivity
   refine ⟨(Ω.card : ℝ) ^ 2 * Z ^ 2, by positivity, ?_⟩
   intro sp hsp hSU μ hprob hinv ζ e ι t f hf ho Yb Xb D0 hYb hXb hXY y0 y1 x0 x1 hy0 hy1 hx0 hx1 hD
   have hζ : ‖(ζ : ℂ)‖ = 1 := Circle.norm_coe ζ
-  have hD0 : 0 ≤ D0 := (norm_nonneg _).trans hD
   set N : ℕ := (2 * n + 1).factorial with hN
   have hNpos : (0 : ℝ) < N := by rw [hN]; exact_mod_cast Nat.factorial_pos _
   set φ : (Fin (2 * n) → ℝ) → grp n sp := fun θ => ArtinGalois.PW.mkG n sp (diagonal (ArtinGalois.BaseChangeLemmaOfInputs.snocInvProd (ep θ))) with hφ

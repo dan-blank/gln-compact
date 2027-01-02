@@ -38,7 +38,6 @@ theorem aPar_spec (b n : ℕ) {ε : ℝ} (hn : 1 ≤ n) (hε : 0 < ε) (hε₁ :
   have hn0 : (1 : ℝ) ≤ n := by exact_mod_cast hn
   set X : ℝ := (b + 2) * Real.log (1 / ε) + b * Real.log 3 with hX
   have hl : 0 ≤ Real.log (1 / ε) := Real.log_nonneg (by rw [le_div_iff₀ hε]; linarith)
-  have hl3 : 0 ≤ Real.log 3 := Real.log_nonneg (by norm_num)
   have hX0 : 0 ≤ X := by positivity
   set M : ℝ := max 5 (Real.sqrt X) with hM
   have hA : aPar b n ε = 4 * n * M := rfl

@@ -38,7 +38,6 @@ theorem exists_zigzag [NeZero d] : ∃ C ≥ (1 : ℝ), ∀ J K : ℕ, ∀ c ≥
     ∃ r s, |r - s| ≤ J * (8 * (C * η) + 4 * (ε * m)) ∧ ∀ j ≤ J, Reads (H := fun _ => H) j (C * η) r 𝒰 R ρ (fun i => ((Y i).mod (X i)).twist (w i)) ∧
       Reads (H := fun _ => H) j (C * η) s 𝒰 A τ fun i => ((Y i).mod (X i)).twist (w' i) := by
   obtain ⟨C, C1, main⟩ := exists_steps d
-  have C0 := one_pos.trans_le C1
   have t0 : 0 < subquotientRuleConstant d := by unfold subquotientRuleConstant; positivity
   refine ⟨max (subquotientRuleConstant d) (d + 4) * C, one_le_mul_of_one_le_of_one_le (le_sup_of_le_right (by norm_cast; omega)) C1, fun J K c c0 => (main J K c c0).mono ?_⟩
   rintro n main P ι _ 𝕏 H 𝒰 𝕋 Γ V Y X W 𝓞 h η m ε B ρ τ R A w w' calm thick ⟨base, top, u, both⟩ am η0 m0 one

@@ -40,8 +40,6 @@ theorem solution
 
   let ρ : Γ(X, U) → (OModulePresheaf.unit fk).obj W := fun x =>
     (OModulePresheaf.unit fk).res hW (show (OModulePresheaf.unit fk).obj (i ⁻¹ᵁ U) from (i.app U).hom x)
-  have hρ : ∀ x, ρ x = (show (OModulePresheaf.unit fk).obj W from
-      (Xk.presheaf.map (homOfLE hW).op).hom ((i.app U).hom x)) := fun x => rfl
   have hρ_mul : ∀ x y, ρ (x * y) = (show Γ(Xk, W) from ρ x) * (show Γ(Xk, W) from ρ y) := by
     intro x y
     show (Xk.presheaf.map (homOfLE hW).op).hom ((i.app U).hom (x * y)) =

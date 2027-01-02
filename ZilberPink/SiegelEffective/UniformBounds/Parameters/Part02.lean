@@ -107,7 +107,6 @@ theorem par_of (fx : SiegelBackgroundResults) : FibrePowerParameterOfParts := by
   generalize dm M V = v at *
   choose e' P p1 p2 p3 p4 using fun c => hd (Fin.cons c J)
   choose k k1 k2 using fun c => (p3 c).1
-  have M0 : 0 < M := lv.1.1
   have M0' : 0 < M' := lv'.1.1
   obtain ⟨ι, hι⟩ := int g M M' M0' (Dvd.dvd.trans (by norm_num) lv.1.2.1) hM
   choose ι h1 using ι

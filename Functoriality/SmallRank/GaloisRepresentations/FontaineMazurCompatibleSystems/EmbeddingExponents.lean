@@ -160,9 +160,6 @@ theorem dl_polarisation (hL : CM (kp L) L) (hr : IsRep (Gal L) R) {c : ℕ} (pol
     (ι : Ql l ≃+* ℂ) {s g : G} (hs : s ∈ Gal (kp L)) (hs' : s ∉ Gal L) (hg : g ∈ Gal L) :
     eps l g ^ (n * c) * (((dl R g : Ol l) : Ql l) * ((dl R (s * g * s⁻¹) : Ol l) : Ql l)) = 1 := by
   have ht := hf.conj_mem_gal_of_cm₃ hL hs hg
-  have e0 : eps l g ≠ 0 := by
-    rw [← WeilDeligneTheory.A.coe_integralCyclotomicCharacter]
-    exact (WeilDeligneTheory.A.uq l (WeilDeligneTheory.A.integralCyclotomicCharacter₂ l g)).ne_zero
   have key := det_eq_of_tr ι ι (eps l g ^ c • (gen R (s * g * s⁻¹)).val) (gen R g⁻¹).val fun k hk => by
     have p := pol s hs hs' (g ^ k) (pow_mem hg k)
     rw [← conj_pow, ← inv_pow, gen_pow hr ht, gen_pow hr (inv_mem hg), eps_pow] at p

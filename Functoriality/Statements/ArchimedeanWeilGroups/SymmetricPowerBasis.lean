@@ -357,7 +357,6 @@ theorem complexTrace_discreteSeriesSymPower (k : ℕ) {m : ℕ} (hm : 0 < m) (t 
     tq (k * y) x (discreteSeriesSymPower k m t) = trC (symP k ((m : ℤ), y + t * I) (-(m : ℤ), y + t * I)) x := by
   obtain ⟨z, -, e'⟩ := exists_eq_complexUnitToQuat_of_inC hx
   set zz : ℂ := ⟨x.val.re, x.val.imI⟩ with hzz
-  have hz : zz ≠ 0 := e' ▸ z.ne_zero
   set w : ℂ := y + t * I with hw
   have hK : (((k : ℝ) * y : ℝ) : ℂ) + (((k : ℝ) * t : ℝ) : ℂ) * I = k * w := by rw [hw]; push_cast; ring
   let g : ℕ → ℂ := fun i => complexQuasiCharacter ((k - i) • ((m : ℤ), w) + i • (-(m : ℤ), w)).1 ((k - i) • ((m : ℤ), w) + i • (-(m : ℤ), w)).2 zz
@@ -424,7 +423,6 @@ theorem class_symPower_of_discreteSeries (hs : IsSym k ρ R) (hV : finrank ℂ V
     refine Eq.trans ?_ (jTrace_discreteSeriesSymPower k hm t y _).symm
     split_ifs with h
     · obtain ⟨q, rfl⟩ := h
-      have hr := nrm_ne z.ne_zero
       have c : complexQuasiCharacter (-m) (y + t * I) z * ((-1 : ℂ) ^ m * complexQuasiCharacter m (y + t * I) z) = (-1 : ℂ) ^ m * complexQuasiCharacter 0 (2 * (y + t * I)) z := by
         rw [mul_left_comm, complexChar_mul_complexChar₂ z.ne_zero, neg_add_cancel, two_mul]
       rw [c, complexChar_zero_eq_norm_cpow, hn, show (q + q) / 2 = q by omega, mul_pow, pow_mul]

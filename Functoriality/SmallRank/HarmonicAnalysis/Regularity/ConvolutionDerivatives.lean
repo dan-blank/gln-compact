@@ -241,7 +241,6 @@ theorem gelLoc_aux (Qk zk : GC N → CochainMatrix N δ) (hQ : Ker w Qk) (hz : K
   have cu : ∀ q, IsContinuousCompactSupport₁₀ (u q) := fun q => ⟨(Complex.continuous_ofReal.comp c1).mul (hfc q),
     HasCompactSupport.mul_right (c2.comp_left (g := Complex.ofReal) rfl)⟩
   set x : CH (RR μ) δ := WithLp.toLp 2 fun q => compactSupportToL2 μ (u q) (cu q) with hx
-  have xq : ∀ q, x.ofLp q = compactSupportToL2 μ (u q) (cu q) := fun q => rfl
   have hxK : x ∈ CoK w (RR μ) := by
     intro g hg p'
     show ∑ q, kA w g p' q • rho μ g (compactSupportToL2 μ (u q) (cu q)) = compactSupportToL2 μ (u p') (cu p')

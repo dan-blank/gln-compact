@@ -28,7 +28,6 @@ variable {k : Type} [Field k] [NumberField k] {v : Pl k} {m n : ℕ}
 
 theorem uni_Uni {R : Type} [CommRing R] {i : ℕ} (x : Blk n i → R) : Uni (uni x) := by
   intro a b hab
-  have hab' : b.val ≤ a.val := hab
   change (1 + blk x : Matrix (Fin n) (Fin n) R) a b = _
   rw [Matrix.add_apply, Matrix.one_apply, blk, Matrix.of_apply, dif_neg (by omega), add_zero]
 

@@ -61,8 +61,7 @@ theorem tendsto_per (h0 : 0 ≤ h) (l : lo ≤ hi) (s : hi ≤ lo + log p) (m : 
   have h2 : h < 2 := by nlinarith [half_lt_log p]
   have small : mass (bar h x y {σ}) < 1 - a := (mass_bar_le h0 j).trans_lt (by nlinarith)
   have lim := (k.near_K_band_power a0 a1).tendsto_ex (.const (C.K 1 (bar h x y {σ}))) d
-  have := k.lies.pos; have := sub_pos.2 m
-  rw [k.ex_power h0 j (by linarith) m a1.le (le.trans (by gcongr))] at lim
+  have := k.lies.pos; rw [k.ex_power h0 j (by linarith) m a1.le (le.trans (by gcongr))] at lim
   refine squeeze_zero (fun _ => ex_nonneg ..) (fun ξ => ?_) lim
   have e : fullPeriodProfile p a ξ {σ}ᶜ + fullPeriodProfile p a ξ {σ} = fullPeriodProfile p a ξ univ := bar_compl
   have o U := isOpenProfile_band₂ (Z := Z) (p := p) (ξ := ξ) (U := U) a0

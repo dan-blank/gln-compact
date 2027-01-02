@@ -37,7 +37,6 @@ theorem u0_tr_tr_atEveryPrime : procyclicLiftsKeepWeightAtEveryPrime p := by
     have hx' : ρ σ x ∈ W := (hK σ hσ x).2 hx
     rw [hm0 _ hx', hm0 x hx]
     exact hE.2 σ hσ ⟨x, hx⟩ hx'
-  have hm0_one : m0 1 = 0 := u0_tr_m_one hm0A
   have hm0_conj : ∀ g ∈ W, ∀ x ∈ W, m0 (g * x * g⁻¹) = m0 x := by
     intro g hg x hx
     rw [hm0A _ (W.mul_mem hg hx) _ (W.inv_mem hg), hm0A _ hg _ hx, u0_tr_m_inv hm0A hg]
@@ -143,11 +142,6 @@ theorem u0_tr_tr_atEveryPrime : procyclicLiftsKeepWeightAtEveryPrime p := by
     exact Subgroup.mem_inf.mpr ⟨conj_mem_cyc_conj_of_mem₂ t ((Cyc c).pow_mem hdc _), hconjW _ hdnW⟩
   have hyW' : Cyc y ≤ W := by rw [ht]; exact inf_le_right
   have hm0y : m0 y ≠ 0 := by rw [hm0 y hyW]; exact hne
-  have hy1 : y ≠ 1 := by
-    intro h
-    apply hm0y
-    rw [h]
-    exact hm0_one
   obtain ⟨ey, hey, hey1, heyr, heyinj⟩ := hZP F hP hS y
   obtain ⟨u, hu⟩ := (heyr _).1 hzy
   have hu0 : Multiplicative.toAdd u ≠ 0 := by

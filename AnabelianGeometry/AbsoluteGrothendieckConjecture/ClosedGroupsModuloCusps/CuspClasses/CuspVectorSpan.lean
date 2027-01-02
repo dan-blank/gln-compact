@@ -72,7 +72,7 @@ theorem eucl_D_pow (e : Multiplicative ℤ_[p] →* M.V) (he : Continuous e)
   refine PadicInt.denseRange_natCast.induction_on (p := fun c : ℤ_[p] => M.D (e (Multiplicative.ofAdd c)) =
     (MvPowerSeries.C c : padicIntMvPowerSeries p M.h) • M.D (e (Multiplicative.ofAdd 1))) c ?_ fun k => ?_
   · exact isClosed_eq ((eucl_D_cont M).comp (he.comp continuous_ofAdd))
-      (by have := MvPowerSeries.WithPiTopology.continuous_C (σ := Fin M.h) (R := ℤ_[p]); fun_prop)
+      (by fun_prop)
   · induction k with
     | zero => simp [eucl_D_one]
     | succ k ih =>

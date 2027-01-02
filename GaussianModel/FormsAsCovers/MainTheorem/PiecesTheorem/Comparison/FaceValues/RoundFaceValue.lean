@@ -43,7 +43,6 @@ theorem eventually_roundFaceValue (d : ℕ) [NeZero d] : ∀ᶠ N : ℕ in atTop
       κ * ((Summit.Generic.Scale.slack d + 1) * ρ) + (5 * Summit.Generic.reach d ^ 2 * N + 1) * (2 * (ρ / D)) + (e * (1 + |a|) * (ρ / D) + (3 * x * (a * max (ρ / D) γ) + δ)) ≤
         C * (1 + κ + a) * ρ + (3 * x * (a * max ρ γ) + δ) := by
     have two : 2 * (ρ / D) ≤ ρ := le_of_eq_of_le (b := ρ / N) (by rw [eD]; ring) (div_le_self ρ0.le (mod_cast N0))
-    have D0 := one_pos.trans_le D1
     grw [two, le_abs_self e, div_le_self ρ0.le D1, le_abs_self (Summit.Generic.Scale.slack d + 1), ← large, abs_of_pos a0]
     have p := abs_nonneg (Summit.Generic.Scale.slack d + 1); have q : (0 : ℝ) ≤ 5 * Summit.Generic.reach d ^ 2 * N + 1 := by positivity
     generalize |Summit.Generic.Scale.slack d + 1| = s, (5 * Summit.Generic.reach d ^ 2 * N + 1 : ℝ) = t at p q

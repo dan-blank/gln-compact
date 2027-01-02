@@ -101,8 +101,7 @@ theorem back (h : Uni ν) {m : Fin g → ℝ} {U : ℝ} (U0 : 0 ≤ U) {a : Fin 
     (by positivity) fun j hj => by
       rcases lt_or_gt_of_ne (ne_of_mem_erase hj) with l | l
       · rw [h.zero a j l, zero_mul, abs_zero]; positivity
-      · have l' : (a : ℕ) < j := l
-        exact (abs_mul _ _).trans_le ((mul_le_of_le_one_left (abs_nonneg _) (h.le _ _)).trans
+      · exact (abs_mul _ _).trans_le ((mul_le_of_le_one_left (abs_nonneg _) (h.le _ _)).trans
           ((ih j l fun k hk => hu k (l.le.trans hk)).trans (up _ _ (by omega))))
   have k3 := hu a le_rfl
   rw [← add_sum_erase _ _ (mem_univ a), h.one, one_mul, abs_le] at k3

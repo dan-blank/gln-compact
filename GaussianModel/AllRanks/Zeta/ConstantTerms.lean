@@ -133,7 +133,7 @@ theorem height_parabolic_mul (c : IsCompact C) : ∃ K : ℕ, ∃ B ≥ 0, ∀ i
   obtain ⟨K, B, b⟩ := height_parabolic n E
   obtain ⟨A, a⟩ := height_mul_compact c
   refine ⟨K, |A| * |B|, by positivity, fun i x g h m => ?_⟩
-  have := height_pos (parabolic i x (flatten g)); have := height_pos g
+  have := height_pos g
   grw [a _ h m, mul_le_mul_of_nonneg_right (le_abs_self A) (height_pos _).le, b i x _ (detPos_flatten g), flatten, height_ray_mul, ← le_abs_self B, mul_assoc]
 
 theorem Mild.parabolic_le (m : Mild Θ) (i h) (T : ℝ) : ∃ K : ℕ, ∃ B ≥ 0, ∀ g : GA n E, |detPos g| ≤ T → ∀ x, ‖Θ (parabolic i x g * h)‖ ≤ B * height g ^ K := by

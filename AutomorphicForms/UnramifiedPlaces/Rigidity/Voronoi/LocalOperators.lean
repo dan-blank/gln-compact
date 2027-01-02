@@ -149,9 +149,7 @@ theorem op_S (hr : 1 ≤ r) (hloc : St_local) (H : HilbertSpaceProperties r) (hc
   obtain ⟨c, c0, hc⟩ := hlow r hr v m A hA
   obtain ⟨-, o, -, p⟩ := hloc.grp v r m (princ v r m) (by simp)
   have p := vol_pos p
-  have p' := Real.sqrt_pos.2 p
   set L := ∫ x : AdicGeneralLinear v r, ‖κ x‖ * ‖x.val.det‖ ^ (1 / 2 - A + (((r : ℂ) - 1) / 2).re) ∂muAt r v with hL
-  have L0 : 0 ≤ L := integral_nonneg fun x => by positivity
   refine ⟨princ v r m, L / (√(vol (princ v r m)) * c ^ (r + 1)), ⟨o, fun _ h => h.1, p⟩, by positivity, fun y hy τ β g hl => ?_⟩
   have st (s : ℂ) : Step fun x => κ x * lastRowCharacter₂ y x * absPow₂ s x := step_mul (step_mul hκ (isLocallyConstant_additiveCharacter y)) (isLocallyConstant_absPow s)
   have has (s : ℂ) (φ) (hφ : τ.Has φ) : τ.Has (convolutionAt v (fun x => κ x * lastRowCharacter₂ y x * absPow₂ s x) φ) ∧ IsFixedByLocalSet v (princ v r m) (convolutionAt v (fun x => κ x * lastRowCharacter₂ y x * absPow₂ s x) φ) := by

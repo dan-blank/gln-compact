@@ -74,10 +74,8 @@ theorem Ine.fix {O : ValuationSubring ℂ} {σ : ℂ ≃+* ℂ} (h : Ine O σ) {
 theorem num_ht {h A0 D1 D2 C Pc A s : ℝ} (h0 : 0 ≤ h) (hA0 : 0 ≤ A0) (d1 : 1 ≤ D1) (d2 : 1 ≤ D2) (hC : 0 ≤ C) (hP : 0 ≤ Pc)
     (hA : A = 2 * (A0 + 1) * (D1 * D2)) (h1 : h ≤ A0 * D1 * (1 + D2 * s)) (hs : s ≤ C + (h / A + Pc)) :
     h ≤ A * (1 + C + Pc) := by
-  have dd : 0 < D1 * D2 := by positivity
   have Apos : 0 < A := by rw [hA]; positivity
   have e : A * (h / A) = h := by field_simp
-  have q0 : 0 ≤ h / A := by positivity
   have a1 : A0 * D1 * (1 + D2 * s) ≤ A0 * D1 * (D2 * (1 + C + (h / A + Pc))) := by
     refine mul_le_mul_of_nonneg_left ?_ (by positivity)
     nlinarith [mul_le_mul_of_nonneg_left hs (by linarith : 0 ≤ D2)]

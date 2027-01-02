@@ -85,7 +85,6 @@ theorem norm_iterate_difference_le (Ψ : SchwartzMap V ℂ) (N M : ℕ) : ∃ C 
     calc _ ≤ ((1 + N) * (1 + ‖y‖)) ^ (M + N) * ‖iteratedFDeriv ℝ N Ψ y‖ := by gcongr
       _ = (1 + N) ^ (M + N) * ((1 + ‖y‖) ^ (M + N) * ‖iteratedFDeriv ℝ N Ψ y‖) := by rw [mul_pow, mul_assoc]
       _ ≤ _ := by gcongr; exact hC y
-  have p : 0 < (1 + ‖x‖) ^ M := by positivity
   calc _ ≤ ‖iteratedFDeriv ℝ N Ψ y‖ * (ρ * (1 + ‖x‖)) ^ N := by gcongr
     _ = ((1 + ‖x‖) ^ (M + N) * ‖iteratedFDeriv ℝ N Ψ y‖) * ρ ^ N * ph0 M x := by
       unfold ph0; rw [mul_pow, pow_add]; field_simp
@@ -249,7 +248,6 @@ theorem max_inv_rpow_le_of_comparable {d d' T : ℝ} (c : ℝ) (hc : 0 ≤ c) (p
   · exact (inv_le' p p' h2).trans (mul_le_mul_of_nonneg_left (le_max_right _ _) T0.le)
 theorem inv_one_add_div_pow_le_of_comparable {a a' c c' T : ℝ} (N : ℕ) (pa : 0 < a) (pa' : 0 < a') (pc : 0 < c) (pc' : 0 < c') (h1 : a ≤ T * a')
     (h2 : c' ≤ T * c) (T1 : 1 ≤ T) : ((1 + a' / c') ^ N)⁻¹ ≤ (T ^ 2) ^ N * ((1 + a / c) ^ N)⁻¹ := by
-  have T0 : 0 < T := by linarith
   have hq : 0 < a' / c' := div_pos pa' pc'
   have e : a' = a' / c' * c' := by field_simp
   have k1 : a / c ≤ T ^ 2 * (a' / c') := by
@@ -1014,7 +1012,7 @@ namespace ArchimedeanWhittakerTheory.GodementGaugeCalculus
 open ArchimedeanWhittakerTheory.GodementSections LocalHarmonicAnalysis.Lr
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}
 
-def ri (p : NP (n + 1)) : Fin n := ⟨p.1.1.val, by have := Fin.lt_def.1 p.2; have := p.1.2.2; omega⟩
+def ri (p : NP (n + 1)) : Fin n := ⟨p.1.1.val, by omega⟩
 lemma castSucc_ri (p : NP (n + 1)) : (ri p).castSucc = p.1.1 := Fin.ext rfl
 def sc (t : Fin n → ℝ) (s : Fin (n + 1) → ℝ) (p : NP (n + 1)) : ℝ := Real.exp (t (ri p) - s p.1.2)
 lemma sc_pos (t : Fin n → ℝ) (s : Fin (n + 1) → ℝ) (p : NP (n + 1)) : 0 < sc t s p := Real.exp_pos _
@@ -1324,8 +1322,6 @@ theorem kBd : ArchimedeanWhittakerTheory.GaugeTorusIntegral.KBd := by
       ∏ i : Fin n, ((1 + Real.exp (s i.castSucc - t i)) ^ M)⁻¹ * ((1 + Real.exp (t i - s i.succ)) ^ M)⁻¹ := by
     rw [Finset.prod_mul_distrib]
     exact mul_le_mul ha hl (by positivity) (Finset.prod_nonneg fun _ _ => by positivity)
-  have hm0 : 0 ≤ max C 0 := le_max_right _ _
-  have h0 : 0 ≤ ((1 + r) ^ (n * M))⁻¹ * ((1 + ‖lc (𝕜 := 𝕜) (!b) t s‖) ^ (n * M))⁻¹ := by positivity
   calc _ ≤ J * (C * (((1 + r) ^ (n * M))⁻¹ * ((1 + ‖lc (𝕜 := 𝕜) (!b) t s‖) ^ (n * M))⁻¹)) :=
         mul_le_mul_of_nonneg_left hmain hJ.le
     _ ≤ J * (max C 0 * (((1 + r) ^ (n * M))⁻¹ * ((1 + ‖lc (𝕜 := 𝕜) (!b) t s‖) ^ (n * M))⁻¹)) := by

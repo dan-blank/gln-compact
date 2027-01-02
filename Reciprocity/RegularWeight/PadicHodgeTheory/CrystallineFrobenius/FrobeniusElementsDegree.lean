@@ -116,7 +116,6 @@ theorem exists_idempotents_invariants_bcris {H : Subgroup (Γ p)} (ho : IsOpen (
   classical
   obtain ⟨F, _, d, Fr, hadd, hmem, h1, hD⟩ := ex_fr ho
   have oZ : IsOpen ((H ⊔ PadicHodge.Z.InertiaSubgroup₂ p : Subgroup (Γ p)) : Set (Γ p)) := Subgroup.isOpen_mono le_sup_left ho
-  have F0 : 0 < F := Nat.pos_of_ne_zero (NeZero.ne F)
   have d1 : d 1 = 0 := by simpa using hadd 1 1
   have di : ∀ g, d g⁻¹ = - d g := fun g => eq_neg_of_add_eq_zero_left (by rw [← hadd, inv_mul_cancel, d1])
   have dp : ∀ i : ℕ, d (Fr ^ i) = i := fun i => by

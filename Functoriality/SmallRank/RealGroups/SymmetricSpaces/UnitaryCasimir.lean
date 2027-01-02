@@ -72,7 +72,6 @@ def unitaryCartanBases : PB (sb sg) (NoncompactBasisIndex sg) (IK sg) where
   Y_p i a b h := (noncompactBasis_mem sg i).ent sg ((signBool_eq_iff sg a b).1 h)
   spanX a b h := exists_eq_sum_compactBasis_of_commute sg (by rw [Sg, sd, ds, (signBool_eq_iff sg a b).1 h, mul_comm])
   spanY a b h := exists_eq_sum_noncompactBasis_of_anticommute sg (by
-    have : sg a ≠ sg b := fun e => h ((signBool_eq_iff sg a b).2 e)
     rw [Sg, sd, ds, ← single_neg']
     rcases un (sg a) with h | h <;> rcases un (sg b) with h' | h' <;> simp_all)
   card := Fintype.card_congr (eCard sg)

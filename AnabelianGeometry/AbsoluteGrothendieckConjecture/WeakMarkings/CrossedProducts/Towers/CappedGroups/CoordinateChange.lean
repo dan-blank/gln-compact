@@ -285,7 +285,6 @@ theorem conjSubgroupAction_locally_fixes (z : T.KK) : ∃ (N : Subgroup X.F) (U 
   refine ⟨N', U', hN', hU', fun e' h1 h2 => ?_⟩
   rw [conjSubgroupAction_apply]
   have he : (((conjSubgroupEquiv T f).symm e' : T.E) : CrossedProductGroup A) = f⁻¹ * e' * f := conjSubgroupEquiv_symm T f e'
-  have he' : (e' : CrossedProductGroup A) = f * ((conjSubgroupEquiv T f).symm e' : CrossedProductGroup A) * f⁻¹ := by rw [he]; group
   refine hz _ ?_ ?_
   · have h3 := crossedProduct_conj_left₂ A f⁻¹ (e' : CrossedProductGroup A)
     have h4 := hW1 (e' : CrossedProductGroup A).right h2.2

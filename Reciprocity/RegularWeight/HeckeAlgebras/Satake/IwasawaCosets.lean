@@ -545,8 +545,7 @@ theorem parabolic_mul_unipotentBlock (g : parJ R (a + b) a) (Y : Matrix (Fin a) 
     g.1 * nG Y = nG ((leviProjection R a b g).1.val * Y * ((leviProjection R a b g).2⁻¹).val) * g.1 := by
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, unipotentBlock_val, unipotentBlock_val, val_eq g, ← map_mul, ← map_mul, Matrix.fromBlocks_multiply, Matrix.fromBlocks_multiply]
-  have h : ((leviProjection R a b g).2⁻¹).val * (leviProjection R a b g).2.val = 1 := by rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
-  simp [Matrix.mul_assoc, h, add_comm]
+  simp [Matrix.mul_assoc, add_comm]
 theorem conj_nG' (g : parJ R (a + b) a) (Y : Matrix (Fin a) (Fin b) R) :
     g.1 * nG Y * g.1⁻¹ = nG ((leviProjection R a b g).1.val * Y * ((leviProjection R a b g).2⁻¹).val) := by
   rw [parabolic_mul_unipotentBlock, mul_inv_cancel_right]
@@ -566,8 +565,7 @@ theorem blockDiagonalGL_blockTriangular_add (j : ℕ) (x : GL (Fin a) R) (y : GL
   simp only [decide_eq_false_iff_not, decide_eq_true_eq] at hst
   obtain ⟨h2, h1⟩ := hst
   rcases s with s | s
-  · have := s.2
-    simp only [finSumFinEquiv_apply_left, Fin.val_castAdd] at h1
+  · simp only [finSumFinEquiv_apply_left, Fin.val_castAdd] at h1
     omega
   · rcases t with t | t
     · simp
@@ -869,8 +867,7 @@ theorem blockTriangular_nG (j : ℕ) (Y : Matrix (Fin a) (Fin b) R) : (nG Y).val
   simp only [decide_eq_false_iff_not, decide_eq_true_eq] at hst
   obtain ⟨h2, h1⟩ := hst
   rcases s with s | s
-  · have := s.2
-    simp only [finSumFinEquiv_apply_left, Fin.val_castAdd] at h1
+  · simp only [finSumFinEquiv_apply_left, Fin.val_castAdd] at h1
     omega
   · rcases t with t | t
     · simp
@@ -1251,7 +1248,6 @@ def fr (N' : ℕ) : (κ → ℤ) →ₗ[ℤ] (κ → ℝ) where
 theorem lvLat : UnipotentRadicalStructureProof.BoundedSubgroupIsLattice := by
   intro κ _ _ L N N' hN hN' h1 h2
   have hNq : (N' : ℚ) ≠ 0 := by exact_mod_cast hN'
-  have hNr : (N' : ℝ) ≠ 0 := by exact_mod_cast hN'
   let S : Submodule ℤ (κ → ℤ) := (L.comap (fq N')).toIntSubmodule
   have memS : ∀ z, z ∈ S ↔ fq N' z ∈ L := fun z => Iff.rfl
   obtain ⟨r, bs⟩ := Submodule.basisOfPid (Pi.basisFun ℤ κ) S

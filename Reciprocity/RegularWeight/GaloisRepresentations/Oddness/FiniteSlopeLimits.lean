@@ -673,11 +673,9 @@ theorem toW_of (B : Basic) (hU : RegularAlgebraicWeight.UnderC) (hS : RegularAlg
     have anti := l.anti τ
     rcases lt_trichotomy i i' with hl | he | hg
     · have h4 := anti hl.le
-      have h5 : ((i : ℕ) : ℤ) < (i' : ℕ) := by exact_mod_cast hl
       omega
     · exact he
     · have h4 := anti hg.le
-      have h5 : ((i' : ℕ) : ℤ) < (i : ℕ) := by exact_mod_cast hg
       omega
   · intro c hc
     obtain ⟨B0, hB0⟩ := exB (k := L) (T := {w | ¬ (Pi.loc w).Sph})

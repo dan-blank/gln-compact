@@ -74,8 +74,6 @@ theorem norm_le_threeLines_localised {θ B B' L₀ Q : ℝ} {f : ℂ → ℂ} (H
       nlinarith
     rw [hψ]; simp only
     rw [norm_mul, norm_exp_sq]
-    have hPp : 0 ≤ P ^ p := Real.rpow_nonneg (by linarith) _
-    have hB1 : 0 ≤ max B 1 := le_trans zero_le_one (le_max_right _ _)
     calc ‖f w / (w + 1)‖ * Real.exp (w.re ^ 2 - s ^ 2)
         ≤ 2 * (max B 1 * (P ^ p * (1 + |s|) ^ p)) * (Real.exp 1 * Real.exp (-s ^ 2)) :=
           mul_le_mul hq hE (Real.exp_pos _).le (by positivity)
@@ -85,7 +83,6 @@ theorem norm_le_threeLines_localised {θ B B' L₀ Q : ℝ} {f : ℂ → ℂ} (H
   have rb : ∀ w : ℂ, w.re = ε →
       ‖ψ w‖ ≤ K₁ * 4 ^ e' * Real.exp 1 * Real.exp (e' ^ 2 / 4) * P ^ e' := by
     intro w hw
-    have hre : |w.re| ≤ 1 / 2 := by rw [hw, abs_of_pos hε]; exact hε1
     set s := w.im - t₀ with hs
     have hww : ‖w‖ ≤ ‖w + 1‖ := by
       rw [← sq_le_sq₀ (norm_nonneg _) (norm_nonneg _), Complex.sq_norm, Complex.sq_norm]
@@ -101,14 +98,13 @@ theorem norm_le_threeLines_localised {θ B B' L₀ Q : ℝ} {f : ℂ → ℂ} (H
     have hq : ‖f w / (w + 1)‖ ≤ K₁ * (4 ^ e' * P ^ e' * (1 + |s|) ^ e') := by
       rw [norm_div, div_le_iff₀ (by linarith)]
       have h0 := hR w hw
-      have hYn : 0 ≤ (Q * (7 + |w.im|)) ^ e' := Real.rpow_nonneg (by positivity) _
       calc ‖f w‖ ≤ K₁ * ‖w‖ * (Q * (7 + |w.im|)) ^ e' := h0
         _ ≤ K₁ * ‖w + 1‖ * (4 ^ e' * P ^ e' * (1 + |s|) ^ e') := by gcongr
         _ = K₁ * (4 ^ e' * P ^ e' * (1 + |s|) ^ e') * ‖w + 1‖ := by ring
     have hg := gauss_bd e' he'.le s
     have hE : Real.exp (w.re ^ 2 - s ^ 2) ≤ Real.exp 1 * Real.exp (-s ^ 2) := by
       rw [← Real.exp_add]; apply Real.exp_le_exp.mpr
-      have : w.re ^ 2 ≤ 1 := by nlinarith [abs_le.mp hre, sq_abs w.re]
+      have : w.re ^ 2 ≤ 1 := by nlinarith [ sq_abs w.re]
       linarith
     rw [hψ]; simp only
     rw [norm_mul, norm_exp_sq]

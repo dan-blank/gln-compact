@@ -88,8 +88,7 @@ theorem exists_near_split [NeZero d] (one : 1 ≤ K) : ∃ C > 0, ∀ {Y : X.Ove
   have big : 1 ≤ M := hM ▸ one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le (by simp) (by simp)) one
   obtain ⟨κ, p, e⟩ : ∃ κ > (0 : ℝ), M * κ = 1 := ⟨_, by positivity, mul_inv_cancel₀ (by positivity)⟩
   have l : κ ≤ 1 := by nlinarith only [big, p, e]
-  have c₁ := cost_twist_constant_pos d M; have c₂ := cost_twist_constant_pos d (reach d + 2); have c₃ := (scale d).one_le_C
-  obtain ⟨C, z, l₁, l₂⟩ := ((Filter.eventually_gt_atTop 0).and ((Filter.eventually_ge_atTop (changeCostConstant d M * ((1 + imageCostMassFactor d) * sliceCostConst d))).and
+  have c₁ := cost_twist_constant_pos d M; have c₂ := cost_twist_constant_pos d (reach d + 2); obtain ⟨C, z, l₁, l₂⟩ := ((Filter.eventually_gt_atTop 0).and ((Filter.eventually_ge_atTop (changeCostConstant d M * ((1 + imageCostMassFactor d) * sliceCostConst d))).and
     (Filter.eventually_ge_atTop (cost d M * ((scale d).C * (6 * (ghostCostConstant d * (factors d * ((reach d + 1) * cost d (reach d + 2)))))))))).exists
   refine ⟨C, z, fun {Y H q Ω W g} am nef pos W0 dom cg dg eff R _ _ _ E => ?_⟩
   obtain ⟨t, unit, broad⟩ := eff Y

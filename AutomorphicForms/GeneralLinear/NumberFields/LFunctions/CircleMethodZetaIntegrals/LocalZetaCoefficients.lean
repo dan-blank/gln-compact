@@ -119,7 +119,7 @@ theorem int_zeta (H : St_haar E) (pos : 0 < r) {Ψ : Mv r v → ℂ} (h : IsStep
     refine lt_of_eq_of_lt (lintegral_congr fun x => ?_) (this.trans_lt (ENNReal.mul_lt_top (by simp) i1.2))
     simp
   set a : ℝ := ‖X‖ * (pnorm v : ℝ) ^ (((r : ℝ) + 1) / 2) with ha
-  have a0 : 0 < a := by have := norm_pos_iff.2 hX0; positivity
+  have a0 : 0 < a := by positivity
   have a1 : a ≤ 1 := by
     refine le_trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)) hX
     rw [← Real.rpow_natCast]

@@ -176,7 +176,6 @@ theorem schur_ind {S : Finset (Fin m → ℤ)} (a : (Fin m → ℤ) → ℂ) (hS
   let r : (Fin m → ℤ) → Fin m → ℤ := fun μ i => μ i + (m - 1 - i)
   have sa : ∀ μ ∈ S, StrictAnti (r μ) := fun μ b i j l => by
     have := hS μ b l.le
-    have : i.val < j.val := l
     simp only [r]; omega
   have A : ∀ y : Fin m → Circle, ∑ μ ∈ S, a μ * WhittakerFunctionals.alt (r μ) (fun i => (y i : ℂ)) = 0 := fun y => by
     by_cases i : Function.Injective fun i => (y i : ℂ)

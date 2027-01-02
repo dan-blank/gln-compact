@@ -61,7 +61,6 @@ theorem frameCombination_matrixPadicPow_sub_one_eq_zero (hp3 : 3 ≤ p) {I J : T
         (matrixPadicPow p Y1 a - 1) - Λ‖) (𝓝[≠] 0) (𝓝 0))
     (hΛ0 : ∀ j i, frameCombinationAddHom g hg1 j i Λ = 0) :
     ∀ (a : ℤ_[p]) j i, frameCombinationAddHom g hg1 j i (matrixPadicPow p Y1 a - 1) = 0 := by
-  have hp0 : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   have hpi0 : (0 : ℝ) ≤ (p : ℝ)⁻¹ := by positivity
   have hpi1 : (p : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hp1

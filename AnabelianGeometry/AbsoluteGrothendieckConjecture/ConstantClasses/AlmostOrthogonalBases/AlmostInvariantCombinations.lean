@@ -29,9 +29,6 @@ theorem or_step2 {N : (Fin R → Φ) → ℝ} {Γ : Type} {a : Γ → Φ →+* �
   have hgP : ∀ j, g j ∈ P := fun j => hW.1 j l
   have hgl : g l = 1 := hW.2.1 l
   set cl := orE e g with hcl
-  have hNn : ∀ v, 0 ≤ N v := by
-    obtain ⟨c1, hc1, hcN⟩ := hc
-    intro v; exact le_trans (by positivity) (hcN v)
   have hclpos : 0 < N cl := by
     obtain ⟨c1, hc1, hcN⟩ := hc
     have h1 : 0 < ‖cl‖ := norm_pos_iff.mpr (or_ne e he hW l)

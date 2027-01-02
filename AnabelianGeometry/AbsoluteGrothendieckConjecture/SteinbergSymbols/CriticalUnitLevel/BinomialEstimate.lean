@@ -71,7 +71,6 @@ theorem norm_one_add_pow_sub_sub_linear_le {a b : K} {R : ℝ} (hR : R ≤ 1) (h
 
 theorem norm_one_add_pow_sub_one_add_pow_le {a b : K} {R : ℝ} (hR : R ≤ 1) (ha : ‖a‖ ≤ R) (hb : ‖b‖ ≤ R) :
     ‖(1 + a) ^ p - (1 + b) ^ p‖ ≤ ‖a - b‖ * max ‖(p : K)‖ (R ^ (p - 1)) := by
-  have hR0 : 0 ≤ R := (norm_nonneg _).trans ha
   have e : (1 + a) ^ p - (1 + b) ^ p = ((1 + a) ^ p - (1 + b) ^ p - p * (a - b)) + p * (a - b) := by ring
   rw [e]
   refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ((norm_one_add_pow_sub_sub_linear_le hR ha hb).trans ?_) ?_)

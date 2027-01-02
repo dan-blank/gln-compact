@@ -35,7 +35,6 @@ theorem st_count (hC : ClassesOfPoint p) (s : Step z z') {μ : ℝ} (hμ : 0 ≤
   have d0 := st_dim hE0 h00 h01
   have d1 := st_dim hE1 h10 h11
   set B : M'.B → z'.G.CC := fun a => s.φ (z.β (s.π a)) with hB
-  have hB0 : B 0 = 0 := by simp [hB, et_zero]
   have hind : ∀ y, IsNearModLattice B μ y (x1 i1) ↔ IsNearModLattice B μ y (s.φ (x0 i0)) := fun y => by rw [hx0, hx1, map_zero]
   have hcard : ∀ y, (Finset.univ.filter fun i => i ≠ i1 ∧ IsNearModLattice B μ y (x1 i)).card =
       (Finset.univ.filter fun i => i ≠ i0 ∧ IsNearModLattice B μ y (s.φ (x0 i))).card := fun y => by
@@ -56,7 +55,7 @@ theorem st_count (hC : ClassesOfPoint p) (s : Step z z') {μ : ℝ} (hμ : 0 ≤
     rw [(d1 _).1] at hx'
     obtain ⟨i, hi⟩ := Finset.card_pos.mp hx'
     have hi' : i ≠ i1 ∧ Eqv z'.β (x1 i) x' := by simpa using hi
-    have h2 : IsNearModLattice B μ x' (x1 i) := st_nr s hμ hl ⟨0, by simpa [hB0, et_zero] using hμ⟩ (et_symm z' hi'.2)
+    have h2 : IsNearModLattice B μ x' (x1 i) := st_nr s hμ hl ⟨0, by simpa [ et_zero] using hμ⟩ (et_symm z' hi'.2)
     have h3 : 0 < (Finset.univ.filter fun i => i ≠ i0 ∧ IsNearModLattice B μ x' (s.φ (x0 i))).card := by
       rw [← hcard]
       exact Finset.card_pos.mpr ⟨i, by simp [hi'.1, h2]⟩

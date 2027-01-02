@@ -145,8 +145,6 @@ theorem core (hM : ArtinGalois.LocalGlobalCompatibilityInputs.Main) (hO : Ops) (
   simp only [Fintype.sum_option, Option.elim, Fintype.sum_sigma, Finset.sum_const, Finset.card_univ,
     Fintype.card_fin, smul_eq_mul] at hmP hmQ
   rw [hmP, hmQ] at hmPQ
-  have e := congrArg (fun t : ℕ => (t : ℤ)) hmPQ
-  push_cast at e
   have hsplit : ∀ i, n i * (mult ((Θ i).fin u) μ : ℤ) =
       ((n i).toNat : ℤ) * mult ((Θ i).fin u) μ - ((-n i).toNat : ℤ) * mult ((Θ i).fin u) μ :=
     fun i => by rw [← sub_mul, Int.toNat_sub_toNat_neg]

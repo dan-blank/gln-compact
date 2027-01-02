@@ -20,7 +20,6 @@ private theorem coeffSum_eq_of_subset {σ : Type} (P : MvPolynomial σ ℤ) {S :
 private theorem coeffSum_add_le {σ : Type} [DecidableEq σ] (P Q : MvPolynomial σ ℤ) :
     coeffSum (P + Q) ≤ coeffSum P + coeffSum Q := by
   classical
-  set S := P.support ∪ Q.support
   rw [coeffSum_eq_of_subset (P + Q) (support_add), coeffSum_eq_of_subset P Finset.subset_union_left,
     coeffSum_eq_of_subset Q Finset.subset_union_right, ← Finset.sum_add_distrib]
   refine Finset.sum_le_sum fun t _ => ?_

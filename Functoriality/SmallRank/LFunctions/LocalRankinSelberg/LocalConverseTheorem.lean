@@ -37,8 +37,8 @@ variable (ρ Λ ρ' Λ') in
 def WhittakerAgreementSubmodule : Submodule ℂ (V × V') where
   carrier := {p | ∀ g, Wf ρ Λ p.1 (emb m.le_succ g) = Wf ρ' Λ' p.2 (emb m.le_succ g)}
   zero_mem' := by simp [Wf]
-  add_mem' := fun a b g => by have := a g; have := b g; simp_all [Wf]
-  smul_mem' := fun c _ a g => by have := a g; simp_all [Wf]
+  add_mem' := fun a b g => by simp_all [Wf]
+  smul_mem' := fun c _ a g => by simp_all [Wf]
 theorem SS_stable_under_mirabolic (w : IsWhittakerFunctionalGL ρ ψ Λ) (w' : IsWhittakerFunctionalGL ρ' ψ Λ') {p : GG (m + 1) v} (hp : eA _ _ ᵥ* p.val = eA _ _) :
     ∀ x ∈ WhittakerAgreementSubmodule Λ Λ' ρ ρ', (ρ p x.1, ρ' p x.2) ∈ WhittakerAgreementSubmodule Λ Λ' ρ ρ' := fun x hx g => by
   obtain ⟨g', u, e⟩ := mirabolic_decomposition₂ (p := emb m.le_succ g * p) (by rw [Units.val_mul, ← vecMul_vecMul, eA_vecMul_emb, hp])

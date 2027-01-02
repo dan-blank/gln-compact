@@ -124,7 +124,6 @@ theorem partial_integral_mem_schwartzBruhat {E : Type*} [NormedAddCommGroup E] [
       by_contra ne
       have h1 := hR _ (subset_tsupport _ ne)
       have h2 : ‖(s, e).1‖ ≤ ‖(s, e)‖ := norm_fst_le _
-      have h3 : ‖s‖ ≤ ‖(s, e)‖ := h2
       linarith
     simp [this]
 

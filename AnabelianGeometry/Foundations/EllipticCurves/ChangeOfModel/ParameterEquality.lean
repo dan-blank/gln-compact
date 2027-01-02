@@ -33,7 +33,6 @@ theorem supersingularLift_la_eq (E : El P b a ε) (E' : El P' b a ε) : (E.la : 
     intro h; rw [h, map_zero, norm_zero] at heq; exact zero_ne_one heq
   have hinv : ((c : Ω) - c')⁻¹ ∈ b.O := by
     rw [b.ok.2.2.1, map_inv₀, norm_inv, heq, inv_one]
-  have hd : (c - c' : b.O) = ⟨(c : Ω) - c', b.O.sub_mem c.2 c'.2⟩ := rfl
   have hu : IsUnit (c - c' : b.O) := by
     refine IsUnit.of_mul_eq_one ⟨_, hinv⟩ ?_
     apply Subtype.ext

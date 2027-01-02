@@ -106,7 +106,6 @@ theorem LastPointFixedBase.core (hf : FreeProfiniteGroupLemmas.MultiTwistFixedPo
         have e : t A.1 A.2 * (Y 0 * (Y (A.1 + 1))⁻¹) = t A.1 n := by
           change _ * (1 * (y A.1)⁻¹) = _
           rw [h, hy, ((hc A.1 (n + 1) A.1 n (by unfold LastPointFixedBase.cp; omega)).inv_right).eq]
-          have := (hc A.1 (n + 1) A.1 n (by unfold LastPointFixedBase.cp; omega))
           group
         rw [e]
         exact (hY _ _ _ fun j _ => by unfold LastPointFixedBase.cp; omega).mul_right
@@ -261,7 +260,6 @@ theorem LastPointFixedBase.last_point_fixed_base (H : PureBraidPremises) : LastP
     k hk p hpm (by rw [h1]; exact hcm)
   · have : ∀ c, g (LastPointFixedBase.S e n c) = 1 := fun c => hg1 _ (.inl fun i hi j hj => by
       rw [LastPointFixedBase.mem] at hi hj
-      have := (e.symm i).2; have := (e.symm j).2
       exact e.symm.injective (Fin.ext (by omega)))
     simp [this]
   · rcases hp with hp | ⟨d, hd, hp⟩

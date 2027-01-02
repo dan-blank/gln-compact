@@ -312,7 +312,6 @@ theorem minimalFactorOf : MinimalFactorOf := by
       Polynomial.coeff_map, spec_apply, coeff_map]
     refine (hQ g F γ c _ ⟨(split (W.coeff (β none))).coeff β.some, 1, bounded_coeff_split (hB.2 _) _,
       bounded_one g, by simp, by simp⟩).trans ?_
-    have hG0 : (0 : ℝ) ≤ G g := Nat.cast_nonneg _
     gcongr
   have hVht := hF (2 * g) F (Option (Fin s)) P V (G g * (1 + g * H)) (by simp; omega) hP0 hPdeg hPht hVP
     ⟨Finsupp.optionElim W₀.natDegree 0, by rw [hVcoeff, hW₀m.coeff_natDegree]; simp⟩

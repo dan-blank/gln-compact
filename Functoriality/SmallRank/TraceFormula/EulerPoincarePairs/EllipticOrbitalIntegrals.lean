@@ -45,7 +45,6 @@ theorem one_add_conjugateRadialParameter (hw : w ≠ 0) : (1 : ℂ) + (Conjugate
   rw [← Complex.ofReal_div, ← one_add_U hw]; push_cast; ring
 theorem conjugateDifferenceIntegrand_add_neg (hw : w ≠ 0) (hP : 0 ≤ P) : ConjugateDifferenceIntegrand g0 A w P + ConjugateDifferenceIntegrand g0 A (-w) P = ComponentSum g0 A w P := by
   have hN : ((ConjugateNormSq A w P : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (Nf_pos hw hP).ne'
-  have hd : (((A ^ 2 + w ^ 2 : ℝ)) : ℂ) ≠ 0 := by exact_mod_cast (del_pos hw).ne'
   simp only [ConjugateDifferenceIntegrand, ComponentSum, Uf_neg_eq_Uf, norm_sq_add_mul_I_eq, Nf_neg, one_add_conjugateRadialParameter hw]
   generalize g0 (ConjugateRadialParameter A w P) = g, TailIntegral g0 (ConjugateRadialParameter A w P) = T
   generalize hNN : ((ConjugateNormSq A w P : ℝ) : ℂ) = N at *
@@ -62,7 +61,7 @@ theorem conjugateDifferenceIntegrand_add_neg (hw : w ≠ 0) (hP : 0 ≤ P) : Con
     have e : (g + T / (N / ((A ^ 2 + w ^ 2 : ℝ) : ℂ))) * (S1 / N) - g + ((g + T / (N / ((A ^ 2 + w ^ 2 : ℝ) : ℂ))) * (S2 / N) - g) =
         (g + T / (N / ((A ^ 2 + w ^ 2 : ℝ) : ℂ))) * ((S1 + S2) / N) - 2 * g := by ring
     rw [e, h]
-    push_cast at hd hNN ⊢
+    push_cast at hNN ⊢
     rw [hNN]
     field_simp
     ring
@@ -106,10 +105,8 @@ theorem van (hs : HasCompactSupport g0) (hw : w ≠ 0) :
     image_eq_zero_of_notMem_tsupport fun h => by linarith [hb h]
   have h1 : ∀ u, b + 1 ≤ u → TailIntegral g0 u = 0 := fun u hu =>
     setIntegral_eq_zero_of_forall_eq_zero fun t ht => h0 t (hu.trans (le_of_lt ht))
-  have hd := del_pos (A := A) hw
   have hcp : 0 < 4 * w ^ 2 / (A ^ 2 + w ^ 2) := by positivity
   refine ⟨|b + 1| / (4 * w ^ 2 / (A ^ 2 + w ^ 2)), by positivity, fun P hP => ?_⟩
-  have hP0 : 0 ≤ P := le_trans (by positivity) hP
   have h2 : |b + 1| ≤ P * (4 * w ^ 2 / (A ^ 2 + w ^ 2)) := (div_le_iff₀ hcp).1 hP
   have h3 : b + 1 ≤ ConjugateRadialParameter A w P := by
     have e : ConjugateRadialParameter A w P = P * (4 * w ^ 2 / (A ^ 2 + w ^ 2)) + P ^ 2 * (4 * w ^ 2 / (A ^ 2 + w ^ 2)) := by rw [ConjugateRadialParameter]; ring
@@ -480,10 +477,6 @@ lemma det_ne (g : RealGL2) : g.val.det ≠ 0 := (Matrix.isUnits_det_units g).ne_
 lemma continuous_ls₂ : Continuous ls := cont_det.log det_ne
 
 lemma continuous_uu₃ : Continuous uu := by
-  have h0 := cont_ent 0 0
-  have h1 := cont_ent 0 1
-  have h2 := cont_ent 1 0
-  have h3 := cont_ent 1 1
   have hq : Continuous qq := by unfold qq; fun_prop
   exact (hq.norm.pow 2).div cont_det det_ne
 
@@ -515,7 +508,6 @@ lemma van_Kf {f : RealGL2 → ℂ} (h : IsContinuousCompactSupport₈ f) : ∃ C
   have h2 : |s| ≤ C := le_trans (le_max_left _ _) h1
   have h3 : |max t 0| ≤ C := le_trans (le_max_right _ _) h1
   have h4 : t ≤ C := le_trans (le_trans (le_max_left _ _) (le_abs_self _)) h3
-  have h5 := le_max_left C 0
   have h6 : 0 ≤ C := le_trans (abs_nonneg _) h2
   rw [max_eq_left h6] at ht
   rcases ht with ht | ht <;> linarith
@@ -597,7 +589,6 @@ lemma Ab_false (G : ℝ × ℝ → ℂ) (s r : ℝ) :
     rw [abs_of_pos (by positivity)]
     field_simp
   rw [h2, Complex.real_smul]
-  have h3 : (Real.exp r : ℂ) ≠ 0 := by exact_mod_cast Real.exp_ne_zero r
   push_cast
   field_simp
 
@@ -736,7 +727,6 @@ variable (D : RealGL2 →* ℝ≥0) (hD : ∀ g, D g ≠ 0)
 include hD
 theorem D_nn {x : ℝ≥0} (h : x * x = 1) : x = 1 := by
   have h1 : (x : ℝ) * x = 1 := by exact_mod_cast h
-  have h2 : (0 : ℝ) ≤ x := x.2
   rcases mul_self_eq_one_iff.1 h1 with h3 | h3
   · exact_mod_cast h3
   · linarith
@@ -746,7 +736,6 @@ theorem D_unipotent_eq_one (x : ℝ) : D (nx x) = 1 := by
     have h2 : Real.exp (Real.log 2 / 2) * Real.exp (Real.log 2 / 2) = 2 := by
       rw [← Real.exp_add, show Real.log 2 / 2 + Real.log 2 / 2 = Real.log 2 by ring,
         Real.exp_log (by norm_num)]
-    have hp := Real.exp_pos (Real.log 2 / 2)
     have h2' : Real.exp (Real.log 2 / 2) ^ 2 = 2 := by rw [sq]; exact h2
     have h3 : Real.exp (-(Real.log 2 / 2)) = (Real.exp (Real.log 2 / 2))⁻¹ := Real.exp_neg _
     fin_cases i <;> fin_cases j <;> simp [val_upperUnipotent, val_diagonalExp, mul_ent, h3]

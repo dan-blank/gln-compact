@@ -37,7 +37,6 @@ theorem residualMonodromy_specialisation_conj (t0 : Qb) (p : MoretBaillyTheory.P
   refine ⟨DworkFamily.rd X, fun g σ hg hdc => ?_⟩
   obtain ⟨a', z, D⟩ := g0_of p hdc hg
   have hσ := dec_t p hdc D.gt
-  have hz0 := z_ne D.zz
   have hσc : σ c = c := by
     rw [hcdef, map_inv₀, map_pow, hσ, mul_pow, D.zz, one_mul]
   have hgal : σ ∈ Gal (k0 (M := M) n u c 1) := mem_k0 (mem_gal_K0_succ_of_actsOnRootsOfUnityByPow hp D.ia D.om) hσc (map_one σ)
@@ -66,7 +65,6 @@ theorem spec0G (p : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) :
   refine ⟨DworkFamily.rd X, fun g σ z hg hdc hgz => ?_⟩
   obtain ⟨a', z', D⟩ := g0_of p hdc hg
   obtain rfl : z' = z := constantHom_injective (mul_right_cancel₀ tt_ne (D.gt.symm.trans hgz))
-  have hz0 := z_ne D.zz
   have hgal : σ ∈ Gal (k0 (M := M) n u 1 0) := mem_k0 (mem_gal_K0_succ_of_actsOnRootsOfUnityByPow hp D.ia D.om) (map_one σ) (map_zero σ)
   have Eg := (fibre_galoisAction_statement_allRanks l hM n u 1 0 hp).1 σ hgal
   have sd : IsSub (iq hM n u 1 0) (up z'⁻¹) 1 ((fA hM n u 1 0).d z'⁻¹) :=

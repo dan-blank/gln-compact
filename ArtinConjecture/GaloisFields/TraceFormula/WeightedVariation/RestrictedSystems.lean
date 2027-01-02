@@ -77,11 +77,10 @@ theorem restricted_sumOverSlices (hP : PerSlice3) : Core3 := by
   obtain ⟨KP, hP⟩ := hP κ ((le_max_left _ _).trans hκ) Tw hN S M hW h1 h2
   have hM2' : 2 * (max OS 0 + max OP 0 + 1) ≤ M := by linarith [le_max_right (max M1P M1S) (2 * (max OS 0 + max OP 0 + 1))]
   obtain ⟨CS, hSl⟩ := hSl κ ((le_max_right _ _).trans hκ) Tw.l S.Φa S.arch M h1 h2 0
-    (by have := le_max_right OS 0; have := le_max_right OP 0; push_cast; linarith)
+    (by push_cast; linarith)
   obtain ⟨Cs, hCs⟩ := S.size
   set Cy := max Cs 1 with hCydef
   have hCy : 1 ≤ Cy := le_max_right _ _
-  have hM2 : 2 * (p + OPp + 1) ≤ M := by linarith [le_max_right (max M1P M1S) (2 * (p + OPp + 1))]
   have hp0 : 0 ≤ p := le_max_right _ _
   have hOPp0 : 0 ≤ OPp := le_max_right _ _
   have hM : 0 ≤ M := by linarith
@@ -129,11 +128,6 @@ theorem restricted_sumOverSlices (hP : PerSlice3) : Core3 := by
   set Kc := max KP 0 * Tv ^ (CP * M) * Tw.X i.1 ^ OP * Cy ^ OPp * Tv ^ (-e * (M / 2)) with hKcdef
   have hX1 : 1 ≤ Tw.X i.1 := X_one_le Tw i.1
   have hKc : 0 ≤ Kc := by
-    have := Real.rpow_nonneg hT0.le (CP * M)
-    have := Real.rpow_nonneg (show (0 : ℝ) ≤ Tw.X i.1 by linarith) OP
-    have := Real.rpow_nonneg hCy0.le OPp
-    have := Real.rpow_nonneg hT0.le (-e * (M / 2))
-    have := le_max_right KP 0
     positivity
   let b' : ValuationSlice k → ℝ≥0∞ := fun t => if t ∈ Z then ENNReal.ofReal (t.Q ^ (-a)) else 0
   have step : ∀ t, ∫⁻ x, SpectralDataWeight T (Sg t) r (η * M) x * ‖d t x‖₊ ∂ν t ≤ ENNReal.ofReal Kc * b' t := by

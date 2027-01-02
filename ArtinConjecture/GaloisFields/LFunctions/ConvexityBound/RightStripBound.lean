@@ -226,7 +226,6 @@ theorem norm_le_conductor_rpow_on_right_strip (θ B B' L₀ ε e' : ℝ) (hθ : 
   have hlY : 0 ≤ Real.log Y := Real.log_nonneg hY
   set M₃ := 24 * (m + max B' 0 * Real.log Y + 1 + L₀) / ε with hM₃
   have hM₃0 : 0 ≤ M₃ := by
-    have := mul_nonneg (le_max_right B' 0) hlY
     positivity
   set τ := Real.log (3 - w.re) / Real.log (3 - ε / 2) with hτdef
   have hτ0 : 0 ≤ τ := div_nonneg (Real.log_nonneg (by linarith)) hl2.le

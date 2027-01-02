@@ -14,10 +14,8 @@ theorem base (h3 : SmoothNormPolynomialGrowth) (hk1d : InducedSpaceStability) (L
     ∀ x, IsUnitaryGL x → ‖f (x * y) - f x‖ ≤ A * ε * B := by
   obtain ⟨A', hA', hr⟩ := r3' (𝕜 := 𝕜) (n := n) h3 L R 0
   set K : ℝ := (Fintype.card (Fin n × Fin n × Bool) : ℝ) with hK
-  have hK0 : 0 ≤ K := Nat.cast_nonneg _
   refine ⟨K * (n * 2 * A'), by positivity, fun M hM f hf B y ε h0 hn hy hB x hx => ?_⟩
   obtain ⟨Φ, H⟩ := rep_one hf.1
-  have hB0 := derivBound_nonneg₂ hB
   have hnn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   set U := y.val - 1 with hU
   have hsU : ∀ s : ℝ, |s| ≤ 2 → ∀ a b, ‖(s • U) a b‖ ≤ 2 * ε := fun s hs a b => by
@@ -37,7 +35,6 @@ theorem base (h3 : SmoothNormPolynomialGrowth) (hk1d : InducedSpaceStability) (L
     rw [hval s hs, Matrix.add_apply]
     exact (norm_add_le _ _).trans (by linarith [one_le (𝕜 := 𝕜) a b, hsU s hs a b]), hinv s hs a b⟩
   have hd : ∀ s ∈ Set.Icc (0 : ℝ) 1, HasDerivAt (fun u => f (x * gs u)) (li ((gs s)⁻¹.val * U) f (x * gs s)) s := fun s hs => by
-    have hs2 : |s| ≤ 2 := by rw [abs_le]; constructor <;> linarith [hs.1, hs.2]
     have hp : HasDerivAt (fun u : ℝ => vl (x * gs u)) (uv (x.val * U)) s := by
       have h1 : HasDerivAt (fun u : ℝ => uv x.val + u • uv (x.val * U)) (uv (x.val * U)) s := by
         have := ((hasDerivAt_id s).smul_const (uv (x.val * U))).const_add (uv x.val)
@@ -140,7 +137,6 @@ theorem step (h3 : SmoothNormPolynomialGrowth) (hk1d : InducedSpaceStability) (L
     PBk N (fun x : GL (Fin n) 𝕜 => f (x * y) - f x) (A * ε * B) := by
   obtain ⟨A0, hA0, hb⟩ := base (𝕜 := 𝕜) (n := n) h3 hk1d L R
   set K : ℝ := (Fintype.card (Fin n × Fin n × Bool) : ℝ) with hK
-  have hK0 : 0 ≤ K := Nat.cast_nonneg _
   induction N with
   | zero =>
     refine ⟨A0, hA0, fun M hM f hf B y ε h0 hn hy hB w hw x hx => ?_⟩

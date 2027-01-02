@@ -39,7 +39,7 @@ theorem dgp_eq_blk (π : Fˣ) (k : ℕ) :
     · subst h; have := s.isLt; simp only [if_true, initialSegmentUnit, blockEquiv_inl_val]; split_ifs <;> first | rfl | (exfalso; omega)
     · simp [h]
   · by_cases h : s = t
-    · subst h; have := s.isLt; simp only [if_true, initialSegmentUnit, blockEquiv_inr_val]; split_ifs <;> first | rfl | (exfalso; omega)
+    · subst h; simp only [if_true, initialSegmentUnit, blockEquiv_inr_val]; split_ifs <;> first | rfl | (exfalso; omega)
     · simp [h]
 
 theorem theta_diagonalUnits {F' : Type} [Field F'] (c : F →+* F') (d : Fin m → Fˣ) :
@@ -438,7 +438,6 @@ theorem th_main (L : CharactersWithLocalConditions.Fld) [NumberField L] [IsCMFie
   rw [BlockDiagonalTransport.diagonalPowerOnSet_firstS_eq, dgp, BlockDiagonalTransport.theta_diagonalUnits, diagonalUnits_mul, dgp]
   congr 1
   funext i
-  have hr := i.rev.isLt
   have hv : i.rev.val = r - 1 - i.val := by simp [Fin.val_rev]; omega
   simp only [Pi.mul_apply, initialSegmentUnit, hv]
   have := i.isLt

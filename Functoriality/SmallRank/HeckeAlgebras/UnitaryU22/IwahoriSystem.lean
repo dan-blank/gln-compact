@@ -295,8 +295,7 @@ theorem isDom_of_dominant {L' : Level S (TameTaylorWilesSystems.Gv w 4)} {δ : T
 theorem dominant_diagonalPowerOnSet {p : (TameTaylorWilesSystems.Fv w)ˣ} (hp : TameTaylorWilesSystems.Unif p) (m : ℕ) : IsDominantDiagonal₄ (TameTaylorWilesSystems.diagonalPowerOnSet p (TameTaylorWilesSystems.firstS 4 m)) := by
   refine ⟨p, _, ?_, fun i j hij => ?_, rfl⟩
   · rw [hp, ← WithZero.exp_zero]; exact WithZero.exp_lt_exp.2 (by norm_num)
-  · have : i.val ≤ j.val := hij
-    simp only [TameTaylorWilesSystems.firstS, Finset.mem_filter, Finset.mem_univ, true_and]
+  · simp only [TameTaylorWilesSystems.firstS, Finset.mem_filter, Finset.mem_univ, true_and]
     split_ifs <;> omega
 section ops
 variable (hG : LocGlob) (hC : LocComm) (H : Hy D κ e) (hL : IwahoriSystemLevel L D κ) (hw : cP (E := F) w ≠ w) (hZ : w ∉ D.Z)
@@ -373,8 +372,7 @@ theorem op_conj (hZ' : cP (E := F) w ∉ D.Z) {p' : (TameTaylorWilesSystems.Fv (
     · have := (H.ls F w).2.1 p0
       show Valued.v p0 < 1
       rw [← this, hp0, hp, ← WithZero.exp_zero]; exact WithZero.exp_lt_exp.2 (by norm_num)
-    · have a : i.val ≤ j.val := hij
-      have b : ∀ x : Fin 4, x.rev.val = 3 - x.val := fun x => by simp [Fin.rev]
+    · have b : ∀ x : Fin 4, x.rev.val = 3 - x.val := fun x => by simp [Fin.rev]
       simp only [n, TameTaylorWilesSystems.firstS, Finset.mem_filter, Finset.mem_univ, true_and, b]
       split_ifs <;> omega
   refine ⟨_, hd, ?_⟩

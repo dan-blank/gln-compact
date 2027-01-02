@@ -120,7 +120,6 @@ theorem fin2 (ι : Ql l ≃+* ℂ) {Q m : ℕ} {ε : ℤ} {A A' : ℂ} (hl : ¬ 
       rw [(pow_eq_one_iff_of_nonneg (norm_nonneg _) hm.ne').1 nc, mul_one] at nq
       exact nq
   have A0 : ι.symm A ≠ 0 := norm_ne_zero_iff.1 (by rw [nA]; exact one_ne_zero)
-  have ε0 : (ε : Ql l) ≠ 0 := norm_ne_zero_iff.1 (by rw [nε]; exact one_ne_zero)
   refine ⟨nA, ?_⟩
   have C := cong (a := (ε : Ql l) * Q) (b := (ε : Ql l)) (u := ι.symm A) (c := c₀) (m := m) na nε nA ?_ h2
   · rcases C with C | C

@@ -21,7 +21,6 @@ theorem nonneg_of_jInt {j : ℕ} (hj : j.Prime) {x : ℚ} (h : JInt j 0 x) (hx :
   obtain ⟨a, b, b0, hb, e⟩ := h.ne_zero_den
   rw [pow_zero, one_mul] at e
   have hb' : (b : ℚ) ≠ 0 := by exact_mod_cast b0
-  have ha : (a : ℚ) ≠ 0 := by rw [← e]; exact mul_ne_zero hx hb'
   have := padicValRat.mul (p := j) hx hb'
   rw [e, padicValRat.of_int, padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hb] at this
   have h2 : (0 : ℤ) ≤ padicValInt j a := Int.natCast_nonneg _

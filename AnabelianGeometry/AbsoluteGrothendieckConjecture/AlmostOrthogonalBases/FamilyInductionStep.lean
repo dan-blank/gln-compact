@@ -155,8 +155,6 @@ theorem orthogonalization_step : AbsoluteGrothendieck.UniformSenBounds.Core.Almo
       exact Subring.mul_mem _ (hCx x) (Subring.mul_mem _ hd (hb'A a))
     have hA12 : ∀ a, (d • naA b' - Y.dA n d • b') a ∈ S.A n ⊤ := fun a => by
       rw [Pi.sub_apply]; exact sub_mem (hA1 a) (hA2 a)
-    have hdb : ∀ a, (d • b') a ∈ S.A n ⊤ := fun a => by
-      simp only [Pi.smul_apply, smul_eq_mul]; exact Subring.mul_mem _ hd (hb'A a)
     have hsb := mul_nonneg (hsn d) (han b')
     have hlaM : la ≤ M0 := (le_max_left _ _).trans (le_max_left _ _)
     have hC0M : C0 ≤ M0 := le_max_right _ _

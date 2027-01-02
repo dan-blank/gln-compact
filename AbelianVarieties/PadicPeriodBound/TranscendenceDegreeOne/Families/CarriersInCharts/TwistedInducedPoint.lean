@@ -51,7 +51,7 @@ theorem IsLowQuasiInvertible.tame_and_act_reduction_of_isLowQuasiInvertible {t :
   have u : (fun j => PeriodBoundConeSystems.up (ci (fun _ => 𝓞 K) t j)) = ci (ConstantFieldFamily K) t := funext fun j => ci_map _ _
   have hs : ∀ᶠ j in c.UU, HasEntriesOfHouseLe ((|C| + 1) * De.WindowHeight v j) (ci (fun _ => 𝓞 K) t j) := h.mono fun j h y x σ => le_trans (le_of_eq ((congrArg _ (eq_intCast ((σ.comp (algebraMap (𝓞 K) K)).comp (Int.castRingHom _)) _)).trans (Complex.norm_intCast _)))
     ((h y x).trans (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (by linarith [le_abs_self C]) (p j))))
-  have T := E.low _ _ (fun j => (c.heightBound_admissible _ j).trans (le_mul_of_one_le_left (p j) (by simp))) (squeeze_zero' (.of_forall fun j => div_nonneg (by have := p j; positivity) (p' j).le)
+  have T := E.low _ _ (fun j => (c.heightBound_admissible _ j).trans (le_mul_of_one_le_left (p j) (by simp))) (squeeze_zero' (.of_forall fun j => div_nonneg (by positivity) (p' j).le)
     ((L.and c.τ_pos).mono fun j a => (div_le_div_iff₀ (p' j) (Nat.cast_pos.2 a.2)).2 (by rw [mul_assoc]; gcongr; simpa using a.1))
     ((tendsto_natCast_atTop_atTop.comp c.τ_top).const_div_atTop (|C| + 1))) (u ▸ q) hs
   simp only [PeriodBoundConeSystems.up, ci_map] at T

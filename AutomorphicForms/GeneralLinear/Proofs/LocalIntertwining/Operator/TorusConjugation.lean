@@ -23,7 +23,6 @@ theorem simpleRootElement_val (i : ℕ) (y : R) : (uI i y : GL (Fin n) R).val = 
 
 theorem simpleRootElement_unipotent (i : ℕ) (y : R) : Uni (uI i y : GL (Fin n) R) := by
   intro a b hab
-  have : b.val ≤ a.val := hab
   rw [simpleRootElement_val, of_apply]
   split_ifs with h1 h2
   · rfl
@@ -134,7 +133,6 @@ theorem conj_uni {i : ℕ} (hi : i + 1 < n) (z : GL (Fin n) R) (hz : Uni z) (h0 
   by_cases e : a = b
   · subst e; rw [if_pos rfl, hz _ _ le_rfl, if_pos rfl]
   rw [if_neg e]
-  have e' : a.val ≠ b.val := fun h => e (Fin.ext h)
   by_cases h1 : a.val = i + 1 ∧ b.val = i
   · have ea : a = ⟨i + 1, hi⟩ := Fin.ext h1.1
     have eb : b = ⟨i, by omega⟩ := Fin.ext h1.2

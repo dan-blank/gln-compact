@@ -39,8 +39,7 @@ theorem l4b {C : Const p} {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k]
       have h2 := Finset.sum_range_id_mul_two C.N
       have h3 : (∑ i ∈ Finset.range C.N, (i : ℤ)) * 2 = (C.N : ℤ) * ((C.N : ℤ) - 1) := by
         rw [show C.N - 1 = 2 * C.b by simp [Const.N]] at h2
-        have h4 := congrArg (Nat.cast : ℕ → ℤ) h2
-        push_cast [Const.N] at h4 ⊢
+        push_cast [Const.N]
         linarith
       simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
       simp only [Const.N] at h3 ⊢
@@ -115,15 +114,11 @@ theorem l4b {C : Const p} {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k]
   rw [← pow_mul, show s.card * 2 * C.N = 2 * C.N * s.card by ring, pow_mul, hrN, ← pow_mul,
     ← zpow_natCast, ← zpow_natCast, ← zpow_mul, zpow_lt_zpow_iff_right₀ (by exact_mod_cast (Fact.out : p.Prime).one_lt)]
   have f0 : (0 : ℤ) < f := by exact_mod_cast hf.1
-  have c0' : (0 : ℤ) < s.card := by exact_mod_cast c0
   have cN' : (s.card : ℤ) < C.N := by exact_mod_cast cN
   have κ0 : (0 : ℤ) < C.κ := by exact_mod_cast C.κ_pos
   have P : (0 : ℤ) < f * (C.κ * s.card * (C.N - s.card)) * C.N := by
-    have : (0 : ℤ) < C.N - s.card := by omega
-    have : (0 : ℤ) < C.N := by omega
     positivity
   have Q : (0 : ℤ) ≤ f * w * (C.N - s.card) := by
-    have : (0 : ℤ) ≤ (C.N : ℤ) - s.card := by omega
     positivity
   push_cast at P Q ⊢
   nlinarith

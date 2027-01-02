@@ -62,7 +62,6 @@ theorem factor_bound (unr : UnitaryLift.Unr k) (so : SimpleTraceFormula.Soft k (
     (ArtinGaloisProofs.CoefficientPlaceEmbedding.int_integralGLSubgroup (completionExtension₂ τ) (valued_le_one_iff_norm_completionExtension_le_one τ) _ (mul_mem (inv_mem hgm) hx))
     (ArtinGaloisProofs.CoefficientPlaceEmbedding.int_integralGLSubgroup (completionExtension₂ τ) (valued_le_one_iff_norm_completionExtension_le_one τ) _ (mul_mem hy hgm)) i j).trans (le_of_eq ?_)
   · intro r r' hrr'
-    have hle := Fin.le_def.1 hrr'
     simp only [hnu]
     refine zpow_le_zpow_right₀ (one_le_inv₀ hπ0 |>.2 hπlt.le) ?_
     split_ifs <;> omega

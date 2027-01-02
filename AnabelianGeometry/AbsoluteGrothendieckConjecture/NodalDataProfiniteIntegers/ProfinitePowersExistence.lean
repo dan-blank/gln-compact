@@ -23,12 +23,9 @@ theorem isLevelwisePow_natCast (y : F) (c : ℕ) : isLevelwisePow y c (y ^ c) :=
 
 theorem isLevelwisePow_add {y w w' : F} {u u' : ProfiniteInt₂} (h : isLevelwisePow y u w) (h' : isLevelwisePow y u' w') : isLevelwisePow y (u + u') (w * w') := by
   intro N m hN ho hm
-  have := mul_mem (mul_mem (hN.conj_mem _ (h' N m hN ho hm) w) (h N m hN ho hm |> fun a => a))
-    (hN.conj_mem _ (one_mem N) 1)
   have e1 := pow_mul_inv_pow_mem_of_modEq hN hm (profiniteInt_residue_add_modEq u u' m).symm
   have e2 := hN.conj_mem _ (h' N m hN ho hm) w
   have e3 := h N m hN ho hm
-  have e4 := mul_mem (mul_mem e2 e3) (hN.conj_mem _ (one_mem N) 1)
   have : w * w' * (y ^ ex (u + u') m)⁻¹ = (w * (w' * (y ^ ex u' m)⁻¹) * w⁻¹) * (w * (y ^ ex u m)⁻¹) *
       (y ^ (ex u m + ex u' m) * (y ^ ex (u + u') m)⁻¹) * ((y ^ ex (u + u') m) * ((y ^ (ex u m + ex u' m))⁻¹ *
         y ^ ex u m * y ^ ex u' m) * (y ^ ex (u + u') m)⁻¹) := by

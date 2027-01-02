@@ -79,7 +79,6 @@ theorem subdisc_trace_dichotomy (b2 : B2) {σ m} (km : subdiscGaloisCompatible A
   let w : AnalyticFunctionAlgebra₂ p ⊤ := ⟨_, H.W (x i)⟩ - 1
   let q := subdiscQuotientMap A ⊤
   have q0 : ∀ φ, q φ = 0 ↔ ∀ ψ, A.KillsWeightOneKernel ψ → φ.1 ψ = 0 := subdiscQuotientMap_eq A ⊤
-  have pr : ∀ {f g}, q (f * g) = 0 → q f ≠ 0 → q g = 0 := fun z n => (mul_eq_zero.1 ((map_mul q _ _).symm.trans z)).resolve_left n
   have w0 : q w ≠ 0 := fun z => d0.elim fun ξ k => k.2 (sub_eq_zero.1 ((q0 _).1 z ξ k.1))
   have d2 : q δ ≠ 0 := fun z => d1.elim fun ξ k => k.2 ((q0 _).1 z ξ k.1)
   have am : ∀ g g', (a g).map q * (a g').map q = q (w ^ 2) • (a (g * g')).map q := fun g g' => by

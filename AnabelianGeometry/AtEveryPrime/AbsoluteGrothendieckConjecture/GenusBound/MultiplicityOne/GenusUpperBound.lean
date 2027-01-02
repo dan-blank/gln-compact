@@ -103,9 +103,6 @@ theorem towerGenusLe_of_hyperplaneSpan_of_clifford_atEveryPrime (h : InAtEveryPr
     have : Finite (X.F ⧸ M.V) := Subgroup.quotient_finite_of_isOpen M.V hV
     exact Nat.pos_of_ne_zero Subgroup.index_ne_zero_of_finite
   rw [hRH X A T M.V N c t hF hV hD, ← hcard] at d6
-  have d9 : (hfin.toFinset.card : ℤ) + 2 * M.V.index ≤ M.V.index * (2 * X.g + X.n) := by
-    have : hfin.toFinset.card + 2 * M.V.index ≤ M.V.index * (2 * X.g + X.n) := by omega
-    exact_mod_cast this
   have d10 : 2 * (FunctionFieldAdelesRiemannRoch.gen (Qb p) (T.M ⊤) : ℤ) - 2 + X.n ≤ 2 * X.g + X.n - 2 :=
     le_of_mul_le_mul_left (a := (M.V.index : ℤ)) (by linarith) (by exact_mod_cast hi)
   omega

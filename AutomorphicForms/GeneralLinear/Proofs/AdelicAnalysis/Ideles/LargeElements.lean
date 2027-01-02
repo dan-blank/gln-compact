@@ -55,7 +55,6 @@ theorem inf_inv (C c : ℝ) (x y : EE k) (hxy : x * y = 1) (hx : ‖x‖ ≤ C) 
   refine Finset.sup'_le _ _ fun w _ => ?_
   have h1 : normAtPlace w x * normAtPlace w y = 1 := by rw [← map_mul, hxy, map_one]
   have hg := min_exp_div_PB_le_normAtPlace C c x hx hN w
-  have hpos : 0 < normAtPlace w x := hβ.trans_le hg
   rw [eq_inv_of_mul_eq_one_right h1]
   exact inv_anti₀ hβ hg
 

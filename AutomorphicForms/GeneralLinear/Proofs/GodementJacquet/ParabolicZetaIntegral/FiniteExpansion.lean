@@ -64,10 +64,7 @@ theorem expand {n : ℕ} {H : Type} [Group H] (j : GL (Fin n) K →* H) (Θ : H 
     rw [Finset.sum_mul]
     refine Finset.sum_congr rfl fun q _ => ?_
     ring
-  · have hx : ¬ IsUnit (of (of.symm (of p * κ.val))) := by
-      rw [Equiv.apply_symm_apply, isUnit_iff_isUnit_det, Matrix.det_mul, IsUnit.mul_iff, ← isUnit_iff_isUnit_det]
-      exact fun h => hp h.1
-    unfold zf ex0
+  · unfold zf ex0
     simp [dif_neg hp]
 
 end

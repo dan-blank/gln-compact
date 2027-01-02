@@ -65,7 +65,6 @@ theorem bad_stable (g : GlobalChoices k) (n : ℕ) (s s' : g.RationalSymmetricSp
     rw [back hvu hm, smul_smul, inv_mul_cancel₀ hz0, one_smul]
   have hzi : z⁻¹ * σ z⁻¹ = 1 := by
     rw [map_inv₀, hσ, ← mul_inv, hz, inv_one]
-  have hzσ : z * σ z = 1 := by rw [hσ]; exact hz
   refine ⟨fun h1 => hs.1 ?_, fun r hr h2 => hs.2 r hr ?_⟩
   · obtain ⟨u₁, v₁, z₁, hu₁, hvu₁, hz₁, he₁⟩ := h1
     rw [hcb] at he₁

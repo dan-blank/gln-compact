@@ -11,7 +11,6 @@ variable {k : Type} [Field k] [NumberField k] {i l n j : ℕ}
 
 theorem mul_pow_mul_inv_pow_le_of_two_le (c0 c1 L h : ℝ) (B s m : ℕ) (h0 : 0 ≤ c0) (h1 : 0 ≤ c1) (hL : 2 ≤ L) (hh1 : 1 ≤ h) (hle : h ≤ c1 * L) :
     (c0 * L) ^ B * (L ^ (B + s + m))⁻¹ ≤ c0 ^ B * c1 ^ s * (2 ^ m)⁻¹ * (h ^ s)⁻¹ := by
-  have Lp : 0 < L := by linarith
   have hp : 0 < h := by linarith
   have e : (c0 * L) ^ B * (L ^ (B + s + m))⁻¹ = c0 ^ B * (L ^ s)⁻¹ * (L ^ m)⁻¹ := by
     rw [mul_pow, pow_add, pow_add]; field_simp

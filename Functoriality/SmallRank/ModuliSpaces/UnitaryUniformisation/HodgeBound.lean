@@ -94,7 +94,6 @@ theorem glob_apply (m : Y ⟶ Sp A) (V : Y.Opens) (r : A) :
 
 theorem eval_glob (m : Y ⟶ Sp A) (V : Y.Opens) (x : Sp T ⟶ Y) (h : ⊤ ≤ x ⁻¹ᵁ V) (φ : A →+* T)
     (hx : x ≫ m = spm φ) (r : A) : evalAt x V h (glob m V r) = φ r := by
-  have h' : ⊤ ≤ (spm φ) ⁻¹ᵁ (⊤ : (Sp A).Opens) := top_le _ _
   have h'' : ⊤ ≤ (x ≫ m) ⁻¹ᵁ (⊤ : (Sp A).Opens) := top_le _ _
   rw [glob_apply, ← evalAt_comp x m (top_le m V) h h'']
   have : ∀ (y : Sp T ⟶ Sp A) (_ : y = spm φ) (hy : ⊤ ≤ y ⁻¹ᵁ (⊤ : (Sp A).Opens)),
@@ -322,7 +321,6 @@ theorem phiHb (pd : PhiData) (wd : PullbackValueWellDefined) : PhiHodgeBound := 
   set Q : ℝ := 1 + ∑ t ∈ S.image (chartSectionsBaseChangeMap u a), ‖evalAt _ _ h t‖ with hQ
   set P : ℝ := 1 + ∑ s ∈ S, ‖evalAt _ _ h (chartSectionsBaseChangeMap u a s)‖ with hP
   have hQ0 : 0 ≤ ∑ t ∈ S.image (chartSectionsBaseChangeMap u a), ‖evalAt _ _ h t‖ := Finset.sum_nonneg fun _ _ => norm_nonneg _
-  have hQ1 : 1 ≤ Q := le_add_of_nonneg_right hQ0
   have hP1 : 1 ≤ P := le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => norm_nonneg _)
   have hPQ : P ≤ (1 + (S.card : ℝ)) * Q := by
     have h1 : ∑ s ∈ S, ‖evalAt _ _ h (chartSectionsBaseChangeMap u a s)‖ ≤ ∑ _s ∈ S, Q := Finset.sum_le_sum fun s hs => by

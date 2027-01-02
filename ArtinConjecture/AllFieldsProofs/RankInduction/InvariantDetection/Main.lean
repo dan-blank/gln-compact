@@ -208,7 +208,6 @@ theorem main (h : IsBase A 𝔶) (C : Cut n) (X : Finset D.K.Prime) (S₀ : A.Le
     · obtain ⟨hA, m, hm⟩ := cob w hT hw
       have hD : (g : 𝔾 p) ∈ w.D := Place.I_le_D _ hgw
       rw [hm g hD, sub_eq_zero]
-      have e : ρ₁ g = 1 := hρ₁.unr g ⟨w, hw, hgw⟩
       have e' : ρ₁ g⁻¹ = 1 := hρ₁.unr g⁻¹ ⟨w, hw, w.I.inv_mem hgw⟩
       refine dotProduct_eq _ _ fun a => ?_
       rw [tate_dot (split w hA g hD), MatRep.lin_apply, e', one_mulVec]

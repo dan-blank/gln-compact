@@ -345,7 +345,6 @@ theorem convolutionOperator_transport_eq_smul (Θ : G ≃ₜ* G') (φ : G →* G
   have cφ : Continuous φ := by
     have : (φ : G → G') = Θ := funext hφ
     rw [this]; exact Θ.continuous
-  have sφ : Function.Surjective φ := fun y => ⟨Θ.symm y, by rw [hφ]; simp⟩
   have hs' : SymplecticTransfer.Smooth (ρ.π.comp φ) := fun ξ => (hs ξ).preimage cφ
   have : (μ.map Θ).IsHaarMeasure := Θ.toMulEquiv.isHaarMeasure_map μ Θ.continuous Θ.symm.continuous
   have hc : μ.map Θ = Measure.haarScalarFactor (μ.map Θ) μ' • μ' := Measure.isMulLeftInvariant_eq_smul _ _

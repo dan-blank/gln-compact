@@ -15,7 +15,6 @@ theorem main : WeightedSupNormZetaIntegralBound := by
   set D : ℝ := ((n.factorial : ℝ) ^ dd 𝕜) ^ (σ - ((n : ℝ) + 1) / 2) with hD
   set Q : ℕ := ⌈((n * dd 𝕜 : ℕ) : ℝ) * (σ - ((n : ℝ) + 1) / 2)⌉₊ with hQ
   set P0 : ℕ := Module.finrank ℝ (Mx n 𝕜) + 1 with hP0
-  have hD0 : 0 ≤ D := by positivity
   refine ⟨Q + P0, (D * ∫ x : Mx n 𝕜, (P x ^ P0)⁻¹ ∂muM μ n n) ^ Fintype.card ι, fun Ψ m B K hΨ hm hB hK s hs => ?_⟩
   have hK0 : 0 ≤ K := (norm_nonneg _).trans (hK 1)
   have hB0 : ∀ i, 0 ≤ B i := fun i => (by positivity : (0 : ℝ) ≤ ‖Ψ i 0‖ * (1 + ‖(0 : Mx n 𝕜)‖) ^ (Q + P0)).trans (hB i 0)

@@ -125,9 +125,7 @@ theorem dominance_of_unit_leading_minors {G r H : ℕ} (hG : r ≤ G) (hH : r �
       refine (mul_le_of_le_one_right (zpow_pos (residueCard_pos₃ w) _).le ((mem_integralGLSubgroup.1 hu).1 a b)).trans
         (zpow_le_zpow_right₀ (one_lt_residueCard₇ w).le ?_)
       have h3 : H * (a : ℕ) + H ≤ H * (b : ℕ) := (Nat.mul_succ H a).symm.le.trans (Nat.mul_le_mul_left H hab)
-      have : ((H * (a : ℕ) + H : ℕ) : ℤ) ≤ ((H * (b : ℕ) : ℕ) : ℤ) := by exact_mod_cast h3
       simp only [Pi.neg_apply, ap]
-      push_cast at this
       omega
   refine ⟨_, inv_mem hj1, d, hdiag, _, hj2, ?_⟩
   have hc : dg d * tμ N w (ap G) = tμ N w (ap G) * dg d := by

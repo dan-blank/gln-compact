@@ -191,7 +191,6 @@ theorem exists_touch (h : Bump ψ) (L K : ℕ) : ∃ (J N : ℕ) (β : Vec n →
     obtain ⟨c, -, a⟩ := exists_small h a (3 + J)
     obtain ⟨c', -, b⟩ := exists_small bβ b (3 + J)
     exact ⟨max r r', by positivity, max c c', a.mono le_rfl (by simp) (by simp), b.mono le_rfl (by simp) (by simp)⟩
-  have c0 := sm₁.nonneg
   have J1 : (1 : ℝ) ≤ J ^ (N + 1) := one_le_pow₀ (by exact_mod_cast (by omega : 1 ≤ J))
   refine ⟨J, N + 1, β, ρ + 1, bβ, by linarith, ?_⟩
   filter_upwards [eventually_ge_atTop 15, eventually_ge_atTop (2 * C), eventually_ge_atTop (((N + 1 : ℕ) : ℝ) * J), eventually_ge_atTop (2 ^ (N + 1) * c₀),

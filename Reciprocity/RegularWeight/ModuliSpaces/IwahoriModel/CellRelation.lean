@@ -266,7 +266,7 @@ theorem FrobeniusReducedCount.exists_connected_line_of_integral_degree (D : Tors
   have key : ∀ (α β : Fin N → Ew k w) (lα lβ : Fin N), α ∈ M.W v p → β ∈ M.W v p → α lα = 1 → β lβ = 1 →
       IsIntegralVector₆ α → IsIntegralVector₆ β → (∀ l, lα < l → Valued.v (α l) < 1) → lα < lβ → False := by
     intro α β lα lβ hα hβ h1 h1' hiα hiβ hlt hl
-    have hm : lα.val < N - 1 := by have := lβ.isLt; have : lα.val < lβ.val := hl; omega
+    have hm : lα.val < N - 1 := by omega
     have hx : ((t • α : Fin N → Ew k w) : TorsionPointQuotient k w N) ∈ TorsionFlagSubgroup k w N (lα.val + 1) :=
       FrobeniusReducedCount.mem_hf ht hiα _ fun l hl' => hlt l (by show lα.val < l.val; omega)
     have hx' : ((t • β : Fin N → Ew k w) : TorsionPointQuotient k w N) ∈ TorsionFlagSubgroup k w N N :=

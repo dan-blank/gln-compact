@@ -491,7 +491,6 @@ theorem dvdAt_of_invariant {ψ : F.G → ℤ_[p]} (hψ : ψ ∈ T.homs ℤ_[p]) 
     obtain ⟨z, rfl⟩ := Ideal.mem_span_singleton.1 hz
     rw [← kerπ, RingHom.mem_ker] at hy
     exact ⟨push W π s, fun h => hs ((mem s).1 h), push W π z, by rw [← map_mul, ← e, map_add, hy, zero_add, map_mul]⟩
-  have hP : ∀ x : Iwasawa W G, x ∈ Q.comap red ↔ red x ∈ Q := fun _ => Iff.rfl
   have : (Q.comap red).IsPrime := Ideal.comap_isPrime _ _
   have hp0 : (p : Iwasawa W G) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne p)
   have eqφ {a b : Iwasawa W T.LevelClassGroup} (h : a - b ∈ ArtinAllFields.BaseChange₃.fib T W) : φ a = φ b := by

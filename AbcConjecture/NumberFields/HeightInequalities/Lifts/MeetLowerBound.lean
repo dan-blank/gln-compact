@@ -73,13 +73,11 @@ theorem leMeet : LeMeet := by
     refine (mod_fano hr.eqv (le_iff.1 hle) uAE uD' wrap (by linarith)).trans ?_
     have card : Real.log (Fintype.card (ZMod (p ^ j))) ≤ J := by
       rw [ZMod.card, Nat.cast_pow, Real.log_pow]
-      have := Real.log_nonneg (Nat.one_le_cast.2 (Fact.out : p.Prime).one_lt.le)
       calc (j : ℝ) * Real.log p ≤ n * Real.log p := by gcongr
         _ ≤ J := hlog.trans htJ
     have le : √(Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * Real.log (Fintype.card (ZMod (p ^ j)))) ≤
         √(Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J) := by
       gcongr
-    have l0 : (0 : ℝ) ≤ l := l.coe_nonneg
     nlinarith [Real.sqrt_nonneg (Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J)]
   have nD := hr.inN D uD
   have c2 : r (fun ω => D ω + κ (Wv ω)) ⊞₂ (a ⊞₂ F) = (r D ⊞₂ a) ⊞₂ F := by

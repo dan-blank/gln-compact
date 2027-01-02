@@ -143,7 +143,6 @@ lemma diff_eq (a : ℕ) (T : ℂ → ℂ) (j n : ℕ) (hn : 1 ≤ n) :
   | succ j ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', fwdDiff, ih _ hn, ih _ (by omega), DD]
     have hn0 : (n : ℂ) ≠ 0 := by exact_mod_cast (by omega : n ≠ 0)
-    have ha0 : (n : ℂ) + a ≠ 0 := by exact_mod_cast (by omega : n + a ≠ 0)
     congr 2
     push_cast
     field_simp
@@ -420,12 +419,6 @@ theorem integ (P : ℚ[X][X]) (t0 : ℚ) (δ : ℕ) (hδ : ∀ k, (P.coeff k).na
   refine ⟨M, hM0, fun n hn y hy hl => ?_⟩
   set a : ℚ := t0 + 1 / (n : ℚ) with ha
   set c : ℚ := ((t0.den * n : ℕ) : ℚ) ^ δ * M with hc
-  have hn0 : (n : ℚ) ≠ 0 := by exact_mod_cast (by omega : n ≠ 0)
-  have hv0 : (t0.den : ℚ) ≠ 0 := by exact_mod_cast t0.den_ne_zero
-  have hM0' : (M : ℚ) ≠ 0 := by exact_mod_cast hM0.ne'
-  have hc0 : c ≠ 0 := by
-    rw [hc]; push_cast
-    exact mul_ne_zero (pow_ne_zero _ (mul_ne_zero hv0 hn0)) hM0'
   set f := P.map (evalRingHom a) with hf
   have hlift : C c * f ∈ lifts (Int.castRingHom ℚ) := by
     rw [lifts_iff_coeff_lifts]

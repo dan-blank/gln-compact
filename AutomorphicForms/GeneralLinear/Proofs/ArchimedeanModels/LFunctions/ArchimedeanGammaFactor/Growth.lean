@@ -15,7 +15,6 @@ theorem mul_cexp_div_cexp_mul_cexp_eq (b c0 v s : ℂ) (L c : ℝ) (h0 : c0 ≠ 
     simp only [Complex.add_im, Complex.ofReal_re, Complex.ofReal_im, Complex.mul_im, Complex.I_re, Complex.I_im]
     push_cast; ring
   rw [e]
-  have := Complex.exp_ne_zero (s * L)
   field_simp
 
 theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → TwistedBumpIsFourierTransform → MellinZetaFunctionalEquation → MellinRatioVerticalStripGrowth := by

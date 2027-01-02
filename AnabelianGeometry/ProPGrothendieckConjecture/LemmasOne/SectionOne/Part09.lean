@@ -31,7 +31,6 @@ theorem exists_norm_le_notMem_finiteDimensional (W : Submodule ℚ_[l] ℂ_[l]) 
   by_contra hc
   push_neg at hc
   have hl : (1 : ℝ) < l := one_lt_prime_cast
-  have hl0 : (0 : ℝ) < l := by linarith
   have hex : ∀ n : ℕ, ∃ z : ℂ_[l], z ^ (n + 1) = l := fun n => IsAlgClosed.exists_pow_nat_eq _ (Nat.succ_pos n)
   choose u hu using hex
   have hw : ∀ n, ‖(l : ℂ_[l]) ^ 2 * u n‖ ≤ ((l : ℝ) ^ 2)⁻¹ := fun n => by

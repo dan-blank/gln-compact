@@ -210,7 +210,6 @@ theorem exists_uni' [IsLocalRing R] [IsDomain R] {D : Type} [Group D] {t : Fin n
   obtain ⟨c', hc', hcc', hc'c⟩ := tri_inverse hc hcu
   obtain ⟨k', hk', hkk', hk'k⟩ := tri_inverse hkU.1 fun i => by rw [hkU.2]; exact isUnit_one
   have oc : Ot.of t c * Ot.of t c' = 1 := by rw [← Ot.of_algebraMul, triangularAlgebraMul_eq_mul_of_triangular t hc hc', hcc', Ot.of_one]
-  have oc' : Ot.of t c' * Ot.of t c = 1 := by rw [← Ot.of_algebraMul, triangularAlgebraMul_eq_mul_of_triangular t hc' hc, hc'c, Ot.of_one]
   have ok : Ot.of t k * Ot.of t k' = 1 := by rw [← Ot.of_algebraMul, triangularAlgebraMul_eq_mul_of_triangular t hkU.1 hk', hkk', Ot.of_one]
   have ok' : Ot.of t k' * Ot.of t k = 1 := by rw [← Ot.of_algebraMul, triangularAlgebraMul_eq_mul_of_triangular t hk' hkU.1, hk'k, Ot.of_one]
   have huc : u * Ot.of t c = Ot.of t k := by simp [k]

@@ -103,8 +103,6 @@ theorem detOK_of_ofSum (hw : AutomorphicRepresentation.WellDefined r) (hfl : Aut
       exact Finset.prod_eq_one fun i _ => (hk i).2 y
   obtain ⟨g, πg, hg1, hgs, hπg, hχg⟩ := char_rep hex _ hK
   obtain ⟨η, hη⟩ := ex_theta hw hfl hsat hL hbr hπg
-  have hdg := det_form hfl hmo hbr hL hη hπg hχg
-  have hn1 : η.n = 1 := hη.1.symm.trans hg1
   let y : ℝ := ∑ i, ((θ i).n : ℝ) * S.x i
   let S' : RamanujanSelberg.RealIsobaricSum F := { r := 1, f := fun _ => g, x := fun _ => y }
   obtain ⟨ω, hω⟩ := sum_ex hop S' (fun _ => η) (fun _ => hη)

@@ -356,7 +356,6 @@ theorem typeAt (hs : LocStr) (R : UnitaryCohomologyData F E q N m) (σ : Aco E q
   have hζ1 : ζ ≠ 1 := fun e => r2 (by simpa [ζ] using congrArg Units.val e)
   refine ⟨R.D.j R.w₀, hl, fun z c hc => ?_⟩
   obtain ⟨b, hb⟩ := hc
-  have hb' : c.val < b.val := hb
   obtain ⟨u, hu, hy⟩ := hok.fs.1.cusp (yChar _ ζ hζ) (yChar_ne _ ζ hζ hζ1) z (c.val + 1) (by omega)
     (by have := b.2; omega)
   have hm : R.D.j R.w₀ u.1 ∈ R.Y.L.K := by

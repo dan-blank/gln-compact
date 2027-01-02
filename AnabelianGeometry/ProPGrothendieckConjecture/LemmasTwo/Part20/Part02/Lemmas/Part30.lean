@@ -47,7 +47,6 @@ theorem valuesVaryContinuously_holds : ValuesVaryContinuously := by
   have hE : ∀ t, A.IsPadicClass p (E t) := fun t => (sp _).2 (Submodule.subset_span ⟨t, rfl⟩)
   choose Φ hΦ using fun i t => exists_Lz_of_Zo (zf i).1 (hE t)
   have p1 := k1_p1 (p := p)
-  have p0 : (0 : ℝ) < p := one_pos.trans p1
   have ct : ∀ i, ∃ δ > 0, ∀ y, ‖y - (d i).z‖ ≤ δ → ‖ser (d i).φ y - ser (d i).φ (d i).z‖ ≤ ((p : ℝ) ^ (k + 1))⁻¹ := fun i => by
     obtain ⟨L, n, -⟩ := Lz_and_norm_le_and_Sz_of_Zo hp (zf i).1
     have r0 : 0 < ‖(d i).ρ‖ := norm_pos_iff.2 L.2.1.2.2.2.1.1

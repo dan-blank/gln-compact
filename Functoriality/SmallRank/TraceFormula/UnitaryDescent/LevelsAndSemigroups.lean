@@ -135,7 +135,7 @@ theorem sgT : Sg L (ΛT Z T) ∧ ∀ x ∈ ΛT Z T, χT Z T z x ≠ 0 ∧ χT Z 
   · obtain ⟨x, hx, e⟩ := ex_T (Z := Z) T fun v => UnitaryIwahoriSubgroup.dT fun i => -(i : ℕ)
     refine ⟨x, hx, fun v => ?_⟩
     rw [e]; split_ifs
-    exacts [UnitaryIwahoriSubgroup.diagonalTorus_mem_of_strictAnti v.2 fun a b l => by have := Fin.lt_def.1 l; beta_reduce; omega, rfl]
+    exacts [UnitaryIwahoriSubgroup.diagonalTorus_mem_of_strictAnti v.2 fun a b l => by beta_reduce; omega, rfl]
   · have a := hx.2 v; have b := hy.2 v
     split_ifs at a b ⊢
     · rw [map_mul]; exact UnitaryIwahoriSubgroup.mul_mem_Λ v.2 hn a b
@@ -346,7 +346,7 @@ theorem giG (hL : InertPointwiseMatching) (hM : InertHeckeMultiplicativity) (hE 
 omit h1 h2 in
 theorem ldI (hM : InertHeckeMultiplicativity) (hE : UnitaryLift.Unr E) (hn : 1 ≤ n) {v : V E} (hv : ¬ Split v) (z : Fin n → ℂˣ) :
     StableSemigroupData (IwH n v) (ΛI n v) (chT (uEig z)) where
-  ne := ⟨_, UnitaryIwahoriSubgroup.diagonalTorus_mem_of_strictAnti hv (f := fun i => -(i : ℕ)) fun a b l => by have := Fin.lt_def.1 l; simp only; omega⟩
+  ne := ⟨_, UnitaryIwahoriSubgroup.diagonalTorus_mem_of_strictAnti hv (f := fun i => -(i : ℕ)) fun a b l => by simp only; omega⟩
   kind _ h := h
   mul t h t' h' := ⟨UnitaryIwahoriSubgroup.mul_mem_Λ hv hn h h', ((UnitaryIwahoriSubgroup.torusCharacter_mul_and_exists_coordinate hv hn).1 _ h _ h').2.2 _ (uEig_ne _)⟩
   st t h := ⟨((hM E n v hE hv hn).2.2.2.2.2 _ _ _ h h).2.1, torusCharacter_star_inv hv hn z h, torusCharacter_ne_zero _ _⟩

@@ -63,7 +63,7 @@ theorem vanishes {α : Fin (k + 1) → K⸨X⸩} (hα : ∀ n, Deep a (α n)) (r
       refine (key n₀).symm.trans (Eq.trans (.symm ?_) this)
       refine Fintype.sum_eq_single n₀ fun n hn => (key n).trans ?_
       obtain h | h := lt_or_gt_of_ne hn
-      exacts [(low n h).mul (hm _) t (by omega), (hα n).mul (ih _ (by have : n₀.1 < n := h; omega)) t ht]
+      exacts [(low n h).mul (hm _) t (by omega), (hα n).mul (ih _ (by omega)) t ht]
   have all (r : ℕ) : ∀ n, Deep (c + c' + r) ((dx e)^[n] y ⬝ᵥ v) := by
     induction r with
     | zero => exact fun n => (decay n).mono (by omega)

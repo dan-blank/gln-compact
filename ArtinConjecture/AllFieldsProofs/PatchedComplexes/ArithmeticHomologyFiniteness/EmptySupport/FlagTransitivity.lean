@@ -152,7 +152,6 @@ theorem col_bij {T : Finset ℕ} (hT : ∀ d ∈ T, d ≤ N) :
     have c' := carry_of h'
     have mem : γ ∈ flagStabilizer (standardFlagOfType N T) := by
       refine mem_flagStabilizer.2 fun E hE => ?_
-      obtain ⟨u, hu⟩ := List.exists_mem_of_ne_nil s ne
       have ne' : s.map ((pSys X S π (shT T) fun _ => False).act γ) ≠ [] := by simpa using ne
       refine End.eq_of_shares ne' (shares_move' (fun v hv => c v hv hE) γ) (fun v hv => c' v hv hE) (finrank_move γ E)
     exact ⟨⟨γ, mem⟩, rfl⟩

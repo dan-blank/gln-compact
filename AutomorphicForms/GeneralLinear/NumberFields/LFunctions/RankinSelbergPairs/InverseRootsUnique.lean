@@ -14,7 +14,6 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.LanglandsGroup
 
 theorem RootsUnique.power {Q : ℝ} (p1 : 1 < Q) {β : Multiset ℂ} (h : HasHalfIntegralWeights Q β) (k : ℕ) : ∫ c, (β.map (sp Q k c)).sum ∂ν (Q ^ (-(k : ℝ) / 2)) = (β.map (· ^ k)).sum := by
   have e : ∀ f : ℂ → ℂ, (β.map f).sum = ∑ z : β, f z := fun f => by rw [← Multiset.map_univ]; rfl
-  have := continuous_spinChar
   simp only [e, sp]
   rw [integral_finsetSum _ fun _ _ => Continuous.integrable_of_hasCompactSupport (by fun_prop) (.of_compactSpace _)]
   refine Finset.sum_congr rfl fun z _ => ?_

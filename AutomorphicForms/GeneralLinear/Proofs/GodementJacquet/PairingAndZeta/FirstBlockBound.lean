@@ -71,7 +71,6 @@ theorem firstBlock_integrand_bound (hb : ConverseTheoremPreliminaries.St_base) (
     have := hPP.2.1 (transposeInverse₃ γ) 1 (bl a d * X)
     rw [← this, map_one, ← mul_assoc, ← (hbl (Ad k) i l).mul.2, one_mul, e2]
   set H := hh (rat γ * transposeInverse₃ a)
-  have hH : 1 ≤ H := ((hht k i).one _).1
   have hd : 1 ≤ hh d := ((hht k l).one _).1
   have hX : 1 ≤ hh X := ((hht k (i + l)).one _).1
   have hTh : ‖Θ (bl a d * X)‖ ≤ CΘ * ((i + 1) * hh d * hh X) ^ r * H ^ r := by

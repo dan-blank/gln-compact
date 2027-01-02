@@ -206,7 +206,6 @@ theorem eig_lift {ι : Type*} [Fintype ι] (S : β → Matrix ι ι L) (hS : ∀
       · subst hi; simp [ext, hr0']
       · simp [ext, pr, hi]
     have hprh : ∀ a : L, pr (a • h) = 0 := fun a => by funext i; simp [pr, hr0']
-    have hpra : ∀ x y, pr (x + y) = pr x + pr y := fun x y => by funext i; simp [pr]; ring
     have hprb : ∀ x y, pr (x - y) = pr x - pr y := fun x y => by funext i; simp [pr]; ring
     have hc' : ∀ a b, S' a * S' b = S' b * S' a := by
       have key : ∀ a b x, (S' a * S' b) *ᵥ x = pr ((S a * S b) *ᵥ ext x) := by

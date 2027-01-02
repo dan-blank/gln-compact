@@ -149,7 +149,6 @@ theorem frob_deg {M : Fld} (fix : ∀ a : Gal F, (a : G) ∈ Gal M → ∀ x : X
   have tr : ((w.g ^ f')⁻¹ * b) • a • x₁ = a • x₁ := fix _ (hI d') _
   rw [mul_smul, bx, inv_smul_eq_iff] at tr
   have dv : f ∣ f' := MulAction.pow_smul_eq_iff_period_dvd.1 tr.symm
-  have l1 : (f : ℤ) ≤ f' := by exact_mod_cast Nat.le_of_dvd f0 dv
   have l2 : (f' : ℤ) ∣ f := ⟨-deg K Q h, by linarith⟩
   have l3 : f' ∣ f := by exact_mod_cast l2
   have l4 : f' = f := Nat.dvd_antisymm l3 dv

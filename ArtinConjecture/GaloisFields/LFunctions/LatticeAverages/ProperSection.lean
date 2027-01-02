@@ -42,7 +42,6 @@ theorem T_iter (b : Tri n → Q.y.K) : ∀ L : ℕ, ∀ p : Tri n, len p ≤ L �
   induction L with
   | zero =>
     intro p hp
-    have := p.2
     simp only [len, Fin.lt_def] at *
     omega
   | succ L ih =>

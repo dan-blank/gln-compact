@@ -78,7 +78,6 @@ theorem size_sum_le {U T : Maass.Frame (lin F) (FarGroup n) (V n)} (h : U.IsCopy
     obtain ⟨p, hp⟩ := exists_projAlong (linEmb Y (T.K (D i)))
     have fix {Z p} (h : ProjAlong Z p) (l : Z ≤ linEmb Y (T.K (D i)) ⊔ X i) : M i = M i * p := by simpa [mul_sub, sub_eq_zero] using kills i _ (h.ker.trans_le l)
     have kq := oq.1.2.symm.apply i
-    have qk := map (map kq).symm
     have one : ‖M i * Y (a * (k i * q))‖ ≤ δ * ‖q‖ := by
       grw [fix hp le_sup_left, mul_assoc, rank_mul_le_right, hp.rank_mul, ← linEmb_ran, Emb.excess_hom_eq]
       exact near i _ (by rw [ran_mul kq, (hk i).2])

@@ -39,26 +39,13 @@ theorem split_torus_eq_prod_mul_rootFactorSU {n : ℕ} {sp : Prop} (hsp : sp) (�
       (fun i j => norm_mul_lt_one_of_lt_one (hX _ i) (hX _ j)) (fun i j => norm_mul_lt_one_of_lt_one (hX _ i) (hX _ j))]
   have hu : ∀ (c : ℂ) (v : Fin n → ℂ) i, ‖c‖ = 1 → ‖v i‖ < 1 → ‖c * v i‖ < 1 := fun c v i hc hv => by
     rw [norm_mul, hc, one_mul]; exact hv
-  have hζ' : ‖conj ζ‖ = 1 := by rw [Complex.norm_conj, hζ]
   have nz : ∀ (u v : Fin n → ℂ), (∀ i, ‖u i‖ < 1) → (∀ i, ‖v i‖ < 1) → ∏ i, ∏ j, (1 - u i * v j) ≠ 0 :=
     fun u v hu hv => Finset.prod_ne_zero_iff.2 fun i _ => Finset.prod_ne_zero_iff.2 fun j _ =>
       one_sub_ne' (norm_mul_lt_one_of_lt_one (hu i) (hv j))
-  have nt : ∀ (c : ℂ) (v : Fin n → ℂ), ‖c‖ = 1 → (∀ i, ‖v i‖ < 1) →
-      ∏ a, ∏ i, (1 - ArtinGalois.BaseChangeLemmaOfInputs.snocInvProd (ep θ) a * (c * v i)) ≠ 0 := fun c v hc hv =>
-    Finset.prod_ne_zero_iff.2 fun a _ => Finset.prod_ne_zero_iff.2 fun i _ => one_sub_ne' (by
-      rw [norm_mul, norm_snocInvProd_torusExp θ a, one_mul]; exact hu c v i hc (hv i))
-  have nt' : ∀ (c : ℂ) (v : Fin n → ℂ), ‖c‖ = 1 → (∀ i, ‖v i‖ < 1) →
-      ∏ a, ∏ i, (1 - (ArtinGalois.BaseChangeLemmaOfInputs.snocInvProd (ep θ) a)⁻¹ * (c * v i)) ≠ 0 := fun c v hc hv =>
-    Finset.prod_ne_zero_iff.2 fun a _ => Finset.prod_ne_zero_iff.2 fun i _ => one_sub_ne' (by
-      rw [norm_mul, norm_inv, norm_snocInvProd_torusExp θ a, inv_one, one_mul]; exact hu c v i hc (hv i))
   have n1 := nz x0 x1 (hX _) (hX _)
   have n2 := nz x1 x0 (hX _) (hX _)
   have n3 := nz y0 x1 (hY _) (hX _)
   have n4 := nz y1 x0 (hY _) (hX _)
-  have n5 := nz (fun i => ζ * x0 i) (fun i => conj ζ * x1 i) (fun i => hu _ _ i hζ (hX _ i))
-    (fun i => hu _ _ i hζ' (hX _ i))
-  have n6 := nt ζ x0 hζ (hX _)
-  have n7 := nt' (conj ζ) x1 hζ' (hX _)
   unfold koikeKernelSU RootFactorSU
   field_simp
   have hA : ∏ x, ∏ x_1, (1 - ζ * y0 x * (starRingEnd ℂ) ζ * y1 x_1) =

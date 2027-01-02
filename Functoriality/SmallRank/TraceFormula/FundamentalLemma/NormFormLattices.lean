@@ -368,7 +368,6 @@ lemma disc {x : A} (hx : nu F x < 1) : nu F x ≤ nu F (p : A) := by
     rw [nu_le_nu_iff_normValuation_le C.hl, UnitaryTraceFormula.OrbitalIntegralFormula.vN_one_of_Ub hu, not_le, hj] at h1
     have hj1 : 1 ≤ j := by
       by_contra c
-      have : j ≤ 0 := by omega
       nlinarith [C.hp0]
     have := (nu_le_nu_iff_normValuation_le C.hl (Units.mk0 x h0) p).2 (by rw [hj]; nlinarith [C.hp0])
     exact this
@@ -568,7 +567,6 @@ theorem normForm_character_sum {T : Finset (QuadraticBaseChange₂ a b A)} (hT :
         rw [nu_mul, ← nu_c0 C] at c
         exact le_of_mul_le_mul_left c (nu_pos_of_dual_generator C)
       obtain ⟨m, hm, hne⟩ := LatticeVolumeRatio.exists_char_ne C.hl (good_b0 C.hnd) C.hψ (dl2 C hc)
-      have hm1 := (mem_iff_nu_le_one C).1 hm
       refine LatticeQuotientRepresentatives.sum_twist hA (a := m) (w := ψ (IntegralClosureIndex.b0 lam m (c0 δ p * y))) ?_ hm hne ?_
       · intro x m' hm'
         have hm2 := (mem_scaled_integers_iff C).1 hm'
@@ -671,7 +669,6 @@ theorem latticeIntegral_eq_integral_perp (h : LF F q ϖ) (hb : LatticeVolumeRati
     (hp : perp β' M = N) (hMN : M ≤ N) (hNM : N ≤ M₀) {e : V → ℂ} (he : Coc β' ψ M e) :
     sint β (fun x => if x ∈ M₀ then e x else 0) = sint β (fun x => if x ∈ N then e x else 0) := by
   have hS1 : IsTranslationStable M (fun x => x ∈ N) := fun x m hm => N.add_mem_iff_left (hMN hm)
-  have hS0 : IsTranslationStable M (fun x => x ∈ M₀) := fun x m hm => M₀.add_mem_iff_left (hNM (hMN hm))
   have hS2 : IsTranslationStable M (dS M₀ N) := fun x m hm => by
     show (x + m ∈ M₀ ∧ x + m ∉ N) ↔ (x ∈ M₀ ∧ x ∉ N)
     rw [M₀.add_mem_iff_left (hNM (hMN hm)), N.add_mem_iff_left (hMN hm)]

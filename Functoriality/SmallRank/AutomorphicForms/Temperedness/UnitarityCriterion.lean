@@ -57,10 +57,8 @@ theorem uni_bd (I : In) {X Z B : Isob k} (uZ : AutomorphicTensorProduct.Unit Z) 
     rw [← Real.rpow_natCast, ← Real.rpow_mul (qp v.1).le]
     refine Real.rpow_le_rpow_of_exponent_le (one_lt_q v.1).le ?_
     push_cast
-    have : (0 : ℝ) ≤ (m : ℝ) + 1 := by positivity
     nlinarith
   rw [e1]
-  have y0 : 0 ≤ SymplecticTransfer.qv v.1 ^ (-(((m : ℝ) + 1) * s₁)) := (Real.rpow_pos_of_pos (qp v.1) _).le
   have x0 : 0 ≤ (SymplecticTransfer.qv v.1 ^ (-s)) ^ (m + 1) := pow_nonneg (Real.rpow_pos_of_pos (qp v.1) _).le _
   have m0 : (0 : ℝ) < (m : ℝ) + 1 := by positivity
   have st : D (v, m) = (n ^ 2 * (c * ∑ i : Z.toEnumFinset, ‖∑ j, sa hG i.1.1 v.1 j ^ (m + 1)‖ ^ 2)) *
@@ -142,7 +140,6 @@ theorem uni (I : In) : Uni := by
   have a1 : ∀ p, 1 ≤ ((s0 : ℂ) + a p).re := fun p => by
     simp only [a, Complex.add_re, Complex.ofReal_re]
     linarith [hy p.1, hy p.2]
-  have hs1 : 1 < s0 := by rw [hs0]; linarith
   obtain ⟨C, hC⟩ := uni_bd I uZ S (fun v hv => ⟨(hS v hv).1, (hS v hv).2.1, (hS v hv).2.2.1⟩) ((1 + s0) / 2) (by linarith)
   have C0 : ∀ s : ℝ, s0 < s → s < s0 + 1 → ‖Φ s‖ ≤ C * (s - s0) := fun s h1 h2 => by
     have ha : ∀ p, 1 < ((s : ℂ) + a p).re := fun p => by
@@ -249,7 +246,6 @@ theorem unit_of_partial_lFunction_bounded (I : In) (B : Isob k) (S : Finset (Aut
   have a1 : ∀ p, 1 ≤ ((s0 : ℂ) + a p).re := fun p => by
     simp only [a, Complex.add_re, Complex.ofReal_re]
     linarith [hy p.1, hy p.2]
-  have hs1 : 1 < s0 := by rw [hs0]; linarith
   obtain ⟨C, hC⟩ := bd ((1 + s0) / 2) (by linarith)
   have C0 : ∀ s : ℝ, s0 < s → s < s0 + 1 → ‖Φ s‖ ≤ C * (s - s0) := fun s h1 h2 => by
     have ha : ∀ p, 1 < ((s : ℂ) + a p).re := fun p => by

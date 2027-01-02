@@ -26,7 +26,6 @@ theorem exists_thin {A} (h : F.IsBase (n + 1) A) : ∃ H : F.Prime → Finset F.
       (W.inf fun w => I ⊔ (upt n b S).thinIdeal w ⊔ maximalIdeal _ ^ m) ≤ I ⊔ maximalIdeal _ ^ j := by
   classical
   have hN : (n + 1) * (n + 2) ≤ 100 * (n + 1) ^ 4 := by
-    have a : n + 1 ≤ (n + 1) ^ 4 := Nat.le_self_pow (by norm_num) _
     have c : (n + 1) * (n + 2) ≤ 2 * (n + 1) ^ 2 := by nlinarith
     have e : (n + 1) ^ 2 ≤ (n + 1) ^ 4 := Nat.pow_le_pow_right (Nat.succ_pos _) (by norm_num)
     omega

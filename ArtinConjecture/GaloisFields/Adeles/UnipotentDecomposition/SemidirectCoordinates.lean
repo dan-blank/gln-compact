@@ -16,8 +16,8 @@ def toPositionCoords (c : YCo k N r) : UnipotentPosition N r → RamanujanSelber
   else c.2 ⟨p.1, p.2.1, by have := p.2.2.1; omega, by have := p.2.2.2; omega, h⟩
 
 def ofPositionCoords (c : UnipotentPosition N r → RamanujanSelberg.Ad k) : YCo k N r :=
-  (fun p => c ⟨p.1, p.2.1, by have := p.2.2.2; omega, by have := p.2.2.1; omega⟩,
-   fun p => c ⟨p.1, p.2.1, by have := p.2.2.1; omega, by have := p.2.2.2.1; omega⟩)
+  (fun p => c ⟨p.1, p.2.1, by omega, by omega⟩,
+   fun p => c ⟨p.1, p.2.1, by omega, by omega⟩)
 
 theorem toPositionCoords_ofPositionCoords (c : UnipotentPosition N r → RamanujanSelberg.Ad k) : toPositionCoords (ofPositionCoords c) = c := funext fun p => by
   simp only [toPositionCoords, ofPositionCoords]; split_ifs <;> rfl
@@ -139,7 +139,7 @@ theorem blk_mem (e : Fin r → Fin N) (he : StrictMono e) (u : RamanujanSelberg.
 theorem e1_mono (hr : 2 * r < N) : StrictMono (e1 hr) := fun a b h => by
   change a.val < b.val; exact h
 theorem e3_mono (hr : 2 * r < N) : StrictMono (e3 hr) := fun a b h => by
-  change a.val + (N - r) < b.val + (N - r); have : a.val < b.val := h; omega
+  change a.val + (N - r) < b.val + (N - r); omega
 
 def b1 (hr : 2 * r < N) (u : AdelicUpperUnipotent k N) : AdelicUpperUnipotent k r :=
   ⟨diagonalBlockElement (e1 hr) u.1 (fun i j => sum_firstBlock_mul_eq hr (inv_mem u.2) i j) (fun i j => sum_firstBlock_mul_eq hr u.2 i j) (e1_inj hr),

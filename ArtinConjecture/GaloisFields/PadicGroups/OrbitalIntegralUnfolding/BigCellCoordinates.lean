@@ -11,20 +11,19 @@ open LocalCorrespondence LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLoc
 variable {n r M : ℕ}
 
 def eTA (h : n = r + (M + r)) : TA n r ≃ Tri M where
-  toFun p := ⟨(⟨p.1.1.val, by have := Fin.lt_def.1 p.2.1; have := p.2.2; omega⟩, ⟨p.1.2.val, by have := p.2.2; omega⟩),
+  toFun p := ⟨(⟨p.1.1.val, by omega⟩, ⟨p.1.2.val, by omega⟩),
     Fin.mk_lt_mk.2 (Fin.lt_def.1 p.2.1)⟩
   invFun q := ⟨(⟨q.1.1.val, by omega⟩, ⟨q.1.2.val, by omega⟩), Fin.mk_lt_mk.2 (Fin.lt_def.1 q.2), by simp; omega⟩
   left_inv p := by ext <;> rfl
   right_inv q := by ext <;> rfl
 
 def eYM (h : n = r + (M + r)) : InertMiddleCoordinates n r ≃ Tri M where
-  toFun p := ⟨(⟨p.1.1.val - r, by have := Fin.lt_def.1 p.2.1; have := p.2.2; omega⟩,
-      ⟨p.1.2.val - r, by have := p.2.2; omega⟩),
-    Fin.mk_lt_mk.2 (by have := Fin.lt_def.1 p.2.1; have := p.2.2; omega)⟩
+  toFun p := ⟨(⟨p.1.1.val - r, by omega⟩,
+      ⟨p.1.2.val - r, by omega⟩),
+    Fin.mk_lt_mk.2 (by omega)⟩
   invFun q := ⟨(⟨r + q.1.1.val, by omega⟩, ⟨r + q.1.2.val, by omega⟩),
-    Fin.mk_lt_mk.2 (by have := Fin.lt_def.1 q.2; omega), by simp, by simp; omega⟩
+    Fin.mk_lt_mk.2 (by omega), by simp, by simp; omega⟩
   left_inv p := by
-    have := Fin.lt_def.1 p.2.1; have := p.2.2
     ext <;> simp <;> omega
   right_inv q := by ext <;> simp
 
@@ -36,7 +35,7 @@ def bottomTriangleMiddleRightIndex (h : n = r + (M + r)) : Tri r ⊕ (Fin M × F
   invFun p :=
     if h1 : p.1.1.val < M then Sum.inr (⟨p.1.1.val, h1⟩, ⟨p.1.2.val - M, by omega⟩)
     else Sum.inl ⟨(⟨p.1.1.val - M, by omega⟩, ⟨p.1.2.val - M, by omega⟩),
-      Fin.mk_lt_mk.2 (by have := Fin.lt_def.1 p.2.1; omega)⟩
+      Fin.mk_lt_mk.2 (by omega)⟩
   left_inv q := by
     rcases q with q | q
     · simp only [Fin.val_mk]
@@ -46,7 +45,6 @@ def bottomTriangleMiddleRightIndex (h : n = r + (M + r)) : Tri r ⊕ (Fin M × F
       rw [dif_pos q.1.isLt]
       congr 1; ext <;> simp
   right_inv p := by
-    have := Fin.lt_def.1 p.2.1; have := p.2.2
     dsimp only
     split_ifs with h1 <;> ext <;> simp <;> omega
 

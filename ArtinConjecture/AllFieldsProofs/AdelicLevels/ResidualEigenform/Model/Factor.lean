@@ -203,7 +203,6 @@ theorem factor (ι : AutomorphyLiftingStatement.Ql p ≃+* ℂ) {N d : ℕ} {ξ 
         φ ᵥ* ArtinGaloisProofs.CoefficientPlaceEmbedding.mu ι ξ X g = (∏ i, g.val i i ^ a i) • φ) := by
   obtain ⟨v0, hv0, hb0⟩ := hξ.2.2
   have hXX : (X⁻¹ : GL (Fin d) ℂ).val * X.val = 1 := by simp
-  have hXX' : X.val * (X⁻¹ : GL (Fin d) ℂ).val = 1 := by simp
   set vc : Fin d → ℂ := X.val *ᵥ v0 with hvc
   have hvc0 : vc ≠ 0 := by
     intro h

@@ -80,7 +80,6 @@ theorem isChebotarev_onto {F : Type} [Field F] [NumberField F] {Y : GaussianFoun
     fun y => (unif (by rwa [dist_mul_left, dist_inv_inv])).le
   refine (dist_triangle ..).trans_lt ((add_lt_add_of_le_of_lt (a.trans_eq' ?_) b).trans_eq (add_halves ε))
   refine congrArg (|· - _|) (tsum_congr fun v => congrArg _ (.symm ?_))
-  have := co (Y.real x)
   rw [classMean, ← mp.map_eq, setIntegral_map (Y.measurable_pos measurableSet_Icc) (by fun_prop) mp.aemeasurable]
   simp [classMean, preimage_preimage, q.pos_hom, Flow.shift, mul_assoc]
 

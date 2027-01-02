@@ -37,8 +37,7 @@ theorem rank_le_and_abs_re_le_of_mem_unmatched (t : OtherUnmatchedIndex bb → �
     (hu : u ∈ kindPointMembers (Kx W c i π mt j, P W i S bb t j)) : B.rank u.1 ≤ c.R ∧ |u.2.re| ≤ c.ϑ / 2 := by
   obtain ⟨hp, ⟨r1, r2⟩, -⟩ := mem_facts h t j hj u hu
   have hι := ι_pos h.E
-  have := h.E.small; have := theta_pos' c
-  exact ⟨hp.1, abs_le.2 ⟨by linarith, by linarith⟩⟩
+  have := h.E.small; exact ⟨hp.1, abs_le.2 ⟨by linarith, by linarith⟩⟩
 
 theorem xs_ext_eq_P_of_ne (t : OtherUnmatchedIndex bb → ℝ) (x : Fr mt) (hx : x ≠ bb) : xs W i S mt (ext bb t) x = P W i S bb t x.1 := by
   have hx' : x.1 ≠ bb.1 := fun e => hx (Subtype.ext e)

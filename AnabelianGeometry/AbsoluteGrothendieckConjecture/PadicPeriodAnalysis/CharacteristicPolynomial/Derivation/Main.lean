@@ -57,9 +57,7 @@ theorem truncFirstVarDegree_succ (N : ℕ) (f : MvPowerSeries (Fin (g + 1)) C') 
         rintro ⟨x, hx⟩
         have h0 := DFunLike.congr_fun hx 0
         rw [Finsupp.cons_zero, Finsupp.embDomain_notin_range] at h0
-        · have := (Finsupp.le_def.mp hle) 0
-          simp at this
-          omega
+        · omega
         rintro ⟨j, hj⟩
         exact Fin.succ_ne_zero j (by simpa using hj)
       · rfl

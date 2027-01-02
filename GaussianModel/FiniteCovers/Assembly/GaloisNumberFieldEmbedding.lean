@@ -45,7 +45,6 @@ theorem exists_identifies : ∃ g, Identifies e g := by
     left_inv σ := by ext; simp
     right_inv σ := by ext; simp
     map_mul' σ τ := by ext; simp }
-  have apply σ x : (g σ).1 x = φ.symm (σ (φ x)) := rfl
   refine ⟨⟨g, continuous_induced_rng.2 (continuous_aut ((Subgroup.subtype _).comp g.toMonoidHom) fun x => ?_),
     continuous_aut g.symm.toMonoidHom fun x => ?_⟩, fun v σ n => ?_⟩
   · exact (eventually_fixes (φ x)).mono fun σ h => φ.symm_apply_eq.2 h

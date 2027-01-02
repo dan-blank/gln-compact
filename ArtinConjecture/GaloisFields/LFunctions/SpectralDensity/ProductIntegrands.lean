@@ -238,14 +238,6 @@ theorem H0_rho (hB : B.toPlaces.HasBoundedNormMultiplicity) {K θ : ℝ} (hK : 0
     rw [pairProduct_inv, pairProduct_mul, pairProduct_mul, pairProduct_mul]
     refine pairProduct_congr fun a b hab => ?_
     have hne : a ≠ b := hab.ne
-    have hee1 : ee (π a) (π b) (u a - u b) ≠ 0 := by
-      unfold ee; split
-      · exact sub_ne_zero.2 (hoff a b hne ‹_›)
-      · exact one_ne_zero
-    have hee2 : ee (π b) (π a) (u b - u a) ≠ 0 := by
-      unfold ee; split
-      · exact sub_ne_zero.2 (hoff b a hne.symm ‹_›)
-      · exact one_ne_zero
     have hz1 := hnz a b hne
     have hz2 := hnz b a hne.symm
     have hpr := hE a b
@@ -256,7 +248,7 @@ theorem H0_rho (hB : B.toPlaces.HasBoundedNormMultiplicity) {K θ : ℝ} (hK : 0
     simp only
     rw [hpr, DE_eq_DEz_div_ee W (π a) (π b), DE_eq_DEz_div_ee W (π b) (π a), DE_eq_DEz_div_ee W (B.star (π a)) (π b)]
     unfold RegularisedPairFactor
-    unfold ee at hee1 hee2 ⊢
+    unfold ee
     split_ifs with h1 h2 h3 h3 h2 h3 h3 <;> field_simp <;> ring
   have hAne : (∏ i, Apm (-1) (sh (W.dat (π i)) (u i))) ≠ 0 := Finset.prod_ne_zero_iff.2 fun a _ => hA a
   have hBne : (pp fun a b => exp (pr (sh (W.dat (π a)) (u a)) (sh (W.dat (π b)) (u b)))) ≠ 0 :=

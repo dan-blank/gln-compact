@@ -1630,7 +1630,6 @@ theorem main
   have hφ₀m : ∀ x ∈ IsLocalRing.maximalIdeal R, φ₀ x = 0 := fun x hx => by
     show algebraMap k K (IsLocalRing.residue R x) = 0
     rw [(IsLocalRing.residue_eq_zero_iff x).mpr hx, map_zero]
-  have hE₀ : (base (K := K) hS hφ₀m).R' = R := rfl
 
   obtain ⟨x₀, hx₀⟩ := hYk
   obtain ⟨R₁, _, _, _, _, _, _, _, _, _, a₁, -, ha₁, -⟩ :=

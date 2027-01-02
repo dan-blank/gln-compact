@@ -99,7 +99,6 @@ theorem line (h : Small η) (hl : Measurable l) {u : X → ℂ} {a b d M : ℝ} 
   rw [integral_const_mul, integral_univ_inv_one_add_sq] at e3
   rw [e1, ← e2, norm_smul, Real.norm_of_nonneg (by positivity)]
   refine (mul_le_mul_of_nonneg_left e3 (by positivity)).trans (le_of_eq ?_)
-  have := Real.pi_pos
   field_simp
 
 theorem slices (hl : Measurable l) {k : X → ℂ} (hk : Integrable k μ) {Φ : ℝ → X → ℂ} (hm : Measurable fun p : X × ℝ => Φ p.2 p.1)

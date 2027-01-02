@@ -52,7 +52,6 @@ theorem exp_le (hh2 : AdelicHeightRules k l) (c0 : ℕ) (h : ∀ g : G k l, |lnd
   have e2 : ((i : ℂ) / 2 * (lnd d : ℂ)).re = (i : ℝ) / 2 * lnd d := by simp
   rw [e2]; push_cast
   have h1 := (le_abs_self _).trans (h d)
-  have h2 : (0 : ℝ) ≤ c0 * (1 + Real.log (hh d)) := by positivity
   have h3 : (i : ℝ) / 2 * lnd d ≤ (i : ℝ) / 2 * (c0 * (1 + Real.log (hh d))) := mul_le_mul_of_nonneg_left h1 (by positivity)
   have h4 : (0 : ℝ) ≤ (i : ℝ) / 2 * (c0 * (1 + Real.log (hh d))) := by positivity
   nlinarith

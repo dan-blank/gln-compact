@@ -196,7 +196,6 @@ theorem minkowski_exists_short_vector_notMem (k : Mat ℝ n) (y : ℝ) (hk : |k.
           ≤ |c ⬝ᵥ x| + |∑ j ∈ Finset.univ.erase a, c j * x j| := abs_sub _ _
         _ ≤ ((n : ℝ) * y) ^ n + 2 := by linarith
     · have := hxi i hi
-      have : (0:ℝ) ≤ ((n : ℝ) * y) ^ n := by positivity
       linarith
 
 theorem exists_short_frame (n : ℕ) : ∃ C : ℝ, ∀ (k : Mat ℝ n) (y : ℝ), |k.det| = 1 → 1 ≤ y →

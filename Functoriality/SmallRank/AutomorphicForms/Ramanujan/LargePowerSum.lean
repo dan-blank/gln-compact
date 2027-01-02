@@ -141,7 +141,6 @@ theorem tr_big (t : Multiset ℂ) {q δ δ' : ℝ} {r : ℕ} (q1 : 1 < q) (dd : 
   set W := t.filter fun a => ¬ ‖a‖ = x with hW
   have tUW : t = U + W := (Multiset.filter_add_not _ t).symm
   set L := (U.map fun a => a / (x : ℂ)).toList with hL
-  have xc : (x : ℂ) ≠ 0 := by exact_mod_cast x0.ne'
   have lenL : L.length = U.card := by simp [hL]
   have hne : L ≠ [] := by
     obtain ⟨α, ha, hn⟩ := h1
@@ -200,7 +199,6 @@ theorem est {q δ s c T : ℝ} {j r : ℕ} (q1 : 1 < q) (j1 : 1 ≤ j) (jr : j �
   have r0 : (0 : ℝ) < r := by exact_mod_cast (show 0 < r by omega)
   have j0 : (0 : ℝ) < j := by exact_mod_cast (show 0 < j by omega)
   have jr' : (j : ℝ) ≤ r := by exact_mod_cast jr
-  have P : 0 < q ^ δ := Real.rpow_pos_of_pos q0 _
   have e : ((q ^ δ) ^ j) ^ 2 * q ^ (-((j : ℝ) * s)) = q ^ (-((j : ℝ) / r)) := by
     rw [← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_mul q0.le, ← Real.rpow_mul q0.le, ← Real.rpow_add q0, hs]
     congr 1; push_cast; field_simp; ring

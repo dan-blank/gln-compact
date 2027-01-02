@@ -366,13 +366,6 @@ theorem _root_.AlgebraicCurve.Place.ord_add_eq_min {f g : F} (hf : f ≠ 0) (hg 
     exact h (by simp only [ord, hcon])
   have h1 : v.adicValuation (f + g) = max (v.adicValuation f) (v.adicValuation g) :=
     Valuation.map_add_of_distinct_val _ hval
-  have hfg : f + g ≠ 0 := by
-    intro hcon
-    rw [hcon, _root_.map_zero] at h1
-    rcases max_cases (v.adicValuation f) (v.adicValuation g) with ⟨hmax, -⟩ | ⟨hmax, -⟩ <;>
-      rw [hmax] at h1
-    · exact v.adicValuation_ne_zero hf h1.symm
-    · exact v.adicValuation_ne_zero hg h1.symm
   rcases max_cases (v.adicValuation f) (v.adicValuation g) with ⟨hmax, hle⟩ | ⟨hmax, hlt⟩ <;>
     rw [hmax] at h1
   ·
@@ -2101,7 +2094,6 @@ theorem _root_.AlgebraicCurve.Place.poleSubmodule_mono : Monotone v.poleSubmodul
   rcases eq_or_ne f 0 with rfl | hf0
   · exact zero_mem _
   · rw [v.mem_poleSubmodule_iff_ord hf0] at hf ⊢
-    have : -(n : ℤ) ≤ -(m : ℤ) := by exact_mod_cast neg_le_neg (Nat.cast_le.mpr hmn)
     omega
 
 p2m_export "AlgebraicCurve.Place" "poleSubmodule_mono"
@@ -2861,7 +2853,6 @@ theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restrict F = v)
       ← le_ord_iff_mem_pow_fiberCenter hw hπC, hord]
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
       ← le_ord_iff_mem_pow_fiberCenter hw hπC, hord]
-    have : 0 < w.ramificationIndex F := w.ramificationIndex_pos
     push_cast
     omega
 
@@ -4034,7 +4025,6 @@ theorem ord_differentialCoeff_dX_ofHeightOneSpectrum {p : K[X]}
     (hp : Irreducible p) (hwp : w.asIdeal = Ideal.span {p}) (hsep : p.Separable) :
     (v).ord ((v).differentialCoeff (dX K)) = 0 := by
   set π := (v).uniformizer with hπ
-  have hπne : π ≠ 0 := uniformizer_ne_zero'
   set ξ : K[X] := π.num.derivative * π.denom - π.num * π.denom.derivative with hξ
   have hd0 : algebraMap K[X] (RatFunc K) π.denom ≠ 0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr π.denom_ne_zero
@@ -4200,8 +4190,6 @@ theorem one_le_ord_placeInfty_p1PrincipalPartAtom
 
   have hndeg : c.natDegree < p.natDegree :=
     Polynomial.natDegree_lt_natDegree hc hdeg
-  have hpdeg : 1 ≤ (p.natDegree : ℤ) := by exact_mod_cast hp.natDegree_pos
-  have hm' : 1 ≤ (m : ℤ) := by exact_mod_cast hm
   nlinarith
 
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
@@ -4939,7 +4927,6 @@ theorem clearPow_mem (v : Place K F) (f : F) {N : ℕ} (hN : (-v.ord f).toNat �
   · refine (v.mem_iff_ord_nonneg (mul_ne_zero (v.uniformizer_pow_ne_zero _) hf0)).mpr ?_
     rw [v.ord_mul (v.uniformizer_pow_ne_zero _) hf0, v.ord_uniformizer_pow]
     have h := Int.self_le_toNat (-v.ord f)
-    have hNc : ((-v.ord f).toNat : ℤ) ≤ (N : ℤ) := by exact_mod_cast hN
     omega
 
 noncomputable def clearedHat (v : Place K F) (f : F) {N : ℕ} (hN : (-v.ord f).toNat ≤ N) :
@@ -5012,7 +4999,6 @@ theorem resStar_simplePole (v : Place K F) (S : CompletionResidueSection v) (f :
     · have hge : (0 : ℤ) ≤ v.ord (v.uniformizer * f) :=
         (v.mem_iff_ord_nonneg (mul_ne_zero v.uniformizer_ne_zero hf0)).mp hf
       rw [v.ord_mul v.uniformizer_ne_zero hf0, v.ord_uniformizer] at hge
-      have := Int.self_le_toNat (-v.ord f)
       omega
   rw [← aCoeff_clearedHat_of_le v S f hM]
   unfold clearedHat
@@ -5472,8 +5458,6 @@ theorem two_le_ord_placeInfty_p1PrincipalPartAtom
   rw [ord_placeInfty_p1PrincipalPartAtom K hp.ne_zero hc]
   have hndeg : c.natDegree < p.natDegree :=
     Polynomial.natDegree_lt_natDegree hc hdeg
-  have hpdeg : 1 ≤ (p.natDegree : ℤ) := by exact_mod_cast hp.natDegree_pos
-  have hm' : 2 ≤ (m : ℤ) := by exact_mod_cast hm
   nlinarith
 
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
@@ -7223,8 +7207,6 @@ theorem uniformizer_div_mul_differentialCoeff_D_mem_finitePlace
             (D K (RatFunc K) (algebraMap K[X] (RatFunc K) p))
       ∈ (finitePlace K hpirr).toValuationSubring := by
   set v := finitePlace K hpirr
-  have hp0 : algebraMap K[X] (RatFunc K) p ≠ 0 :=
-    (map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hpirr.ne_zero
   refine mul_mem (uniformizer_div_mem_finitePlace K hpirr) ?_
   rw [differentialCoeff_D_algebraMap_polynomial K]
   exact mul_mem (algebraMap_mem_ofHeightOneSpectrum K _ p.derivative)
@@ -7307,8 +7289,6 @@ theorem simplePoleResidueAux_finitePlace_p1PrincipalPartAtom_mOne
         / IsLocalRing.residue _ ⟨algebraMap K[X] (RatFunc K) p.derivative,
             algebraMap_mem_ofHeightOneSpectrum K _ p.derivative⟩ := by
   set v := finitePlace K hpirr
-  have hp0 : algebraMap K[X] (RatFunc K) p ≠ 0 :=
-    (map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hpirr.ne_zero
 
   rw [Place.simplePoleResidueAux_apply, eq_div_iff (residue_algebraMap_derivative_ne_zero K hpirr)]
 

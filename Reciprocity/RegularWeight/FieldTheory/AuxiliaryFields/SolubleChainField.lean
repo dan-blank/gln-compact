@@ -173,7 +173,6 @@ theorem supercuspidalBaseChangeExists_of (hF : EichlerShimuraIwahori.SolubleBase
   have hℓP : (ℓ : Zb) ∈ v.P := (nat_mem_over v ℓ).2 hℓw
   have hpv : (p : Zb) ∉ v.P := fun h => hw ((nat_mem_over v p).1 h)
   have hp : p.Prime := Fact.out
-  have hpl : p ≠ ℓ := fun e => hpv (e ▸ hℓP)
   obtain ⟨q, hq0, hq⟩ := Nat.exists_infinite_primes (p + ℓ + 1)
   let B : Finset ℕ := insert p (insert ℓ (insert q B₀))
   have hpB : p ∈ B := Finset.mem_insert_self _ _
@@ -379,7 +378,6 @@ theorem solubleChainInRangeExists_of_toSplitField (hFd : EichlerShimuraIwahori.S
       exact ⟨fN', fun g _ h hh => hN'n g h hh.2⟩
   obtain ⟨K₁, ht₁, hFd₁, -, -, hK₁⟩ := PolarisedDeformation.flMain.1 K₀ K₀ T NP hFd₀ fK₀ (EichlerShimuraIwahori.GaloisClosureAndConjugation.galOver_totallyReal hFd₀) hT hcond
   have fK₁ : FiniteDimensional ℚ K₁ := hFd₁.1.fd
-  have hK₁₀ : Gal K₁ ≤ Gal K₀ := Gal_anti (EichlerShimuraIwahori.SolubleChainConjugation.isSolubleChain_le (EichlerShimuraIwahori.GaloisClosureAndConjugation.isSolubleChain_of_tower ht₁)).1
   have hloc : ∀ P ∈ T, ∀ g ∈ Gal (PolarisedDeformation.kp K₀), ∀ y, y ∈ loc K₁ (g • P) ↔ g⁻¹ * y * g ∈ loc K₀ P ⊓ Gal (NP P) := by
     intro P hP g hg y
     have := (hK₁ P hP g hg).2 (g⁻¹ * y * g)

@@ -32,10 +32,6 @@ theorem exists_degreeOnePlaceMulTable {L FL : Type} [Field L] [IsAlgClosed L] [F
       (t.c ijk.1 ijk.2.1 ijk.2.2).coeffs) ∪ CertificateCoeffs C ∪
       T.biUnion (fun f => (p f).frange ∪ (q f).frange)).filter (· ≠ 0)
   have hZ0 : (0 : L) ∉ Z := by simp [Z]
-  have hcz : ∀ (P : Polynomial L), ∀ a ∈ P.coeffs, a ≠ 0 := by
-    intro P a ha
-    obtain ⟨n, hn, rfl⟩ := Polynomial.mem_coeffs_iff.1 ha
-    exact Polynomial.mem_support_iff.1 hn
   let Λ := UnitsClosureSubring Z
   have hΛ : ∀ a ∈ Z, a ∈ Λ := fun a ha => Subring.subset_closure (Or.inl ha)
   have hΛinv : ∀ a ∈ Z, a⁻¹ ∈ Λ := fun a ha => Subring.subset_closure (Or.inr ⟨a, ha, rfl⟩)

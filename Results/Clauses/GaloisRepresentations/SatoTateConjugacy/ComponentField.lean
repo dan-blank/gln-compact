@@ -47,7 +47,6 @@ theorem galois {Q : Type} [Group Q] (φ : Grp D k →* Q) (onto : Surjective φ)
   have : IsGalois ℚ Qb := ⟨⟩
   have : IsGalois k Qb := IsGalois.tower_top_of_isGalois ℚ k Qb
   let ψ : Grp D k →* Gal(Qb/k) := k.fixingSubgroupEquiv.toMonoidHom.comp (D.gal.subgroupComap (CharactersWithLocalConditions.Gal k))
-  have ap (z a) : ψ z a = D.gal z a := rfl
   have sψ : Surjective ψ := k.fixingSubgroupEquiv.surjective.comp (D.gal.subgroupComap_surjective _ D.onto)
   obtain ⟨W, o, w⟩ := isOpen_fixing (k := k) N
   have kill (z) (m : ψ z ∈ W) : z ∈ φ.ker := h z ((IntermediateField.mem_fixingSubgroup_iff N _).2 fun a ha => w _ m ⟨a, ha⟩)

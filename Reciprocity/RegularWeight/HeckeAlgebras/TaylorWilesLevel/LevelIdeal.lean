@@ -609,7 +609,6 @@ def initialIndicatorExponent (i : Fin q) (k : ℕ) (i' : Fin q) (j : Fin m) : �
 theorem ind_anti (i : Fin q) (k : ℕ) (i' : Fin q) : Antitone (initialIndicatorExponent (m := m) i k i') := by
   intro j j' hj
   simp only [initialIndicatorExponent]
-  have : (j : ℕ) ≤ j' := hj
   split_ifs <;> omega
 
 theorem piQ_eq_dia_initialIndicatorExponent (ϖ : ∀ i, (TameTaylorWilesSystems.Fv (w i))ˣ) (i : Fin q) (k : ℕ) :

@@ -78,7 +78,6 @@ theorem tendsto_integral_sub_value {h g : ℕ → (Fin d → ℂ) → ℂ} {m : 
 theorem integrable_exp_neg_norm_sq {a : ℝ} (ha : 0 < a) :
     Integrable fun u : Fin d → ℂ => exp (-(a * ‖u‖ ^ 2)) := by
   obtain ⟨k, hk⟩ := exists_gt (Module.finrank ℝ (Fin d → ℂ) : ℝ)
-  have hk₀ : 0 ≤ k := (Nat.cast_nonneg _).trans hk.le
   refine ((integrable_one_add_norm hk).const_mul (exp (k ^ 2 / a))).mono'
     (Continuous.aestronglyMeasurable (by fun_prop)) (.of_forall fun u => ?_)
   rw [norm_of_nonneg (exp_pos _).le, rpow_def_of_pos (by positivity), ← exp_add, exp_le_exp]

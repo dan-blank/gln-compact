@@ -92,11 +92,6 @@ theorem conj_dens (hS : ArtinGalois.A6.Symm) (ax : W.Ax c) (i : W.Fam) {σ : ℝ
   have hθ : 2 * σ ≤ c.ϑ := by
     unfold Consts.y at hσ'
     linarith [theta_pos c]
-  have h2 : |σ| ≤ 1 / 2 := by
-    have : c.ϑ ≤ 1 := by
-      unfold Consts.ϑ
-      exact (div_le_one (by positivity)).2 (by nlinarith)
-    rw [abs_of_pos hσ]; linarith
   have e : ∀ a, ((σ : ℂ) + ((-t) a : ℝ) * I) = conj ((σ : ℂ) + t a * I) := fun a => by simp
   simp only [dens, map_mul, map_prod, e]
   congr 1

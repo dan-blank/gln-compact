@@ -65,7 +65,6 @@ theorem finsum_pole_order_le_finrank₂ {f : F} (hf : Transcendental k f) [Finit
     have hc2 := (hTm i2).1 hi2T
     have hlt2 : ((i2.2 : ℕ) : ℤ) < poleDivisor₇ k f i2.1.1 := by
       have := i2.2.2
-      have h0 := poleDivisor_apply_nonneg₂ f i2.1.1
       omega
     set P := i2.1 with hP
     have hPS : P.1 ∈ S := P.2

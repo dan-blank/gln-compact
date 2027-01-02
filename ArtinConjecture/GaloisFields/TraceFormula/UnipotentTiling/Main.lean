@@ -39,9 +39,7 @@ theorem main {k : Fld} [NumberField k] [IsCMField k] (g : GlobalChoices k) (N r 
     · rw [yM_CE_apply_of_isP _ _ _ hp, yM_CE_apply_of_isP _ _ _ hp]
       refine congrArg Subtype.val (h _ ?_).1
       rw [rk_idx]
-      have h1 : l.val < (pos s).2.val := hlj
       simp only [rk]
-      have := (pos s).2.isLt
       omega
     · rw [yM_eq_zero_of_not_isP _ _ _ (ne_of_lt hl) hp, yM_eq_zero_of_not_isP _ _ _ (ne_of_lt hl) hp])
   calc νX g N r = (Measure.pi fun _ => g.μ).map (CoordinateFamilyEquiv k N r) := hCE.map_eq.symm

@@ -55,7 +55,6 @@ def GaussValuationSubringOfReduction (hO : ConstantsReduceByResidue O M red) (hP
       obtain ⟨h, -⟩ := hO ⟨c⁻¹, hci⟩
       refine ⟨⟨_, h⟩ * n, m, hm, ?_⟩
       simp only [Subring.coe_mul]
-      have hm0 : (m : F) ≠ 0 := fun h0 => hm (by rw [show m = 0 from Subtype.ext h0, map_zero])
       have hcF : algebraMap Om F c ≠ 0 := (map_ne_zero _).2 hc0
       rw [map_inv₀]
       field_simp

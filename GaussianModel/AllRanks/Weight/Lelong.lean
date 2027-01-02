@@ -216,7 +216,6 @@ theorem HasElementaryDivisorBound.state {M : ℝ → Word F} {f φ : F.Space →
   replace k := le_of_mul_le_mul_left (k.trans (hi _ _ n _ d)) (mul_pos l.1.seed.pos w)
   rw [div_le_iff₀ (by positivity)] at z
   have : n * (j * (r - ε)) ≤ (n + L) * (j * (r - τ * D)) := by
-    have := sub_pos.2 q
     gcongr; exacts [by simp, by nlinarith [le_max_left D ε]]
   rw [← Framed.size] at k
   linarith [mul_le_mul_of_nonneg_left c l.1.size_pos.le]

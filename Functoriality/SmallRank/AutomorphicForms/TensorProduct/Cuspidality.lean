@@ -265,7 +265,6 @@ theorem cusp_half (I : In) (F : Fl) (hk : IsUnramifiedCMField k) {u : Pl k} {N N
   obtain ⟨cu, dma, M, _, _, s, σ, η, C, w, π₀, A₀, ok, hov, hη, uπ₀, cπ₀, uA₀, wA₀, pA₀⟩ := ha
   obtain ⟨cu', dma', M₁, _, _, s₁, σ₁, η₁, C₁, w₁, π₁, A₁, ok₁, hov₁, hη₁, uπ₁, cπ₁, uA₁, wA₁, pA₁⟩ := ha'
   have hw : und C.le w = u := mem_placesOver₅.1 (hov ▸ Finset.mem_singleton_self w)
-  have hw₁ : und C₁.le w₁ = u := mem_placesOver₅.1 (hov₁ ▸ Finset.mem_singleton_self w₁)
   have hM := ok.1
   have hM₁ := ok₁.1
   obtain ⟨B, hB⟩ := exists_isLocalBaseChangeMap I hk hM hN C hov

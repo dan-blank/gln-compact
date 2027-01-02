@@ -55,7 +55,6 @@ theorem point (ha : St_avg) (K : Ker M α) [IsFiniteMeasure (mu0 k n)] (C : ℝ)
     field_simp
   have h4 := mean_sq (mu0 k n) F
   rw [h3] at h4
-  have hm0 : 0 ≤ ∫ x, ‖F x‖ ∂mu0 k n := integral_nonneg fun _ => norm_nonneg _
   have h5 : T ^ 2 ≤ C ^ 2 * ((mu0 k n).real Set.univ * T) := by
     calc T ^ 2 ≤ (C * ∫ x, ‖F x‖ ∂mu0 k n) ^ 2 := pow_le_pow_left₀ hT0 h2 2
       _ = C ^ 2 * (∫ x, ‖F x‖ ∂mu0 k n) ^ 2 := by ring

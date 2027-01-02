@@ -72,7 +72,6 @@ theorem archDensity_eq (pos : 0 < t) : archDensity c t = 2⁻¹ * (1 - exp (-t))
 
 theorem archDensity_nonneg (le : c ≤ 2⁻¹) (pos : 0 < t) : 0 ≤ archDensity c t := by
   have : 0 < 1 - exp (-t) := by simpa
-  have := sub_nonneg.2 le
   rw [archDensity_eq pos]
   positivity
 

@@ -39,7 +39,7 @@ theorem regularAlgebraic_of_inf_eq_map_nodup {K : Fld} [NumberField K] (π : Cus
     exact (List.pairwise_iff_get.1 this) _ _ (by simpa using hab)
   refine ⟨fun τ i => -z τ i + i, fun τ => ⟨?_, ?_⟩⟩
   · intro i j hij
-    have := UnitaryTraceFormula.TwistInfinitesimalCharacter.strict_gap (z τ) (sm τ) ((j : ℕ) - i) i j (by have : (i : ℕ) ≤ j := hij; omega)
+    have := UnitaryTraceFormula.TwistInfinitesimalCharacter.strict_gap (z τ) (sm τ) ((j : ℕ) - i) i j (by omega)
     have h2 : (i : ℕ) ≤ j := hij
     simp only
     push_cast [h2] at this

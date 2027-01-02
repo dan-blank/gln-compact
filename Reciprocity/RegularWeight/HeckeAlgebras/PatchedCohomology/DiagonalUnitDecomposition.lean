@@ -425,7 +425,6 @@ def limitExtensionValue (j : ℕ) (y : 𝔇.PatchedCohomologyLimit M j) (W : Ope
 theorem plainUltraproductMap_eq_limitExtensionValue (j : ℕ) (y : 𝔇.PatchedCohomologyLimit M j) (W : OpenStableSubmodule M) (i : ℕ) (hi : opF M i ≤ W) :
     plainUltraproductMap 𝔇 (qHom M hi) j (yv 𝔇 M j y i) = limitExtensionValue 𝔇 M j y W := by
   set c := W.2.1.choose
-  have hc : opF M c ≤ W := W.2.1.choose_spec
   have e1 : opF M (max i c) ≤ opF M i := M.anti (le_max_left _ _)
   have e2 : opF M (max i c) ≤ opF M c := M.anti (le_max_right _ _)
   unfold limitExtensionValue

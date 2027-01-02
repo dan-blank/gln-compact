@@ -139,7 +139,6 @@ theorem aux_statement_of_stableComplement (sm : H.InertiaFieldSmooth) (tu : Size
   have tc : ∀ d x, θ (X.T.af d x) = X.T.af (c d) (θ x) := fun d => DFunLike.congr_fun (th.1.2.2.1 d)
   have f0 : ∀ x, Φ x = X.T.af g (θ x) := fun x => hΦ ▸ rfl
   have f1 : ∀ d x, cv X d x = cv X (c d * g⁻¹) (Φ x) := fun d x => by rw [conjValuation_apply, conjValuation_apply, f0, ← towerAction_mul_apply, inv_mul_cancel_right, ← tc, Th_value_map_eq th]
-  have y0 : y ≠ 0 := fun o => by simp [o] at vy
   have ts' : ∀ {u u' : Qb p}, θ (algebraMap _ _ u) = algebraMap _ _ u' → ∀ (n : ℕ) x, θ (u ^ n • x) = u' ^ n • θ x := fun o n x => by rw [Algebra.smul_def, map_mul, map_pow, map_pow, o, Algebra.smul_def, map_pow]
   have f2 : ∀ d, cv X d (κ ^ p ^ a • y - Φ (κ ^ p ^ a • y)) < ‖κ‖ ^ p ^ a := fun d => by
     have t : ∀ d, X.T.af d (θ y) = χ d • θ y := c.surjective.forall.2 fun d => by

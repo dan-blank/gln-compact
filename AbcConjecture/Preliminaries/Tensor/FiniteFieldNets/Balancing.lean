@@ -170,7 +170,6 @@ theorem bal : Bal := by
   refine ⟨pos, mv, a1, a2, (Nat.cast_le (α := ℝ)).1 ?_, fun v => (Nat.cast_le (α := ℝ)).1 ?_⟩
   · have b : (2 * 4 ^ a : ℕ) * ∑ u, ∑ p, (∑ i : Fin m, (#{j | pos i j = u ∧ mv i j = some p} : ℝ)) ^ 2 ≤
       40 * ∑ u, (#{j | loc j = u} : ℝ) ^ 2 + C := by convert a4; simp
-    have : 0 ≤ 4 ^ a * ∑ u, ∑ p, (∑ i : Fin m, (#{j | pos i j = u ∧ mv i j = some p} : ℝ)) ^ 2 := by positivity
     push_cast at b ⊢; linarith
   · have b : 2 ^ k * (#{j | pos m j = v} : ℝ) ^ 2 ≤
       (40 + 2 ^ k * (45 / 64) ^ m) * ∑ u, (#{j | loc j = u} : ℝ) ^ 2 + C := by convert a5 v <;> simp

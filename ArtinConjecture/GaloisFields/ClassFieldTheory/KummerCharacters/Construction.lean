@@ -127,8 +127,6 @@ theorem build {F : Fld} (hF : FiniteDimensional ℚ F) {l : ℕ} (hl : l.Prime) 
           have := congrArg Complex.im h
           rw [Complex.star_def, Complex.conj_im] at this
           linarith
-        have bne : (φ (b (.inr φ))).re ≠ 0 := fun h =>
-          hb0 _ hv (φ.injective (by rw [map_zero]; exact Complex.ext h bim))
         have hq : (φ (a / b (.inr φ))).re * (φ (b (.inr φ))).re = (φ a).re := by
           have e1 : φ (a / b (.inr φ)) * φ (b (.inr φ)) = φ a := by
             rw [← map_mul, div_mul_cancel₀ _ (hb0 _ hv)]
@@ -142,7 +140,6 @@ theorem build {F : Fld} (hF : FiniteDimensional ℚ F) {l : ℕ} (hl : l.Prime) 
           push Not at hn
           nlinarith
         · have hs1 : (s φ : ℝ) = -1 := by simp [s, hb]
-          have hb' : (φ (b (.inr φ))).re < 0 := lt_of_le_of_ne (not_lt.1 hb) bne
           rw [hs1, ← hq] at k
           by_contra hn
           push Not at hn

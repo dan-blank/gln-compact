@@ -83,8 +83,6 @@ theorem emb_le (ι : Ql p ≃+* ℂ) (σ : F →+* ℂ) (x : F) (m k : ℕ) (hm 
     rw [Valuation.ne_zero_iff]; exact_mod_cast (Fact.out : p.Prime).ne_zero
   have h5 : WithZero.exp (-(m : ℤ)) ≤ WithZero.exp (-(Module.finrank ℚ F : ℤ)) ^ k := by
     rw [← WithZero.exp_nsmul, WithZero.exp_le_exp]
-    have : ((k * Module.finrank ℚ F : ℕ) : ℤ) ≤ m := by exact_mod_cast hm
-    push_cast at this
     simp only [smul_neg, nsmul_eq_mul]
     linarith
   have h3 : u.valuation F (x / ((p : ℕ) : F) ^ k) ≤ 1 := by

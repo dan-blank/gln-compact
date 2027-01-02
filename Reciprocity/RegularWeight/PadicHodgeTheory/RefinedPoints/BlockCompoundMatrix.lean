@@ -575,8 +575,6 @@ theorem adj_none (hP : PerChr p) (hL : EichlerShimuraIwahori.Laws p) (E : PadicC
     (hα : ∀ a b, α a ≠ (p : Qp p) ^ f * α b) (wc : Γ p → ℤ)
     (hcyc : CharacterGroupOperations.IsCrystallineCharacter₂ H f (DiagonalSubsetCharacters.integralCyclotomicCharacter E) ((p : Qp p) ^ f)⁻¹ wc) (g' : ℕ) :
     ¬ HasPer H (cyclotomicTwist₂ 1 (adR (dgG χ))) (AlgHom.id ℤ_[p] (OE E)) g' 0 := by
-  have hα0 : ∀ l, α l ≠ 0 := fun l => ne_zero_of_frobeniusMatrix_scalar hL (hχ l).2.2.1
-  have hp : (p : Qp p) ^ f ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
   have hCχ : ∀ l, CharacterGroupOperations.IsCrystallineCharacter₂ H f (χ l) (α l) (fun δ => wt δ l) :=
     fun l => ⟨(hχ l).2.1, (hχ l).2.2.1, (hχ l).2.2.2⟩
   let β : Fin m × Fin m → Qp p := fun ab => α ab.1 * (α ab.2)⁻¹ * ((p : Qp p) ^ f)⁻¹

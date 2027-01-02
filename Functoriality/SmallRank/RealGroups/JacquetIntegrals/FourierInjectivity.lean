@@ -410,7 +410,6 @@ theorem exists_dual_eq_two_pi_mul_pairing (L : StrongDual ℝ (ArchimedeanColumn
   let c : CP K → Fin N → ℝ := fun w i => L (0, (Pi.single w (Pi.single i Complex.I) : CP K → Fin N → ℂ))
   refine ⟨(fun w i => a w i / (2 * Real.pi), fun w i => ((b w i / (4 * Real.pi) : ℝ) : ℂ) -
     ((c w i / (4 * Real.pi) : ℝ) : ℂ) * Complex.I), fun z => ?_⟩
-  have hp : (0 : ℝ) < Real.pi := Real.pi_pos
   conv_lhs => rw [cc_dec z]
   simp only [map_add, map_sum, map_smul, smul_eq_mul, pr, mul_add, Finset.mul_sum]
   congr 1
@@ -572,7 +571,6 @@ theorem continuous_integral_column_mul_bounded {ψ : ArchimedeanColumn K N → �
   obtain ⟨H, hH⟩ : ∃ H, H = ArchimedeanWhittakerTheory.ht (archimedeanEmbedding (Nat.le_succ N) x0) + 1 := ⟨_, rfl⟩
   obtain ⟨B, hB⟩ : ∃ B, B = ‖rI x0⁻¹‖ + 1 := ⟨_, rfl⟩
   have hht0 : 0 ≤ ArchimedeanWhittakerTheory.ht (archimedeanEmbedding (Nat.le_succ N) x0) := by unfold ArchimedeanWhittakerTheory.ht; positivity
-  have hH1 : 1 ≤ H := by rw [hH]; linarith
   have ev1 : ∀ᶠ x in 𝓝 x0, ArchimedeanWhittakerTheory.ht (archimedeanEmbedding (Nat.le_succ N) x) < H :=
     ((ht_cont'.comp (continuous_archimedeanEmbedding₂ _)).tendsto x0).eventually_lt_const (by rw [hH]; exact lt_add_one _)
   have ev2 : ∀ᶠ x in 𝓝 x0, ‖rI x⁻¹‖ < B :=

@@ -279,7 +279,6 @@ theorem main [IsDiscreteValuationRing R]
     refine ⟨?_, L'.smul_mem _ hy⟩
     rw [pow_two, mul_smul]
     exact hmemF _
-  have h3 : L ≤ L' := inf_le_right
   have hπL' : π • L' ≤ L := by
     intro x hx
     obtain ⟨y, hy, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp hx
@@ -1154,7 +1153,6 @@ theorem solution
           (algebraMap C _ (z j))) := by
   classical
 
-  let π' : C := algebraMap R C π
   let J : Ideal C := Ideal.span (insert (algebraMap R C π) (Set.range z))
   let C' := AffineDilatation.Ring J (algebraMap R C π)
   let ι := Fin r ⊕ Fin n
@@ -1527,7 +1525,6 @@ theorem smoothnessDefect_Spec_eq {R : Type u} [CommRing R] {A : Type u} [CommRin
       (letI : Algebra A R' := φ.toAlgebra
        Module.length R' (Submodule.torsion R' (R' ⊗[A] Ω[A⁄R]))) := by
   rw [smoothnessDefect_eq_length_torsion_global]
-  set Γ' : Type u := Γ(Spec (CommRingCat.of A), ⊤) with hΓ
   let iRΓ : Algebra R Γ(Spec (CommRingCat.of A), ⊤) :=
     globalAlgebra (Spec.map (CommRingCat.ofHom (algebraMap R A)))
   let iΓR' : Algebra Γ(Spec (CommRingCat.of A), ⊤) R' := globalPointAlgebra (Spec.map (CommRingCat.ofHom φ))
@@ -1964,8 +1961,6 @@ theorem solution
         try simp [Finsupp.single_apply, Prod.smul_mk, Pi.smul_apply]
       · simp only [Module.Basis.equivFun_apply, Module.Basis.repr_self, he0, hDmap]
         try simp [Finsupp.single_apply, Prod.smul_mk, Pi.smul_apply]
-  have hKC' : ∀ x, κ' (Φ x) = Dm (κ x) := fun x => congrArg (fun L => L x) hKC |> fun h => by
-    simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe] using h
 
   let I2 : Ideal R' := Ideal.span {π' ^ 2}
   have hΦgen : ∀ f : RingHom.ker (algebraMap C Ag),

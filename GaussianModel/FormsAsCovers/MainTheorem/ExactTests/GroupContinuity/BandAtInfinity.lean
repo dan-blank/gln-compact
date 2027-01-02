@@ -35,7 +35,6 @@ theorem exists_shallow {π r Det full ζ} {Good : Norm.Term (wider F) (m + 1) �
         Exact.Fit κ T ∧ T.Dom (1 / (k + 1)) (R⁻¹ • point (V ∘ down) coord ∘ Inert.of ∘ ρ) ∧ (∀ φ ∈ ({ρ, σ} : Set _), R • T.H - ((F.H + (k + 2 : ℝ) • Z.1) ∘ Inert.of) ∘ φ ∈ T.Nef) →
           NormNear T (F.z ∘ Inert.of ∘ ρ) C (back R ρ (ζ j) - back R σ (ζ j)) (ε / (k + 1)) := by
   let := leaf.finite; have := κ.one_le; have := local_to_sheaf_const_pos F; have := rate_pos (F := wider F); have := (wider F).K_pos
-  have dear : 0 < linearApproxConst m (wider F) := by unfold linearApproxConst; positivity
   obtain ⟨B, pB, value⟩ := eventually_value leaf.charted leaf.shape sound built computes polys
   obtain ⟨δ, pδ, rfl⟩ : ∃ δ > 0, ε = δ * (2 * κ.K * (fee F * (4 * rate (wider F) ^ (m + 1) + 3) + 12)) := ⟨ε / _, by positivity, (div_mul_cancel₀ _ (by positivity)).symm⟩
   obtain ⟨⟨L, deep⟩, _, covers⟩ := And.intro (((Real.tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_natCast_atTop_atTop.atTop_div_const four_pos)).const_mul B).eventually_le_const

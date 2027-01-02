@@ -28,7 +28,6 @@ theorem exists_excess_le (G : Ground Λ) (V : Places P law) (Q Q' : Form K) (C :
   obtain ⟨fibres, room', -⟩ := large d' hd'
   obtain ⟨-, -, room, d₁, d₂⟩ := large d hd
   have C0 := tD.zero_le
-  have A0 := tc.zero_le
   have x0 := x.frequency_pos₂
   have d0 := h.pos
   have d0' := h'.pos

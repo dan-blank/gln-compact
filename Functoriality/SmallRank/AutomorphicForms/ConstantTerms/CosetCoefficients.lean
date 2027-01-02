@@ -158,7 +158,7 @@ lemma mem_last {A : Type} [CommRing A] {a : GL (Fin (n + 1)) A} :
   rw [Matrix.single_one_vecMul]
   constructor
   · intro h i j hi _
-    have : i = Fin.last n := Fin.ext (by have := i.2; simp; omega)
+    have : i = Fin.last n := Fin.ext (by simp; omega)
     subst this
     have := congrFun h j
     simpa [Pi.single_apply] using this

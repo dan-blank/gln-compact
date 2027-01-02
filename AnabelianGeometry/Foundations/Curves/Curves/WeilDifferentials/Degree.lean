@@ -26,7 +26,6 @@ theorem exists_nonzero_weilDifferential (h3 : WeilDifferentialDimension.{u}) : E
   have hpos : 0 < Module.finrank k (WeilDifferentialsOfDivisor D) := by
     have : (0 : ℤ) < Module.finrank k (WeilDifferentialsOfDivisor D) := by
       rw [hr, hdeg]
-      have : (0 : ℤ) ≤ Module.finrank k (LSp D) := Int.natCast_nonneg _
       omega
     exact_mod_cast this
   have := Module.nontrivial_of_finrank_pos hpos

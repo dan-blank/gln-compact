@@ -121,7 +121,6 @@ theorem rowStep {N K : ℤ} (hN : 1 ≤ N) (hK : 0 ≤ K) (m : x.G (d+1)) (i : F
     · subst h1
       refine (hlow b h2).trans ?_
       have := shp_le_one_of_le (x := x) hK h2
-      have := zero_lt_shp (x := x) K a b
       unfold mirabolicEntryRadius; nlinarith
     · subst h1; rw [Matrix.one_apply_ne (ne_of_lt (not_le.1 h2)), sub_zero, norm_zero]; exact e1
     · rw [sub_self, norm_zero]; exact e1

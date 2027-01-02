@@ -78,8 +78,8 @@ theorem sum_high_mix {n : ℕ} (μ ν : Fin n → ℤ) :
       Fin.castLEEmb_apply, Equiv.coe_toEmbedding, Fin.revPerm_apply]
     constructor
     · intro h
-      refine ⟨⟨2 * n - i.val, by have := i.isLt; omega⟩, Fin.ext ?_⟩
-      rw [hv]; simp only; have := i.isLt; omega
+      refine ⟨⟨2 * n - i.val, by omega⟩, Fin.ext ?_⟩
+      rw [hv]; simp only; omega
     · rintro ⟨a, rfl⟩; rw [hv]; have := a.isLt; omega
   rw [e, Finset.sum_map, ← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_

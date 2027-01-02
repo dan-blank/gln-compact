@@ -732,8 +732,6 @@ theorem heckeCosetMap_mk₂ (x : V) :
   refine QuotientGroup.eq.mpr ?_
   have h := QuotientGroup.eq.mp (QuotientGroup.out_eq' (QuotientGroup.mk x : V ⧸ TameTaylorWilesSystems.cap V V g))
   rw [mem_cap_iff_conj_mem] at h ⊢
-  have hV : ((((QuotientGroup.mk x : V ⧸ TameTaylorWilesSystems.cap V V g).out : V)⁻¹ * x : V) : Γ) ∈ V :=
-    (((QuotientGroup.mk x : V ⧸ TameTaylorWilesSystems.cap V V g).out : V)⁻¹ * x).2
   exact hVW (by simpa using h)
 
 theorem heckeCosetMap_bij (hin : ∀ a ∈ V, g⁻¹ * a * g ∈ W → g⁻¹ * a * g ∈ V)

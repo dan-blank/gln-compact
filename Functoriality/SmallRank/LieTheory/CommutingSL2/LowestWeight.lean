@@ -127,7 +127,6 @@ theorem hasHighestWeight_low (m0 : 0 ≤ m) : T.HasHighestWeight₂ (low T v m) 
   up := by
     have n1 : ((m + 1 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (by positivity : m + 1 ≠ 0)
     have n2 : ((4 * m + 2 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (by positivity : 4 * m + 2 ≠ 0)
-    have n3 : ((2 : ℂ)) ≠ 0 := two_ne_zero
     rw [low, map_add, map_smul, c_up h, m2_up h, smul_smul]
     have e := e1 h
     have f : T.jm (T.cp v) = -(((2 * m + 2 : ℝ)) : ℂ) • T.c0 v := by

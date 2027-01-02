@@ -14,8 +14,7 @@ theorem C0_eq (t : x.K) : C0 (n := n) t = dg t * C0 1 := by
   by_cases hi : i.val = 0
   · by_cases hj : j.val + 1 = n
     · simp [hi, hj]
-    · have : ¬ (i.val = j.val + 1) := by omega
-      simp [hi, hj, this]
+    · simp [hi, hj]
   · simp [hi]
 
 theorem det_C0 (hn : 1 ≤ n) (t : x.K) : ‖(C0 (n := n) t).det‖ = ‖t‖ := by
@@ -52,14 +51,12 @@ theorem uR_dg_of_ne_zero {τ : x.K} (hτ : τ ≠ 0) (r : Fin (n - 1) → x.K) :
 
 theorem key_eq (hn : 1 ≤ n) {t τ : x.K} (ht : t ≠ 0) (hτ : τ ≠ 0) (r : Fin (n - 1) → x.K) :
     (C0 (n := n) t)⁻¹ * uR r * dg τ = CompanionTorusMatrix (t / τ) (τ⁻¹ • r) := by
-  have hu : IsUnit (dg (n := n) t).det := by
-    rw [isUnit_iff_ne_zero, ArtinGaloisProofs.ElementaryZetaIntegral.det_firstDiagonal₂ hn]; exact ht
   rw [C0_eq t, Matrix.mul_inv_rev, diagonalElement_inv_of_ne_zero ht, Matrix.mul_assoc, Matrix.mul_assoc, uR_dg_of_ne_zero hτ, ← Matrix.mul_assoc (dg t⁻¹),
     diagonalElement_mul₄, CompanionTorusMatrix, inv_div, div_eq_inv_mul, Matrix.mul_assoc]
   rfl
 
 def vR (r : Fin (n - 1) → x.K) : UnipotentIndex n → x.K := fun p =>
-  if h : p.1.1.val = 0 then r ⟨p.1.2.val - 1, by have := p.1.2.isLt; omega⟩ else 0
+  if h : p.1.1.val = 0 then r ⟨p.1.2.val - 1, by omega⟩ else 0
 
 theorem uR_unip_coordinates (r : Fin (n - 1) → x.K) : uR (n := n) r = unip (vR r) := by
   ext i j
@@ -103,7 +100,6 @@ theorem unipotentCharacter_coordsOfVector (hn : 2 ≤ n) (D : Ms x) (r : Fin (n 
     refine Finset.sum_eq_zero fun j _ => ?_
     by_cases h : b.val + 1 = j.val
     · have hb0 : b.val ≠ 0 := fun h' => hb (Fin.ext h')
-      have hne : b ≠ j := fun e => by rw [e] at h; omega
       have hlt : b < j := by rw [Fin.lt_def]; omega
       rw [if_pos h, unip_lt hlt]
       simp [vR, hb0]

@@ -137,8 +137,6 @@ theorem minor_eq_prod_mul_frameJac {F : Type} [Field F] {x : S.σ ⊕ S.ν → F
       ∏ r : {s // ¬ p s}, x (k.1 (S.β (.inl r.1))) := by
     rw [← Equiv.prod_comp e, Fintype.prod_sum_type]
     rfl
-  have hne : ∏ t : {s // p s}, (x (k.1 (S.β (.inl t.1))) * S.frameU lead x k t) ≠ 0 :=
-    Finset.prod_ne_zero_iff.mpr fun t _ => mul_ne_zero (hxb t.1) (hu t)
   have hdetN : M.toBlocks₁₁.det =
       (∏ t : {s // p s}, (x (k.1 (S.β (.inl t.1))) * S.frameU lead x k t)) * S.frameJac lead x v k := by
     rw [hJ, ← mul_assoc, ← Finset.prod_mul_distrib]

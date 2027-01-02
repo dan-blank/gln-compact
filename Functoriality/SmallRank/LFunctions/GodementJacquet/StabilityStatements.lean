@@ -355,7 +355,7 @@ theorem differentiable_iC (l : ℤ) : Differentiable ℂ (RankinSelbergTheory.iC
   refine Differentiable.mul (Differentiable.div_const (fun s => ?_) _)
     (Complex.differentiable_one_div_Gamma.comp (differentiable_id.add_const _))
   exact (differentiableAt_id.add_const _).const_cpow (Or.inl (by
-    have := Real.pi_pos; exact_mod_cast (by positivity : (2 * Real.pi : ℝ) ≠ 0)))
+    exact_mod_cast (by positivity : (2 * Real.pi : ℝ) ≠ 0)))
 theorem diff_iGam (e u l z) : Differentiable ℂ (iGam (K := K) (n := n) e u l z) := by
   unfold iGam
   refine Differentiable.mul (Differentiable.fun_finset_prod fun w _ => Differentiable.fun_finset_prod fun i _ => ?_)
@@ -378,7 +378,7 @@ theorem GamI_iGam (e u l z) (s : ℂ) (h1 : ∀ w i, 0 < (s + u w i).re) (h2 : �
     rw [RankinSelbergTheory.iC]
     refine mul_inv_cancel₀ ?_
     rw [Complex.Gammaℂ_def]
-    have p : (2 * (Real.pi : ℂ)) ≠ 0 := by have := Real.pi_pos; exact_mod_cast (by positivity : (2 * Real.pi : ℝ) ≠ 0)
+    have p : (2 * (Real.pi : ℂ)) ≠ 0 := by exact_mod_cast (by positivity : (2 * Real.pi : ℝ) ≠ 0)
     refine mul_ne_zero (mul_ne_zero two_ne_zero (Complex.cpow_ne_zero_iff.2 (Or.inl p))) (Complex.Gamma_ne_zero_of_re_pos ?_)
     · have := h2 w i
       have h3 : (0 : ℝ) ≤ (((l w i).natAbs : ℂ) / 2).re := by simp [Complex.div_re]; positivity
@@ -1164,7 +1164,6 @@ def HigherUnitSubgroup (l : Pl F) (c : ℕ) : Subgroup (AdelicSymplecticBasics.F
     rw [Units.val_one, sub_self, norm_zero]; exact q0 l _
   mul_mem' {a b} ha hb := by
     have a1 := (ne_zero_and_norm_eq_one_of_norm_sub_one_lt_one (ha.trans_lt (inv_qv_pow_lt_one l (by omega)))).2
-    have b1 := (ne_zero_and_norm_eq_one_of_norm_sub_one_lt_one (hb.trans_lt (inv_qv_pow_lt_one l (by omega)))).2
     change ‖((a * b : (AdelicSymplecticBasics.Fv F l)ˣ) : AdelicSymplecticBasics.Fv F l) - 1‖ ≤ _
     rw [Units.val_mul, show (a : AdelicSymplecticBasics.Fv F l) * b - 1 = a * (b - 1) + (a - 1) by ring]
     exact nonarch_norm_add_le_of_le (by rw [norm_mul, a1, one_mul]; exact hb) ha

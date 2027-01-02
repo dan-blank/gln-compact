@@ -71,7 +71,6 @@ theorem piece (L : LF τ d Kp) {z : ℝ} (z0 : 0 < z) (z1 : z < 1) (k : ℕ) {C 
     ∫⁻ x in S, (R1 τ d (z * (k + 1 : ℕ)) f x / R1 τ d ((k + 1 : ℕ) : ℝ) g x ^ z) ^ (2 / (1 - z)) ∂τ ≤
       (C * (2 ^ (d * k) * (2 + 2 ^ (d * k) * 3)) ^ z) ^ (2 / (1 - z)) * ∫⁻ x, (f x / g x ^ z) ^ (2 / (1 - z)) ∂τ := by
   have hm := measurable_modulus₂ (K := K) (d := d)
-  have w0 : 0 < 1 - z := by linarith
   have hfar := fun x => far (τ := τ) (d := d) k hg x x₀
   have htri := tri (K := K) (d := d) k
   have c1 : (2 : ℝ≥0∞) ^ (d * k) ≠ ∞ := by finiteness
@@ -135,7 +134,6 @@ theorem step (L : LF τ d Kp) (h : HardyLittlewoodSobolev τ d) : St_step τ d :
   obtain ⟨k, rfl⟩ : ∃ k, j = k + 1 := ⟨j - 1, by omega⟩
   obtain ⟨C, C1, hC⟩ := h z ⟨z0, z1⟩
   have hm := measurable_modulus₂ (K := K) (d := d)
-  have w0 : 0 < 1 - z := by linarith
   have P0 : 0 < 2 / (1 - z) := by positivity
   refine ⟨(C * (2 ^ (d * k) * (2 + 2 ^ (d * k) * 3)) ^ z) ^ (2 / (1 - z)) + 1, ?_, fun f g hf hg => ?_⟩
   · refine ENNReal.add_lt_top.2 ⟨ENNReal.rpow_lt_top_of_nonneg P0.le (ENNReal.mul_ne_top C1.ne (ENNReal.rpow_ne_top_of_nonneg z0.le ?_)), ENNReal.one_lt_top⟩

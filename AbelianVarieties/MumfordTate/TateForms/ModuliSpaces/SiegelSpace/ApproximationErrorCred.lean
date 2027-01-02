@@ -27,7 +27,6 @@ theorem cred_sqrt {Y : Mat ℝ g} (hY : Y.PosDef) : ∃ A0 : Mat ℝ g, A0ᵀ * 
       congr 1; ext i
       have hl := hY.eigenvalues_pos i
       have hs := Real.mul_self_sqrt hl.le
-      have hs0 : 0 < Real.sqrt (hY.1.eigenvalues i) := Real.sqrt_pos.mpr hl
       field_simp
       linarith
 

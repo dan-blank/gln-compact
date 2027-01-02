@@ -162,7 +162,6 @@ theorem orbit_id (l : W → ℝ) (a : J → ℂ) (n : J → ℕ) (r : J → W �
     refine sum_congr rfl fun j _ => ?_
     rw [sum_mul, mul_sum]
     refine sum_congr rfl fun k hk => ?_
-    have hk' : k ≤ n j := Nat.lt_succ_iff.1 (mem_range.1 hk)
     have e : ∏ w, (B w (s₀ w + (m.1 + m.2 - n j) * l w, r₀ w + (m.1 - m.2) * l w / 2 - r j w) +
         B w (s₀ w + (m.1 + m.2 - n j) * l w, r₀ w + (m.1 - m.2) * l w / 2 + r j w)) = P j k (m - sh j k) := by
       refine prod_congr rfl fun w _ => ?_
@@ -588,7 +587,6 @@ theorem c_neg : (qv v : ℂ) ^ (-(((e10 0 : ℤ) : ℂ) - ((e10 1 : ℤ) : ℂ))
   rw [e, ← Complex.ofReal_cpow q0.le, ← Complex.ofReal_mul, Real.rpow_neg q0.le, ← Real.sqrt_eq_rpow]
   congr 1
   have := Real.mul_self_sqrt q0.le
-  have s0 := Real.sqrt_pos.2 q0
   field_simp
   nlinarith
 theorem c_pos : (qv v : ℂ) ^ (-(((e01 0 : ℤ) : ℂ) - ((e01 1 : ℤ) : ℂ)) / 2) = (√(qv v) : ℝ) := by
@@ -667,7 +665,6 @@ theorem fin_lem {a b : ℂ} {q : ℝ} (hq : 1 < q) (h1 : ‖a * b‖ = 1) (h2 : 
   have r0 : 0 ≤ r := norm_nonneg _
   have t0 : 0 ≤ t := norm_nonneg _
   have rp : 0 < r := lt_of_le_of_ne r0 fun h => by rw [← h] at rt; simp at rt
-  have tp : 0 < t := lt_of_le_of_ne t0 fun h => by rw [← h] at rt; simp at rt
   by_cases h : r = 1
   · have : t = 1 := by rw [h, one_mul] at rt; exact rt
     rw [h, this]; constructor <;> simpa using hq

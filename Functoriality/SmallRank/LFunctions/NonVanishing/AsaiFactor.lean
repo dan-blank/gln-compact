@@ -70,7 +70,6 @@ theorem invAsaiLValueAtOne_eq_prod {v : V k} (y : Ov v → Fin n → ℂ) (N : O
     (h : ∀ w, ms (y w) = N w + (N w).map (· * ξ w)) (h1 : ¬ Split v → ξ (chosenPlaceAbove₂ v) = -1)
     (h2 : Split v → ξ (chosenPlaceAbove₂ v) * ξ (cO (chosenPlaceAbove₂ v)) = 1) :
     invAsaiLValueAtOne y = ∏ w, ev2 (N w) (N (cO w)) (residueCardAbove v : ℂ)⁻¹ * ev2 (N w) ((N (cO w)).map (· * ξ (cO w))) (residueCardAbove v : ℂ)⁻¹ := by
-  have m1 : ∀ t : Multiset ℂ, t.map (· * (1 : ℂ)) = t := fun t => by simp
   by_cases hv : Split v
   · have e0 : cO (cO (chosenPlaceAbove₂ v)) = chosenPlaceAbove₂ v := Subtype.ext (AutomorphyLiftingStatement.cPl_cPl _)
     have e : invAsaiLValueAtOne y = ev2 (ms (y (chosenPlaceAbove₂ v))) (ms (y (cO (chosenPlaceAbove₂ v)))) (residueCardAbove v : ℂ)⁻¹ := by

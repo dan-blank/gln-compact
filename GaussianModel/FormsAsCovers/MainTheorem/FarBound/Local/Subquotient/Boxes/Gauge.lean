@@ -176,7 +176,6 @@ theorem le_words : wordLen A φ (Q 0) (Q M) ≤ ∑ i ∈ range r, ∑ j ∈ ran
 theorem le_induced (g : IsGauge Λ A φ C q) {x y : ℝ} (x0 : 0 ≤ x) (y0 : 0 ≤ y) (pure : length V (Q 0) (Q M) ≤ wordLen A φ (Q 0) (Q M) + .ofReal x)
     (top : ∀ j, length V (times φ A (Q j)) (Q j ⊔ times φ A (Q (j + 1))) ≤ .ofReal y) (whole : ∀ i, length V (times φ A (P i)) (P i ⊔ times φ A (Q M)) ≤ .ofReal x) :
     ∑ i ∈ range r, q (P (i + 1)) (P i) ≤ ∑ i ∈ range r, ∑ j ∈ range M, q (induced P Q H (i + 1) j) (induced P Q H i j) + C * (x + r * (x + (x + M * y))) := by
-  have y1 : 0 ≤ M * y := by positivity
   have x1 : 0 ≤ x + (x + M * y) := by positivity
   let Y (i j) := P i ⊓ Q j
   let W := wordLen A φ

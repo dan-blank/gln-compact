@@ -406,8 +406,7 @@ theorem IsBC.descend4i {X'' S'' X' S' S : SmallScheme₂} {p : X ⟶ S} {p' : X'
   obtain ⟨χ2, hχ2⟩ := (H1.c₂.bij k (k ≫ g) rfl 0 0 rfl L'').2 Χ
   obtain ⟨ψ2, hψ2⟩ := (H1.c₁.bij k' (k' ≫ g') rfl 0 0 rfl K'').2 Ψ
   simp only at hχ2 hψ2
-  have e1 := sq.w; have e2 := H1.sq.w; have e3 := H.sq.w
-  refine ⟨ψ2, χ2, sq, IsCartesianOfDegree.of_comp (fg := k' ≫ g') (k := 0) rfl (by omega) (hψ2 ▸ H.c₁) H1.c₁,
+  have e1 := sq.w; have e2 := H1.sq.w; refine ⟨ψ2, χ2, sq, IsCartesianOfDegree.of_comp (fg := k' ≫ g') (k := 0) rfl (by omega) (hψ2 ▸ H.c₁) H1.c₁,
     IsCartesianOfDegree.of_comp (fg := k ≫ g) (k := 0) rfl (by omega) (hχ2 ▸ H.c₂) H1.c₂, ?_⟩
   apply (H1.c₂.bij (k' ≫ p') ((k' ≫ p') ≫ g) rfl n n (by omega) K'').1
   simp only

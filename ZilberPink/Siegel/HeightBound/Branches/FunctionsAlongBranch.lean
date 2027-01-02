@@ -56,7 +56,7 @@ theorem hs_sys (hM : 0 < M) (h4 : 4 ∣ M) (hl : 0 < l) (S : Sys (2 * (l : ℤ))
     simp only [ScaleAuxiliaryFunction.val_of φ (a3 _), ScaleAuxiliaryFunction.val_of φ (ScaleAuxiliaryFunction.mem_AQ_of_mem_AZ (a1 _))]
     exact ThetaNullArithmetic.sys_map (ThetaNullArithmetic.sys_comap (IntegralClosureRat T).subtype Subtype.val_injective S) φ
   have z : ∀ (φ : IntegralClosureRat T →+* ℂ) k, ‖val φ (ζ k)‖ = 1 := fun φ k =>
-    norm_eq_one_of_pow_eq_one (ThetaNullArithmetic.zpow_one (S' φ) k) (by have := Int.natAbs_pos.2 h0; positivity)
+    norm_eq_one_of_pow_eq_one (ThetaNullArithmetic.zpow_one (S' φ) k) (by positivity)
   refine ⟨fun k => ⟨a1 k, fun φ ρ _ _ => by simp [z]⟩, fun a => ⟨a2 a, fun φ ρ h1 h2 => ?_⟩⟩
   have b := ThetaNullArithmetic.arch (S' φ) h0 (B := B * ρ ^ D) (fun x => by
     obtain ⟨c, b, k, e, hc⟩ := exists_levelCharacteristic_add_four_smul hM h4 ((2 : ℤ) • x)

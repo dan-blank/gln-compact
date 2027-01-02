@@ -185,7 +185,6 @@ theorem At.le_image (o : A.At ω) (z) (p : 0 < h) (l : 2 * h ≤ A.R) :
   replace total : A.R ^ 2 * (A.probe h * A.μ') * share (A.K h z) X ≤ _ := le_trans (by grw [ua, A.μ'_le, ← mul_assoc, ← eh]) total
   intro loss
   change _ ≤ share (r K') (r X) + _
-  have pm := mul_pos pu pμ
   have one : 1 ≤ A.R * A.ε := (inv_le_iff_one_le_mul₀' pR).1 A.inv_le
   have poly : (A.R ^ 2 + 1) * (A.R * (1 + 2.1 * A.ε) + 2) + A.R * (A.R + 2) + (A.R - 1) * A.R + A.R ^ 2 ≤ A.R ^ 3 * (1 + 9 * A.ε) := by
     nlinarith [mul_le_mul_of_nonneg_left one (sq_nonneg A.R), mul_le_mul_of_nonneg_left (A.gap 1 3) pε.le]

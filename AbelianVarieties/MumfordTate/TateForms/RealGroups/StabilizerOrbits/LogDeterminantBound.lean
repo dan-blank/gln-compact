@@ -195,7 +195,6 @@ theorem le_logGramDet_second_order (n d : ℕ) (A : ℝ) : ∃ (r₀ C : ℝ), 0
     have h8 : r ^ 4 ≤ r ^ 3 := pow_le_pow_of_le_one hr0 hr1 (by norm_num)
     have h9 : (D * (K2 + K3)) ^ 2 * r ^ 4 ≤ (D * (K2 + K3)) ^ 2 * r ^ 3 :=
       mul_le_mul_of_nonneg_left h8 (by positivity)
-    have h10 : nm av * nm (T - av) = nm (T - av) * nm av := mul_comm _ _
     linarith
   have hTT : T * T = av * av + (av * (T - av) + (T - av) * av + (T - av) * (T - av)) := by
     noncomm_ring

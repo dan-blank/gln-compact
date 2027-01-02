@@ -64,7 +64,7 @@ variable {n : ℕ}
 def eCol (j : Fin n) : E n j.val j.val ≃ {a : Fin n // a < j} where
   toFun p := ⟨p.1.1, p.2.1⟩
   invFun a := ⟨(a.1, j), a.2, le_rfl, le_rfl⟩
-  left_inv p := Subtype.ext (Prod.ext rfl (Fin.ext (by show j.val = p.1.2.val; have := p.2.2; omega)))
+  left_inv p := Subtype.ext (Prod.ext rfl (Fin.ext (by show j.val = p.1.2.val; omega)))
   right_inv _ := rfl
 
 theorem columnUnipotent_eq_blockUnipotent (j : Fin n) (w : E n j.val j.val → RamanujanSelberg.Ad K) : columnUnipotent j (fun a => w ((eCol j).symm a)) = uE w := by

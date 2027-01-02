@@ -58,7 +58,6 @@ theorem beta_le {U V : ℂ} (hU : 1 ≤ U.re) (hV : 2 ≤ V.re) : ‖betaIntegra
     rw [e, norm_cpow_eq_rpow_re_of_nonneg (by linarith [hx.2]) hr]
     have h1 : x ^ (U - 1).re ≤ 1 := Real.rpow_le_one hx.1.le hx.2 (by simp; linarith)
     have h2 : (1 - x) ^ (V - 1).re ≤ 1 := Real.rpow_le_one (by linarith [hx.2]) (by linarith [hx.1]) (by simp; linarith)
-    have h3 : 0 ≤ x ^ (U - 1).re := Real.rpow_nonneg hx.1.le _
     have h4 : 0 ≤ (1 - x) ^ (V - 1).re := Real.rpow_nonneg (by linarith [hx.2]) _
     nlinarith
 

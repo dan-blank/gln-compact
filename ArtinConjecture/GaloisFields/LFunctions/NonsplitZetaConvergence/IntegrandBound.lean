@@ -75,7 +75,6 @@ theorem pt_inv {ω : Q.x.Kˣ →* ℂˣ} {Φ : Matrix (Fin n) (Fin n) Q.x.K → 
     simp only [Matrix.map_one _ (map_zero Q.σ) (map_one Q.σ), Matrix.map_zero _ (map_zero Q.σ), Matrix.one_mul,
       Matrix.mul_one, Matrix.zero_mul, Matrix.mul_zero, add_zero, zero_add]
     congr 1
-    have hU : IsUnit (Q.unipotentQuotientRepresentative b).det := by rw [det_deltaUnitriangular]; exact isUnit_one
     have hUi : (Q.unipotentQuotientRepresentative b)⁻¹ = adjugate (Q.unipotentQuotientRepresentative b) := by rw [Matrix.inv_def, det_deltaUnitriangular, Ring.inverse_one, one_smul]
     have hbadj : Q.entrywiseConjugate (adjugate (Q.unipotentQuotientRepresentative b)) = adjugate (Q.entrywiseConjugate (Q.unipotentQuotientRepresentative b)) := Q.σ.toRingHom.map_adjugate _
     have hbδ : Q.entrywiseConjugate (Q.δv • Q.up (Matrix.of Z)) = -(Q.δv • Q.up (Matrix.of Z)) := Matrix.ext fun i j => by

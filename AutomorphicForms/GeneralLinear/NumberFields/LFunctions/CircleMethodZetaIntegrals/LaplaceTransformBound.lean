@@ -140,7 +140,6 @@ theorem pw (c x : ℝ) (hc : 0 < c) (hx : 0 ≤ x) (N : ℕ) : x ^ N ≤ ((N.fac
 theorem strip {J : ℂ → ℂ} (hJ : FinOrder J) {a b C : ℝ} (hab : a < b) (ha : ∀ s : ℂ, s.re = a → ‖J s‖ ≤ C)
     (hb : ∀ s : ℂ, s.re = b → ‖J s‖ ≤ C) (z : ℂ) (h1 : a ≤ z.re) (h2 : z.re ≤ b) : ‖J z‖ ≤ C := by
   set A := |a| + |b| with hA
-  have hA0 : 0 ≤ A := by positivity
   obtain ⟨K, ρ, hK⟩ := hJ.2 A
   obtain ⟨N, hN⟩ := exists_nat_ge ρ
   obtain ⟨c, hc, hc'⟩ := exists_between (div_pos Real.pi_pos (sub_pos.2 hab))

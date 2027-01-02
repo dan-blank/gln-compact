@@ -39,7 +39,7 @@ theorem bijective_threeBlockIndex : Function.Bijective (sgF h) := by
     simp only [Fin.lt_def] at hij
     rcases i with i | i <;> rcases j with j | j <;> simp only [E2l, E2r] at hij
     · exact ⟨.inl ⟨(i, j), by simp only [Fin.lt_def]; omega⟩, rfl⟩
-    · exact absurd hij (by have := j.isLt; omega)
+    · exact absurd hij (by omega)
     · exact ⟨.inr (.inl (i, j)), rfl⟩
     · exact ⟨.inr (.inr ⟨(i, j), by simp only [Fin.lt_def]; omega⟩), rfl⟩
 

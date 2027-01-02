@@ -293,8 +293,7 @@ theorem ht_inv_sieg (u : UnitaryBorelDatum S) (hI : HasIwasawaDecomposition₂ u
       _ = _ := by rw [← Matrix.mul_assoc, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.one_mul]
   have b3 := height_diagonal_le_exp_norm (E := E) (a := (a⁻¹).1) ha'
   rw [norm_neg] at b3
-  have p1 := h1 (ω⁻¹).1; have p2 := h1 (a⁻¹).1; have p3 := h1 (k⁻¹).1
-  have := (hm ((k⁻¹).1 * (a⁻¹).1) (ω⁻¹).1).trans (mul_le_mul_of_nonneg_right (hm (k⁻¹).1 (a⁻¹).1) (by linarith))
+  have p1 := h1 (ω⁻¹).1; have p2 := h1 (a⁻¹).1; have := (hm ((k⁻¹).1 * (a⁻¹).1) (ω⁻¹).1).trans (mul_le_mul_of_nonneg_right (hm (k⁻¹).1 (a⁻¹).1) (by linarith))
   have e1 : 1 ≤ Real.exp ‖t‖ := Real.one_le_exp (norm_nonneg _)
   calc ht (ω * a * k).1⁻¹ = ht ((k⁻¹).1 * (a⁻¹).1 * (ω⁻¹).1) := by
         congr 1
@@ -422,7 +421,6 @@ theorem dec_U (base : Base) (hU : Unr E) (hpl : PlaceDecomposition ψ n) (hsm : 
   obtain ⟨B, M, B0, M0, hBM⟩ := K_ent (E := E) (n := n) (base.1 E (EvenUnitaryIndex n) _ (unitaryDatumH E n) hU).1
   set cM := ‖(φK E (M : E)).1‖ with hcM
   set c₀ : ℝ := Fintype.card (OddUnitaryIndex n) * (cM * (n * B)) with hc₀
-  have c0 : 0 ≤ c₀ := by positivity
   set K := C * c₀ ^ N + 1 with hK
   have K0 : 0 < K := by positivity
   refine ⟨K, K0, fun a k hk b t => ?_⟩
@@ -621,7 +619,6 @@ theorem norm_cfX_unipotentAverage_le_small2_pow (base : Base) (hU : Unr E) (hpl 
   set s := min 1 (RankinSelbergTheory.mv (RankinSelbergTheory.iT a)) with hs
   have s0 : 0 < s := lt_min one_pos (RankinSelbergTheory.mv_pos _)
   have s1 : s ≤ 1 := min_le_left _ _
-  have sm := RankinSelbergTheory.C2.small2_nonneg hn a
   have key : s ^ (P * (N + 1)) ≤ C2 ^ N * RankinSelbergTheory.small2 a ^ N := by
     calc _ ≤ s ^ (P * N) := pow_le_pow_of_le_one s0.le s1 (Nat.mul_le_mul_left _ (Nat.le_succ _))
       _ = (s ^ P) ^ N := by rw [pow_mul]
@@ -792,7 +789,6 @@ theorem rapid_decay_uniform_on_maximalCompact (hK : IsCompact (AdelicMaximalComp
   have e1 := congrFun (hl (onK f (mA a.1)) (he (mA a.1))) ⟨k, hk⟩
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at e1
   change f (mA a.1 * k) = _ at e1
-  have n0 := Real.rpow_nonneg (zero_le_one.trans (SiegelLeviData.one_le_nrmL (fun g => UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht g) a)) r
   rw [e1, Finset.sum_mul]
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => ?_)
   rw [norm_mul, show (∑ q ∈ (c j).support, ‖c j q‖ * Bq q) * G j * leviQuotientHeight a ^ r =
@@ -893,7 +889,6 @@ theorem B_bd (hK : IsCompact (AdelicMaximalCompactH E n : Set (AdelicUnitaryNN E
         _ ≤ RankinSelbergTheory.dd' g ^ (n - 1) := pow_le_pow_left₀ s0.le (min_le_right _ _) _
         _ ≤ C * RankinSelbergTheory.dd g := hC g
         _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) d1.le
-  have p : 0 < min 1 (RankinSelbergTheory.dd g) := lt_min one_pos d1
   calc _ ≤ (C₁ + |B|) * s ^ (n * N) := m
     _ = (C₁ + |B|) * (s ^ n) ^ N := by rw [pow_mul]
     _ ≤ (C₁ + |B|) * (C' * min 1 (RankinSelbergTheory.dd g)) ^ N := by

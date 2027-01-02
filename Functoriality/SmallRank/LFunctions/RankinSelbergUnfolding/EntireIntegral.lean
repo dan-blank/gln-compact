@@ -456,7 +456,6 @@ theorem mv_cont [NeZero n] : Continuous (mv : G F n → ℝ) := by
   have u3 : mv (y * (y⁻¹ * g)) = mv g := by rw [mul_inv_cancel_left]
   rw [u3] at u2
   rw [Real.dist_eq, abs_lt]
-  have y0 := mv_nonneg y
   constructor <;> nlinarith
 theorem continuous_normalizedMinimalVector [NeZero n] : Continuous (dd : G F n → ℝ) := by
   have : (dd : G F n → ℝ) = fun g => Real.exp (-tG g) * mv g := funext normalizedMinimalVector_eq
@@ -615,7 +614,6 @@ theorem root_W {C : Set (ArchimedeanGL₃ F m)} (hC : IsCompact C) {i : ℕ} (l 
     rw [s1, abs_of_pos (by norm_num : (0 : ℝ) < 2), abs_of_pos Real.pi_pos, abs_of_nonneg θ0, one_mul]
   simp only [Complex.ofReal_zero, mul_zero, Complex.exp_zero, mul_one, norm_mul, norm_pow, nc] at d
   set κ₁ := K0 * |C1| * |C2|
-  have k0 : 0 ≤ κ₁ := by positivity
   have d2 : (2 * Real.pi * θ) ^ j * ‖A‖ ≤ B * (κ₁ * ‖X‖) ^ j :=
     d.trans (mul_le_mul (hBψ j le_rfl (dA τ * c)) (pow_le_pow_left₀ (norm_nonneg _) hv j) (by positivity)
       ((norm_nonneg _).trans (hBψ j le_rfl (dA τ * c))))
@@ -726,7 +724,6 @@ theorem idele_infinite_norm_lower_bound (F : Type) [Field F] [NumberField F] : �
     · refine hs.trans ?_
       rw [← e1]
       exact Real.exp_le_exp.2 (by nlinarith)
-  have E := Real.exp_pos t
   calc δ * y ≤ δ * Real.exp t := by gcongr
     _ ≤ (M * (Real.exp (-t) * ‖(ideleToAdele s).1‖)) * Real.exp t := by gcongr
     _ = M * ‖(ideleToAdele s).1‖ * (Real.exp (-t) * Real.exp t) := by ring
@@ -846,9 +843,7 @@ theorem fin5 (hn : 0 < n) (r : ℕ) : ∃ S R : ℕ, ∀ {μ : Measure (G F n)} 
   have h1 : r0 ≤ R := by simp only [r0, R]; nlinarith
   refine ⟨S, R, fun {μ _ D DP} hD hP φ' B L k a' hG hL => ?_⟩
   set E : ℝ := C1 * (1 + k) ^ n
-  have E0 : 0 ≤ E := by positivity
   set Z : ℝ := |B| ^ 2 * E ^ (2 * r) * ((k : ℝ) ^ r0 + (k : ℝ) ^ R)
-  have Z0 : 0 ≤ Z := by positivity
   have bt : ∀ g, tr k φ' g ≠ 0 → ‖tr k φ' g‖ ^ 2 ≤ |B| ^ 2 * (E * max (ad g) (ad g)⁻¹) ^ (2 * r) := fun g h => by
     have m := hC1 k g (tr_supp h)
     have m0 := zero_le_MM g
@@ -868,8 +863,7 @@ theorem fin5 (hn : 0 < n) (r : ℕ) : ∃ S R : ℕ, ∀ {μ : Measure (G F n)} 
     obtain ⟨γ, -, rfl⟩ := a; rw [tr_rat k a']
   · have := ad_pos g; exact mul_nonneg (sq_nonneg _) (pow_nonneg (le_min zero_le_one this.le) _)
   · simp only [tr_rat k a', ad_G]
-  · have w0 := wt_nonneg L R (lr g)
-    rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _), ← ENNReal.ofReal_mul (sq_nonneg _)]
+  · rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _), ← ENNReal.ofReal_mul (sq_nonneg _)]
     exact le_of_eq (congrArg _ (by ring))
   · have a0 := ad_pos g
     have m0 := mv_pos g
@@ -886,7 +880,6 @@ theorem fin5 (hn : 0 < n) (r : ℕ) : ∃ S R : ℕ, ∀ {μ : Measure (G F n)} 
         calc (mv g)⁻¹ ≤ (dd g * ad g)⁻¹ := inv_anti₀ (by positivity) (normalizedMinimalVector_mul_absDet_le hn l)
           _ = (dd g)⁻¹ * (ad g)⁻¹ := mul_inv _ _
           _ ≤ _ := by gcongr; exact kd g t
-      have i0 : 0 ≤ (ad g)⁻¹ := by positivity
       calc _ ≤ |B| ^ 2 * (E * (ad g)⁻¹) ^ (2 * r) * ad g ^ S * (k * (ad g)⁻¹) ^ r0 := by gcongr
         _ = |B| ^ 2 * E ^ (2 * r) * (k : ℝ) ^ r0 * ad g * ((ad g ^ (2 * r) * (ad g)⁻¹ ^ (2 * r)) * (ad g ^ r0 * (ad g)⁻¹ ^ r0)) := by
             simp only [S, pow_add, mul_pow, pow_one]; ring
@@ -912,7 +905,6 @@ theorem fin5 (hn : 0 < n) (r : ℕ) : ∃ S R : ℕ, ∀ {μ : Measure (G F n)} 
         rw [← pow_mul]
         gcongr
         exact kd g t
-      have i0 : 0 ≤ (ad g)⁻¹ := by positivity
       calc _ ≤ |B| ^ 2 * (E * ad g) ^ (2 * r) * ((k : ℝ) ^ R * (ad g)⁻¹ ^ (2 * r + 2)) := by gcongr
         _ = |B| ^ 2 * E ^ (2 * r) * (k : ℝ) ^ R * (ad g)⁻¹ ^ 2 * (ad g ^ (2 * r) * (ad g)⁻¹ ^ (2 * r)) := by
             rw [mul_pow, pow_add]; ring
@@ -1086,7 +1078,6 @@ theorem fin6 (hn : 0 < n) (r : ℕ) {σ : ℝ} (hσ : ((r + (n * AutomorphicRepr
   set e := n * AutomorphicRepresentationsGL.dK F with he
   have e1 : 1 ≤ e := Nat.mul_pos hn AutomorphicRepresentationsGL.dK_pos
   set r0 := e + 1
-  have σ0 : 0 ≤ σ := (Nat.cast_nonneg _).trans hσ
   set t₁ := ⌈σ⌉₊
   set ρ := r + t₁ + 2
   set R := e * ρ
@@ -1110,7 +1101,6 @@ theorem fin6 (hn : 0 < n) (r : ℕ) {σ : ℝ} (hσ : ((r + (n * AutomorphicRepr
     have aσ : ad g ^ σ ≤ ad g ^ (r + r0 + 1) := by
       rw [← Real.rpow_natCast]
       exact Real.rpow_le_rpow_of_exponent_ge a0 l (by exact_mod_cast hσ)
-    have i0 : 0 ≤ (mm g)⁻¹ * (ad g)⁻¹ := by positivity
     have mq := zero_le_MM g
     have mv0 := mv_pos g
     calc _ ≤ C * (mm g ^ (r + r0 + R) * ((mm g)⁻¹ * (ad g)⁻¹) ^ r * ad g ^ (r + r0 + 1)) * ((mm g)⁻¹ * (ad g)⁻¹) ^ r0 := by

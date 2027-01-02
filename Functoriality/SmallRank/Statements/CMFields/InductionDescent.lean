@@ -310,8 +310,6 @@ theorem pair (k e₁ e₂ : ℕ) (u₁ u₂ U : ℂ) (h : e₁ = k + 1 + e₂) (
     rw [g2]; field_simp
   have G2 : Gammaℂ x ≠ 0 := fun e => by
     rw [e] at g2'; simp at g2'
-  have σ : ((-1 : ℂ) ^ e₂) * (-1) ^ e₂ = 1 := by rw [← mul_pow]; simp
-  have E : (s + (U + (k : ℂ) / 2)) = x + k := hx1
   rw [ComplexGammaRatio, show s + U + (k : ℂ) / 2 = x + k by rw [← hx1]; ring, show 1 - s - U + (k : ℂ) / 2 = 1 - x by rw [hx]; ring,
     eq_comm, mul_div_assoc', div_eq_iff G1]
   apply mul_left_cancel₀ (mul_ne_zero G2 b)

@@ -72,7 +72,7 @@ theorem lq_gm_AL (h : r < n) (b : Tri r → 𝕜) (hb : b ∈ NonzeroDiagonalSet
   refine ⟨fun a c hac => by rw [hv]; exact AL_apply_eq_zero_of_lt b a c hac, ⟨n - 1, by omega⟩, fun a => ?_, fun c => ?_, fun a c _ h2 => ?_⟩
   · rw [hv]; unfold LowerTriangularBlockExtension; rw [dif_neg (fun e => by have := e.2; simp only at this; omega)]
   · rw [hv]; unfold LowerTriangularBlockExtension; rw [dif_neg (fun e => by have := e.1; simp only at this; omega)]
-  · exfalso; have : n - 1 < a.val := h2; have := a.isLt; omega
+  · exfalso; have : n - 1 < a.val := h2; omega
 
 theorem norm_le_norm_AL (h : r ≤ n) (b : Tri r → 𝕜) : ‖b‖ ≤ ‖(LowerTriangularBlockExtension b : Mx n 𝕜)‖ := by
   refine (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun q => ?_

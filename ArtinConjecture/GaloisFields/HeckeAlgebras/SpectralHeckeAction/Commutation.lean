@@ -25,7 +25,6 @@ theorem boundedMeasurable_truncate_mul {Y : Type} [MeasurableSpace Y] {φ : Dat 
   · refine Measurable.mul ?_ hφ.1
     exact Measurable.ite (measurableSet_le measurable_snd.norm measurable_const) measurable_snd measurable_const
   · rw [norm_mul]
-    have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB y)
     refine mul_le_mul ?_ (hB y) (norm_nonneg _) (le_max_right _ _)
     split_ifs with h
     · exact h.trans (le_max_left _ _)

@@ -214,7 +214,6 @@ include N0 hγ c0
 lemma gam_ne : γ ≠ 0 := fun e => c0 (by rw [← hγ, e, zero_pow N0.ne'])
 
 lemma rho_pow {x : G} (hx : x c = c) : rho γ x ^ N = 1 := by
-  have γ0 := gam_ne N0 hγ c0
   rw [rho, div_pow, ← map_pow, hγ, hx, div_self c0]
 
 lemma rho_ne {x : G} : rho γ x ≠ 0 := by

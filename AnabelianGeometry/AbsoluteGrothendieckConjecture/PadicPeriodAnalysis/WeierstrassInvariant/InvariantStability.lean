@@ -104,11 +104,6 @@ theorem norm_weierstrassUnitRatio_sub_le [CompleteSpace F] {G₁ G₂ : MvPowerS
     calc _ ≤ ε * g₁ := h
       _ < 1 * g₁ := mul_lt_mul_of_pos_right hε hg₁pos
       _ = g₁ := one_mul _
-  have hε0 : 0 ≤ ε := by
-    by_contra hneg; push Not at hneg
-    have := (polyradiusGaussNorm_nonneg (fun _ : Fin 1 => (1 : ℝ)) e).trans h
-    have : ε * g₁ < 0 := mul_neg_of_neg_of_pos hneg hg₁pos
-    linarith
   obtain ⟨N, hN⟩ := hasWeierstrassDegree_exists hG₁ h₁0
   have hG₂eq : G₂ = G₁ + e := by rw [he]; ring
   have hcoef : ∀ t, ‖coeff t e‖ < g₁ := fun t => lt_of_le_of_lt (norm_coeff_le_polyradiusGaussNorm_one heT t) hel

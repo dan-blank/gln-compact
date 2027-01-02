@@ -136,8 +136,6 @@ theorem exists_hom_pairing_adjoint (hHt : HeightStatement) (hHn : AdjointClosedU
   · intro v v' u w hvv' hu hw
     refine Finset.sum_congr rfl fun i _ => ?_
     congr 1
-    have hvu := (hHm0.2.1 u hu v hvv'.1)
-    have hvw := (hHm0.2.1 w hw v' hvv'.2.1)
     exact hvv'.2.2 (τ i) (hτt i) (R u i) (R (v'.comp w) i) (R w i) (R (v.comp u) i)
       (HnOv u hu i) (HnOv w hw i) (by rw [hrep, hrep]; rfl) (by rw [hrep, hrep]; rfl)
   · intro u w hu hw m

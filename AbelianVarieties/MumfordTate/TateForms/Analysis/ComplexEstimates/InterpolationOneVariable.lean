@@ -11,8 +11,6 @@ theorem prod_div_succ_eq_pow_div_factorial (x : ℝ) (a : ℕ) :
   | succ a ih =>
     rw [prod_range_succ, ih, pow_succ, Nat.factorial_succ]
     push_cast
-    have h1 : (0:ℝ) < a.factorial := by exact_mod_cast Nat.factorial_pos a
-    have h2 : (0:ℝ) < (a:ℝ) + 1 := by positivity
     rw [div_mul_div_comm, mul_comm ((a.factorial : ℝ))]
 
 theorem prod_div_succ_le_exp (L a : ℕ) :
@@ -109,7 +107,6 @@ theorem norm_lagrange_basis_le_eighteen_pow (L : ℕ) (hL : 1 ≤ L) (i : Fin L)
   have hE := prod_erase_div_abs_sub_le_exp L i i.isLt
   have h3 := exp_nat_le_three_pow L
   have h2L : (2:ℝ) ^ (L - 1) ≤ 2 ^ L := pow_le_pow_right₀ (by norm_num) (Nat.sub_le L 1)
-  have hEn : 0 ≤ Real.exp L * Real.exp L := by positivity
   calc (2:ℝ) ^ (L - 1) * ∏ j ∈ (range L).erase (i:ℕ), (L:ℝ) / |((i:ℕ):ℝ) - j|
       ≤ 2 ^ L * (Real.exp L * Real.exp L) :=
         mul_le_mul h2L hE (prod_nonneg fun _ _ => by positivity) (by positivity)
@@ -153,7 +150,6 @@ theorem interpolation_bound_one_variable : ∃ A : ℝ, 1 ≤ A ∧ ∀ (g : ℂ
         rw [norm_circleMap_zero, abs_of_pos hR0]
       · rw [sub_zero, abs_of_pos (by positivity)]
     rw [abs_of_pos hR0]
-    have hpi : 0 < Real.pi := Real.pi_pos
     have h2 : (2 * Real.pi)⁻¹ * (M * (2 * Real.pi)) = M := by
       rw [mul_comm M, ← mul_assoc, inv_mul_cancel₀ (by positivity), one_mul]
     calc (2 * Real.pi)⁻¹ * (∫ θ in (0:ℝ)..2 * Real.pi, ‖g (circleMap 0 R θ)‖) * R⁻¹ ^ n
@@ -234,7 +230,6 @@ theorem interpolation_bound_one_variable : ∃ A : ℝ, 1 ≤ A ∧ ∀ (g : ℂ
     calc ‖g z‖ = ‖Q.eval z + (g z - Q.eval z)‖ := by congr 1; ring
       _ ≤ ‖Q.eval z‖ + ‖g z - Q.eval z‖ := norm_add_le _ _
       _ ≤ ‖Q.eval z‖ + 2 * Xb := add_le_add le_rfl h1
-  have hS : 0 ≤ η + Xb := by linarith
   have h18 : (1:ℝ) ≤ 18 ^ L := one_le_pow₀ (by norm_num)
   have h2p : (1:ℝ) ≤ 2 ^ L := one_le_pow₀ (by norm_num)
   have h4 : (4:ℝ) ≤ 4 ^ L := by

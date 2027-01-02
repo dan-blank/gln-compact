@@ -24,7 +24,7 @@ theorem poles_of_near {D : L.Div} (z : ddeg D = 0) (x : Bdl a) (y : Bdl b) (m : 
   rw [posPart_sub_negPart, same] at l
   have r := mul_le_mul_of_nonneg_left (show 1 - 3 * ε ≤ rk (a.map .fst) + rk (a.map .snd) - rk a by
     linarith [rk_map_fst_add (R := a), rk_map_snd_add (R := a), n.1, n.2.1, n.2.2]) pos
-  have u := poles_sub_le (negPart_nonneg D) a b; have v := poles_sub_le (negPart_nonneg D) b a
+  have v := poles_sub_le (negPart_nonneg D) b a
   rw [dist_comm] at v
   constructor <;> linarith [mul_le_of_le_one_left e0 one, mul_le_of_le_one_left (dist_nonneg (x := a) (y := b)) one, ht_graph_le y y m le_rfl (negPart_nonneg D)]
 

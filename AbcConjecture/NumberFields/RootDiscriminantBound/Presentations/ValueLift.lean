@@ -92,7 +92,6 @@ theorem valueLift_holds : ValueLift := by
   have hX : ∀ J : Finset (Fin r),
       |X J| * Real.exp (ℓ * J.card) ≤ 8 * finrank ℚ F ^ 2 * house (x : F) := by
     intro J
-    have he := (Real.exp_pos (ℓ * J.card)).le
     calc |X J| * Real.exp (ℓ * J.card)
         ≤ (∑ i, |(q i : ℝ)| * |(c i J : ℝ)|) * Real.exp (ℓ * J.card) := by
           gcongr
@@ -119,7 +118,6 @@ theorem valueLift_holds : ValueLift := by
     convert this using 2
     simp only [Pi.add_apply, Int.cast_add]
     ring
-  have he := (Real.exp_pos (ℓ * J.card)).le
   calc |(((c0 + c1) J : ℤ) : ℝ)| * Real.exp (ℓ * J.card)
       ≤ (|X J| + Real.exp Λ) * Real.exp (ℓ * J.card) := by
         gcongr

@@ -77,7 +77,6 @@ private theorem round_numbers {t ε l τ ρ N : ℝ} (ht : 10 ^ 6 * (N + 1) ≤ 
 private theorem ratio_le [LiftLevelAtScale] {s : Sc} (hl : 1 ≤ s.lam) (ht : 1 ≤ tt s) :
     ((s.lN / loNNReal (eta s) s.lN : ℝ≥0) : ℝ) ≤ 2 := by
   have hη : eta s ≤ 1 := by unfold eta; exact pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ ht)
-  have hη0 : 0 ≤ eta s := by unfold eta; positivity
   have hlN : (s.lN : ℝ) = s.lam := Real.coe_toNNReal _ (by linarith)
   have hlo : ((loNNReal (eta s) s.lN : ℝ≥0) : ℝ) = s.lam * (1 - eta s / 4) := by
     rw [loNNReal, hlN, lo, Real.coe_toNNReal _ (by nlinarith)]

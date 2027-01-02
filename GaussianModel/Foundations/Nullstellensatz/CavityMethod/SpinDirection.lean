@@ -98,7 +98,6 @@ theorem exists_direction [MeasurableSpace E] [BorelSpace E] (α0 : 0 < α) (ma :
     nlinarith
   rw [val] at h
   set Y := {t | centre B (x t) ∈ W}
-  have p0 : 0 ≤ ν.real Y := measureReal_nonneg
   have f0 : 0 ≤ ∫ t in Y, ‖centre B' (x t) - centre B (x t)‖ ^ 2 ∂ν := by positivity
   have card : (#B'.offDiag : ℝ) = l * l - l := by rw [offDiag_card, Nat.cast_sub (Nat.le_mul_self _)]; simp [e']
   refine ⟨g, a, W, w, le_of_mul_le_mul_right (by linarith) (by positivity : 0 < 8 * α ^ 2),

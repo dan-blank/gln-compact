@@ -21,7 +21,6 @@ theorem coord (u : ℝ) (hu : 0 < u) (d c₀ r₁ Nt L : ℕ) (hd : 1 ≤ d) (x 
   rw [k1]
   generalize (u ^ d) ^ e' = A at *
   generalize (u ^ d) ^ δ = Dl at *
-  have hp : 0 < 1 + u := by linarith
   have e : (u ^ c₀)⁻¹ * ((1 + u) ^ (Nt + 2 * r₁ + d * L))⁻¹ * ((1 + u) ^ 2 * u⁻¹) ^ r₁ * (A * u ^ (c₀ + r₁) * Dl) =
       A * ((1 + u) ^ Nt)⁻¹ * (Dl / (1 + u) ^ (d * L)) := by
     rw [pow_add, pow_add, pow_add, mul_pow, inv_pow, ← pow_mul]

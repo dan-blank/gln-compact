@@ -52,7 +52,6 @@ theorem hasBoundedDecomposition_mul_rootOfUnity_atEveryPrime (hT : IsTameOpenIne
   have p2 : (2 : ℝ) ≤ p := by exact_mod_cast hp.out.two_le
   have p1 : (1 : ℝ) < p := by linarith
   have p0 : (0 : ℝ) < p := by positivity
-  have q0 := sub_pos.2 p1
   have nm : ∀ b, ‖b * μ‖ = ‖b‖ := fun b => by rw [norm_mul, norm_eq_one_of_pow_prime_pow_eq_one₂ h, mul_one]
   obtain ⟨k, -, hk⟩ := (Nat.dvd_prime_pow hp.out).1 (orderOf_dvd_of_pow_eq_one h)
   have hμ := hk ▸ IsPrimitiveRoot.orderOf μ

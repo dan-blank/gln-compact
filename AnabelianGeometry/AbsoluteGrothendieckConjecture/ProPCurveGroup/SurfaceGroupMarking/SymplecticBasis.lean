@@ -76,11 +76,6 @@ theorem exists_symplectic_family_of_card_le (N : ℕ) : ∀ (T : Finset ι) (W :
       intro l; funext m
       simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
       rw [hW'd]; ring
-    have hrowk : ∀ l, W k l = 0 ∨ l ∈ T := by
-      intro l
-      by_cases h : l ∈ T
-      · exact Or.inr h
-      · exact Or.inl (by rw [ha l k, hr l k h, neg_zero])
     have hs' : mk_Off (R := R) (T' : Set ι) ≤ Submodule.span R (Set.range W') := by
       intro v hv
       have hvT : v ∈ mk_Off (R := R) (T : Set ι) := mk_mem_Off.2 fun l hl => mk_mem_Off.1 hv l (hsub l hl)

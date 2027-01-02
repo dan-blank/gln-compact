@@ -45,7 +45,7 @@ theorem conv_main (θ B B' L₀ : ℝ) (hθ : 0 < θ) (hθ2 : θ ≤ 1 / 2) : �
   obtain ⟨K₁, hK₁0, hK₁⟩ := norm_le_conductor_rpow_on_right_strip θ B B' L₀ ε e' hθ hε hε1 he'
   set A₁ := 2 * max B 1 * Real.exp 1 * Real.exp (p ^ 2 / 4) with hA₁
   set A₂ := K₁ * 4 ^ e' * Real.exp 1 * Real.exp (e' ^ 2 / 4) with hA₂
-  have hA₁0 : 0 ≤ A₁ := by have := le_trans zero_le_one (le_max_right B 1); positivity
+  have hA₁0 : 0 ≤ A₁ := by positivity
   have hA₂0 : 0 ≤ A₂ := by positivity
   refine ⟨max (K₁ * 7 ^ e') (3 / 2 * max A₁ A₂ * 2 ^ (p / θ + e)), ?_⟩
   intro Q f H z hz1 hz2
@@ -59,7 +59,6 @@ theorem conv_main (θ B B' L₀ : ℝ) (hθ : 0 < θ) (hθ2 : θ ≤ 1 / 2) : �
   have hhalfIm : (z / 2).im = z.im / 2 := by simp
   have hz1n : 1 / 2 ≤ ‖z + 1‖ := by
     have := re_le_norm (z + 1); rw [add_re, one_re] at this; linarith
-  have hXe : 0 ≤ X ^ (p / θ * m + e) := Real.rpow_nonneg (by linarith) _
   rcases le_or_gt ε (z.re / 2) with hc | hc
   ·
     have h0 := hK₁ Q f H (z / 2) (by rw [hhalfRe]; exact hc) (by rw [hhalfRe]; linarith)
@@ -147,7 +146,6 @@ theorem conv_main (θ B B' L₀ : ℝ) (hθ : 0 < θ) (hθ2 : θ ≤ 1 / 2) : �
     have hfz : ‖f (z / 2)‖ = ‖f (z / 2) / (z / 2 + 1)‖ * ‖z / 2 + 1‖ := by
       rw [norm_div, div_mul_cancel₀ _ (norm_ne_zero_iff.mpr hne)]
     rw [hfz]
-    have hM0 : 0 ≤ max A₁ A₂ := le_trans hA₁0 (le_max_left _ _)
     calc ‖f (z / 2) / (z / 2 + 1)‖ * ‖z / 2 + 1‖
         ≤ max A₁ A₂ * (2 ^ (p / θ + e) * X ^ (p / θ * m + e)) * (3 / 2 * ‖z + 1‖) :=
           mul_le_mul hg hw1 (norm_nonneg _) (by positivity)

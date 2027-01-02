@@ -7,7 +7,6 @@ theorem conj_idempotentDiagonalPart_eq (o : pjO a b c) {T P g g' : A} (x1 : b * 
     (k1 : (T * T - T) * a = 0) (k2 : b * ((T * T - T) * b) = 0) (k3 : c * (T * T - T) = 0)
     (k4 : (T * T - T) * (T * T - T) = 0) (pP : P = T - (2 * T - 1) * (T * T - T)) (i1 : g * g' = 1)
     (pg : g = 1 + conjugationNilpotentPart a b c P) : g * (idempotentDiagonalPart a b c T * g') = P := by
-  have l := o.l
   have y1 : (2 * T - 1) * (T * T - T) * a = 0 := by rw [mul_assoc, k1, mul_zero]
   have y2 : c * ((2 * T - 1) * (T * T - T)) = 0 := by
     rw [show (2 * T - 1) * (T * T - T) = (T * T - T) * (2 * T - 1) by noncomm_ring, ← mul_assoc, k3, zero_mul]

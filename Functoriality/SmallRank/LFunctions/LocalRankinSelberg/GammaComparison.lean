@@ -706,8 +706,7 @@ theorem nd_Jn_mul_invT (z : ℂ) (h : GG n v) : nd z (Jn n _ * invTranspose h) =
 theorem w_val (hm : m ≤ n) (a b : Fin n) : (partialLongWeylElement₂ n m v).val a b = if (MirabolicRankinSelberg.sg hm a).val = b then 1 else 0 := by
   rw [weylElement_eq_inv_tailReversal hm, ← mul_one (permGL _ _)⁻¹, permGL_inv_mul]; simp [one_apply, Fin.ext_iff]
 theorem w_sq (hm : m ≤ n) : partialLongWeylElement₂ n m v * partialLongWeylElement₂ n m v = 1 := Units.ext (Matrix.ext fun a b => by
-  have := a.2; have := b.2
-  nth_rewrite 1 [weylElement_eq_inv_tailReversal hm]
+  have := a.2; nth_rewrite 1 [weylElement_eq_inv_tailReversal hm]
   rw [permGL_inv_mul, w_val hm]
   simp only [tailReversal_val, Units.val_one, one_apply, Fin.ext_iff]; split_ifs <;> first | rfl | omega)
 theorem inverseTranspose_weylElement (hm : m ≤ n) : invTranspose (partialLongWeylElement₂ n m v) = partialLongWeylElement₂ n m v := Units.ext (Matrix.ext fun a b => by

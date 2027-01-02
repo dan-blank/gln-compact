@@ -12,7 +12,6 @@ lemma hat_eq (η : ℝ → ℂ) (θ : ℝ) : hat η (θ * I) = 𝓕 η (-θ / (2
   simp only [Circle.smul_def, Real.fourierChar_apply, smul_eq_mul]
   rw [mul_comm]
   congr 2
-  have : (2 * π : ℝ) ≠ 0 := by positivity
   push_cast; field_simp
 
 lemma norm_fourier_le_int (g : ℝ → ℂ) (w : ℝ) : ‖𝓕 g w‖ ≤ ∫ v, ‖g v‖ := by
@@ -132,8 +131,6 @@ lemma hat_inv (η : ℝ → ℂ) (hη : ContDiff ℝ ∞ η) (a b M : ℝ) (hab 
   have h2 : |(-(2 * π))⁻¹| = (2 * π)⁻¹ := by
     rw [abs_inv, abs_neg, abs_of_pos (by positivity)]
   rw [h2] at hcv
-  have : (2 * π : ℝ) ≠ 0 := by positivity
-  have hc : ((2 * π : ℝ) : ℂ) ≠ 0 := by exact_mod_cast this
   rw [Complex.real_smul] at hcv
   rw [hcv]; push_cast; field_simp
 

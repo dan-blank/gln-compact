@@ -593,7 +593,6 @@ theorem pairing_sub_right₂ (a f g : Fin n → ℤ) : pr a (f - g) = pr a f - p
 theorem pr_comp_perm_le_of_antitone {L f : Fin n → ℤ} (hL : Antitone L) (hf : Antitone f) (σ : Equiv.Perm (Fin n)) : pr (L ∘ σ) f ≤ pr L f :=
   (hL.monovary hf).sum_comp_perm_mul_le_sum_mul
 theorem strictAnti_rh : StrictAnti (rh n) := fun i j h => by
-  have : (i : ℕ) < j := h
   simp only [rh]; omega
 theorem rho_injective : Function.Injective (rh n) := strictAnti_rh.injective
 theorem l_anti (W : IsWeightSystem x l k0) : Antitone l := by

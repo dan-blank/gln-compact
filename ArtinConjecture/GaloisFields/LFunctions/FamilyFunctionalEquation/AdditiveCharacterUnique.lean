@@ -242,7 +242,6 @@ theorem standardAdditiveCharacter_unique : ArtinGaloisProofs.TensorFunctionalEqu
       _ = 2 * (T.card * η) := by ring
   have hfin : 2 * (T.card * η) ≤ ‖ψ v0 y0 - ψ' v0 y0‖ := by
     rw [hηdef]
-    have hc0 : (0 : ℝ) < 2 * ((T.card : ℝ) + 1) := by positivity
     rw [show 2 * ((T.card : ℝ) * (‖ψ v0 y0 - ψ' v0 y0‖ / (2 * ((T.card : ℝ) + 1)))) =
       ‖ψ v0 y0 - ψ' v0 y0‖ * ((T.card : ℝ) / ((T.card : ℝ) + 1)) by field_simp]
     have : (T.card : ℝ) / ((T.card : ℝ) + 1) ≤ 1 := by

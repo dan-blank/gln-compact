@@ -606,7 +606,6 @@ theorem two_mul_le {F E : Fld} (h : F ≤ E) (hne : F ≠ E) [FiniteDimensional 
     2 * Module.finrank ℚ F ≤ Module.finrank ℚ E := by
   have : FiniteDimensional ℚ F := PolarisedDeformation.hf.fd_le h
   obtain ⟨c, hc⟩ := IntermediateField.finrank_dvd_of_le_right (K := ℚ) h
-  have hF : 0 < Module.finrank ℚ F := Module.finrank_pos
   have hE : 0 < Module.finrank ℚ E := Module.finrank_pos
   have c0 : c ≠ 0 := by rintro rfl; simp at hc; omega
   have c1 : c ≠ 1 := by

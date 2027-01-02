@@ -117,8 +117,6 @@ theorem small_on_disc_of_small_at_rootsOfUnity : A6a := by
     rw [e]
     exact prod_congr rfl fun j _ => by rw [hωdef, mul_comm]
   have hρL : ρ ^ L ≤ 1 / 2 := (pow_le_of_le_one hρ.le (by linarith) (by omega)).trans hρ2
-  have hρL0 : 0 < ρ ^ L := pow_pos hρ L
-  have ha : 0 < ρ ^ (L - 1) := pow_pos hρ _
   have hgS : ∀ t ∈ sphere (0 : ℂ) 1, ‖g t‖ ≤ 2 * (s + L * ε / ρ ^ (L - 1)) := by
     intro t ht
     rw [mem_sphere_zero_iff_norm] at ht

@@ -195,9 +195,7 @@ theorem solution
   set incl : CommRingCat.of (Rj : Type u) ⟶ CommRingCat.of T :=
     CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := (Rj : Type u)) (B := k)) with hincl
   set w₁ : PrimeSpectrum Rj := PrimeSpectrum.comap incl.hom w with hw₁
-  have hw₁' : (Spec.map incl).base w = w₁ := rfl
   have hzpt : (ι ≫ (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k))))).base w = (Spec.map incl ≫ fj).base w := by rw [hιfst]
-  have hz₁ : (Spec.map incl ≫ fj).base w = fj.base w₁ := rfl
 
   have hfjIO : IsOpenImmersion fj := 𝒰.map_prop j
   have : IsIso (fj.stalkMap w₁) := (IsOpenImmersion.iff_isIso_stalkMap.mp hfjIO).2 w₁

@@ -23,7 +23,6 @@ theorem existsFrameOfWholeDisc_of_characters_trivial (ch : ∀ (p : ℕ) [Fact p
   obtain ⟨h, τ0, c0, s0, k0, -, e0⟩ := hA (IR.ContinuousTwistedCocycles (1 : (⊤ : Subgroup Y.Q) →* ℂ_[p]) : Set _) subset_rfl
   obtain rfl := e0 rfl
   let τ : Y.Q →* Multiplicative (Fin (2 * Y.g) → ℤ_[p]) := τ0.comp (Subgroup.topEquiv (G := Y.Q)).symm.toMonoidHom
-  have tv : ∀ y, τ y = τ0 ⟨y, trivial⟩ := fun y => rfl
   have cτ : Continuous τ := c0.comp (continuous_id.subtype_mk _)
   have sτ : Function.Surjective τ := fun v => let ⟨y, e⟩ := s0 v; ⟨y.1, e⟩
   have iz := AddMonoidHomClass.isometry_of_norm (zC p) SenTheoryCharts.norm_zC₂

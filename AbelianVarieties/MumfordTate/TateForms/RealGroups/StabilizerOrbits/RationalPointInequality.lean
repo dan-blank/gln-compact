@@ -85,7 +85,6 @@ theorem rational_point_count_exp_inequality {Cv cw Cw Nf u : ℝ} {C₁ m : ℕ}
     ((m ^ (2 * C₁) + 1 : ℕ) : ℝ) * (⌈Real.exp (cw / 2 * m)⌉₊ : ℝ) * Nf * (Cv * Real.exp (-u)) <
       (1 / (2 * (Cv + 1) * (m : ℝ) ^ (4 * C₁ + 1))) ^ d / 2 := by
   set x : ℝ := (m : ℝ) with hxdef
-  have hx0 : 0 < x := by linarith
   have hE : ((m ^ (2 * C₁) + 1 : ℕ) : ℝ) ≤ 2 * x ^ (2 * C₁) := by
     push_cast; have : 1 ≤ x ^ (2 * C₁) := one_le_pow₀ hm; linarith
   have hN : (⌈Real.exp (cw / 2 * x)⌉₊ : ℝ) ≤ 2 * Real.exp (cw / 2 * x) := by
@@ -105,7 +104,6 @@ theorem rational_point_count_exp_inequality {Cv cw Cw Nf u : ℝ} {C₁ m : ℕ}
           (Real.exp (cw / 2 * x) * Real.exp (-(cw * x))) := by ring
       _ = A := by rw [hee]
   set P := (2 * (Cv + 1)) ^ d * x ^ ((4 * C₁ + 1) * d)
-  have hP : 0 < P := by positivity
   have hR : (1 / (2 * (Cv + 1) * x ^ (4 * C₁ + 1))) ^ d / 2 = 1 / (2 * P) := by
     rw [div_pow, one_pow, mul_pow, ← pow_mul]; ring
   have hAP : A * (2 * P) = 1 / 2 * (16 * Nf * Cv * Real.exp Cw * (2 * (Cv + 1)) ^ d *

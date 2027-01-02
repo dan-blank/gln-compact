@@ -89,7 +89,6 @@ theorem pos [Countable P] {a L : ℝ} (ha : 0 < a) (p : P) (hL : lam p = L) :
     w p * Real.sqrt (π / a) ≤ (∫ t : ℝ, cexp (ser w lam (pt c t)) * wt a L (pt c t)).re := by
   classical
   set A := ∑' p, w p * Real.exp (-c * lam p) with hA
-  have A0 : 0 ≤ A := tsum_nonneg fun p => mul_nonneg (h0 p) (Real.exp_pos _).le
   have wi : Integrable fun t : ℝ => ‖wt a L (pt c t)‖ := by
     simp only [norm_wt]
     exact (integrable_exp_neg_mul_sq ha).const_mul _

@@ -22,7 +22,6 @@ theorem valuation_pos_of_isUnif₉ {W : HPlace K F} {t : F} (ht : IsUnif W t) :
     push Not at hc
     exact W.2.2 (top_unique fun a _ => hc a)
   obtain ⟨a, ha⟩ := hex
-  have ha0 : a ≠ 0 := fun h => ha (h ▸ W.1.zero_mem)
   have hva : 1 < W.1.valuation a := by
     by_contra h
     push Not at h

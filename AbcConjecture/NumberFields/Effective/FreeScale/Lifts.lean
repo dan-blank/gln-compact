@@ -85,7 +85,6 @@ theorem lifts_height {t J κ z c₀ x : ℝ} {b C : ℕ} (ht : 20 ≤ t) (hb : 2
   have k2 := mul_le_mul_of_nonneg_right (lifts_key ht hpb (b + 2) (by omega)) hJ0
   have k3 := lifts_key ht hpb (2 * b + 14) (by omega)
   have hJJ : 4 * J ≤ J ^ 2 := by nlinarith
-  have hsq : J ^ 2 = J * J := sq J
   linarith
 
 theorem lifts_markov (S : Finset Nat.Primes) (f : Nat.Primes → ℝ) (hf : ∀ P, 0 ≤ f P) {T ε : ℝ}
@@ -142,7 +141,6 @@ theorem lifts_hat {J t z : ℝ} {n p : ℕ} (hJ : 20 ≤ J) (hlog : Real.log J �
 theorem lifts_red {t J e : ℝ} {b : ℕ} (ht : 20 ≤ t) (hb : 20 ≤ b) (hpb : t ^ (10 * (b + 30)) ≤ J)
     (he0 : 0 ≤ e) (he : e ≤ J⁻¹ ^ 2) :
     2 * t ^ 2 * (2 + t ^ b * (2 * t⁻¹ ^ 5) + √(8 * t ^ (b + 5) * e)) ≤ 2 * t ^ 2 * (3 + 2 * t ^ (b - 5)) := by
-  have ht0 : 0 < t := by linarith
   have hb5 : t ^ b * (2 * t⁻¹ ^ 5) = 2 * t ^ (b - 5) := by
     have : t ^ b = t ^ (b - 5) * t ^ 5 := by rw [← pow_add, Nat.sub_add_cancel (by omega)]
     rw [this]

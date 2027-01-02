@@ -95,7 +95,6 @@ theorem main : Rx.St_gr → Rx.CompactGroupCharacterExtension := by
     have h1 := h (Additive.ofMul ⟨toC (φ.comp f) (hφc.comp hf) (fun x => hφn _), toC φ hφc hφn, fun _ => rfl⟩)
     have h2 : φ (f x) = φ (f y) := h1
     apply hφ
-    have h0 : φ (f y) ≠ 0 := by rw [← norm_ne_zero_iff, hφn]; exact one_ne_zero
     rw [map_mul, h2, ← map_mul, mul_inv_cancel, map_one]
   have hco : ∀ ξ, (∫ x, χ x * conj (cc f ξ x) ∂mu H) = 0 := by
     intro ξ

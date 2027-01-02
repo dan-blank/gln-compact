@@ -97,7 +97,6 @@ theorem ind_dual {x : LF} {n m : ℕ} {ι : Type} [Fintype ι] {y : ι → LF} {
   have pN : ∀ i, p i * U.N = (V i).N * p i := fun i => by
     refine byJ (fun c hc => ?_) (by rw [(hr i).1, ← Matrix.mul_assoc, pj, Matrix.one_mul])
     rw [Jd]
-    have hq : (x.q : ℂ) ≠ 0 := LocalFieldBasicFacts.q_ne x
     have h0 : nrm 1 c.2.out ≠ 0 := ArtinGaloisProofs.e_e22.q_pow x _
     have e1 := congrArg (fun Z => p i * (Z * j c.1)) (U.rel c.2.out)
     simp only [Matrix.mul_assoc, Matrix.smul_mul, Matrix.mul_smul, (hr c.1).1] at e1

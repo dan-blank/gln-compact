@@ -546,8 +546,6 @@ theorem exists_lift_valuation_sub_lt_one_of_mem_inertia (τ : L ≃ₐ[F] L)
     { toFun := fun g => g.restrictScalars ℚ
       map_one' := rfl
       map_mul' := fun _ _ => rfl }
-  have hrshF_apply : ∀ (g : AlgebraicClosure ℚ ≃ₐ[F] AlgebraicClosure ℚ) (x : AlgebraicClosure ℚ),
-      rshF g x = g x := fun _ _ => rfl
   let rshLF : (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ) →*
       (AlgebraicClosure ℚ ≃ₐ[F] AlgebraicClosure ℚ) :=
     { toFun := fun g => g.restrictScalars F
@@ -555,8 +553,6 @@ theorem exists_lift_valuation_sub_lt_one_of_mem_inertia (τ : L ≃ₐ[F] L)
       map_mul' := fun _ _ => rfl }
   let rsh : (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ) →*
       (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) := rshF.comp rshLF
-  have hrsh_apply : ∀ (g : AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ) (x : AlgebraicClosure ℚ),
-      rsh g x = g x := fun _ _ => rfl
   have hrsh_comp : ∀ g : AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ, rshF (rshLF g) = rsh g :=
     fun _ => rfl
 
@@ -1255,7 +1251,6 @@ theorem main
 
     have hk1' : 1 ≤ k := by
       by_contra h
-      have hk0 : k ≤ 0 := by omega
       have h1le : 1 ≤ W ^ k := by
         obtain ⟨n, hn⟩ : ∃ n : ℕ, k = -(n : ℤ) := ⟨(-k).toNat, by omega⟩
         rw [hn, zpow_neg, zpow_natCast, one_le_inv₀ (pow_pos hWpos n)]

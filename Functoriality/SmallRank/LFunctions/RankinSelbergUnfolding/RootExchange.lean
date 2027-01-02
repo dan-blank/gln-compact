@@ -512,7 +512,6 @@ theorem partialFourierCoefficient_top (h : IsNondegenerateAdeleCharacter χ) (h�
     rw [map_mul, map_mul, map_inv, jG_ratG_wm hn, toAdelicGL_blockEmbedding_eq, wm_conj_emb hn])
   rw [sA_τ hn hm u.2, hχ, τ_val, ← hφ.inv (wm K m n), adelicInvTranspose_mul, adelicInvTranspose_mul, mul_one, iT_em_comm, iT_ratG_wm_eq_inv hn]
   congr 2
-  have e2 := eq_mul_of_mul_inv_eq e
   rw [mul_one, mul_assoc, mul_assoc, mul_assoc]; congr 2
   rw [eq_inv_mul_iff_mul_eq, ← mul_assoc, e]
 theorem ps_b (b : Bool) : IsNondegenerateAdeleCharacter (χb K b) := by

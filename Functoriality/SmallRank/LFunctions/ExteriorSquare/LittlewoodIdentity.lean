@@ -20,7 +20,6 @@ theorem exists_summable_bound_jacobiTrudi₂ {t : ℂ} (t0 : t ≠ 0) {y : Fin n
   have qp : 0 < q := (norm_nonneg y).trans_lt q1
   obtain ⟨d, hd⟩ : ∃ d, d = (q - ‖y‖) / 2 := ⟨_, rfl⟩
   have d0 : 0 < d := by rw [hd]; linarith
-  have e2 : ‖y‖ + 2 * d = q := by rw [hd]; ring
   obtain ⟨C, C0, hC⟩ := norm_JT_le_mul_prod_pow n n (r := ‖y‖ + d) (r' := q) (by positivity) (by linarith)
   obtain ⟨r, hr⟩ : ∃ r, r = max q (‖t‖ * q) := ⟨_, rfl⟩
   have r1 : r < 1 := hr ▸ max_lt q3 q4
@@ -52,7 +51,6 @@ theorem hasSum_schur_littlewood {t : ℂ} (t0 : t ≠ 0) : ∀ (n : ℕ) (y : Fi
     simpa [LittlewoodDenominator₂, PairDenominator, u, schur_zero, cc, ev2] using this
   | succ n ih =>
     intro y hi h0 h1 h2
-    have tp : 0 < ‖t‖ := norm_pos_iff.2 t0
     have n1 : ‖y‖ < 1 := (pi_norm_lt_iff one_pos).2 h1
     have n2 : ‖t‖ * ‖y‖ < 1 := by
       have : ‖t • y‖ < 1 := (pi_norm_lt_iff one_pos).2 h2

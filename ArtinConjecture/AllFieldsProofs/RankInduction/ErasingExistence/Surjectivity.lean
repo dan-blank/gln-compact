@@ -52,7 +52,6 @@ theorem twin_mem {𝔠 : Cond F} (hv : 𝔠.Valid n) {v : WildPrime F} (ht : v �
     ∃ i' k' : Fin (n + 1), i'.1 + (n / 2 + 1) = i.1 ∧ k'.1 + (n / 2 + 1) = k.1 ∧
       ((uL O F n).c v g).y i' k' - ((uL O F n).c v g).y i k ∈ conditionLocalIdeal O 𝔠 := by
   obtain ⟨m, hm⟩ := (hv.tie v ht).1
-  have h2 : n / 2 = m := by omega
   let i0 : Fin (n / 2 + 1) := ⟨i.1 - (n / 2 + 1), by omega⟩
   let k0 : Fin (n / 2 + 1) := ⟨k.1 - (n / 2 + 1), by omega⟩
   have e := eqn_mem (O := O) (Cond.Eqn.tie v g i0 k0 ht)
@@ -155,7 +154,7 @@ theorem pi_surjective (L : ∀ v : WildPrime F, LocBasis v.1) (𝔠 : Cond F) (h
             rcases hZ v h.1 with hz | hz
             · exfalso; obtain ⟨j, hj, hj'⟩ := hA
               have := hz hj; simp only [Set.mem_singleton_iff] at this; subst this
-              have := h.2.1; have := h.2.2; omega
+              omega
             · exact hz
           have hA' : Across (Z v) i' k' := by rw [hZv]; exact (across_univ _ _).2 (fun e => hik' (Fin.ext e))
           obtain ⟨y, hy, e⟩ := first v g hg hik' hA' (by omega)

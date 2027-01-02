@@ -17,7 +17,6 @@ theorem G_low (hLLC : LocalCorrespondence.LLC) (hC : WeilDeligneDictionary.Condu
     nlinarith [neg_abs_le d, (by positivity : (0 : ℤ) ≤ n)]
   have h2 : (d'.natAbs : ℤ) ≤ n := by exact_mod_cast hd'
   have h3 : d' ≤ d'.natAbs := Int.le_natAbs
-  have h5 : (0 : ℤ) ≤ f := by positivity
   push_cast
   nlinarith
 

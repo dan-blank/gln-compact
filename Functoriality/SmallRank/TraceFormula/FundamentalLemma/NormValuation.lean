@@ -330,7 +330,6 @@ theorem orb_scale (lf : LF F q ϖ) [FiniteDimensional F A] {Φ : A × A → ℂ}
     GeneralLinearOrbitalIntegral ϖ (fun p : A × A => Φ (u • p)) (c : A) =
       ((-1 : ℂ) ^ algebraNormValuation ϖ (uU A u hu))⁻¹ * GeneralLinearOrbitalIntegral ϖ Φ ((uU A u hu * uU A u hu * c : Aˣ) : A) := by
   set U := uU A u hu with hU
-  have hmk : (QuotientGroup.mk U : Aˣ ⧸ OAu (F := F) A) = QuotientGroup.mk U := rfl
   simp only [Orb_eq]
   have hR := finsum_comp_equiv (Equiv.mulLeft (QuotientGroup.mk U : Aˣ ⧸ OAu (F := F) A))
     (f := fun t => oo ϖ Φ ((U * U * c : Aˣ) : A) (Quotient.out (s := QuotientGroup.leftRel _) t))
@@ -490,8 +489,6 @@ theorem core {a b : F} [Nontrivial A] (D : Dat F q ϖ a b A X lam) (hψ : HasUni
   rw [mem_uniformizerPowerLattice] at h3
   rw [S.smul_smul_z] at h3
   set m : ℤ := -(-(N : ℤ) + -(N : ℤ) + -(C : ℤ)) + -((2 * k : ℕ) : ℤ) with hm
-  have hm1 : m ≤ -1 := by
-    rw [hm, hk]; push_cast; omega
   have h4 : ϖ ^ (-1 - m) • ϖ ^ m • (1 : A) ∈ MonogenicOrder (F := F) X :=
     smul_mem' _ (S.norm_zpow_le (by omega)) h3
   rw [S.smul_smul_z] at h4

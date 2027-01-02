@@ -700,7 +700,6 @@ theorem kernel_list_combination_tW (h : IntertwiningHypotheses P F₁ F₂ M₁ 
     (b : MvPolynomial ι S) (hls : b = (ls.map fun cl => MvPolynomial.C cl.1 * (cl.2.map MvPolynomial.X).prod).sum) :
     ∀ v ∈ interiorCohomology₂ 𝒮 N q, MvPolynomial.map tU (MvPolynomial.C c₀ * b) • v = 0 := by
   have h5 := BoundaryAnnihilation.kilC_of_killsInteriorClasses _ h4
-  let EA : IntegralDuality.CoefficientEquivalenceCochains.CoefEqv N (indRep P F₁ M₁) := ⟨ε, hrho⟩
   let E1 : IntegralDuality.CoefficientEquivalenceCochains.CoefEqv N (indRep P F₂ M₂) :=
     ⟨ε.trans (inducedModuleEquiv h), fun γ w => (congrArg (inducedModuleEquiv h) (hrho γ w)).trans ((inducedCoefEquiv h).comm γ _)⟩
   have hcon2 : ∀ t x, toS P F₁ M₁ (ε ((MvPolynomial.C (tU t) : MvPolynomial ι _) • x)) =

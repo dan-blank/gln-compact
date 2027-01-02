@@ -90,12 +90,6 @@ theorem abs_coeff_le_gram_explicit {p : Type} [Fintype p] (B : ℝ) (hB : 1 ≤ 
   have hv : ∀ a, |v a| ≤ μ := fun a => by
     have := ht a
     simpa [hvdef, Matrix.mulVec, dotProduct, X, mul_comm] using this
-  have hμ : 0 ≤ μ := by
-    by_cases hp : Nonempty p
-    · obtain ⟨a⟩ := hp; exact (abs_nonneg _).trans (hv a)
-    · exfalso
-      have : IsEmpty p := not_nonempty_iff.1 hp
-      exact hli.ne_zero i (funext fun a => isEmptyElim a)
   have hu : ∀ l, |((X.map (Int.castRingHom ℝ))ᵀ *ᵥ v) l| ≤ Fintype.card p * B * μ := fun l => by
     rw [Matrix.mulVec_transpose]
     simp only [Matrix.vecMul, dotProduct, Matrix.map_apply, Int.coe_castRingHom]

@@ -49,7 +49,6 @@ theorem star_finsetIdempotentAdele [IsCMField E] (S : Finset (Pl E)) (hS : ∀ w
   change Valued.v (AutomorphicRepresentationsGL.ev u (star (finsetIdempotentAdele S))) = Valued.v (AutomorphicRepresentationsGL.ev (UnitaryLift.cP u) (finsetIdempotentAdele S)) at hv
   rw [ev_finsetIdempotentAdele]
   rw [ev_finsetIdempotentAdele] at hv
-  have hu := hS u
   rcases idem_cases hid with h | h <;> rw [h] at hv ⊢ <;> split_ifs at hv ⊢ <;> simp_all
 theorem finsetIdempotentAdele_mul_one_sub (S : Finset (Pl E)) : finsetIdempotentAdele S * (1 - finsetIdempotentAdele S) = 0 := by rw [mul_sub, mul_one, finsetIdempotentAdele_mul_self, sub_self]
 theorem one_sub_mul_finsetIdempotentAdele (S : Finset (Pl E)) : (1 - finsetIdempotentAdele S) * finsetIdempotentAdele S = 0 := by rw [mul_comm, finsetIdempotentAdele_mul_one_sub]

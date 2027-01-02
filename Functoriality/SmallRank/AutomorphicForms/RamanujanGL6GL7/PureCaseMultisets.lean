@@ -90,7 +90,6 @@ theorem comb (A : Sys) (M : Multiset A.C) (a : A.C → ℕ) (hc : M.card ≤ 2)
       have h1 := ha x
       by_contra hne
       exact hx (h1.2 (by omega))
-    have h1 := (ha ρ).1
     have h2 := (ha ρ').1
     by_cases hr : ρ = ρ'
     · subst hr
@@ -98,8 +97,7 @@ theorem comb (A : Sys) (M : Multiset A.C) (a : A.C → ℕ) (hc : M.card ≤ 2)
       · rw [sd_two, if_pos d] at he
         simp [Sys.ip, Multiset.insert_eq_cons] at he
         omega
-      · have := hz ρ d
-        exfalso
+      · exfalso
         have d' : ρ ≠ A.du ρ := fun h => d h.symm
         simp [Sys.ip, Multiset.insert_eq_cons, Multiset.count_cons, d'] at hb
     · have hr' : ρ' ≠ ρ := fun h => hr h.symm
@@ -395,7 +393,6 @@ theorem step (h1 : MeanC) (h2 : MeanA) (h3 : MeanB) (d : Div3) (p4 : P4) (s : St
   have n2 := (hM ρ' i2).1
   have hsn : ((A.mem Y e).map n).sum = n ρ + n ρ' := by
     rw [hMe]; simp [Multiset.insert_eq_cons]
-  have r3 : 3 ≤ r := by omega
   have hb1 : ((A.ip (A.mem Y e) (A.mem Y e) : ℕ) : ℝ) / 2 = 1 := by rw [hip]; norm_num
   rw [hb1] at M2
   refine ⟨U, V, ρ, ρ', d1, d2, (hM ρ i1).2 (by omega), hev.mono fun v h => ⟨h.1, by omega, ?_⟩,

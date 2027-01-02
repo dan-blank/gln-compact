@@ -102,7 +102,7 @@ theorem sup_Y (hj0 : 0 < j) (hj : j < n + 1) (z : Fin (n + 1) → K) : Symmetric
 
 theorem Y_uni (z : Fin (n + 1) → K) : Uni (Y j z) := by
   intro a b hab
-  have : ¬ (a.val + 1 = j ∧ j ≤ b.val) := by have : b.val ≤ a.val := hab; omega
+  have : ¬ (a.val + 1 = j ∧ j ≤ b.val) := by omega
   rw [Y_val]; simp [this]
 
 theorem conj_bd {N : ℕ} (M : Matrix (Fin N) (Fin N) K) (hM : M * M = 0) (X : GL (Fin N) K) (A δ : ℝ) (hA : 1 ≤ A) (hδ : 0 ≤ δ) (hMb : ∀ a b, ‖M a b‖ ≤ A)

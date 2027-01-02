@@ -68,7 +68,6 @@ theorem ext_core {ι : Type} (q : ι → ℝ) (hq : ∀ u, 2 ≤ q u)
   set σ₀ : ℝ := (c + 4) / 2 with hσ
   set r : ℝ := (2 : ℝ) ^ (c - σ₀)
   have hr : r < 1 := Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (by linarith)
-  have r0 : 0 ≤ r := (Real.rpow_pos_of_pos two_pos _).le
   set K : ℝ := (1 - r)⁻¹
   have K0 : 0 ≤ K := inv_nonneg.2 (by linarith)
   set D : ℝ := (1 + K) ^ d - 1

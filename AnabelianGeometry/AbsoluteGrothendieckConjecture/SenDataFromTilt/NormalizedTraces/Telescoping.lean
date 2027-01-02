@@ -30,7 +30,6 @@ theorem exists_sub_eq_sub_smul_of_telescoping (γ : baseGaloisGroup p) (F : ℂ_
   choose y hyD hyx using happ
   let z : ℕ → ℂ_[p] := fun k => Nat.casesOn k 0 y
   have hz0 : z 0 = 0 := rfl
-  have hzs : ∀ k, z (k + 1) = y k := fun k => rfl
   have hzD : ∀ k, z k ∈ D := fun k => by cases k with
     | zero => exact D.zero_mem
     | succ k => exact hyD k

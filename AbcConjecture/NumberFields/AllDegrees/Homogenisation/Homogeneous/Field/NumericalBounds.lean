@@ -51,7 +51,6 @@ theorem log_three_add_radius_le (F : Type) [Field F] [NumberField F] (h0 : 0 ≤
   have he : 1 ≤ Real.exp (logRootDisc F) := Real.one_le_exp h0
   have hde : 1 ≤ (finrank ℚ F : ℝ) ^ 2 * Real.exp (logRootDisc F) :=
     one_le_mul_of_one_le_of_one_le (one_le_pow₀ hd) he
-  have hpos : 0 < (finrank ℚ F : ℝ) := by linarith
   have hle : 3 + radius F ≤ 5 * (finrank ℚ F : ℝ) ^ 2 * Real.exp (logRootDisc F) := by
     unfold radius
     nlinarith

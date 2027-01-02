@@ -188,7 +188,7 @@ lemma ae_gen (r b : ℕ) (hrb : r + b = Fintype.card X.ι + 2) (y : ℕ → X.H)
       · exact fun e => h3 (congrArg Fin.val e)
       · simp [h1, Fin.ext_iff, q, h2]
     have hxi : cat X r y x q = x i := by
-      rw [cat_hi X y x (Nat.le_add_right r i) (by have := i.isLt; show r + i.val - r < _; omega)]
+      rw [cat_hi X y x (Nat.le_add_right r i) (by show r + i.val - r < _; omega)]
       simp [q]
     rw [hxi] at hs
     rw [eq_neg_of_add_eq_zero_left hs, smul_neg, neg_neg, smul_smul, inv_mul_cancel₀ hv, one_smul]

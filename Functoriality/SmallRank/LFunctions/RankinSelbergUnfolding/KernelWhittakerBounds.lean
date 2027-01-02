@@ -22,7 +22,7 @@ theorem last_bd (hn : 0 < n) : ∃ (c : ℝ) (M₃ : ℕ), 1 ≤ c ∧ 0 < M₃ 
   obtain ⟨b1, b2⟩ := h c'⁻¹ (inv_mem_inv.2 hc) (lr (dA τ * c'))
   have e : act (lr (dA τ * c')) c'⁻¹ = lr (dA τ) := by rw [lr, ← act_mul, mul_inv_cancel_right]; rfl
   have e2 : lr (dA τ) i = ideleToAdele (τ i) := by
-    have hi' : i.val + 1 = n := by have := i.2; omega
+    have hi' : i.val + 1 = n := by omega
     rw [lr, act, vG_dA_eq_diagonal, rationalVector_lastBasisVector, vecMul_diagonal, SymplecticTransfer.eA, if_pos hi', one_mul]
   rw [e] at b1 b2
   refine ⟨?_, fun N hN => ?_⟩
@@ -35,7 +35,6 @@ theorem partialWhittakerCoefficient_kernel_decay (hn : 0 < n) {U : Subgroup (GF 
   set r : ℕ := Module.finrank ℝ (ArchimedeanRowVector F (Fin n)) + 1 with hr
   have hrl : Module.finrank ℝ (ArchimedeanRowVector F (Fin n)) < r := by omega
   set I : ℝ := ∫ y : ArchimedeanRowVector F (Fin n), (1 + ‖y‖) ^ (-(r : ℝ)) ∂μI F (Fin n) with hI
-  have I0 : 0 ≤ I := integral_nonneg fun y => by have := rp y; positivity
   have ps := ps_b (F := F) β
   set CI : Set (ArchimedeanGL₃ F n) := (fun c : G F n => c.1) '' CompactRightFactors F n
   have cCI : IsCompact CI := (isCompact_Sn (F := F) (n := n)).image continuous_fst
@@ -55,15 +54,14 @@ theorem partialWhittakerCoefficient_kernel_decay (hn : 0 < n) {U : Subgroup (GF 
   have β10 : 0 ≤ β₁ * 1 := by simpa using HeightIntegrability.nonneg_of_rightDerivativesBounded (hβ₁ 0) |>.trans_eq (by simp)
   have β20 : 0 ≤ β₂ := by simpa using HeightIntegrability.nonneg_of_rightDerivativesBounded (hβ₂ 0)
   have α00 : 0 ≤ α₀ := by simpa using (norm_nonneg _).trans (by simpa using hα₀ 0 0)
-  have αj0 : 0 ≤ αj := by simpa using (mul_nonneg (norm_nonneg _) (by have := rp (0 : ArchimedeanRowVector F (Fin n)); positivity)).trans (hαj 0 0)
+  have αj0 : 0 ≤ αj := by simpa using (mul_nonneg (norm_nonneg _) (by positivity)).trans (hαj 0 0)
   set Cr : Fin n → ℝ := fun i => 2 ^ j * β₁ * (1 + κ i ^ j) * α₀ * I
   have Cr0 : ∀ i, 0 ≤ Cr i := fun i => by
     have := k0 i
     have b : 0 ≤ β₁ := by simpa using β10
     positivity
   set Cl : ℝ := c₃ ^ j * β₂ * αj * I
-  have Cl0 : 0 ≤ Cl := by have : 0 ≤ c₃ := by linarith
-                          positivity
+  have Cl0 : 0 ≤ Cl := by positivity
   refine ⟨(∑ i, Cr i) + Cl, add_nonneg (Finset.sum_nonneg fun i _ => Cr0 i) Cl0, fun τ c hc i => ?_⟩
   rw [RankinSelbergTheory.GenericDualIntegral.partialWhittakerCoefficient_kernel_eq_integral k hn]
   set x' := inf (lr (dA τ * c)) with hx'
@@ -81,13 +79,11 @@ theorem partialWhittakerCoefficient_kernel_decay (hn : 0 < n) {U : Subgroup (GF 
       set X := ‖(ideleToAdele (be τ i)).1‖
       have X0 : 0 ≤ X := norm_nonneg _
       set w := ‖PartialWhittakerCoefficient (χb F β) 1 (φy y) (dA τ * c)‖
-      have w0 : 0 ≤ w := norm_nonneg _
       have q : w * (1 + X) ^ j ≤ 2 ^ j * (By * (1 + κ i ^ j)) := by
         calc w * (1 + X) ^ j ≤ w * (2 ^ j * (1 + X ^ j)) := by gcongr; exact pow_two_bd X X0 j
           _ = 2 ^ j * (w + w * X ^ j) := by ring
           _ ≤ 2 ^ j * (By + By * κ i ^ j) := by gcongr
           _ = _ := by ring
-      have a0 : 0 ≤ α₀ * (1 + ‖y‖) ^ (N₀ : ℝ) := (norm_nonneg _).trans e3
       rw [norm_mul]
       calc w * ‖a y x'‖ * (1 + X) ^ j = (w * (1 + X) ^ j) * ‖a y x'‖ := by ring
         _ ≤ (2 ^ j * (By * (1 + κ i ^ j))) * (α₀ * (1 + ‖y‖) ^ (N₀ : ℝ)) :=
@@ -102,20 +98,16 @@ theorem partialWhittakerCoefficient_kernel_decay (hn : 0 < n) {U : Subgroup (GF 
     obtain ⟨t1, -⟩ := hlast τ c hc i l
     set X := ‖(ideleToAdele (τ i)).1‖
     have X0 : 0 ≤ X := norm_nonneg _
-    have x0 : 0 ≤ ‖x'‖ := norm_nonneg _
     have t2 : 1 + X ≤ c₃ * (1 + ‖x'‖) := by nlinarith
     have t3 : (1 + X) ^ j ≤ c₃ ^ j * (1 + ‖x'‖) ^ j := by
       rw [← mul_pow]; exact pow_le_pow_left₀ (by linarith) t2 j
     refine le_trans (HeightIntegrability.int_T r hrl (by positivity) (c := c₃ ^ j * β₂ * αj) fun y => ?_) ?_
     · set By := β₂ * (1 + ‖y‖) ^ (-((Nj + r : ℕ) : ℝ)) with hBy
-      have B0 : 0 ≤ By := HeightIntegrability.nonneg_of_rightDerivativesBounded (hβ₂ y)
       have e1 : ‖PartialWhittakerCoefficient (χb F β) 1 (φy y) (dA τ * c)‖ ≤ By := norm_partialWhittakerCoefficient_le ps fun u => norm_le_of_rightDerivativesBounded_zero (hβ₂ y) _
       have e3 := hαj y x'
       rw [Real.rpow_natCast] at e3
       have ey : (1 + ‖y‖) ^ (-((Nj + r : ℕ) : ℝ)) * (1 + ‖y‖) ^ (Nj : ℝ) = (1 + ‖y‖) ^ (-(r : ℝ)) := by
         rw [← Real.rpow_add (rp y)]; congr 1; push_cast; ring
-      have c30 : 0 ≤ c₃ := by linarith
-      have p0 : 0 ≤ (1 + ‖x'‖) ^ j := by positivity
       rw [norm_mul]
       calc ‖PartialWhittakerCoefficient (χb F β) 1 (φy y) (dA τ * c)‖ * ‖a y x'‖ * (1 + X) ^ j
           ≤ ‖PartialWhittakerCoefficient (χb F β) 1 (φy y) (dA τ * c)‖ * ‖a y x'‖ * (c₃ ^ j * (1 + ‖x'‖) ^ j) := by gcongr
@@ -188,7 +180,6 @@ theorem Wt_gauge (hn : 0 < n) (r : ℕ) : ∃ σ₀ : ℝ, ∀ σ, σ₀ ≤ σ 
     have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
     obtain ⟨i₀, -, hi⟩ := Finset.exists_max_image Finset.univ (fun i => 1 + ‖(ideleToAdele (be τ i)).1‖) Finset.univ_nonempty
     set x := ‖(ideleToAdele (be τ i₀)).1‖
-    have x0 : 0 ≤ x := norm_nonneg _
     have P1 : SimpleRootProduct₂ τ ≤ (1 + x) ^ n := by
       calc SimpleRootProduct₂ τ ≤ ∏ i : Fin n, (1 + x) := Finset.prod_le_prod₀ (fun i _ => by positivity) fun i _ => hi i (Finset.mem_univ i)
         _ = _ := by simp
@@ -196,7 +187,6 @@ theorem Wt_gauge (hn : 0 < n) (r : ℕ) : ∃ σ₀ : ℝ, ∀ σ, σ₀ ≤ σ 
       calc SimpleRootProduct₂ τ ^ N ≤ ((1 + x) ^ n) ^ N := pow_le_pow_left₀ (by linarith [one_le_simpleRootProduct τ]) P1 N
         _ = _ := (pow_mul _ _ _).symm
     rw [norm_mul]
-    have p0 : 0 ≤ SimpleRootProduct₂ τ ^ N := by have := one_le_simpleRootProduct τ; positivity
     calc _ = (‖PartialWhittakerCoefficient (χb F β) 1 (AK' φy a) (dA τ * c)‖ * SimpleRootProduct₂ τ ^ N) * ‖b (fin (lr (dA τ * c)))‖ := by ring
       _ ≤ (‖PartialWhittakerCoefficient (χb F β) 1 (AK' φy a) (dA τ * c)‖ * (1 + x) ^ (n * N)) * Mb := by
           gcongr
@@ -231,11 +221,10 @@ theorem ker_int (hd : Decay) (hn : 0 < n) (r : ℕ) {σ : ℝ} (hσ : ((r + (n *
   set rr : ℕ := Module.finrank ℝ (ArchimedeanRowVector F (Fin n)) + 1 with hrr
   obtain ⟨β, hβ⟩ := k.sem k₀ (N₁ + rr)
   have β0 : 0 ≤ β := by simpa using HeightIntegrability.nonneg_of_rightDerivativesBounded (hβ 0)
-  have α0 : 0 ≤ α := by simpa using (mul_nonneg (norm_nonneg _) (by have := rp (0 : ArchimedeanRowVector F (Fin n)); positivity)).trans (hα 0 0)
+  have α0 : 0 ≤ α := by simpa using (mul_nonneg (norm_nonneg _) (by positivity)).trans (hα 0 0)
   have Mb0 : 0 ≤ Mb := (norm_nonneg _).trans (hb.bd 0)
   have Fc : Continuous (EqualRankKernelIntegrand φy a b φ₂ s) := k.continuous_parametric_rankinSelberg_integrand hb a2.cont s
   set K₀ := |C'| * β * |B₂| * α * Mb
-  have K00 : 0 ≤ K₀ := by positivity
   set T : G F n → ℝ := fun g => mm g ^ N * MM g ^ r * ad g ^ σ * wt L R (lr g)
   have T0 : ∀ g, 0 ≤ T g := fun g => by
     have := auxGroupFunction_pos g; have := zero_le_MM g; have := ad_pos g; have := wt_nonneg L (R : ℝ) (lr g); positivity
@@ -247,7 +236,6 @@ theorem ker_int (hd : Decay) (hn : 0 < n) (r : ℕ) {σ : ℝ} (hσ : ((r + (n *
     have e1 : ‖φy y g‖ ≤ |C'| * (β * (1 + ‖y‖) ^ (-((N₁ + rr : ℕ) : ℝ))) * mm g ^ N := by
       have := hC' (φy y) _ (k.sc y) (k.fix y) (hβ y) g
       refine this.trans ?_
-      have : 0 ≤ β * (1 + ‖y‖) ^ (-((N₁ + rr : ℕ) : ℝ)) := by positivity
       show C' * _ * mm g ^ N ≤ _
       gcongr
       exact le_abs_self _
@@ -273,14 +261,12 @@ theorem ker_int (hd : Decay) (hn : 0 < n) (r : ℕ) {σ : ℝ} (hσ : ((r + (n *
     have e4 : ‖((ad g : ℝ) : ℂ) ^ s‖ = ad g ^ σ := by rw [norm_cpow_ad, hs]
     have ey : (1 + ‖y‖) ^ (-((N₁ + rr : ℕ) : ℝ)) * (1 + ‖y‖) ^ (N₁ : ℝ) = (1 + ‖y‖) ^ (-(rr : ℝ)) := by
       rw [← Real.rpow_add p]; congr 1; push_cast; ring
-    have w0 := wt_nonneg L (R : ℝ) (lr g)
     rw [EqualRankKernelIntegrand, norm_mul, norm_mul, norm_mul, e4]
     calc _ ≤ (|C'| * (β * (1 + ‖y‖) ^ (-((N₁ + rr : ℕ) : ℝ))) * mm g ^ N) * (|B₂| * MM g ^ r) *
           ((α * (1 + ‖y‖) ^ (N₁ : ℝ)) * Mb * wt L R (lr g) * ad g ^ σ) := by gcongr
       _ = _ := by simp only [T, K₀]; rw [← ey]; ring
   have yi := y_int (K := F) (n := n) rr (by omega)
   set Iy : ℝ := ∫ y : ArchimedeanRowVector F (Fin n), (1 + ‖y‖) ^ (-(rr : ℝ)) ∂μI F (Fin n)
-  have Iy0 : 0 ≤ Iy := integral_nonneg fun y => by have := rp y; positivity
   set X : G F n → ℝ≥0∞ := fun g => ∫⁻ y, ‖EqualRankKernelIntegrand φy a b φ₂ s (y, g)‖ₑ ∂μI F (Fin n) with hX
   have mX : Measurable X := Fc.enorm.measurable.lintegral_prod_left'
   have pX : IsMirabolicRationalInvariant X := fun δ hδ g => by
@@ -294,7 +280,7 @@ theorem ker_int (hd : Decay) (hn : 0 < n) (r : ℕ) {σ : ℝ} (hσ : ((r + (n *
     have t := T0 g
     have e : ∫⁻ y, ENNReal.ofReal ((1 + ‖y‖) ^ (-(rr : ℝ)) * (K₀ * T g)) ∂μI F (Fin n) = ENNReal.ofReal (Iy * (K₀ * T g)) := by
       rw [← integral_mul_const, ofReal_integral_eq_lintegral_ofReal (yi.mul_const _)
-        (.of_forall fun y => by have := rp y; positivity)]
+        (.of_forall fun y => by positivity)]
     calc X g ≤ ∫⁻ y, ENNReal.ofReal ((1 + ‖y‖) ^ (-(rr : ℝ)) * (K₀ * T g)) ∂μI F (Fin n) := lintegral_mono fun y => by
           rw [← ofReal_norm]; exact ENNReal.ofReal_le_ofReal (pt y g)
       _ = _ := by rw [e]; congr 1; simp only [T]; ring

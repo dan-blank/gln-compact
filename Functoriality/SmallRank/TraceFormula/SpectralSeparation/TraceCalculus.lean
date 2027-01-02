@@ -203,7 +203,6 @@ theorem amp {ι : Type} (π : ι → UnitaryContinuousRep G) (u w : ∀ i, (π i
   let L := fun g => lp.mapCLM 2 (fun i => (π i).L g) zero_le_one fun i => L_norm (π i) g
   let P := lp.mapCLM 2 (fun i => IsotypicProjection₂ X (π i)) zero_le_one fun i => norm_isotypicProj_le_one X (π i)
   have La : ∀ g x i, L g x i = (π i).ρ g (x i) := fun _ _ _ => rfl
-  have Pa : ∀ x i, P x i = IsotypicProjection₂ X (π i) (x i) := fun _ _ => rfl
   have Lm : ∀ g k x, L g (L k x) = L (g * k) x := fun g k x => lp.ext (funext fun i => ((π i).mul g k _).symm)
   have Lj : ∀ g x y, ⟪L g x, y⟫_ℂ = ⟪x, L g⁻¹ y⟫_ℂ := fun g x y => by
     simp only [lp.inner_eq_tsum, La, UnitaryContinuousRep.adj]

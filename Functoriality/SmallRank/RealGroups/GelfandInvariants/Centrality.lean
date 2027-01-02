@@ -363,9 +363,7 @@ theorem gelfandInvariant_two (D : ComplexSquareMatrix₂ (Fin N) → C → C) (h
     gelfandInvariant₂ D h false 2 v = ∑ a, ∑ b, hp D h a b (hp D h b a v) := by
   rw [gelfandInvariant₂, ← (finTwoArrowEquiv (Fin N)).symm.sum_comp, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-  have r0 : finRotate 2 0 = 1 := rfl
-  have r1 : finRotate 2 1 = 0 := rfl
-  simp [List.ofFn_succ, r0, r1, finTwoArrowEquiv]
+  simp [List.ofFn_succ, finTwoArrowEquiv]
 theorem casimir_eq_two_smul_gelfand_add (F : ComplexSquareMatrix₂ (Fin N) →ₗ[ℝ] RR C) (v : C) :
     (∑ i, F (HermitianBasisMatrix₂ i) * F (HermitianBasisMatrix₂ i) - ∑ a, F (SkewHermitianBasisMatrix a) * F (SkewHermitianBasisMatrix a)) v =
       (2 : ℂ) • (gelfandInvariant₂ (fun Z v => F Z v) true false 2 v + gelfandInvariant₂ (fun Z v => F Z v) false false 2 v) := by

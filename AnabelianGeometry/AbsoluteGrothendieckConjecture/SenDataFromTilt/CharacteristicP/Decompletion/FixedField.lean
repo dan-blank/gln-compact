@@ -116,7 +116,6 @@ theorem exists_decompletion_tiltKerChiFixed_normFieldLevel (TD : CyclotomicTiltD
       right_inv := fun x => Subtype.ext (smul_inv_smul γ x.1)
       map_mul' := fun x y => Subtype.ext (smul_mul' γ x.1 y.1)
       map_add' := fun x y => Subtype.ext (smul_add γ x.1 y.1) }
-  have hgS : ∀ x : F, ((gS x : F) : Cb) = γ • (x : Cb) := fun x => rfl
   have hgSn : ∀ x : F, ‖gS x‖ = ‖x‖ := fun x => TD.isom γ x.1
   let Sm : Subring F :=
     { carrier := {x : F | (x : Cb) ∈ normFieldLevel p TD m}

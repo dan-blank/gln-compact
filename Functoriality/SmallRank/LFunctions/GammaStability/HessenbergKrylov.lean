@@ -50,7 +50,6 @@ theorem Hess.pow {η : Matrix (Fin n) (Fin n) A} (h : Hess η) (z : Fin n) (hz :
   | zero => intro i _; simp [one_apply, Fin.ext_iff, hz]
   | succ j ih =>
     intro i l
-    have := i.2
     rw [pow_succ', mul_apply, Finset.sum_eq_single ⟨j, by omega⟩ (fun k _ e => ?_) (by simp), ih _ le_rfl, if_pos rfl,
       mul_one, h _ _ (by rw [Fin.lt_def]; exact l)]
     · rfl

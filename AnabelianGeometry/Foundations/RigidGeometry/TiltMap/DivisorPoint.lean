@@ -61,8 +61,6 @@ theorem divisor_point_difference_near_tilt (U : TiltedModelCover X Y) {i : Fin M
   obtain ⟨-, sy, -⟩ := summable_norm_tsum_le_of_coeff_le_one _ hcoy hz
   obtain ⟨-, sy0, -⟩ := summable_norm_tsum_le_of_coeff_le_one _ hcoy h00
   rw [norm_zero] at sx0 sy0
-  have hevx : S.C.ev (X.ex x) j z = ∑' n : ℕ, S.C.co (X.ex x) j n * z ^ n := rfl
-  have hevy : S.C.ev (X.ex y) j z = ∑' n : ℕ, S.C.co (X.ex y) j n * z ^ n := rfl
   have hevx0 : S.C.ev (X.ex x) j 0 = ∑' n : ℕ, S.C.co (X.ex x) j n * 0 ^ n := rfl
   have hevy0 : S.C.ev (X.ex y) j 0 = ∑' n : ℕ, S.C.co (X.ex y) j n * 0 ^ n := rfl
   set θ := max δ ‖z‖ with hθ

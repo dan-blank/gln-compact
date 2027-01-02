@@ -65,7 +65,7 @@ theorem uLg_val (v : Fin m → x.K) : (lastColumnUnipotent₃ v).val = ArtinGalo
     by_cases l : i < j
     · rw [dif_pos l]
       by_cases hj : j.val = m
-      · rw [dif_pos hj, dif_pos ⟨by omega, by have := Fin.lt_def.1 l; omega⟩]
+      · rw [dif_pos hj, dif_pos ⟨by omega, by omega⟩]
       · rw [dif_neg hj, dif_neg (by omega)]; rfl
     · rw [dif_neg l, dif_neg]
       rintro ⟨h1, h2⟩
@@ -80,7 +80,7 @@ theorem uRg_val (v : Fin m → x.K) : (firstRowUnipotent₂ v).val = ArtinGalois
     by_cases l : i < j
     · rw [dif_pos l]
       by_cases hi : i.val = 0
-      · rw [dif_pos hi, dif_pos ⟨hi, by have := Fin.lt_def.1 l; omega⟩]
+      · rw [dif_pos hi, dif_pos ⟨hi, by omega⟩]
       · rw [dif_neg hi, dif_neg (by omega)]; rfl
     · rw [dif_neg l, dif_neg]
       rintro ⟨h1, h2⟩

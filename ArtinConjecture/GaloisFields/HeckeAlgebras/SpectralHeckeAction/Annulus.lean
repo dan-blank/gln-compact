@@ -81,7 +81,6 @@ theorem exists_forall_ge_mem_annulusData {v : RamanujanSelberg.Pl k} {x : Dat k}
   refine ⟨N, fun n hn => ⟨t, fun i => ?_, hx⟩⟩
   have hsum : ‖t i‖ + ‖t i‖⁻¹ ≤ ∑ j, (‖t j‖ + ‖t j‖⁻¹) :=
     Finset.single_le_sum (f := fun j => ‖t j‖ + ‖t j‖⁻¹) (fun j _ => by positivity) (Finset.mem_univ i)
-  have hn' : (N : ℝ) ≤ n := hn
   have hpos : 0 < ‖t i‖ := norm_pos_iff.2 (ht i)
   have h1 : ‖t i‖⁻¹ ≤ n := by linarith [inv_pos.2 hpos]
   have h2 : ‖t i‖ ≤ n := by linarith [inv_pos.2 hpos]

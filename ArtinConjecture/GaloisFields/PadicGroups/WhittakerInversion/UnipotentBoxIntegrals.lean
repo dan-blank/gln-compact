@@ -79,13 +79,13 @@ def strictTriangleSuccEquiv (n : ℕ) : Tri n ⊕ Fin n ≃ Tri (n + 1) where
   toFun := Sum.elim (fun p => ⟨(p.1.1.castSucc, p.1.2.castSucc), by simpa using p.2⟩)
     fun i => ⟨(i.castSucc, Fin.last n), Fin.castSucc_lt_last i⟩
   invFun p := if h : p.1.2.val < n then
-      Sum.inl ⟨(⟨p.1.1, by have := Fin.lt_def.1 p.2; omega⟩, ⟨p.1.2, h⟩), p.2⟩
-    else Sum.inr ⟨p.1.1, by have := Fin.lt_def.1 p.2; have := p.1.2.isLt; omega⟩
+      Sum.inl ⟨(⟨p.1.1, by omega⟩, ⟨p.1.2, h⟩), p.2⟩
+    else Sum.inr ⟨p.1.1, by omega⟩
   left_inv := by rintro (⟨⟨i, j⟩, h⟩ | i) <;> simp
   right_inv := by
     rintro ⟨⟨i, j⟩, h⟩
     by_cases e : j.val < n <;> simp [e] <;> ext <;> simp
-    have := j.isLt; omega
+    omega
 theorem U_split {n : ℕ} (b : Tri (n + 1) → x.K) :
     U b = B4 (U fun p => b (strictTriangleSuccEquiv n (.inl p))) (fun i => b (strictTriangleSuccEquiv n (.inr i))) 0 1 := by
   ext i j

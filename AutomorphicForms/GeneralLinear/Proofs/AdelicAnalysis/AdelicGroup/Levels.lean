@@ -58,7 +58,6 @@ theorem f_lev (B : AdeleComponentProperties k) (S : Set (Pl k)) (M : (Ad k)ˣ) (
       · rw [hS a haS _ _ (nearv a), ih]
       · rw [hy.2.1 a haS, map_one, mul_one, ih]
   have e1 : ∀ w : Pl k, (1 : GL (Fin n) (w.adicCompletion k)).inv = 1 := fun w => rfl
-  have e2 : (1 : GL (Fin n) (EE k)).inv = 1 := rfl
   have tend : Tendsto z atTop (𝓝 y) := by
     refine tend_G (fun a b => trunc B (fun T => ?_) (fun T w hw => ?_) (fun T w hw => ?_))
       (fun a b => trunc B (fun T => ?_) (fun T w hw => ?_) (fun T w hw => ?_))

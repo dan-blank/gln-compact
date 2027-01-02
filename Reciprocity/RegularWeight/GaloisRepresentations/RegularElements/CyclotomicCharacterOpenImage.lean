@@ -45,8 +45,7 @@ theorem approx {c x : ℤ_[p]} (hc : ‖c - 1‖ < ‖(p : ℤ_[p])‖) (hx : �
       have h0 : ‖d‖ ≤ 0 := by rw [← this]; exact hk
       calc ‖d‖ ≤ 0 := h0
         _ ≤ _ := by positivity
-    · have hzn : ‖z - 1‖ ≠ 0 := norm_ne_zero_iff.2 hz0
-      let β0 : ℚ_[p] := -((d : ℚ_[p]) / ((c : ℚ_[p]) ^ k * ((z : ℚ_[p]) - 1)))
+    · let β0 : ℚ_[p] := -((d : ℚ_[p]) / ((c : ℚ_[p]) ^ k * ((z : ℚ_[p]) - 1)))
       have hβ : ‖β0‖ ≤ 1 := by
         simp only [β0, norm_neg, norm_div, norm_mul, norm_pow]
         rw [← PadicInt.norm_def, ← PadicInt.norm_def, show ((z : ℚ_[p]) - 1) = ((z - 1 : ℤ_[p]) : ℚ_[p]) by

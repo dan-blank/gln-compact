@@ -77,7 +77,6 @@ theorem deg_of (smk : MarkingOfThetaConjugate) (aut : F.ComplexAutomorphismExten
     IntermediateField.finiteDimensional_adjoin fun x _ => (al.isAlgebraic x).isIntegral
   have dK : FiniteDimensional E K :=
     IntermediateField.finiteDimensional_adjoin fun x _ => (al.isAlgebraic x).isIntegral.tower_top
-  have sub := IntermediateField.subset_adjoin E (Set.range G.ζ ∪ Set.range G.U ∪ Set.range G.U')
   have rk := rank_le (D := Fin (32 * l ^ 2) × LevelTwistData g M l × LevelTwistData g M l) K (fun ι d =>
       (∀ k h, G.j (ι ⟨G.ζ k, h⟩) = (ex (1 / (32 * l ^ 2 : ℕ)) ^ d.1.1) ^ k) ∧
       (∀ a h, G.j (ι ⟨G.U a, h⟩) = tw c₀ G.τ d.2.1 a) ∧ ∀ a h, G.j (ι ⟨G.U' a, h⟩) = tw c₀ G.τ' d.2.2 a)

@@ -567,7 +567,7 @@ theorem tri_pres {M : Matrix (Fin n) (Fin n) F} (hM : M.BlockTriangular id) {i :
     refine Finset.sum_eq_zero fun b _ => ?_
     by_cases hb : b < a
     · rw [hM hb, zero_mul]
-    · rw [hw b (by have : a.val ≤ b.val := not_lt.1 hb; omega), mul_zero]
+    · rw [hw b (by omega), mul_zero]
 
 theorem Zsp_mono {i : ℕ} : Zsp (F := F) (fun a : Fin n => i ≤ a.val) ≤ Zsp (F := F) (fun a : Fin n => i + 1 ≤ a.val) :=
   fun _ hw a ha => hw a (by omega)

@@ -298,13 +298,12 @@ theorem Jn_mul_Tp_eq_Tt_mul_Jn (i : ℕ) (hi : i ≤ n) (x : Aˣ) : Jn n A * Fin
     rw [Units.val_mul, Units.val_mul, diagonalGL_val, diagonalGL_val, mul_diagonal, diagonal_mul, SymplecticTransfer.Jn_val]
     by_cases e : b = a.rev
     · subst e
-      have r : (a.rev).val = n - (a.val + 1) := Fin.val_rev a
       have := a.2
       by_cases c : a.val < n - i
       · have c' : ¬ n - (a.val + 1) < i := by omega
-        simp [c, c', r]
+        simp [c, c']
       · have c' : n - (a.val + 1) < i := by omega
-        simp [c, c', r]
+        simp [c, c']
     · simp [e])
 theorem Tp_eq_conj_initialScalarDiagonal (i : ℕ) (hi : i ≤ n) (x : Aˣ) : FinalScalarDiagonal n i x = Jn n A * InitialScalarDiagonal n (n - i) x * Jn n A := by
   rw [mul_assoc, ← Jn_mul_Tp_eq_Tt_mul_Jn i hi x, ← mul_assoc, SymplecticTransfer.Jn_mul_self_eq_one, one_mul]

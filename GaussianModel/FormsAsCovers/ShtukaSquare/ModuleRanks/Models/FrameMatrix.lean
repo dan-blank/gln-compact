@@ -151,7 +151,6 @@ theorem Carries.factor {k : K →ₒ E} {κ : K →ₒ F} {Q Q' : ℕ → E} {e 
   have ω0 := (norm_nonneg _).trans s
   convert ((Small.of_rank (x := x) small le_rfl).add (((h.const (Q m)).mul_right (k (1 - w m))).mul_left (-1))).weaken
     (δ' := η * (ω m * (2 * ω' m))) (r' := η * (2 * ω' m)) (by nlinarith [mul_nonneg p.le ω0]) (by nlinarith) using 1
-  have fix := congrArg (ev <| od ·) (inj.fix m)
   rw [eq, map_mul, map_mul, ← mul_assoc, ← mul_assoc, map_ev, map_oddEmbedding, ← map_mul ev, ← map_mul od, inj.fix]
   simp only [smul_sub, smul_mul', g₁, g₂]
   simp only [map_mul, map_sub, map_ev, map_oddEmbedding, map_one, same, map_smul]; noncomm_ring

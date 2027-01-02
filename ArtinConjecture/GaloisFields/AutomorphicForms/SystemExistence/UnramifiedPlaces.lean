@@ -224,8 +224,7 @@ theorem outsideLocalTestsPsiNormalised_of_split_inert (hSp : SplitLocalTestsPsiN
     split_ifs with hvR
     · rfl
     · rw [htpe, (hsunr v hsp hvS' ((hR v hvR).1 hsp)).2 w]
-  · have n1 : ¬ ((places k).split v ∧ v ∉ (W0 T Tw n gc).S) := fun h => hsp h.1
-    have htpe : tp v = ti v hsp := by
+  · have htpe : tp v = ti v hsp := by
       simp only [tp]
       split_ifs with h1 h2
       · exact absurd h1.1 hsp

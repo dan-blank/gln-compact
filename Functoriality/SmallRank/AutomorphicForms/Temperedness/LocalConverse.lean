@@ -12,7 +12,6 @@ theorem riesz {V : Type} [AddCommGroup V] [Module ℂ V] (B : V →ₗ[ℂ] V �
     (F : Submodule ℂ V) [FiniteDimensional ℂ F] (l : V →ₗ[ℂ] ℂ) : ∃ y ∈ F, ∀ z ∈ F, B z y = l z := by
   have h := FiniteDimensional.mem_span_of_iInf_ker_le_ker (L := fun y : F => (B.flip y.1).comp F.subtype) (K := l.comp F.subtype)
     (fun x hx => by
-      have : B x.1 x.1 = 0 := (Submodule.mem_iInf _).1 hx x
       have e : x.1 = 0 := by
         by_contra e
         have := p _ e
@@ -129,7 +128,6 @@ theorem supercuspidal_of_compactly_supported_coefficients (ad : SymplecticTransf
   let β := Module.finBasis ℂ (fx ρ.π (D.J m))
   obtain ⟨C, hC⟩ := (isCompact_iUnion fun s => h y (β s).1).bddAbove_image
     (f := fun g => ‖g.1.val b b‖) (((SymplecticTransfer.gl_entry_cont b b).comp continuous_subtype_val).norm.continuousOn)
-  have hb' : c.val < b.val := hb
   obtain ⟨j, hj⟩ := pow_unbounded_of_one_lt C (one_lt_pow₀ (SymplecticTransfer.one_lt_residueCard₇ v) c.val.succ_ne_zero)
   obtain ⟨z, hz, h1, h2⟩ := key (i := c.val + 1) ad.1 hm hB hx j
   have z0 : z ≠ 0 := fun e => hy (by

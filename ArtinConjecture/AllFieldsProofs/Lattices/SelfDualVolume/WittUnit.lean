@@ -53,7 +53,6 @@ theorem head (hs : Std ι E ιE) {X : ArtinSoluble.Z.K.CMTypeData E p} (hX : IsS
   have hd : Algebra.discr E (dK B) = δ⁻¹ := eq_inv_of_mul_eq_one_left (by rw [hδ, disc_eq]; exact discr_dualBasis_mul_discr_basis B)
   rw [hd, eq_inv_of_mul_eq_one_left (show HaarVolumes.ab P δ⁻¹ * HaarVolumes.ab P δ = 1 by rw [← map_mul, inv_mul_cancel₀ δ0, map_one])] at hr2
   set A : ℝ := HaarVolumes.ab P δ with hA
-  have A0 : 0 < A := ArtinSoluble.C.Zeta.Flip.ThetaClass.HaarVolumes.ab_pos P δ0
   have hn := ArtinSoluble.C.Zeta.Flip.ThetaClass.HaarVolumes.norm_ab X hmix hconn δ0
   rw [hι, hΦ, Finset.prod_singleton, ← hA] at hn
   have hc := cA_sq_mul_disc B ιE X hΦ

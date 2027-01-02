@@ -45,9 +45,8 @@ theorem thin_val : ∀ᶠ ψ in thin K, IsBump ψ ∧ 0 < deg ψ / d ∧ 1 - val
   linarith [hS.val_of_admissible (hψ.left y).isDivisor (adm.left y), deg_left y ψ]
 
 theorem vanishes_zero : Vanishes V X d S t Y Γ 0 0 := fun e pos => by
-  obtain ⟨C, hC⟩ := exists_chart V X
   filter_upwards [thin_val X hS] with ψ h
-  simpa [hC] using (mul_pos pos h.2.1).le
+  simpa using (mul_pos pos h.2.1).le
 
 omit hS in
 theorem Vanishes.le_deg (v : Vanishes V X d S t Y Γ D e) (hD : IsDivisor D) (lt : e < e') :

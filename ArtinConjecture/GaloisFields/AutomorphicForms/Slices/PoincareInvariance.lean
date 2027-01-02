@@ -90,7 +90,6 @@ theorem assembleN (hA : ArtinGalois.AutomorphicHeckeAnalysis.LocalSlicePieces.Sl
       refine (hS t ht d hd).trans (ENNReal.ofReal_le_ofReal ?_)
       have hq : 0 ≤ t.Q ^ (-M) := Real.rpow_nonneg (Q_nonneg t) _
       have := bound_mono hX hCS hC0 hOS
-      have hB0 : (0 : ℝ) ≤ B := by linarith
       calc CS * B * (↑Lv * max 1 t.Q) ^ OS * t.Q ^ (-M) = (CS * (↑Lv * max 1 t.Q) ^ OS) * B * t.Q ^ (-M) := by ring
         _ ≤ (max (max (max CL CS) CC) 0 * (↑Lv * max 1 t.Q) ^ max (max OL OS) OC) * B * t.Q ^ (-M) := by gcongr
         _ = _ := by ring

@@ -369,7 +369,6 @@ lemma posSemidef_of_posDef_add_smul (A B : Matrix (Fin IwahoriModel.Rank.r) (Fin
   have hb0 : b ≠ 0 := hb.ne
   have e : a / (-b) * b = -a := by
     field_simp
-  have h'' : 0 < a + a / (-b) * b := h'
   linarith
 
 theorem peterssonFactor_le_unipotent_action {γ : GL BlockIndex₅ F} (hγ : IsUni γ) (hM : IsMon (γ.val - 1)) {P : InfiniteFrame F} (hP : IsNeg P)

@@ -65,7 +65,6 @@ theorem bd_T2 {a : B.P → ℂ} {K θ σ : ℝ} (ha : ∀ p, ‖a p‖ ≤ K * (
   rw [norm_conj_eq] at h2
   have hn := one_le_primeNorm_cast hq p
   have hx : (nm p : ℝ) ^ (-(θ + σ)) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hn (by linarith)
-  have hx0 : 0 ≤ (nm p : ℝ) ^ (-(θ + σ)) := Real.rpow_nonneg (by linarith) _
   have h0 : 0 ≤ K * (nm p : ℝ) ^ (-(θ + σ)) := le_trans (norm_nonneg _) h1
   rw [norm_mul]
   calc ‖sh a w p‖ * ‖sh a w (bar p)‖ ≤ (K * (nm p : ℝ) ^ (-(θ + σ))) * (K * (nm p : ℝ) ^ (-(θ + σ))) :=

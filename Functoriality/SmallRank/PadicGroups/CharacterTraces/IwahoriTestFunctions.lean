@@ -15,7 +15,6 @@ section
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {N : ℕ}
 def a0 (N : ℕ) : Fin N → ℤ := fun i => 3 * ((N : ℤ) - i)
 theorem a0_anti : StrictAnti (a0 N) := fun i j h => by
-  have : (i : ℤ) < j := by exact_mod_cast h
   simp only [a0]; omega
 def ak (N k : ℕ) : Fin N → ℤ := ((k : ℤ) + 1) • a0 N
 theorem strictAnti_ak (k : ℕ) : StrictAnti (ak N k) := fun i j h => by
@@ -646,8 +645,6 @@ section ftrT
 variable {V₁ V₂ : Type} [AddCommGroup V₁] [AddCommGroup V₂] [Module ℂ V₁] [Module ℂ V₂]
 theorem ftr_tensorProduct_map (A : Module.End ℂ V₁) (B : Module.End ℂ V₂) [FiniteDimensional ℂ (LinearMap.range A)] [FiniteDimensional ℂ (LinearMap.range B)] :
     SimpleTraceFormula.finiteRankTrace₃ (TensorProduct.map A B) = SimpleTraceFormula.finiteRankTrace₃ A * SimpleTraceFormula.finiteRankTrace₃ B := by
-  have e1 : A = (LinearMap.range A).subtype ∘ₗ A.rangeRestrict := rfl
-  have e2 : B = (LinearMap.range B).subtype ∘ₗ B.rangeRestrict := rfl
   have e3 : TensorProduct.map A B = TensorProduct.map (LinearMap.range A).subtype (LinearMap.range B).subtype ∘ₗ TensorProduct.map A.rangeRestrict B.rangeRestrict := by
     rw [← TensorProduct.map_comp]; rfl
   have f1 : SimpleTraceFormula.finiteRankTrace₃ A = LinearMap.trace ℂ _ (A.rangeRestrict ∘ₗ (LinearMap.range A).subtype) := SimpleTraceFormula.SmoothConvolutionOperator.finiteRankTrace_comp (LinearMap.range A).subtype A.rangeRestrict
@@ -1362,7 +1359,6 @@ theorem det_norm (t : Fin n → L) (i : Matrix (Fin n) (Fin n) L) (t0 : ∀ a, t
   rw [e, Matrix.det_mul, Matrix.det_diagonal, norm_mul, norm_prod, Finset.prod_congr rfl fun a _ => Dn a]
   suffices ‖Y.det‖ = 1 by rw [this, mul_one]
   have z0 : ∀ a, ‖z‖ < ‖t a‖ ∨ ‖t a‖ < ‖z‖ := fun a => lt_or_gt_of_ne (hz a)
-  have dd : ∀ a, ‖D a‖ ≠ 0 := fun a => norm_ne_zero_iff.2 (D0 a)
   have cases : ∀ a, ∃ c : L, ‖c‖ < 1 ∧ ((∀ b, Y a b = (if a = b then 1 else 0) - c * i a b) ∨
       (∀ b, Y a b = (if a = b then c else 0) - i a b)) := fun a => by
     rcases z0 a with h | h
@@ -1395,7 +1391,6 @@ theorem det_norm (t : Fin n → L) (i : Matrix (Fin n) (Fin n) L) (t0 : ∀ a, t
     · rw [h, if_neg hb.ne', zero_sub, norm_neg]; exact h3 a b hb
 theorem prod_ratio (q ρ : ℝ) (hq : 1 < q) (hρ : 0 < ρ) (S : Multiset ℝ) (h : ∀ t ∈ S, t < ρ / q ∨ ρ < t) :
     (S.map fun t => max ρ t).prod = q ^ (S.countP (· < ρ)) * (S.map fun t => max (ρ / q) t).prod := by
-  have q0 : 0 < q := one_pos.trans hq
   have lt : ρ / q < ρ := div_lt_self hρ hq
   induction S using Multiset.induction_on with
   | empty => simp

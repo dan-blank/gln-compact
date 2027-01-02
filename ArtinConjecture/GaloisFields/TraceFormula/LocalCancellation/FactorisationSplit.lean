@@ -258,7 +258,6 @@ theorem splitLocalFactor_mirabolic_invariant (g : GlobalChoices k) (v : (places 
   have hc : Matrix.GeneralLinearGroup.map e.toRingHom ((y * ArtinGalois.AutomorphicHeckeAnalysis.LocalSliceBound.splitPlacePoint g v h e κ₁ κ₂) ⟨_, ArtinGalois.AutomorphicHeckeAnalysis.LocalSliceBound.conjOf_split_place_mem_placesAbove g v h⟩) =
       Matrix.GeneralLinearGroup.map e.toRingHom (y ⟨_, ArtinGalois.AutomorphicHeckeAnalysis.LocalSliceBound.conjOf_split_place_mem_placesAbove g v h⟩) * κ₂ := by
     rw [Pi.mul_apply, map_mul, map_embS_apply_conjPlace]
-  have hiso' : ∀ z, ‖e.symm z‖ = ‖z‖ := fun z => by rw [← hiso (e.symm z), RingEquiv.apply_symm_apply]
   have nd1 : ‖((y * ArtinGalois.AutomorphicHeckeAnalysis.LocalSliceBound.splitPlacePoint g v h e κ₁ κ₂) ⟨_, ArtinGalois.AutomorphicHeckeAnalysis.LocalSliceBound.split_place_mem_placesAbove g v h⟩).val.det‖ =
       ‖(y ⟨_, ArtinGalois.AutomorphicHeckeAnalysis.LocalSliceBound.split_place_mem_placesAbove g v h⟩).val.det‖ := by
     rw [hw, Units.val_mul, Matrix.det_mul, norm_mul, d1, mul_one]

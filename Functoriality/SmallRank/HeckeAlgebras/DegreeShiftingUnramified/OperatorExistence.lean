@@ -568,13 +568,11 @@ theorem chi_core (hU : U.Ok) (hY : D.Y = U.Y) (hZ : D.Z = U.ShapePlacesUnramifie
         exact (conj_place_of_mem_Xs hU (conj_place_of_mem_Xs hU hx).1).2.2 (h3 ▸ hU.w0.1)
 theorem lam_eq (hU : U.Ok) (hf : FintzenShinPairUnramified U.w₀ l m (D.J U.w₀) lam) (hf' : FintzenShinPairUnramified U.w₀ l m (D.J U.w₀) lam') (k : D.J U.w₀) :
     lam k = lam' k := by
-  have hl : l.Prime := Fact.out
   have hd := (hU.spl _ hU.w0.1).1
   have hP := (hf.mem _).1 k.2
   have one0 : ∀ a b : Fin 4, a ≠ b → k.1.val a b = (k.1.val - 1) a b := fun a b h => by
     rw [Matrix.sub_apply, Matrix.one_apply_ne h, sub_zero]
   have hlv : Valued.v (l : Fv U.w₀) = WithZero.exp (-1 : ℤ) := hd.2.2
-  have hl0 : (l : Fv U.w₀) ≠ 0 := fun e => by rw [e, map_zero] at hlv; exact WithZero.exp_ne_zero hlv.symm
   have hpow : Valued.v ((l : Fv U.w₀) ^ m) = WithZero.exp (-(m : ℤ)) := by
     rw [map_pow, hlv, ← WithZero.exp_nsmul]
     simp

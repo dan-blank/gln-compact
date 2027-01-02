@@ -135,7 +135,6 @@ theorem adj_asm (hr : 0 < r) (hR : 0 < n - r) (a : QL.Tri r → Q.x.K) (Y : Fin 
       rw [if_neg]
       intro c
       simp only [sgF, E2l, E2r] at c
-      have := q.1.isLt
       exact hq (Prod.ext (Fin.ext (by simp only []; omega)) (Fin.ext (by simp only []; omega)))
     · exact fun c => absurd (Finset.mem_univ _) c
 

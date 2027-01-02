@@ -509,7 +509,6 @@ theorem exists_isMinimalLeviCosetReps (m : ℕ) : ∃ C, IsMinimalLeviCosetReps 
       exact if_congr this rfl rfl
     have hs : c'⁻¹ = s := Tuple.eq_sort_iff.2 ⟨fun i j hij => by
       simp only [Function.comp, key']
-      have := Fin.le_def.1 hij
       split_ifs <;> omega, fun i j lt e => by
       rw [key', key'] at e
       have hij : ((i : ℕ) < m ↔ (j : ℕ) < m) := by

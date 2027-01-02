@@ -183,7 +183,7 @@ theorem eq_of_sub {a b : HomologyBasisIndex g → Fin d} (hs : ∃ s : HomologyB
   obtain ⟨s, hs⟩ := hs
   funext i
   have h1 : ((a i : ℕ) : ℤ) - (b i : ℕ) = d * s i := by simpa using congrFun hs i
-  have h2 := Int.eq_zero_of_abs_lt_dvd ⟨_, h1⟩ (by have := (a i).2; have := (b i).2; rw [abs_lt]; omega)
+  have h2 := Int.eq_zero_of_abs_lt_dvd ⟨_, h1⟩ (by rw [abs_lt]; omega)
   exact Fin.ext (by omega)
 
 theorem exists_sub (hd : 0 < d) (b : HomologyBasisIndex g → ℤ) : ∃ a : HomologyBasisIndex g → Fin d, ∃ s : HomologyBasisIndex g → ℤ, (fun i => ((a i : ℕ) : ℤ)) - b = d • s := by

@@ -55,7 +55,6 @@ theorem cutPoint_blockIndex_bounds (a : Fin (∑ i, m i)) : cu m (bk a) ≤ a.va
   obtain ⟨b, hb⟩ := exists_sg_bk_eq a
   have := blockPosition_val _ b
   rw [hb] at this
-  have := b.2
   omega
 theorem lt_cutPoint_of_blockIndex_lt {a : Fin (∑ i, m i)} {i : Fin r} (h : bk a < i) : a.val < cu m i := by
   have := cutPoint_blockIndex_bounds a
@@ -69,7 +68,7 @@ theorem bk_sg_eq (i : Fin r) (a : Fin (m i)) : bk (sg i a) = i := by
 section mat
 variable {A : Type} [CommRing A]
 def em (i : Fin r) (a : ℕ) (p : Blk (m i) a) : Blk (∑ i, m i) (cu m i + a) :=
-  ⟨(sg i p.1.1, sg i p.1.2), by rw [blockPosition_val, blockPosition_val]; have := p.2; omega⟩
+  ⟨(sg i p.1.1, sg i p.1.2), by rw [blockPosition_val, blockPosition_val]; omega⟩
 theorem em_inj (i : Fin r) (a : ℕ) : Function.Injective (em (m := m) i a) := by
   intro p q h
   have h1 := congrArg (fun z => z.1.1) h
@@ -106,7 +105,6 @@ theorem levi_uni (i : Fin r) (a : ℕ) (ha : a ≤ m i) (x : Blk (∑ i, m i) (c
           rw [blockPosition_val, blockPosition_val]
           omega
         · have := cu_add_le_cu_of_lt (m := m) h
-          have := q.2
           rw [blockPosition_val, blockPosition_val]
           omega
 theorem rows (S : GL (Fin (∑ i, m i)) A → Prop) (h1 : S 1) (hm : ∀ T U, S T → S U → S (T * U))
@@ -152,7 +150,7 @@ theorem rows (S : GL (Fin (∑ i, m i)) A → Prop) (h1 : S 1) (hm : ∀ T U, S 
               have e1 : ∑ c, blk (-x) a0 c * U.val c b = blk (-x) a0 b * U.val b b := by
                 refine Finset.sum_eq_single b (fun c _ hc => ?_) (fun h => absurd (mem_univ _) h)
                 by_cases k : a0.val < cu m i1 ∧ cu m i1 ≤ c.val
-                · rw [hr c (by have := k.2; omega) b, one_apply_ne hc, mul_zero]
+                · rw [hr c (by omega) b, one_apply_ne hc, mul_zero]
                 · rw [blk_neg _ k, zero_mul]
               rw [e1, hU b b (lt_irrefl _), one_apply_eq, mul_one]
               by_cases k : cu m i1 ≤ b.val
@@ -189,13 +187,10 @@ theorem rows (S : GL (Fin (∑ i, m i)) A → Prop) (h1 : S 1) (hm : ∀ T U, S 
           by_cases z : a.val = s
           · refine hU a b fun q => hl ?_
             have h1 : a = a0 := Fin.ext z
-            have := (bk b).2
             rw [h1] at q
-            have := Fin.lt_def.1 q
             omega
           · exact hr a (by omega) b
       · refine ih U hU fun a ha b => hr a ?_ b
-        have := a.2
         omega
   exact key (∑ i, m i) U hU (fun a ha => absurd a.2 (by omega))
 end mat
@@ -354,7 +349,7 @@ theorem leviEmbedding_rational (γ : ∀ i, GL (Fin (m i)) K) :
 theorem cond {c : Finset ℕ} (hcut : ∀ j, 0 < j → j < ∑ i, m i → (j ∈ c ↔ ∃ i, j = ∑ l with l < i, m l))
     (γ : ∀ i, GL (Fin (m i)) K) : ∀ j ∈ c, ∀ a b : Fin (∑ i, m i), b.val < j → j ≤ a.val → (IsobaricSumTheory.blockDiagonalGL₄ γ).val a b = 0 := by
   intro j hj a b hb ha
-  obtain ⟨i, rfl⟩ := (hcut _ (by omega) (by have := a.2; omega)).1 hj
+  obtain ⟨i, rfl⟩ := (hcut _ (by omega) (by omega)).1 hj
   have h1 : bk b < i := not_le.1 fun z => by
     have := cutPoint_le_of_le_blockIndex (m := m) z
     unfold cu at this
@@ -493,8 +488,6 @@ theorem cs_of (hA : Avs) (hm : ∀ i, 0 < m i) {c : Finset ℕ} {f : Fa K (∑ i
   rintro U ⟨c', ⟨b, hb⟩, rfl⟩ ν E q g1
   obtain ⟨M2, hM2⟩ := avg_q c' ν E q
   have ha : c'.val + 1 < m i := by
-    have := Fin.lt_def.1 hb
-    have := b.2
     omega
   have hj0 : 0 < cu m i + (c'.val + 1) := by omega
   have hjN : cu m i + (c'.val + 1) < ∑ l, m l := by

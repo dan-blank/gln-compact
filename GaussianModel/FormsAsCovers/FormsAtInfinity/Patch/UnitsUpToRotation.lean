@@ -77,7 +77,6 @@ theorem HasUnits.still {c : P → Chain n} (hc : HasUnits c) (nef : NefOn A {p |
   obtain ⟨g, cg, g1, act⟩ := exists_turns K
   obtain ⟨D, -, B, oB, dist⟩ := Test.LevelSeminormBound.of_compact (isCompact_range cg.inv)
   obtain ⟨j, C, bound⟩ := hc.bound
-  have pB : 0 < B := by linarith
   have nL : ((φ.val.level * φ.val.level : ℕ) : ℚ) ≠ 0 := by have := φ.val.level_pos; positivity
   obtain ⟨s, -, cover⟩ := (isCompact_lattice (ι := Fin n) (q := 1)).elim_nhds_subcover
     (fun a => (· - a) ⁻¹' lattice (Fin n) (φ.val.level * φ.val.level : ℕ)) fun a _ => ((isOpen_lattice nL).preimage (by fun_prop)).mem_nhds (by simp)

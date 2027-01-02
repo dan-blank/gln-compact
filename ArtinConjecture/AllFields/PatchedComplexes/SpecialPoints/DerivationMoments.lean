@@ -47,7 +47,6 @@ theorem int_twist [IsLocalRing R] [IsLocalRing R'] [IsNoetherianRing R'] [CharP 
   have add (q q' : (S.LevelClassGroup ⧸ U.toSubgroup)) : κ (q * q') = κ q + κ q' := by
     induction q using QuotientGroup.induction_on with | H s => induction q' using QuotientGroup.induction_on with | H s' =>
     rw [← QuotientGroup.mk_mul, ← hκ, ← hκ, ← hκ, map_mul, toAdd_mul, map_add]
-  have one : κ 1 = 0 := by simpa using add 1 1
   obtain ⟨Φ, fΦ, hΦ⟩ := exists_dual h.der κ add
   have key (y : MonoidAlgebra R (S.LevelClassGroup ⧸ U.toSubgroup)) : riemannSum₂ c (Φ y).snd = D (riemannSum₂ c y) - g (riemannSum₂ (fun s => c s * c' s) y) := by
     induction y using MonoidAlgebra.induction_linear with

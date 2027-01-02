@@ -84,7 +84,6 @@ theorem exists_test_below_wt {a : ℝ → ℝ} (ha : Weil.IsNullDivisor a) {w : 
 
 theorem isTight_sections (hS : IsWeakCurve P.line d S) (hD : IsTestDivisor D) : IsTight P S (S D) := by
   have := hS.isNeutral
-  have hd := hS.pos
   refine ⟨finDeg_line hS hD, fun {a} ha p δ hδ ε pos => ?_⟩
   obtain ⟨Q, rfl, test, h0⟩ := exists_eq_base_test hD
   rcases le_or_gt d (Weil.deg Q) with ge | lt

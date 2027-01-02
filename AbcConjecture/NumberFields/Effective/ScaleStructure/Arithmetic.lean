@@ -59,7 +59,6 @@ theorem setupArithmetic_holds : SetupArithmetic := by
   have hC0 : (0 : ℝ) ≤ (ScaleConstant₂ M n : ℝ) := Nat.cast_nonneg _
   have hn0 : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg _
   have hT0 : T0 ≤ Real.log J := by unfold T0; linarith
-  have hT0' : (10 : ℝ) ^ 30 ≤ Real.log J := hT0
   have ht1 : (1 : ℝ) ≤ Real.log J := by linarith
   have hexpK : Real.log J ^ ExponentBound₂ M n ≤ J := by
     rw [hJt, Real.log_exp]

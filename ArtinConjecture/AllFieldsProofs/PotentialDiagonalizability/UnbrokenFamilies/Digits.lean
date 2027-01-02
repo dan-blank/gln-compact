@@ -83,7 +83,6 @@ theorem tiltNorm_eq_one_of_isUnit {y : S} (h : IsUnit y) : nF (y : Fl p) = 1 := 
   have h1 := tiltNorm_apply_le_one₂ ((w : S) : Fl p)
   have h2 := tiltNorm_apply_le_one₂ ((↑w⁻¹ : S) : Fl p)
   have h3 := tiltNorm_nonneg ((w : S) : Fl p)
-  have h4 := tiltNorm_nonneg ((↑w⁻¹ : S) : Fl p)
   nlinarith
 
 theorem uniformizer_dvd_of_tiltNorm_lt_one {y : S} (h : nF (y : Fl p) < 1) : D.u ∣ y := by

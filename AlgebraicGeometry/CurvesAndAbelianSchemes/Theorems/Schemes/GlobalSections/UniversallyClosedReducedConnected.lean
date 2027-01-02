@@ -71,7 +71,6 @@ end Algebra
 
 theorem idem_trivial_of_connectedSpace {Y : Scheme.{u}} [IsReduced Y] [ConnectedSpace Y]
     (e : Γ(Y, ⊤)) (he : IsIdempotentElem e) : e = 0 ∨ e = 1 := by
-  have he' : IsIdempotentElem (1 - e) := he.one_sub
 
   have hdisj : Y.basicOpen e ⊓ Y.basicOpen (1 - e) = ⊥ := by
     rw [← Scheme.basicOpen_mul, he.mul_one_sub_self, Scheme.basicOpen_zero]

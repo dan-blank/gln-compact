@@ -64,7 +64,7 @@ theorem unipotent_firstRowMatrix_one (c : Fin (l + 1) → 𝕜) : Uni (gm (First
     rw [hv]
     simp only [of_apply, FirstRowMatrix₆]
     by_cases ha : a.val = 0
-    · have hb : b = 0 := Fin.ext (by have : b.val ≤ a.val := hab; simp only [Fin.val_zero]; omega)
+    · have hb : b = 0 := Fin.ext (by simp only [Fin.val_zero]; omega)
       have ha' : a = 0 := Fin.ext ha
       simp [ha', hb]
     · simp [ha]

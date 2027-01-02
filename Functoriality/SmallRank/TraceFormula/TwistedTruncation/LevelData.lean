@@ -159,10 +159,8 @@ theorem norm_diagonal_dq_le_one (i : ℕ) (a b : Fin N) : ‖diagonal (dq N i) a
 theorem lt_iff_of_blockIndex_eq {n : ℕ} (hn : n ∈ I) {a b : Fin N} (e : bk I a = bk I b) : (a : ℕ) < n ↔ (b : ℕ) < n := by
   rcases le_total a b with hab | hab
   · have h1 := (FundamentalDomainFolding.bk_eq_iff_of_le hab).1 e n hn
-    have : (a : ℕ) ≤ b := hab
     omega
   · have h1 := (FundamentalDomainFolding.bk_eq_iff_of_le hab).1 e.symm n hn
-    have : (b : ℕ) ≤ a := hab
     omega
 theorem lq_conj {n : ℕ} (h1 : n ∈ I) (h2 : N - n ∈ I) (g : GC N) (hg : inM I (g : Matrix (Fin N) (Fin N) ℂ))
     (Z : Matrix (Fin N) (Fin N) ℂ) : lq n (((g⁻¹ : GC N) : Matrix _ _ ℂ) * Z * (g : Matrix (Fin N) (Fin N) ℂ)) = lq n Z := by
@@ -174,8 +172,6 @@ theorem lq_conj {n : ℕ} (h1 : n ∈ I) (h2 : N - n ∈ I) (g : GC N) (hg : inM
         simp only [dq, lt_iff_of_blockIndex_eq h1 e, lt_iff_of_blockIndex_eq h2 e]
       rw [this, mul_comm]
     · simp [hg a b e]
-  have hgi : ((g⁻¹ : GC N) : Matrix _ _ ℂ) * (g : Matrix (Fin N) (Fin N) ℂ) = 1 := by
-    rw [← Units.val_mul]; simp
   have hgi' : (g : Matrix (Fin N) (Fin N) ℂ) * ((g⁻¹ : GC N) : Matrix _ _ ℂ) = 1 := by
     rw [← Units.val_mul]; simp
   rw [lq_eq, lq_eq]
@@ -556,8 +552,6 @@ def NextLevelConclusion (h2 : DegreeSupermodularNorthcott) (B : Finset (Fin (N /
 theorem term_arith {X Ci Ci' P W R a : ℝ} {d : ℕ} (hP : 0 < P) (hW : 0 < W) (hR : 0 ≤ R) (ha : 1 ≤ a) {S : ℝ} (hS : |Ci| ≤ S)
     (hX : X ≤ Ci' * P * Real.exp (Ci * (a * R)) * ((2 * a * Real.exp (a * R)) ^ d * W)) :
     X ≤ |Ci'| * (2 * a) ^ d * P * Real.exp ((S * a + d * a) * R) * W := by
-  have ha0 : 0 ≤ a := by linarith
-  have hS0 : 0 ≤ S := (abs_nonneg _).trans hS
   have e : Real.exp ((S * a + d * a) * R) = Real.exp (S * (a * R)) * Real.exp (a * R) ^ d := by
     rw [← Real.exp_nat_mul, ← Real.exp_add]
     congr 1

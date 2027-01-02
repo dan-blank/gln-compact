@@ -126,7 +126,6 @@ theorem frequently_entries (F : Factors D.frames (M.family _)) (hp : I.HasSize (
         IsVec W (M.theta D.dim_pos) (fun i => D.conjLift (a i) 1) ω t ∧
         ∀ᶠ i in I.𝒰, entry (fun b c => onLift D (a i) (x i) b c) (ζ i) (t i) = u' j i * x i b c * u k i := by
   let v : AlgebraicPrime := ⟨0, (NormedField.toAbsoluteValue _).comp e.injective, .inl ⟨rfl, e, fun _ => rfl⟩⟩
-  have B := M.basic D.dim_pos
   obtain ⟨r, hr, len⟩ := (F I (fun i => D.w (a i)) _ e _ _ (by simpa only [D.w_p] using hp.moderate) fun i => D.lift (a i)).1
   refine ((frequently_mover (v := fun _ => v) (H := fun i => plain (D.w (a i)).P) (fun _ => isOpen_plain _)
     fun i => (index_plain _).trans_eq (congrArg _ (D.w _).degree)).and_eventually

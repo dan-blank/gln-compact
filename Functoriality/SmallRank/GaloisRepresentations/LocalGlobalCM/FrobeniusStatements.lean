@@ -94,7 +94,6 @@ theorem ex_place [NumberField F] {U : Set (Ideal Zb)} (bs : ModularityOverCMFiel
   obtain ⟨B₀, hB₀⟩ := lv.fin
   by_contra hn
   have := TameTaylorWilesSystems.CommonEigenvectors.splitDense (PolarisedDeformation.kp F) F ∅ (insert l (B ∪ B' ∪ B₀)) ∅ bs.1.1 isClosed_empty (fun w P φ hG o hB _ => by
-    have hm := fun p (h : p ∈ insert l (B ∪ B' ∪ B₀)) => h
     have c : ModularityOverCMFields.Cmp l F B U P := ⟨fun p hp => hB p (by simp [hp]), fun h => hB₀ P h fun p hp => hB p (by simp [hp]),
       hB l (by simp) Fact.out, (hG P o).2⟩
     refine (hn ⟨w, mem_heckePolynomialComparisonPlaces bs lv o c, fun P' o' p hp pp h => ?_⟩).elim

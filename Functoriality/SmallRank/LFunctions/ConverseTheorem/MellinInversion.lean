@@ -138,7 +138,6 @@ theorem strip {J : ℂ → ℂ} (hJ : Differentiable ℂ J)
   refine ⟨|C| * K, hd.continuous.continuousOn, hd.differentiableOn, fun s h1 h2 => ?_⟩
   have h3 := hC s h1 h2
   have h4 := hb s h1 h2
-  have h0 : (0 : ℝ) < 1 + |s.im| := by positivity
   calc ‖gk c s * J s‖ * (1 + |s.im|) ^ 2 = ‖J s‖ * (‖gk c s‖ * (1 + |s.im|) ^ 2) := by rw [norm_mul]; ring
     _ ≤ (|C| * (1 + |s.im|) ^ N) * (‖gk c s‖ * (1 + |s.im|) ^ 2) := by
         gcongr
@@ -316,7 +315,6 @@ theorem mellinInversion_holds : MellinInversion := by
     rwa [i] at this
   have h1 := le_abs_self x₀
   have h2 := neg_abs_le x₀
-  have h3 := abs_nonneg x₀
   refine GaussianMellinInversion.core (μ := μ) (a := a) (b := b) (τ := fun x => Real.log (d x)) hd.log hJ hPJ
     (σ₁ := -|x₀| - 2) (σ₂ := |x₀| + 1) (by linarith) (fun t => ?_) (fun t => ?_) θ hθ hc
   · have r : x₀ < (((|x₀| + 1 : ℝ) : ℂ) + t * Complex.I + 1 / 2 : ℂ).re := by

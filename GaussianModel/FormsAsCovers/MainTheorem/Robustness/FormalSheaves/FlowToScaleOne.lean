@@ -167,7 +167,6 @@ theorem IsBlur.test {β r ζ P w m η K x u ε σ} (h : IsBlur c G M β 𝓓 a b
 theorem Grades.thickens (h : Grades c) (thick : c.IsThick) : InteriorSmoothing c := by
   obtain ⟨A, big, h⟩ := h.scaled thick
   refine ⟨A, 2, fun 𝓓 τ u ε β K ne range pu pε near => ?_⟩
-  have pτ : 0 < τ := ne.elim fun t m => (range t m).1.trans (range t m).2
   obtain ⟨ζ, pζ, one, tiny⟩ : ∃ ζ > (0 : ℝ), ζ ≤ 1 ∧ (21 * 𝓓.card + ε) * ζ ≤ ε :=
     ((eventually_le_nhds one_pos).and (((continuous_const_mul _).tendsto 0).eventually_le_const (by simpa))).exists_gt
   obtain ⟨k₀, h⟩ := h ζ pζ
@@ -190,7 +189,6 @@ theorem Grades.thickens (h : Grades c) (thick : c.IsThick) : InteriorSmoothing c
     ⟨by linear_combination σ.c * (room t m).1, by linear_combination σ.c * (room t m).2.2 - full⟩) (σ.c ^ (2 * frank n - 2)) (by positivity) (τ * σ.c)
     (Finset.forall_mem_image.2 fun t m => ⟨mul_pos (range t m).1 ps, by grw [(range t m).2]⟩)
   refine ⟨(m * max (σ.c ^ (2 * frank n - 2) / c.M.X.tower.v) ((τ * σ.c : ℚ) ^ (2 * frank n - 2))).toNNReal, {0}, by simpa using pu.le, fun δ pδ => ?_⟩
-  have some := ne.card_pos
   obtain ⟨F, sub, fin, low, 𝓤, window, ν, pν, r, pr, h⟩ := h (δ * σ.c ^ (2 * frank n - 2) / (72 * 𝓓.card)) (by positivity)
   replace top : 7 * b ≤ τ - v := ne.elim fun t m => by linarith only [(room t m).2.1, (room t m).2.2, (le_mul_of_one_le_left pv.le (mod_cast big)).trans lv, pb]
   have down {t} (l : t ≤ 7 * (b * σ.c)) : t / σ.c ≤ τ - v := (div_le_iff₀ ps).2 (by linear_combination l + σ.c * top)

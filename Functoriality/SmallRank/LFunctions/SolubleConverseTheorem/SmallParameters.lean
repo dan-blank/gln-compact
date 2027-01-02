@@ -286,7 +286,6 @@ theorem mono (B : Par x) : AutomorphicComparison.Mono (parameterEpsilon (l := lo
   | cons a B ih =>
     obtain ⟨c, A, c0, A0, e⟩ := ih
     obtain ⟨d, D, d0, D0, e'⟩ := hE.shape x a.1
-    have a0 : (A : ℂ) ≠ 0 := by exact_mod_cast A0.ne'
     have b0 : (D : ℂ) ≠ 0 := by exact_mod_cast D0.ne'
     refine ⟨d * (D : ℂ) ^ (a.2 : ℂ) * c, D * A, mul_ne_zero (mul_ne_zero d0 (by simp [Complex.cpow_eq_zero_iff, b0])) c0, mul_pos D0 A0, fun s => ?_⟩
     have h : parameterEpsilon (l := locOf x) (a ::ₘ B) s = (locOf x).eps a.1 (s + a.2) * parameterEpsilon (l := locOf x) B s := by simp [parameterEpsilon]

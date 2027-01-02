@@ -21,7 +21,6 @@ theorem sub_alg (Hs Hom : Set (G →+ G)) (mat : (G →+ G) → Matrix n n ℚ_[
       (E : Set (Matrix n n ℚ_[l])) = Submodule.span ℚ (mat '' Hs) ∧ FiniteDimensional ℚ E ∧
       ∀ x ∈ E, ∃ N : ℕ, 0 < N ∧ ∃ u ∈ Hs, (N : ℚ) • x = mat u := by
   let f : (G →+ G) →+ Matrix n n ℚ_[l] := AddMonoidHom.mk' mat hmadd
-  have hzs : ∀ (m : ℤ) u, m • u ∈ Hs → True := fun _ _ _ => trivial
   have hzsmul : ∀ (m : ℤ) u, u ∈ Hs → m • u ∈ Hs := by
     intro m u hu
     have hnat : ∀ k : ℕ, k • u ∈ Hs := by

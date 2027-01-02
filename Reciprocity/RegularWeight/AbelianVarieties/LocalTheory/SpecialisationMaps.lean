@@ -276,8 +276,7 @@ theorem ord_two (K : LocalIsogenyCalculus) (rkc : RkCalc) (nil : NilCalc) (hl : 
       ← Matrix.mulVec_mulVec, hw, Matrix.mulVec_add]
   have h1 : IsIntegralLocalVector (B'ᵀ *ᵥ w₁) := int_mulVec h.perp.ib fun i => by
     by_cases hi : i ∈ I
-    · have hi' : i ∉ Iᶜ := by simpa using hi
-      have e₂ : w₁ i = (Bᵀ *ᵥ ((L.l ^ 1 : ℕ) • y)) i := by
+    · have e₂ : w₁ i = (Bᵀ *ᵥ ((L.l ^ 1 : ℕ) • y)) i := by
         rw [Matrix.mulVec_smul, Pi.smul_apply, nsmul_eq_mul]
         simp [w₁, hi, primePowerDiagonal, v]
       rw [e₂]

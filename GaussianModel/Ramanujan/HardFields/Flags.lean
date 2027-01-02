@@ -71,9 +71,8 @@ theorem Witnesses.exists_isHard {p : ℕ} (H : Witnesses p) : ∃ F : Fld p, IsH
   have big : 3 ≤ n N := by omega
   have : NeZero (n N) := ⟨by omega⟩
   have slots : Nat.card (B N none) = 2 ^ (4 * n N) := by simp [B]
-  have empty b : Nat.card (B N (some b)) = 0 := by simp [B]
-  obtain ⟨S, wide⟩ := exists_wide (κ := Empty → Bool) s (ε := c ^ 2 / 80) fun b => (low (some b) (by simp [empty])).trans <| by
-    rw [div_le_iff₀ (by positivity)]; simpa [empty, mul_comm] using small
+  obtain ⟨S, wide⟩ := exists_wide (κ := Empty → Bool) s (ε := c ^ 2 / 80) fun b => (low (some b) (by simp)).trans <| by
+    rw [div_le_iff₀ (by positivity)]; simpa [ mul_comm] using small
   refine hard (S := S) (apart N big size) s (by linarith only [wide, pow_le_pow_left₀ c0.le far 2])
     ((low none (by rw [slots, size]; exact Nat.le_mul_of_pos_left _ (NeZero.pos _))).trans ?_)
   rw [slots, mul_div_assoc, mul_div_assoc, Nat.cast_pow]; exact mul_le_mul_of_nonneg_left (question_le size (by omega) big) C0.le

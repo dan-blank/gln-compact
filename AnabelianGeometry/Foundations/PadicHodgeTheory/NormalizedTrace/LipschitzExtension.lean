@@ -35,7 +35,6 @@ theorem isLimitAlong_uniq {S : Set ℂ_[l]} {f : ℂ_[l] → ℂ_[l]} {x r r' : 
       _ < 2 * ε := by linarith
   have : ‖r - r'‖ = 0 := by
     by_contra hne
-    have hp : 0 < ‖r - r'‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hne)
     have := key (‖r - r'‖ / 2) (by positivity)
     linarith
   exact sub_eq_zero.1 (norm_eq_zero.1 this)

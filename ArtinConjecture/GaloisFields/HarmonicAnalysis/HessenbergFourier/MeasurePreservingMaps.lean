@@ -30,8 +30,7 @@ theorem shear_mp (ν : Measure G) [SigmaFinite ν] [ν.IsAddRightInvariant]
     have hv : F (e.symm ((e v).1, 0)) = F v := hd _ _ fun t ht => by
       simp [e, MeasurableEquiv.piEquivPiSubtypeProd, Equiv.piEquivPiSubtypeProd, ht]
     by_cases hs : p s
-    · have : ¬ ¬ p s := fun h => h hs
-      simp [e, Gf, MeasurableEquiv.piEquivPiSubtypeProd, Equiv.piEquivPiSubtypeProd, hs] at hv ⊢
+    · simp [e, Gf, MeasurableEquiv.piEquivPiSubtypeProd, Equiv.piEquivPiSubtypeProd, hs] at hv ⊢
       rw [hv]
     · simp [e, MeasurableEquiv.piEquivPiSubtypeProd, Equiv.piEquivPiSubtypeProd, hs, h0 v s hs]
   rw [key]
@@ -84,7 +83,6 @@ theorem curry_mp {ι κ : Type} [Fintype ι] [Fintype κ] (ν : Measure G) [Sigm
     (fun _ => Measure.FiniteSpanningSetsIn.pi fun _ => ν.toFiniteSpanningSetsIn) ?_).symm
   intro s hs
   choose t ht hst using hs
-  have hm : ∀ i j, MeasurableSet (t i j) := fun i j => ht i j (Set.mem_univ _)
   rw [MeasurableEquiv.map_apply]
   have : (MeasurableEquiv.curry ι κ G) ⁻¹' Set.pi Set.univ s = Set.pi Set.univ fun p : ι × κ => t p.1 p.2 := by
     ext f

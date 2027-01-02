@@ -83,7 +83,7 @@ theorem isHomogeneous_of_mem (F : ↥(MvPolynomial.homogeneousSubmodule (Fin (n 
   (MvPolynomial.mem_homogeneousSubmodule d _).mp F.2
 
 def vertex (i : Fin (n + 1)) : (ProjSpace.stdCoverPullback ιk).Idx 0 :=
-  ⟨fun _ => ULift.up i, fun a b hab => absurd (Fin.lt_def.mp hab) (by have := a.isLt; have := b.isLt; omega)⟩
+  ⟨fun _ => ULift.up i, fun a b hab => absurd (Fin.lt_def.mp hab) (by omega)⟩
 
 theorem chart_le_inter_vertex (i : Fin (n + 1)) :
     ProjSpace.pullbackChart ιk i ≤ (ProjSpace.stdCoverPullback ιk).inter (vertex ιk i) ⊓ ProjSpace.pullbackChart ιk i :=

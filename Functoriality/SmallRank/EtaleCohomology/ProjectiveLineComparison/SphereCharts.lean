@@ -538,7 +538,6 @@ theorem trunc_fin (hLF : LaurentTruncationFinite) {d : ℕ} (hd : 0 < d) {G : K}
   set Cs := ∑ i, |C i|
   set Bb := |Mb| / κb
   set κ := κG / (|MG| + 1)
-  have hκ : 0 < κ := by positivity
   refine ⟨PlaceValueApproximation.appr bs c₀ P n, ?_⟩
   have hsm : ∀ᶠ c in 𝓝 c₀, ((Module.finrank (RatFunc ℂ) K : ℝ) * Cs * Bb) ^ d * ‖c - c₀‖ < δ * κ := by
     have : ContinuousAt (fun c => ((Module.finrank (RatFunc ℂ) K : ℝ) * Cs * Bb) ^ d * ‖c - c₀‖) c₀ :=

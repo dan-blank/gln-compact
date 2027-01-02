@@ -100,7 +100,6 @@ lemma succ_le_two_pow (e : ℕ) : ((e + 1 : ℕ) : ℝ) ≤ 2 ^ e := by exact_mo
 
 lemma Bd.chain {u : WeightFunction₂ r} {B K : ℝ} (h : Bd B K u) (hB : 0 ≤ B) (hK : 1 ≤ K) {c : ℕ → ℂ} (hc : ∀ i, ‖c i‖ = 1) (i : ℕ) :
     ∀ e, Bd (B * (2 ^ i * (2 ^ r * K)) ^ e) K (chain c i e u) := by
-  have hK0 : 0 < K := by linarith
   induction i with
   | zero =>
     intro e l
@@ -197,7 +196,6 @@ lemma unram : St_wUnram := by
   obtain ⟨n, rfl⟩ : ∃ n, r = n + 1 := ⟨r - 1, by omega⟩
   obtain ⟨K, hK, hK2⟩ : ∃ K : ℝ, 1 ≤ K ∧ 2 * ((n + 1 : ℕ) * 2 ^ (n + 1)) ≤ K := ⟨_, le_max_left _ _, le_max_right _ _⟩
   set M : ℝ := 2 ^ (n + 1 + 1) * (2 ^ (n + 1) * K) with hM
-  have hM0 : 0 ≤ M := by positivity
   refine ⟨2 ^ (n + 1 + 1) * M + (n + 1 + 1 : ℕ) * (n + 1 + 1 : ℕ), fun a c ha hu hc => ?_⟩
   have red : ∀ ρ > (1 : ℝ), ∀ (s : WeightFunction₂ (n + 1 + 1)) (e : ℕ), (ρ : ℂ) ^ e * chain c (n + 1 + 1) e (first ρ s) 0 = chain c (n + 1 + 1) e (fst s) 0 := by
     intro ρ hρ s e

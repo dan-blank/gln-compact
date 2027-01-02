@@ -157,7 +157,6 @@ theorem tilt_le (r : k.Rich) (cut : Sys.IsCut k V j δ C X) (x : X.Over k F) (v 
   have on := h.on fn n
   have p₅ := exc_sup_le_of_indep (B := B) kl (inf_le_left (b := h.emb A))
     (On.indep_compl (Class.prod _ on (Class.inf _ on (h.on fa oa))) (Class.prod _ o' o))
-  have r0 := exc_nonneg N A
   grw [p₄, Hulls.excess_self_inf₃, h.emb.exc_apply_apply fn fa, p₃, excess_le_dist₂ _ B, dist_comm, near] at p₅
   have close {Z} (l : Z ≤ h.emb N) : dist (Z ⊓ B) (Z ⊓ h.emb A) ≤ δ * exc N A := by
     simpa [← inf_assoc, inf_eq_left.2 l] using (dist_inf_inf Z _ Z _).trans (add_le_add le_rfl near)

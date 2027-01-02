@@ -56,7 +56,6 @@ theorem denominator_le (Sd : Finset (RamanujanSelberg.Pl k)) (e n r L₀ R : ℕ
     rw [Nat.cast_sub (by omega)]
     push_cast; ring
   rw [hQr, hcast]
-  have hKL0 : 0 ≤ DivisorPlacesNormProduct (k := k) L₀ R hL := le_trans (inv_nonneg.2 hlpos.le) hlW
   have hL1 : (1 : ℝ) ≤ L₀ := by exact_mod_cast hL
   have hA : (L₀ : ℝ) ^ (2 * r) ≤ (L₀ : ℝ) ^ (2 * R) := pow_le_pow_right₀ hL1 (by omega)
   have hB : T' ^ (2 * r ^ 2) ≤ T' ^ (2 * R ^ 2) := pow_le_pow_right₀ hT1 (by nlinarith)
@@ -65,8 +64,6 @@ theorem denominator_le (Sd : Finset (RamanujanSelberg.Pl k)) (e n r L₀ R : ℕ
     exact Finset.prod_pos fun v _ => zpow_pos (q_pos' _) _
   have hQ0 : 0 ≤ Q' := (mul_pos htQ (zpow_pos hT0 _)).le
   have hC : Q' ^ 2 ≤ max 1 Q' ^ 2 := pow_le_pow_left₀ hQ0 (le_max_right _ _) 2
-  have hP0 : 0 ≤ ∏ v ∈ t.support, RamanujanSelberg.q v.1 ^ ((SliceDeterminantExponent Sd e n r t v).toNat : ℤ) :=
-    Finset.prod_nonneg fun v _ => zpow_nonneg (q_pos' _).le _
   have hL0 : (0 : ℝ) ≤ (L₀ : ℝ) ^ (2 * r) := pow_nonneg (Nat.cast_nonneg _) _
   calc (L₀ : ℝ) ^ (2 * r) * ∏ v ∈ t.support, RamanujanSelberg.q v.1 ^ ((SliceDeterminantExponent Sd e n r t v).toNat : ℤ)
       ≤ (L₀ : ℝ) ^ (2 * r) * (Q' ^ 2 * T' ^ (2 * r ^ 2) / ∏ v ∈ W, ‖(L₀ : v.1.adicCompletion k)‖ ^ (4 * r)) :=

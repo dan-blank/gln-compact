@@ -104,10 +104,7 @@ theorem KirillovKernelFamily.dec (k : KirillovKernelFamily Ψ a) (hn : 0 < n) (x
   have hw : 1 + ‖w‖ ≤ c * (1 + ‖z‖) := by
     have := (hc x⁻¹ rfl (lr (g * x))).1
     rw [← lr_mul, mul_inv_cancel_right] at this
-    have p := norm_nonneg z
-    have : ‖w‖ ≤ c * ‖z‖ := this
     nlinarith
-  have c0 : 0 < c := by linarith
   have hs : (1 + ‖z‖) ^ (-(N : ℝ)) ≤ c ^ N * (1 + ‖w‖) ^ (-(N : ℝ)) := by
     have q : (1 + ‖w‖) ^ N ≤ c ^ N * (1 + ‖z‖) ^ N := by
       rw [← mul_pow]; exact pow_le_pow_left₀ (rp w).le hw N

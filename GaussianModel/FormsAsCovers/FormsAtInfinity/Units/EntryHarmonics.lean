@@ -31,7 +31,7 @@ theorem RegularLine.extend (h : RegularLine K φ) (e : ξ ⬝ᵥ p = 1) (v : Vec
   have sm : ContDiff ℝ ∞ fun v : Vec n => ξ ⬝ᵥ v := by unfold dotProduct; fun_prop
   obtain ⟨R, -, hR⟩ := h.bump.exists_radius
   let b (z : Vec n × Vec n) := ‖z.1‖ + (R + ‖ξ ⬝ᵥ z.1‖) / ‖ξ ⬝ᵥ z.2‖ * ‖z.2‖ + R * ‖p‖
-  have cb : ContinuousAt b (v, p) := by have := sm.continuous; simp only [b]; fun_prop (disch := simp [e])
+  have cb : ContinuousAt b (v, p) := by simp only [b]; fun_prop (disch := simp [e])
   let B : ContDiffBump (0 : Vec n) := ⟨|b (v, p)| + 1, |b (v, p)| + 2, by positivity, by linarith⟩
   refine ⟨fun v => φ (ξ ⬝ᵥ v) * B (v - (ξ ⬝ᵥ v) • p), ?_, ?_⟩
   · clear_value B; clear hR
@@ -55,7 +55,6 @@ theorem RegularLine.extend (h : RegularLine K φ) (e : ξ ⬝ᵥ p = 1) (v : Vec
 
 theorem newton_line (h : Bump φ) (X : ℂ) {b : ℂ} {a : ℝ} (hb : b ≠ 0) (ha : a ≠ 0) :
     ∫ τ, weight a τ * ∫ ζ, gauss ζ * φ (X + ζ * exp τ * b) = (2 * π)⁻¹ * ∫ w, φ w • (‖w - X‖ ^ 2 + (‖b‖ * a) ^ 2)⁻¹ := by
-  have b0 := norm_pos_iff.2 hb
   have one {c : ℝ} (z : 0 < c) : ∫ τ, exp (-2 * τ) * exp (-c * exp (-2 * τ)) = (2 * c)⁻¹ := by
     have := integral_image_eq_integral_abs_deriv_smul MeasurableSet.univ (fun x _ => (hasDerivAt_exp x).hasDerivWithinAt) exp_injective.injOn fun s => exp (-c * s)
     simp only [image_univ, range_exp, Measure.restrict_univ, abs_exp, smul_eq_mul] at this
@@ -78,7 +77,7 @@ theorem newton_line (h : Bump φ) (X : ℂ) {b : ℂ} {a : ℝ} (hb : b ≠ 0) (
   · congr 1; ext w; rw [integral_const_mul, one (c0 w), smul_eq_mul]; simp only [c]; field_simp
   have := h.continuous
   refine (integrable_prod_iff' (Continuous.aestronglyMeasurable (by simp only [c, Function.uncurry_def]; fun_prop))).2
-    ⟨.of_forall fun w => (Integrable.of_integral_ne_zero (by rw [one (c0 w)]; have := c0 w; positivity)).const_mul (φ w / ‖b‖ ^ 2), ?_⟩
+    ⟨.of_forall fun w => (Integrable.of_integral_ne_zero (by rw [one (c0 w)]; positivity)).const_mul (φ w / ‖b‖ ^ 2), ?_⟩
   simp only [Function.uncurry_apply_pair, norm_mul, Real.norm_of_nonneg (exp_pos _).le, integral_const_mul, one (c0 _)]
   exact Continuous.integrable_of_hasCompactSupport (.mul (by fun_prop) (.inv₀ (by simp only [c]; fun_prop) fun w => (mul_pos two_pos (c0 w)).ne'))
     (h.2.mono fun w => mt fun e => by simp [e])

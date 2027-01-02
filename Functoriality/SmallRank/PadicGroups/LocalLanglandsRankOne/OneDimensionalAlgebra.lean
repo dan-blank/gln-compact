@@ -554,7 +554,6 @@ lemma lhs (S : WhittakerFunctionalData ρ ψ Λ) (D : Dat ψ χ m γ) (h1 : Λ y
     (T : ∀ ℓ : V →ₗ[ℂ] ℂ, ℓ y = ∫ t, fU χ⁻¹ m (-γ * t) * ℓ (ρ (N1 (by omega) t) y0) ∂sd x ψ) (g : GG 1 x.v) :
     Wf ρ Λ y (emb (by omega) g) * Loc.wf χ 1 g = (x.q : ℂ) ^ od γ * kap (sd x ψ) ψ⁻¹ χ⁻¹ m γ * iU m (g * sc 1) := by
   have := (WeilGroupRankOne.psi.sd x ψ D.g).1
-  have m0 : (0 : ℤ) < m := by exact_mod_cast D.m0
   have := T (Λ ∘ₗ ρ (DiagonalSingleUnit _ 0 (dt g)))
   simp only [LinearMap.comp_apply, w_N1 S, ← mul_assoc, integral_mul_const] at this
   have k := int_mul (dx := sd x ψ) (-γ) fun u => fU χ⁻¹ m u * ψ⁻¹ (u * (dt g / γ))

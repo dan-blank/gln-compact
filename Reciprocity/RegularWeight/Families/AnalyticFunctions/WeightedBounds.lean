@@ -572,7 +572,6 @@ theorem finite_setOf_wdeg_lt [Finite ι] (w : ι → ℕ) (hw : ∀ i, 0 < w i) 
   refine Set.Finite.of_finite_image (f := f) (Set.toFinite _) (fun j1 h1 j2 h2 h => ?_)
   ext i
   have := congrArg Fin.val (congrFun h i)
-  have a1 := apply_le_weightedDegree w hw j1 i
   have a2 := apply_le_weightedDegree w hw j2 i
   simp only [Set.mem_ofPred_eq] at h1 h2
   simp only [f] at this

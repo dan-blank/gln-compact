@@ -65,8 +65,8 @@ theorem normalize {x : ℍ} (n : x ≠ 0) : ∃ g : S3, ∀ a b : S3, SemiconjBy
 
 theorem conj_of_re (h : a.1.re = b.1.re) : ∃ g, g * a * g⁻¹ = b := by
   by_cases! z : ∀ x, b.1 * x = x * star a.1
-  · have p := z 1; have i := z I; have j := z J
-    simp [Quaternion.ext_iff] at p i j
+  · have i := z I; have j := z J
+    simp [Quaternion.ext_iff] at i j
     exact ⟨1, by simp [ext_iff]; grind⟩
   obtain ⟨x, n⟩ := z
   refine (normalize (sub_ne_zero.2 n)).imp fun g k => k _ _ ?_

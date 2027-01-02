@@ -380,7 +380,7 @@ theorem ex_dominantTorusClass (v : Pd.V) (e : Fin LB.m → ℕ) (he : Antitone e
     by_cases hv : v' = v
     · rw [if_pos ⟨hv, by omega⟩]; simp only [hv, if_true] at hs; omega
     · rw [if_neg (fun h => hv h.1)]; simp only [hv, if_false] at hs; omega
-  · have hkm' : k.val = LB.m := by have := k.isLt; omega
+  · have hkm' : k.val = LB.m := by omega
     have hz : tailSum f k.val = 0 := by rw [hkm']; exact tailSum_last f
     rw [hz] at hs
     rw [dif_neg hkm]
@@ -390,7 +390,6 @@ theorem ex_dominantTorusClass (v : Pd.V) (e : Fin LB.m → ℕ) (he : Antitone e
 
 omit [Rank] in
 theorem ind_anti (k : ℕ) : Antitone fun j : Fin LB.m => if j.val < k then 1 else 0 := fun i j hij => by
-  have : i.val ≤ j.val := hij
   simp only
   split_ifs <;> omega
 

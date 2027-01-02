@@ -53,7 +53,6 @@ theorem absorb {c : ℝ} (hc : 0 < c) (L : ℕ) {T : ℝ} (hT : 0 ≤ T) :
   have h1 := Real.pow_div_factorial_le_exp (x := c / 2 * (1 + T)) (by positivity) L
   rw [div_le_iff₀ (by positivity : (0 : ℝ) < L !), mul_pow] at h1
   have h2 : (1 + T) ^ L ≤ L ! * (2 / c) ^ L * Real.exp (c / 2 * (1 + T)) := by
-    have hcL : (0 : ℝ) < (c / 2) ^ L := by positivity
     have e : (2 / c) ^ L * (c / 2) ^ L = 1 := by rw [← mul_pow, div_mul_div_comm, mul_comm 2 c,
       div_self (by positivity), one_pow]
     calc (1 + T) ^ L = (2 / c) ^ L * ((c / 2) ^ L * (1 + T) ^ L) := by rw [← mul_assoc, e, one_mul]

@@ -18,7 +18,6 @@ theorem exists_coordinate_bounds_of_isCompact {K : Set (GL (Fin n) 𝕜)} (hK : 
   obtain ⟨C2, h2⟩ := hK.exists_bound_of_continuousOn hf2.continuousOn
   set M : ℝ := max (max C1 C2) 1 with hM
   have hM1 : 1 ≤ M := le_max_right _ _
-  have hM0 : 0 < M := by linarith
   have hm : 0 < 1 / (M * M ^ n) := by positivity
   refine ⟨M, 1 / (M * M ^ n), hm, fun u t ht hk => ?_⟩
   have he : ∀ a b, ‖(TriangularCoordinateMap u t).val a b‖ ≤ M := fun a b =>

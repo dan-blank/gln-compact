@@ -112,7 +112,6 @@ theorem baseChange (P : Th.ComplexesTheorems) (C : Th.Congruence) : Th.BaseChang
   rw [upSeed_upSeed (hypU_of_full hT₀) le0 le1] at s1 tr1
   obtain ⟨𝔱, t1, hmin⟩ := exists_general s1
   have h𝔱 : T₁.IsSeedPt 𝔱 := hmin.prop
-  have hw1 : w ∉ T₁ := fun m => (new1 w m hw0).2.1 rfl
   have ord : ∃ g : F.G, ↑g ∈ w.D ∧ ¬ IsOfFinOrder (T₁.toCl g) := ⟨gw, gwD, fun f => gw0 (by
     have f' := MonoidHom.isOfFinOrder (Cl.map le_rfl le1 : T₁.LevelClassGroup →ₜ* T₀.LevelClassGroup).toMonoidHom f
     convert f' using 1

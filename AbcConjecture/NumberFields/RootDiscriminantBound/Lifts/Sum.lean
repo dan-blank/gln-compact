@@ -111,7 +111,6 @@ theorem liftSumOf : LiftSumOf := by
   have hconf₂ : IsConfiguration₂ (Z ∘ Sum.inr) z' 0 := AbcNumberFields.E.varTop.1 Z _ 0 hZ .inr
   obtain ⟨y₁, obj₁, rep₁⟩ := lift _ hconf₁
   obtain ⟨y₂, obj₂, rep₂⟩ := lift' _ hconf₂
-  have hc : (c : ℝ) + c' ≤ L.U := by exact_mod_cast ok.cnt
   have hc₁ : c ≤ L.U := (Nat.le_add_right c c').trans ok.cnt
   have hc₂ : c' ≤ L.U := (Nat.le_add_left c' c).trans ok.cnt
   have ht := ok.ht

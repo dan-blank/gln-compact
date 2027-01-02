@@ -34,7 +34,6 @@ theorem main : InducedSpaceStability → SmoothNormPolynomialGrowth → FirstOrd
   obtain ⟨A6, δ, hδ, h6'⟩ := h6 𝕜 n L R N
   obtain ⟨A', hA', hr⟩ := r3' (𝕜 := 𝕜) (n := n) h3 L R N
   set K : ℝ := (Fintype.card (Fin n × Fin n × Bool) : ℝ) with hK
-  have hK0 : 0 ≤ K := Nat.cast_nonneg _
   refine ⟨|A6| + (A' + 1 + K) / δ ^ 2, fun M hM f hf B X t hX2 hX ht hB => ?_⟩
   have hB0 := derivBound_nonneg₂ hB
   have hsq : ((t : 𝕜) • X) * ((t : 𝕜) • X) = 0 := by rw [Matrix.smul_mul, Matrix.mul_smul, hX2]; simp
@@ -51,7 +50,6 @@ theorem main : InducedSpaceStability → SmoothNormPolynomialGrowth → FirstOrd
     funext x
     rw [hy1, lieDeriv_real_smul hf.1]; rfl
   rw [efun]
-  have hpos : 0 ≤ (A' + 1 + K) / δ ^ 2 := by positivity
   by_cases htd : |t| ≤ δ
   · have := h6' M hM f hf B y |t| (abs_nonneg _) htd hent hB
     rw [sq_abs] at this

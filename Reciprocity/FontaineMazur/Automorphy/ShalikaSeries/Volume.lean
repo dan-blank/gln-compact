@@ -50,7 +50,6 @@ private theorem arch_code : ∃ c : ℕ, ∀ᶠ M : ℕ in atTop, ∃ (ι : Type
   filter_upwards [tendsto_natCast_atTop_atTop.eventually_ge_atTop A, tendsto_natCast_atTop_atTop.eventually_ge_atTop B,
     eventually_ge_atTop 3] with M a b three
   have : NeZero M := ⟨by omega⟩
-  have three' : (3 : ℝ) ≤ M := mod_cast three
   refine ⟨Fin _ → ZMod (M ^ 5), inferInstance, fun x i => ⌊M ^ 2 * e x i⌋, by simp [pow_mul], fun x y hx hy eq => ?_⟩
   have bound {x : ArchimedeanCompletionProduct K} (hx : ‖x‖ ≤ M) (i) : |⌊M ^ 2 * e x i⌋| ≤ M ^ 4 := by
     have h : |e x i| ≤ M * M := (norm_le_pi_norm (e x) i).trans ((hA x).trans (by gcongr))

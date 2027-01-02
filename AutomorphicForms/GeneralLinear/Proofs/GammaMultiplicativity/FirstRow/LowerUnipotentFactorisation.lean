@@ -72,7 +72,7 @@ theorem unipotent_eq_blockMatrix (y : Fin m → K) : (uni (i := 1) (fun p : Blk 
 theorem fac (τ : Kˣ) (r u : Fin m → K) (g : GL (Fin m) K) : ∃ y : Blk (m + 1) 1 → K,
     of (bk (τ.val + r ⬝ᵥ u) r (g.val *ᵥ u) (of.symm g.val)) = (uni y * (blockScalarDiagonal 1 τ * lo (Nat.add_comm 1 m) g * Lw u)).val := by
   obtain ⟨G, hG⟩ : ∃ G : Matrix (Fin m) (Fin m) K, G * g.val = 1 := ⟨g⁻¹.val, by rw [← Units.val_mul, inv_mul_cancel]; rfl⟩
-  refine ⟨fun p : Blk (m + 1) 1 => (r ᵥ* G) ⟨p.1.2.val - 1, by have := p.2.2; have := p.1.2.2; omega⟩, ?_⟩
+  refine ⟨fun p : Blk (m + 1) 1 => (r ᵥ* G) ⟨p.1.2.val - 1, by omega⟩, ?_⟩
   rw [Units.val_mul, Units.val_mul, Units.val_mul, unipotent_eq_blockMatrix (r ᵥ* G), val_dia_one_eq_bk, lowerBlock_eq_blockMatrix]
   show _ = _ * (_ * _ * of (bk (1 : K) 0 u (of.symm 1)))
   rw [blockMatrix_mul₈, blockMatrix_mul₈, blockMatrix_mul₈]

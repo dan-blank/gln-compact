@@ -22,7 +22,6 @@ theorem eval_sum_monomial_map_coeff {x : Option (Fin g) → (Fin g → ℂ) → 
       = ((φ (MvPolynomial.eval (fun s => x s z) Q) : Qb) : ℂ) := by
   classical
   let y : Option (Fin g) → Qb := fun s => ⟨x s z, ha s⟩
-  have hy : ∀ s, x s z = (y s : ℂ) := fun s => rfl
   rw [MvPolynomial.eval_eq, map_sum, map_sum, ← IntermediateField.algebraMap_apply, map_sum]
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [MvPolynomial.aeval_monomial]

@@ -49,7 +49,6 @@ theorem fSame_core : ArtinGalois.FactorConvergenceClaims.CommonShiftFactors := b
   obtain ⟨-, hχd, hχb, -⟩ := hNu B c W hW i
   let P : ℝ := Q * W.T i ^ A
   have hP1 : 1 ≤ P := one_le_mul_of_one_le_of_one_le q1 (Real.one_le_rpow hT1 hA0)
-  have hP0 : 0 < P := by linarith
   have up : ∀ k a : ℝ, 0 ≤ k → k ≤ Q → a ≤ A → k * W.T i ^ a ≤ P := fun k a hk hkQ ha =>
     mul_le_mul hkQ (Real.rpow_le_rpow_of_exponent_le hT1 ha) (by positivity) (by linarith)
   have hP10 : ∀ n : ℕ, n ≤ 10 → P ^ n ≤ Q ^ 10 * W.T i ^ (10 * A) := fun n hn => by

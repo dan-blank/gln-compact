@@ -572,7 +572,6 @@ theorem cc_root {c : AbsGaloisRat} (h : IsComplexConjugationElement c) {z : Qb} 
     have := congrArg norm h1
     rw [norm_pow, norm_one] at this
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hn.ne').1 this
-  have h3 : φ z ≠ 0 := by intro h0; rw [h0, norm_zero] at h2; exact zero_ne_one h2
   rw [Complex.inv_def, Complex.normSq_eq_norm_sq, h2]
   simp
 end QuadraticExtensionGalois
@@ -1306,7 +1305,6 @@ theorem two_case {F : Fld} {ρ : Rep p 2} (hr : IsRep F ρ) (hR : ∀ c, IsCompl
   · have hd := hdet c hc
     have e := congrFun (congrFun hsq 0) 0
     have e' := congrFun (congrFun hsq 1) 1
-    have e01 := congrFun (congrFun hsq 0) 1
     rw [Matrix.det_fin_two] at hd
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq] at e e'
     have htr : (ρ c).val 0 0 + (ρ c).val 1 1 = 0 := by

@@ -29,7 +29,6 @@ theorem sigmaFinite_of_lintegral_eq_iterated (μ₀ ν₀ : Measure L) [SigmaFin
     rw [k] at gI
     exact absurd gI (by simp)
   let S : ℕ → Set L := fun k => {x | ((k : ℝ≥0∞) + 1)⁻¹ ≤ b x}
-  have mS : ∀ k, MeasurableSet (S k) := fun k => measurableSet_le measurable_const mb
   have fS : ∀ k, ν₀ (S k) < ∞ := fun k => by
     have e := meas_ge_le_lintegral_div (μ := ν₀) mb.aemeasurable (ε := ((k : ℝ≥0∞) + 1)⁻¹) (by simp) (by simp)
     refine e.trans_lt (ENNReal.div_lt_top exists_finite_extension_eigenvalues_mem (by simp))
@@ -196,7 +195,6 @@ theorem loc (hI : IwasawaMeasureFormula) {mV : MeasurableSpace (NP n → 𝕜)} 
     SigmaFinite (νS 𝕜 n) ∧ ∃ c : ℝ≥0∞, c ≠ 0 ∧ c ≠ ∞ ∧ c⁻¹ • μG 𝕜 n = ((νS 𝕜 n).prod w).map fun p => uN p.2 * p.1 := by
   obtain ⟨sf, ⟨c, c0, c1, h⟩, -⟩ := hI 𝕜 n
   obtain ⟨s, s0, hs⟩ := vol_cmp Pi.borelSpace bV (@volume (NP n → 𝕜) _) w volH hw
-  have s0' : (s : ℝ≥0∞) ≠ 0 := by simpa using s0
   have mT : Measurable fun p : G 𝕜 n × (NP n → 𝕜) => uN p.2 * p.1 :=
     ((continuous_unipotentOfCoordinates₃.comp continuous_snd).mul continuous_fst).measurable
   have h' : ∀ f : G 𝕜 n → ℝ≥0∞, Measurable f → ∫⁻ g, f g ∂μG 𝕜 n =

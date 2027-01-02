@@ -191,7 +191,6 @@ theorem parts_lemma35 (c B n : ℕ) : ∃ K0, ∀ κ ≥ K0, 2 ≤ κ ∧
     ((B + 1) * (κ * (c * (κ + 2))) + (κ * B + 1)) * (n + 1) ≤ κ ^ 3 := by
   refine ⟨4 * (((B + 1) * c + B + 1) * (n + 1)) + 2, fun κ hκ => ⟨by omega, ?_⟩⟩
   have hk : κ ≤ κ * κ := Nat.le_mul_self κ
-  have hk1 : 1 ≤ κ * κ := Nat.mul_le_mul (by omega : 1 ≤ κ) (by omega : 1 ≤ κ)
   have a1 : (B + 1) * c * κ ≤ (B + 1) * c * (κ * κ) := Nat.mul_le_mul le_rfl hk
   have a2 : B * κ ≤ B * (κ * κ) := Nat.mul_le_mul le_rfl hk
   have inner : (B + 1) * (κ * (c * (κ + 2))) + (κ * B + 1) ≤

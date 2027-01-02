@@ -92,9 +92,7 @@ theorem finrank_span_weight_one_eq_genus (hV : IsOpen (V : Set X.F)) :
   rw [htop, finrank_top] at h5
   have h6 := hiso 0
   have h7 := hiso 1
-  have hg : 2 ≤ X.g := hS.1
   have e : V.index * (X.g - 1) = V.index * X.g - V.index := Nat.mul_sub_one _ _
-  have h3 : V.index ≤ V.index * X.g := Nat.le_mul_of_pos_right _ (by omega)
   unfold gV
   omega
 

@@ -90,7 +90,6 @@ theorem Casts.exists_covers (Γ : Bed H 𝕋) {ι} (of : Γ.R.IsRowMatrixModel V
     ∃ (Δ : Bed H 𝕋) (T M' : _) (u : M ⟶ T) (v : M' ⟶ T), (∀ a, Δ.R.dim a ≤ Γ.R.dim a ∧ ∀ v ω, Hall Γ.R a v ω → Hall Δ.R a v ω) ∧
       Robustness.Values.Covers Δ D 𝔸.h N ((1 + weight d * ((d + 2) ^ K + 1)) * η) M' ∧ ∀ n ∈ Set.Icc 1 K, isoError (u.app (n • 𝔸.h)) ≤ (d + 2) ^ K * η ∧ isoError (v.app (n • 𝔸.h)) ≤ η := by
   obtain ⟨f, err⟩ := k.near
-  have z := koszulHomologyLength_nonneg₂.trans (reg 1 ⟨le_rfl, by omega⟩)
   let q : Y.sub ⟶ Y.mod X := GrMod.homMk (fun a => ModuleCat.ofHom ((X.row a).mkQ.submoduleMap _)) fun _ _ _ m => by rw [Part.act_mod m, Y.act_sub m]; rfl
   obtain ⟨T, M', u, v, p, null, zero, near⟩ := ((Shadow.of q).comp (f.mono (W' := (· • 𝔸.h) '' Set.Icc 1 K) fun _ ⟨n, i, e⟩ => ⟨n, mem_Icc.2 i, .inl e.symm⟩)).exists_truncated (by omega) reg <| by
     rintro ⟨_, n, i, rfl⟩

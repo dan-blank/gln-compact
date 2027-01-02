@@ -347,15 +347,12 @@ theorem effP_genericFibre_aut_of_data {g : DworkFamily.GK} {σ : G} {a : ZMod (M
 
 theorem genericFibre_aut_mul {n' u' : ℕ} {g g' : DworkFamily.GK} {σ σ' : G} {a a' : ZMod (M + 1)} {z z' : Qb} (h : GenericGroupElementData (M := M) n u g σ a z)
     (h' : GenericGroupElementData (M := M) n' u' g' σ' a' z') : aG hM (g * g') = aG hM g ≫ aG hM g' := by
-  have hz0 := z_ne h.zz
-  have hz0' := z_ne h'.zz
   have e1 : (g * g') DworkFamily.tt = DworkFamily.kc (z * σ z') * DworkFamily.tt := by
     change g (g' DworkFamily.tt) = _
     rw [h'.gt, map_mul, h.gt, h.ov z', ← kcH_apply, ← kcH_apply, ← kcH_apply, map_mul]
     ring
   have e2 : (z * σ z') ^ (M + 1) = 1 := by
     rw [mul_pow, h.zz, one_mul, ← map_pow, h'.zz, map_one]
-  have := (iK hM)
   have hm := (hK hM).1
   have c := (effP_genericFibre_aut_of_data hM h).comp (effP_genericFibre_aut_of_data hM h')
   have t := effP_genericFibre_aut hM (g * g') e2 e1

@@ -122,7 +122,6 @@ theorem gaussian_double_sum_le_integral_windowedSum_sq (s : Finset ι) (b l : ι
   set f : ι × ι → ℤ := fun p => ⌊T * (l p.1 - l p.2)⌋
   set ks : Finset ℤ := (s ×ˢ s).image f ∪ (s ×ˢ s).image (fun p => f p + 1)
   set I := ∫ y, WindowedSum s b l (1 / T) y ^ 2
-  have hI : 0 ≤ I := integral_nonneg fun y => sq_nonneg _
   have hp : ∀ (m n : ι) (k : ℤ), max 0 (1 - |T * (l m - l n) - k|) ≤
       T * ∫ y, ind (l m) (1 / T) y * ind (l n + k / T) (1 / T) y := by
     intro m n k
@@ -184,8 +183,6 @@ theorem gallagher_finite_sum_le (s : Finset ι) (a : ι → ℂ) (l : ι → ℝ
   set c := t₀ + T / 2
   set S : ℝ → ℂ := fun t => ∑ m ∈ s, a m * cexp (-(t * l m * I))
   set w : ℝ → ℝ := fun t => Real.exp (-(t - c) ^ 2 / T ^ 2)
-  have h0 : (T : ℂ) ≠ 0 := by exact_mod_cast hT.ne'
-  have hcw : Continuous w := by fun_prop
   have hcS : Continuous S := by fun_prop
   have hwi : Integrable w := by
     have := (integrable_exp_neg_mul_sq (show 0 < 1 / T ^ 2 by positivity)).comp_sub_right c
@@ -264,9 +261,6 @@ theorem gallagher : ArtinGalois.MeanValueTheory.Gallagher := by
   intro a T t₀ hT ha
   set K := Real.exp 1 * Real.sqrt Real.pi * (Real.exp 2 * ∑' k : ℤ, Real.exp (-|(k : ℝ)|))
   have hT0 : 0 < T := by linarith
-  have hK : 0 ≤ K := by
-    have h : 0 ≤ ∑' k : ℤ, Real.exp (-|(k : ℝ)|) := tsum_nonneg fun k => (Real.exp_pos _).le
-    positivity
   set l : ℕ+ → ℝ := fun m => Real.log (m : ℕ)
   set b : ℕ+ → ℝ := fun m => ‖a m‖
   set F : ℝ → ℝ := fun y => ∑' m : ℕ+, b m * ind (l m) (1 / T) y

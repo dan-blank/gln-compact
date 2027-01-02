@@ -94,8 +94,6 @@ theorem minimal_divisor_deg_le (hGen : RPlaceK_Gen) : RPlaceK_Up := by
   obtain ⟨-, hle⟩ := hDD E O F Fb hEc G hG f hfA htr
   have hpole := deg_poleDivisor_le_of_inL G.fun_F V N hfL hDv
   rw [hXP, ← hbe]
-  have : (Module.finrank (IntermediateField.adjoin (IsLocalRing.ResidueField O) ({G.red f} : Set Fb)) Fb : ℤ) ≤
-      Module.finrank (IntermediateField.adjoin E ({f} : Set F)) F := by exact_mod_cast hle
   omega
 
 end K

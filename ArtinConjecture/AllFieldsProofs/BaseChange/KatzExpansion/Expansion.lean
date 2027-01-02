@@ -73,7 +73,6 @@ theorem roots_of_residue {A : Type} [CommRing A] [IsLocalRing A] [IsAdicComplete
     rw [this, mul_one]
   have hn' : (∏ k, -c k) ≠ 0 := Finset.prod_ne_zero_iff.2 fun k _ => neg_ne_zero.2 (hn k)
   obtain ⟨u, hu⟩ : IsUnit (f.coeff m) := residue_ne_zero_iff_isUnit _ |>.1 (hm ▸ hn')
-  have hfd : f.natDegree = m := hd.antisymm (le_natDegree_of_ne_zero (hu ▸ u.ne_zero))
   let g : A[X] := C (↑u⁻¹ : A) * f
   have gc : g.coeff m = 1 := by simp only [g, coeff_C_mul, ← hu]; exact u.inv_mul
   have gd : g.natDegree ≤ m := (natDegree_C_mul_le _ _).trans hd

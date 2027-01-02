@@ -28,7 +28,6 @@ theorem dualityThetaCompatibility_of_sen_atEveryPrime (hF : ProPSurfaceGroupDual
     (hC : ProPSurfaceGroupDuality.CoefficientProperties p) (hS0 : ClosedSurfaceClasses.UnconditionalSenOperator.SenMatrixOnSmallerGroupAtEveryPrime p) (hDH : ClosedSurfaceClasses.UnconditionalSenOperator.EquivariantMapCommutesSenOperatorAtEveryPrime p) : DualityThetaCompatibilityAtEveryPrime p := by
   intro X M act c up U hP hD hBa t u0 hLog g n α β y s u hM hCu hs hu v v' h h' k k' hh hh' hv hv' hk hk'
   have hp : 2 ≤ p := by
-    have h2 := (Fact.out : p.Prime).two_le
     have h3 : 2 ≤ p := X.hyp.1.1
     omega
   obtain ⟨ψ, hψ, hrel, -, hco, N0, e, Φ, hN0, hΦ⟩ := exists_left_inverse_generator_derivatives_atEveryPrime hL hF hC M α β y hM

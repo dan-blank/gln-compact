@@ -83,7 +83,6 @@ theorem _root_.FermatProofs.S_WeierstrassCurve_exists_variableChange_map_of_j_eq
   have e₃ : E'.c₄ = -48 * ES'.a₄ := hc₄E'.symm.trans ES'.c₄_of_isShortNF
   have e₄ : E'.c₆ = -864 * ES'.a₆ := hc₆E'.symm.trans ES'.c₆_of_isShortNF
   have ha₄s : ES.a₄ ≠ 0 := fun h => hc₄ (by rw [e₁, h, mul_zero])
-  have ha₆s : ES.a₆ ≠ 0 := fun h => hc₆ (by rw [e₂, h, mul_zero])
   have ha₄s' : ES'.a₄ ≠ 0 := fun h => hc₄' (by rw [e₃, h, mul_zero])
   have ha₆s' : ES'.a₆ ≠ 0 := fun h => hc₆' (by rw [e₄, h, mul_zero])
 

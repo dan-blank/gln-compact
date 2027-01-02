@@ -1204,7 +1204,6 @@ theorem groupB_eq_sum_lines (u v : K) (M : ℕ) :
               have h4 := le_of_mem_divisors_C3Collapse3 h3.1
               have h5 := Finset.mem_Icc.mp h3.2
               have h6 := Finset.mem_Ico.mp h2.2
-              have h7 := Finset.mem_Ico.mp h1.2
               show q.1.2 ≤ M
               omega)
 
@@ -1266,7 +1265,6 @@ theorem groupB_eq_sum_lines (u v : K) (M : ℕ) :
               have h4 := le_of_mem_divisors_C3Collapse3 h3.1
               have h5 := Finset.mem_range.mp h3.2
               have h6 := Finset.mem_Ico.mp h2.2
-              have h7 := Finset.mem_Ico.mp h1.2
               show q.1.2 ≤ M
               omega)
 

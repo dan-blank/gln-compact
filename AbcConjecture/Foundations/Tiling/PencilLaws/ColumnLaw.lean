@@ -27,7 +27,6 @@ theorem WeightedPlacedTensor.ex_labelTransfer_le_mul_exp_radius (a : WeightedPla
     · exact hq p
   have h₂ := V1_nonneg fun v : ({v₀} : Finset a.V) => a.y v
   have h₃ := WeightedPlacedTensor.ex_nonneg F G a
-  have h₄ := Real.log_natCast_nonneg (Fintype.card M)
   refine h.trans ?_
   gcongr
   linarith

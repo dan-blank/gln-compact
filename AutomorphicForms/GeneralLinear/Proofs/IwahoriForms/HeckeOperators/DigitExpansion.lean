@@ -13,12 +13,12 @@ variable {K : Type} [Field K] {n : ℕ}
 
 theorem sc_lo {i j : ℕ} (hij : i ≤ j) (τ : Kˣ) (γ : Blk n j → K) (p : Blk n j) :
     sc i τ γ p = (if p.1.1.val < i then (τ : K) else 1) * γ p := by
-  have : ¬ p.1.2.val < i := by have := p.2.2; omega
+  have : ¬ p.1.2.val < i := by omega
   simp [sc, this]
 
 theorem sc_hi {i j : ℕ} (hij : i ≤ j) (τ : Kˣ) (x : Blk n i → K) (p : Blk n i) :
     sc j τ x p = τ * x p * (if p.1.2.val < j then (↑τ⁻¹ : K) else 1) := by
-  have : p.1.1.val < j := by have := p.2.1; omega
+  have : p.1.1.val < j := by omega
   simp [sc, this]
 
 theorem sc_self {i : ℕ} (τ : Kˣ) (x : Blk n i → K) (p : Blk n i) : sc i τ x p = τ * x p := by

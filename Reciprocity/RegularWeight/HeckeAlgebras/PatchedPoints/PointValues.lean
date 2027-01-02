@@ -250,7 +250,6 @@ theorem weightEventuallyMonotone_holds : WeightEventuallyMonotone := by
   have hkB : 2 * B + 1 ≤ (k : ℤ) := by
     have : (B.toNat : ℤ) = B := Int.toNat_of_nonneg hB0
     omega
-  have hM1 : (1 : ℤ) ≤ (M : ℤ) := by exact_mod_cast hM
   intro i j hij
   rcases eq_or_lt_of_le hij with h | h
   · rw [h]
@@ -259,7 +258,6 @@ theorem weightEventuallyMonotone_holds : WeightEventuallyMonotone := by
   have hj := abs_le.mp (hbd j)
   have hprod : (1 : ℤ) ≤ (M : ℤ) * (s j - s i) := by nlinarith
   have hP : (l : ℤ) ^ k ≤ (l : ℤ) ^ k * ((M : ℤ) * (s j - s i)) := by
-    have : (0 : ℤ) ≤ (l : ℤ) ^ k := by positivity
     nlinarith
   show wtU F.Lc.pl o Z.β Rank.r e i + (l : ℤ) ^ k * wtU F.Lc.pl o Z.η 0 e i ≤
     wtU F.Lc.pl o Z.β Rank.r e j + (l : ℤ) ^ k * wtU F.Lc.pl o Z.η 0 e j

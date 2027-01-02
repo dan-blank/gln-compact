@@ -387,7 +387,6 @@ theorem exists_bounded_index_ideal_smul_eq_zero (a : FiniteCoefficientModule A �
       refine Finset.prod_le_prod' fun j _ => ?_
       rw [Nat.card_fun]
       have h1 := (hn j).2
-      have h2 : 1 ≤ Nat.card ((𝔇.D n a).H j.val) := Nat.one_le_iff_ne_zero.2 (Nat.card_ne_zero.2 ⟨inferInstance, inferInstance⟩)
       calc Nat.card ((𝔇.D n a).H j.val) ^ Nat.card ((𝔇.D n a).H j.val)
           ≤ (cb j + 1) ^ Nat.card ((𝔇.D n a).H j.val) := Nat.pow_le_pow_left (by omega) _
         _ ≤ (cb j + 1) ^ (cb j + 1) := Nat.pow_le_pow_right (by omega) (by omega)

@@ -22,7 +22,6 @@ theorem depths_one {A k a c δ : ℝ} {m C : ℕ} (A1 : 1 ≤ A) (large : 3 * A 
   have e3 : 1 / 3 ≤ exp (-1) := by
     rw [exp_neg, one_div]
     exact inv_anti₀ (exp_pos 1) (by linarith [exp_one_lt_d9])
-  have kC0 : 0 < k ^ C := by positivity
   rw [le_div_iff₀ (by positivity)] at le
   have h₁ : δ * k ^ C ≤ 1 := le_of_mul_le_mul_left (by linarith) c0
   have h₂ : (3 : ℝ) ≤ k ^ C := by nlinarith
@@ -118,7 +117,6 @@ theorem pair_scale (band : T.IsBand q 𝒱) (A0 : 0 < A) {s : ℝ} (s0 : 0 < s) 
     (a : G.points.Point X) (b : G.points.Point Y) :
     (G.pairingAt ((A * s) • T.depth 𝒱)).pair u (G.points.sum ((A : ℝ≥0)⁻¹ • a) ((A : ℝ≥0)⁻¹ • b)) =
       (G.pairingAt (s • T.depth 𝒱)).pair u (G.points.sum a b) / A := by
-  have A0' : (0 : ℝ) < A := mod_cast A0
   have pos := band.smul_pos (δ := A * s) (by positivity)
   rw [← G.points.smul_sum, Ground.pairingAt_pair pos, Ground.pairingAt_pair (band.smul_pos s0), div_div]
   refine congrArg₂ _ ((pairing_smul_right pos.le _ (Registers.Point.filt _) _).trans ?_) (by simp only [size_smul]; ring)

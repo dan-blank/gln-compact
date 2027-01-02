@@ -171,7 +171,6 @@ theorem B3c_of (h1 : B1) (h2 : B2) (g0 : G0) : B3c := by
   by_contra hne
   have hd : 0 < ‖θ (u σ) ^ m * σ (θ b') - chi σ * θ b'‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hne)
   have hρ := norm_natCast_prime_padicComplex_lt_one l
-  have hρ0 : 0 ≤ ‖(l : ℂ_[l])‖ := norm_nonneg _
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (div_pos hd (by positivity : (0:ℝ) < 1 + ‖θ b'‖)) hρ
   have hb := hmain (K + N) (Nat.le_add_right K N)
   rw [Nat.add_sub_cancel_left] at hb

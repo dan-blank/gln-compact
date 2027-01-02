@@ -60,14 +60,6 @@ theorem hyperplaneClassEigensectionValues_of_valuesAtZero_atEveryPrime (h : Towe
     intro V' hV' b hb
     obtain ⟨q, hq0, hq, hqs⟩ := hMH0 V' hV' b hb
     exact ⟨q, hq0, fun k => Subfield.subset_closure (Set.mem_union_left _ (hq k)), hqs⟩
-  have hxL : io T.x ∈ Subfield.closure ((z.G.FF : Set z.G.CC) ∪ {x0}) := by
-    let E' : IntermediateField (Qb p) T.KK :=
-      ((Subfield.closure ((z.G.FF : Set z.G.CC) ∪ {x0})).comap io).toIntermediateField fun s => by
-        rw [Subfield.mem_comap, hOvK]
-        exact Subfield.subset_closure (Set.mem_union_left _ (hCFF _ ((z.G.memIffMemRangeEmbedding _).mpr ⟨_, rfl⟩)))
-    have hle : IntermediateField.adjoin (Qb p) (B : Set T.KK) ≤ E' :=
-      IntermediateField.adjoin_le_iff.mpr fun b hb => Ar.H_le (hBH b hb)
-    exact hle (hThetaQuotientGenerators.2.2.1 _ ((T.M M.V).algebraMap_mem RatFunc.X))
   obtain ⟨⟨res, hres⟩, -, -, -, hR⟩ := h.res p z.G.CC (z.G.ext hL) Ar
   obtain ⟨-, hR1, -, -, hR5, -⟩ := hR res hres
   choose E hE1 hE2 hE3 using fun σ : isometricAutFixing Ar.H => pt_lift_atEveryPrime h.gal T.toPre0AtEveryPrime hV hThetaQuotientGenerators z.G io hOvK σ.1 (res σ) (res σ).2
@@ -172,7 +164,6 @@ theorem cuspClassesMultiplicityOne_of_in_atEveryPrime (h : TowerFormsPoints.InAt
   have hper := perfectnessStatement_holds₂_atEveryPrime p h
   intro X A c0 c t hat hI
   have hp : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le
     have h2 : 2 ≤ p := X.hyp.1.1
     omega
   obtain ⟨N0, hN0, hcap⟩ := h.cap X A c0 c t hat hI

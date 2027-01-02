@@ -172,7 +172,6 @@ theorem exists_theta [PrimeFacts K] [MarksSeparate 𝓜] {u : Ideles.Class K} (u
   · obtain ⟨g, l⟩ := exists_nat_one_div_lt h0
     refine mem_of_superset (big g) fun p m => QuotientGroup.forall_mk.2 fun x j => ?_
     have lp := log_pnorm_pos p
-    have x0 := inorm_pos x
     refine le_of_tendsto (mean (x := x * primeIdele p ^ j) (x' := x) (fun n => (h * n ! / inorm (x * shift K c n) * Real.log (pnorm p)) • 𝓜.div (some p))
       (((lim _).tendsto_distAt (lim _) (by rw [map_smul, D.divisorDegree_div]; positivity)).congr fun n => ?_)) (Λ.le_atTop (((F₁ g).const x).mono fun n H => ?_))
     · have := inorm_pos (x * shift K c n)

@@ -43,14 +43,14 @@ theorem tail_one {n : ℕ} {R : Type} [CommRing R] {M : Mat n R} {B N : ℕ}
   · have h := Matrix.twoBlockTriangular_det M (fun i : Fin (n + 1) => i.1 ≤ j) fun i a l c => z i l (by omega) (by omega)
     rw [dt] at h
     have one : (M.toSquareBlockProp fun i : Fin (n + 1) => i.1 ≤ j).det = 1 := by
-      rw [Matrix.det_of_upperTriangular fun i l o => z i.1 l.1 o (by have := i.2; have := l.2; omega)]
-      exact Finset.prod_eq_one fun i _ => d i.1 (by have := i.2; omega)
+      rw [Matrix.det_of_upperTriangular fun i l o => z i.1 l.1 o (by omega)]
+      exact Finset.prod_eq_one fun i _ => d i.1 (by omega)
     rw [one, one_mul] at h
     rw [h]
     let E : {i : Fin (n + 1) // ¬ i.1 ≤ j} ≃ {i : Fin (n + 1) // j + 1 ≤ i.1} := Equiv.subtypeEquivRight fun i => by omega
     exact (Matrix.det_submatrix_equiv_self E _).symm
-  · rw [Summands₂.tl, Matrix.det_of_upperTriangular fun i l o => z i.1 l.1 o (by have := i.2; have := l.2; omega)]
-    exact Finset.prod_eq_one fun i _ => d i.1 (by have := i.2; omega)
+  · rw [Summands₂.tl, Matrix.det_of_upperTriangular fun i l o => z i.1 l.1 o (by omega)]
+    exact Finset.prod_eq_one fun i _ => d i.1 (by omega)
 
 def PartialProductBelow {n : ℕ} {R : Type} [CommRing R] (t : Fin n → R) (i : Fin (n + 1)) : R := ∏ j : Fin n, if j.1 < i.1 then t j else 1
 
@@ -226,7 +226,6 @@ theorem flip_le (hb : b + 2 * D.b ≤ k) (gb : blockTriangularIdeal O D (k + k +
   have := isNoetherianRing_of_surjective _ _ _ (Ideal.Quotient.factor_surjective gs)
   have := Ser.isCompleteNoetherianLocal_series_quotient ne
   have := Summands₂.mk_local ne
-  have hs : IsSol S (P.map (Ideal.Quotient.mkₐ O G)) := (sols_le_ker _).1 fun x a => Ideal.Quotient.eq_zero_iff_mem.2 (gs a)
   have : IsLocalHom ((Ideal.Quotient.mkₐ O G).comp T) := Rep.local_comp _ _
   have hs' : IsSol S (P.map ((Ideal.Quotient.mkₐ O G).comp T)) := (sols_le_ker _).1 fun x a =>
     Ideal.Quotient.eq_zero_iff_mem.2 (gs ((comap_turn_sols (O := O) (D := D) (S := S) e).ge a))

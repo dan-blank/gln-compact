@@ -57,8 +57,6 @@ theorem theta_bound (A P Kk Q : ℝ) (hA : 0 ≤ A) (hP : 0 ≤ P) (hKk : 0 ≤ 
       have := one_add_sum_le_prod Finset.univ (fun l => |θ l|) (fun l => abs_nonneg _)
       have h0 : 0 ≤ ∑ l, |θ l| := Finset.sum_nonneg fun l _ => abs_nonneg _
       linarith
-    have hprod0 : 0 ≤ ∏ l, ‖((W.T i ^ e₂ : ℝ) : ℂ) ^ (((4 * W.ι i : ℝ) : ℂ) + θ l * I) *
-        kk (((4 * W.ι i : ℝ) : ℂ) + θ l * I)‖ := Finset.prod_nonneg fun l _ => norm_nonneg _
     calc (∏ l, ‖((W.T i ^ e₂ : ℝ) : ℂ) ^ (((4 * W.ι i : ℝ) : ℂ) + θ l * I) * kk (((4 * W.ι i : ℝ) : ℂ) + θ l * I)‖) *
           ‖fsum W c i e₁ M a₀ med lg d (groupVariables W i d θ)‖
         ≤ (∏ l, Q * Kk * (1 + |θ l|) ^ (-(P + 2))) * (A * (2 ^ P * ∏ l, (1 + |θ l|) ^ P)) := by

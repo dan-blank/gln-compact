@@ -16,7 +16,7 @@ theorem mixedFourthMoments_holds {J : Type} [Fintype J] (n : J → ℕ) (K : Typ
   have xc i : Continuous (x i) := 
     (continuous_subtype_val.comp ((continuous_apply i).comp continuous_subtype_val)).matrix_trace.norm.pow 2
   have cs i j : Continuous fun u : G => traceNormSq (u.1 i) * traceNormSq (u.1 j) := by
-    have := xc i; have := xc j
+    have := xc j
     simp only [xs]; fun_prop
   have cast i j : ∫ u : G, traceNormSq (u.1 i) * traceNormSq (u.1 j) ∂μ = (∫ u, x i u * x j u ∂μ : ℝ) := by
     simp only [xs, ← Complex.ofReal_mul, integral_complex_ofReal]

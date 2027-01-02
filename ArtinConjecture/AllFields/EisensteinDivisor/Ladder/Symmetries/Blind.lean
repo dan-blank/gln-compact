@@ -162,8 +162,6 @@ theorem blind_of (flag : ∀ α d, σ.𝒜.IsFlagDer α d → (c : σ.𝒜.A ⧸
     have kk : (shiftPt P1 μ 0).k v = Pi'.k v := by
       ext i l <;> simp [shiftPt, Pi', inl']
     have tt : (shiftPt P1 μ 0).t = Pi'.t := rfl
-    have huni : IsUni (!up v) (Pi'.k v) :=
-      ⟨fun i l o => by simp [Pi', P1, (hP0.uni v).1 i l o], fun i => by simp [Pi', P1, (hP0.uni v).2 i]⟩
     rw [GPt.loc, sx, kk, tt, uconj_gmul_Zc, gmul_Zc_eq, show unipotentConj Pi'.t (Pi'.k v) (Pi'.x g) = Pi'.loc v g from rfl,
       show Pi'.loc v g = (P1.loc v g).map (inl' R) from GPt.loc_map ..] at e0
     simp only [El.map_e, Function.comp, e1, map_zero, zero_add] at e0

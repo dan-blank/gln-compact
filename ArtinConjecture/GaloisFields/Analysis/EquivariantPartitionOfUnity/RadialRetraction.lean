@@ -37,7 +37,6 @@ theorem dete_act_of_mem_component_group {a : FiniteAdelicGeneralLinear₂ K N} {
   have h2 : Setup.adet a⁻¹ * Setup.adet a = 1 := by
     rw [← ArtinGaloisProofs.z6quo.adelicDet_mul₄, inv_mul_cancel, ArtinGaloisProofs.z6quo.adet_eq_one_of_mem X X.U.one_mem]
   have h3 : Setup.adet (iK K N g) = 1 := by
-    have := ArtinGaloisProofs.z6quo.adelicDet_pos₃ (iK K N g)
     calc Setup.adet (iK K N g) = Setup.adet a⁻¹ * Setup.adet (iK K N g) * Setup.adet a := by
           rw [mul_comm (Setup.adet a⁻¹), mul_assoc, h2, mul_one]
       _ = 1 := h1

@@ -81,7 +81,6 @@ theorem win {η l : ℝ} (h0 : 0 < η) (h4 : η < 1 / 4) (hl : 0 ≤ l) : Window
   have hw : 0 ≤ wd η := by linarith
   have hhi : hi η l = lo η l * Real.exp (wd η) := by
     have : 0 < 1 - η / 4 := by linarith
-    have h₀ := h0.le
     rw [wd, Real.exp_log (by positivity), hi, lo, mul_assoc, mul_div_cancel₀ _ this.ne']
   have hexp : Real.exp (wd η) - 1 ≤ Real.exp (wd η) * wd η := by
     have := mul_le_mul_of_nonneg_left (Real.add_one_le_exp (-wd η)) (Real.exp_pos (wd η)).le

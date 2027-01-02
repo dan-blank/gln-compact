@@ -264,7 +264,7 @@ theorem chain {t : Fin n → ℝ} {x : ℝ} (h : ∀ a b, Adj β a b → x ≤ t
   | zero => intro a b e _; rw [show a = b from Fin.ext e]; simp
   | succ d ih =>
     intro a b e e'
-    let m : Fin n := ⟨a + d, by have := b.2; omega⟩
+    let m : Fin n := ⟨a + d, by omega⟩
     have h1 : β.blk a = β.blk m := le_antisymm (β.mono (by simp [m, Fin.le_def]))
       (e' ▸ β.mono (by simp only [m, Fin.le_def]; omega))
     have h2 := ih a m rfl h1
@@ -273,7 +273,7 @@ theorem chain {t : Fin n → ℝ} {x : ℝ} (h : ∀ a b, Adj β a b → x ≤ t
 theorem chain' {t : Fin n → ℝ} {x : ℝ} (hx : 0 ≤ x) (h : ∀ a b, Adj β a b → -x ≤ t a - t b) {a b : Fin n}
     (hab : a ≤ b) (e : β.blk a = β.blk b) : -(n * x) ≤ t a - t b := by
   have := chain h (b - a) a b (by rw [Fin.le_def] at hab; omega) e
-  have h2 : (((b : ℕ) - a : ℕ) : ℝ) ≤ n := by exact_mod_cast (by have := b.2; omega : (b : ℕ) - a ≤ n)
+  have h2 : (((b : ℕ) - a : ℕ) : ℝ) ≤ n := by exact_mod_cast (by omega : (b : ℕ) - a ≤ n)
   nlinarith
 theorem abs_le_of {t : Fin n → ℝ} {T D : ℝ} (hT : 0 ≤ T) (hD0 : 0 ≤ D)
     (h : ∀ a b, Adj β a b → |t a - t b| ≤ T) (hD : ∀ i, |∑ b : β.B i, t b.1| ≤ D) (a : Fin n) :

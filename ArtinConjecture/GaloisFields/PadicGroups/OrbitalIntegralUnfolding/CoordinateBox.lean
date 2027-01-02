@@ -229,7 +229,6 @@ theorem box (R C0 : ℝ) (hR1 : 1 ≤ R) (hC0 : 1 ≤ C0) : ∃ C : ℝ, 1 ≤ C
   have hCA2 : CA ≤ CA * R * W0 := by
     calc CA = CA * 1 * 1 := by ring
       _ ≤ CA * R * W0 := by gcongr
-  have h0 : 0 ≤ CA * R * W0 := by positivity
   refine ⟨hP1.mono ?_, hP2.mono ?_, hA'.mono ?_, hB'.mono ?_, hDd.mono ?_⟩
   · exact mul_le_mul (by linarith) hT1 (by linarith) (by linarith)
   · exact mul_le_mul (by linarith) hT1 (by linarith) (by linarith)

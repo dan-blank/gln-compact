@@ -116,7 +116,6 @@ theorem unit_deg {F M : Fld} [FiniteDimensional ℚ F] (t : IsTotallyReal F) (hQ
   have z0 : z ≠ 0 := fun e => by simp [e, hn] at h1
   have cz : c z = z⁻¹ := φ.injective (by
     have hw : ‖φ z‖ = 1 := Complex.norm_eq_one_of_pow_eq_one (by rw [← map_pow, h1, map_one]) hn
-    have w0 : φ z ≠ 0 := (map_ne_zero φ).2 z0
     rw [hc, map_inv₀]
     apply eq_inv_of_mul_eq_one_left
     rw [Complex.conj_mul', hw]; simp)

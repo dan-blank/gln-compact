@@ -80,7 +80,6 @@ theorem del_one (hn : 0 < n) {c : ℝ} (hc : 0 < c) {S : Finset (Pl K)} {δ : GA
       have hq := SymplecticTransfer.one_lt_residueCard₇ w
       have e := (SupercuspidalOrbitalVanishing.norm_det_eq_zpow_detValuation (cp w δ.2)).symm.trans dt
       rw [hm, ← zpow_natCast, ← _root_.zpow_mul, zpow_right_inj₀ (SymplecticTransfer.residueCard_pos₃ w) hq.ne'] at e
-      have n0 : (0 : ℤ) < n := by exact_mod_cast hn
       have m0 : m = 0 := by
         rcases lt_trichotomy m 0 with l | l | l
         · nlinarith

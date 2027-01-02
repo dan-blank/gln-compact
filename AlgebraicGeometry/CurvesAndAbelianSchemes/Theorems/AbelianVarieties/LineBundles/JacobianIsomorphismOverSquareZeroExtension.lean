@@ -726,7 +726,7 @@ namespace D2Asm
 open Opposite
 
 def sing {X : Scheme.{u}} (𝒰 : X.OrderedAffineCover) (a : 𝒰.ι) : 𝒰.Idx 0 :=
-  ⟨fun _ => a, fun x y h => by exfalso; have hx := x.2; have hy := y.2; have := Fin.lt_def.mp h; omega⟩
+  ⟨fun _ => a, fun x y h => by exfalso; omega⟩
 
 theorem face_one_zero {X : Scheme.{u}} (𝒰 : X.OrderedAffineCover) (s : 𝒰.Idx 1) :
     𝒰.face s 0 = sing 𝒰 (s.1 1) := by

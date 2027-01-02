@@ -70,7 +70,6 @@ theorem exists_tri_of_gram_inverse_bound (hF : D.Frame n n' D.F CE e g) {C : ℝ
       rw [hGe', matrix_map_mul_toLevelFractionField hG (Vᵀ * planeGramMatrix g) (V.map io2) (fun i k => levelRing_of_convergent (m1 i k)) (fun i k => levelRing_of_convergent (planeInvolution_mem_of_mem_planeFunctions (hV i k))),
         matrix_map_mul_toLevelFractionField hG Vᵀ (planeGramMatrix g) (fun i k => hVA k i) (fun i k => levelRing_of_convergent (gram_entry_convergent hF i k)), a1, transpose_map, hVW,
         transpose_smul, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
-    have hc0 : c ≠ 0 := mul_ne_zero hq1 ((map_ne_zero _).2 hq1)
     have hcn : ‖c‖ = D.ga n q ^ 2 := by rw [hc, norm_mul, fractionFieldInvolution_norm, norm_toLevelFractionField_of_convergent hG hq, sq]
     have hGd : IsUnit Gr.det := by
       have : (W.map (fractionFieldInvolution hG)).det = fractionFieldInvolution hG W.det := ((fractionFieldInvolution hG).map_det W).symm

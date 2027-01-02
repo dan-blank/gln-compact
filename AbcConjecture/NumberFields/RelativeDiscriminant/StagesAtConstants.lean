@@ -96,8 +96,7 @@ theorem hasForm_of_constants (laws : ScaleLossLaws) (cancel : CancelPlace) {G : 
     have h1 := mul_le_mul_of_nonneg_left hfEρ hcs0
     have h2 := mul_le_mul_of_nonneg_right hcsρ hJ0.le
     have h3 : (cs : ℝ) * (ρ * J) = cs * ρ * J := by ring
-    have h4 : r₀ / 2 * J = r₀ * J / 2 := by ring
-    linarith only [h1, h2, h3, h4]
+    linarith only [h1, h2, h3]
   have hr₀J0 : 0 ≤ r₀ * J := by positivity
   set Xw : ℝ := r₀ * J + κ * k * J + cs * fieldError F with hXw
   have hXw0 : 0 ≤ Xw := by

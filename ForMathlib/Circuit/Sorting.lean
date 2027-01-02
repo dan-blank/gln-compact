@@ -51,13 +51,10 @@ theorem fetch_eq (x : Node k → Fin b → V) (δ : ℤ) (j : Node k) (i : Fin b
     simp [hr, Fin.val_intCast, Int.emod_nonneg, Int.emod_add_mul_ediv]
   have node := Fin.val_add_eq_ite j r
   simp only [fetch, ← hr, ← extend_flatten, val_place]
-  have hj := j.2
-  have hr' := r.2
   clear_value r
   split_ifs at node ⊢ <;> congr 1 <;> first
     | exfalso; omega
-    | have e : ((j + r).1 : ℤ) = j.1 + r.1 := by omega
-      push_cast; linarith
+    | push_cast; linarith
     | have e : ((j + r).1 : ℤ) = j.1 + r.1 - (2 ^ k : ℕ) := by omega
       push_cast at e ⊢; linarith
 

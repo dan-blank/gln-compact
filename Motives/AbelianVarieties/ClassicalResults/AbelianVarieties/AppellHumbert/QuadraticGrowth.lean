@@ -27,7 +27,6 @@ theorem iteratedDeriv_eq_zero {h : ℂ → ℂ} {C : ℝ} (hd : Differentiable �
     (hC : ∀ (n : ℕ) (z : ℂ), ‖z‖ ≤ 2 ^ n → (h z).re ≤ C * 5 ^ n) {k : ℕ} (hk : 3 ≤ k) :
     iteratedDeriv k h 0 = 0 := by
   set K := 10 * (|C| + 1) + 3 * ‖h 0‖ with hK
-  have hK0 : 0 ≤ K := by positivity
   have hb : ∀ n : ℕ, ‖iteratedDeriv k h 0‖ ≤ k.factorial * K * (5 / 8) ^ n := fun n => by
     have h1 := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le (c := 0) (R := 2 ^ n) (f := h) k
       (by positivity) hd.diffContOnCl (fun z hz => norm_le hd hC n z (mem_sphere_zero_iff_norm.1 hz))

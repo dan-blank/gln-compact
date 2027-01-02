@@ -36,7 +36,6 @@ theorem continuous_kernelConj_apply [Pf F] [Pf E] (M : Mx χ g n F E) {Z : Type}
     funext z; exact j_kernelConj M _ _
   change Continuous (M.j ∘ fun z => KernelConj M (a z) (b z))
   rw [this]
-  have := M.j.continuous
   fun_prop
 theorem map_ofAdd_eq_ofAdd_mul_of_map_one [Pf P'] (σ : P →* P') (hσ : Continuous σ) (c : Multiplicative ℤ_[p] →ₜ* P) (c' : Multiplicative ℤ_[p] →ₜ* P')
     (u : ℤ_[p]) (h : σ (c (ofAdd 1)) = c' (ofAdd u)) (t : ℤ_[p]) : σ (c (ofAdd t)) = c' (ofAdd (u * t)) := by

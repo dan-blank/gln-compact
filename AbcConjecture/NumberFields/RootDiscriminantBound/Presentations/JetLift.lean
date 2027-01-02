@@ -106,13 +106,11 @@ private theorem step_bound {m a r : ℕ} {Λ C : ℝ} (ham : a + 1 ≤ m) (hr : 
         _ ≤ 8 * m * Λ := by gcongr
     have h2' : 70 * ((a : ℝ) + 1) ^ 2 * Λ ≤ 70 * (m : ℝ) ^ 2 * Λ := by
       have : ((a : ℝ) + 1) ^ 2 ≤ (m : ℝ) ^ 2 := by gcongr
-      have hΛ0 : 0 ≤ Λ := by linarith
       nlinarith
     have h3 : 8 * (m : ℝ) * Λ + Λ ≤ 9 * (m : ℝ) ^ 2 * Λ := by
       have : 8 * (m : ℝ) + 1 ≤ 9 * (m : ℝ) ^ 2 := by nlinarith
       nlinarith
     nlinarith
-  have hC0 : 0 ≤ C := by linarith
   have he1 : 1 ≤ Real.exp X := Real.one_le_exp hX0
   calc C + Real.exp X * C ≤ 2 * Real.exp X * C := by nlinarith
     _ ≤ Real.exp Λ * Real.exp X * C := by gcongr
@@ -181,7 +179,6 @@ private theorem final_bound {m : ℕ} {Λ : ℝ} (hΛ : 1 ≤ Λ) :
   rcases Nat.eq_zero_or_pos m with hm | hm
   · subst hm; simp
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
-  have hΛ0 : 0 ≤ Λ := by linarith
   have hpow : Real.exp (80 * (m : ℝ) ^ 2 * Λ) ^ m = Real.exp (80 * (m : ℝ) ^ 3 * Λ) := by
     rw [← Real.exp_nat_mul]; ring_nf
   have hmE : (m : ℝ) ≤ Real.exp (m * Λ) := by

@@ -705,7 +705,7 @@ noncomputable def ofTot {n : ℕ} (mm : DoubleComplex.Tot DD n) : (FX).cochain �
   fun σ => by
     classical
     exact if h : ∃ (pq : DoubleComplex.Diag n) (st : (AV).Idx pq.1.1 × (BU).Idx pq.1.2),
-        mix 𝔙 𝔘 𝔛' eV eU hlt (n := n + 1) (by have := pq.2; omega) st.1 st.2 = σ
+        mix 𝔙 𝔘 𝔛' eV eU hlt (n := n + 1) (by omega) st.1 st.2 = σ
       then ofTotAux 𝔙 𝔘 𝔛' eV eU hlt π N hV hU mm σ h.choose h.choose_spec.choose h.choose_spec.choose_spec
       else 0
 

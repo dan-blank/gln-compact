@@ -684,7 +684,6 @@ theorem quotStep (fd : FiniteDimensional ℚ_[l] E) (ϖ : OE E) (hϖ : Unif ϖ) 
   let B' := LocalLiftingRing.A.quotientCompleteLocal B₂ Kg hKg
   let π : B₂.R →ₐ[OE E] B'.R := Ideal.Quotient.mkₐ (OE E) Kg
   let gb : B'.R →ₐ[OE E] B₁.R := Ideal.Quotient.liftₐ Kg g (fun r hr => hr)
-  have hgbπ : ∀ r, gb (π r) = g r := fun r => rfl
   have hgb : Function.Injective gb := by
     rw [injective_iff_map_eq_zero]
     intro r hr

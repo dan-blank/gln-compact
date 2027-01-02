@@ -136,7 +136,6 @@ theorem memLattice_of_one_add_inv {r : ℤ} (hr : 1 ≤ r) {x y : Matrix (Fin (2
       · exact (min_le_right _ _).trans (le_of_eq (by push_cast; ring))
   have hj : r ≤ t + ((r - t).toNat : ℕ) * r := by
     have h1 : (r - t) ≤ ((r - t).toNat : ℤ) := Int.self_le_toNat _
-    have h2 : (0 : ℤ) ≤ ((r - t).toNat : ℤ) := by positivity
     nlinarith
   exact memLattice_mono (le_min le_rfl hj) (key _)
 
@@ -162,7 +161,7 @@ theorem pos_lt (a : Fin (2 * n)) : pos n a < 2 * n := by
 theorem pos_inj {a b : Fin (2 * n)} (h : pos n a = pos n b) : a = b := by
   unfold pos at h; apply Fin.ext; split_ifs at h <;> omega
 theorem val_succ_eq_iff_pos_succ_eq (a : Fin (2 * n)) : a.val + 1 = 2 * n ↔ pos n a + 1 = 2 * n := by
-  have := a.isLt; unfold pos; split <;> omega
+  unfold pos; split <;> omega
 theorem pos_nxt_eq_ite (a : Fin (2 * n)) :
     pos n (nxt n a) = if pos n a + 1 = 2 * n then 0 else pos n a + 1 := by
   have := a.isLt
@@ -173,7 +172,6 @@ theorem next_ne_self (hn : 0 < n) (a : Fin (2 * n)) : nxt n a ≠ a := by
   intro e
   have h := pos_nxt_eq_ite a
   rw [e] at h
-  have := pos_lt a
   split_ifs at h <;> omega
 theorem pos_iter (a : Fin (2 * n)) (k : ℕ) : pos n ((nxt n)^[k] a) = (pos n a + k) % (2 * n) := by
   induction k with
@@ -223,12 +221,9 @@ theorem key_P (a b α : Fin (2 * n)) (m D : ℤ)
   have h1 := pos_nxt_eq_ite α
   have h4 := val_succ_eq_iff_pos_succ_eq α
   have h5 := pos_lt a
-  have h6 := pos_lt b
-  have h7 := pos_lt α
   have hk : m - 1 - D ≤ 0 := by
     by_contra hc
     have : 2 * (n : ℤ) * (m - 1) ≥ 2 * (n : ℤ) * (D + 1) := by
-      have : (0 : ℤ) ≤ 2 * n := by positivity
       nlinarith
     have : 2 * (n : ℤ) * (D + 1) = 2 * n * D + 2 * n := by ring
     omega
@@ -343,8 +338,6 @@ theorem norm_entry_le_of_memLattice (E : ℕ) {x : Matrix (Fin (2 * n)) (Fin (2 
   rw [← zpow_eq]
   refine (memLattice_iff_norm_le w).1 h i j E ?_
   have := pos_lt j
-  have : (pos n j : ℤ) < 2 * n := by exact_mod_cast this
-  have : (0 : ℤ) ≤ pos n i := by positivity
   linarith
 
 theorem memLattice_of_norm_entry_le (hn : 0 < n) (E : ℕ) {x : Matrix (Fin (2 * n)) (Fin (2 * n)) (Fv F w)}
@@ -352,8 +345,6 @@ theorem memLattice_of_norm_entry_le (hn : 0 < n) (E : ℕ) {x : Matrix (Fin (2 *
   rw [memLattice_iff_norm_le]
   intro a b m hm
   have := pos_lt a
-  have : (pos n a : ℤ) < 2 * n := by exact_mod_cast this
-  have : (0 : ℤ) ≤ pos n b := by positivity
   have hN : (0 : ℤ) < 2 * n := by omega
   have hle : m - 1 < (E : ℤ) + 1 := by
     have : 2 * (n : ℤ) * (m - 1) < 2 * n * ((E : ℤ) + 1) := by linarith
@@ -367,8 +358,6 @@ theorem memLattice_of_integral (hn : 0 < n) {x : Matrix (Fin (2 * n)) (Fin (2 * 
   rw [memLattice_iff_norm_le]
   intro a b m hm
   have := pos_lt a
-  have : (pos n a : ℤ) < 2 * n := by exact_mod_cast this
-  have : (0 : ℤ) ≤ pos n b := by positivity
   have hN : (0 : ℤ) < 2 * n := by omega
   have hm0 : m ≤ 0 := by
     by_contra c
@@ -455,8 +444,6 @@ theorem phi_le (hn : 0 < n) (D E : ℕ) {x : Matrix (Fin (2 * n)) (Fin (2 * n)) 
   unfold phi
   refine SymplecticTransfer.norm_sum_le_of_le_local _ _ (zpow_nonneg (SymplecticTransfer.residueCard_pos₃ w).le _) fun a _ => ?_
   have h1 := pos_lt (nxt n a)
-  have h1' : (pos n (nxt n a) : ℤ) < 2 * n := by exact_mod_cast h1
-  have h2 : (0 : ℤ) ≤ pos n a := by positivity
   by_cases hw : a.val + 1 = 2 * n
   · rw [if_pos hw]
     have h3 : (pos n (nxt n a) : ℤ) ≤ pos n a := by exact_mod_cast pos_nxt_le_of_last hn a hw

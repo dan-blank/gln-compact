@@ -88,7 +88,6 @@ theorem isGraph_of_nat (h : i ≠ j) (l : ∀ c (t : ℕ), 0 < c → c < (t : �
 theorem isGraph_of_strips (h : i ≠ j) (l : ∀ c s t, 0 < c → 0 ≤ s → s < t →
     rk {i, j} (T.strip T'.1 s t) ≤ rk {i, j} (total T.m T'.m c ⊓ T.strip T'.1 (c + s) (c + t))) : IsGraph T T' (T.graph T') := by
   refine T.isGraph_of_nat T' h fun c t p q => ?_
-  have fin t := T.finRank_total T'.1 t h
   have anti := T.antitone_dyadicPart T' (total T.m T'.m c)
   set W := T.dyadicPart T' (total T.m T'.m c)
   have lies n : Lies {i, j} (W n) := by unfold W dyadicPart; legs

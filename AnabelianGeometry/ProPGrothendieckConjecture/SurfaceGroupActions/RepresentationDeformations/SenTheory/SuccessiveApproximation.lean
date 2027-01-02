@@ -104,7 +104,6 @@ theorem exists_cyclotomicChar_eq_one_add (T : Subgroup (padicInertiaSubgroup p))
   have hd := Subgroup.index_map_dvd T (f := inertiaCyclotomicChar p) (AbsoluteGrothendieck.FreeProPHodgeTateWeights.inertiaCyclotomicChar_surjective p)
   set e := (T.map (inertiaCyclotomicChar p)).index with he
   have h1 : ‖(e : ℤ_[p])‖ = 1 := PadicInt.norm_natCast_eq_one_iff.2 ((Nat.Prime.coprime_iff_not_dvd hp.out).2 fun h' => h (h'.trans hd))
-  have e0 : e ≠ 0 := by rintro h'; simp [h'] at h1
   let F : ℤ_[p][X] := (Polynomial.X : ℤ_[p][X]) ^ e - Polynomial.C (1 + p : ℤ_[p])
   have F1 : ∀ z : ℤ_[p], aeval z F = z ^ e - (1 + p) := fun z => by rw [map_sub, map_pow, aeval_X, aeval_C]; rfl
   have F2 : ‖aeval (1 : ℤ_[p]) F.derivative‖ = 1 := by

@@ -38,7 +38,6 @@ theorem ArtinGalois.AutomorphicHeckeAnalysis.Th.xCptBd_holds : ArtinGalois.Autom
       rw [e]
       refine ((mnorm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (mnorm_mul_le _ _) (mnorm_nonneg _))).trans ?_
       have h3 := mnorm_nonneg (cI w (g.act s y))
-      have h4 := mnorm_nonneg (cI w y)
       have h5 := mnorm_nonneg (cI w (g.bar y)⁻¹)
       calc ArtinGalois.KA.entrywiseNorm (cI w y) * ArtinGalois.KA.entrywiseNorm (cI w (g.act s y)) * ArtinGalois.KA.entrywiseNorm (cI w (g.bar y)⁻¹)
           ≤ |B1 w| * ArtinGalois.KA.entrywiseNorm (cI w (g.act s y)) * |B2 w| := by gcongr

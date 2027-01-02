@@ -19,7 +19,7 @@ theorem measurable_pw (R : ℕ) : Measurable (pw R : ArchimedeanGL₃ K m → �
 theorem pw_mul_pw_le_pw_mul (R : ℕ) (a b : ArchimedeanGL₃ K m) : pw R a * pw R b ≤ pw R (a * b) := by
   rw [pw, pw, ← ENNReal.ofReal_mul (by have := ArchimedeanWhittakerTheory.Ker.ht_pos a; positivity)]
   refine ENNReal.ofReal_le_ofReal ?_
-  have a0 := ArchimedeanWhittakerTheory.Ker.ht_pos a; have b0 := ArchimedeanWhittakerTheory.Ker.ht_pos b; have c0 := ArchimedeanWhittakerTheory.Ker.ht_pos (a * b)
+  have c0 := ArchimedeanWhittakerTheory.Ker.ht_pos (a * b)
   rw [← mul_inv, ← mul_pow]
   exact inv_anti₀ (by positivity) (pow_le_pow_left₀ c0.le (ArchimedeanWhittakerTheory.Ker.ht_mul a b) R)
 theorem lint_lt {ν : Measure (ArchimedeanGL₃ K m)} (hν : IsSec ν) : ∃ R : ℕ, ∀ (F : ArchimedeanGL₃ K m → ℝ≥0∞) (C : ℝ),
@@ -34,7 +34,6 @@ theorem lint_lt {ν : Measure (ArchimedeanGL₃ K m)} (hν : IsSec ν) : ∃ R :
   have mpw := measurable_pw (K := K) (m := m) R
   have fin : ∫⁻ x, P x ∂ν < ∞ := by
     rw [hP, ← hint _ mpw]
-    have := hR.lintegral_lt_top
     exact (lintegral_ofReal_le_lintegral_enorm _).trans_lt hR.2
   set c : ℝ≥0∞ := ∫⁻ u, pw R u.1 ∂l with hc
   have mc : Measurable fun u : ArchUnipotent K m => pw R u.1 := mpw.comp continuous_subtype_val.measurable
@@ -65,7 +64,6 @@ theorem lint_lt {ν : Measure (ArchimedeanGL₃ K m)} (hν : IsSec ν) : ∃ R :
       exact lintegral_mono fun v => pw_mul_pw_le_pw_mul R _ _
     have l2 : ENNReal.ofReal (D ^ R)⁻¹ * pw R a ≤ pw R (a * k⁻¹) := by
       have a0 := ArchimedeanWhittakerTheory.Ker.ht_pos a; have b0 := ArchimedeanWhittakerTheory.Ker.ht_pos (a * k⁻¹)
-      have d0 : 0 < D := one_pos.trans_le D1
       rw [pw, pw, ← ENNReal.ofReal_mul (by positivity)]
       refine ENNReal.ofReal_le_ofReal ?_
       rw [← mul_inv, ← mul_pow]
@@ -116,7 +114,6 @@ theorem ab_mul_ne {x y : ArchimedeanCompletionProduct K} (h : x * y = 1) : 0 < a
 theorem prod_le1 {ι : Type} (s : Finset ι) (f : ι → ℝ) {t : ℝ} (h0 : ∀ i ∈ s, 0 ≤ f i) (h : ∀ i ∈ s, f i ≤ t) : ∏ i ∈ s, f i ≤ t ^ s.card :=
   (Finset.prod_le_prod₀ h0 h).trans (by simp)
 theorem ab_le {x : ArchimedeanCompletionProduct K} {t : ℝ} (t1 : 1 ≤ t) (h : ‖x‖ ≤ t) : ab x ≤ t ^ Dg' K := by
-  have t0 : 0 ≤ t := zero_le_one.trans t1
   have a1 := prod_le1 Finset.univ (fun w => |x.1 w|) (fun _ _ => abs_nonneg _) fun w _ => (le1 x w).trans h
   have a2 := prod_le1 Finset.univ (fun w => ‖x.2 w‖ ^ 2) (t := t ^ 2) (fun _ _ => by positivity)
     fun w _ => pow_le_pow_left₀ (norm_nonneg _) ((le2 x w).trans h) 2
@@ -205,7 +202,6 @@ theorem ent_mul_ent_inv_of_diagonal {a : ArchimedeanGL₃ K m} (h : IsDiagonalEl
   exact this.symm
 theorem ineq {ρ N : ℕ} {σ A h u : ℝ} (A0 : 0 < A) (u1 : 1 ≤ u) (Au : A ≤ u) (h0 : 0 ≤ h) (hb : h ≤ 3 * u * max 1 A⁻¹)
     (s1 : (ρ : ℝ) ≤ σ) (s2 : σ ≤ N) : h ^ ρ * A ^ σ ≤ 3 ^ ρ * u ^ (ρ + N) := by
-  have u0 : 0 < u := one_pos.trans_le u1
   have s0 : 0 ≤ σ := (Nat.cast_nonneg _).trans s1
   have M : max 1 A⁻¹ ^ ρ * A ^ σ ≤ u ^ N := by
     rcases le_total 1 A with e | e
@@ -343,7 +339,6 @@ theorem exists_gauge_of_simpleRoot_decay (hm : 0 < m) {ν : Measure (Archimedean
     have h0 := ArchimedeanWhittakerTheory.Ker.ht_pos a
     have A0 := LocalIntegrandEulerProduct.archimedeanAbsDet_pos a
     have Hb := HB (a * k⁻¹)
-    have d0 : 0 < D := one_pos.trans_le D1
     have hb : ht (a * k⁻¹) ≤ ht a * D := (ArchimedeanWhittakerTheory.Ker.ht_mul a k⁻¹).trans (mul_le_mul_of_nonneg_left (hD k hk) h0.le)
     have Hb' : H (a * k⁻¹) ≤ ht a ^ r * D ^ r := by
       rw [← mul_pow]; exact Hb.2.trans (pow_le_pow_left₀ (ArchimedeanWhittakerTheory.Ker.ht_pos _).le hb r)
@@ -358,9 +353,6 @@ theorem exists_gauge_of_simpleRoot_decay (hm : 0 < m) {ν : Measure (Archimedean
     refine ENNReal.ofReal_le_ofReal ?_
     rw [Real.norm_of_nonneg (mul_nonneg (mul_nonneg (norm_nonneg _) Hb.1) p0)]
     set X := ‖A (a * k⁻¹)‖ with hX
-    have X0 : 0 ≤ X := norm_nonneg _
-    have sJ : 0 ≤ s ^ J := by have := zero_le_one.trans s1; positivity
-    have Cp : 0 ≤ C₁ := (mul_nonneg X0 sJ).trans c2
     calc X * H (a * k⁻¹) * adI (a * k⁻¹) ^ σ ≤ X * (ht a ^ r * D ^ r) * (adI a ^ σ * D₂) := by gcongr
       _ = D ^ r * D₂ * X * (ht a ^ (r + R) * adI a ^ σ) * (ht a ^ R)⁻¹ := by
         rw [pow_add]; field_simp

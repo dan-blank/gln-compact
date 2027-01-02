@@ -61,7 +61,6 @@ theorem norm_factors_sub_one_le (u v H τ : Matrix (Fin N) (Fin N) 𝕜) (e : �
   have hS0 : ∀ a, 0 ≤ ∑ l, ‖n a l‖ := fun a => Finset.sum_nonneg fun _ _ => norm_nonneg _
   have hnb : ∀ a b, ‖n a b‖ ≤ d + d * ∑ l, ‖n a l‖ := by
     intro a b
-    have hS := hS0 a
     rcases le_or_gt b a with hab | hab
     · rw [hn0 a b hab, norm_zero]; positivity
     · have h := hz a b hab

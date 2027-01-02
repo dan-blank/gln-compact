@@ -30,7 +30,6 @@ theorem sep_up [Algebra.IsSeparable k⟮t⟯ F'] : Algebra.IsSeparable K⟮algeb
   have hs : ∀ x ∈ Set.range (algebraMap F' L), IsSeparable K⟮algebraMap F' L t⟯ x := by
     rintro _ ⟨z, rfl⟩
     have hz : IsSeparable k⟮t⟯ z := Algebra.IsSeparable.isSeparable _ z
-    have hi : IsIntegral k⟮t⟯ z := hz.isIntegral
     have hdvd : minpoly K⟮algebraMap F' L t⟯ (algebraMap F' L z) ∣ (minpoly k⟮t⟯ z).map (BasisBaseChange.iota hc t) := by
       apply minpoly.dvd
       rw [BasisBaseChange.aeval_iota, minpoly.aeval, map_zero]

@@ -157,7 +157,6 @@ theorem horo_size (a : ∀ i, (N i).Cell n) : Ord S.R (fun _ => majorant) fun i 
   refine .of_le (fun _ => h_nonneg) ((Bounded.const 2).mul ((h.bounded.add h.size).pow C)) fun i p => ?_
   have := h.twelve i
   have := h_nonneg p
-  have : (0 : ℝ) ≤ (N i).size := by positivity
   rw [horo, abs_of_nonneg (age_nonneg ..), Atoms.age]
   split_ifs with e
   · positivity

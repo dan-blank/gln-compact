@@ -119,7 +119,6 @@ theorem presentation_of_rootPolynomial_sub_mem {K : Type} [Field K] {θ N f1 : K
     have := Ideal.pow_le_self (by omega : d ≠ 0) hth
     rw [RingHom.mem_ker] at this
     simpa [sub_eq_zero] using this
-  have hz : ∀ ν, w' (PresentationVariable W (some (Sum.inl ν))) = X ν := fun ν => hw (Sum.inl ν)
   set wA : Option P → MvPolynomial V K := fun v => v.elim (map (Int.castRingHom K) (PresentationRootPolynomial W Fn))
     (fun ν => X (PresentationVariable W (some (Sum.inl ν)))) with hwA
   set oA : Option (Option P) × Fin B → MvPolynomial V K :=

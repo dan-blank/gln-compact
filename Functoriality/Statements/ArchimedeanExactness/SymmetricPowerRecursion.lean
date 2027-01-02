@@ -181,7 +181,6 @@ theorem symPowParam_congr {a b a' b' : ℂ} (e : ({a, b} : Multiset ℂ) = {a', 
     rcases h1 with rfl | rfl
     · left; exact ⟨rfl, add_left_cancel c⟩
     · right; refine ⟨rfl, ?_⟩
-      have := add_comm a' a ▸ c
       exact add_left_cancel (a := a) (by rw [c, add_comm])
   rcases this with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
   · rfl

@@ -78,17 +78,11 @@ theorem clause {A B C E : Prop} {m : ℕ∞} (hc : m = 2 ∨ m = 3 ∨ m = 4 ∨
   have c3 : ((k : ℕ∞) < 3) ↔ k < 3 := by exact_mod_cast Iff.rfl
   have c4 : ((k : ℕ∞) < 4) ↔ k < 4 := by exact_mod_cast Iff.rfl
   have c6 : ((k : ℕ∞) < 6) ↔ k < 6 := by exact_mod_cast Iff.rfl
-  have e32 : (3 : ℕ∞) ≠ 2 := by norm_num
-  have e42 : (4 : ℕ∞) ≠ 2 := by norm_num
-  have e62 : (6 : ℕ∞) ≠ 2 := by norm_num
-  have e43 : (4 : ℕ∞) ≠ 3 := by norm_num
-  have e63 : (6 : ℕ∞) ≠ 3 := by norm_num
-  have e64 : (6 : ℕ∞) ≠ 4 := by norm_num
   rcases hc with rfl | rfl | rfl | rfl | rfl
-  · simp [hA, hB, hC, hE, c2, e32.symm, e42.symm, e62.symm]
-  · simp [hA, hB, hC, hE, c3, e32, e43.symm, e63.symm]
-  · simp [hA, hB, hC, hE, c4, e42, e43, e64.symm]
-  · simp [hA, hB, hC, hE, c6, e62, e63, e64]
+  · simp [hA, hB, hC, hE, c2]
+  · simp [hA, hB, hC, hE, c3]
+  · simp [hA, hB, hC, hE, c4]
+  · simp [hA, hB, hC, hE, c6]
   · simp [hA, hB, hC, hE]
 
 theorem six_lt {m : ℕ∞} (hc : m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 6 ∨ m = ⊤) (h : ((6 : ℕ) : ℕ∞) < m) :

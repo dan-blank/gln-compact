@@ -120,7 +120,6 @@ theorem split_of (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS
     have hQO : Q ^ max O' 0 * Q ^ max Oc 0 ≤ Q ^ O := by
       rw [← Real.rpow_add (by linarith)]; exact Real.rpow_le_rpow_of_exponent_le hQ1 hO
     have hq1 : 0 ≤ Q ^ max O' 0 := Real.rpow_nonneg hQ0 _
-    have hq2 : 0 ≤ Q ^ max Oc 0 := Real.rpow_nonneg hQ0 _
     show ‖(s i f).sum (fun μ c => c * GeometricRankTerm g _ r (S.Φ i μ))‖ ≤ _
     calc _ ≤ (∑ μ ∈ a.support, ‖a μ‖) * (|C| * (Q ^ max O' 0 * (l * u) ^ M)) := hE
       _ ≤ (|Cc| * Q ^ max Oc 0 * (W0 T Tw n gc).integralLpNorm 2 f) * (|C| * (Q ^ max O' 0 * (l * u) ^ M)) :=

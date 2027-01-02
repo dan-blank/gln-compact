@@ -87,7 +87,6 @@ theorem mean (h : L.Scale c e) (ht : t ≠ 0) : ∃ ν : GLv v n →₀ ℂ, ∀
   set U := (congr v n s).subgroupOf (congr v n e.val)
   have := Fintype.ofFinite (congr v n e.val ⧸ U)
   let N : ℂ := (Fintype.card (congr v n e.val ⧸ U) : ℕ)
-  have hN : N ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
   refine ⟨(Finsupp.equivFunOnFinite.symm fun x : congr v n e.val ⧸ U => N⁻¹ * L.ψ (-(c * sup 0 x.out.val))).mapDomain fun x => x.out.val, fun W h1 h2 h3 => ?_⟩
   generalize hν : (Finsupp.mapDomain _ _ : GLv v n →₀ ℂ) = ν
   let F : GLv v n → congr v n e.val → ℂ := fun g k => L.ψ (-(c * sup 0 k.val)) * W (g * k)

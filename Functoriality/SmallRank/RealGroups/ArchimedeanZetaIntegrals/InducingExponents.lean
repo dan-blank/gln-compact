@@ -78,7 +78,6 @@ theorem multiset_map_exponents_eq {M P P' : Submodule ℂ (G ℂ n → ℂ)} (hM
     inv_eq_of_mul_eq_one_right ((chC_mul _ _ _ _ hx).trans (by simp [chC]))
   have cj : ∀ k u (x : ℂ), x ≠ 0 → conj ((chC k u x)⁻¹) = chC k (-conj u) x := fun k u x hx => by
     have := C.cjC k u hx
-    have n : chC k u x ≠ 0 := left_ne_zero_of_mul_eq_one (mul_comm (chC k u x) _ ▸ this) |> fun _ => right_ne_zero_of_mul_eq_one this
     rw [← eq_inv_of_mul_eq_one_left this, Complex.conj_conj]
   constructor
   · have := congrArg (Multiset.map fun x => s / 2 - x)

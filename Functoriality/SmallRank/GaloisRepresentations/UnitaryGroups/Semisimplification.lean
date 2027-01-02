@@ -176,7 +176,6 @@ theorem continuousOn_galoisOnFixedVectors (X : Pack T E₀ l) {K : Subgroup (Uni
       exact (continuous_algebraMap ℚ_[l] (Ql l)).comp_continuousOn
         (X.cont (N - 1) K hsm x x.2 (u s))
     refine hc.congr fun g hg => ?_
-    have hy := pack_cg X (N - 1) hg
     rw [galoisOnFixedVectors_tmul X K hg]
     set y := galoisRestrictFixedVectors K (pack_cg X (N - 1) hg) x
     have e1 : c ⊗ₜ[ℚ_[l]] y = c • ((1 : Ql l) ⊗ₜ[ℚ_[l]] y) := by

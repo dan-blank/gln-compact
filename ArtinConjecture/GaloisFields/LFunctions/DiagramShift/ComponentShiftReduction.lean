@@ -142,7 +142,6 @@ theorem componentShift_of_factor_facts (hT : ArtinGalois.MeanValueTheory.BasicEs
   have hZ1 : 1 ≤ Z := one_le_mul_of_one_le_of_one_le hKbig1 hTcb
   have hle : ∀ {K a : ℝ}, 0 ≤ K → a ≤ cb → K * W.T i ^ a ≤ K * W.T i ^ cb := fun hK ha =>
     mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hT1 ha) hK
-  have hcbge : ∀ {x : ℝ}, x ≤ cb → x ≤ cb := fun h => h
   have hc1 : (1 : ℝ) ≤ cb := by
     have := abs_nonneg (e₁ * C63); have := abs_nonneg Cs; have := abs_nonneg Cm
     have : 0 ≤ 3 * c.y * e₂ := by have : (0:ℝ) ≤ e₂ := he₂; positivity
@@ -150,7 +149,6 @@ theorem componentShift_of_factor_facts (hT : ArtinGalois.MeanValueTheory.BasicEs
     have : 0 ≤ c.C₁ := by linarith [hax.A1.2.1]
     simp only [hcb]; linarith
   have hmaxKb : max Kb 0 ≤ Kbig := by
-    have := le_max_right Kb 0
     simp only [hKbig]; linarith
   have e63 : (W.T i ^ e₁) ^ C63 = W.T i ^ (e₁ * C63) := (Real.rpow_mul hT0.le _ _).symm
   have hc63 : e₁ * C63 ≤ cb := by
@@ -187,7 +185,6 @@ theorem componentShift_of_factor_facts (hT : ArtinGalois.MeanValueTheory.BasicEs
     have : 0 ≤ 3 * c.y * e₂ := by have : (0:ℝ) ≤ e₂ := he₂; positivity
     have : 0 ≤ (W.N : ℝ) * c.y := by positivity
     simp only [hcb]; linarith
-  have hT1' : W.T i ^ (1 : ℝ) ≤ W.T i ^ cb := Real.rpow_le_rpow_of_exponent_le hT1 hc1
   have hpOneLe : (W.T i ^ e₂) ^ (3 * c.y) * Jk ≤ Z := by
     rw [← Real.rpow_mul hT0.le, mul_comm]
     exact le_Z hT1 hJk0 (by simp only [hKbig]; linarith [le_max_right Kb 0]) hce2

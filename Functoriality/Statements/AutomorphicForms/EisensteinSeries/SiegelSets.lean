@@ -35,9 +35,8 @@ theorem gap_abs (h1 : ∀ a b : Fin n, a ≤ b → -c ≤ τ a - τ b)
     |τ a - τ b| ≤ n * (|T| + 2 * |c|) + |c| := by
   have D0 : 0 ≤ |T| + 2 * |c| := by positivity
   have key : ∀ a b : Fin n, a ≤ b → τ a - τ b ≤ n * (|T| + 2 * |c|) := fun a b h => by
-    have hl : a.val ≤ b.val := h
     have := gap_up h1 h2 (b.val - a.val) a.val (by have := b.2; omega)
-    have e : (⟨a.val + (b.val - a.val), by have := b.2; omega⟩ : Fin n) = b := Fin.ext (by simp; omega)
+    have e : (⟨a.val + (b.val - a.val), by omega⟩ : Fin n) = b := Fin.ext (by simp; omega)
     rw [e] at this
     refine this.trans (mul_le_mul_of_nonneg_right ?_ D0)
     exact_mod_cast (Nat.sub_le _ _).trans b.2.le

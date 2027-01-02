@@ -222,7 +222,6 @@ theorem lattice {C : Set B} (hC : IsCompact C) : ∃ (c : ℝ) (r : ℕ), 0 ≤ 
   have := FiniteDimensional.proper_real R
   let e := (Module.finBasis ℝ R).equivFunL
   let m := ‖e.toContinuousLinearMap‖
-  have m0 : 0 ≤ m := norm_nonneg _
   have fN := D.disc _ (((isCompact_closedBall 0 1).image e.symm.continuous).prod
     ((hC.prod hC).image continuous_sub))
   refine ⟨fN.toFinset.card * (2 * m + 3) ^ Module.finrank ℝ R, Module.finrank ℝ R, by positivity, fun T hT => ?_⟩
@@ -341,7 +340,6 @@ theorem IsNormOneEmbedding.count (X : IsNormOneEmbedding D j Γ) {Ω : Set H} (h
       exact mul_mem_mul (mul_mem_mul pg ⟨_, hγ, rfl⟩) (inv_mem_inv.2 pg))).2
   rw [ncard_image_of_injective _ fi, mul_pow, ← pow_mul] at this
   have q := one_le_pow₀ (n := 2 * r) E1
-  have : 0 ≤ c * A' ^ r := by positivity
   exact max_le (by nlinarith) (by nlinarith)
 end LocalHarmonicAnalysis.FlathNumberField
 end

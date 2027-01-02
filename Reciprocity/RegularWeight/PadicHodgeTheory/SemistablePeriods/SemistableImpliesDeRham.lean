@@ -338,9 +338,6 @@ theorem e3N (hE : T.NilpotentExpLaws p) [FiniteDimensional ℚ_[p] E'] (δ : Dat
   have nN : IsNilpotent N := hg.mon.nil
   set Nd := N.map (io hA) with hNd
   have nD : IsNilpotent Nd := nN.map (io hA).mapMatrix
-  have gN : Nd.map (gD _ g) = Nd := Matrix.ext fun i j => by
-    simp only [hNd, Matrix.map_apply]
-    rw [← ioσ]; exact congrArg (io hA) (congrFun (congrFun (hg.fixN g hgH) i) j)
   set c := io hA (logKummerCocycle (OE E') g)
   have r1 : (rexp N g).map (io hA) = nilpotentExp (c • Nd) := nilpotentExp_smul_map hE (io hA) f0 nN _
   have hγ : δ.γ.val.map (gD _ g) = nilpotentExp ((-c) • Nd) * δ.γ.val := by
@@ -372,7 +369,6 @@ theorem hasHT_of_datum (hE : T.NilpotentExpLaws p) (hB : T.BdRPlusProperties p) 
   rw [← coe_algClosureToBdRPlus] at htσ
   have t0 : t ≠ 0 := ht.ne_zero_iff.2 xB_ne_zero
   obtain ⟨u, hu⟩ := ht
-  have hA := integers_isCoefficientRing E'
   obtain ⟨U, hU, hUf⟩ := open_fix E'
   let τ : Sg E' := ((γ⁻¹ : Γ p) : Qp p →ₐ[ℚ_[p]] Qp p).comp E'.val
   have hτ : τ.comp (IntermediateField.inclusion h) = σ := AlgHom.ext fun a => γ.symm_apply_eq.2 (hσ a).symm

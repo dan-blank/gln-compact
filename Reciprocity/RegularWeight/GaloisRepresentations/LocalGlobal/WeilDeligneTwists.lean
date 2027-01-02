@@ -1045,7 +1045,6 @@ theorem vn (ρ : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin n) x.v
 theorem sc (σ : Irr x n) : σ.SC ↔ AutomorphicRepresentationsGL.SCusp σ.rp := by
   constructor
   · rintro h c ⟨b, hb⟩ y
-    have hb' : c.val < b.val := hb
     have := h (c.val + 1) (by omega) (by omega)
     have e := (vn σ.rp c).symm.trans this
     exact e.ge (Submodule.mem_top (x := y))

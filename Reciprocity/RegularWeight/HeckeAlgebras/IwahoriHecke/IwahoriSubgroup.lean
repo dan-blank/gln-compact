@@ -211,7 +211,6 @@ theorem tailNegOneExponents_add_one (N j : ℕ) : IwahoriDominantCocharacters.ta
 
 theorem antitone_initialOneExponents (N j : ℕ) : Antitone (initialOneExponents N j) := by
   intro i i' h
-  have h' : (i : ℕ) ≤ i' := h
   simp only [initialOneExponents]; split_ifs <;> omega
 
 theorem one_anti (N : ℕ) : Antitone (fun _ : Fin N => (1 : ℤ)) := fun _ _ _ => le_refl _

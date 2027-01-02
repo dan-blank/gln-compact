@@ -51,9 +51,7 @@ theorem succ_mul_card_le_one_add_deg (hF : IsFunField E FE) (hP : PlacesDiscrete
     exact add_nonneg this hC0
   have h2 := (finrank_le_add_deg_sub_deg hP h0D (finiteDimensional_riemannRochSpace hF hP 0)).2
   rw [finrank_riemannRochSpace_zero hF hP, CPMove_deg_zero, hD, CPMove_deg_add, divisor_deg_nsmul₄] at h2
-  have h1' : (((l + 1) * Fintype.card ι : ℕ) : ℤ) ≤ (Module.finrank E (PadicSections.K.RiemannRochSubspace₂.RiemannRochSpace₃ D) : ℤ) := by
-    exact_mod_cast h1
-  push_cast at h1' h2
+  push_cast at h2
   linarith
 
 end H

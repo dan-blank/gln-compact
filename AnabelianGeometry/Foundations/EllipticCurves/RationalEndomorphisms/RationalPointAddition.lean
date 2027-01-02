@@ -113,7 +113,6 @@ theorem rational_point_add {b : L} (hb : b ∈ T) {P P' : Pt b} (hP : HasCoordsI
   by_cases hxy : x1 = x2 ∧ y1 = (LegendreAffineCurve b).negY x2 y2
   · rw [Point.add_of_Y_eq hxy.1 hxy.2]; exact rational_point_zero T
   rw [Point.add_some hxy, rational_point_some_iff]
-  have ha1 : (LegendreAffineCurve b).a₁ ∈ T := T.zero_mem
   have ha2 : (LegendreAffineCurve b).a₂ ∈ T := T.neg_mem (T.add_mem T.one_mem hb)
   have ha3 : (LegendreAffineCurve b).a₃ ∈ T := T.zero_mem
   have ha4 : (LegendreAffineCurve b).a₄ ∈ T := hb

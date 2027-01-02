@@ -116,7 +116,6 @@ theorem exists_column_homotopy {σ : Type} [Fintype σ] [LinearOrder σ] {J : Id
     (fun i j l => (congrArg (evalSnd _) (show d _ i.1 = 0 from sum_eq_zero fun r m => by
       rw [Pi.single_eq_of_ne fun q => by have := card_erase_add_one m; have := card_le_univ i.1; simp only [q] at *; omega, smul_zero, smul_zero])).trans (map_zero _))
     (fun n w m z => by
-      let M : (X.prod X).Mod := .pi fun T : Finset σ => ((X.prod X).O.sub J).twist (0, h #T)
       have sum (T : Finset σ) : ((n + 1) • g, h #T) = ((n + 1) • g, h 0) + ∑ j ∈ T, ((X.snd X).form (y.form j)).deg := by
         rw [step, show ∑ j ∈ T, ((X.snd X).form (y.form j)).deg = _ from sum_const ((X.snd X).deg y.deg), ← map_nsmul]
         exact Prod.ext (add_zero _).symm rfl

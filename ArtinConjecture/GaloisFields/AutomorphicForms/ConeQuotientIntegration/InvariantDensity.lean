@@ -22,26 +22,14 @@ def M (x : X.H) (α : X.H [⋀^Fin X.q']→L[ℝ] (X.δ → ℂ)) (β : X.H [⋀
     cases Subsingleton.elim inst (Classical.decEq _)
     rcases i with ⟨⟩ | i | i
     · simp [dlog_add, add_mul]
-    · have e : ∀ c, (fun j : Fin X.q' => Function.update m (.inr (.inl i)) c (.inr (.inl j))) =
-          Function.update (fun j => m (.inr (.inl j))) i c :=
-        fun c => Function.update_comp_eq_of_injective m (Sum.inr_injective.comp Sum.inl_injective) i c
-      simp [e, α.map_update_add, add_dotProduct, mul_add]
-    · have e : ∀ c, (fun j : Fin X.q => Function.update m (.inr (.inr i)) c (.inr (.inr j))) =
-          Function.update (fun j => m (.inr (.inr j))) i c :=
-        fun c => Function.update_comp_eq_of_injective m (Sum.inr_injective.comp Sum.inr_injective) i c
-      simp [e, β.map_update_add, dotProduct_add, mul_add]
+    · simp [ α.map_update_add, add_dotProduct, mul_add]
+    · simp [ β.map_update_add, dotProduct_add, mul_add]
   map_update_smul' {inst} m i r a := by
     cases Subsingleton.elim inst (Classical.decEq _)
     rcases i with ⟨⟩ | i | i
     · simp [dlog_smul]; ring
-    · have e : ∀ c, (fun j : Fin X.q' => Function.update m (.inr (.inl i)) c (.inr (.inl j))) =
-          Function.update (fun j => m (.inr (.inl j))) i c :=
-        fun c => Function.update_comp_eq_of_injective m (Sum.inr_injective.comp Sum.inl_injective) i c
-      simp [e, α.map_update_smul, smul_dotProduct]; ring
-    · have e : ∀ c, (fun j : Fin X.q => Function.update m (.inr (.inr i)) c (.inr (.inr j))) =
-          Function.update (fun j => m (.inr (.inr j))) i c :=
-        fun c => Function.update_comp_eq_of_injective m (Sum.inr_injective.comp Sum.inr_injective) i c
-      simp [e, β.map_update_smul, dotProduct_smul]; ring
+    · simp [ α.map_update_smul, smul_dotProduct]; ring
+    · simp [ β.map_update_smul, dotProduct_smul]; ring
 
 def entryCoordinatesEquiv : X.H ≃ₗ[ℝ] (X.ι → ℝ) where
   toFun x i := x i.1 i.2.1 i.2.2

@@ -78,7 +78,6 @@ theorem smooth_holomorphicDeriv {f : GL (Fin n) 𝕜 → ℂ} (hf : Sm f) (a b :
 
 theorem dHb {N : ℕ} {f : GL (Fin n) 𝕜 → ℂ} (hf : Sm f) {B : ℝ} (hB : PBk (N + 1) f B) (a b : Fin n) : PBk N (dH a b f) (2 * B) := by
   intro w hw x hx
-  have hB0 := derivBound_nonneg₂ hB
   rw [holomorphicDeriv_eq_basisField, wordDeriv_smul₂ (smooth_smul_add₃ (Sm_fld_of_Sm₂ hf _) (Sm_fld_of_Sm₂ hf _) _), wordDeriv_smul_add₂ (Sm_fld_of_Sm₂ hf _) (Sm_fld_of_Sm₂ hf _)]
   simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul]
   have t1 := derivBound_basisField hB (a, b, true) w hw x hx

@@ -46,7 +46,6 @@ theorem dia_mem_GF_of_fixed (g : GlobalChoices k) (z : (RamanujanSelberg.Ad k)ˣ
 
 theorem exists_z (hConj : ArtinGalois.BaseChangeLemmaOfInputs.ConjStd) (g : GlobalChoices k) (hN : 0 < N) (a : ℝ) (ha : 0 < a) :
     ∃ z : (RamanujanSelberg.Ad k)ˣ, g.c z.val = z.val ∧ ab (RamanujanSelberg.blockScalarDiagonal N z : RamanujanSelberg.G k N) = a := by
-  have hm : 0 < Fintype.card (InfinitePlace k) := Fintype.card_pos
   set M : ℕ := 2 * Fintype.card (InfinitePlace k) * N with hMdef
   have hM : M ≠ 0 := by positivity
   set r : ℝ := a ^ ((M : ℝ)⁻¹) with hr

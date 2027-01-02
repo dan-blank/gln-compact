@@ -34,7 +34,7 @@ theorem torus_box {m e N : ℕ} (hN : (Q.x.q : ℝ) ≤ (Q.y.q : ℝ) ^ N) {a : 
     refine (Finset.sum_le_card_nsmul _ _ _ fun j _ => hA j).trans ?_
     rw [nsmul_eq_mul]
     push_cast
-    exact mul_le_mul_of_nonneg_right (by have := Finset.card_le_univ (Finset.univ.erase i); simp at this ⊢) (by positivity)
+    exact mul_le_mul_of_nonneg_right (by simp) (by positivity)
   have h5 := hA i
   unfold Bd
   push_cast at h4 h5 ⊢

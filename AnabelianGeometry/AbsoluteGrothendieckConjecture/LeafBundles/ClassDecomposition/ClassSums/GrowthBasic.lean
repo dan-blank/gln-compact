@@ -21,7 +21,6 @@ theorem vectorGrowthLe_add_abs (hν : isUltrametricNormFun (K := K) ν) (T : Mod
   intro s hs
   obtain ⟨M1, h1⟩ := hv s hs
   obtain ⟨M2, h2⟩ := hw s hs
-  have hs0 : 0 ≤ s ^ 0 := by positivity
   refine ⟨max M1 M2, fun k => ?_⟩
   have hsk : 0 ≤ s ^ k := pow_nonneg (hμ.trans hs.le) k
   rw [map_add]

@@ -99,7 +99,6 @@ theorem hi_part (X : ι → Multiset (ℤ × ℂ)) (i : ι) (n : ℕ) (R : ℝ) 
     have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     by_cases e : j = i
     · simp only [e, if_true, Int.cast_natCast, add_re, neg_re, natCast_re, not_lt]
-      have b' := abs_lt.1 (h i x (Multiset.mem_add.2 (.inr (e ▸ hx))))
       linarith
     · simp only [if_neg e, Int.cast_zero, add_re, neg_re, zero_re, not_lt]
       linarith
@@ -127,7 +126,6 @@ theorem lo_part (X : ι → Multiset (ℤ × ℂ)) (i : ι) (n : ℕ) (R : ℝ) 
     have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     by_cases e : j = i
     · simp only [e, if_true, Int.cast_natCast, add_re, natCast_re, not_lt]
-      have b' := abs_lt.1 (h i x (Multiset.mem_add.2 (.inl (e ▸ hx))))
       linarith
     · simp only [if_neg e, Int.cast_zero, add_re, zero_re, not_lt]
       linarith

@@ -75,7 +75,6 @@ theorem core (hA : Ana) {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [
     refine (rpow_poly Kg Ag _ Bv (by linarith) z hz _ hb).trans ?_
     have hs : |(base T).cond (π a)| ^ Ag ≤ ∑ a, |(base T).cond (π a)| ^ Ag :=
       Finset.single_le_sum (f := fun a => |(base T).cond (π a)| ^ Ag) (fun _ _ => by positivity) (Finset.mem_univ a)
-    have : 0 ≤ (1 + Bv) ^ Ng * (1 + |z.im|) ^ Ng := by positivity
     calc |Kg| * |(base T).cond (π a)| ^ Ag * (1 + Bv) ^ Ng * (1 + |z.im|) ^ Ng
         = |Kg| * |(base T).cond (π a)| ^ Ag * ((1 + Bv) ^ Ng * (1 + |z.im|) ^ Ng) := by ring
       _ ≤ |Kg| * (∑ a, |(base T).cond (π a)| ^ Ag) * ((1 + Bv) ^ Ng * (1 + |z.im|) ^ Ng) := by gcongr

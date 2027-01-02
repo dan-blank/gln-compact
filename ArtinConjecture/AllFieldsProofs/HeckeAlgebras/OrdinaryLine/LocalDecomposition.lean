@@ -56,7 +56,6 @@ theorem le_lad_sub_lad (M : ℕ) {i j : Fin N} (h : i < j) : (M : ℤ) ≤ ladde
   unfold ladderExponent
   rw [← mul_sub]
   refine le_mul_of_one_le_right (Int.natCast_nonneg M) ?_
-  have : (i : ℕ) < (j : ℕ) := h
   omega
 
 theorem conj_gen {B : ℝ} (hB : 0 ≤ B) {r M : ℕ} (hM : B * (qv w)⁻¹ ^ M ≤ (qv w)⁻¹ ^ r)

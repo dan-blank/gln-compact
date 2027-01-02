@@ -34,7 +34,7 @@ theorem chain_le {g : ℕ} {d : Fin g → ℝ} (hd : ∀ i j : Fin g, (i : ℕ) 
     simp [this]
   | succ n ih =>
     intro k i h
-    have hk1 : (k : ℕ) + 1 < g := by have := i.isLt; omega
+    have hk1 : (k : ℕ) + 1 < g := by omega
     set k' : Fin g := ⟨(k : ℕ) + 1, hk1⟩
     have h1 := hd k k' rfl
     have h2 := ih k' i (by simp [k']; omega)
@@ -64,9 +64,9 @@ theorem diagProd_le_of_jacobi (h : Jacobi) {g : ℕ} {Y : Matrix (Fin g) (Fin g)
         · have := hNh k i hlt
           have h0 : 0 ≤ |N k i| := abs_nonneg _
           rw [← sq_abs]; nlinarith
-      have hch := chain_le hd2 ((i : ℕ) - k) k i (by have : (k : ℕ) ≤ i := hki; omega)
+      have hch := chain_le hd2 ((i : ℕ) - k) k i (by omega)
       have hpow : (2 : ℝ) ^ ((i : ℕ) - k) ≤ 2 ^ g :=
-        pow_le_pow_right₀ (by norm_num) (by have := i.isLt; omega)
+        pow_le_pow_right₀ (by norm_num) (by omega)
       have hdk := (hd0 k).le
       calc N k i ^ 2 * d k ≤ 1 * d k := mul_le_mul_of_nonneg_right hsq hdk
         _ ≤ 2 ^ ((i : ℕ) - k) * d i := by linarith

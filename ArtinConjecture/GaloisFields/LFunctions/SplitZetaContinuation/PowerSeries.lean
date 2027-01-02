@@ -78,7 +78,6 @@ theorem series_of_gauge (hrn : r < n) (l : Fin r) (hl : l.val + 1 = r) (A : ℝ)
     rw [ht, show X = ((q : ℝ) : ℂ) ^ (-s) by simp [X, hq'], Complex.norm_cpow_eq_rpow_re_of_pos hq0, Complex.neg_re]
   have ht0 : 0 < t := htv ▸ Real.rpow_pos_of_pos hq0 _
   have hX : X ≠ 0 := norm_pos_iff.1 ht0
-  have hs0 : 0 ≤ s.re := (Nat.cast_nonneg N₀).trans hs.le
   have ht1 : t ≤ 1 := htv ▸ Real.rpow_le_one_of_one_le_of_nonpos hq.le (by linarith)
   have hρ : q ^ r * B * t < 1 := by
     rw [htv, Real.rpow_neg hq0.le, mul_inv_lt_iff₀ (Real.rpow_pos_of_pos hq0 _), one_mul]

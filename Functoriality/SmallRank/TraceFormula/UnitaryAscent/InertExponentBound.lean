@@ -88,13 +88,13 @@ theorem neg_of {n} {z : Fin n → ℂˣ} (h1 : ∀ i, 1 ≤ ‖(z i : ℂ)‖) (
   · exact h2 (Fin.le_def.2 hab')
   · exact (inv1 j).trans (h1 i)
   · exact h1 i
-  · have := i.2; have := j.2; omega
-  · have hji : j ≤ i := Fin.le_def.2 (by have := i.2; have := j.2; omega)
+  · have := i.2; omega
+  · have hji : j ≤ i := Fin.le_def.2 (by have := i.2; omega)
     have := h2 hji
     simp only [Units.val_inv_eq_inv_val, norm_inv]
     exact inv_anti₀ (lt_of_lt_of_le one_pos (h1 i)) this
   · have := i.2; omega
-  · have := j.2; omega
+  · omega
   · exact inv1 j
   · exact le_rfl
 theorem map_eqv {α β γ : Type} [Fintype α] [Fintype β] (e : α ≃ β) (f : β → γ) :
@@ -675,7 +675,6 @@ theorem hkL_stable_of_isInvariantSubmodule {Y : Submodule ℂ ρ.Y} (h : IsInvar
 theorem mem_gen {y} : y ∈ gen ρ J Λ t χ ↔ y ∈ fx ρ J ∧ ∀ x ∈ Λ, ∃ m : ℕ, ((hkL ρ J (t x) - χ x • 1) ^ m) y = 0 := by
   have e : ∀ x m y, (fun y => hk ρ J (t x) y - χ x • y)^[m] y = ((hkL ρ J (t x) - χ x • 1) ^ m) y := fun x m y => by
     rw [Module.End.pow_apply]; congr 1; ext y; simp [hk_eq hJ]
-  have a : ∀ x, χ x • (1 : Module.End ℂ ρ.Y) = algebraMap ℂ _ (χ x) := fun x => (Algebra.algebraMap_eq_smul_one _).symm
   refine ⟨fun h => ?_, fun h => Submodule.subset_span ⟨h.1, by simpa only [e] using h.2⟩⟩
   have := (Submodule.span_le (p := fx ρ J ⊓ ⨅ x ∈ Λ, (hkL ρ J (t x)).maxGenEigenspace (χ x))).2 (fun y hy => ⟨hy.1, by
     simp only [SetLike.mem_coe, Submodule.mem_iInf, Module.End.mem_maxGenEigenspace]

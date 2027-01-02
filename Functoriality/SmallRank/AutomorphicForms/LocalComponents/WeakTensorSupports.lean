@@ -736,7 +736,6 @@ theorem lg4 (S : da.Sp) (hL : AutomorphicTensorProduct.GammaComparisonOfEqualSat
       ((S.wops K _ _ {cf π' hn'} {cf π' hn'} A23 A23).2 c23).2.1]
     simp [AutomorphicTensorProduct.rank]
   set q := GaloisComparison.qq K P
-  set x₃ := pt (K₁ ⊔ K₂) P hP
   have c1 : ∀ χ ∈ Y₁, Continuous χ := fun χ h => (bY₁ χ h).1
   have c2 : ∀ χ ∈ Y₂, Continuous χ := fun χ h => (bY₂ χ h).1
   have e13 := sup_pt S t13 h13 u1 u13 b13 hP c1 eY₁

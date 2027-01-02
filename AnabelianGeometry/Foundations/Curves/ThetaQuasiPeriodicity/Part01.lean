@@ -93,7 +93,6 @@ theorem shift (hJh : PlaceDivisorSeventhStatement) (hUq : PlaceDivisorEighthStat
   have h2 := hU' D hD
   simp only [d', q] at h2
   have hPD := hPne D
-  have hmD := hm1 (FrameSignBilinear.βZ Φ Df D)
   have hsq : (-1 : Ω) ^ FrameSignBilinear.βZ Φ Df D * (-1 : Ω) ^ FrameSignBilinear.βZ Φ Df D = 1 := by
     rw [← zpow_add₀ (by norm_num), ← two_mul, zpow_mul]; norm_num
   have hone : (P D * (-1 : Ω) ^ FrameSignBilinear.βZ Φ Df D) * ((P D)⁻¹ * (-1 : Ω) ^ FrameSignBilinear.βZ Φ Df D) = 1 := by

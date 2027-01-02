@@ -277,7 +277,7 @@ lemma grid (b₀ : Module.Basis (Fin (2 * g)) ℝ (Fin g → ℂ)) {L : ℕ} (hL
   set x : Fin (2 * g) → ℝ := fun i => Int.fract (y i)
   have hk : ∀ i, ⌊(L:ℝ) * x i⌋₊ < L := by
     intro i
-    have h0 := Int.fract_nonneg (y i); have h1 := Int.fract_lt_one (y i)
+    have h1 := Int.fract_lt_one (y i)
     exact (Nat.floor_lt (by positivity)).mpr (by simp only [x]; nlinarith)
   refine ⟨fun i => ⟨⌊(L:ℝ) * x i⌋₊, hk i⟩, _, floor_mem b₀ (fun i => y i), ?_⟩
   have hz : z = ∑ i, y i • b₀ i := (b₀.sum_repr z).symm
@@ -293,7 +293,6 @@ lemma grid (b₀ : Module.Basis (Fin (2 * g)) ℝ (Fin g → ℂ)) {L : ℕ} (hL
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
   rw [norm_smul, Real.norm_eq_abs, div_eq_mul_inv ‖b₀ i‖, mul_comm ‖b₀ i‖]
   gcongr
-  have h0 := Int.fract_nonneg (y i)
   have f1 := Nat.floor_le (a := (L:ℝ) * x i) (by positivity)
   have f2 := Nat.lt_floor_add_one ((L:ℝ) * x i)
   have hx : x i - (⌊(L:ℝ) * x i⌋₊ : ℝ) / L = ((L:ℝ) * x i - ⌊(L:ℝ) * x i⌋₊) / L := by
@@ -486,7 +485,6 @@ theorem siegel {Λ : Submodule ℤ (Fin g → ℂ)} (hLat : IsLat Λ) (hR : RFor
     have h1 : 6 * π * ‖ContinuousBilinearForm E‖ * β ^ 2 ≤ A := Nat.le_ceil _
     have h2 : ((A * (m + 1) : ℕ) : ℝ) ≤ ((L ^ 2 : ℕ) : ℝ) := by exact_mod_cast hL2.le
     push_cast at h2
-    have h3 : (0:ℝ) ≤ 6 * π * ‖ContinuousBilinearForm E‖ * β ^ 2 := by positivity
     have hm : (m:ℝ) ≤ m + 1 := by linarith
     have h4 : 6 * π * ‖ContinuousBilinearForm E‖ * β ^ 2 * (m:ℝ) ≤ (A:ℝ) * ((m:ℝ) + 1) :=
       mul_le_mul h1 hm (by positivity) (by positivity)
@@ -526,7 +524,6 @@ variable {g : ℕ}
 
 lemma poly_gauss_le (c : ℝ) (hc : 0 < c) (M : ℕ) (t : ℝ) (ht : 1 ≤ t) :
     t ^ M * Real.exp (-(c / 2) * t ^ 2) ≤ M.factorial / (c / 2) ^ M := by
-  have hc2 : 0 < c / 2 := by positivity
   have h1 := Real.pow_div_factorial_le_exp (x := c / 2 * t ^ 2) (by positivity) M
   rw [div_le_iff₀ (by positivity)] at h1
   have h2 : (c / 2) ^ M * t ^ M ≤ (c / 2 * t ^ 2) ^ M := by
@@ -778,7 +775,6 @@ theorem th_hasFDerivAt {Λ : Submodule ℤ (Fin g → ℂ)} [DiscreteTopology Λ
       Summable (fun a : Λ => tm E m v α ℓ a z) ∧ Summable (fun a : Λ => dtm E m v α ℓ a z) := by
   obtain ⟨K, hK⟩ := norm_tm_dtm_le_gaussian E hR hκ hκS m v α ℓ z
   have hc : 0 < (m:ℝ) * π * κ / 2 := by
-    have : (1:ℝ) ≤ m := by exact_mod_cast hm
     positivity
   have hu := (summable_gauss Λ hc 2).mul_left K
   have hz : z ∈ Metric.ball z 1 := Metric.mem_ball_self one_pos
@@ -984,7 +980,6 @@ theorem lim_w {Λ : Submodule ℤ (Fin g → ℂ)} [DiscreteTopology Λ] (hR : R
     exact (norm_nonneg _).trans this
   obtain ⟨δ, hδ, hδa⟩ := exists_min_norm Λ
   set s₀ := κ * δ ^ 2
-  have hs₀ : 0 < s₀ := by positivity
   have hb := ((summable_gauss Λ (c := π * κ / 2) (by positivity) j).mul_left K).mul_left (2 / (π * s₀))
   have hnorm : ∀ (m : ℕ) (a : Λ), ‖((m : ℂ) * rr E m v a) • f a‖ = m * Real.exp (-(m * π) * S E a a) * ‖f a‖ := by
     intro m a; rw [norm_smul, norm_mul, norm_gaussianFactor E hE.alt hE.J, Complex.norm_natCast]
@@ -1124,8 +1119,6 @@ theorem part1 {Λ : Submodule ℤ (Fin g → ℂ)} [DiscreteTopology Λ] (hR : R
     rw [norm_div, norm_mul, norm_mul, norm_thetaNormalisingFactor, norm_thetaNormalisingFactor]
     have a1 := norm_th_le E hR hκ hκS hm v w
     have a2 := norm_th_le E hR hκ hκS hm w v
-    have s1 : 0 ≤ ∑' a : Λ, Real.exp (-(m * π) * S E (w - v + a) (w - v + a)) :=
-      tsum_nonneg fun _ => (Real.exp_pos _).le
     rw [div_le_iff₀ (by positivity)]
     calc ‖th E Λ m v 1 0 w‖ * ‖th E Λ m w 1 0 v‖
         ≤ (Real.exp (m * π * (S E v v + S E w w)) *
@@ -1187,7 +1180,6 @@ lemma norm_hermitianLinearForm_sub_le (v a : Fin g → ℂ) :
     rw [show (2 * π : ℂ) = ((2 * π : ℝ) : ℂ) by push_cast; ring, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos (by positivity)]
   rw [h2, pow_one]
-  have hE := norm_nonneg (ContinuousBilinearForm E)
   calc 2 * π * ‖HermitianLinearForm₂ E v - HermitianLinearForm₂ E a‖ ≤ 2 * π * (2 * ‖ContinuousBilinearForm E‖ * ‖v‖ + 2 * ‖ContinuousBilinearForm E‖ * ‖a‖) := by gcongr
     _ = 4 * π * ‖ContinuousBilinearForm E‖ * (‖v‖ + ‖a‖) := by ring
     _ ≤ 4 * π * ‖ContinuousBilinearForm E‖ * ((‖v‖ + 1) * (1 + ‖a‖)) := by

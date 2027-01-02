@@ -54,7 +54,6 @@ theorem Bq_Fo_eq_zero_of_self_eq_zero (hSp2 : BilinearSpectralMeasure) (hSpectra
     rw [e] at hQ; exact hQ
   have hn : c.re ^ 2 + c.im ^ 2 = 0 := by
     by_contra hne
-    have hp : 0 < c.re ^ 2 + c.im ^ 2 := lt_of_le_of_ne (by positivity) (Ne.symm hne)
     have := key ((|b.re| + 1) / (2 * (c.re ^ 2 + c.im ^ 2)))
     have e2 : -2 * ((|b.re| + 1) / (2 * (c.re ^ 2 + c.im ^ 2))) * (c.re ^ 2 + c.im ^ 2) = -(|b.re| + 1) := by
       field_simp

@@ -45,8 +45,6 @@ theorem tunedSheaf_mul_le : TunedSheafMulLeStatement.{u} := by
         = (∑ j ∈ Finset.range m, (m - j) * c.1 j) + ∑ j ∈ Finset.range m, (m - j) * d.1 j := by
       rw [← Finset.sum_add_distrib]
       exact Finset.sum_congr rfl fun j _ => Nat.mul_add _ _ _
-    have h1 := c.2
-    have h2 := d.2
     omega
   · exact listProd_map_pow_add (fun j => derivIdealSheafIter k p j I) c.1 d.1 (List.range m)
 

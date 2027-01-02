@@ -107,7 +107,6 @@ theorem assemble (hX : SliceMeasureToConfigurations) (hG : Glue) (hZ : ZeroSl) (
   obtain ⟨f, -, -, hPure⟩ := S.pure i μ hμ
   obtain ⟨hA1, hA2, hA3⟩ := hC (S.Φf i μ) _ Lv _ hB'1 (pure_inv hPure) hSz' r hr
   have hy0 : 0 < max C₀ 1 * len μ * Tw.T i.1 ^ (-(r * (2 * n + 1 - r) : ℝ)) := by
-    have : 0 < Tw.T i.1 := by linarith
     positivity
   obtain ⟨Sg0, hU0, hH0, hM0⟩ := hZ k r (g.Z r) hr0
   have hper : ∀ t : ValuationSlice k, ∃ (Sg : Finset (RamanujanSelberg.Pl k)) (ν : Measure (ArtinGalois.Pair.Dat k)) (d : ArtinGalois.Pair.Dat k → ℂ),

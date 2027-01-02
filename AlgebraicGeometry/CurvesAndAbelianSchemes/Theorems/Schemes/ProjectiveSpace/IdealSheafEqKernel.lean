@@ -88,9 +88,6 @@ theorem solution
       MvPolynomial.exists_finset_sum_mul_eq_of_isHomogeneous_of_mem_span _ (fun G hG => by
         obtain ⟨d', hG', -, -⟩ := hG; exact ⟨d', hG'⟩) hF hFJ
 
-    have hprod : ∀ G ∈ s, (c G * G).IsHomogeneous d := fun G hG => by
-      have := (hprops G hG).2.2.mul (hprops G hG).2.1
-      rwa [Nat.sub_add_cancel (hprops G hG).1] at this
 
     let Tm : MvPolynomial (Fin (n + 1)) A → HomogeneousLocalization.Away (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (X i : MvPolynomial (Fin (n + 1)) A) :=
       fun G => if hG : G ∈ s then frac i (d - e G) (c G) (hprops G hG).2.2 * frac i (e G) G (hprops G hG).2.1 else 0

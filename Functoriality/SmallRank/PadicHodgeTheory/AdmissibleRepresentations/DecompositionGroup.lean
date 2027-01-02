@@ -178,7 +178,6 @@ theorem exists_lat {H : Subgroup (Γ p)} {ρ : LRep p n} (h : IsRepL H ρ) :
   have hB : ∀ i, B i = b (e.symm i) := fun i => by simp [B, B₀]
   refine ⟨⟨B.toMatrix (Pi.basisFun _ _), (Pi.basisFun _ _).toMatrix B, by simp, by simp⟩,
     fun g hg a c => ?_⟩
-  have h1 := sp _ (st g hg _ (b (e.symm c)).2)
   have h2 : (ρ g).val * (Pi.basisFun _ _).toMatrix B = (Pi.basisFun _ _).toMatrix B *
       Matrix.of fun a c => (b.repr ⟨_, st g hg _ (b (e.symm c)).2⟩ (e.symm a) : Qp p) := by
     ext a c

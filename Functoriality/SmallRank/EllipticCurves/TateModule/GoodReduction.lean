@@ -351,7 +351,6 @@ theorem fiveTorsionSplitOrdinary_of_tateModule (hP : T.PointMapAdditive) (hR : T
   rw [q] at b
   have nd : ¬ (p : ℤ) ∣ a := fun c => by
     have := Int.le_of_dvd (by positivity) (pow_dvd_pow_of_dvd c 2)
-    have : (5 : ℤ) < p := by exact_mod_cast p5
     nlinarith
   exact ⟨q, nd, b.lt_of_ne fun c => nd ((Nat.prime_iff_prime_int.1 hp).dvd_of_dvd_pow (c ▸ dvd_mul_left _ _))⟩
 end EllipticTateModule

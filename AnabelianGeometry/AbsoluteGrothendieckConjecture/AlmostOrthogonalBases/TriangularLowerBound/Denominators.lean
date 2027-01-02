@@ -52,7 +52,7 @@ theorem weighted_downward_induction_bound (hN : W4Norm S) {n k : ℕ} (K c M s :
         intro j hj
         have hij : i < j := (Finset.mem_filter.1 hj).2
         have hjm : k - j.val < m := by
-          have := j.isLt; have : i.val < j.val := hij; omega
+          omega
         have hIH := ih _ hjm j rfl
         have hpow : a ^ (k - j.val) ≤ a ^ (m - 1) := pow_le_pow_right₀ ha1 (by omega)
         have hgj : s * (S.snorm (g j) * nb j) ≤ a ^ (m - 1) * M' :=

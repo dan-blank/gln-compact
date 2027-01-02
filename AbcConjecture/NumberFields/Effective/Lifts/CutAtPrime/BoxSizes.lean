@@ -29,7 +29,6 @@ theorem _root_.AbcNumberFields.Lifts.eventually_ok_prime_pow (n C₀ : ℕ)
     AbcNumberFields.Lifts.ev_lam_ge 80 (AbcNumberFields.Lifts.T_num (by norm_num)),
     AbcNumberFields.Lifts.ev_J_ge 2 (AbcNumberFields.Lifts.T_num (by norm_num))] with
     s ⟨ht, htl, hlJ⟩ fano hn hl h80 hJ p
-  have hJ0 : 0 < s.J := by linarith
   have hl0 : 0 < s.lam := by linarith
   have hp0 : (0 : ℝ) < (p.1 : ℕ) := by exact_mod_cast p.1.2.pos
   have logp : Real.log (p.1 : ℕ) ≤ (C₀ + 1) * s.t :=

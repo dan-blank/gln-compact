@@ -9,7 +9,7 @@ variable {x : LF}
 variable {k : ℕ}
 
 def vL (v : Fin (k + 1) → x.K) : UnipotentIndex (k + 2) → x.K := fun p =>
-  if h : p.1.2.val = k + 1 then v ⟨p.1.1.val, by have := Fin.lt_def.1 p.2; omega⟩ else 0
+  if h : p.1.2.val = k + 1 then v ⟨p.1.1.val, by omega⟩ else 0
 
 theorem uL_eq_shellCoordinates (v : Fin (k + 1) → x.K) : uL (n := k + 2) v = unip (vL v) := by
   ext i j
@@ -79,7 +79,6 @@ theorem companionMatrix_unipotentCoordinates (t : x.K) (v : Fin (k + 1) → x.K)
       simp [ArtinGalois.ShellFunctionIntegrals.C0, cm, uL, Fin.val_last]
       have hi := i.isLt
       rw [Finset.sum_eq_single i (fun l _ hl => by
-        have := l.isLt
         have h3 : (i : ℕ) ≠ l := fun h => hl (Fin.ext h.symm)
         simp [h3]) (by simp)]
       have h4 : ¬ ((i : ℕ) = k + 1) := by omega

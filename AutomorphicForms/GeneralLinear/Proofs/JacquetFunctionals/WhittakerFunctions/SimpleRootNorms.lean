@@ -66,7 +66,7 @@ theorem superdiagonalSum_elementaryMatrix {i j : Fin n} (hij : i.val + 1 = j.val
     refine Finset.sum_eq_zero fun b _ => ?_
     split_ifs with e
     · show (1 + single i j c : Matrix (Fin n) (Fin n) 𝕜) a b = 0
-      have hab : a ≠ b := fun e' => by subst e'; have := e.2; omega
+      have hab : a ≠ b := fun e' => by subst e'; omega
       rw [Matrix.add_apply, Matrix.one_apply_ne hab, Matrix.single_apply, if_neg (fun e' => ha e'.1.symm), zero_add]
     · rfl
   · intro h'; exact absurd (Finset.mem_univ _) h'

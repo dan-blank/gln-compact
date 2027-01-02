@@ -683,7 +683,6 @@ theorem ne_mul_normCharacter_of_lt (x : Pt) (r E : ℕ) (hr : 0 < r) (hE : 2 * r
     simp only [MonoidHom.mul_apply, Units.val_mul] at h
     rw [h, LocalGlobalTorsion.IwahoriEigenvector.nu_one_ne hϖ]
   have hc := (EigenvalueRootFactors.heckeFactor_sum_ne_zero ht).1
-  have hij' : i.val < j.val := hij
   by_cases hjr : j.val < r
   · have hir : i.val < r := by omega
     have hUi := uOperatorEigenvalue_ne_zero hc i.val hir.le
@@ -755,7 +754,7 @@ theorem mul_prod_filter_le_eq_cU {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) 
     (ht : ∀ a : Fin r, ι ((t a : Ol p) : Ql p) = q ^ a.val * uOperatorEigenvalue cU (a + 1) / uOperatorEigenvalue cU a) (s : Fin r) :
     AutomorphicCohomology.toC ι ((((qu')⁻¹ ^ (((s : ℕ) + 1) * (s : ℕ) / 2) : (Ol p)ˣ) : Ol p) *
       ∏ a ∈ (Finset.univ : Finset (Fin r)).filter (fun a => a ≤ s), t a) = cU s := by
-  have hU : ∀ a ≤ (s : ℕ) + 1, uOperatorEigenvalue cU a ≠ 0 := fun a ha => UnlinkedCharacters.uOperatorEigenvalue_ne_zero hc a (by have := s.2; omega)
+  have hU : ∀ a ≤ (s : ℕ) + 1, uOperatorEigenvalue cU a ≠ 0 := fun a ha => UnlinkedCharacters.uOperatorEigenvalue_ne_zero hc a (by omega)
   simp only [AutomorphicCohomology.toC, RingHom.comp_apply, map_mul, map_prod, Units.val_pow_eq_pow_val, map_pow]
   have e1 : ∀ a : Fin r, ι.toRingHom (algebraMap (Ol p) (Ql p) (t a)) = q ^ a.val * uOperatorEigenvalue cU (a + 1) / uOperatorEigenvalue cU a := fun a => ht a
   simp only [e1]

@@ -14,8 +14,6 @@ theorem flat_ker {R : Type} [CommRing R] {K P A : Type} [AddCommGroup K] [AddCom
     Module.Flat R K := by
   rw [Module.Flat.iff_rTensor_preserves_injective_linearMap]
   intro N N' _ _ _ _ i hi
-  have h1 : Function.Injective (LinearMap.lTensor N' g) :=
-    LinearMap.lTensor_injective_of_exact_of_flat f hf g hg hex N'
   have h2 : Function.Injective (LinearMap.rTensor P i) :=
     Module.Flat.rTensor_preserves_injective_linearMap i hi
   have h3 : Function.Injective (LinearMap.lTensor N g) :=

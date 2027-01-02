@@ -72,7 +72,6 @@ theorem exists_dead_cycle_with_component (t : Table p ι₀ ι k O) {π : A →+
   have capCh : ∀ c, IsChainMapMod 𝔟 (capDeg c) (Φ.capB c) := fun c => (laws.cap_isChainMap c).1
   have two := inj_two_unit (k := k) (O := O) (π := π) (f := f) odd chk ker sec
   set U := Finset.univ.erase a.succ with hU
-  have hSU : S ⊆ U := fun x hx => Finset.mem_erase.2 ⟨fun e => hS (e ▸ hx), Finset.mem_univ _⟩
   set μ : List (Cap r) := (U \ S).sort.map some
   set L : List (Cap r) := ((List.finRange (r + 1)).filter (· ≠ a.succ)).map some
   have hdμ : deg μ = (U \ S).card := surj_deg_sort _

@@ -58,7 +58,6 @@ theorem exists_holomorphicChart_weaklySpecial : A3 := by
   let E : (Fin (md 𝔩 τ₀) → ℂ) →ₗ[ℂ] Pt g := (slice 𝔩 τ₀).subtype ∘ₗ b.equivFun.symm.toLinearMap
   let E' : (Fin (md 𝔩 τ₀) → ℂ) →L[ℂ] (Fin g → Fin g → ℂ) :=
     LinearMap.toContinuousLinearMap ((Matrix.ofLinearEquiv ℂ).symm.toLinearMap ∘ₗ E)
-  have hE' : ∀ w, E' w = E w := fun w => rfl
   have hEmem : ∀ w, E w ∈ slice 𝔩 τ₀ := fun w => (b.equivFun.symm w).2
   have hEinj : Function.Injective E := Subtype.val_injective.comp b.equivFun.symm.injective
   have hEcont : Continuous E := E'.continuous

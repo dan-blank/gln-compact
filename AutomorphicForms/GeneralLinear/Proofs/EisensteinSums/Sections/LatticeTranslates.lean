@@ -59,7 +59,6 @@ theorem lat_D (hb : St_bas) (hc : St_cmp) (S : Finset (Pl k)) (M : (Ad k)ˣ) (hM
       simp [this])
   choose LS hLS0 hLS using ex
   have q0 : pinf ∘ L = 0 := funext hL0
-  have q1 : pinf ∘ LS = 0 := funext hLS0
   refine ⟨⟨D.u, D.a, D.d, D.x + LS, D.κ * uni (L - LS)⟩, ⟨?_, ?_, ?_, ?_⟩, ?_, rfl, rfl, ?_⟩
   · intro v hv p
     show pv v (D.x p + LS p) = 0

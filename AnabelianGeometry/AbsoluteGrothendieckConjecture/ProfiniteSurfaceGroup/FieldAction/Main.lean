@@ -17,8 +17,6 @@ theorem ac_iso (hUp : Up_Cut) (malnormal_quotientKernel : Mal_Cut p) (hSub : Sub
     obtain ⟨r, hr⟩ : ∃ r : ℕ, 2 * g + n = r + 2 := ⟨2 * g + n - 2, by omega⟩
     rw [hr, Nat.add_sub_cancel] at hnum
     have e1 : 2 * (g : ℤ) - 2 + n = r := by omega
-    have e2 : ((2 * g1 + n1 : ℕ) : ℤ) = ((U.index * r + 2 : ℕ) : ℤ) := congrArg _ hnum
-    push_cast at e2
     rw [e1]
     linarith
   obtain ⟨af, g2, a1, a2, a3⟩ := hSub (Qb p) π.ker g n x _ U F1 q n1 y cb tb KK _ hA.2.2 m1 hN.1 hq.1 hq.2.1 rfl hL hI

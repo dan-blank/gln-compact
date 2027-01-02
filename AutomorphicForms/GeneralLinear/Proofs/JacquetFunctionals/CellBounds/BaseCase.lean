@@ -79,7 +79,6 @@ theorem base (k2 : St_k2) (k3 : SmoothNormPolynomialGrowth) (L : List CharacterE
   rw [TT, dif_neg h0]
   simp only [norm_mul]
   have g3 := (norm_nonneg _).trans f3
-  have g5 := (norm_nonneg _).trans f5
   refine le_trans ?_ (mul_le_mul_of_nonneg_right (le_abs_self _) B0)
   calc _ ≤ Real.exp ((‖(L.getD n 0).2‖ + R) * (dd 𝕜 * Real.log (1 + n * r ^ 2))) * Real.exp (‖-(n : ℂ) / 2‖ * (dd 𝕜 * Real.log (1 + n * r ^ 2))) *
         (A * (1 + r) ^ rr * B) * Real.exp (‖(1 / 2 : ℂ)‖ * (dd 𝕜 * Real.log (n.factorial * (1 + r) ^ n))) * K4 := by gcongr

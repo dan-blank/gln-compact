@@ -269,8 +269,6 @@ theorem axLemmaFiniteGaloisStep_thm {S : W4Base p Cp G} (D : LeafData S) : AxLem
     (fun h => hk0 (Subtype.ext h))
   refine ⟨f, hf, hf0, (u : S.Ainf) * k', mul_mem huA hk', ?_⟩
   have hk'T : k' ∈ S.A n ⊤ := S.levelAlgebra_mono_subfield n le_top hk'
-  have hyT : y ∈ S.A n ⊤ := hDrA hyD
-  have hM : 0 ≤ max ((p : ℝ) ^ 2 * δ) η := le_max_of_le_right hη.le
   have hku' : S.snorm ((k : S.Ainf) * y - u) ≤ S.snorm (k : S.Ainf) * max ((p : ℝ) ^ 2 * δ) η :=
     hku
   have hxT : (k : S.Ainf) * y - u ∈ S.A n ⊤ := hDrT (k * ⟨y, hyD⟩ - u)

@@ -62,7 +62,6 @@ theorem bd_f (i : Fin n) : bd θ θ (fM (kv v) i) := fun I J => by
     simp
   · simpa using (qp hq _).le
 theorem bd_e (i : Fin n) : bd θ (-θ) (eM (kv v) i) := fun I J => by
-  have := bd_f hq (θ := θ) i J I
   rw [eM, Matrix.transpose_apply]
   simp only [fM, of_apply, Equiv.symm_apply_apply]
   split_ifs with h

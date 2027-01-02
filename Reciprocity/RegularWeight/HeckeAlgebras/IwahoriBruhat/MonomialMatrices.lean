@@ -207,7 +207,6 @@ theorem rho_inv : (rho n)⁻¹ = finRotate (n + 1) := by
 theorem rho_val (i : Fin (n + 1)) : (rho n i : ℕ) = if (i : ℕ) = 0 then n else (i : ℕ) - 1 := by
   have h := fr_val (rho n i)
   rw [rho, Equiv.apply_symm_apply] at h
-  have h2 := ((finRotate (n + 1)).symm i).isLt
   rw [rho]
   split_ifs at h with h3 <;> split_ifs with h4 <;> omega
 
@@ -229,11 +228,10 @@ variable (L) in
 theorem tau_nrm {g : GL (Fin (n + 1)) K} (hg : g ∈ iwahoriSubgroup L (n + 1)) : tau L n * g * (tau L n)⁻¹ ∈ iwahoriSubgroup L (n + 1) := by
   refine nrm L _ _ (fun a b hab => ?_) (fun a b hab => ?_) hg
   · rw [rho_inv, Fin.lt_def, fr_val, fr_val] at hab
-    have hb := b.isLt; have ha := a.isLt
     simp only [lastCoordinateExponent, Fin.lt_def]
     split_ifs at hab ⊢ <;> omega
   · rw [rho_inv, Fin.lt_def, fr_val, fr_val] at hab
-    have hb := b.isLt; have ha := a.isLt
+    have ha := a.isLt
     simp only [lastCoordinateExponent, Fin.lt_def]
     split_ifs at hab ⊢ <;> omega
 
@@ -244,11 +242,9 @@ theorem tau_nrm' {g : GL (Fin (n + 1)) K} (hg : g ∈ iwahoriSubgroup L (n + 1))
   rw [e]
   refine nrm L _ _ (fun a b hab => ?_) (fun a b hab => ?_) hg
   · rw [inv_inv, Fin.lt_def, rho_val, rho_val] at hab
-    have hb := b.isLt; have ha := a.isLt
-    simp only [kT', Fin.lt_def]
+    have hb := b.isLt; simp only [kT', Fin.lt_def]
     split_ifs at hab ⊢ <;> omega
   · rw [inv_inv, Fin.lt_def, rho_val, rho_val] at hab
-    have hb := b.isLt; have ha := a.isLt
     simp only [kT', Fin.lt_def]
     split_ifs at hab ⊢ <;> omega
 

@@ -67,12 +67,12 @@ theorem integral_one_add_block {i : ℕ} {β : Blk n i → K} (h : ∀ p, ‖β 
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (integral_one_matrix a b) (integral_block_of_norm_le_one h a b))
 
 theorem Lw_one_sub_blk {i : ℕ} (β : Blk n i → K) : Lw (1 - blk β) := fun a b hab => by
-  have h1 : ¬(a.val < i ∧ i ≤ b.val) := fun h => by have : b.val < a.val := hab; omega
+  have h1 : ¬(a.val < i ∧ i ≤ b.val) := fun h => by omega
   rw [Matrix.sub_apply, Matrix.one_apply_ne (ne_of_gt hab)]
   simp [blk, h1]
 
 theorem lowerSmall_one_add_block {i : ℕ} (β : Blk n i → K) : Lw (1 + blk β) := fun a b hab => by
-  have h1 : ¬(a.val < i ∧ i ≤ b.val) := fun h => by have : b.val < a.val := hab; omega
+  have h1 : ¬(a.val < i ∧ i ≤ b.val) := fun h => by omega
   rw [Matrix.add_apply, Matrix.one_apply_ne (ne_of_gt hab)]
   simp [blk, h1]
 

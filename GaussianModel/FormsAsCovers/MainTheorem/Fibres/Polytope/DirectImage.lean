@@ -49,7 +49,7 @@ set_option maxHeartbeats 800000 in
 theorem IsSlim.exists_image {Y : X'.Over} {E : Y.Cx H'} {ω} (slim : IsSlim h' κ ω E) (rate : κ ∈ Set.Ioc 0 1) (fine : IsFine ∅ h' E) (f : X.Hom X' pull)
     (dom : pull H.1 ∈ Deg H') (am : IsAmple (X.self.all.rich H) h) (le : IsConvex (h'.1 - pull h.1)) : ∃ F : (f.under Y).Cx H, F.obj.chi = E.obj.chi ∘ f.isPull.deg dom ∧
       IsFine ∅ h F ∧ Transport.size h F ≤ (d + 1) * cost d' d * Transport.size h' E ∧ IsSlim h κ ((2 + cost d 1) * 2 * ((d + 1) * cost d' d * ((1 + cost d' 1) * ω))) F := by
-  have c₁ := cost_twist_constant_pos d' d; have c₂ := cost_twist_constant_pos d 1; have c₃ := cost_twist_constant_pos d' 1
+  have c₁ := cost_twist_constant_pos d' d; have c₃ := cost_twist_constant_pos d' 1
   replace am : IsAmple ((f.under Y).all.rich H) h := am
   let φ := (f.same Y).map dom
   obtain ⟨F, rows, iso⟩ : ∃ F : (f.under Y).Cx H, (∀ a, F.obj.hl a = E.obj.hl (f.isPull.deg dom a)) ∧ _ := exists_direct am ((f.same Y).isProper dom).axes E

@@ -87,11 +87,11 @@ theorem chg (L : LF τ d Kp) {H : (𝕀 → K) → ℝ≥0∞} (hH : Measurable 
   have a2 := uni.tri L (fun p : 𝕀 => p.1.val + p.2.val) c2_meas f2_meas (fun p z => by unfold c2; split_ifs; exacts [nz_ne _, one_ne_zero])
     (fun p x y h => by
       unfold c2; split_ifs with h1
-      · rw [h (p.2, p.2) (by have : p.2.val < p.1.val := h1; simp only; omega)]
+      · rw [h (p.2, p.2) (by simp only; omega)]
       · rfl)
     (fun p x y h => Finset.sum_congr rfl fun k _ => by
       split_ifs with h1
-      · rw [h (p.1, k) (by have : k.val < p.2.val := h1.2; simp only; omega), h (k, p.2) (by have : k.val < p.1.val := h1.1; simp only; omega)]
+      · rw [h (p.1, k) (by simp only; omega), h (k, p.2) (by simp only; omega)]
       · rfl) hH
   have a1 := uni.tri L (fun p : 𝕀 => if p.1 = p.2 then 0 else 1) (φ := fun _ _ => 0) c1_meas (fun _ => measurable_const)
     (fun p z => by unfold c1; split_ifs; exacts [nz_ne _, one_ne_zero])

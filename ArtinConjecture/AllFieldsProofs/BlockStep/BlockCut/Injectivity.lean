@@ -265,7 +265,6 @@ theorem cut_inj (t : Table p ι₀ ι k O) {π : A →+* O} {ϖ : A} {f : k → 
     (fun c => (const _ (Or.inr ⟨f c, Set.mem_insert_of_mem _ ⟨c, rfl⟩, rfl⟩)).1) t.e
   have ρdef : ∀ j (v : Y.E.X j), ((1 - σ * DegreewiseAddEnd.of (s • 1) : DegreewiseAddEnd Y.E)) j v = v - σ j (s • v) := fun j v => rfl
   have γτdef : ∀ j (v : Y.E.X j), ((DegreewiseAddEnd.of (γ • 1) * τ : DegreewiseAddEnd Y.E)) j v = γ • τ j v := fun j v => rfl
-  have eofdef : ∀ j (v : Y.E.X j), DegreewiseAddEnd.of eE j v = app eE j v := fun j v => rfl
   have ρbdy : ∀ {j} {v : Y.E.X j}, v ∈ boundary₂ Y.E 𝔟 j → ((1 - σ * DegreewiseAddEnd.of (s • 1) : DegreewiseAddEnd Y.E)) j v ∈ boundary₂ Y.E 𝔟 j := by
     intro j v hv
     rw [ρdef]

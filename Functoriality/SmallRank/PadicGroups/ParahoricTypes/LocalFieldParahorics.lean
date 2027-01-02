@@ -623,8 +623,6 @@ theorem h2b (n : ℕ) (hn : n ≤ a) (hq : (dq (Valued.v : Valuation (Fv v) ℤ�
     refine (mem_cosetOrbitFinset (finite_parahoric_quotient_inter _ _ _) _).2 ⟨pw σ, pw_mem_Pb_b2_of_preserves_lastS hB, ?_⟩
     rw [MulAction.Quotient.smul_mk, smul_eq_mul, pw_mul_diagonalPowerOnSet ϖ σ S _ hσ, QuotientGroup.eq]
     simpa using (P.inv_mem (pw_mem_Pb_b2_of_preserves_lastS hB))
-  have hv : ∀ k : ℤ, Valued.v (((ϖ ^ k : (Fv v)ˣ) : Fv v)) = WithZero.exp (-k) := fun k => by
-    rw [Units.val_zpow_eq_zpow_val, map_zpow₀, hϖ, ← WithZero.exp_zsmul]; congr 1; simp
   have inj : Set.InjOn (fun S => ((diagonalPowerOnSet ϖ S : Gv v a) : Gv v a ⧸ P))
       ((lastIndices a n).powersetCard j : Finset (Finset (Fin a))) := by
     intro S _ S' _ e

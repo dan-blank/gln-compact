@@ -133,7 +133,6 @@ theorem linear_of_nonneg (g : ℝ≥0 →+ ℝ) (pos : ∀ s, 0 ≤ g s) (s : �
   have x := mono ((mul_one _).trans_le a); have y := mono (b.trans (mul_one _).ge)
   simp only [nat] at x y
   rw [← NNReal.coe_le_coe] at a b; rw [nsmul_eq_mul] at l; push_cast at a b y
-  have := pos 1
   refine abs_sub_le_iff.2 ⟨?_, ?_⟩ <;> refine (lt_of_mul_lt_mul_left ?_ n.cast_nonneg).le <;> nlinarith
 
 variable (A) in

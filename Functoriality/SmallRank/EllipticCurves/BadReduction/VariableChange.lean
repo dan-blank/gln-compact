@@ -125,7 +125,6 @@ theorem vc_int {W : WeierstrassCurve F} {C : VariableChange F} (h₀ : EllipticT
     · rw [e]; field_simp; ring
   have ht : v C.t ≤ 1 := by
     have e := variableChange_a₆ W C; rw [iu] at e
-    have := h₀.a₁; have := h₀.a₂; have := h₀.a₃; have := h₀.a₄; have := h₀.a₆
     refine int2 v (c1 := W.a₃ + C.r * W.a₁)
       (c0 := u ^ 6 * (C • W).a₆ - W.a₆ - C.r * W.a₄ - C.r ^ 2 * W.a₂ - C.r ^ 3) ?_ ?_ ?_
     · exact add_mem h₀.a₃ (mul_mem rI h₀.a₁)

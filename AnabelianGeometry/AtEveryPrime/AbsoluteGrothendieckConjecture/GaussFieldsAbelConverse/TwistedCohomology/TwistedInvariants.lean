@@ -70,7 +70,6 @@ theorem axFixedFieldsTwistedInvariants_of_restriction_atEveryPrime (hR : Restric
     obtain ⟨a, ha⟩ := (A.memIffMemRangeEmbedding _).1 (h1 i).1
     obtain ⟨h3, h4, -⟩ := hC.2.1 c hcF
     obtain ⟨z, hz⟩ := (A.memIffMemRangeEmbedding _).1 (h3 i).1
-    have ha0 : a ≠ 0 := fun h => hi (by rw [← ha, h, map_zero])
     have key : ∀ u ∈ restrictionImageSubgroup A res V, u • (z / a) - z / a = (rankOneBaseCp p).ι (l u) := by
       rintro u ⟨hu, σ, rfl⟩
       have e1 := coord_const_mul_aut A hres hC σ 1 S.FF.one_mem i
@@ -86,7 +85,6 @@ theorem axFixedFieldsTwistedInvariants_of_restriction_atEveryPrime (hR : Restric
           simpa only [add_mul, mul_assoc] using h4.add (h2.mul_left _)
       apply A.io.injective
       change A.io ((res σ : padicInertiaSubgroup p) • (z / a) - z / a) = A.io ((rankOneBaseCp p).ι (l (res σ)))
-      have hia : A.io a ≠ 0 := by rwa [ha]
       rw [map_sub, ← hres, map_div₀, map_div₀, rankOneBaseCp_iota, hz, ha, ← e1, ← e2, e3]
       field_simp
       ring

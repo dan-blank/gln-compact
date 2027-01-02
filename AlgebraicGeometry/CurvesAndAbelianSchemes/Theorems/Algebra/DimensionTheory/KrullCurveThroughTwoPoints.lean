@@ -107,12 +107,6 @@ theorem mem_adjoin_simple_of_isSeparable_of_transcendental [Infinite F]
     change aeval t (p.map φ) = aeval t p
     rw [aeval_def, eval₂_map, hcompRing, ← aeval_def]
   have hιM_inj : Function.Injective ιM := transcendental_iff_injective.mp ht
-  have htF : Transcendental F t := by
-    rw [transcendental_iff_injective]
-    intro p q hpq
-    have : ιM (p.map φ) = ιM (q.map φ) := by rw [hcomp, hcomp]; exact hpq
-    exact Polynomial.map_injective φ φ.injective (hιM_inj this)
-  have hιF_inj : Function.Injective ιF := transcendental_iff_injective.mp htF
   have hιF_mem : ∀ p : F[X], ιF p ∈ Ft := fun p =>
     algebra_adjoin_le_adjoin F {t} (aeval_mem_adjoin_singleton F t)
 
@@ -1466,7 +1460,6 @@ theorem algebraicIndependent_ratio (k : Type u) [Field k] {L : Type*} [Field L] 
     have halg : IsAlgebraic k (τ i) := by
       rw [sub_eq_zero] at h; rw [h]; exact isAlgebraic_algebraMap c
     exact hτ.transcendental i halg
-  have hD0 : D ≠ 0 := mul_ne_zero (hne 0 a₁) (hne 0 b₁)
   have hN0 : N ≠ 0 := mul_ne_zero (hne 1 a₂) (hne 1 b₂)
   have hv0 : v ≠ 0 := by
     intro h; rw [h, zero_mul] at hv; exact hN0 hv.symm

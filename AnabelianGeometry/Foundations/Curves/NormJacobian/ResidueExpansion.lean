@@ -45,7 +45,7 @@ theorem order_expansion_eq_one_of_isUnif (V : HPlace k F) (t : F) (φ : F →ₐ
     (hφ : IsLaurentExpansionAt V t φ) (x : F) (hx : IsUnif V x) : (φ x).order = 1 := by
   have ht := hφ.1
   have ht0 : t ≠ 0 := by rintro rfl; exact absurd ht (by
-    intro h; have := h.2; exact (Voc_unif_ne_zero V h) (by simp))
+    intro h; exact (Voc_unif_ne_zero V h) (by simp))
   have hxt : V.1.valuation x = V.1.valuation t := le_antisymm (ht.2 x hx.1) (hx.2 t ht.1)
   have hu : V.1.valuation (x / t) = 1 := by
     rw [map_div₀, hxt, div_self (Voc_unif_ne_zero V ht)]

@@ -14,7 +14,7 @@ theorem uM_blockTriangular (n : ℕ) (z : x.K) : (uM n z).BlockTriangular id := 
   simp only [id] at h
   simp only [uM, of_apply]
   rw [if_neg (fun e => by subst e; exact lt_irrefl _ h), if_neg (fun e => by
-    have := Fin.lt_def.1 h; omega)]
+    omega)]
 
 theorem det_uM_ne_zero (n : ℕ) (z : x.K) : (uM n z).det ≠ 0 := by
   rw [det_of_isUpperTriangular (uM_blockTriangular n z)]

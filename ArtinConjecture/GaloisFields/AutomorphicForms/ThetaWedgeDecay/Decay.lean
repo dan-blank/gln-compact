@@ -34,7 +34,6 @@ theorem dec (hD : ArtinGalois.OmegaClosedThetaDecay.ThD) (hP : PullbackHasSum) {
   have hrx : r • x' ∈ X.cone := smul_cone X hr (hCc hx')
   have hm0 : 0 ≤ min r r⁻¹ := le_min hr.le (inv_nonneg.2 hr.le)
   have hab := absorb hr M (Fintype.card X.ι + 1) (X.q + 2)
-  have hW0 : 0 ≤ ∏ s, ‖W s‖ := Finset.prod_nonneg fun _ _ => norm_nonneg _
   have hT : ∀ τ d s t, ‖ThetaWedgeTerm X P φ η a a' x W τ d s t (r • x')‖ ≤
         2 * ‖(cst X)⁻¹‖ * cη * cθ s t * (min r r⁻¹ ^ M * ∏ s, ‖W s‖) ∧
       DifferentiableAt ℝ (ThetaWedgeTerm X P φ η a a' x W τ d s t) (r • x') ∧

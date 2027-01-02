@@ -22,8 +22,6 @@ theorem main : AdelicAnalysis.St_bas → ClassicalHecke.RatFinitePlacesPrimes �
   intro _ hq3a hq3 htmL hpick hmu n N χ τ e M s Φ φ hs hsp hΦ hx
   have hT0 : ∀ m, Tm χ m (0 : GL (Fin (n + 1)) ℝ → ℂ) = 0 := by
     intro m
-    have h := (htmL n N χ m).1 1 0 0
-    simp only [smul_zero, add_zero, one_smul] at h
     have h2 := (htmL n N χ m).1 1 0 (0 : GL (Fin (n + 1)) ℝ → ℂ)
     simp only [smul_zero, zero_add, one_smul] at h2
     exact left_eq_add.1 h2

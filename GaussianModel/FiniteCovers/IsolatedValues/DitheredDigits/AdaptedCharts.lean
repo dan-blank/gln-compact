@@ -172,7 +172,6 @@ theorem falls_offset {l l' : ι} (ne : l ≠ l') {α : Type} {ρ : Ω → α} (b
         M.pair_flag_of_factors (rest m (by tauto) (by tauto))]
       simp
   have e1 : pair (F.q (Pi.single l 1)) (F.q (c + Pi.single l 1)) = ent (k l) := by simp [F.pair_eq, Pi.single_apply, c]
-  have e2 : pair (F.q c) (F.q (Pi.single l 1)) = 0 := by simp [F.pair_eq, Pi.single_apply, c]
   have key : F.q (c + Pi.single l 1) + M.neg ρ = F.q c := by
     apply eq_of_le_pair
     have a := pair_add_pair_nonpos opp (F.q (c + Pi.single l 1))

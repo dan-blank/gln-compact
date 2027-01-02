@@ -11,7 +11,6 @@ theorem unitriangular_blockUnipotent {i : ℕ} (z : RamanujanSelberg.Blk (m + 1)
   show (1 + RamanujanSelberg.blk z) a b = _
   rw [Matrix.add_apply, RamanujanSelberg.blk, of_apply, dif_neg, add_zero]
   rintro ⟨h1, h2⟩
-  have := Fin.le_def.1 hab
   omega
 
 def sp (i : Fin m) : RamanujanSelberg.Blk (m + 1) (i.val + 1) := ⟨(i.castSucc, i.succ), by simp, by simp⟩

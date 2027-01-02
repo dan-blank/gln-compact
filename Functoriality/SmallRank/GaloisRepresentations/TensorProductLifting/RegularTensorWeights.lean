@@ -71,8 +71,7 @@ theorem regularAlgebraic_of_injective {K : Fld} [NumberField K] {n k : ℕ} (hn 
     rw [Finset.map_val] at h1
     exact h1.trans rfl
   refine ⟨fun _ i => -(f i) - ((k : ℤ) - i), fun τ => ⟨fun a b hab => ?_, ?_⟩⟩
-  · have hg := strict_gap f f.strictMono (b.val - a.val) a b (by have : a.val ≤ b.val := hab; omega)
-    have : a.val ≤ b.val := hab
+  · have hg := strict_gap f f.strictMono (b.val - a.val) a b (by omega)
     have e : ((b.val - a.val : ℕ) : ℤ) = (b.val : ℤ) - a.val := by omega
     rw [e] at hg
     dsimp only
@@ -111,22 +110,15 @@ theorem regularAlgebraic_of_sumM_apM {K : Fld} [NumberField K] {m m' u u' : ℕ}
   · intro s t hst
     have i1 := (e s).1.isLt
     have i2 := (e t).1.isLt
-    have j1 := (e s).2.isLt
-    have j2 := (e t).2.isLt
     have hst' : (u : ℤ) * (((e s).1.val : ℤ) - (e t).1.val) = (u' : ℤ) * (((e t).2.val : ℤ) - (e s).2.val) := by
       simp only [x] at hst; linarith
     have hu' : (0 : ℤ) < u := by exact_mod_cast hu
-    have hmu : (m : ℤ) * u ≤ u' := by exact_mod_cast h
-    have b1 : ((e s).1.val : ℤ) - (e t).1.val < m := by omega
-    have b2 : -(m : ℤ) < ((e s).1.val : ℤ) - (e t).1.val := by omega
     have hj : (e s).2 = (e t).2 := by
       by_contra ne
       have ne' : ((e t).2.val : ℤ) - (e s).2.val ≠ 0 := fun z => ne (Fin.ext (by omega))
       rcases lt_or_gt_of_ne ne' with c | c
-      · have : ((e t).2.val : ℤ) - (e s).2.val ≤ -1 := by omega
-        nlinarith
-      · have : 1 ≤ ((e t).2.val : ℤ) - (e s).2.val := by omega
-        nlinarith
+      · nlinarith
+      · nlinarith
     have hi' : (e s).1 = (e t).1 := by
       rw [hj, sub_self, mul_zero] at hst'
       have := (mul_eq_zero.1 hst').resolve_left hu'.ne'

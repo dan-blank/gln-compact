@@ -42,7 +42,6 @@ theorem a2PerOf_holds : T.A2PerOf := by
   lift M₀ to ℕ using hM₀.le
   have hM₀' : 0 < M₀ := by exact_mod_cast hM₀
   obtain ⟨s, hsm, hsS, hsU⟩ := hDir Rank.r hr
-  have hc' : Fintype.card X'.Lc.V = Fintype.card X.Lc.V := Fintype.card_congr eV
   have hd' : ∀ v, 0 < X'.Lc.d v := fun v => (hRel.d v) ▸ hd _
   have hcard' : ∀ v, (Rank.r ^ 2 + 4) * X'.Lc.d v ≤ ∑ v', X'.Lc.d v' := fun v => by
     rw [hRel.d v, Finset.sum_congr rfl fun v' _ => hRel.d v', Equiv.sum_comp eV (fun w => X.Lc.d w)]
@@ -84,7 +83,6 @@ theorem a2PerOf_holds : T.A2PerOf := by
           (Finset.mem_univ e'))
     have b1 := b (e, false) i
     have b2 := b (e, true) k
-    have hh : (0 : ℤ) ≤ X'.h := by positivity
     simp only [shJ, j₀] at hj ⊢
     simp only [Bool.false_eq_true, if_false, if_true]
     rw [abs_le] at b1 b2

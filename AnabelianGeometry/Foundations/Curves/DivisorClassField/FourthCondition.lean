@@ -76,7 +76,6 @@ theorem divisorClassFieldFourthClause_of_Ac (hAc : PlaceDivisorThirdStatement) :
       omega
     have hEE := DivisorFromRiemannRochSpace.det hF hg (hdeg E r hEd hr) (hdeg E' r' hEd' hr') hU2
     have hEE' : E = E' := by
-      have := congrArg (fun D => C.nInf (3 * (C.g : ℤ)) - D) hEE
       simpa using hEE
     have hrr : r = r' := by
       have : (r : ℤ) = r' := by rw [← hEd, ← hEd', hEE']

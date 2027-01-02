@@ -244,7 +244,6 @@ variable {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime] {S : F
 
 theorem abs_abs_sub_two_mul_le_four_mul_sq (j : ℕ) (u : ℤ) (hn : 0 < n) (h1 : (j : ℤ) ≤ |u|) (h2 : |u| ≤ j + n) (v : ℤ)
     (hv : v = (n : ℤ) + 2 * u + 1 ∨ v = (n : ℤ) + 2 * u - 1) : |(|v| - 2 * (j : ℤ))| ≤ 4 * (n : ℤ) ^ 2 := by
-  have hn1 : (1 : ℤ) ≤ n := by exact_mod_cast hn
   have hsq : 3 * (n : ℤ) + 1 ≤ 4 * (n : ℤ) ^ 2 := by nlinarith
   rw [abs_le]
   rcases abs_cases u with ⟨hu, hu0⟩ | ⟨hu, hu0⟩ <;> rw [hu] at h1 h2 <;>
@@ -724,7 +723,6 @@ theorem norm_phi_al_le_one {b c : ℕ} {p : ℕ} {S : Finset (Pl F)} {a : Pl F} 
   have t1 : ‖phi w (θ v.1 v.2)‖ = _ := (hθ v.1 v.2).2.2 w hw
   have t2 : ‖phi w (θ u.1 u.2)‖ = _ := (hθ u.1 u.2).2.2 w hw
   rw [norm_phi_al, t1, t2]
-  have n1 := norm_nonneg (phi w (x₁.val u.1 v.1))
   have n2 := norm_nonneg (phi w ((x₂⁻¹).val v.2 u.2))
   unfold req
   by_cases hwa : w = a ∨ w = cP a
@@ -762,7 +760,6 @@ theorem norm_al_sub_ite_le {b c : ℕ} {p : ℕ} {S : Finset (Pl F)} {a : Pl F} 
   have ht : ∀ i j, ‖phi w (θ i j)‖ = 1 := fun i j => by
     have t : ‖phi w (θ i j)‖ = _ := (hθ i j).2.2 w hw
     rw [t]; unfold req; simp [if_neg hn]
-  have hθ0 : ∀ i j, phi w (θ i j) ≠ 0 := fun i j h => by have := ht i j; rw [h, norm_zero] at this; exact zero_ne_one this
   have E1 := lev_small h₁ (hp hw) u.1 v.1
   have E2 := lev_small h₂' (hp hw) v.2 u.2
   have I1 := lev_int h₁ (hp hw) u.1 v.1

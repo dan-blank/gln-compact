@@ -109,8 +109,7 @@ theorem exists_light (leg : a = F.leg₁ ∨ a = F.leg₂) (e : ∀ A : F.lin.Su
     Sys.over_sys.2 ⟨?_, trivial, by rw [Emb.excess_hom_eq]; linarith⟩, (Finset.sum_le_card_nsmul _ _ (2 * (ξ.exp + 1) * t) fun H m => ?_).trans ?_⟩
   · rw [← O.range_V, flows_const s s' (Volume.const_range ..), ← O.ker_e]; exact congrArg _ (Op.ker_map ..).symm
   · rw [← O.range_V, flows_const s s' (Volume.const_range ..)]; exact Volume.const_range ..
-  · have z : (0 : ℝ) < t := mod_cast z
-    have μ : (P.J.map (F.incl.toPartialFieldEmb ⊤)).μ i = (P.on a).μ i := by simp [Jets.μ]
+  · have μ : (P.J.map (F.incl.toPartialFieldEmb ⊤)).μ i = (P.on a).μ i := by simp [Jets.μ]
     rw [μ] at light
     have := tiltHt_legs (F.hasSize_flow (X := P.J.V t ⊓ P.J.K i 0) (by rw [inf_comm, F.incl.map_inf]; exact light) ξ) (by positivity) H m
     rw [H.tilt_sys trivial trivial, ← H.emb.map_inf trivial trivial, Emb.excess_hom_eq, div_le_iff₀ (by linarith)]

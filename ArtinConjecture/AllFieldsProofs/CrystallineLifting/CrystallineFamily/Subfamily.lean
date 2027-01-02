@@ -121,7 +121,6 @@ theorem sub {E E' : PField p} [FiniteDimensional ℚ_[p] E] (le : E ≤ E') (B :
   let i : (MvPowerSeries S (IntegerSubring₂ E) ⧸ Q) →+* B := RingHom.kerLift (F S).toRingHom
   have inj : Function.Injective i := RingHom.kerLift_injective _
   have surj := Ideal.Quotient.mk_surjective (I := Q)
-  have hi : ∀ h, i (Ideal.Quotient.mk Q h) = F S h := fun h => rfl
   have : CA.IsCNL (MvPowerSeries S (IntegerSubring₂ E)) := { isAdicComplete := CA.isAdicComplete_mvPowerSeries _ }
   have := CA.isCNL_of_surjective_of_nontrivial _ surj
   have := IsLocalHom.of_surjective _ surj

@@ -343,7 +343,6 @@ theorem rt_lD_eq_lD_conj (X : Matrix ι ι 𝕜) (k : GL ι 𝕜) : rt k (lD X f
   funext fun g => by simp only [rt, lieDerivativeAlong, expG_conj]; simp [mul_assoc]
 theorem lie_span {A : Set (GL ι 𝕜 → ℂ)} (h : ∀ f ∈ A, SmoothG f) {W : Submodule ℂ (GL ι 𝕜 → ℂ)} {X}
     (h' : ∀ f ∈ A, lD X f ∈ W) : ∀ f ∈ Submodule.span ℂ A, lD X f ∈ W := fun f hf => by
-  have le : Submodule.span ℂ A ≤ SmS 𝕜 ι := Submodule.span_le.2 h
   have : Submodule.span ℂ A ≤ (W.comap (lL X)).map (SmS 𝕜 ι).subtype :=
     Submodule.span_le.2 fun f hf => ⟨⟨f, h f hf⟩, h' f hf, rfl⟩
   obtain ⟨g, a, rfl⟩ := this hf

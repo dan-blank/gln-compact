@@ -64,12 +64,8 @@ private lemma mem_HS_of_sz {v : SymmetricCoordinateSpace g} {X : ℝ} (hX : 0 < 
 
 private lemma sz_add_smul {v z : SymmetricCoordinateSpace g} {X : ℝ} {t : ℂ} (hX : 1 ≤ X) (hv : IsSiegelSizeBounded v X)
     (ht : ‖t‖ * (X * ((2 * g + 2) * ‖z‖ + 1)) ≤ 1) : IsSiegelSizeBounded (v + t • z) (2 * X) := by
-  have hX0 : 0 ≤ X := zero_le_one.trans hX
   have htX : 0 ≤ ‖t‖ * X := by positivity
   have ha : 0 ≤ ‖t‖ * ‖z‖ := by positivity
-  have hε : ‖t‖ * ‖z‖ * X * (2 * g + 2) ≤ 1 := by
-    have : 0 ≤ ‖t‖ * X * ((2 * g + 2) * ‖z‖) := by positivity
-    nlinarith
   refine ⟨fun p => ?_, fun m => ?_⟩
   · have hp : ‖t‖ * ‖z p‖ ≤ ‖t‖ * ‖z‖ := mul_le_mul_of_nonneg_left (norm_le_pi_norm z p) (norm_nonneg t)
     have ha' : ‖t‖ * ‖z‖ ≤ X := by
@@ -143,7 +139,6 @@ private lemma IsHolomorphicModerateGrowth.fderiv {F : SymmetricCoordinateSpace g
   refine ⟨fun v hv =>
     ((ContinuousLinearMap.apply ℂ ℂ z).analyticAt _).comp (hF.1.fderiv v hv), C * 2 ^ n * K, n + 1,
     fun v hv X hX hs => ?_⟩
-  have hX0 : 0 < X := zero_lt_one.trans_le hX
   set r : ℝ := 1 / (X * K) with hr_def
   have hr : 0 < r := by positivity
   have hmem : ∀ t ∈ closedBall (0 : ℂ) r, IsSiegelSizeBounded (v + t • z) (2 * X) ∧ v + t • z ∈ HS g := by

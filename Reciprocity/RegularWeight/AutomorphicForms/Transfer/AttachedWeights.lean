@@ -1040,7 +1040,6 @@ theorem step (T : SharedTransferHypotheses) {M N : Fld} [iM : NumberField M] (ι
     have := ((cmS.2 mt₁).2.2.2.2.2.1 {φ'} T' (-e₁) χq⁻¹ dinv.1 (dinv.2.2.2 unrχM') mtφ').mp hT'
     rwa [CharacterWeightRegularity.gen_tw, CharacterWeightRegularity.tw_inv, ← sub_eq_add_neg] at this
   have rs₁ := (laws.bas N niceN s₁).1
-  have rφ' := bφ'.1
   have hT0 : T' ≠ 0 := by
     intro h
     have := tc.1

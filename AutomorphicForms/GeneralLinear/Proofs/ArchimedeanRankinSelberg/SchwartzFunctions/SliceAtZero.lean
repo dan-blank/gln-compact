@@ -51,7 +51,6 @@ theorem main : FourBlockAssemblyMeasure → OpenCellBlockIdentities → Schwartz
     rw [Prod.dist_eq]
     exact max_le (le_max_right _ _) ((le_max_right _ _).trans (le_max_left _ _))
   let X : 𝓢(MA × MD, ℂ) := SchwartzMap.compCLMOfAntilipschitz ℂ Jm.hasTemperateGrowth ha Φ1
-  have hX : ∀ A D, X (A, D) = Φ1 ((0, D), A) := fun _ _ => rfl
   refine ⟨X, fun p => ?_, fun p => ?_⟩
   · have : (fun u => Ψ (cL p.1 u 0 p.2)) = fun u => Φ0 (((0, p.2), p.1), u) := funext fun u => by rw [cL0 hcalg, h0]
     rw [this]

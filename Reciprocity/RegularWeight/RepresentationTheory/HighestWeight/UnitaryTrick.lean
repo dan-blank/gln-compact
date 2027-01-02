@@ -55,7 +55,6 @@ theorem nf_pos {x : Fin d → ℂ} (hx : x ≠ 0) (k : K) : 0 < nf ρ x k := by
     rw [e, mulVec_zero] at this; exact this.symm)
   obtain ⟨c, hc⟩ := Function.ne_iff.1 y0
   exact Finset.sum_pos' (fun _ _ => by positivity) ⟨c, Finset.mem_univ _, by
-    have : ‖(ρ k⁻¹ *ᵥ x) c‖ ≠ 0 := norm_ne_zero_iff.2 hc
     positivity⟩
 theorem Hi_pos (h : ∀ i j, Continuous fun k => ρ k i j) : (AveragedHermitianMatrix μ ρ).PosDef := .of_dotProduct_mulVec_pos (Hi_herm μ) fun x hx => by
   have f1 : star x ⬝ᵥ (AveragedHermitianMatrix μ ρ *ᵥ x) = ∫ k : K, star x ⬝ᵥ (InverseGramMatrix ρ k *ᵥ x) ∂μ := by

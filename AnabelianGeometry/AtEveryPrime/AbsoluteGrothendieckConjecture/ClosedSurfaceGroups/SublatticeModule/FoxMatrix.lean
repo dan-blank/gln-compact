@@ -44,7 +44,6 @@ theorem exists_sublattice_fox_matrix_atEveryPrime {X : CtxAtEveryPrime p} (M M' 
   subst hβ0
   subst hK0d
   have hp : 2 ≤ p := by
-    have h2 := (Fact.out : p.Prime).two_le
     have hne : 2 ≤ p := X.hyp.1.1
     omega
   have hle : M'.V ≤ M.V := fun v hv => ((hV v).1 hv).1

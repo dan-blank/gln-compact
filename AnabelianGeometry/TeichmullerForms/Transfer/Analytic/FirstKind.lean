@@ -136,7 +136,6 @@ theorem locallyIntegrable_of_change {C' : Coordinates F d} (R₁ : AffineModel C
 theorem mem_span_topForms (hW : IsSmoothLevel W t) (hR : R.IsModelOf W) (he : IsFree W t e) (heR : e ⊆ R.ring)
     {h : R.domain ι → ℂ} (hh : ∀ p, SmoothAt ℂ h p) (hi : Integrable fun p => ‖h p‖ ^ 2 / size e p ^ 2) :
     h ∈ Submodule.span ℂ (value '' (C.topForms e ∩ R.ring : Set F)) := by
-  have ht := hW.isLinearSystem
   obtain ⟨B, -, hB, H⟩ := exists_finite_span (ι := ι) he.1 heR
   obtain ⟨n, c, f, hc, hf, hsum⟩ := exists_independent_sum (V := R.ring.toSubmodule) le_rfl
     (Submodule.span_mono (image_mono hB) (H h hh hi))

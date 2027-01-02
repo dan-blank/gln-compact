@@ -28,7 +28,7 @@ theorem gap {n : ℕ} (f : Fin n → ℤ) (hf : StrictMono f) :
     simp
   | succ d ih =>
     intro a b h
-    have hb : b.val - 1 < n := by have := b.2; omega
+    have hb : b.val - 1 < n := by omega
     have h1 := ih a ⟨b.val - 1, hb⟩ (by simp only; omega)
     have h2 : f ⟨b.val - 1, hb⟩ < f b := hf (by show b.val - 1 < b.val; omega)
     push_cast
@@ -52,8 +52,7 @@ theorem wt_of {n : ℕ} (l : Multiset ℂ) (hc : l.card = n) (nd : l.Nodup)
     rw [Finset.map_val] at h1
     exact h1.trans (by simp [s, Multiset.toFinset_val, nT.dedup])
   refine ⟨fun i => -(f i) - ((n : ℤ) - 1) + i, fun a b hab => ?_, ?_⟩
-  · have hab' : a.val ≤ b.val := hab
-    have := gap f f.strictMono (b.val - a.val) a b (by omega)
+  · have := gap f f.strictMono (b.val - a.val) a b (by omega)
     have e : ((b.val - a.val : ℕ) : ℤ) = (b.val : ℤ) - a.val := by omega
     rw [e] at this
     dsimp only

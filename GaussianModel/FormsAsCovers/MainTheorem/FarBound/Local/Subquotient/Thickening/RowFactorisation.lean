@@ -79,7 +79,6 @@ theorem eventually_spots [NeZero d] : ∀ᶠ o : ℕ in atTop, ∀ K b : ℕ, �
   refine ⟨C, by omega, fun {P I _ _ X B H ω m δ η} cv large zm lim pδ small pos killer drop => ?_⟩
   have δ0 := NNReal.coe_pos.2 pδ; have H0 := large.nonneg
   have δ1 : δ ≤ 1 := (le_mul_of_one_le_left' (mod_cast by have := NeZero.pos d; omega)).trans small
-  have δ1' : (δ : ℝ) ≤ 1 := δ1
   obtain ⟨𝓣, valid, fixed⟩ := fixed (I := I) (B := B) (τ := C) cv large zm lim δ0 (by rify at l₁; linarith) pos killer drop
   refine ⟨𝓣, valid, fun {wide β F₀} κ cell trades => ?_⟩
   obtain ⟨μ₀, pμ, e, e0, fixed⟩ := fixed κ cell trades

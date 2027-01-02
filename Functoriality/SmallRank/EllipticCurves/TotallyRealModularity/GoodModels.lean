@@ -25,17 +25,14 @@ theorem descend (V V' : WeierstrassCurve R) (hV : IsUnit V.Δ) (hV' : IsUnit V'.
   obtain ⟨e, he⟩ := hV
   obtain ⟨e', he'⟩ := hV'
   have hui : (C.u : K) * ((C.u⁻¹ : Kˣ) : K) = 1 := by simp
-  have ha1 := congrArg WeierstrassCurve.a₁ h
   have ha2 := congrArg WeierstrassCurve.a₂ h
-  have ha3 := congrArg WeierstrassCurve.a₃ h
-  have ha4 := congrArg WeierstrassCurve.a₄ h
   have ha6 := congrArg WeierstrassCurve.a₆ h
   have hb6 := congrArg WeierstrassCurve.b₆ h
   have hb8 := congrArg WeierstrassCurve.b₈ h
   have hD := congrArg WeierstrassCurve.Δ h
   simp only [variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄,
     variableChange_a₆, variableChange_b₆, variableChange_b₈, variableChange_Δ, baseChange,
-    map_a₁, map_a₂, map_a₃, map_a₄, map_a₆, map_b₂, map_b₄, map_b₆, map_b₈, map_Δ] at ha1 ha2 ha3 ha4 ha6 hb6 hb8 hD
+    map_a₁, map_a₂, map_a₃, map_a₄, map_a₆, map_b₂, map_b₄, map_b₆, map_b₈, map_Δ] at ha2 ha6 hb6 hb8 hD
   have hD1 := mul_inv_aux 12 hui hD
   obtain ⟨y1, hy1⟩ : ∃ y, algebraMap R K y = (C.u : K) := by
     apply IsIntegrallyClosed.isIntegral_iff.mp

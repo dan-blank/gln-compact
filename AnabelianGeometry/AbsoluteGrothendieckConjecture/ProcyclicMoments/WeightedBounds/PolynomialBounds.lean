@@ -49,7 +49,6 @@ theorem weightedBound_X_pow (ρ : ℝ) (k : ℕ) : IsWeightedBounded p ρ (P p (
 
 theorem weightedBoundMulXSubC_holds : WeightedBoundMulXSubC p := by
   intro ρ c r g hr hg k
-  have hc := weightedBound_nonneg p hg
   rcases k with _ | k
   · simp only [sub_mul, coeff_sub, coeff_X_mul_zero, coeff_C_mul, zero_sub, norm_neg, norm_mul,
       Nat.cast_zero, zero_mul, P_zero, mul_one]

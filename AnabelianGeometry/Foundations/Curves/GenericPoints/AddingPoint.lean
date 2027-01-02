@@ -59,9 +59,6 @@ theorem finrank_sections_add_point_eq_one (hF : B.IsFunField ka K) {g : ℕ} (hg
     have := Submodule.finrank_mono hle
     omega
   push_cast at r1 r2
-  have h3 : (Module.finrank ka (B.LSp (KK - (Finsupp.single x 1 + D))) : ℤ) <
-      Module.finrank ka (B.LSp (KK - D)) := by exact_mod_cast hlt
-  have h4 : (1 : ℤ) ≤ Module.finrank ka (B.LSp (Finsupp.single x 1 + D)) := by exact_mod_cast hge
   have h5 : (Module.finrank ka (B.LSp (Finsupp.single x 1 + D)) : ℤ) = 1 := by linarith
   exact_mod_cast h5
 

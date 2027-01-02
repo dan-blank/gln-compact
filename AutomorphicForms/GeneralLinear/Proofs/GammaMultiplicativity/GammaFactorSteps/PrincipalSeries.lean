@@ -38,7 +38,6 @@ theorem main : AdelicAnalysis.AdelesLocallyCompact → IwahoriForms.LocalCharact
   haveI : Infinite (Pl k) := hq1.2.1
   have hq : (1 : ℝ) < q v := by linarith [hq1.1 v]
   have hq0 : (0 : ℝ) < q v := by linarith
-  have hqc : (q v : ℂ) ≠ 0 := by exact_mod_cast hq0.ne'
   have hEc : Eigen c := hW.mono fun u ⟨a, _, h, _⟩ => ⟨a, h⟩
   have hEW : ∀ i, Eigen (W.f i) := fun i => hW.mono fun u ⟨_, _, _, _, bb, h, _⟩ => ⟨bb i, h i⟩
   choose θ hθc hθv using fun η : CharactersOfLevelTrivialAt v ϖ t => (hX0 k v ϖ t hLab).2 η⁻¹

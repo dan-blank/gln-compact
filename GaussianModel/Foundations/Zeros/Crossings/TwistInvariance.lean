@@ -177,7 +177,7 @@ theorem twist (d : Disjoint F.sites F'.sites) (d₁ : Disjoint H.sites F.sites) 
   obtain ⟨V, v, mV⟩ : ∃ V, C.Fin V ∧ mass V = w - η := by
     obtain ⟨α, a⟩ := (C.eventually_diagonal one_pos).exists
     exact ⟨_, (a.fin.smul (div_pos (sub_pos.2 lt) a.mass_pos).le).1, by simp [a.mass_pos.ne']⟩
-  have mv := mass_add a.profile v.profile; have mv' := mass_add a'.profile v.profile
+  have mv' := mass_add a'.profile v.profile
   have cl {B} (b : C.Fin B) (m : mass B ≤ w) := close d (fin_add a b) (fin_add a' v) (fin_add a v) (fin_add a' b) (by abel)
     (by linarith [mass_add a.profile b.profile]) l (by linarith [mass_nonneg a'.profile]) l' hη
   obtain ⟨α, ⟨⟨g, sm⟩, em, em'⟩, c₁, c₂⟩ := ((((C.eventually_diagonal one_pos).and (C.eventually_mass_le (ε := η / (1 + η)) (by positivity))).and

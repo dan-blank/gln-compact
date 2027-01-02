@@ -49,7 +49,6 @@ theorem tail_of_moment {L : Type*} [RkLat L] (x : Fil L) (A : ℝ≥0)
     (A * dist x (x.clip A)) ^ 2 ≤ ∫ t, t ^ (2 * 2) ∂x.law := by
   rw [mul_pow, Fil.dist_clip_sq, ← integral_const_mul]
   refine integral_mono_of_nonneg (ae_of_all _ fun t => by positivity) int (ae_of_all _ fun t => ?_)
-  have hA : (0 : ℝ) ≤ A := A.2
   have h : A * max (|t| - A) 0 ≤ t ^ 2 := by
     rw [← sq_abs]
     rcases le_total (|t| - A) 0 with h | h

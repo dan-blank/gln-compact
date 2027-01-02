@@ -77,7 +77,6 @@ theorem shift_eq_zero_iff {g M : ℕ} (hM : 0 < M) (c : Characteristic g M)
   · intro h
     have hM' : (0 : ℝ) < M := by exact_mod_cast hM
     have hlt : ((c.1 j : ℕ) : ℝ) < M := by exact_mod_cast (c.1 j).isLt
-    have h0 : (0 : ℝ) ≤ ((c.1 j : ℕ) : ℝ) := by positivity
     have h' : (n j : ℝ) * M + ((c.1 j : ℕ) : ℝ) = 0 := by
       field_simp at h
       linarith

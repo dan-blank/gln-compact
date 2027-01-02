@@ -24,7 +24,6 @@ theorem farReg (hT : MC.Small T x) (A : FiniteBanachAlgebra C) [IsLocalRing A] {
   let _ := NormedAlgebra.restrictScalars ℚ_[p] (PadicAlgCl p) C
   have hp : p.Prime := Fact.out
   have p1 : (1 : ℝ) < p := by exact_mod_cast hp.one_lt
-  have p0 : (0 : ℝ) < p := zero_lt_one.trans p1
   obtain ⟨M0, hM0⟩ := pt₀.point.bdd
   obtain ⟨M1, ρ1, hρ0, hρ1, hφ⟩ := pt₀.point.comp (algebraMap R (𝕆 R))
   set M : ℝ := max (max M0 M1) 1 with hMdef
@@ -123,7 +122,6 @@ theorem farReg (hT : MC.Small T x) (A : FiniteBanachAlgebra C) [IsLocalRing A] {
       _ ≤ M0 * (p : ℝ)⁻¹ ^ (k + 1) := by
           rw [hpA]; exact mul_le_mul_of_nonneg_right (fB _) (by positivity)
       _ ≤ 1 / 8 := bound2
-  have hs1 : 1 / 2 < ‖s - 1‖ := hy
   have hsne : s - 1 ≠ 0 := norm_pos_iff.1 (by linarith)
   set sA : A := algebraMap C.C A s with hsA
   set tA : A := algebraMap C.C A (s - 1) with htA

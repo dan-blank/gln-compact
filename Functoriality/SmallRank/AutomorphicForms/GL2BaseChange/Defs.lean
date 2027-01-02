@@ -163,8 +163,8 @@ theorem lastBasisVector_eq_appendLast : eL A (j + 1) = AppendLast 0 1 := v_ext (
 theorem embedMatrix_eq_borderedMatrix (g : Matrix (Fin j) (Fin j) A) : LocalHarmonicAnalysis.MirabolicRankinSelberg.upperLeftEmbedMatrix (j + 1) g = BorderedMatrix₄ g 0 0 1 := by
   refine m_ext (fun x y => ?_) (fun x => ?_) (fun y => ?_) ?_
   · simp [LocalHarmonicAnalysis.MirabolicRankinSelberg.upperLeftEmbedMatrix_apply, one_apply, Fin.ext_iff]
-  · simp [LocalHarmonicAnalysis.MirabolicRankinSelberg.upperLeftEmbedMatrix_apply, one_apply, Fin.ext_iff]; intro h; have := x.2; omega
-  · simp [LocalHarmonicAnalysis.MirabolicRankinSelberg.upperLeftEmbedMatrix_apply, one_apply, Fin.ext_iff]; intro h; have := y.2; omega
+  · simp [LocalHarmonicAnalysis.MirabolicRankinSelberg.upperLeftEmbedMatrix_apply, one_apply, Fin.ext_iff]; intro h; omega
+  · simp [LocalHarmonicAnalysis.MirabolicRankinSelberg.upperLeftEmbedMatrix_apply, one_apply, Fin.ext_iff]; intro h; omega
   · simp [LocalHarmonicAnalysis.MirabolicRankinSelberg.upperLeftEmbedMatrix_apply, one_apply, Fin.ext_iff]
 theorem emb_eq (h : GL (Fin j) A) : (LocalHarmonicAnalysis.MirabolicRankinSelberg.emb j.le_succ h).val = BorderedMatrix₄ h.val 0 0 1 := embedMatrix_eq_borderedMatrix _
 theorem emb_inv (h : GL (Fin j) A) : ((LocalHarmonicAnalysis.MirabolicRankinSelberg.emb j.le_succ h)⁻¹).val = BorderedMatrix₄ (h⁻¹).val 0 0 1 := by
@@ -182,8 +182,7 @@ theorem d1_borderedPoint (a b : Aˣ) (p : X A j) : d1 (yd a b p) = a.val := by
 theorem act_embed_borderedPoint (h : GL (Fin j) A) (a b : Aˣ) (p : X A j) :
     act (LocalHarmonicAnalysis.MirabolicRankinSelberg.emb j.le_succ h) (yd a b p) = yd a b (act h p) := by
   refine x_ext ?_ ?_ ?_
-  · have h1 : h.val * (h⁻¹).val = 1 := by rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
-    simp only [act, matrixPart_mk, emb_eq, emb_inv, mt_yd_eq_Bk, borderedMatrix_mul₂, rw_mk, cl_mk]
+  · simp only [act, matrixPart_mk, emb_eq, emb_inv, mt_yd_eq_Bk, borderedMatrix_mul₂, rw_mk, cl_mk]
     simp [Matrix.mul_assoc, mulVec_smul, Matrix.add_mul, Matrix.mul_add, mul_vecMulVec, vecMulVec_mul]
   · simp only [act, rw_mk, row_borderedPoint, emb_eq, appendLast_vecMul_borderedMatrix, cl_mk, matrixPart_mk]; simp
   · simp only [act, cl_mk, column_borderedPoint, emb_inv, Bk_mulVec_Vc, matrixPart_mk, rw_mk]; simp

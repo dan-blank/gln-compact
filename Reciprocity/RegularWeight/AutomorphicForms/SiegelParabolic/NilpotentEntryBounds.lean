@@ -625,7 +625,6 @@ theorem delta_bd (w : Pl F) (m : ℕ) (g h : UUq F) (a a' : GL (Fin Rank.r) F) (
     entBd w ((UnitaryLift.skC (a'⁻¹).val b).1 - b.1) ((SymplecticTransfer.qv w)⁻¹ ^ m * (SymplecticTransfer.qv w)⁻¹ ^ m) := by
   set ε := (SymplecticTransfer.qv w)⁻¹ ^ m with hε
   have he : 0 ≤ ε := pow_nonneg (inv_nonneg.2 (SymplecticTransfer.residueCard_pos₃ w).le) m
-  have he1 : ε ≤ 1 := pow_le_one₀ (inv_nonneg.2 (SymplecticTransfer.residueCard_pos₃ w).le) (inv_le_one_of_one_le₀ (SymplecticTransfer.one_lt_residueCard₇ w).le)
   have Lgi : rationalPointComponent w g⁻¹ ∈ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w (2 * Rank.r) m := by rw [map_inv]; exact inv_mem Lg
   have Lhi : rationalPointComponent w h⁻¹ ∈ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w (2 * Rank.r) m := by rw [map_inv]; exact inv_mem Lh
   have e2 : a.val * b.1 = (UnitaryLift.mat g).toBlocks₁₂ := by rw [hg, UnitaryLift.mat_siegelLevi_mul_siegelUnipotent, toBlocks_fromBlocks₁₂]

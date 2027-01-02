@@ -26,8 +26,6 @@ theorem solution
       Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k))) = 𝟙 _ := by
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, AlgHom.toRingHom_eq_coe, AlgHom.comp_algebraMap,
       Algebra.algebraMap_self, CommRingCat.ofHom_id, Spec.map_id]
-  let ι := Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k)))
-  let o := Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k).toRingHom)
   let P' : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k)))) f := ⟨P, hP⟩
   let aε : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k)))) f :=
     ⟨Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k))) ≫

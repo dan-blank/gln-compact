@@ -111,7 +111,6 @@ theorem sat_satur (h : a.Mul) : a.satur.Sat := fun α β e h₀ => by
   rw [satur_eq]
   refine iSup_mono fun x => ?_
   have d := x.2.natDegree_le
-  have := natDegree_lin_le α β
   rw [mul_comm x.1.1]
   exact comap_le_comap_mul h (by omega) (by omega)
 

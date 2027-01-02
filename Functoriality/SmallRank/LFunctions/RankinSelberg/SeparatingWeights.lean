@@ -75,7 +75,6 @@ theorem HeckeCharacterWeights₂.h3 (hG : GodementJacquetGammaFactor) (hF : Glob
   obtain ⟨B₁, b₁⟩ := HeckeCharacterWeights₂.bdd fun w i => (z₁ w i).re
   obtain ⟨B₂, b₂⟩ := HeckeCharacterWeights₂.bdd fun w i => (z₂ w i).re
   let M : ℕ := A₁ + A₂ + B₁ + B₂
-  have up : ∀ {x : ℝ} {A : ℕ}, A ≤ M → x ≤ A → x ≤ M := fun h h' => h'.trans (by exact_mod_cast h)
   obtain ⟨N, hN, hχ⟩ := HeckeCharacterWeights₂.exists_char (K := k)
   let e := Fintype.equivFin (CP k)
   let R : ℕ := 8 * M + 1

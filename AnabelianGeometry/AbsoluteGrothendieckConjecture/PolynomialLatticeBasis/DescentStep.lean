@@ -25,7 +25,6 @@ theorem exists_scalar_gaussNorm_normalize {m : ℕ} (v : Fin m → F[X]) (hv : v
   obtain ⟨k, hk⟩ := exists_coeff_eq_gaussP (v j)
   have ha : (v j).coeff k ≠ 0 := by
     intro h; rw [h, nnnorm_zero] at hk; exact hpos.ne hk
-  have hna : 0 < ‖(v j).coeff k‖₊ := nnnorm_pos.2 ha
   refine ⟨((v j).coeff k)⁻¹, inv_ne_zero ha, j, fun i => ?_, ?_⟩
   · rw [gaussP_C_mul, nnnorm_inv, hk]
     calc (abGaussP (v j))⁻¹ * abGaussP (v i) ≤ (abGaussP (v j))⁻¹ * abGaussP (v j) :=

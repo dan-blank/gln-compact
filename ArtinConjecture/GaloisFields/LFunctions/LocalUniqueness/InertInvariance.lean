@@ -108,7 +108,7 @@ theorem psi_T (h : n = r + (M + r)) (hM : 0 < M) {r' : ℕ} (hr : r = r' + 1) (P
     intro X
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     split_ifs with hij
-    · have hi : i = ⟨r', by omega⟩ := Fin.ext (by have := i.isLt; show i.val = r'; omega)
+    · have hi : i = ⟨r', by omega⟩ := Fin.ext (by show i.val = r'; omega)
       rw [hi, Matrix.mul_apply]
       simp only [hlast, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     · rfl

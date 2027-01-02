@@ -89,7 +89,7 @@ theorem stair (n : ℕ)
   | succ k ih =>
     obtain ⟨b, hb⟩ := ih
     by_cases hk : n + 1 < k
-    · exact ⟨b, fun i hi => hb i (by have := i.2; omega)⟩
+    · exact ⟨b, fun i hi => hb i (by omega)⟩
     obtain ⟨q, hq⟩ : ∃ q, k + q = n + 1 := ⟨n + 1 - k, by omega⟩
     have hcyc : dTot D (n + 1) (c - dTot D n b) = 0 := by
       rw [map_sub, hc, zero_sub, neg_eq_zero]
@@ -111,7 +111,7 @@ theorem stair (n : ℕ)
       rcases Nat.lt_succ_iff_lt_or_eq.1 hi with hlt | heq
       · exact hb i hlt
       · have hi2 : i = ⟨(k, 0), hq⟩ :=
-          Subtype.ext (Prod.ext heq (by have h2 := i.2; dsimp only at h2 heq ⊢; omega))
+          Subtype.ext (Prod.ext heq (by dsimp only at heq ⊢; omega))
         rw [hi2]
         exact hcol0 k _ KV
     | succ q' =>
@@ -121,7 +121,7 @@ theorem stair (n : ℕ)
       rcases Nat.lt_succ_iff_lt_or_eq.1 hi with hlt | heq
       · rw [hb i hlt, dTot_single_eq_zero D _ _ i hlt.le (fun h => by omega), sub_zero]
       · have hi2 : i = ⟨(k, q' + 1), hq⟩ :=
-          Subtype.ext (Prod.ext heq (by have h2 := i.2; dsimp only at h2 heq ⊢; omega))
+          Subtype.ext (Prod.ext heq (by dsimp only at heq ⊢; omega))
         rw [hi2, dTot_single_vert D, map_zsmul, neg_one_pow_smul_neg_one_pow_smul, hy, sub_self]
 
 theorem subsingleton_HTot (h : ∀ p q : ℕ, Subsingleton (colH D p q)) (n : ℕ) :
@@ -163,7 +163,7 @@ theorem subsingleton_HTot (h : ∀ p q : ℕ, Subsingleton (colH D p q)) (n : �
     rw [Submodule.mem_comap, LinearMap.mem_range]
     refine ⟨b, ?_⟩
     show dTot D n b = c
-    have e : c - dTot D n b = 0 := funext fun i => hb i (by have := i.2; omega)
+    have e : c - dTot D n b = 0 := funext fun i => hb i (by omega)
     exact (sub_eq_zero.1 e).symm
 
 end ColumnAcyclicDoubleComplex

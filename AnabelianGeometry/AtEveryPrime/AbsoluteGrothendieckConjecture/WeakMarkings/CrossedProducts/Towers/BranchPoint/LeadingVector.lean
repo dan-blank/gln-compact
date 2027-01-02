@@ -61,9 +61,6 @@ theorem no_main_atEveryPrime (h : InAtEveryPrime p) (hsep : ∀ (X : CtxAtEveryP
     group
   obtain ⟨t', h2⟩ := h1 (e : CrossedProductGroupAtEveryPrime A)
   have hx := self_cyc (t * X.x c * t⁻¹)
-  have hx1 : conjOnKernel₂AtEveryPrime (e : CrossedProductGroupAtEveryPrime A) (t * X.x c * t⁻¹) ≠ 1 := fun h0 => conj_ne_one_of_ne_one_atEveryPrime (cuspElement_ne_one_atEveryPrime X c) (by
-    rw [← conjOnKernel_inv_conjOnKernel₂_atEveryPrime (e : CrossedProductGroupAtEveryPrime A) (t * X.x c * t⁻¹), h0]
-    exact map_one (semidirectConjOnKernelAtEveryPrime _))
   have h3 : ∀ b ∈ Cyc (t' * X.x c * t'⁻¹), conjOnKernel₂AtEveryPrime (e : CrossedProductGroupAtEveryPrime A)⁻¹ b ∈ Cyc (t * X.x c * t⁻¹) := fun b hb => by
     have h4 := map_mem_cyc_map₂ (semidirectConjOnKernelAtEveryPrime (e : CrossedProductGroupAtEveryPrime A)⁻¹) (no_cont_atEveryPrime _) (h2 _ hx)
     rw [show semidirectConjOnKernelAtEveryPrime (e : CrossedProductGroupAtEveryPrime A)⁻¹ (conjOnKernel₂AtEveryPrime (e : CrossedProductGroupAtEveryPrime A) (t * X.x c * t⁻¹)) = _ from conjOnKernel_inv_conjOnKernel₂_atEveryPrime _ _] at h4

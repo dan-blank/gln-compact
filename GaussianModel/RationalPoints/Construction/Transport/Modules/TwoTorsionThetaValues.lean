@@ -76,7 +76,7 @@ theorem exists_thetas : ∃ (ξ : LineBundle (M k)) (A : Matrix (Fin 4) (Fin 4) 
     exact n (ey fun e => n (by rw [e]; rfl)).symm
   let A : Matrix (Fin 4) (Fin 4) k := !![-s 0, 0, 3 * s 0, -2 * y 0; -1, 0, -1, 0; -2, -4, 2, 0; -2, 4, 2, 0]
   have inj : Function.Injective A.mulVec := fun u v => by
-    simp [A, funext_iff, Fin.forall_fin_succ, Matrix.mulVec, dotProduct, Fin.sum_univ_four]; clear * - y0; have := Ground.two_ne (k := k); grind
+    simp [A, funext_iff, Fin.forall_fin_succ, Matrix.mulVec, dotProduct, Fin.sum_univ_four]; clear * - y0; grind
   refine ⟨two k ^ 3 / ofPoint 0 / cover 2 (ofPoint 0), A, by simp [deg_pull_nsmul], inj, fun q n f m => ?_⟩
   obtain ⟨X, Y, h, rfl⟩ : ∃ X Y h, q = M.mk X Y h := by obtain _ | ⟨X, Y, h⟩ := q; exacts [(n rfl).elim, ⟨X, Y, curve_equation.1 h.1, rfl⟩]
   let G (p : M k) := s p * (pen p 1 * ((3 * X ^ 2 - 1) * pen p 1 - 4 * X * pen p 0) - pen p 0 * ((X ^ 2 + 1) * pen p 0)) -

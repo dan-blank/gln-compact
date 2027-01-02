@@ -108,7 +108,6 @@ theorem prodInd {F : Type} [CommMonoid F] {m : ℕ} (Θ : Fin m → F) (k : ℕ)
 theorem indAnti (m k : ℕ) : Antitone (T.initialIndicator m k) := by
   intro a b hab
   unfold ChangeOfWeight.T.initialIndicator
-  have : (a : ℕ) ≤ b := hab
   split_ifs <;> omega
 
 end AdjacentRelabelling
@@ -242,7 +241,6 @@ theorem pos_iff {m : ℕ} {e : Fin m → ℕ} (he : Antitone e) (a : Fin m) : 0 
   · intro h
     obtain ⟨b, hb, hab⟩ := (Finset.lt_sup_iff).mp h
     have hb' := (Finset.mem_filter.mp hb).2
-    have hab' : (a : ℕ) < b + 1 := hab
     have : a ≤ b := Fin.le_iff_val_le_val.mpr (by omega)
     exact lt_of_lt_of_le hb' (he this)
 
@@ -283,9 +281,7 @@ theorem dom_split {m : ℕ} (i : Fin m) (hi : (i : ℕ) + 1 < m) (w : (Fin m →
   have he' : Antitone e' := by
     intro a b hab
     have h1 := he hab
-    have ha := hpos a
     have hb := hpos b
-    have : (a : ℕ) ≤ b := hab
     simp only [he'd, T.initialIndicator]
     split_ifs <;> omega
   have hlt : ∑ a, e' a < n := by
@@ -296,7 +292,6 @@ theorem dom_split {m : ℕ} (i : Fin m) (hi : (i : ℕ) + 1 < m) (w : (Fin m →
     simp only [he'd, T.initialIndicator]
     split_ifs <;> omega
   obtain ⟨s', hs', hact⟩ := ih _ hlt e' rfl he'
-  have hi1 : (i : ℕ) < m := by omega
   have ei : 0 < e i ↔ (i : ℕ) < positiveEntryCount e := hpos i
   have ei1 : 0 < e ⟨(i : ℕ) + 1, hi⟩ ↔ (i : ℕ) + 1 < positiveEntryCount e := hpos ⟨(i : ℕ) + 1, hi⟩
   have eanti := he (show i ≤ ⟨(i : ℕ) + 1, hi⟩ from Fin.le_iff_val_le_val.mpr (by simp))

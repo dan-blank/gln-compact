@@ -36,7 +36,7 @@ theorem yU_apply_eq_zero_of_lt {n r : ℕ} (bM : InertMiddleCoordinates n r → 
     Q.yU n r bM bF i j = 0 := by
   unfold QL.yU
   rw [Matrix.of_apply, if_neg (fun e => by rw [e] at hij; omega), dif_neg (fun h => by
-    have := h.1; rw [Fin.lt_def] at this; omega)]
+    omega)]
 
 theorem Tm_apply_eq_sum_of_lt {n r : ℕ} (hr : r ≤ n - r) (p : Matrix (Fin r) (Fin r) Q.x.K) (b : OffBlockIndex n r → Q.x.K) (t : OffBlockIndex n r)
     (h : t.1.1.val < r) : Tm hr p b t = ∑ l : Fin r, p ⟨t.1.1.val, h⟩ l * b (idx hr l t) := dif_pos h

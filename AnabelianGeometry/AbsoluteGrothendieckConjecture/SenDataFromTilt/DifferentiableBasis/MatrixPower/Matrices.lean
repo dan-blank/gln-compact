@@ -11,7 +11,6 @@ variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_norm_natCast_eq_zpow_neg_and_pow_le (n : ℕ) (hn : n ≠ 0) :
     ∃ v : ℕ, ‖(n : ℂ_[p])‖ = (p : ℝ) ^ (-(v : ℤ)) ∧ p ^ v ≤ n := by
-  have hp0 : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   refine ⟨padicValNat p n, ?_, Nat.le_of_dvd (Nat.pos_of_ne_zero hn) pow_padicValNat_dvd⟩
   have e1 : ‖(n : ℂ_[p])‖ = ‖(n : ℚ_[p])‖ := by
     rw [← map_natCast (algebraMap ℚ_[p] ℂ_[p]) n, padicComplex_norm_algebraMap]

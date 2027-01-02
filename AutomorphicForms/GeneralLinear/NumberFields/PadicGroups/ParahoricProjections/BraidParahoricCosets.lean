@@ -125,7 +125,6 @@ theorem disc (hm : 4 ≤ m) {x : v.adicCompletion k} {c d : ℕ} {u : ℝ} (h : 
 theorem exp_le (hm : 4 ≤ m) {u u' c d : ℝ} : q v ^ (u / m + d - c) ≤ q v ^ (u' / m + d - c) ↔ u ≤ u' := by
   rw [Real.rpow_le_rpow_left_iff hq, sub_le_sub_iff_right, add_le_add_iff_right, div_le_div_iff_of_pos_right (by positivity)]
 theorem cases_mul (j : ℤ) (m : ℕ) : j * m ≤ -m ∨ j * m = 0 ∨ j * m = m ∨ 2 * m ≤ j * m := by
-  have : (0 : ℤ) ≤ m := by positivity
   rcases (by omega : j ≤ -1 ∨ j = 0 ∨ j = 1 ∨ 2 ≤ j) with h | h | h | h
   exacts [.inl (by nlinarith), by simp [h], by simp [h], .inr (.inr (.inr (by nlinarith)))]
 theorem I_le (hm : 4 ≤ m) (i : Fin m) : IwahoriGroup m v ≤ MinimalParahoricGroup v i := fun g hg => ⟨hg.1, fun c d => disc hm fun j hj => by

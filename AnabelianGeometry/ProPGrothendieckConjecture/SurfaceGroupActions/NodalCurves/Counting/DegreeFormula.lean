@@ -164,9 +164,6 @@ theorem cnb_of_nrm : FunctionAndNormValues₂ → CNb := by
     rw [Finset.sum_congr rfl fun v _ => (hdim v).trans (e v), Finset.sum_sub_distrib, hcard, Nat.cast_sum]
   have h2' : (Module.finrank k (LinearMap.ker Em) : ℤ) ≤ ((∑ v, Module.finrank k (RiemannRochSubspace₄ (E v)) : ℕ) : ℤ) := by
     exact_mod_cast h2
-  have h1' : (Module.finrank k (LinearMap.range Em) : ℤ) ≤ (c '' Z).ncard := by exact_mod_cast h1
-  have hrk' : (Module.finrank k (LinearMap.range Em) : ℤ) + Module.finrank k (LinearMap.ker Em) = n := by
-    exact_mod_cast hrk
   rw [h3] at h2'
   linarith
 

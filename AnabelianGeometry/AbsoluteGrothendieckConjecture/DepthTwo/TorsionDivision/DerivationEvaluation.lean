@@ -89,7 +89,6 @@ theorem tate_d {h : ℕ} {ρ : ℝ} (hρ : 0 < ρ) (i : Fin h) {f : MvPowerSerie
   rw [powerSeriesPartialDeriv, coeff_pderiv, norm_mul]
   have h1 : ‖((M i : ℂ_[p]) + 1)‖ ≤ 1 := by
     exact_mod_cast IsUltrametricDist.norm_natCast_le_one ℂ_[p] (M i + 1)
-  have h2 : 0 ≤ ∏ m, ρ ^ M m := by positivity
   calc ‖coeff (M + Finsupp.single i 1) f‖ * ‖((M i : ℂ_[p]) + 1)‖ * ∏ m, ρ ^ M m
       ≤ ‖coeff (M + Finsupp.single i 1) f‖ * 1 * ∏ m, ρ ^ M m := by gcongr
     _ = ρ⁻¹ * (‖coeff (M + Finsupp.single i 1) f‖ * ((∏ m, ρ ^ M m) * ρ)) := by

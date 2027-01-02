@@ -247,8 +247,6 @@ theorem eqR_of_inv (k : SmoothCompactKernels N δ) (h : ChevalleyEilenbergAlgebr
         rw [← mul_assoc, (hv x).2, (hu x).2, kA_mul_of_mem_K w (hu x).1 (hv x).1, mul_assoc]⟩
     | inv u _ hu =>
       refine ⟨inv_mem (hu x).1, fun x => ?_⟩
-      have e : kA w u⁻¹ * kA w u = 1 := by
-        rw [← kA_mul_of_mem_K w (inv_mem (hu x).1) (hu x).1, inv_mul_cancel, kA_one_eq_one]
       have e' : kA w u * kA w u⁻¹ = 1 := by
         rw [← kA_mul_of_mem_K w (hu x).1 (inv_mem (hu x).1), mul_inv_cancel, kA_one_eq_one]
       have := (hu x).2 (x * u⁻¹)

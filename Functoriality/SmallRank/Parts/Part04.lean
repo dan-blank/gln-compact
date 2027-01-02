@@ -1000,8 +1000,7 @@ theorem parts_lemma52 (g : Matrix (Fin n) (Fin n) ℂ) : Rm n * upperLeftEmbedMa
   ext a b
   rw [LocalHarmonicAnalysis.MirabolicRankinSelberg.leadingInclusionMatrix_transpose_mul_apply n.le_succ, LocalHarmonicAnalysis.MirabolicRankinSelberg.mul_leadingInclusionMatrix_transpose_apply, LocalHarmonicAnalysis.MirabolicRankinSelberg.upperLeftEmbedMatrix_apply]
   by_cases hb : b.val < n
-  · have : (a.castLE n.le_succ).val < n := a.2
-    simp [hb]
+  · simp [hb]
   · have : (a.castLE n.le_succ) ≠ b := fun e => hb (by rw [← e]; exact a.2)
     simp [hb, one_apply, this]
 theorem hy_eq (h : G ℂ n) (g : G ℂ (n + 1)) : hy h 0 g = (h.val * Rm n * g.val : Matrix _ _ ℂ) := by
@@ -1659,7 +1658,6 @@ theorem three {f : ℂ → ℂ} (hf : Differentiable ℂ f) (c : ℂ) {ε θ A A
     ‖f z‖ ≤ 2 * (A ^ (1 - θ) * A' ^ θ) := by
   have hs := Complex.hasSum_taylorSeries_of_entire hf c z
   set K := A ^ (1 - θ) * A' ^ θ with hK
-  have K0 : 0 ≤ K := by positivity
   have dc : ∀ R : ℝ, DiffContOnCl ℂ f (Metric.ball c R) := fun R => hf.diffContOnCl
   have bd : ∀ n : ℕ, ‖((n ! : ℂ))⁻¹ • (z - c) ^ n • iteratedDeriv n f c‖ ≤ K * (1 / 2) ^ n := fun n => by
     have f0 : (0 : ℝ) < n ! := by positivity
@@ -1678,7 +1676,6 @@ theorem three {f : ℂ → ℂ} (hf : Differentiable ℂ f) (c : ℂ) {ε θ A A
     have a3 := interp a0 a1 a2 t0 t1
     have e1 : (A / ε ^ n) ^ (1 - θ) = A ^ (1 - θ) / (ε ^ (1 - θ)) ^ n := by
       rw [Real.div_rpow hA (by positivity), ← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_mul hε.le, ← Real.rpow_mul hε.le, mul_comm]
-    have pe : 0 < ε ^ (1 - θ) := by positivity
     have e2 : 4 * ε = (4 * ε ^ θ) * ε ^ (1 - θ) := by
       rw [mul_assoc, ← Real.rpow_add hε]; simp
     have e3 : ‖((n ! : ℂ))⁻¹ • (z - c) ^ n • iteratedDeriv n f c‖ = a * ‖z - c‖ ^ n := by
@@ -1759,7 +1756,6 @@ theorem I_bd {η ρ' C ε θ a : ℝ} {r : ℕ} (hρ : 0 ≤ ρ') {y : Y} (t0 : 
   set c : ℂ := (1 / 2 + 2 * ε : ℂ) with hc
   set M := (B (1 / 2 + ε) y).toReal + (B (1 / 2 + 3 * ε) y).toReal with hM
   have M0 : 0 ≤ M := by positivity
-  have H0 : 0 < H y := by linarith
   have cn : ‖c‖ ≤ 1 / 2 + 2 * ε := by
     have : c = ((1 / 2 + 2 * ε : ℝ) : ℂ) := by simp [hc]
     rw [this, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
@@ -1791,7 +1787,6 @@ theorem I_bd {η ρ' C ε θ a : ℝ} {r : ℕ} (hρ : 0 ≤ ρ') {y : Y} (t0 : 
     refine y1.trans ?_
     gcongr
   rw [Real.mul_rpow (abs_nonneg C) (by positivity), rc] at m
-  have cp : 0 ≤ |C| ^ θ := by positivity
   calc _ ≤ _ := m
     _ = 2 * |C| ^ θ * (M ^ (1 - θ) * (H y ^ (r : ℝ)) ^ θ) := by ring
     _ ≤ _ := by gcongr
@@ -1825,7 +1820,7 @@ theorem tc : TC := by
       rw [ENNReal.toReal_ofReal (by positivity)]
     · refine (ae_lt_top m h.ne).mono fun y hlt hk hinf => ?_
       have := D0 y; have := H0 y
-      have p : 0 < ‖κ y‖ * D y ^ σ' * H y ^ η := by have := norm_pos_iff.2 hk; positivity
+      have p : 0 < ‖κ y‖ * D y ^ σ' * H y ^ η := by positivity
       rw [hinf, ENNReal.mul_top (ENNReal.ofReal_pos.2 p).ne'] at hlt
       exact lt_irrefl _ hlt
   have hw : ∀ σ' : ℝ, |σ' - 1 / 2| ≤ η → Integrable (W σ') ν := fun σ' h3 =>
@@ -1854,8 +1849,7 @@ theorem tc : TC := by
       have r2 := rp_le (D0 y) (lo := 1 / 2 - 2 * ε) (hi := 1 / 2 + 6 * ε) (x := s.re) (by linarith [r1.1]) (by linarith [r1.2])
       have e : ‖G y s‖ = ‖κ y‖ * D y ^ s.re * ‖I y s‖ := by
         simp only [G, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos (D0 y)]
-      have := D0 y; have := H0 y
-      rw [e]
+      have := D0 y; rw [e]
       calc _ ≤ ‖κ y‖ * (D y ^ (1 / 2 - 2 * ε) + D y ^ (1 / 2 + 6 * ε)) * (2 * |C| ^ θ * (((B (1 / 2 + ε) y).toReal +
             (B (1 / 2 + 3 * ε) y).toReal) * H y ^ η + H y ^ (-ρ'))) := by gcongr
         _ = bd y := by simp only [bd, T, W]; ring

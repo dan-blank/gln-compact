@@ -51,7 +51,6 @@ theorem isCont_smul {η : G →* Λˣ} (hη : ∀ g, (η g : Λ) - 1 ∈ maximal
   refine hf.mul_left fun e => LocalMeasure.smooth_iff.2 fun x => ?_
   obtain ⟨U, H⟩ := ArtinSoluble.Iwasawa.AdicCont.of_sub_one_mem (PComplete.mem_maximalIdeal p Λ) hη e
   have c : Continuous fun y : GL (Fin N) K => (S.π y.det)⁻¹ * S.π x.det := by
-    have := Matrix.GeneralLinearGroup.continuous_det (n := Fin N) (R := K)
     fun_prop
   filter_upwards [(U.isOpen.preimage c).mem_nhds (x := x) (by simp)] with y m
   have h1 : ((η (S.π y.det))⁻¹.val - (η (S.π x.det))⁻¹.val : Λ) = (η (S.π x.det))⁻¹.val * ((η ((S.π y.det)⁻¹ * S.π x.det)).val - 1) := by

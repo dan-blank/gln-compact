@@ -22,7 +22,6 @@ theorem Ac_cont (j : ℕ) : Continuous (FirstColumnMatrix₄ j : _ → Mx n 𝕜
   split_ifs <;> fun_prop
 
 theorem Ac_low (j : ℕ) (p : 𝕜 × (Fin j → 𝕜)) (a b : Fin n) (h : a < b) : FirstColumnMatrix₄ j p a b = 0 := by
-  have h' := Fin.lt_def.1 h
   unfold FirstColumnMatrix₄; rw [if_neg (by omega), if_neg h.ne]
 
 theorem Ac_all (j : ℕ) (hn : j + 2 ≤ n) (p : 𝕜 × (Fin j → 𝕜)) (hp : p.1 ≠ 0) :
@@ -40,7 +39,7 @@ theorem Ac_lq (j : ℕ) (hn : j + 2 ≤ n) (p : 𝕜 × (Fin j → 𝕜)) (hp : 
     · rw [if_pos hb, if_neg (by show n - 1 ≠ 0; omega), dif_neg (by show ¬ (n - 1 - 1 < j); omega), if_neg]
       intro h; rw [← h] at hb; simp at hb; omega
     · rw [if_neg hb]
-  · exfalso; have := Fin.lt_def.1 h; have := a.isLt; simp at *; omega
+  · exfalso; have := Fin.lt_def.1 h; simp at *; omega
 
 theorem Ac_norm (j : ℕ) (hn : j + 2 ≤ n) (p : 𝕜 × (Fin j → 𝕜)) (hp : p.1 ≠ 0) :
     ‖p‖ ≤ ‖(fun a b => (gm (FirstColumnMatrix₄ j p) : GL (Fin n) 𝕜).val a b : Mx n 𝕜)‖ := by
@@ -64,7 +63,7 @@ theorem rot (a : Fin n) : (finRotate n a).val = if a.val + 1 = n then 0 else a.v
       intro h'; apply h; ext; simp only [Fin.val_last]; omega
 
 def Au (j : ℕ) (p : 𝕜 × (Fin (n - 2 - j) → 𝕜)) : Mx n 𝕜 := fun a b =>
-  if a.val = 0 then (if b.val = 0 then p.1 else if h : j + 2 ≤ b.val then p.2 ⟨b.val - (j + 2), by have := b.isLt; omega⟩ else 0) else if a = b then 1 else 0
+  if a.val = 0 then (if b.val = 0 then p.1 else if h : j + 2 ≤ b.val then p.2 ⟨b.val - (j + 2), by omega⟩ else 0) else if a = b then 1 else 0
 
 theorem uj_eq_gm_firstRowMatrix (j : ℕ) (p : 𝕜 × (Fin (n - 2 - j) → 𝕜)) : (uj j p.1 p.2 : GL (Fin n) 𝕜) = gm (Au j p) := rfl
 
@@ -76,8 +75,6 @@ theorem continuous_rotatedFirstRowMatrix (j : ℕ) : Continuous (RotatedFirstRow
   split_ifs <;> fun_prop
 
 theorem Av_apply_eq_zero_of_lt (j : ℕ) (p : 𝕜 × (Fin (n - 2 - j) → 𝕜)) (a b : Fin n) (h : a < b) : RotatedFirstRowMatrix j p a b = 0 := by
-  have h' := Fin.lt_def.1 h
-  have hb := b.isLt
   have h0 : (finRotate n a).val ≠ 0 := by rw [rot, if_neg (by omega)]; omega
   unfold RotatedFirstRowMatrix Au; rw [if_neg h0, if_neg ((finRotate n).injective.ne h.ne)]
 

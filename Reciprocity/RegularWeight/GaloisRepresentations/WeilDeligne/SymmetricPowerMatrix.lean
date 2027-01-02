@@ -438,8 +438,6 @@ theorem pure2 (ι : Qp p ≃+* ℂ) (hQ : 1 < ‖ι q‖) (w : ℤ) (hrel : q �
     have := zpow_pos hQ0 w
     rw [← hn, h, map_zero, norm_zero] at this; simp at this
   have q1 : q ≠ 1 := fun h => by rw [h, map_one, norm_one] at hQ; exact lt_irrefl _ hQ
-  have hqa : q * a - a ≠ 0 := by
-    rw [show q * a - a = (q - 1) * a by ring]; exact mul_ne_zero (sub_ne_zero.2 q1) a0
   set c := b / (q * a - a) with hc
   have hRv : R *ᵥ (columnGLTwo Y 1 + c • columnGLTwo Y 0) = (q * a) • (columnGLTwo Y 1 + c • columnGLTwo Y 0) := by
     rw [Matrix.mulVec_add, Matrix.mulVec_smul, mulVec_columnGLTwo_one_eq_add hrel hY, mulVec_columnGLTwo_zero_eq_smul hrel hY]

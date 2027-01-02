@@ -62,20 +62,14 @@ theorem pairId (b a : SymmetricPowerDeduction.RI × ℝ) (chb cha : List (ℕ ×
       rw [tensorRealParam_single]; simp only [SymmetricPowerDeduction.RI.realWeilTensorDecomposition, Multiset.map_add, realGammaFactor_add]
     refine (MeromorphicEq.of_eq e0).trans ((MeromorphicEq.mul (realGammaFactor_discreteSeries _ _ _) (realGammaFactor_discreteSeries _ _ _)).trans ?_)
     simp only [hV]
-    have km := k.pos
-    have km' := k'.pos
     set m := (k : ℕ) with hm
     set m' := (k' : ℕ) with hm'
     simp only [List.map, List.prod_cons, List.prod_nil, mul_one]
-    have q1 : ∀ (c : ℂ) (u v : ℂ), (A + u) + (B + v) = c ↔ A + B + u + v = c := fun c u v => by
-      constructor <;> intro h <;> rw [← h] <;> ring
     rcases le_or_gt m m' with hle | hlt
     · have hn : ((m' : ℤ) - m).natAbs = m' - m := by omega
       have X1 := pr2 (e₁ + e'₁) (e₁ + e'₂) m' (by omega) (A + B + (m : ℂ) / 2)
       have X2 := pr2 (e₂ + e'₁) (e₂ + e'₂) m' (by omega) (A + B - (m : ℂ) / 2)
       filter_upwards [X1, X2] with s h1 h2
-      have r : ∀ (e : ℕ) (u v : ℂ), gR e ((A + u) + (B + v)) s = gR e (A + B + u + v) s := fun e u v => by
-        congr 1; ring
       rw [show A + (m : ℂ) / 2 + (B + (m' : ℂ) / 2) = A + B + (m : ℂ) / 2 + (m' : ℂ) / 2 by ring,
         show A - (m : ℂ) / 2 + (B + (m' : ℂ) / 2) = A + B - (m : ℂ) / 2 + (m' : ℂ) / 2 by ring,
         show A + (m : ℂ) / 2 + (B - (m' : ℂ) / 2) = A + B + (m : ℂ) / 2 - (m' : ℂ) / 2 by ring,

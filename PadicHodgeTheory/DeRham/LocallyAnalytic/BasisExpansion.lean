@@ -62,7 +62,6 @@ theorem norm_cyclotomicTeichmullerRobba_sub_one_le_mul (n : ℕ) : ‖Cyclotomic
   refine Real.rpow_le_rpow_of_exponent_ge q_pos q_lt_one.le ?_
   have h1 := one_lt_p (p := p)
   have h2 : (p : ℝ) - 1 ≠ 0 := (sub_pos.2 h1).ne'
-  have h3 : (p : ℝ) ≠ 0 := (one_pos.trans h1).ne'
   have e : rad p / (((p : ℝ) - 1) * (p : ℝ) ^ n) =
       𝐪 ^ (n + 1) * rad p + rad p / (((p : ℝ) - 1) * (p : ℝ) ^ (n + 1)) := by
     rw [inv_pow]; field_simp; ring

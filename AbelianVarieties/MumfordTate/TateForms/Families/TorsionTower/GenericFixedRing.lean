@@ -81,7 +81,6 @@ theorem fixes_pointField_of_fixes_regular_values (h : Std Φ K l) (τ : Φ.T) (�
     ∀ z ∈ Φ.fld τ, σ z = z := by
   let F : IntermediateField ℚ ℂ := (RingHom.eqLocusField σ.toRingHom (RingHom.id ℂ)).toIntermediateField
     (fun q => by simp [RingHom.eqLocusField])
-  have hF : ∀ z, z ∈ F ↔ σ z = z := fun z => Iff.rfl
   have hO : ∀ c ∈ IntegersAwayFrom₂ K 1, σ c = c := fun c hc =>
     hσ (fun _ => c) (pol_le (Subring.subset_closure (.inl ⟨c, hc, rfl⟩)))
   haveI : FiniteDimensional ℚ K := h.fin

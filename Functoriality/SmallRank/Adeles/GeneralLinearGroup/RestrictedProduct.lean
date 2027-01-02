@@ -465,7 +465,6 @@ theorem fd_fin (hn : 0 < n) (c : ℝ) (hc : 0 < c) (μ : Measure (GA K (Fin n)))
   · borelize (Multiplicative ℝ)
     let l : Measure (Multiplicative ℝ) := Measure.haar
     let E : Set (Multiplicative ℝ) := {t | t.toAdd ∈ Set.Ico 0 c}
-    have Em : MeasurableSet E := measurableSet_Ico.preimage continuous_toAdd.measurable
     have El : l E < ⊤ := by
       refine (measure_mono fun t ht => ?_).trans_lt ((isCompact_Icc (a := (0 : ℝ)) (b := c)).image
         continuous_ofAdd).measure_lt_top
@@ -846,7 +845,6 @@ theorem smoothedIdentity_pos {ε : ℝ} (hε : 0 < ε) {s : ℝ} (hs : 0 ≤ s) 
   unfold sg
   set t := Real.smoothTransition ((s - ε ^ 2 / 2) / (ε ^ 2 / 2))
   have t0 : 0 ≤ t := Real.smoothTransition.nonneg _
-  have t1 : t ≤ 1 := Real.smoothTransition.le_one _
   have e0 : 0 < ε ^ 2 / 2 := by positivity
   by_cases h : s ≤ ε ^ 2 / 2
   · have : t = 0 := Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg (by linarith) e0.le)
@@ -950,10 +948,6 @@ theorem smooth_archimedean_conj_comp_inv {a : ArchimedeanGL₄ K n → ℂ} (h :
     have key : ∀ {𝕜 : Type} [RCLike 𝕜] (x : GL (Fin n) 𝕜), ‖(x⁻¹).val.det‖ ≤ |M| + 1 → 2 * ε ≤ ‖x.val.det‖ :=
       fun x hx => by
         have m := det_inv_mul x
-        have p : 0 < ‖(x⁻¹).val.det‖ := by
-          rcases eq_or_lt_of_le (norm_nonneg ((x⁻¹).val.det)) with h0 | h0
-          · rw [← h0, mul_zero] at m; exact absurd m zero_ne_one
-          · exact h0
         rw [hε, show 2 * (1 / (2 * (|M| + 1))) = 1 / (|M| + 1) by field_simp, div_le_iff₀ (by positivity)]
         nlinarith [norm_nonneg x.val.det]
     exact ⟨fun w => key _ (s1 w), fun w => key _ (s2 w)⟩

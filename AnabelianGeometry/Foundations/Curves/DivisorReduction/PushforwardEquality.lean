@@ -43,7 +43,6 @@ theorem divisor_reduction_eq_mapDomain (H : IsReductionSetting k p C s u rd rp) 
   have hF : B.IsFunField Ω C.F := H.2.2.1.1
   have hΩ : IsAlgClosed Ω := H.2.1.2.2.1
   haveI := hΩ
-  have hdiv := (PadicSections.V.CBaseT_base Ω C.F hF).2.2.1
   have hEBi := hasRationalBases_infinity H
   have hfixI := reduction_place_eq_of_hasRationalBasesOfPoleSpaces H hEBi
   have hEBQ := hasRationalBases_of_rational_point H hQpt

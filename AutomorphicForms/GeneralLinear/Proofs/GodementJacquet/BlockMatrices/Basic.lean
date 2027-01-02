@@ -22,10 +22,10 @@ theorem reindexBlocks_add (M N : Matrix (Fin i ⊕ Fin l) (Fin i ⊕ Fin l) R) :
   ext; simp [rb]
 
 def bE : Blk (i + l) i ≃ Fin i × Fin l where
-  toFun p := (⟨p.1.1, p.2.1⟩, ⟨p.1.2 - i, by have := p.2.2; have := p.1.2.isLt; omega⟩)
+  toFun p := (⟨p.1.1, p.2.1⟩, ⟨p.1.2 - i, by omega⟩)
   invFun q := ⟨(Fin.castAdd l q.1, Fin.natAdd i q.2), by simp⟩
   left_inv p := by
-    apply Subtype.ext; apply Prod.ext <;> apply Fin.ext <;> simp; have := p.2.2; omega
+    apply Subtype.ext; apply Prod.ext <;> apply Fin.ext <;> simp; omega
   right_inv q := by
     apply Prod.ext <;> apply Fin.ext <;> simp
 

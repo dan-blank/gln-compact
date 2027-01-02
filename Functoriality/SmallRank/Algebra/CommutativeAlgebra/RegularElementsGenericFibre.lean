@@ -171,7 +171,6 @@ theorem generic_fibre_regularity : UniformisedCompactification.RegularElementsSt
   have : Algebra.FiniteType S B := hj
   have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing S B
   obtain ⟨s0, hs0, hk⟩ := GenericFibreRegularity.exists_kill j a ha
-  have hj0 : algebraMap S B = j := rfl
   let B2 := Localization.Away (j s0)
   have : Algebra.FiniteType B B2 := IsLocalization.finiteType_of_monoid_fg (Submonoid.powers (j s0)) B2
   have : Algebra.FiniteType S B2 := Algebra.FiniteType.trans (S := B) ‹_› ‹_›

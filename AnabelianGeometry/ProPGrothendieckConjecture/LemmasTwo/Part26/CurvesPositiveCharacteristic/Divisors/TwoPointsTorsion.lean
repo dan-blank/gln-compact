@@ -9,7 +9,6 @@ variable {k : Type} [Field k] [IsAlgClosed k] {F : Type} [Field F] [Algebra (Rat
 theorem exists_regular_off_zero_at_unit_at {O P q : Place k F} (hO : q ≠ O) (hP : q ≠ P) (ne : O ≠ P) : ∃ t : F, (∀ V, V ≠ O → 0 ≤ ord V t) ∧ 1 ≤ ord P t ∧ ord q t = 0 ∧ t ≠ 0 := by
   classical
   obtain ⟨γ, hγ⟩ := C.riemann (k := k) (F := F)
-  have g0 := C.isGenus_nonneg hγ
   obtain ⟨D, hD⟩ : ∃ D : Dv k F, D = single O (2 * γ + 1) - single P 1 := ⟨_, rfl⟩
   have d1 : deg D = 2 * γ := by rw [hD, C.deg_sub, C.deg_single, C.deg_single]; ring
   have e1 := C.riemannRoch_of_two_mul_genus_sub_one_le_deg hγ (D := D) (by omega)

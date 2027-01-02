@@ -139,7 +139,6 @@ theorem rootHeights : RootHeights := by
   have hS : 0 ≤ ∑ l, ht (w l) := Finset.sum_nonneg fun l _ => div_nonneg (zero_le_logHeight₁ _) hd.le
   set d : ℝ := (finrank ℚ F : ℝ)
   set S := ∑ l, ht (w l)
-  have hL : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
   have hL1 : Real.log 2 ≤ 1 := by
     have := Real.log_two_lt_d9
     linarith
@@ -155,7 +154,6 @@ theorem rootHeights : RootHeights := by
     rw [logHeight₁_inv]
     have h2 : logHeight₁ p.leadingCoeff ≤ B := hval p.natDegree
     linarith [hval j]
-  have hB : 0 ≤ B := by positivity
   have hsum : ∑ e : Fin (p.natDegree + 1), logHeight₁ (p.coeff e / p.leadingCoeff) ≤ (g + 1) * (2 * B) := by
     calc ∑ e : Fin (p.natDegree + 1), logHeight₁ (p.coeff e / p.leadingCoeff)
         ≤ ∑ _e : Fin (p.natDegree + 1), 2 * B := Finset.sum_le_sum fun e _ => hquot e
@@ -172,8 +170,8 @@ theorem rootHeights : RootHeights := by
     simp only [B]
     have h1 : (g : ℝ) * S ≤ (g + 1) * S := by nlinarith
     nlinarith [mul_le_mul_of_nonneg_left hL1 hd.le, mul_nonneg hd.le hS, mul_nonneg hg hS,
-      mul_nonneg (mul_nonneg hd.le hS) hg, mul_nonneg hd.le hL, mul_nonneg (mul_nonneg hd.le hL) hg,
-      mul_nonneg (mul_nonneg (mul_nonneg hd.le hL) hg) hg, mul_nonneg (mul_nonneg (mul_nonneg hd.le hS) hg) hg]
+      mul_nonneg (mul_nonneg hd.le hS) hg,
+      mul_nonneg (mul_nonneg (mul_nonneg hd.le hS) hg) hg]
   calc logHeight₁ x ≤ (g + 1) * (2 * B) + d * Real.log 2 := by linarith
     _ ≤ (2 * ((g : ℝ) + 1) ^ 2 + 1) * (1 + S) * d := key
     _ ≤ G' g * (1 + S) * d := by gcongr

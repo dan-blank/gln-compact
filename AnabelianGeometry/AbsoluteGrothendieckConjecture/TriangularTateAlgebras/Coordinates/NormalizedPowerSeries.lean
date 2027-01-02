@@ -36,7 +36,6 @@ theorem co_Q_core {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [
     rintro rfl
     rw [norm_zero, zero_pow (by omega)] at hp
     linarith
-  have hr : 0 < ‖β‖ := norm_pos_iff.mpr hβ
   have hRs : IsInUnitTateAlgebra (ScaledPthPowerSeries (q + 2) β z) :=
     (isInUnitTateAlgebra_C _).mul (((isInUnitTateAlgebra_one.add ((isInUnitTateAlgebra_C _).mul hz)).pow _).sub isInUnitTateAlgebra_one)
   refine ⟨hRs, ?_⟩

@@ -26,7 +26,6 @@ theorem etaDec {η : X.ValuedDifferentialForm X.q} (hη : X.Closed false η) (a'
   refine ⟨B, hB0, fun y hy r hr v t => ?_⟩
   have hyc := hCc hy
   have hry : r • y ∈ X.cone := smul_cone X hr hyc
-  have hv0 : 0 ≤ ∏ i, ‖v i‖ := Finset.prod_nonneg fun _ _ => norm_nonneg _
   have ht1 : 1 ≤ max 1 r⁻¹ := le_max_left _ _
   have hrt : r⁻¹ ≤ max 1 r⁻¹ := le_max_right _ _
   have hri : 0 ≤ r⁻¹ := inv_nonneg.2 hr.le

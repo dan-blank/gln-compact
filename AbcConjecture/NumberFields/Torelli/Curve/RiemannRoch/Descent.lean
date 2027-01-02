@@ -160,9 +160,6 @@ private theorem descent (M : Sys X A (g + 1)) (M' : Sys X' A (g + 1)) {c a : A}
         rw [hUs] at this
         exact this
       · obtain ⟨U', hU'c, hU's⟩ := ha (qA (a + M.φ (p n)))
-        have hm : 1 ≤ m := by
-          have := Multiset.card_pos_iff_exists_mem.2 ⟨_, hYm⟩
-          omega
         have h3 : (Y.map M.φ).sum - M.φ (p n) ∈ sums M.φ (m - 1) :=
           sub_mem_sums_of_mem M.φ (by omega) hYm
         have h4 := add_mem_sums M.φ ⟨U', hU'c, hU's⟩ h3

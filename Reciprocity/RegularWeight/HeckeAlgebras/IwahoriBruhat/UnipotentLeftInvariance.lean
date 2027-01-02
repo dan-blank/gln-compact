@@ -481,7 +481,7 @@ namespace IntegralDuality.CosetFibreCardinality
 variable {F Γ : Type} [Field F] [LinearOrderedCommGroupWithZero Γ] {v : Valuation F Γ} {m M : ℕ}
 
 def dmE {a b : ℕ} {ρ : Finset F} (E : Fin a × Fin (m - b) → ρ) : Matrix (Fin m) (Fin m) F := fun i j =>
-  if h : i.val < a ∧ b ≤ j.val then (E (⟨i.val, h.1⟩, ⟨j.val - b, by have := j.isLt; omega⟩) : F) else 0
+  if h : i.val < a ∧ b ≤ j.val then (E (⟨i.val, h.1⟩, ⟨j.val - b, by omega⟩) : F) else 0
 
 theorem cornerMatrix_integral {a b : ℕ} {ρ : Finset F} (hρ : ∀ y ∈ ρ, v y ≤ 1) (E : Fin a × Fin (m - b) → ρ) : HasValuationIntegralEntries v (dmE E) :=
   fun i j => by

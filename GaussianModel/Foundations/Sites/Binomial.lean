@@ -50,7 +50,6 @@ variable (h0 : 0 ≤ p) (h1 : p ≤ 1)
 include h0 h1
 
 theorem binTail_antitone (m) : Antitone (binTail p m) := antitone_nat_of_succ_le fun k => by
-  have := sub_nonneg.2 h1
   rw [← sub_nonneg, binTail_sub]; positivity
 
 theorem binTail_le_one (m k) : binTail p m k ≤ 1 := by simpa using binTail_antitone h0 h1 m k.zero_le
@@ -83,11 +82,9 @@ theorem binTail_le_exp (ht : 0 ≤ t) (m k : ℕ) : binTail p m k * exp t ^ k �
   | case1 => simpa using one_le_pow₀ (by nlinarith [one_le_exp ht])
   | case2 => simp
   | case3 m k h h' =>
-    have := sub_nonneg.2 h1
     simp only [Nat.succ_eq_add_one]; linear_combination (1 - p) * h + p * exp t * h'
 
 theorem binTail_hoeffding (hε : 0 ≤ ε) (h : (p + ε) * m ≤ k) : binTail p m k ≤ exp (-2 * ε ^ 2 * m) := by
-  have := sub_nonneg.2 h1
   have := (binTail_le_exp h0 h1 (t := 4 * ε) (by positivity) m k).trans (pow_le_pow_left₀ (by positivity) (bernoulli_mgf_le h0 h1 _) m)
   rw [← le_div_iff₀ (by positivity), ← exp_nat_mul, ← exp_nat_mul, ← exp_sub] at this
   exact this.trans (exp_le_exp.2 (by nlinarith))

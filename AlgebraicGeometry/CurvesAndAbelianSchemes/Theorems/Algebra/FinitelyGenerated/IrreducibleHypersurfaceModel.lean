@@ -779,7 +779,6 @@ theorem exists_isSeparable_pow (q : ℕ) [ExpChar F q] {t : E} (ht : IsIntegral 
   refine ⟨n, ?_⟩
   have h0 : Polynomial.aeval (t ^ q ^ n) g = 0 := by
     rw [← Polynomial.expand_aeval (q ^ n), hg, minpoly.aeval]
-  have hne : g ≠ 0 := hgsep.ne_zero
   exact (hgsep.of_dvd (minpoly.dvd F _ h0))
 
 theorem isSeparable_pow_add (q : ℕ) [ExpChar F q] {t : E} {n : ℕ} (h : IsSeparable F (t ^ q ^ n)) (m : ℕ) :
@@ -936,8 +935,6 @@ theorem main
       ← IsScalarTower.algebraMap_apply (MvPolynomial (Fin d) K)]
     exact (hφC a).symm)
 
-  have hrL : algebraMap R L r ≠ 0 := (map_ne_zero_iff _ (hCL.comp (FaithfulSMul.algebraMap_injective R C) :
-    Function.Injective ((algebraMap C L).comp (algebraMap R C)))).mpr hr
   have hRL : ∀ ρ : R, algebraMap R L ρ = φ (MvPolynomial.C (algebraMap R K ρ)) := by
     intro ρ; rw [hφC, ← IsScalarTower.algebraMap_apply]
 

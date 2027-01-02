@@ -45,7 +45,6 @@ theorem exists_gen (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦] :
       ∀ φ : 𝒦.fixingSubgroup →* Q, (∀ᶠ g in 𝓝 1, φ g = 1) →
         ∀ s, φ s ∈ Submonoid.closure (φ '' ↑T) := by
   classical
-  have hp : p.Prime := Fact.out
   have hH := 𝒦.fixingSubgroup_isOpen
   let τ : LocEuler.Act 𝒦.fixingSubgroup (ZMod p) := LocEuler.Act.triv _ _
   have ok : τ.Ok p := ⟨inferInstance, ⟨1, fun m => by simp⟩, Eventually.of_forall fun _ _ => rfl⟩

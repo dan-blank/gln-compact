@@ -55,7 +55,6 @@ lemma tail (M : ℕ) (ς : ℝ) (hς : 0 < ς) (η : ℝ) (hη : 0 < η) :
         calc ((1 : ℝ) + k) ^ M ≤ (2 * k) ^ M := pow_le_pow_left₀ (by positivity) this M
           _ = 2 ^ M * k ^ M := mul_pow _ _ _
           _ ≤ 2 ^ M * ((k : ℝ) ^ M + 1) := by nlinarith [pow_nonneg (show (0:ℝ) ≤ 2 by norm_num) M]
-    have hrk : 0 ≤ r ^ k := by positivity
     calc (M : ℝ) * (1 + k) ^ M * r ^ k ≤ (M : ℝ) * (2 ^ M * ((k : ℝ) ^ M + 1)) * r ^ k := by gcongr
       _ = (M : ℝ) * 2 ^ M * ((k : ℝ) ^ M * r ^ k + r ^ k) := by ring
   have ht := tendsto_sum_nat_add φ

@@ -11,7 +11,7 @@ def Binds (η : ℝ) (M : ι → E) (r : ℝ) : Prop := ∀ c : ι → E, (∀ i
 theorem rank_tensor_sub {R : Type} [OpField R] {q p q' p' : R} {u u' : ℝ} (o : (q, p) ⫫ (q', p')) (le : δ ≤ 1) (a : ‖q - q * p‖ ≤ δ * u) (b : ‖q' - q' * p'‖ ≤ δ * u')
     (c : ‖p‖ ≤ u) (d : ‖p'‖ ≤ u') : ‖q * q' - q * p * (q' * p')‖ ≤ 3 * δ * (u * u') := by
   obtain ⟨⟨_, _⟩, _, _⟩ := by simpa only [prod_apart, apart_prod] using o
-  have pu := (norm_nonneg _).trans c; have pu' := (norm_nonneg _).trans d; have pa := (norm_nonneg _).trans a; have pb := (norm_nonneg _).trans b
+  have pu' := (norm_nonneg _).trans d; have pa := (norm_nonneg _).trans a; have pb := (norm_nonneg _).trans b
   have two : ‖q'‖ ≤ 2 * u' := by nlinarith [norm_le_norm_add_norm_sub' q' (q' * p'), rank_mul_le_right q' p']
   grw [show q * q' - q * p * (q' * p') = (q - q * p) * q' + q * p * (q' - q' * p') by noncomm_ring, norm_add_le, Apart.rank_mul (x := q - q * p) (by apart),
     Apart.rank_mul (x := q * p) (by apart), a, b, two, rank_mul_le_right q, c]

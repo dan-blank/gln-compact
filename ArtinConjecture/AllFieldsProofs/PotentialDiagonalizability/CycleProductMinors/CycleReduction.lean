@@ -83,7 +83,6 @@ theorem sLeast_lam {𝒦 : PadicCoeffField p} [FiniteDimensional ℚ_[p] 𝒦] {
           · simp [h]
   · intro a b hab
     exact Finset.card_le_card (fun j hj => by
-      have hab' : a.val ≤ b.val := hab
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
       exact ⟨hj.1, by omega⟩)
 

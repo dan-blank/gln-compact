@@ -56,7 +56,6 @@ def delay (m : ℝ) (M : ℕ) (i : Fin n) (x : Point n) : ℝ := log (M / (m * �
 theorem signedBall_eq {M : ℕ} (z : M ≠ 0) (h0 : 0 < h) (m0 : 0 < m) (ne : x.2.1 i ≠ 0) (one : ‖c‖ = 1) (k t φ τ) :
     signedBall M k t (fun v => φ ((h / M) • v)) x τ =
       ball (signOf k) φ (h / m) ((M : ℝ)⁻¹ • atomVec t) (τ - delay m M i x) (raw h m i c x) - if τ ≤ 0 ∧ t = 0 then φ 0 else 0 := by
-  have p0 := norm_pos_iff.2 ne
   have e : exp (τ - delay m M i x) = exp τ * m * ‖x.2.1 i‖ / M := by rw [exp_sub, delay, exp_log (by positivity)]; field_simp
   simp only [signedBall, smul_zero, sub_left_inj]
   refine tsum_congr fun s => congrArg (signOf k s * ·) ?_

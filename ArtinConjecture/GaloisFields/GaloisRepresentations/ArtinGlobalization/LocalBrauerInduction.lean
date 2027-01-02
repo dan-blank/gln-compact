@@ -82,7 +82,6 @@ theorem main : ArtinGalois.LocalGlobalisation.LocalBrauerInduction := by
   let Γ := (V.ρ.toHomUnits).range
   let p : x.W →* Γ := (V.ρ.toHomUnits).rangeRestrict
   have hp : Function.Surjective p := (V.ρ.toHomUnits).rangeRestrict_surjective
-  have hpv : ∀ w, ((p w : (LocalCorrespondence.Mat n)ˣ) : LocalCorrespondence.Mat n) = V.ρ w := fun w => rfl
   haveI : Finite Γ := by
     have : Finite (Set.range V.ρ) := hfin.to_subtype
     refine Finite.of_injective (fun a : Γ => (⟨(a.1 : LocalCorrespondence.Mat n), ?_⟩ : Set.range V.ρ)) ?_

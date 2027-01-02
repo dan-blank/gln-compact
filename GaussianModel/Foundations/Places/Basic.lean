@@ -64,7 +64,7 @@ theorem product_of_law (h : Sheaf.Apart F G) (l : ∀ v : L.Place, law (F ⊠ G)
         indicator {∞}ᶜ (fun x => x * .ofReal (rk (sat G)) + .ofReal (locLen G v)) x := by
       by_cases hx : x = ∞ <;> simp [hx]
       rw [lintegral_add_left measurable_const]; simp [c]
-    rw [← ENNReal.ofReal_eq_ofReal_iff (by simp) (by have := locLen_nonneg F v; have := locLen_nonneg G v; simp [add_nonneg, mul_nonneg]), ← a.2, l,
+    rw [← ENNReal.ofReal_eq_ofReal_iff (by simp) (by simp [add_nonneg, mul_nonneg]), ← a.2, l,
       ← lintegral_indicator m, Measure.lintegral_conv (measurable_id'.indicator m)]
     simp only [e, e']
     rw [lintegral_indicator m, lintegral_add_right _ measurable_const, lintegral_mul_const _ measurable_id']

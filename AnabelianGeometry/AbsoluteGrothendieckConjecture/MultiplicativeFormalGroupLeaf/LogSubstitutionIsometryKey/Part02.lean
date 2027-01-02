@@ -106,7 +106,6 @@ theorem gauss_lead {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
     (hp : p.Prime) (hpK : ‖(p : K)‖ = (p : ℝ)⁻¹) (n : ℕ) :
     polyradiusGaussNorm (fun _ : Fin 1 => levelRadius p n) (scaledLogLeadingTerm K p n) = 1 := by
   unfold polyradiusGaussNorm MvPowerSeries.gaussNorm
-  have hr0 := levelRadius_nonneg₂ p n
   have hval : ∀ t : Fin 1 →₀ ℕ, ‖coeff t (scaledLogLeadingTerm K p n)‖ *
       t.prod (fun (i : Fin 1) (k : ℕ) => (fun _ : Fin 1 => levelRadius p n) i ^ k) =
       if t 0 = p ^ (n + 1) then 1 else 0 := by

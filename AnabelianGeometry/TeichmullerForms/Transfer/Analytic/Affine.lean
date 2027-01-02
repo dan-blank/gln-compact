@@ -317,7 +317,6 @@ theorem eventually_norm_le_pow (hS : S ⊆ R.ring) (hf : IsIntegral (Algebra.adj
   lift c to NNReal using by linarith
   have : ‖value f p‖₊ ≤ c ^ k + 1 := h.le.trans (add_le_add (Finset.sup_le fun i hi => by
     rw [Polynomial.coeff_map]; exact hk i hi p c hc hs) le_rfl)
-  have : ‖value f p‖ ≤ (c : ℝ) ^ k + 1 := this
   rw [pow_succ]
   nlinarith [one_le_pow₀ (n := k) (one_le_two.trans hc)]
 

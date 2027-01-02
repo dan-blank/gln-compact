@@ -28,7 +28,6 @@ theorem atomTerm_eq (φ : ℂ → ℝ) {x : Point 1} (ne : x.2.1 0 ≠ 0) (t : A
   rw [e, ← mul_assoc, ← exp_add, e₂]
   simp only [address, alphaAt, atomVec, Matrix.mulVec, dotProduct, Fin.sum_univ_one, Matrix.of_apply, Pi.add_apply, Pi.smul_apply,
     smul_eq_mul, add_sub_cancel_left, norm_mul, norm_smul, norm_of_nonneg (exp_nonneg _), Complex.finrank_real_complex]
-  have := norm_pos_iff.2 ne
   field_simp; ring_nf
 
 theorem IsRadialAnnularBump.integrable_zero (h : IsRadialAnnularBump ε φ) (pc : 0 < c) : Integrable fun τ => share φ 0 0 (c * exp (-2 * τ)) := by

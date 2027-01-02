@@ -104,7 +104,7 @@ theorem blockTriangular_uc (j : ℕ) (d : Fin j → ℝ) : (uc (N := N) j d).Blo
   simp only [uc, ImaginaryColumnMatrix, Matrix.add_apply, Matrix.of_apply]
   rw [Matrix.one_apply_ne (ne_of_gt h'), dif_neg]
   · simp
-  · intro h2; have := Fin.lt_def.1 h'; omega
+  · intro h2; omega
 
 theorem det_columnUnipotent (j : ℕ) (d : Fin j → ℝ) : (uc (N := N) j d).det = 1 := by
   rw [Matrix.det_of_isUpperTriangular (blockTriangular_uc j d)]

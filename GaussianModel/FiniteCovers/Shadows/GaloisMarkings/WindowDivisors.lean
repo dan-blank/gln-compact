@@ -116,7 +116,7 @@ theorem map_eq : ((weights D).restrict (offset T z ⁻¹' U)).map Prod.snd = wei
     refine lintegral_congr fun v => ?_
     by_cases i : v ∈ A <;> by_cases j : offset T z (p, v) ∈ U <;> simp [i, j, depth, ENNReal.ofReal_mul (by positivity : 0 ≤ log p / p)]
   rw [Measure.map_apply measurable_snd a, Measure.restrict_apply' u, weights_apply, weight, withDensity_apply _ a, tsum_congr e,
-    ← lintegral_tsum fun p => by have := measurable_one.indicator (β := ℝ) m; fun_prop]
+    ← lintegral_tsum fun p => by fun_prop]
   refine lintegral_congr_ae (ae_restrict_of_ae ?_)
   filter_upwards [h.2, ae_depth D] with v e d; rw [e]; exact tsum_eq_single _ fun p n => by simp [d p n]
 

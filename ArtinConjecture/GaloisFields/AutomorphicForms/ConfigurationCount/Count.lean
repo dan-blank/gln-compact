@@ -89,8 +89,6 @@ theorem main (hT : Tree) (hF : ArtinGalois.BaseChangeLemmaOfInputs.FormOps) [IsC
       calc Nat.card D ≤ Nat.card (Equiv.Perm (Fin S.r)) := Nat.card_le_card_of_injective ι hι
         _ = S.r.factorial := by rw [Nat.card_eq_fintype_card, Fintype.card_perm, Fintype.card_fin]
         _ ≤ r.factorial := Nat.factorial_le (by rw [← hm p]; exact Nat.lt_succ_iff.1 p.1.1.2)
-  have hPs : 0 ≤ P ^ s :=
-    Real.rpow_nonneg (Finset.prod_nonneg fun a _ => finprod_nonneg fun v => pow_nonneg (q_pos v).le _) s
   calc ArtinGalois.AutomorphicHeckeAnalysis.L4.WXw T Sg r (fun c _ => ArtinGalois.AutomorphicHeckeAnalysis.L4.CcF c.2.1 ^ s) x
       = ∑' p : D, (Nat.card {e : Equiv.Perm (Fin p.1.1) // p.1.2.1 ∘ e = p.1.2.1 ∧ p.2.1 ∘ e = p.2.1} : ENNReal) *
           ENNReal.ofReal (ArtinGalois.AutomorphicHeckeAnalysis.L4.CcF p.1.2.1 ^ s) := by

@@ -286,10 +286,6 @@ theorem tangentCocycle_spec {m : ℕ} {A R : Type} [CommRing A] [Field R] [Algeb
     refine El.ext ?_ ?_
     · ext i l; simp [elD, dl]
     · funext j; simp [elD, dl]
-  have esnd : ∀ a b : El m R, (elD a b).map TrivSqZeroExt.snd = b := fun a b => by
-    refine El.ext ?_ ?_
-    · ext i l; simp [elD, dl]
-    · funext j; simp [elD, dl]
   have hTt : (dualSolution P T).t = 0 := funext fun j => by simp [dualSolution, dl, hP0, hT.t]
   have fs0 : (fs : DualNumber R →+* R) ∘ (0 : Fin m → DualNumber R) = 0 := funext fun _ => by simp
   have oneX : (dualSolution P T).x 1 = 1 := hT.one

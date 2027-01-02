@@ -157,7 +157,6 @@ theorem exists_grid_tests_conv (tw : ℕ → ℤ) (c : ℕ) (C : ℕ → ℝ) : 
   refine ⟨grid, big, test.tests_of_module_test p (M := fun t => (g.L t).sec₂ X ((K t).value (M t)) (g.L t) X) (fun t _ _ W => (K t).conv (g.L t) X W (M t) (N t) a)
     (fun t _ _ W => (K t).graded_conv _ X W (h t).1 a) (fun t _ _ _ _ W m => (K t).conv_ker W m (M t) (N t) a) grid (B + 2 * H) (fun b hb α _ V v => ?_) (by positivity)⟩
   have hi := high.2 b hb
-  have D0 : 0 ≤ ∑ a ∈ grid, γ.dim (V.map g.germ) a := sum_nonneg fun _ _ => γ.dim_nonneg
   have ρ0 : 0 ≤ ∑ a ∈ grid, γ.defect (V.map g.germ) a := sum_nonneg fun _ _ => γ.defect_nonneg
   have ev η (q : 0 < η) := (g.eventually_steady X X (by simp) g.isUnitLayout_at_each_place g.isUnitLayout_at_each_place v (a := a) (b := b) (n := n + u) (D := ∑ a ∈ grid, γ.dim (V.map g.germ) a)
     (ρ := ∑ a ∈ grid, γ.defect (V.map g.germ) a + η) (fun d _ => dv d (by omega))

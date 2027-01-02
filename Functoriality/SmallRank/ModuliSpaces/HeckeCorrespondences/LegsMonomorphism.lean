@@ -419,7 +419,6 @@ theorem kill_ideal (hl : (c.L.l : T) = 0) {s : c.O₀ →+* T} {z : Sp T ⟶ J.C
   obtain ⟨hi, -⟩ := _root_.UnitaryShimuraModels.isogOf_holds T c.D.g u.X X'.X τ.F τ.V (c.L.l ^ 1) (pow_pos c.L.prime.pos _) τ.VF
   obtain ⟨I, hI⟩ := (killsKernelIsClosed_holds₂ T c.D.g u.X X'.X u'.X τ.F (restrictToPlace₂ (c := c) (X := underlyingSchemeWithAction u) w φ)).1 hi
   refine ⟨I, fun A _ _ σ v v' φ' Y' τ' R' => ?_⟩
-  have hlA : (c.L.l : A) = 0 := by rw [← map_natCast σ, hl, map_zero]
   obtain ⟨g, hg⟩ := ((hO c).2.2.1 T A s σ _ u v (J.at₂ R)).1 (by
     have := J.at₂ R'
     rwa [Category.assoc] at this)

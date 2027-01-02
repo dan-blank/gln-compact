@@ -34,7 +34,6 @@ theorem main : St_hint → ArchimedeanWhittakerIntegrals.St_f1 → ArchimedeanWh
   have hψb : ∀ s ∈ Metric.ball s₀ ε, ∀ t, ‖ψ s t‖ ≤ B := fun s hs t => by
     have := (hball s hs).1 0 (Nat.zero_le _) t
     rwa [norm_iteratedFDeriv_zero] at this
-  have hσ := abs_nonneg σ₀
   have hle := le_abs_self σ₀
   have hge := neg_abs_le σ₀
   by_cases hc : 1 / 2 ≤ σ₀
@@ -58,8 +57,7 @@ theorem main : St_hint → ArchimedeanWhittakerIntegrals.St_f1 → ArchimedeanWh
     unfold NormalizedTateIntegral
     rw [if_pos hpos]
     rfl
-  · have hc' : σ₀ < 1 / 2 := not_le.mp hc
-    have hF : ∀ s, ∃ Θ : 𝓢(𝕜, ℂ), ∀ y, Θ y = F1 μ (ψ s) y := fun s => by
+  · have hF : ∀ s, ∃ Θ : 𝓢(𝕜, ℂ), ∀ y, Θ y = F1 μ (ψ s) y := fun s => by
       obtain ⟨Θ, hΘ, -⟩ := hf1 𝕜 μ hSD ((hψ s).1.2.toSchwartzMap (hψ s).1.1)
       exact ⟨Θ, hΘ⟩
     have h1 : DifferentiableAt ℂ (fun s => Z1 μ (F1 μ (ψ s)) (-i, 1 - w s)) s₀ := by
@@ -72,7 +70,6 @@ theorem main : St_hint → ArchimedeanWhittakerIntegrals.St_f1 → ArchimedeanWh
             gcongr
             have : V ≤ 2 ^ K * ((K : ℝ) + 1) * V := by
               have h3 : (1 : ℝ) ≤ 2 ^ K * ((K : ℝ) + 1) := by
-                have : (1 : ℝ) ≤ (K : ℝ) + 1 := by linarith [(Nat.cast_nonneg K : (0 : ℝ) ≤ K)]
                 nlinarith
               nlinarith
             linarith

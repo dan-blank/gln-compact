@@ -27,7 +27,6 @@ theorem valuation_sum_mul_eq_max_coeff (ht : t ∈ G.A)
       rw [h0, map_zero] at this
       exact (Valuation.zero_iff _).1 (le_antisymm this zero_le)
     simp [hz]
-  have hv0 : G.A.valuation (a j0 : F) ≠ 0 := by rw [Valuation.ne_zero_iff]; exact h0
   have hb : ∀ j, (a j : F) / (a j0 : F) ∈ G.A := fun j => by
     rw [← ValuationSubring.valuation_le_one_iff, map_div₀]
     exact div_le_one_of_le₀ (hmax j) zero_le

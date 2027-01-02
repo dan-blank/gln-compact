@@ -30,7 +30,6 @@ theorem Qeq (h2 : ‖(2 : Fv F v)‖ = 1) (hw : wtB n a = 1) {u : Fv F v} (hu : 
     (fun j hj => ?_) (fun p p' hm => ?_), Nat.card_prod, Nat.cast_mul, card_residueClasses_eq_residueCard]
   · obtain ⟨x, b, h, x1, b1, R⟩ := exists_integral_conj_mul_mem_unitaryIwahori h2 hw hu u1 hj
     obtain ⟨r, rm, rc⟩ := Rp_residue_representatives.2.2.2 (-x) (by simpa using x1)
-    have r1 : ‖r‖ ≤ 1 := Rp_residue_representatives.2.1 _ rm
     obtain ⟨t, ht⟩ : ∃ t, t = b + x * star x / 2 := ⟨_, rfl⟩
     have ts : star (-t) = - -t := by
       rw [ht]; simp only [star_add, star_div₀, star_mul', star_star, star_ofNat, star_neg]

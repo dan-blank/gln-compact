@@ -60,8 +60,6 @@ theorem sq_ne {l : ℕ} [Fact l.Prime] {E : Cf l} (ϖ : OE E) (hϖ : ϖ ≠ 0) (
   intro h0
   have h1 := congrArg (fun x : OE E => (x : Ql l)) h0
   simp only [coe_sq] at h1
-  have hϖ' : (ϖ : Ql l) ≠ 0 := fun h => hϖ (Subtype.ext h)
-  have hl : (l : Ql l) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : l.Prime).ne_zero
   simp at h1
   rcases h1 with ⟨h2, _⟩ | ⟨h2, _⟩
   · exact hϖ h2

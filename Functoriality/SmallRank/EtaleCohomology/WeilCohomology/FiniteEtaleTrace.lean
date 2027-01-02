@@ -59,7 +59,6 @@ lemma of_isTr (c : X ⟶ Y) [IsFinite c] [Etale c] {τ} (hτ : IsTr (counitArrow
   refine hτ'.symm.trans ?_
   rw [key, derivedArrow_sum_comp]
   refine Finset.sum_congr rfl fun j _ => ?_
-  have e : (s j).1 ≫ pullback.fst c y ≫ c = y := by rw [← Category.assoc, hs, h]
   rw [derivedArrow_comp_assoc_degree_zero _ _ _ (s j).2 pullback.condition.symm (Category.id_comp y), hb.w,
     ← derivedArrow_comp_assoc_degree_zero _ _ _ (hs j) rfl (h j), DerivedArrowOver.cst_comp _ (hs j)]
 theorem exists_isTrSh_one (c : X ⟶ Y) [IsFinite c] [Etale c] : ∃ τ, IsTrSh c (ModuleCat.of Λ Λ) τ := by

@@ -170,7 +170,6 @@ noncomputable section
 namespace PolarisedDeformation.hg
 lemma root_mem {E : Type*} [Field E] (O : ValuationSubring E) {p : ℕ} (hp : 0 < p) {z : E} (h : z ^ p = 1) :
     z ∈ O := by
-  have z0 : z ≠ 0 := fun e => by simp [e, hp.ne'] at h
   rcases O.mem_or_inv_mem z with h1 | h1
   · exact h1
   · have : z = z⁻¹ ^ (p - 1) := by

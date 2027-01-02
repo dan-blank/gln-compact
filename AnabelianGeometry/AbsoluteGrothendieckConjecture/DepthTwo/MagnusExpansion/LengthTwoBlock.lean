@@ -31,7 +31,7 @@ theorem action_lengthThree_eq_on_pair (hμ : isMagnusSeries p gen μ) (hA : isMa
     (hA3 : isMagnusCoordAction p ρ μ 3 A3) (σ : H0) (w : nonemptyWordLe (g * 2) 2) (j k : Fin (g * 2)) :
     A3 σ (wordLengthTwoToThree w) (pairWordLeThree j k) = A σ w (wordOfPair j k) := by
   have z3 : ∀ a b c, A3 σ (wordLengthTwoToThree w) (wordThreeLengthThree a b c) = 0 := fun a b c =>
-    hA3.2.1 σ _ _ (by show w.1.length < 3; have := w.2.2; omega)
+    hA3.2.1 σ _ _ (by show w.1.length < 3; omega)
   have h1 := fun b => action_lengthThree_eq_on_letter hμ hA hA3 σ w b
   have h3 := hA3.1 σ ((surfaceBasisTop gen j : V) * (surfaceBasisTop gen k : V)) (wordLengthTwoToThree w)
   have h2 := hA.1 σ ((surfaceBasisTop gen j : V) * (surfaceBasisTop gen k : V)) w

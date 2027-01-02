@@ -22,7 +22,7 @@ theorem triangular {V X ι : Type} [AddCommGroup V] [Module k V] [FiniteDimensio
     · rintro _ ⟨v, m, rfl⟩; exact (Finset.forall_mem_insert ..).2 ⟨m, z v v.2⟩
     have := (φ a ∘ₗ U.subtype).finrank_range_add_finrank_ker
     have := Submodule.finrank_mono (s := (φ a ∘ₗ U.subtype).range) (t := B a) (by
-      rintro _ ⟨v, rfl⟩; exact h v a (by simp) (by have := z v v.2; grind))
+      rintro _ ⟨v, rfl⟩; exact h v a (by simp) (by grind))
     rw [Submodule.finrank_map_subtype_eq, Finset.sum_insert n]; omega
 
 theorem kills_torsion [CharP k p] (hS : S.Full) (deep : S.IsDeep) {η} (h : η ∈ S.homs k) (t : ∀ v, Wild v → ∀ g ∈ Tors v, η g = 0) {g}

@@ -92,7 +92,6 @@ theorem le_iff (c1 : Continuous c) (c2 : Continuous c.symm) (a : k.K) :
   · simp [h0]
   have h := lt_iff c c1 c2 a⁻¹
   have h1 : valuation k.K a ≠ 0 := by simpa using h0
-  have h2 : ‖c a‖ ≠ 0 := by simpa using h0
   rw [map_inv₀, map_inv₀, norm_inv, inv_lt_one₀ (norm_pos_iff.2 (by simpa using h0)),
     inv_lt_one₀ (zero_lt_iff.2 h1)] at h
   simpa only [not_lt] using not_congr h

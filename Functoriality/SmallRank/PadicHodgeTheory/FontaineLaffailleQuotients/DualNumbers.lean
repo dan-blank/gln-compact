@@ -432,7 +432,6 @@ theorem main (hp : 4 * h + 7 ≤ p) (σ : Γ p → GL (Fin m) K) (ρ : Γ p → 
     (e : (Fin m → K) ≃ₗ[K] (Fin n → K[ε])) (hσ : ∃ X μ Y, IsFontaineLaffaille (p := p) h X μ σ Y)
     (hS : ∀ g v, e ((σ g).val *ᵥ v) = (ρ g).val *ᵥ e v) : ∃ X μ Y, IsFontaineLaffaille (p := p) h X μ ρ Y := by
   obtain ⟨X, μ, Y, H⟩ := hσ
-  have h0 : (p : K) = 0 := FB.p_zero
   have fK : Finite K[ε] := inferInstanceAs (Finite (K × K))
   have hA : IsFiniteLocalPadicAlgebra p K[ε] := ⟨Module.Finite.of_finite, inferInstance⟩
   obtain ⟨ν, E, W, V0, V1, X0, X1, t, hν, eE, uX0, f0, f1, q0, q1, z0, z1, t1⟩ :=
@@ -448,7 +447,6 @@ theorem main (hp : 4 * h + 7 ≤ p) (σ : Γ p → GL (Fin m) K) (ρ : Γ p → 
   have zs : ∀ {a b : ℕ} (M : Matrix (Fin a) (Fin b) K[ε]), (0 : K[ε]) • M = 0 := fun M => zero_smul K[ε] M
   let f := inlAlgHom ℤ_[p] K K
   let ι := f.toRingHom
-  have hι : ∀ x, ι x = inl x := fun _ => rfl
   set ε' : K[ε] := ε
   obtain ⟨V, hV⟩ : ∃ V, V = V0.map ι + ε' • V1.map ι := ⟨_, rfl⟩
   have fV : Fil ν μ V := fun i j hij => by rw [hV]; simp [f0 i j hij, f1 i j hij]

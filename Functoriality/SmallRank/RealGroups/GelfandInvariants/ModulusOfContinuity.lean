@@ -163,8 +163,7 @@ theorem T2_cs (hc : HasCompactSupport ψ) : HasCompactSupport (T2 w ψ) := by
 theorem T2_eqL (hψ : Continuous ψ) : ∀ g ∈ (SymmetricComplexGL N).K, ∀ x, T2 w ψ (g * x) = kA w g * T2 w ψ x := fun g hg x => by
   rw [T2, T2, ← int_cm (T2_int w hψ x), ← integral_mul_left_eq_self _ ((⟨g, hg⟩, 1) : MaximalCompactSquare N)]
   refine integral_congr_ae (.of_forall fun h => ?_)
-  have : (((⟨g, hg⟩ : MaximalCompactType N) * h.1 : MaximalCompactType N) : GC N)⁻¹ * (g * x) = (h.1 : GC N)⁻¹ * x := by simp [mul_assoc]
-  simp only [Prod.mk_mul_mk, Prod.fst_mul, Prod.snd_mul, one_mul, this, c2, mul_assoc, Subgroup.coe_mul, mul_smul_comm]
+  simp only [Prod.mk_mul_mk, Prod.fst_mul, Prod.snd_mul, one_mul, c2, mul_assoc, Subgroup.coe_mul, mul_smul_comm]
   rw [kA_mul_of_mem_K w hg (mul_mem h.1.2 h.2.2)]
   simp [mul_assoc]
 theorem T2_eqR (hψ : Continuous ψ) : ∀ g ∈ (SymmetricComplexGL N).K, ∀ x, T2 w ψ (x * g) = T2 w ψ x * kA w g := fun g hg x => by
@@ -294,7 +293,6 @@ theorem grad : ∃ C : ℝ, 0 ≤ C ∧ ∀ (π : UnitaryContinuousRep (GC N)) (
     ∑ i, ‖(SymmetricComplexGL N).DL π ((SymmetricComplexGL N).Y i) (c.1 p)‖ + ∑ a, ‖(SymmetricComplexGL N).DL π ((SymmetricComplexGL N).X a) (c.1 p)‖ ≤ C * ‖TT w π (tY w π) c‖ := by
   obtain ⟨M, C, hM, hC, H⟩ := firstQ (fS (N := N)) (((1 + w.cas : ℝ) : ℂ)) (AA w)
   set n : ℝ := ((Fintype.card (CochainIndex N δ) : ℕ) : ℝ) with hn
-  have n0 : 0 ≤ n := by positivity
   set B : ℝ := 1 + C * (n * n) with hB
   have B1 : 1 ≤ B := by have : 0 ≤ C * (n * n) := by positivity
                         linarith
@@ -464,7 +462,6 @@ theorem norm_sub_bc_le (c : CH π δ) {D : ℝ} (hD : 0 ≤ D) (hp : ∀ p x, a 
     exact h.op_near μ (c p) h1 (hp p)
   refine (Finset.sum_le_sum fun p _ => e p).trans ?_
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  have n0 : (0 : ℝ) ≤ ((Fintype.card (CochainIndex N δ) : ℕ) : ℝ) := by positivity
   rw [mul_pow]
   exact mul_le_mul_of_nonneg_right (by nlinarith) (by positivity)
 omit h1

@@ -598,8 +598,6 @@ theorem fin0Holds : ChangeOfWeight.T.Fin0 := by
     have h := kill (a - sA (σ a)) V (hσ a) j w
     rw [map_sub, sub_smul, sub_eq_zero] at h
     exact h
-  have hσK' : ∀ j (a : A) (w : 𝒦.K j V), ((algebraMap (∀ n, 𝔇.H n) (𝔇.Tr p)).comp (Pi.ringHom fun n => 𝔇.s n)) a • w
-      = ((𝔇.alg p).comp sA) (σ a) • w := hσK
   have hpT : ((p : ℕ) : 𝔇.Tr p) = algebraMap (∀ n, 𝔇.H n) (𝔇.Tr p) ((p : ℕ) : ∀ n, 𝔇.H n) :=
     (map_natCast _ p).symm
   have hV : ∀ j (v : 𝒦.K j V), ∃ (N : ℕ) (coef : Pk.PlainCohomologyLimit 𝔇 V j → S), ((p : ℕ) : 𝔇.Tr p) ^ N • v =

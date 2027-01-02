@@ -200,7 +200,6 @@ theorem exists_blocks (k : ℝ) (e : ℕ) : ∃ c : ℕ, ∀ C ≥ 2, ∃ R > 0,
         (ev.rich (B := B) (r.finite (idx j k)) (card_pos.1 (by omega)) (by positivity))
       rw [← part_singleton r (idx j k), ← image_singleton (idx j), rankAt_eq (mem j _)] at rich
       have a : rankAt B (code (V j {k})) / (μ / 2 ^ (e * (idx j k).1)) ≤ 1 / 2 ^ k.1.1 := by
-        have C0 : (0 : ℝ) < C := pos_of_mul_pos_left (lt_of_lt_of_le (by simpa) nC) μ0.le
         have : (#B : ℝ) ≤ 2 * (n / (2 ^ e₁) ^ (k.1.1 + 1) : ℕ) := by norm_cast; omega
         grw [Nat.cast_div_le, nC] at this; push_cast at this
         grw [rankAt_le (C := ⊤) (by simp), rankAt_top, this, pow_succ, ← mul_le_mul (pow_le_pow_left₀ (by positivity) e2 k.1.1) eC (by positivity) (by positivity)]

@@ -54,7 +54,6 @@ theorem sesquilinear_expansion_add_smul (hfsum : TruncatedOperatorFiniteSum) (hl
       + u * TranslatedInnerProduct (LocalMatrixIntegral μ (finitePlaceEmbedding v) (restrictToDetValuation e Ψ) y) x 1 + u * conj u * TranslatedInnerProduct (LocalMatrixIntegral μ (finitePlaceEmbedding v) (restrictToDetValuation e Ψ) y) y 1 := by
   obtain ⟨hmem, hlin⟩ := opLin hfsum hlevj v n μ M φ Ψ hΨ e
   obtain ⟨p1, p2, p3, p4⟩ := matrixCoefficient_one_sesquilinear hpi hn ω hω (spn {v} φ) hAu
-  have hV := spn {v} φ
   unfold tc
   rw [hlin x hx y hy u]
   have a1 := hmem x hx

@@ -31,7 +31,6 @@ theorem functionFieldBaseExtension_holds : FunctionFieldBaseExtension := by
       Submodule.span Ω (algebraMap Fk F '' (B.LSp D : Set Fk)) := fun D =>
     le_antisymm (riemannRochSpace_mapDomain_le_span hM e he D) (span_image_le_riemannRochSpace_mapDomain hM e he D)
   let j : Fk →ₐ[k] F := IsScalarTower.toAlgHom k Fk F
-  have hj : ∀ a, j a = algebraMap Fk F a := fun a => rfl
   let C : Cv k Ω := Cv.mk F j.fieldRange.toSubfield g (e v₀) (Finsupp.mapDomain e κ₀) lift
   have hF₀ : ∀ f : F, f ∈ C.F₀ ↔ ∃ a, algebraMap Fk F a = f := fun f => AlgHom.mem_fieldRange
   have hFL : C.FunctionSubfieldOver ⊥ = C.F₀ := by

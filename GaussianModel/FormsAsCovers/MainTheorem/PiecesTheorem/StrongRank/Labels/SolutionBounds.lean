@@ -103,7 +103,6 @@ theorem Frame.mem_all {Q H} (F : C.Frame Q H) {W : Stage F.frame} (S : Site W) {
   have u0 := W.pos n; have f0 : (0 : ℝ) < S.L.f := mod_cast S.L.pos
   have deg : (0 : ℝ) < Grand.fdeg G.n := mod_cast Module.finrank_pos
   obtain ⟨N0, N1, -⟩ := F.pos n
-  have := legUnit_pos
   refine Set.mem_iUnion_of_mem j <| C.mem_densities a (x := x * S.L.f * (legUnit * F.N' n)) (y := y * (legUnit * ⌈exp (F.L n / 9)⌉₊) * F.N n) (by positivity) (by positivity)
     (by positivity) ((congrArg IsConvex ?_).mp legs) lines ?_ slab
   · simp only [Leg.up, Lat.Frame.deg_by, Lat.Frame.dir, Submodule.coe_add, Submodule.coe_sub, Submodule.coe_smul_of_tower, F.fast, F.slow]
@@ -117,7 +116,7 @@ theorem eventually_slow (k : Option (Fin 2)) : ∀ᶠ H in polars C.Top, ∀ {Q}
   refine (eventually_countable_forall.2 (C.eventually_leg a k)).mono fun H leg Q F W n E thick j c x => ?_
   obtain zero | x0 := eq_zero_or_pos x
   · exact congrArg (fun c => C.density a k j H (Rough.shift c E.obj.chi)) (Strong.add_slow F.frame zero n c)
-  have pos : (0 : ℝ) < x * (legUnit * ⌈exp (F.L n / 9)⌉₊ * F.N n) := by have := legUnit_pos; have := (F.pos n).1; positivity
+  have pos : (0 : ℝ) < x * (legUnit * ⌈exp (F.L n / 9)⌉₊ * F.N n) := by have := (F.pos n).1; positivity
   have eq : (F.frame.deg (Dir.slow.by x) n).1 = (x * (legUnit * ⌈exp (F.L n / 9)⌉₊ * F.N n) : ℝ) • C.slow ∘ C.place 0 := by
     rw [Lat.Frame.deg_by, mul_smul]; exact congrArg ((x : ℝ) • ·) (F.slow n)
   exact Strong.shift_twist (C.density a k j H) E c _ (leg j (thick.twist c) (isLeg_deg W n x).2.isPencil pos (.inr eq))

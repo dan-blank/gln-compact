@@ -64,7 +64,6 @@ theorem rel_mem (L : Lift v Z V) (V2 : ∀ a ∈ V, ∀ b ∈ V, a * b = 0) (hp 
           simp only [R] at hab r0
           have := hord a; have := hord i
           by_contra q
-          obtain ⟨q1, q2⟩ := not_or.1 q
           exact e ⟨inj (by omega), inj (by omega)⟩
         rcases this with q | q
         · rw [hQ _ (tri g a i q) _ v0, zero_mul]

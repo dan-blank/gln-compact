@@ -69,8 +69,7 @@ theorem all (h : ConvolutionBoundAnyGroup) : St_allA := by
   have hcj := (Real.HolderConjugate.conjExponent (p := p) (by linarith)).symm
   have hp0 := hcj.symm.pos
   obtain ⟨q, hq, C, hC, H'⟩ := h Γ m hk _ hcj.lt (by rw [Real.conjExponent, div_lt_iff₀ (by linarith)]; linarith)
-  have hC' : C ^ (1 / q) ≠ ∞ := (ENNReal.rpow_lt_top_of_nonneg (by have : 0 < q := by linarith
-                                                                   positivity) hC.ne).ne
+  have hC' : C ^ (1 / q) ≠ ∞ := (ENNReal.rpow_lt_top_of_nonneg (by positivity) hC.ne).ne
   obtain ⟨c, hc1, hc⟩ : ∃ c : ℝ≥0, 1 ≤ c ∧ C ^ (1 / q) ≤ c :=
     ⟨(C ^ (1 / q)).toNNReal + 1, le_add_self, by rw [ENNReal.coe_add, ENNReal.coe_toNNReal hC']; exact le_self_add⟩
   have hu : Continuous fun s => ⟪η, U s ξ⟫_ℂ := continuous_const.inner (hU ξ)

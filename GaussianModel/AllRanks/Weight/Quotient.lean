@@ -153,7 +153,6 @@ theorem rksQuot_anti (l : X ≤ Y) (s : ℝ) (a : E) : rksQuot s Y a ≤ rksQuot
   simpa [h.rksQuot, k.rksQuot, ← mul_assoc, h.mul_of_le k l] using rks_int_mul_le k.int s (p * a)
 
 theorem rksQuot_le_rksQuot_add_exc (s : ℝ) (X Y) (a : E) : rksQuot s X a ≤ rksQuot s Y a + exc Y X := by
-  obtain ⟨p, h⟩ := exists_projAlong X
   obtain ⟨q, k⟩ := exists_projAlong Y
   refine le_trans (by simp [sub_mul]) ((rksQuot_add_le s X (q * a) ((1 - q) * a)).trans (add_le_add ?_ ?_))
   · exact k.rksQuot s a ▸ rksQuot_le_rks ..

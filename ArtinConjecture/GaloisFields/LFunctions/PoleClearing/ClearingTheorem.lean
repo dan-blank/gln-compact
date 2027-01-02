@@ -105,7 +105,6 @@ theorem block_clearing_main {B : Base} {c : Consts} {W : TowerWithFamilies B} (h
   set e := (1 + 2 * c.C₁) * Cp with hed
   set M₀ := ‖q.leadingCoeff‖⁻¹ * Real.exp (2 * q.natDegree) * max Kb 0 * 10 ^ Cp with hM₀d
   have hΛσ : ∀ k j, Λ k j * (1 + ‖σ j‖) ≤ 10 * (T * T ^ c.C₁ * T ^ c.C₁) * (1 + |υ|) := fun k j => by
-    have hTC1 : 1 ≤ T ^ c.C₁ := by linarith
     have hΛle : Λ k j ≤ T * T ^ c.C₁ := mul_le_mul (hψ k).2 (hpool j).2 (by linarith [(hW.a4.rank (cf.get j).1).2]) hT0.le
     have hσn : 1 + ‖σ j‖ ≤ 10 * T ^ c.C₁ * (1 + |υ|) := by
       have h1 := Complex.norm_le_abs_re_add_abs_im (σ j)

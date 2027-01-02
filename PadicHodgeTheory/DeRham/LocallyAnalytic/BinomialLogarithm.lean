@@ -70,7 +70,6 @@ theorem padicLog_binomialSeries {N : A} {M : ℝ} (one : 1 ≤ M) (h : ‖N‖ �
     padicBanachLog p (F N (u - 1)) = padicBanachLog p u • N := by
   have t1 := tendsto_logSeq (p := p) ((norm_F_sub_one one h hx).trans_lt hx)
   have t2 := tendsto_logSeq (p := p) ((le_of_mul one _).trans_lt hx)
-  have hp0 : (p : ℚ_[p]) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
   have t3 : Tendsto (fun k => logSeq p (F N (u - 1)) k - logSeq p u k • N) atTop (𝓝 0) := by
     have t4 : Tendsto (fun k : ℕ => 𝐪 ^ k * (p * M * ‖logSeq p u k‖) ^ 2) atTop
         (𝓝 (0 * (p * M * ‖padicBanachLog p u‖) ^ 2)) :=
@@ -115,7 +114,6 @@ variable {W : Type} [NormedAddCommGroup W] [NormedSpace ℚ_[p] W] [CompleteSpac
 theorem mem_zero {X : Set ℚ_[p]} (acc : ∀ ε > 0, ∃ x ∈ X, ‖x‖ ≤ ε) {S : Submodule ℚ_[p] W}
     (closed : IsClosed (S : Set W)) {c : ℕ → W} {B C : ℝ} (hC : 0 < C) (bound : ∀ i, ‖c i‖ ≤ B * C ^ i)
     (h : ∀ x ∈ X, ∃ s ∈ S, HasSum (fun i => x ^ i • c i) s) : c 0 ∈ S := by
-  have hB : 0 ≤ B := by simpa using (norm_nonneg _).trans (bound 0)
   have cont : ContinuousOn (fun x : ℚ_[p] => ∑' i, x ^ i • c i) (Metric.closedBall 0 (1 / 2 * C⁻¹)) := by
     refine continuousOn_tsum (fun i => by fun_prop) (summable_geometric_two.mul_left B) fun i x hx => ?_
     have : ‖x‖ ≤ 1 / 2 * C⁻¹ := by simpa using hx

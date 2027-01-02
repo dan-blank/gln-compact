@@ -22,7 +22,6 @@ variable (p) in
 theorem senOperator_end_atEveryPrime : End_Cut_atEveryPrime p := by
   intro X M G J hd hP
   have hp3 : 2 ≤ p := by
-    have := (Fact.out : p.Prime).two_le
     have := X.p2
     omega
   obtain ⟨H, hHo, hHG, hRep, hDer⟩ := sen_operator_fibre_atEveryPrime p hp3 M.d 0 M.R M.act M.c Fin.elim0 M.U M.T M.bare

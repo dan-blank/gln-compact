@@ -130,8 +130,6 @@ theorem stage_context [Fintype ρ] [Fintype κ] (hd : Disjoint I I') {x : κ →
   have e1 : 0 ≤ L * (2 / 2 ^ j) := by positivity
   have e2 : 0 ≤ K * (wd j * (j + 1)) := by positivity
   have e3 : 0 ≤ Y * c * (wd j * (j + 1)) := by positivity
-  have e4 : 0 ≤ Y ^ 2 * Real.log (Fintype.card (Cube I')) / L :=
-    div_nonneg (mul_nonneg (sq_nonneg _) (Real.log_natCast_nonneg _)) hL.le
   rw [abs_sub_le_iff, sub_le_iff_le_add', sub_le_iff_le_add']
   refine ⟨hupp.trans (C.Ψ_le_add _ (by linarith) fun i => ?_),
     (C.Ψ_le_add _ (by linarith) fun i => ?_).trans (add_le_add_left hlow _)⟩

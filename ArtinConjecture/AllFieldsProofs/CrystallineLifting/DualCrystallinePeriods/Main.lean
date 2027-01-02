@@ -19,7 +19,6 @@ theorem h_inj (C : Const p) : Function.Injective C.h := fun a b e => by
 
 theorem h_le (C : Const p) (j : Fin C.N) : C.h (Fin.last _) ≤ C.h j ∧ C.h j ≤ C.h 0 := by
   simp only [Const.h]
-  have := C.κ_pos
   have := j.isLt
   simp only [Const.N] at this
   constructor <;> apply mul_le_mul_of_nonneg_left <;> simp <;> omega

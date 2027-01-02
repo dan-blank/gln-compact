@@ -152,7 +152,6 @@ lemma inv_do' (g : Gd W c i Q) (hM : Choice W c i M)
     ‖(W.DL ρ p (shiftedLinePoint W i e t₁ - shiftedLinePoint W i 0 t))⁻¹‖ * ‖(W.DL ρ p' (shiftedLinePoint W i e t₁ - (shiftedLinePoint W i 0 t - w)))⁻¹‖ ≤ Q ^ 4 := by
   obtain ⟨hp, hp', ne, hm', hm, hz, hz', hn, hwe, up, up', fp, fp'⟩ := couple_facts g hM hk
   have weps := heps _ _ _ hk.1
-  have e0 := g.e0
   have eb := g.eb
   have bq := g.bq
   have ba := g.ba
@@ -163,12 +162,10 @@ lemma inv_do' (g : Gd W c i Q) (hM : Choice W c i M)
   have Q0 := g.Q0
   have big := g.big
   rw [← dl_eq_bb] at eb bq ba
-  have hd : 0 ≤ dl W i := by linarith
   have he' : 0 ≤ e ∧ e ≤ dl W i := by rcases he with h | ⟨h, -⟩ <;> rw [h] <;> constructor <;> linarith
   have a2 := abs_le.1 ht
   have a3 := abs_le.1 hg
   have a4 := abs_le.1 ht₁
-  have hq2 : Q ≤ Q ^ 2 := le_self_pow₀ Q1 (by norm_num)
   have hq4 : Q ^ 2 ≤ Q ^ 4 := pow_le_pow_right₀ Q1 (by norm_num)
   set u1 := shiftedLinePoint W i 0 t - shiftedLinePoint W i e t₁ with hu1
   set u2 := shiftedLinePoint W i 0 t - w - shiftedLinePoint W i e t₁ with hu2

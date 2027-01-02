@@ -81,7 +81,6 @@ theorem lint_K (D : Ms x) {c : x.K} (hc : c ≠ 0) (g : x.K → ℝ≥0∞) :
 theorem chi_E (D : Ms x) (k : ℕ) (c : x.K) (hc : c ≠ 0) :
     distribHaarChar (Fin k → x.K) (Units.mk0 c hc) = ‖c‖₊ ^ k := by
   set B : Set x.K := {a : x.K | ‖a‖ ≤ 1}
-  have hB : MeasurableSet B := ArtinGaloisProofs.SplitUnramifiedVector.measurableSet_norm_le 1
   have e0 : (Measure.pi fun _ : Fin k => D.dx) (Set.univ.pi fun _ => B) = D.dx B ^ k := by
     rw [Measure.pi_pi]; simp
   refine distribHaarChar_eq_of_measure_smul_eq_mul (μ := Measure.pi fun _ : Fin k => D.dx)

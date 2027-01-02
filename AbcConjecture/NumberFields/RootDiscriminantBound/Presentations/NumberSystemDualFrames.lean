@@ -112,7 +112,6 @@ theorem frame_approx {a r : ℕ} (s : Fin r → 𝓞 F) (sc : Fin a → 𝓞 F) 
       (mul_le_mul_of_nonneg_left (house_mul_le _ _) (Nat.cast_nonneg _))
     have hbi : house (b' i) ≤ 4 / G := by rw [le_div_iff₀ hG]; exact hb' i
     have hhx := house_nonneg x
-    have hhb := house_nonneg (b' i)
     calc |((Algebra.trace ℚ F (b' i * x) : ℚ) : ℝ)| * |Y ((value sc (c i) : 𝓞 F) : F) - n i|
         ≤ (finrank ℚ F * (4 / G * house x)) * (2 ^ a * (2 * G) * η) :=
           mul_le_mul (ht.trans (mul_le_mul_of_nonneg_left

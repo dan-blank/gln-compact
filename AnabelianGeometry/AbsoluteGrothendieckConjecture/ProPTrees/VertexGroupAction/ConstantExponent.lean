@@ -20,7 +20,6 @@ theorem one_exp (hM : MarkSys p α β x) (T : F →* F) (hT : Continuous T) (μ 
     (h : ∀ c, ConjToPadicPower p T (x c) (μ c)) (c c' : Fin n) : μ c = μ c' := by
   classical
   by_contra hne
-  have hcc : c ≠ c' := fun h => hne (by rw [h])
   let v : Fin n → ℤ_[p] := fun b => (if b = c then 1 else 0) - (if b = c' then 1 else 0)
   obtain ⟨L, hL, -, -, hx⟩ := SurfaceGroupDouble.dbl_markLim p α β x hM (Multiplicative ℤ_[p]) (ActionOnDouble.proP_multiplicative_padicInt p)
     (fun _ => 1) (fun _ => 1) (fun b => Multiplicative.ofAdd (v b)) (by

@@ -37,7 +37,6 @@ theorem liesOverGaussPoint_pow_add_iff (M : GaussModel b F) {s : F} (hs : s ∈ 
       have e := Valuation.map_add_eq_of_lt_left U.valuation hlt
       rw [h1, map_pow] at e
       exact absurd e (ne_of_lt (one_lt_pow₀ hgt (by omega)))
-    have hs1 := mem_valuationSubring_of_integralOverChart b hs U hO ht
     refine ⟨h.1, fun c hc => ?_⟩
     refine le_antisymm ((U.valuation_le_one_iff _).2 (sub_mem ht (hO c hc))) (not_lt.1 fun hlt => ?_)
     obtain ⟨d, hd⟩ := exists_valuation_sub_const_lt_one₃ b hs U hO ht ⟨c, hc⟩ hlt

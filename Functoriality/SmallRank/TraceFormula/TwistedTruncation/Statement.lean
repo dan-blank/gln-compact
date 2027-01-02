@@ -382,7 +382,6 @@ theorem nonneg_of_concave_of_ends_zero (a : ℕ → ℝ) (N : ℕ) (h0 : a 0 = 0
         have h2 := hmin n (by simp; omega)
         have h3 := hmin (n + 2) (by simp; omega)
         have : a n = a k0 := by
-          have e' : a (n + 1 + 1) = a (n + 2) := rfl
           linarith
         exact ih (by omega) this
   have hk : 0 ≤ a k0 := key k0 (by simpa [Nat.lt_succ_iff] using hk0) rfl
@@ -679,8 +678,7 @@ theorem succ_mem_symmetricBreakSet_iff (B : Finset (Fin (N / 2))) (i : Fin (N / 
   constructor
   · rintro (⟨j, hj, e⟩ | ⟨j, hj, e⟩)
     · rwa [← Fin.ext (Nat.succ_injective e)]
-    · have := i.2
-      have := j.2
+    · have := j.2
       have : j = i := Fin.ext (by omega)
       rwa [← this]
   · exact fun h => Or.inl ⟨i, h, rfl⟩

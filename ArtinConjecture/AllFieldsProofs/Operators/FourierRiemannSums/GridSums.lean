@@ -100,7 +100,6 @@ theorem gridSum_succ (j : ℕ) (hj : j.Prime) (hj𝕜 : (j : 𝕜) ≠ 0) (f : (
     (hconst : ∀ m, m₀ ≤ m → ∀ q q', (∀ d, JInt j m (q d - q' d)) → f q = f q')
     (m : ℕ) (hm : m₀ ≤ m) : gridSum j f (m + 1) = gridSum j f m := by
   have hj0 : 0 < j := hj.pos
-  have hjQ : (j : ℚ) ≠ 0 := by exact_mod_cast hj.ne_zero
   unfold gridSum
   symm
   have step1 : ∑ c : D → Fin (j ^ (2 * m)), (j : 𝕜) ^ (-((m : ℤ) * Fintype.card D)) * f (gridPt j m fun d => (c d : ℕ)) =

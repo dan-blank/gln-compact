@@ -134,8 +134,6 @@ theorem eval_invariantMonomialPolynomial [DecidableEq σ] (h : Chr χ) (c : Inv 
     intro s a
     conv_lhs => rw [← Nat.div_add_mod (m s) 8]
     rw [pow_add, pow_mul, (h s a a).2, one_pow, one_mul]
-  have hv9 : ∀ s, ((⟨m s % 8, by omega⟩ : Fin 9) : ℕ) = m s % 8 := fun s => by
-    rfl
   have hr : ∀ a, ∏ s, χ s a ^ ((⟨m s % 8, by omega⟩ : Fin 9) : ℕ) = 1 := by
     intro a
     show ∏ s, χ s a ^ (m s % 8) = 1

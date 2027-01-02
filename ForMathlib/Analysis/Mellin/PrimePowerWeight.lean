@@ -47,8 +47,6 @@ theorem measurable_autocorrelation (q : ℝ) : Measurable (autocorrelation q) :=
 theorem mem_of_trapezoid_ne_zero (ne : trapezoid q μ ≠ 0) : μ ∈ Ioc 1 (2 * q) := by
   obtain ⟨l, ⟨one_lt, le⟩, lower, upper⟩ :=
     nonempty_of_measureReal_ne_zero (right_ne_zero_of_mul ne)
-  have q_pos : 0 < q :=
-    pos_of_mul_pos_left (lower.trans_le upper |>.trans' (by positivity)) (by positivity)
   exact ⟨one_lt.trans lower, by nlinarith⟩
 
 theorem le_of_autocorrelation_ne_zero (ne : autocorrelation q y ≠ 0) : y ≤ 2 * q := by

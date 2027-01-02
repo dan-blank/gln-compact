@@ -83,8 +83,6 @@ theorem reduction_mem_lsp_mapDomain (hCr : PlaceDivisorNinthStatement) (hLd : Pl
       apply Finset.prod_congr rfl; intro W hW; rw [hAy W hW]
     rw [hrdg, ← y.1.valuation_le_one_iff, map_mul, map_zpow₀] at h8
     have hv0 : y.1.valuation (Φ₁.t y) ≠ 0 := B.Voc_unif_ne_zero y (Φ₁.ht y)
-    have hpos : 0 < y.1.valuation (Φ₁.t y) ^ (Finsupp.mapDomain rp Z y) :=
-      zero_lt_iff.2 (zpow_ne_zero _ hv0)
     rw [zpow_neg]
     have hc : y.1.valuation (Φ₁.t y) ^ (Finsupp.mapDomain rp Z y) ≠ 0 := zpow_ne_zero _ hv0
     calc y.1.valuation (rd ⟨h₁, hh₁u⟩)

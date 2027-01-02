@@ -80,7 +80,6 @@ lemma ex_odd {q e : ℕ} {n' : ℤ} (hq : q.Prime) (q2 : q ≠ 2) (he : Odd e) (
       exact q2 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_two).1 (hq.dvd_of_dvd_pow this))
     · exact hn (Int.natCast_dvd.2 h)
   obtain ⟨r, r1, r2⟩ := Nat.chineseRemainder cop c.val 1
-  have n0 : 0 < n'.natAbs := Int.natAbs_pos.2 h0
   have r8 : r ≡ 1 [MOD 8] := r2.of_dvd (Dvd.intro _ rfl)
   have r4 : r % 4 = 1 := by
     have : r % 8 = 1 := r8

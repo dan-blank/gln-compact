@@ -26,10 +26,8 @@ theorem base2 (h3 : SmoothNormPolynomialGrowth) (hk1d : InducedSpaceStability) (
     ∀ x, IsUnitaryGL x → ‖Tq y f x‖ ≤ A * ε ^ 2 * B := by
   obtain ⟨A', hA', hr⟩ := r3' (𝕜 := 𝕜) (n := n) h3 L R 0
   obtain ⟨A0, hA0, hb⟩ := GeneralLinearForms.Proofs₂.SmoothTranslationContinuity.base (𝕜 := 𝕜) (n := n) h3 hk1d L R
-  have hK0 : 0 ≤ RealBasisCard n := Nat.cast_nonneg _
   refine ⟨A' * (RealBasisCard n * (n * (4 * n))) + A0 * RealBasisCard n, by positivity, fun M hM f hf B y ε h0 hn hy hB x hx => ?_⟩
   obtain ⟨Φ, H⟩ := rep_one hf.1
-  have hB0 := derivBound_nonneg₂ hB
   have hnn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   set U := y.val - 1 with hU
   have hsU : ∀ s : ℝ, |s| ≤ 2 → ∀ a b, ‖(s • U) a b‖ ≤ 2 * ε := fun s hs a b => by
@@ -49,7 +47,6 @@ theorem base2 (h3 : SmoothNormPolynomialGrowth) (hk1d : InducedSpaceStability) (
     rw [hval s hs, Matrix.add_apply]
     exact (norm_add_le _ _).trans (by linarith [one_le (𝕜 := 𝕜) a b, hsU s hs a b]), (hinv s hs).1 a b⟩
   have hd : ∀ s ∈ Set.Icc (0 : ℝ) 1, HasDerivAt (fun u => f (x * gs u)) (li ((gs s)⁻¹.val * U) f (x * gs s)) s := fun s hs => by
-    have hs2 : |s| ≤ 2 := by rw [abs_le]; constructor <;> linarith [hs.1, hs.2]
     have hp : HasDerivAt (fun u : ℝ => vl (x * gs u)) (uv (x.val * U)) s := by
       have h1 : HasDerivAt (fun u : ℝ => uv x.val + u • uv (x.val * U)) (uv (x.val * U)) s := by
         have := ((hasDerivAt_id s).smul_const (uv (x.val * U))).const_add (uv x.val)
@@ -128,7 +125,6 @@ theorem basisField_taylorRemainder (f : GL (Fin n) 𝕜 → ℂ) (hS : Sm f) (y 
 theorem step2 (h3 : SmoothNormPolynomialGrowth) (hk1d : InducedSpaceStability) (L : List CharacterEntry) (R : ℝ) (N : ℕ) : ∃ A : ℝ, 0 ≤ A ∧ ∀ M, IsNearExponentList n L R M → ∀ f ∈ NormalisedPrincipalSeries (𝕜 := 𝕜) (n := n) M, ∀ (B : ℝ)
     (y : GL (Fin n) 𝕜) (ε : ℝ), 0 ≤ ε → ((n : ℝ) + 1) * ε ≤ 1 / 4 → (∀ a b, ‖(y.val - 1) a b‖ ≤ ε) → PBk (N + 2) f B → PBk N (Tq y f) (A * ε ^ 2 * B) := by
   obtain ⟨A0, hA0, hb⟩ := base2 (𝕜 := 𝕜) (n := n) h3 hk1d L R
-  have hK0 : 0 ≤ RealBasisCard n := Nat.cast_nonneg _
   induction N with
   | zero =>
     refine ⟨A0, hA0, fun M hM f hf B y ε h0 hn hy hB w hw x hx => ?_⟩

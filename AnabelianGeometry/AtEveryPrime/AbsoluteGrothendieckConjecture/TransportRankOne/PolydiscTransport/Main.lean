@@ -14,7 +14,7 @@ variable (p : ℕ) [Fact p.Prime]
 theorem transportedActionReduction_holds₃_atEveryPrime : TransportedActionReductionAtEveryPrime p := by
   intro hO1A hEqvG X X1 M M1 y act c up U act1 c1 up1 U1 hD hD1
   have h3 : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le; have h2 : 2 ≤ p := X.hyp.1.1; omega
+    have h2 : 2 ≤ p := X.hyp.1.1; omega
   refine ⟨dZ_foxDerivation_eq_th_sub_one_atEveryPrime M act c up U hD, fun Ψ Ψ' hΨ => transportMatrix_unique_atEveryPrime M M1 y Ψ Ψ' hΨ (foxDerivation_basis_eq_single₂_atEveryPrime M act c up U hD), ?_⟩
   obtain ⟨D', U'', hF', hG''⟩ := exists_galoisData_transportedBasis_atEveryPrime y act act1 hD.1 hD1.1
   have hGal : galoisOpenActionCocycleData p M.h M.R act (commonTwistSubgroupAtEveryPrime y act act1) (transportedActionMatrixAtEveryPrime y U'') :=

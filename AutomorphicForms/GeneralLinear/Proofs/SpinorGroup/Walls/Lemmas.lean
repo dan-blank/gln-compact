@@ -51,8 +51,7 @@ theorem inj (n : ℕ) (d : Bool) : Function.Injective (wall : RadicalRoot d n �
     rcases hβ with hh | hh
     · exact Nat.le_of_lt (Fin.lt_def.mp hh)
     · exact le_of_eq (congrArg Fin.val hh.1)
-  have := i.isLt; have := j.isLt; have := k.isLt; have := l.isLt
-  have e1 : n - i.val = n - k.val := by
+  have := i.isLt; have := j.isLt; have e1 : n - i.val = n - k.val := by
     rcases lt_trichotomy (n - i.val) (n - k.val) with c | c | c
     · exact absurd h' (ne_of_lt (key (by omega) c))
     · exact c

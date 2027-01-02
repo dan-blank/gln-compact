@@ -384,7 +384,6 @@ theorem int_of_pow (a : F) (N : ℕ) (hN : 0 < N) (h : ∀ k : ℕ, N • algebr
 theorem nb {C : ℝ} {q : ℍ[ℝ]} (h : Quaternion.normSq q ≤ C) : ‖q‖ ≤ |C| + 1 := by
   rw [Quaternion.normSq_eq_norm_mul_self] at h
   by_contra hc
-  have hc := not_le.1 hc
   nlinarith [abs_nonneg C, le_abs_self C, norm_nonneg q]
 
 theorem isCompact_quaternionPolyball (R : ℝ) : IsCompact {x : RP F → ℍ[ℝ] | ∀ w, ‖x w‖ ≤ R} := by

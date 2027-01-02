@@ -145,8 +145,7 @@ private lemma unipotentReduction_of_le_two_pow (k : ℕ) : ∀ d : ℕ, d ≤ 2 
           Fin.lt_def, Fin.val_castAdd, Fin.val_natAdd] at h
         · simp [hVdef, hU₁.2 p q (Fin.lt_def.mpr h)]
         · simp [hVdef]
-        · have := q.isLt
-          omega
+        · omega
         · simp [hVdef, hU₂.2 p q (Fin.lt_def.mpr (by omega))]
       refine ⟨fun i => hdiag _, fun i j hij => hupper _ _ (by simpa using hij)⟩
     · rw [← submatrix_map, hNblocks, submatrix_mul_equiv, hT, inv_submatrix_equiv, inv_eq_left_inv hX]

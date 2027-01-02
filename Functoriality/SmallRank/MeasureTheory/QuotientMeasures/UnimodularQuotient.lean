@@ -46,7 +46,6 @@ theorem sec_ex (hN : IsClosed (N : Set H)) (μ : Measure H) [μ.IsHaarMeasure] (
   have := lintegral_inv_eq_self (μ := l) (fun u : N => (β (u.1 * x) : ℝ≥0∞))
   simp only [Subgroup.coe_inv] at this
   rw [this]
-  have e := b2 x
   rw [show ∫⁻ u : N, (β (u.1 * x) : ℝ≥0∞) ∂l = 1 from b2 x, one_mul]
 theorem sec_fin (hN : IsClosed (N : Set H)) {μ : Measure H} [μ.IsHaarMeasure] {l : Measure N} [l.IsHaarMeasure]
     [l.IsMulRightInvariant] {ν : Measure H} (h : Q μ l ν) {C : Set H} (hC : IsCompact C) : ν (sat N C) < ∞ := by
@@ -278,7 +277,6 @@ theorem IsRestrictedProduct.push (h : IsRestrictedProduct e B) (μ : Measure X) 
     (ν : ∀ v, Measure (Y v)) [∀ v, (ν v).IsAddHaarMeasure] (hν : ∀ v, ν v (B v) = 1) (S : Finset P) :
     (μ.restrict {x | ∀ v ∉ S, e v x ∈ B v}).map (fun x (v : S) => e v.1 x) = Measure.pi fun v : S => ν v.1 := by
   set AS : Set X := {x | ∀ v ∉ S, e v x ∈ B v} with hAS
-  have mA : MeasurableSet AS := (h.Ao S).measurableSet
   set p : X → ∀ v : S, Y v.1 := fun x v => e v.1 x with hp
   have cp : Continuous p := continuous_pi fun v => h.ce v.1
   have mp := cp.measurable

@@ -27,7 +27,6 @@ theorem two_hulls {Ω : Lin} [Tensor Ω] [Complete Ω] {k F : SubField Ω} {ι :
         · grw [min_eq_left l, ← eq, raw_div_anti (mul_pos a0 μ0) (by nlinarith)]; apply le_of_eq; field_simp
         · grw [min_eq_right l, ← eq, Sys.unnormalizedHull_mono p.le (show _ ≤ a * μ by nlinarith)]; apply le_of_eq; field_simp
       have l : #s + 1 + w - w ^ 2 - z ≤ w * min 1 (exp (#s - z)) + min (#s + 1 : ℝ) (exp (#s - z)) := by
-        have c : (0 : ℝ) ≤ #s := by positivity
         obtain l | l := le_total 1 (exp (#s - z))
         · rw [min_eq_left l]; nlinarith [le_min (show #s - z + 1 ≤ (#s + 1 : ℝ) by linarith) (add_one_le_exp (#s - z))]
         have a := add_one_le_exp (#s - z + log (1 + w))

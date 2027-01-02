@@ -30,7 +30,6 @@ theorem foxDerivation_basis (hb : IsFreeProPBasis p V R b) (r : Fin R) :
   · rw [Fin.append_right, Pi.zero_apply, Pi.single_eq_of_ne]
     intro e
     have h1 := congrArg Fin.val e
-    have h2 := r.2
     simp only [Fin.coe_natAdd, Fin.coe_castAdd] at h1
     omega
 

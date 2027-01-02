@@ -51,7 +51,6 @@ theorem ite_latticeClasses_mem_coef (lv : IsLevelSubgroup p U) {π : Submodule R
     have ev : ∀ᶠ x in 𝓝 (1 : GA K N), ∀ c ∈ C, c⁻¹ * part Sᶜ x * c ∈ U := by
       refine hC.eventually_forall_of_forall_eventually fun c _ => ?_
       have cont : Continuous fun z : GA K N × GA K N => z.2⁻¹ * part Sᶜ z.1 * z.2 := by
-        have := continuous_part (K := K) (B := Matrix (Fin N) (Fin N) (Af K)) Sᶜ
         fun_prop
       have : (fun z : GA K N × GA K N => z.2⁻¹ * part Sᶜ z.1 * z.2) (1, c) ∈ (U : Set (GA K N)) := by simp [U.one_mem]
       exact cont.continuousAt.preimage_mem_nhds (lv.isOpen.mem_nhds this)

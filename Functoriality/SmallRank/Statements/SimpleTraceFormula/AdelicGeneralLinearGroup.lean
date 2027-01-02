@@ -248,7 +248,6 @@ theorem ap3 (hn : 0 < n) (c : ℝ) (hc : 0 < c) (Q : Set (GA K (Fin n))) (hQ : I
       ∃ x : GA K (Fin n), x⁻¹ * (rationalToAdelicGL₄ K _ γ * scA (aI c) ^ p.2) * x ∈ Q}.Finite := by
   obtain ⟨B, hB⟩ := hQ.exists_bound_of_continuousOn AutomorphicRepresentationsGL.continuous_logNormDet.continuousOn
   set a : GA K (Fin n) := scA (aI c)
-  let Qk : ℤ → Set (GA K (Fin n)) := fun k => (fun y => y * a ^ (-k)) '' Q
   have hK : {k : ℤ | |(k : ℝ) * c| ≤ B}.Finite := by
     refine (Set.finite_Icc (-⌈B / c⌉) ⌈B / c⌉).subset fun k hk => ?_
     have hk' : |(k : ℝ)| ≤ B / c := by

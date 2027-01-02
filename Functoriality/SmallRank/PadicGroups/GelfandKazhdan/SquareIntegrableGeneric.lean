@@ -205,7 +205,7 @@ theorem SemidefiniteFormStage.step (hc : Continuous ψ) (h1 : ψ ≠ 1) (hs : Sm
       rw [show Finset.univ.filter (fun a : Fin m => (a : ℕ) < c) = Finset.Iio c from by ext; simp, Fin.card_Iio]
     rw [x2, norm_det_tμ, s, _root_.zpow_neg, zpow_natCast, ← inv_pow] at this
     have l1 : (qv v)⁻¹ ^ (c : ℕ) < 1 := pow_lt_one₀ (inv_residueCard_pos₂ v).le (inv_lt_one_of_one_lt₀ (one_lt_residueCard₇ v)) (by omega)
-    exact (pow_lt_pow_right_of_lt_one₀ (pow_pos (inv_residueCard_pos₂ v) _) l1 (by have := c.2; omega)).not_ge this
+    exact (pow_lt_pow_right_of_lt_one₀ (pow_pos (inv_residueCard_pos₂ v) _) l1 (by omega)).not_ge this
   · have mg : MM c g := fun a b k => hg a b (by omega)
     obtain ⟨a, a1, a2, a3⟩ := mg.res
     rw [S.der_conj D ⟨a3, H.inv g (mq g mg)⟩ (funext fun j => by

@@ -83,7 +83,6 @@ theorem core {F a b E H : ℂ → ℂ} {c σ C : ℂ} {A : ℝ} {d : ℕ} (hA : 
       simp [hΛ, show -1 / 2 < t.re from ht]
     · refine ((dL' s (by linarith)).const_mul κ).congr_of_eventuallyEq ?_
       filter_upwards [(isOpen_lt continuous_re continuous_const).mem_nhds (show s.re < 1 / 2 by linarith)] with t ht
-      have ht' : t.re < 1 / 2 := ht
       by_cases h : -1 / 2 < t.re
       · simp [hΛ, h, strip t h (by linarith)]
       · simp [hΛ, h]

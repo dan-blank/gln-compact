@@ -252,7 +252,6 @@ theorem IsLevel.exists_trace {𝒞 : Cover p A G} {N : Subgroup 𝒞.H} (h : �
   · have np : ‖(p : ℂ_[p])‖ = 𝐪 := by
       rw [← map_natCast (algebraMap ℚ_[p] ℂ_[p]), norm_algebraMap', Padic.norm_p]
     have q0 : (0 : ℝ) < 𝐪 := inv_pos.2 (Nat.cast_pos.2 hp.pos)
-    have s0 : 0 ≤ s := zero_le_one.trans one.le
     rw [_root_.norm_smul, norm_inv, np, inv_mul_le_iff₀ q0]
     calc ‖a * (1 - v) ^ (p - 1)‖ ≤ ‖a‖ * ‖1 - v‖ ^ (p - 1) := by rw [← 𝒞.norm_pow]; exact norm_mul_le _ _
       _ ≤ s * (‖piC p‖ * s ^ 2) ^ (p - 1) := by gcongr

@@ -99,7 +99,6 @@ theorem pos (I : AutomorphicTensorProduct.In) (pinf : CyclicBaseChange.TemperedO
   rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos q0] at h1
   simp only [Complex.neg_re, Complex.ofReal_re] at h1
   rw [Real.rpow_neg q0.le] at h1
-  have qx : 0 < SymplecticTransfer.qv w ^ x := Real.rpow_pos_of_pos q0 x
   field_simp at h1
   exact h1
 

@@ -122,8 +122,6 @@ theorem weilDifferential_deg_le (h3 : WeilDifferentialDimension.{u}) (h4 : WeilD
     show -HDiv.deg (Finsupp.single V (1 : ℤ) : HDiv k F) = -1
     rw [divisor_deg_single_one_of_basicFacts hb]
   rw [hL0, hdegDB] at hdim
-  have hle' : (Module.finrank k (LSp B) : ℤ) ≤ (Module.finrank k (WeilDifferentialsOfDivisor (D - B)) : ℤ) :=
-    Nat.cast_le.2 hle
   omega
 
 end K

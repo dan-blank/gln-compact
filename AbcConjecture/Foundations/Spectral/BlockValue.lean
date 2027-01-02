@@ -141,7 +141,6 @@ theorem block_value {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∃ q :
   refine ⟨⌈32 * m / γ⌉₊, fun h k hh Q _ _ L τ μ hμ F σ hd hσ => ?_⟩
   have hq : 32 * m ≤ ⌈32 * m / γ⌉₊ * γ := (div_le_iff₀ hγ).1 (Nat.le_ceil _)
   generalize ⌈32 * m / γ⌉₊ = q at hq ⊢
-  have hQ := Real.log_natCast_nonneg (Fintype.card Q)
   have hg : 0 < 2 * m * h := by positivity
   by_cases hdiag : diagSum F.d < 8 * √2 - γ
   ·
@@ -154,8 +153,6 @@ theorem block_value {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∃ q :
       refine (sum_le_card_nsmul univ _ (k : ℝ) fun s _ => ?_).trans_eq ?_
       · exact_mod_cast (hμ s).trans (τ s 0).is_le
       · rw [card_univ, Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, nsmul_eq_mul, Nat.cast_pow, mul_comm]
-    have hC : 0 ≤ ∑ s, Real.log (k.choose (μ s)) := sum_nonneg fun _ _ => Real.log_natCast_nonneg _
-    have hk' := sub_nonneg.2 hk
     refine le_add_of_nonneg_of_le (by positivity) ?_
     have h1 := mul_le_mul_of_nonneg_left hdiag.le (show 0 ≤ h * k * q * Real.log (Fintype.card Q) by positivity)
     have h2 := mul_le_mul_of_nonneg_left hq (show 0 ≤ h * k * Real.log (Fintype.card Q) by positivity)

@@ -34,7 +34,6 @@ theorem logNorm_integral_idele_le_add (hb : AdeleComponentProperties k) (a : (Ad
       by_contra h
       exact hw' fun h' => h h'.2
     have := hu w
-    have h0 := norm_nonneg (pv w (a⁻¹).val)
     show ‖pv w a.val‖ = 1
     nlinarith [ha w, hw2, hpos w]
   have hP : ∏ w ∈ (insert v hfin.toFinset).erase v, ‖pv w a.val‖ ≤ 1 :=
@@ -54,7 +53,6 @@ theorem main : GeneralLinearForms.NumberFieldPlaces.St_q1 → AdelesLocallyCompa
   have hq2 := (hq k).1
   haveI := (hq k).2.1
   obtain ⟨v0⟩ := (inferInstance : Nonempty (Pl k))
-  have hβ : 0 < min 1 (Real.exp c / BallNormBound k C) := lt_min one_pos (div_pos (Real.exp_pos c) (zero_lt_PB C))
   have hδ : 0 < min 1 (Real.exp (c - Real.log (BallNormBound k C))) := lt_min one_pos (Real.exp_pos _)
   have hT : {v : Pl k | q v ≤ (min 1 (Real.exp (c - Real.log (BallNormBound k C))))⁻¹}.Finite := fin_T _
   have hy : ∀ v : Pl k, ∃ y : v.adicCompletion k, y ≠ 0 ∧ (min 1 (Real.exp (c - Real.log (BallNormBound k C))))⁻¹ ≤ ‖y‖ :=

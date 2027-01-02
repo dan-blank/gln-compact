@@ -272,8 +272,7 @@ theorem inPolytope_add_of_add_nsmul {Λ r d : Fin n → ℤ} (k : ℕ) (hk : 1 �
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, sum_add_distrib, ← mul_sum] at a2 ⊢
     by_cases hB : 0 ≤ ∑ l ∈ I, d l
     · linarith
-    · have : (k : ℤ) ≥ 1 := by exact_mod_cast hk
-      nlinarith
+    · nlinarith
 
 theorem multi (x y : Fin n) (k : ℕ) : ∀ w : Fin N → Equiv.Perm (Fin n),
     InP (intColumnSums act a (fun _ => 1)) (intColumnSums act a w + (k : ℤ) • root y x) →
@@ -558,7 +557,6 @@ theorem sum_lt (Λ : Fin n → ℤ) (hΛ : StrictAnti Λ) (J : Finset (Fin n)) (
   have hc := tail_card J.card hk
   obtain ⟨⟨p, hp, hp'⟩, ⟨b, hb, hb'⟩⟩ := ne_ex hc.symm hne
   have hk1 : 0 < J.card := card_pos.2 ⟨p, hp⟩
-  have hbn := b.2
   obtain ⟨T, hT⟩ : ∃ T : Fin n, T.val = n - J.card := ⟨⟨n - J.card, by omega⟩, rfl⟩
   have s1 := sum_inter_add_sum_sdiff J (tail n J.card) Λ
   have s2 := sum_inter_add_sum_sdiff (tail n J.card) J Λ
@@ -576,7 +574,6 @@ theorem sum_lt (Λ : Fin n → ℤ) (hΛ : StrictAnti Λ) (J : Finset (Fin n)) (
   rw [nsmul_eq_mul] at u1 u2
   rw [← cc] at u1
   rw [mul_add, mul_one] at u2
-  have pos' : (0 : ℤ) < ((J \ tail n J.card).card : ℤ) := by exact_mod_cast pos
   linarith
 
 end RowFlipRearrangement
@@ -662,7 +659,6 @@ theorem vert : Vert := by
       have e2 : w⁻¹ (w b) = b := by simp
       rw [e2, e'] at h'
       have l0 : b < p := lt_of_not_ge fun c => absurd (hΛ.antitone c) (not_le.2 h')
-      have l1 := Fin.lt_def.1 l0
       rw [mem_tail] at hp' hb
       omega
     show ∑ l ∈ I, Λ (w⁻¹ l) = gSum Λ I.card

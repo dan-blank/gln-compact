@@ -101,7 +101,6 @@ theorem kill (L : Lam x n) (hn : 2 ≤ n) {ϖ : x.Kˣ} (hϖ : RamanujanSelberg.U
     rw [norm_div, div_lt_one (norm_pos_iff.2 hy0)]; exact hlt
   rw [norm_div, norm_pow, ArtinGaloisProofs.TorusConjugationUnipotent.norm_unif' hϖ, div_le_iff₀ (norm_pos_iff.2 hy0), inv_pow] at h1
   have h2 : (x.q : ℝ) ≤ (x.q : ℝ) ^ e * ‖(a₀ : x.K) - 1‖ := by
-    have hqp : (0 : ℝ) < (x.q : ℝ) ^ e := by positivity
     calc (x.q : ℝ) = (x.q : ℝ) * (x.q : ℝ) ^ e * ((x.q : ℝ) ^ e)⁻¹ := by field_simp
       _ ≤ (x.q : ℝ) * (x.q : ℝ) ^ e * ((x.q : ℝ)⁻¹ * ‖(a₀ : x.K) - 1‖) := mul_le_mul_of_nonneg_left h1 (by positivity)
       _ = _ := by field_simp

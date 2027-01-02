@@ -109,7 +109,6 @@ theorem Widths.IsAbsolute.sharp (R : Z.IsAbsolute Q f c 𝒰 B Γ m) : Sharp f c
   have union : (B q).span (tens (⋃ k : ι, N k (c.term q)) (W (x (c.term q)))) (ξ q) = ⨆ k : ι, (B q).span (tens (N k (c.term q)) (W (x (c.term q)))) (ξ q) := by
     simp only [Bimodule.span, tens, Set.image_iUnion, Set.iUnion_mul, Submodule.span_iUnion]
   simp only [union, eq] at key
-  have := wide.pos (x (c.term q))
   replace key := key.trans (ENNReal.ofReal_le_ofReal (q := m / Y.tower.v * (r + 2 * ε)) (by
     rw [← mul_assoc, rank]; gcongr; exact inv_mul_le_of_le_mul₀ (by simp) (by positivity) (by rwa [← mul_div_assoc, le_div_iff₀ pv])))
   refine ⟨y, ny.trans small.le, ((Rk.triangle ..).trans (add_le_add (Rk.map_le _ _ (T (a none) q)) ((Rk.triangle ..).trans (add_le_add key

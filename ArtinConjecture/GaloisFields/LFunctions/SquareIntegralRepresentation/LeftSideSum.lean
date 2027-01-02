@@ -112,7 +112,6 @@ theorem lhs_eq (hMI : ArtinGalois.CoefficientwiseIntegralClaims.MeanInt) (hMexp 
       refine ((hPoly B c W hPax hA3).2 i).1 ?_ (hFt x.2.1 x.2.2)
       have e1 := pow_le_pow_right₀ hLb (hTT _ hx'.2.1)
       have e2 := pow_le_pow_right₀ hLb (hTT _ hx'.2.2)
-      have p1 : 0 ≤ Lb ^ dg x.2.1 := by positivity
       have p2 : 0 ≤ Lb ^ dg x.2.2 := by positivity
       have : Lb ^ dg x.2.1 * Lb ^ dg x.2.2 ≤ Lb ^ (2 * c.A) * Lb ^ (2 * c.A) := mul_le_mul e1 e2 p2 (by positivity)
       nlinarith

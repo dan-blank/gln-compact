@@ -586,7 +586,6 @@ theorem patch (hGW : GreenbergWilesCohomology.GreenbergWilesInequality) (hU : D.
       (fun P hP g hg => ((hr3 P hP).2.2 g hg).2) hρ ht
     have hle : finrank D.k (Submodule.span D.k (GreenbergWilesCohomology.FramedCocycles F D.ad T Q.set e)) ≤ z + a ^ 2 + 1 := by
       rw [hr2] at ineq
-      have : (if l = 2 then 1 else 0) ≤ 1 := by split_ifs <;> simp
       omega
     obtain ⟨A, p, Ψ, δ, f, x, hL⟩ := lev_ex hW hU hP hG h hv hJ hQ D hpQ fin1 hle (Γ := Γ)
       (fun A r hr => hΓ l E F L ρb q (max N N₀) Q A r (psC A h₀) (constPowerSeriesAlgHom A h₀) X h hQ hr (cop_ps A h₀))

@@ -15,7 +15,6 @@ theorem isBC_paste {p : X ⟶ S} {p₁ : X₁ ⟶ S₁} {p₂ : X₂ ⟶ S₂} {
   refine ⟨h'.sq.paste_horiz h.sq, h'.c₁.comp h.c₁ _ _, h'.c₂.comp h.c₂ _ _, ?_⟩
   have e2 : (a' ≫ p₁) ≫ b = (a' ≫ a) ≫ p := by
     rw [Category.assoc, ← h.sq.w, Category.assoc]
-  have e3 : a' ≫ a ≫ p = (a' ≫ a) ≫ p := (Category.assoc _ _ _).symm
   have A1 := DerivedArrowOver.comp_assoc φ₂ χ' χ h'.sq.w.symm rfl e2 (add_zero n) (add_zero 0) (add_zero n)
   have A2 := DerivedArrowOver.comp_assoc ψ' φ₁ χ rfl h.sq.w.symm e2 (zero_add n) (add_zero n) (add_zero n)
   have A3 := DerivedArrowOver.comp_assoc ψ' ψ φ rfl rfl rfl (add_zero 0) (zero_add n) (zero_add n)
@@ -40,7 +39,6 @@ theorem bcAlong_comp_of_isPullback {p : X ⟶ S} {p₁ : X₁ ⟶ S₁} {a : X�
   have c1 : ψ'.IsCartesianOfDegree := DerivedArrowOver.IsCartesianOfDegree.of_comp _ _ (hψ' ▸ hbc.c₁) (DerivedArrowOver.cart_isCartesianOfDegree _ _)
   have c2 : χ'.IsCartesianOfDegree := DerivedArrowOver.IsCartesianOfDegree.of_comp _ _ (hχ' ▸ hbc.c₂) (DerivedArrowOver.cart_isCartesianOfDegree _ _)
   have e1 : (a' ≫ p₁) ≫ b = g' ≫ p := by rw [hp, hw, Category.assoc]
-  have e2 : a' ≫ a ≫ p = g' ≫ p := by rw [← Category.assoc, ha]
   have e3 : a ≫ p = p₁ ≫ b := sq.w
   have w : φ'.comp χ' (a' ≫ p₁) n hp.symm = ψ'.comp φ₁ (a' ≫ p₁) n := by
     apply ((DerivedArrowOver.cart_isCartesianOfDegree b L).bij (a' ≫ p₁) (g' ≫ p) e1 n n (add_zero n) K').1

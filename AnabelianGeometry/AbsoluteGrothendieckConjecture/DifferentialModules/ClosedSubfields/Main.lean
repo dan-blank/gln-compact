@@ -55,7 +55,6 @@ theorem pointFamilySubfieldsExist_holds (p : ℕ) (CC : Type) [NontriviallyNorme
       (W.pl z).ik_mem_L_of_Cv (Cv_of_isRestricted _ (S.Subring_converges f hf _ fun i => ⟨(W.pl z).pos i, hlt i⟩))
     let h : S.Dg →+* (W.fd z).Ψ :=
       (W.pl z).gaussPointEvalHom.comp (((ik : PS m CC →+* LeafSeriesFractionField m CC).comp S.Dg.subtype).codRestrict _ fun f => hL f f.2)
-    have hh : ∀ (f : PS m CC) (hf : f ∈ S.Dg), h ⟨f, hf⟩ = (W.pl z).ev (ik f) := fun _ _ => rfl
     let Q : Subfield (W.fd z).Ψ := Subfield.closure (h.range : Set _)
     have hQ : (Q : Set (W.fd z).Ψ) =
         {y | ∃ f ∈ S.Dg, ∃ g ∈ S.Dg, y = (W.pl z).ev (ik f) / (W.pl z).ev (ik g)} := by

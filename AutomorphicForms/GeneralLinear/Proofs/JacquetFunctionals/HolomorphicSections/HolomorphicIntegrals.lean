@@ -38,7 +38,6 @@ theorem main : St_hint := by
     intro k
     rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left]
     simp only [hh, Complex.norm_real, Real.norm_eq_abs]
-    have h1 : (0 : ℝ) < 1 / ((k : ℝ) + 1) := by positivity
     have h2 : 1 / ((k : ℝ) + 1) ≤ 1 := by
       rw [div_le_one (by positivity)]; linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
     rw [abs_of_pos (by positivity)]

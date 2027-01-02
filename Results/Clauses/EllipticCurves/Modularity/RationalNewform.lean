@@ -100,7 +100,6 @@ theorem glue {𝒢} (fr : Free) (on : OnGood 𝒢 ℚ) (lg : LocalGlobal) : St_r
       (((L.satake v).1.1 good τ mem).elim fun _ m => m.1) (sph _ (Multiset.mem_map_of_mem _ mem))) ((Multiset.map_bind ..).symm.trans ?_))⟩
     have s : AutomorphicTensorProduct.satI A v = two (TotallyRealModularity.a W v) (nm v) := ((L.satake v).2 good).trans (by simp [aroots_def, two, TotallyRealModularity.q])
     have q : (SymplecticTransfer.qv v : ℂ) ^ (-(((1 : ℤ) : ℂ) / 2)) = (rt (nm v))⁻¹ := by rw [cpow_neg, Int.cast_one, ← cpow_half_eq_rt, SymplecticTransfer.qv, ofReal_natCast]
-    have ne : rt (nm v) ≠ 0 := rt_ne_zero_of_prime (prime v)
     refine (congrArg _ s).trans ((two_map ..).trans ?_)
     rw [q, e, one, ← mul_inv, rt_mul_rt, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (prime v).ne_zero), div_eq_inv_mul]⟩
   have coeff (v) : rt (TotallyRealModularity.q v) * b (TotallyRealModularity.q v) = coefficient W v := by

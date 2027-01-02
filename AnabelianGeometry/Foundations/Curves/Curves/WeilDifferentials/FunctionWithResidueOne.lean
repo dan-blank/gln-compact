@@ -58,9 +58,6 @@ theorem exists_residue_one (h1u : UniformizerDifferentialUnit.{u}) : ExistsResid
     have := ((hK _).1 hF) V
     rw [Finsupp.sub_apply, Finsupp.single_eq_same] at this
     omega
-  have hh0 : h ≠ 0 := by
-    rintro rfl
-    exact hnot (by simp)
   obtain ⟨u, hu⟩ : ∃ u : F, u = h * t ^ (-(K V)) := ⟨_, rfl⟩
   have hhu : h = u * t ^ (K V) := by
     rw [hu, mul_assoc, ← zpow_add₀ ht0, neg_add_cancel, zpow_zero, mul_one]

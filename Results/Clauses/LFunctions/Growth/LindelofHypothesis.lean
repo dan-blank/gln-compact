@@ -144,7 +144,6 @@ theorem disc_bound {m η : ℝ} (hm : 1 ≤ m) (hη : 0 < η) : ∃ K : ℝ, ∀
 theorem lindelof : St_lindelof := by
   intro L t M hM hL hpoly h0 hb ε hε
   obtain ⟨C, N, hC⟩ := hpoly 0 6
-  have hN : (0 : ℝ) < 2 * N + 1 := by positivity
   obtain ⟨K, hK⟩ := disc_bound (m := M + 1) (η := ε / (2 * (2 * N + 1))) (by linarith) (by positivity)
   have hMe : M ≤ Real.exp (M + 1) := by linarith [Real.add_one_le_exp (M + 1)]
   refine ⟨Real.exp K + M, |t| + 4 + |C| + Real.exp (M + 1), fun s hs hT => ?_⟩
@@ -183,7 +182,6 @@ theorem lindelof : St_lindelof := by
         rw [show (2 * N + 1 : ℝ) = ((2 * N + 1 : ℕ) : ℝ) by push_cast; ring, Real.exp_nat_mul, Real.exp_log (by linarith)]
         ring
       rw [e]
-      have h4 : 4 ≤ |s.im| := by linarith
       refine mul_le_mul (by linarith) (pow_le_pow_left₀ (by positivity) ?_ N) (by positivity) (by positivity)
       nlinarith [hup z])
     ((s.re - 3 : ℝ) : ℂ) (by rw [norm_real, Real.norm_eq_abs, abs_le]; constructor <;> linarith)

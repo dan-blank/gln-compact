@@ -25,7 +25,7 @@ theorem step (n : ℕ) {N : Set (ComplexGLProduct W r)} (hN : N ∈ 𝓝 (1 : Co
   have hr : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   set nL : ℝ := ((AllDirections W r).length : ℝ) with hnL
   refine ⟨K * n * (1 + K) ^ n + nL * (2 * r), min 1 (min (δ / (r + 1)) (min η η0 / (2 * r + 1))), by positivity,
-    lt_min one_pos (lt_min (by positivity) (by have := lt_min hη hη0; positivity)), ?_⟩
+    lt_min one_pos (lt_min (by positivity) (by positivity)), ?_⟩
   intro H hH z y ε M hε hε1 hy hM l hl
   have hε1' : ε ≤ 1 := hε1.trans (min_le_left _ _)
   have hεδ : ε ≤ δ / (r + 1) := hε1.trans ((min_le_right _ _).trans (min_le_left _ _))
@@ -68,7 +68,6 @@ theorem step (n : ℕ) {N : Set (ComplexGLProduct W r)} (hN : N ∈ 𝓝 (1 : Co
             pow_le_pow_left₀ (by positivity) (by nlinarith) _
         _ ≤ (1 + K) ^ n := pow_le_pow_right₀ (by linarith) hl
     have h2 : (l.length : ℝ) ≤ n := by exact_mod_cast hl
-    have h3 : 0 ≤ K * ε := by positivity
     calc K * ε * l.length * (1 + K * ε) ^ l.length * M ≤ K * ε * n * (1 + K) ^ n * M := by gcongr
       _ = _ := by ring
   have hC1 : C1 (iteratedBasisDeriv l H) := ⟨(hH l).2, fun a => (hH (a :: l)).1⟩

@@ -40,7 +40,6 @@ theorem normalizedTraceProps_succ (N j : ℕ) (hN : ν ≤ N) (ih : normalizedTr
   have hle := chosenPrimitiveRoot_le hG1 (l := l) N
   obtain ⟨h0, h1⟩ := chosenPrimitiveRoot_bd hG1 (l := l) N
   have e : N + (j + 1) = N + 1 + j := by omega
-  have hmono : PadicCyclotomicLayer l (N + 1) ≤ PadicCyclotomicLayer l (N + 1 + j) := cyclotomicLayer_mono (by omega)
   have hmono0 : PadicCyclotomicLayer l N ≤ PadicCyclotomicLayer l (N + 1) := cyclotomicLayer_mono (by omega)
   have hR : ∀ x, normalizedTraceComposite N (j + 1) x = normalizedTraceStep N (chosenPrimitiveRoot l N) (normalizedTraceComposite (N + 1) j x) :=
     fun x => rfl

@@ -46,7 +46,6 @@ theorem one_digit : ∀ᶠ n : ℕ in atTop, ∀ B : ℕ, 2 ≤ B → 8 * log B 
   have : NeZero B := ⟨by omega⟩
   have Cn : S.C ≤ n := by nlinarith
   have n8 : (8 : ℝ) ≤ n := mod_cast by nlinarith
-  have n0 : (0 : ℝ) < n := by linarith
   have Cb : S.C ≤ n ^ 2 := by nlinarith
   have hb := C2.trans Cb
   have s0 : 0 < ((n : ℝ) ^ 16)⁻¹ := by positivity

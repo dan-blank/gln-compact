@@ -40,7 +40,6 @@ theorem mem_map_coord {X : Ω.Sub Unit} {x} : x ∈ X.map (coord i) ↔ (fun _ =
   exact ⟨by rintro ⟨y, m, rfl⟩; simp_all, fun h => ⟨_, h.1, by ext; grind⟩⟩
 
 theorem tens_coord (X Y : Ω.Sub Unit) (j : κ) : (X.map (coord i)).tens (Y.map (coord j)) = (X ⊓ Y).map (coord (i, j)) := by
-  have a : (fun _ => 0) ∈ X := zero_mem X; have b : (fun _ => 0) ∈ Y := zero_mem Y
   ext x; simp [-Lin.Sub.mem_map, mem_map_coord]
   refine ⟨fun h => ⟨⟨(h.1 j).1, (h.2 i).1⟩, by grind⟩, fun h => ⟨fun k => ?_, fun k => ?_⟩⟩
   · by_cases k = j <;> simp_all

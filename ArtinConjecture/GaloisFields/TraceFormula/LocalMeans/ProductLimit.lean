@@ -62,7 +62,7 @@ theorem prodLim_of (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K 
   have hMl : ∀ t, shiftedAntidiagonalLine t (M : ℂ) ∈ Uset (th R) c.1 c.1 := fun t => hUl t _ (by simp; linarith)
   have hH : ∀ v t, HvC (W0 T Tw n gc) (th R) i v (f v) c.2.1 t M = hv v (shiftedAntidiagonalLine t (M : ℂ)) := by
     intro v t
-    have hM8 : -(th R / 8) < M := by have := hϑ; linarith
+    have hM8 : -(th R / 8) < M := by linarith
     have hDv : DifferentiableOn ℂ (fun w => hv v (shiftedAntidiagonalLine t w)) {w : ℂ | -(th R / 8) < w.re} :=
       (hd v).comp (differentiable_shiftedAntidiagonalLine t).differentiableOn fun w hw => hUl t w hw
     exact choose_continuation_halfPlane_eq hϑ _ (fun w => hv v (shiftedAntidiagonalLine t w)) hDv
@@ -94,9 +94,6 @@ theorem prodLim_of (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K 
       obtain ⟨b, hb⟩ := hK.exists_bound_of_continuousOn (hcont v).continuousOn
       exact ⟨max b 1, le_max_right _ _, fun t ht => (hb t ht).trans (le_max_left _ _)⟩
     choose b hb1 hb2 using hb
-    have hu0 : ∀ v ∉ Z0, 0 ≤ u v := fun v hv' => by
-      obtain ⟨t, -⟩ : ∃ t : Fin c.1 → ℝ, True := ⟨0, trivial⟩
-      exact (norm_nonneg _).trans (hZ0 v hv' _ (hMl 0))
     refine ⟨(∏ v ∈ Z0, b v) * Real.exp (∑' v, |u v|), fun P t ht => ?_⟩
     have e := Finset.prod_congr (s₁ := P) rfl (fun v _ => hH v t)
     refine (le_of_eq (congrArg norm e)).trans ?_

@@ -169,12 +169,10 @@ theorem surjMono_last : f (Fin.last m) = Fin.last j := by
 theorem surjMono_step (t : Fin m) :
     (f t.succ : ℕ) = f t.castSucc + if f t.castSucc ≠ f t.succ then 1 else 0 := by
   have hle : f t.castSucc ≤ f t.succ := f.monotone (Fin.castSucc_le_succ t)
-  have hle' : (f t.castSucc : ℕ) ≤ f t.succ := hle
   have hstep : (f t.succ : ℕ) ≤ f t.castSucc + 1 := by
     by_contra hcon
     push Not at hcon
     have hv : (f t.castSucc : ℕ) + 1 < j + 1 := by
-      have := (f t.succ).isLt
       omega
     obtain ⟨a, ha⟩ := hf ⟨f t.castSucc + 1, hv⟩
     rcases le_or_gt a t.castSucc with h | h

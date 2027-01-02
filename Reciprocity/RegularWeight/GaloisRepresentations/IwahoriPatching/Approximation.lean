@@ -275,7 +275,6 @@ theorem discriminantDimensionCount_of_localBounds (hDS : T.DimSum) (h0 : LocalBo
   intro l _ m K _ ι wt π r B₀ U₀ w P₀ ϖ u φ lo hi E D q Q U Dn B η X z₀ ub N N' Ω ι' ph h hu hd
   set P0 : D.T := ⟨P₀, h.pt⟩ with hP0
   set k := m * (m - 1) / 2 with hk
-  have hl0 : (l : Zb) ∉ P₀ := (h.rd.iwahoriPlaces P₀ h.pu).2.2.1
   let e : D.T → ℕ := fun P => if P = P0 then m ^ 2 - 1 else
     if (l : Zb) ∈ P.1 then m ^ 2 + PerfectRingCohomology.deg l D.L P.1 * k else m ^ 2
   have hloc : ∀ P, LocalDimensionBound D (RingHom.ker ph) P (e P) := by
@@ -305,7 +304,7 @@ theorem discriminantDimensionCount_of_localBounds (hDS : T.DimSum) (h0 : LocalBo
     refine Finset.sum_lt_sum (fun P _ => ?_) ⟨P0, Finset.mem_univ _, ?_⟩
     · simp only [e, g]
       split_ifs <;> omega
-    · simp only [e, g, if_pos rfl, if_neg hl0]
+    · simp only [e, g, if_pos rfl]
       have : 0 < m ^ 2 := by positivity
       omega
   have hg : ∑ P, g P = Fintype.card D.T * m ^ 2 +

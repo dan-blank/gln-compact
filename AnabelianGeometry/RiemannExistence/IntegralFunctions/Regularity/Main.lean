@@ -16,7 +16,6 @@ theorem regular {n : ℕ} (h : MvPolynomial (Fin n) ℂ) (hh : h ≠ 0) (c : Non
   let c1 : (Fin n → ℂ) → ℂ := fun w => if hw : w ∈ NonvanishingLocus₃ h then eval w (h ^ N) * c ⟨w, hw⟩ else 0
   have hc1U : ∀ w : NonvanishingLocus₃ h, c1 w = eval (w : Fin n → ℂ) (h ^ N) * c w := fun w => by
     simp only [c1, dif_pos w.2]
-  have hUo : IsOpen (NonvanishingLocus₃ h) := isOpen_ne_fun (MvPolynomial.continuous_eval h) continuous_const
   have hc1c : ContinuousOn c1 (NonvanishingLocus₃ h) := by
     rw [continuousOn_iff_continuous_domRestrict]
     have : (NonvanishingLocus₃ h).domRestrict c1 = fun w : NonvanishingLocus₃ h => eval (w : Fin n → ℂ) (h ^ N) * c w := by

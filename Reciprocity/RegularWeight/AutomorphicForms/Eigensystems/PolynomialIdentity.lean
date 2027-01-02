@@ -122,7 +122,6 @@ theorem polynomialIdentity_holds : LocalPolynomialWeightStatements.PolyP := by
   have hδ' : (((1 : Matrix (Fin d) (Fin d) (Ol p)) a' b' : Ol p) : Ql p) = δ := by
     by_cases h : a' = b' <;> simp [hδ, Matrix.one_apply, h]
   have hp' : ((p : Ol p) : Ql p) = r := by simp [hr]
-  have hu' : (((⟨D⁻¹, hu⟩ : Ol p)) : Ql p) = D⁻¹ := rfl
   refine ⟨(1 : Matrix (Fin d) (Fin d) (Ol p)) a' b' + ((⟨D⁻¹, hu⟩ : Ol p) ^ N *
       (w * (p : Ol p) - (1 : Matrix (Fin d) (Fin d) (Ol p)) a' b' * e * g * (p : Ol p) ^ (c0 + 1))) *
       (p : Ol p) ^ K, ?_, ?_⟩
@@ -130,7 +129,7 @@ theorem polynomialIdentity_holds : LocalPolynomialWeightStatements.PolyP := by
       rw [← hDN, ← mul_pow, inv_mul_cancel₀ hD0, one_pow]
     have hYe : Y = (δ + (w : Ql p) * r * r ^ K) * (D⁻¹) ^ N := by
       rw [← E1, mul_assoc, ← mul_pow, mul_inv_cancel₀ hD0, one_pow, mul_one]
-    push_cast [hδ', hp', hu']
+    push_cast [hδ', hp']
     rw [hYe]
     linear_combination (-δ) * hUN
   · rw [add_sub_cancel_left]

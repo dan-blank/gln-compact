@@ -170,7 +170,6 @@ theorem approx (hε : 0 < ε) : ∃ z : ∀ i, W.Flag (Ω i),
       dist ((W.red (ω i) (Δ i)).flag (z i)) ((W.red (ω i) (Δ i)).flag (C i (W.pri (ω i)))) ≤ 2 * ε * √(I.U i) := by
   obtain ⟨b, hb, tame⟩ := uniform_tame h.marking hε
   set η := ε ^ 2 / (2 * b) with eη
-  have hη : 0 < η := by positivity
   obtain ⟨κ, hκ, k₁, k₂⟩ : ∃ κ > 0, κ ≤ η ∧ κ ≤ (η / 100) ^ 2 / (2 * b) := ⟨min _ _, by positivity, min_le_left _ _, min_le_right _ _⟩
   obtain ⟨m, a, δ, ha, hδ, top, g⟩ := exists_grid hb hκ
   obtain ⟨z, K, cap, ht, ap⟩ := h.build ha m _ _ top hδ

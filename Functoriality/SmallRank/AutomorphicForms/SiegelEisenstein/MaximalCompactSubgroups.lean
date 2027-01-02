@@ -405,7 +405,6 @@ theorem sec_z (hn : 1 ≤ n) {π : AutomorphicRepresentationsGL.Cusp E (Fin n)} 
   congr 1
   rw [← Real.exp_mul]
   congr 1
-  have : (n : ℝ) ≠ 0 := by exact_mod_cast (by omega : n ≠ 0)
   have : (Module.finrank ℚ E : ℝ) ≠ 0 := by exact_mod_cast Module.finrank_pos.ne'
   field_simp
 theorem W_ind {π : AutomorphicRepresentationsGL.Cusp E (Fin n)} {f : AdelicUnitaryNN E n → ℂ} {P : (AdelicUnitaryNN E n → ℂ) → Prop} (h0 : P 0)
@@ -1196,10 +1195,6 @@ theorem decay (hB : Base) (hU : Unr E) (hn : 1 ≤ n) {π : AutomorphicRepresent
     rcases le_total 0 G with g0 | g0
     · nlinarith [le_abs_self M, abs_nonneg M]
     · nlinarith [neg_abs_le M, abs_nonneg M]
-  have e3 : r' * ‖t‖ - M' * (G - (4 * n + 1) * c0) ≤
-      (|r'| * n * (2 * c0) + M' * ((4 * n + 1) * c0) + 2 * |M| * c0) + -M * G := by
-    simp only [M'] at *
-    nlinarith
   have e4 : Real.exp (r' * ‖t‖ - M' * (G - (4 * n + 1) * c0)) ≤
       Real.exp (|r'| * n * (2 * c0) + M' * ((4 * n + 1) * c0) + 2 * |M| * c0) * a ^ (-M) := by
     rw [ha, ← Real.exp_mul, ← Real.exp_add]

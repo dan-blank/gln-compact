@@ -67,7 +67,7 @@ theorem near (h : ModuliFrameLemmas.IsAsymptoticToMonomials a v) (i j : I) : ∃
   · exact ⟨0, Eventually.of_forall fun w h1 => (h1 hij).elim⟩
   obtain ⟨l, h0, hl⟩ := h i j hij
   refine ⟨l, ?_⟩
-  have := Metric.tendsto_nhds.1 hl (‖l‖ / 10) (by have := norm_pos_iff.2 h0; positivity)
+  have := Metric.tendsto_nhds.1 hl (‖l‖ / 10) (by positivity)
   filter_upwards [this] with w hw _
   rwa [dist_eq_norm] at hw
 

@@ -309,7 +309,6 @@ theorem triAll (p : ℕ) [Fact p.Prime] : Tri p := by
   intro E n k H γ c ho h
   let ev : Sg E → DDr E →+* BdRPlus p := fun σ => Pi.evalRingHom (fun _ : Sg E => BdRPlus p) σ
   have ext : ∀ x y : DDr E, (∀ σ, ev σ x = ev σ y) → x = y := fun x y e => funext e
-  have es : ∀ σ g x, ev σ (componentwiseGaloisAction E g x) = σDp g (ev σ x) := fun _ _ _ => rfl
   choose ν ν' a1 a2 a3 using fun σ : Sg E => DeRhamFieldInvariantMatrix.abs (J := H) (DeRhamFieldInvariantMatrix.isField p) (W.dD p) W.dD_injective (G.fD p)
     (fun g => σDp g.1) (fun g => (σD g.1).toRingHom) (fun g x => W.sD_d g.1 x)
     (fun x hx => W.D_inv ho x fun g hg => hx ⟨g, hg⟩) k (γ.val.map (ev σ))

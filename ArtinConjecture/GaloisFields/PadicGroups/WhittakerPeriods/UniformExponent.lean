@@ -69,8 +69,6 @@ theorem main (hW : CompactInductionWhittakerVector) (hDu : DualCompactInductionW
     · rw [hz, norm_zero]; positivity
   · obtain ⟨T₂, hT₂, hr₂, hp₂, hpair⟩ :=
       hP _ (m + 1) e ϖ ψ₀ β L σ₁ σ₂ T B (by omega) he hu hψ hβ hL hT hr hp hB hinv
-    have hψu' : ∀ u : Q.x.G (m + 1), IsUpperUnitriangularLocal u → (∀ i j, ‖(t⁻¹ * u * t).val i j‖ ≤ 1) →
-        L.ρ (t⁻¹ * u * t) a = superdiagonalCharacter Q.D.ψ u • a ∧ ∀ v, P₀ (L.ρ (t⁻¹ * u * t) v) = superdiagonalCharacter Q.D.ψ u * P₀ v := hψu
     have hPu : ∀ u : Q.x.G (m + 1), IsUpperUnitriangularLocal u → (∀ i j, ‖(t⁻¹ * u * t).val i j‖ ≤ 1) →
         L.ρ (t⁻¹ * u * t) a = superdiagonalCharacter Q.D.ψ u • a ∧ ∀ v, P (L.ρ (t⁻¹ * u * t) v) = superdiagonalCharacter Q.D.ψ u * P v := by
       intro u h1 h2

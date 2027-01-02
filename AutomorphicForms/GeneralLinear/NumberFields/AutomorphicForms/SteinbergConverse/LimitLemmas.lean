@@ -87,11 +87,9 @@ theorem far (H : St_ht k) (hn : 1 ≤ n) {ϖ} (hϖ : Unif v ϖ) (C x Z : ℝ) : 
   generalize Real.log (hh p) = l at *
   have le : lnd p - n * t ≤ x' := by nlinarith [neg_abs_le x', abs_nonneg x']
   refine ⟨thick_j H hn b T ?_, le.trans x1, ?_⟩
-  · have c0 : 0 ≤ (c : ℝ) * (1 + l) := by positivity
-    have e : (1 + dl n / 4) * (lnd p - n * t) / n = (1 + dl n / 4) * (lnd p / n) - t - t * dl n / 4 := by field_simp; ring
+  · have e : (1 + dl n / 4) * (lnd p - n * t) / n = (1 + dl n / 4) * (lnd p / n) - t - t * dl n / 4 := by field_simp; ring
     have e1 : lnd p / n ≤ c * (1 + l) := by rw [div_le_iff₀ (by positivity)]; nlinarith
     have e2 : (1 + dl n / 4) * (lnd p / n) ≤ 2 * (c * (1 + l)) := by nlinarith
-    have e3 : (0 : ℝ) ≤ Module.finrank ℚ k := by positivity
     rw [e]
     nlinarith [le_abs_self (Real.log C'), mul_nonneg (abs_nonneg (Real.log C')) h2]
   · have e : (1 / n - dl n) * (lnd p - n * t) ≤ -(C * Z) := (mul_le_mul_of_nonneg_left le β.le).trans x2

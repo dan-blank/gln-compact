@@ -22,7 +22,6 @@ theorem lower {f : ℂ → ℂ} (hf : Differentiable ℂ f) {B c₀ : ℝ} (hB :
   set D : ℂ → ℝ := fun u => (d u : ℝ) with hDdef
   have hD : ∀ u, 0 ≤ D u := fun u => by simp only [hDdef]; exact_mod_cast hdn u
   set Lg := Real.log (B / c₀) with hLgdef
-  have hLg : 0 ≤ Lg := Real.log_nonneg (by rw [le_div_iff₀ hc₀]; linarith)
   set n := ∑ u ∈ s, D u with hndef
   have hn0 : 0 ≤ n := Finset.sum_nonneg (fun u _ => hD u)
   set L := Real.log (12 / 11) with hLdef

@@ -7,7 +7,6 @@ open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAna
 
 theorem ArtinGalois.AutomorphicHeckeAnalysis.CapelliSmoothingStatements.convolutionIsTestFunction_holds : ArtinGalois.AutomorphicHeckeAnalysis.CapelliSmoothingStatements.ConvolutionIsTestFunction := by
   intro k _ _ r Z hr Sg α β₁ β₂ c hα hβ₁ hβ₂
-  have cα := ArtinGaloisProofs.CapelliSmoothing.continuous_of_Smo hα.1
   have sα : HasCompactSupport α := hα.2.2.1
   have cinv : ∀ β : RamanujanSelberg.G k r → ℂ, ArtinGalois.AdelicMeasuresSpectralDensities.IsAdelicTestFunction₂ Sg β →
       Continuous (fun g => star (β g⁻¹)) ∧ HasCompactSupport (fun g => star (β g⁻¹)) := by

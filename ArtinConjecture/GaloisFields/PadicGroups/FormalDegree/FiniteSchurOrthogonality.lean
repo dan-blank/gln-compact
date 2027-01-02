@@ -29,9 +29,7 @@ theorem schur_fin [Nontrivial V] (hi : ∀ S : Submodule ℂ V, (∀ g, ∀ a �
     · exact fun v => Module.End.mem_eigenspace_iff.1 (h ▸ Submodule.mem_top)
   have ht : LinearMap.trace ℂ V Φ = (Fintype.card H : ℂ) * P w := by
     rw [map_sum, Finset.sum_congr rfl fun h _ => (LinearMap.trace_smulRight _ _)]
-    have e : ∀ h, P (r h (r h⁻¹ w)) = P w := fun h => by
-      rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
-    simp [e]
+    simp
   have ht' : LinearMap.trace ℂ V Φ = c * (Module.finrank ℂ V : ℂ) := by
     rw [show Φ = c • LinearMap.id from LinearMap.ext fun v => hcv v, map_smul, LinearMap.trace_id, smul_eq_mul]
   have hd : (Module.finrank ℂ V : ℂ) ≠ 0 := by exact_mod_cast (Module.finrank_pos (R := ℂ) (M := V)).ne'

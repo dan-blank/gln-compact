@@ -66,7 +66,6 @@ open Entropy
 
 theorem log_le_ent {ν q : ℝ} (x : X.Over k ⊤) (p : 0 < ν) (q1 : 1 < q) (h : ∀ j : ℕ, 1 - (2 ^ (j + 1))⁻¹ ≤ X.hull k (ν / q ^ j) / (ν / q ^ j))
     (l : 0 < Λ) : log ν + X.hull k Λ / Λ * log (Λ / ν) ≤ ent k X + 1 + log q := by
-  have q0 : 0 < q := by linarith
   have lq := log_pos q1
   have a (j : ℕ) : above k X ν ≤ above k X (ν / q ^ j) + (1 - (2 ^ j)⁻¹) * log q := by
     induction j with

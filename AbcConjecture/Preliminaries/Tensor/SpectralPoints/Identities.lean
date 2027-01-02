@@ -42,7 +42,7 @@ lemma cuts (L : (V → V → ℝ) →ₗ[ℝ] ℝ)
   have := ih _ ?_ (fun u v => g u v - if 0 < g a u ∧ 0 < g a v then g a b else 0) rfl
     (fun u v => by split_ifs with q; exacts [sub_nonneg.2 (ge q.1 q.2), by simp [g0]])
     (fun u v => by simp only [gs u v, and_comm]) fun u v w => by
-      have := gt u v w; have := g0 u v; have := g0 v w; have := g0 u w
+      have := gt u v w; have := g0 u w
       have := @tr a u v; have := @ge u w
       by_cases 0 < g a u <;> by_cases 0 < g a v <;> by_cases 0 < g a w <;> simp [*] <;> grind
   · refine (add_nonneg this (mul_nonneg θ0.le (hL fun u => 0 < g a u))).trans_eq ?_

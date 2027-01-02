@@ -10,7 +10,6 @@ open ArtinGalois.EllipticWhittakerLocal
 theorem norm_upperLeftBlockEmbed_sub_one_le {x : LocalCorrespondence.LF} (N : ℕ) {r : ℕ} (u : Matrix (Fin r) (Fin r) x.K) (b : ℕ)
     (hu : ArtinGalois.AutomorphicHeckeAnalysis.Sx.IsPrincipalCongruent u b) (i j : Fin N) :
     ‖(ArtinGalois.EllipticWhittakerLocal.upperLeftBlockEmbed N u - 1) i j‖ ≤ (x.q : ℝ) ^ (-(b : ℤ)) := by
-  have hpos : (0 : ℝ) ≤ (x.q : ℝ) ^ (-(b : ℤ)) := by positivity
   simp only [ArtinGalois.EllipticWhittakerLocal.upperLeftBlockEmbed, Matrix.sub_apply, Matrix.of_apply, Matrix.one_apply]
   by_cases h1 : i.val < r ∧ j.val < r
   · rw [dif_pos h1]

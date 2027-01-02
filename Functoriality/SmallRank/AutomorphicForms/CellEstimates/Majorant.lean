@@ -18,13 +18,6 @@ theorem final_a {a b CA CB c Λ x y M₁ M₂ M b₁ b₂ b'' ς : ℝ} (hΛ : 1
   have e4 : x ^ b₂ ≤ x ^ b'' := Real.rpow_le_rpow_of_exponent_le hx h4
   have ha' : a ≤ |CA| * Λ ^ M * (x ^ b'' * x ^ (-ς)) := ha.trans (by gcongr; exact le_abs_self _)
   have hb' : b ≤ c * y * (CB * Λ ^ M * x ^ b'') := hb.trans (by gcongr)
-  have p1 : 0 ≤ Λ ^ M := by positivity
-  have p2 : 0 ≤ x ^ b'' := by positivity
-  have p3 : 0 ≤ x ^ (-ς) := by positivity
-  have p4 := abs_nonneg CA
-  have : (|CA| + CB * (1 + c)) * Λ ^ M * (x ^ b'' * (y + x ^ (-ς))) =
-    |CA| * Λ ^ M * (x ^ b'' * x ^ (-ς)) + c * y * (CB * Λ ^ M * x ^ b'') +
-      Λ ^ M * x ^ b'' * (|CA| * y + CB * y + CB * (1 + c) * x ^ (-ς)) := by ring
   have p5 : 0 ≤ Λ ^ M * x ^ b'' * (|CA| * y + CB * y + CB * (1 + c) * x ^ (-ς)) := by positivity
   linarith
 

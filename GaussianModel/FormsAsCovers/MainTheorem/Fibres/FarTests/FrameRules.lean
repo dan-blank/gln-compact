@@ -66,7 +66,7 @@ theorem NestedBandPair.integral_window_pos (e) : 0 < ∫ t, R.window e t :=
 
 theorem TowerBands.isProfile_window (B : TowerBands Fr S pr) (e y) : B.IsProfile (|y| + 1) fun z => (∫ t, R.window e t)⁻¹ * R.window e ((Close.flow Λ).pos z - y) := by
   have pos := R.integral_window_pos e
-  refine ⟨⟨0, fun z => (∫ t, R.window e t)⁻¹ * R.window e (GaussianFoundations.Flow.pos _ z - y), by have := (Close.flow (B.C 0).labels).continuous_pos; fun_prop, R.compact_window ..,
+  refine ⟨⟨0, fun z => (∫ t, R.window e t)⁻¹ * R.window e (GaussianFoundations.Flow.pos _ z - y), by fun_prop, R.compact_window ..,
     by simp [Function.comp_def, (B.C 0).restricts.pos]⟩, fun _ => mul_nonneg (inv_pos.2 pos).le (R.window_nonneg e _), ?_, fun z ne => ?_⟩
   · rw [integral_const_mul, inv_mul_eq_one₀ pos.ne', ← integral_sub_right_eq_self _ y, ← (Close.flow Λ).measurePreserving_pos.map_eq,
       integral_map (Close.flow Λ).continuous_pos.aemeasurable (by fun_prop)]

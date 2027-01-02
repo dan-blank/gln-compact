@@ -33,7 +33,6 @@ theorem main : ArchimedeanConverse.BumpMeansNonzero := by
   have hu : IsUnit (of ((1 : GL (Fin n) ℝ).val : Mx n ℝ)) := (1 : GL (Fin n) ℝ).isUnit
   have hc : ContinuousAt (fun X : Mx n ℝ => W (uf X)) ((1 : GL (Fin n) ℝ).val : Mx n ℝ) :=
     ContinuousAt.comp (g := W) hW.continuousAt (continuousAt_toUnit _ hu)
-  have hw0 : 0 < ‖W 1‖ := norm_pos_iff.2 h1
   obtain ⟨δ, hδ, hd⟩ := Metric.continuousAt_iff.1 hc (‖W 1‖ / 2) (by positivity)
   refine ⟨min ε (δ / 2), lt_min hε (by positivity), min_le_left _ _, ?_⟩
   intro b hbm hb0 hbs hbi hb1

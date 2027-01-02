@@ -87,7 +87,6 @@ theorem ort {B : Br} {K : WeightLattice n → ℕ → B.A} {D : ℤ} {v : Weight
       rcases blk_sum y (i := p) (s := s) (by rwa [add_sub_cancel_right]) with k | ⟨j, o, k⟩
       · obtain ⟨u, u0, u1⟩ := blk_mul k; exact y0 u u0 ▸ st s u (B.repr_mul_basis_reciprocity _ _ _ ▸ u1)
       · have := y1 ⟨j, o⟩ s k; have := level_unitVector_mem_unit_interval v θ j; simp only [map_sub] at *; omega
-    have := level_unitVector_mem_unit_interval v θ q
     rw [map_sub] at lx; rw [map_add] at ly; omega
   filter_upwards [al a, al a'] with t x y
   refine (B.trace_mul_star_eq_sum_repr _ _).trans (sum_eq_zero fun u m => ?_)

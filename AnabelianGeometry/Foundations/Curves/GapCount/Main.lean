@@ -167,9 +167,7 @@ theorem genusLeNumberOfGaps_isAwayFromConstantTerms (h0 : L0) (hCe : DiscOrdersS
   have hli' : LinearIndependent Ω v' := LinearIndependent.of_comp W.subtype hli
   have hle := hli'.fintype_card_le_finrank
   rw [Fintype.card_option, Fintype.card_coe] at hle
-  have hc' : ((P.card : ℤ) + Γs.card = (m : ℤ) * Module.finrank Ω⟮M.t⟯ F) := by exact_mod_cast hcard
   have hΓn : (PivotSet X)ᶜ.ncard = Γs.card := Set.ncard_eq_toFinset_card _ hfin
-  have hle' : ((P.card : ℤ) + 1 ≤ Module.finrank Ω W) := by exact_mod_cast hle
   have : (g : ℤ) ≤ Γs.card := by linarith
   rw [hΓn]; exact_mod_cast this
 

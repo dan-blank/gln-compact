@@ -598,8 +598,6 @@ theorem sph_of (hI : IwahoriRefinements) (hS : Slp) (gF : IsGoodField k p ι (n 
     have := hgp i j hij
     change exW (x.1.1 τ.1) j + G ≤ exW (x.1.1 τ.1) i at this
     unfold exW at this
-    have hi := i.2
-    have hj := j.2
     rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)] at this
     omega
   have un := hg x.1.1 (x.1.2.1 w.1) τ.1 hov (fun τ' => la ▸ l.anti τ') gap

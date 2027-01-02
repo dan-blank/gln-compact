@@ -49,7 +49,6 @@ theorem mul_norm_le_expConvergenceRadius (hL : extendsPadicNorm CC p) {r : ℝ} 
   have h2 := pow_le_pow_left₀ (by positivity) h0 (p - 1)
   rw [← pow_mul, ← pow_mul, hxq, mul_pow, mul_comm k (p - 1), pow_mul (expConvergenceRadius p), hom1] at h2
   have hvk : padicValNat p k.factorial * (p - 1) + 1 = k := by rw [mul_comm]; exact hv
-  have hk1 : 1 ≤ k := Nat.one_le_pow _ _ hp.out.pos
   have hpk : ∀ a b : ℕ, a + 1 = b → ((p : ℝ)⁻¹) ^ a = (p : ℝ) * ((p : ℝ)⁻¹) ^ b := by
     intro a b hab; subst hab; rw [pow_succ, mul_left_comm, mul_inv_cancel₀ (by positivity), mul_one]
   rw [hpk _ _ hvk] at h2

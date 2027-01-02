@@ -177,7 +177,6 @@ theorem torVanish_of_torsion (I : Ideal R)
     simp only [id_eq, Submodule.coe_subtype, map_smul]
     exact hN (a := ⟨_, (z n).2⟩)
   let κ' : (N₂ →₀ I) →ₗ[R] L := LinearMap.codRestrict L κ hκv
-  have hκ' : ∀ z, (κ' z : FreeCover R N₂) = κ z := fun z => rfl
 
   have hsmul_mem : ∀ (a : I) (x : FreeCover R N₂), (a : R) • x ∈ LinearMap.range κ := by
     intro a x

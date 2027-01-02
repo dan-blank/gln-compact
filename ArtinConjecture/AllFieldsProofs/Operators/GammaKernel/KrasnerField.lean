@@ -126,7 +126,6 @@ theorem exists_field {𝔈 : ArtinSoluble.L.Loc.Curve p} {k : Type} [Field k] [N
   obtain ⟨b', hb', hbb⟩ : ∃ b' ∈ (gk.map σ').roots, ι b' = b := by
     rw [gmap, (IsAlgClosed.splits (gk.map σ')).roots_map ι] at hb
     exact Multiset.mem_map.1 hb
-  have gk0 : gk ≠ 0 := gmon.ne_zero
   let Q2 := ArtinSoluble.L.Loc.Q2 p
   have ia : IsIntegral Q2 (α : (PadicAlgCl p)) := (Algebra.IsIntegral.isIntegral (R := ℚ_[p]) (α : (PadicAlgCl p))).tower_top
   have ib : IsIntegral Q2 b := (Algebra.IsIntegral.isIntegral (R := ℚ_[p]) b).tower_top

@@ -39,7 +39,6 @@ theorem coeff_pow_lt {y : PowerSeries K} (hy0 : constantCoeff y = 0) {j d : ℕ}
 theorem norm_coeff_pow_le_inv_pow_two_mul {m : ℕ} {y : PowerSeries K}
     (hy : ∀ j ≤ m, ‖coeff j y‖ ≤ ((p : ℝ)⁻¹) ^ 2) (d : ℕ) :
     ∀ j ≤ m, ‖coeff j (y ^ d)‖ ≤ ((p : ℝ)⁻¹) ^ (2 * d) := by
-  have hb0 : (0 : ℝ) ≤ (p : ℝ)⁻¹ := by positivity
   induction d with
   | zero =>
     intro j _

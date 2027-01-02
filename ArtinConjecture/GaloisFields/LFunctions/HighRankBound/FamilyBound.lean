@@ -100,14 +100,12 @@ theorem fam_bound {e₂ : ℝ} {a₀ : B.P → ℂ} {med : List (B.P → ℂ)} {
         gcongr
       have f3 := hgb w hw0.le
       have f4 := hsumb w hw
-      have hSB0 : 0 ≤ SB := (norm_nonneg _).trans f4
       have hTn : 0 ≤ W.T i := (norm_nonneg _).trans f3
       calc Xa ^ w.re * ‖kk w‖ * ‖g w‖ * ‖∑ s : Finset (Fin r), (-1) ^ s.card * T0s s w‖ ≤
           Xa ^ (c.y + 3 * W.ι i) * (Kk / (3 * W.ι i) * (1 + w.im ^ 2)⁻¹) * W.T i * SB := by
             apply mul_le_mul (mul_le_mul (mul_le_mul f1 f2 (norm_nonneg _) (by positivity)) f3 (norm_nonneg _)
               (by positivity)) f4 (norm_nonneg _) (by positivity)
         _ = _ := by ring)
-  have e2 : ((3 * W.ι i : ℝ) : ℂ) = (((3 * W.ι i : ℝ)) : ℂ) := rfl
   rw [← hline]
   set STB := ∑ s : Finset (Fin r), SignTermBound Kν εM KM (W.X i) L3 (BdI Km₁ M₁ P₀ nla nlo) (W.ι i + c.y) c.R s.card
     with hSTB
@@ -130,7 +128,6 @@ theorem fam_bound {e₂ : ℝ} {a₀ : B.P → ℂ} {med : List (B.P → ℂ)} {
       exact term_bound (H₀ s) (H₁ s) X₀ X₁ hK1 hεM hMove hXp hKM hJetProductMassStatement hcut hY hι (by linarith) (by linarith)
         (by linarith) hkc3 hL3 hkb3 (by linarith) hι le_rfl (by linarith) le_rfl (by linarith) u
         (by rw [hure]; linarith) (by rw [hure]; linarith) s.card (hlen s)
-    have hboundNonneg : 0 ≤ STB := (norm_nonneg _).trans f4
     calc Xa ^ (c.y + 3 * W.ι i) * ‖kk u‖ * ‖g u‖ * ‖∑ s : Finset (Fin r), (-1) ^ s.card * T0s s u‖ ≤
         Xa ^ (c.y + 3 * W.ι i) * (Kk / (c.y + 3 * W.ι i) * (1 + t ^ 2)⁻¹) * W.T i * STB := by
           apply mul_le_mul (mul_le_mul (mul_le_mul le_rfl f2 (norm_nonneg _) (by positivity)) f3 (norm_nonneg _)

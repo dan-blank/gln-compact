@@ -170,7 +170,6 @@ theorem openOn_of_gen {n : ℕ} {g : Fin n → R} (hg : Gen p g) (s : Set R) (r 
     Fintype.linearCombination R fun i => W.mkQ (KaehlerDifferential.D ℤ R (g i))
   refine ⟨minors (LinearMap.ker π : Set (Fin n → R)) (n - r), fun z hz => ?_⟩
   have hp0 : z.f (p : R) = 0 := hz (Ideal.mem_span_singleton_self _)
-  have pz : (p : z.k) = 0 := by simpa using hp0
   let V : Submodule z.k (Fin n → z.k) :=
     Submodule.span z.k ((fun c => z.f ∘ c) '' (LinearMap.ker π : Set (Fin n → R)))
   have hrange : LinearMap.range (evalGen (f := z.f) (s := s) g) =

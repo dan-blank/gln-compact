@@ -88,7 +88,6 @@ lemma emb_ext {w : HeightOneSpectrum (𝓞 K)} (ι : K →+* Ql p) (hι : ∀ x 
     refine lt_of_le_of_lt ?_ hk
     have hx' : w.valuation K (WithVal.equiv _ x) ≤ w.valuation K ((p : K) ^ k) := by
       exact ((Valuation.restrict_lt_iff _).1 hx).le
-    have hp : ((p : K) ^ k) ≠ 0 := pow_ne_zero _ (by exact_mod_cast (Fact.out : p.Prime).ne_zero)
     obtain ⟨a, d, had⟩ := w.exists_primeCompl_mul_eq_of_integer (WithVal.equiv _ x / (p : K) ^ k) (by
       rw [map_div₀]; exact div_le_one_of_le₀ hx' zero_le')
     have e := congrArg (fun z => ‖ι z‖) had

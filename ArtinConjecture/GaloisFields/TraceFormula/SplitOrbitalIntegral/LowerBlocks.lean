@@ -27,7 +27,6 @@ theorem baseProduct_row_bot {G : Glob F k} (Q : QS G) (n r : ℕ) (hr : 2 * r < 
   rw [Matrix.mul_apply]
   rw [Finset.sum_eq_single ⟨i.val, by omega⟩]
   · have h1 : ¬ (n - r + i.val < r) := by omega
-    have h2 : n - r ≤ n - r + i.val := by omega
     have h3 : n - r + i.val = i.val + (n - r) := by omega
     have h1' : ¬ (i.val + (n - r) < r) := by omega
     have h2' : n - r ≤ i.val + (n - r) := by omega

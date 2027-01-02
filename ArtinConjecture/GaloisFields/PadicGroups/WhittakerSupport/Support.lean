@@ -88,9 +88,8 @@ theorem rho_step {n m : ℕ} (hn : 2 ≤ n) (D : Ms x) (W : x.G n → ℂ) (heq 
   · intro c
     have hQl : Q ⟨n - 1, by omega⟩ = -θ / r := by
       have h1 : ¬ n - 1 = k + 1 := by omega
-      have h2 : ¬ (k + 1 < n - 1 ∧ n - 1 + 1 < n) := by omega
       have h3 : n - 1 + 1 = n := by omega
-      simp [Q, h1, h2, h3]
+      simp [Q, h1, h3]
     rw [vecMul_shiftMatrix hn, hQl]
     by_cases hc : c.val = 0
     · simp only [hc, dif_pos, rh]
@@ -150,8 +149,6 @@ theorem whittakerSupport_holds : ArtinGalois.ShellSumWhittakerSupport.WhittakerS
   unfold ArtinGalois.ShellSumWhittakerSupport.WhittakerSupportAndGrowth
   intro x n D W m hn hm hMod heq hinv B
   obtain ⟨z, hz⟩ := AddChar.ne_one_iff.1 D.ne
-  have he : 0 < eps x m := ArtinGaloisProofs.z6int2.eps_pos x m
-  have hκ : 0 ≤ ‖z‖ / eps x m := div_nonneg (norm_nonneg _) he.le
   let Rk : ℕ → ℝ := fun k => Nat.rec (max B 1) (fun _ r => max r (‖z‖ / eps x m * r ^ 2)) k
   have hsucc : ∀ k, Rk (k + 1) = max (Rk k) (‖z‖ / eps x m * Rk k ^ 2) := fun k => rfl
   have hR1 : ∀ k, 1 ≤ Rk k := by

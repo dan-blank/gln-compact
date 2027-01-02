@@ -24,8 +24,6 @@ theorem fsum' (hb : St_bas) (hq : NumberFieldPlaces.St_q1) (hlc : GodementJacque
   have q0 : 0 < q v := by linarith [(hq k).1 v]
   have hρ : 0 < q v ^ (-e) := zpow_pos q0 _
   have c1 : 1 ≤ max R 1 := le_max_right _ _
-  have cp : 0 < max R 1 ^ n := by positivity
-  have tp : 0 < ‖t'‖ := norm_pos_iff.2 t0'
   obtain ⟨δ, hδ, d1, d2⟩ : ∃ δ : ℝ, 0 < δ ∧ δ < δ₀ ∧ (q v ^ (-e))⁻¹ * max R 1 ^ n * δ ≤ ‖t'‖ := by
     refine ⟨min (δ₀ / 2) (‖t'‖ * q v ^ (-e) / max R 1 ^ n), by positivity, (min_le_left _ _).trans_lt (by linarith), ?_⟩
     calc (q v ^ (-e))⁻¹ * max R 1 ^ n * min (δ₀ / 2) (‖t'‖ * q v ^ (-e) / max R 1 ^ n) ≤ (q v ^ (-e))⁻¹ * max R 1 ^ n * (‖t'‖ * q v ^ (-e) / max R 1 ^ n) :=

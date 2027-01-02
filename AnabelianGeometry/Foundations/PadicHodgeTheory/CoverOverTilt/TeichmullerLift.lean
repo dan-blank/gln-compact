@@ -17,7 +17,6 @@ theorem norm_eq_one_of_residue_ne_zero {l : ℕ} [Fact l.Prime] {Ω κ : Type} [
     rw [← norm_mul, ← map_mul, h1, map_one, norm_one]
   have h3 := (hO (u : b.O)).mp (u : b.O).2
   have h4 := (hO ((u⁻¹ : b.Oˣ) : b.O)).mp ((u⁻¹ : b.Oˣ) : b.O).2
-  have h5 : 0 ≤ ‖b.j ((u⁻¹ : b.Oˣ) : b.O)‖ := norm_nonneg _
   nlinarith [norm_nonneg (b.j (u : b.O))]
 
 theorem norm_embedding_lt_one_of_residue_eq_zero {l : ℕ} [Fact l.Prime] {Ω κ : Type} [Field Ω] [Field κ] (b : ConstantFieldWithResidueMap l Ω κ) (y : b.O)

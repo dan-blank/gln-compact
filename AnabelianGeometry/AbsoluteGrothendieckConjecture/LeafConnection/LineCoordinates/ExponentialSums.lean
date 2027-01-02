@@ -140,7 +140,6 @@ theorem oneVariableExpSumBound_of_rescale_prime (hL : Lin io β) {r K K0 : ℝ} 
 theorem c1_gen_big [IsAlgClosed CC] (hL : Lin io β) (r0 : ℝ) : ∃ r, r0 ≤ r ∧ Gen1 (β 0) r := by
   classical
   have hp := c1_p_one (p := p)
-  have hom : 0 < expConvergenceRadius p := padicExpRadius_pos
   obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt r0 hp
   choose u hu using fun n : ℕ => IsAlgClosed.exists_pow_nat_eq ((p : CC)⁻¹) n.succ_pos
   have hn : ∀ n, ‖u n‖ ^ (n + 1) = p := fun n => by

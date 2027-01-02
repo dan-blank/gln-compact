@@ -52,7 +52,6 @@ theorem map_proj {Y : Type*} [MetricSpace Y] [Hadamard Y] {f : X → Y} (hf : Is
 
 theorem le_of_two_mul_sq_le {d r : ℝ} (hr : 0 ≤ r) (h : 2 * d ^ 2 ≤ 2 * d * r) : d ≤ r := by
   by_contra hlt
-  have hlt := not_le.1 hlt
   nlinarith
 
 theorem proj_lip {K : Set X} (h : IsClosedConvexNonempty K) : LipschitzWith 1 (proj K) := by

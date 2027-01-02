@@ -45,7 +45,7 @@ theorem P_pos : 0 < D.P := Nat.pos_of_ne_zero fun e => by
 theorem own {P : Ideal R.M.A} [i : P.IsPrime] {b : Bool → ℕ} {a : R.M.A} (ha : a ∈ R.part (∑ i, b i • D.h i)) (n : a ∉ P) (t : R.t c ∈ P) :
     b (!c.1) = 0 ∧ (b c.1 ≠ 0 → ∃ x : X.Point, ∀ s ∈ X.deg (𝒦.L c.1), s ∉ x.ideal → R.ring s ∉ P) := by
   simp only [sum_parity c.1, h_eq, mix_not, nsmul_mix, mix_add, Bool.not_not] at ha
-  have lt (i) : (D.P * 𝒦.reach i : ℤ) < D.W i + D.E i := by have := D.bounds i; have : (0 : ℤ) ≤ D.P * 𝒦.reach i := (by positivity); omega
+  have lt (i) : (D.P * 𝒦.reach i : ℤ) < D.W i + D.E i := by have := D.bounds i; omega
   obtain ⟨p, x, q⟩ := exists_slack P ⟨by positivity, by positivity, by linear_combination (b (!c.1) : ℤ) * (lt c.1).le, by linear_combination (b c.1 : ℤ) * (lt !c.1).le⟩ ha n
   have z : b (!c.1) = 0 := Int.ofNat_eq_zero.1 ((mul_eq_zero.1 (by linear_combination (p c t).1 rfl)).resolve_right (sub_ne_zero.2 (lt c.1).ne))
   exact ⟨z, fun ne => ⟨x, fun s hs ns m => q _ (mem_deg_of_eq (X.pow_mem hs (b c.1 * D.P)) (by simp [mix, z, mul_smul])) (mt (x.isPrime.mem_of_pow_mem _) ns)

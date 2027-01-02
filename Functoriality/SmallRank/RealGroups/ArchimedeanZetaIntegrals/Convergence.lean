@@ -421,8 +421,7 @@ theorem exB {ν μ : Measure (ArchimedeanGL₃ K n)} {l : Measure (ArchUnipotent
   refine ⟨fun g => ENNReal.ofReal (hB g ^ R)⁻¹, ((continuous_hB.pow R).inv₀ fun x => (pow_pos (hb0 x) _).ne').measurable.ennreal_ofReal,
     fun g => ?_, fun g k hk => by simp only [hB_mul_of_mem_Kc g hk], fun x => ?_⟩
   · simp only [ne_eq, ENNReal.ofReal_eq_zero, not_le]; have := hb0 g; positivity
-  · have c1 : (0 : ℝ) < 1 + 2 * n := by positivity
-    have le : ∀ g : ArchimedeanGL₃ K n, ENNReal.ofReal (hB g ^ R)⁻¹ ≤ ENNReal.ofReal ((1 + 2 * n) ^ R) * pw R g := fun g => by
+  · have le : ∀ g : ArchimedeanGL₃ K n, ENNReal.ofReal (hB g ^ R)⁻¹ ≤ ENNReal.ofReal ((1 + 2 * n) ^ R) * pw R g := fun g => by
       rw [RankinSelbergTheory.HeightIntegrability.pw, ← ENNReal.ofReal_mul (by positivity)]
       refine ENNReal.ofReal_le_ofReal ?_
       have h0 := ArchimedeanWhittakerTheory.Ker.ht_pos g
@@ -679,7 +678,7 @@ theorem exp_sub_last_le_prod (x : Fin (n + 1) → ℝ) (T : Fin n → ℝ) (hT :
     Real.exp (x a - x (Fin.last n)) ≤ ∏ i, T i := by
   induction n with
   | zero =>
-    obtain rfl : a = Fin.last 0 := Fin.ext (by have := a.2; simp)
+    obtain rfl : a = Fin.last 0 := Fin.ext (by simp)
     simp
   | succ n ih =>
     have ih' := ih (fun i : Fin (n + 1) => x i.succ) (fun i : Fin n => T i.succ) (fun i : Fin n => by
@@ -765,7 +764,6 @@ theorem bd_core {I : Type} [Fintype I] (A z : I → ℝ) {ε₀ : ℝ} (h0 : 0 <
     have q : ε₀ * (S - z p) ≤ A p * (S - z p) := mul_le_mul_of_nonneg_right (hA p) (by linarith [zS p])
     have m1 := min_le_left 1 ε₀
     have m2 := min_le_right 1 ε₀
-    have m0 : 0 < min 1 ε₀ := lt_min one_pos h0
     have main : ∑ p, A p * z p - N * S ≤ -S - ε₀ * (S - z p) := by rw [sm]; nlinarith
     refine main.trans ?_
     rcases le_total 0 (z p) with c | c
@@ -1044,7 +1042,6 @@ theorem part2 {ν : Measure (ArchimedeanGL₃ K n)} (hν : IsSec ν) (r : ℕ) :
     have er : simpleRootProduct (archimedeanEmbedding n.le_succ (a * k⁻¹)) = s := by
       rw [rootGauge_eq_rootProduct_logIwasawa, lg_emI_eq_ee_lg, lg_mul_of_mem_Kc a (inv_mem_archimedeanMaximalCompact hk)]
     rw [er] at Hb
-    have d0 : 0 < D := one_pos.trans_le D1
     have hb : ht (a * k⁻¹) ≤ ht a * D := (ArchimedeanWhittakerTheory.Ker.ht_mul a k⁻¹).trans (mul_le_mul_of_nonneg_left (hD k hk) h0.le)
     have e2 : adI (a * k⁻¹) ^ σ ≤ adI a ^ σ * D₂ := by
       rw [LocalIntegrandEulerProduct.archimedeanAbsDet_mul, Real.mul_rpow A0.le (LocalIntegrandEulerProduct.archimedeanAbsDet_pos _).le]
@@ -1058,9 +1055,6 @@ theorem part2 {ν : Measure (ArchimedeanGL₃ K n)} (hν : IsSec ν) (r : ℕ) :
     rw [Real.norm_of_nonneg (mul_nonneg Hb.1 p0)]
     set h := H (a * k⁻¹) with hh
     have P0 : 0 < s ^ J := pow_pos (by linarith) J
-    have U0 : 0 < ht a ^ R := pow_pos h0 R
-    have T0 : 0 < ht a ^ r := pow_pos h0 r
-    have A1 : 0 < adI a ^ σ := by positivity
     have f1 : h * s ^ J ≤ ht a ^ r * D ^ r := by
       rw [← mul_pow]; exact Hb.2.trans (pow_le_pow_left₀ (ArchimedeanWhittakerTheory.Ker.ht_pos _).le hb r)
     rw [pow_add] at c1

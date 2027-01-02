@@ -11,11 +11,9 @@ open AdmissibleField.In (atEm)
 theorem complexCharacter_eq_zpow_mul_star_zpow (p q : ℤ) {z : ℂ} (hz : z ≠ 0) : ArchimedeanLanglandsParameter.complexQuasiCharacter (q - p) (-((p : ℂ) + q) / 2) z = z ^ (-p) * star z ^ (-q) := by
   have n : (‖z‖ : ℂ) ≠ 0 := by simpa using hz
   have s : star z = ‖z‖ * ‖z‖ / z := by rw [eq_div_iff hz, ← sq]; exact Complex.conj_mul' z
-  have a (m : ℤ) := zpow_ne_zero m n
-  have b (m : ℤ) := zpow_ne_zero m hz
   rw [ArchimedeanLanglandsParameter.complexQuasiCharacter, show 2 * (-((p : ℂ) + q) / 2) = (-(p + q) : ℤ) by push_cast; ring, Complex.cpow_intCast, s]
   simp only [div_zpow, zpow_sub₀ hz, zpow_sub₀ n, zpow_neg, zpow_add₀ n, mul_zpow]
-  field_simp [a, b]
+  field_simp []
 
 theorem isHodgeBasis_iff {Γ : Subgroup (Quaternion ℝ)ˣ} {r : ℕ} {a : Representation ℂ Γ (Fin r → ℂ)} {b p q} :
     IsHodgeBasis a b p q ↔ ∀ (x : Γ) (z : ℂ) i, x.1.val = z → a x (b i) = ArchimedeanLanglandsParameter.complexQuasiCharacter (q i - p i) (-((p i : ℂ) + q i) / 2) z • b i :=

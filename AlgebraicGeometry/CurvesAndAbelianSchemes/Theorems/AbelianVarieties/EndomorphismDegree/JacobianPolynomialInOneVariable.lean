@@ -219,8 +219,7 @@ theorem c2_cast (n : ℤ) : ((c2 n : ℕ) : ℤ) = n * (n - 1) / 2 := by
   apply Int.ediv_nonneg _ (by norm_num)
   rcases le_or_gt 1 n with h | h
   · nlinarith
-  · have h' : n ≤ 0 := by omega
-    nlinarith
+  · nlinarith
 
 open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_nonempty_pullback_schemeNsmul_iso_tensorPow_tensor_pullback_inv_tensorPow_monoidalV2.MumfordFormula (U U_sq Λa Λa_cube Λa_ofMul Λa_zero)
 theorem U_line (hsm : Smooth t) (hpr : IsProper t) (hgc : GeometricallyConnected t)

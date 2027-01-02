@@ -55,7 +55,7 @@ theorem exists_course {c : P → Chain (base n)} (fixed : ∀ p, (c p).IsFixed) 
     (slow : ∃ k : ℝ, ∀ p, 0 < V (ρ p) → (c p).mirror.z ≤ k * (c p).z) : ∃ a : ℕ, 0 < (a / 2 : ℝ) ∧ ∃ K, Course ℓ c (V ∘ ρ) (γ.1⁻¹ • y) (γ.1⁻¹ • (a / 2 : ℝ) • thetaUnit _ 0) K := by
   obtain ⟨⟨a, a1, k, k0, cases⟩, ⟨l, flat⟩, ⟨m, slow⟩, E, E1, meet⟩ := And.intro (exists_theta hi two h bell) (And.intro flat
     (And.intro slow (Period.Plain.exists_meet (m := base n) bell.smooth.continuous bell.compact ℓ.v)))
-  have det := 𝔸.absDet_pos γ.1; have s := step_pos (v := ℓ.v)
+  have s := step_pos (v := ℓ.v)
   have large := (tendsto_natCast_atTop_atTop (R := ℝ)).eventually_ge_atTop
   obtain ⟨K, first, second, third⟩ := ((large ((k + |l|) * (1 ⊔ (𝔸.absDet γ.1)⁻¹))).and ((large m).and (large (E * step ℓ.v * (𝔸.absDet γ.1)⁻¹ / min 1 (step ℓ.v))))).exists
   have val φ p : (c p).val (γ.1⁻¹ • φ) = (pr (ρ p)).det.val φ := by rw [moved, Chain.smul_val]

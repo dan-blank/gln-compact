@@ -681,8 +681,6 @@ theorem compression_pair_surjective_mod_boundaries (t : Table p ι₀ ι k O) {�
   have hp4 : 2 * (p - 2) = (2 * p - 5) + 1 := by omega
   have cstKp : IsBandConstant t π opE a' b' σ τ 0 (K ^ (p - 2)) := by rw [hp2]; exact cstK _
   have cstKi : IsBandConstant t π opE a' b' σ τ 0 (K ^ (2 * (p - 2))) := by rw [hp4]; exact cstK _
-  have cstK2 : IsBandConstant t π opE a' b' σ τ 0 (K ^ 2) := cstK 1
-  have cstK1 : IsBandConstant t π opE a' b' σ τ 0 K := by simpa using cstK 0
   have cstD1 : IsBandConstant t π opE a' b' σ τ 1 (K * K ^ (p - 2) - e) := by
     refine ⟨commutesDegreewise_sub (commutesDegreewise_mul cK (commutesDegreewise_pow cK _)) cE, commutesDegreewise_sub (commutesDegreewise_mul cKτ (commutesDegreewise_pow cKτ _)) cEτ,
       CK * CK ^ (p - 2) - 1, ?_, ?_⟩

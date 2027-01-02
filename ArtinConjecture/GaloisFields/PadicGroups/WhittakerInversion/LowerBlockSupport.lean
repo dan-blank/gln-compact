@@ -76,7 +76,6 @@ theorem key {ψ : AddChar x.K Circle} {W : x.G n → ℂ} (hW : Good ψ W) (p : 
     · exact Finset.sum_eq_zero fun s _ => by rw [hX _ (by show p.val < i.val - r; omega), zero_mul]
     · rfl
   have h1 : u.val.BlockTriangular id := fun i c (hic : c < i) => by
-    have hic' : c.val < i.val := hic
     rw [v]
     simp only [Matrix.add_apply, Matrix.one_apply_ne hic.ne']
     have a : ColumnBlockMatrix₂ n (r + p.val + 1) z i c = 0 := by
@@ -181,7 +180,7 @@ theorem bound_rows {ψ : AddChar x.K Circle} (hψ : ψ ≠ 1) {W : x.G n → ℂ
       intro t
       simp only [T]
       split_ifs with h
-      · exact ih X hX t.1 (by have : l - k - 1 < t.1.val := h; omega) t.2
+      · exact ih X hX t.1 (by omega) t.2
       · simpa using hB
     let y : Fin r → x.K := Pi.single c (t0 / X (p, c))
     have hy : dist y 0 < ε := by

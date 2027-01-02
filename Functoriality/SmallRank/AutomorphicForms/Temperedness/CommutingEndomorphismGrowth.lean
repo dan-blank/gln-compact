@@ -38,7 +38,6 @@ theorem pow_bound {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpac
         inv_mul_cancel₀ (by exact_mod_cast hk0.ne'), ENNReal.rpow_one]
     rw [h3] at h2
     have h4 : ‖a ^ k‖₊ < r ^ k := by exact_mod_cast h2
-    have h5 : ‖a ^ k‖ < (r : ℝ) ^ k := by exact_mod_cast h4
     nlinarith [pow_pos hrR k]
 
 theorem P_single {R : Type*} [Monoid R] {ι : Type*} [DecidableEq ι] (P : (ι → ℕ) → R)
@@ -642,7 +641,6 @@ theorem F_smul (hB : AdelicModelComparisonProperties) (he : IsAdelicModelCompari
   have ha : a ∈ RationalTimesCentre K n := symm_scalar_mem_rationalTimesCentre hB he _
   have h1 : c⁻¹ = a * e.symm p.1 := e.injective (by simp [a, p, adelicScalar_mul_normOneProj])
   have h2 : ∀ g, a * g = g * a := fun g => e.injective (by simp [a, map_mul, adelicScalar_comm])
-  have h3 : c = (e.symm p.1)⁻¹ * a⁻¹ := by rw [← _root_.mul_inv_rev, ← h1, inv_inv]
   refine QuotientGroup.eq.2 ?_
   have e1 : e.symm (y * p).1 = e.symm y.1 * e.symm p.1 := by simp [map_mul]
   have : (c * (e.symm y.1)⁻¹)⁻¹ * (e.symm (y * p).1)⁻¹ = a := by
@@ -1177,7 +1175,7 @@ theorem lr_mul (i : ℕ) (A b : Matrix (Fin n) (Fin n) 𝕜) (hb : ∀ a c : Fin
   rw [← Finset.sum_subtype (Finset.univ.filter fun d : Fin n => i ≤ d.val) (by simp) (fun d => A a.1 d * b d c.1)]
   refine (Finset.sum_filter_of_ne fun d _ h => ?_).symm
   by_contra e
-  exact h (by rw [hb d c.1 (Fin.lt_def.2 (by have := c.2; omega))]; simp)
+  exact h (by rw [hb d c.1 (Fin.lt_def.2 (by omega))]; simp)
 def sc (M : Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜) : Matrix (Fin n) (Fin n) 𝕜 := fun a b =>
   M a.castSucc b.castSucc - M a.castSucc (Fin.last n) * (M (Fin.last n) (Fin.last n))⁻¹ * M (Fin.last n) b.castSucc
 def eqv (i : ℕ) (hi : i ≤ n) : {a : Fin n // i ≤ a.val} ⊕ Unit ≃ {a : Fin (n + 1) // i ≤ a.val} :=
@@ -1185,10 +1183,8 @@ def eqv (i : ℕ) (hi : i ≤ n) : {a : Fin n // i ≤ a.val} ⊕ Unit ≃ {a : 
     constructor
     · rintro (a | a) (b | b) h
       · simpa [Subtype.ext_iff, Fin.ext_iff] using h
-      · have := a.1.2
-        simp [Subtype.ext_iff, Fin.ext_iff] at h; omega
-      · have := b.1.2
-        simp [Subtype.ext_iff, Fin.ext_iff] at h; omega
+      · simp [Subtype.ext_iff, Fin.ext_iff] at h; omega
+      · simp [Subtype.ext_iff, Fin.ext_iff] at h; omega
       · rfl
     · rintro ⟨a, h⟩
       induction a using Fin.lastCases with
@@ -1756,7 +1752,7 @@ theorem exists_m_aux (u : Matrix (Fin n) (Fin n) 𝕜) (hu : u.BlockTriangular i
     · by_cases e : i = j
       · subst e; simp
       · simp [Matrix.one_apply_ne e]
-    · have := i.2; omega
+    · omega
   | succ d ih =>
     obtain ⟨m, m1, m2, m3, m4⟩ := ih (by omega)
     let kk : Fin n := ⟨n - (d + 1), by omega⟩

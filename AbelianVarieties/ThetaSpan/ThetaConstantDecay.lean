@@ -294,7 +294,6 @@ theorem decayWith (g : ℕ) (c : ℝ) (hc : 0 < c) (M : ℕ) (hM : FaltingsHeigh
         nlinarith
       have hyd : y = Real.pi * c ^ 2 / 4 * M ^ 2 := rfl
       nlinarith [mul_le_mul_of_nonneg_left h2 hpc.le]
-    have hy0 : 0 < y := by positivity
     have he : Real.exp (-y) * (y + 1) ≤ 1 := by
       calc Real.exp (-y) * (y + 1) ≤ Real.exp (-y) * Real.exp y :=
             mul_le_mul_of_nonneg_left (by linarith [Real.add_one_le_exp y]) (Real.exp_pos _).le

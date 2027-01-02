@@ -501,7 +501,6 @@ theorem KF_int (hw : IwasawaMeasureFormula) (hI : GaugeIntegrability₂) {b b' �
       (EuclideanFourierIntegrals.continuous_glDet.norm.measurable.pow_const _)).ennreal_ofReal
   rw [HasFiniteIntegral, lintegral_prod_symm _ hm.enorm.aemeasurable, hc _ hm.enorm.lintegral_prod_left']
   refine ENNReal.mul_lt_top c1.lt_top (lt_of_le_of_lt (lintegral_mono fun t => ?_) (iN.const_mul (c' * C1 * (A * C * A'))).2)
-  have g0 := EuclideanFourierIntegrals.gauge_nonneg_gl β 0 (em t)
   calc _ ≤ ∫⁻ Y : NP n → 𝕜, ∫⁻ g, ENNReal.ofReal (a t * ‖dt t‖ ^ dk 𝕜) *
         ∫⁻ y, ENNReal.ofReal (mj M β σ (em t) (PP (t⁻¹ * uN Y) y * g)) ∂volume ∂νS 𝕜 (n + 1) :=
         lintegral_mono fun Y => lintegral_mono fun g => pw t Y g

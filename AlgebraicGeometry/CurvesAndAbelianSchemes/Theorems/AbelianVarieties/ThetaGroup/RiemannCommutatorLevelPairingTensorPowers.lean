@@ -778,7 +778,6 @@ theorem _root_.AlgebraicGeometry.RiemannForm.thetaGroup.isLevelPairingValue_of_i
   let 𝓜n : A.Modules := (Scheme.Modules.pullback (Polarisation.negMor f L)).obj 𝓜
   let 𝓝 : A.Modules := Scheme.Modules.moduleTensorPower 𝓜 a ⊗ Scheme.Modules.moduleTensorPower 𝓜n b
   have h𝓜 : Scheme.Modules.IsInvertible 𝓜 := h𝓛₀.pullback _
-  have h𝓜n : Scheme.Modules.IsInvertible 𝓜n := h𝓜.pullback _
   obtain ⟨ιPB⟩ := nonempty_iso_pullback_schemeNsmul_tensorPow_tensor k f L hc 𝓛₀ a b (a + b)
   let ιm : (Scheme.Modules.pullback (L.schemeNsmul (a + b))).obj 𝓛 ≅ 𝓝 :=
     (Scheme.Modules.pullback (L.schemeNsmul (a + b))).mapIso ι ≪≫ ιPB

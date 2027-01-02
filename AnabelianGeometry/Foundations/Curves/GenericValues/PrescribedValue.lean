@@ -138,7 +138,6 @@ theorem exists_place_placeValue_eq (hF : B.IsFunField Ω C.F) (hΩ : IsAlgClosed
   have hu : u ∉ Set.range (algebraMap Ω C.F) := by
     rintro ⟨d, hd⟩
     exact htc ⟨d + b, by rw [map_add, hd, hu']; ring⟩
-  have hu0 : u ≠ 0 := fun h => hu ⟨0, by rw [map_zero, h]⟩
   have hui : u⁻¹ ∉ Set.range (algebraMap Ω C.F) := by
     rintro ⟨d, hd⟩
     exact hu ⟨d⁻¹, by rw [map_inv₀, hd, inv_inv]⟩

@@ -71,7 +71,6 @@ theorem str : Str := by
         rw [Finset.mem_biUnion]
         refine ⟨(p, q), Finset.mem_product.2 ⟨Finset.mem_range.2 (Nat.mod_lt _ hn),
           Finset.mem_range.2 (Nat.mod_lt _ hn)⟩, Finset.mem_image.2 ⟨(l : ℕ) - ns, ?_, rfl⟩⟩
-        have := l.2
         rw [Finset.mem_range]
         show (l : ℕ) - ns < Mpq p q
         omega

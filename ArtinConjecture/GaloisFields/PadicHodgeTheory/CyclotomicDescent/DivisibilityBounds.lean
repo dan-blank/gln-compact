@@ -32,7 +32,6 @@ theorem part1_n (hz : IsZeta z) (hp : 7 ≤ p) (hm : 2 ≤ m)
   have hx : piT z ^ B ∣ f * varpi z ^ rX p n := pi_of_varpi' hB1 (shift_dvd' hk)
   have hA := h1 _ B hV hx
   have hW := W_dvd hz h1 n
-  have hσx : piT z ^ B ∣ σF γ (f * varpi z ^ rX p n) := (dvd_σF_iff' _ _ _).2 hx
   have hP : 1 ≤ p ^ m := by omega
   have hdiv : piT z ^ (B + p ^ m - 1) ∣ σF γ (f * varpi z ^ rX p n) *
       (((ratio z γ) ^ (n + ((rX p n : ℕ) : ℤ)) : (Fl p)ˣ) : Fl p) - f * varpi z ^ rX p n := by

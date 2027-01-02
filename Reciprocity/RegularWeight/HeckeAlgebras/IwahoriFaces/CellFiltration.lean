@@ -530,7 +530,7 @@ theorem okW_opCell (hok : ∀ t i, ∃ o, IsGoodWitness a aM j w pr i t o) (i : 
 theorem van_from (hok : ∀ t i, ∃ o, IsGoodWitness a aM j w pr i t o) {c : ℕ} {N : Type} [AddCommGroup N] [Module S N] {f : 𝔊 → N}
     (hf : f ∈ (Level.triv S K).sub N) (hv : ∀ i : Fin m, c ≤ i.val → VanishesOnCell j w f i) (t : T) :
     ∀ i : Fin m, c ≤ i.val → VanishesOnCell j w (transl N (a.op t) f) i := fun i hi =>
-  van_step (okW_opCell hok i t).1 hf (fun i' hi' => hv i' (by have := Fin.lt_def.1 hi'; omega)) (hv i hi)
+  van_step (okW_opCell hok i t).1 hf (fun i' hi' => hv i' (by omega)) (hv i hi)
 
 theorem vanC_transl_ext0_of_lt (hc : Cells j K w) (hok : ∀ t i, ∃ o, IsGoodWitness a aM j w pr i t o) {i : Fin m} {N : Type} [AddCommGroup N]
     [Module S N] {φ : 𝔓 → N} (hφ : φ ∈ (Level.triv S (cellLevel₂ j K (w i))).sub N) (t : T) :

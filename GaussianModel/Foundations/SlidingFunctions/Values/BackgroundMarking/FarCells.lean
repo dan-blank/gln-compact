@@ -117,8 +117,7 @@ theorem integrable_bad : Integrable (P.bad.indicator (1 : Y → ℝ)) :=
   (integrableOn_const (ne_top_of_le_ne_top (by simp) P.volume_bad)).integrable_indicator P.measurableSet_bad
 
 theorem sum_mass : volume.real (region P.ρ P.x P.y 0) - ∑ i, mass (P.tiling.ψ i) ∈ Icc 0 (P.δ ^ 3 / 4) := by
-  have h := P.tiling.profiles; have o := h.isOpen_sum .univ; have p := P.scales.1
-  have m : MeasurableSet (Y.pos ⁻¹' region P.ρ P.x P.y 0) := Y.measurable_pos measurableSet_region
+  have h := P.tiling.profiles; have o := h.isOpen_sum .univ; have m : MeasurableSet (Y.pos ⁻¹' region P.ρ P.x P.y 0) := Y.measurable_pos measurableSet_region
   have i : Integrable ((Y.pos ⁻¹' region P.ρ P.x P.y 0).indicator (1 : Y → ℝ)) := (integrableOn_const (measure_ne_top_of_subset
     (preimage_mono (region_subset le_rfl)) (by simp [Y.volume_preimage_pos]))).integrable_indicator m
   rw [← h.mass_sum, Measure.real, ← Y.volume_preimage_pos measurableSet_region, ← Measure.real, ← integral_indicator_one m, mass,

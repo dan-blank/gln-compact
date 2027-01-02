@@ -20,7 +20,6 @@ theorem sup_inf_eq {S : Set Site} {X N X' N' : k.Sub Unit} (x : On S X) (n : On 
     have := inf_sup_pow (On.indep_compl x y) (On.indep_compl n y)
     rw [pow_unit] at this
     rw [← sup_inf_assoc_of_le _ inf_le_right, this, inf_assoc, inf_of_le_right (le_sup_left (a := N))]
-  have a := h n' x' (Y := X ⊓ N) (by sites)
   rw [← inf_assoc, h x n x', ← sup_inf_assoc_of_le _ inf_le_right, inf_right_comm, sup_comm, h x' n' (Y := X ⊓ N) (by sites), sup_comm,
     sup_inf_assoc_of_le _ (inf_le_of_left_le inf_le_right), inf_comm (X' ⊓ N')]
 

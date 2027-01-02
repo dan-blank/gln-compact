@@ -120,7 +120,6 @@ theorem exists_fills (s : ContDiff ℝ ∞ A) (n : 0 ≤ A) (z : Function.suppor
   have μ : 0 < ∫ ξ, A ξ := s.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero (μ := volume) (x := 0)
     (.of_support_subset_isCompact isCompact_Icc (z.le.trans Ioo_subset_Icc_self)) n (z.ge (by norm_num))
   filter_upwards [eventually_ge_atTop ((∫ ξ, Φ ξ) + 1), eventually_ge_atTop 0] with w l w₀
-  have r₀ := div_nonneg w₀ μ.le
   obtain ⟨D, d₁, d₂, d₃⟩ := ((eventually_ge_atTop (c + 1)).and ((eventually_ge_atTop ((w / ∫ ξ, A ξ) ^ 2 * C)).and
     (eventually_ge_atTop ((w / ∫ ξ, A ξ) * b)))).exists
   refine ⟨D, by linarith, fun m m₀ => ?_⟩

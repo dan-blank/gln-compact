@@ -126,7 +126,6 @@ theorem loc_cc (π : AutomorphicRepresentationsGL.Cusp k (Fin N)) {ω : Automorp
   · rw [ccN, LocalCoefficients.Lift.mul_loc, Units.val_mul, h2, abs_unif, Multiset.prod_map_mul, Multiset.map_const',
       Multiset.prod_replicate, Multiset.map_id', card_sat π u hs, mul_comm]
     congr 1
-    have q0 : (0 : ℝ) < SymplecticTransfer.qv u := SymplecticTransfer.residueCard_pos₃ _
     rw [← Complex.cpow_nat_mul, sum_fin]
     push_cast
     rw [neg_neg]
@@ -645,7 +644,6 @@ theorem step (I : SpectralInputs) (hDn : Down) (hGW : WeakGaloisRepresentationsO
   have hBn2 : IsLargeCMField k (n + 1 + 1) := residualFieldCondition_of_le (by omega) hB2M
   have hBn1 : IsLargeCMField k (n + 1) := baseFieldCondition_pred hBn2
   have unr : UnitaryLift.Unr k := hBn1.1.1
-  have hcw : cP w ≠ w := split_ne hspw
   obtain ⟨i₀, i₁, ne, hfr⟩ := hfree
   obtain ⟨w₀, hi₀⟩ := exists_isPlaceOfEmbedding (k := k) ι i₀
   have h0 : w₀ ∈ ovP k p := mem_placesOver_of_isPlaceOfEmbedding hi₀
@@ -664,7 +662,7 @@ theorem step (I : SpectralInputs) (hDn : Down) (hGW : WeakGaloisRepresentationsO
   obtain ⟨L, hLw⟩ := exists_algebraicWeight_of_antitone I (k := k) (n := n + 1) f fa
   obtain ⟨l', hl'⟩ := exists_algebraicWeight_of_antitone I (k := k) (n := n) (fun i => sub (f i) {pos i}ᶜ (n + 1)) fun i => sub_anti (fa i) _
   obtain ⟨l₁, hl₁⟩ := exists_algebraicWeight_of_antitone I (k := k) (n := 0) (fun i => sub (f i) {pos i} 1) fun i a b h =>
-    le_of_eq (congrArg _ (Fin.ext (by have := a.2; have := b.2; omega)))
+    le_of_eq (congrArg _ (Fin.ext (by omega)))
   obtain ⟨DL⟩ := ex_df I L
   have ap0 : IsArithmeticProgressionAt k₀ (wt L) i₀ := ⟨0, k₀, le_rfl, fun j => by rw [hLw]; exact f0 j⟩
   have ap1 : IsArithmeticProgressionAt k₀ (wt L) i₁ := ⟨0, k₀, le_rfl, fun j => by rw [hLw]; exact f1 j⟩

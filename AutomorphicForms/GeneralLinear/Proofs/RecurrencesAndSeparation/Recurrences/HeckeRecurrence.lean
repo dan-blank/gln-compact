@@ -14,7 +14,7 @@ noncomputable def AA (s : (Fin n → ℤ) → ℂ) (z0 : Fin n) (j q : ℕ) : �
 theorem e1_anti (j : ℕ) : Antitone (e1 n (j : ℤ)) := fun a b hab => by
   unfold e1
   by_cases hb : b.val = 0
-  · have : a.val = 0 := by have := Fin.le_def.1 hab; omega
+  · have : a.val = 0 := by omega
     simp [hb, this]
   · simp only [hb, if_false]
     split_ifs

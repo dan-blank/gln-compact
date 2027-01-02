@@ -41,7 +41,7 @@ theorem segment_mem_points_iff : sg a (y + q) 0 ∈ pts j c ↔ LiesOnSegment a 
     have o : LiesOnSegment a y c := by
       obtain ⟨i, -, e⟩ := mem_map.1 h
       simp only [sg, Prod.mk.injEq, and_true] at e
-      exact ⟨q + i, c.1.2, Prod.ext (Prod.ext e.1 rfl) (by have := e.2; simp only [sg]; push_cast at this ⊢; linarith)⟩
+      exact ⟨q + i, c.1.2, Prod.ext (Prod.ext e.1 rfl) (by simp only [sg]; push_cast; linarith)⟩
     refine ⟨o, ?_⟩
     obtain ⟨p, k, rfl⟩ := o
     obtain ⟨q', e, h⟩ := mem_pts.1 h

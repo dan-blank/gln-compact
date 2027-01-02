@@ -76,7 +76,6 @@ theorem exists_action_pair_isFoxDerivationMatrix_atEveryPrime (X : CtxAtEveryPri
     simp [hc, ht_C_apply, Pi.single_apply, apply_ite (algebraMap ℚ_[p] ℂ_[p])]
   choose μ hμ using hμ
   have hp3 : 2 ≤ p := by
-    have h2 := (Fact.out : p.Prime).two_le
     have hne : 2 ≤ p := X.hyp.1.1
     omega
   obtain ⟨H1', T', n1', c1', hSen'⟩ :=
@@ -103,7 +102,6 @@ theorem b0_upEx_atEveryPrime : Up.L0.MarkedGroupDataExist₂AtEveryPrime p := by
     obtain ⟨D, U, hF, hO⟩ := OpenGroupFoxCalculus.foxDerivationExists_holds p X.H0 X.F X.ρ X.hyp.1.2.2.1 X.hyp.1.2.2.2.2.1 V V hV R 0 b Fin.elim0 hBas
       (d + 1 + e) act ab hP hP.2.1
     have hp3 : 2 ≤ p := by
-      have h2 := (Fact.out : p.Prime).two_le
       have hne : 2 ≤ p := X.hyp.1.1
       omega
     have hG : ∀ Q : Prop, Q → GalQ (R := R) p act act.G U Q := fun Q hQ =>

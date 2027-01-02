@@ -538,7 +538,6 @@ theorem wt_ne {o m : ℕ} (v v' : ℕ → ℤ × ℤ) (u u' : ℕ → ℤ)
   have key : b * (G1 - G2) = 2 * e * (k - k') := by linear_combination h
   have hX : |G1 - G2| ≤ 2 * (o * ((m : ℤ) - 1)) := by
     have := abs_sub G1 G2; linarith
-  have ho : (0 : ℤ) ≤ o := by positivity
   have hbX : b * |G1 - G2| ≤ b * (2 * m * o) := by
     refine mul_le_mul_of_nonneg_left (hX.trans ?_) hb.le
     nlinarith

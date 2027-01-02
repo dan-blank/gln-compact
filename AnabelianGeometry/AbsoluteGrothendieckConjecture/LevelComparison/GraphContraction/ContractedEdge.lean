@@ -23,9 +23,6 @@ theorem exists_nonloop_edge_at_bivalent_vertex {g : ℕ} (hg : 3 ≤ 2 * g + n) 
       (fun e _ => if_congr ⟨hno e false, hno e true⟩ rfl rfl) w u 1 1
     by_contra hne
     simp [hne] at h
-  have h2 : G.r = 0 := by
-    have h := congrArg Fin.val ((h1 (Fin.last _)).trans (h1 0).symm)
-    simpa using h
   rw [Finset.sum_eq_single w (fun b _ hb => absurd (h1 b) hb) (fun h => absurd (Finset.mem_univ _) h),
     hw.1, hw.2.1] at hN
   omega

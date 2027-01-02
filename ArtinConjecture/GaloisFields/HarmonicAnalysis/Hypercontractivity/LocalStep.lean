@@ -15,7 +15,6 @@ lemma four_pt (c h : ℂ) (x : ℝ) (hh : ‖h‖ ≤ x) :
   have hr : |(c * conj h).re| ≤ ‖c‖ * ‖h‖ := by
     have := Complex.abs_re_le_norm (c * conj h)
     rwa [norm_mul, Complex.norm_conj] at this
-  have hr1 := (abs_le.1 hr).1
   have hr2 := (abs_le.1 hr).2
   have hs := norm_nonneg c
   have hb := norm_nonneg h
@@ -41,7 +40,6 @@ lemma four_pt (c h : ℂ) (x : ℝ) (hh : ‖h‖ ≤ x) :
 lemma four_moment {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
     (c : ℂ) (h : Ω → ℂ) (x : ℝ) (hm : AEStronglyMeasurable h μ) (hb : ∀ ω, ‖h ω‖ ≤ x)
     (h0 : ∫ ω, h ω ∂μ = 0) : ∫ ω, ‖c + h ω‖ ^ 4 ∂μ ≤ (‖c‖ ^ 2 + 4 * x ^ 2) ^ 2 := by
-  have hi : Integrable h μ := Integrable.of_bound hm x (Filter.Eventually.of_forall hb)
   have hci : Integrable (fun ω => c * conj (h ω)) μ := by
     refine Integrable.of_bound ((continuous_const.mul Complex.continuous_conj).comp_aestronglyMeasurable hm) (‖c‖ * x) (Filter.Eventually.of_forall fun ω => ?_)
     simp only [norm_mul, Complex.norm_conj]
@@ -66,7 +64,6 @@ lemma four_moment {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabi
 lemma two_moment {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
     (c : ℂ) (h : Ω → ℂ) (M : ℝ) (hm : AEStronglyMeasurable h μ) (hb : ∀ ω, ‖h ω‖ ≤ M)
     (h0 : ∫ ω, h ω ∂μ = 0) : ∫ ω, ‖c + h ω‖ ^ 2 ∂μ = ‖c‖ ^ 2 + ∫ ω, ‖h ω‖ ^ 2 ∂μ := by
-  have hi : Integrable h μ := Integrable.of_bound hm M (Filter.Eventually.of_forall hb)
   have hci : Integrable (fun ω => c * conj (h ω)) μ := by
     refine Integrable.of_bound ((continuous_const.mul Complex.continuous_conj).comp_aestronglyMeasurable hm) (‖c‖ * M) (Filter.Eventually.of_forall fun ω => ?_)
     simp only [norm_mul, Complex.norm_conj]

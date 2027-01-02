@@ -95,7 +95,6 @@ theorem chr_const (J u) : (δ.chr (S.torusElementOfFamily (fun _ => J) u)).1 = �
 theorem chr_trunc (δ : ArtinAllFields.Pt (OO W) (S.Tor (n + 1 + 1)) A) (I : S.Fam (n + 1)) (u) : (δ.pull (S.trunc _)).chr (S.torusElementOfFamily I u) = δ.chr (S.torusElementOfFamily (fun v => (I v).map Fin.castSuccEmb) u) := by
   rw [ArtinAllFields.Pt.chr_pull]
   refine congrArg _ (funext fun i => (?_ : Fin.snoc (α := fun _ => S.H) (fun i => S.part {v | i ∈ I v} u) 1 i = S.part {v | i ∈ (I v).map Fin.castSuccEmb} u))
-  have : S.part {v | (0 : Fin 1) ∈ (∅ : Finset _)} u = 1 := congrFun (show S.torusElementOfFamily (fun _ => (∅ : Finset (Fin 1))) u = 1 by rw [S.torusElementOfFamily_const]; rfl) 0
   induction i using Fin.lastCases <;> simp_all
 
 variable (δ 𝔦) in

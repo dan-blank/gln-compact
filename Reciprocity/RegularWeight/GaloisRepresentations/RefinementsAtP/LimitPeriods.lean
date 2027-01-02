@@ -530,7 +530,6 @@ theorem eigenvalue_tensorPower_ne_zero (j : ℕ) (hxj : x j ≠ 0) (h : tpw j T 
 include hx hF hY hdet hc in
 theorem conj_frobenius_apply_eq_zero_of_lt [CharZero F] (a b : Fin n) (hb : (b : ℕ) < m) (hab : b < a) :
     ((Y⁻¹).val * T * Y.val) a b = 0 := by
-  have hab' : (b : ℕ) < a := hab
   have hjn : (b : ℕ) + 1 < n := by omega
   have hjm : (b : ℕ) + 1 ≤ m := by omega
   have hk := wedge_wedgeCoordinatesInBasis_mulVec_single x Y hY _ hjm hjn b (by omega)

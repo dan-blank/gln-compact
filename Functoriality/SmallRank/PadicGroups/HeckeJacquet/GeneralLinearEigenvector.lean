@@ -14,7 +14,6 @@ theorem t_D (μ : ι → ℤ) : (glD v ι).t μ = tG v μ := (glD v ι).φ_t (Ad
 theorem HasUnipotentConjFactorisation.mono {G : Type} [Group G] {J U U' : Subgroup G} {t : G} (h : HasUnipotentConjFactorisation J U t) (hU : U ≤ U') : HasUnipotentConjFactorisation J U' t :=
   fun j hj => let ⟨a, ha, e⟩ := h j hj; ⟨a, ⟨ha.1, hU ha.2⟩, e⟩
 theorem factorisation_principalCongruenceSubgroupGL {m : ℕ} (hm : 0 < m) (μ : ι → ℤ) : HasUnipotentConjFactorisation (PrincipalCongruenceSubgroupGL v ι m) (unipotentRadicalGL μ (Fv F v)) (tG v μ) := fun j hj => by
-  have h := AddSubgroup.mem_top μ
   obtain ⟨u, hu, p, hp, e⟩ := (glD v ι).iwahori (μ := μ) hm (AddSubgroup.mem_top μ) (j := j) hj
   refine ⟨u, ⟨hu.2, hu.1⟩, ?_⟩
   have := (glD v ι).conj_P (ν := -μ) hm (AddSubgroup.mem_top _) hp.1 hp.2

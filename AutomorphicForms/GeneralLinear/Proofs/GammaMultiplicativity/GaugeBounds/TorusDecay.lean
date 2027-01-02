@@ -106,7 +106,6 @@ theorem decay (A : AdeleComponentProperties k) (hc : AdelicGLComponentProperties
     linear_combination ((N.choose j : ℂ) * W g) * e1
   have key := hN' g y yh
   rw [sm, norm_mul, norm_pow, Complex.norm_ofNat] at key
-  have b0 := norm_nonneg (pinf (rt t i).val)
   calc _ ≤ ‖W g‖ * (2 * ‖pinf (rt t i).val‖) ^ N :=
         mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) (by linarith) N) (norm_nonneg _)
     _ = 2 ^ N * ‖W g‖ * ‖pinf (rt t i).val‖ ^ N := by rw [mul_pow]; ring

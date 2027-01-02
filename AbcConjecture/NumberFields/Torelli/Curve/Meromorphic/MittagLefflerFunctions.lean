@@ -311,13 +311,12 @@ private theorem exists_test_form {S : Surf} {g : ℕ} (Φ : S.MeromorphicFunctio
   obtain ⟨f, hf0, h1, h2⟩ := exists_form_div Φ.V hRR hcard hl hR
   obtain ⟨b, hbn, hbd, -⟩ := Surf.MeromorphicFunctionField₃.exists_tensor Φ ha hf0
   have hord : ∀ P, S.ord 1 b P = ((Φ.V.dv f + K) P : ℤ) := hbd.2
-  have hED := sum_single_apply E
   have hval : ∀ P, 0 ≤ Φ.V.dv f P + (K P - (if P ∈ E then 1 else 0) + (if R = P then 1 else 0)) := by
     intro P
     have := Finsupp.le_def.1 h1 P
-    simpa [hED, Finsupp.single_apply] using this
+    simpa [ Finsupp.single_apply] using this
   have hR0 : Φ.V.dv f R + (K R - 1 + 1) = 0 := by
-    simpa [hED, hR, Finsupp.single_apply] using h2
+    simpa [ hR, Finsupp.single_apply] using h2
   refine ⟨b, fun P => hbn.2 P ?_, fun P hP hPR => ?_, ?_⟩
   · rw [hord P]
     have := hval P

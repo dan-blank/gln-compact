@@ -52,7 +52,7 @@ theorem conj_sum {s : Multiset ℂ} (h : ∀ z ∈ s, ‖z‖ = 1) (m : ℕ) :
 
 def dfun (l : Fin n → ℂ) (a : Fin (2 * n + 1)) : ℂ :=
   if h0 : a.val = 0 then 1 else
-    if hb : a.val ≤ n then l ⟨a.val - 1, by omega⟩ else (l ⟨2 * n - a.val, by have := a.isLt; omega⟩)⁻¹
+    if hb : a.val ≤ n then l ⟨a.val - 1, by omega⟩ else (l ⟨2 * n - a.val, by omega⟩)⁻¹
 
 theorem norm_dfun_eq_one (l : Fin n → ℂ) (h : ∀ j, ‖l j‖ = 1) (a : Fin (2 * n + 1)) : ‖dfun l a‖ = 1 := by
   unfold dfun
@@ -61,8 +61,6 @@ theorem norm_dfun_eq_one (l : Fin n → ℂ) (h : ∀ j, ‖l j‖ = 1) (a : Fin
 theorem dfun_mul_dfun_eq_one (l : Fin n → ℂ) (h : ∀ j, ‖l j‖ = 1) (a b : Fin (2 * n + 1)) (hab : a.val + b.val = 2 * n + 1) :
     dfun l a * dfun l b = 1 := by
   have hne : ∀ j, l j ≠ 0 := fun j e => by simpa [e] using h j
-  have ha := a.isLt
-  have hb := b.isLt
   unfold dfun
   rw [dif_neg (show ¬ a.val = 0 by omega), dif_neg (show ¬ b.val = 0 by omega)]
   by_cases h1 : a.val ≤ n

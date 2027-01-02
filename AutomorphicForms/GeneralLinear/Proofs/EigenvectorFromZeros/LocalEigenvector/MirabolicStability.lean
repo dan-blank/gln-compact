@@ -85,7 +85,7 @@ theorem centreMirabolic_mul {R : Type} [CommRing R] {x y : GL (Fin (m + 1)) R} (
   refine Finset.sum_eq_zero fun j _ => ?_
   by_cases hj : j.val < m
   · rw [hx j hj, zero_mul]
-  · have : j = Fin.last m := Fin.ext (by have := j.2; simp only [Fin.val_last]; omega)
+  · have : j = Fin.last m := Fin.ext (by simp only [Fin.val_last]; omega)
     rw [this, hy b hb, mul_zero]
 
 theorem centreMirabolic_one {R : Type} [CommRing R] : HasLastRowZeroOffDiagonal (1 : GL (Fin (m + 1)) R) := by

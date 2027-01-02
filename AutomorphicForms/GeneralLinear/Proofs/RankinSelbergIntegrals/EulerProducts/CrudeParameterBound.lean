@@ -21,7 +21,6 @@ theorem root_bound (a : Multiset ℂ) (E : ℝ) (hE : ∀ i ≤ a.card, ‖a.esy
     Polynomial.eval_X, pow_zero, one_mul, e0, Nat.sub_zero] at h
   have hE0 : 0 ≤ E := (norm_nonneg _).trans (hE 0 (Nat.zero_le _))
   have hpos : 0 < a.card := Multiset.card_pos_iff_exists_mem.2 ⟨z, hz⟩
-  have hz0 : 0 < ‖z‖ := zero_lt_one.trans_le h1
   have h2 : z ^ a.card = -∑ j ∈ Finset.range a.card, (-1) ^ (j + 1) * (a.esymm (j + 1) * z ^ (a.card - (j + 1))) := by
     linear_combination -h
   have h3 : ‖z‖ ^ a.card ≤ a.card * (E * ‖z‖ ^ (a.card - 1)) := by

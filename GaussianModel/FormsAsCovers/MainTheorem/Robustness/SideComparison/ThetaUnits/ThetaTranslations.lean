@@ -40,7 +40,6 @@ theorem exists_change_le (φ : Grand.Test (Fin n) ℝ) : ∃ θ, Blur.Hodge.IsTh
   simp only [eventually_principal] at level le
   choose B le using le
   have one := mem_of_mem_nhds m
-  have B0 (k) := (Test.seminorm_nonneg ..).trans (le k 1 one)
   have z : (N : ℚ) ≠ 0 := mod_cast N0
   obtain ⟨θ, theta, above⟩ := exists_above (n := n) (fun k => N ^ k * √(2 * B (k * 2))) fun _ => by positivity
   have t : Blur.Hodge.IsTheta (shrink N θ) := scalarGL_smul z θ ▸ theta.act _

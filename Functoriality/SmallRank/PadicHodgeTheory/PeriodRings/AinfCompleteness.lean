@@ -1501,7 +1501,7 @@ theorem logTeichmuller_mul {e e' : Fl p} (h : e.untilt = 1) (h' : e'.untilt = 1)
   obtain ⟨N, hN⟩ : ∃ N, N + 1 = 2 * p ^ k :=
     Nat.exists_eq_succ_of_ne_zero (by have := pow_pos (Fact.out : p.Prime).pos k; omega) |>.imp
       fun _ => Eq.symm
-  have hk : p ^ k ≤ N := by have := pow_pos (Fact.out : p.Prime).pos k; omega
+  have hk : p ^ k ≤ N := by omega
   obtain ⟨c, hc⟩ := mem_span_singleton_pow_iff_pow_dvd.1 (LS_add_add_mul_sub_mem_pow (span {xi p}) N (mem_span_singleton.2 ((xi_dvd _).2 (theta_teichmuller_sub_one h)))
     (mem_span_singleton.2 ((xi_dvd _).2 (theta_teichmuller_sub_one h'))))
   obtain ⟨γ, hγ⟩ := ex_γ (θ_xi (p := p)) (N + 1)

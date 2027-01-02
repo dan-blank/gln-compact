@@ -16,7 +16,7 @@ theorem ne_of_near {κ h : Fn 𝕜 n} (h0 : h 1 ≠ 0) (hb : ‖RightConvolution
   linarith
 theorem near_set {h : Fn 𝕜 n} (hc : Continuous h) (h0 : h 1 ≠ 0) :
     {x : G 𝕜 n | ‖h x - h 1‖ ≤ ‖h 1‖ / 2} ∈ 𝓝 (1 : G 𝕜 n) :=
-  ((hc.sub continuous_const).norm.tendsto' 1 0 (by simp)).eventually_le_const (by have := norm_pos_iff.2 h0; positivity)
+  ((hc.sub continuous_const).norm.tendsto' 1 0 (by simp)).eventually_le_const (by positivity)
 theorem lFin_add {p q : MaximalCompactGL 𝕜 n → ℂ} (hp : SymplecticTransfer.E5.IsLeftFinite p) (hq : SymplecticTransfer.E5.IsLeftFinite q) : SymplecticTransfer.E5.IsLeftFinite (p + q) := by
   unfold SymplecticTransfer.E5.IsLeftFinite at *
   refine Submodule.finiteDimensional_of_le (S₂ := Submodule.span ℂ (Set.range fun k0 : MaximalCompactGL 𝕜 n => fun k => p (k0 * k)) ⊔

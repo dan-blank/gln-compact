@@ -83,7 +83,7 @@ theorem lift_cross_top (h : Disjoint S T) : (c.prod d h).lift (X.cross ⊤) = c.
   rw [lift, cross_assoc, top_cross_top, pull_pull]
   refine pull_cross_congr X c.get (g := fun p => (d.get p, fun i : ↥(S ∪ T)ᶜ => p i)) fun p q => ?_
   simp only [Prod.mk.injEq, eq_iff, funext_iff, Subtype.forall]
-  have := Set.disjoint_left.1 h; grind
+  grind
 
 theorem lift_top_cross (h : Disjoint S T) (Y : Ind Ω K) : (c.prod d h).lift (cross ⊤ Y) = d.lift Y := by
   rw [← pull_swap_cross, (d.prod c h.symm).lift_pull _ _ (Set.union_comm ..) fun _ => rfl, lift_cross_top]

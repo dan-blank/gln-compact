@@ -18,7 +18,6 @@ private theorem height_le {R x L r : ℝ} (hx : 1 ≤ x) (hL : 0 ≤ L) (hr : r 
 
 private theorem two_mul_le_depth {J Δ : ℝ} (hJ : 1 ≤ J) (hΔ : 1 ≤ 30 * Δ) :
     2 * J ≤ 30 * Δ * (5 / 3) ^ ⌊2 * Real.log J + 3⌋₊ := by
-  have hlog : 0 ≤ Real.log J := Real.log_nonneg hJ
   have hN : 2 * Real.log J + 2 ≤ ⌊2 * Real.log J + 3⌋₊ := by
     linarith [Nat.lt_floor_add_one (2 * Real.log J + 3)]
   have half : Real.exp (1 / 2) ≤ 5 / 3 := by
@@ -26,7 +25,6 @@ private theorem two_mul_le_depth {J Δ : ℝ} (hJ : 1 ≤ J) (hΔ : 1 ≤ 30 * �
     rw [← Real.exp_nat_mul]
     norm_num
     linarith [Real.exp_one_lt_d9]
-  have hpow : (1 : ℝ) ≤ (5 / 3) ^ ⌊2 * Real.log J + 3⌋₊ := one_le_pow₀ (by norm_num)
   calc 2 * J ≤ Real.exp 1 * J := by gcongr; linarith [Real.exp_one_gt_d9]
     _ = Real.exp (Real.log J + 1) := by rw [Real.exp_add, Real.exp_log (by linarith)]; ring
     _ ≤ Real.exp (⌊2 * Real.log J + 3⌋₊ * (1 / 2)) := by gcongr; linarith
@@ -82,7 +80,6 @@ private theorem height_le_half {J lam σ n i w h : ℝ} (hl : 2 ≤ lam) (hJ : l
           exact (show (2 : ℝ) ≤ lam ^ 1 by simpa using hl).trans (pow_le_pow_right₀ (by linarith) (by norm_num))
       _ = lam ^ 258 := by ring
   have h₃ : lam ^ 257 ≤ lam ^ 258 := pow_le_pow_right₀ (by linarith) (by norm_num)
-  have h₄ : 0 ≤ lam ^ 258 := by positivity
   have hJ1 : 1 ≤ J := le_trans (by nlinarith) hlam
   nlinarith [mul_le_mul_of_nonneg_left hlam (show 0 ≤ J by linarith)]
 
@@ -122,15 +119,12 @@ theorem allSizesOf : AllSizesOf := by
     have he₀ : 0 ≤ er s 5 := by rw [er]; positivity
     rw [h6, h5]
     nlinarith [mul_nonneg (mul_nonneg he₀ hb₀) (show 0 ≤ 1 - 2 * v⁻¹ by linarith)]
-  have her6₀ : 0 ≤ er s 6 := by rw [er]; positivity
   have hpow : ∀ i ≤ n, 5 * R ^ i * u ≤ er s 5 := fun i hi => by
     rw [her5]
     have h₁ : R ^ i ≤ R ^ n := pow_le_pow_right₀ hR1 hi
-    have h₂ : 5 * R ^ n ≤ v := hR
     nlinarith [mul_le_mul_of_nonneg_right h₁ hu₀]
   have hheight : ∀ i ≤ n, 2 * R ^ i * L ≤ s.lam ^ 257 := fun i hi => by
     have h₁ : R ^ i ≤ R ^ n := pow_le_pow_right₀ hR1 hi
-    have h₂ : 5 * R ^ n ≤ v := hR
     have h₃ : v ≤ tt s := by nlinarith
     have : 2 * R ^ i ≤ s.lam := by linarith
     calc 2 * R ^ i * L ≤ s.lam * L := by gcongr
@@ -182,10 +176,6 @@ theorem allSizesOf : AllSizesOf := by
         have p₀ := hpow j (by omega)
         have g₁ := hheight (j + 1) hj
         have g₀ := hheight j (by omega)
-        have i₀ : (5 * R ^ j - 4) * u = 5 * R ^ j * u - 4 * u := by ring
-        have i₁ : (5 * R ^ (j + 1) - 4) * u = 5 * R ^ (j + 1) * u - 4 * u := by ring
-        have i₂ : (2 * R ^ j - 1) * L = 2 * R ^ j * L - L := by ring
-        have i₃ : (2 * R ^ (j + 1) - 1) * L = 2 * R ^ (j + 1) * L - L := by ring
         have hε₂ : (5 * R ^ j - 4) * u ≤ er s 5 := by linarith
         have hD₁ : slope s * ((j : ℝ) + 1) * (w / 2 + s.Del n 10) + L + r * ((2 * R ^ j - 1) * L + L) ≤
             s.J ^ 2 / 2 := by

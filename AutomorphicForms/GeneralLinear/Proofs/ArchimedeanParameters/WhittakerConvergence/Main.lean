@@ -32,7 +32,6 @@ theorem xb (W W' : GL (Fin r) 𝕜 → ℂ) (r₀ r₁ : ℕ) (B B' : ℕ → �
   · calc (1 : ℝ) = ∏ _i : Fin r, (1 : ℝ) := by simp
       _ ≤ _ := Finset.prod_le_prod₀ (fun _ _ => zero_le_one) fun i _ => by linarith [hρ i]
   · rw [← hN]
-    have h0 : (0 : ℝ) ≤ (1 + (1 + r * R ^ 2)) := by positivity
     calc _ = (‖W (dg T * o)‖ * ‖Φ (ArchimedeanWhittaker.lastRow₃ (dg T * o))‖ * (∏ i, (1 + ‖(rt T i).val‖)) ^ N) * ‖W' (dg T * o)‖ := by ring
       _ ≤ ((|B N| * (C * ((1 + (1 + r * R ^ 2)) ^ N) ^ r)) * hgt T ^ r₀) * (|B' 0| * hgt T ^ r₁) :=
         mul_le_mul a1 a2 (norm_nonneg _) (by positivity)

@@ -146,7 +146,6 @@ variable {a a0 : ι}
 
 theorem ord (inj : Function.Injective μ) (lt : μ a < μ a0) (mx : ∀ b, μ b < μ a0 → μ b ≤ μ a) {b c : ι}
     (l : μ b ≤ μ c) (n : ¬(b = a ∧ c = a0)) : μ (Equiv.swap a a0 b) ≤ μ (Equiv.swap a a0 c) := by
-  have ne : a ≠ a0 := fun e => by simp [e] at lt
   by_cases hb : b = a
   · rw [hb] at l n ⊢
     have hc : c ≠ a0 := fun e => n ⟨rfl, e⟩

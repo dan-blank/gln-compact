@@ -22,7 +22,6 @@ theorem prime_zpow_neg_pred_le_padicInt_norm_natCast (n : ℕ) (hn : 2 ≤ n) :
 theorem padicIntPowLogProps_holds_atEveryPrime : padicIntPowLogPropsAtEveryPrime p := by
   intro hp3 u L hL hu
   have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  have hp0 : (0 : ℝ) < p := by linarith
   have ht0 : 0 < ‖u - 1‖ := by rw [hu]; positivity
   have ht2 := hu.trans_le (AbsoluteGrothendieck.Q2.prime_zpow_neg_le_inv_prime_sq hL)
   have htp := ht2.trans AbsoluteGrothendieck.Q2.inv_prime_sq_le_inv_prime
@@ -74,8 +73,7 @@ theorem padicIntPowLogProps_holds_atEveryPrime : padicIntPowLogPropsAtEveryPrime
       simp only [norm_zero, zero_mul] at htail ⊢
       rw [zero_add]
       exact le_antisymm htail (norm_nonneg _)
-    · have ha0 : 0 < ‖a‖ := norm_pos_iff.mpr ha
-      have hlt : ‖∑' k : ℕ, Ring.choose a (k + 1 + 1) * (u - 1) ^ (k + 1 + 1)‖ < ‖a * (u - 1)‖ := by
+    · have hlt : ‖∑' k : ℕ, Ring.choose a (k + 1 + 1) * (u - 1) ^ (k + 1 + 1)‖ < ‖a * (u - 1)‖ := by
         rw [norm_mul]
         refine lt_of_le_of_lt htail ?_
         have : ‖a‖ * ‖u - 1‖ * (p : ℝ)⁻¹ < ‖a‖ * ‖u - 1‖ * 1 :=
@@ -125,9 +123,6 @@ theorem padicIntPowLogProps_holds_atEveryPrime : padicIntPowLogPropsAtEveryPrime
         _ < ε := hN
     rw [hcl.closure_eq] at hmem
     exact hmem
-  have hbij : ∀ x : B, ∃! a, padicIntBinomialPow p u a = x := fun x => by
-    obtain ⟨a, ha⟩ := hsurj x.1 x.2
-    exact ⟨a, ha, fun b hb => hinj (hb.trans ha.symm)⟩
   let e : ℤ_[p] ≃ B :=
     { toFun := fun a => ⟨padicIntBinomialPow p u a, hmemB a⟩
       invFun := fun x => Classical.choose (hsurj x.1 x.2)

@@ -56,7 +56,6 @@ theorem isCont_referenceFunction_maximalIdeal (w : Fin N → ℤ) : Op.IsCont (m
       ((x⁻¹ : GL (Fin N) K).1.submatrix (Fin.castLE (i.2 : i.1 + 1 ≤ N)) (Fin.castLE (i.2 : i.1 + 1 ≤ N))).det ≠ 0 := by
     intro x hx i
     have hy := (An.iwahoriSubgroup₈ K N).inv_mem hx
-    have := An.mem_iwahori_iff₆.1 hy
     have hdiag := fun j => An.norm_diag hy j
     have : IsUltrametricDist K := Vec.CoefficientExtension₂.ultra K
     set A := (x⁻¹ : GL (Fin N) K).1.submatrix (Fin.castLE (i.2 : i.1 + 1 ≤ N)) (Fin.castLE (i.2 : i.1 + 1 ≤ N)) with hA

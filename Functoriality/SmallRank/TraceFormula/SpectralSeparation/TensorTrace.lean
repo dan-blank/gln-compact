@@ -74,7 +74,6 @@ theorem core (f : Gen2 j1 j2) (hZ : π.IrrSub Z) (hX : Has X π j1 Z) (hM : ∀ 
     exact Cᗮ.smul_mem _ (hR _)
   obtain ⟨a, -, ha'⟩ := hom_inner hT₁ hT₁
   have a0 : a ≠ 0 := fun e => hu₁ (inner_self_eq_zero.1 (by rw [ha', e, zero_mul] : ⟪T₁ u₀, T₁ u₀⟫_ℂ = 0))
-  let s₀ : BoundedIntertwiners X (π.comp j1 f.c1) (MonoidHom.id G₀) := ⟨T₀, fun g u => hT₀ g u⟩
   let t : BoundedIntertwiners X (π.comp j1 f.c1) (MonoidHom.id G₀) := ⟨T₁, fun g u => hT₁ g u⟩
   have ht : t ≠ 0 := fun e => hu₁ (by
     have := congrArg (fun S : BoundedIntertwiners X (π.comp j1 f.c1) (MonoidHom.id G₀) => S.1 u₀) e

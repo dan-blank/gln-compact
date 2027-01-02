@@ -54,7 +54,6 @@ theorem sc_fin (hS : Sch_Cut) : Fin_Cut := by
     exact hkeep j e z
   · rw [index_range_rs_eq_finrank, Fintype.card_coe, Fintype.card_coe, Finset.card_sdiff_of_subset hSS']
     have h2 := hlay.1
-    have h3 : 0 < S.card := Finset.card_pos.mpr hSne
     have h4 := Finset.card_le_card hSS'
     obtain ⟨c, hc⟩ : ∃ c, D.card = c + 1 := ⟨D.card - 1, by omega⟩
     rw [hc, Nat.add_sub_cancel] at hcount

@@ -71,7 +71,6 @@ theorem exists_near (r : ℕ) [NeZero r] {p : ℕ} (one : 1 ≤ p) : ∃ b ≥ p
   obtain ⟨b, hb, hull⟩ := exists_hull r (Nat.le_add_right a p₂)
   have w := weight_pos r
   obtain ⟨D, hD⟩ : ∃ D, (r + 1 + weight r + 1) ^ (b + 1) = D := ⟨_, rfl⟩
-  have D0 : 0 ≤ D := hD ▸ by positivity
   have pp : p ≤ (r + 2) * p := Nat.le_mul_of_pos_left _ (by omega)
   refine ⟨b, by omega, (r + 2) * b + b + r + 2, max 1 (max D (C * (1 + weight r * (1 + D)))), le_max_left .., fun i 𝔸 _ ample X K φ x => ?_⟩
   have nef := ample.nef

@@ -207,7 +207,6 @@ theorem exists_nrm : ∃ N : ℝ → Valuation B ℝ≥0,
     ∀ P Q s, 1 ≤ P → 1 ≤ Q → 0 ≤ s → s ≤ 1 → ∀ x,
       N (s * P + (1 - s) * Q) x ≤ N P x ^ s * N Q x ^ (1 - s) := by
   have hp : (1 : ℝ) ≤ p := by simpa using (Fact.out : p.Prime).one_le
-  have hρ := ρ.2.1.ne'
   have anti {P Q : ℝ} (hP : 1 ≤ P) (h : P ≤ Q) (s : S) :
       v (algebraMap _ _ s) ^ Q ≤ v (algebraMap _ _ s) ^ P :=
     Real.rpow_le_rpow_of_exponent_ge' (NNReal.coe_nonneg _) (hv.2 s) (by linarith) h

@@ -111,7 +111,6 @@ theorem claim_step [IsAlgClosed k] (hF : IsFunField k F) (hfd : FiniteDimensiona
   obtain ⟨DL, hDL⟩ := (CBaseT_base k L hFL).2.2.1 (algebraMap F L f)
     ((map_ne_zero _).2 hf0)
   have ht0 := Voc_unif_ne_zero _ ht
-  have htne : t ≠ 0 := by rintro rfl; simp at ht0
   set m : ℤ := (n • D) (KummerCoverPlaceMap.res hfd W) with hm
   have hu : (KummerCoverPlaceMap.res hfd W).1.valuation (f / t ^ m) = 1 := by
     rw [map_div₀, map_zpow₀, hfD _ t ht, div_self (zpow_ne_zero _ ht0)]

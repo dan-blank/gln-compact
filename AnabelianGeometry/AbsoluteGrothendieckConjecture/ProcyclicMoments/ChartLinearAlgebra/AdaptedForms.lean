@@ -80,12 +80,6 @@ lemma good_sol (hu : ui * z i0 = 1) (Ω : Matrix (Fin h) (Fin h) ℤ_[p]) (a : F
   obtain ⟨D, hD⟩ := PadicInt.isUnit_iff.mpr hm1
   have hDD : ((D⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) * (v m - v i0 * ui * z m) = 1 := by
     rw [← hD]; exact Units.inv_mul D
-  have hmi0 : m ≠ i0 := by
-    intro hmi
-    rw [hmi] at hm1
-    have e0 : v i0 - v i0 * ui * z i0 = 0 := by linear_combination (-(v i0)) * hu
-    rw [e0, norm_zero] at hm1
-    exact zero_ne_one hm1
   refine ⟨fun j => (if j = i0 then (1 - (-(v i0 * ui) * ((D⁻¹ : ℤ_[p]ˣ) : ℤ_[p])) * z m) * ui else 0) +
     (if j = m then -(v i0 * ui) * ((D⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) else 0), ?_, ?_⟩
   · simp only [dotProduct, add_mul, ite_mul, zero_mul, Finset.sum_add_distrib, Finset.sum_ite_eq',
@@ -136,10 +130,7 @@ lemma not_two_bad (Ω : Matrix (Fin h) (Fin h) ℤ_[p]) (hΩ : IsUnit Ω.det) {k
         smul_eq_mul, smul_eq_mul]; ring
     rw [e]
     exact lt_of_le_of_lt (padicInt_norm_sub_le_max₂ _ _) (max_lt (small _ _ (hc j)) (small _ _ (hc' j)))
-  have hk1 := small_of Ω hΩ _ hx k1
   have hk2 := small_of Ω hΩ _ hx k2
-  rw [Pi.sub_apply, Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul, bv_apply_of_ne h1 h1,
-    bv_apply_of_ne h2 h1, if_pos rfl, if_neg h12, mul_one, mul_zero, sub_zero] at hk1
   rw [Pi.sub_apply, Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul, bv_apply_of_ne h1 h2,
     bv_apply_of_ne h2 h2, if_pos rfl, if_neg (Ne.symm h12), mul_one, mul_zero, zero_sub, norm_neg] at hk2
   have hb1 : ∀ j, ‖(Ω *ᵥ bv z i0 ui k1) j‖ < 1 := fun j => by

@@ -265,7 +265,6 @@ theorem hasDerivAt_integral_ex_mul_nG {φ : GC N → ℂ} (hs : IsLocallySmoothR
   · exact (integrable_indicator_iff measurableSet_closedBall).2
       (integrableOn_const (by exact (isCompact_closedBall _ _).measure_lt_top.ne))
   · refine .of_forall fun u t _ => ?_
-    set x := m * nG I u
     have h1 := hs.hL Z ((SymmetricComplexGL N).ex Z t * m * nG I u)
     have h2 : HasDerivAt (fun s => φ ((SymmetricComplexGL N).ex Z (s - t) * ((SymmetricComplexGL N).ex Z t * m * nG I u))) (dL (SymmetricComplexGL N).toLG Z φ ((SymmetricComplexGL N).ex Z t * m * nG I u)) t :=
       HasDerivAt.comp_sub_const t t (by simpa using h1)

@@ -86,7 +86,6 @@ theorem dist_summand {n : ℕ} {l θ R : ℝ≥0} {t J η : ℝ} {D : Digits W} 
     rw [inv_eq_one_div]
     exact one_div_le_one_div_of_le (by norm_num) hJ
   have hi0 : 0 ≤ J⁻¹ := inv_nonneg.2 (by linarith)
-  have hτ0 : 0 ≤ 2 * J⁻¹ ^ 3 := by positivity
   have hτ2 : 2 * J⁻¹ ^ 3 ≤ 1 / 2 := by
     have := pow_le_pow_left₀ hi0 hi 3
     norm_num at this ⊢
@@ -104,10 +103,8 @@ theorem dist_summand {n : ℕ} {l θ R : ℝ≥0} {t J η : ℝ} {D : Digits W} 
       √(Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J) :=
     Real.sqrt_le_sqrt (by gcongr)
   have f := hN.fano
-  have s0 := Real.sqrt_nonneg (Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J)
   have s1 := Real.sqrt_nonneg
     (Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * Real.log (Fintype.card (ZMod (p ^ n))))
-  have l0 : (0 : ℝ) ≤ loNNReal η l := NNReal.coe_nonneg _
   nlinarith [mul_le_mul hlo hsq s1 l.2]
 
 end AboveShift

@@ -82,7 +82,6 @@ theorem valueRatiosSeparable_of (hSv : Sv) : ValueRatiosSeparable₂ := by
     by_contra hc0; push Not at hc0; apply hs2n'; rw [hs]; simp [hc0]
   obtain ⟨i0, hi0⟩ := hex
   have hq0 := LatticeCharacterShift.q_ne (hYq i0)
-  have hbase : T.ϑ (Y i0) / q i0 ≠ 0 := div_ne_zero hi0 hq0
   have hmem : ∀ z, IsSumOfNormalisedThetaValues p T z → z / (T.ϑ (Y i0) / q i0) ∈ separableClosure K Ω := by
     rintro z ⟨r', Y', q', hY', rfl⟩
     rw [Finset.sum_div]

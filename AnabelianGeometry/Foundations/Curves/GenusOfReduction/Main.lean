@@ -181,14 +181,6 @@ theorem Ge_of (hND : PadicSections.G.LocalCurveModels.NoDefect₂) (hM2 : PadicS
     simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
       Fintype.card_fin, nsmul_eq_mul, mul_one]
   rw [Nat.card_eq_fintype_card] at hdim
-  have hcE : ((Fintype.card {w : M.SpecialFibrePlace | ¬ M.Gd w} : ℕ) : ℤ) = ∑ i, ((Ei i).card : ℤ) := by
-    rw [hcardE]; push_cast; rfl
-  have hdimZ : (Module.finrank κ (GluedRiemannRochSpace M Db) : ℤ) ≤
-      ∑ i, (Module.finrank κ (LSp (Db i - ∑ W ∈ Ei i, Finsupp.single W 1)) : ℤ) +
-        Fintype.card (Quotient (BadPlaceSetoid₂ M hSm)) := by exact_mod_cast hdim
-  have hcntZ : (t : ℤ) + Fintype.card (Quotient (BadPlaceSetoid₂ M hSm)) + M.n =
-      Fintype.card {w : M.SpecialFibrePlace | ¬ M.Gd w} + 1 := by exact_mod_cast hcnt
-  have hlDZ : (Module.finrank Ω (LSp D) : ℤ) ≤ Module.finrank κ (GluedRiemannRochSpace M Db) := by exact_mod_cast hlD
   rw [hdegD] at hlow
   linarith
 end PadicSections.G.LocalCurveModels.X

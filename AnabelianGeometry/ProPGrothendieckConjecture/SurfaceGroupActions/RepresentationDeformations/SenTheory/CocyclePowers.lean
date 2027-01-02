@@ -35,7 +35,6 @@ theorem exists_small_twisted_solution [CompleteSpace E] (iso : ∀ (s : G) (x : 
     obtain ⟨yX, aX, hy, ha, he⟩ := hz
     have eX : er (y, a) ∈ X := sub_mem (add_mem (sub_mem (sub_mem (add_mem wX (st _ yX)) yX) (le aX)) (mul_mem wX (st _ yX))) (mul_mem yX (le aX))
     obtain ⟨a', aX', y', yX', e, ha', hy'⟩ := h _ eX _ he
-    have t0 : 0 ≤ δ * q ^ k := by positivity
     have t1 : c * (δ * q ^ k) ≤ c * δ := mul_le_mul_of_nonneg_left (mul_le_of_le_one_right d0 (pow_le_one₀ q0 q1.le)) (by linarith)
     have aa : ‖a + a'‖ ≤ c * δ := norm_add_le_of_le_of_le₂ ha (le_trans ha' t1)
     have t2 : c * δ * (c * (δ * q ^ k)) = δ * q ^ (k + 1) := by rw [pow_succ, hq]; ring

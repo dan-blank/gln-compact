@@ -29,8 +29,7 @@ theorem tau_mem (h' : IsCMType₂ Ψ) (s : Ψ) : (tau h s).1 ∈ Ψ ↔ s.1 ∈ 
 theorem tau_tau (s : Ψ) : tau h' (tau h s) = s := by
   apply Subtype.ext
   by_cases m : s.1 ∈ Φ
-  · have hm := (tau_mem h h' s).2 m
-    simp only [tau, dif_pos m, dif_pos hm]
+  · simp only [tau, dif_pos m]
     simp [s.2]
   · have k := (h' s.1).1 s.2
     simp only [tau, dif_neg m]

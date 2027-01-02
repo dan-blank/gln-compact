@@ -52,7 +52,7 @@ lemma koszul_projection_prod_apply_of_ne_zero (n : ℕ) : ∀ (f : KoszulMultiCo
         subst e
         have h' : koszulCoordinateProjection (p := p) (k := k) ⟨n, hn⟩ f α = 0 := by rw [koszulCoordinateProjection_apply, if_neg hα]
         exact P_zero_of n _ α h'
-    · exact ih f α l (by have := l.isLt; omega) hα
+    · exact ih f α l (by omega) hα
 
 lemma sum_update_add_self_eq_sum_add (α : Fin t → ℕ) (i : Fin t) (v : ℕ) :
     ∑ l, Function.update α i v l + α i = ∑ l, α l + v := by

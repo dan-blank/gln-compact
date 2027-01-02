@@ -183,7 +183,6 @@ theorem exists_drift (g d : ℕ) {a : ℝ} (ha : a < 1) : ∃ c > (0 : ℝ), ∀
   · obtain ⟨e₀, he₀, hmin⟩ :=
       (isCompact_subalgebraFrameSet g d a).exists_isMinOn hne (continuous_minimisedFrameFunction g d).continuousOn
     have h0 := minimisedFrameFunction_pos ha he₀
-    have hs : (0 : ℝ) < (((g + g : ℕ) : ℝ) ^ 2 + 1)⁻¹ := by positivity
     refine ⟨((((g + g : ℕ) : ℝ) ^ 2 + 1)⁻¹) ^ 2 * (minimisedFrameFunction g d e₀ / (d + 1)), by positivity, ?_⟩
     intro e ho hsa hdet
     have hle : minimisedFrameFunction g d e₀ ≤ minimisedFrameFunction g d e := hmin (hSub e ho hsa hdet)

@@ -14,7 +14,7 @@ theorem root (p : Fin n) (t : Fin n → R) : ∃ d : GG n R, ∀ h : GL (Fin n) 
     obtain ⟨u, hu, su, e⟩ := exists_unitriangular_conj_elementary (q := ⟨p + 1, hp⟩) rfl hh t
     exact ⟨mG u, oddLevi_mem_NG_iff.2 hu, by rw [whittakerArg_oddLevi, su], by rw [← oddLevi_mul, e, oddLevi_mul]⟩
   · refine ⟨uX (-star t), fun h _ => ⟨_, vectorUnipotent_mem_NG _, ?_, oddLevi_mul_vectorUnipotent _ _⟩⟩
-    rw [whittakerArg_radicalSection, eA_eq_single_last (z := p) (by have := p.2; omega)]
+    rw [whittakerArg_radicalSection, eA_eq_single_last (z := p) (by omega)]
     simp [vecMul, dotProduct, Pi.single_apply, mul_comm]
 theorem read_row' {ν : EvenUnitaryGroup n R} (hν : ν ∈ EvenUnitaryBorelRadical n R) {h : GL (Fin n) R} {p : Fin n} (hh : Blk (p + 1) h.val) :
     trunc p (fun j => mat (ν * UnitaryLift.mH h) (.inl p) (.inl j)) = h.val p := by
@@ -23,8 +23,7 @@ theorem read_row' {ν : EvenUnitaryGroup n R} (hν : ν ∈ EvenUnitaryBorelRadi
     rw [mul_assoc, ← map_mul, evenUnipotent_mul_evenLevi, mat_siegelLevi_mul_siegelUnipotent]; rfl
   funext j
   by_cases hj : j ≤ p
-  · have hj' : (j : ℕ) ≤ p := hj
-    simp only [trunc, if_pos hj, e]
+  · simp only [trunc, if_pos hj, e]
     rw [Matrix.mul_apply, Finset.sum_eq_single p]
     · rw [hu p p le_rfl]; simp
     · intro k _ hki

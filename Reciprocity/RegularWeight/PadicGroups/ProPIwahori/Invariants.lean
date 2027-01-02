@@ -350,7 +350,7 @@ theorem tri_core {s s' : Equiv.Perm (Fin m)} {ϖ : (AdelicSymplecticBasics.Fv F 
       intro r' hr' hk
       by_contra ne
       have hc : ∀ r'', r' < r'' → s r'' ≠ s' r' := fun r'' l e => by
-        have h1 := ih r'' (hr'.trans l) (by have := Fin.lt_def.1 l; omega)
+        have h1 := ih r'' (hr'.trans l) (by omega)
         exact (ne_of_gt l) (s'.injective (h1.trans e))
       have w := L r' hr'.le (s' r') hc
       rw [gE, hmax r' hr' _, one_apply_ne (fun e => ne e.symm), mul_zero, zero_add, mul_zero] at w

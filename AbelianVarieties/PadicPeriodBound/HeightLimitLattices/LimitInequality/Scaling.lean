@@ -35,7 +35,6 @@ theorem Pre.to0 {f : ℕ → ℝ} {c : ℝ} (h0 : ∀ j, 0 ≤ f j) (h : ∀ j, 
   refine squeeze_zero (fun j => ?_) (fun j => ?_) (by simpa using Q.lim.const_mul (c / 2))
   · have := h0 j; have := Q.hr j; positivity
   · have a : (0 : ℝ) < card (Q.P j) := by exact_mod_cast Q.pos j
-    have b : (0 : ℝ) < card (T.G j) := by exact_mod_cast Fintype.card_pos
     have := Q.hr j
     have e : c / 2 * (Q.et j * card (B (T.L j)) / (Q.r j * card (Q.P j))) =
         c * Q.et j * (card (T.G j) * card (B (T.L j))) / (Q.r j * (card (T.G j) * (card (Q.P j) * 2))) := by

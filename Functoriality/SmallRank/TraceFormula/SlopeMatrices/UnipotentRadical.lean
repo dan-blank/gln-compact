@@ -229,7 +229,6 @@ theorem cl6 {K : Subgroup (UnitarySimilitudeGroupType B C)} (hK : GoodAt E₀ K 
 
 theorem cl8 {δ a : UnitarySimilitudeGroupType B C} (hδ : δ ∈ MM (C := C) ψ) (hsl : Slope ψ δ) (ha : ActsTriviallyOnIgusa ψ E₀ a) :
     ∃ u n₀ : UnitarySimilitudeGroupType B C, ActsTriviallyOnIgusa ψ E₀ u ∧ ActsTriviallyOnIgusa ψ E₀ n₀ ∧ n₀ ∈ MM (C := C) ψ ∧ δ * a = u * (δ * n₀) * u⁻¹ := by
-  have hδ' := (J.mem_levi_aux).1 hδ
   have hN := (actsTriviallyOnIgusa_iff₂ (ψ := ψ) (E₀ := E₀) a).1 ha
   obtain ⟨a1, a2, -, -⟩ := hN
   set s := cw ψ a 0 0

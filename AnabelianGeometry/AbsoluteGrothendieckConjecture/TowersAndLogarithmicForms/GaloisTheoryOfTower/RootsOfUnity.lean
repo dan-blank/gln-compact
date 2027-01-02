@@ -24,7 +24,6 @@ theorem epsK_succ_pow (n : ℕ) : algClosureRootOfUnity p (n + 1) ^ p = algClosu
   (algebraMap (Qb p) ℂ_[p]).injective (by rw [map_pow, algebraMap_epsK, algebraMap_epsK, (eps_isCompatibleRootsOfUnity p).2.2])
 
 theorem epsK_isPrimitiveRoot (n : ℕ) : IsPrimitiveRoot (algClosureRootOfUnity p n) (p ^ n) := by
-  have hp : p.Prime := Fact.out
   have h1 : ∀ n, algClosureRootOfUnity p n ^ p ^ n = 1 := fun n =>
     (algebraMap (Qb p) ℂ_[p]).injective (by rw [map_pow, algebraMap_epsK, eps_pow_prime_pow₃, map_one])
   cases n with

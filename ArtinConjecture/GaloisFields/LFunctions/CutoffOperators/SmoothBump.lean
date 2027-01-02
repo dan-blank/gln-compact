@@ -76,7 +76,6 @@ lemma kern_deriv (k : ℕ) : ∃ C, ∀ a₁ c₁ a₂ c₂ ν, |a₁| ≤ 4 →
     mul_le_mul (pow_le_pow_left₀ (abs_nonneg _) h1 j) (hM j _) (abs_nonneg _) (by positivity)
   have e2 : |a₂| ^ (k - j) * |iteratedDeriv (k - j) smoothTransition (c₂ - a₂ * ν)| ≤ 4 ^ (k - j) * M (k - j) :=
     mul_le_mul (pow_le_pow_left₀ (abs_nonneg _) h2 _) (hM _ _) (abs_nonneg _) (by positivity)
-  have e3 : (0:ℝ) ≤ 4 ^ j * M j := mul_nonneg (by positivity) (hM0 _)
   have hc : (0 : ℝ) ≤ k.choose j := by positivity
   calc (k.choose j : ℝ) * (|a₁| ^ j * |iteratedDeriv j smoothTransition (a₁ * ν + c₁)|) *
         (|a₂| ^ (k - j) * |iteratedDeriv (k - j) smoothTransition (c₂ - a₂ * ν)|)

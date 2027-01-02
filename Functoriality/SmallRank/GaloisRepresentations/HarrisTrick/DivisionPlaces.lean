@@ -61,7 +61,6 @@ theorem H.shp : H.TensorShapeAtDivisionPlaces := by
     Nat.Coprime.coprime_dvd_right (kf.prime_dvd_residueCard fL hP hpp hpP) cop
   let t := hp.tO σ θ
   let u : Fin c → G → (kl l)ˣ := fun j g => Units.map (residue (Ol l)).toMonoidHom (t j g)
-  have uval : ∀ j g, ((u j g : (kl l)ˣ) : kl l) = residue (Ol l) (t j g : Ol l) := fun _ _ => rfl
   have redD : ∀ g ∈ Gal Mt, (red W g).val = diagonal fun j => ((u j g : (kl l)ˣ) : kl l) := fun g hg => by
     show (W g).val.map _ = _
     rw [Wd g hg, TensorProductLifting.diagonalCharacters_val₂, diagonal_map (map_zero _)]

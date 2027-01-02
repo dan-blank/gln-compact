@@ -23,7 +23,6 @@ theorem p_mem_max {p : ℕ} [Fact p.Prime] {E : PField p} (L : Dom E) (m : ℕ) 
     ((p : ℕ) : MvPowerSeries (Fin m) L) ∈ maximalIdeal (MvPowerSeries (Fin m) L) := by
   have hInts : ¬ IsUnit ((p : ℕ) : IntegerSubring₂ E) := by
     rintro ⟨u, hu⟩
-    have h1 : ((u * u⁻¹ : (IntegerSubring₂ E)ˣ) : IntegerSubring₂ E) = 1 := by simp
     have hn : ‖(((p : ℕ) : IntegerSubring₂ E) : PadicAlgCl p)‖ < 1 := by
       have h := PadicAlgCl.norm_extends p ((p : ℕ) : ℚ_[p])
       rw [map_natCast] at h

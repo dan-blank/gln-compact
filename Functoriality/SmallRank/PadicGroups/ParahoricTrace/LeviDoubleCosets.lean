@@ -344,7 +344,6 @@ theorem exists_small (a : WithZero (Multiplicative ℤ)) : ∃ s₀ : ℕ, ∀ s
   · refine ⟨(WithZero.log a + 1).toNat, fun s hs => ?_⟩
     rw [← WithZero.exp_log ha, ← WithZero.exp_add, ← WithZero.exp_zero, WithZero.exp_lt_exp]
     have := Int.self_le_toNat (WithZero.log a + 1)
-    have : ((WithZero.log a + 1).toNat : ℤ) ≤ s := by exact_mod_cast hs
     omega
 
 theorem t0_pow_mem (s : ℕ) : t0 w N ^ s ∈ Mw w N := pow_mem uniformizerDiagonal_mem_localLevi s

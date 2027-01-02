@@ -62,7 +62,6 @@ theorem satakeValue_one (E : Cf p) (m : ℕ) (S : Finset (Pl F)) (j : ℤ) (w : 
           SatakeCoefficientField.tvE E m S j (cP w) 0 false +
         C (SatakeCoefficientField.qE E w (((0 * (m - 1) : ℕ)) : ℤ)) * SatakeCoefficientField.tvE E m S j w 0 true *
           SatakeCoefficientField.tvE E m S j (cP w) 1 false := by
-  have hm : 1 ≤ m := by omega
   unfold SatakeCoefficientField.sE
   rw [Finset.sum_eq_add_of_mem 1 0 (Finset.mem_range.2 (by omega)) (Finset.mem_range.2 (by omega)) (by norm_num)]
   · congr 1

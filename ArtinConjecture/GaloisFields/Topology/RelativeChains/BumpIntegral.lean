@@ -44,7 +44,6 @@ theorem int_ne (hρ : 0 < ρ) (hball : ∀ t ∈ ball t₀ ρ, ∀ i, 0 < t i)
     intro y hy
     have := hy.2.1
     by_contra h
-    have h' := not_lt.1 h
     nlinarith
   have hfv : ∀ y ∈ S, fv X σ t₀ ρ (y, X.tag σ) = coordinateTent t₀ ρ (co X o σ y) := by
     intro y hy
@@ -106,7 +105,6 @@ theorem int_ne (hρ : 0 < ρ) (hball : ∀ t ∈ ball t₀ ρ, ∀ i, 0 < t i)
     have hm2 : X.detProduct₂ y * a < Real.exp 1 := hg.2
     have hy0 : 0 < X.detProduct₂ y := by
       by_contra h0
-      have h0' := not_lt.1 h0
       nlinarith
     refine ⟨?_, ⟨co X o σ y, hball _ hc, hyL.symm⟩, hm1.le, hm2.le⟩
     exact (mul_pos (coordinateTent_pos hc) (Real.rpow_pos_of_pos hy0 _)).ne'

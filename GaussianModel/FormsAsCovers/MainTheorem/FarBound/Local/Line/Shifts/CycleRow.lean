@@ -63,7 +63,7 @@ theorem ker (g : ∀ j, O ⟶ ((G j).mod W).obj D)
       simp only [Category.assoc] at this
       rw [by_by W (a _ _ ⟨p.le, le_rfl⟩) c, by_by W (a _ _ ⟨le_rfl, p.le⟩) c, ← AddChar.map_add_eq_mul, ← AddChar.map_add_eq_mul, add_zero, ih (by omega)] at this
       rwa [show j + (k + 1 : ℕ) = j + 1 + k by push_cast; ring, Nat.cast_succ, add_one_mul]
-  have top := mem j (m * t) ⟨by positivity, le_rfl⟩; have bot j := mem j 0 ⟨le_rfl, by positivity⟩
+  have bot j := mem j 0 ⟨le_rfl, by positivity⟩
   have zero j : g j ≫ (G j).incl W D ≫ by' W _ b (scalar Z u (m * t)) = 0 := by
     have top := mem j (m * t) ⟨by positivity, le_rfl⟩
     have o := indicator_mem Z ((G j).set D) b

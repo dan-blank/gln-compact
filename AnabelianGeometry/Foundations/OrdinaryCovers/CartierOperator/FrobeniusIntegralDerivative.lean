@@ -41,7 +41,7 @@ theorem derivIntegralOfIntegralImplication_holds (q : ℕ) : DerivIntegralOfInte
   have e2 : (γ ^ a) ^ q * γ ^ j' = γ ^ (a * q + j' : ℤ) := by
     rw [← zpow_natCast, ← zpow_natCast, ← zpow_mul, ← zpow_add₀ hγ0.ne']
   rw [e1, zpow_le_one_iff_right_of_lt_one₀ hγ0 hγ1] at h1
-  have hjq : j' + 1 < q := by have := j.isLt; omega
+  have hjq : j' + 1 < q := by omega
   have ha0 : 0 ≤ a := by
     by_contra hneg
     have ha1 : a ≤ -1 := by omega

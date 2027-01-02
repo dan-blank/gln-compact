@@ -26,7 +26,7 @@ theorem centreMirabolic_mul₂ {R : Type} [CommRing R] {x y : GL (Fin (m + 1)) R
   refine Finset.sum_eq_zero fun a _ => ?_
   by_cases ha : a.val < m
   · rw [hx a ha, zero_mul]
-  · have : a = Fin.last m := Fin.ext (by have := a.isLt; simp only [Fin.val_last]; omega)
+  · have : a = Fin.last m := Fin.ext (by simp only [Fin.val_last]; omega)
     rw [this, hy c hc, mul_zero]
 
 theorem centreMirabolic_inf (x : Fin m → k) : HasLastRowZeroOffDiagonal (glInfiniteComponent (rat (col m x : GL (Fin (m + 1)) k))) := fun c hc => by

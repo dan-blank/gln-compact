@@ -62,7 +62,6 @@ theorem lr (hM1 : M1) (hM2 : M2) (hV : ChartChangeTransfer) {t' : F}
     (hwt : M.red w.1 t' ∈ w.2.1) {a : F} (ha : a ∈ IntegralOverChart b (M.ch w)) :
     ∃ a' ∈ IntegralOverChart b t', ∃ s' ∈ IntegralOverChart b t', w.2.1.valuation (M.red w.1 s') = 1 ∧ ∀ i, M.red i a' = M.red i s' * M.red i a := by
   have hu := ch_eq_t_or_inv M w
-  have huw := red_chart_regular M w
   have hΩ := LtL_algClosed b
   have hFF : IsFunField Ω F := M.ff.1
   have := residueField_isAlgClosed_of_constants b

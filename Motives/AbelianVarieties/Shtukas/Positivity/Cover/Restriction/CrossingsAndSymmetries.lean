@@ -179,7 +179,6 @@ theorem exists_grid (cells : HasCells X.G) (K₁ J : ℕ) : ∃ K₂ : ℕ, ∀ 
   refine ⟨T + 2 + J + 1, fun p ε ⟨ε0, ε1⟩ => ?_⟩
   obtain ⟨c, ⟨c0, -⟩, cells⟩ := cells ε ε0 (logPrime p)
   have P := half_le p
-  have P0 : 0 < logPrime p := by linarith
   filter_upwards [eventually_ge_atTop 1, eventually_ge_atTop c⁻¹, eventually_ge_atTop (4 / ε),
     eventually_ge_atTop (12 * logPrime p)] with R R1 Rc Rε RP N S ξ
   have R0 : 0 < R := by linarith

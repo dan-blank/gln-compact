@@ -123,8 +123,7 @@ theorem gen_eq {b : Fin n₀ → Qp p} {β : ℕ → Qp p} (hG : IsGenericFroben
     have c1 : (p : Qp p) ^ ((t : ℤ) * f) = (p : Qp p) ^ (t * f) := by rw [← zpow_natCast]; norm_cast
     have c2 : (p : Qp p) ^ ((t' : ℤ) * f) = (p : Qp p) ^ (t' * f) := by rw [← zpow_natCast]; norm_cast
     rw [c1, c2]
-    have h1 := hb a; have h2 := hb a'
-    field_simp
+    have h1 := hb a; field_simp
     rw [mul_pow, mul_pow, mul_pow, mul_pow, ← pow_mul, ← pow_mul] at e
     linear_combination e)
   have ha : a' = a := by
@@ -390,12 +389,10 @@ theorem wt_core {x y e k N M G : ℤ} (hk : k ≠ 0) (hkM : |k| + 1 ≤ M) (hN :
     rw [h] at h2
     linarith
   · have h1 : 0 ≤ (k + M - 1) * G := mul_nonneg (by linarith) hG0
-    have h2 := neg_abs_le e
     have h3 := le_abs_self e
     nlinarith
   · have h1 : 0 ≤ (M - 1 - k) * G := mul_nonneg (by linarith) hG0
     have h2 := neg_abs_le e
-    have h3 := le_abs_self e
     nlinarith
 
 theorem wt_diff {m G : ℕ} (hG : 0 < G) {w : Fin m → ℤ}

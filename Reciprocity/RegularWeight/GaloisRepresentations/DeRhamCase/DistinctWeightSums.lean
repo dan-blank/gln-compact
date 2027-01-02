@@ -238,11 +238,9 @@ theorem inducedWeightsEventuallyNodup_of (_ : DrL) : DeRhamWeightShiftStatements
     ⟨((b : ℤ) * (2 * ((c * N : ℕ) : ℤ)) + 2 * (Bc : ℤ) * a + 4 * C + 1).toNat, fun e he j => ?_⟩⟩⟩
   have ha' : 4 * C < a := by
     have h1 := Int.self_le_toNat (4 * C + 1)
-    have h2 : (((4 * C + 1).toNat : ℕ) : ℤ) ≤ a := by exact_mod_cast ha
     linarith
   have hb' : 2 * (Bc : ℤ) * a + 4 * C < b := by
     have h1 := Int.self_le_toNat (2 * (Bc : ℤ) * a + 4 * C + 1)
-    have h2 : (((2 * (Bc : ℤ) * a + 4 * C + 1).toNat : ℕ) : ℤ) ≤ b := by exact_mod_cast hb
     linarith
   have he' : (b : ℤ) * (2 * ((c * N : ℕ) : ℤ)) + 2 * (Bc : ℤ) * a + 4 * C < e := by
     have h1 := Int.self_le_toNat ((b : ℤ) * (2 * ((c * N : ℕ) : ℤ)) + 2 * (Bc : ℤ) * a + 4 * C + 1)

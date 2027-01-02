@@ -100,8 +100,6 @@ theorem uniqueT_of (hK : ArtinAllFieldsProofs.C.KatzMeasureRankOne.IsKatzAtPrime
     have e : a⁻¹ * g * a ∈ B.E := le ((c.field _).1 (by simpa [mul_assoc] using m))
     simpa [mul_assoc] using (Subgroup.normal_of_index_eq_two B.index).conj_mem _ e a
   have mem : ∀ g ∈ π.G, a * g * a⁻¹ ∈ π'.G := fun g => (c.field g).2
-  have hPt : a • B.P true = B.P false := B.smul_P (iff_of_false ha (by simp))
-  have hPf : a • B.P false = B.P true := B.smul_P (iff_of_false ha (by simp))
   have md' : B.IsModulus false π'.G (a • S) (B.P false) := by
     refine B.isModulus false le' ⟨fun g m v hv => ?_, ?_⟩ fun v hv => ?_
     · rw [Set.mem_smul_set_iff_inv_smul_mem] at hv ⊢

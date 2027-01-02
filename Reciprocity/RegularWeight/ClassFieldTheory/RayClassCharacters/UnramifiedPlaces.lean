@@ -239,7 +239,6 @@ theorem place_existence_holds : RayClassExistenceStatements.AuxiliaryPrimeAndPla
   have : Finite (𝓞 L ⧸ P.under (𝓞 L)) := Ideal.finiteQuotientOfFreeOfNeBot _ (under_ne_bot L P)
   have hQ0 : 0 < Nat.card (𝓞 L ⧸ P.under (𝓞 L)) := Nat.card_pos
   have hl₂P : (l₂ : Zb) ∉ P := hOff l₂ (by simp [B]) hl₂
-  have hlP : (l : Zb) ∉ P := hOff l (by simp [B]) (Fact.out)
   have hNZ : NeZero (l₂ : Qb) := ⟨by exact_mod_cast hl₂.ne_zero⟩
   obtain ⟨ζ, hζ⟩ := IsAlgClosed.exists_root (Polynomial.cyclotomic l₂ Qb)
     (Polynomial.degree_cyclotomic_pos l₂ Qb hl₂0).ne'

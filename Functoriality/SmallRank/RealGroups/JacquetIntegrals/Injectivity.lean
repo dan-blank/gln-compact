@@ -39,7 +39,6 @@ theorem loc (J : G 𝕜 n) (hJ : ∀ r c, J.val r c = if c = r.rev then 1 else 0
     rw [e3]
     nlinarith
   set E : ℝ := |T 0| + ∑ a ∈ range k, (T a - T (a + 1)) with hE
-  have E0 : 0 ≤ E := add_nonneg (abs_nonneg _) (Finset.sum_nonneg fun a ha => hc.trans (hTd a (mem_range.1 ha)))
   refine ⟨(1 + ((k + 1 : ℕ) : ℝ)) ^ ((k + 1) * ⌈E⌉₊) * Real.exp (c * Real.log 2), (k + 1) * ⌈E⌉₊, by positivity, fun y g => ?_⟩
   set x : G 𝕜 (k + 1) := J * uG y with hx
   let l : ℕ → ℝ := fun i => Real.log (RowExteriorNorm i (x * g))
@@ -84,7 +83,7 @@ theorem loc (J : G 𝕜 n) (hJ : ∀ r c, J.val r c = if c = r.rev then 1 else 0
       rw [unitriangularOf_val, Matrix.add_apply, Matrix.one_apply_ne p.2.ne, zero_add, strictUpper_apply]
     have e2 := ent_le J hJ (unitriangularOf_unipotent y) p.2
     rw [e1] at e2
-    have hi : p.1.1.val < k := by have := Fin.lt_def.1 p.2; have := p.1.2.2; omega
+    have hi : p.1.1.val < k := by omega
     have hb : k + 1 - 1 - p.1.1.val = (k - 1 - p.1.1.val) + 1 := by omega
     rw [hb] at e2
     have e3 : m (k - 1 - p.1.1.val + 1) ≤ S :=
@@ -334,7 +333,6 @@ theorem dec {M : ℝ} (hM : 0 ≤ M) {e : RP K → Fin m → ℕ} {l : CP K → 
     (a := fun w => (1 + ‖Y.2 w‖) ^ (-M)) (h := fun w => hL (g.2 w)) (r := r2) H (fun w => (LocalHarmonicAnalysis.Lr.L.sphericalFunction_pos _ _).le) h2 a2
     (fun w => one_le_hL₂ _) (hL_snd_le_ht g) (fun w => b2 w (Y.2 w) (g.2 w))
   have hY := Y_aux Y hM
-  have H0 : 0 ≤ ht g := by linarith
   refine (hC0 _).trans ?_
   calc _ ≤ C0 * (((∏ w, C1 w) * ht g ^ (∑ w, r1 w) * ∏ w, (1 + ‖Y.1 w‖) ^ (-M)) *
         ((∏ w, C2 w) * ht g ^ (∑ w, r2 w) * ∏ w, (1 + ‖Y.2 w‖) ^ (-M))) :=

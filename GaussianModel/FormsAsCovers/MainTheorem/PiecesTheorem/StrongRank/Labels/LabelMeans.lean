@@ -43,7 +43,6 @@ include T in
 theorem isBase (three : 2 < d) (v) (pos : 0 ≤ v) : Ends.IsBase (d := d) (J.𝔥 n) (Φ.baseComparison₃.deg v) := by
   obtain ⟨k, k0, -, le⟩ := ((eventually_gt_atTop 0).and ((tendsto_natCast_atTop_atTop.atTop_div_const (Nat.cast_pos.2 (NeZero.pos d))).eventually
     ((J.ample n).2.1.eventually (Φ.baseComparison₃.deg v)))).exists
-  have d0 := NeZero.pos d
   refine ⟨Φ.baseComparison₃.isConvex pos, ⟨k, k0, ?_⟩, fun c => (Φ.base.hasLegs Φ.U Φ.Λ Φ.dom).exists_lt three c (J.ample n).2.1.nef (J.ample n).1 v⟩
   rw [show J.𝔥 n - (d / k : ℝ) • Φ.baseComparison₃.deg v = (d / k : ℝ) • ((k / d : ℝ) • J.𝔥 n - Φ.baseComparison₃.deg v) by match_scalars <;> field_simp]; exact Limit.IsConvex.const_mul le (by positivity)
 

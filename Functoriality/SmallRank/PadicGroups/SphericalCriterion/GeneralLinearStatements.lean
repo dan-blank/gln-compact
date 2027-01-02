@@ -154,7 +154,7 @@ theorem hecke_mul_mul_of_mem {G : Type} [Group G] (ρ : Rp G) {J : Subgroup G} {
       exact ⟨u * i⁻¹, J.mul_mem hu (J.inv_mem hi), QuotientGroup.eq.2 (by simpa [mul_assoc] using hj)⟩
   funext y; simp only [hk, this]
 theorem strict_mu (N : ℕ) : StrictAnti (SimpleTraceFormula.Iw.mu N) := fun i k h => by
-  simp only [SimpleTraceFormula.Iw.mu]; have : (i : ℕ) < k := h; omega
+  simp only [SimpleTraceFormula.Iw.mu]; omega
 theorem comp_ext {N : ℕ} {β γ : Fin N → ℂ} (hγ : ∀ i, γ i ≠ 0)
     (h : ∀ a : Fin N → ℤ, StrictAnti a → ∏ i, β i ^ a i = ∏ i, γ i ^ a i) : β = γ := by
   have s2 : StrictAnti fun i => 2 * SimpleTraceFormula.Iw.mu N i := fun i k hik => by

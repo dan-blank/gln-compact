@@ -279,7 +279,7 @@ theorem Side.main {S ψ W} {χ : Hecke K} {P e E} (D : Side S ψ W χ P e E) (m)
     rw [nS s v h1, evq, p, rankinSelbergEulerPolynomial_eval]
     refine ⟨by simpa using F.int one_le_two (fun i => (a i).1) (fun _ => Units.ne_zero _) (fun i => (a i).2) β1 l, ?_,
       by simpa [QuotientZetaIntegral] using F.zt one_le_two (fun i => (a i).1) (fun _ => Units.ne_zero _) bb, ?_⟩
-    · have := inv_one_sub_pow_four_sub_one_le (by have := residueCard_pos₃ v; positivity) (x.trans y)
+    · have := inv_one_sub_pow_four_sub_one_le (by positivity) (x.trans y)
       rw [one_div, abs_of_nonneg (by linarith [r.1])]; linarith [r.2]
     · refine Finset.prod_ne_zero_iff.2 fun i _ => Finset.prod_ne_zero_iff.2 fun j _ => one_sub_ne ?_
       rw [norm_mul, norm_cpow_eq_rpow_re_of_pos (residueCard_pos₃ v), neg_re, Real.rpow_neg (residueCard_pos₃ v).le,

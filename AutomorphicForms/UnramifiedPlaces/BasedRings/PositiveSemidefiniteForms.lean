@@ -22,7 +22,6 @@ theorem IsSymmPosSemidef.sum {J : Type} {s : Finset J} {f : J → M} {e : ℝ} (
 theorem IsSymmPosSemidef.cs : Q a b ^ 2 ≤ Q a a * Q b b := by
   have : ∀ t : ℝ, 0 ≤ Q a a * (t * t) + 2 * Q a b * t + Q b b := fun t => Rat.denseRange_cast.induction_on t (isClosed_le continuous_const (by fun_prop)) fun q => by
     have k := h.2 (q.num • a + (q.den : ℤ) • b)
-    have d : (0 : ℝ) < q.den := by exact_mod_cast q.pos
     simp only [map_add, map_zsmul, AddMonoidHom.add_apply, AddMonoidHom.smul_apply, zsmul_eq_mul, h.1 b a, Int.cast_natCast] at k
     rw [Rat.cast_def]
     exact (div_nonneg k (sq_nonneg (q.den : ℝ))).trans_eq (by field_simp; ring)

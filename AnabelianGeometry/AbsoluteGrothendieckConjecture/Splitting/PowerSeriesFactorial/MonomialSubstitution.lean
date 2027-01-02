@@ -27,7 +27,6 @@ theorem lex_gt {e e0 : σ →₀ ℕ} (w : σ → ℕ) (hlt : toLex e0 < toLex e
     rcases lt_trichotomy k i with h | h | h
     · rw [if_pos h.le, if_neg (ne_of_lt h), hi1 k h]; simp
     · subst h; simp only [le_refl, if_true]
-      have : e0 k + 1 ≤ e k := hi2
       nlinarith
     · rw [if_neg (not_le.mpr h), if_neg (ne_of_gt h)]; simp
   have := hw i

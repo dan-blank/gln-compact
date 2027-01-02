@@ -47,7 +47,6 @@ theorem inv_bd (hA : ∀ a b, |A a b| ≤ δ) (hδ : n * δ ≤ 1 / 4) {s : ℝ}
     (hw : w * (1 + s • A) = 1) (a b : Fin n) : |w a b| ≤ 2 := by
   have : Nonempty (Fin n × Fin n) := ⟨(a, b)⟩
   obtain ⟨⟨a0, b0⟩, hmax⟩ := Finite.exists_max fun p : Fin n × Fin n => |w p.1 p.2|
-  have h0 : 0 ≤ δ := (abs_nonneg _).trans (hA a b)
   have e : w = 1 - w * (s • A) := by rw [← hw]; noncomm_ring
   have hsA : ∀ a b, |s * A a b| ≤ 3 / 2 * δ := fun a b => by
     rw [abs_mul]; exact mul_le_mul hs (hA a b) (abs_nonneg _) (by norm_num)
@@ -69,7 +68,6 @@ theorem inv_bd (hA : ∀ a b, |A a b| ≤ δ) (hδ : n * δ ≤ 1 / 4) {s : ℝ}
     · rw [h, Matrix.one_apply_eq, abs_one]
     · rw [Matrix.one_apply_ne h, abs_zero]; exact zero_le_one
   have h3 := hmax (a, b)
-  have h4 : (n : ℝ) * (|w a0 b0| * (3 / 2 * δ)) = (n * δ) * (3 / 2 * |w a0 b0|) := by ring
   have h5 : (n * δ) * (3 / 2 * |w a0 b0|) ≤ 1 / 4 * (3 / 2 * |w a0 b0|) := mul_le_mul_of_nonneg_right hδ (by positivity)
   simp only at h3
   linarith

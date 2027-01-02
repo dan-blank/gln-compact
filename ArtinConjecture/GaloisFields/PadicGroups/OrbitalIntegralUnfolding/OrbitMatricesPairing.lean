@@ -152,11 +152,6 @@ theorem orbit_pt (h : n = r + (M + r)) (hM : 0 < M) (a : Q.x.G r) (p : OrbitVari
   congr 1
   · congr 2
     refine Matrix.ext fun i j => ?_
-    have e : ∀ l, W1 Q p.1 (topRowSubstitution Q M a (Q.uK fun q => p.2.2.1 (bottomTriangleMiddleRightIndex h (Sum.inl q))) p.2.2.2) l j =
-        W1 (n := n) (M := M) Q p.1 0 l j + ((a⁻¹).val * W1 Q 0 p.2.2.2 : Matrix (Fin r) (Fin M) Q.x.K) l j := by
-      intro l
-      rw [W1_cast, W_sub Q h a _ _ _ l j.val (by omega) hM, dif_neg (by omega), add_zero, Matrix.mul_apply]
-      rfl
     have e' : W1 Q p.1 (topRowSubstitution Q M a (Q.uK fun q => p.2.2.1 (bottomTriangleMiddleRightIndex h (Sum.inl q))) p.2.2.2) =
         W1 (n := n) (M := M) Q p.1 0 + (a⁻¹).val * W1 Q 0 p.2.2.2 := Matrix.ext fun l j' => by
       rw [Matrix.add_apply, W1_cast, W_sub Q h a _ _ _ l j'.val (by omega) hM, dif_neg (by omega), add_zero,

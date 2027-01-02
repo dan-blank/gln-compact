@@ -119,7 +119,6 @@ theorem nu_mono (i : Fin r) (a b : Fin N) (h : nu N i a < nu N i b) : a < b := b
   simp only [nu, Fin.val_rev, Fin.lt_def] at h ⊢; split_ifs at h <;> omega
 theorem al_le_ex_sub_ex {H : Fin r → ℝ} (h : InPositiveChamber H) (i : Fin r) {m m' : ℕ} (a : m ≤ i) (b : ¬m' ≤ i) :
     al i H ≤ ex H m - ex H m' := by
-  have := i.2
   have e : ex H m = H ⟨m, by omega⟩ := dif_pos _
   by_cases q : m' < r
   · rw [e, show ex H m' = H ⟨m', q⟩ from dif_pos _]; exact simpleRoot_le_sub_of_chamber h i a b

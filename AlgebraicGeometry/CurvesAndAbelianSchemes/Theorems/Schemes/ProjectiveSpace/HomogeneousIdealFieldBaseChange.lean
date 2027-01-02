@@ -246,7 +246,6 @@ theorem _root_.AlgebraicGeometry.ProjSpace.mem_map_iff_forall_app_awayToSection_
     let U : Fin (n + 1) → Z.Opens := fun i => ProjSpace.pullbackChart ι i
     let p₂ : Z' ⟶ Spec (CommRingCat.of K) := ι' ≫ ProjSpace.π K n
     let W : Fin (n + 1) → Z'.Opens := fun i => e ⁻¹ᵁ U i ⊓ p₂ ⁻¹ᵁ ⊤
-    have hW₁ : ∀ i, W i ≤ e ⁻¹ᵁ ProjSpace.pullbackChart ι i := fun i => inf_le_left
     have hW₂ : ∀ i, W i ≤ ProjSpace.pullbackChart ι' i := fun i => inf_le_left.trans (hpre i).le
 
     have hBC : ∀ i, ∃ Φ : Γ(Z, U i) ⊗[k] Γ(Spec (CommRingCat.of K), (⊤ : (Spec (CommRingCat.of K)).Opens)) ≃ₗ[k] Γ(Z', W i),

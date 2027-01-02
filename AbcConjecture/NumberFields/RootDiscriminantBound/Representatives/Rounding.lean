@@ -25,7 +25,6 @@ private theorem two_le_ρ (h : L.Units) : 2 ≤ L.ρ := by
 private theorem two_le_ε (h : L.Units) : 2 ≤ L.ε / 10 := by
   have hU : (100 : ℝ) ≤ L.U := by exact_mod_cast h.U_ge.1
   have hl : (L.U : ℝ) ^ 30 ≤ L.S.lam := h.lam.1
-  have h5 : (0 : ℝ) < (L.U : ℝ) ^ 5 := by positivity
   have h25 : (20 : ℝ) ≤ (L.U : ℝ) ^ 25 :=
     le_trans (by linarith) (le_self_pow₀ (by linarith) (by norm_num))
   have key : 20 * (L.U : ℝ) ^ 5 ≤ L.S.lam := by
@@ -55,7 +54,6 @@ private theorem cost_two_mul_div_rho_sub_one_le_eps_div (h : L.Units) {G : ℝ} 
       le_trans (by linarith) (le_self_pow₀ (by linarith) (by norm_num))
     nlinarith
   have cpos : (0 : ℝ) < ((L.ρ - 1 : ℕ) : ℝ) := by
-    have : (2 : ℝ) ≤ L.ρ := by exact_mod_cast two
     rw [hc]; linarith
   have cge : (L.U : ℝ) ^ 9 * L.S.lam / 2 ≤ ((L.ρ - 1 : ℕ) : ℝ) := by rw [hc]; linarith
   have u5 : (0 : ℝ) < (L.U : ℝ) ^ 5 := by positivity
@@ -68,7 +66,6 @@ private theorem cost_two_mul_div_rho_sub_one_le_eps_div (h : L.Units) {G : ℝ} 
     _ = 2 / 25 * (L.S.lam : ℝ) ^ 2 * (L.U : ℝ) ^ 3 := by ring
     _ ≤ (L.S.lam : ℝ) ^ 2 * (L.U : ℝ) ^ 4 / 200 := by
         have : 2 / 25 * (L.U : ℝ) ^ 3 ≤ (L.U : ℝ) ^ 4 / 200 := by
-          have : 0 ≤ (L.U : ℝ) ^ 3 := by positivity
           nlinarith
         nlinarith [sq_nonneg (L.S.lam : ℝ)]
     _ = L.ε / 100 * ((L.U : ℝ) ^ 9 * L.S.lam / 2) := by
@@ -118,7 +115,6 @@ theorem finishOf : FinishOf := by
     have pl := hPoint L.S P w E hP m1.1 hE.1
     have gd0 : 0 ≤ gd L.S a 0 := Real.sqrt_nonneg _
     have gdU : gd L.S a 0 ^ 2 ≤ n * L.S.κ * (L.U : ℝ) ^ 2 := by
-      have s0 : 0 ≤ ∑ x, (a x : ℝ) := Finset.sum_nonneg fun _ _ => (a _).coe_nonneg
       have nk : 0 ≤ (n : ℝ) * L.S.κ := mul_nonneg n.cast_nonneg L.S.κ_nonneg
       calc gd L.S a 0 ^ 2 ≤ (√(n * L.S.κ) * ∑ x, (a x : ℝ)) ^ 2 :=
             pow_le_pow_left₀ gd0 (hGram L.S a 0).2.1 2
@@ -150,7 +146,6 @@ theorem finishOf : FinishOf := by
   have cardR : (Fintype.card 𝒜' : ℝ) ≤ L.N := by exact_mod_cast card
   have step : (∑ x, (a x : ℝ)) * Fintype.card 𝒜' * L.S.fano (L.π + L.π + 100 * L.π) ≤
       L.U * L.N * L.S.fano (L.π + L.π + 100 * L.π) := by
-    have s0 : 0 ≤ ∑ x, (a x : ℝ) := Finset.sum_nonneg fun _ _ => (a _).coe_nonneg
     gcongr
   have e2 := two_le_ε h
   refine (hMove L.S P Z' w' a (g • y₃) _ _ hP r5).near (g • y₃) (e + L.ε / 2) _

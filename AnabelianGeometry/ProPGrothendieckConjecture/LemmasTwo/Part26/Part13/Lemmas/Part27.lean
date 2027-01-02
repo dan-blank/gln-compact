@@ -55,7 +55,7 @@ theorem sz_gr {p s : ℕ} (hp : 3 ≤ p) (hs : 3 ≤ s) (A : ℕ → ℝ) (hA : 
   generalize hc : ((p : ℝ)⁻¹) ^ (s' * p) = c at c1 c2 c3
   have cc0 : 0 ≤ c := by rw [← hc]; positivity
   have K0 : 0 ≤ (p : ℝ) ^ (s' + 1) * max (A 0) (X * p) ^ p := by
-    have := (hA 0).trans (le_max_left (A 0) (X * p)); positivity
+    positivity
   have cl : ∀ j, A j ^ p * c ^ j ≤ (p : ℝ) ^ (s' + 1) * max (A 0) (X * p) ^ p * ((p : ℝ)⁻¹) ^ j := by
     intro j
     induction j with

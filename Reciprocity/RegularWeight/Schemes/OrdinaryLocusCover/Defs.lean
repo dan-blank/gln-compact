@@ -759,9 +759,6 @@ theorem ker_push (r : P →+* E₂) (θ₀ : P →+* E) (θ : E₂ →+* E') (s 
     (c : P) (hS : ∀ y, ∃ (N : ℕ) (x : P), θ₀ x = θ₀ c ^ N * y)
     (hK : ∀ x, θ₀ x = 0 → ∃ N : ℕ, c ^ N * x = 0) :
     ∀ x, θ x = 0 → ∃ N : ℕ, r c ^ N * x = 0 := by
-  have hw : ∀ x, θ (r x) = s (θ₀ x) := fun x => by
-    have := congrArg (fun f => f.hom x) H.w
-    simpa using this
   let j : Localization.Away c →+* Localization.Away (θ₀ c) := Localization.awayMap θ₀ c
   have hjm : ∀ (a : P) (k : ℕ), j (IsLocalization.mk' _ a (⟨c ^ k, k, rfl⟩ : Submonoid.powers c)) =
       IsLocalization.mk' _ (θ₀ a) (⟨θ₀ c ^ k, k, rfl⟩ : Submonoid.powers (θ₀ c)) := by

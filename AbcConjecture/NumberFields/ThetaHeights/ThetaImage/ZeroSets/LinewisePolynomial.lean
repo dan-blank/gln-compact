@@ -34,7 +34,6 @@ private theorem exists_polynomial_of_differentiable {g : ℂ → ℂ} (hg : Diff
             simpa [norm_circleMap_zero, abs_of_nonneg hr0.le] using hb (circleMap 0 r θ))
         rw [sub_zero, abs_of_pos Real.two_pi_pos] at h2
         linarith [Real.le_norm_self (∫ θ : ℝ in 0..2 * π, ‖g (circleMap 0 r θ)‖)]
-      have hpow : 0 < r ^ n := pow_pos hr0 n
       have h3 : ‖P n‖ * r ^ n ≤ A * (1 + r) ^ e := by
         rw [heq, hRr]
         have h4 : ‖cauchyPowerSeries g 0 r n‖ ≤ A * (1 + r) ^ e * (r ^ n)⁻¹ := by

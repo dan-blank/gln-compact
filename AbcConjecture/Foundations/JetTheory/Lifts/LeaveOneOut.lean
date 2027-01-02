@@ -71,7 +71,6 @@ theorem lo_near (L : CurveLat M hM) (hϑ : 0 < ϑ) (hν : Spread ν π) (hπ : 8
       ∀ σ, Function.Injective (ν ∘ σ) → ∀ s, dist (loFib hM ν ϑ r z σ s) (L.evF s ξ) ^ 2 ≤ err σ := by
   have hπ₀ := spread_nonneg hν
   have hπ₁ := pow_mul_le one_ne_zero (by norm_num) hπ₀ hπ
-  have : 0 ≤ r * π := by positivity
   obtain ⟨err, h₀, h₁, h₂⟩ := exists_err hϑ hν (by linarith) hz hξ
   exact ⟨err, h₀, h₁.trans (cost_collision_term_le (by norm_num) hπ₀ hπ), h₂⟩
 
@@ -141,7 +140,6 @@ private theorem exists_min_round {hM : M.mass = 1} (L : CurveLat M hM) (hϑ : (0
   have hm : mass (M.Sub Unit) = 1 := hM
   have hπ₀ := spread_nonneg hν
   have hπ₁ := pow_mul_le one_ne_zero (by norm_num) hπ₀ hπ
-  have : 0 ≤ r * π := by positivity
   obtain ⟨ζ, hζ, -⟩ := L.exists_min hν hϑ (R := r * ϑ) (by positivity) (by nlinarith) _
     fun i => (onMesh_round hϑ (hz i) hr).2
   refine ⟨ζ, hζ, (hξ.lip hζ).trans (Finset.expect_le Finset.univ_nonempty fun i _ => ?_)⟩

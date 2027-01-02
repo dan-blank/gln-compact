@@ -271,8 +271,7 @@ theorem exists_inner {ω : ℝ → ℝ} (lim : Tendsto ω (𝓝[>] 0) (𝓝 0)) 
   obtain ⟨M', f, gen, k⟩ := exists_isGeneratedInDegree c M
   choose inj range using k
   obtain ⟨Δ, κ, new, less, keep⟩ := Γ.exists_inside of f inj range (Γ.good ac)
-  have cp : Cvx O.p := Weak.isConvex_of_ample am; have half : Cvx ((2 : ℝ)⁻¹ • O.p) := cp.smul (by simp)
-  have good {a} (k : Cvx (a - O.p)) : Weak.ample H a := add_sub_cancel O.p a ▸ (Weak.ample H).add am k
+  have cp : Cvx O.p := Weak.isConvex_of_ample am; have good {a} (k : Cvx (a - O.p)) : Weak.ample H a := add_sub_cancel O.p a ▸ (Weak.ample H).add am k
   have inner {a} (k : Cvx (a - O.p)) : Weak.ample H (a - c) := add_sub_cancel ((2 : ℝ)⁻¹ • O.p) (a - c) ▸
     (Weak.ample H).add (Transport.IsAmple.smul (A := X.self.all.rich H) am (by simp)) (show Cvx (a - c - (2 : ℝ)⁻¹ • O.p) from (k.add early).congr)
   have slim : IsSlim M' := fun a cv => have := fin cv

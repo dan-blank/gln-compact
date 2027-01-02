@@ -43,8 +43,7 @@ theorem gains_of_meter [Complete Ω] (r : k.Rich) (d : ℕ) (c0 : 0 < c) : ∃ C
     have v := H.tilt_nonneg X T0.le
     grw [tail _ T Λ (z.mul x) one l, mul_comm Z, H.tilt_mul_le_two x z T0.le, u, ← N.le_add_right 1, ← big]
     field_simp; nlinarith [show 0 ≤ c * t * (T * T ^ d + H.tilt X T * Λ) by positivity]
-  · have K0 : 0 < K := by linarith
-    have u : (N : ℝ) ≤ K ^ N := by grw [← two]; exact_mod_cast N.lt_two_pow_self.le
+  · have u : (N : ℝ) ≤ K ^ N := by grw [← two]; exact_mod_cast N.lt_two_pow_self.le
     have v : (c + 2 * c ^ 2) / t ≤ K⁻¹ := by grw [big, u, ← small]; exact le_of_eq (by field_simp; ring)
     grw [← read _ (by positivity) (by gcongr; exact le.trans (u.trans (pow_le_pow_right₀ (by linarith) N.le_succ))), ← v]
     exact le_of_eq (by ring)

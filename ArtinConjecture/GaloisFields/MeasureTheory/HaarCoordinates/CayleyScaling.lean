@@ -142,8 +142,7 @@ theorem cm_dep (y y' : QL.Tri N → K) (g : ℕ) (hy : ∀ q, gap q ≤ g → y 
     · refine Finset.sum_congr rfl fun k _ => ?_
       split_ifs with h
       · by_cases hk : k ≤ j
-        · rw [ih k h j (by have : i.val < k.val := h; omega), hy _ (by
-            have : k.val ≤ j.val := hk
+        · rw [ih k h j (by omega), hy _ (by
             simp only [gap]; omega)]
         · rw [cm_tri y k j (le_of_not_ge hk), cm_tri y' k j (le_of_not_ge hk),
             if_neg (fun e : k = j => hk e.le), mul_zero, mul_zero]
@@ -165,8 +164,7 @@ theorem cm_shear (y y' : QL.Tri N → K) (p : QL.Tri N) (hy : ∀ q, gap q < gap
     refine Finset.sum_congr rfl fun k hk => ?_
     have hkj : k.val ≠ j.val := fun e => (Finset.mem_erase.1 hk).1 (Fin.ext e)
     split_ifs with h
-    · have h' : i.val < k.val := h
-      rcases Nat.lt_or_gt_of_ne hkj with h2 | h2
+    · rcases Nat.lt_or_gt_of_ne hkj with h2 | h2
       · rw [hy _ (by show k.val - i.val < j.val - i.val; omega),
           cm_dep y y' (j.val - i.val - 1) (fun q hq => hy q (by simp only [gap] at hq; omega)) k j (by omega)]
       · have h3 : j < k := h2
@@ -222,7 +220,7 @@ theorem scale {K : Type} [Field K] [CharZero K] [TopologicalSpace K] [IsTopologi
     (MeasurableEquiv.piCongrRight fun _ : QL.Tri N => A.toMeasurableEquiv).measurableEmbedding
   have hcay : ArtinGalois.AutomorphicHeckeAnalysis.Fg.cay (K := K) (N := N) = (fun y p => A (y p)) ∘ sh gap f N := by
     funext y p
-    have : gap p < N := by have := p.1.2.isLt; unfold gap; omega
+    have : gap p < N := by unfold gap; omega
     simp only [sh, this, if_true, Function.comp_apply, f, A, Homeomorph.coe_mulLeft₀, ArtinGalois.AutomorphicHeckeAnalysis.Fg.cay]
     field_simp
     ring

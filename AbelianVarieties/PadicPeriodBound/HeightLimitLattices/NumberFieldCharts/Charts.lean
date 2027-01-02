@@ -103,7 +103,6 @@ theorem exists_near (y : (L →+* ℂ) → ℂ) {ε : ℝ} (hε : 0 < ε) : ∃ 
       simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, canonicalEmbedding.latticeBasis_apply,
         canonicalEmbedding.apply_at] using this.symm⟩
   set K : ℝ := ∑ τ : L →+* ℂ, ∑ b, ‖τ (integralBasis L b)‖ with hK
-  have K0 : 0 ≤ K := by positivity
   choose q hq using fun b => exists_rat_near (c b).re (show 0 < ε / (K + 1) by positivity)
   refine ⟨∑ b, (q b : L) * integralBasis L b, fun τ => ?_⟩
   have e : τ (∑ b, (q b : L) * integralBasis L b) -

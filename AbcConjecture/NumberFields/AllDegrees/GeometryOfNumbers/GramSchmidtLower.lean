@@ -55,7 +55,7 @@ theorem gramSchmidtLower : GramSchmidtLower := by
   have hxk : ∀ k : Fin d, x k = Real.log ‖gramSchmidt ℝ b k‖ := fun k => by simp [hx, k.isLt]
   have hd : (1 : ℝ) ≤ d := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (Fin.pos i).ne'
   set g := Real.log d / 2 with hg
-  have hg0 : 0 ≤ g := by have := Real.log_nonneg hd; positivity
+  have hg0 : 0 ≤ g := by positivity
   have hseg : ∀ k : Fin d, k ≤ j → ((((j : ℕ) - k + 1 : ℕ) : ℝ)) * x k ≤
       (((j : ℕ) - k + 1 : ℕ) : ℝ) * g + ∑ l ∈ Finset.Icc (k : ℕ) j, x l := by
     intro k hk
@@ -96,7 +96,7 @@ theorem gramSchmidtLower : GramSchmidtLower := by
     push_cast at hk
     nlinarith
   have h0 : w 0 ≤ 0 := by simp [hw]
-  have hij' : (j : ℕ) - ((j : ℕ) - i) = i := by have := Fin.le_def.1 hij; omega
+  have hij' : (j : ℕ) - ((j : ℕ) - i) = i := by omega
   have hmain := le_of_recursion g hg0 w ((j : ℕ) + 1) h0 hrec ((j : ℕ) - i) (by omega)
   have hH := harmonic_le_one_add_log ((j : ℕ) - i)
   have hlog : Real.log (((j : ℕ) - i : ℕ) : ℝ) ≤ Real.log d := by

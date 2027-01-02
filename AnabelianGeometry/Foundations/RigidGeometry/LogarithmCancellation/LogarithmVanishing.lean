@@ -39,20 +39,17 @@ theorem gapPart_log_eq_zero_of_factorization (hN3 : N3) (hL3 : L3) (hQl : C.toCe
     (ha : a ∈ C.A) (hβ : β ∈ C.B) (hβi : β * βi = 1) (hβin : ‖βi‖ ≤ 1) (hβn : ‖β‖ ≤ 1)
     (hw : ‖w - 1‖ ≤ ρ') (h : a = β * w) : C.h (lo l w) = 0 := by
   haveI := C.um.1
-  have hρ0 : 0 ≤ ρ' := le_trans (norm_nonneg _) hw
   have hUl := isCompleteUltrametricRing_of_ce C.toCe
   have hL := hL3 r O S K D C
   have haβ : C.a β ∈ C.A := ((C.sp _).2.2.2.1).2 ((C.sp β).2.2.2.2.2.1)
   have haβB : C.a β ∈ C.B := (((C.sp β).2.2.2.2.1).1 hβ).2
   obtain ⟨s, hs⟩ := hL.2.2.1 _ haβ haβB
   set δ := C.a (β * (w - 1))
-  have hδA : δ ∈ C.A := ((C.sp _).2.2.2.1).2 ((C.sp _).2.2.2.2.2.1)
   have hδn : ‖δ‖ ≤ ρ' := ((C.sp _).2.1).trans (norm_mul_le_of_le_one_of_le₄ hβn hw)
   have haa : a = C.c s + δ := by
     have h1 : C.a a = a := ((C.sp a).2.2.2.1).1 ha
     rw [← h1, h, show β * w = β + β * (w - 1) by ring, map_add, hs]
   set ε := β - C.c s
-  have hεB : ε ∈ C.B := Subring.sub_mem _ hβ (hL.2.1 s 0).2.1
   have hεn : ‖ε‖ ≤ ρ' := by
     have : ε = δ - β * (w - 1) := by
       simp only [ε]; linear_combination haa - h

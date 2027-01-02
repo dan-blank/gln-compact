@@ -791,7 +791,6 @@ theorem lift_hol [SmoothOfRelativeDimension (unitaryDomainDim F) f] (hf : FreePr
   have hy0 : ptOf u j _ hZ₀ = complexPointOfAlgHom y hy (s v₀) := Subtype.ext hp₀
   obtain ⟨W, t, v, r, γ, h₀, hr, hW, hv, hneg, hγ, hh₀, he₀, hev⟩ := secAt u j _ hZ₀
   rw [hy0] at hW hev
-  have h00 : (0 : Fin (unitaryDomainDim F) → ℂ) ∈ ball 0 r := mem_ball_self hr
   obtain ⟨Zs, hZs⟩ : ∃ Zs : ℂ → InfiniteFrame F, Zs = fun w => v (centredCoord t (complexPointOfAlgHom y hy (s v₀)) (complexPointOfAlgHom y hy (s w))) := ⟨_, rfl⟩
   have hzd : ∀ w ∈ UpperHalfPlaneSet₂, In (complexPointOfAlgHom y hy (s w)) W →
       DifferentiableAt ℂ (fun w => centredCoord t (complexPointOfAlgHom y hy (s v₀)) (complexPointOfAlgHom y hy (s w))) w := fun w hw hin =>

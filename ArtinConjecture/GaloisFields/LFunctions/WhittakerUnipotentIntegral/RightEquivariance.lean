@@ -11,7 +11,6 @@ theorem I_elem {D : Ms x} {f : x.K → ℂ} {m : ℕ} {Φ : Fn x (k + 1)} (hE : 
     (M : Matrix (Fin (k + 1)) (Fin (k + 1)) x.K) (hM : M.det ≠ 0) :
     CompanionCharacterIntegral D Φ (unip (Pi.single p a) * M) = (psiN D (Pi.single p a))⁻¹ * CompanionCharacterIntegral D Φ M := by
   have := D.haar
-  have hq1 : p.1.1.val < p.1.2.val := p.2
   have hle : p.1.2.val ≤ k := Nat.lt_succ_iff.mp p.1.2.isLt
   rcases hle.lt_or_eq with hp | hp
   · have hqq : qq p ≠ 0 := by
@@ -71,7 +70,6 @@ theorem mulCoords_single_update (v : UnipotentIndex (k + 1) → x.K) (p0 : Unipo
     · rw [unip_single, if_neg (ne_of_lt hl.1)]
       split_ifs with h2
       · rw [ArtinGaloisProofs.HessenbergFourierIdentity.unip_lt _ hl.2]
-        have hp0 : p0.1.1.val < p0.1.2.val := p0.2
         have hne : (⟨(l, s.1.2), hl.2⟩ : UnipotentIndex (k + 1)) ≠ p0 := by
           intro h
           have := congrArg (fun q : UnipotentIndex (k + 1) => q.1.1.val) h

@@ -44,7 +44,6 @@ theorem uniformizationFirst_holds : uniformizationStatement1 := by
       refine Continuous.subtype_mk (continuous_const.prodMk (continuous_pi fun _ =>
         continuous_pi fun k => ?_)) _
       fin_cases k <;> simp [rot, dg] <;> fun_prop⟩
-  have F1 : ∀ z, (F z).1.1 = I := fun _ => rfl
   have F2 : ∀ z, (F z).1.2 () = rot (2 * Real.pi * z.1) (dg ((1 - z.2) / 2 + z.2 * ε)) :=
     fun _ => rfl
   let T : C(unitInterval, X Unit) := F.comp ⟨fun s => (s, 1), by fun_prop⟩

@@ -116,7 +116,6 @@ theorem swap_of_basicEstimates (hT : MeanValueTheory.BasicEstimatesConjunction) 
   let bd : Finset (Fin r₂) → ℝ := fun s => N ^ s.card * ((W.T i ^ 2) ^ (nmax * nmax) * Real.exp (nmax * W.T i ^ 2) *
     (K₁ * Cl ^ (lo s).length * (W.X i ^ c.A) ^ (lo s).length) * (c.R * W.T i ^ 2) ^ (la s).length)
   have hbd0 : ∀ s, 0 ≤ bd s := fun s => by
-    have := add_nonneg hCl1 hCl2
     positivity
   have hla : ∀ s, ∀ a' ∈ la s, a' ∈ [Am, Al] := fun s a' ha' => by
     obtain ⟨_, _, rfl⟩ := List.mem_map.1 ha'

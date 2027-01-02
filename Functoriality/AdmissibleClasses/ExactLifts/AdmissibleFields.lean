@@ -53,9 +53,7 @@ theorem at_conj (φ : TotallyRealAndCMFunctoriality.Fam k) (t : k →+* ℂ) : a
   have e : mk (conjugate t) = mk t := mk_conjugate_eq t
   by_cases r : (mk t).IsReal
   · rw [at_real φ t ⟨_, r⟩ rfl, at_real φ _ ⟨_, r⟩ e, conjParameter_restrictRealComplex]
-  · have c := not_isReal_iff_isComplex.1 r
-    have ne : conjugate t ≠ t := fun q => r (isReal_mk_iff.2 (ComplexEmbedding.isReal_iff.2 q))
-    have key : ∀ u : k →+* ℂ, ∀ hu : ¬ (mk u).IsReal, u = (mk u).embedding → atEm φ (conjugate u) = cjC (atEm φ u) := fun u hu q => by
+  · have key : ∀ u : k →+* ℂ, ∀ hu : ¬ (mk u).IsReal, u = (mk u).embedding → atEm φ (conjugate u) = cjC (atEm φ u) := fun u hu q => by
       have e' : mk (conjugate u) = mk u := mk_conjugate_eq u
       have ne' : conjugate u ≠ u := fun z => hu (isReal_mk_iff.2 (ComplexEmbedding.isReal_iff.2 z))
       rw [atEm, dif_neg (e' ▸ hu), if_neg (by rw [e', ← q]; exact ne'), atEm, dif_neg hu, if_pos q]

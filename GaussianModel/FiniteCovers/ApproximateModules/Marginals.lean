@@ -73,7 +73,6 @@ theorem pair_eq_paired (o : ∀ s, On (P.sites (.Iio d)) (z s)) (sub : range d �
   obtain ⟨x, mx, nx⟩ := not_subset.1 s
   obtain ⟨y, my, ny⟩ := not_subset.1 fun k : range #A ⊆ A => s (eq_of_subset_of_card_le k (by simp)).ge
   have c := card_image_of_injective A (swap x y).injective
-  have dA := card_le_card sub
   have fix (n) (l : n < d) : swap x y n = n := by grind
   rw [← pair_move h le (swap x y), show img (perm (P.move (swap x y))) z = z by ext1; exact P.on_fixed (o _) fix, ← c]
   refine ih _ (e ▸ (card_le_card fun z m => ?_).trans_lt (card_erase_lt_of_mem (mem_sdiff.2 ⟨mx, nx⟩)))

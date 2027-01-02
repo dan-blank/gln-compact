@@ -14,7 +14,7 @@ theorem terms_shift (π) (a : IsBdd A) (b : IsBdd B) : (Continuous fun z => S.te
   · simp [Spectrum.terms, e, continuous_const]
   obtain ⟨σ, -, rfl⟩ := S.irr e
   have c : Continuous fun z => trace σ.char t (shift z A) := by
-    have := σ.continuous; simp only [σ.trace_eq t (a.shift _), σ.hat_shift _ a]; fun_prop
+    simp only [σ.trace_eq t (a.shift _), σ.hat_shift _ a]; fun_prop
   refine ⟨(Complex.continuous_re.comp c).const_mul _, ?_⟩
   have : trace σ.char t (conv A B) = ∫ z, B z • trace σ.char t (shift z A) := by
     rw [σ.trace_eq t (a.conv b), σ.hat_conv _ a b]

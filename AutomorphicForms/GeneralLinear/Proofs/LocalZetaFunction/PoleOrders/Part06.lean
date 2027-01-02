@@ -21,7 +21,6 @@ theorem main : AdelicAnalysis.St_bas → NumberFieldPlaces.St_q1 → WhittakerRa
       add_mem' := fun {a b} ha hb => ⟨(spn {v} φ).add_mem ha.1 hb.1, fun y g hy => by show a (g * y) + b (g * y) = a g + b g; rw [ha.2 y g hy, hb.2 y g hy]⟩
       zero_mem' := ⟨(spn {v} φ).zero_mem, fun y g _ => rfl⟩
       smul_mem' := fun c {a} ha => ⟨(spn {v} φ).smul_mem c ha.1, fun y g hy => by show c • a (g * y) = c • a g; rw [ha.2 y g hy]⟩ }
-  have hWm : ∀ x, x ∈ W ↔ x ∈ LevelPartOfTranslateSpan v M φ := fun x => Iff.rfl
   have hfd : FiniteDimensional ℂ W := by
     have h1 := hadm1 k f φ {v} M hCl
     have h2 : {ψ | ψ ∈ spn {v} φ ∧ Lev (({v} : Finset (Pl k)) : Set (Pl k)) M ψ} = (W : Set (G k f.n → ℂ)) := by

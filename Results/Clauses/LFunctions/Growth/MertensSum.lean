@@ -75,7 +75,6 @@ lemma mertens_weight (x n : ℕ) (hx : 1 ≤ Real.log x) (hn : IsPrimePow n) :
     rcases Nat.eq_zero_or_pos x with rfl | h
     · simp at hL
     · exact_mod_cast h
-  have hl : 0 ≤ Real.log n := Real.log_nonneg hn1.le
   obtain ⟨t, ht⟩ : ∃ t, t = Real.log n / Real.log x := ⟨_, rfl⟩
   have ht0 : 0 ≤ t := by rw [ht]; positivity
   have hp : (n : ℝ) ^ (1 + 1 / Real.log x) = n * Real.exp t := by
@@ -110,7 +109,6 @@ lemma mertens_weight (x n : ℕ) (hx : 1 ≤ Real.log x) (hn : IsPrimePow n) :
         Real.log_le_log two_pos (by exact_mod_cast (Nat.minFac_prime hn.ne_one).two_le)
       have := Real.log_two_gt_d9
       linarith
-    have h0 : 0 ≤ vonMangoldt n := vonMangoldt_nonneg
     have h3 : 0 ≤ 2 / Real.log x * (vonMangoldt n / (n * Real.exp t)) := by positivity
     have h4 : 1 / (n * Real.exp t) ≤ 1 / (n : ℝ) :=
       one_div_le_one_div_of_le hn0 (le_mul_of_one_le_right hn0.le (Real.one_le_exp ht0))

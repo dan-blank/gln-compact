@@ -16,7 +16,6 @@ theorem gr_num (p : ℕ) [Fact p.Prime] : Num_Cut p := by
   rw [gr_mark_count p α1 β1 y hM, key _ e he hr] at h2
   have h4 := Nat.pow_right_injective (Fact.out : p.Prime).two_le h2
   have h5 : 2 * g + n - 2 = r := by omega
-  have h6 := hM.1
   rw [h5]
   generalize U.index * r = k at h4 ⊢
   omega

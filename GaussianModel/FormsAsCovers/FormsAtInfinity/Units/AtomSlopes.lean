@@ -50,8 +50,7 @@ theorem sliced_le (h : Bump φ) (ne : p ≠ 0) : ∃ C, ∀ v τ, ‖sliced φ v
   rw [sliced, add_mul, div_one]; split_ifs with l
   · refine le_add_of_le_of_nonneg ((a _ _).trans_eq ?_) (by positivity)
     simp [norm_smul, abs_of_nonpos l]; ring
-  · have l := not_le.1 l; have := norm_pos_iff.2 ne
-    rw [sub_zero]; refine le_add_of_nonneg_of_le (by positivity) ((b _ _ (smul_ne_zero (exp_pos _).ne' ne)).trans ?_)
+  · have l := not_le.1 l; rw [sub_zero]; refine le_add_of_nonneg_of_le (by positivity) ((b _ _ (smul_ne_zero (exp_pos _).ne' ne)).trans ?_)
     rw [norm_smul, Real.norm_eq_abs, abs_exp, abs_of_pos l, exp_neg, ← div_eq_mul_inv, div_div, mul_pow, mul_comm]
     gcongr; exact le_self_pow₀ (one_le_exp l.le) two_ne_zero
 

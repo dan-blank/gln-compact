@@ -51,8 +51,6 @@ theorem twoPowScalar_one {N : ℕ} : sc2 E (N := N) 1 = AutomorphicRepresentatio
   refine Prod.ext (Prod.ext (funext fun w => (FundamentalDomainFolding.no_real w).elim) (funext fun w => ?_)) ?_
   · refine Units.ext ?_
     ext a b
-    have e : Complex.exp ((Real.log 2 : ℝ) : ℂ) = 2 := by
-      rw [← Complex.ofReal_exp, Real.exp_log (by norm_num)]; norm_num
     simp [sc2, AutomorphicRepresentationsGL.scA, AutomorphicRepresentationsGL.aI, Complex.exp_log (two_ne_zero : (2 : ℂ) ≠ 0), Matrix.one_apply, Matrix.scalar_apply, Matrix.diagonal_apply]
   · exact (map_one _).symm
 theorem twoPowScalar_zpow {N : ℕ} (k : ℤ) : sc2 E (N := N) k = AutomorphicRepresentationsGL.scA (AutomorphicRepresentationsGL.aI (Real.log 2)) ^ k := by
@@ -151,7 +149,6 @@ theorem continuous_Kd [LocallyCompactSpace H] (hd : ∀ Q : Set H, IsCompact Q �
     group
   refine ContinuousAt.congr (f := fun x => ∑ δ ∈ hF.toFinset, f ((θ x)⁻¹ * δ * x)) ?_ ?_
   · refine Continuous.continuousAt (continuous_finsetSum _ fun δ _ => hf.comp ?_)
-    have := θ.continuous
     fun_prop
   · filter_upwards [hx] with x hx
     exact (tsum_eq_sum (z x hx)).symm
@@ -834,7 +831,6 @@ theorem reg_cpt (h2 : DegreeSupermodularNorthcott) (L : ℝ) : ∃ Ω : Set (Aut
     rw [AntidiagonalForm.deg_sc, finrank_top, fr, Int.fract, hz, mul_sub, mul_div_cancel₀ _ Dp.ne', hD]
     push_cast
     ring
-  have f0 := Int.fract_nonneg (deg x ⊤ / D)
   have f1 := Int.fract_lt_one (deg x ⊤ / D)
   have hb : ∀ k, 1 ≤ k → k < n + 1 → pol h2 x k ≤ L := fun k h1 h2' => by
     rcases le_total (2 * k) (n + 1) with c | c
@@ -946,8 +942,7 @@ theorem exists_admP_rI (hχ : IsCutoffProfile χ) (r : ℕ) : ∃ c : ℝ, 0 < c
     bd_cs ((contDiff_id.add contDiff_const).mul (contDiff_deriv_cutoffProfile hχ)) ((d_cs hχ).mul_left) r
   choose C₁ h₁ using h1
   refine ⟨1 + |C₀| + ∑ i, |C₁ i|, ?_, fun i => ⟨contDiff_rI hχ i, fun j s hs => ?_, fun j hj s hs => ?_, fun j hj s hs => ?_, fun j m hm s => ?_⟩⟩
-  · have := Finset.sum_nonneg (s := Finset.univ) fun i (_ : i ∈ Finset.univ) => abs_nonneg (C₁ i)
-    positivity
+  · positivity
   · by_cases e : j = i
     · subst e
       simp only [rI, Function.update_self]

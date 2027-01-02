@@ -452,7 +452,6 @@ theorem conj_tri {X Xi : Matrix (Fin a) (Fin a) K} (hX : X * Xi = 1) (hc : μ.J 
     have l1 := μ.lt x
     have l2 := μ.lt y
     have s1 := hS (μ.blk x)
-    have s2 := hS (μ.blk y)
     by_cases e : μ.lev x = μ.lev y ∧ μ.ν (μ.blk x) = μ.ν (μ.blk y)
     · have hb : μ.blk x ≠ μ.blk y := fun b => hxy (μ.inj _ _ b e.1)
       rw [JordanCentraliserConjugation.top_eq hX' x y e.2 e.1, cT _ _ e.2] at h
@@ -506,7 +505,6 @@ theorem core {X Xi : Matrix (Fin a) (Fin a) K} (hX : X * Xi = 1) (hc : μ.J K 1 
       (fun x _ => sum_nonneg fun y _ => div_nonneg (norm_nonneg _) (norm_nonneg _)) (mem_univ x))
     exact single_le_sum (f := fun y => ‖X' x y‖ / ‖β (μ.blk x)‖)
       (fun y _ => div_nonneg (norm_nonneg _) (norm_nonneg _)) (mem_univ y)
-  have B0 : 0 ≤ B := sum_nonneg fun x _ => sum_nonneg fun y _ => div_nonneg (norm_nonneg _) (norm_nonneg _)
   obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (show (0 : ℝ) < 1 / (B + 1) by positivity) t1
   have hnB : ‖t‖ ^ n * B ≤ 1 := by
     rw [lt_div_iff₀ (by positivity)] at hn

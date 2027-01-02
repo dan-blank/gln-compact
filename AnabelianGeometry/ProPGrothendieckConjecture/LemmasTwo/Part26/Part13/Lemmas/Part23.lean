@@ -88,7 +88,6 @@ theorem sc_tr (rc : CurvesPositiveChar.ReductionBasicStatement) (rf : CurvesPosi
     simp
   have ur := (CurvesPositiveChar.riemannHurwitz_inequality_and_unramified_of_le CurvesPositiveChar.curvePullbackStatement_holds m g2.1 hK hK').2 (by
     rw [CurvesPositiveChar.u2_K hs CurvesPositiveChar.rk_holds p e hK G, CurvesPositiveChar.u2_K hs CurvesPositiveChar.rk_holds p e' hK' G']
-    have : (V.toSubgroup.index : ℤ) ≤ m.dg := by exact_mod_cast l
     simp only [OpenSubgroup.toSubgroup_top, Subgroup.index_top, one_mul, Nat.cast_add, Nat.cast_mul, Nat.cast_one]
     nlinarith [Int.natCast_nonneg (X.g - 1)])
   obtain ⟨τ, o'⟩ := u2_dn X.gd.1 h' c pt

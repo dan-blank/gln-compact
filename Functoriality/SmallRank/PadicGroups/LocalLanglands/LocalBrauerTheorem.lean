@@ -462,9 +462,6 @@ theorem exists_cons_eq_of_inner_add_eq (P Q : Multiset (Cl x)) (h : ip P P + ip 
   have h3 : ip P Q = ∑ a ∈ s, P.count a * Q.count a := classScalarProduct_eq_sum sP
   obtain ⟨d, hd⟩ : ∃ d : Cl x → ℤ, ∀ a, d a = (P.count a : ℤ) - Q.count a := ⟨_, fun _ => rfl⟩
   have e : ∑ a ∈ s, d a ^ 2 = 1 := by
-    have t : ((ip P P : ℤ) + ip Q Q) = 2 * ip P Q + 1 := by exact_mod_cast h
-    rw [h1, h2, h3] at t
-    push_cast at t
     have u : ∑ a ∈ s, d a ^ 2 = ∑ a ∈ s, ((P.count a : ℤ) * P.count a) + ∑ a ∈ s, ((Q.count a : ℤ) * Q.count a)
         - 2 * ∑ a ∈ s, ((P.count a : ℤ) * Q.count a) := by
       rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]

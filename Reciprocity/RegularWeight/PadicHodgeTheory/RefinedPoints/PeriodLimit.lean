@@ -94,7 +94,6 @@ theorem pi_ne {H : Subgroup (Γ p)} {f : ℕ} {T : Finset (Γ p)} {π : Γ p →
     (hδ : δ ∈ T) : π δ ≠ 0 := by
   intro h0
   have e := h.abs δ hδ
-  have hf : 0 < f := h.rd.1.1
   have hc : T.card ≠ 0 := Finset.card_ne_zero.2 ⟨δ, hδ⟩
   rw [h0, norm_zero, zero_pow hc] at e
   exact (pow_pos (norm_p_pos (p := p)) f).ne e

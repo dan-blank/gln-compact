@@ -127,7 +127,6 @@ theorem bounded_nsmul_sub_mul_binary {F : Type} [Field F] (γ : ScaledAbsoluteVa
     rw [e]; exact H.mono (H.neg (hadd 0 0)) (by omega)
   | succ j ih =>
     intro a ha m
-    have hp : 2 ^ (j + 1) = 2 * 2 ^ j := by ring
     have two : γ.Bd 1 (2 : F) := by
       have := H.add H.one H.one; rwa [one_add_one_eq_two, zero_add] at this
     have hev : ∀ b, b < 2 ^ j → γ.Bd (E + 3 * j + 2) (u ((2 * b) • m) - ((2 * b : ℕ) : F) * u m) := by
@@ -155,8 +154,7 @@ theorem exists_table_firstDeriv_bound (ι : Type) [Fintype ι] (g c : ℕ) : ∃
   haveI : Nonempty ι := ⟨(hV 0).2.choose⟩
   have hadd := bounded_chosenLogDerivative_add_sub γ hcf hZ hV h2 k
   have hb := bounded_nsmul_sub_mul_binary γ (fun x => chosenLogDerivative γ c k (Z x)) hadd (t + 1) N
-    (by have : 2 ^ (t + 1) = 2 * 2 ^ t := by ring
-        omega) m
+    (by omega) m
   have hsm : ((N : ℤ) • m) = N • m := by ext s; simp
   simp only [← hsm, hZ.top m] at hb
   have hu0 : γ.Bd (11 * c + Fintype.card (ι × ι) + Fintype.card (ι × ι × ι × ι) + 2) (chosenLogDerivative γ c k (Z 0)) := by

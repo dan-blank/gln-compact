@@ -23,7 +23,6 @@ theorem exists_bound_of_isRectCzeroMatrix {I J : Type} {a : I → J → S} (ha :
 theorem tendsto_mul_of_bdd {J : Type} {f g : J → S} {C : ℝ} (hf : ∀ k, ‖f k‖ ≤ C)
     (hg : Tendsto g cofinite (𝓝 0)) : Tendsto (fun k => f k * g k) cofinite (𝓝 0) := by
   rw [tendsto_zero_iff_norm_tendsto_zero] at hg ⊢
-  have hC : 0 ≤ max C 0 := le_max_right _ _
   have := hg.const_mul (max C 0)
   rw [mul_zero] at this
   refine squeeze_zero (fun _ => norm_nonneg _) (fun k => ?_) this

@@ -12,7 +12,6 @@ namespace EichlerShimuraIwahori.IwahoriOperatorsJacquetModule
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] {w : IsDedekindDomain.HeightOneSpectrum (𝓞 E)} {N : ℕ}
 
 theorem antitone_fundamentalCoweight₂ (N k : ℕ) : Antitone (NonPolarizableAndCovers.fundamentalCoweight N k) := fun i j hij => by
-  have := Fin.le_iff_val_le_val.1 hij
   simp only [NonPolarizableAndCovers.fundamentalCoweight]; split_ifs <;> omega
 
 theorem isUniformiser_chosen_uniformiser : TameTaylorWilesSystems.Unif (SymplecticTransfer.unif w) := by

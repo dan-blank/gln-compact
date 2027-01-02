@@ -467,7 +467,6 @@ theorem complex_principalSeries_ne_zero (l : Fin n → ℤ) (u : Fin n → ℂ) 
       rw [← Finset.prod_mul_distrib]
       refine Finset.prod_congr rfl fun a _ => ?_
       have n1 : ‖t.val a a‖ = 1 := LocalHarmonicAnalysis.Lr.B.norm_diag_eq_one_of_triangular_compact tt ht a
-      have z0 : t.val a a ≠ 0 := fun e => by simp [e] at n1
       have cc : conj (t.val a a) = (t.val a a)⁻¹ := by
         rw [Complex.inv_def, Complex.normSq_eq_norm_sq, n1]; simp
       simp only [chC, n1, Complex.ofReal_one, div_one, Complex.one_cpow, mul_one, Φ, mul_diag tt ht]

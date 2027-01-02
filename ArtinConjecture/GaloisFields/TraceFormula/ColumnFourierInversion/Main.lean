@@ -41,7 +41,7 @@ theorem four : XFour := by
       (fun i => z i + (fun i : Fin r => -ξ i - (if i.val + 1 = j - 1 + r - n + 1 then 2 * Q.dv else 0)) i +
         2 * Q.dv * spl Q hAB (0, w) i) =
       (fun c : Fin r => z c - ξ c - (if c.val + 1 = j + r - n then 2 * Q.dv else 0) +
-        (if hc : j + r - n ≤ c.val then 2 * Q.dv * w ⟨c.val - (j + r - n), by have := c.2; omega⟩ else 0)) := by
+        (if hc : j + r - n ≤ c.val then 2 * Q.dv * w ⟨c.val - (j + r - n), by omega⟩ else 0)) := by
     intro z w; funext i
     simp only [spl]
     by_cases hi : i.val < j - 1 + r - n + 1
@@ -50,8 +50,8 @@ theorem four : XFour := by
       · rw [if_pos (by omega), if_pos hi2]; simp only [Pi.zero_apply, mul_zero, add_zero]; ring
       · rw [if_neg (by omega), if_neg hi2]; simp only [Pi.zero_apply, mul_zero, add_zero]; ring
     · rw [dif_neg hi, dif_pos (by omega), if_neg (by omega), if_neg (by omega)]
-      have e : (⟨i.val - (j - 1 + r - n + 1), by have := i.2; omega⟩ : Fin (n - j)) =
-          ⟨i.val - (j + r - n), by have := i.2; omega⟩ := Fin.ext (by simp only; omega)
+      have e : (⟨i.val - (j - 1 + r - n + 1), by omega⟩ : Fin (n - j)) =
+          ⟨i.val - (j + r - n), by omega⟩ := Fin.ext (by simp only; omega)
       rw [e]; ring
   have hHf0 : Hf 0 = SL Q n r j η g₁.val g₂.val U ξ ζ₁ ζ₂ := by
     unfold SL

@@ -81,7 +81,6 @@ theorem num {C₁ Cd β l ε t : ℝ} {K C : ℕ} (h1 : 0 ≤ C₁) (hβ : β �
     (c3 : |Cd| ≤ C) (c4 : C₁ * |Cd| * Real.exp (-|Cd| * β) ≤ C) :
     C₁ / ε ^ K * (Cd * Real.exp (-t - 1 - Cd * (l + β))) ≤ C * (Real.exp (-l) / ε) ^ C * Real.exp (-t / C) := by
   have a1 := le_abs_self Cd
-  have a0 := abs_nonneg Cd
   have a2 : (1 : ℝ) ≤ C := by exact_mod_cast c1
   have a3 : t / C ≤ t := div_le_self ht a2
   have a4 : ε ^ C ≤ ε ^ K := pow_le_pow_of_le_one h0.le hε c2

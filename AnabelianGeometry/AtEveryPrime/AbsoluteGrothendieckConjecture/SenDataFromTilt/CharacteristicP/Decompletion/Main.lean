@@ -15,7 +15,6 @@ theorem tiltDecompletionProductBasis_of_tateSen_atEveryPrime (hp3 : 2 ≤ p) (TD
     tiltDecompletionProductBasisAtEveryPrime p TD := by
   intro I _ H1 U B B' d e ep m u γ _hH1 hU hU4 hB hB' hBB' hB'B hB3 hfix he0 he hep0 hep hcrd
     hγ hm hu hχ hγe
-  have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   have hU' := hU
   obtain ⟨hUa, -, -⟩ := hU'
   have hγk : ∀ k : ℕ, γ ^ (p ^ k) ∈ H1 := fun k => H1.pow_mem hγ _

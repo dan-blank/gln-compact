@@ -37,7 +37,6 @@ theorem VN_eq_finprod_norm_pow (S : Finset (Pl E)) (n : ℕ) {N : ℕ} (hN : N �
 theorem hVN (S : Finset (Pl E)) (n N : ℕ) (hN : N ≠ 0) :
     0 < LevelNormProduct S n N ∧ (LevelNormProduct S n N)⁻¹ ≤ (N : ℝ) ^ (Module.finrank ℚ E * n) := by
   have h0 := fp_nat_pos S hN
-  have hNp : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
   refine ⟨VN_eq_finprod_norm_pow S n hN ▸ pow_pos h0 n, ?_⟩
   rw [VN_eq_finprod_norm_pow S n hN, ← inv_pow, pow_mul]
   gcongr

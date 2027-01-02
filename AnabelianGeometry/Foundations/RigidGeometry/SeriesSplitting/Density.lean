@@ -30,7 +30,6 @@ theorem exists_polarBasis_coeff_eq_zero_of_le (p : PolarIndex r) : ∃ N : ℤ, 
   refine ⟨-(M : ℤ) - 2, fun j n hn => ?_⟩
   set k : ℕ := (-n - 1).toNat
   have hk : n = -((k : ℤ) + 1) := by omega
-  have hkM : M < k := by omega
   have h1 : (j, k) ∉ D.Γ := fun h => by
     have := Finset.le_sup (f := fun q : PolarIndex r => q.2) h
     simp only at this

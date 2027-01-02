@@ -37,7 +37,6 @@ theorem interpolation_bound_several_variables (d : ℕ) : ∃ A : ℝ, 1 ≤ A �
   | zero =>
     refine ⟨1, le_rfl, ?_⟩
     intro f L R M η hL hR hf hgrid z hz
-    have hR0 : (0:ℝ) < R := by linarith
     have hM : 0 ≤ M := (norm_nonneg _).trans (hf 0 (by rw [norm_zero]; linarith)).2
     have h0 : ‖f z‖ ≤ η := by
       have hz' : z = fun i => (((Fin.elim0 i : Fin L) : ℕ) : ℂ) / L := Subsingleton.elim _ _
@@ -51,7 +50,6 @@ theorem interpolation_bound_several_variables (d : ℕ) : ∃ A : ℝ, 1 ≤ A �
     obtain ⟨Ad, hAd, hd⟩ := ih
     refine ⟨2 * A1 * Ad, by nlinarith, ?_⟩
     intro f L R M η hL hR hf hgrid z hz
-    have hR0 : (0:ℝ) < R := by linarith
     have hM : 0 ≤ M := (norm_nonneg _).trans (hf 0 (by rw [norm_zero]; linarith)).2
     have hη : 0 ≤ η := (norm_nonneg _).trans (hgrid fun _ => ⟨0, by omega⟩)
     have hY : 0 ≤ M / R ^ L := by positivity

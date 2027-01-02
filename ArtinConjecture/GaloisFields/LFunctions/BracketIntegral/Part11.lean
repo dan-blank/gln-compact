@@ -162,7 +162,6 @@ theorem term_bd (x : Fixed W c i Y M M1 Kb K3 Ks Kβ C1 KG Kη e₂ G) {h : ℕ}
     ((e₃ * 4 + e₂ * (4 * c.A : ℕ)) + (e₂ + C1) * (4 * c.A : ℕ))) with hEin
   set Ic : ℝ := Pc * |KG * KG * ((c.ϑ / 20)⁻¹ * (c.ϑ / 20)⁻¹)| * Bc * (∫ s : K2 h → ℝ, wP s) * T ^ Ein with hIc
   have := x.Kb0; have := x.K30; have := x.Ks1; have := x.Kβ1
-  have hIc0 : 0 ≤ Ic := by positivity
   have hin : ∀ τ : ℝ × ℝ, ‖∫ s, ArtinGalois.CoefficientwiseIntegralClaims.flatBracketTerm W c i vdm ψ η j 0 e₂ e₃ e₄ u u' g 0 k k' (assembleLineVariables h (τ, s))‖ ≤
       Hk * w1 τ.1 * (Hk * w1 τ.2) * Ic := by
     intro τ

@@ -570,14 +570,8 @@ theorem jnY_of (h1 : T.FibOf) (h2 : T.AnchoredAnnihilation) (h3 : T.LatIso) : T.
   intro _ l _ E L _ _ q D Q J S r Λp b x hN s k hs hpc hat
   have hl : l.Prime := Fact.out
   have hck := hN.A.ck
-  have hkK := hs.hk
-  have m1 : k * x.bb ≤ x.Kn * x.bb := Nat.mul_le_mul_right _ hkK
-  have e1 : (k + 1) * x.bb = k * x.bb + x.bb := by ring
   have e2 : (x.Kn + 6) * x.bb = x.Kn * x.bb + 6 * x.bb := by ring
   have e3 : (x.Kn + 2) * x.bb = x.Kn * x.bb + 2 * x.bb := by ring
-  have hfo : 4 * x.bb + 4 ≤ x.cs k - x.bb := by unfold Cx.cs; omega
-  have hfN : x.cs k - x.bb ≤ x.N := by unfold Cx.cs; omega
-  have hcm : x.cm ≤ x.cs k - x.bb := by unfold Cx.cm Cx.cs; omega
   have h4 : 4 * x.bb + 4 ≤ x.c := by omega
   have kC := (h2 _ _ _ _ b.𝒜.𝔇 l hl b.LocalRingAtRank.t0c (slopeElement b s.R.uc) s.C.𝒦 (Or.inl hs.C.isAnchoredToCones₂)).2.1
   have k0 := (h2 _ _ _ _ b.𝒜.𝔇 l hl b.LocalRingAtRank.t0c (slopeElement b s.R.uc) b.𝒜.𝒦₀ (Or.inr b.𝒜.anchor₀)).2.1

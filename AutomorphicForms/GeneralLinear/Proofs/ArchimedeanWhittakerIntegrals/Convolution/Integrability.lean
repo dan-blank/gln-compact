@@ -38,7 +38,6 @@ theorem integrable_units_of_kernel_decay [MeasurableSpace 𝕜] [BorelSpace 𝕜
     by_cases h : t = 0
     · simp only [h, dite_true, zero_div, norm_zero]; positivity
     · simp only [h, dite_false]
-      have hx : 0 < ‖t‖ := norm_pos_iff.2 h
       have hM : 0 < md t := by unfold md; positivity
       have e1 := h1 (Units.mk0 t h)
       have e2 := h2 (Units.mk0 t h)
@@ -47,10 +46,6 @@ theorem integrable_units_of_kernel_decay [MeasurableSpace 𝕜] [BorelSpace 𝕜
       rw [norm_div, Complex.norm_real, Real.norm_of_nonneg hM.le, div_le_iff₀ hM, mul_assoc, mul_comm _ (md t),
         ← mul_assoc, ← div_eq_mul_inv, le_div_iff₀ hP]
       set N := ‖k (Units.mk0 t h)‖
-      have hN : 0 ≤ N := norm_nonneg _
-      have a1 := abs_nonneg C1
-      have a2 := abs_nonneg C2
-      have h2p : (0 : ℝ) < 2 ^ (2 * dd 𝕜) := by positivity
       rcases le_total ‖t‖ 1 with hl | hl
       · have p1 : (1 + ‖t‖) ^ (2 * dd 𝕜) ≤ 2 ^ (2 * dd 𝕜) := pow_le_pow_left₀ (by positivity) (by linarith) _
         have n1 : N ≤ |C1| * md t := e1.trans (mul_le_mul_of_nonneg_right (le_abs_self _) hM.le)

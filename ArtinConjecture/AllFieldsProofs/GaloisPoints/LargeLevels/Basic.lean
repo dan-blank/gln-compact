@@ -207,7 +207,6 @@ theorem eq_smul_σ {η : F.G → ZMod p} (hm : ∀ g h, η (g * h) = η g + η h
   obtain ⟨c, hc, hs, hr, hz, -⟩ := F.exists_cyc
   have cm := (hc (wildLev F)).1
   let f : F.G →* Multiplicative (ZMod p) := .mk' (fun g => .ofAdd (η g)) hm
-  have hf : ∀ g, f g = .ofAdd (η g) := fun g => rfl
   let d : F.G →* Multiplicative ℤ_[p] := .mk' (fun g => .ofAdd (c g)) cm
   have same : ∀ g h, c g = c h → η g = η h := fun g h e => by
     have : c (g * h⁻¹) = 0 := by

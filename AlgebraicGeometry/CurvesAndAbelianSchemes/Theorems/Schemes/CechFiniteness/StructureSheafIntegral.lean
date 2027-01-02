@@ -385,14 +385,6 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
   have hp_proper : IsProper p := inferInstanceAs (IsProper (α ≫ pullback.fst _ _))
 
   have hψ_dom : IsDominant ψ.toImage := inferInstance
-  have hp_surj : Function.Surjective p := by
-    rw [← Set.range_eq_univ, ← (IsClosedMap.isClosed_range p.isClosedMap).closure_eq,
-      ← Set.univ_subset_iff, ← open_dense.closure_eq]
-    refine closure_mono ?_
-    have hr : Set.range U.ι ⊆ Set.range p := by
-      rw [← hψ_toImage_p]
-      exact Set.range_comp_subset_range (⇑(Scheme.Hom.toImage ψ).base) (⇑p.base)
-    simpa only [Scheme.Opens.range_ι] using hr
 
   have hU_red : IsReduced U.toScheme := inferInstance
   have hUV_irr : IsIrreducible (U : Set V) :=

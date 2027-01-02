@@ -357,7 +357,6 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
 lemma scale_le {A t d r R : ℝ} (hA : 0 ≤ A) (hr : 0 < r) (hR : 1 ≤ R) (hAt : A * t ≤ R) (ht : r < t) (hd : d ≤ r * r / R) :
     A * d ≤ r := by
-  have R0 : 0 < R := by linarith
   have h1 : A * r ≤ R := le_trans (mul_le_mul_of_nonneg_left ht.le hA) hAt
   have h2 : A * d ≤ A * (r * r / R) := mul_le_mul_of_nonneg_left hd hA
   have h3 : A * (r * r / R) = (A * r) * (r / R) := by ring
@@ -487,7 +486,6 @@ variable {F : Type} [NontriviallyNormedField F] [IsUltrametricDist F] [CompleteS
   {A : Type} [Field A] [Algebra F A] [FiniteDimensional F A] {q : ℕ} {ϖ : F}
 
 lemma spec_lt (h : IsNormUniformizer ϖ) {p : Aˣ} (hp0 : 0 < algebraNormValuation ϖ p) : spectralNorm F A p < 1 := by
-  have hn : Module.finrank F A ≠ 0 := Module.finrank_pos.ne'
   have e := spec_eq h p
   by_contra hc
   push Not at hc

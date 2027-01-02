@@ -40,7 +40,7 @@ theorem det_splitBlockSectionMatrix {n r j : ℕ} (hr : r ≤ j) (hj : j < n) (X
     split_ifs with h1 h2 h3 h4 h5
     all_goals first
       | rfl
-      | (exfalso; have := congrArg Fin.val h1; split_ifs at ha hb <;> omega)
+      | (exfalso; split_ifs at ha hb <;> omega)
       | (exfalso; split_ifs at ha hb <;> omega)
 
 

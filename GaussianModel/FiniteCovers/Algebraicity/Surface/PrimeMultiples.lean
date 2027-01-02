@@ -89,8 +89,7 @@ theorem ex_power (h0 : 0 ≤ h) (l : lo ≤ hi) (s : hi ≤ lo + log p) (m : h *
   · rw [bar_zero, C.K_zero one_pos, ex_of_le le_top]
   refine le_antisymm (of_pieces (Q := fun x y => ex v d (power C p a) (C.K 1 (bar h x y U)) ≤ 0) one_half_pos l (fun x y i j _ n => ?_)
     fun x y i j n e f => (k.ex_split h0 i j (n.trans s) (m.trans_le a1)).trans (add_nonpos e f)) (ex_nonneg ..)
-  have := k.lies.pos; have := sub_pos.2 m
-  refine (ex_mono k.lies.regular (b := (a - h * log p) * exp x * D.ord p v) (le.trans (by gcongr)) ..).trans ?_
+  have := k.lies.pos; refine (ex_mono k.lies.regular (b := (a - h * log p) * exp x * D.ord p v) (le.trans (by gcongr)) ..).trans ?_
   rw [ex_pos (by positivity), excess_eq_zero₂.2 ((k.chain a h x y U q ⟨j, by linarith⟩ ⟨m, a1⟩).le k.lies.regular (by positivity))]
 
 theorem near_K_band_power (a0 : 0 ≤ a) (a1 : a < 1) : Near v (fun ξ => C.K 1 (fullPeriodProfile p a ξ univ)) (power C p a) := by

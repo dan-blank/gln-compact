@@ -23,7 +23,7 @@ theorem conj_blockEmbed_eq_column_mul_blockEmbed (hm : St_mat) {K : Type} [Field
   obtain ⟨d, hd⟩ : ∃ d : Kˣ, d = Units.mk0 _ d0 := ⟨_, rfl⟩
   obtain ⟨p, hp⟩ : ∃ p : GL (Fin (m + 1)) K, p = (blockScalarDiagonal (m + 1) d)⁻¹ * x := ⟨_, rfl⟩
   have qp : IsUnipotentFromRow m p := fun a b ha _ => by
-    have ea : a = Fin.last m := Fin.ext (by have := a.isLt; simp; omega)
+    have ea : a = Fin.last m := Fin.ext (by simp; omega)
     subst ea
     rw [hp, Units.val_mul, UnitEntryDecomposition.scalar_inv_val, Matrix.smul_mul, Matrix.one_mul, Matrix.smul_apply, smul_eq_mul]
     by_cases hb : Fin.last m = b

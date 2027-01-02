@@ -211,7 +211,6 @@ theorem fin_emb {f : Fa K (∑ l, m l)} (hf : Fin' f) (i : Fin r) : Fin' (fun h 
 theorem ht_emb (i : Fin r) : ∃ A : ℝ, 1 ≤ A ∧ ∀ h : ArchimedeanGL₃ K (m i), ArchimedeanWhittakerTheory.ht (eI (m := m) i h) ≤ A * ArchimedeanWhittakerTheory.ht h := by
   obtain ⟨B, b1, hB⟩ := (ContinuousLinearMap.isBoundedLinearMap (BlockEmbeddingLinear (K := K) (m := m) i).toContinuousLinearMap).bound
   set c := ‖(C0 i : ArchimedeanMatrixAlgebra₂ K (∑ l, m l))‖ with hc
-  have b0 : 0 ≤ B := b1.le
   have c0 : 0 ≤ c := norm_nonneg _
   have key : ∀ h : ArchimedeanGL₃ K (m i), ‖rI (eI (m := m) i h)‖ ≤ c + B * ‖rI h‖ := fun h => by
     rw [rI_eI_eq]

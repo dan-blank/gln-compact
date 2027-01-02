@@ -425,7 +425,6 @@ theorem derivation_esr (hc : IsAdicComplete (maximalIdeal R) R) (hp : (p : R) �
   have hp1 : ‖(p : K)‖ ≤ 1 := hpK.le
   refine (norm_sub_le _ _).trans ?_
   rw [norm_mul, norm_mul, norm_mul, norm_mul, norm_pow, mul_add]
-  have hpn : 0 ≤ ‖(p : K)‖ ^ n := by positivity
   gcongr
   · calc ‖(p : K)‖ * ‖D _‖ ≤ 1 * C := mul_le_mul hp1 (hC _).2 (norm_nonneg _) zero_le_one
       _ = C := one_mul C

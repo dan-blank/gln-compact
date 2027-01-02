@@ -560,7 +560,6 @@ theorem cont_of {H : Subgroup G} {σ : G → BlockMatrix₃ m (OE E')} (hom : Is
   refine tendsto_pi_nhds.2 fun i => tendsto_pi_nhds.2 fun j => ?_
   rw [Metric.tendsto_nhds]; intro δ hδ
   set c : ℝ := (Fintype.card (Fin m ⊕ Fin m) : ℝ)
-  have hc : 0 ≤ c := Nat.cast_nonneg _
   obtain ⟨N, fdN, hN⟩ := hsm (δ / (c + 1)) (by positivity)
   have hopen : IsOpen ((fun g => g₀⁻¹ * g) ⁻¹' (Gal N : Set G)) :=
     (isOpen_Gal N).preimage (continuous_const.mul continuous_id)

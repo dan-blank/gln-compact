@@ -48,8 +48,7 @@ theorem d_proj {Φ : Sys R Γ I A} (v : Φ.Valid) (n : ℤ) (x : Φ.Ch) : d (pro
     unfold proj
     rw [Sys.scale_apply _ hd]
     rcases eq_or_ne ((s.length : ℤ) - 1) n with e | e
-    · have e' : (s.length : ℤ) - 1 - 1 = n - 1 := by omega
-      simp [e]
+    · simp [e]
     · have e' : (s.length : ℤ) - 1 - 1 ≠ n - 1 := fun k => e (by omega)
       simp [e, e']
   | add x y hx hy => simp only [map_add, hx, hy]

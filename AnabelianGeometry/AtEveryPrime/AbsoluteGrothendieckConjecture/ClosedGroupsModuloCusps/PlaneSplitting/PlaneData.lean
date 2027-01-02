@@ -45,7 +45,6 @@ theorem plane_data_of_polynomial_bound_atEveryPrime (hE : HolomorphicEigenvector
         MvPowerSeries.X 0 * onL io β (zA p (kos p δ r0 l0 j)) * onL io β (zA p (ρ 0 i)) = ∑ n, a n * w n i j := by
   have hio := hT.1
   have lin : DiscClassDeformation.Lin io β := fun i => (hT.2.2 i).2.1
-  have hβ := beta_add_of_lin io lin
   have inj : Function.Injective (ik : PS 1 CC → LeafSeriesFractionField 1 CC) := IsFractionRing.injective _ _
   let zz : ℕ → Fin R → LeafSeriesFractionField 1 CC := Nat.rec (fun i => ik (MvPowerSeries.X 0 * onL io β (zA p (kos p δ r0 l0 i))))
     fun _ z i => (sK 1 CC)⁻¹ * (EulerDerivationFractionField ![1, 0] (z i) + ∑ l, ik (onL io β (T i l)) * z l +

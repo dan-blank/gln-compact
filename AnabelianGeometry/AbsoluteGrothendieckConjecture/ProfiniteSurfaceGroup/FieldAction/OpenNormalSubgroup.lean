@@ -34,7 +34,6 @@ theorem ac_open (hπ : Continuous π) {A : Subgroup E} (hA : IsOpen (A : Set E))
   have : Finite (padicAbsGaloisGroup p ⧸ (subgroupGaloisProjection p π EU).range) := Subgroup.quotient_finite_of_isOpen _ ho
   have h2 : (subgroupGaloisProjection p π EU).range = EU.map (Γ.subtype.comp π) := by
     rw [subgroupGaloisProjection, ← MonoidHom.map_range, Subgroup.range_subtype]
-  have h3 : A.relIndex EU ≠ 0 := fun h => A.index_ne_zero_of_finite (Subgroup.index_eq_zero_of_relIndex_eq_zero h)
   have h4 : (A.map (Γ.subtype.comp π)).relIndex (EU.map (Γ.subtype.comp π)) ≠ 0 := by
     rw [Subgroup.relIndex_map_map]
     intro h

@@ -357,9 +357,6 @@ theorem exists_isAttachedAlmostEverywhere_of_racsdc (I : SpectralInputs) (hG : W
 theorem exW_strictAnti_of_antitone {n : ℕ} {a : Fin (n + 1) → ℤ} (h : Antitone a) : StrictAnti (exW a) := by
   intro i j hij
   have e := h hij.le
-  have hi := i.isLt
-  have hj := j.isLt
-  have : i.val < j.val := hij
   simp only [exW]
   omega
 
@@ -381,8 +378,6 @@ theorem reg_of {s : Prop} {N B n : ℕ} {a : Pl F} (v : UnitarySimilitudeShimura
 theorem sph_of_fix {Q : Cusp F (Fin (0 + 1))} {w : Pl F} (h : AutomorphicRepresentationsGL.Fixes (Q.loc w) (AutomorphicRepresentationsGL.Iw w (0 + 1))) : (Q.loc w).Sph := by
   obtain ⟨y, hy, hk⟩ := h
   refine ⟨y, hy, fun g hg => hk g (Subgroup.subset_closure ⟨hg, fun a b hab => ?_⟩)⟩
-  have ha := a.isLt
-  have : b.val < a.val := hab
   omega
 
 end NonPolarizableAndCovers.J.RegularWeightSphericalPlace

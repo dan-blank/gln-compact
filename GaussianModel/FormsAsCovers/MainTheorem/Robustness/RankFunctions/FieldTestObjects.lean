@@ -149,7 +149,6 @@ theorem le_of_splits (n : ℕ) (k : Deep X 𝒰 t D h a) (a0 : 0 ≤ a) (c0 : 0 
   have sz : size (h i) E ≤ x⁻¹ := one_div x ▸ (le_div_iff₀' x0).2 ((le_add_of_nonneg_left (thin_nonneg ..)).trans ((u x ⟨x0.le, x1⟩).trans bdd))
   have g : gauges (h i) b (2 * θ ·) E ≤ e := le_trans (sum_le_sum fun j _ => mul_le_mul_of_nonneg_left
     ((u _ ⟨(p j).le, by linarith [w.le j]⟩).trans ((good j).trans (one_mul _).ge)) (w.nonneg j)) sum
-  have := size_nonneg (h i) E
   have n0 := cost_twist_constant_pos d n
   let τ : Test (H i) := (cost d n)⁻¹ • t i ∘ₗ Products.Rough.shift (-(n • h i))
   have eq {Y : X.Over} (F : Y.Cx (H i)) : |value τ F| = (cost d n)⁻¹ * |value (t i) ((tw _ _ (-(n • h i))).obj F)| :=

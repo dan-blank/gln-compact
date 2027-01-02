@@ -30,8 +30,7 @@ theorem thin_le_of_le (nef : h ∈ (Y.all.rich H).nef) (le : v.1 ≤ g.1) (dom :
 
 theorem modulus_bound_of_le_smul {E : Y.Cx H} (f : HasModulus₂ h g (k * r.f ·) m E) (top : IsUnder X h g) (under : IsUnder X h v) (k1 : 1 ≤ k) (M1 : 1 ≤ M) (le : v.1 ≤ M • g.1) :
     HasModulus₂ h v ((1 + cost d 1) * k * M * r.f ·) m E := ⟨f.1, f.2, fun θ ⟨z, l⟩ => by
-  have := cost_twist_constant_pos d 1; have := f.pos; have M0 := one_pos.trans_le M1
-  obtain large | small := le_total 1 (M * θ)
+  have := cost_twist_constant_pos d 1; have := f.pos; obtain large | small := le_total 1 (M * θ)
   · grw [Long.thin_le_size top.top under ⟨z.le, l⟩, f.small, ← r.le z.le l, mul_assoc _ M, ← large, ← k1]; simp [mul_comm]
   have nef : h ∈ (Y.all.rich H).nef := (top.top (Y := Y)).nef
   have part {v} (u : IsUnder X h v) {x : ℝ} (z : 0 ≤ x) (l : x ≤ 1) : IsConvex (x • v).1 ∧ IsConvex (h - x • v).1 :=

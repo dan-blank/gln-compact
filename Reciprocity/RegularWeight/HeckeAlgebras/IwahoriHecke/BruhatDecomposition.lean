@@ -122,7 +122,6 @@ theorem decP {p : Gv v a} (hp : p ∈ TameTaylorWilesSystems.Par v (simpleTransp
       rw [Equiv.swap_apply_left, hc, zero_mul, sub_zero]
       exact hp'.2 _ _ (by simp only [simpleTranspositionBlocks]; split_ifs <;> omega)
     · rw [Equiv.swap_apply_of_ne_of_ne hi0 hi1, hcv0 i hi0, zero_mul, sub_zero]
-      have a0 : i.val ≠ j0.val := fun h => hi0 (Fin.ext h)
       have a1 : i.val ≠ j1.val := fun h => hi1 (Fin.ext h)
       exact hp'.2 _ _ (by simp only [simpleTranspositionBlocks]; split_ifs <;> omega)
 
@@ -345,8 +344,6 @@ theorem heckeOperator_one_eq_sum_doubleCosets {ι : Type} [Fintype ι] {K I : Su
     · rintro ⟨k, hk, rfl⟩
       obtain ⟨i, u, hu, v, hv, rfl⟩ := hc k hk
       exact ⟨i, u, hu, QuotientGroup.eq.2 (by
-        have := I.inv_mem hv
-        have := I.inv_mem this
         convert hv using 1; group)⟩
     · rintro ⟨i, u, hu, rfl⟩
       exact ⟨u * t i, K.mul_mem (hI hu) (ht i), by rw [mul_one]⟩
@@ -587,7 +584,6 @@ theorem b1 {k : GL (Fin a) F} (hk : k ∈ ParahoricUnitGroup w fun _ => 0) :
 theorem b2 {σ τ : Equiv.Perm (Fin a)} {u v u' v' : GL (Fin a) F} (hu : u ∈ StandardIwahori w a) (hv : v ∈ StandardIwahori w a)
     (hu' : u' ∈ StandardIwahori w a) (hv' : v' ∈ StandardIwahori w a) (e : u * pw σ * v = u' * pw τ * v') : σ = τ := by
   have hu2 : u'⁻¹ * u ∈ StandardIwahori w a := (StandardIwahori w a).mul_mem ((StandardIwahori w a).inv_mem hu') hu
-  have hv2 : v' * v⁻¹ ∈ StandardIwahori w a := (StandardIwahori w a).mul_mem hv' ((StandardIwahori w a).inv_mem hv)
   have e2 : u'⁻¹ * u * pw σ * (v * v'⁻¹)  = pw τ := by
     calc _ = u'⁻¹ * (u * pw σ * v) * v'⁻¹ := by group
       _ = _ := by rw [e]; group

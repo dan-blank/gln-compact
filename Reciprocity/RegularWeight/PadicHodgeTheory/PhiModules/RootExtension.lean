@@ -216,7 +216,6 @@ theorem norm_unit_pow [h : Sp R π m r] (n : ℕ) : ‖(π : R) ^ n‖ = (r ^ m)
   | succ n ih => rw [pow_succ, h.mul, ih, h.pi, pow_succ]
 
 theorem norm_unit_zpow [h : Sp R π m r] (q : ℤ) : ‖((π ^ q : Rˣ) : R)‖ = (r ^ m) ^ q := by
-  have h0 : (0 : ℝ) < r ^ m := pow_pos h.r0 m
   have key : ∀ n : ℕ, ‖((π ^ (n : ℤ) : Rˣ) : R)‖ = (r ^ m) ^ (n : ℤ) := fun n => by
     rw [zpow_natCast, zpow_natCast, Units.val_pow_eq_pow_val, norm_unit_pow π m r]
   obtain ⟨n, rfl | rfl⟩ := q.eq_nat_or_neg

@@ -331,7 +331,6 @@ theorem conj_low (k : ℕ) {l : GLv (Fin n) w} (hl : l ∈ AutomorphicRepresenta
     exact hp a b (by simp only [Pi.neg_apply, SimpleTraceFormula.Iw.mu, neg_neg]; exact_mod_cast h)
   · right
     refine ⟨_, SimpleTraceFormula.Iw.I_bd hl a b, ?_⟩
-    have hba : (b : ℕ) ≤ a := h
     show (if (a : ℕ) < k then (1 : ℤ) else 0) - (if (b : ℕ) < k then 1 else 0) + _ ≤ _
     split_ifs <;> omega
 end LowerTriangularConjugation

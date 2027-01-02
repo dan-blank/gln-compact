@@ -36,7 +36,6 @@ theorem h_ex {i} (k : π (x i.swap) = 1) (χ : A →* ℂ_[p]ˣ) : ∃ c ∈ Con
   let L : (A → ℤ_[p]) →+ ℂ_[p] := .mk' (fun α => ∑ a, zC p (α a) * χ a) fun α β => by simp [add_mul, Finset.sum_add_distrib]
   have cz : Continuous (zC p) := (AddMonoidHomClass.isometry_of_norm _ SenTheoryCharts.norm_zC₂).continuous
   have cL : Continuous L := by show Continuous fun α : _ → ℤ_[p] => ∑ a, zC p (α a) * χ a; fun_prop
-  have cR : Continuous L.rangeRestrict := cL.subtype_mk _
   have : CompactSpace L.range := isCompact_iff_compactSpace.1 (isCompact_range cL)
   obtain ⟨c, m, e⟩ := exists_cocycle_with_values₂ (ψ := ch π χ) (A := L.range) (by
     rintro v _ ⟨α, rfl⟩

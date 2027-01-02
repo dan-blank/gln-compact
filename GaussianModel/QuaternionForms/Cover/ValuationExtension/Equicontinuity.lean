@@ -91,7 +91,7 @@ theorem false_of_equicontinuous {ν : ℕ → ℝ} (pos : ∀ m, 0 < ν m) (one 
   · obtain ⟨m, b, c⟩ := (big.and (this.eventually_lt_const (show (0 : ℝ) < 1 / 32 by norm_num))).exists
     simp only [map_sum, map_smul, sub_zero] at c
     have k1 : (1 : ℝ) ≤ k m := Nat.one_le_cast.2 (Nat.pos_of_ne_zero fun e => by have := lo m; norm_num [e] at this)
-    have s : (k m - 1) * ‖τ (a m)‖ ^ 2 ≤ (k m - 1) * ν m ^ 2 := by have := sub_nonneg.2 k1; gcongr; simpa using le m
+    have s : (k m - 1) * ‖τ (a m)‖ ^ 2 ≤ (k m - 1) * ν m ^ 2 := by gcongr; simpa using le m
     have t : ν m / 4 ≤ rks 0 (τ (a m)) - 2 * (k m - 1) * ‖τ (a m)‖ ^ 2 := by nlinarith [hi m, pos m]
     nlinarith [l m, lo m, mul_le_mul_of_nonneg_left t (k m).cast_nonneg]
   · obtain ⟨W, w, h⟩ := eq _ (half_pos e)

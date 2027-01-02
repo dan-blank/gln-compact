@@ -128,7 +128,6 @@ theorem tau_tau (b : IwahoriBase Z KI v) (e : ClosureValuationRing v.P ≃+* Clo
 instance tau_iso (b : IwahoriBase Z KI v) (e : ClosureValuationRing v.P ≃+* ClosureValuationRing v.P) he : IsIso (baseTwistEndomorphism b e he) := by
   refine ⟨baseTwistEndomorphism b e.symm (symm_comp_toO e he), tau_tau b e he, ?_⟩
   have h := tau_tau b e.symm (symm_comp_toO e he)
-  have : e.symm.symm = e := rfl
   simpa using h
 def twBase (b : IwahoriBase Z KI v) (g : G) (hg : g ∈ loc k v.P) : EichlerShimuraIwahori.V.SemilinearAutomorphism b.X where
   σ := galoisLocalRingEquiv v.P (Subgroup.mem_inf.1 hg).1

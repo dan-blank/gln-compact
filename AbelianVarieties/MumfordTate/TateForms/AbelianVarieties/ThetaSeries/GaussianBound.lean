@@ -148,7 +148,6 @@ lemma gaussianWeightOneVariable_shift_le {H a a0 : ℝ} (hH : 1 ≤ H) (ha : |a 
   unfold gaussianWeightOneVariable
   rw [← Real.exp_add]
   apply Real.exp_le_exp.mpr
-  have hH0 : 0 < H := by linarith
   have hpi := Real.pi_pos
   have h1 : ((n : ℝ) + a0) ^ 2 ≤ 2 * ((n : ℝ) + a) ^ 2 + 2 * (a - a0) ^ 2 := by
     nlinarith [sq_nonneg ((n : ℝ) + a + (a - a0))]
@@ -166,19 +165,15 @@ lemma gaussianWeightOneVariable_shift_le {H a a0 : ℝ} (hH : 1 ≤ H) (ha : |a 
 
 lemma mul_exp_neg_le_exp_neg_half {H T : ℝ} (hH : 0 < H) (hT : 0 ≤ T) :
     T * Real.exp (-(Real.pi * T / (2 * H))) ≤ 4 * H / Real.pi * Real.exp (-(Real.pi * T / (4 * H))) := by
-  have hpi := Real.pi_pos
   have e1 : Real.pi * T / (2 * H) = Real.pi * T / (4 * H) + Real.pi * T / (4 * H) := by
     first | ring1 | (field_simp; ring1) | field_simp
   have e2 : T = 4 * H / Real.pi * (Real.pi * T / (4 * H)) := by field_simp
   set y := Real.pi * T / (4 * H) with hy
-  have hy0 : 0 ≤ y := by positivity
   rw [e1, neg_add, Real.exp_add]
   conv_lhs => rw [e2]
   have h1 : y * Real.exp (-y) ≤ 1 := by
     rw [Real.exp_neg, ← div_eq_mul_inv, div_le_one (Real.exp_pos _)]
     linarith [Real.add_one_le_exp y]
-  have hk : 0 ≤ 4 * H / Real.pi := by positivity
-  have hey : 0 ≤ Real.exp (-y) := (Real.exp_pos _).le
   calc 4 * H / Real.pi * y * (Real.exp (-y) * Real.exp (-y))
         = 4 * H / Real.pi * (y * Real.exp (-y)) * Real.exp (-y) := by ring
     _ ≤ 4 * H / Real.pi * 1 * Real.exp (-y) := by gcongr

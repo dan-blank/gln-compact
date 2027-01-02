@@ -21,11 +21,6 @@ theorem dyadic_real (u q0 A a p M1 x : ℝ) (hu : 1 ≤ u) (hq0 : 0 < q0) (hA : 
   have h2 : u ^ (-a) * u ^ p ≤ u⁻¹ := by
     rw [← Real.rpow_add hu0, ← Real.rpow_neg_one]
     exact Real.rpow_le_rpow_of_exponent_le hu (by linarith)
-  have p1 : 0 ≤ u ^ (-a) := Real.rpow_nonneg hu0.le _
-  have p2 : 0 ≤ q0 ^ (-a) := Real.rpow_nonneg hq0.le _
-  have p3 : 0 ≤ (2 : ℝ) ^ p := Real.rpow_nonneg (by norm_num) _
-  have p4 : 0 ≤ M1 ^ p := Real.rpow_nonneg hM1.le _
-  have p5 : 0 ≤ u ^ p := Real.rpow_nonneg hu0.le _
   calc u ^ (-a) * q0 ^ (-a) * (A * x ^ p) ≤ u ^ (-a) * q0 ^ (-a) * (A * (2 ^ p * u ^ p * M1 ^ p)) := by
         gcongr
     _ = A * 2 ^ p * M1 ^ p * q0 ^ (-a) * (u ^ (-a) * u ^ p) := by ring
@@ -86,11 +81,6 @@ theorem dyadic {ι : Type} (Q : ι → ℝ) (Z : Set ι) (b : ι → ℝ≥0∞)
     _ = ∑' m, ∑' t, I t m := ENNReal.tsum_comm
     _ ≤ ∑' m : ℕ, ENNReal.ofReal (A * 2 ^ p * max 1 q0 ^ p * q0 ^ (-a) * ((1 : ℝ) / 2) ^ m) := ENNReal.tsum_le_tsum step3
     _ = ENNReal.ofReal (2 * (A * 2 ^ p * max 1 q0 ^ p * q0 ^ (-a))) := by
-      have hK : 0 ≤ A * 2 ^ p * max 1 q0 ^ p * q0 ^ (-a) := by
-        have := Real.rpow_nonneg (le_of_lt hmaxOnePos) p
-        have := Real.rpow_nonneg hq0.le (-a)
-        have := Real.rpow_nonneg (show (0 : ℝ) ≤ 2 by norm_num) p
-        positivity
       rw [← ENNReal.ofReal_tsum_of_nonneg (fun m => by positivity)
         ((summable_geometric_two).mul_left _), tsum_mul_left, tsum_geometric_two, mul_comm]
 

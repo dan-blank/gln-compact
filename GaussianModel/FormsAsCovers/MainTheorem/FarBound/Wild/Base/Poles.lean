@@ -71,7 +71,7 @@ theorem hasPole_legs : ∀ D ∈ ({orders c (fast G), -orders c (fast G), -order
   refine ⟨|A|, fun p q => ?_⟩
   have a := key q.1; have b := key q.1.isFixed_fieldMirror; have neg := not_le.1 (mt (Period.Local.zeros_fieldAnomaly G q.1).2.2 q.2.choose_spec.z_pos.ne')
   rw [Chain.fieldMirror_z] at b
-  have := mul_nonneg (abs_nonneg A) (c p).z_nonneg; have := mul_nonneg (abs_nonneg A) (c p).mirror.z_nonneg
+  have := mul_nonneg (abs_nonneg A) (c p).mirror.z_nonneg
   obtain rfl | rfl | rfl := m <;> simp [val_anomalyExponent, val_fmirror_anomalyExponent] <;> linarith!
 
 theorem exists_equations (k : IsChains c) (d : ContDiff ℝ ∞ ψ) (s : HasCompactSupport ψ) :

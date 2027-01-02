@@ -172,7 +172,7 @@ theorem lb_of {b : G 𝕜 n} (hb : IsLowerTriangularGL₃ b) {g v : G 𝕜 (n + 
   change c < r at hrc
   show (g * v⁻¹).val c r = 0
   obtain ⟨c', rfl⟩ : ∃ c' : Fin n, c = c'.castSucc :=
-    ⟨⟨c.val, by have := r.isLt; have : c.val < r.val := hrc; omega⟩, rfl⟩
+    ⟨⟨c.val, by omega⟩, rfl⟩
   have h2 := congrFun (congrFun h1 c') r
   refine (show _ = _ from h2).trans ?_
   rw [Matrix.mul_apply]
@@ -493,7 +493,6 @@ theorem exists_unitary_diagonal_mul_of_lowerTriangular_mul {U : Set (G 𝕜 n)} 
     have : (k, v) ∈ {p : G 𝕜 n × G 𝕜 n | ¬ IsLowerTriangularGL₃ (p.1 * p.2⁻¹)} := hAB ⟨hA ⟨hk, hc⟩, hv⟩
     exact this (by simpa [e] using hb)
   obtain ⟨hd, u, hu, eu⟩ := hk'
-  have hn : ∀ a, ‖k.val a a‖ ≠ 0 := fun a => norm_ne_zero_iff.2 (hd a)
   refine ⟨fun a => ⟨k.val a a / (‖k.val a a‖ : 𝕜), ?_⟩, fun a => rfl, u, interior_subset hu, Units.ext ?_⟩
   · refine Unitary.mem_iff_star_mul_self.2 ?_
     rw [RCLike.star_def, map_div₀, RCLike.conj_ofReal, mul_comm]
@@ -780,7 +779,6 @@ def cfR : CF ℝ where
   qc := LocalHarmonicAnalysis.Lr.C.qcR
   add i j u v x hx := realChar_add i j u v hx
   sh i u x hx := by
-    have : ((|x| : ℝ) : ℂ) ≠ 0 := by simpa using hx
     simp [chR, ab]
   nm i x hx := by rw [chR_norm i 0 hx]; simp
   ms := measurable_chR

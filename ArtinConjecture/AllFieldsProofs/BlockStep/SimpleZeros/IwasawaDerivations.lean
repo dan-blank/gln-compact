@@ -255,8 +255,6 @@ theorem coeff_of_hasExpansion {B : Type} [CommRing B] {r : MvPowerSeries (Fin 1 
     (h : Expansion.HasExpansion constantCoeff r (fun i => X (Sum.inl i)) (fun i => X (Sum.inr i)) d) :
     constantCoeff r = 0 ∧ coeff (Finsupp.single (Sum.inl 0) 1) r = d Finset.univ := by
   obtain ⟨s, c, hs, hsr, hc⟩ := h
-  have hne : ∀ k : Fin 1 ⊕ Fin 1, (Finsupp.single k 1 : Fin 1 ⊕ Fin 1 →₀ ℕ) ≠ 0 :=
-    fun k => Finsupp.single_ne_zero.2 one_ne_zero
   have m_univ : Expansion.mono (fun i : Fin 1 => (X (Sum.inl i) : MvPowerSeries (Fin 1 ⊕ Fin 1) B))
       (fun i => X (Sum.inr i)) Finset.univ = X (Sum.inl 0) := by
     rw [Expansion.mono, Finset.compl_univ, Finset.prod_empty, mul_one, Fin.prod_univ_one]

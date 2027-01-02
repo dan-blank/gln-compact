@@ -13,7 +13,6 @@ theorem exists_ringHom_norm_pow_approximating (hLR0 : TiltOfIsometryIsRingHom) {
   obtain ⟨⟨hUl, -, hNsh, hNfl, -⟩, hiv1, hiv2⟩ := htt
   have _u : IsUltrametricDist B := hUl.1
   have hl : l.Prime := Fact.out
-  have hρ0 : 0 < ρ := lt_of_lt_of_le (inv_pos.2 (by exact_mod_cast hl.pos)) hρl
   have hq0 : l ^ m ≠ 0 := (pow_pos hl.pos m).ne'
   refine ⟨(iterateFrobenius B l m).comp T0, fun x => ?_, fun x hx => ?_⟩
   · simp only [RingHom.comp_apply, iterateFrobenius_def, norm_pow, hT0n]

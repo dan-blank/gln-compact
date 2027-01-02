@@ -21,7 +21,6 @@ theorem unif_ex (v : Pl k) : ∃ ϖ, Unif v ϖ := by
 theorem ex_nrm (Bs : AdeleComponentProperties k) (v : Pl k) (j : ℤ) : ∃ a : v.adicCompletion k, a ≠ 0 ∧ ‖a‖ = (q v : ℝ) ^ j := by
   obtain ⟨ϖ, hϖ⟩ := unif_ex v
   have h1 : ‖ϖ.val‖ = (q v : ℝ) ^ (-1 : ℤ) := ((Bs.nrm v ϖ.val).2.1 1).1 hϖ
-  have hq := q_gt v
   refine ⟨ϖ.val ^ (-j), zpow_ne_zero _ ϖ.ne_zero, ?_⟩
   rw [norm_zpow, h1, ← _root_.zpow_mul]; congr 1; ring
 
@@ -50,8 +49,6 @@ theorem stab [ProperSpace (v.adicCompletion k)] (Bs : AdeleComponentProperties k
   have hqc : (q v : ℂ) ≠ 0 := by exact_mod_cast hq0.ne'
   have hb : ∀ j : ℤ, {y : v.adicCompletion k | ‖y‖ ≤ (q v : ℝ) ^ j} = Metric.closedBall 0 ((q v : ℝ) ^ j) := fun j => by
     ext z; simp
-  have hbm : ∀ j : ℤ, MeasurableSet {y : v.adicCompletion k | ‖y‖ ≤ (q v : ℝ) ^ j} := fun j => by
-    rw [hb]; exact Metric.isClosed_closedBall.measurableSet
   have hsm : ∀ j : ℤ, MeasurableSet {y : v.adicCompletion k | ‖y‖ = (q v : ℝ) ^ j} := fun j =>
     (isClosed_eq continuous_norm continuous_const).measurableSet
   have hbi : ∀ j : ℤ, IntegrableOn G {y : v.adicCompletion k | ‖y‖ ≤ (q v : ℝ) ^ j} μ := fun j => by

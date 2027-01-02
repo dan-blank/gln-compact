@@ -281,7 +281,7 @@ theorem unipotent_mul_emb_castSucc_castSucc {A : Type} [CommRing A] (g : GL (Fin
   rw [one_apply_ne (by simp [Fin.ext_iff]; omega), mul_zero]
 theorem xk_mem_rowGrp (ξ : Fin n → K) : xk (Nat.lt_succ_self n) ξ ∈ rowGrp (n + 1) j K := fun a b _ hb => by
   show (xk _ ξ).val a b = _
-  rw [xk_val_eq_xM, xM_apply_eq_dite, dif_neg (by rintro ⟨h1, h2⟩; have : b.val ≤ a.val := hb; omega), one_apply]
+  rw [xk_val_eq_xM, xM_apply_eq_dite, dif_neg (by rintro ⟨h1, h2⟩; omega), one_apply]
   simp only [eq_comm]
 theorem uu_rv_eq_ratG_xk (ξ : Fin n → K) : uu (rv ξ) = rationalToAdelicGL₄ K _ (xk (Nat.lt_succ_self n) ξ) := isClosedEmbedding_jG.injective (by
   rw [adelicMatrix_unipotentColumn, LocalHarmonicAnalysis.FlathNumberField.adelicEmbedding_rational_eq_map, map_xk]; rfl)

@@ -67,7 +67,6 @@ theorem _root_.FormsAsCovers.Hall.Relation.splits {u : J → A → R} (r : Relat
     simp [sum_mul_sum, mul_assoc, (c _ _).left_comm, (r.idem s).mul_eq]
   obtain ⟨F, f⟩ : ∃ F : Bool → R, ∀ s, F s = ∑ a, τ a * r.q s a := ⟨_, fun _ => rfl⟩
   obtain ⟨G, g⟩ : ∃ G : Bool → R, ∀ s, G s = ∑ a, ↑(τ a)⁻¹ * r.q s a := ⟨_, fun _ => rfl⟩
-  have fg (s) : F s * G s = ∑ a, r.q s a := by rw [f, g, mix _ _ _ (ci s)]; simp
   have gf (s) : G s * F s = ∑ a, r.q s a := by rw [f, g, mix _ _ _ (cq s)]; simp
   have fp (s) : F s * ∑ a, r.q s a = F s := by simpa [f] using mix s (τ ·) 1 (by simp)
   have fz (s l) : F s * ∑ a, u l a * r.q s a = z l * F s := by

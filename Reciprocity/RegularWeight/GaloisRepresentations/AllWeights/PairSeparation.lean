@@ -933,7 +933,6 @@ theorem universalResultant_ne_zero₂ {m : ℕ} {K : Type} [Field K] (hm : 0 < m
     rw [hpP, hpM, Units.val_zpow_eq_zpow_val, zc _ hq m hm]
     exact hres
   intro s t h
-  have := hα s
   have := hα' t
   apply h1 s t
   rw [z1 _ hq]

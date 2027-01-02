@@ -159,7 +159,6 @@ theorem eps_row {M : ExteriorAlgebraEndMatrix ι} (i : ι) (h : ∀ P Q, P ≠ F
     have := Finset.card_le_univ P
     simp_all
 theorem eps_tt (i j : ι) (h : i ≠ j) : (eps ℝ j)ᵀ * eps ℝ j * eps ℝ i = eps ℝ i * ((eps ℝ j)ᵀ * eps ℝ j) := by
-  have a := eps_ac i j
   have b : (eps ℝ j)ᵀ * eps ℝ i = -(eps ℝ i * (eps ℝ j)ᵀ) := by
     have := eps_iota (R := ℝ) i j; rw [if_neg h] at this; exact eq_neg_of_add_eq_zero_right this
   rw [mul_assoc, eps_ac j i, mul_neg, ← mul_assoc, b]; simp [mul_assoc]

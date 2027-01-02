@@ -60,7 +60,6 @@ private theorem sz_step (hJ : 6 ≤ s.J) (k : ℕ) : 2 * (s.sz n 10 k : ℝ) * s
   have hY : 0 ≤ s.J ^ 45 := by positivity
   have h25 : 6 ≤ s.J ^ 15 := hJ.trans (le_self_pow₀ hJ1 (by norm_num))
   have h1 : 6 * ((s.base n 10 : ℝ) ^ k * s.J ^ 45) ≤ (s.base n 10 : ℝ) ^ k * s.base n 10 := by
-    have : s.J ^ 60 = s.J ^ 45 * s.J ^ 15 := by rw [← pow_add]
     nlinarith [mul_le_mul_of_nonneg_left hB (by linarith : (0 : ℝ) ≤ (s.base n 10 : ℝ) ^ k),
       mul_le_mul_of_nonneg_left h25 (mul_nonneg (by linarith : (0 : ℝ) ≤ (s.base n 10 : ℝ) ^ k) hY)]
   have h2 : s.J ^ 45 ≤ (s.base n 10 : ℝ) ^ k * s.J ^ 45 := by nlinarith

@@ -39,8 +39,8 @@ def shY {n r j : ℕ} (H : IsLevelReductionRange n r j) (s : Fin (n - j) → Q.x
       have := p.2; simp only [Fin.lt_def] at this ⊢; omega⟩ * s ⟨p.1.2.val - (j - r), by have := p.1.2.isLt; omega⟩
     else 0)
 def YkM {n r j : ℕ} (H : IsLevelReductionRange n r j) (yk : QL.TYk n r j → Q.x.K) : Matrix (Fin (n - j)) (Fin (n - j)) Q.x.K :=
-  fun a b => if h : a.val < b.val then yk ⟨(⟨j - r + a.val, by have := a.isLt; omega⟩, ⟨j - r + b.val, by
-    have := b.isLt; omega⟩), by simp only [Fin.lt_def]; omega⟩ else 0
+  fun a b => if h : a.val < b.val then yk ⟨(⟨j - r + a.val, by omega⟩, ⟨j - r + b.val, by
+    omega⟩), by simp only [Fin.lt_def]; omega⟩ else 0
 def y2F {n r j : ℕ} (ξ y : Fin r → Q.x.K) (t : Fin (n - j) → Q.x.K) : Fin r → Q.x.K := fun c =>
   y c - ξ c - (if c.val + 1 = j + r - n then 2 * Q.dv else 0) +
     (if h : j + r - n ≤ c.val then 2 * Q.dv * t ⟨c.val - (j + r - n), by omega⟩ else 0)

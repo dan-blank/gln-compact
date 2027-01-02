@@ -236,7 +236,6 @@ theorem A.setup_exists (hC : G.DiscreteLogarithmsExist) : A.LiftingSetupExists :
   have fK : FiniteDimensional ℚ F := inferInstance
   have hF : kp F ≤ F := cm.le
   have big : 11 < l := lrg.1
-  have pl : l.Prime := Fact.out
   obtain ⟨E, le, fE, ovr, eig, lar, hz⟩ := field2 fK t.rep (PlaceRepresentativeSet l F D) E₁ f₁
   have out : ∀ {P : Ideal Zb}, P.IsMaximal → (GreenbergWilesCohomology.Out F (PlaceRepresentativeSet l F D) P ↔ P ∉ U ∧ (l : Zb) ∉ P) :=
     fun hP => out_iff hF lv und hP

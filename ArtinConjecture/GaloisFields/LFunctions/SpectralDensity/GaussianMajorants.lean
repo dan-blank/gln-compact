@@ -25,7 +25,6 @@ theorem poly_exp_mul_gaussian_le (δ M N : ℝ) (hδ : 0 < δ) (hM : 0 ≤ M) (h
   set K := δ * M ^ 2 / 4 + 2 * M / δ + a ^ 2 / δ
   refine ⟨Real.exp K, (Real.exp_pos _).le, fun s => ?_⟩
   set x := |s|
-  have hx : 0 ≤ x := abs_nonneg s
   have hx2 : x ^ 2 = s ^ 2 := sq_abs s
   have h1 : (1 + x) ^ N ≤ Real.exp (N * x) := by
     rw [← Real.exp_log (by positivity : 0 < 1 + x), ← Real.exp_mul, mul_comm]

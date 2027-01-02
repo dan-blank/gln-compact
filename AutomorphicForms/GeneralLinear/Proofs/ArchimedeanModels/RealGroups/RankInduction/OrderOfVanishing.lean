@@ -76,7 +76,6 @@ theorem main : GeneralLinearForms.ArchimedeanWhittakerIntegrals.ModulusCharacter
   have hJa : Integrable (J a) μ := (hH.eq i v a (by simpa using ha1)).1
   have hJb : Integrable (J b) μ := (hH.eq i v b (by simp; linarith)).1
   set C₀ : ℝ := ∫ t, (‖J a t‖ + ‖J b t‖) ∂μ with hC₀
-  have hC₀0 : 0 ≤ C₀ := integral_nonneg fun t => by positivity
   have hMe : ∀ w : ℂ, a ≤ w.re → w.re ≤ b → ‖DiagonalMellinTransform μ R ℓ z v.val (i, w)‖ ≤ C₀ := by
     intro w h1 h2
     show ‖∫ t, J w t ∂μ‖ ≤ C₀

@@ -95,7 +95,6 @@ theorem pt_fg {n : ℕ} (bt : X.H → X.H [⋀^Fin n]→L[ℝ] ℂ) {k2 : ℝ}
   · rw [hz, zero_mul, norm_zero]
     have h := hk2 R hR y hy
     have : 0 ≤ k2 / R * G n ‖y‖ := (mul_nonneg (norm_nonneg _) (norm_nonneg _)).trans h
-    have hG := G_nonneg n (norm_nonneg y)
     nlinarith [mul_nonneg (mul_nonneg this hW) (norm_nonneg u)]
   have hyc : y ∈ X.cone := by
     by_contra hc
@@ -239,8 +238,6 @@ theorem eucl : Integrable (X.cone.indicator fun x => extDeriv bt x fun i => X.e 
       _ = _ := by ring
   have hF : Integrable F := Integrable.mono' (hGi.const_mul ((n + 1) * k1 * P)) hFm
     (hne.mono fun y hy => hFb y hy)
-  have key : ∀ (k : ℕ) (z : ℂ), ‖(-1 : ℤ) ^ k • z‖ = ‖z‖ := fun k z => by
-    rcases neg_one_pow_eq_or ℤ k with h | h <;> simp [h]
   set B := ∑ i : Fin (n + 1), k2 * (∏ j, ‖i.removeNth v j‖) * ‖v i‖ * ∫ y : X.H, G n ‖y‖
   have hI : ∀ R : ℝ, 0 < R → ‖∫ y, F y * (kap X R y : ℂ)‖ ≤ B / R := by
     intro R hR

@@ -18,7 +18,6 @@ theorem split_den {K0 : Type} [Field K0] (D : Subring K0) [IsNoetherianRing D]
       LinearMap.id = ∑ j, (π j).smulRight (z j) + d0 ∘ₗ σ + τ ∘ₗ d1 ∧
       c0 ∈ D ∧ c0 ≠ 0 ∧ ∀ T j l, c0 * π j (Φ T (z l)) ∈ D := by
   classical
-  have hB : ∀ u, d1 (d0 u) = 0 := fun u => LinearMap.congr_fun h01 u
   let Z := LinearMap.ker d1
   let B : Submodule K0 Z := (LinearMap.range d0).comap Z.subtype
   let H := Z ⧸ B

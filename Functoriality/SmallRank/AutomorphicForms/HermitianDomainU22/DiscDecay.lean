@@ -15,7 +15,6 @@ lemma locInv_self (z₀ q₀ : ℂ) (hq₀ : q₀ ≠ 0) : locInv z₀ q₀ q₀
 
 lemma qParam_locInv {z₀ q₀ q : ℂ} (h0 : Periodic.qParam 1 z₀ = q₀) (hq₀ : q₀ ≠ 0) (hq : q ≠ 0) :
     Periodic.qParam 1 (locInv z₀ q₀ q) = q := by
-  have hpi : (2 * (Real.pi : ℂ) * I) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]
   unfold Periodic.qParam at *
   have e : 2 * (Real.pi : ℂ) * I * locInv z₀ q₀ q / ((1 : ℝ) : ℂ) =
       2 * Real.pi * I * z₀ / ((1 : ℝ) : ℂ) + log (q / q₀) := by
@@ -662,7 +661,6 @@ lemma eventually_one_le_det_klingen {ζ : ℕ → PlacewiseMatrixTwo F} {z : Inf
   filter_upwards [h1, h2] with m a1 a2
   obtain ⟨b1, b2, -⟩ := hC m w
   rw [det_re]
-  have hC0 : 0 ≤ C := (norm_nonneg _).trans b1
   have hn : Complex.normSq (ζ m w 0 1 + star (ζ m w 1 0)) ≤ (2 * C) ^ 2 := by
     rw [Complex.normSq_eq_norm_sq]
     have : ‖ζ m w 0 1 + star (ζ m w 1 0)‖ ≤ 2 * C := by
@@ -1341,8 +1339,6 @@ theorem exists_not_tendsto_zero_of_lower_bound (hA : Arith Γ Λ n) {M K : ℕ} 
     exact pow_le_pow_left₀ (DiscMaximumDecay.peterssonFactor_pos_of_isNeg₂ (MajorantStandardSequence.std_neg (linePoint_mem_domain hp hδ him))).le h1 K
   have a4 := mul_le_mul a2 a3 (pow_nonneg (DiscMaximumDecay.peterssonFactor_pos_of_isNeg₂ (hneg _ him)).le K) (by positivity)
   have a5 := ht i
-  have a6 : Mi i ^ 2 * Real.exp (-t) * (C ^ K * t ^ (d * K)) =
-      Mi i ^ 2 * C ^ K * (t ^ (d * K) * Real.exp (-t)) := by ring
   unfold szF at hi
   linarith
 
@@ -1407,7 +1403,6 @@ theorem exists_family_of_series_products (F : Type) [Field F] [NumberField F] [I
   have hz : ‖poincareEisenstein Γ (idx i).1.1 (idx i).1.2 Z ^ (K / (idx i).1.2)‖ = 0 := norm_eq_zero.2 h0
   have hi' : (min c 1) ^ K ≤ ‖poincareEisenstein Γ (idx i).1.1 (idx i).1.2 Z ^ (K / (idx i).1.2)‖ ^ 2 * petF Z ^ K := hi
   rw [hz] at hi'
-  have : (0 : ℝ) ^ 2 * petF Z ^ K = 0 := by simp
   linarith
 
 end UniformisedCompactification

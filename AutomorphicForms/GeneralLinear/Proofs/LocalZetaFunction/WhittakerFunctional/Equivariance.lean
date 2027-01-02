@@ -15,8 +15,7 @@ theorem inNr {v : Pl k} (hq : 1 < q v) (y : GL (Fin n) (v.adicCompletion k)) (hy
   have h1 : ‖y.val a b‖ ≤ ∑ a : Fin n, ∑ b : Fin n, ‖y.val a b‖ :=
     (Finset.single_le_sum (f := fun b => ‖y.val a b‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ b)).trans
       (Finset.single_le_sum (f := fun a => ∑ b : Fin n, ‖y.val a b‖) (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _) (Finset.mem_univ a))
-  have hab' : (1 : ℤ) ≤ (b.val : ℤ) - a.val := by have : a.val < b.val := hab; omega
-  have hr0 : (0 : ℤ) ≤ r := le_trans (Int.natCast_nonneg N) hr
+  have hab' : (1 : ℤ) ≤ (b.val : ℤ) - a.val := by omega
   have h2 : (N : ℤ) ≤ r * ((b.val : ℤ) - a.val) := by nlinarith
   calc ‖y.val a b‖ ≤ q v ^ N := h1.trans hN.le
     _ = q v ^ (N : ℤ) := (zpow_natCast _ _).symm

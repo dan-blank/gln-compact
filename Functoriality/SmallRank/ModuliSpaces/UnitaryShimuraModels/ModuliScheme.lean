@@ -735,7 +735,7 @@ theorem heckeFullLevel_of_hypotheses (bcE : AbelianSchemeBaseChangeExists) (bcH 
   have hc₂ : 0 < c.num.natAbs := Int.natAbs_pos.2 (Rat.num_ne_zero.2 hc0.ne')
   have he : ((m ^ 2 * c.den : ℕ) : ℚ) * c = m ^ 2 * (c.num.natAbs : ℕ) := by
     rw [Nat.cast_natAbs, abs_of_pos (Rat.num_pos.2 hc0), ← Rat.mul_den_eq_num]; push_cast; ring
-  refine ⟨m ^ 2 * c.den * (n₀ * (j.n * j.m * m)), by have := c.den_pos; have := j.hm; positivity, ?_⟩
+  refine ⟨m ^ 2 * c.den * (n₀ * (j.n * j.m * m)), by have := j.hm; positivity, ?_⟩
   intro M hM hd K _ _ s₀ S S' hs₀ hp
   have hd' : n₀ * (j.n * j.m * m) ∣ M := (Dvd.intro_left _ rfl).trans hd
   let P : Par (i.full M hM) j :=

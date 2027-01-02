@@ -50,7 +50,6 @@ theorem main : ConverseTheoremPreliminaries.St_base → SymmetricFunctions.Local
   obtain ⟨sΞ, pΞ, rΞ⟩ := coRel hB.cmp hB.mat hB.dif hfac h5 hC hi ((-c : ℤ) : k) S (unramified_sign_of_unramified_one hU hc2) u hu ϖ hϖ b b0 v hv qv sb
   have hq := q_pos hB.bas u ϖ hϖ
   have hm := hB.mat
-  have C := hB.cmp k m
   obtain ⟨d, hd', hd⟩ : ∃ d : ℝ, d = (((m + 1 : ℕ) : ℝ) - m) / 2 ∧ d = 1 / 2 := ⟨_, rfl, by push_cast; ring⟩
   refine ⟨ϖ, fun l => sΦ (padWithZeros (m + 1) l) / (√(q u) : ℂ) ^ twoRhoPairing (padWithZeros (m + 1) l) * (sΞ l / (√(q u) : ℂ) ^ twoRhoPairing l), hϖ,
     fun g l hg => apply_localDiagonal_mul_eq_const_mul hB.cmp hm u (fun h => sh (up m.le_succ h) * co ((-c : ℤ) : k) 0 v h) (fun y g hy => ?_) _ _

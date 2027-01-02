@@ -91,7 +91,6 @@ theorem constantExtension_fixed_elements : ConstantExtensionFixedElements k k' :
   have hy0 : y ≠ 0 := fun e => hne ⟨0, by rw [map_zero, e]⟩
   let B := Module.Basis.ofVectorSpace k K
   let L : K →ₗ[k] U := (LinearMap.mulLeft k y).comp J'.toLinearMap
-  have hL : ∀ z, L z = y * J z := fun _ => rfl
   have hli : LinearIndependent k (Sum.elim (fun i => J (B i)) fun i => y * J (B i)) := by
     refine linearIndependent_sum.2 ⟨B.linearIndependent.map' J'.toLinearMap (LinearMap.ker_eq_bot.2 J.injective),
       B.linearIndependent.map' L (LinearMap.ker_eq_bot.2 fun u v e => J.injective (mul_left_cancel₀ hy0 e)), ?_⟩

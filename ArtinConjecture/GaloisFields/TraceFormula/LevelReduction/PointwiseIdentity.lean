@@ -39,8 +39,6 @@ theorem point (h : j - 1 + r - n + 1 + 1 = j + r - n + 1) (U : QL.Tri (j - 1 + r
       (Q.D.ψ (-(∑ i, y.1 i * firstColumn Q q₁.2.2.1.2 i) + ∑ i, (y.1 i - lastRow Q q₁.1 i -
           (if i.val + 1 = j + r - n then 2 * Q.dv else 0) +
         (if h : j + r - n ≤ i.val then 2 * Q.dv * y.2 ⟨i.val - (j + r - n), by omega⟩ else 0)) * firstColumn Q q₁.2.2.2.2 i) : ℂ)) := by
-  have H' := H
-  obtain ⟨h2r, hrj, hjn, hl⟩ := H'
   obtain ⟨X, yd, ⟨yk₁, Z₁⟩, yk₂, Z₂⟩ := q₁
   obtain ⟨y₁, t⟩ := y
   rw [pt_eq H]

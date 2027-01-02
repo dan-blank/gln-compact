@@ -1630,7 +1630,6 @@ theorem exists_weilSmul_eq_of_riemannIndexFormula
   have hg0 : (0 : ℤ) ≤ (genus K F : ℤ) := Int.natCast_nonneg _
   have habs0 : (0 : ℤ) ≤ |Divisor.degree W| := abs_nonneg _
   have habsW : -|Divisor.degree W| ≤ Divisor.degree W := neg_abs_le _
-  have habsW' : Divisor.degree W ≤ |Divisor.degree W| := le_abs_self _
 
   have hn_ge : 3 * (genus K F : ℤ) + 2 * |Divisor.degree W| + 4 ≤ (n : ℤ) := by
     rw [hn]; push_cast [Int.natCast_natAbs]; ring_nf; omega
@@ -1763,8 +1762,6 @@ theorem exists_weilSmul_eq_of_genusReached
   have habsγ : -(|γ|) ≤ γ ∧ γ ≤ |γ| := ⟨neg_abs_le _, le_abs_self _⟩
   have habsW : -|Divisor.degree W| ≤ Divisor.degree W ∧
       Divisor.degree W ≤ |Divisor.degree W| := ⟨neg_abs_le _, le_abs_self _⟩
-  have hn_ge : 3 * |γ| + 2 * |Divisor.degree W| + 4 ≤ (n : ℤ) := by
-    rw [hn]; push_cast [Int.natCast_natAbs]; ring_nf; omega
   have hndegP : (n : ℤ) ≤ (n : ℤ) * (P.deg : ℤ) := by nlinarith [Int.natCast_nonneg n]
 
   have hellD : ell D = 0 := ell_eq_zero_of_degree_neg (by rw [hdegD]; nlinarith)
@@ -2371,8 +2368,6 @@ theorem ell_nsmul_poleDivisor_ge [IsCurveOver K F]
   have hcard := hg.fintype_card_le_finrank
   rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin] at hcard
   have hZ : ((m - P.c + 1) * P.n : ℤ) ≤ (ell (m • P.B) : ℤ) := by exact_mod_cast hcard
-  have heq : (((m - P.c + 1 : ℕ) : ℤ) * P.n : ℤ) = (P.n : ℤ) * ((m : ℤ) - P.c + 1) := by
-    rw [Nat.cast_add, Nat.cast_sub hm, Nat.cast_one]; ring
   linarith
 
 theorem degree_nsmul_sub_ell_le [IsCurveOver K F]

@@ -17,8 +17,7 @@ theorem map_ratio {R R' : Type} [CommRing R] [CommRing R'] (P : GPt F n R) (f : 
 theorem map_slope {R R' : Type} [CommRing R] [CommRing R'] (P : GPt F n R) (f : R →+* R') (i l : Fin (n + 1)) :
     (P.map f).slope b i l = f ∘ P.slope b i l := by
   funext w
-  have hη (a) : (P.map f).η w a = f (P.η w a) := rfl
-  simp [GPt.slope, GPt.ratio, hη, map_sum]
+  simp [GPt.slope, GPt.ratio, map_sum]
 
 theorem ratio_one {A R : Type} [CommRing A] [CommRing R] [Algebra A R] {P : GPt F n R} (h : IsFlagged S A P)
     (i l : Fin (n + 1)) : P.ratio i l 1 = 1 := by

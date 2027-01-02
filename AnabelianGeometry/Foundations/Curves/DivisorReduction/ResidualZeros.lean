@@ -68,7 +68,6 @@ theorem mul_mul_inv_mem_riemannRochSpace (hF : B.IsFunField Ω C.F) (hΩ : IsAlg
       simp only [if_true] at e2
       omega
     · simp only [if_neg hVx] at e2
-      have := hA V hVP
       omega
 
 end Cv

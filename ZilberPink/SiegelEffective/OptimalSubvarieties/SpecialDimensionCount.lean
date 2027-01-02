@@ -81,7 +81,6 @@ theorem exists_proj (specialDomainsAdmissible₃ : SpecialDomainsAdmissible) (hL
   have hp : IsProj 𝔥 N v := ⟨hD.1, hv⟩
   refine ⟨v, hp, (hL13 g 𝔥 N v τ hnor hp τ hA.1).2 hnor, fun a b => (hb a b).trans ?_⟩
   have hN : (N : ℝ) ≤ T := by exact_mod_cast hNT
-  have hN0 : (0 : ℝ) ≤ N := N.cast_nonneg
   have h2 : (N : ℝ) ^ 2 ≤ (T : ℝ) ^ 2 := by gcongr
   calc C * (N : ℝ) ^ 2 ≤ K * (N : ℝ) ^ 2 := by gcongr
     _ ≤ K * (T : ℝ) ^ 2 := by gcongr

@@ -137,7 +137,6 @@ noncomputable section
 namespace NonPolarizableAndCovers.HeckeMultiplicativity
 theorem antitone_fundamentalCoweight (N k : ℕ) : Antitone (fundamentalCoweight N k) := fun i j hij => by
   unfold fundamentalCoweight
-  have : (i : ℕ) ≤ j := hij
   split_ifs <;> omega
 theorem exists_eq_fundamentalCoweight_of_zero_or_one {N : ℕ} (χ : Fin N → ℤ) (ha : Antitone χ) (h01 : ∀ i, χ i = 0 ∨ χ i = 1) : ∃ k ≤ N, χ = fundamentalCoweight N k := by
   have ex : ∃ j : ℕ, j = N ∨ ∃ h : j < N, χ ⟨j, h⟩ = 0 := ⟨N, .inl rfl⟩
@@ -776,7 +775,6 @@ theorem dom_dd_and_bt_factorization {S T : Finset (Pl k)} (hPl : IwahoriPlaceSet
       funext i
       simp only [localComponentTuple_apply, map_mul, Pi.mul_apply, dd, dif_pos hu]
 theorem antitone_natCast_sub_fin : Antitone fun j : Fin (n + 1) => (n : ℤ) - j := fun a b h => by
-  have : (a : ℕ) ≤ b := h
   simp only; omega
 theorem av_diag_le_uniformizer_mul {S T : Finset (Pl k)} (hT : ∀ i, cP (w i) ∉ T) (h2 : ∀ i x, ‖e i x‖ < 1 ↔ ‖x‖ < 1) (π : ℂ)
     (hπ : ∀ i, ‖e i (SymplecticTransfer.unif (w i)).val‖ ≤ av ι π) (i₀ : AutomorphicRepresentationsGL.CP k) {w₀ : Pl k} (hw0 : w i₀ = w₀) (w0T : w₀ ∈ T)
@@ -790,7 +788,6 @@ theorem av_diag_le_uniformizer_mul {S T : Finset (Pl k)} (hT : ∀ i, cP (w i) �
   have r1 : ‖e i₀ (SymplecticTransfer.unif (w i₀)).val‖ < 1 := (h2 i₀ _).2 (by rw [SymplecticTransfer.norm_unif]; exact SymplecticTransfer.inv_residueCard_lt_one₂ _)
   rw [ed, mp_tmu_eq_diagonal]
   simp only [Matrix.diagonal_apply_eq, map_zpow₀, av_uniformizer_eq_norm]
-  have hc : (c : ℕ) < c' := h
   calc ‖e i₀ (SymplecticTransfer.unif (w i₀)).val‖ ^ ((n : ℤ) - c) ≤ ‖e i₀ (SymplecticTransfer.unif (w i₀)).val‖ ^ ((n : ℤ) - c' + 1) :=
         zpow_le_zpow_right_of_le_one₀ r0 r1.le (by omega)
     _ = ‖e i₀ (SymplecticTransfer.unif (w i₀)).val‖ * ‖e i₀ (SymplecticTransfer.unif (w i₀)).val‖ ^ ((n : ℤ) - c') := by
@@ -822,7 +819,6 @@ theorem tau_ne {k : Fld} [NumberField k] [IsCMField k] (τ : AutomorphicRepresen
   refine ⟨fun e => h (hτ e), fun e => h (Subtype.ext ?_)⟩
   rw [← mk i, ← mk i₀, e, InfinitePlace.mk_conjugate_eq]
 theorem fundamentalCoweight_antitone (N K : ℕ) : Antitone (fundamentalCoweight N K) := fun a b h => by
-  have : (a : ℕ) ≤ b := h
   unfold fundamentalCoweight; split_ifs <;> omega
 section lev
 variable {k : Fld} [NumberField k] [IsCMField k] {n : ℕ} {q : HermitianMatrixFrame (A0 k n)} {p : ℕ} [Fact p.Prime]
@@ -1213,12 +1209,9 @@ theorem mvW_gap {w₀ : Pl k} {M g : ℕ} (ha : ∀ τ, Antitone (a τ)) :
     have : 1 ≤ p ^ M := Nat.one_le_pow _ _ (Nat.Prime.pos Fact.out)
     nlinarith [Nat.sub_add_cancel (le_of_lt (NumberField.HeightOneSpectrum.one_lt_absNorm w₀))]
   set c : ℕ := (Ideal.absNorm w₀.asIdeal - 1) * p ^ M
-  have hc : (1 : ℤ) ≤ c := by exact_mod_cast hq
   have h1 := ha τ₀ hij.le
   have h2 : (i.val : ℤ) + 1 ≤ j.val := by exact_mod_cast hij
   simp only [mvW, if_pos rfl, mvB]
-  have hg : (0 : ℤ) ≤ g := by positivity
-  have e : (c : ℤ) * (g + 1) * ((n : ℤ) - i.val) - c * (g + 1) * ((n : ℤ) - j.val) = c * (g + 1) * (j.val - i.val) := by ring
   have h3 : (g + 1 : ℤ) ≤ c * (g + 1) := by nlinarith
   have h4 : (c : ℤ) * (g + 1) ≤ c * (g + 1) * (j.val - i.val) :=
     le_mul_of_one_le_right (by positivity) (by linarith)

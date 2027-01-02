@@ -38,7 +38,6 @@ theorem norm_ev_le_norm_sum_of_resInd (S : gaussFieldSetting p CC) {n : ℕ} (b 
   have hjpos : 0 < ‖ev S (P j)‖ := lt_of_le_of_lt (norm_nonneg _) hlt
   have hM : ‖ev S (P j)‖ ≤ ‖(c : CC)‖ := hc ▸ hi0 j (Finset.mem_univ _)
   have hcpos : 0 < ‖(c : CC)‖ := lt_of_lt_of_le hjpos hM
-  have hc0 : (c : CC) ≠ 0 := norm_pos_iff.mp hcpos
   have hcoe : ((c⁻¹ : S.C') : CC) = (c : CC)⁻¹ := by simp
   have hQ : ∀ i, ‖ev S (MvPolynomial.C c⁻¹ * P i)‖ = ‖(c : CC)‖⁻¹ * ‖ev S (P i)‖ := by
     intro i; rw [ev_C_mul, hcoe, norm_mul, norm_inv]

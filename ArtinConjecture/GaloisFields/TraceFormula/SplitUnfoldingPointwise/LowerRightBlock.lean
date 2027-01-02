@@ -75,7 +75,7 @@ theorem W_rep {n r : ℕ} (h : 2 * r < n) (a X : Matrix (Fin r) (Fin r) Q.x.K) (
 
 def lowerRightBlockCoords {n r : ℕ} (h : 2 * r < n) (bB : QL.UpperTriangularTailIndex n r → Q.x.K) : QL.Tri r → Q.x.K := fun q =>
   bB ⟨(⟨n - 2 * r + q.1.1.val, by omega⟩, ⟨n - 2 * r + q.1.2.val, by omega⟩),
-    Fin.mk_lt_mk.2 (by have := Fin.lt_def.1 q.2; omega), by (try simp only); omega⟩
+    Fin.mk_lt_mk.2 (by omega), by (try simp only); omega⟩
 
 theorem Ybr_eq {n r : ℕ} (h : 2 * r < n) (bB : QL.UpperTriangularTailIndex n r → Q.x.K) : Ybr h bB = QL.uT0 (lowerRightBlockCoords Q h bB) := by
   refine Matrix.ext fun c c' => ?_

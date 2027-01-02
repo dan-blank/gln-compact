@@ -105,8 +105,8 @@ theorem bd_diag (x : Fin a → T) (y : Fin b → T) :
   obtain ⟨i, rfl⟩ := finSumFinEquiv.surjective i
   obtain ⟨j, rfl⟩ := finSumFinEquiv.surjective j
   rcases i with i | i <;> rcases j with j | j <;> simp [bd, diagonal_apply, Fin.ext_iff]
-  · intro h; have := i.2; omega
-  · intro h; have := j.2; omega
+  · intro h; omega
+  · intro h; omega
 def bdG (X : GL (Fin a) T) (Y : GL (Fin b) T) : GL (Fin (a + b)) T :=
   ⟨bd X.val Y.val, bd X⁻¹.val Y⁻¹.val, by simp [bd_mul, bd_one], by simp [bd_mul, bd_one]⟩
 end
@@ -740,7 +740,6 @@ theorem intertwiner_commutes_sen_operators (hC : NormalisedTracesExist p) (hW : 
   obtain ⟨U', V', s', d'⟩ := h'
   have m1 : M.val * M⁻¹.val = 1 := by simp
   have m2 : M⁻¹.val * M.val = 1 := by simp
-  have m3 : M'⁻¹.val * M'.val = 1 := by simp
   have m4 : M'.val * M'⁻¹.val = 1 := by simp
   have key := senOperator_mul_eq_mul_of_intertwiner hC hW s s' (Z := Z ⊓ U ⊓ U') ((hZ.inter s.op).inter s'.op) (M⁻¹.val * X * M'.val)
     fun g hg => by
@@ -1119,7 +1118,6 @@ theorem norm_zpow_sub_one_le_and_le_sq {a : ℂ_[p]} (ha : ‖a‖ = 1) (k : ℤ
   have a0 : a ≠ 0 := by
     rintro rfl; simp at ha
   have hi : ‖a⁻¹‖ = 1 := by simp [ha]
-  have hz : ∀ k : ℤ, ‖a ^ k‖ = 1 := fun k => by simp [ha]
   have hd : ‖a⁻¹ - 1‖ = ‖a - 1‖ := by
     rw [show a⁻¹ - 1 = a⁻¹ * (1 - a) by field_simp, norm_mul, hi, one_mul, norm_sub_rev]
   induction k using Int.induction_on with

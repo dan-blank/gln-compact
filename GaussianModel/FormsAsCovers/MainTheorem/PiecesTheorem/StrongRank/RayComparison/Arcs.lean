@@ -100,7 +100,6 @@ theorem arc_double (e : (L' : ℕ) = 2 * L) (j : ℤ) : (· - (j * L : ℚ)) ⁻
 theorem arc_apart (e : (L' : ℕ) = 2 * L) (short : w.1 + w.2 ≤ L) {j : ℤ} (odd : Odd j) : arc L' w ∩ (· - (j * L : ℚ)) ⁻¹' arc L' w = ∅ := Set.eq_empty_of_forall_notMem <| by
   rintro q ⟨⟨n, a, b⟩, m, x, y⟩
   obtain ⟨k, rfl⟩ := odd
-  have pos : (0 : ℝ) < L := by simp
   rw [e] at a b x y; push_cast at a b x y
   obtain l | l : m ≤ n + k ∨ n + k + 1 ≤ m := by omega
   all_goals rify at l; nlinarith

@@ -29,13 +29,7 @@ theorem gcc (x : Fin n → 𝕜) (k l : Fin n) : ((sg (n + 1) * ur x).val * (sg 
   simp only [Matrix.conjTranspose_apply, cyclic_mul_row_castSucc_apply]
   by_cases h : k = l
   · subst h; simp
-  · have : ∀ c : Fin (n + 1), (if k.succ = c then (1 : 𝕜) else 0) * star (if l.succ = c then (1 : 𝕜) else 0) = 0 := by
-      intro c
-      by_cases h1 : k.succ = c
-      · have : l.succ ≠ c := fun h2 => h (Fin.succ_injective _ (h1.trans h2.symm))
-        simp [this]
-      · simp [h1]
-    simp [this, h]
+  · simp [ h]
 
 theorem gram_castSucc_last (x : Fin n → 𝕜) (k : Fin n) : ((sg (n + 1) * ur x).val * (sg (n + 1) * ur x).val.conjTranspose) k.castSucc (Fin.last n) = star (x k) := by
   rw [Matrix.mul_apply]

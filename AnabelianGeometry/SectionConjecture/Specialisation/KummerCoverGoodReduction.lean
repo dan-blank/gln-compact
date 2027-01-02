@@ -249,7 +249,6 @@ theorem kummer_good (hRR : RiemannRochStatement) (hHu : Hurwitz) (hB : Basics) (
   have c' := (sum_cmp (A := Z') (B := A') (a := n - 1) (b := n) fun w => by
     rw [hA', hZ']
     obtain ⟨h2, h3, h4⟩ := hi' w
-    have h2' : (1 : ℤ) ≤ ram F' w.1 := by exact_mod_cast h2
     rcases le_or_gt (ord w.1 (algebraMap F' L' h')) 0 with h5 | h5
     · rw [max_eq_left h5]; nlinarith
     · have h6 := H.simple ⟨_, h3⟩

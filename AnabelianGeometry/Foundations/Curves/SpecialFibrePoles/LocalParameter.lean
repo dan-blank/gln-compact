@@ -72,8 +72,6 @@ theorem existsIntegralPoleParameter_holds (h3 : M3) : ExistsIntegralPoleParamete
     intro hle
     haveI := (hg.1 D2).1
     have h1 := Submodule.finrank_mono hle
-    have h2 : (Module.finrank κ (LSp D1) : ℤ) ≤ Module.finrank κ (LSp D2) := by exact_mod_cast h1
-    rw [hr1, hr2, hdeg2] at h2
     linarith
   obtain ⟨h, hh1, hh2⟩ := SetLike.not_le_iff_exists.1 hnle
   have hI1 : InL D1 h := PadicSections.V.inL_of_mem_LSp₂ hh1

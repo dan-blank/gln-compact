@@ -34,7 +34,6 @@ lemma admissible_half_and_im_eq (hA : W.Ax c) (h1 : 1 ≤ W.𝓛 i) {M : Set B.F
   have h4 := hb 4 (by norm_num)
   have h5 := hb 5 (by norm_num)
   have h0 : 0 ≤ W.𝓛 i ^ (-4 : ℝ) := Real.rpow_nonneg (by linarith) _
-  have hι : 0 ≤ W.ι i := by rw [TowerWithFamilies.ι]; positivity
   have hm : IsBoundedShortList W c i (kindPointMembers (pt W i M κ t)) ∧ ∀ e ∈ kindPointMembers (pt W i M κ t), ∃ y ∈ ys κ, e.2.im = t - y := by
     rcases κ with π | ⟨π, π', z⟩
     · refine ⟨⟨by simp [kindPointMembers, pt], ?_⟩, ?_⟩

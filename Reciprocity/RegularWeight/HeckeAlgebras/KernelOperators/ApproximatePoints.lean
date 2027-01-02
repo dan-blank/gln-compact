@@ -493,7 +493,6 @@ theorem core {S : Type} [Fintype S] [DecidableEq S] {dd : S → ℕ} {d : ℕ} (
   have hPP : P.map f * P'.map f = 1 := by rw [← Matrix.map_mul, h1]; exact Matrix.map_one _ (map_zero f) (map_one f)
   have hD : Wg - 1 = P.map f * (T.map f - 1) * P'.map f := by
     rw [hW, ← hPP, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one]
-  have hn := (pow_pos (norm_prime_pos₇ (l := l)) n).le
   have hTe : ∀ c c', ‖(T.map f - 1) c c'‖ ≤ ‖(l : Ql l)‖ ^ n := by
     intro c c'
     have h3 := prod_mod _ (fun e => y e (c e) (c' e)) (fun e => (1 : Matrix (Fin (dd e)) (Fin (dd e)) (Ol l)) (c e) (c' e))

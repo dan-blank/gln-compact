@@ -65,8 +65,6 @@ theorem ambient_block_laws (v : DistinguishedWildPrimes D) :
   obtain ⟨H, t⟩ := isLoc_and_triangular_ambientLocalData (b₀ := b₀) (Ideal.Quotient.mkₐ O (AmbientSpaceIdeal ((blk D b₀).loc O (k + k + 1)))) Ideal.mk_ker.ge
   have eE := map_diagonalBlockEquation (Ideal.Quotient.mkₐ O (AmbientSpaceIdeal ((blk D b₀).loc O (k + k + 1)))) v
   have eX := fun x => (blocks_map_MW (Ideal.Quotient.mkₐ O (AmbientSpaceIdeal ((blk D b₀).loc O (k + k + 1)))) v x).2.2
-  have key {M : SquareBlock k (Ser O (LocusLocalCoord D k))} (h : M.map (Ideal.Quotient.mkₐ O (AmbientSpaceIdeal ((blk D b₀).loc O (k + k + 1)))) = 0) (i j) :
-      M i j ∈ AmbientSpaceIdeal ((blk D b₀).loc O (k + k + 1)) := Ideal.Quotient.eq_zero_iff_mem.1 (congrFun₂ h i j)
   change (∀ x i j, _ → _ ∧ _) ∧ _ ∧ _ ∧ (∀ i j, IsCont _ fun x => (bW O k v x).map (Ideal.Quotient.mkₐ O (AmbientSpaceIdeal ((blk D b₀).loc O (k + k + 1)))) i j) ∧
     ∀ i j, IsCont _ fun x => (DiagonalBlockDefect O k v x).map (Ideal.Quotient.mkₐ O (AmbientSpaceIdeal ((blk D b₀).loc O (k + k + 1)))) i j
   simp only [← Ideal.Quotient.eq_zero_iff_mem, ← Ideal.Quotient.mkₐ_eq_mk O]

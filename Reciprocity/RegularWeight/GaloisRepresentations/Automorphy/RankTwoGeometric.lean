@@ -45,7 +45,6 @@ theorem irreducible_of_rank_two (W : World) (B : Basic) (H : Hodge) (L : W.Laws)
     have a : d i ≤ ∑ j, d j := Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
     have b := (hσ i).1
     have c : d i ≠ n := fun h => hone ⟨i, h⟩
-    have e := hsumI.2.1
     omega
   have haut : ∀ i, W.Aut F ι (ν i) (σ i) := fun i => char_aut H L hF ι (d1 i) (hν i)
   choose πs ws hmts hwts using haut

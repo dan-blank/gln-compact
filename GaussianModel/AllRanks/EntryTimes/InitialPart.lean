@@ -162,7 +162,6 @@ theorem exists_terms : ∃ C > 0, ∀ {c : Chain n} {N : Window} (A : Atoms c N)
   have y0 := L.size_nonneg τ (L.emb a)
   have := φ.seminorm_nonneg (n + n + 2)
   have := A.length_nonneg τ a
-  have := spread_nonneg c r
   have len : 1 + A.length τ a ≤ (1 + L.size τ (L.emb a)) * (1 + ‖(A.addr a).1‖) := by
     have := A.length_le (τ := τ) (a := a) y0 (by obtain rfl | ne := eq_or_ne a 0; exacts [by simp [Atoms.quad], by rw [A.quad_eq p ne, L.size_emb ne]])
     nlinarith only [this, y0, norm_nonneg (A.addr a).1]

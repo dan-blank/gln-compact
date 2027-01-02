@@ -25,7 +25,6 @@ theorem hecke_unramified_of_inertia_le {E L : Fld} [NumberField E] {χ : Gal E �
   obtain ⟨g, rfl⟩ := WeilDeligneTheory.F.rec_surj ClassFieldsTheory.classFieldTheory_of_reciprocity (PolarisedDeformation.pt E Q hQ) u
   have e : ‖((weilReciprocityMap (PolarisedDeformation.pt E Q hQ) g : (PolarisedDeformation.pt E Q hQ).Kˣ) : (PolarisedDeformation.pt E Q hQ).K)‖ = SymplecticTransfer.qv (PolarisedDeformation.pt E Q hQ).v ^ (-(-deg (PolarisedDeformation.pt E Q hQ).k (PolarisedDeformation.pt E Q hQ).P g)) := by
     rw [neg_neg]; exact SymplecticTransfer.norm_of_val _ (WeilDeligneTheory.F.rec_val ClassFieldsTheory.classFieldTheory_of_reciprocity (PolarisedDeformation.pt E Q hQ) g)
-  have p1 := WeilDeligneTheory.weil.phi (PolarisedDeformation.pt E Q hQ)
   have d0 : deg (PolarisedDeformation.pt E Q hQ).k (PolarisedDeformation.pt E Q hQ).P g = 0 := by
     rw [hu, neg_neg] at e
     have q1 := SymplecticTransfer.one_lt_residueCard₇ (PolarisedDeformation.pt E Q hQ).v

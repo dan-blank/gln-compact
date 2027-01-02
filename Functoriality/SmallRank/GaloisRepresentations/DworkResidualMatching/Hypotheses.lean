@@ -52,7 +52,6 @@ lemma val_smul (c : Kˣ) (A : GL (Fin n) K) : (c • A).val = (c : K) • A.val 
 
 lemma innerAut_eq_of_eq_units_smul (A B : GL (Fin n) K) (c : Kˣ) (h : A.val = (c : K) • B.val) :
     DworkFamily.C.inn A.val = DworkFamily.C.inn B.val := by
-  have hA : A = c • B := Units.ext h
   have hinv : A⁻¹ = c⁻¹ • B⁻¹ := by
     apply inv_eq_of_mul_eq_one_right
     apply Units.ext
@@ -91,7 +90,6 @@ lemma scal_of (q : ℕ) (hq : q ≠ 0) (X : GL (Fin n) K) (Z : Matrix (Fin n) (F
     (H : ∀ h : GL (Fin n) K, DworkFamily.M.HasFrobeniusFixedEntries q h → h.val.det = 1 → ∃ (c : Kˣ) (B : GL (Fin n) K),
       X * B * X⁻¹ = c • h ∧ Z * B.val = B.val * Z) : ∃ a : K, Z = a • 1 := by
   have hXX : (X⁻¹).val * X.val = 1 := by rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
-  have hXX' : X.val * (X⁻¹).val = 1 := by rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
   obtain ⟨W, hW⟩ : ∃ W, W = X.val * Z * (X⁻¹).val := ⟨_, rfl⟩
   have hcomm : Pairwise fun i j => Commute (Matrix.single i j (1 : K)) W := by
     intro i j hij

@@ -82,7 +82,6 @@ theorem ev_down (h : S ≤ T) (i l : Fin (n + 1)) :
       rw [← lower0_chars h i, ← lower0_chars h l]
       exact congrArg Units.val ((Units.map (lower0 (n := n) (b := b) h).toMonoidHom).map_div _ _)
   have hS := desc_small (div_has i l) (div_sub_one (S := S) (b := b) i l)
-  have hT := desc_small (div_has i l) (div_sub_one (S := T) (b := b) i l)
   have sm : Pt.Small p ((S.desc (Y0.chars n b S i / Y0.chars n b S l)).comp (Lev.lower h).toMonoidHom) := hS.comp _
   refine (Pt.ofChr_eq (padicIntHom p _) sm (y := (S.ev _).comp (down h)) (fun a => ?_) fun a => ?_).trans
     (Pt.ofChr_eq (padicIntHom p _) sm (y := (lower0 h).comp (T.ev _)) (fun a => ?_) fun a => ?_).symm

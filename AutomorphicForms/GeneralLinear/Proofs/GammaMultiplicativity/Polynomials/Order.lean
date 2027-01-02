@@ -44,7 +44,6 @@ theorem prod_gaI_mul_eq_io_prod_X_sub_C (q₀ : ℝ) (α : List ℂ) (h0 : (0 : 
   | nil => simp [polynomialToHahn_one]
   | cons z α ih =>
     have h0' : (0 : ℂ) ∉ α := fun h => h0 (List.mem_cons_of_mem _ h)
-    have hz : z ≠ 0 := fun h => h0 (by simp [h])
     simp only [List.map_cons, List.prod_cons, List.length_cons, polynomialToHahn_mul]
     rw [← ih h0']
     have e1 : io (1 - C z * X) = 1 - HahnSeries.single 1 z := by
@@ -135,8 +134,6 @@ theorem main : PolynomialQuotientOrderGamma := by
   have hBl := fun t => rootMultiplicity_list_prod₂ α (fun z : ℂ => 1 - C z * X) (fun z hz => (rmB z 1 (hαz z hz) one_ne_zero).1) t
   have hXn : ∀ (r : ℂ) (i : ℕ), r ≠ 0 → (C r * X ^ i : ℂ[X]) ≠ 0 := fun r i hr => mul_ne_zero (C_ne_zero.mpr hr) (pow_ne_zero _ X_ne_zero)
   have hR : P * Bp * (C 1 * X ^ (((N + a.natAbs : ℕ) : ℤ) + α.length).toNat) ≠ 0 := mul_ne_zero (mul_ne_zero hP (hBl 0).1) (hXn 1 _ one_ne_zero)
-  have hpt0 : pt ≠ 0 := by
-    intro h; rw [h, mul_zero] at E; exact hR E.symm
   refine ⟨(pt.roots.filter (· ≠ 0)).map (·⁻¹), ?_, fun t ht => ?_⟩
   · intro h
     obtain ⟨z, hz, hz0⟩ := Multiset.mem_map.mp h

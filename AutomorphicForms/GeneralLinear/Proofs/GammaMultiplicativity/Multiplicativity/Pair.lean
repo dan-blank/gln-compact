@@ -88,7 +88,6 @@ theorem main : ExistsInfinitelyManyUnitaryTwists → ExistsPreparedData → Gode
   rw [Polynomial.rootMultiplicity_mul (mul_ne_zero hPΓ hPg), Polynomial.rootMultiplicity_mul (mul_ne_zero hQΓ hQg)] at h1
   have h2 := hdiv z hz
   rw [h2]
-  have h3 : ((PΓ.rootMultiplicity z⁻¹ : ℤ) + Pg.rootMultiplicity z⁻¹) = (QΓ.rootMultiplicity z⁻¹ : ℤ) + Qg.rootMultiplicity z⁻¹ := by exact_mod_cast h1
   linarith
 
 end GeneralLinearForms.Proofs₂.GammaMultiplicativityPair

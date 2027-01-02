@@ -58,10 +58,8 @@ theorem ex_sum {σ : Type} [Fintype σ] (f : σ → Nat.Primes → k → ℝ) : 
 variable [Nonempty k] (h0 : (0 : ℝ) < 𝒬.card)
 include h0
 theorem ex_const (c : ℝ) : MeanOverPrimesAndTests 𝒬 (fun _ (_ : k) => c) = c := by
-  have : (0 : ℝ) < card k := Nat.cast_pos.2 card_pos
   simp only [MeanOverPrimesAndTests, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; field_simp
 theorem ex_mk {M e : ℝ} {f : Nat.Primes → ℝ} (h : HasTotalWeightAtMost M f) (p : ∀ q, 0 ≤ f q) (l : 2 * M ≤ e * 𝒬.card) : MeanOverPrimesAndTests 𝒬 (fun q (_ : k) => f q) ≤ e := by
-  have : (0 : ℝ) < card k := Nat.cast_pos.2 card_pos
   have s : ∑ q ∈ 𝒬, f q ≤ 2 * M := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_left (h 𝒬) zero_le_two)
     rw [Finset.mul_sum]

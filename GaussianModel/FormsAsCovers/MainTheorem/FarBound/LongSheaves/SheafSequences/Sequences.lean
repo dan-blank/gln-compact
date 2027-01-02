@@ -119,7 +119,7 @@ theorem exists_le : ∃ J ≥ (1 : ℝ), ∀ {β} {k : List (Scales.LinePolynomi
   refine (exists_term X K o).imp fun J ⟨J1, term⟩ => ⟨J1, fun {β k H Z W z b a ω} big pZ pz cb vars bound lim => ?_⟩
   refine (exists_length (ω := fun θ => (1 + cost d 1) * ω θ) bound (by simpa using lim.const_mul (1 + cost d 1))).imp
     fun T late n deep Y H' q A E m N large am more far eA W0 m0 fine small thick steady => ?_
-  have J0 := one_pos.trans_le J1; have := cost_twist_constant_pos d |o|; have := cost_twist_constant_pos d 1
+  have := cost_twist_constant_pos d |o|; have := cost_twist_constant_pos d 1
   have n0 : (0 : ℝ) < 4 ^ n := by positivity
   have N0 : 0 ≤ N := le_trans (by positivity) far
   have less {j : ℕ} (l : j ≤ T) : J * (j * 4 ^ n) ≤ N := le_trans (by gcongr) far

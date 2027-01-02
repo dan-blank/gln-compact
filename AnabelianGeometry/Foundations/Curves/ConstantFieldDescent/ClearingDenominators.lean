@@ -41,7 +41,6 @@ theorem frac_aux (hK : IsAlgClosed k) (hF : IsFunField k Fk) {g : ℤ} (hg : IsG
       have h1 : g ≤ HDiv.deg D := by
         rw [hdeg]
         have := Int.self_le_toNat (g - HDiv.deg En)
-        have := Int.self_le_toNat (E v)
         push_cast [N]
         omega
       omega

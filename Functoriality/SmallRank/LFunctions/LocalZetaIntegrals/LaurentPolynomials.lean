@@ -153,7 +153,6 @@ theorem reduce (hq : 1 < q) (hF : Laurent q F) (hG : Laurent q G) (h0 : G ≠ 0)
     rw [map_mul, map_pow, hπ, ← hQ, map_zero] at this
     simpa [π0] using this)
   obtain ⟨b, a, c, hr, e1, e2⟩ := UniqueFactorizationMonoid.exists_reduced_factors _ hne (P * π ^ N')
-  have c0 : c ≠ 0 := fun h => hne (by rw [← e1, h, zero_mul])
   have e3 : a * (Q * π ^ N) = b * (P * π ^ N') := by rw [← e1, ← e2]; ring
   refine ⟨_, _, Laurent.poly a, Laurent.poly b, fun z => ?_, fun A B ⟨P', K, hP'⟩ ⟨Q', K', hQ'⟩ h z => ?_⟩
   · have := congrArg (MvPolynomial.eval (powerPoint q z)) e3

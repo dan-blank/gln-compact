@@ -76,8 +76,6 @@ theorem u_bd {a b : Dat F} (ha : HasFiniteNorm a) (hb : HasFiniteNorm b) : ∃ M
   have hl := log_pos' n
   have h := u_le hA n
   have h' := u_le hB n
-  have h0 := div_nonneg (self_nn a (pt n)) hl.le
-  have h0' := div_nonneg (self_nn b (pt n)) hl.le
   rw [u, norm_div, Complex.norm_real, Real.norm_of_nonneg hl.le, div_le_iff₀ hl]
   have hc := cs ca cb (pt_pos n)
   have h1 : (Z a a (pt n : ℂ)).re ≤ A * Real.log ((n : ℝ) + 2) := (div_le_iff₀ hl).1 h

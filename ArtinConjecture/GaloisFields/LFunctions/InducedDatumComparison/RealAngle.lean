@@ -71,9 +71,7 @@ theorem lp_bd (hqq : ∀ i, 2 ≤ qq i) (hα : ∀ i, ‖α i‖ ≤ (qq i : ℝ
     rw [norm_neg, sub_eq_add_neg]
     refine (Complex.norm_log_one_add_le hz').trans ?_
     rw [norm_neg]
-    have h0 := norm_nonneg z
     have h1 : 0 < 1 - ‖z‖ := by linarith
-    have h2 : 0 < 1 - ρ := by linarith
     gcongr
   refine (Finset.sum_le_sum this).trans (le_of_eq ?_)
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]

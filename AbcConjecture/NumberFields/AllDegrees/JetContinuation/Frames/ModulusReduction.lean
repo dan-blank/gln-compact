@@ -69,10 +69,7 @@ theorem dist_le (rule : IsFrameRule ζ ξ κ) {l : ℝ≥0} (one : OneRowModulus
       have h2 : (a x : ℝ) * dist (ξ Z w (Pi.single x 1)) (ξ Z' w (Pi.single x 1)) ≤ a x * (4 * (l * n) * S) :=
         mul_le_mul_of_nonneg_left (dist_single_le rule one Z Z' w hZ hZ' hw x) (a x).2
       nlinarith [h2, ih]
-  have e : (fun q => if q ∈ (Finset.univ : Finset (σ × Fin n)) then a q else 0) = a := by
-    funext q
-    simp
-  simpa [e] using key Finset.univ
+  simpa using key Finset.univ
 
 end ModulusReduceOf
 

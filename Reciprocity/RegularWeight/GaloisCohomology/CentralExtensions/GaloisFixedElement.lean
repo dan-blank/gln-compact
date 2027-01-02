@@ -793,7 +793,6 @@ theorem fin (o : Out pol L L' M N₁ a r r' rt) (hT : Tower) (hI : Interp) (hSL 
     change e (b _) = _
     rw [truncatedBaseChange_sVar]
   obtain ⟨k1, k1'⟩ := hT.2.2.2.1 L' L'' o.fd' h2 h1
-  obtain ⟨k2, k2'⟩ := hT.2.2.2.1 L L'' o.fd h2 (o.le.trans h1)
   have s1 : Gal (kp L'') ≤ Gal (kp L') := gal_anti k1
   have gh : IsBlockInducedHom pol L'' (Gal (kp L'')) (fun g => algebraMap _ Λ.R (a' g)) fun g => (rt g).map κ :=
     gHom_map_restrict o.gh κ s1 (fun g hg => by rw [k1']; exact ⟨fun y => y.2, fun y => ⟨hg, y⟩⟩)

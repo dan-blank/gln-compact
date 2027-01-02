@@ -295,7 +295,6 @@ theorem exists_scalar_of_one_tmul_eq_tmul_one {x : B} {a : Ad k} (h : (1 : Ad k)
     by_contra hh
     push Not at hh
     exact one_ne_zero (e.repr.injective (Finsupp.ext fun i => by simpa using hh i) : (1 : B) = 0)
-  have hi' : algebraMap k (Ad k) (e.repr 1 i) ≠ 0 := fun h0 => hi (alg_inj (by rw [h0, map_zero]))
   let s := e.repr x i / e.repr 1 i
   have ha : a = algebraMap k (Ad k) s := by
     have h1 : algebraMap k (Ad k) (e.repr 1 i) * algebraMap k (Ad k) (e.repr 1 i)⁻¹ = 1 := by

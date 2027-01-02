@@ -78,7 +78,7 @@ theorem re_im (i j k l) (u : ℍ) :
     (-2⁻¹ : ℝ) • (re k l * u * star (re i j)) - (-2⁻¹ : ℝ) • (im k l * u * star (im i j)) = -((star u * re i k).re • re j l - (star u * im i k).re • im j l) ∧
     (-2⁻¹ : ℝ) • (im k l * u * star (re i j)) + (-2⁻¹ : ℝ) • (re k l * u * star (im i j)) = -((star u * re i k).re • im j l + (star u * im i k).re • re j l) := by
   have h : ∀ i, (sg i : ℝ) ^ 2 = 1 := by simp [sg]
-  have := h i; have := h j; have := h k; have := h l; clear h
+  clear h
   constructor <;> ext <;> simp <;> simp only [re, im] <;> grind
 
 theorem expand {M : Type*} [AddCommGroup M] [Module ℝ M] (f : ℍ →ₗ[ℝ] M) :

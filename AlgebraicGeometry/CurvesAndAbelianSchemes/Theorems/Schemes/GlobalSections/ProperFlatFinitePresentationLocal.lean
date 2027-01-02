@@ -26,7 +26,6 @@ theorem solution
   have hψT : ∀ t : ↥T, ψ (algebraMap (↥T) _ t) = (t : R) := fun t => IsLocalization.lift_eq hM t
   have hψmk : ∀ (t : ↥T) (u : 𝔭.primeCompl), ψ (IsLocalization.mk' _ t u) * (u : R) = (t : R) := by
     intro t u
-    have := IsLocalization.lift_mk'_spec (M := 𝔭.primeCompl) (S := Localization.AtPrime 𝔭) hM t u
 
     rw [← hψT t, ← IsLocalization.mk'_spec (Localization.AtPrime 𝔭) t u, map_mul, hψT]
   let ψₐ : Localization.AtPrime 𝔭 →ₐ[A₀] R :=

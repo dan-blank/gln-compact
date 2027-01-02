@@ -80,7 +80,6 @@ theorem exists_faint_le : ∃ C > 0, ∀ {ι : Type} [Fintype ι] {Y : X.Over} {
     IsAmple (Y.all.rich H) q → IsFine ∅ q E → Holds h D E → IsFaint h ((Y.all.cox H).form Z) ρ E → |value t E| ≤ C * (a * ρ + Δ * size h E + gauges h b y E) := by
   obtain ⟨C, C0, split⟩ := Fibres.Polytope.Concave.exists_split_le d
   obtain ⟨B, B0, split⟩ := split 1
-  have c₁ := cost_twist_constant_pos d 1; have c₂ := dominatedPolarisationConstCost_pos d one_pos
   obtain ⟨K, K0, k₁, k₂⟩ := ((eventually_gt_atTop 0).and ((eventually_ge_atTop (C * cost d 1)).and (eventually_ge_atTop (2 * B * dominatedPolarisationConstCost d 1 * (2 + cost d 1))))).exists
   refine ⟨K, K0, fun {ι _ Y H h p p' q Z t D a Δ ρ b y E} a0 Δ0 w inner edge big am Z0 dom below am' fine holds faint => ?_⟩
   have sq (j) : y j * y j ∈ Ioc 0 1 := ⟨mul_pos (w.pos j) (w.pos j), by nlinarith only [w.le j, w.pos j]⟩

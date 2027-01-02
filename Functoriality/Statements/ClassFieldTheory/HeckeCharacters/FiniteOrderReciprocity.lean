@@ -250,9 +250,6 @@ theorem nss (w : ℂ) (h : ∀ j : ℕ, ‖w ^ (2 ^ j) - 1‖ < 1 / 2) : w = 1 :
     intro z hz
     have e : z ^ 2 - 1 = (z - 1) * (2 + (z - 1)) := by ring
     have t : 2 - ‖z - 1‖ ≤ ‖2 + (z - 1)‖ := by
-      have := norm_sub_norm_le (2 + (z - 1)) (-(z - 1))
-      simp only [sub_neg_eq_add, add_assoc, norm_neg] at this
-      have e2 : ‖(2 : ℂ) + ((z - 1) + (z - 1))‖ = ‖(2 : ℂ) + (z - 1) + (z - 1)‖ := by rw [add_assoc]
       have h2 : ‖(2 : ℂ)‖ = 2 := by simp
       have := norm_sub_norm_le (2 : ℂ) (-(z - 1))
       rw [h2, norm_neg, sub_neg_eq_add] at this

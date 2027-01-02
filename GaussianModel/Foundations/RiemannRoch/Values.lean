@@ -117,7 +117,6 @@ theorem drop {J : Ω.Seq Unit} (h : Ω.Val X fun n => G n ⊔ (J n).pow ι) (o :
     have M := Ω.M_pos n
     have pr := (Ω.P n).price_pos
     have s := Ω.one_le_s n
-    have N : (0 : ℝ) ≤ Nat.card ι := by simp
     set a := Ω.M n ^ (k + 2) * (Ω.P n).price
     have p : 0 ≤ a := by positivity
     have ea (K G : (Ω.L n).Sub ι) : a * exc K ((Ω.P n).R.pow ι ⊔ G) = Ω.u n * (Ω.M n ^ (k + 2) * Ω.err K G) := by unfold err a; field_simp

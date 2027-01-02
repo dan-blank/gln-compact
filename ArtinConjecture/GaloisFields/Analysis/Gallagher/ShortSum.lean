@@ -204,7 +204,6 @@ theorem short_sum : ArtinGalois.A9.ShortSum := by
         · exact (min_le_right _ _).trans (by have := Complex.abs_re_le_norm z; rw [h, abs_neg, abs_of_pos hϑ] at this; exact this)
         · exact ((min_le_left _ _).trans (min_le_left _ _)).trans (h ▸ Complex.re_le_norm z)
         · exact ((min_le_left _ _).trans (min_le_right _ _)).trans (h.trans (Complex.abs_im_le_norm z))
-      have hM₁ : 0 ≤ M₁ := by positivity
       refine (hline z _ h1 h2 (lt_min (lt_min hρ one_pos) hϑ) hδ).trans
         (mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le)
       have : min (min ρ 1) ϑ = min ρ 1 := min_eq_left ((min_le_left _ _).trans hρϑ.le)
@@ -262,7 +261,6 @@ theorem short_sum : ArtinGalois.A9.ShortSum := by
         have k2 : 0 ≤ c₁ := by positivity
         have k3 : 0 ≤ c₂ := by positivity
         have a : 0 ≤ Q * T ^ (C + 1) * x ^ (-ϑ) := by positivity
-        have b : 0 ≤ κ * L ^ r := by positivity
         have a' : Q * T ^ (C + 1) * x ^ (-ϑ) / T ≤ Q * T ^ (C + 1) * x ^ (-ϑ) := div_le_self a hT
         have b' : 0 ≤ κ * L ^ r / T := by positivity
         have : K₁ * (c₁ * (Q * T ^ (C + 1) * x ^ (-ϑ)) + c₂ * (κ * L ^ r)) / T =

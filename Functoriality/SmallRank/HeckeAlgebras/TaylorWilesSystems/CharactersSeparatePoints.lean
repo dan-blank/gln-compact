@@ -110,8 +110,7 @@ lemma blockIndex_monotone_and_lt (v : Pl c.L) (h : ∃ i, d.w i = v) : Monotone 
   split_ifs with e
   · exact ⟨fun _ _ _ => le_rfl, fun i => by have := i.2; simp; omega⟩
   · refine ⟨fun i j hij => ?_, fun i => ?_⟩
-    · have := Fin.le_def.1 hij
-      simp only [b2]; split_ifs <;> omega
+    · simp only [b2]; split_ifs <;> omega
     · have := i.2
       simp only [b2]; split_ifs <;> omega
 
@@ -357,8 +356,6 @@ lemma groupRingCharacterToField_single (t δ : DiamondGroup l q N) : groupRingCh
 
 lemma FF_surjective : Function.Surjective (GroupRingFourierMap E q N dd) := by
   intro v
-  have hn : ((Fintype.card (DiamondGroup l q N) : ℕ) : Ql l) ≠ 0 := by
-    exact_mod_cast Fintype.card_ne_zero
   refine ⟨∑ t, ∑ i, ∑ δ, (v t i * (ev t (-δ) : Ql l) / (Fintype.card (DiamondGroup l q N) : Ql l)) ⊗ₜ[OE E]
     (Pi.single i (AddMonoidAlgebra.single δ 1) : Fin dd → PolarisedDeformation.DiamondGroupRing E q N), ?_⟩
   ext t' i'

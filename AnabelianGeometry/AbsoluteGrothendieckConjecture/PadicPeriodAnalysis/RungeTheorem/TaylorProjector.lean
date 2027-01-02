@@ -120,14 +120,8 @@ theorem taylorProjectorTheorem_proof : taylorProjectorTheorem.{u, w} K := by
   set P : ℝ := (p : ℝ) with hPdef
   have hP0 : (0 : ℝ) < P := by linarith
   set s : ℝ := P ^ (a + 1 / 2) with hs
-  have hs0 : 0 < s := Real.rpow_pos_of_pos hP0 _
   obtain ⟨C, hC⟩ := hv s (Real.rpow_lt_rpow_of_exponent_lt hP1 (by linarith))
-  have hC0 : 0 ≤ C := by
-    have := hC 0
-    simp only [pow_zero, mul_one] at this
-    exact (norm_nonneg _).trans this
   set r : ℝ := P ^ (-a - 2) with hr
-  have hr0 : 0 ≤ r := (Real.rpow_pos_of_pos hP0 _).le
   set ρ : ℝ := P ^ (-(1 / 2 : ℝ)) with hρ
   have hρ0 : 0 ≤ ρ := (Real.rpow_pos_of_pos hP0 _).le
   have hρ1 : ρ < 1 := Real.rpow_lt_one_of_one_lt_of_neg hP1 (by norm_num)

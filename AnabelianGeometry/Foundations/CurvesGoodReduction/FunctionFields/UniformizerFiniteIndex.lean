@@ -63,8 +63,6 @@ theorem Sec4RUnifA_linInd (L : IntermediateField K F) (V : ValuationSubring F) {
     intro j hj
     obtain ⟨hjm, hj1⟩ := Finset.mem_erase.1 hj
     refine lt_of_le_of_ne (hmax j hj1) fun heq => hjm ?_
-    have hgj : (g j : F) ≠ 0 := by
-      intro h; exact (Finset.mem_filter.1 hj1).2 (Subtype.ext h)
     refine hinj j m (Sec4RUnifA_coset L V hπ0 hπ (c := (g m : F)⁻¹ * g j)
       (L.mul_mem (L.inv_mem (g m).2) (g j).2) (hy1 j) (hy2 j) (hy1 m) (hy2 m) ?_)
     have heq' : V.valuation (g j : F) * V.valuation (y j) =

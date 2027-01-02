@@ -297,8 +297,6 @@ theorem fin_k (M L r : ℝ) (hL : L ≠ 0) : {k : ℤ | |r + k * L| ≤ M}.Finit
   have hk : |r + k * L| ≤ M := hk
   have h1 : |(k : ℝ)| * |L| ≤ |r| + M := by
     rw [← abs_mul]
-    have := abs_sub_abs_le_abs_sub (r + k * L) r
-    have := abs_add_le ((k:ℝ) * L) r
     calc |(k:ℝ) * L| = |(r + k * L) - r| := by ring_nf
       _ ≤ |r + k * L| + |r| := abs_sub _ _
       _ ≤ _ := by linarith
@@ -306,7 +304,7 @@ theorem fin_k (M L r : ℝ) (hL : L ≠ 0) : {k : ℤ | |r + k * L| ≤ M}.Finit
   have h3 := h2.trans (Int.le_ceil _)
   rw [abs_le] at h3
   constructor
-  · have := h3.1; exact_mod_cast (by linarith : -((⌈(|r| + M) / |L|⌉ : ℤ) : ℝ) ≤ k)
+  · exact_mod_cast (by linarith : -((⌈(|r| + M) / |L|⌉ : ℤ) : ℝ) ≤ k)
   · exact_mod_cast h3.2
 def per (L : ℝ) (h : ℝ → ℂ) (r : ℝ) : ℂ := ∑ᶠ k : ℤ, h (r + k * L)
 variable {L : ℝ} {h : ℝ → ℂ} {M : ℝ}
@@ -1272,7 +1270,6 @@ theorem integrable_summable_shellTerm (hmap : μ'.map f.e = m₀.prod (Measure.p
     show Continuous fun g : ArchimedeanGL₄ E n × FiniteAdelicGLAwayFrom₂ n S => f.e.symm (g, 1) from f.e.symm.continuous.comp (continuous_id.prodMk continuous_const)
   have hℓ : Continuous fun g : ArchimedeanGL₄ E n × FiniteAdelicGLAwayFrom₂ n S => Real.log (ab (f.j g)) := (hab.comp hj).log fun g => (hpos _).ne'
   set I := ∫ g, ‖Φ' g * (Real.exp (-(N * Real.log (ab (f.j g)))) : ℂ)‖ ∂m₀
-  have hI : 0 ≤ I := integral_nonneg fun _ => norm_nonneg _
   have hal : ∀ k, Integrable (al' f ab Φ' δ s k) m₀ ∧ ∫ g, ‖al' f ab Φ' δ s k g‖ ∂m₀ ≤
       Real.exp s * (Real.exp δ * Real.exp (N * δ) * Real.exp (-(N * (s + LogResidueCardSum k))) * I) := fun k => by
     obtain ⟨h1, h2⟩ := integral_norm_mul_wh_le hΦ' hℓ hδ hN.le hσ (s + LogResidueCardSum k)
@@ -1510,9 +1507,6 @@ theorem core (ker : KernelDifferenceOperator) (zer : IntertwinerOrthogonalFixedV
   set u' : X.E := ((Real.exp (-s) : ℝ) : ℂ) • u
   have hℓj : Continuous fun g => Real.log (ab (f.j g)) := (hab.comp j_cont).log fun g => (hpos _).ne'
   obtain ⟨hal_c, hal_i⟩ := continuous_integrable_weightedFactor hab hpos hΦ hδ hint s
-  have hcs : ∀ c : ℂ, (((Real.exp s : ℝ) : ℂ) * c) * (((Real.exp (-s) : ℝ) : ℂ)) = c := fun c => by
-    rw [mul_comm, ← mul_assoc, ← Complex.ofReal_mul, ← Real.exp_add, neg_add_cancel, Real.exp_zero,
-      Complex.ofReal_one, one_mul]
   have hφs : φs ab δ s (PrincipalUnitTensorFunction f Φ m) = fun z => al f ab Φ δ s (f.e z).1 *
       ∏ w, (PrincipalUnitSet w.1 (m w)).indicator 1 (((f.e z).2 w : (LocalAlgebraAt B w.1)ˣ) : LocalAlgebraAt B w.1) := funext (weighted_principalUnitTensorFunction_eq hU1 habS)
   have e1 : Op (LC ∅ hD') μ' (φs ab δ s (PrincipalUnitTensorFunction f Φ m)) (T u') = ProductConvolutionAction hD' f ν (fun w x => (PrincipalUnitSet w.1 (m w)).indicator 1 (x : LocalAlgebraAt B w.1))

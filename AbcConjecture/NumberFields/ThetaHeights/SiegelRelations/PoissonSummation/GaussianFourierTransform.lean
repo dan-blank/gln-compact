@@ -111,7 +111,6 @@ theorem gaussianFourierMatrix_holds : GaussianFourierMatrix := by
   set b : Fin g → ℂ := fun j => (Real.pi : ℂ) * w j with hb
   have hμI : ∀ j, (μ j : ℂ) + I ≠ 0 := fun j h => by
     simpa using congrArg Complex.im h
-  have hw0 : ∀ j, w j ≠ 0 := fun j => neg_ne_zero.mpr (mul_ne_zero I_ne_zero (hμI j))
   have hpi : (Real.pi : ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
   have hbre : ∀ j, 0 < (b j).re := fun j => by
     simp [hb, hw, mul_add, Real.pi_pos]

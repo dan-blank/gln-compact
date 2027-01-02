@@ -72,7 +72,6 @@ theorem joins_long {H'} {T : PolarisedCircleProduct 𝕋.base.flat H H'} (w : Wh
         ∀ y, W.act (a + u) (a + u) 1 *ᵥ y = y → β a y = 0 → y = 0) → (∀ {a}, Cvx a → IsLat 𝕋.base.flat.C (V.obj (T.mid a))) → Joins ((lined T).obj (F.twist u)) (w.long V) S (4 * η) from
     (exists_onto g W onto).elim fun β k => this _ β k fun c => Cone.isLat (Cone.of Y.wide (W.map regroupRingHom) g) (cv c)
   intro V β spec lat
-  have mul {a b c : Deg H} {s s'} m k v := Summit.Model.Over.mul_mul (M := F.twist u) (a := a) (b := b) (c := c) (s := s) (t := s') m k v
   have keep {a b s x v} (p : Cvx a) (q : Cvx b) (k : ActsAsWideSection (T.mid a + u) (T.mid b + u) 𝕋 s x) (i : v ∈ Ω.row (T.mid a + u)) :
       (Summit.Model.Over.mul (F.twist u) (T.mid a) (T.mid b) s v.1, W.act _ _ x *ᵥ v.2) ∈ Ω.row (T.mid b + u) := by
     rw [Summit.Model.Over.Sheaf.mul_twist]; exact Ω.mem (up p) (up q) k i

@@ -89,7 +89,6 @@ theorem isPrime_entries (hq : r * r' = F.q) (zero : 0 ∉ I) :
   have into (w : Frame k r r' I) : ∃ g ∈ T, (fun p => g p ^ N p) = w.entries := by
     let ρ := (RingEquiv.ofBijective σ ⟨σ.injective, sur⟩).symm
     have pow_root (x) : ρ x ^ r = x := (congrFun hσ _).symm.trans (ρ.symm_apply_apply x)
-    have root_pow (x) : ρ (x ^ r) = x := by rw [map_pow, pow_root]
     let θ := (RingEquiv.ofBijective τ ⟨τ.injective, sur'⟩).symm
     have pow_root' (x) : θ x ^ r' = x := (congrFun hτ _).symm.trans (θ.symm_apply_apply x)
     let B := w.B.map ρ.toRingHom

@@ -108,7 +108,6 @@ theorem siegelFixedFiniteOrder_holds : SiegelFixedFiniteOrder := by
   intro g γ τ hγ hτ hfix
   set Γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℂ := γ.map (Int.cast : ℤ → ℂ) with hΓdef
   set Y := siegelActionDenom γ τ with hYdef
-  have hYu : IsUnit Y.det := isUnit_det_siegelDenom_of_fixed hτ hfix
   have hΓreal : Γ.map (starRingEnd ℂ) = Γ := by
     ext i j
     simp [hΓdef]

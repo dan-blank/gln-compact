@@ -486,7 +486,6 @@ theorem flag_nest (x : ∀ i : Fin (n + 1), (Fin i → Fin n) → F) (hx : ∀ i
     (j : Fin n) : wedgeKernel j (x j.castSucc) ≤ wedgeKernel (j + 1) (x j.succ) := by
   have h1 := le_add_finrank_wedgeKernel_inf j (x j.castSucc) (x j.succ) _ (hF.2.2 j)
   have h3 := finrank_wedgeKernel_le (j : ℕ) (x j.castSucc) (hx _)
-  have h4 : (j : ℕ) < n := j.isLt
   have h2 : wedgeKernel j (x j.castSucc) ⊓ wedgeKernel (j + 1) (x j.succ) = wedgeKernel j (x j.castSucc) :=
     Submodule.eq_of_le_of_finrank_le inf_le_left (by omega)
   rw [← h2]

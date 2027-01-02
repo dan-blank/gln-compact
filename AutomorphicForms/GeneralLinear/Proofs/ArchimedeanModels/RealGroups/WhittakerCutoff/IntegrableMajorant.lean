@@ -22,7 +22,6 @@ lemma exists_bound_kernel_mul_modulus_rpow {k : 𝕜ˣ → ℂ} (hk : IsRapidDec
   have hm : 0 < md t.val := by unfold md; positivity
   have hmr : md t.val = r ^ dd 𝕜 := rfl
   set m := md t.val with hmd
-  have hme : 0 < m ^ e := Real.rpow_pos_of_pos hm e
   rcases le_total r 1 with h | h
   · have key : ‖k t‖ * m ^ e ≤ |C1| * m ^ M := by
       calc ‖k t‖ * m ^ e ≤ (C1 * m ^ (-e + M)) * m ^ e := by gcongr; exact h1 t

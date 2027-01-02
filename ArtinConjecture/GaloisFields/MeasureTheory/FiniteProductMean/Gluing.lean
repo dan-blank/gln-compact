@@ -113,7 +113,6 @@ theorem finiteProductMean_gluing {B : Base} (W : TowerWithFamilies B) (hp : ∀ 
     simp only [hprod]
     exact (agree_w W hp hq i l hfb Pl hP φ dg hφc hφb horth cc hcc2 (fun v j => c v j z) hcc3 J hJ f hf).symm
   · intro σ z hσ hz
-    have hx : 0 ≤ σ + O := by linarith
     have hnrm : 0 ≤ W.integralLpNorm 2 f := by unfold TowerWithFamilies.integralLpNorm; positivity
     have h := cs_bound (Fintype.piFinset J) (fun t => ∏ v : Pl, c v (t v) z)
       (fun t => ∫ g, f g * ∏ v : Pl, φ v (t v) (g v) ∂W.μK)

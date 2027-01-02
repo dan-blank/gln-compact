@@ -69,7 +69,6 @@ theorem dec_of (S : Sg F) {a : Qb} {pl : MoretBaillyTheory.PlaceOverPoint₂ a} 
 theorem exists_conj_specialization_monodromy (S : Sg F) (D : RankTwoDworkFamily N l j J) (hN : RankTwoDworkParameters N) (hK : K0 N 2 (N - 1) ≤ F) (a : Qb) (pl : MoretBaillyTheory.PlaceOverPoint₂ a) (k : Fld)
     (ha : a ^ N ≠ 1) (fd : FiniteDimensional ℚ k) (le : F ≤ k) (ak : a ∈ k) :
     ∃ X : M2 (kl l), ∀ h, MemPlaceDecompositionGroup pl h → S.σ h ∈ Gal k → D.rhob h.1 = X * red (D.R 1 a) (S.σ h) * X⁻¹ := by
-  have N0 : N ≠ 0 := by have := hN.2; omega
   by_cases a0 : a = 0
   · subst a0
     obtain ⟨X, hX⟩ := D.spec0 pl
@@ -106,7 +105,6 @@ theorem side (S : Sg F) (D : RankTwoDworkFamily N l j J) (hN : RankTwoDworkParam
     exact mul_mem (pow_mem (wc_mem_subfield _ _) _) (m.rat _ (i0 h) a b)
   · have := m.det _ _ (i0 h) (S.act h)
     have e : N - 2 = (N - 3) / 2 * 2 + 1 := by
-      have := hN.2
       obtain ⟨r, hr⟩ := hN.1.odd
       omega
     rw [← coe_wc_eq_om, e, pow_succ, pow_mul] at this

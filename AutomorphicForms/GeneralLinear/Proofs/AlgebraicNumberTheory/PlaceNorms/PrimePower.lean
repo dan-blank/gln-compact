@@ -30,8 +30,6 @@ theorem log_primePow_incommensurable {p1 p2 a b : ℕ} (h1 : p1.Prime) (h2 : p2.
     Real.log_pos (by exact_mod_cast Nat.one_lt_pow (by omega) h1.one_lt)
   have hL2 : 0 < Real.log ((p2 ^ b : ℕ) : ℝ) :=
     Real.log_pos (by exact_mod_cast Nat.one_lt_pow (by omega) h2.one_lt)
-  have hn1 : n1 ≠ 0 := by
-    intro h; apply mul_ne_zero hL1.ne' hu; rw [e1, h]; simp
   have hn2 : n2 ≠ 0 := by
     intro h; apply mul_ne_zero hL2.ne' hu; rw [e2, h]; simp
   have E : ((n2 : ℝ) * Real.log ((p1 ^ a : ℕ) : ℝ)) = (n1 : ℝ) * Real.log ((p2 ^ b : ℕ) : ℝ) := by

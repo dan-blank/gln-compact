@@ -91,7 +91,6 @@ theorem poleDivisor₃_inL {f : F} {D : HDiv k F} (hD : IsDivOf k F f D) : InL (
   have h0 := Voc_unif_ne_zero V ht
   apply zpow_le_zpow_right_of_le_one₀ (pos_iff_ne_zero.2 h0) (le_of_lt ht.1)
   have := le_max_left (-(D V)) 0
-  have := le_max_right (-(D V)) 0
   omega
 
 theorem inL_one_of_nonneg₃ {X : HDiv k F} (hX : 0 ≤ X) : InL X (1 : F) := by

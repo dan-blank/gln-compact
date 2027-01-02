@@ -36,7 +36,6 @@ theorem exists_richAlgebra_of_matching_jets (𝒥 : Finer.Jets side.toOver.Ring 
     ∃ (O : Finer.Over (Y.all.deg H)) (A : Language.Rich (O.axes (Y.all.axes H))) (α : Acts side.toOver.all (Finer.fast c') (Finer.slow c') O (Y.all.cox H) y y') (φ : _) (K : Type)
       (_ : Ring K) (_ : Algebra ℚ K) (_ : BigLength K) (V : GrMod O.deg (GenericFibreTheory.Rational.Spaces K)), A.nef = (Y.all.cox H).nef ∧ Nonempty (Rate.Moves O.deg .univ) ∧ Q.IsModule O φ V ∧
       ActsBy (J := J) (l⁻¹ • y) (l'⁻¹ • y') l l' T R α φ 𝒥 ∧ ∀ h, IsAmple A h → Q.Feeds (l⁻¹ • y) (l'⁻¹ • y') l l' α φ ∧ Both c c' c₀ 𝓤 ℓ ℓ' α {ρ | φ ρ.x = 0 ∧ Dom A h ρ.g} := by
-  have := (rich.isModel (Y := Y)).toIsWhole
   obtain ⟨O, A, α, φ, nef, moves, wide, left, right, both⟩ := 𝒥.exists_both (rich.isModel (Y := Y)) (fine.isModel (Y := side.toOver)) above above' pencil mem m poles
   rw [lefts] at left
   obtain ⟨K, _, _, _, V, mod⟩ := Q.exists_module (O := O) (φ := φ) (same ▸ wide) H0
@@ -51,7 +50,6 @@ theorem exists_richAlgebra_of_matching_jets (𝒥 : Finer.Jets side.toOver.Ring 
   refine ⟨O, A, α, φ, K, _, inferInstance, inferInstance, V, nef, moves, mod, acts, fun h ample => ⟨feeds 𝒥 same t above above' pos poles m ?_ left right
     (List.forall_mem_cons.2 ⟨⟨_, one.mem, one.unit, one.le, one.poles⟩, List.forall_mem_singleton.2 ⟨_, two.mem, two.unit, two.le, two.poles⟩⟩) (fun E => ?_) (both h ample) pencil, both h ample⟩⟩
   · exact nonneg
-  have := pos.1; have := pos.2
   obtain ⟨k, large⟩ := exists_nat_ge (max ((degrees E).1 * l) ((degrees E).2 * l'))
   replace large : degrees E ≤ (k / l, k / l') := ⟨(le_div_iff₀ pos.1).2 (le_of_max_le_left large), (le_div_iff₀ pos.2).2 (le_of_max_le_right large)⟩
   obtain ⟨unit, up, -⟩ := acts.half (k, k)

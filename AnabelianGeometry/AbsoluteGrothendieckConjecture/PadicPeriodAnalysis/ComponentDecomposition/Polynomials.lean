@@ -29,7 +29,6 @@ theorem mono_mem_levelAlgebra_top {n : ℕ} {a : padicRationalSpace p S.h} (ha :
 
 theorem scaledLatticeVector_mem (n : ℕ) (m : Fin S.h → ℤ) : scaledLatticeVector S n m ∈ S.lat n := by
   intro i
-  have hp : p.Prime := Fact.out
   simp only [scaledLatticeVector, norm_mul, norm_zpow]
   have h1 : ‖(m i : ℚ_[p])‖ ≤ 1 := Padic.norm_int_le_one _
   have h2 : ‖(p : ℚ_[p])‖ = (p : ℝ)⁻¹ := Padic.norm_p

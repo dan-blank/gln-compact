@@ -29,7 +29,6 @@ theorem exists_lt_one_mem_nearOriginSubgroup {S₀ : Type} [NormedField S₀] [I
         by_contra h
         have h' : ‖y‖ = 0 := le_antisymm (not_lt.1 h) (norm_nonneg _)
         rw [h'] at hy2
-        have : ‖x‖ ^ 3 = 0 := by rw [← hy2]; ring
         linarith [pow_pos hx0 3]
       have hδ : ‖x‖ / ‖y‖ < 1 := by
         rw [div_lt_one hy0]

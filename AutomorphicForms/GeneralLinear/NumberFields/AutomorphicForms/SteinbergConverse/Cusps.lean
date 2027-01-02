@@ -46,7 +46,7 @@ theorem norm_le_two_mul_exp_logDet (H : St_ht k) (hV : Series S a V) (hv : v ∉
     refine Finset.sum_eq_zero fun i _ => ?_
     by_cases e : j < i
     · rw [hf i j e, mul_zero]
-    · simp [ra, hc i (by have := Fin.le_def.1 (not_lt.1 e); omega)]
+    · simp [ra, hc i (by omega)]
   have b0 {x : AdicGeneralLinear v (n + 2)} (h : x ∈ KO v (n + 2)) : Bd (Real.exp 0) x⁻¹ := Real.exp_zero ▸ Bd.bounded_entries_of_mem_integral (inv_mem h)
   have bD := bd_D (n := n + 1) hϖ 1
   have lD := fun g => logNormDet_mul_diagonal (n := n + 1) hϖ g 1

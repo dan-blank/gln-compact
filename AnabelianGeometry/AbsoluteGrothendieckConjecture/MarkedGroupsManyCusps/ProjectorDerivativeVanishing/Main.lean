@@ -70,7 +70,6 @@ theorem firstOrder_minor_bound_uniform_in_level (hExistsTypeProjector : Projecto
       (p : ℝ) ^ (((k : ℝ) + max C0 0) * ((g + 1 : ℕ) : ℝ)) :=
     (Real.rpow_mul_natCast hX0.le _ _).symm
   rw [← hYdef]
-  have hM0 : 0 ≤ max 1 (matrixSupNorm Th) := zero_le_one.trans (le_max_left _ _)
   calc Y * ((p : ℝ) ^ (((g * 2 + m : ℕ) : ℝ) + 2 - k) * (max 1 (matrixSupNorm Th)) ^ (g + 1)) *
         ((p : ℝ)⁻¹) ^ ((g + 1) * k)
       ≤ (p : ℝ) ^ L * ((p : ℝ) ^ (((g * 2 + m : ℕ) : ℝ) + 2 - k) *

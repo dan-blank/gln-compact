@@ -29,8 +29,6 @@ theorem lovasz_vol_sum (Y : E.Lat) (Z : F.Lat) (x : RealFiltration E.Sub) (y : R
     (t.sum x y).lovasz (t.lat Y Z).vol =
       F.dim * x.lovasz Y.vol + E.dim * y.lovasz Z.vol + (x.mean * val Z + y.mean * val Y) := by
   have cont {E : Bundle Λ} (Y : E.Lat) := Pairing.continuous_lovasz Y.exists_lipschitzWith_vol.choose_spec
-  have hY := cont Y
-  have hZ := cont Z
   have hP := cont (t.lat Y Z)
   have mE : Continuous (mean (L := E.Sub)) := Pairing.continuous_lovasz lipschitzWith_val
   have mF : Continuous (mean (L := F.Sub)) := Pairing.continuous_lovasz lipschitzWith_val

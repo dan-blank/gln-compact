@@ -125,16 +125,9 @@ theorem mem_of_l1 {V : Set F.Prime}
   obtain ⟨cadd, ccont, -⟩ := S.mem_homs_padic.1 (cS S)
   let C : F.G →* Multiplicative ℤ_[p] := .mk' (fun x => .ofAdd (c x)) cadd
   refine mem_of_open hc hk fun U o le co ⟨N, hN⟩ => ?_
-  have opn : IsOpen ((Ideal.span {(p : ℤ_[p]) ^ N} : Ideal ℤ_[p]) : Set ℤ_[p]) := by
-    have : ((Ideal.span {(p : ℤ_[p]) ^ N} : Ideal ℤ_[p]) : Set ℤ_[p]) = Metric.closedBall 0 ((p : ℝ) ^ (-(N : ℤ))) := by
-      ext x
-      rw [Metric.mem_closedBall, dist_zero_right]
-      exact (PadicInt.norm_le_pow_iff_mem_span_pow x N).symm
-    rw [this]; exact IsUltrametricDist.isOpen_closedBall _ (by simp [NeZero.ne p])
   let L : Subgroup F.G := (Ideal.span {(p : ℤ_[p]) ^ N}).toAddSubgroup.toSubgroup.comap C
   have L_mem : ∀ x, x ∈ L ↔ (p : ℤ_[p]) ^ N ∣ c x := fun x => Ideal.mem_span_singleton
   let V' := U ⊓ L
-  have oV : IsOpen (V' : Set F.G) := o.inter (opn.preimage ccont)
   have kV : clKer F.G S.set ≤ V' := le_inf (hk.trans le) fun x hx => (L_mem x).2 (by simp [(cS S).2 x hx])
   have eV : ∀ x, x ^ p ^ N ∈ V' := fun x => ⟨hN x, (L_mem _).2 ⟨c x, by
     show Multiplicative.toAdd (C (x ^ p ^ N)) = _
@@ -145,7 +138,6 @@ theorem mem_of_l1 {V : Set F.Prime}
   obtain ⟨g1, hg1⟩ := csur 1
   let W := V' ⊔ Subgroup.zpowers g1
   have kW : clKer F.G S.set ≤ W := kV.trans le_sup_left
-  have oW : IsOpen (W : Set F.G) := Subgroup.isOpen_mono le_sup_left oV
   have Wtop : W = ⊤ := by
     have nW : W.Normal := normal_of_clKer_le kW
     by_contra ne

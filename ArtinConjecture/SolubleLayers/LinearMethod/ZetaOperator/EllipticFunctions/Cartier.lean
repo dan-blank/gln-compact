@@ -12,7 +12,6 @@ theorem sub_le {x y : K} {r : ℝ} (h : ‖x‖ ≤ r) (k : ‖y‖ ≤ r) : ‖
 
 open Polynomial in
 theorem exists_root [IsAlgClosed K] (hq : 2 ≤ q) {v d : K} (hv : ‖v‖ = 1) (hd : ‖d‖ ≤ 1) : ∃ x : K, ‖x‖ ≤ 1 ∧ x ^ q * v = x + d := by
-  have v0 : v ≠ 0 := by rintro rfl; simp at hv
   obtain ⟨x, hx⟩ := IsAlgClosed.exists_root (C v * X ^ q - (X + C d)) fun h => by
     have := coeff_eq_zero_of_degree_lt (n := 1) (h.trans_lt (by simp))
     simp [show 1 ≠ q by omega] at this

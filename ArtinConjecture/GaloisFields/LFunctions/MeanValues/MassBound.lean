@@ -185,7 +185,6 @@ lemma factors (ax : W.Ax c) : ∃ K T₀ : ℝ, 1 ≤ K ∧ 9 ≤ T₀ ∧ ∀ i
   have hK4 := abs_nonneg K4
   have up : ∀ {k e : ℝ}, 0 ≤ k → k ≤ K → e ≤ E c → k * W.T i ^ e ≤ K * W.T i ^ E c := fun hk hk' he =>
     mul_le_mul hk' (Real.rpow_le_rpow_of_exponent_le (by linarith) he) (by positivity) (by linarith)
-  have e5 : 0 ≤ 4 * c.C₁ * c.C := by positivity
   refine ⟨up (by norm_num) (by linarith) (by unfold E; linarith), ?_, fun π p σ t hσ hσ' ht => ⟨?_, fun π' p' u hu => ?_⟩⟩
   · refine le_trans ?_ (up (e := c.C₁ * c.C) hK4 (by linarith) (by unfold E; linarith))
     obtain ⟨hf, hc⟩ := h4 (W.H c i) (ArtinGaloisProofs.ConfigMeasureFubini.H_one ax i)
@@ -238,7 +237,6 @@ theorem mass : ArtinGalois.A6.Mass := by
   set M := K * W.T i ^ E c with hM
   have hM1 : 1 ≤ M := by
     obtain ⟨e1, e2, e3, e4⟩ := E_ge ax
-    have e5 : 0 ≤ 4 * c.C₁ * c.C := by positivity
     exact one_le_mul_of_one_le_of_one_le K1 (Real.one_le_rpow (by linarith) (by unfold E; linarith))
   have hb : 0 ≤ b := (norm_nonneg _).trans (hΦ [] (by simp)).1
   have hX := X_one ax i
@@ -248,7 +246,6 @@ theorem mass : ArtinGalois.A6.Mass := by
     linarith [one_div_pos.2 (lt_of_lt_of_le one_pos (log_one_le hT))]
   set P := W.X i ^ (-(r : ℝ) * σ) with hP
   have hP0 : 0 ≤ P := Real.rpow_nonneg (by linarith) _
-  have hM0 : 0 ≤ M := by linarith
   have hpt : ∀ k, ∀ π ∈ (finite_tup ax i k).toFinset, ∀ t ∈ box W c i k,
       ‖dens W c i σ π t * Φ (List.ofFn fun a => (π a, σ + t a * I))‖ ≤ (M ^ 4) ^ (k * k) * M ^ k * P * b := by
     intro k π hπ t ht

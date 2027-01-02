@@ -26,7 +26,6 @@ theorem finiteDoubleCosets_holds : FiniteDoubleCosets :=
           inv_mem' := fun {a} ha w => by
             show UnitaryBaseChange.prW w (a.1)⁻¹ ∈ _
             rw [map_inv]; exact ((UnitaryBaseChange.DefiniteFrameBoxes.conjTransposeFrame n unr so).K w).inv_mem (ha w) }
-      have hKg : ∀ g, g ∈ Kg ↔ ∀ w, UnitaryBaseChange.prW w g.1 ∈ (UnitaryBaseChange.DefiniteFrameBoxes.conjTransposeFrame n unr so).K w := fun g => Iff.rfl
       have hKo : IsOpen (Kg : Set (UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k))) := by
         have h0 := ((UnitaryBaseChange.DefiniteFrameBoxes.conjTransposeFrame n unr so).lev (fun w => (UnitaryBaseChange.DefiniteFrameBoxes.conjTransposeFrame n unr so).K w)
           (fun w => ⟨(UnitaryBaseChange.DefiniteFrameBoxes.conjTransposeFrame n unr so).K_open w, le_rfl⟩) (Filter.Eventually.of_forall fun _ => rfl)).1

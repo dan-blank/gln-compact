@@ -186,7 +186,6 @@ variable (swap : SwapsLegs σ) (b : Bdl (H.emb A)) (b' : Bdl (H.emb (σ A)))
 include swap b b'
 
 theorem dimOver (q1 : 1 < q) : (Sht.scaling _ n).DimOver (Sht.consts _ n) (sys ⊤ A) q (d + 2) := by
-  have ρ0 := corank_pos ne
   have rep (a) : ∃ B, sys ⊤ B = (Sht.scaling _ n).run (sys ⊤ A) q a ∧ 0 < 1 - rk B := by
     obtain ⟨F⟩ := Factors.nonempty (Fin a) Y.countable
     have eq : sys ⊤ (F.join fun i => Sht.flow _ n (log (q ^ i.1)) A) = (Sht.scaling _ n).run (sys ⊤ A) q a := by

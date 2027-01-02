@@ -158,8 +158,7 @@ theorem resembles_reference (s) (ne : ρ ≠ 0) :
     have : ∀ᶠ δ in 𝓝 (0 : ℝ), (δ + δ) * C < 1 := ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) (by simp)
     filter_upwards [this.filter_mono nhdsWithin_le_nhds, eventually_mem_nhdsWithin] with δ small (pos : 0 < δ) v o M _ 𝔉 c A ⟨c0, c4⟩ size
     refine r_act o 𝔉 fun x m => (size m).mono_on le_top fun z m => ?_
-    have p : 0 ≤ (spot s).1 z := spot_nonneg s z; have q := M.scale_nonneg; have p' : 0 ≤ (spot none).1 z := spot_nonneg _ z
-    have l : (spot none).1 z ≤ (spot s).1 z := by rw [spot_apply m]; split <;> simp [p]
+    have p : 0 ≤ (spot s).1 z := spot_nonneg s z; have q := M.scale_nonneg; have l : (spot none).1 z ≤ (spot s).1 z := by rw [spot_apply m]; split <;> simp [p]
     change c * (M.scale * Real.log 2) * (spot none).1 z + (δ + δ) * M.scale * (matrices.size ρ ⊔ 0).1 z ≤ -(-5 * M.scale) * (spot s).1 z
     grw [le z m, l, c4, Real.log_le_sub_one_of_pos two_pos]; nlinarith [mul_nonneg p q]
   filter_upwards [key ρ, key ρ⁻¹, Ioc_mem_nhdsGT (show (0 : ℝ) < 2⁻¹ by simp)] with δ p q m v o M _ 𝔉 pos

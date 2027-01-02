@@ -1045,7 +1045,6 @@ theorem exists_tateSeq_val_eq (L : RelativeGroupLaw K f) (p : ℕ)
   choose root hroot using hdiv
 
   let s : ℕ → Pt f := fun i => Nat.rec z (fun _ w => root w) i
-  have hs0 : s 0 = z := rfl
   have hs : ∀ i, L.nsmul _ p (s (i + 1)) = s i := fun i => hroot (s i)
 
   let x : ℕ → Pt f := fun i => if i ≤ j then L.nsmul _ (p ^ (j - i)) z else s (i - j)

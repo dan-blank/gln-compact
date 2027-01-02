@@ -83,7 +83,6 @@ theorem top_bot {p q : Cl x × ℕ} (hp : Cu p.1 ∧ |nx p.1| < 1 / 2) (hq : Cu 
   have n := nx_twc_eq_add hp.1.pos r
   rw [← e2] at n
   have hr : r = 1 + ((p.2 : ℝ) + q.2) / 2 := rfl
-  have := hp.2; have := hq.2
   rw [abs_lt] at *
   have : (0 : ℝ) ≤ ((p.2 : ℝ) + q.2) / 2 := by positivity
   linarith

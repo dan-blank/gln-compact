@@ -17,9 +17,6 @@ theorem exists_eigenvector_norm_eq_sq [FiniteDimensional ℂ X] (P : X →ₗ[�
   have hIT : ∀ w ∈ I, Tw w ∈ I := by
     rintro _ ⟨x, rfl⟩
     exact ⟨a⁻¹ • Tx x, by rw [map_smul, hT, smul_smul, inv_mul_cancel₀ ha, one_smul]⟩
-  have hIM : ∀ w ∈ I, Mw w ∈ I := by
-    rintro _ ⟨x, rfl⟩
-    exact ⟨b⁻¹ • Mx x, by rw [map_smul, hM, smul_smul, inv_mul_cancel₀ hb, one_smul]⟩
   let A : Submodule ℂ W := I ⊓ LinearMap.ker (Mw - lam • (1 : Module.End ℂ W))
   have memA : ∀ w, w ∈ A ↔ w ∈ I ∧ Mw w = lam • w := fun w => by
     simp [A, sub_eq_zero]

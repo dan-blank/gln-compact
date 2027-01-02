@@ -72,7 +72,6 @@ theorem bound (hm : 1 < m) (ι : Ql l ≃+* ℂ) (μ : LocalLiftingRing.HodgeTat
     obtain ⟨i, hi⟩ := mem_mu (by omega) A₀ hw j hx
     have h1 : (wt (PolarisedDeformation.rsC L₀ (ι.toRingHom.comp j)) i).natAbs ≤ M :=
       Finset.le_sup (f := fun q : (L₀ →+* ℂ) × Fin m => (wt q.1 q.2).natAbs) (Finset.mem_univ (_, i))
-    have h2 := i.2
     rw [hi, abs_le]
     constructor <;> omega
   · exact ⟨0, fun L i1 i2 R' π' hA => absurd ⟨L, i1, i2, R', π', hA⟩ h⟩
@@ -82,7 +81,6 @@ theorem wt_bound {L : Fld} [NumberField L] (hm : 0 < m) {ι : Ql l ≃+* ℂ} {�
     {A₀ : ℕ} (hA : ∀ j, ∀ x ∈ μ j, |x| ≤ A₀) (τ : L →+* ℂ) (i : Fin m) : |wt τ i| ≤ ((A₀ + m : ℕ) : ℤ) := by
   obtain ⟨j, a, ha, e⟩ := mem_wt hm A hw τ i
   have h1 := abs_le.1 (hA j a ha)
-  have h2 := i.2
   rw [e, abs_le]
   push_cast
   constructor <;> omega

@@ -407,8 +407,6 @@ theorem weilSystem_placePoint_eq_localChar (A : Isob k) (v : AutomorphicTensorPr
 theorem mv_spec (h : k ≤ K) (v : AutomorphicTensorProduct.Pl k) (w : AutomorphicTensorProduct.Pl K) (hw : w ∈ BaseChangeAndInduction.ov h v) :
     mv (ptV k v) (ptV K w) ∈ Gal k ∧ (ptV K w).P = mv (ptV k v) (ptV K w) • (ptV k v).P := by
   have hP := (ptV k v).max
-  have hv : (PolarisedDeformation.pt k _ hP).v = v :=
-    IsDedekindDomain.HeightOneSpectrum.ext ((PolarisedDeformation.pt k _ hP).ov.symm.trans (ptV k v).ov)
   have hu := BaseChangeAndInduction.mem_placesOver₆.1 hw
   have hQ : (WeilDeligneTheory.ptV K w).P.IsMaximal := (WeilDeligneTheory.ptV K w).max
   have e2 := PolarisedDeformation.ka.under_place_point h _ hQ

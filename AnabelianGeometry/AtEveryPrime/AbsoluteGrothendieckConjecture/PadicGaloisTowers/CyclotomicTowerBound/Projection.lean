@@ -15,7 +15,6 @@ theorem norm_le_of_no_constant_term_atEveryPrime (hp2 : 2 ≤ p) (hζ : ∀ j, I
   have hn := one_le_two.trans hn2
   have hi : 1 ≤ i := hn.trans hni
   have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.out.one_lt
-  have hq0 : 0 < (p : ℝ)⁻¹ := by positivity
   have hV1 : hasNoConstantTerm ζ i (i + 1) x := by
     obtain ⟨r, hr, -, hxr⟩ := exists_hasNoConstantTerm_sub_norm_le hT hi (by omega) hx
     have hr0 : r = 0 := by
@@ -114,14 +113,12 @@ theorem norm_le_of_no_constant_term_atEveryPrime (hp2 : 2 ≤ p) (hζ : ∀ j, I
       · linarith [AbsoluteGrothendieck.Q2.inv_prime_sq_lt_inv_prime (p := p)]
     have hbk := hbn k
     rw [hba k hk, norm_mul] at hbk
-    have hz' : ‖z‖ ≤ ‖twistedPowerOperator γ 1 x - x‖ := hzn
     have ha_nn := norm_nonneg (a k)
     have h6 : ‖a k‖ * (p : ℝ)⁻¹ ≤ (p : ℝ) * ‖twistedPowerOperator γ 1 x - x‖ := by
       calc ‖a k‖ * (p : ℝ)⁻¹ ≤ ‖cN * η ^ k - 1‖ * ‖a k‖ := by
             rw [mul_comm]; exact mul_le_mul_of_nonneg_right hlow ha_nn
         _ ≤ (p : ℝ) * ‖z‖ := hbk
         _ ≤ (p : ℝ) * ‖twistedPowerOperator γ 1 x - x‖ := by gcongr
-    have hp0 : (0 : ℝ) < p := by positivity
     calc ‖a k‖ = (‖a k‖ * (p : ℝ)⁻¹) * p := by field_simp
       _ ≤ ((p : ℝ) * ‖twistedPowerOperator γ 1 x - x‖) * p := by gcongr
       _ = (p : ℝ) ^ 2 * ‖twistedPowerOperator γ 1 x - x‖ := by ring

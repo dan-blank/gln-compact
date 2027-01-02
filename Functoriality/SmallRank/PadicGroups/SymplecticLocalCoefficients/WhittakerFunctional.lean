@@ -29,9 +29,9 @@ theorem ω_swap (a) : ω m n a.swap = (ω m n a).swap := ρ_ext (by
 theorem wq_omega_eq_neg (a) : wq m n (ω m n a) = -wq m n a := by
   have := (ρ _ a).2; simp only [wq_eq_ite_rho, ρ_ω]; split_ifs <;> omega
 theorem ω_le {a b} (h : wq m n a = wq m n b) : ρ _ (ω m n a) ≤ ρ _ (ω m n b) ↔ ρ _ a ≤ ρ _ b := by
-  have := (ρ _ a).2; have := (ρ _ b).2; simp only [wq_eq_ite_rho, ρ_ω, Fin.le_def] at *; split_ifs at * <;> omega
+  simp only [wq_eq_ite_rho, ρ_ω, Fin.le_def] at *; split_ifs at * <;> omega
 theorem ω_cons {a b} (h : wq m n a = wq m n b) : cons (ω m n a) (ω m n b) ↔ cons a b := by
-  have := (ρ _ a).2; have := (ρ _ b).2; simp only [wq_eq_ite_rho, ρ_ω, cons] at *; split_ifs at * <;> omega
+  simp only [wq_eq_ite_rho, ρ_ω, cons] at *; split_ifs at * <;> omega
 theorem wq_antitone_rho {a b} (h : ρ _ a ≤ ρ _ b) : wq m n b ≤ wq m n a := by
   simp only [wq_eq_ite_rho, Fin.le_def] at *; split_ifs at * <;> omega
 theorem et_ρ (a : SymplecticIndex₂ n) : et v a = (-1) ^ (n + 1 + ρ n a) := by

@@ -329,7 +329,6 @@ theorem degree_pattern_off_block (hJ : JumpNormalFormRotation) (p : T.P) (I : ι
   simp only [show m < 2 * Rank.r by omega, hm, if_true, sub_self] at dt
   have i0 : realIndicator (I a0) mB = 0 := by simp [realIndicator, hmS]
   have i1 : realIndicator (I a0) mB1 = 1 := by simp [realIndicator, hm1S]
-  have hsum : T.sd p a0 mB + T.sd p a0 mB1 = 1 := by rw [i0, i1] at dt; linarith
   have dm := d m (by omega)
   simp only [lt_irrefl, if_false, show ¬ m + 1 < m by omega, add_zero] at dm
   have hdg : T.dg p a0 (m + 1) = sumBelow (realIndicator (I a0)) m + T.sd p a0 mB := by
@@ -627,7 +626,6 @@ theorem card_minWord : wB.card = Rank.r := by
 
 theorem cellDegree_maxWord {ι : Type} [Fintype ι] [DecidableEq ι] : cellDegreeVector (fun _ : ι => wA) = dMax ι := by
   funext j
-  have hj := j.2.2
   unfold cellDegreeVector dMax wA
   rw [Finset.filter_filter]
   refine Eq.trans (by convert card_fin (2 * Rank.r) (fun x => x < Rank.r ∧ x < j.2.val + 1)) ?_
@@ -1254,8 +1252,8 @@ theorem uCr_zero (g : UOperatorIndex c.ι) (h : g.2.val = 0) :
 theorem uCr_pos (g : UOperatorIndex c.ι) (h : 1 ≤ g.2.val) :
     IsCorrespondenceBaseChange (xcU hm g.1 g.2.val (by have := g.2.2; omega) h).toXC₀ M M (modelCorrespondenceOperator hm M g) := by
   have h' : ¬ g.2.val = 0 := by omega
-  have e : modelCorrespondenceOperator hm M g = ((hm.modelBaseChangeExists₂ c).2.2.1 _ _ X X g.1 g.2.val (by have := g.2.2; omega) _
-    (xcU hm g.1 g.2.val (by have := g.2.2; omega) h) M M).choose := dif_neg h'
+  have e : modelCorrespondenceOperator hm M g = ((hm.modelBaseChangeExists₂ c).2.2.1 _ _ X X g.1 g.2.val (by omega) _
+    (xcU hm g.1 g.2.val (by omega) h) M M).choose := dif_neg h'
   rw [e]
   exact ((hm.modelBaseChangeExists₂ c).2.2.1 _ _ X X g.1 g.2.val _ _ (xcU hm g.1 g.2.val _ _) M M).choose_spec
 
@@ -1315,7 +1313,7 @@ theorem iwahori_count_modelCorrespondenceOperator (g : UOperatorIndex c.ι) :
       rw [(hu.2.2.1 _ _).1 hy, e, one_mul]
       exact (congrArg pt (mv_one R p g.1)).symm
   · have h1 : 1 ≤ g.2.val := by omega
-    have hj : g.2.val ≤ 2 * Rank.r := by have := g.2.2; omega
+    have hj : g.2.val ≤ 2 * Rank.r := by omega
     exact cnt_lay_of_correspondenceBaseChange R pt Δ hW _ setOf_mem_sJ_eq_sAll pt hs hi hl hp (allVertices_subset_iwahori c) hM g.1 g.2.val hj _ (xcU hm g.1 g.2.val hj h1) _ h1
       ((hm.grpM c).1 g.1 g.2.val hj).2 (uCr_pos hm M g h1)
 

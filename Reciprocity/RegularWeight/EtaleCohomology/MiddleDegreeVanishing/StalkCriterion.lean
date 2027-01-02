@@ -1007,8 +1007,6 @@ theorem operatorArrow_naturality (hP : PieceCalculus Λ) {A : IntegralModel₂ O
   have hν : ∀ t : TruncationPiece A.M, (pushforwardPieceComparison₂ Λ γ t).IsPush := fun t => DerivedArrowOver.IsPush.of_comp _ _
     (by rw [pushforwardPieceComparison₂_spec γ t (hX t)]; exact hP.push t _ hc₂ hΨC (derivedPushArrow_push _ hΨC)) (derivedPushArrow_push _ (hX t))
   have hpl : (s'.pre γ.c₂).TruncationPieceLeOver (𝟙 γ.C.M) (s.pre γ.c₂) := le_pre_mono hle γ.c₂
-  have hpc₁ : (s'.pre γ.c₂).TruncationPieceLeOver γ.c₁ s := by simpa using hP.le_comp hA' hle
-  have hpc₂ : (s'.pre γ.c₂).TruncationPieceLeOver γ.c₂ s := by simpa using hP.le_comp hpl (le_pre γ.c₂ s)
   have n1 : (TruncationPiece.lo s' s (DerivedArrowOver.id (A.Ψ Λ))).comp (TruncationPiece.lo s s (γ.tr Λ)) (𝟙 A.M) 0 =
       (TruncationPiece.lo s' s' (γ.tr Λ)).comp (TruncationPiece.lo s' s (DerivedArrowOver.id (γ.PP Λ))) (𝟙 A.M) 0 := by
     rw [hP.comp (𝟙 A.M) (Category.id_comp _) (add_zero 0) _ _ hle (le_refl s) hΨ hΨ hPP,

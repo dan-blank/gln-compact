@@ -56,7 +56,6 @@ theorem sen_l0 [Fintype Γ] (inj : Function.Injective φ) (disc : ∀ C : Subgro
   simpa using prod_le_prod₀ (s := univ.erase (0 : J → ZMod p)) (fun _ _ => B0 l₀) fun l _ => mn l
 theorem sen_exists_level_invariant (disc : ∀ C : Subgroup Γ, φ.ker ≤ C → ∃ π, sen_U (sen_F K C) π) (ft : ∀ g : Γ, (∀ y ∈ sen_F K φ.ker, g • y = y) → g ∈ φ.ker) : ∃ β, sen_L K φ β := by
   let : MulSemiringAction (Γ ⧸ φ.ker) (sen_F K φ.ker) := inferInstanceAs (MulSemiringAction (Γ ⧸ φ.ker) (FixedPoints.subring K φ.ker))
-  have sm : ∀ (g : Γ) (y : sen_F K φ.ker), ((g : Γ ⧸ φ.ker) • y).1 = g • y.1 := fun _ _ => rfl
   have : Finite (Γ ⧸ φ.ker) := .of_injective _ (QuotientGroup.kerLift_injective φ)
   have := Fintype.ofFinite (Γ ⧸ φ.ker)
   have mm : ∀ (C : Subgroup (Γ ⧸ φ.ker)) (y : sen_F K φ.ker), y ∈ sen_F _ C ↔ y.1 ∈ sen_F K (C.comap (QuotientGroup.mk' _)) := fun C y => by

@@ -33,7 +33,6 @@ theorem mul_mem_integralOutside_iff {S : Finset I} {a x : X} (ha : a ∈ Integra
 theorem rho_inv (h : IsAdelicRestrictedProduct e0 e B) (μ : Measure X) [μ.IsMulLeftInvariant] (S : Finset I) :
     ((μ.restrict (IntegralOutsideFinset e B S)).map (pS e0 e S)).IsMulLeftInvariant := by
   have mp := (pS_cont h S).measurable
-  have mA : MeasurableSet (IntegralOutsideFinset e B S) := (h.Ao S).measurableSet
   refine ⟨fun y => Measure.ext fun E hE => ?_⟩
   obtain ⟨a, a0, a1, a2⟩ := h.ex S y.1 y.2
   rw [Measure.map_apply (measurable_const_mul y) hE, Measure.map_apply mp (measurable_const_mul y hE),
@@ -87,7 +86,6 @@ theorem eul_int (h : IsAdelicRestrictedProduct e0 e B) (μ : Measure X) [μ.IsHa
   have l0 : l C ≠ 0 := (Measure.measure_pos_of_nonempty_interior l ⟨1, hCi⟩).ne'
   have lt : l C ≠ ⊤ := hC.measure_lt_top.ne
   refine ⟨(m / l C).toReal, ENNReal.toReal_pos (ENNReal.div_ne_zero.2 ⟨m0, lt⟩) (ENNReal.div_ne_top mt l0), fun S a b ha hb => ?_⟩
-  have mA : MeasurableSet (IntegralOutsideFinset e B S) := (h.Ao S).measurableSet
   set ρ := (μ.restrict (IntegralOutsideFinset e B S)).map (pS e0 e S) with hρ
   have := rho_inv h μ S
   have hρB := map_restrict_compactBox h μ hC S
@@ -148,8 +146,7 @@ theorem mem_V {u : LocalHarmonicAnalysis.StrongMultiplicityOne₂.GG K m} : u �
   have : j ≤ i := by
     rcases hij with h | h
     · exact h
-    · have : (j : ℕ) = 0 := by omega
-      exact Fin.le_def.2 (by omega)
+    · exact Fin.le_def.2 (by omega)
   rw [h i j this, Matrix.one_apply]; simp [eq_comm]
 theorem unipotent_adelic_iff {g : G K m} : UniT (jG g) ↔ LocalHarmonicAnalysis.StrongMultiplicityOne₂.IsArchimedeanUnitriangular g.1 ∧ ∀ v : RankinSelbergTheory.Pl K, UniT (cp v g.2) := by
   constructor

@@ -31,8 +31,6 @@ theorem eventually_eval_add_mul_pow_mul_affine_ne_zero (d : ℕ) (Q : ℂ[X]) (a
     have e : Q.coeff n = Q'.coeff 0 := by
       rw [hQ', coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self]
     rw [← e]; exact htc
-  have hcn : 0 < ‖Q'.eval 0‖ := norm_pos_iff.mpr hc0
-  have M0 : 0 < (|R| + 1) * (‖a‖ + ‖b‖ + 1) := by positivity
   have hr : 0 < min 1 (‖Q'.eval 0‖ / (2 * ((|R| + 1) * (‖a‖ + ‖b‖ + 1)))) :=
     lt_min one_pos (by positivity)
   have h1 := Metric.tendsto_nhds.mp ((Q'.continuous.tendsto 0)) (‖Q'.eval 0‖ / 2) (by positivity)

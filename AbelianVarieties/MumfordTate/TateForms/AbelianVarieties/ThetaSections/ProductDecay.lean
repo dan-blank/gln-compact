@@ -24,7 +24,6 @@ theorem decay (hF : Facts g) : ∃ c C : ℝ, 0 < c ∧ 1 ≤ C ∧ ∀ (k : Mat
     y * ‖k *ᵥ zr l‖ ≤ 1 → (∀ m : ℤ, 1 / 6 ≤ |2 * RealAlternatingForm x (zr l) - m|) →
     ‖F x‖ ≤ C * M * Real.exp (-c * y ^ 2) := by
   obtain ⟨C₀, hC₀⟩ := strip_decay
-  have hpi := Real.pi_pos
   have hD0 : (0 : ℝ) < 4 * ((g + g : ℕ) : ℝ) + 1 := by positivity
   refine ⟨1 / (4 * Real.pi * (4 * ((g + g : ℕ) : ℝ) + 1)), max C₀ (Real.exp (1 / 2)), by positivity,
     le_max_of_le_right (Real.one_le_exp (by norm_num)), ?_⟩
@@ -187,7 +186,6 @@ theorem decay_prod (hF : Facts g) : ∃ c C : ℝ, 0 < c ∧ 1 ≤ C ∧ ∀ (k 
     rw [hz, mulVec_smul, norm_smul] at hyl
     have h1 : (1 : ℝ) ≤ ‖(3 : ℝ) ^ j‖ := by
       rw [norm_pow, Real.norm_ofNat]; exact one_le_pow₀ (by norm_num)
-    have h2 := norm_nonneg (k *ᵥ zr l')
     nlinarith
   have h0 := hdec k F M y l' (rr 12 (U *ᵥ th a₀ (β a₀))) hk hF' hM hy hyl'
     (one_div_six_le_dist_two_mul_symplecticForm_int U l' a₀ (β a₀) ha₀)

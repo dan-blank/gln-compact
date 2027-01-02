@@ -58,8 +58,7 @@ theorem block_upperColumn_apply (x : Fin p → R) (r s : Fin (i + l)) : blk (eU 
   by_cases h1 : r.val < l ∧ l ≤ s.val
   · by_cases h2 : s.val = p
     · simp [h1, h2]
-    · have : ¬ (r.val < l ∧ l ≤ s.val ∧ s.val = p) := fun e => h2 e.2.2
-      simp [h1, h2, this]
+    · simp [h1, h2]
   · have : ¬ (r.val < l ∧ l ≤ s.val ∧ s.val = p) := fun e => h1 ⟨e.1, e.2.1⟩
     simp [h1, this]
 theorem blk_cm (hp : p ≤ i + l) (h : l ≤ p) (X : Blk (i + l) l → R) (x : Fin p → R) : blk X * cm (i + l) p x = blk (eU p (sh hp X x) : Blk (i + l) l → R) := by
@@ -121,13 +120,13 @@ theorem superdiag_unipotent_upperColumn (x : Fin p → R) : sup 0 (uni (eU p x :
       rw [dif_neg]; intro e; omega
   · rw [if_neg h]
     refine Finset.sum_eq_zero fun a _ => Finset.sum_eq_zero fun b _ => ?_
-    rw [dif_neg]; intro e; exact h ⟨e.2.2, by have := b.2; omega⟩
+    rw [dif_neg]; intro e; exact h ⟨e.2.2, by omega⟩
 end
 
 theorem uni_uni {n l : ℕ} (X : Blk n l → R) : Uni (uni X : GL (Fin n) R) := by
   intro a b hab
   rw [uni_val, Matrix.add_apply, Matrix.one_apply]
-  have : ¬ (a.val < l ∧ l ≤ b.val) := fun e => by have : b.val ≤ a.val := hab; omega
+  have : ¬ (a.val < l ∧ l ≤ b.val) := fun e => by omega
   simp [blk, this]
 
 theorem main : ReductionTheory.St_mat → UnipotentColumnIdentities := by
@@ -160,9 +159,7 @@ theorem main : ReductionTheory.St_mat → UnipotentColumnIdentities := by
       · rw [add_eq_left]
         unfold sh
         refine Finset.sum_eq_zero fun s _ => ?_
-        have : ¬ ((Fin.castLE hp ⟨p - 1, by omega⟩ : Fin (i + p)).val < p ∧ p ≤ (Fin.castLE hp s).val) := fun e => by
-          have := s.2; simp at e; omega
-        simp [blk, this]
+        simp [blk]
       · simp
     · simp
 

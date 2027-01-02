@@ -55,7 +55,6 @@ theorem IsExponentialTypeFamily.mul {a b : Y → ℂ → ℂ} (ha : IsExponentia
     have a2 := ex_mono (hB y hy s hs) (abs_nonneg _) le_rfl
     have p1 := abs_nonneg A
     have p2 := abs_nonneg B
-    have p3 := abs_nonneg s.im
     have p4 := mul_nonneg p1 p2
     rw [norm_mul]
     calc _ ≤ (|A| * Real.exp (|A| * |s.im|)) * (|B| * Real.exp (|B| * |s.im|)) := by gcongr
@@ -79,7 +78,6 @@ theorem GF_iL_sign_mul_add (L : LF C) (i : C.I) (e : ℂ) (he : e = 1 ∨ e = -1
       rw [Complex.add_im]; exact (abs_add_le _ _).trans (by linarith)
     have a1 := ex_mono (hB _ r1) (abs_nonneg _) le_rfl
     have p1 := abs_nonneg B
-    have p3 := abs_nonneg s.im
     have p4 := Real.exp_pos (|B| * |U|)
     have p5 := mul_nonneg p1 p4.le
     calc _ ≤ |B| * Real.exp (|B| * (|s.im| + |U|)) := a1.trans (by gcongr)

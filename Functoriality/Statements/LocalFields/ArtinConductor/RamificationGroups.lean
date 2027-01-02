@@ -8,7 +8,6 @@ namespace WeilDeligneDictionary.EpsilonArtinConductor.AutomorphismRamificationGr
 
 theorem finite_inertiaQuotient (x : Pt) (N : Fld) (h : WeilDeligneDictionary.EpsilonArtinConductor.Lev x N) : Finite (WeilDeligneDictionary.EpsilonArtinConductor.InertiaQuotient x N) := by
   have : NumberField N := { to_finiteDimensional := h.1 }
-  obtain ⟨b, hb⟩ := ram_fin (B := 𝓞 N) (under_max N x.max).ne_top
   let f : WeilDeligneDictionary.EpsilonArtinConductor.InertiaQuotient x N → RingAut (𝓞 N) := fun g => rho N ⟨g.out.1, mem_stabilizer_of_mem_inertia₂ h g.out.2⟩
   refine Finite.of_injective f fun a c e => ?_
   rw [← QuotientGroup.out_eq' a, ← QuotientGroup.out_eq' c, QuotientGroup.eq, Subgroup.mem_subgroupOf]

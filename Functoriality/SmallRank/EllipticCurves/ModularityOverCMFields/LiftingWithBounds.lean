@@ -532,7 +532,6 @@ theorem off_key {θ : G → ℤ_[l]ˣ} (hQ : IsQuadraticExtensionFld F M) (hs : 
     (hsq : θ (s * s) = -ez l s) (hg : g ∈ Gal F) (a : g ∉ Gal M) : θ (g * s⁻¹) * θ (s * g) = -ez l g := by
   have hn' : s⁻¹ ∉ Gal M := fun c => hn (by simpa using (Gal M).inv_mem c)
   have p := hQ.two _ hg _ ((Gal F).inv_mem hs) a hn'
-  have q := hQ.two _ hs _ hg hn a
   have u := hQ.two _ hs _ hs hn hn
   have e := hθ.nrm s hs hn _ p
   have e2 : θ (s * g) = θ (s * (g * s⁻¹) * s⁻¹) * θ (s * s) := by

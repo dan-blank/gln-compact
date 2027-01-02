@@ -247,7 +247,6 @@ theorem desc {H : Subgroup (Γ p)} {f' : ℕ} (R : Regular σB H f') (ρ : LRep 
       x = ∑ i ∈ s, bcrisIncludeRight (c i) • i.1 • fun l => P l i.2 := by
   have := R.dom
   let _ : Module (Bcris p) (Fin n → BQ p) := Module.compHom _ (bcrisIncludeRight (p := p))
-  have sm : ∀ (b : Bcris p) (v : Fin n → BQ p), b • v = bcrisIncludeRight b • v := fun _ _ => rfl
   let w : Qp p × Fin d → Fin n → BQ p := fun i => i.1 • fun l => P l i.2
   have hw : ∀ i, w i ∈ PeriodModulesAndTowers.PeriodInvariants₃ σB H ρ := fun i => Submodule.smul_mem _ _ (hP i.2)
   have h1 : ∀ (y : BQ p) j, y • (fun l => P l j) ∈ Submodule.span (Bcris p) (Set.range w) := fun y j => by

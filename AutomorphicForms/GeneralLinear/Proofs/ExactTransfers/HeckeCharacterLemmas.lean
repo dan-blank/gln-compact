@@ -110,8 +110,7 @@ theorem form (chf : ConverseTheoremPreliminaries.IdeleClassCharacterIsCuspForm) 
       simp only [ArchimedeanWhittaker.ch, md, d2, hc, Real.log_pow]
       split_ifs with h
       · rw [h]; push_cast; ring_nf
-      · have h0 : y.val / ‖y.val‖ ≠ 0 := div_ne_zero y.ne_zero (by simp)
-        have h4 : conj y.val / ‖y.val‖ = (y.val / ‖y.val‖)⁻¹ := by
+      · have h4 : conj y.val / ‖y.val‖ = (y.val / ‖y.val‖)⁻¹ := by
           have : (‖y.val‖ : ℂ) ≠ 0 := by simp
           rw [inv_div, div_eq_div_iff this y.ne_zero, ← sq, conj_mul']
         rw [(InfinitePlace.embedding_mk_eq τ).resolve_left h, conjugate_conjugate_embedding₂, Complex.norm_conj, h4, _root_.inv_zpow', ← mul_neg, neg_sub]

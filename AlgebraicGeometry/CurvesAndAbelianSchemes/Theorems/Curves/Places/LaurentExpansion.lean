@@ -372,7 +372,6 @@ private theorem expCoeff_ord_toNat_ne_zero (w : Place K F) (hw : w.deg = 1)
       intro k hk
       rw [Finset.mem_range] at hk
       rw [expCoeff_eq_zero_of_lt_ord w hw hπ hy (by
-        have := ord_coe_nonneg w hy
         omega), map_zero, zero_mul]
     rw [Finset.sum_eq_zero hz, zero_add] at hsum
     apply mul_left_cancel₀ (pow_ne_zero ((w.ord (y : F)).toNat) hπ.ne_zero)
@@ -427,7 +426,6 @@ private theorem order_ofPowerSeries_powerSeriesExpansion (w : Place K F) (hw : w
       apply horder
       rw [hj, HahnSeries.ofPowerSeries_apply_coeff, coeff_powerSeriesExpansion]
       refine expCoeff_eq_zero_of_lt_ord w hw hπ hy ?_
-      have h0 := ord_coe_nonneg w hy
       omega
   rw [not_lt] at hge
   rw [le_antisymm hle hge, Int.toNat_of_nonneg (ord_coe_nonneg w hy)]

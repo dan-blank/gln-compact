@@ -340,7 +340,7 @@ theorem disc (hn : 0 < n) (hd : Module.finrank E B = n ^ 2) (Q : Set (DivisionAl
   have c1 : ∀ {Q : Set (DivisionAlgebraAdelicUnits A)}, IsCompact Q → ∃ M : ℤ, ∀ k : ℤ, two A ^ k ∈ Q → k ≤ M := by
     intro Q h
     obtain ⟨M, hM⟩ := h.exists_bound_of_continuousOn (f := fun x => (val A x).1 i ⟨0, hn⟩ ⟨0, hn⟩)
-      (Continuous.continuousOn (by have := val_cont A; fun_prop))
+      (Continuous.continuousOn (by fun_prop))
     obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt M (one_lt_two (α := ℝ))
     refine ⟨m, fun k hk => ?_⟩
     have := hM _ hk

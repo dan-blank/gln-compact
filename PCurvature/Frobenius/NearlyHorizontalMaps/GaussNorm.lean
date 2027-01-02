@@ -119,7 +119,7 @@ theorem minor_le (hy : ∀ i, InitialCoeffsLe v W 1 (y i)) {ρ : μ × Fin (2 * 
   have : v (jets y (2 * n) ρ * U).det ≤ ∏ t, if Q t then c else 1 := det_le fun s t => by
     by_cases q : Q t <;> simp only [Matrix.mul_apply, U, of_apply, q, ↓reduceIte]
     · refine (congrArg v (jets_mulVec ρ (h := fun i => .X ^ (t.2 - k) * h i) (fun i l hl => ?_) s)).trans_le ?_
-      · simp [PowerSeries.coeff_X_pow_mul', deg i (l - (t.2 - k)) (by have := q.2; omega)]
+      · simp [PowerSeries.coeff_X_pow_mul', deg i (l - (t.2 - k)) (by omega)]
       · simpa only [mul_assoc, mul_sum] using InitialCoeffsLe.X_pow.mul small _ (hρ s)
     · simpa [jets] using InitialCoeffsLe.X_pow.mul (hy t.1) _ (hρ s)
   have card : #{t | Q t} = n := card_eq_of_bijective (fun i l => (a, ⟨k + i, by omega⟩))

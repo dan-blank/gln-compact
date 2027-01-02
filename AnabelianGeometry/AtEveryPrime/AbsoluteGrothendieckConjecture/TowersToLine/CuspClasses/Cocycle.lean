@@ -137,7 +137,6 @@ theorem weightOne_cocycle_at_cusp_atEveryPrime (h : InAtEveryPrime p) (X : CtxAt
     rw [mul_inv_cancel_left] at h5
     exact h5.symm
   have hp : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le
     have h2 : 2 ≤ p := X.hyp.1.1
     omega
   obtain ⟨a, ha⟩ := h.h1 p H 1 _ hp hH one_ne_zero hcont fun u a u' b => by rw [zpow_one]; exact hcoc u a u' b

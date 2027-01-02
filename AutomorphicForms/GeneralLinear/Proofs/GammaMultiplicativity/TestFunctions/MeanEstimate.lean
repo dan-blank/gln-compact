@@ -50,8 +50,8 @@ theorem mean (K : GL (Fin n) (EE k) → ℂ) (hK : Continuous K) {δ ε : ℝ} (
 
 theorem main : ExistsRadiusNearIdentityValue := by
   intro k _ _ n m K K' hK hK' h1 h1'
-  obtain ⟨ε, hε, H⟩ := near K hK (δ := ‖K 1‖ / 8) (by have := norm_pos_iff.2 h1; positivity)
-  obtain ⟨ε', hε', H'⟩ := near K' hK' (δ := ‖K' 1‖ / 8) (by have := norm_pos_iff.2 h1'; positivity)
+  obtain ⟨ε, hε, H⟩ := near K hK (δ := ‖K 1‖ / 8) (by positivity)
+  obtain ⟨ε', hε', H'⟩ := near K' hK' (δ := ‖K' 1‖ / 8) (by positivity)
   refine ⟨min (min ε ε') (1 / 2), lt_min (lt_min hε hε') (by norm_num), min_le_right _ _, fun σ hσ => ?_, fun ν β hm h0 hs hi => ?_⟩
   · exact quot h1' (H' σ (hσ.trans ((min_le_left _ _).trans (min_le_right _ _))))
   · exact quot h1 (mean K hK (by positivity) H ν β hm h0 (fun x hx => (hs x hx).trans ((min_le_left _ _).trans (min_le_left _ _))) hi)

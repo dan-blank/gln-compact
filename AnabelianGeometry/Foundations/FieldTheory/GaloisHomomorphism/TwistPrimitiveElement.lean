@@ -18,7 +18,6 @@ theorem sep_pow {p : ℕ} (hp : p.Prime) {L Om : Type} [Field L] [Field Om] [Alg
   refine ⟨n, ?_⟩
   have hroot : aeval (z ^ p ^ n) g = 0 := by
     rw [← Polynomial.expand_aeval, hge, minpoly.aeval]
-  have hint' : IsIntegral L (z ^ p ^ n) := hint.pow _
   exact hgs.of_dvd (minpoly.dvd L _ hroot)
 
 end SeparablePrimitiveElementExistence

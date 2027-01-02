@@ -88,7 +88,6 @@ theorem equivariantHeightBound_n : L1 → EffectiveEquivarianceBound → Adjoint
   intro l1 eq1 _ ⟨r₀, r₁, b₁, b₂, ops⟩ g R₀ hR hg₀
   obtain ⟨C, b₀, hC, hE⟩ := eq1 g R₀ hR hg₀
   set m : ℝ := (Fintype.card (SymplecticIndex g × SymplecticIndex g) : ℝ) with hm
-  have hm0 : 0 ≤ m := Nat.cast_nonneg _
   obtain ⟨c, e₁, hc⟩ := SiegelEffective.exists_const_mul_pow_le_pow ((8 * m * C + 4) ^ 4 * (1 + ‖r₀‖ + ‖r₁‖)) 8
   refine ⟨c, (by
     have b0 := fun j => SiegelEffective.Le.atom (j := j) (SiegelEffective.up0 1 hg₀)
@@ -551,8 +550,6 @@ theorem effective_group_bound_of : AxSchanuelOnArc.J2 → L4 → SpecialDomainsA
   have hkY : (k' : ℝ) ≤ (2 * c₂ + 1) * Y := by
     rw [hk']; push_cast; nlinarith
   have h2k : (2 : ℝ) ^ k' ≤ Real.exp ((2 * c₂ + 1) * Y) := (two_pow_le_exp k').trans (Real.exp_le_exp.2 hkY)
-  have h1k : (1 : ℝ) ≤ 2 ^ k' := one_le_pow₀ (by norm_num)
-  have hZ0 : 0 ≤ (Y ^ c) ^ c₁ := by positivity
   set U : ℝ := (Y ^ c) ^ c₁ + (C + 2 * c₂ + 6) * Y with hU
   have hU1 : 2 ≤ U := by nlinarith
   set B := Real.exp U with hB

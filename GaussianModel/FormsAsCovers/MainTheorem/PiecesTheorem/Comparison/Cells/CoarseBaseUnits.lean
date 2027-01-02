@@ -33,8 +33,7 @@ theorem exists_fibres : ∃ (s : Finset (GaussianFoundations.Ideles.Place (Fld n
 theorem exists_pencils_of (fixed : ∀ p, (c₀ p).IsFixed) (a : (fun p => (c₀ p).fieldAnomaly (Graph.JointVariety.two n)) ∈ units P₀)
     (b : (fun p => (c₀ p).fieldMirror.fieldAnomaly (Graph.JointVariety.two n)) ∈ units P₀) : ∃ u v, ArePencils c₀ u v := by
   obtain ⟨s, w, pos, eq⟩ := exists_fibres n
-  have d := FormsAsCovers.Cover.Link.field_degree_pos (n := n); have two := Real.log_pos one_lt_two
-  let z {P : Type} (c : P → Chain n) := fast c - (Real.log 2 * fdeg n)⁻¹ • ∑ 𝔭 ∈ s, w 𝔭 • Summit.Cover.leg c 𝔭
+  have d := FormsAsCovers.Cover.Link.field_degree_pos (n := n); let z {P : Type} (c : P → Chain n) := fast c - (Real.log 2 * fdeg n)⁻¹ • ∑ 𝔭 ∈ s, w 𝔭 • Summit.Cover.leg c 𝔭
   have unit {c : P₀ → Chain n} (f : ∀ p, (c p).IsFixed) (m : (fun p => (c p).fieldAnomaly (Graph.JointVariety.two n)) ∈ units P₀) : z c ∈ units P₀ := by
     have := Submodule.smul_mem _ (Real.log 2 * fdeg n)⁻¹ (neg_mem m)
     rwa [eq c f, neg_sub, smul_sub, inv_smul_smul₀ (by positivity)] at this

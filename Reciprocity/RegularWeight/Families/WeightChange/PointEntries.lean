@@ -167,7 +167,6 @@ variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} [FiniteDimensional ℚ
 
 theorem van (N : ℕ) (y : BmaxPlusWithCoefficients p (OE E)) (hφ : BreuilKisin.fB (p := p) (OE E) y = (p : BmaxPlusWithCoefficients p (OE E)) ^ N * y)
     (hd : ∀ σ : Sg E, G.xiBdRPlus p ^ (N + 1) ∣ G.piD σ (io (integers_isCoefficientRing E) y)) : y = 0 := by
-  have hA : Coef p (OE E) := integers_isCoefficientRing E
   have h1 : xiD p (OE E) ^ (N + 1) ∣ io (integers_isCoefficientRing E) y :=
     EmbeddingwiseDivisibility.xi_pow_dvd_of_idempotent_mul _ _ fun σ => EmbeddingwiseDivisibility.xiD_pow_dvd_eS_mul_of_dvd σ _ _ (hd σ)
   obtain ⟨z, hz, hz2⟩ := EmbeddingwiseDivisibility.exists_eq_t_pow_mul_of_frobenius_eigen (integers_isCoefficientRing E) N N y le_rfl hφ ((pow_dvd_pow _ (Nat.le_succ N)).trans h1)

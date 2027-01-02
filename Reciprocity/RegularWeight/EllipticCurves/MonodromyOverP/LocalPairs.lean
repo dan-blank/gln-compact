@@ -107,7 +107,6 @@ theorem isClusteredCrystallineTuple_of (hL : PadicHodge.T.HodgeTateDeRhamPropert
   have hA : ∀ γ z, A γ z = s γ z + aδ γ (φ z).2.1 := fun γ z => by simp only [A, s]; ring
   have memS : ∀ γ z, s γ z ∈ multisetSumset (W γ) (ν γ) := fun γ z =>
     add_mem_sumset (mχ γ ▸ Multiset.mem_map_of_mem _ (by simp)) (mα γ ▸ Multiset.mem_map_of_mem _ (by simp))
-  have G0 : (0 : ℤ) ≤ G := by positivity
   have m0 : (0 : ℤ) ≤ m * G := by positivity
   have close : ∀ γ z z', |s γ z - s γ z'| < G := fun γ z z' => by
     have := wid γ _ (memS γ z) _ (memS γ z')
@@ -158,7 +157,6 @@ theorem isClusteredCrystallineTuple_of (hL : PadicHodge.T.HodgeTateDeRhamPropert
       apply φ.injective
       exact Prod.ext this.1 (Prod.ext hj this.2)
     · exfalso
-      have h' : A γ z = A γ z' := h
       rcases fin2_eq hj with ⟨h0, h1⟩ | ⟨h1, h0⟩
       · have := sep γ z z' h0 h1
         rcases lt_or_gt_of_ne (δne γ) with hl | hl
@@ -337,7 +335,6 @@ theorem relK (hL : PadicHodge.T.HodgeTateDeRhamProperties p) (hN : T.SemistableR
   let aκ : I → Γ p → Fin M₂ → ℤ := fun w γ z => (ac γ (g₂ z).1 + aδ γ (g₂ z).2) + u w
   have Cκ : ∀ w, PhiModuleTheory.P.Chr K (κ w) (aκ w) := fun w => PhiModuleTheory.P.PermutationAlignment.chr_tw (chr_mul_prod_index hL hc hδ g₂) (u w)
   have gw := fun γ => grid_wt hG (mc γ)
-  have G0 : (0 : ℤ) ≤ G := by positivity
   have o1 : ∀ j : Fin 2, ¬ j = 0 → j = 1 := by decide
   have o : ∀ j j' : Fin 2, j ≠ j' → (j = 1 ∧ j' = 0) ∨ (j = 0 ∧ j' = 1) := by decide
   have eqκ : ∀ w γ, (Finset.univ : Finset (Fin M₂)).val.map (aκ w γ) =
@@ -350,7 +347,6 @@ theorem relK (hL : PadicHodge.T.HodgeTateDeRhamProperties p) (hN : T.SemistableR
     rfl
   have injκ : ∀ w γ, Function.Injective (aκ w γ) := fun w γ z z' h => by
     have h' : ac γ (g₂ z).1 + aδ γ (g₂ z).2 = ac γ (g₂ z').1 + aδ γ (g₂ z').2 := by
-      have h2 : ac γ (g₂ z).1 + aδ γ (g₂ z).2 + u w = ac γ (g₂ z').1 + aδ γ (g₂ z').2 + u w := h
       linarith
     apply g₂.injective
     by_cases hj : (g₂ z).2 = (g₂ z').2

@@ -33,7 +33,6 @@ theorem exists_pos_mul_dotProduct_self_le {n : Type*} [Fintype n] (f : (n → �
     intro x hx
     have hpos' : 0 < x ⬝ᵥ x := lt_of_le_of_ne (hnn x) (Ne.symm (mt dotProduct_self_eq_zero.mp hx))
     have hs : Real.sqrt (x ⬝ᵥ x) ^ 2 = x ⬝ᵥ x := Real.sq_sqrt (hnn x)
-    have hs0 : Real.sqrt (x ⬝ᵥ x) ≠ 0 := (Real.sqrt_pos.mpr hpos').ne'
     constructor
     · show ((Real.sqrt (x ⬝ᵥ x))⁻¹ • x) ⬝ᵥ ((Real.sqrt (x ⬝ᵥ x))⁻¹ • x) = 1
       rw [smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_assoc, ← mul_inv,
@@ -93,10 +92,9 @@ theorem exists_pos_mul_le_pairForm (X : Matrix (Fin g) (Fin g) ℝ) {Y : Matrix 
       simp only [pairForm, e1, e2, mulVec_smul, ← smul_add, smul_dotProduct, dotProduct_smul, smul_eq_mul]
       ring)
     (fun w hw => by
-      have hq0 := hY.posSemidef.dotProduct_mulVec_nonneg (fun i => w (Sum.inl i))
       have hp0 := hY.inv.posSemidef.dotProduct_mulVec_nonneg
         (Xᵀ *ᵥ (fun i => w (Sum.inl i)) + fun i => w (Sum.inr i))
-      simp only [star_trivial] at hq0 hp0
+      simp only [star_trivial] at hp0
       by_contra hle
       push Not at hle
       have hqz : (fun i => w (Sum.inl i)) = 0 := by

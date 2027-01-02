@@ -92,7 +92,6 @@ theorem scalarIndexWords : ScalarIndexWords := by
       refine ⟨Algebra.norm ℤ γ, ?_⟩
       rw [← map_mul, ← hγ, ← eq_intCast (algebraMap ℤ (𝓞 𝔽)), Algebra.norm_algebraMap, RingOfIntegers.rank]
     exact hℓm ((Nat.prime_iff_prime_int.mp hℓ).dvd_of_dvd_pow (hdvd.trans h1))
-  have hNa0 : Algebra.norm ℤ a ≠ 0 := Algebra.norm_ne_zero_iff.2 ha
   have hv : h * padicValInt (ℓ : ℕ) (Algebra.norm ℤ a) = j := by
     have e := congrArg (fun z => padicValInt (ℓ : ℕ) (Algebra.norm ℤ z)) hab
     simp only [map_mul, map_pow] at e

@@ -63,7 +63,7 @@ theorem YS_mul_of_YS {M M' : Matrix (Fin N) (Fin N) R} (h : HasUnipotentShape N 
     · exact hij (e.trans e')
     · subst e; exact hq q'
     · subst e'; exact hq q
-    · exact hq ⟨q.1.trans q'.1, by have := q'.2.1; have := q'.1; have : l.val < j.val := this; omega, q.2.2⟩
+    · exact hq ⟨q.1.trans q'.1, by have := q'.2.1; omega, q.2.2⟩
 
 def mulC (a b : UnipotentPosition N r → R) : UnipotentPosition N r → R := fun p => (yP N r a * yP N r b) p.1.1 p.1.2
 

@@ -267,7 +267,7 @@ theorem sup_conj (h : L →+* B) (a : Lˣ) (X : GL (Fin n) B) :
   · rw [ent]
     have hj := Fin.covBy_iff.1 c
     rw [Nat.covBy_iff_add_one_eq] at hj
-    have e : n - 1 - i.val = (n - 1 - j.val) + 1 := by have := j.2; omega
+    have e : n - 1 - i.val = (n - 1 - j.val) + 1 := by omega
     have e2 : h ((a ^ (n - 1 - i.val) : Lˣ) : L) * h (((a ^ (n - 1 - j.val))⁻¹ : Lˣ) : L) = h a := by
       rw [← map_mul, ← Units.val_mul, e, pow_succ', mul_comm a, mul_inv_cancel_comm]
     rw [mul_right_comm, e2]
@@ -442,7 +442,6 @@ theorem cl2 (a : Lˣ) (n : ℕ) (Φ : G L n → ℂ) (h1 : Continuous Φ) (h2 : 
     (fun g => h2 _ ⟨diagonalPowerMatrix₂ a n, dD_mem_rowGrp a, rfl⟩ g) g
   have hj := Fin.covBy_iff.1 c
   rw [Nat.covBy_iff_add_one_eq] at hj
-  have := j.2
   show a ^ (n - 1 - i.val) = a * a ^ (n - 1 - j.val)
   rw [← pow_succ']; congr 1; omega
 def tM (c : Lˣ) (m n : ℕ) (i : Fin m) : Lˣ := c ^ (m - 1 - max i.val (n - 1))
@@ -475,7 +474,6 @@ theorem cl3 (c : Lˣ) (n m : ℕ) (l : n < m) (φ : G L m → ℂ) (hn : 0 < n) 
     · rfl
     · have hj := Fin.covBy_iff.1 d
       rw [Nat.covBy_iff_add_one_eq] at hj
-      have := j.2
       simp only [tM]
       rw [← pow_succ']; congr 1; omega
   rw [e]; exact H h

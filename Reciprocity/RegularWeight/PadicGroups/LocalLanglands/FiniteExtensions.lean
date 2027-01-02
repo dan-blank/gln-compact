@@ -752,7 +752,6 @@ theorem selfDualVolume_pos {ψ : AddChar x.K Circle} {c : ℤ} (h : LocalHarmoni
 theorem smul_self {ψ : AddChar x.K Circle} {k : ℤ} (h : LocalHarmonicAnalysis.WeilRepresentationPresentation.Cond (F := x.F) (v := x.v) ψ k) (c : NNReal) :
     (c • localFieldHaar x.v : Measure x.K) {a | ‖a‖ ≤ 1} * (c • localFieldHaar x.v : Measure x.K) {b | ∀ a, ‖a‖ ≤ 1 → ψ (a * b) = 1} =
       ENNReal.ofReal ((c : ℝ) ^ 2 * qv x.v ^ k) := by
-  have q0 := zpow_pos (residueCard_pos₃ x.v) k
   rw [ball_eq h]
   have a1 : localFieldHaar x.v {a | ‖a‖ ≤ 1} = 1 := localVolume_unitBall
   have a2 : localFieldHaar x.v {b | ‖b‖ ≤ qv x.v ^ k} = ENNReal.ofReal (qv x.v ^ k) := localVolume_ball k
@@ -971,7 +970,6 @@ theorem gen_of {𝓘 : Set ((ℂ → ℂ) × (ℂ → ℂ))} {P Pd : ℂ[X]} {ε
     exact ⟨e, quot_eq.1 a⟩, let ⟨Ψ, a, b⟩ := h.1; ⟨Ψ, a, quot_eq.1 b⟩⟩
 theorem qPow_one_sub (t : ℂ) : Xs x.v (1 - t) = ((SymplecticTransfer.qv x.v : ℝ) : ℂ)⁻¹ * (Xs x.v t)⁻¹ := by
   have a := residueCard_cpow_mul_negPow (v := x.v) t
-  have b := residueCardNegPow_ne_zero (v := x.v) t
   rw [Xs, neg_sub, sub_eq_add_neg, Complex.cpow_add _ _ qc0, Complex.cpow_neg _ 1, Complex.cpow_one, eq_inv_of_mul_eq_one_left a,
     mul_comm]
 theorem functionalEquation_factors_unique {𝓘 : Set ((ℂ → ℂ) × (ℂ → ℂ))} {P Pd Q Qd : ℂ[X]} {ε η : ℂ → ℂ}

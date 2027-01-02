@@ -17,7 +17,6 @@ theorem norm_completeHomogeneous_le_pow (β : Multiset ℂ) (n j : ℕ) : ‖hsn
     · rw [if_neg h, norm_zero]; positivity
   | succ n ih =>
     have hC : C1 β ≤ 2 ^ n * C1 β := le_mul_of_one_le_left (by linarith) (one_le_pow₀ one_le_two)
-    have hp : (0 : ℝ) ≤ 2 ^ n * C1 β := by positivity
     rw [hsn]
     calc _ ≤ ∑ i ∈ Finset.range (j + 1), (2 ^ n * C1 β) ^ j := by
           refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i hi => ?_)

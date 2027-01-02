@@ -56,7 +56,6 @@ theorem truncation_tail_of_pieces (hA : TA) (hB : TailIntegrandsIntegrable) : Ar
     rw [Complex.norm_mul, Complex.norm_ofNat, Complex.norm_real, Real.norm_eq_abs, abs_of_pos Real.pi_pos]
     nlinarith [Real.pi_gt_three]
   set E := Y ^ (σ + θ + O₁ - B) with hE
-  have hEn : 0 ≤ E := Real.rpow_nonneg (by linarith) _
   have hpt : ∀ t, ‖wt T Tw n gc i c.2.1 x (line B t) * ContinuedCutSeriesMean T Tw n gc R i c.2.1 π' s Y (line B t) -
       TestMeanIntegrand T Tw n gc R i c.2.1 x π' s (line B t)‖ ≤ ‖wt T Tw n gc i c.2.1 x (line B t)‖ * (|K₂| * E) := by
     intro t
@@ -70,9 +69,6 @@ theorem truncation_tail_of_pieces (hA : TA) (hB : TailIntegrandsIntegrable) : Ar
     exact (hK₂ i Y hY m' π' hπ' s hs t).trans (by gcongr; exact le_abs_self _)
   have hint := norm_integral_le_of_norm_le (i3.norm.mul_const (|K₂| * E)) (Filter.Eventually.of_forall hpt)
   rw [integral_mul_const] at hint
-  have h0 : 0 ≤ ∫ t, ‖wt T Tw n gc i c.2.1 x (line B t)‖ * (|K₂| * E) :=
-    integral_nonneg fun t => by positivity
-  rw [integral_mul_const] at h0
   calc _ ≤ 1 * ((∫ t, ‖wt T Tw n gc i c.2.1 x (line B t)‖) * (|K₂| * E)) := by
         gcongr
     _ ≤ 1 * ((K₃ * (W0 T Tw n gc).X i ^ (((r + 1 : ℕ) : ℝ) * B)) * (|K₂| * E)) := by gcongr

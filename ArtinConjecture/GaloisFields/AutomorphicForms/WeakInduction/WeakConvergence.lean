@@ -68,7 +68,6 @@ theorem qLim_of_clo {S : Set (Dat G)} (hSf : ∀ x ∈ S, HasFiniteNorm x) {T : 
   have e2 : √(nq u) ≤ A := by
     have := sqrt_near hb huf; have := Real.sqrt_nonneg (nq b'); linarith
   have e2' : √(nq b') ≤ A := by have := Real.sqrt_nonneg (nq b); linarith
-  have e2'' : √(nq b) ≤ A := by have := Real.sqrt_nonneg (nq b'); linarith
   have hdd : √d * √d = d := Real.mul_self_sqrt hd
   have hsd := Real.sqrt_nonneg d
   refine ⟨fun i => ip (T i u) (T i u'), ip u u', hQ u hu u' hu', fun i => ?_, ?_⟩
@@ -100,18 +99,15 @@ theorem weak_ext {S : Set (Dat G)} (hL : Lin S) (hSf : ∀ x ∈ S, HasFiniteNor
     Tendsto (fun i => ip (w i) c) atTop (𝓝 (ip b c)) := by
   refine approx_tendsto fun ε hε => ?_
   set A := √N + √(nq b) + √(nq c + 1) + 3 with hA
-  have hA0 : 0 < A := by positivity
   obtain ⟨η, hη0, hη1, hsη⟩ := small_choice hε (show 0 < 2 * A by positivity)
   obtain ⟨uc, huc, hcu⟩ := exists_normSq_lt_infDistSq_add c hL.1 hη0
   obtain ⟨ub, hub, hbu⟩ := cb η hη0
   have hucf := hSf uc huc
   have hubf := hSf ub hub
   have hyf := fin_sub hc hucf
-  have hD0 := infDistSq_nonneg hSf hc hL.1
   have hD1 : infDistSq S c ≤ nq c := by have := infDistSq_le hSf hc hL.1; rwa [sub_zero] at this
   set s := √η
   have hs0 : 0 ≤ s := Real.sqrt_nonneg _
-  have hs1 : s ≤ 1 := Real.sqrt_le_one.mpr hη1
   refine ⟨fun i => ip (w i) uc, ip b uc, hv uc huc, fun i => ?_, ?_⟩
   · have e : ip (w i) c - ip (w i) uc = ip (w i) (c - uc) := (dataInner_sub_right (hSf _ (hwS i)) hc hucf).symm
     rw [e, datumInner_conj_symm hyf (hSf _ (hwS i)), norm_star]

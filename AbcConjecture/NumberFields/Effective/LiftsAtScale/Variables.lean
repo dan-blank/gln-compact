@@ -193,6 +193,5 @@ theorem _root_.AbcNumberFields.LiftsT.dbl_vars (n : ℕ) {C₀ : ℕ} (h : 1 ≤
       exact le_trans (by norm_num) (pow_le_pow_left₀ zero_le_two hJ 5)
     obtain ⟨hm₁, hm₂⟩ := small_of_le hJ (Nat.cast_nonneg ((p.1 : ℕ) ^ n)) (le_trans (by linarith) hk) (by linarith)
     obtain ⟨E, hE, hi, hτ⟩ := Vars.dbl_hat rfl (Nat.cast_le.1 hm₁) hXY
-    have hJ0 : 0 ≤ s.J⁻¹ ^ 5 := by positivity
     exact ⟨E, hE, hi, hτ.trans (by linarith)⟩
 end AbcFoundations.JetTheory

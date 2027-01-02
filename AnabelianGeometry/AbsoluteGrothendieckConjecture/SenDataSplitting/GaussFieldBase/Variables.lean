@@ -32,7 +32,6 @@ theorem norm_sum_mul_gaussRatio_eq_iSup (a : Fin (d + 1) → G.CC) (ha : ∀ j, 
     exact Finset.sum_eq_zero fun j _ => by rw [CompatibilityTheory.MvPolynomial.coeff_monomial, if_neg (hm j)]
   have h1 := G.gauss L
   rw [hev, AbsoluteGrothendieck.GaussFieldAbelConverse.Ch.mvPolynomialGaussNorm_eq_iSup] at h1
-  have h0 := gaussVariable_ne_zero₃ G (ι 0)
   have e1 : ∑ j, a j * (G.θ (ι j) / G.θ (ι 0)) = (∑ j, a j * G.θ (ι j)) * (G.θ (ι 0))⁻¹ := by
     rw [Finset.sum_mul]
     exact Finset.sum_congr rfl fun j _ => by rw [div_eq_mul_inv, mul_assoc]

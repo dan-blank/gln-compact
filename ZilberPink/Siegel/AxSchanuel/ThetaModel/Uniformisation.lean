@@ -80,7 +80,6 @@ theorem M2_of_holds : M2_of := by
   · intro K hK
     obtain ⟨R₀, hR₀⟩ := hK.isBounded.exists_norm_le
     set R : ℝ := max R₀ 1
-    have hR : 0 < R := lt_of_lt_of_le one_pos (le_max_right _ _)
     obtain ⟨K₀, hK₀s, hK₀c, hK₀⟩ := loc g M 𝒯 hL (R ^ (4 ^ g + 1))⁻¹ (by positivity)
     have hS : IsCompact (upperTriangleCoords '' K₀) := hK₀c.image continuous_upperTriangleCoords
     have hSH : upperTriangleCoords '' K₀ ⊆ HS g := by

@@ -15,7 +15,6 @@ theorem uni_ent {n i : ℕ} (w : Blk n i → v.adicCompletion k) (a b : Fin n) (
   show (1 + blk w : Matrix (Fin n) (Fin n) (v.adicCompletion k)) a b = _
   rw [Matrix.add_apply]
   simp only [blk, Matrix.of_apply]
-  have : b.val ≤ a.val := hab
   rw [dif_neg (by omega), add_zero, Matrix.one_apply]
 
 theorem inner_translate_eq_character_mul [TrivialFieldCondition k] [AdeleTopologyProperties k] (hg1 : St_g1) (hclX : ClassAdmissibility.ClassRightTranslate) (hipT : ClassAdmissibility.ClassInnerProductProperties) (hc : AdelicAnalysis.St_cmp) (Bs : AdelicAnalysis.AdeleComponentProperties k) (f : Form k)

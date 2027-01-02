@@ -20,7 +20,6 @@ theorem alg_alpha (Tv Q e Cy K₁ c₁ c₂ Lr M η Cm : ℝ) (hT : 1 ≤ Tv) (h
     have a2 : m1 ^ c₂ ≤ m1 ^ max c₂ 0 := Real.rpow_le_rpow_of_exponent_le hm1' (le_max_left _ _)
     have p1 : 0 ≤ Tv ^ c₁ := Real.rpow_nonneg hT0.le _
     have p2 : 0 ≤ m1 ^ c₂ := Real.rpow_nonneg (by linarith) _
-    have p3 : 0 ≤ Tv ^ max c₁ 0 := Real.rpow_nonneg hT0.le _
     rcases le_total K₁ 0 with hK | hK
     · have : K₁ * Tv ^ c₁ * m1 ^ c₂ ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hK p1) p2
       exact this.trans (by positivity)
@@ -65,9 +64,6 @@ theorem alg_alpha (Tv Q e Cy K₁ c₁ c₂ Lr M η Cm : ℝ) (hT : 1 ≤ Tv) (h
             rw [← h3]; ring
         _ ≤ Cy ^ (M / 2) * (Q ^ (-(M / 2)) * Tv ^ (-e * (M / 2))) := le_mul_of_one_le_left hp hCyM
         _ = _ := by ring
-  have pK : 0 ≤ max K₁ 1 ^ (Cm * (η * M)) := Real.rpow_nonneg (by positivity) _
-  have pT : 0 ≤ Tv ^ (max c₁ 0 * Cm * η * M) := Real.rpow_nonneg hT0.le _
-  have pm : 0 ≤ m1 ^ (max c₂ 0 * Cm * η * M) := Real.rpow_nonneg (by linarith) _
   have pQ : 0 ≤ Q ^ (-M) := Real.rpow_nonneg hQ.le _
   calc Lr ^ (Cm * (η * M)) * Q ^ (-M)
       ≤ max K₁ 1 ^ (Cm * (η * M)) * Tv ^ (max c₁ 0 * Cm * η * M) * m1 ^ (max c₂ 0 * Cm * η * M) * Q ^ (-M) :=
@@ -90,7 +86,6 @@ theorem alg_beta (Xv Q Lv B L' CS Ca Cam OS OSp Op Cy M : ℝ) (hX : 1 ≤ Xv) (
   have hP1 : 1 ≤ P := by nlinarith
   have hP0 : 0 < P := by linarith
   have hX0 : 0 < Xv := by linarith
-  have hXO : 1 ≤ Xv ^ Op := Real.one_le_rpow hX hOp
   have hPb : P ≤ Cy * Xv ^ Op * max 1 Q := by rw [hP]; nlinarith
   have hPOS : 0 < P ^ OS := Real.rpow_pos_of_pos hP0 _
   have hCS : 0 < CS := by
@@ -98,8 +93,6 @@ theorem alg_beta (Xv Q Lv B L' CS Ca Cam OS OSp Op Cy M : ℝ) (hX : 1 ≤ Xv) (
     push_neg at h
     have : CS * P ^ OS ≤ 0 := mul_nonpos_of_nonpos_of_nonneg h hPOS.le
     linarith
-  have hQM : 0 ≤ Q ^ (-M) := Real.rpow_nonneg hQ.le _
-  have hB'' : 0 ≤ CS * B * P ^ OS * Q ^ (-M) := by positivity
   have e1 : P ^ OS ≤ P ^ OSp := Real.rpow_le_rpow_of_exponent_le hP1 hOS
   have hCS1 : CS ≤ max CS 1 := le_max_left _ _
   have hCSp : 0 < max CS 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
@@ -118,12 +111,6 @@ theorem alg_beta (Xv Q Lv B L' CS Ca Cam OS OSp Op Cy M : ℝ) (hX : 1 ≤ Xv) (
       _ = _ := by
         rw [Real.mul_rpow (by positivity) (by linarith), Real.mul_rpow (by linarith) (by positivity),
           ← Real.rpow_mul hX0.le]
-  have pL : 0 ≤ L' ^ Ca := Real.rpow_nonneg (by linarith) _
-  have pL2 : 0 ≤ L' ^ Cam := Real.rpow_nonneg (by linarith) _
-  have pCa : 0 ≤ max Ca 0 := le_max_right _ _
-  have pCSc : 0 ≤ max CS 1 ^ Cam := Real.rpow_nonneg hCSp.le _
-  have pPc : 0 ≤ P ^ (OSp * Cam) := Real.rpow_nonneg hP0.le _
-  have pPs : 0 ≤ P ^ OSp := Real.rpow_nonneg hP0.le _
   have eP : P ^ (OSp * Cam) * P ^ OSp = P ^ γ := by rw [← Real.rpow_add hP0, hγ]; ring_nf
   have eCS : max CS 1 ^ Cam * max CS 1 = max CS 1 ^ (Cam + 1) := by
     rw [Real.rpow_add hCSp, Real.rpow_one]

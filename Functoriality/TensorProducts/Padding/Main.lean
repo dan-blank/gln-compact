@@ -211,8 +211,6 @@ theorem Bd_le (x : G 𝕜 n) : ArchimedeanWhittakerTheory.Jac.Bd x ≤ ((1 + (n 
   have := op_le x.val
   have := op_le (x⁻¹).val
   have h : 1 + ‖x.val‖ + ‖(x⁻¹).val‖ ≤ hM x := by unfold hM; linarith
-  have : 0 ≤ ‖x.val‖ := norm_nonneg _
-  have : 0 ≤ ‖(x⁻¹).val‖ := norm_nonneg _
   gcongr
 theorem gt1 (β : ℝ) (N : ℕ) (hβ : 0 ≤ β) : ∃ (C : ℝ) (r : ℕ), ∀ g x : G 𝕜 n, gg β N (g * x) ≤ C * hM x ^ r * gg β N g := by
   set A : ℝ := ∑ a : Fin n, (|dk 𝕜 * (rhoB n a).re| + dk 𝕜 * β) with hA

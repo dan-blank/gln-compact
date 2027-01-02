@@ -1389,7 +1389,7 @@ theorem exists_theta (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n
 
 def vertex₀ (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)) [IsClosedImmersion ι] (i : Fin (n + 1)) :
     (ProjSpace.stdCoverPullback ι).Idx 0 :=
-  ⟨fun _ => ULift.up i, fun a b hab => absurd (Fin.lt_def.mp hab) (by have := a.isLt; have := b.isLt; omega)⟩
+  ⟨fun _ => ULift.up i, fun a b hab => absurd (Fin.lt_def.mp hab) (by omega)⟩
 
 theorem pullbackChart_le_inter_vertex₀ (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)) [IsClosedImmersion ι]
     (i : Fin (n + 1)) :

@@ -23,7 +23,6 @@ theorem mTop_pos (hn : 1 ≤ n) (h : Fin (n + 1) → ℤ) (w : ℕ)
       have := ih (by omega)
       push_cast; omega
   have h1 := key n (Nat.lt_succ_self n)
-  have h2 : (1 : ℤ) ≤ n := by exact_mod_cast hn
   simp only [mTop]
   rw [show Fin.last n = ⟨n, Nat.lt_succ_self n⟩ from rfl]
   omega

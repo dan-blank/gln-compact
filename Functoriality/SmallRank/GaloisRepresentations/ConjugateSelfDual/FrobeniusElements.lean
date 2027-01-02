@@ -231,7 +231,6 @@ open AutomorphicRepresentationsGL (Hecke)
 variable {k : Fld} [NumberField k] [IsCMField k] {p : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ} {N n : ℕ} {E₀ : Fld}
 
 theorem exists_mem_placesOver : ∃ w : Pl k, w ∈ ovP k p := by
-  have hp : p.Prime := Fact.out
   have hm : (Ideal.span {(p : ℤ)}).IsMaximal := Int.ideal_span_isMaximal_of_prime p
   obtain ⟨Q, hQ, e⟩ := CompatibilityTheory.Ideal.exists_ideal_over_maximal_of_isIntegral (S := 𝓞 k) (Ideal.span {(p : ℤ)}) (by
     rw [(RingHom.injective_iff_ker_eq_bot (algebraMap ℤ (𝓞 k))).1 (FaithfulSMul.algebraMap_injective _ _)]
@@ -593,7 +592,6 @@ theorem even_core (I : SpectralInputs) (hU : Up) (hF : SupercuspidalCongruences)
     ∃ r : Rep (n + 1) (Ol p), AtS ι E₀ S lam r := by
   obtain ⟨k₀, hk₀, hE'⟩ := hE n hev
   have hB : IsLargeCMField k (n + 1) := baseFieldCondition_pred hB2
-  have hk : (0 : ℤ) ≤ (k₀ : ℤ) - 1 := by omega
   obtain ⟨L, hL⟩ := exists_algebraicWeight_of_antitone I (k := k) (n := n + 1) (fun _ j => 0 - ((k₀ : ℤ) - 1) * (j : ℕ)) fun i a b h => by
     have : (a : ℤ) ≤ (b : ℕ) := by exact_mod_cast h
     nlinarith

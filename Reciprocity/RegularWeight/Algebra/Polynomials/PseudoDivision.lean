@@ -23,8 +23,7 @@ theorem pdiv {S : Type} [CommRing S] (m : ℕ) (hm : 1 ≤ m) (χ : S[X]) (hχ :
     · refine ⟨0, C (χ.coeff m) ^ (n + 1 + 1) * F, by ring, ?_⟩
       refine lt_of_le_of_lt ((natDegree_mul_le).trans ?_) hnm
       rw [← C_pow, natDegree_C]; simpa using hF
-    · have hnm : m ≤ n + 1 := by omega
-      set a := F.coeff (n + 1)
+    · set a := F.coeff (n + 1)
       set F' := C (χ.coeff m) * F - C a * (X ^ (n + 1 - m) * χ) with hF'
       have hdeg : F'.natDegree ≤ n := by
         rw [natDegree_le_iff_coeff_eq_zero]

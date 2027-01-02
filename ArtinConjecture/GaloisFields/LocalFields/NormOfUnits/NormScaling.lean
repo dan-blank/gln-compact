@@ -77,7 +77,6 @@ theorem unif_facts (x : LocalCorrespondence.LF) (ϖ : x.Kˣ) (h : RamanujanSelbe
   · have hva : Valued.v a ≠ 0 := (Valuation.ne_zero_iff _).2 ha
     set n := WithZero.log (Valued.v a)
     have hn : Valued.v a = WithZero.exp n := (WithZero.exp_log hva).symm
-    have hρ0 : 0 < ‖(ϖ : x.K)‖ := norm_pos_iff.2 ϖ.ne_zero
     have hv1 : Valued.v (a * (ϖ : x.K) ^ n) = 1 := by
       rw [map_mul, map_zpow₀, h, hn, ← WithZero.exp_zsmul, ← WithZero.exp_add]
       simp

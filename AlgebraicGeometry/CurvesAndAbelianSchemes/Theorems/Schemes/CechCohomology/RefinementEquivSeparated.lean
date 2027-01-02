@@ -919,8 +919,8 @@ theorem solution
     obtain ⟨hh, hhdef⟩ : ∃ hh : DoubleComplex.Tot (LerayDoubleComplex (𝟙 X) π 𝔓 𝒲) n, ∀ (a b : ℕ) (hab : a + b = n) (σ : 𝔓.Idx a) (τ : 𝒲.Idx b),
         hh ⟨(a, b), hab⟩ (σ, τ) = ((-1 : ℤ) ^ a) • (OModulePresheaf.unit (𝟙 X ≫ π)).res (hle_cat σ τ (n + 1) (by omega))
           ((OModulePresheaf.unit (𝟙 X ≫ π)).orderedCochainExtension 𝔓 (n + 1) z.1 (cat 𝔓 𝒲 lam σ τ (n + 2) (by omega))) :=
-      ⟨fun i στ => ((-1 : ℤ) ^ i.1.1) • (OModulePresheaf.unit (𝟙 X ≫ π)).res (hle_cat στ.1 στ.2 (n + 1) (by have := i.2; omega))
-          ((OModulePresheaf.unit (𝟙 X ≫ π)).orderedCochainExtension 𝔓 (n + 1) z.1 (cat 𝔓 𝒲 lam στ.1 στ.2 (n + 2) (by have := i.2; omega))),
+      ⟨fun i στ => ((-1 : ℤ) ^ i.1.1) • (OModulePresheaf.unit (𝟙 X ≫ π)).res (hle_cat στ.1 στ.2 (n + 1) (by omega))
+          ((OModulePresheaf.unit (𝟙 X ≫ π)).orderedCochainExtension 𝔓 (n + 1) z.1 (cat 𝔓 𝒲 lam στ.1 στ.2 (n + 2) (by omega))),
         fun _ _ _ _ _ => rfl⟩
     refine ⟨hh, ?_⟩
     have map_hh : ∀ (a b : ℕ) (hab : a + b = n) (σ : 𝔓.Idx a) (τ : 𝒲.Idx b) {U : X.Opens}

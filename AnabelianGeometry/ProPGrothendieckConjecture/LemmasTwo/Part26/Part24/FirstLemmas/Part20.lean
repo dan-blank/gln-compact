@@ -110,7 +110,6 @@ theorem aux_statement_of_towersOfRatios (_ : Z.TowerLayersStatement) (tl : Layer
     rw [zero_pow (pp _).ne']
     simpa using (sc 0 ⟨by simpa using (re.1 h hL h hL h1 h1).2.2.1.1 e, h1⟩).1
   replace m1 : X.v m = 1 := le_antisymm m1 (not_lt.1 fun o => r0 ((re.1 m mL m mL m1 m1).2.2.1.2 o))
-  have m0 : m ≠ 0 := fun o => by simp [o] at m1
   obtain ⟨hE, kE⟩ := (kd E).1 EΛ
   obtain ⟨τ, ct, rfl⟩ : ∃ τ : V.toOpenSubgroup.toSubgroup →* Multiplicative ℤ_[p], Continuous τ ∧ toAdd ∘ τ = E := ⟨.mk' (fun d => ofAdd (E d)) (mem_homClassModule_iff.1 hE).2, (mem_homClassModule_iff.1 hE).1, rfl⟩
   obtain ⟨ld, ⟨T, TI, hT⟩, tw⟩ := tw τ m EΛ lm m1

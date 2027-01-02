@@ -70,7 +70,6 @@ theorem Φ_formula {p : Mat n k} (hp : IsUpperOffBlock C.edge p) (q : LowerOffBl
     rw [h1, hY.2, Bc_val_eq_conj, inv_inv, cornerP _ _ hY.1, cornerM _ _ q.2]
     congr 1
     have h00 := diag_inv_mul X g (E0 C)
-    have h11 := diag_inv_mul X g (E1 C)
     linear_combination (0 : k) * h00
   have hc : Matrix.single (E0 C) (E1 C) 1 ∈ W := ⟨isUpperOffBlock_single (by simp [j0]), fun q => by
     rw [Φ_corner X γ hγ hind hspan y hy hinv hyγ R hR q]; simp [c]⟩

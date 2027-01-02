@@ -60,7 +60,6 @@ theorem ArtinGalois.MeanValueTheory.legs_holds : ArtinGalois.MeanValueTheory.Leg
   obtain ⟨e₀, hcore⟩ := hcore c
   obtain ⟨C', hmass⟩ := hmass c
   set Cerr : ℝ := |C'| + (2 * c.A) * (|C'| + 1) + WickIntegrandExponent c + 1 with hCerr
-  have hCerr0 : 0 ≤ Cerr := by rw [hCerr]; positivity
   refine ⟨max (max f₁ e₀) (max (2 * Cerr / c.ϑ) 0), fun e₁ he₁ => ?_⟩
   simp only [ge_iff_le, max_le_iff] at he₁
   obtain ⟨⟨hf₁, he₀⟩, he₁', he₁0⟩ := he₁
@@ -206,7 +205,6 @@ theorem ArtinGalois.MeanValueTheory.legs_holds : ArtinGalois.MeanValueTheory.Leg
       calc Kw = p2 * Real.exp (4 * e₂) * K0 * W.𝓛 i := by rw [hKwdef]; ring
         _ ≤ cw * W.T i := mul_le_mul (le_max_right _ _) hLT (by linarith) hcw
     have hKw0 : 0 ≤ Kw := by
-      have : 0 ≤ W.𝓛 i := by linarith
       positivity
     have hq' : (Kw * Kn) ^ q ≤ (cw * Km + 1) ^ (2 * c.A) * W.T i ^ ((2 * c.A : ℝ) * (|C'| + 1)) := by
       calc (Kw * Kn) ^ q ≤ ((cw * Km + 1) * W.T i ^ (|C'| + 1)) ^ q := by
@@ -270,7 +268,6 @@ theorem ArtinGalois.MeanValueTheory.legs_holds : ArtinGalois.MeanValueTheory.Leg
     exact mul_le_mul_of_nonneg_left hL (by positivity)
   have hεε : W.T i ^ (ε / 2) * W.T i ^ (ε / 2) = W.T i ^ ε := by rw [← Real.rpow_add hT0]; ring_nf
   have hεh : W.T i ^ (ε / 2) ≤ W.T i ^ ε := Real.rpow_le_rpow_of_exponent_le hT (by linarith)
-  have hKe0 : 0 ≤ Ke := by positivity
   have hin := hins i hTi a ha r₁ r₂ k hr
   refine (norm_le_norm_sub_add _ _).trans ((add_le_add hin (le_of_eq_of_le (norm_mul _ _)
     (mul_le_mul_of_nonneg_left main (norm_nonneg _)))).trans ?_)

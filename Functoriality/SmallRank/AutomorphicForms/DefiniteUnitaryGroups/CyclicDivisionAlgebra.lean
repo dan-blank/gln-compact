@@ -222,9 +222,6 @@ lemma fix_root {k : Fld} [NumberField k] {P : Ideal Zb} [hP : P.IsMaximal] {r : 
   have hB0 : (B : Qb) ≠ 0 := fun h => hB (by
     have : B = 0 := NumberField.RingOfIntegers.ext h
     rw [this]; exact P.zero_mem)
-  have e0 : (e : Qb) ≠ 0 := fun h => by
-    have : (e : Zb) = 0 := NumberField.RingOfIntegers.ext h
-    simp [this] at hee
   have hz : (Y' : Qb) * ((e : Qb) * y) = B * c := by
     have h3 : (e' : Qb) * e = 1 := congrArg (fun x : Zb => (x : Qb)) hee
     change (e' : Qb) * ((B : Qb) * (c / y)) * _ = _
@@ -354,7 +351,6 @@ namespace TameTaylorWilesSystems.DivisionAlgebraExistence
 lemma approx' {k : Fld} [NumberField k] (v : HeightOneSpectrum (𝓞 k)) {r : ℕ} (u : kˣ)
     (x : v.adicCompletion k) (h : Valued.v (x ^ r / algebraMap k _ (u : k) - 1) < 1) :
     ∃ c : k, v.valuation k (c ^ r / u - 1) < 1 := by
-  have hu0 : algebraMap k (v.adicCompletion k) (u : k) ≠ 0 := by simp
   have hc : Continuous fun w : v.adicCompletion k => w ^ r / algebraMap k _ (u : k) - 1 := by fun_prop
   have ho : IsOpen {y : v.adicCompletion k | Valued.v y < 1} := (isOpen_Iio (a := (1 : WithZero (Multiplicative ℤ)))).preimage
     (Valued.continuous_valuation_of_surjective (v.valuedAdicCompletion_surjective k))
@@ -378,7 +374,6 @@ theorem ex_mu (hC : Chebotarev) (k : Fld) [NumberField k] {N : ℕ} (hN : Odd N)
     (A : Finset (HeightOneSpectrum (𝓞 k))) (z : ℂˣ) (hz : z ^ N = 1) (g : HeightOneSpectrum (𝓞 k) → ℤ) :
     ∃ ω : IdeleGroup₄ k →* ℂˣ, ClassFieldsTheory.IsOpenKernelHeckeCharacter₃ ω ∧ (∀ a, ω a ^ N = 1) ∧ ∀ v ∈ A, ∀ x, ω (atI v x) = z ^ (g v * od x) := by
   obtain ⟨T, hd, hT⟩ := selmer hC k hN A A
-  have N0 : N ≠ 0 := hN.pos.ne'
   let lv : HeightOneSpectrum (𝓞 k) → IdeleGroup₄ k →* ℂˣ := fun v => MonoidHom.mk'
     (fun a => z ^ (g v * od (evI v a))) fun a b => by
       rw [map_mul, completion_ord_mul, mul_add, zpow_add]
@@ -1040,7 +1035,6 @@ theorem main_fld {N : ℕ} (hN : Odd N) (S : Finset (HeightOneSpectrum (𝓞 K))
   have hqA1 : un (F := F) q ∉ A := fun e => hqA (Finset.mem_union_left _ e)
   have hqA2 : un (F := F) q ∉ S₀ := fun e => hqA (Finset.mem_union_right _ e)
   have hSq : ∀ w ∈ S, w ≠ q := fun w hw e => hqA1 (e ▸ (hSv w hw).1)
-  have huq : u ≠ q := fun e => hqA1 (e ▸ huA)
   have hcS : ∀ t, conjPlace K t ∈ S ↔ t ∈ S := fun t =>
     ⟨fun e => by simpa [cPl_cPl] using (hS _ e).2, fun e => (hS t e).2⟩
   have hShS : ∀ t ∈ Sh, t ∈ S := fun t ht => (hSh t).2 (.inl ht)

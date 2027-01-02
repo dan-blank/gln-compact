@@ -24,7 +24,6 @@ theorem card_cube (h : 0 ≤ Y) : (#(cube n Y) : ℝ) = (2 * ⌊Y⌋ + 1) ^ n :=
   rw [cube, Fintype.card_piFinset_const]; exact_mod_cast congrArg (· ^ n) this
 
 theorem card_cube_le (h : 0 ≤ Y) : (#(cube n Y) : ℝ) ≤ (2 * Y + 1) ^ n := by
-  have := Int.floor_nonneg.2 h
   grw [card_cube h, Int.floor_le Y]
 
 theorem le_card_cube (h : 0 ≤ Y) : ((Y + 1) / 2) ^ n ≤ #(cube n Y) := by
@@ -54,7 +53,7 @@ theorem half_le_kernel {η : Fin n → ℝ} {l : Fin n → ℤ} (y : 0 ≤ Y) (s
 theorem sum_rpow_le {a b : ℝ} (p : 0 ≤ a) (l : a < b) : ∃ A > 0, ∀ {β : Type} (s : Finset β) (m ρ : β → ℝ) (c : ℝ), (∀ i, 0 ≤ m i) → (∀ i, 0 ≤ ρ i) →
     (∀ R ≥ 1, ∑ i ∈ s with ρ i ≤ R, m i ≤ c * R ^ a) → ∑ i ∈ s, m i * (1 + ρ i) ^ (-b) ≤ A * c := by
   have q : (2 : ℝ) ^ (a - b) < 1 := rpow_lt_one_of_one_lt_of_neg one_lt_two (by linarith)
-  refine ⟨2 ^ a * (1 - 2 ^ (a - b))⁻¹, by have := sub_pos.2 q; positivity, fun s m ρ c u w h => ?_⟩
+  refine ⟨2 ^ a * (1 - 2 ^ (a - b))⁻¹, by positivity, fun s m ρ c u w h => ?_⟩
   have z : 0 ≤ c := by simpa using (sum_nonneg fun i _ => u i).trans (h 1 le_rfl)
   choose k lo hi using fun i => exists_nat_pow_near (le_add_of_nonneg_right (w i)) one_lt_two
   rw [← sum_fiberwise_of_maps_to (g := k) fun _ => mem_image_of_mem k]

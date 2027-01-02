@@ -62,7 +62,6 @@ theorem int_of_twist {K : Type} [NormedField K] {N : ℕ} (M Z : GL (Fin N) K) (
   have i2 := h2 a b
   rw [e1, norm_mul] at i1
   rw [e2, norm_mul, norm_inv, hn] at i2
-  have hzp : 0 < ‖zw‖ := norm_pos_iff.2 hz
   have hm := norm_nonneg (M.val a b)
   by_contra hc
   replace hc := not_le.1 hc

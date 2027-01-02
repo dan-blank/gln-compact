@@ -7,7 +7,6 @@ open Complex Set Filter Metric
 open scoped Topology ContDiff
 
 private theorem contDiff_dzBar {f : ℂ → ℂ} (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (dzBar f) := by
-  have h1 : ContDiff ℝ ∞ (fderiv ℝ f) := hf.fderiv_right (m := ∞) (by simp)
   unfold dzBar
   fun_prop
 

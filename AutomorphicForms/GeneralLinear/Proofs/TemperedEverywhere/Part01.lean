@@ -53,7 +53,6 @@ theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_up → AdelicAna
   rw [← hsum] at hpos
   obtain ⟨i, _, hi⟩ := Finset.exists_lt_of_sum_lt (s := Finset.univ) (f := fun _ => (0 : ℤ)) (by simpa using hpos)
   obtain ⟨u, huV, hu⟩ := Finset.exists_lt_of_sum_lt (s := V) (f := fun _ => (0 : ℤ)) (by simpa using hi)
-  have hq0 : ∀ u : Pl K, 0 < q u := fun u => by have := (hq K).1 u; linarith
   have hq0k : ∀ u : Pl k, 0 < q u := fun u => by have := (hq k).1 u; linarith
   have hqx : ((q u ^ Y.x i : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (Real.rpow_pos_of_pos (hq0k u) _).ne'
   have hzu : z ^ fd u ≠ 0 := pow_ne_zero _ hz0

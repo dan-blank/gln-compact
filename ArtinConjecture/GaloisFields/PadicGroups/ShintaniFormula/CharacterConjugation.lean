@@ -78,7 +78,7 @@ theorem twist_main (hm : 0 < m) {α : Fin (m + 1) → ℂ} {ϖ : x.Kˣ} {W : x.G
         refine Finset.sum_congr rfl fun j _ => ?_
         split_ifs with hij
         · rw [conj_val, Units.val_inv_eq_inv_val]
-          have hi : i.val < m := by have := j.2; omega
+          have hi : i.val < m := by omega
           have ci := c_ne hψ hi
           have c0 := c_ne hψ h00
           have di : ConjugationPartialProduct c i.val ≠ 0 := (eU hψ hm i).ne_zero

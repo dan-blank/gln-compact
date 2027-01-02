@@ -114,7 +114,6 @@ theorem not_standard {k G I : Type} [Field k] [CharZero k] [IsAlgClosed k] [Grou
     obtain ⟨c, h⟩ := key !![0, 1; 0, 0]
     obtain ⟨d, h'⟩ := key !![0, 0; 1, 0]
     simp [Fin.forall_fin_two, symm] at h h' ⊢
-    have : (2 : k) ≠ 0 := two_ne_zero
     grind
   have dec (x : I × Fin 2 → Fin 2 → k) : x = j 0 (x (default, 0)) + j 1 (x (default, 1)) :=
     funext fun ⟨i, b⟩ => by rw [Unique.eq_default i]; fin_cases b <;> simp [hj]

@@ -23,8 +23,6 @@ theorem step (hb : AdelicAnalysis.St_bas) (hm : ReductionTheory.St_mat) (hl2 : G
   obtain ⟨ρ, hχ⟩ := hch k v c hc
   obtain ⟨m, t', ε, ht', hε, hmU, hm1, hmF⟩ := hcs k v i _ ρ t hχ ht
   have hA1 : (1 : ℝ) ≤ max 1 (1 / ε) := le_max_left _ _
-  have hA0 : (0 : ℝ) < max 1 (1 / ε) := by linarith
-  have hmin : 0 < min 1 ‖t'‖ := lt_min one_pos (norm_pos_iff.2 ht')
   obtain ⟨t'', ht0, htl⟩ := GeneralLinearForms.Proofs₂.SupportCuttingStep.small v (min 1 ‖t'‖ / (max 1 (1 / ε) * max 1 (1 / ε))) (by positivity)
   have hAt : max 1 (1 / ε) * ‖t''‖ * max 1 (1 / ε) ≤ min 1 ‖t'‖ := by
     rw [lt_div_iff₀ (by positivity)] at htl
@@ -43,9 +41,9 @@ theorem step (hb : AdelicAnalysis.St_bas) (hm : ReductionTheory.St_mat) (hl2 : G
   obtain ⟨J', hJ', hcJ'⟩ := (hE k v i).1 r
   obtain ⟨ν', hν'⟩ := hnu (v.adicCompletion k) i J' hcJ'
   have hsJ : ∀ y ∈ m.support, y ∈ J := fun y hy => (hJ y).2 ⟨hmU y hy, fun a b hab =>
-    (hBd y hy a b).trans ((le_max_left _ _).trans (hr₂ r hrr₂ _ (by have : a.val < b.val := hab; omega)))⟩
+    (hBd y hy a b).trans ((le_max_left _ _).trans (hr₂ r hrr₂ _ (by omega)))⟩
   have norms_le_uniformBound : ∀ p : Blk (i + 1) 1, 1 / ε ≤ (q v : ℝ) ^ (r * (p.1.2.val : ℤ)) := fun p =>
-    (le_max_right _ _).trans (hr₂ r hrr₂ _ (by have := p.2.2; omega))
+    (le_max_right _ _).trans (hr₂ r hrr₂ _ (by omega))
   obtain ⟨-, hL1, hV1⟩ := hmF F (fun x g => hFU _ g (uni_uni _)) hFL
   have hF1U : ∀ y g, Uni y → act m F (y * g) = act m F g := by
     intro y g hy

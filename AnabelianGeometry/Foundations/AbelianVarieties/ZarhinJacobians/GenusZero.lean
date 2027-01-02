@@ -63,7 +63,7 @@ theorem zKOfGen0_holds : GenusZeroPicTorsionFree := by
   obtain ⟨hfd, hle⟩ := hg.1 D
   have hpos : 0 < Module.finrank k (LSp D) := by
     have : (1 : ℤ) ≤ Module.finrank k (LSp D) := by
-      have := hle; omega
+      omega
     exact_mod_cast this
   obtain ⟨f, hfL, hf0⟩ : ∃ f : F, InL D f ∧ f ≠ 0 := by
     by_contra hne

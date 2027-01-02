@@ -20,7 +20,6 @@ theorem flat_of_steady {k : SubField L} {V P : Pad L} {D : ℝ} (n : ∀ S : L.S
     (near : dist Y X ≤ η * (1 - rk Y) / 6) (big : ht X + 2 * x + 3 ≤ D * (η * (1 - rk Y) / 2)) (s : Steady D x V) (i : Indep X V.A) (j : Indep Y V.A)
     (t : Steady x V.r P) (i' : Indep (X ⊔ V.A) P.A) (j' : Indep (Y ⊔ V.A) P.A) (up : P.cost k (2 * D) (X ⊔ V.A) ≤ x - h0 ⊥ (X ⊔ V.A) x + V.r) :
     Flat k (sys ⊤ Y * sys ⊤ P.A * sys ⊤ V.A) (P.κ * D) η := by
-  have ρ := sub_pos.2 l
   have r := V.r_pos
   have tail : h0 (X ⊔ V.A) ⊤ (x - D) ≤ V.r * (ht X + 2 * x) := by
     have z := (h1_sup_le s.subquotient_top b (x - D)).trans_eq (s.ge.h1_eq s.subquotient_top (by simp))

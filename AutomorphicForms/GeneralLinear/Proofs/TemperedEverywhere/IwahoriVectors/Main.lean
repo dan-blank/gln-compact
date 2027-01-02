@@ -56,7 +56,6 @@ theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnaly
     · show ‖(1 + blk fun p => (x p).val : Matrix (Fin f.n) (Fin f.n) (v.adicCompletion k)) a b‖ ≤ _
       rw [Matrix.add_apply, Matrix.one_apply_ne hab.ne']
       simp only [blk, Matrix.of_apply]
-      have : b.val < a.val := hab
       rw [dif_neg (by omega)]; simp
   · have h1 := congrFun (hU i hi hi') g
     show IwahoriHeckeOperator₆ v ϖ i ψ g = _

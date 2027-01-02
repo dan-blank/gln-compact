@@ -478,7 +478,6 @@ theorem loSq (hP : PieceCalculus Λ) {X' X : SmallScheme₂} {p' : TruncationPie
   have hp : a'.IsPush := (DerivedArrowOver.isPush_iff_isCartesianOfDegree a').2 hc
   obtain ⟨a, ha⟩ := (hp.bij w w (Category.id_comp _) 0 0 (add_zero 0) _).2 a₀
   simp only at ha
-  have e : w ≫ p.Y.ι = p'.Y.ι ≫ g := hw
   refine ⟨a, (hp.bij (p'.Y.ι ≫ g) (w ≫ p.Y.ι) (by rw [Category.id_comp, hw]) 0 0 (add_zero 0) _).1 ?_,
     (hp.bij (p'.Y.ι ≫ g) (w ≫ p.Y.ι) (by rw [Category.id_comp, hw]) 0 0 (add_zero 0) _).1 ?_⟩
   · refine (DerivedArrowOver.comp_assoc a' a (DerivedArrowOver.cartesianArrow p.Y.ι (LocalisedObject p.t K)) (Category.id_comp w) hw rfl (add_zero 0) (add_zero 0)

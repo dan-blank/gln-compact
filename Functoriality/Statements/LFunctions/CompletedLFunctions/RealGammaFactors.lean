@@ -76,8 +76,7 @@ theorem re_le_re_of_mem_xC (a : ℤ × ℂ) {u : ℂ} (h : u ∈ xC a) : a.2.re 
   rcases h with rfl | rfl <;> simp <;> linarith
 theorem le_re_of_mem_xR (a : SymmetricPowerDeduction.RI × ℝ) {u : ℂ} (h : u ∈ xR a) : a.2 ≤ u.re := by
   obtain ⟨c | c, x⟩ := a
-  · have n0 : (0 : ℝ) ≤ (c.1.toNat : ℝ) := Nat.cast_nonneg _
-    simp only [xR, Multiset.mem_singleton] at h
+  · simp only [xR, Multiset.mem_singleton] at h
     subst h
     simp
   · have n0 : (0 : ℝ) ≤ ((c.1 : ℕ) : ℝ) := Nat.cast_nonneg _

@@ -67,7 +67,6 @@ theorem exists_std (π : Representation ℂ (GL (Fin n) (Fv F v)) V) [Nontrivial
   obtain ⟨μ, h, h0, hc⟩ := (glD v (Fin n)).exists_cusp_jac (π := π)
   let s := Tuple.sort (-μ)
   have e : ∀ f : Fin n → ℤ, (f ∘ s) ∘ s.symm = f := fun f => funext fun a => by simp
-  have e' : ∀ f : Fin n → ℤ, (f ∘ s.symm) ∘ s = f := fun f => funext fun a => by simp
   refine ⟨μ ∘ s, fun a b h => by simpa using Tuple.monotone_sort (-μ) h, fun h => h0 (e μ ▸ cv_radGL_comp_perm_eq_top s.symm h),
     fun ν _ c => eq_top_iff.2 fun y _ => ?_⟩
   obtain ⟨x, rfl⟩ := Submodule.mkQ_surjective _ y
@@ -442,8 +441,6 @@ theorem exists_cusp (hn : 0 < n) (χ : AddChar (Fv F v) Circle) (hc : Continuous
     · simp
   have sm : FSmooth f := smooth_iff_exists_open_subgroup.2 ⟨_, principalCongruenceSubgroupGL_open 2, fun j hj => by
     rw [eig j (principalCongruenceSubgroupGL_anti one_le_two hj), show θ j = 1 by simp only [θ, q2 _ hj.1]; rfl, one_smul]⟩
-  let ρ : Representation ℂ (GL (Fin n) (Fv F v)) _ := (show IsRightInvariantSpace (⊤ : Submodule ℂ (GL (Fin n) (Fv F v) → ℂ)) from
-    fun _ _ _ => trivial).rep
   have hr : IsRightInvariantSpace (Submodule.span ℂ (Set.range fun g => rt g f)) :=
     isRightInvariantSpace_span (by rintro h _ ⟨g, rfl⟩; exact Submodule.subset_span ⟨h * g, rightTranslate_mul₂ _ _ _⟩)
   let x : Submodule.span ℂ (Set.range fun g => rt g f) := ⟨f, Submodule.subset_span ⟨1, by ext; simp⟩⟩

@@ -18,7 +18,6 @@ theorem vol_cube {M : ℝ} (hM : 0 ≤ M) : volume (cube E M) = .ofReal (M ^ Mod
 
 theorem vol_arc : ∃ C : ℝ, ∀ M ≥ (1 : ℝ), volume (arc M : Set (Fin n → Adele E)) ≤ .ofReal (C * M ^ (Module.finrank ℚ E * (n + 1))) := by
   obtain ⟨ρ, hρ, hd⟩ := exists_domain_subset E
-  have hV := (volume_cube_pos E one_pos).le
   refine ⟨(1 + ρ) ^ Module.finrank ℚ E * volume.real (cube E 1) ^ (n + 1), fun M hM => ?_⟩
   have : Countable E := (Module.finBasis ℚ E).repr.injective.countable
   have h : (arc M : Set (Fin n → Adele E)) = ⋃ c : E, {y | c ≠ 0 ∧ algebraMap E _ c ∈ cube E M ∧ ∀ i, algebraMap E _ c * y i ∈ cube E M} := by
@@ -52,7 +51,6 @@ theorem vol_arc : ∃ C : ℝ, ∀ M ≥ (1 : ℝ), volume (arc M : Set (Fin n �
 
 theorem minkowski (G : GA n E) {M : ℝ} (hM : 0 ≤ M) (h : detNorm G < (M ^ Module.finrank ℚ E * volume.real (cube E 1)) ^ n) :
     ∃ ξ : Fin n → E, ξ ≠ 0 ∧ ∀ i, (G.1 *ᵥ rat ξ) i ∈ cube E (M + M) := by
-  have hV := (volume_cube_pos E one_pos).le
   let : MeasurableSpace (Fin n → E) := ⊤
   have : MeasurableVAdd (Fin n → E) (Fin n → Adele E) := ⟨fun _ => measurable_from_top⟩
   have hm : MeasurableSet (Set.univ.pi fun _ : Fin n => cube E M) := MeasurableSet.univ_pi fun _ => measurableSet_cube
@@ -116,8 +114,6 @@ theorem s_dirichlet : St_dirichlet E := by
   filter_upwards [(tendsto_pow_atTop_atTop_of_one_lt hw).eventually_gt_atTop ((n * (R * (C + C))) ^ d)] with k hk g hg y
   set u := ((pnorm v : ℝ) ^ (((n + 1 : ℕ) : ℝ)⁻¹)) ^ k with hu
   set w := (pnorm v : ℝ) ^ ((k * n : ℝ) / ((n + 1) * d)) with hw'
-  have u0 : 0 < u := by positivity
-  have w0 : 0 < w := by positivity
   have e1 : u ^ (n + 1) = (pnorm v : ℝ) ^ k := by
     rw [hu, ← pow_mul, mul_comm, pow_mul, Real.rpow_inv_natCast_pow (by positivity) n.succ_ne_zero]
   have e2 : w ^ d = u ^ n := by

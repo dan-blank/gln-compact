@@ -694,7 +694,6 @@ theorem core {E : Type} [Field E] [CharZero E] {O : Subring E} [IsLocalRing O] (
   obtain ⟨d, ⟨b⟩⟩ := ChangeOfWeight.StandardClassicalModule.basis_ex LB s lam Finset.univ
   set lamC : ↥(Finset.univ : Finset LB.Emb) → Fin LB.m → ℤ := fun e => lam e with hlamC
   have hτ := hL.hyp.hτ
-  have hτu := hL.hyp.hτu
   set φ : Fin d → (↥(Finset.univ : Finset LB.Emb) → Matrix (Fin LB.m) (Fin LB.m) ℂ) → ℂ :=
     fun i => extC lam s Finset.univ j (b i) with hφd
   have hθ : LinearIndependent ℂ (theta lamC) :=
@@ -1340,7 +1339,6 @@ theorem galZ_of_resEx_of_pureSat (h1 : Classicality.T.ResEx) (h2 : WeightedShift
       exact ⟨this.1, this.2.1⟩
     have hkr : k ≤ Rank.r := by
       have h0 := (e1 0).2
-      have h1 := (b.dn 0 (i 0)).2.isLt
       omega
     have hwS : ∀ n, w n ∉ S ∧ Classicality.FrAt (w n) (φ n) := fun n =>
       ⟨fun h => (hw n).1.1 (Finset.mem_union_left _ (Finset.mem_union_left _ h)), (hw n).2.1⟩
@@ -1744,7 +1742,6 @@ theorem towY_of_iwahoriRefinements (h : WorldLaws W0) (I : IwahoriRefinements) :
     by_cases hg : ∃ g ∈ GalP F, Q = g • v.P
     · exact (hdg Q hQ hg).trans (SemistableCompatibility.SemistableDeRhamOfLocal.deg_mono hFK inferInstance Q)
     · exact GoodFieldLocalDegrees.deg_of hQ hp (hIw Q hQ hp hg).2
-  have hFd : PolarisedDeformation.Fd K := PolarisedDeformation.flMain.2.2.2.2.2.2.1 K ⟨G₁.unr, E₀, G₁.iq, G₁.le, rq, G₁.two⟩
   have sphK : ∀ Q : Ideal Zb, Q.IsMaximal → W0.sph (ofUnitaryCuspForm f hn hu) Q → W0.sph πK Q := fun Q hQ hs =>
     (BaseChangeLocalMatching.sph_single πK Q).1 (L.bcx F K hF hK hFK {ofUnitaryCuspForm f hn hu} {πK} hbc Q hQ ((BaseChangeLocalMatching.sph_single _ Q).2 hs)).1
   have hS : ∀ a : Pl K, a ∈ (BaseChangeRegularAlgebraicTwist.fin_off (K := K) T).toFinset ↔ ∃ l ∈ T, l.Prime ∧ (l : 𝓞 K) ∈ a.asIdeal :=

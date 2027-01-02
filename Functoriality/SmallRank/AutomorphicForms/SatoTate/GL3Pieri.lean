@@ -1308,7 +1308,6 @@ theorem orth : SchurCharacterOrthogonalityGL3 := by
   by_cases hab : a + b = 0
   · obtain ⟨rfl, rfl⟩ : a = 0 ∧ b = 0 := by omega
     obtain rfl : m = 0 := by omega
-    have hK : (2 * Real.pi : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
     rw [if_pos rfl]
     simp [Fin.sum_univ_six, sg, eP, eQ, eR]
     field_simp
@@ -1809,7 +1808,6 @@ lemma Av_G_eq_ite_deg_zero (hP : Pieri) (p : ℕ × ℕ × ℤ) {N : ℕ} (hN : 
     simp at hN
     omega
   have hN0' : (N : ℂ) ≠ 0 := by exact_mod_cast hN0
-  have hz : (zt N : ℂ) ≠ 0 := by simp
   have hterm : ∀ k : ℕ, G p (sc (zt N ^ k) u) = ((zt N : ℂ) ^ deg p) ^ k * G p u := fun k => by
     rw [G_sc hP, Circle.coe_pow, ← zpow_natCast (zt N : ℂ) k, ← zpow_mul, ← zpow_natCast _ k, ← zpow_mul, mul_comm (k : ℤ)]
   simp only [RootOfUnityAverage, hterm, ← Finset.sum_mul]
@@ -1882,7 +1880,6 @@ lemma eventually_Av_mem_D (hP : Pieri) : ∀ w ∈ W, ∃ N₀ : ℕ, ∀ N, N�
 lemma norm_sub_Av_le_of_invariant {Ψ w : TT → ℂ} (hΨ : ∀ c u, Ψ (sc c u) = Ψ u) {ε : ℝ} (hw : ∀ u, ‖Ψ u - w u‖ ≤ ε) {N : ℕ} (hN : N ≠ 0)
     (u : TT) : ‖Ψ u - RootOfUnityAverage N w u‖ ≤ ε := by
   have hN' : (N : ℂ) ≠ 0 := by exact_mod_cast hN
-  have hNr : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
   have h : Ψ u - RootOfUnityAverage N w u = (N : ℂ)⁻¹ * ∑ k ∈ Finset.range N, (Ψ (sc (zt N ^ k) u) - w (sc (zt N ^ k) u)) := by
     simp only [RootOfUnityAverage, hΨ, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
     field_simp

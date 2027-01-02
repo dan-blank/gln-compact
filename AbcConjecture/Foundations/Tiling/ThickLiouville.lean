@@ -22,7 +22,6 @@ private theorem radius_pos (y : V → E2) : 0 < 1 + ∑ u, ‖y u‖ := by posit
 
 private theorem norm_scaled_le (y : V → E2) (m : ℕ) (s : Free V m) :
     ‖(((m : ℝ) + 1) * (1 + ∑ u, ‖y u‖))⁻¹ • ClosingSums.freePlace y m s‖ ≤ 1 := by
-  have hρ := radius_pos y
   rw [norm_smul, Real.norm_of_nonneg (by positivity), inv_mul_le_one₀ (by positivity)]
   exact (norm_slotPlace_le y s.1).trans (by gcongr; linarith)
 
@@ -71,7 +70,6 @@ theorem liouville_thick_oriented (C : LiouvilleClass) [Nonempty V] {T : (∀ v, 
     ⟨min η₀ ((κ * η - Flat.V1 y * Real.log 4) / 8), lt_min hη₀ (by linarith), min_le_left _ _,
       by linarith [min_le_right η₀ ((κ * η - Flat.V1 y * Real.log 4) / 8)]⟩
   obtain ⟨L, δ, hL, hδ, hiso⟩ := C.isolate (at' T y) hε
-  have hρ := radius_pos y
   have hn₁ := ClosingSums.one_le_tileNats (Zi := Zi) (Wo := Wo)
   have hd : (0 : ℝ) < Fintype.card V := by exact_mod_cast Fintype.card_pos
   obtain ⟨C₀, hC⟩ := C.liouville L δ (ε / (Fintype.card V ^ 2 * (1 + ∑ u, ‖y u‖) * ClosingSums.tileNats Zi Wo)) hL hδ

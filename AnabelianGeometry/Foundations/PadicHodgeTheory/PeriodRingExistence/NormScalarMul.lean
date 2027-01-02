@@ -19,7 +19,6 @@ theorem J_eq (hS : IsStrictRingLocalization sh ϖ q al A pr te θ) (hT : IsTiltO
   · rw [Ideal.span_le]
     intro b hb
     simp only [Set.mem_ofPred_eq] at hb
-    have hsht : ‖sh t‖ ≠ 0 := by rw [ht]; exact (r_pos hU).ne'
     have ho : (pr b : B) / t ∈ O := by
       rw [hT.mem, map_div₀, norm_div, ht]
       exact div_le_one_of_le₀ hb (norm_nonneg _)
@@ -170,7 +169,6 @@ theorem adicNorm_scalar_mul (hS : IsStrictRingLocalization sh ϖ q al A pr te θ
   have e2 := congrArg (N ‖(ϖ : ℂ_[l])‖ A (Ideal.span {πA hS hU, te t}) (πA hS hU)) e1
   rw [N_powϖ hS hT hU t ht, N_powϖ hS hT hU t ht, N_unit hS hT hU t ht u hnu] at e2
   rw [hi, ← hab, zpow_sub₀ hr.ne', zpow_natCast, zpow_natCast]
-  have hb0 : (0 : ℝ) < ‖(ϖ : ℂ_[l])‖ ^ b := by positivity
   field_simp
   linarith
 

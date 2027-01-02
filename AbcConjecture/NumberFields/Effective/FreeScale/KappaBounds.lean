@@ -16,9 +16,7 @@ theorem kapNum : KapNum := by
   have hB := W.hBig
   have t20 : (20 : ℝ) ≤ W.t := by
     have h := hB.t_ge.2.1
-    have : (0 : ℝ) ≤ 11 * (n : ℝ) := by positivity
     linarith
-  have tpos : 0 < W.t := by linarith
   have b1 : 1 ≤ W.b := by have := hB.b_ge; omega
   have hη : eta W.t = (W.t ^ 2)⁻¹ := by
     show W.t⁻¹ ^ 2 = _
@@ -41,8 +39,6 @@ theorem kapNum : KapNum := by
   have hX := WittJets.ExactSetup.windowFirstMoment_bounds ηpos ηlt hΛ
   have hk : kap W.t W.Λ = ∑ l ∈ windows (1 / 2) (eta W.t) (W.t ^ W.b),
       JetTheory.lo (eta W.t) l ^ 2 * JetTheory.wd (eta W.t) := rfl
-  have hkX : WittJets.windowFirstMoment (eta W.t) W.Λ = WittJets.windowFirstMoment (eta W.t)
-      (windows (1 / 2) (eta W.t) (W.t ^ W.b)) := rfl
   rw [← hk] at hs
   replace hX : kap W.t W.Λ ≤ WittJets.windowFirstMoment (eta W.t) W.Λ ∧
       WittJets.windowFirstMoment (eta W.t) W.Λ ≤ (1 + eta W.t) ^ 2 * kap W.t W.Λ := hX
@@ -74,7 +70,6 @@ theorem kapNum : KapNum := by
     have a := mul_le_mul_of_nonneg_left Kup (sq_nonneg (1 + η))
     have b := mul_le_mul_of_nonneg_right (kap_numeral ηpos.le η400) (sq_nonneg L)
     have c : L ^ 2 ≤ lam ^ 2 := by rw [sq, sq]; exact mul_le_mul hlam₁ hlam₁ Lpos.le lam0
-    have a' : (1 + η) ^ 2 * ((3 / 8 + 3 * η) * L ^ 2) = (1 + η) ^ 2 * (3 / 8 + 3 * η) * L ^ 2 := by ring
     linarith [hX.2]
   exact ⟨one, hX.1, three, four⟩
 

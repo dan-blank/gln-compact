@@ -187,7 +187,6 @@ theorem der_of : ThetaDerivativeOfInputs := by
       let D : Pt g := of fun k l => cE p fun i j => WeightedThetaHalfLevel M 0 0 (fun u => w2 M v i j u * (u k * u l)) v / T0 M v
       have e : (2 * Real.pi * I : ℂ) • ((BB M v)⁻¹ᵀ * D * (BB M v)⁻¹) = β v + h v * SymmetricBasisMatrix p * h v := by
         ext k l
-        have c := fun z i j => t_mul mom (t_const mom z) (t_w2 (M := M) mom v i j)
         have e1 : ∀ i j, ∑ b, (∑ a, WeightedThetaHalfLevel M 0 0 (fun u => w2 M v i j u * (u a * u b)) v / T0 M v * (BB M v)⁻¹ a k) *
             (BB M v)⁻¹ b l = WeightedThetaHalfLevel M 0 0 (w4 M v i j k l) v / T0 M v + (hh M v i l * hh M v k j + hh M v j l * hh M v k i) := by
           intro i j

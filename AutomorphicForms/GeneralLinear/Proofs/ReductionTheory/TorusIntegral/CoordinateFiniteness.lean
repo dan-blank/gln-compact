@@ -38,7 +38,6 @@ theorem lintegral_firstCoordinate_lt_top (hb : AdeleComponentProperties k) (hl :
     (hZ : ∫⁻ a : (Ad k)ˣ, ENNReal.ofReal (gz N 1 a.val * Real.exp (2 * ln a)) ∂Measure.haar < ⊤) :
     ∫⁻ a, f0 k C a * ind (p * ln a) ∂Measure.haar < ⊤ := by
   set C1 := |C| * (Real.exp 1 * ‖(1 : EE k)‖)
-  have hC1 : 0 ≤ C1 := by positivity
   have hpt : ∀ a : (Ad k)ˣ, f0 k C a * ind (p * ln a) ≤
       ENNReal.ofReal ((1 + C1) ^ N) * ENNReal.ofReal (gz N 1 a.val * Real.exp (2 * ln a)) := by
     intro a
@@ -54,7 +53,6 @@ theorem lintegral_firstCoordinate_lt_top (hb : AdeleComponentProperties k) (hl :
       have he : 1 ≤ Real.exp (2 * ln a) := Real.one_le_exp (by linarith)
       rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_one]
       refine ENNReal.ofReal_le_ofReal ?_
-      have hgz : 0 ≤ gz N 1 a.val := GeneralLinearForms.Proofs₂.TorusIntegralRootProduct.decayWeight_nonneg_adele _ _ _
       calc (1 : ℝ) ≤ (1 + C1) ^ N * gz N 1 a.val := hg
         _ ≤ (1 + C1) ^ N * gz N 1 a.val * Real.exp (2 * ln a) := le_mul_of_one_le_right (by positivity) he
         _ = _ := by ring

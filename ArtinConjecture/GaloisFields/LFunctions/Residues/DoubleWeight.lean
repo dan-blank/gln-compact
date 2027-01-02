@@ -35,8 +35,7 @@ theorem rank_le_and_abs_re_le_of_mem_double (t : OtherUnmatchedIndex bb → ℝ)
   have hP := P_re_bd (bb := bb) h.E S t a.1
   have hz := z_re h
   have hι := ι_pos h.E
-  have := h.E.small; have := theta_pos' c; have := h.E.L5
-  simp only [kindPointMembers, List.mem_cons, List.not_mem_nil, or_false] at hu
+  have := h.E.small; simp only [kindPointMembers, List.mem_cons, List.not_mem_nil, or_false] at hu
   rcases hu with rfl | rfl
   · exact ⟨(h.pool _).1, abs_le.2 ⟨by linarith, by linarith⟩⟩
   · refine ⟨(h.pool _).1, abs_le.2 ⟨?_, ?_⟩⟩ <;> simp only [Complex.sub_re] <;> linarith

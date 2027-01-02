@@ -141,7 +141,6 @@ theorem finPer : ArtinGalois.AutomorphicHeckeAnalysis.PeriodDomainFiniteVolume.F
   obtain ⟨e, he⟩ := RamanujanSelberg.exists_adelicModelComparison (TotallyRealSubfield₂ k) n
   obtain ⟨a, ha⟩ : ∃ a : ℝ, a = 2 * n * Fintype.card (InfinitePlace k) := ⟨_, rfl⟩
   have a0 : 0 < a := by
-    have : 0 < Fintype.card (InfinitePlace k) := Fintype.card_pos
     rw [ha]; positivity
   obtain ⟨L, hLd⟩ : ∃ L : RamanujanSelberg.G (TotallyRealSubfield₂ k) n → ℝ, L = fun x => Real.log (ArtinGalois.SliceCentralCharacter.ab (jj k n x)) := ⟨_, rfl⟩
   have L_mul : ∀ x y, L (x * y) = L x + L y := fun x y => by

@@ -354,7 +354,6 @@ theorem pts_mid' (hRK : UnitaryVanishing.ModuliProblemHypotheses) (hKer : Unitar
     rw [Hom.comp_app, ← c2, ← c1]
     have : Hom.app ((K.C e).y n).f _ (Hom.app (bψ ψ) _ x') = 0 := by rw [hy]; exact h0
     rw [this, map_zero]
-  have hl := st'.1.lin
   refine ⟨fun x hx => ?_, fun x hx => ?_⟩
   · obtain ⟨x', rfl⟩ := hb'i.2 x
     refine up x' (step_kernel_map_at_place hRK hKer hG W Y Y' δ m hX hH.comm hH.int.choose_spec.1

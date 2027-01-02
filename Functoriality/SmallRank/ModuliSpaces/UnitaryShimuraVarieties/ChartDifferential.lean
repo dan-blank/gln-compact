@@ -700,7 +700,6 @@ theorem period_height_lower_bound : PeriodHeightLowerBound := by
       (Finset.single_le_sum (f := fun j => (A k j).support.card) (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)).trans
         (Finset.single_le_sum (f := fun k => ∑ j, (A k j).support.card) (fun _ _ => Nat.zero_le _) (Finset.mem_univ k))
     have hC0 : (0 : ℝ) ≤ 3 * (((g : ℝ) + 1) * ((Nx : ℝ) + 1) * ((D : ℝ) + 1)) ^ 3 := by
-      have : (0 : ℝ) ≤ ((g : ℝ) + 1) * ((Nx : ℝ) + 1) * ((D : ℝ) + 1) := by positivity
       positivity
     refine ⟨f ^ (r + s + 1), ?_, fun h => hfm (hm.isPrime.mem_of_pow_mem _ h)⟩
     refine ⟨S, r + 2 * s + 4, 3 * (((g : ℝ) + 1) * ((Nx : ℝ) + 1) * ((D : ℝ) + 1)) ^ 3, hC0, ?_⟩

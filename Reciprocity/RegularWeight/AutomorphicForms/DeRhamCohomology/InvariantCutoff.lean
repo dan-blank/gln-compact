@@ -570,7 +570,6 @@ theorem deep_pts {C : Cusps S Γ Kf m} {j₀ : Fin m} {L : ArithmeticGroupCohomo
     (hhom : ∀ n : ℕ, dExt w (htpy w (C.par j₀) D n β) + htpy w (C.par j₀) D n (dExt w β) = pull w (C.par j₀) D n β - β)
     (y : G × Gf) (h0 : 0 < C.b j₀ y) (h1 : T₁ < C.b j₀ y) (n : ℕ) :
     ‖((1 : ℂ) • dExt w (htpy w (C.par j₀) D n β) + β) y‖ ≤ C₀ * B * Real.exp (-(ε / 2 - C₁)) ^ n / (1 - Real.exp (-(ε / 2 - C₁))) := by
-  have hε := F.hε
   have hr : Real.exp (-(ε / 2 - C₁)) < 1 := by
     have := Real.exp_lt_exp.2 (show -(ε / 2 - C₁) < 0 by linarith [F.hεC, F.hC1]); rwa [Real.exp_zero] at this
   have hr0 := Real.exp_pos (-(ε / 2 - C₁))

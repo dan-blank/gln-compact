@@ -53,8 +53,6 @@ theorem span_top {K V : Type} [Field K] [IsAlgClosed K] [AddCommGroup V] [Module
     exact this ▸ s.2
   refine eq_top_iff.2 fun f _ => ?_
   have h1 := key f
-  have h2 := congrArg (fun A : Subalgebra K (Module.End K V) => f ∈ Subalgebra.toSubmodule A)
-    (rfl : S = Algebra.adjoin K (P : Set (Module.End K V)))
   rw [← SetLike.mem_coe] at h1
   have h3 : f ∈ Subalgebra.toSubmodule S := h1
   rw [Algebra.adjoin_eq_span, Submonoid.closure_eq] at h3
@@ -170,7 +168,6 @@ lemma p_ne : (p : Ql p) ≠ 0 := by
 lemma bound {ι : Type} (s : Finset ι) (f : ι → Ql p) : ∃ m : ℕ, ∀ i ∈ s, (p : Ql p) ^ m * f i ∈ Ol p := by
   set M : ℝ := ∑ i ∈ s, ‖f i‖ + 1
   have hM : 0 < M := by positivity
-  have hp0 : 0 ≤ ‖(p : Ql p)‖ := norm_nonneg _
   obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one (inv_pos.2 hM) (norm_p_lt (p := p))
   refine ⟨m, fun i hi => mem_padicClosureIntegers_iff_norm_le_one₂.2 ?_⟩
   have h1 : ‖f i‖ ≤ M := by

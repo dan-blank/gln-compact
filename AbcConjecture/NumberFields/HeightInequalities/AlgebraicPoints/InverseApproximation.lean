@@ -16,7 +16,6 @@ theorem log_three_coverRadius_le (F : Type) [Field F] [NumberField F] :
     Real.log (3 * coverRadius F) ≤ 2 * fieldError F := by
   have hd : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hL := logRootDisc_nonneg F
-  have hl : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
   have h6 : Real.log 6 < 2 := by
     rw [Real.log_lt_iff_lt_exp (by norm_num)]
     have e : Real.exp 2 = Real.exp 1 * Real.exp 1 := by rw [← Real.exp_add]; norm_num
@@ -27,7 +26,7 @@ theorem log_three_coverRadius_le (F : Type) [Field F] [NumberField F] :
     Real.log_mul (by norm_num) (by positivity), Real.log_pow]
   unfold fieldError
   push_cast
-  nlinarith [mul_nonneg hl hL]
+  nlinarith
 
 theorem norm_bounds_of_near {z : ℂ} {c r : ℝ} (hc : 0 ≤ c) (h : ‖(c : ℂ) - z‖ ≤ r) :
     1 + c - r ≤ ‖1 + z‖ ∧ ‖z‖ ≤ c + r := by
@@ -85,8 +84,6 @@ theorem cancelPlaceOf : CancelPlaceOf := by
     positivity
   have hfe : 0 ≤ fieldError F := by
     unfold fieldError
-    have hd : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos
-    have := Real.log_nonneg hd
     have := logRootDisc_nonneg F
     positivity
   have h3μ : 3 * coverRadius F ≤ Real.exp X := by
@@ -127,7 +124,6 @@ theorem cancelPlaceOf : CancelPlaceOf := by
       intro x
       rw [InfinitePlace.prod_eq_abs_norm, ← Algebra.coe_norm_int]
       push_cast; rfl
-    have hK : 0 < Real.exp X / 2 := by positivity
     have hprod : (Real.exp X / 2) ^ finrank ℚ F * |((Algebra.norm ℤ g : ℤ) : ℝ)| ≤
         |((Algebra.norm ℤ (1 + a * g) : ℤ) : ℝ)| := by
       rw [← key, ← key, ← InfinitePlace.sum_mult_eq, ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib]

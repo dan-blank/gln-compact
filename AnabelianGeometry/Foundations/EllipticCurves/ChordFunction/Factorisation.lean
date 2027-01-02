@@ -38,7 +38,6 @@ theorem chordFunctionFactorisation_of_unit_root (hL : L1) (hN : N1) (hU : Bounde
   have hX20 : L.co X2 0 0 = 1 := by rw [hcoX2]; simp [hxs2]
   have hpτ : HasNoPolarPart L τ := by rw [hτ, discCoordinate_eq_monomial]; exact hasNoPolarPart_monomial L 1 1
   have hnτ : ‖τ‖ ≤ 1 := by rw [hτ]; exact norm_discCoordinate_le_one L hL
-  have hn1 : ‖(1 : E.K)‖ ≤ 1 := singleDisc_norm_one_le hL L
   have hcτ0 : L.co τ 0 0 = 0 := by rw [hτ, discCoordinate_eq_monomial, coeff_discMonomial₂]; simp
   have hcτ1 : L.co τ 0 1 = 1 := by rw [hτ, discCoordinate_eq_monomial, coeff_discMonomial₂]; simp
   have hcc : ∀ s : ℂ_[l], L.c s = E.C.c s := fun s => by rw [hLdef]

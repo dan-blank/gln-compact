@@ -10,7 +10,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X}
 
 theorem two_le_prime_of_towerOfLevels_atEveryPrime (X : CtxAtEveryPrime p) : 2 ≤ p := by
-  have h1 := X.hyp.1.1
   have h2 := (Fact.out : p.Prime).two_le
   omega
 

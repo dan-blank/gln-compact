@@ -30,8 +30,6 @@ theorem pure_map {n : ℕ} (f g : Fin n → ℤ) (u c w : ℤ) (h : ∀ i, f i +
 theorem strictAnti_wr_of_antitone {n : ℕ} {f : Fin n → ℤ} (hf : Antitone f) (c : ℤ) : StrictAnti (wr f c) := by
   intro i j hij
   have h1 := hf hij.le
-  have h2 : (i : ℕ) < (j : ℕ) := hij
-  have h3 := j.isLt
   simp only [wr]
   omega
 

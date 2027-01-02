@@ -469,7 +469,6 @@ theorem fst_xOf (baseField_le_middleField : L ≤ M) (middleField_le_topField : 
     (cosetIndexOf (productCosetRepresentatives σM σ₂) (Gal M'') (T (productCosetRepresentatives σM σ₂ (i, y)))).1 = cosetIndexOf σM (Gal M) (T (σM i)) := by
   have hr := cosetRepresentatives_prod baseField_le_middleField middleField_le_topField h1 h2
   have hy : σ₂ y ∈ Gal M := h2.1 y
-  have hGL : Gal M ≤ Gal L := Gal_anti baseField_le_middleField
   have hb : productCosetRepresentatives σM σ₂ (i, y) ∈ Gal L := hr.1 _
   set x' := cosetIndexOf (productCosetRepresentatives σM σ₂) (Gal M'') (T (productCosetRepresentatives σM σ₂ (i, y)))
   have hx' := cosetIndexOf_spec hr (hT1 _ hb)
@@ -1124,7 +1123,6 @@ theorem neg_T3 {X : Fld} (hX : ∀ {g h : G}, g ∈ Gal (kp d.L) → h ∈ Gal X
 theorem neg_fibre (hμ : DworkFamily.IsRegularHodgeTate n μ) {j : Qb →+* Ql p} (hj : ¬ embeddingOverChosenPlace d j) (i : Fin (2 * n)) :
     Finset.univ.val.map (fun y => thetaSecondWeights d Gn (j.comp (productCosetRep d (i, y) : Qb →+* Qb))) =
       (multisetSumset (μ j) (grid (gridLength d) Gn (dfun d Gn 0 j) (dfun d Gn 1 j))).map (· + shiftAtPlace d (idealOfEmbedding j) i) := by
-  have hp' : embeddingOverChosenPlace d (j.comp (cconj : Qb →+* Qb)) := (embeddingOverChosenPlace_comp_iff_not d (complexConj_mem_gal_maximalReal _) (cc_L d)).2 hj
   obtain ⟨hk, hjk⟩ := galoisFactorOfEmbedding_spec d (j.comp (cconj : Qb →+* Qb))
   have hx : ∀ x, thetaSecondWeights d Gn (j.comp (productCosetRep d x : Qb →+* Qb)) = thetaSecondWeight d - representativeLabel d Gn (embeddingClassRep d (j.comp (cconj : Qb →+* Qb)))
       (cosetIndexOf (productCosetRep d) (Gal d.M'') (galoisFactorOfEmbedding d (j.comp (cconj : Qb →+* Qb)) * (cconj⁻¹ * productCosetRep d x * cconj))) := by
@@ -1188,7 +1186,6 @@ theorem multiset_map_finset_sum₄ {ι' : Type} (s : Finset ι') (X : ι' → Mu
 theorem neg_nu {j : Qb →+* Ql p} (hj : ¬ embeddingOverChosenPlace d j) :
     inducedThetaPrimeWeights d Gn j = multisetSumset (∑ i, (symPowerProductWeights₂ 0 d.a d.b' d.k (j.comp (d.σM i : Qb →+* Qb))).map (· + shiftAtPlace d (idealOfEmbedding j) i))
       (grid (gridLength d) Gn (dfun d Gn 0 j) (dfun d Gn 1 j)) := by
-  have hp' : embeddingOverChosenPlace d (j.comp (cconj : Qb →+* Qb)) := (embeddingOverChosenPlace_comp_iff_not d (complexConj_mem_gal_maximalReal _) (cc_L d)).2 hj
   obtain ⟨hk, hjk⟩ := galoisFactorOfEmbedding_spec d (j.comp (cconj : Qb →+* Qb))
   have hx : ∀ z, thetaPrimeWeights d Gn (j.comp (d.σ' z : Qb →+* Qb)) = (AutomorphyLifting.E.hf (n * d.c) - e) -
       thetaPrimeLabel d Gn (embeddingClassRep d (j.comp (cconj : Qb →+* Qb)))
@@ -1343,8 +1340,6 @@ theorem psi_bound (Q : Ideal Zb) : |weightShiftUnderPlace d Q| ≤ |thetaSecondW
   have h0 := placeUnderNumber_lt (L := d.L) (M := d.M) d.σM Q
   have h1 := placeUnderNumber_lt (L := d.L) (M := d.M) d.σM (cconj⁻¹ • Q)
   have hs := shiftSpacing_pos d
-  have hn : ((placeUnderNumber d.L d.M d.σM Q : ℕ) : ℤ) < 2 * n := by exact_mod_cast h0
-  have hn' : ((placeUnderNumber d.L d.M d.σM (cconj⁻¹ • Q) : ℕ) : ℤ) < 2 * n := by exact_mod_cast h1
   unfold weightShiftUnderPlace
   split_ifs
   · rw [abs_le]; constructor <;> nlinarith [abs_nonneg (thetaSecondWeight d - e)]
@@ -1420,8 +1415,7 @@ theorem nodup_all (hμ : DworkFamily.IsRegularHodgeTate n μ) (hG : 2 * shiftedW
   have hsp : shiftSpacing d = 4 * B + 1 := rfl
   have hw0 : shiftedWeightBound d = 2 * B + |thetaSecondWeight d - e| + shiftSpacing d * (2 * n) := rfl
   have hGpos : (0 : ℤ) < Gn := by
-    have h1 := shiftSpacing_pos d; have h2 : (0 : ℤ) ≤ |thetaSecondWeight d - e| := abs_nonneg _; have h3 : (0 : ℤ) ≤ B := abs_nonneg _
-    have h4 : (0 : ℤ) ≤ shiftSpacing d * (2 * n) := by positivity
+    have h1 := shiftSpacing_pos d; have h2 : (0 : ℤ) ≤ |thetaSecondWeight d - e| := abs_nonneg _; have h4 : (0 : ℤ) ≤ shiftSpacing d * (2 * n) := by positivity
     linarith
   rw [nu_all, ← PolarisedDeformation.ke.multisetSumset_assoc, sumset_sum_right]
   simp only [sumset_map_add_right]
@@ -1489,9 +1483,6 @@ theorem nodup_all (hμ : DworkFamily.IsRegularHodgeTate n μ) (hG : 2 * shiftedW
   refine nodup_sumset_of_separated _ _ (2 * shiftedWeightBound d + (((gridLength d - 1) * Gn : ℕ) : ℤ)) hX ?_ ?_ ?_
   · rw [Multiset.insert_eq_cons, Multiset.nodup_cons, Multiset.mem_singleton]
     refine ⟨fun h => ?_, Multiset.nodup_singleton _⟩
-    have hΔ : 0 < clusterDistance d Gn := by
-      rw [hdl]; have : 0 < Gn := by exact_mod_cast hGpos
-      positivity
     rcases hdd with h' | h' <;> rw [h] at h' <;> linarith
   · intro x hx x' hx'
     obtain ⟨a, ha, c, hc, rfl⟩ := mem_sumset_iff₂.1 hx

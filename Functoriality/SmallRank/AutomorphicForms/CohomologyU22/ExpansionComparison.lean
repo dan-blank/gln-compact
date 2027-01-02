@@ -700,7 +700,6 @@ theorem half (h1 : SpectralInputs) (up : Up) (ke : Key) (hB : IsLargeCMField E (
       · rw [fo w e]; exact hm w ((hT' w).1 (Finset.mem_of_mem_erase hw)).2)
     fk hk hZ hid hbad
   subst ko
-  have i' : ιD := i
   have a' : ∀ w ∈ W.W, w ∉ S₁ → (σD i w).Sph ∧ AutomorphicTensorProduct.sat (σD i w) = lam w := a
   have b' : ∀ w ∈ T.erase v, AutomorphicRepresentationsGL.IsIsomorphicRep (σD i w) (σ j₀ i₀ w) := b
   have aw := allW (σD i) (gσD i) a' b'

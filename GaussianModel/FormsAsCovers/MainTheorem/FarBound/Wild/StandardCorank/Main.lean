@@ -186,8 +186,7 @@ theorem homologyLength_cone_mem {n : ∀ i, (D (π i)).Near (X i).e (F i) (e i)}
     (v : ∀ j, (V j).IsIn {g | Dom A (x • (D j).h) g}) (narrow : ∀ j, Narrow (V j) s ∧ (2 * s) ^ (V j).length ≤ N) (short : ∀ j, (V j).length * x ≤ 2⁻¹) (j) :
     (fun i => (((V (π i)).apply ((Shear.tw 𝔸 _ (rowAt D (𝐧).o (π i))).obj (cone (ρ i).g))).obj.hl 0 j).toReal) ∈ 𝒲 := by
   have pos i := (n i).nonneg
-  have := C_pos (r := r); have := cost_twist_constant_pos r (𝐧).N; have := (𝐧).wide
-  obtain ⟨C, C0, small⟩ : ∃ C ≥ 0, ∀ i, ∀ m ≤ (𝐧).N, Tests.Mods.row (cone (ρ i).j) (m • (D (π i)).h) ≤ C * e i :=
+  have := C_pos (r := r); have := cost_twist_constant_pos r (𝐧).N; obtain ⟨C, C0, small⟩ : ∃ C ≥ 0, ∀ i, ∀ m ≤ (𝐧).N, Tests.Mods.row (cone (ρ i).j) (m • (D (π i)).h) ≤ C * e i :=
     ⟨cost r (𝐧).N * (𝐧).C * (10 ^ 9 * (𝐧).C) ^ 2, by positivity, fun i m l => by grw [((D _).window _).row_le l, (ρ i).small, ← mul_assoc]⟩
   have more i := mul_nonneg C0 (pos i)
   refine product_mem (D := D) (O := fun i => (ρ i).O) (F := F) (e := fun i => (2 * C + 1) * e i) (ρ · |>.g) (fun i v m l => ?_) (fun i => by linarith [pos i, more i])

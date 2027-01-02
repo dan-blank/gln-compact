@@ -126,8 +126,6 @@ theorem exists_value_thm [IsAlgClosed k] (V : Place k F) {g : F} (hg : g ∈ V.1
     rw [Finset.sum_ite_eq] at this
     rw [if_pos hj] at this
     exact hcj this
-  have hφj : algebraMap (RatFunc k) F (P.coeff j) ≠ 0 := by
-    rw [_root_.map_ne_zero]; exact haj
   have hsum0 : ∑ i ∈ Finset.range (n + 1),
       algebraMap (RatFunc k) F (P.coeff i / P.coeff j) * g ^ i = 0 := by
     have h1 : ∑ i ∈ Finset.range (n + 1), algebraMap (RatFunc k) F (P.coeff i) * g ^ i = 0 := by

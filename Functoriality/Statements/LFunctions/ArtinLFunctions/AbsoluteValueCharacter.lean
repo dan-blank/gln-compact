@@ -160,7 +160,6 @@ theorem step {σ : k ≃+* F} {j : AlgebraicClosure F ≃+* Qb} {r : Gal(Algebra
     rw [map_mul] at b1 b2
     have n : χ a⁻¹ ≠ 0 := left_ne_zero_of_mul_eq_one b1
     exact mul_left_cancel₀ n (b2.trans b1.symm)
-  have q0 : ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (by have := two_le' v; omega)
   have eN : Ideal.absNorm v.asIdeal = Ideal.absNorm x.v.asIdeal := by
     rw [ArchimedeanWeilGroup.FrobeniusMatchingOnModel.norm_eq σ x.v v e, Ideal.absNorm_apply, Submodule.cardQuot_apply]
     rfl

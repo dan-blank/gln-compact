@@ -79,7 +79,6 @@ theorem ArtinGaloisProofs.a5x_one.main (x : LocalCorrespondence.LF) (D : LocalCo
   have hterm : ∀ a : Fin m → ℤ, T (Fin.snoc a 0) = (Vol * A) ^ (m + 1) * ((conj (W' 1))⁻¹ * T' a) := fun a => by
     set ta := tA D a
     set d : ℂ := ((‖ta.val.det‖ : ℂ))
-    have hd : d ≠ 0 := Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 (GeneralLinearGroup.det_ne_zero ta))
     set Ψ : RamanujanSelberg.KO x.v m → ℂ := fun k => W (UpperLeftBlockUnit hle (MirabolicElement₂ (ta * k.1) 0)) * W' (MirabolicElement₂ (ta * k.1) 0)
     have hMc : Continuous fun k : RamanujanSelberg.KO x.v m => MirabolicElement₂ (ta * k.1) 0 :=
       continuous_Mb_zero.comp (continuous_const.mul continuous_subtype_val)
@@ -95,8 +94,6 @@ theorem ArtinGaloisProofs.a5x_one.main (x : LocalCorrespondence.LF) (D : LocalCo
       · rw [Set.indicator_of_mem hk, if_pos fun j => by rw [hrow]; exact hk j]
         obtain ⟨M, hM, ek⟩ := near_split (s := s) hT1 ε0.le (fun b hb => (hT b hb).le) hk
         have hdk : ‖k.1.val.det‖ = 1 := norm_det_eq_one_of_integral k
-        have hdM : ‖M.val.det‖ = 1 := by
-          rwa [ek, Units.val_mul, det_mul, norm_mul, Mb_val_eq_B4, det_mirabolicBlock, norm_det_eq_one_of_integral, one_mul] at hdk
         have hdg : ((‖(MirabolicElement₂ ta 0 * k.1).val.det‖ : ℂ)) = d := by
           rw [Units.val_mul, det_mul, norm_mul, hdk, mul_one, Mb_val_eq_B4, det_mirabolicBlock]
         rw [hdg]

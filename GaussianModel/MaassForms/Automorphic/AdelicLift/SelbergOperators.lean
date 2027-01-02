@@ -152,7 +152,7 @@ namespace Test
 theorem der (h : Test k) : Test (deriv k) := ⟨(contDiff_infty_iff_deriv.1 h.1).2, h.2.deriv⟩
 
 theorem rad (h : Test k) : Test (radial k) :=
-  ⟨by have := h.der.1; have := h.der.der.1; unfold radial; fun_prop, (h.der.der.2.mul_left.add h.der.2.mul_left).neg⟩
+  ⟨by have := h.der.1; unfold radial; fun_prop, (h.der.der.2.mul_left.add h.der.2.mul_left).neg⟩
 
 theorem smooth₂ (h : Test k) : Smooth₂ fun z w => k (apart z w) := fun z w => by
   have a : ContDiff ℝ ∞ Complex.re := Complex.reCLM.contDiff

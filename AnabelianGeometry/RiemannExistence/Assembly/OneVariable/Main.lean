@@ -23,7 +23,6 @@ theorem one_variable_case_holds : P8P := by
     obtain ⟨cj, hcj⟩ : ∃ cj : ℂ → ℂ, cj = fun z : ℂ => if h : z ∈ S then 0 else
         ((hc.fib ⟨z, h⟩).toFinset.val.map (fun y => X - C (f y))).prod.coeff j := ⟨_, rfl⟩
     have hdiff : DifferentiableOn ℂ cj Sᶜ := by rw [hcj]; exact charpoly_hol hc f hf j
-    have hB' : 0 ≤ max B 0 := le_max_right _ _
     have hoff : ∀ z (h : z ∉ S), z ∉ L →
         ‖cj z‖ ≤ (1 + max B 0) ^ d * (1 + ‖z‖) ^ (M * d) := by
       intro z h hzL

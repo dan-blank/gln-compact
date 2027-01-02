@@ -59,9 +59,6 @@ theorem place_eq_of_maximalIdeal_le (V W : HPlace K F) (h : ∀ a : F, V.1.valua
   have hVt : V.1.valuation t < 1 := by
     obtain ⟨b, hb0, hb1⟩ := exists_ne_zero_valuation_lt_one V
     obtain ⟨j, hj⟩ := hdisc b hb0
-    have hj0 : 0 < j := by
-      have := h b hb1
-      rwa [hj, zpow_lt_one_iff_right_of_lt_one₀ htpos ht.1] at this
     have hVb := hfac b hb0 j hj
     have hle : V.1.valuation t ≤ 1 := valuation_le_one_of_maximalIdeal_le V W h t ht.1.le
     rcases hle.lt_or_eq with hlt | heq

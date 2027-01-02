@@ -728,8 +728,7 @@ theorem cL_single (L : List (Fin r)) (hL : L.Nodup) (j t) :
     · subst h
       have : j ∉ L := (List.nodup_cons.1 hL).1
       simp [this]
-    · have h' : ¬ a = j := fun e => h e.symm
-      simp [h, LocalHarmonicAnalysis.IntertwinerWhittakerLemmas.LG.ex_zero, List.mem_cons]
+    · simp [h, LocalHarmonicAnalysis.IntertwinerWhittakerLemmas.LG.ex_zero, List.mem_cons]
 theorem eq_cP_of_mem_Zc {s : G} (h : s ∈ z.CentralFlowSubgroup) : s = centralProduct₂ z (z.l s) := by
   induction h using Subgroup.closure_induction with
   | mem x hx =>

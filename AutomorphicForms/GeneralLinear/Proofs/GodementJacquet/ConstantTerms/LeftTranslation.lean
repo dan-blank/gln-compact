@@ -52,7 +52,6 @@ theorem MG_left_translate (hH : AdelicHeightRules k n) (D : G k n) {r : ℕ} {x 
   obtain ⟨hc, C, hC⟩ := hx
   refine ⟨hc.comp (continuous_const.mul continuous_id), max C 0 * hh D ^ r, fun g => ?_⟩
   have h1 := (hH.one D).2.2.2 g
-  have h2 : 0 ≤ hh g := le_trans zero_le_one (hH.one g).1
   have h3 : 0 ≤ hh (D * g) := le_trans zero_le_one (hH.one _).1
   have h4 : 0 ≤ max C 0 := le_max_right _ _
   calc ‖x (D * g)‖ ≤ C * hh (D * g) ^ r := hC _

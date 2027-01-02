@@ -61,7 +61,6 @@ theorem cont_act {Z : Type} [TopologicalSpace Z] [FirstCountableTopology Z] {k :
 def ex (σ j : ℝ) (g : GA r E) : ℂ := Real.exp (-σ * |detPos g - j|)
 
 theorem continuous_ex (σ j : ℝ) : Continuous (ex σ j : GA r E → ℂ) := by
-  have := continuous_detPos (n := r) (E := E)
   unfold ex
   fun_prop
 
@@ -231,7 +230,6 @@ theorem s_levi (hk : St_ker E) (hi : St_iwasawa E) (hd : St_descent E) (hN : St_
   refine ⟨θ + (|B₁| + |B₂|), fun σ hσ => ?_⟩
   obtain ⟨C₁, T₁⟩ := T₁ (σ + 1) (by linarith)
   obtain ⟨C₂, T₂⟩ := T₂ (σ + 1) (by linarith)
-  have hθ0 : 0 ≤ θ := by linarith
   set A := θ * σ + (θ + (|B₁| + |B₂|)) with hA
   obtain ⟨C, hd⟩ := hd R A n hR (by positivity)
   set D := |C₁| * |C₂| * Real.exp (σ * (2 * L + 4)) * (∑' t, cf t).toReal with hD

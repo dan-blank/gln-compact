@@ -127,10 +127,8 @@ theorem weakInduction_partialL_norm_le (I : In) (h : k ≤ K) {B : Isob K} {A : 
     rw [← Real.rpow_natCast, ← Real.rpow_mul (qp v.1).le]
     refine Real.rpow_le_rpow_of_exponent_le (one_lt_q v.1).le ?_
     push_cast
-    have : (0 : ℝ) ≤ (m : ℝ) + 1 := by positivity
     nlinarith
   set W := (ov h v.1).filter fun w => fd h w ∣ m + 1 with hW
-  have y0 : 0 ≤ SymplecticTransfer.qv v.1 ^ (-(((m + 1 : ℕ) : ℝ) * s₁)) := (Real.rpow_pos_of_pos (qp v.1) _).le
   have x0 : 0 ≤ (SymplecticTransfer.qv v.1 ^ (-s)) ^ (m + 1) := pow_nonneg (Real.rpow_pos_of_pos (qp v.1) _).le _
   have m0 : (0 : ℝ) < ((m + 1 : ℕ) : ℝ) := by positivity
   have sD : D (v, m) = (r : ℝ) ^ 3 * ∑ w ∈ W, selfPairDirichletTerm B s₁ w ((m + 1) / fd h w - 1) := by

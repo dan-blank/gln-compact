@@ -122,7 +122,6 @@ theorem exists_quaternion_basis_up_to_multiple (hQA : PadicSections.G.LocalCurve
     ∃ (I J : E) (m n : ℤ), P I ∧ P J ∧ I * J = -(J * I) ∧ m ≠ 0 ∧ n ≠ 0 ∧ I * I = m ∧ J * J = n ∧
       ∀ δ, P δ → ∃ (N : ℤ) (c : Fin 4 → ℤ), N ≠ 0 ∧ N • δ = c 0 • 1 + c 1 • I + c 2 • J + c 3 • (I * J) := by
   have hdi := degree_intCast_eq_sq P h1 hsub d hd1 (fun x y hx hy => (hd x y hx hy).2.1)
-  have hi := intCast_induction_of_one_sub_mul P h1 hsub
   let S := SubringOfProperty P h1 hsub
   have hnzd : NoZeroDivisors S := ⟨fun {x y} h => by
     have := hdom x.1 y.1 x.2 y.2 (by simpa using congrArg Subtype.val h)

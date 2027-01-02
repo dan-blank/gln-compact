@@ -67,8 +67,6 @@ theorem twoPointFunctionExists_isAwayFromConstantTerms : M2 → ModelConstantsSt
     omega
   have hγV : ∀ i, (M.V i).valuation (algebraMap Ω F γ) < 1 := by
     intro i
-    have hO : γ ∈ b.O := (b.ok.2.2.1 _).2 hγ1.le
-    have h1 := ((M.V i).valuation_le_one_iff _).2 ((hgs i γ).2 hO)
     have hnot : γ⁻¹ ∉ b.O := by
       intro h
       have := (b.ok.2.2.1 _).1 h
@@ -107,14 +105,12 @@ theorem twoPointFunctionExists_isAwayFromConstantTerms : M2 → ModelConstantsSt
     rw [hCn l Ω κ F b M f Ef (fun _ => 1) (fun _ => 0) w' ⟨hf0, hEf⟩ hdv]
     simp
   have hdisc : ∀ j, (Ef.sum fun R n => if M.PlaceReducesTo₂ R (X.w j) then n else 0) = 0 := fun j => hcn _ (X.pl.2.2.2 j).1
-  have hnotP : ∀ j, ¬ M.PlaceReducesTo₂ P (X.w j) := fun j h => hj j (ConstantReductionOnComponent.disc_eq_of_over hM2 X j P w h hP).symm
   have hreg : ∀ R, R ≠ P → (∀ j, ¬ M.PlaceReducesTo₂ R (X.w j)) → 0 ≤ Ef R := by
     intro R hR hRj
     obtain ⟨t, ht⟩ := hunif R
     have hphR : ph ∈ R.1 := (DivisorOrderValuation.mem_place_iff_ord_nonneg hDph.2 R t ht).2 (hEnn R hR hRj)
     have hγR : algebraMap Ω F γ ∈ R.1 := R.2.1 γ
     exact (DivisorOrderValuation.mem_place_iff_ord_nonneg hEf R t ht).1 (R.1.sub_mem R.1.one_mem (R.1.mul_mem _ _ hγR hphR))
-  have hP'j : ∀ j, ¬ M.PlaceReducesTo₂ P' (X.w j) := fun j h => hj j (ConstantReductionOnComponent.disc_eq_of_over hM2 X j P' w h hP').symm
   have hEfP' : 1 ≤ Ef P' := by
     obtain ⟨t, ht⟩ := hunif P'
     apply (DivisorOrderValuation.valuation_lt_one_iff_ord_pos hEf P' t ht).1

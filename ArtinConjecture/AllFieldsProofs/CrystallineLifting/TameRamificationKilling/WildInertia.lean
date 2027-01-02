@@ -78,7 +78,6 @@ theorem core {m₀ e M : ℕ} {π ζ : (PadicAlgCl p)} (he : e = m₀.factorial 
     rw [zero_pow he0.ne'] at hπ
     exact (Nat.cast_ne_zero.2 hpp.ne_zero) hπ.symm
   have hπn : ‖π‖ ^ e = (p : ℝ)⁻¹ := by rw [← norm_pow, hπ, norm_p]
-  have hπpos : 0 < ‖π‖ := norm_pos_iff.2 hπ0
   set k : ℤ := v * c with hkdef
   have hpk : ‖π ^ k‖ ^ m' = (p : ℝ) ^ (-v) := by
     rw [norm_zpow, ← zpow_natCast, ← zpow_mul, hkdef]

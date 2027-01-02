@@ -25,7 +25,7 @@ theorem M_mono {h j : ℤ} {X : Mat m k} (hX : X ∈ M m k h) (hj : j ≤ h) : X
 theorem M_top {h : ℤ} {X : Mat m k} (hX : X ∈ M m k h) (hh : (m : ℤ) ≤ h) : X = 0 := by
   ext a b; exact hX a b (by have := b.2; omega)
 
-theorem M_bot (X : Mat m k) : X ∈ M m k (-m) := fun a b hab => by have := a.2; omega
+theorem M_bot (X : Mat m k) : X ∈ M m k (-m) := fun a b hab => by omega
 
 theorem one_mem_M : (1 : Mat m k) ∈ M m k 0 := fun a b hab => one_apply_ne (by rintro rfl; omega)
 
@@ -497,7 +497,7 @@ theorem Coc.exists_diag {G : Subgroup (GL (Fin m) k)} (hK : KeyHom G) {C : GL (F
       ∀ u ∈ UnitriangularSubgroup₃ G, C u - cob (diagonal d) u ∈ scalars m k := by
   let o : Fin m := ⟨0, by omega⟩
   have h1 : ∀ u ∈ UnitriangularSubgroup₃ G, VanishesBelowHeight o 1 (C u) := by
-    have := hC.climb hK o (h := -m) (fun u _ a b hab => by have := a.2; omega) (m + 1)
+    have := hC.climb hK o (h := -m) (fun u _ a b hab => by omega) (m + 1)
       (Or.inr (by push_cast; omega))
     simpa using this
   have h2 : ∀ i : ℕ, ∃ lam : k, ∀ a b : Fin m, (a : ℕ) = i → (b : ℕ) = a + 1 → ∀ u ∈ UnitriangularSubgroup₃ G,
@@ -511,7 +511,7 @@ theorem Coc.exists_diag {G : Subgroup (GL (Fin m) k)} (hK : KeyHom G) {C : GL (F
       have := hl u hu
       rw [if_pos rfl] at this
       rwa [← ea, ← eb] at this
-    · exact ⟨0, fun a b ha hb => by have := b.2; omega⟩
+    · exact ⟨0, fun a b ha hb => by omega⟩
   choose lam hlam using h2
   refine ⟨fun j => ∑ i ∈ Finset.range j, lam i, by simp, fun u hu => ?_⟩
   have h3 := (hC.sub_cob fun j => ∑ i ∈ Finset.range j, lam i).climb hK o (h := 2) (by

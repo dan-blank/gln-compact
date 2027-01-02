@@ -238,7 +238,6 @@ theorem cocycleChar_conj (c : Coc Γ X) (g h : Γ) : c.ch (h * g * h⁻¹) = c.c
   by_cases hx : g • x = x
   · have e' := e.2 hx
     rw [if_pos hx, if_pos e', c_conj c (a := h) e']
-    have := c_conj c (g := h * g * h⁻¹) (a := h) (x := x) e'
     have e2 : h⁻¹ * (h * g * h⁻¹) * h = g := by group
     rw [e2]
   · rw [if_neg hx, if_neg (fun q => hx (e.1 q))]

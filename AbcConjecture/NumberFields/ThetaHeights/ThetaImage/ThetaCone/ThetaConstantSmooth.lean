@@ -282,8 +282,6 @@ private lemma norm_chartDerivative_le (x : Fin g → ℝ) :
             abs_of_pos Real.pi_pos, mul_one]
           have h1 := norm_dotProduct_mulVec_ofReal_le (norm_siegelDirection_apply_le p) x
           have h2 := norm_le_pi_norm t p
-          have h3 : 0 ≤ ‖t p‖ := norm_nonneg _
-          have h4 := Real.pi_pos
           calc Real.pi * ‖(fun j => (x j : ℂ)) ⬝ᵥ siegelDirection p *ᵥ fun j => (x j : ℂ)‖ *
                 ‖t p‖ ≤ Real.pi * (2 * (∑ j, |x j|) ^ 2) * ‖t‖ := by gcongr
             _ = _ := by ring

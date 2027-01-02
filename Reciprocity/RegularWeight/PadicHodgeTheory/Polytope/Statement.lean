@@ -574,7 +574,6 @@ lemma gSum_succ (Λ : Fin n → ℤ) (k : ℕ) (hk : k < n) :
   have h : (Finset.univ.filter fun l : Fin n => n ≤ l.val + (k + 1)) =
       insert (⟨n - 1 - k, by omega⟩ : Fin n) (Finset.univ.filter fun l : Fin n => n ≤ l.val + k) := by
     ext l
-    have := l.isLt
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert, Fin.ext_iff]
     omega
   rw [h, Finset.sum_insert, add_comm]
@@ -725,12 +724,10 @@ lemma stepMove [Finite J] {p : ℕ} {prev : J → J} {Λ : J → Fin n → ℤ} 
       (∀ ψ S, TgtAt Λ R ψ S → (ψ = prev ψ' → ¬ (x ∈ S ∧ y ∉ S)) → (ψ = ψ' → ¬ (y ∈ S ∧ x ∉ S)) → TgtAt Λ R' ψ S) ∧
       (∀ S, x ∈ S → y ∉ S → ¬ TgtAt Λ R' (prev ψ') S) ∧ (∀ S, y ∈ S → x ∉ S → ¬ TgtAt Λ R' ψ' S) := by
   obtain ⟨η, hη, hsl⟩ := exists_slack hR
-  have hpq : (2 : ℚ) ≤ p := by exact_mod_cast hp
   set t : ℚ := η / (p + 1) with ht
   have ht0 : 0 < t := by positivity
   have ht1 : t * (p + 1) = η := by rw [ht]; field_simp
   have hpt : 0 < (p : ℚ) * t := by positivity
-  have hη2 : η = p * t + t := by rw [← ht1]; ring
   set R' := R + RationalColumnMove p prev ψ' (t • rationalRoot x y) with hR'
   have main : ∀ ψ S, ∃ c : ℚ, ∑ l ∈ S, R' ψ l = ∑ l ∈ S, R ψ l + c ∧ -η < c ∧
       (TgtAt Λ R ψ S → 0 ≤ c) ∧
@@ -1274,7 +1271,6 @@ theorem inFace [Finite J] {p : ℕ} {prev : J → J} {Λ : J → Fin n → ℤ} 
   have hM0 : (0 : ℚ) < (M : ℚ) + 1 := by positivity
   have hM1 : (p : ℚ) * (1 / ((M : ℚ) + 1) * w) ≤ η := by
     rw [div_lt_iff₀ hη0] at hM
-    have hpw : (p : ℚ) * w ≤ ((M : ℚ) + 1) * η := by nlinarith
     have : (p : ℚ) * (1 / ((M : ℚ) + 1) * w) = (p * w) / ((M : ℚ) + 1) := by
       field_simp
     rw [this, div_le_iff₀ hM0]

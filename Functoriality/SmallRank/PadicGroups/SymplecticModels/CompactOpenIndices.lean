@@ -182,7 +182,6 @@ theorem IsCompactInduction.frob (C : IsCompactInduction E ρ ι) {K : Subgroup G
     have dn : ∀ D J f f', IsCompactOpenSubgroup₂ D → D ≤ J → Ok l y J → IsStandardSection E J y (ι f) → IsStandardSection E D y (ι f') →
         l f / c J = l f' / c D := fun D J f f' d le a s s' => by
       have := C.cnt d a.1 le a.2.1 s s' a.2.2
-      have r1 := Complex.ofReal_ne_zero.2 (R_pos P d a.1).ne'
       have r2 := Complex.ofReal_ne_zero.2 (R_pos ⊤ d a.1).ne'
       have e : c J = c D * (R ⊤ D J / R P D J) := by
         simp only [c, ← Q_mul _ a.1 d k, Q_le _ d a.1 le]; push_cast; ring

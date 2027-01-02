@@ -16,7 +16,6 @@ theorem main {B : Base} {c : Consts} (hG : ArtinGalois.A9.Gallagher) (hS : Artin
       ∑ t ∈ J, ∑ t' ∈ J, ‖PairingTail W i ψ e₃ (σ W + (t + θ : ℝ) * I) (σ W + (t' + θ : ℝ) * I) s s'‖ ≤ K * W.T i ^ (3 / 2 : ℝ) := by
   intro ε hε
   have hϑ1 : c.ϑ ≤ 1 := by
-    have hC : 1 ≤ c.C := hW.A1.2.2.1
     clear he
     simp only [Consts.ϑ]
     exact (div_le_one (by positivity)).2 (by nlinarith)
@@ -269,7 +268,6 @@ theorem ArtinGalois.MeanValueTheory.spacedPointMean_holds : ArtinGalois.MeanValu
   refine ⟨0, fun e₂ _ => ⟨max 2 ((3 * ((((ArtinGalois.HankelTransformContinuation.hh B p.natDegree + 1) * (4 * (ArtinGalois.HankelTransformContinuation.hh B p.natDegree + 1)) : ℕ) : ℝ) *
     (2 * c.C + 2)) + 2) / c.ϑ), fun e₃ he₃ => ⟨0, fun e₄ _ => ⟨0, 0, fun W _ hW => ?_⟩⟩⟩⟩
   refine ArtinGaloisProofs.PairingTailMeanProof.main hG hS hSS Y hY p.natDegree 0 e₃ ((le_max_left _ _).trans he₃) W hW ?_
-  have hC : 1 ≤ c.C := hW.A1.2.2.1
   have hϑ : 0 < c.ϑ := by simp only [ArtinGalois.AW.Consts.ϑ]; positivity
   have := (div_le_iff₀ hϑ).1 ((le_max_right _ _).trans he₃)
   linarith

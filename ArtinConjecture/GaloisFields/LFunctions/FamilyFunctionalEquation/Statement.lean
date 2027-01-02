@@ -124,7 +124,7 @@ theorem familyFunctionalEquation_of_continuation_of_epsilon (hC : ArtinGaloisPro
       apply pow_nonneg; apply Finset.prod_nonneg; intro w _; apply pow_nonneg
       unfold RamanujanSelberg.q; exact Nat.cast_nonneg _
     have hY : 0 < X ^ r := by
-      by_contra h; have h' := not_lt.mp h; nlinarith
+      by_contra h; nlinarith
     have hn : ‖eps Tw i π u‖ = M ^ (-u.re) := by
       rw [heq, norm_mul, hb, one_mul, Complex.norm_cpow_eq_rpow_re_of_pos hM, Complex.neg_re]
     have hXr : X ^ (-((r : ℝ) * u.re)) = (X ^ r) ^ (-u.re) := by
@@ -196,13 +196,6 @@ theorem condCmp_of (hL : ArtinGaloisProofs.TensorFunctionalEquation.CondLoc) : A
   set R := (ArtinGalois.PW.base T).rank π
   set U : Finset (RamanujanSelberg.Pl k) := Tw.Sd ∪ hAf.toFinset with hU
   have hSdU : Tw.Sd ⊆ U := Finset.subset_union_left
-  have hAU : Function.mulSupport (fun v => RamanujanSelberg.q v ^ A v) ⊆ U := by
-    intro v hv
-    by_contra hvU
-    apply hv
-    have : A v = 0 := by
-      by_contra h0; exact hvU (Finset.mem_union_right _ (hAf.mem_toFinset.2 h0))
-    simp [this]
   set Kc : ℝ := ((|NumberField.discr k| : ℤ) : ℝ) ^ (Tw.N * R) * ∏ v ∈ U, RamanujanSelberg.q v ^ A v with hKc
   have hprodA : 1 ≤ ∏ v ∈ U, RamanujanSelberg.q v ^ A v := by
     have := Finset.prod_le_prod₀ (s := U) (f := fun _ => (1 : ℝ)) (g := fun v => RamanujanSelberg.q v ^ A v)
@@ -242,12 +235,8 @@ theorem condCmp_of (hL : ArtinGaloisProofs.TensorFunctionalEquation.CondLoc) : A
         have := Finset.prod_le_prod₀ (s := U \ Tw.Sd) (f := fun _ => (1 : ℝ))
           (g := fun v => RamanujanSelberg.q v ^ ArtinGalois.AutomorphicAnalyticInputs.weilDeligneArtinConductor ε (η.fin v)) (fun _ _ => zero_le_one) (fun v _ => one_le_pow₀ (q_one v))
         simpa using this
-      have h4 : 0 ≤ ∏ v ∈ Tw.Sd, RamanujanSelberg.q v ^ ArtinGalois.AutomorphicAnalyticInputs.weilDeligneArtinConductor ε (η.fin v) :=
-        Finset.prod_nonneg fun v _ => pow_nonneg (by linarith [q_one v]) _
       nlinarith
     have hKi : Kc⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hK1
-    have hP0 : 0 ≤ ∏ v ∈ U, RamanujanSelberg.q v ^ ArtinGalois.AutomorphicAnalyticInputs.weilDeligneArtinConductor ε (η.fin v) :=
-      Finset.prod_nonneg fun v _ => pow_nonneg (by linarith [q_one v]) _
     rw [hX] at hX0 ⊢
     calc Kc⁻¹ * ∏ v ∈ Tw.Sd, RamanujanSelberg.q v ^ (Tw.N * R * e) ≤ 1 * ∏ v ∈ Tw.Sd, RamanujanSelberg.q v ^ (Tw.N * R * e) :=
           mul_le_mul_of_nonneg_right hKi hX0

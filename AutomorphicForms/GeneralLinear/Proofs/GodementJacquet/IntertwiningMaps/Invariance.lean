@@ -76,8 +76,6 @@ theorem moderateGrowthOfOrder_right_translate (H : AdelicHeightRules k n) (r : �
     push Not at hneg
     have : C * hh (1 : G k n) ^ r < 0 := mul_neg_of_neg_of_pos hneg h2
     linarith [norm_nonneg (Φ 1)]
-  have hg := (H.one g).1
-  have hk := (H.one κ).1
   calc ‖Φ (g * κ)‖ ≤ C * hh (g * κ) ^ r := hC _
     _ ≤ C * (hh g * hh κ) ^ r := by
         apply mul_le_mul_of_nonneg_left _ hC0

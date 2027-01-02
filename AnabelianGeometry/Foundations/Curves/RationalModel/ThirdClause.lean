@@ -63,8 +63,6 @@ theorem noFunctionOfDegreeOne_holds : NoFunctionOfDegreeOne := by
     (by rw [deg_zsmul_single_one hF]; push_cast; linarith)
   rw [deg_zsmul_single_one hF] at e
   have h2 := hchain (2 * C.g)
-  have e' : (Module.finrank Ω (B.LSp ((((2 * C.g : ℕ)) : ℤ) • Finsupp.single W (1 : ℤ))) : ℤ) =
-      2 * (C.g : ℤ) + 1 - C.g := by rw [e]; push_cast; ring
   omega
 
 end PadicSections.G.ThetaVarieties

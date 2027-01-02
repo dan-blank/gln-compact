@@ -68,8 +68,6 @@ theorem Rad.det {wt : ι → ℤ} {g : Matrix ι ι A} (hg : Rad wt g) : g.det =
   refine Finset.prod_eq_one fun k _ => ?_
   have : g.toSquareBlock (fun a => -wt a) k = 1 := by
     ext ⟨a, ha⟩ ⟨b, hb⟩
-    have ha' : -wt a = k := ha
-    have hb' : -wt b = k := hb
     simp only [toSquareBlock_def, of_apply]
     rw [hg a b (by omega)]
     simp [Matrix.one_apply]

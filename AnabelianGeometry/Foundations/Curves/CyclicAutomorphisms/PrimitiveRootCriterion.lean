@@ -45,8 +45,6 @@ theorem isPrimitiveRoot_of_aeval_minpoly_add_inv (θ₀ : ℂ_[l]) (N : ℕ) (hN
   rw [e1, map_add, map_inv₀] at h1
   set t := φ (AdjoinSimple.gen ℚ_[l] θ₀)
   have ht0 : t ≠ 0 := h2.ne_zero (by omega)
-  have hη0 : η ≠ 0 := by
-    rintro rfl; rw [zero_pow hN.ne'] at hηN; exact zero_ne_one hηN
   have hinv : η ^ (N - 1) * η = 1 := by rw [← pow_succ, Nat.sub_add_cancel hN, hηN]
   have key : (η - t) * (η - t⁻¹) = 0 := by
     have e2 : η * η ^ (N - 1) = 1 := by rw [mul_comm]; exact hinv

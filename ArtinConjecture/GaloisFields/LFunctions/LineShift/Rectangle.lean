@@ -83,7 +83,7 @@ lemma win (N : Num W c i) (s y : ℂ) (hs : InR W c i s) (hy : InR W c i y) :
     -c.ϑ ≤ (s - y).re ∧ -c.ϑ ≤ (y - s).re ∧ 0 < (y + s).re ∧ (y + s).re ≤ c.ϑ := by
   obtain ⟨s1, s2, s3⟩ := hs
   obtain ⟨y1, y2, y3⟩ := hy
-  have H1 := N.H1; have d2 := N.d2; have di := N.d2i; have th := N.iotaAuxiliary; have io := N.io; have dh := N.dhalf
+  have H1 := N.H1; have d2 := N.d2; have di := N.d2i; have th := N.iotaAuxiliary; have dh := N.dhalf
   have hd := N.dpos
   have a1 := abs_le.1 s3; have a2 := abs_le.1 y3
   simp only [Complex.sub_re, Complex.sub_im, Complex.add_re]

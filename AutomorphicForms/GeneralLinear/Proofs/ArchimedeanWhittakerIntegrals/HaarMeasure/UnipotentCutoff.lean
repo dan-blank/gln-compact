@@ -36,8 +36,7 @@ theorem ubd (hU : ∀ u : UnipotentEntryIndex n → 𝕜, cN (nN u : GL (Fin n) 
       rw [norm_mul]; exact mul_le_mul (nr_ent _ _ _) (nr_ent _ _ _) (norm_nonneg _) (nr_nn _)
     refine (Finset.sum_le_sum this).trans ?_
     simp
-  have := nr_nn (nN u * x); have := nr_nn x⁻¹
-  nlinarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) n) (nr_nn x⁻¹)]
+  have := nr_nn (nN u * x); nlinarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) n) (nr_nn x⁻¹)]
 
 variable [MeasurableSpace 𝕜] [BorelSpace 𝕜]
 

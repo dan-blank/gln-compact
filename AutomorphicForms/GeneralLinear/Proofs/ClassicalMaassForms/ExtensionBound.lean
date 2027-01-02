@@ -45,7 +45,6 @@ theorem main : ClassicalMaassForms.St_q0 → ClassicalMaassForms.RationalScalarI
     have := h 1
     rw [map_one, mul_one, mul_one, mul_one] at this
     rw [this]
-    have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC 1)
     refine (norm_add_le _ _).trans (add_le_add ?_ ?_) <;> rw [norm_mul]
     · exact (mul_le_mul h1 (norm_positiveDetPart_le φ C hC _) (norm_nonneg _) zero_le_one).trans (one_mul C).le
     · exact (mul_le_mul h2 (norm_positiveDetPart_le φ C hC _) (norm_nonneg _) zero_le_one).trans (one_mul C).le

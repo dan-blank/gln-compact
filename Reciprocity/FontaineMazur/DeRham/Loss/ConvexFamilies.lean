@@ -29,7 +29,6 @@ theorem of_halves {p : ℝ≥0 → ℝ≥0 → Prop} (closed : IsClosed {x : ℝ
         refine ⟨_, _, right a b h, abs_le.2 ⟨?_, ?_⟩, ?_⟩ <;> push_cast [pow_succ] <;> linarith [abs_le.1 near]
       · obtain ⟨a, b, h, near, e⟩ := ih (2 * s - 1) ⟨by linarith, by linarith⟩
         refine ⟨_, _, left a b h, abs_le.2 ⟨?_, ?_⟩, ?_⟩ <;> push_cast [pow_succ] <;> linarith [abs_le.1 near]
-  have sum : (s + t : ℝ) = 1 := mod_cast sum
   refine (Metric.mem_of_closed' closed (a := (s, t))).2 fun ε pos => ?_
   obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one pos two_inv_lt_one
   obtain ⟨a, b, h, near, e⟩ := near n s ⟨s.2, by linarith [t.coe_nonneg]⟩

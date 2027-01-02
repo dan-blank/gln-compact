@@ -67,8 +67,7 @@ theorem x2_root_ext (hp : ‖(p : CC)‖ = (p : ℝ)⁻¹) (K L : Subfield CC) (
       rw [h]; field_simp
     refine ⟨hrL, D r / r, ?_, ?_, hv⟩
     · rw [hα]; exact K.div_mem (hDK _ hrK) (K.mul_mem (natCast_mem K _) hrK)
-    · have hn : 0 < ‖r ^ p ^ k‖ := norm_pos_iff.2 hf0
-      rw [hα, norm_div, norm_mul, Nat.cast_pow, norm_pow (p : CC), hp, inv_pow,
+    · rw [hα, norm_div, norm_mul, Nat.cast_pow, norm_pow (p : CC), hp, inv_pow,
         div_le_iff₀ (by positivity)]
       refine (hK _ hrK).trans (le_of_eq ?_)
       field_simp

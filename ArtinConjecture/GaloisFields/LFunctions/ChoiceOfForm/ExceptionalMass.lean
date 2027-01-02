@@ -18,7 +18,6 @@ theorem total {T a η D₀ K₈ K₉₂ K₉₃ cJ Dn M nx : ℝ} (hT : 1 ≤ T)
   have hle : ∀ x : ℝ, x ≤ -a → T ^ x ≤ T ^ (-a) := fun x hx => Real.rpow_le_rpow_of_exponent_le hT hx
   have hJ2 : cJ ^ 2 ≤ 4 * T ^ (2 : ℝ) := by
     rw [Real.rpow_two]; nlinarith
-  have hM0 : 0 ≤ M := by subst hM; positivity
   have eM2 : M ^ 2 = K₈ ^ 2 * D₀ ^ 2 * T ^ (4 * a + 4 * η - 2) := by
     rw [hM, mul_pow, mul_pow, ← Real.rpow_natCast (T ^ _), ← Real.rpow_mul h0.le]; ring_nf
   have eM4 : M ^ 4 = K₈ ^ 4 * D₀ ^ 4 * T ^ (8 * a + 8 * η - 4) := by

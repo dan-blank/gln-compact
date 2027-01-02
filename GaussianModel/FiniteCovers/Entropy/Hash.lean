@@ -19,8 +19,7 @@ theorem eventually_hash {ℓ w : ℕ} (two : 1 < ℓ) (card : Fintype.card Ω = 
   obtain ⟨δ, small, p, one⟩ : ∃ δ, 3 * √δ + δ * ent (fun x => (k x, k' x)) ≤ ε / 6 ∧ δ ∈ Set.Ioo 0 1 :=
     ((((Continuous.tendsto' (by fun_prop) 0 0 (by simp)).eventually_le_const (by positivity)).filter_mono nhdsWithin_le_nhds).and
       (Ioo_mem_nhdsGT one_pos)).exists
-  have t := sub_lt_self 1 p; have t0 := sub_pos.2 one
-  filter_upwards [Hash.eventually_spread k t (δ := δ ^ 2 / 9) (by positivity), Hash.eventually_spread k' t (δ := δ ^ 2 / 9) (by positivity),
+  have t := sub_lt_self 1 p; filter_upwards [Hash.eventually_spread k t (δ := δ ^ 2 / 9) (by positivity), Hash.eventually_spread k' t (δ := δ ^ 2 / 9) (by positivity),
     Hash.eventually_spread (fun x => (k x, k' x)) t (δ := δ ^ 2 / 9) (by positivity), (tendsto_natCast_atTop_atTop (R := ℝ)).eventually_ge_atTop 1,
     (tendsto_natCast_atTop_atTop.const_mul_atTop pos).eventually_ge_atTop (12 * logb 2 ℓ)] with s sa sb sc s1 big
   have size {H : ℝ} (h : 0 ≤ H) : ∃ m : ℕ, m * logb 2 ℓ ≤ (1 - δ) * H * s ∧ (1 - δ) * H * s < (m + 1) * logb 2 ℓ :=

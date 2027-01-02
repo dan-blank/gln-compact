@@ -82,8 +82,7 @@ theorem ofSum_one {r : LocalCorrespondence.Rec} (S : RamanujanSelberg.RealIsobar
     unfold RamanujanSelberg.RealIsobaricSum.rank at hS
     rcases Nat.lt_or_ge S.r 2 with h | h
     · rcases Nat.lt_or_ge S.r 1 with h' | h'
-      · have : S.r = 0 := by omega
-        rw [Finset.sum_eq_zero (fun i _ => absurd i.2 (by omega))] at hS; exact absurd hS (by norm_num)
+      · rw [Finset.sum_eq_zero (fun i _ => absurd i.2 (by omega))] at hS; exact absurd hS (by norm_num)
       · omega
     · have h2 : ∑ i : Fin S.r, 1 ≤ ∑ i, (S.f i).n := Finset.sum_le_sum fun i _ => (S.f i).pos
       simp at h2; omega

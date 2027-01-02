@@ -230,7 +230,6 @@ theorem unzC_of_anchoredAnnihilation (hUNz : ChangeOfWeight.T.UNz) (hRa : LocalS
       hfin, hdec, hind, hex, -, -⟩ := hRa l E L q U Λ 𝒬 J hA O' LB 𝔇 W s ϖ I R Pd C hL lam hlam V v hN hFr he halg hStd
     have hanti : ∀ k : ℕ, Antitone (fun j : Fin LB.m => if j.val < k then 1 else 0) := by
       intro k a b hab
-      have := Fin.le_iff_val_le_val.1 hab
       show (if b.val < k then 1 else 0) ≤ (if a.val < k then 1 else 0)
       split_ifs <;> omega
     refine ⟨fun j i => ?_, fun k hk => ?_⟩
@@ -292,7 +291,6 @@ theorem adjacentRelabelling_of_relations_transfer (hP : ChangeOfWeight.T.Intertw
   set b := θ (w i1) with hb
   set r := (q⁻¹) ^ (i : ℕ) with hr
   set Pv := ∏ j : Fin m, Θ j ^ ChangeOfWeight.T.initialIndicator m i j with hPv
-  have hΘi : Θ i = r * a := rfl
   have hΘi1 : Θ i1 = r * q⁻¹ * b := by
     show (q⁻¹) ^ ((i : ℕ) + 1) * b = _
     rw [pow_succ]
@@ -544,7 +542,6 @@ theorem anti_sub {e : Fin m → ℕ} (he : Antitone e) : Antitone fun k => e k -
   fun _ _ hab => Nat.sub_le_sub_right (he hab) 1
 
 theorem anti_ind (j : ℕ) : Antitone fun k : Fin m => if (k : ℕ) < j then 1 else 0 := fun a b hab => by
-  have := Fin.le_iff_val_le_val.mp hab
   dsimp only; split_ifs <;> omega
 
 theorem tE_eq_mul_of_antitone {e : Fin m → ℕ} (he : Antitone e) :

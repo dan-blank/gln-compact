@@ -409,9 +409,6 @@ theorem cof_ex (c : UnitarySimilitudeSetting F) (J : ∀ w : Pl F, Subgroup (GL 
     have : 1 ≤ a * a * m₀ * P := Nat.succ_le_of_lt (by positivity)
     nlinarith
   have hn0 : 0 < a * a * (3 * m₀ * P) := by omega
-  have hle : ∀ (m : Pl F → ℕ), (∀ w, m' w ≤ m w) → ∀ u ∈ ArithmeticGroupCohomology.unitaryProductLevel₃ (fun w => SymplecticTransfer.PrincipalCongruenceSubgroupGL w (Fin 4) (m w)),
-      u ∈ ArithmeticGroupCohomology.unitaryProductLevel₃ (fun w => SymplecticTransfer.PrincipalCongruenceSubgroupGL w (Fin 4) (m' w)) := fun m h u hu =>
-    mem_prod.2 fun w => SymplecticTransfer.principalCongruenceSubgroupGL_anti (h w) (mem_prod.1 hu w)
   have hcom : ∀ u : ArithmeticGroupCohomology.UUa F, u ∈ (principalLevel c (a * a * (3 * m₀ * P))).comap epsMap ↔
       StabilisesLattice₂ c u.1.val ∧ IsCongruentOneOnLattice c (a * a * (3 * m₀ * P)) u.1.val := fun u => by
     have := mem_principalLevel_iff₂ c (a * a * (3 * m₀ * P)) (epsMap u)

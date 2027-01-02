@@ -482,11 +482,8 @@ theorem not_pow_dvd_pow_sub_one_of_congr (l ℓ ℓ₀ c m k : ℕ) (hl : 2 ≤ 
   have h5 : ℓ₀ ^ (2 * k) ≤ ℓ₀ ^ (2 * m) := Nat.pow_le_pow_right (by omega) (by omega)
   have h6 : c + 1 < l ^ (c + 1) := Nat.lt_pow_self (by omega)
   have hpos : (0 : ℤ) < (ℓ₀ : ℤ) ^ (2 * k) - 1 := by
-    have : ((2 : ℕ) : ℤ) ≤ ((ℓ₀ ^ (2 * k) : ℕ) : ℤ) := Int.ofNat_le.2 h4
-    push_cast at this; linarith
+    linarith
   have hle := Int.le_of_dvd hpos h3
-  have : ((ℓ₀ ^ (2 * k) : ℕ) : ℤ) < ((l ^ (c + 1) : ℕ) : ℤ) := Int.ofNat_lt.2 (by omega)
-  push_cast at this
   linarith
 end AuxiliaryPrimeNonDivisibility
 

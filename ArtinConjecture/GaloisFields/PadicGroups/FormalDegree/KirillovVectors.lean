@@ -126,7 +126,7 @@ theorem exists_whittaker_weighted_kirillov (hK : KirillovContainsFiniteDoubleCos
       rw [ArtinGaloisProofs.KirillovCellSupport.superdiagonalSum_eq_sum_sum, Fin.sum_univ_castSucc]
       simp [Fin.sum_univ_castSucc, blockEmbedding_val₃, ArtinGalois.EllipticWhittakerLocal.QL.d1, Fin.is_lt]
       refine Finset.sum_eq_zero fun i _ => ?_
-      split_ifs <;> first | rfl | (exfalso; have := i.isLt; omega)
+      split_ifs <;> first | rfl | (exfalso; omega)
     rw [hs]
     ring
   · have hk := mem_principalCongruenceSubgroup_of_inKm_of_one_le D.unif (by omega) hX

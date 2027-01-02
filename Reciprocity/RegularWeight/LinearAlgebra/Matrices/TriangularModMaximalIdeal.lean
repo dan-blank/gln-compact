@@ -1090,7 +1090,6 @@ lemma norm_lt (τ : letI := completionPadicAlgebra h; FinitePlaceCompletion w �
   obtain ⟨m, hm⟩ : ∃ m : ℕ, od (Units.mk0 _ hl0) = m := ⟨_, (Int.toNat_of_nonneg (by
     have := one_le_ord_of_valuation_lt_one₂ hl0 (phi_l h); omega)).symm⟩
   have hka1 : 1 ≤ ka := by have := one_le_ord_of_valuation_lt_one₂ hy0 hy; omega
-  have hm1 : 1 ≤ m := by have := one_le_ord_of_valuation_lt_one₂ hl0 (phi_l h); omega
   have vy := completion_valued_eq_exp_neg_ord₂ (Units.mk0 y hy0)
   have vl := completion_valued_eq_exp_neg_ord₂ (Units.mk0 _ hl0)
   rw [Units.val_mk0] at vy vl

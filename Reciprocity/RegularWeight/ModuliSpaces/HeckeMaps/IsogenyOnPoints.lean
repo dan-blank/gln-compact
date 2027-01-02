@@ -381,7 +381,7 @@ theorem exists_constants_primes_dvd_level {M : ℕ} (hM : 0 < M) (h : ∀ y ∈ 
   have he : ((M ^ 2 * c.den : ℕ) : ℚ) * c = M ^ 2 * (c.num.natAbs : ℕ) := by
     rw [Nat.cast_natAbs, abs_of_pos (Rat.num_pos.2 hc0), ← Rat.mul_den_eq_num]; push_cast; ring
   obtain ⟨t, ht⟩ := den_dvd (fun y hy => (h y hy).1) (⟨uc, hc⟩ : D.Sim δ c)
-  refine ⟨M ^ 2 * c.den * (M * (j.n * j.m * M)), by have := c.den_pos; have := j.hm; have := j.hn; positivity,
+  refine ⟨M ^ 2 * c.den * (M * (j.n * j.m * M)), by have := j.hm; have := j.hn; positivity,
     fun p hp hd => hp.dvd_of_dvd_pow (n := 6) (hd.trans ⟨t * (j.n * j.m) ^ 5, ?_⟩),
     fun L hd => ⟨⟨M, M, M ^ 2 * c.den, c.num.natAbs, c, hM, fun y hy => (h y hy).2, fun y hy => (h y hy).1,
       ⟨uc, hc⟩, hc0, hc₂, he, (Dvd.intro _ rfl).trans hd, (Dvd.intro_left _ rfl).trans hd⟩⟩⟩
@@ -1350,7 +1350,6 @@ end CongruenceSubgroupPowers
 open CongruenceSubgroupPowers in
 theorem boundedTranslateLevelPropertiesLattice_holds : BoundedTranslateLevelPropertiesLattice := by
   intro k _ _ D p q n r h3 h4 δ hp hq hqp hqn hδ
-  have hn : 0 < n := by omega
   have hq0 : 0 < q := by omega
   have hM₁ : 0 < n * q ^ (2 * r) := by positivity
   have hM₂ : 0 < n * q ^ (4 * r) := by positivity

@@ -110,13 +110,6 @@ theorem gen_shift {m : ℕ} {α : Type*} [DecidableEq α] (x : Fin m → ℂ) (�
     intro z h1 h2; rw [abs_le]; constructor
     · have := neg_abs_le lo; have := le_max_left |lo| |hi|; linarith
     · have := le_abs_self hi; have := le_max_right |lo| |hi|; linarith
-  have hCh : 0 ≤ Ch ∨ m = 0 := by
-    by_cases hm : m = 0
-    · exact Or.inr hm
-    · left
-      have := hhb ⟨0, by omega⟩ (lo : ℂ) (by simp) (by simpa using hlh)
-      have h0 : 0 ≤ Ch * (1 + |((lo : ℝ) : ℂ).im|) ^ N := (norm_nonneg _).trans this
-      simp at h0; exact h0
   refine shift_gauss (fun u => g0 x u * dif π u * (∏ a, h a (u a)) * E u) lo hi δ (Kg * |Ch| ^ m * max CE 0) hδ
     ?_ ?_ ?_ σ σ' h1 h2
   · intro u hu k

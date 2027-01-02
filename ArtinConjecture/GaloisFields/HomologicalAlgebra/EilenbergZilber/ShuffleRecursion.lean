@@ -101,8 +101,6 @@ theorem G_succ (n p : ℕ) (C : (ℕ → V × V) → ℂ) (x' x : ℕ → V) :
       simp only [Finset.mem_coe, Finset.mem_map] at hA hB
       obtain ⟨A, _, rfl⟩ := hA
       obtain ⟨B, _, rfl⟩ := hB
-      have hA0 := zero_notMem_sc A
-      have hB0 := zero_notMem_sc B
       have := congrArg (fun s => Finset.erase s 0) h
       simpa [sc, Finset.mapEmbedding] using this
   · rw [Finset.disjoint_left]

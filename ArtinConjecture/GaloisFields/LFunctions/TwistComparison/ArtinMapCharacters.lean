@@ -46,7 +46,6 @@ theorem pow_deg_factor {a : LocalCorrespondence.ArtinMapFamily} (hA : LocalCorre
       ∀ w, β ^ LocalCorrespondence.LF.deg w = (υ (a x w) : ℂ) * LocalCorrespondence.LF.nrm (t : ℂ) w := by
   refine ⟨uChar x (Complex.arg β), Real.log ‖β‖ / Real.log (x.q : ℝ), uChar_cont _, uChar_norm _, fun w => ?_⟩
   have hn := ((hA x).2.1 w)
-  have hq0 : (0 : ℝ) < x.q := lt_trans zero_lt_one q_gt_one
   have hlog : Real.log ‖((a x w : x.Kˣ) : x.K)‖ / Real.log (x.q : ℝ) = LocalCorrespondence.LF.deg w := by
     rw [hn, Real.log_zpow, mul_div_assoc, div_self log_residue_card_ne_zero, mul_one]
   show β ^ LocalCorrespondence.LF.deg w = Complex.exp (Complex.I * (Complex.arg β : ℝ) *
@@ -116,7 +115,6 @@ theorem unr_decomp {a : LocalCorrespondence.ArtinMapFamily} (hA : LocalCorrespon
     rw [← map_mul, ← map_mul, h2, map_mul, h1, one_mul]
   obtain ⟨μ, hμo, hμtr⟩ := ((hWDb x).2.2.2.1 k P).mp hab
   choose cs hcsN hcstr using fun i => (hWDb x).1 (μ i) (hμo i)
-  have hchcs : ∀ i w, ch (cs i) w = (μ i w : ℂ) := by intro i w; rw [← trace_eq_rank_one_character, hcstr i]
   have htr : P.tr = (diagonalWeilDeligne cs).tr := by
     rw [diagonal_weilDeligne_trace, hμtr]; funext w; simp [Finset.sum_apply, hcstr]
   obtain ⟨hkk, g, hg⟩ := (hWDa x).1 k k P (diagonalWeilDeligne cs) htr

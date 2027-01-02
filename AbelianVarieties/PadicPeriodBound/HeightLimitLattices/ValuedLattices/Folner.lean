@@ -44,7 +44,6 @@ theorem folnerAlmostFixedPoint_holds : FolnerAlmostFixedPoint := by
   have s0 : ∀ x, s 0 x = x := fun x => (iso 0).injective (by rw [← add, add_zero])
   let V := Fin n → Fin (m + 1)
   let up : V → Fin n → ℤ := fun v j => (v j : ℕ)
-  have cpos : (0 : ℝ) < Fintype.card V := by exact_mod_cast Fintype.card_pos
   let w : V → ℝ := fun _ => 1 / Fintype.card V
   have w0 : ∀ v ∈ (univ : Finset V), 0 ≤ w v := fun _ _ => by positivity
   have w1 : ∑ v, w v = 1 := by

@@ -41,7 +41,6 @@ theorem split_inf (E : Type) [Field E] [NumberField E] [IsCMField E] : {w : Pl E
         refine lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) ?_
         rw [Complex.sq_norm, Complex.normSq_apply]
         simp [h3, h5]
-      have h7 : 0 ≤ v ((u⁻¹ : (𝓞 E)ˣ) : 𝓞 E) := apply_nonneg _ _
       nlinarith
     obtain ⟨v⟩ : Nonempty (InfinitePlace E) := inferInstance
     exact (InfinitePlace.one_le_of_lt_one (w := v) (u⁻¹).ne_zero fun z _ => lt z).not_gt (lt v)

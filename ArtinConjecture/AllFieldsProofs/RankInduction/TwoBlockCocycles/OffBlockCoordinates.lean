@@ -90,7 +90,7 @@ theorem no_relation (d : Fin (n + 1) → k) (hd0 : ∀ i, d i ≠ 0)
   ext r
   have h1 : a r.1.1 = b r.1.1 := congrFun hab _
   have hb0 : b r.1.1 = 0 := Finset.sum_eq_zero fun s hs => by
-    have := (Finset.mem_filter.1 hs).2; have := s.2; have := r.2; omega
+    have := (Finset.mem_filter.1 hs).2; omega
   have hle : α r ≤ a r.1.1 := Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_filter.2 ⟨Finset.mem_univ _, rfl⟩)
   simp only [Finsupp.coe_zero, Pi.zero_apply]
   omega

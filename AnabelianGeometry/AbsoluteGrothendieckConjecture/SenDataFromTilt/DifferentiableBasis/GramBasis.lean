@@ -108,11 +108,6 @@ theorem fixedBasisBoundedCoords_holds : fixedBasisBoundedCoords p := by
   have hGfix : ∀ (g : baseGaloisGroup p), g ∈ cyclotomicCharKer p → ∀ i j, g • Gm i j = Gm i j :=
     fun g hg i j => by rw [hGij]; exact smul_trace_eq_of_mem_cyclotomicCharKer p hQ _ (hfixmul _ _ (hfixb i) (hfixb j)) g hg
   have hGsymm : ∀ i j, Gm i j = Gm j i := fun i j => by rw [hGij, hGij]; simp only [mul_comm]
-  have hqc : ∀ (c x : ℂ_[p]), c ∈ cyclotomicTowerClosure p → ∑ q ∈ Q, q • (c * x) = c * ∑ q ∈ Q, q • x := by
-    intro c x hc
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl (fun q hq => ?_)
-    rw [baseGaloisGroup_smul_mul, smul_eq_of_isFixedBySubgroup p hc (hQ.1 q hq)]
   have htrcomb : ∀ (c : Fin d → ℂ_[p]), (∀ i, c i ∈ cyclotomicTowerClosure p) → ∀ j,
       ∑ q ∈ Q, q • ((∑ i, c i * b i) * b j) = (Gm *ᵥ c) j := by
     intro c hc j

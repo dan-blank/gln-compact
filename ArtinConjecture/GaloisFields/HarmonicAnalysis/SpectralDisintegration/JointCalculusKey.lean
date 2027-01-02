@@ -118,7 +118,6 @@ theorem ident (LocalMomentDerivative : MomentsDetermineMeasure) (Z : Fix k r) (S
     simp [hxG]
   intro G hG
   set S : Set (FundamentalDomainL2 Z) := {f | ∃ (u : RamanujanSelberg.G k r → ℂ) (hu : Z.L2 Sg u), f = hu.2.2.2.toLp u}
-  have hSW : ∀ x ∈ S, x ∈ SphericalClosedSpan Z Sg := by rintro _ ⟨u, hu, rfl⟩; exact gen_mem Z hu
   set Aq : FundamentalDomainL2 Z →L[ℂ] FundamentalDomainL2 Z := (SphericalClosedSpan Z Sg).subtypeL ∘L (Ψ (fun y => G (xi (y false).re))) ∘L ((SphericalClosedSpan Z Sg).orthogonalProjection)
   have hAq : ∀ x (hx : x ∈ SphericalClosedSpan Z Sg), Aq x = (Ψ (fun y => G (xi (y false).re)) ⟨x, hx⟩ : FundamentalDomainL2 Z) := by
     intro x hx

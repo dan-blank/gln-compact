@@ -49,7 +49,6 @@ theorem val_simpleRootElement (i : ℕ) (y : R) : (uI i y : GL (Fin n) R).val = 
 
 theorem unipotent_simpleRootElement (i : ℕ) (y : R) : Uni (uI i y : GL (Fin n) R) := by
   intro a b hab
-  have : b.val ≤ a.val := hab
   rw [val_simpleRootElement, of_apply]
   split_ifs with h1 h2
   · rfl

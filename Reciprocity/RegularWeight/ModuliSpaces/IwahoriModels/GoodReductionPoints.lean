@@ -250,7 +250,6 @@ theorem inner (h : ModuliProblemHypotheses) (hm : ModelSchemeHypotheses) (R : Go
     (hθ : IsBaseChangeUpToLocallyTrivial (RingHom.id c.κ) u (R.u p) (Hom.m θ)) :
     ∃ η : Hom u'.X (R.u (R.mv p a (c.dl a b))).X, IsIso (Hom.m η) ∧
       R.Red p a 1 (c.dl a b) (Hom.comp η (Hom.comp φ' θ)) := by
-  have hb1 : 1 ≤ b := hx.1
   have hb2 : b < 2 * Rank.r := hx.2.1
   have hT := ((hm.grpM c).1 a b hb2.le).1
   have j1 : 1 ≤ 2 * Rank.r - b := by omega
@@ -315,7 +314,7 @@ theorem vertexIsogeniesAreReductions_of (h : ModuliProblemHypotheses) (hd : DK) 
   · have ht := (K.C a).typ b hb
     have hb' : b = 0 ∨ b = 2 * Rank.r := by
       by_contra hn
-      exact hx ⟨by show 1 ≤ b; omega, by show b < _; have := ht.1; omega, hb⟩
+      exact hx ⟨by show 1 ≤ b; omega, by show b < _; omega, hb⟩
     obtain ⟨φ, hφ⟩ := R.isog p a (c.dl a b) 1 (TypeFromKernelComparison.vertex_matrix_bounded a b)
     have E := DeltaIntegralDeterminant.ends c.L h.basicHypotheses (c.w a) c.ht (X := toAbelianSchemeWithAction (R.u p)) (X' := toAbelianSchemeWithAction K.u) e₁ l m (R.pol _) ((K.C a).y b).pol hb'
       ht.2 hφ.red.atPlace₃ (hφ.red.dv (DeltaIntegralDeterminant.valuation_dl_entry_le_one a b)) (hφ.red.dg b (DeltaIntegralDeterminant.valuation_pow_mul_det_inv_dl a hb')).1 (R.rk p (c.w a)).1

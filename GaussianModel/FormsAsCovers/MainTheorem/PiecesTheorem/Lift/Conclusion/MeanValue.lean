@@ -109,7 +109,7 @@ theorem LiftGrowthAndTest.lifts {z s v u e₁ e₂ Q} {g : _ → ℝ} (h : t.Lif
     linear_combination same + 8 * 𝒮.C * (t.irr_whole fixed).1)
   obtain ⟨⟨k0, -, α0, α1⟩, one, mem, -⟩ := And.intro 𝒮.π.pos 𝒮.late.margins
   have e0 := mem.1.trans_le mem.2
-  have c0 : 0 ≤ 𝒮.C * 4 * (x.job 𝒮.late).K + 𝒮.π.k * 𝒮.𝒬.M.C := by have : 0 ≤ (x.job 𝒮.late).M.C := zero_le_one.trans one; unfold Job.K cost; positivity
+  have c0 : 0 ≤ 𝒮.C * 4 * (x.job 𝒮.late).K + 𝒮.π.k * 𝒮.𝒬.M.C := by unfold Job.K cost; positivity
   have eq : (x.job 𝒮.late).ε (𝒮.C * 4) 𝒮.π.k * (𝒮.π.k + 𝒮.𝒬.M.ε * (𝒮.C * 4 * (x.job 𝒮.late).K + 𝒮.π.k * 𝒮.𝒬.M.C)) = 𝒮.𝒬.M.ε :=
     div_mul_cancel₀ _ (add_pos_of_pos_of_nonneg k0 (mul_nonneg e0.le c0)).ne'
   generalize (x.job 𝒮.late).ε (𝒮.C * 4) 𝒮.π.k = ε, 𝒮.C * 4 * (x.job 𝒮.late).K + 𝒮.π.k * 𝒮.𝒬.M.C = C at eq c0 small

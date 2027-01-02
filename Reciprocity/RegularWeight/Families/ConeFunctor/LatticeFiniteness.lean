@@ -362,7 +362,6 @@ theorem addOneLe {a b : WithBot ℕ∞} (hb : b ≠ ⊤) (h : a + 1 ≤ b + 1) :
     induction b using WithBot.recBotCoe with
     | bot => simp at h
     | coe b =>
-      have hb' : b ≠ ⊤ := fun e => hb (by rw [e]; rfl)
       have h' : a + 1 ≤ b + 1 := by exact_mod_cast h
       have := (ENat.add_le_add_iff_right (by simp : (1 : ℕ∞) ≠ ⊤)).1 h'
       exact_mod_cast this

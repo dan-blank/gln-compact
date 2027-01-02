@@ -42,10 +42,6 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ReductionTheo
     simpa using this
   obtain ⟨hU1, hU2⟩ := hchU k θ hθ
   obtain ⟨M, hMd, hLev⟩ := hU2 1
-  have hθne : ∀ a, θ a ≠ 0 := fun a h => by
-    have := hθ.abs a
-    rw [h, norm_zero] at this
-    exact zero_ne_one this
   have hj : ∀ y : GL (Fin 1) (v.adicCompletion k), θ (GeneralLinearGroup.det (finitePlaceEmbedding v y : G k 1)) = ((x.1 (GeneralLinearGroup.det y) : ℂˣ) : ℂ) := by
     intro y
     rw [← hcu]

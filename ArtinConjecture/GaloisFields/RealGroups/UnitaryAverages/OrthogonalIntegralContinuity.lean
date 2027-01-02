@@ -64,9 +64,7 @@ theorem decay0 {κ : ℕ} {Φ : Matrix (Fin N) (Fin N) ℂ → ℂ} (h : ArtinGa
   refine ⟨C, fun s hs => ?_⟩
   have := hC s hs
   rw [norm_iteratedFDeriv_zero] at this
-  have e : (1 + (0 : Matrix (Fin N) (Fin N) ℂ)).map conj = 1 := by
-    rw [add_zero]; exact Matrix.map_one _ (map_zero _) (map_one _)
-  simpa [e] using this
+  simpa using this
 
 theorem mnorm_le_of_entries {A : Matrix (Fin N) (Fin N) ℂ} (h : ∀ i j, ‖A i j‖ ≤ 1) :
     ArtinGalois.KA.entrywiseNorm A ≤ (N : ℝ) * N := by

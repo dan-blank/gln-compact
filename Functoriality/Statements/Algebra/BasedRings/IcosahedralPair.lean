@@ -30,7 +30,6 @@ theorem main (hL : B.Lem) {π ω p A' : R} {S S' : ℕ → R} (hT : B.Tow π ω 
   have hu2C := (hL.chr _ ((hL.chr u hu).2.2.2.2.1 2)).2.2.1
   have hω2C := (hL.chr _ (hωpow 2)).2.2.1
   have hru : B.rk u = 1 := (hL.rkθ ω).trans hrω
-  have hθπ' : B.θ π = u * π := by linear_combination u * hθπ - B.θ π * hωu
   have hθp' : B.θ p = u * p := by linear_combination u * hθp - B.θ p * hωu
   have hpp : π * π = S 2 + ω := by
     have e : π * S 1 = S 2 + ω * S 0 := hrec 0
@@ -54,11 +53,6 @@ theorem main (hL : B.Lem) {π ω p A' : R} {S S' : ℕ → R} (hT : B.Tow π ω 
     have e := hpA
     rw [hθp'] at e
     linear_combination -hq1 + ω * e - p * p * hωu
-  have hθA : B.θ (u * S 2) = u * S 2 := by
-    have e1 : π * B.θ π = 1 + u * S 2 := by rw [hθπ']; linear_combination u * hpp + hωu
-    have e2 := congrArg B.θ e1
-    rw [map_mul, hL.θθ, map_add, map_one, mul_comm (B.θ π) π, e1] at e2
-    exact (add_left_cancel e2).symm
   have hθA' : B.θ A' = A' := by
     have e2 := congrArg B.θ hpA
     rw [map_mul, hL.θθ, map_add, map_one, mul_comm (B.θ p) p, hpA] at e2

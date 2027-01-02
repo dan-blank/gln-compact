@@ -208,7 +208,6 @@ theorem isPerfectPairingFor_cst (M : ModuleCat.{0} Λ) :
     exact ⟨fun v w _ => (DerivedArrowOver.eq_zero_of_le v 0 0 (by omega)).trans (DerivedArrowOver.eq_zero_of_le w 0 0 (by omega)).symm,
       fun y => ⟨0, Subsingleton.elim _ _⟩⟩
   · obtain rfl : i = 0 := by omega
-    let E := LinearEquiv.ofBijective _ (cpt_ev_bij (κ := κ) M)
     refine (cpt_transfer (fun a : M ⟶ ModuleCat.of Λ Λ => (a.hom : Module.Dual Λ M)) _ _ (cpt_cst_bij M _)
       _ (cpt_ev_bij M) fun a c => ?_).1 ModuleCat.hom_bijective
     exact (lcEquiv_map a c _).symm

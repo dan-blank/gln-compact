@@ -52,7 +52,6 @@ theorem endStage : EndStage := by
   have hsk := hLg.le
   have hθ := hLg.pos
   have h11a := hLg.count
-  have h11d := bound_nu k s hk hsk
   have h11f : (4 * k ^ 2 + 2 * k + 1) * k ≤ Size.sz k := by
     have := Size.big k
     nlinarith [Nat.mul_le_mul hk (le_refl (k ^ 2)), Nat.mul_le_mul hk (le_refl k)]
@@ -89,7 +88,6 @@ theorem endStage : EndStage := by
     exact Submodule.comap_mono hc
   have hC1 := h1 p (templateDepth ι κ Unit n s) N yv (TruePointWord κ n L) (TruePointWord κ n i') (Kw κ n x i')
   have hzero := hC1.2.2.2.2.1 hAw
-  have htri := hC1.2.2.2.2.2.1
   have hcard := card_var_templateDepth_le (ι := ι) (κ := κ) (φ := Unit) hι hκ (by simp only [Fintype.card_unit]; omega) hnk hsk
   have hb : (Fintype.card (Var (templateDepth ι κ Unit n s)) : ℝ) ≤ N :=
     (Nat.cast_le.2 (hcard.trans h11f)).trans hN

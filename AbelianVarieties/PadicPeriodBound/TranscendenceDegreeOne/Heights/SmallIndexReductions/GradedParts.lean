@@ -138,7 +138,6 @@ theorem indexMap_injective₂ (j) : Function.Injective fun q : ν.ι j => (equiv
 theorem pieces_of_graded_parts : Pcs (pcT S ι ν Ω) := fun j x => by
   simp only [S.val_e, ← Finset.mul_sum]
   rw [← length_pi₂, (congrArg Sub.pi (funext fun p => equiv_levelComponent_eq_comap S (p := p) x)).trans (pi_comap_blockInclusion_gradedTranslateSubmodule (indexMap_injective₂ j) _), length_graded_over_ring fun _ _ _ => rfl, length_map_indexMatrix swapLastFactors_injective]
-  have := ι.pos j; have := ν.pos j; have := Ω.pos j
   simp only [card_prod, Nat.cast_mul]; field_simp
 def componentAtIndex (ι ν Ω : ExponentialSizeIndexSets b) (q : ∀ j, ν.ι j) (x : S.X ((ι.mul ν).mul Ω)) : S.X (ι.mul Ω) :=
   @epsilon _ ⟨fun _ => 0⟩ (S.IsDirectSumOfPieces (S.gr (ι := (ι.mul Ω).mul ν) (fun _ a => equivFin _ a.2) 1 (S.op (swM _ ι ν Ω) x))) q

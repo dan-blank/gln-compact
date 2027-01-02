@@ -90,8 +90,8 @@ omit [Fintype I] in
 theorem card_le (h : Moves C B J) (P : I → Prop) [DecidablePred P] (m : ∀ a ∈ C, ∀ b ∉ C, P a → P b) :
     #{a ∈ B | P a} ≤ #{a ∈ J | P a} ∧ ∀ a ∈ B \ J, ¬P a → (∀ b ∉ C, P b) → #{a ∈ B | P a} < #{a ∈ J | P a} := by
   let e := equivOfCardEq (card_sdiff_comm h.card)
-  have inn (a : ↥(B \ J)) : a.1 ∈ C := by have := a.2; have := h.upper; grind
-  have out (a : ↥(J \ B)) : a.1 ∉ C := by have := a.2; have := h.lower; grind
+  have inn (a : ↥(B \ J)) : a.1 ∈ C := by have := h.upper; grind
+  have out (a : ↥(J \ B)) : a.1 ∉ C := by have := h.lower; grind
   have le (a : ↥(B \ J)) (_ : a ∈ univ) : (if P a then 1 else 0) ≤ if P (e a) then 1 else 0 := by have := m _ (inn a) _ (out (e a)); grind
   simp only [card_filter]
   rw [← sum_inter_add_sum_sdiff B J, ← sum_inter_add_sum_sdiff J B, inter_comm, ← sum_coe_sort (B \ J), ← sum_coe_sort (J \ B), ← e.sum_comp]

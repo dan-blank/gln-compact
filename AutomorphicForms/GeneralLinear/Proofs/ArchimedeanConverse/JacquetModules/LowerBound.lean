@@ -33,8 +33,6 @@ theorem key {R : Type} [CommRing R] (i : ℕ) (x : Rˣ) (y : GL (Fin n) R) (hy :
     · rw [hy a c h1.le, if_neg (ne_of_gt h1)]; simp
     rcases lt_or_ge b c with h2 | h2
     · rw [low y hy c b h2]; simp
-    have h1' : a.val ≤ c.val := h1
-    have h2' : c.val ≤ b.val := h2
     by_cases ha : a.val < i
     · have hc : c.val < i := by
         by_contra hc; exact hab ⟨ha, by omega⟩

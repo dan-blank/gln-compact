@@ -207,7 +207,6 @@ theorem two_pts {B : AutomorphicTensorProduct.Isob k} (hc : 2 ≤ Multiset.card 
   unfold AutomorphicTensorProduct.rank at hr
   simp only [Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton, Multiset.sum_cons,
     Multiset.sum_singleton] at hr
-  have hr' : a.rk + b.rk = 2 := hr
   exact ⟨a, b, rfl, by omega, by omega⟩
 
 end SemistableCompatibility.RankTwoIsobaricPair

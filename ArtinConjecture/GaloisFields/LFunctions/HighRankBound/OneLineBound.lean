@@ -69,7 +69,6 @@ lemma grp_reg {σ Kν : ℝ} (X : MeasureLineHypotheses W c i σ Kν) (hσ : |σ
       HighRankIntegrand W c i a₀ la lo u (pre ++ (((ρ : ℂ) + θ * I, cf) :: gs))) ∧
     ∀ θ : ℝ, ‖W.nu c i σ fun cf => auxAt W c i Y ρ σ k fun gs =>
       HighRankIntegrand W c i a₀ la lo u (pre ++ (((ρ : ℂ) + θ * I, cf) :: gs))‖ ≤ Kν * (BdI Km M P₀ nla nlo * (Kν * Lk) ^ k) := by
-  have hx := H.hx; have hι := H.hι
   have hext : ∀ (m : ℕ) (π : Fin m → B.Form), (∀ a, W.Pool c i (π a)) → m ≤ c.R →
       ContinuousOn (fun q : ℝ × (Fin m → ℝ) => auxAt W c i Y ρ σ k fun gs =>
         HighRankIntegrand W c i a₀ la lo u (pre ++ (((ρ : ℂ) + q.1 * I, List.ofFn fun a => (π a, (σ : ℂ) + q.2 a * I)) :: gs)))

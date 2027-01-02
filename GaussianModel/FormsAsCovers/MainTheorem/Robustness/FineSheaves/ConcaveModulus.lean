@@ -76,7 +76,7 @@ theorem thick (am : IsAmple (Y.all.rich H) h) : IsThick E := (isThick_iff am).2 
   (mul_zero m ▸ κ.lim.const_mul m :)
 
 theorem below (nef : h ∈ (Y.all.rich H).nef) (b : Below (Y.all.rich H) h c 1 F E) : IsSlim h κ (2 * c * m) F := fun x l => by
-  have z := b.nonneg; have p := l.1; have := size_nonneg h E; have t : 0 ≤ thinAt h x E := thin_nonneg ..
+  have z := b.nonneg; have p := l.1; have t : 0 ≤ thinAt h x E := thin_nonneg ..
   have thin : thinAt h x F ≤ c * Transport.gauge h x E := thin_le_of (mul_nonneg z (gauge_nonneg p.le)) fun y u mem => by
     grw [← one_mul (loss ..), b.loss y p.le l.2 (.refl ((Y.all.rich H).nef.smul_mem p.le nef)), loss_le_thin u mem]; rfl
   grw [Transport.gauge, thin, ← one_mul (Transport.size h F), b.size, mul_assoc, ← s x l, Transport.gauge]; nlinarith

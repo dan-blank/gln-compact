@@ -82,7 +82,6 @@ private theorem tendsto_tsum_ofReal_exp_mul {θ : ℤ → ℂ} {q : ℤ → ℝ}
       Real.exp_zero, mul_one] at h
     exact (norm_nonneg _).trans h
   set t₀ := (|B| + 1) / (Real.pi * κ)
-  have hπκ : 0 < Real.pi * κ := mul_pos Real.pi_pos hκ
   have ht₀ : 0 ≤ t₀ := by positivity
   have ht₀e : Real.pi * t₀ * κ = |B| + 1 := by
     simp only [t₀]
@@ -102,7 +101,6 @@ private theorem tendsto_tsum_ofReal_exp_mul {θ : ℤ → ℂ} {q : ℤ → ℝ}
     · subst hk
       simp [hq0]
     · simp only [hk, ↓reduceIte]
-      have hk' : (k : ℝ) ≠ 0 := by exact_mod_cast hk
       have hqk : 0 < q k := (mul_pos hκ (by positivity)).trans_le (hq k)
       have h1 : Tendsto (fun t : ℝ => Real.exp (-(Real.pi * t * q k))) atTop (𝓝 0) :=
         Real.tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp
@@ -158,8 +156,7 @@ theorem tendsto_thetaConstant_blockMatrix_one (hM : 3 ≤ M) {τ : Matrix (Fin g
   have hq : ∀ k : ℤ, 1 / 3 * (k : ℝ) ^ 2 ≤ (k : ℝ) ^ 2 + 2 * k / M := fun k => by
     have hy : 2 * (k : ℝ) / M * M = 2 * k := div_mul_cancel₀ _ hM0
     rcases le_or_gt 0 k with hk | hk
-    · have hk' : (0 : ℝ) ≤ k := by exact_mod_cast hk
-      have : 0 ≤ 2 * (k : ℝ) / M := by positivity
+    · have : 0 ≤ 2 * (k : ℝ) / M := by positivity
       nlinarith [sq_nonneg (k : ℝ)]
     · have hk1 : k ≤ -1 := by omega
       have hk' : (k : ℝ) ≤ -1 := by exact_mod_cast hk1

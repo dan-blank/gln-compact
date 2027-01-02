@@ -158,7 +158,6 @@ theorem charts_lemma3 {X X₁ : Scheme.{u}} {k : Type u}
   · intro i h hnone
     have hnone' : (if i = E.length then some s else if a i = some s then none else a i) = none :=
       hnone
-    have hcount : i < E.length + 1 := by rw [hlen] at h; exact h
     by_cases hiE : i = E.length
     · rw [if_pos hiE] at hnone'
       simp at hnone'
@@ -258,7 +257,6 @@ theorem charts_lemma4 {X X₁ : Scheme.{u}} {k : Type u}
       exact Scheme.IdealSheafData.comap_top _
   · intro i h t hti
     have hti' : (if i = E.length then none else a i) = some t := hti
-    have hcount : i < E.length + 1 := by rw [hlen] at h; exact h
     have hiE : i ≠ E.length := by
       intro hh
       rw [if_pos hh] at hti'

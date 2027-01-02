@@ -653,7 +653,6 @@ theorem valued_uc (hLS : LocStr) (hU : U.Ok) (w : Pl F) : Valued.v (uc U w : Fv 
   rw [uc, Units.val_mul, map_mul, Units.val_inv_eq_inv_val, map_inv₀, h1, h2]
   exact inv_mul_cancel₀ (WithZero.exp_ne_zero)
 theorem dg1_mem_parahoric {w : Pl F} {u : (Fv w)ˣ} (hu : Valued.v (u : Fv w) = 1) (b : Fin 2 → ℕ) : dg1 u ∈ TameTaylorWilesSystems.Par w b := by
-  have hi : Valued.v ((u⁻¹ : (Fv w)ˣ) : Fv w) = 1 := by rw [Units.val_inv_eq_inv_val, map_inv₀, hu, inv_one]
   refine (par_iff _ _).2 ⟨fun i j => ?_, fun i j hij => ?_⟩
   · by_cases h : i = j
     · subst h

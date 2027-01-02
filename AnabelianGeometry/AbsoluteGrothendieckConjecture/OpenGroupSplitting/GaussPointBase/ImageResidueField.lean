@@ -28,9 +28,6 @@ theorem exists_norm_aeval_lt_one_imageField (Q : Polynomial (imageField P K)) (h
     simpa using hc i
   obtain ⟨x0, hx0K, hx0, hx0P⟩ := exists_norm_aeval_lt_one_finiteExt K Q0 hQ0m hQ0d hQ0c
   refine ⟨P.PadicComplexEmbeddingPart.io x0, io_mem_imageField P K x0 hx0K, by rw [P.PadicComplexEmbeddingPart.io_norm]; exact hx0, ?_⟩
-  have hcomp : ((imageField P K).subtype).comp (e : K →+* imageField P K) =
-      P.PadicComplexEmbeddingPart.io.comp (algebraMap K ℂ_[p]) := by
-    ext z; rfl
   have key : Polynomial.aeval (P.PadicComplexEmbeddingPart.io x0) Q = P.PadicComplexEmbeddingPart.io (Polynomial.aeval x0 Q0) := by
     rw [Polynomial.aeval_def, Polynomial.aeval_def, Polynomial.hom_eval₂, ← hQ,
       Polynomial.eval₂_map]

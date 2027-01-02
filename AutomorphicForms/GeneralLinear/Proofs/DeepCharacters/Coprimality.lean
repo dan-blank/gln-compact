@@ -10,7 +10,6 @@ theorem coprime_of {M j i : ℕ} (n : ℤ) (hM : 2 ≤ M) (hj : 2 ≤ j)
     (hn : 2 * Real.pi * I / M = (((M ^ (j - 1) : ℕ) : ℤ) : ℂ) * (2 * Real.pi * I * (i / ((M ^ j : ℕ) : ℂ)))
       + n * (2 * Real.pi * I)) : IsCoprime (i : ℤ) (M : ℤ) := by
   have hM0 : (M : ℂ) ≠ 0 := by exact_mod_cast (by omega : M ≠ 0)
-  have hpi : (2 * Real.pi * I : ℂ) ≠ 0 := two_pi_I_ne_zero
   have hMj : ((M ^ j : ℕ) : ℂ) = (M : ℂ) ^ (j - 1) * M := by
     push_cast
     rw [← pow_succ]

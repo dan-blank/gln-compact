@@ -168,8 +168,8 @@ theorem Uniserial.ordinaryBlockComponent_eq (h : Uniserial 𝔩) (γ : ∀ v : D
         intro i k hO
         simp only [y, Out] at hO ⊢
         split_ifs at hO ⊢ with hu
-        · rw [Matrix.single_apply, if_neg]; rintro ⟨rfl, rfl⟩; have := Fin.lt_def.1 hO; omega
-        · rw [Matrix.single_apply, if_neg]; rintro ⟨rfl, rfl⟩; have := Fin.lt_def.1 hO; omega
+        · rw [Matrix.single_apply, if_neg]; rintro ⟨rfl, rfl⟩; omega
+        · rw [Matrix.single_apply, if_neg]; rintro ⟨rfl, rfl⟩; omega
       have hmapspan : ∀ T ∈ Submodule.span (𝔹 O D) (Set.range ((uB O D).c v)), T.map φ ∈
           Submodule.span (Localization.AtPrime 𝔩 ⧸ J.map (algebraMap (𝔹 O D) (Localization.AtPrime 𝔩))) (Set.range ρ) := by
         intro T hT

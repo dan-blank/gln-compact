@@ -367,7 +367,6 @@ theorem two_gap {m r n L Λ : ℕ} (hn : r ≤ n) {b : ℤ →₀ K0 p O K}
       ∑ j ∈ Finset.range r, min (P / p ^ j) (3 / 2 : ℝ) = r * (3 / 2) :=
     (sum_min_le r P).antisymm (le_sum_min le_rfl (by linarith [g.1]) g.2.1.le)
   have hs := sum_inv_pow_le (p := p) r
-  have hs0 : 0 ≤ ∑ j ∈ Finset.range r, (p : ℝ)⁻¹ ^ j := by positivity
   refine (two_gap_real (x := fun P => nv P (dX ϖ η n b)) (c := fun P => nv P c)
     (y := fun P => nv P (dX ϖ η n b - c)) (z := fun P => nv P (algebraMap B Q z))
     (δ := fun P => E.natDegree * (m * ∑ j ∈ Finset.range r, min (P / p ^ j) (3 / 2 : ℝ)))

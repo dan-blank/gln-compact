@@ -116,8 +116,7 @@ theorem peel_of_two_blocks (β : SymplecticTransfer.Blocks n) (a : Fin β.r → 
     rcases hall i with rfl | rfl <;> rcases hall (β.blk c) with h1 | h1 <;> rcases hall (β.blk b) with h2 | h2 <;> simp_all
   have hnb : ¬ ∃ b', b < b' ∧ β.blk b' = β.blk b := fun ⟨c', h1, h2⟩ => hb c' h1 h2
   rcases hcv : a (β.blk c) with ⟨p | p, x⟩ <;> rcases hbv : a (β.blk b) with ⟨q | q, y⟩
-  · have hxy : x = y := by simpa [hcv, hbv] using hx' (β.blk c) (β.blk b)
-    have hneq : β.blk c ≠ β.blk b := fun e => by
+  · have hneq : β.blk c ≠ β.blk b := fun e => by
       have h1 := hC (β.blk b)
       rw [hbv] at h1
       have := Fintype.card_le_one_iff.1 (le_of_eq h1) ⟨c, e⟩ ⟨b, rfl⟩
@@ -306,7 +305,6 @@ theorem two_blocks (m d e : ℕ) (hd : 0 < d) (he : 0 < e) (h : d + e = m) :
   subst h
   let f : Fin (d + e) → Fin 2 := fun x => if x.val < d then 0 else 1
   have hf : Monotone f := fun x y hxy => by
-    have : x.val ≤ y.val := hxy
     simp only [f]; split_ifs <;> first | exact le_rfl | (exfalso; omega) | exact Fin.zero_le _
   have sf : Function.Surjective f := fun i => by
     have hi := i.2

@@ -594,7 +594,6 @@ theorem approx (g : GLv (Fin n) u) (hg : g ∈ SymplecticTransfer.IntegralGLSubg
   obtain ⟨c, hc⟩ := tr_one (sO e) hp (galoisIntegers_pow_degree e) hy
   have hint := (SymplecticTransfer.mem_integralGL_iff_norm_det.1 hg)
   let φ : Ov w →+* Fv L w := algebraMap (Ov w) (Fv L w)
-  have hφ : Function.Injective φ := Subtype.val_injective
   let g₀ : Matrix (Fin n) (Fin n) (Ov u) := of fun a b => ⟨g.val a b, (SymplecticTransfer.mem_int_iff _).2 (hint.1 a b)⟩
   let M : Matrix (Fin n) (Fin n) (Ov w) := g₀.map (ιO e hd)
   have hMφ : M.map φ = (e.j n g).val := by ext a b; rfl
@@ -683,7 +682,6 @@ theorem approx (g : GLv (Fin n) u) (hg : g ∈ SymplecticTransfer.IntegralGLSubg
 theorem norm_inert (g : GLv (Fin n) u) (hg : g ∈ SymplecticTransfer.IntegralGLSubgroup u (Fin n)) :
     ∃ δ : GLv (Fin n) w, Commute δ (e.j n g) ∧ nrm (e.θ n) d δ = e.j n g ∧
       ∀ x : GLv (Fin n) w, x⁻¹ * e.j n g * x ∈ SymplecticTransfer.IntegralGLSubgroup w (Fin n) → x⁻¹ * δ * x ∈ SymplecticTransfer.IntegralGLSubgroup w (Fin n) := by
-  have hd := hp.pos
   have hlg := @gl_borel L _ _ w n
   have : T2Space (GLv (Fin n) w) := hlg.toT2Space
   have : SecondCountableTopology (GLv (Fin n) w) := hlg.toSecondCountableTopology
@@ -1632,7 +1630,6 @@ theorem gl_tors {d : ℕ} (hdK : (d : K) ≠ 0) {c : K} (hc0 : c ≠ 0) (hc1 : �
     (hv' : ∃ h, h⁻¹ * v' * h ∈ GLNormBall ‖c‖ (norm_nonneg c) hc1) (hp : v ^ d = v' ^ d) : v = v' := by
   obtain ⟨h, hh⟩ := hv
   obtain ⟨h', hh'⟩ := hv'
-  have pa := isPowerBounded_smul_sub_one_of_conj hc0 hh.1 rfl
   have pa' := isPowerBounded_smul_sub_one_of_conj hc0 hh'.1 rfl
   have pb := isPowerBounded_smul_sub_one_of_conj (v := v⁻¹) (h := h) hc0 hh.2 (by group)
   have cvals : ∀ x y : GL (Fin n) K, Commute x y → Commute (c⁻¹ • ((x : SquareMatrix₆ K n) - 1)) (c⁻¹ • ((y : SquareMatrix₆ K n) - 1)) :=

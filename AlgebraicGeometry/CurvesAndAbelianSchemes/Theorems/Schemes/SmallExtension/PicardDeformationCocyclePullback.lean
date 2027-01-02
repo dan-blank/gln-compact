@@ -833,7 +833,6 @@ theorem solution
     have keyE : ∀ (c d : 𝒰.ι) (hcd : c = d) (x : ∀ a, Γ(X, 𝒰.U a)) (p : 𝒲.inter s ≤ h ⁻¹ᵁ 𝒰.U c) (q : 𝒲.inter s ≤ h ⁻¹ᵁ 𝒰.U d),
         (h.appLE (𝒰.U c) (𝒲.inter s) p).hom (x c) = (h.appLE (𝒰.U d) (𝒲.inter s) q).hom (x d) := by
       intro c d hcd x p q; subst hcd; rfl
-    have overlap_one_tmul_smul : s.1 0 < s.1 1 := s.2 (by decide)
     rw [resE (lam (s.1 0)) (e' (lam (s.1 0))) 0 (hlam _), resE (lam (s.1 1)) (e (lam (s.1 1))) 1 (hlam _)]
     rcases lt_trichotomy (lam (s.1 0)) (lam (s.1 1)) with hlt | heq | hgt
     ·
@@ -923,7 +922,6 @@ theorem solution
         have hT' : τ'.transition s * (h.appLE (𝒰.inter σ) (𝒲.inter s) P).hom (τ.transition σ) = 1 := hT
         linear_combination ((h.appLE (𝒰.U (lam (s.1 0))) (𝒲.inter s) ((𝒲.inter_le s 0).trans (hlam _))).hom (e' (lam (s.1 0))) * (h.appLE (𝒰.U (lam (s.1 1))) (𝒲.inter s) ((𝒲.inter_le s 1).trans (hlam _))).hom (e (lam (s.1 1))) * (h.appLE (𝒰.U (lam (s.1 1))) (𝒲.inter s) ((𝒲.inter_le s 1).trans (hlam _))).hom (e' (lam (s.1 1))) * (h.appLE (𝒰.U (lam (s.1 0))) (𝒲.inter s) ((𝒲.inter_le s 0).trans (hlam _))).hom (e (lam (s.1 0)))) * hT' +
           ((h.appLE (𝒰.U (lam (s.1 0))) (𝒲.inter s) ((𝒲.inter_le s 0).trans (hlam _))).hom (e' (lam (s.1 0))) * (h.appLE (𝒰.U (lam (s.1 0))) (𝒲.inter s) ((𝒲.inter_le s 0).trans (hlam _))).hom (e (lam (s.1 0)))) * h1 + h0
-      have hinv : (1 + D) * (1 - D) = 1 := by linear_combination (-1 : _) * hD2
       have hδ' : τ'.transition s *
             (h.appLE (𝒰.U (lam (s.1 0))) (𝒲.inter s) ((𝒲.inter_le s 0).trans (hlam _))).hom (e' (lam (s.1 0))) *
             (h.appLE (𝒰.U (lam (s.1 1))) (𝒲.inter s) ((𝒲.inter_le s 1).trans (hlam _))).hom (e (lam (s.1 1))) - 1 = -D := by

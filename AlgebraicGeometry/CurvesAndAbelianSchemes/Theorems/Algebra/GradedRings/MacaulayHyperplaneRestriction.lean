@@ -426,7 +426,6 @@ theorem codim_eq_colon_add {m : ℕ} {V : Submodule K (MvPolynomial (Fin M) K)} 
     finrank_le_of_le (sup_le hV (mulSub_le hℓ m))
   have h2 : Module.finrank K ↥(HS K M m ⊓ V.comap (LinearMap.mulLeft K ℓ)) ≤ Module.finrank K ↥(HS K M m) :=
     finrank_le_of_le inf_le_left
-  have h3 : Module.finrank K ↥V ≤ Module.finrank K ↥(V ⊔ mulSub ℓ m) := Submodule.finrank_mono le_sup_left
   unfold codim
   omega
 

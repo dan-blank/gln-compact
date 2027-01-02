@@ -61,7 +61,6 @@ theorem prod_split {M : Type} [CommMonoid M] (m k : ℕ) (F : Fin (2 * m) → M)
     rw [h1]
     have h2 : (posB m false a).val = a.val := by simp [posB]
     rw [h2]
-    have := a.2
     split_ifs <;> first | rfl | omega
   · refine Finset.prod_congr rfl fun a _ => ?_
     have h1 : e (Sum.inr a) = posB m true a := by
@@ -69,7 +68,6 @@ theorem prod_split {M : Type} [CommMonoid M] (m k : ℕ) (F : Fin (2 * m) → M)
     rw [h1]
     have h2 : (posB m true a).val = m + a.val := by simp [posB]
     rw [h2]
-    have := a.2
     split_ifs <;> first | rfl | omega
 
 theorem prod_rev {M : Type} [CommMonoid M] (m k : ℕ) (hk : k ≤ 2 * m) (f : Fin m → M) :

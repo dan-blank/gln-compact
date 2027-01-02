@@ -170,13 +170,12 @@ theorem one_prime (h1 : ∀ v, 1 ≤ Q v) (hs : ∀ s > (1 : ℝ), Summable fun 
   have us : Summable u := summable_of_sum_le u0 hsum
   have ub : ∑' σ, u σ ≤ Real.exp (ε * L) := (us.tsum_le_of_sum_le hsum).trans (Real.exp_le_exp.2 hCj)
   set Y : ℝ := (2 * B) ^ K * Real.exp (ε * L) ^ K with hY
-  have hB0 : 0 < B := by linarith
   have hY0 : 0 < Y := by positivity
   have hh : 1 ≤ Real.exp (δ / 2 * L) := Real.one_le_exp (by positivity)
   have hpt : ∀ σ, ‖if σ = π then 0 else f σ‖ ≤ Y * Real.exp (δ / 2 * L) * u σ := by
     intro σ
     have hz := one_le_size (z σ)
-    have h0 : 0 ≤ Y * Real.exp (δ / 2 * L) * u σ := by have := u0 σ; positivity
+    have h0 : 0 ≤ Y * Real.exp (δ / 2 * L) * u σ := by positivity
     split_ifs with hne
     · rwa [norm_zero]
     by_cases hE : E j s σ = 0
@@ -243,9 +242,6 @@ theorem one_prime (h1 : ∀ v, 1 ≤ Q v) (hs : ∀ s > (1 : ℝ), Summable fun 
     le_mul_of_one_le_right (by positivity) (one_le_mul_of_one_le_of_one_le hh hx)
   have r7 := mul_lt_mul_of_pos_right norms_le_uniformBound hZ0
   have r8 := mul_le_mul_of_nonneg_left r5 (show 0 ≤ η ^ K by positivity)
-  have r9 : (2 * B) ^ K * (Real.exp A + 1) * Z =
-      Y * Real.exp A * (Real.exp (δ / 2 * L) * Real.exp (ε * L)) + Y * Real.exp (δ / 2 * L) * Real.exp (ε * L) := by
-    rw [hY, hZ]; ring
   linarith
 
 end UnramifiedPlaces.PotentialAutomorphy.CuspFormRigidity.End

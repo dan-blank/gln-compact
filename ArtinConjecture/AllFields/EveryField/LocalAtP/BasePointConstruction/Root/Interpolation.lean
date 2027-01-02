@@ -377,9 +377,7 @@ theorem interp_nodes {τ : Type} (G : PowerSeries k) (u : Fin (m + 1) → MvPowe
     refine Finset.dvd_sum fun j _ => ?_
     rw [map_mul, MvPowerSeries.coe_substAlgHom hs, MvPowerSeries.subst_X hs]
     exact (hδ j).mul_right _
-  · have hX : PowerSeries.HasSubst (MvPowerSeries.X x : MvPowerSeries (Fin (m + 1)) k) :=
-      PowerSeries.HasSubst.of_constantCoeff_zero (by simp)
-    have := congrArg (MvPowerSeries.subst u) (sum_Eint_mul_X_pow_eq_subst G x)
+  · have := congrArg (MvPowerSeries.subst u) (sum_Eint_mul_X_pow_eq_subst G x)
     have hc : MvPowerSeries.subst u (PowerSeries.subst (MvPowerSeries.X x : MvPowerSeries (Fin (m + 1)) k) G) =
         PowerSeries.subst (u x) G := by
       show MvPowerSeries.subst u (MvPowerSeries.subst (fun _ : Unit => (MvPowerSeries.X x : MvPowerSeries (Fin (m + 1)) k)) G) =

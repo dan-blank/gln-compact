@@ -21,7 +21,7 @@ theorem key0 (Bs : AdeleComponentProperties k) (Cn : AdelicGLComponentProperties
     have : sup 0 B = 0 := by
       unfold sup
       refine Finset.sum_eq_zero fun a _ => Finset.sum_eq_zero fun b _ => if_neg fun e => ?_
-      have := a.2; have := b.2; omega
+      omega
     rw [this]; simp
   · obtain ⟨e, T, u, hT, he, hl, hu, hBu, hint⟩ := diagonal_support_exponent Bs Cn C hmat GeneralLinearForms.Proofs₂.LocalIwasawaDecomposition.main hϖ hn hκ (fun a b _ hab => hB a b hab) hη h
     have T1 : T = 1 := Units.ext (by rw [hT, hB 0 0 le_rfl, if_pos rfl]; rfl)

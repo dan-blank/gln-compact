@@ -109,7 +109,6 @@ theorem apart (s : ∀ (k : ℤ) z, 0 < φ z → α (z * C.frob (p, v) ^ k) = 0)
   have z z : Z.exp z * φ z * α (z * C.frob (p, v)) = 0 := by
     obtain e | l := (o.profile.nonneg z).eq_or_lt
     exacts [by simp [← e], mul_eq_zero_of_right _ (by simpa using s 1 z l)]
-  have l := h.length_le o o' m (fun k _ => s k) zero_le_one
   have w0 := (mass_nonneg (o.sup o').profile).trans_lt m
   have : mass α / w ≤ excessAtDepth (C.K w φ) (C.K w α) v 0 := by
     refine ge_of_tendsto ((continuousWithinAt_excessAtDepth ..).mono Ioi_subset_Ici_self) (eventually_nhdsWithin_of_forall fun a (n : 0 < a) => ?_)

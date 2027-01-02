@@ -124,7 +124,6 @@ theorem eq_one [CharZero k] [Algebra.IsAlgebraic F E] (hw : IsPlace k w) {σ : E
   replace hx : σ x - x ≠ 0 := sub_ne_zero.2 hx
   obtain ⟨y, hy, e⟩ := h (σ x - x)
   have hy0 : w.valuation y ≠ 0 := e ▸ w.valuation.ne_zero_iff.2 hx
-  have hy1 : y ≠ 0 := w.valuation.ne_zero_iff.1 hy0
   set u := (σ x - x) / y with hu
   have hu1 : w.valuation u = 1 := by rw [hu, map_div₀, e, div_self hy0]
   have huw : u ∈ w := (w.valuation_le_one_iff _).1 hu1.le

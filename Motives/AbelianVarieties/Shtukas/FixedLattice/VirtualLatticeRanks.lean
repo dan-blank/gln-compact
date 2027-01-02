@@ -257,9 +257,7 @@ theorem four {q : T} (qq : q * q = 0) (one : ρ 1 = 2 * ρ q) {x y σ : Fin 4 �
     have xc : x * (1 - e) = q * c := by linear_combination x * hc + c * xy
     linear_combination (1 - e) * xc + (-2 * x + c + q * x - q * c) * ee
   choose e w ee hw d d' using ex
-  have P (k) : IsIdempotentElem (e k) := ee k
   have id : (∏ k, e k) * ∏ k, e k = ∏ k, e k := by rw [← Finset.prod_mul_distrib]; simp only [ee]
-  have z (t : T) : q ^ 2 * t = 0 := by rw [sq, qq, zero_mul]
   have cg {a b : T} (h : Ideal.Quotient.mk (Ideal.span {q}) a = Ideal.Quotient.mk _ b) : q * a = q * b := by
     obtain ⟨c, k⟩ := Ideal.mem_span_singleton.1 (Ideal.Quotient.eq.1 h)
     linear_combination q * k + c * qq

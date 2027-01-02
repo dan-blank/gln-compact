@@ -28,7 +28,6 @@ theorem frequently_swaps (φ : Ext L D) (k : φ.Keeps) (sw : (Neutral : Class D)
     rw [← e]; exact ⟨(H (.inl n)).1, (H (.inr n)).2⟩
 
 theorem arith [Sheaves D] [Places D] (R : Realisation N D) [MovingDivisors R.curve] [Graphs R.curve] [GraphBoxes R.curve] : Crossings.Arith R.curve :=
-  have := (Join.weilBound ℚ).zeta
   Crossings.arith ⟨R.base_box.imp fun _ h a b p q l k => (SameBoxes.out R zero_le_one p q).trans (h a b p q l k),
     (eventually_prime (exists_of_likely (Motives.GaloisCurveConstruction.likely_hasLength R))).mono fun _ h p => (h p).imp fun _ h => ⟨_, 1, h, by simp⟩⟩
 

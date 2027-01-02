@@ -108,7 +108,6 @@ theorem gap_le_of_vector {n : I.Z} {τ ξ δ} (hR : R.Large) (vec : T.IsVector D
   rcases le_or_gt 1 ε with big | small
   · exact (Rank.gap_le_dim ..).trans ((Rank.dim_map_le ..).trans ((Rank.dim_β _ τ₀).trans_le (le_mul_of_one_le_left τ₀ big)))
   have R₀ := hR.pos
-  have R₁ := hR.one_le
   have p₀ := p.log_pos
   have g₁ : R⁻¹ / 5 ≤ u - u₀ := by linarith
   have g₀ : 0 < u - u₀ := lt_of_lt_of_le (by positivity) g₁

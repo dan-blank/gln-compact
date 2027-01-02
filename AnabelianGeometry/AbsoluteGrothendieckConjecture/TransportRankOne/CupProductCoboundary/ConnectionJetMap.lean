@@ -15,8 +15,6 @@ def thetaLinearMap₂ (T : Matrix (Fin R) (Fin R) (PowerSeries CC)) :
     ring
   map_smul' c w := by
     funext r
-    have e : c • w = (C c : PowerSeries CC) • w := by
-      funext i; simp [smul_eq_C_mul]
     have hd : ∀ f : PowerSeries CC, derivative (R := CC) (C c * f) = C c * derivative (R := CC) f := fun f => by
       rw [Derivation.leibniz, derivative_C, smul_zero, add_zero, smul_eq_mul]
     show X * derivative (R := CC) ((c • w) r) + T.mulVec (c • w) r = c • (X * derivative (R := CC) (w r) + T.mulVec w r)

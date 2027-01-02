@@ -48,7 +48,6 @@ theorem Carries.exists_prod {N : Model G A} (h : Carries S M) (k : Carries T N) 
     ∃ P : Model G (Ω × A), P.restrict .fst = M ∧ P.restrict .snd = N ∧ Carries (S ∪ T) P := by
   have a (x s) : ∀ r ∈ S, N.lens.set x s r = s r := fun r m => (k.set x).writes s r (Finset.disjoint_left.1 d m)
   have b (x s) : ∀ r ∈ T, M.lens.set x s r = s r := fun r m => (h.set x).writes s r (Finset.disjoint_right.1 d m)
-  have a' (x s) := h.get (a x s)
   have b' (x s) := k.get (b x s)
   have c (x y s) : N.lens.set y (M.lens.set x s) = M.lens.set x (N.lens.set y s) := funext fun r => by
     by_cases m : r ∈ S

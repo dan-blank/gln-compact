@@ -356,7 +356,6 @@ theorem solution
     (hker : IsFinite (pullback.snd u.1 (LY.one (𝟙 (Spec (CommRingCat.of K)))).1)) :
     IsFinite u.1 ∧ Flat u.1 := by
 
-  have _hc : LX.IsCommutative ∧ LY.IsCommutative := ⟨hcX, hcY⟩
   exact FiniteFlatIsogeny.main LX hX LY hY u (fun t x y => hu t x y) hsurj hker
 
 end

@@ -272,9 +272,6 @@ theorem pMass : PMass := by
     refine ⟨c' / (CM * K₂), by positivity, fun i τ => ?_⟩
     have hNN : (((Tw.N * (Tw.N - 1) : ℕ)) : ℝ) = ((2 * n + 1 : ℕ) : ℝ) * (((2 * n + 1 : ℕ) : ℝ) - 1) := by
       rw [hN, Nat.cast_mul, Nat.cast_sub (by omega)]; simp
-    have hA0 : (0 : ℝ) ≤ ((2 * n + 1 : ℕ) : ℝ) * (((2 * n + 1 : ℕ) : ℝ) - 1) / 4 := by
-      have : (1 : ℝ) ≤ ((2 * n + 1 : ℕ) : ℝ) := by exact_mod_cast (by omega : 1 ≤ 2 * n + 1)
-      positivity
     rw [hNN]
     rcases T_cases Tw i.1 with h0 | h1
     · rw [h0, Real.zero_rpow (by linarith), mul_zero]; exact hpos i τ
@@ -285,8 +282,6 @@ theorem pMass : PMass := by
         rw [hder i τ] at h
         simpa [abs_of_pos (hx0 i τ)] using h
       have hb' : CM⁻¹ * Tw.T i.1 ^ (-(((2 * n + 1 : ℕ) : ℝ) * (((2 * n + 1 : ℕ) : ℝ) - 1) / 4)) ≤ b i τ := hb1 i τ
-      have hP0 : 0 ≤ CM⁻¹ * Tw.T i.1 ^ (-(((2 * n + 1 : ℕ) : ℝ) * (((2 * n + 1 : ℕ) : ℝ) - 1) / 4)) := by
-        positivity
       have htε : 0 < Tw.T i.1 ^ ε := by positivity
       rw [Real.rpow_sub ht0]
       show c' / (CM * K₂) * (Tw.T i.1 ^ (-(((2 * n + 1 : ℕ) : ℝ) * (((2 * n + 1 : ℕ) : ℝ) - 1) / 4)) / Tw.T i.1 ^ ε) ≤

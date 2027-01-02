@@ -542,10 +542,8 @@ theorem frob_res (hP : P.IsMaximal) (hO : IsValuationRingOf O P) {g : G} {q : �
     O.valuation (g z - z ^ q) < 1 := by
   obtain ⟨a, b, hb, e⟩ := (GoodReductionValuationRing.frac hP hO).1 hz
   have hgb : g • b ∉ P := h0 b hb
-  have hbq : b ^ q ∉ P := fun h => hb (hP.isPrime.mem_of_pow_mem _ h)
   have vb := GoodReductionValuationRing.v1 hO hb
   have vgb := GoodReductionValuationRing.v1 hO hgb
-  have vq := GoodReductionValuationRing.v1 hO hbq
   have b0 : (b : Qb) ≠ 0 := fun h => by rw [h, _root_.map_zero] at vb; exact zero_ne_one vb
   have gb0 : ((g • b : Zb) : Qb) ≠ 0 := fun h => by rw [h, _root_.map_zero] at vgb; exact zero_ne_one vgb
   have n : g • a * b ^ q - a ^ q * g • b ∈ P := by
@@ -611,10 +609,8 @@ lemma HasUnitDiscriminant.fix (h : HasUnitDiscriminant O γ T N e) (hu : u ^ 2 =
   obtain ⟨hv, -⟩ := h.root hu
   have gk : ∀ x : k, g ((algebraMap k Qb) x) = (algebraMap k Qb) x := fun x => hg x
   have pm : g u = u ∨ g u = -u := sq_eq_sq_iff_eq_or_eq_neg.1 (by rw [← map_pow, hu, gk])
-  have e0 : (algebraMap k Qb) e * u ≠ 0 := fun c => by rw [c, _root_.map_zero] at hv; exact zero_ne_one hv
   by_contra c
   have c' := pm.resolve_left c
-  have two : O.valuation (2 : Qb) ≤ 1 := valuation_ofNat_le_one _ 2
   have : g θ - θ = (algebraMap k Qb) e * u ∨ g θ - θ = -((algebraMap k Qb) e * u) := by
     rcases hθ with rfl | rfl
     · right
@@ -886,7 +882,6 @@ theorem integralMultiplicativeReduction_of_un (hP : P.IsMaximal) (hO : IsValuati
   have vD : (TotallyRealModularity.pl k P hP).valuation k (T ^ 2 - 4 * N) = 1 := eq.eq_one_iff_eq_one.1 h.hD
   obtain ⟨d, w, hd, hD, w0, hw⟩ : ∃ d w : k, (TotallyRealModularity.pl k P hP).valuation k d ≤ 1 ∧ (TotallyRealModularity.pl k P hP).valuation k (1 + 4 * d) = 1 ∧ w ≠ 0 ∧
       w ^ 2 * (1 + 4 * d) = gam W := by
-    have D0 : T ^ 2 - 4 * N ≠ 0 := fun c => by rw [c, _root_.map_zero] at vD; exact zero_ne_one vD
     by_cases c : (TotallyRealModularity.pl k P hP).valuation k T = 1
     · have T0 : T ≠ 0 := fun q => by rw [q, _root_.map_zero] at c; exact zero_ne_one c
       refine ⟨-N / T ^ 2, T / e, ?_, ?_, div_ne_zero T0 h.e0, ?_⟩

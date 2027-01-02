@@ -753,7 +753,6 @@ def cusps (hH : UnitaryWhittaker.StHt E (UnitaryLift.EvenUnitaryIndex Rank.r)) (
     rw [toAdelicUnitary_mul]
     refine (hC j _ _).trans ?_
     have h1 := hB _ ⟨q, hq, rfl⟩
-    have h2 := le_abs_self C0
     have h3 := Real.norm_eq_abs _ ▸ h1
     calc _ ≤ |C0| * |1 + Real.log (UnitaryWhittaker.ht (hh u q).1) + Real.log (UnitaryWhittaker.ht (hh u q).1⁻¹)| := by
           rw [← abs_mul]; exact le_abs_self _

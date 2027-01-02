@@ -116,7 +116,6 @@ private theorem margin_le (hN : L.Units) :
   set ρ : ℝ := (L.ρ : ℝ) with hρ_def
   set lam : ℝ := (L.S.lam : ℝ) with hlam_def
   set R : ℝ := (L.S.Rm : ℝ) with hR_def
-  have hu₀ : 0 < u := by linarith
   have hlog : Real.log (2 * u ^ 13 * (u ^ 13 * ρ)) ≤ 2 * u ^ 13 * (u ^ 13 * ρ) :=
     Real.log_le_self (by positivity)
   have h₁ : L.S.c₀ * (u ^ 13 * ρ) ^ 2 * Real.log (2 * u ^ 13 * (u ^ 13 * ρ)) ≤
@@ -190,9 +189,6 @@ private theorem fibre_height_le (hN : L.Units) {s : A.O} (hs : lh s ≤ 2 * L.J)
   set u : ℝ := (L.U : ℝ) with hu_def
   set ρ : ℝ := (L.ρ : ℝ) with hρ_def
   set lam : ℝ := (L.S.lam : ℝ) with hlam_def
-  have hu₀ : 0 < u := by linarith
-  have hρ₀ : 0 ≤ ρ := Nat.cast_nonneg _
-  have hq : 0 ≤ lam ^ 2 * L.J := by positivity
   have h₁ : (u ^ 13 * ρ) ^ 2 ≤ 4 * u ^ 44 * lam ^ 2 := by
     calc (u ^ 13 * ρ) ^ 2 ≤ (u ^ 13 * (2 * u ^ 9 * lam)) ^ 2 := by gcongr
       _ = 4 * u ^ 44 * lam ^ 2 := by ring
@@ -215,7 +211,6 @@ private theorem fibre_height_le (hN : L.Units) {s : A.O} (hs : lh s ≤ 2 * L.J)
     have : (37 : ℝ) ≤ u ^ 2 := by nlinarith
     calc 37 * (u ^ 44 * (lam ^ 2 * L.J)) ≤ u ^ 2 * (u ^ 44 * (lam ^ 2 * L.J)) := by gcongr
       _ = u ^ 45 * (u * lam ^ 2 * L.J) := by ring
-  have h₈ : 0 ≤ u ^ 13 * (u * lam ^ 2 * L.J) := by positivity
   linarith
 
 private theorem node_le (hN : L.Units) {s : A.O} (hs : lh s ≤ 2 * L.J) :
@@ -224,7 +219,6 @@ private theorem node_le (hN : L.Units) {s : A.O} (hs : lh s ≤ 2 * L.J) :
   have hJ := J_ge hN
   have h₁ : (L.U : ℝ) ^ 13 ≤ (L.U : ℝ) ^ 36 := pow_le_pow_right₀ (by linarith) (by norm_num)
   have h₂ : (1 : ℝ) ≤ (L.U : ℝ) ^ 36 := one_le_pow₀ (by linarith)
-  have h₃ : 0 ≤ (L.U : ℝ) ^ 36 * L.U := by positivity
   nlinarith
 
 private theorem fibre_weight_le (hN : L.Units) :
@@ -238,7 +232,6 @@ private theorem fibre_weight_le (hN : L.Units) :
   obtain ⟨-, hμ, hμ', -⟩ := hN.lost
   set u : ℝ := (L.U : ℝ) with hu_def
   set ρ : ℝ := (L.ρ : ℝ) with hρ_def
-  have hu₀ : 0 < u := by linarith
   have h₁ : 4 * (u ^ 13 * ρ) * (u ^ 14 * L.top) / L.S.η ≤ L.μ₁ / 4 := by
     have h₂ : 4 * (u ^ 27 * ρ) ≤ 10 * (u ^ 14 * L.S.Rm) := by
       have h₃ : u ^ 27 * ρ ≤ u ^ 12 * L.S.Rm := by
@@ -257,7 +250,6 @@ private theorem fibre_weight_le (hN : L.Units) :
       _ ≤ L.μ₁ / 4 := by gcongr
   have h₅ : 2 * u ^ 13 * (3 * L.J) ≤ L.μ₁ / 4 := by
     have h₆ : (24 : ℝ) ≤ u ^ 2 := by nlinarith
-    have h₇ : 0 ≤ u ^ 13 * L.J := by positivity
     calc 2 * u ^ 13 * (3 * L.J) = 6 * (u ^ 13 * L.J) := by ring
       _ ≤ u ^ 2 / 4 * (u ^ 13 * L.J) := by gcongr; linarith
       _ = u ^ 15 * L.J / 4 := by ring

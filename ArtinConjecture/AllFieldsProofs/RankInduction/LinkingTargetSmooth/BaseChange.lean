@@ -86,7 +86,6 @@ theorem bc {p : ℕ} [IsScal p O] {σ τ ρ κ : Type} {g : Ser O σ →ₐ[O] S
   have hU := h.isCompleteNoetherianLocal_quotient₄
   have Jne : J ≠ ⊤ := ne_top_of_le_ne_top pr.ne_top hJ
   have 𝔡ne : 𝔡 ≠ ⊤ := Ideal.Quotient.nontrivial_iff.1 inferInstance
-  have Ine : I ≠ ⊤ := Ideal.Quotient.nontrivial_iff.1 inferInstance
   have m₁ : ∀ x ∈ 𝔡, i₁ x ∈ J := fun x hx => Ideal.mem_sup_left (Ideal.mem_sup_left (Ideal.mem_map_of_mem _ hx))
   have m₂ : ∀ x ∈ I, i₂ x ∈ J := fun x hx => Ideal.mem_sup_left (Ideal.mem_sup_right (Ideal.mem_map_of_mem _ hx))
   have l1 : 𝔡 ≤ J.comap i₁ := m₁

@@ -104,7 +104,6 @@ theorem frobeniusPlaceSelection_holds : FrobeniusPlaceSelection := by
     exact sum_mem fun k _ => by rw [map_zsmul]; exact zsmul_mem (bas τ k 0).mem _
   let φ (τ : K →+* Qbar) := h.comp ((τ.comp (algebraMap (𝓞 K) K)).codRestrict _ (int τ))
   have hφ (τ : K →+* Qbar) (a : 𝓞 K) : φ τ a = r (τ a) := (hr (int τ a)).symm
-  have ne : (x.1.1.1 : layer n) ≠ 0 := mod_cast x.1.1.2.ne_zero
   refine ⟨_, r, ⟨acts, ⟨h, fun a => (hr a.2).symm⟩, ?_, fun a m j => have q := raise a (by simp [m]) j; ⟨q.1, up q⟩⟩, φ, hφ, fun w o k => ?_⟩
   · rintro _ ⟨y, m, rfl⟩ z
     replace z := (k₀ ⟨y, m⟩).1 (((hr _).trans (hh ⟨y, m⟩ ⟨y, m, rfl⟩)).symm.trans z)

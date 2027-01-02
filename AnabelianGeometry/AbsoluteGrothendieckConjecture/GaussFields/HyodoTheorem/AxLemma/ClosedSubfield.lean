@@ -49,7 +49,6 @@ theorem ax_lemma_of_dense_algebraic (K : Subfield CC) (hKc : IsClosed (K : Set C
     refine ⟨x, ?_, by simp⟩
     rw [← SetLike.mem_coe, ← hKc.closure_eq, Metric.mem_closure_iff]
     intro ε hε
-    have hp2 : (0 : ℝ) < (p : ℝ) ^ 2 := lt_of_lt_of_le one_pos hp1
     obtain ⟨y, hyK, hy⟩ := happ (ε / (2 * (p : ℝ) ^ 2)) (by positivity)
     refine ⟨y, hyK, ?_⟩
     rw [dist_eq_norm]

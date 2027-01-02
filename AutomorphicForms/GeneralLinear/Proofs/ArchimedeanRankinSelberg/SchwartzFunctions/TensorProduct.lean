@@ -40,8 +40,6 @@ theorem main : SchwartzTensorProduct := by
   set B := ‖iteratedFDeriv ℝ (n - i) (⇑Y ∘ ⇑(ContinuousLinearMap.snd ℝ E F)) p‖
   set A' := ‖iteratedFDeriv ℝ i (⇑X) p.1‖
   set B' := ‖iteratedFDeriv ℝ (n - i) (⇑Y) p.2‖
-  have hA : 0 ≤ A := norm_nonneg _
-  have hB : 0 ≤ B := norm_nonneg _
   have hp : ‖p‖ ^ k ≤ ‖p.1‖ ^ k + ‖p.2‖ ^ k := by
     rcases le_total ‖p.1‖ ‖p.2‖ with h | h
     · rw [Prod.norm_def, max_eq_right h]; exact le_add_of_nonneg_left (by positivity)

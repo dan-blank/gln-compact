@@ -17,8 +17,7 @@ def P (T : (GL (Fin n) ℝ → ℂ) → GL (Fin n) ℝ → ℂ) : Prop :=
     ∀ F, IsSmoothOnRealGroup F → T F = ∑ w ∈ s, c w • wd w F
 
 theorem smooth_zero_of_smooth {F : GL (Fin n) ℝ → ℂ} (hF : IsSmoothOnRealGroup F) : IsSmoothOnRealGroup (0 : GL (Fin n) ℝ → ℂ) := by
-  have e : ((-1 : ℂ) • F + F) = 0 := by funext x; simp
-  simpa [e] using smooth_smul_add hF hF (-1)
+  simpa using smooth_smul_add hF hF (-1)
 
 theorem elementaryDeriv_zero {F : GL (Fin n) ℝ → ℂ} (hF : IsSmoothOnRealGroup F) (a b : Fin n) :
     elementaryLieDerivative (MonoidHom.id _) a b (0 : GL (Fin n) ℝ → ℂ) = 0 := by

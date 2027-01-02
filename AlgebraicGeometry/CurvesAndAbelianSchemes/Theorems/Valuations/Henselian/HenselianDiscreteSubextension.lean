@@ -734,7 +734,6 @@ theorem _root_.ValuationSubring.integralClosure_le_and_exists_ideal_mem_iff_mem_
   have hle : IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime M v ≤ V := by
     rintro x ⟨a, s, hs, rfl⟩
     have ha : algebraMap (↥(integralClosure C M)) M a ∈ V := coe_mem V hCV a
-    have hsV : algebraMap (↥(integralClosure C M)) M s ∈ V := coe_mem V hCV s
     have hs' : (s : M) ∉ V.nonunits := fun h => hs ((mem_centreIdeal_iff₂ V hCV s).mpr h)
     rw [ValuationSubring.mem_nonunits_iff_or, not_or, not_not] at hs'
     exact V.mul_mem _ _ ha hs'.2
@@ -1032,7 +1031,6 @@ theorem _root_.ValuationSubring.exists_ne_zero_and_div_mem_of_forall_smul_eq_imp
   have hSnu : S ∉ V.nonunits := fun h => hs ((hPZmem s).mpr ((hnuZ _).mpr h))
   have hBbnu : Bb ∉ V.nonunits := fun h => hb ((hPZmem b).mpr ((hnuZ _).mpr h))
   have hS0 : S ≠ 0 := ValuationDivisionMembership.ne_zero_of_not_mem_nonunits V hSnu
-  have hBb0 : Bb ≠ 0 := ValuationDivisionMembership.ne_zero_of_not_mem_nonunits V hBbnu
   have hπ0 : π ≠ 0 := hπ.ne_zero
   have hϖ0 : ϖ ≠ 0 := fun h => hπ0 (hinjCM (by rw [← hϖ, h, map_zero]))
   have hϖn : ϖ ^ n ≠ 0 := zpow_ne_zero n hϖ0
@@ -1246,7 +1244,6 @@ theorem _root_.ValuationSubring.isDiscreteValuationRing_comap_of_forall_isSepara
   let NF : Type u := ↥N.toIntermediateField
   let algNΩ : Algebra NF Ω := ((algebraMap ↥S Ω).comp (algebraMap NF ↥S)).toAlgebra
   have : IsScalarTower NF ↥S Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have hNΩ : ∀ y : NF, algebraMap NF Ω y = ((y : ↥S) : Ω) := fun _ => rfl
   have hLN : ∀ c : L, algebraMap NF Ω (algebraMap L NF c) = algebraMap L Ω c := by
     intro c
     show algebraMap ↥S Ω (algebraMap NF ↥S (algebraMap L NF c)) = algebraMap L Ω c

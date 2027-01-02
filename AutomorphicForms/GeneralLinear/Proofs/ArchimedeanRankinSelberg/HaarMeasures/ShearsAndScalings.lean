@@ -43,7 +43,6 @@ theorem shearK (r : ι → ℕ) (f : ι → (ι → E) → E) (hf : ∀ i, Measu
   | zero => simp only [Nat.not_lt_zero, if_false]; exact MeasurePreserving.id _
   | succ k ih =>
     have h1 := shear1 μ (fun i => r i ≠ k) f hf (fun i hi u v h => hd i u v fun j hj => h j (by
-      have : r i = k := not_not.1 hi
       omega))
     convert h1.comp ih using 1
     funext u i

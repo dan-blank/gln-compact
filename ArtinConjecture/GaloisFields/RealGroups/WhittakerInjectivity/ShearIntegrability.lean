@@ -131,9 +131,7 @@ theorem inv_dep (b b' : Idx N → ℝ) : ∀ (d : ℕ) (i j : Fin N), j.val - i.
       congr 1
       refine Finset.sum_congr rfl fun k _ => ?_
       split_ifs with hk
-      · have h1 : i.val < k.val := hk.1
-        have h2 : k.val < j.val := hk.2
-        rw [hb ⟨(k, j), hk.2⟩ (by simp; omega),
+      · rw [hb ⟨(k, j), hk.2⟩ (by simp; omega),
           ih (k.val - i.val) (by omega) i k le_rfl (fun q hq => hb q (by omega))]
       · rfl
 
@@ -160,15 +158,12 @@ theorem triangularCoords_pres : MeasurePreserving (shearedCoordinates (N := N)) 
     (cont_triangularCoords.sub continuous_id) ?_
   · simpa using h
   · intro p b b' hb
-    have hp : p.1.1.val < p.1.2.val := p.2
     simp only [Pi.sub_apply, shearedCoordinates, inv_rec b p.2, inv_rec b' p.2]
     have : (∑ k, if h : p.1.1 < k ∧ k < p.1.2 then (ArtinGalois.EllipticWhittakerLocal.uB b)⁻¹ p.1.1 k * (Complex.I * (b ⟨(k, p.1.2), h.2⟩ : ℂ)) else 0) =
         ∑ k, if h : p.1.1 < k ∧ k < p.1.2 then (ArtinGalois.EllipticWhittakerLocal.uB b')⁻¹ p.1.1 k * (Complex.I * (b' ⟨(k, p.1.2), h.2⟩ : ℂ)) else 0 := by
       refine Finset.sum_congr rfl fun k _ => ?_
       split_ifs with hk
-      · have h1 : p.1.1.val < k.val := hk.1
-        have h2 : k.val < p.1.2.val := hk.2
-        rw [hb ⟨(k, p.1.2), hk.2⟩ (by simp; omega),
+      · rw [hb ⟨(k, p.1.2), hk.2⟩ (by simp; omega),
           inv_dep b b' (k.val - p.1.1.val) p.1.1 k le_rfl (fun q hq => hb q (by omega))]
       · rfl
     rw [this]; simp

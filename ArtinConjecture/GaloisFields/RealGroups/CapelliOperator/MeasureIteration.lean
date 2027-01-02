@@ -43,7 +43,6 @@ theorem iterM {α : Type} (P : List α → Measure X → (X → ℂ) → Prop) (
       rw [norm_mul]
       have := hge x
       have h1 := norm_nonneg (F x)
-      have h2 := norm_nonneg (e q x)
       nlinarith
     have hb' : ∀ x, ‖F x * e q x‖ ≤ K := by
       intro x
@@ -84,7 +83,6 @@ theorem dual (ν ν' : Measure X) [IsFiniteMeasure ν] [IsFiniteMeasure ν'] (d 
       intro x
       by_cases h : G x ≤ M
       · have h1 := hF1 x
-        have hG0 : 0 ≤ G x := (norm_nonneg _).trans (hEG x)
         have := norm_nonneg (F x)
         nlinarith
       · simp only [F, h, if_false, norm_zero, zero_mul]

@@ -299,8 +299,7 @@ theorem exists_first : ∃ (K b : ℕ) (w C : ℝ), ∀ᶠ W : ℕ in atTop, ∀
   · exact mono (little (by positivity) f size) (by gcongr; linarith only [one₂])
   obtain ⟨k, Q, near, under⟩ := round f (reg E (.head _) split.1)
   have a := abs_le.1 <| agree sm (fun Y m t g d => (reg Y (.tail _ m) t g (d.of_le nef a₂)).trans (le_mul_of_one_le_left (by positivity) one₂)) k Q (near.mono le_rfl)
-  have b := left Q near.1; have c := right _ k; have := ω0 1 (by simp)
-  grw [(size_le_gauge Q).trans (under 1 (by simp))] at b
+  have b := left Q near.1; have c := right _ k; grw [(size_le_gauge Q).trans (under 1 (by simp))] at b
   grw [show size l.h (F E) ≤ (C₂ * (C₃ * μ)) * ω 1 from (size_le_gauge _).trans ((f.mono (le_mul_of_one_le_left (by positivity) one₂) le_rfl le_rfl).under 1 (by simp))] at c
   have l₅ := mul_le_mul_of_nonneg_left l₄.2 μ0.le; have l₆ := mul_le_mul_of_nonneg_left lt.le μ0.le
   refine mono (x := (C₂ + 3) * (C₃ * μ)) ⟨k, Q, near.mono (by grw [l₄.1, ← one₃.le]; linarith only [mul_pos μ0 pos]), under.mono (by positivity) (by gcongr; simp), ?_⟩ (by gcongr; linarith only [one])

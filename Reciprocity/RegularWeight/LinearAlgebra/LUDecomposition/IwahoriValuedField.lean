@@ -272,7 +272,6 @@ theorem exp_bound (a : L.V → Fin m → ℤ) : ∃ c : ℕ, ∀ v i j, a v i - 
         (Finset.single_le_sum (f := fun v => ∑ i, ∑ j, (a v i - a v j).toNat) (fun _ _ => Nat.zero_le _)
           (Finset.mem_univ v)))
   have h2 := Int.self_le_toNat (a v i - a v j)
-  have h3 : ((a v i - a v j).toNat : ℤ) ≤ ((∑ v, ∑ i, ∑ j, (a v i - a v j).toNat : ℕ) : ℤ) := by exact_mod_cast h1
   omega
 
 theorem coset_fin (a : L.V → Fin m → ℤ) (ha : ∀ v, Antitone (a v)) :

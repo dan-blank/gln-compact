@@ -1293,7 +1293,6 @@ theorem sStab_holds : InvariantNeighbourhoodExists := by
     exact le_inf (inf_le_left.trans inf_le_left) (le_inf (inf_le_left.trans inf_le_right) (inf_le_right.trans inf_le_right))
   obtain ⟨χ', e⟩ := ext_char cV χ _ hne
   have hle : Y.basicOpen (restrictSection₂ l₁ e₁) ≤ Y.basicOpen e₁ := by rw [basicOpen_restrictSection]; exact inf_le_right
-  have hV : Y.basicOpen (restrictSection₂ l₁ e₁) ≤ V := Y.basicOpen_le _
   have key : ∀ {W : Y.Opens} (m : Y.basicOpen e₁ ≤ W) (l : V ≤ W) (t : Γ(Y, W)),
       χ' (restrictSection₂ hle (restrictSection₂ m t)) = χ (restrictSection₂ l t) := fun m l t => by
     rw [← e, res_res, res_res]

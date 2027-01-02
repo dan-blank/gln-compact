@@ -25,7 +25,6 @@ theorem idem_mul_zero (hB : T.BdRPlusProperties p) {E : PadicCoeffField p} [Fini
     (he : IsIdem E e) (he' : IsIdem E e') {σ τ : Sg E} (hne : σ ≠ τ) : e τ * e' σ = 0 := by
   obtain ⟨f, -, hf⟩ := hB.alg
   obtain ⟨b, hb⟩ := DFunLike.ne_iff.1 hne
-  have b0 : b ≠ 0 := by rintro rfl; simp at hb
   have key : ∃ a : OE E, σ ⟨(a : Qp p), a.2.1⟩ ≠ τ ⟨(a : Qp p), a.2.1⟩ := by
     by_cases hn : ‖(b : Qp p)‖ ≤ 1
     · exact ⟨⟨(b : Qp p), b.2, hn⟩, by simpa using hb⟩

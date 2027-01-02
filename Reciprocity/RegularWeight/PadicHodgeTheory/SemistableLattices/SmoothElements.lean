@@ -526,8 +526,6 @@ theorem monodromyOfComponents_hasType (AC at' : ZMod F → GL (Fin m) (BmaxPlusW
   have he := completeOrthogonalIdempotents_eB hε o
   have hñ' : ∀ ψ, ñ ψ = ((p : BmaxPlusWithCoefficients p A) • (at' ψ).val) * ñ (ψ - 1) * ((at' ψ)⁻¹).val := fun ψ => by
     rw [Matrix.smul_mul, ← hñ ψ, mul_assoc]; simp
-  have hF : cyclicRecursion (fun ψ => (p : BmaxPlusWithCoefficients p A) • (AC ψ).val) (fun ψ => ((AC ψ)⁻¹).val) N0 F = N0 := by
-    rw [itr_eq_pa_mul_pb, cyclicProduct_smul, Matrix.smul_mul, ← hphi, mul_assoc, (pa_mul_pb_and_pb_mul_pa_units AC F).1, mul_one]
   let V : ZMod F → GL (Fin m) (BmaxPlusWithCoefficients p A) := fun ψ => conjIterate AC at' V0 ψ.val
   have hc : ∀ ψ, cyc (fun ψ => (p : BmaxPlusWithCoefficients p A) • (AC ψ).val) (fun ψ => ((AC ψ)⁻¹).val) N0 ψ =
       (V ψ).val * ñ ψ * ((V ψ)⁻¹).val := fun ψ => by

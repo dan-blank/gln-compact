@@ -126,8 +126,6 @@ theorem norm_sub_average_le {H : Subgroup (Γ p)} (r : ℕ) : ∀ (m : ℕ) (γ 
       rwa [show m + 1 + r = m + (r + 1) by omega]
     have hcj : ∀ g ∈ H, ∀ k ∈ H, g⁻¹ * k * g ∈ H := fun g hg k hk =>
       H.mul_mem (H.mul_mem (H.inv_mem hg) hk) hg
-    have hu : ∀ g ∈ Hmm H (m + 1), g (av (γ ^ p) r y) = av (γ ^ p) r y := fun g hg =>
-      galois_average_eq_of_mem_level (Generator₂.next h.1) hy1 hg (hcj g hg.1)
     set u := av (γ ^ p) r y with hud
     have h1 := ih (m + 1) (γ ^ p) (Ch.next h) y hy1
     have h2 : ‖(γ ^ p) y - y‖ ≤ ‖γ y - y‖ := pow_diff γ y p

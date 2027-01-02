@@ -132,7 +132,6 @@ theorem sum_val_mul_aa₂ (hp : IsDworkParameterAnyRank N n u) (t b : ZMod N) (h
   have h3 : (N : ℤ) - 1 = 2 * r := by rw [hr]; push_cast; ring
   rw [h3] at e4
   have e4' : ∑ y : ZMod N, ((t * y).val : ℤ) = N * r := by
-    have := e4
     linarith
   simp only [aa]
   rw [e1, e2, e3, e5, e4', h2]

@@ -246,7 +246,7 @@ theorem uni_rad {i : ℕ} (c : Fin n) (hc : i = c.val + 1) (x : Blk n i → Adel
   have : ¬ (a.val < i ∧ i ≤ b.val) := by
     rintro ⟨h1, h2⟩
     have a1 : a ≤ c := Fin.le_def.2 (by omega)
-    have a2 : ¬ b ≤ c := fun e => by have := Fin.le_def.1 e; omega
+    have a2 : ¬ b ≤ c := fun e => by omega
     simp [a1, a2] at h
   simp [blk, this]
 
@@ -257,7 +257,7 @@ theorem supercuspidal_of_supercuspidal_function (hg : ρ.Good) (hy : y ≠ 0) (h
     x = ρ.π u y' - y'} with hW
   have mem : ∀ h : GLv (Fin n) v, ρ.π h y ∈ W := fun h => by
     have h0 : 0 < c.val + 1 := by omega
-    have h1 : c.val + 1 < n := by have := Fin.lt_def.1 hb; have := b.2; omega
+    have h1 : c.val + 1 < n := by omega
     obtain ⟨s, ne, hs0⟩ := hs.2 (c.val + 1) h0 h1 h
     have e := ann_sum ha s (fun x => uni x * h) 0 fun x => by simpa using hs0 x
     have e2 : (s.card : ℂ) • ρ.π h y = ∑ x ∈ s, (ρ.π h y - ρ.π (uni x) (ρ.π h y)) := by

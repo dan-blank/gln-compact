@@ -101,7 +101,7 @@ theorem truncated_series_eq_sal (hs : CompleteHomogeneousOnDeltaSequence) (α : 
       rw [Finset.sum_eq_single a]
       · rw [if_pos ⟨ha, h⟩, mul_one, ha, zpow_natCast]
       · intro j _ hj
-        rw [if_neg (fun e => hj (by have := e.1; omega)), mul_zero]
+        rw [if_neg (fun e => hj (by omega)), mul_zero]
       · intro ha'
         exact absurd (Finset.mem_range.2 (by omega)) ha'
     · rw [if_neg (fun e => h0 (e.1 0))]

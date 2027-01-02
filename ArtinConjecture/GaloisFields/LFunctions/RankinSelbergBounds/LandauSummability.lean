@@ -26,7 +26,6 @@ theorem landau (hc : ∀ i, 0 ≤ c i) (hl2 : ∀ i, Real.log 2 ≤ ℓ i)
     simp [DirichletSeriesDerivative, tm]
   have hL1 : ∀ z ∈ HalfPlaneThreeHalves, L z = DirichletSeriesDerivative c ℓ 1 z := by
     intro z hz
-    have hz' : (3 / 2 : ℝ) < z.re := hz
     have hev : H =ᶠ[𝓝 z] fun w => cexp (DirichletSeriesDerivative c ℓ 0 w) :=
       Filter.eventuallyEq_of_mem (isOpen_halfPlaneThreeHalves.mem_nhds hz) fun w hw => by
         have hw' : (3 / 2 : ℝ) < w.re := hw

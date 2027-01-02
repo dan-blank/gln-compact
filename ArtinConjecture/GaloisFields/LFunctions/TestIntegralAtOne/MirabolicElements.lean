@@ -129,7 +129,7 @@ theorem UU_Cu_refl (z : Fin (m + 1) → x.K) : IsUnitriangularElement (ColumnBlo
   refine ⟨fun i j hij => ?_, fun i => ?_⟩
   · have : j < i := hij
     simp only [Cu_val_eq_one_add_Ym, Matrix.add_apply, ColumnBlockMatrix₂, Matrix.of_apply]
-    rw [one_apply_ne this.ne', dif_neg (fun e => by have : j.val < i.val := this; omega), zero_add]
+    rw [one_apply_ne this.ne', dif_neg (fun e => by omega), zero_add]
   · simp only [Cu_val_eq_one_add_Ym, Matrix.add_apply, ColumnBlockMatrix₂, Matrix.of_apply]
     rw [one_apply_eq, dif_neg (fun e => by omega), add_zero]
 

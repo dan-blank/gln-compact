@@ -35,7 +35,6 @@ theorem ClPerfFree_root (c : ClPerf_Cov k F F' l f) (hl : l.Prime) (hf : f ≠ 0
 
 theorem ClPerfFree_one (c : ClPerf_Cov k F F' l f) (P' : HPlace k F') (a : F)
     (ha : (c.res P').1.valuation a = 1) : P'.1.valuation (algebraMap F F' a) = 1 := by
-  have ha0 : a ≠ 0 := by rintro rfl; simp at ha
   rcases lt_trichotomy (P'.1.valuation (algebraMap F F' a)) 1 with h | h | h
   · rw [ClPerfRes_lt c] at h; rw [ha] at h; exact absurd h (lt_irrefl _)
   · exact h

@@ -143,9 +143,6 @@ theorem riemann_relations_theta (h : IsPeriodMatrix Ω) {r : ℕ} (hr : r ≠ 0)
   let y : Fin (2 * r) → n → ℂ := fun i j => (a i).2 j
   let G : (Fin (2 * r) → n → ℂ) → ℂ := fun d => expPiI (∑ i, termExponent Ω (d i + x i) (y i) (x i))
   let c : (n → ℤ) → n → ℂ := fun l j => l j
-  have cs : ∀ L : Fin (2 * r) → n → ℤ, c (∑ i, L i) = ∑ i, c (L i) := fun L => by
-    funext j
-    simp [c]
   have lhs : HasSum (fun L : Fin (2 * r) → n → ℤ => G fun i => c (L i) - (r : ℂ)⁻¹ • ∑ j, c (L j))
       (∏ i, realTheta Ω (toRealVector (a i - (r : ℚ)⁻¹ • ∑ j, a j))) := by
     convert hasSum_prod_theta h fun i => a i - (r : ℚ)⁻¹ • ∑ j, a j using 2 with L

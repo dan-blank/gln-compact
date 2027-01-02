@@ -8,7 +8,7 @@ open ArtinGalois.AW ArtinGalois.AW.Places ArtinGalois.AsaiFamilyMasses
 
 def dd (n : ℕ) (l : Fin n → ℂ) (a : Fin (2 * n + 1)) : ℂ :=
   if h0 : a.val = 0 then 1 else if hb : a.val ≤ n then l ⟨a.val - 1, by omega⟩ else
-    (l ⟨2 * n - a.val, by have := a.isLt; omega⟩)⁻¹
+    (l ⟨2 * n - a.val, by omega⟩)⁻¹
 
 def sig (n : ℕ) (a : Fin (2 * n + 1)) : Fin (2 * n + 1) :=
   if h : a.val = 0 then a else ⟨2 * n + 1 - a.val, by have := a.isLt; omega⟩

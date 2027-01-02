@@ -12,7 +12,6 @@ theorem isDiscreteValuationRing_localization_of_span {A : Type} [CommRing A] [Is
       maximalIdeal (Localization.AtPrime P) = Ideal.span {algebraMap A (Localization.AtPrime P) π} := by
   set R := Localization.AtPrime P
   have hπP : π ∈ P := by rw [hP]; exact Ideal.subset_span (by simp)
-  have hσP : σ ∈ P := by rw [hP]; exact Ideal.subset_span (by simp)
   have hmax : maximalIdeal R = Ideal.span {algebraMap A R π} := by
     apply le_antisymm
     · intro x hx

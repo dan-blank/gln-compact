@@ -31,10 +31,6 @@ theorem eul_bound (b : Multiset ℂ) (X : ℂ) (r : ℝ) (hX : ‖X‖ ≤ r) :
       calc ‖1 - w * X‖ ≤ ‖(1 : ℂ)‖ + ‖w * X‖ := norm_sub_le _ _
         _ = 1 + ‖w‖ * ‖X‖ := by rw [norm_one, norm_mul]
         _ ≤ 1 + ‖w‖ * r := by gcongr
-    have h2 : 0 ≤ (b.map fun w => 1 + ‖w‖ * r).prod :=
-      Multiset.prod_nonneg fun x hx => by
-        obtain ⟨y, -, rfl⟩ := Multiset.mem_map.1 hx
-        positivity
     exact mul_le_mul h1 ih (norm_nonneg _) (by positivity)
 
 theorem am_gm_inequality (u w P l : ℝ) (hP : 0 < P) (hl : 0 < l) : u * w ≤ (l * u ^ 2 / P + P * w ^ 2 / l) / 2 := by

@@ -56,7 +56,6 @@ theorem one_real (L : ArtinGalois.AutomorphicParameterComparison.Lent) {r : Loca
   obtain ⟨hl0', rfl, rfl⟩ := hl
   have hNR := (L.ck.2.2.2.2.2.2.1.2.2.2.1 : ArchimedeanLanglandsParameter.NormRep) F 1 π τ (ψ.inf τ) hcu (hrec.2 τ)
   have hre := hNR.2.1 (InfinitePlace.Completion.ringEquivRealOfIsReal hτ)
-  have hτR : ComplexEmbedding.IsReal τ := InfinitePlace.isReal_mk_iff.1 hτ
   have hC : ∀ (z : ℂˣ), LinearMap.det ((ψ.inf τ) ⟨ArchimedeanWeilGroup.WeilGroupStructure.complexUnitToQuat z, ArchimedeanWeilGroup.WeilGroupStructure.complexUnitToQuat_mem_weilGroup τ z⟩) = ArchimedeanLanglandsParameter.complexQuasiCharacter 0 (u 0) z := fun z =>
     det_eq_of_basis_fin_one b _ _ (by rw [← hl0']; exact hWt.1 _ z 0 rfl)
   have hJ : LinearMap.det ((ψ.inf τ) j) = (-1 : ℂ) ^ (e0 0) := det_eq_of_basis_fin_one b _ _ (hl0 0 hl0')

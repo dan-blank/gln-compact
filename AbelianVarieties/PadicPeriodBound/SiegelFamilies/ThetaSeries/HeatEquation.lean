@@ -69,7 +69,6 @@ theorem hasDerivAt_holomorphicTheta_curve {M : ℂ → Mat ℂ g} {W : Mat ℂ g
   · refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun m _ => ?_
     have e1 : pd k (pd m (hth (M 0) y)) (u 0) = _ := congrFun (fold_ser h y [k, m]) (u 0)
     rw [e1, ← thetaSeries_heat_equation (z := (of.symm (M 0), u 0)) h y hD]
-    have := c4
     field_simp
   · exact Finset.sum_congr rfl fun k _ => congrArg _ (congrFun (fold_ser h y [k]) (u 0))
 
@@ -131,7 +130,6 @@ theorem thetaFunction_heat_equation_curve {M : ℂ → Mat ℂ g} {W : Mat ℂ g
     simp only [Finset.mul_sum, ← Finset.sum_add_distrib, Pi.smul_apply, smul_eq_mul]
     exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun m _ => by ring
   rw [e, e1, e2, e3]
-  have := c4
   have : (Real.pi : ℂ) ≠ 0 := by simp
   field_simp
   ring

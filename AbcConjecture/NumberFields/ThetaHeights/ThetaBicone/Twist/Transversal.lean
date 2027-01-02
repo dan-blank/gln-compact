@@ -17,7 +17,6 @@ private theorem mod_two_eq_one_of_coprime {k M : ℕ} (hM4 : 4 ∣ M) (hk : Nat.
 private theorem quarter_twist {M k b : ℕ} (hM4 : 4 ∣ M) (hM : 0 < M) (hk : k % 2 = 1)
     (hb : M ∣ 4 * b) : M ∣ 4 * (k * b % M) ∧ 4 * (k * b % M) / M % 2 = 4 * b / M % 2 := by
   obtain ⟨m, rfl⟩ := hM4
-  have hm : 0 < m := by omega
   obtain ⟨t, rfl⟩ : m ∣ b := (Nat.mul_dvd_mul_iff_left (by norm_num : 0 < 4)).mp hb
   have h1 : k * (m * t) % (4 * m) = m * (k * t % 4) := by
     rw [show k * (m * t) = m * (k * t) by ring, show 4 * m = m * 4 by ring, Nat.mul_mod_mul_left]

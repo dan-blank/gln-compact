@@ -107,7 +107,6 @@ theorem spectrum_le (hb : 2 ≤ b) (C : ℕ) (M : ℕ → ℕ) : ∃ (C' : ℕ) 
   refine ⟨C + C', M', fun {R w w' V} h x => u R w' x (fun e => fourierSeriesSum (b ^ e) (limit V)) h.weight' (fun e _ => h.wave_limit_eq_sum e 1 (pow_one b).symm x)
     fun e j r K ρ o far => ?_⟩
   generalize x + zr j = η at *
-  have p := one_pos.trans_le o
   have n1 := h.weight.scale.trans r
   obtain ⟨f, lo, hi⟩ := exists_level hb (one_le_pow₀ (n := K) o)
   obtain ⟨t, den, near⟩ := exists_den (N := b ^ (e + f)) (by positivity) η

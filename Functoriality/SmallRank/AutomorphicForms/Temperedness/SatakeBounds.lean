@@ -76,8 +76,6 @@ open BaseChangeAndInduction.UnitarityOfLifts (sa sa_spec)
 theorem tr_lb (t : Multiset ℂ) (hc : t.map (starRingEnd ℂ) = t.map (·⁻¹)) (h3 : t.card ≤ 3) {x : ℝ} (x1 : 1 < x) {α : ℂ}
     (ha : α ∈ t) (hn : ‖α‖ = x) : x / 2 ≤ ‖t.sum‖ := by
   have x0 : 0 < x := by linarith
-  have a0 : α ≠ 0 := by
-    intro e; rw [e, norm_zero] at hn; linarith
   have m1 : (starRingEnd ℂ) α ∈ t.map (·⁻¹) := hc ▸ Multiset.mem_map_of_mem _ ha
   obtain ⟨β, hb, eb⟩ := Multiset.mem_map.1 m1
   have eβ : β = ((starRingEnd ℂ) α)⁻¹ := by rw [← eb, inv_inv]
@@ -121,7 +119,6 @@ theorem tr_lb (t : Multiset ℂ) (hc : t.map (starRingEnd ℂ) = t.map (·⁻¹)
       linarith
     simp only [Multiset.sum_cons, Multiset.sum_singleton]
     have : ‖α + β‖ - ‖γ‖ ≤ ‖α + (β + γ)‖ := by
-      have := norm_sub_norm_le (α + (β + γ)) γ
       have h2 := norm_sub_norm_le (α + β) (-γ)
       rw [← add_assoc]
       simpa [sub_neg_eq_add] using h2

@@ -503,7 +503,6 @@ theorem locRel2 (hS : T.SemistableLinkPotentiallyDiagonalizable p) (hR : T.Orbit
     simp only [CopiesHodgeTateIntegral.rank_pow_zero_eq, Finset.sum_const, Finset.card_univ, smul_eq_mul] at h0
     exact h0
   have hn : 0 < n := Nat.pos_of_ne_zero fun h => by simp [h] at hpos
-  have hD0 : 0 < D := Nat.pos_of_ne_zero fun h => by rw [hcard, h, mul_zero] at hpos; exact lt_irrefl 0 hpos
   have hI0 : 0 < Fintype.card I := Nat.pos_of_ne_zero fun h => by rw [hcard, h, zero_mul] at hpos; exact lt_irrefl 0 hpos
   obtain ⟨i₀⟩ : Nonempty I := Fintype.card_pos_iff.1 hI0
   set A := a * n with hA

@@ -133,7 +133,6 @@ lemma ind_hom (D : IsDihedralCMDatum K M θ σ T) : IsHom (Gal K) T := fun a ha 
   have hθ := PolarisedDeformation.hf.c1_hom D.rep
   obtain ⟨h1, h2⟩ := D.cos
   refine Units.ext (Matrix.ext fun i j => ?_)
-  have sa : (σ i)⁻¹ * a ∈ Gal K := mul_mem (inv_mem (h1 i)) ha
   obtain ⟨k, hk, un⟩ := h2 (a⁻¹ * σ i) (mul_mem (inv_mem ha) (h1 i))
   have hu : (σ i)⁻¹ * a * σ k ∈ Gal M := by
     have := inv_mem hk

@@ -109,7 +109,6 @@ theorem x2_ser_bd {p : ℕ} (hp : p.Prime) (hpK : ‖(p : CC)‖ = (p : ℝ)⁻�
 theorem summable_norm_flowSeries {p : ℕ} (hp : p.Prime) (hpK : ‖(p : CC)‖ = (p : ℝ)⁻¹) (D : CC → CC) (t y : CC)
     (Λ C : ℝ) (hΛ : 0 ≤ Λ) (hρ : ‖t‖ * Λ * p < 1) (hC : ∀ n : ℕ, ‖D^[n] y‖ ≤ C * Λ ^ n) :
     Summable (fun n => ‖x2_ser D t y n‖) := by
-  have hp0 : (0 : ℝ) ≤ p := by exact_mod_cast hp.pos.le
   refine Summable.of_nonneg_of_le (fun n => norm_nonneg _) (x2_ser_bd hp hpK D t y Λ C hC)
     ((summable_geometric_of_lt_one (by positivity) hρ).mul_left C)
 

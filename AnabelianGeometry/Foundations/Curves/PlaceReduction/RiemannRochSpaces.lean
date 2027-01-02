@@ -99,7 +99,6 @@ theorem placeReductionFibreCondition_of_gaussUnitDivisorReduces (h2 : GaussUnitD
       have hpos := (fib kk Dk Drk hk0 hDk hDrk hkr).2 x hx hvk
       have hlt := (valuation_lt_one_iff_pos_of_isDivOf hF hDrk y).2 hpos
       rw [hrdk] at hlt
-      have hyg : rd g ∈ y.1 := (mem_place_iff_nonneg_of_isDivOf₂ hF hDrg y).2 (fib g Dg Drg hg hDg hDrg hgr).1
       exact (C.placeValue_eq_of_valuation_sub_lt_one_of_isAlgClosed hF hΩ y hlt).symm
   by_cases hf0 : (f : C.F) = 0
   · have e0 : f = 0 := Subtype.ext hf0

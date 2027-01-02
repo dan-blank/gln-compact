@@ -76,7 +76,6 @@ theorem existsMultiplicativePlaceElement_of (tX : EllipticTateModule.T.TateModul
   set P₁ := c • P₀ with hP₁def
   have hP₁ : P₁.IsMaximal := LocalLiftingRing.smul_max c hP₀
   have hp₁ : (p : Zb) ∉ P₁ := nat_ne c hp₀
-  have hP₀P : c • P₁ = P₀ := by rw [hP₁def, ← mul_smul, hcc, one_smul]
   have j₀ : ¬ TotallyRealModularity.IsJIntegralAt W P₀ := (hL.curveCondition.mul P₀ hP₀).2 hP₀U
   have cU₀ := LineCharacterMultiplicative.lineChar_eq_one_or_neg_one_on_decomposition mZ eI hL hP₀ hp₀ j₀
   by_cases hU1 : P₁ ∈ U
@@ -147,7 +146,6 @@ theorem false_of_char_mul_conj_eq_cyclotomic_zpow (hG : ExistsGoodPlaceElement) 
   obtain ⟨c, hc, g, hg, Q, hQ, he, h1, h2⟩ := hG hP p M U W e ρ v χ hL ι N hN hMN
   have r1 := IrreducibilityOverBaseField.sq_rel ι _ _ _ a (hrel c hc g hg)
   rw [h1, h2, he] at r1
-  have hQ0 : 0 < Q := by linarith
   have ha : a = -1 := by
     have e1 : (Q ^ 2) ^ a = (Q ^ 2) ^ (-1 : ℤ) := by
       rw [← r1, zpow_neg_one, sq, mul_inv]
@@ -162,7 +160,6 @@ theorem false_of_char_mul_conj_eq_cyclotomic_zpow (hG : ExistsGoodPlaceElement) 
     linarith
   · rw [h] at r2
     have e2 : Q' = Q' ^ 2 := by
-      have hq : Q' ≠ 0 := by positivity
       have := congrArg (·⁻¹) r2; simpa using this
     nlinarith
 
@@ -560,7 +557,6 @@ theorem pair_zero (q : ℂ_[p]) (u : ℂ_[p]ˣ) :
 
 theorem ne_unit (q : ℂ_[p]ˣ) (hq : ‖(q : ℂ_[p])‖ < 1) (u : ℂ_[p]ˣ)
     (hs : ‖(u : ℂ_[p])‖ = 1) (hu1 : u ≠ 1) : thetaLogDerivIterate 0 (q : ℂ_[p]) u ≠ 0 := by
-  have hu0 : (u : ℂ_[p]) ≠ 0 := u.ne_zero
   have hF' := (Equiv.addRight (1 : ℤ)).hasSum_iff.2 (hasSum_theta_terms q hq u)
   simp only [Function.comp_def, Equiv.coe_addRight] at hF'
   have hG := hF'.nat_add_neg_add_one

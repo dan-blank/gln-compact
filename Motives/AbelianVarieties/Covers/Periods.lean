@@ -138,7 +138,6 @@ theorem isPart (u : MeasurableSet U) (part : IsPart D p (θ ⁻¹' U)) : IsPart 
   have b := ae_mem_part R m m' h h' u.compl (sub_nonneg.2 l) (sub_le_self _ n) <| by
     filter_upwards [e, order_split n l] with v e s k (i : v ∈ θ ⁻¹' U)
     rw [indicator_of_mem i] at e
-    have : order V v = order (D.div p) v := e
     linarith
   refine ⟨m' u, R.ext.div V, div_nonneg R.ext n, ?_⟩
   filter_upwards [a, b, order_split (div_nonneg R.ext n) (div_mono R.ext l)] with v a b s

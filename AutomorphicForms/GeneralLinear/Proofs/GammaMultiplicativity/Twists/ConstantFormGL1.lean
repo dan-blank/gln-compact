@@ -78,7 +78,7 @@ theorem main : AdelicAnalysis.St_cmp → SymmetricFunctions.St_cos → AdelicAna
   refine ⟨?_, fun x g => rfl, ϖ, hϖ, fun g => ?_⟩
   · convert isOpen_univ
     ext x; simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]; intro g; rfl
-  · haveI : IsEmpty (Blk 1 1) := ⟨fun p => by have := p.1.2.isLt; have := p.2.2; omega⟩
+  · haveI : IsEmpty (Blk 1 1) := ⟨fun p => by omega⟩
     rw [finsum_unique]
     show (1 : ℂ) = (((√(q v) ^ (1 * (1 - 1)) : ℝ) : ℂ) * ([1] : List ℂ).prod) * 1
     simp

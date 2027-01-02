@@ -56,7 +56,7 @@ theorem HasChains.exists_smoothed (h : HasChains L c j₀) (c0 : 0 < c) (two : H
     v ⟨v0.le, v1⟩ (by rw [N]; push_cast; grw [Nat.cast_div_le, div_eq_mul_one_div _ (g : ℝ), gv]; push_cast; linarith)).1
   have bits {m} (p : Passes (κ := Fin (2 * 2 ^ b) → Bool) (2 ^ l) T F m) := (p (2 * 2 ^ b) (by simp) √(816 / b)
     ⟨by positivity, Real.sqrt_le_one.2 (div_le_one_of_le₀ (mod_cast b0) (by simp))⟩
-    (by have : 0 < b := (by omega); rw [N, Real.sq_sqrt (by positivity)]; field_simp; push_cast; linarith)).2
+    (by rw [N, Real.sq_sqrt (by positivity)]; field_simp; push_cast; linarith)).2
   obtain ⟨S, cS, oF⟩ := exists_on_family F
   obtain ⟨Φ, φ, bΦ, hΦ, oΦ⟩ := exists_fresh_packing L (Bits (2 ^ l)) cS
   obtain ⟨Q, q, -⟩ := exists_packed φ

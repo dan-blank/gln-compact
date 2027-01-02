@@ -58,7 +58,6 @@ theorem absValueProduct_key (zg : GoodLayerClassesUnramified) (df : Decompositio
   choose c2 c20 vw' using fun i => part26_lemma7 X hl.ne_zero (cs0 i) (hcs i)
   obtain ⟨w, hw⟩ : ∃ w : Fin (2 * (V.toSubgroup.index * (X.g - 1) + 1)) → X.T.KK, ∀ i, w i = c2 i • w₀ i := ⟨_, fun _ => rfl⟩
   have vw : ∀ i, X.v (w i) = 1 := fun i => by rw [hw]; exact vw' i
-  have w0 : ∀ i, w i ≠ 0 := fun i => hw i ▸ smul_ne_zero (c20 i) (w00 i)
   have ew : ∀ i (d : V.toSubgroup), X.T.af d (w i) = χs i d • w i := fun i d => by rw [hw, part26_lemma12, ew₀, smul_comm]
   obtain ⟨z1, z2⟩ := zg p X.T.KK X.v X.D (fx (Qb p) X.T.af V.toSubgroup) X.odd na X.gd.2.1 _ X.x kV.2.2.1 kV.2.2.2.1 X.gd.2.2.1 gdV l
     (fun f => X.v f = 1 ∧ ∀ W, CurveTowers.G.IsSpecialFibrePoint₂ p X.v W → ∃ u ∈ fx (Qb p) X.T.af V.toSubgroup, W.valuation f = W.valuation u ^ l) hl ne fun _ => Iff.rfl

@@ -67,8 +67,7 @@ theorem pderiv_prod_one_add (a : Fin M) (s : Finset (Fin M)) :
     by_cases hab : a = b
     · subst hab
       simp [hb, pderiv_X, Finset.erase_insert hb]
-    · have : a ∈ insert b s ↔ a ∈ s := by simp [hab]
-      have e : pderiv a (1 + X b : MvPolynomial (Fin M) R) = 0 := by simp [pderiv_X, Ne.symm hab]
+    · have e : pderiv a (1 + X b : MvPolynomial (Fin M) R) = 0 := by simp [pderiv_X, Ne.symm hab]
       rw [e, zero_mul, zero_add]
       by_cases has : a ∈ s
       · rw [if_pos has, if_pos (Finset.mem_insert_of_mem has), Finset.erase_insert_of_ne (Ne.symm hab),

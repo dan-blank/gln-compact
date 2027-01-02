@@ -183,7 +183,6 @@ lemma norm_dotProductLinearForm_le (t : Fin g → ℝ) : ‖dotProductLinearForm
 
 lemma gaussian_exponent_add_abs_le {H K s : ℝ} (hH : 0 < H) :
     -(Real.pi * s ^ 2 / H) + K * |s| ≤ -(Real.pi * s ^ 2 / (2 * H)) + K ^ 2 * H / (2 * Real.pi) := by
-  have hpi := Real.pi_pos
   have key : Real.pi * s ^ 2 / (2 * H) + K ^ 2 * H / (2 * Real.pi) - K * |s|
       = (Real.pi * |s| - K * H) ^ 2 / (2 * Real.pi * H) := by
     rw [← sq_abs s]; field_simp; ring
@@ -263,7 +262,6 @@ theorem holomorphicTheta_differentiable (h : Sieg Z) (y) : Differentiable ℂ (h
           gaussianWeightOneVariable (2 * H) (fs y i) (l i)) := by
     intro l v hv
     have hL := norm_dotProductLinearForm_le (shiftedIntegerVector l (fs y))
-    have hS0 : 0 ≤ ∑ i, |shiftedIntegerVector l (fs y) i| := Finset.sum_nonneg fun i _ => abs_nonneg _
     rw [norm_smul, norm_smul, norm_smul, hpi, h2n]
     calc ‖F l v‖ * (Real.pi * (2 * ‖dotProductLinearForm₂ (rc (shiftedIntegerVector l (fs y)))‖))
         ≤ ‖F l v‖ * (Real.pi * (2 * (1 + ∑ i, |shiftedIntegerVector l (fs y) i|))) := by

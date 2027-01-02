@@ -258,7 +258,6 @@ theorem blockElement_eq_mul_lower (h : n ≤ m) (g : GL (Fin n) A) (x : Fin j �
     split_ifs <;> first | omega | simp)
 theorem weylElement_eq_inv_permGL (h : n ≤ m) : wm A m n = (permGL _ (sg h))⁻¹ := toGL_eq' (Matrix.ext fun a b => by
   have := a.2
-  have := b.2
   rw [← mul_one (permGL _ _)⁻¹, permGL_inv_mul]
   simp only [Units.val_one, one_apply, Fin.ext_iff, tailReversal_val, of_apply]
   split_ifs <;> first | rfl | omega)
@@ -340,7 +339,6 @@ theorem lw_single_apply (h : n ≤ m) (k : Fin j) (s : Fin n → A) (a b) : (lw 
 theorem comm (h : n ≤ m) (k : Fin j) {c : Fin m} (hc : c.val = n + k + 1) (s t : Fin n → A) :
     lw h (of (Pi.single k s : Fin j → Fin n → A)) * yk c t =
       xk c.2 (Pi.single ⟨n + k, by omega⟩ (s ⬝ᵥ t)) * (yk c t * lw h (of (Pi.single k s : Fin j → Fin n → A))) := by
-  have := c.2
   let r : Fin m := ⟨n + k, by omega⟩
   have e1 : (lw h (of (Pi.single k s : Fin j → Fin n → A))).val = 1 + vecMulVec (Pi.single r 1) (LeadingInclusionMatrix A m n *ᵥ s) :=
     Matrix.ext fun a b => by
@@ -488,7 +486,6 @@ theorem step_norm (hv : v ∉ T) {B φ l} (h : Exp v (W v) B φ l) :
     ∫⁻ g, ‖ker a W (insert v T) g‖ₑ ∂μ ≤ ENNReal.ofReal B * ∫⁻ g, ‖ker a W T g‖ₑ ∂μ := by
   obtain ⟨ι, _, c, r, h1, h2, h3, -⟩ := h
   refine (lintegral_mono fun g => (ker_step hv h1 g).tsum_eq ▸ enorm_tsum_le_tsum_enorm).trans ?_
-  have m := (measurable_kernel_of_continuous ha hW T).enorm
   rw [lintegral_tsum (f := fun i g => ‖c i * ker a W T ((finitePlaceEmbeddingGL v (r i))⁻¹ * g)‖ₑ) fun i =>
     (((measurable_kernel_of_continuous ha hW T).comp (measurable_const_mul _)).const_mul _).enorm.aemeasurable]
   have e (i) : ∫⁻ g, ‖c i * ker a W T ((finitePlaceEmbeddingGL v (r i))⁻¹ * g)‖ₑ ∂μ = ‖c i‖ₑ * ∫⁻ g, ‖ker a W T g‖ₑ ∂μ := by

@@ -52,7 +52,6 @@ theorem anti (a : AutomorphicRepresentationsGL.CP E → ℤ) (k : AutomorphicRep
   intro i j hij
   have h1 : (0 : ℤ) ≤ (k (pl τ) : ℤ) - 1 := by have := hk (pl τ); omega
   have hij' : (i : ℕ) ≤ (j : ℕ) := hij
-  have hj := j.2
   unfold wv
   split_ifs
   · have : ((k (pl τ) : ℤ) - 1) * (i : ℕ) ≤ ((k (pl τ) : ℤ) - 1) * (j : ℕ) :=

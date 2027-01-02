@@ -42,7 +42,6 @@ theorem scale {b : τ → L} {N D E : ℕ} {B W : ℝ} (hN : 0 < N) (hW : 1 ≤ 
 
 theorem hs_root' {ν : ℤ} (hν : ν ≠ 0) {V : L} {c : ℕ → L} {d D : ℕ} {B : ℝ} (hB : 1 ≤ B) (hc : ∀ k, HasPolyHouseBound T (c k) D B)
     (h : ∑ k ∈ Finset.range d, c k * V ^ k + ν * V ^ d = 0) : HasPolyHouseBound T (ν.natAbs * V) D (ν.natAbs * (d * B)) := by
-  have n0 : (ν : L) ≠ 0 := Int.cast_ne_zero.2 hν
   have h1 : ν * V ∈ AZ T := mem_integralClosureInt.2 fun O hO => by
     rcases O.mem_or_inv_mem V with l | l
     · exact mul_mem (intCast_mem _ _) l

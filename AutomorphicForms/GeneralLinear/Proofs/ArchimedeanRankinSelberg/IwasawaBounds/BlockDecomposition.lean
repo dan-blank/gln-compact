@@ -39,7 +39,7 @@ theorem main : ArchimedeanWhittakerIntegrals.LowerTriangularMinorBound → Archi
   set X : GL (Fin n) 𝕜 := sg n ^ r * hY (dg t) Y * (sg n ^ r)⁻¹ with hX
   have hent := hxs 𝕜 n r hr (dg t) Y
   rw [← hX] at hent
-  let x : Fin n → 𝕜ˣ := fun l => if h : n - r ≤ l.val then t ⟨l.val - (n - r), by have := l.isLt; omega⟩ else 1
+  let x : Fin n → 𝕜ˣ := fun l => if h : n - r ≤ l.val then t ⟨l.val - (n - r), by omega⟩ else 1
   have S : TorusHeightSetup (n - r) X y o x τ ρ := by
     refine ⟨by omega, hy, ho, heq, hρ, hst, fun a => ?_, fun a b hab h => ?_, fun l hl => dif_neg (by omega)⟩
     · rw [hent]
@@ -68,10 +68,9 @@ theorem main : ArchimedeanWhittakerIntegrals.LowerTriangularMinorBound → Archi
     rw [hc1, he1, mul_pow, ← pow_mul]; push_cast; ring
   rw [hHe] at hH
   have h2 := S.two hH
-  have hρ0 : 0 < ρ := by linarith
   refine ⟨fun i _ => ?_, fun i j hij => ?_, fun a k => ?_, ?_⟩
-  · have h3 := (h2 ⟨n - r + i.val, by have := i.isLt; omega⟩).1
-    have h4 := S.inv_le hB ⟨n - r + i.val, by have := i.isLt; omega⟩
+  · have h3 := (h2 ⟨n - r + i.val, by omega⟩).1
+    have h4 := S.inv_le hB ⟨n - r + i.val, by omega⟩
     rw [hxt] at h3
     have ht : 0 < ‖(t i).val‖ := norm_pos_iff.2 (t i).ne_zero
     have hτ : 0 < ‖(τ ⟨n - r + i.val, by have := i.isLt; omega⟩).val‖ := norm_pos_iff.2 (τ _).ne_zero

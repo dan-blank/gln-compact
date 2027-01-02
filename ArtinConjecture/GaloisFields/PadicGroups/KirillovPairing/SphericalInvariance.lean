@@ -33,7 +33,7 @@ theorem d1_diag {K : Type} [Field K] {m : ℕ} (d : Fin m → K) :
   ext i j
   refine Fin.lastCases ?_ (fun i => ?_) i <;> refine Fin.lastCases ?_ (fun j => ?_) j <;>
     simp [QL.d1, diagonal, Fin.ext_iff] <;>
-    intro h <;> exact absurd h (by have := i.isLt; omega)
+    intro h <;> exact absurd h (by omega)
 
 
 theorem mul_scalarMatrix_comm₂ {m : ℕ} (ϖ : x.Kˣ) (g : x.G (m + 1)) : g * RamanujanSelberg.blockScalarDiagonal (m + 1) ϖ = RamanujanSelberg.blockScalarDiagonal (m + 1) ϖ * g := by

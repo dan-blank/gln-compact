@@ -13,8 +13,7 @@ theorem h_anti {i j : Fin C.N} (h : i < j) : C.h j + 2 ≤ C.h i := by
   have hp := C.B.seven_le
   have := Nat.le_of_dvd C.κ_pos C.dvd_κ
   have : 1 ≤ p ^ 2 - 1 := by have : 7 ≤ p ^ 2 := hp.trans (Nat.le_self_pow two_ne_zero p); omega
-  have k2 : (2 : ℤ) ≤ C.κ := by omega
-  have d : (1 : ℤ) ≤ (j.val : ℤ) - i.val := by have : i.val < j.val := h; omega
+  have d : (1 : ℤ) ≤ (j.val : ℤ) - i.val := by omega
   simp only [ArtinAllFields.EF.Const.h]
   nlinarith
 
@@ -129,7 +128,6 @@ theorem sum_lt (hw : 0 < w) (T : Finset (Fin C.N)) (t1 : T.card < C.N) :
     have := Finset.sum_pos hF ne
     linarith
   · rw [if_neg hl]
-    have : (0 : ℤ) < w := by exact_mod_cast hw
     linarith
 
 theorem unbroken (G : Good (n := 2 * C.b) C.h χ u w V) (hw : 0 < w) (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦]

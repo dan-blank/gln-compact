@@ -158,7 +158,7 @@ theorem norm_mul_plog_sub_le_sq (hp3 : 3 ≤ p) (u : ℤ_[p]ˣ) :
   have ht : ‖t‖ ≤ (p : ℝ)⁻¹ := fermatZ u
   have ht1 : ‖t‖ ≤ 1 := ht.trans (inv_le_one_of_one_le₀ (by exact_mod_cast (Fact.out : p.Prime).one_lt.le))
   have hw : x ^ (p - 1) = 1 + t := by rw [htdef]; ring
-  have hp1 : 0 < p - 1 := by have := (Fact.out : p.Prime).two_le; omega
+  have hp1 : 0 < p - 1 := by omega
   set q : ℕ → ℕ := fun n => n.factorial / (p - 1) with hqdef
   have hfq : ∀ n ≥ p - 1, n.factorial = (p - 1) * q n := fun n hn =>
     (Nat.mul_div_cancel' (Nat.dvd_factorial hp1 hn)).symm

@@ -108,7 +108,7 @@ theorem sum_mul_eq_sum_length_three (t y : W0 R 4 → ℂ_[p]) (ht : ∀ w : W0 
     · rw [hy w h, mul_zero]
     · obtain ⟨a, b, c, e⟩ := List.length_eq_three.1 h
       exact absurd ⟨((a, b), c), Subtype.ext e.symm⟩ hw
-    · rw [ht w (by have := w.2; omega), zero_mul]
+    · rw [ht w (by omega), zero_mul]
 
 end
 end AbsoluteGrothendieck.SenOperatorTraceBound.PrimitiveSeriesAlgebra

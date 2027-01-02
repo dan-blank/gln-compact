@@ -262,7 +262,6 @@ theorem hp.tyC {l n e : ℕ} [Fact l.Prime] {K : Fld} {ι : Ql l ≃+* ℂ} {R :
   have hM : IsHom (loc K P) M := fun a ha b hb => by simp only [M, genH a ha b hb]; group
   obtain ⟨irrM, -⟩ := kf.mono_irr hM hg0L hφL (fun j => c j g0) cinj s (hYc g0 hg0)
     (by rw [hYc _ hτ0]; congr 1; funext j; exact rel j) hcyc
-  have irrG : Irr (loc K P) (gen R) := irrM.iso ⟨Y⁻¹, fun g _ => by simp only [M]; group⟩
   have cpow : ∀ j, ∀ τ ∈ Ine P ⊓ Gal K, c j τ ^ e = 1 := fun j τ hτ => by
     simp only [c, hκ]
     rw [← map_pow, ← Units.val_pow_eq_pow_val, ← pow_mul, mul_comm, pow_mul, ht.2.2.1 τ hτ, one_pow,

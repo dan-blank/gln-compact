@@ -12,7 +12,7 @@ variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algeb
 theorem outer_int (Q : QS G) {t : ℕ} (ht : t = 1) (f : (QL.Tri t → Q.x.K) → ℂ) :
     ∫ U, f U ∂(Measure.pi fun _ => Q.splitQuotientMeasure) = f (fun _ => 0) := by
   subst ht
-  have : IsEmpty (QL.Tri 1) := ⟨fun p => by have := p.2; omega⟩
+  have : IsEmpty (QL.Tri 1) := ⟨fun p => by omega⟩
   rw [Measure.pi_of_empty (fun _ => Q.splitQuotientMeasure) (fun _ => 0)]
   have e : ∀ U : QL.Tri 1 → Q.x.K, f U = f (fun _ => 0) := fun U => congrArg f (Subsingleton.elim _ _)
   simp only [e, integral_const]
@@ -27,7 +27,7 @@ theorem emb_one (Q : QS G) {t r : ℕ} (ht : t = 1) (U : QL.Tri t → Q.x.K) :
 
 theorem unitriangularChar_eq_one_of_size_one (Q : QS G) {t : ℕ} (ht : t = 1) (U : QL.Tri t → Q.x.K) : Q.splitUnipotentCharacter U = 1 := by
   subst ht
-  have : IsEmpty (QL.Tri 1) := ⟨fun p => by have := p.2; omega⟩
+  have : IsEmpty (QL.Tri 1) := ⟨fun p => by omega⟩
   simp [QS.splitUnipotentCharacter]
 
 theorem split_orbital_eq_integral_factoredOrbitalMeasure (Q : QS G) {n r j : ℕ} (h : j + r ≤ n) (Ψ : Matrix (Fin n) (Fin n) Q.x.K → ℂ)

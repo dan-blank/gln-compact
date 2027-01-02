@@ -1019,8 +1019,6 @@ theorem solution
         apply (σ t).injective
         rw [RingEquiv.apply_symm_apply, Algebra.smul_def, map_mul, hσalg, RingEquiv.apply_symm_apply]
         rfl }
-  have hψ : ∀ (t : 𝒲.Idx 0) (x : (OModulePresheaf.unit (p₁ ≫ fk)).cochain (𝒲.comap bk) 0),
-      ψ t x = -(σ t).symm (x t) := fun t x => rfl
 
   let D : ∀ t : 𝒲.Idx 0, letI := algebraOfHom fk Ue; letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter t)
       ↥(Algebra.PointDerivations (ResidueField T') Γ(Ak, Ue)

@@ -55,7 +55,6 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.AllIdeleLogNormPropertie
   have hrep' : ∀ ξ : NonzeroVector k (p + 1), lastRow₄ (rep ξ.1) = ξ.1 := fun ξ => (hrep k (p + 1) (p + 1) le_rfl hm0).1 ξ.1 ξ.2
   obtain ⟨N, B, σ, hB, hσ, ht⟩ := tail ho hi hi0
   set K : ℝ := cR k (p + 1) ^ N with hK
-  have hK0 : 0 ≤ K := by positivity
   refine ⟨N, max (B * K * Real.exp σ) (σ * ((p : ℝ) + 1)), fun M x hM hx => ?_⟩
   have hlM : ln M ≤ 0 := by
     have := hl.le M 1 ⟨by rw [hM.1]; exact norm_one_archimedean_le_one₂, hM.2.1⟩

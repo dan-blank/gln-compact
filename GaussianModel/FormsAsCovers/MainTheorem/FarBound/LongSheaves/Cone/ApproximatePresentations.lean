@@ -33,12 +33,10 @@ theorem Near.mono (h : Near G e U V U' V') (l : e ≤ f) : Near G f U V U' V' :=
 theorem Near.of (a : G U U' ≤ e) (b : G U' U ≤ e) (c : G V V' ≤ e) (d : G V' V ≤ e) : Near G e U V U' V' := ⟨a, c, (G.anti_right le_sup_left).trans b, (G.mono_left inf_le_right).trans d⟩
 
 theorem Near.trans (a : Near G e U V U' V') (b : Near G f U' V' U'' V'') : Near G (2 * (e + f)) U V U'' V'' :=
-  have := e.coe_nonneg; have := f.coe_nonneg
   ⟨worse (via a.hi b.hi), worse (via a.lo b.lo), worse (via b.onto (via (via_sup (via a.onto (via_sup (via_le le_rfl) b.lo)) (via_le le_rfl)) (via_le (sup_right_idem ..).le))),
     worse (via (via (via_le (le_inf inf_le_left le_rfl)) (via_inf (via_le le_rfl) (via (via_inf a.hi (via_le le_rfl)) b.inj))) a.inj)⟩
 
 theorem Near.right (a : Near G e U V U' V') (b : Near G e U V U'' V'') (hi : G U' U'' ≤ e) (lo : G V' V'' ≤ e) : Near G (4 * e) U' V' U'' V'' :=
-  have := e.coe_nonneg
   ⟨worse hi, worse lo, worse (via b.onto (via_sup a.hi (via_le le_rfl))), worse (via (via_inf (via a.onto (via_sup (via_le le_rfl) ((G.self_inf ..).trans_le lo))) (via_le le_rfl))
     (via (via_le (by rw [inf_comm U, inf_sup_assoc_of_le _ inf_le_right, inf_comm])) (via (via_sup (via b.inj a.lo) (via_le (inf_le_left (b := V'')))) (via_le (sup_idem _).le))))⟩
 
@@ -82,7 +80,6 @@ theorem Low.fills (k : m.Low C Z) (h : m.Like Z U) (full : V ∈ m.full) (large 
 theorem near (a : m.Low C Γ) (b : m.Low C Z) (c : m.Low C Γ') (u : m.Like Γ U) (v : m.Like Z V) (u' : m.Like Γ' U') (v' : m.Like Z' V') (le : Z.1 ≤ Γ.1) (le' : Z'.2 ≤ Γ'.2)
     (first : Near G y Γ.1 Z.1 Γ'.1 Z'.1) (last : Near G y Γ.2 Z.2 Γ'.2 Z'.2) : Near G ((6 + 9 * C) * (μ * y)) (m.row U) (m.row V) (m.row U') (m.row V') := by
   have more : (2 + 5 * C) * (μ * y) ≤ (6 + 9 * C) * (μ * y) := by gcongr <;> norm_num
-  have := y.coe_nonneg
   refine ⟨worse (a.fills u u'.full (worse (via first.hi u'.large))) more, worse (b.fills v v'.full (worse (via first.lo v'.large))) more,
     worse ((G.anti_right (m.row.map_sup' U V').le).trans <| c.fills u' (m.full.sup_mem u.full v'.full) (worse (via first.onto (via_sup u.large v'.large)))) more, ?_⟩
   have mono := OrderHomClass.mono m.row

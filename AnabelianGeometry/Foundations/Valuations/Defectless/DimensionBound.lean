@@ -66,15 +66,11 @@ theorem residueRiemannRochBound_holds : ResidueRiemannRochBound := by
   have hdegE : HDiv.deg E = k * (Module.finrank κ⟮M.red i M.t⟯ (M.Fb i) : ℤ) := by
     rw [hE, deg_smul_poleDivisor hdeg1, ← hdp]
   have hf1 := one_le_residueDegree M i
-  have hkz : (2 * g : ℤ) ≤ k := by exact_mod_cast hk2
-  have hf1z : (1 : ℤ) ≤ Module.finrank κ⟮M.red i M.t⟯ (M.Fb i) := by exact_mod_cast hf1
   have hRR := PadicSections.K.riemann_roch_large_degree κ (M.Fb i) hF g hg E (by rw [hdegE]; nlinarith)
   have hmono := Submodule.finrank_mono hsub
-  have hmz : (Module.finrank κ (Submodule.span κ {h | MemResiduePoleSpace M i k h}) : ℤ) ≤
-      Module.finrank κ (LSp E) := by exact_mod_cast hmono
   have : (Module.finrank κ (Submodule.span κ {h | MemResiduePoleSpace M i k h}) : ℤ) ≤
       k * Module.finrank κ⟮M.red i M.t⟯ (M.Fb i) + 1 := by
-    rw [hRR, hdegE] at hmz; linarith
+    linarith
   exact_mod_cast this
 
 end PadicSections.G.LocalCurveModels

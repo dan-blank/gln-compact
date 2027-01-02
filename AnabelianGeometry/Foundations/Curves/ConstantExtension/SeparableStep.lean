@@ -84,7 +84,6 @@ theorem sep_step (x : F) (hsep : Algebra.IsSeparable (IntermediateField.adjoin �
   set E := IntermediateField.adjoin κ {x}
   set t := algebraMap F L x - algebraMap K L (ι x)
   set M := minpoly E z
-  have hzi : IsIntegral E z := (Algebra.IsSeparable.isSeparable E z).isIntegral
   have hM0 : aeval z M = 0 := minpoly.aeval E z
   have hMs : M.Separable := Algebra.IsSeparable.isSeparable E z
   let ιE : E →+* K := (ι : F →+* K).comp (algebraMap E F)

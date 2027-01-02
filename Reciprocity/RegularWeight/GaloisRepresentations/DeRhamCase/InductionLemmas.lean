@@ -1849,9 +1849,6 @@ theorem abs_sub_le_of_mem_symmetricPowerWeights {k : ℕ} {a b y y' : ℤ} (hy :
 
 theorem abs_le_of_mem_symmetricPowerWeights {k : ℕ} {a b y : ℤ} (hy : y ∈ symPowerWeights k a b) : |y| ≤ k * (|a| + |b|) := by
   obtain ⟨i, hi, rfl⟩ := exists_eq_of_mem_symmetricPowerWeights hy
-  have h1 : (0 : ℤ) ≤ (k : ℤ) - i := by omega
-  have h0 : (0 : ℤ) ≤ (i : ℤ) := by positivity
-  have h2 : (i : ℤ) ≤ k := by exact_mod_cast hi
   rw [abs_le]
   constructor <;> nlinarith [abs_nonneg a, abs_nonneg b, neg_abs_le a, neg_abs_le b, le_abs_self a, le_abs_self b]
 

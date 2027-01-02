@@ -26,7 +26,6 @@ theorem main : AdelicAnalysis.St_dif → GammaMultiplicativity.ExistsUnramifiedO
       rw [← norm_mul, ← map_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one, map_one, norm_one]
     have m4 : ‖pv u D₀.val‖ = 1 := by
       have p1 := norm_nonneg (pv u D₀.val)
-      have p2 := norm_nonneg (pv u (D₀⁻¹).val)
       nlinarith
     rw [map_one, map_one, norm_one, ← hU.2 D hD u hu, hU.2 D₀ hD₀ u hu, m4]
   · intro u hu

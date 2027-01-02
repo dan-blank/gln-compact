@@ -74,8 +74,7 @@ theorem resRC_weight_one_block (c : ℤ × ℂ) (e : ℕ) :
   rcases lt_trichotomy c.1 0 with q | q | q
   · have : ¬ 0 < c.1.toNat := by omega
     simp [wt1, this, q.ne, q.not_gt, AutomorphicRepresentationsGL.restrictRealParameterToComplex]
-  · have : ¬ 0 < c.1.toNat := by omega
-    simp [wt1, this, q, AutomorphicRepresentationsGL.restrictRealParameterToComplex, Complex.re_add_im]
+  · simp [wt1, q, AutomorphicRepresentationsGL.restrictRealParameterToComplex, Complex.re_add_im]
     exact Prod.ext q.symm rfl
   · have h0 : 0 < c.1.toNat := by omega
     have hk : ((c.1.toNat : ℕ) : ℤ) = c.1 := by omega
@@ -125,10 +124,9 @@ theorem class_traceReal_of_isR {P : Multiset (SymmetricPowerDeduction.RI × ℝ)
     · have : ¬ 0 < (l i).toNat := by omega
       rw [coord_zero hw ((hw i).flip hj) (by intro p; have := congr_arg Prod.fst p; simp at this; omega)]
       simp [wt1, this, q.ne]
-    · have : ¬ 0 < (l i).toNat := by omega
-      have hn : ‖x.1.val‖ = ‖(z : ℂ)‖ := by rw [hz, Units.val_mul, norm_mul, norm_complexUnitToQuat, norm_j, mul_one]
+    · have hn : ‖x.1.val‖ = ‖(z : ℂ)‖ := by rw [hz, Units.val_mul, norm_mul, norm_complexUnitToQuat, norm_j, mul_one]
       rw [he i q, map_smul]
-      simp only [wt1, this, q, dite_false, if_true]
+      simp only [wt1, q, dite_false, if_true]
       rcases Nat.even_or_odd (e i) with p | p
       · simp [p.neg_one_pow, Nat.not_odd_iff_even.2 p, ArchimedeanLanglandsParameter.complexQuasiCharacter, hn, Complex.re_add_im]
       · simp [p.neg_one_pow, p, ArchimedeanLanglandsParameter.complexQuasiCharacter, hn, Complex.re_add_im]

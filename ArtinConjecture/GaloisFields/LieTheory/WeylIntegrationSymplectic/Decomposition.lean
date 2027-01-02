@@ -46,7 +46,6 @@ theorem decomp {d : ℕ} {F : grp n False → ℂ} (hF : F ∈ WeightFiltrationS
     refine ⟨x.1 1, ?_⟩
     apply Subtype.ext; funext g
     simp [hone, ker_const μ x.2 hL g]
-  have hint1 : ∫ g, (1 : ℂ) ∂μ = 1 := by simp
   have hRK : R ⊓ K = ⊥ := by
     rw [eq_bot_iff]; intro y hy
     obtain ⟨hyR, hyK⟩ := Submodule.mem_inf.1 hy

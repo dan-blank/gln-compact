@@ -30,7 +30,6 @@ lemma shearTerm_eq_of_eq_lower_height {N : ℕ} (γ : AdelicUpperUnipotent k N) 
     · rw [mT_apply_tri x ⟨(l, j), hlj⟩, mT_apply_tri x' ⟨(l, j), hlj⟩]
       apply h
       simp only [ht]
-      have : i.val < l.val := hl'
       omega
     · subst hlj; simp [mT]
     · have h2 : ¬ l < j := fun h' => lt_asymm h' hlj

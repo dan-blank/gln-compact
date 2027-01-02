@@ -41,7 +41,6 @@ theorem dvd_lineOrd_of_unramified (χ : RatFuncAbsGaloisGroup p →* Multiplicat
     {F : RatFunc (Qb p)} (hF : algebraMap (RatFunc (Qb p)) (RatFuncAlgClosure p) F = r ^ p) :
     (p : ℤ) ∣ lineOrd p a F := by
   by_contra hm
-  have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   obtain ⟨O, hO⟩ := exists_place_over_point_of_line p a
   by_cases hall : ∀ γ : RatFuncAbsGaloisGroup p, χ γ = 1
   · have hfix : ∀ γ : RatFuncAbsGaloisGroup p, γ r = r := fun γ => by

@@ -94,7 +94,6 @@ theorem res_aux {x : L} (hx : NN 𝕂 x ≤ 1) (n : ℕ) (p : k[X]) (hp : p.Moni
     by_cases h1 : NN 𝕂 (x - algebraMap k L r) < 1
     · exact ⟨r, h1⟩
     · refine ih q hq (by omega) ?_
-      have h1 : 1 ≤ NN 𝕂 (x - algebraMap k L r) := not_lt.1 h1
       nlinarith [extensionSpectralNorm_nonneg (𝕂 := 𝕂) (aeval x q)]
 
 theorem resid (p2 : ∀ f : 𝕂, ‖f‖ ≤ 1 → ∃ c : k, ‖f - algebraMap k 𝕂 c‖ < 1) {x : L} (hx : NN 𝕂 x ≤ 1) :
@@ -341,7 +340,6 @@ def LaurentValuationRing (k : Type*) [Field k] : ValuationSubring (LaurentSeries
     have h2 : (x⁻¹).orderTop < 0 := not_le.1 h.2
     have h3 : (x * x⁻¹).orderTop = 0 := by rw [mul_inv_cancel₀ hx]; simp
     rw [orderTop_mul] at h3
-    have h4 : 0 ≤ x.order ∨ x.order < 0 := le_or_gt _ _
     have hxi : x⁻¹ ≠ 0 := inv_ne_zero hx
     rw [← order_eq_orderTop_of_ne_zero hx, ← order_eq_orderTop_of_ne_zero hxi] at h3
     rw [← order_eq_orderTop_of_ne_zero hx] at h1
@@ -385,7 +383,6 @@ theorem orderTop_dL {f : LaurentSeries k} (hf : f ≠ 0) (h0 : f.order ≠ 0) :
   refine orderTop_eq_of_le (by simpa using hc) ?_
   intro g hg
   by_contra hlt
-  have hlt : g < f.order - 1 := not_le.1 hlt
   have : (dL f).coeff g = 0 := by
     rw [coeff_dL, coeff_eq_zero_of_lt_order (by omega), mul_zero]
   exact (HahnSeries.mem_support _ _).1 hg this
@@ -1521,7 +1518,6 @@ theorem exLoc (p1 : ∀ c : k, ‖algebraMap k 𝕂 c‖ ≤ 1)
   haveI : IsScalarTower (RatFunc k) Ω (AlgebraicClosure 𝕂) := .of_algebraMap_eq' j.comp_algebraMap.symm
   haveI : CharZero 𝕂 := charZero_of_injective_algebraMap (algebraMap k 𝕂).injective
   haveI : IsGalois 𝕂 (AlgebraicClosure 𝕂) := IsAlgClosure.isGalois 𝕂 _
-  have hjw : ∀ e : Ω, algebraMap Ω (AlgebraicClosure 𝕂) e = j e := fun _ => rfl
   have hbot : ∀ e : E, ∃ f : 𝕂, algebraMap 𝕂 (AlgebraicClosure 𝕂) f = algebraMap Ω _ (e : Ω) := by
     intro e
     exact (InfiniteGalois.mem_range_algebraMap_iff_fixed (k := 𝕂) (K := AlgebraicClosure 𝕂)

@@ -94,7 +94,6 @@ private lemma star_potential_le {x A m u c t : ℕ} {δ y Ψ Φ nX : ℝ} (hδ0 
     x * m * ((1 + δ) * (Ψ / 640) + c * x + c * y) ≤ (1 - δ) * Φ + t * nX ^ 2 := by
   have hX : 0 ≤ nX := hy0.trans hy
   have ht' : (u + 2 * (m * c) : ℝ) ≤ t := by exact_mod_cast ht
-  have pos : 0 ≤ 1 - 4 * δ := by linarith
   have once : (1 - 4 * δ) * (1 + δ) ≤ 1 := by nlinarith
   have twice : (1 - 4 * δ) * (1 + δ) * (1 + δ) ≤ 1 - δ := by nlinarith [mul_nonneg hδ0 (mul_nonneg hδ0 hδ0)]
   have main : x * m * ((1 + δ) * (Ψ / 640)) ≤ (1 - δ) * Φ + u * nX ^ 2 :=

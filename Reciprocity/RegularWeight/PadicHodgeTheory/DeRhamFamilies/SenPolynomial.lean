@@ -257,7 +257,6 @@ theorem char_one {Y : Subgroup (Γ p)} (hY : IsOpen (Y : Set (Γ p))) {f : Γ p 
   have z : ‖f g - 1‖ ≤ 0 := by
     by_contra q
     have q' : 0 < ‖f g - 1‖ := not_le.1 q
-    have L := norm_nonneg (chC g - 1)
     have := key (‖f g - 1‖ / (2 * (‖chC g - 1‖ + 1))) (by positivity)
     have e : ‖f g - 1‖ / (2 * (‖chC g - 1‖ + 1)) * ‖chC g - 1‖ ≤ ‖f g - 1‖ / 2 := by
       rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
@@ -530,7 +529,6 @@ theorem law_hodgeBasis_of_isSen (hC : NormalisedTracesExist p) (H : Subgroup (Γ
       have := a g hg.1 l l
       simpa [hD] using this
     obtain ⟨U₁, o₁, a₁⟩ := ha 1 one_pos
-    have hp : (1 : ℝ) < p := CyclotomicGenerator.one_lt_p
     have z2 : ∀ g ∈ CyclotomicLevelSubgroup₂ p 2, ‖chC g - 1‖ ≤ (p : ℝ)⁻¹ ^ 2 := fun g hg => by
       rw [norm_cyclotomicComplex_sub_one]
       have e : (p : ℝ) ^ (-((2 : ℕ) : ℤ)) = (p : ℝ)⁻¹ ^ 2 := by rw [_root_.zpow_neg, zpow_natCast, inv_pow]

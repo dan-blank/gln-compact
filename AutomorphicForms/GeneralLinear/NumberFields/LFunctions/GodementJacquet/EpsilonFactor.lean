@@ -76,7 +76,6 @@ theorem s_epsilon (K : Type) [Field K] [NumberField K] [AdeleTopologyProperties 
           rfl, fun s => ?_⟩
       have h := dg x hx Φ hΦ F G hF hG s
       have x0 := zpow_ne_zero N (residueCpow_ne_zero (v := v) s)
-      have x1 := zpow_ne_zero N u0
       have k1 := ofReal_ne_zero.2 k0.ne'
       have sp : qs v (s - 1 / 2) = qs v s / qs v (1 / 2) := by rw [residueCpow_eq_exp, residueCpow_eq_exp, residueCpow_eq_exp, ← exp_sub]; congr 1; ring
       rw [hr, hN, _root_.zpow_neg, ofReal_mul, ofReal_zpow, ur] at h

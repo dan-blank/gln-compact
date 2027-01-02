@@ -56,7 +56,6 @@ theorem num_bd {A K₁ B' Lv C₁ Xl len Tv e N OD Ob M : ℝ} (hC₁ : 1 ≤ C�
   have hTe1 : 1 ≤ Tv ^ e := Real.one_le_rpow hTv he
   have hTv0 : 0 < Tv := by linarith
   have hC0 : 0 < C₁ := by linarith
-  have hl0 : 0 < len := by linarith
   have hX0 : 0 < Xl := by linarith
   have hyinv : max 1 (C₁ * len * Tv ^ (-e))⁻¹ ≤ Xl ^ N := by
     apply max_le (le_trans hTe1 hTe)
@@ -126,25 +125,19 @@ theorem slice_bd {ν : ENNReal} {Cr Ca C B' Lv m Q M O₁ OD : ℝ} {L' rf nf : 
   have hX3 : (Lv * m) ^ (O₁ * Ca) * (Lv * m) ^ O₁ ≤ (Lv * m) ^ OD := by
     rw [← Real.rpow_add hPpos]; exact Real.rpow_le_rpow_of_exponent_le hP hOD
   have hB0 : 0 ≤ C * B' * (Lv * m) ^ O₁ * Q ^ (-M) := by
-    have := Real.rpow_pos_of_pos hQ (-M)
-    have := Real.rpow_pos_of_pos hPpos O₁
-    have : 0 ≤ B' := by linarith
     positivity
   have h12 : Cr * (L' : ℝ) ^ Cr ≤ (Ca + 1) * ((|C| + 1) ^ Ca * (Lv * m) ^ (O₁ * Ca)) :=
     hX1.trans (mul_le_mul_of_nonneg_left hX2 hCa1.le)
-  have hQM : 0 < Q ^ (-M) := Real.rpow_pos_of_pos hQ _
   have hmain : Cr * (L' : ℝ) ^ Cr * (C * B' * (Lv * m) ^ O₁ * Q ^ (-M)) ≤
       (Ca + 1) * (|C| + 1) ^ Ca * (|C| + 1) * B' * (Lv * m) ^ OD * Q ^ (-M) := by
     calc _ ≤ (Ca + 1) * ((|C| + 1) ^ Ca * (Lv * m) ^ (O₁ * Ca)) * (C * B' * (Lv * m) ^ O₁ * Q ^ (-M)) :=
           mul_le_mul_of_nonneg_right h12 hB0
       _ = ((Ca + 1) * (|C| + 1) ^ Ca * B' * Q ^ (-M)) * (C * ((Lv * m) ^ (O₁ * Ca) * (Lv * m) ^ O₁)) := by ring
       _ ≤ ((Ca + 1) * (|C| + 1) ^ Ca * B' * Q ^ (-M)) * ((|C| + 1) * (Lv * m) ^ OD) := by
-          apply mul_le_mul_of_nonneg_left _ (by have : 0 ≤ B' := by linarith
-                                                positivity)
+          apply mul_le_mul_of_nonneg_left _ (by positivity)
           exact mul_le_mul (by linarith [le_abs_self C]) hX3 (by positivity) hAC.le
       _ = _ := by ring
   have hY0 : 0 ≤ (Ca + 1) * (|C| + 1) ^ Ca * (|C| + 1) * B' * (Lv * m) ^ OD * Q ^ (-M) := by
-    have : 0 ≤ B' := by linarith
     positivity
   have hrf' : (rf.factorial : ℝ) ≤ (nf.factorial : ℝ) + 1 := by
     have : rf.factorial ≤ nf.factorial := Nat.factorial_le hrf

@@ -66,20 +66,6 @@ theorem arc_aux [IsDomain Λ] (h : Continues t j M w ω (a • θ) b) (hb : ∀ 
     rw [hy, mul_smul_comm, hv]
     simp only [Pi.one_apply, one_smul, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     ring
-  have low : ∀ n, ∀ χ ∈ 𝒯.hyp t C m, ∀ i < e, coeff i (Lf n (F n χ)) = 0 := by
-    intro n χ hχ i hi
-    obtain ⟨K0, hK0, hL0⟩ := exists_bound_linearMap_of_finiteAlgebra (coeff i ∘ₗ Lf n)
-    have hol : HolOn (𝒯.hyp t C m) fun χ => (coeff i ∘ₗ Lf n) (F n χ) := holOn_clm _ K0 hK0 hL0 (hF n).2.1
-    obtain ⟨b0, l0, c0, -, -, -, ev⟩ := ovθ n
-    refine Torus.eqOn_of_far (𝔈 := 𝔈) hol (Torus.holOn_const 0) ?_ hχ
-    filter_upwards [ev] with y hy
-    simp only [LinearMap.coe_comp, Function.comp_apply]
-    have mulq : ∀ W : (A n).A, q n (ι a) * W = q n (ι a * Lf n W) := fun W => by
-      rw [map_mul]; exact congrArg (q n (ι a) * ·) (q_lift (qs n) (qk n) W).symm
-    rw [hy, mulq]
-    change coeff i (lift (qs n) (qk n) (q n (ι a * Lf n _))) = 0
-    rw [lift_q, coeff_tr, hια, mul_assoc, coeff_X_pow_mul']
-    simp [show ¬ e ≤ i by omega]
   have qXle : ∀ {n n' : ℕ}, n ≤ n' → q n (X ^ (n' + 1)) = 0 := fun {n n'} hle => by
     rw [show n' + 1 = (n + 1) + (n' - n) by omega, pow_add, map_mul, qX, zero_mul]
   have compat : ∀ n n' (hle : n ≤ n'), ∀ χ ∈ 𝒯.hyp t C m,

@@ -60,8 +60,6 @@ theorem main_of_GE (hGE : GramEntryBoundStatement) : ArtinGalois.PW.FirstPartOfC
     have h2 : (s₀ ^ 10) ^ (1 / 10 : ℝ) = s₀ := by
       rw [← Real.rpow_natCast, ← Real.rpow_mul hs₀0.le]; norm_num
     rwa [h2] at h1
-  have hs6 : 6 ≤ s := le_trans hs₀6 hss₀
-  have hs0 : 0 < s := by linarith
   have hLm2 : Real.log T' ^ (-2 : ℝ) = 1 / s ^ 20 := by
     rw [← hLg, Real.rpow_neg hL0.le, show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, ← hsL,
       ← pow_mul, one_div]

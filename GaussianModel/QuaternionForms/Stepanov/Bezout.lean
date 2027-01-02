@@ -229,8 +229,7 @@ theorem Params.not_sudden {θ : D} {ϱ b ν : ℝ} (p : Params (expo θ) ϱ b ν
   have pr := H.pos; have r1 := H.one; have pν := p.pos; have pϱ := one_pos.trans_le p.one
   obtain ⟨A, C⟩ := exists_curve H.toWhole c p H.gap
   have k := C.inequality H (by simp) (by positivity) (by positivity) (mul_le_of_le_one_left (by positivity) (by linarith))
-  have m₁ := mass_le_one (bump_le (ℓ := ℓ) (n := 1)); have m₄ := mass_le_one (bump_le (ℓ := ℓ) (n := 4)); have p₄ := (bump ℓ 4).mass_nonneg
-  have small : b * (bump ℓ 4).mass * ((1 + 10 * b) * ϱ * ν) ≤ 0.011 * (bump ℓ 1).mass ^ 2 := by
+  have m₁ := mass_le_one (bump_le (ℓ := ℓ) (n := 1)); have m₄ := mass_le_one (bump_le (ℓ := ℓ) (n := 4)); have small : b * (bump ℓ 4).mass * ((1 + 10 * b) * ϱ * ν) ≤ 0.011 * (bump ℓ 1).mass ^ 2 := by
     grw [bump_mono (show (4 : ℝ) ≤ 17 by norm_num), p.high, ← p.low, show 1 + 10 * b ≤ 1.1 by linarith]; linear_combination 1.1 * ν ^ 2 * p.small
   have pw : 0 < (1 + 10 * b) * ϱ * ν := by positivity
   have ph : 0 < b ^ 4 * ν / 4 := by positivity

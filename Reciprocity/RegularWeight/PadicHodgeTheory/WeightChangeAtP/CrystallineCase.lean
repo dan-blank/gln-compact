@@ -249,7 +249,6 @@ theorem linExt {p : ℕ} [Fact p.Prime] : SemistableCompatibility.T.LinExt p := 
       exact hc ⟨Fin.ext hc'.1, Fin.ext hc'.2⟩
   have hw := wgt_mul_adjacent_swap s t i j hij
   have hw2 := wgt_le_cube (s * Equiv.swap i j) t
-  have hd : (t.symm (s j) : ℕ) < t.symm (s i) := hdesc
   refine Relation.ReflTransGen.head (b := lam ∘ (s * Equiv.swap i j)) ⟨i, j, hij, rfl, g1, g2, g3⟩ ?_
   refine ih (N * N * N - relativePermutationWeight (s * Equiv.swap i j) t) ?_ (s * Equiv.swap i j) rfl hs'
   generalize N * N * N = M at *

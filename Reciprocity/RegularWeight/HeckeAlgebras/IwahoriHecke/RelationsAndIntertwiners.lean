@@ -910,11 +910,10 @@ theorem cut_int (j : ℕ) {X : Fin m → Fin m → K} (hX : ∀ a b, X a b ∈ L
 theorem cut_low (j : ℕ) (X : Fin m → Fin m → K) (a b : Fin m) (h : b < a) : upperRightBlock₄ j X a b = 0 := by
   simp only [upperRightBlock₄, Matrix.of_apply]
   have : ¬ ((a : ℕ) < j ∧ j ≤ (b : ℕ)) := fun h' => by
-    have := Fin.lt_def.mp h; omega
+    omega
   rw [if_neg this]
 
 theorem blockUnipotent_mem_iwahoriSubgroup (j : ℕ) {X : Fin m → Fin m → K} (hX : ∀ a b, X a b ∈ L.O) : upG j X ∈ iwahoriSubgroup L m := by
-  have hX' : ∀ a b, (-X) a b ∈ L.O := fun a b => Subring.neg_mem _ (hX a b)
   refine ⟨⟨fun a b => ?_, fun a b => ?_⟩, fun a b h => ?_, fun a b h => ?_⟩
   · rw [blockUnipotent_val, Matrix.add_apply]; exact Subring.add_mem _ (one_int a b) (cut_int j hX a b)
   · rw [blockUnipotent_inv_val, Matrix.sub_apply]; exact Subring.sub_mem _ (one_int a b) (cut_int j hX a b)
@@ -1077,7 +1076,7 @@ theorem rsS : IsDoubleCosetRepresentatives₂ (iwahoriSubgroup L m) (simpleRefle
         · exact mem_low ha _ _ hlt
         · split_ifs with h5
           · have hq : (sig hi q : ℕ) < i + 1 := by
-              have := Fin.lt_def.mp hlt; rw [h5] at this; omega
+              omega
             refine uniformizer_dvd_mul_left (Subring.neg_mem _ hcO) (mem_low ha _ _ ?_)
             rw [Fin.lt_def]; exact hq
           · exact uniformizer_dvd_zero
@@ -1222,7 +1221,6 @@ theorem emb_int {M : Matrix (Fin 2) (Fin 2) K} (hM : ∀ x y, M x y ∈ L.O) : h
 
 include hi in
 theorem emb_low {M : Matrix (Fin 2) (Fin 2) K} (hM : PiD L (M 1 0)) : hasLowerEntriesInMaximalIdeal L m (emb i M) := fun a b hab => by
-  have hab' := Fin.lt_def.mp hab
   show PiD L _
   simp only [emb, Matrix.of_apply]
   split_ifs with h1 h2 h3 h4 h5 h6 h7 h8 h9 <;> first | exact hM | exact uniformizer_dvd_zero | omega | (exfalso; exact (ne_of_gt hab) (by assumption))
@@ -1700,8 +1698,7 @@ theorem exists_rL_inv_mul_mem_iwahori (j : ℕ) (a : GL (Fin m) K) (ha : a ∈ i
     · have := hkey p q hp (by omega); unfold PiD at this; rw [Units.val_inv_eq_inv_val, mul_comm] at this; exact this
     · exact Subring.mul_mem _ (hMO p q) L.ϖ_mem
     · exact hMO p q
-  · have hpq' := Fin.lt_def.mp hpq
-    rw [conj_lam, uniformizerDiagonal_inv, coe_dL_eq_ite]
+  · rw [conj_lam, uniformizerDiagonal_inv, coe_dL_eq_ite]
     show PiD L _
     by_cases hp : (p : ℕ) < j
     · have hq : (q : ℕ) < j := by omega
@@ -1818,8 +1815,6 @@ theorem dominant_representatives_mul (j k : ℕ) : IsDoubleCosetRepresentatives�
       simp only [E, V, rL]; group
     have hV' : V⁻¹ = upG k (toM fun p => (Y' p : K)) * (uniformizerCocharacter L m k * E⁻¹ * (uniformizerCocharacter L m k)⁻¹) * (upG k (toM fun p => (Y p : K)))⁻¹ := by
       simp only [E, V, rL]; group
-    have hYO : ∀ (Z : Cut m k → L.rep) a b, (-(toM fun p => (Z p : K))) a b ∈ L.O := fun Z a b =>
-      Subring.neg_mem _ (toM_representative_mem_integers Z a b)
     have hVI : V ∈ iwahoriSubgroup L m := by
       refine mem_iwahoriSubgroup_of_inv_integral _ ?_ ?_ ?_
       · rw [hV]; simp only [Units.val_mul]
@@ -2328,7 +2323,6 @@ open IwahoriHeckeStatements KernelConvolutionRepresentatives ResidueClassReprese
 variable {K : Type} [Field K] {L : DiscretelyValuedFieldData K} {m : ℕ} {i : ℕ} (hi : i + 1 < m)
 
 theorem conj_simpleRootUnipotent_mem_iwahoriSubgroup (z : K) (hz : PiD L z) : (uniformizerCocharacter L m (i + 1))⁻¹ * simpleRootUnipotent i z * uniformizerCocharacter L m (i + 1) ∈ iwahoriSubgroup L m := by
-  have hzO := mem_integers_of_uniformizer_dvd hz
   have key : ∀ y : K, PiD L y → hasIntegralEntries₂ L m (((uniformizerCocharacter L m (i + 1))⁻¹ * simpleRootUnipotent i y * uniformizerCocharacter L m (i + 1) : GL (Fin m) K) :
       Matrix (Fin m) (Fin m) K) := by
     intro y hy a b
@@ -2396,8 +2390,6 @@ theorem transversal_dominant_succ : IsConjugateTransversal (UnitriangularRootVan
   rw [e] at hX
   have hz := mid_zero hi hw X hX
   have hcZ : PiD L ((cZ (L := L) : L.rep) : K) := uniformizer_dvd_zeroRepresentative
-  have hsp : rL L (i + 1) X = unipotentOfCutAwayMiddle ((spl hi X).2) * (simpleRootUnipotent i ((cZ (L := L) : L.rep) : K) * uniformizerCocharacter L m (i + 1)) := by
-    rw [rL_succ_eq_tZ_mul hi, hz]
   have key : ∀ N : CutAwayMiddle m i → L.rep, (uniformizerCocharacter L m (i + 1))⁻¹ * ((unipotentOfCutAwayMiddle N)⁻¹ * w) * uniformizerCocharacter L m (i + 1) =
       ((uniformizerCocharacter L m (i + 1))⁻¹ * simpleRootUnipotent i ((cZ (L := L) : L.rep) : K) * uniformizerCocharacter L m (i + 1)) *
         ((rL L (i + 1) ((spl hi).symm (cZ, N)))⁻¹ * (w * uniformizerCocharacter L m (i + 1))) := by
@@ -3161,7 +3153,6 @@ theorem mem_parahoricSet_one_iff (g : GL (Fin m) K) : g ∈ parahoricSet L m 1 �
   refine ⟨fun h => ?_, iwahoriSubgroup_sub⟩
   have h' : g⁻¹ ∈ iwahoriSubgroup L m := by
     refine mem_iwahoriSubgroup_of_inv_integral _ h.1.2 (by rw [inv_inv]; exact h.1.1) fun a b hab => h.2 a b hab ?_
-    have : (b : ℕ) < a := hab
     omega
   simpa using inv_mem h'
 
@@ -4181,8 +4172,6 @@ theorem dvdDelta (hθ : ∀ a b, Commute (θ a) (θ b)) (m : ℕ) :
   let _ : CommRing C := Subring.closureCommRingOfComm (by rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ _; exact hθ a b)
   let θC : ℕ → C := fun j => ⟨θ j, Subring.subset_closure ⟨j, rfl⟩⟩
   let fC : ℕ × ℕ → C := fun p => θC p.1 - q • θC p.2
-  have hsub : ∀ p, C.subtype (fC p) = θ p.1 - q • θ p.2 := fun p => by
-    simp only [fC, map_sub, map_nsmul]; rfl
   have hpN : ∀ k n, pNeg q θC k n = ∏ i ∈ Finset.range n, fC (k, i) := by
     intro k n
     induction n with

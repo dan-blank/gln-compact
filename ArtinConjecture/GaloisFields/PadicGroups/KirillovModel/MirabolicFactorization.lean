@@ -67,7 +67,7 @@ theorem lowBound (ψ : AddChar x.K Circle) {c N K : ℤ} (hN : 1 ≤ N) (hK : K 
     have hn0P : n0 ∈ BoundedMirabolicSubgroup x d hN K := by
       refine mem_compactMirabolic_of_entryBound hN K n0 (fun a b ha => ?_) (fun a b => ?_)
       · have hak : a ≠ k := by
-          intro h; rw [h] at ha; have := Fin.le_def.1 hk; omega
+          intro h; rw [h] at ha; omega
         rw [hn0d, unitSq_val, Matrix.add_apply, Matrix.one_apply]
         simp [singleColumnMatrix₂, hg1d, hak]
       · rw [hn0d, unitSq_val, add_sub_cancel_left]
@@ -108,7 +108,6 @@ theorem support (ψ : AddChar x.K Circle) {c N K : ℤ} (hN : 1 ≤ N) (hK : K =
     | zero =>
       intro _
       refine ⟨1, m, 1, by simp, one_mem_unitUpperTriangular, one_mem _, hf, fun r c hr => ?_⟩
-      have := r.isLt
       rw [hm r c (by omega), Matrix.one_apply]
     | succ j ih =>
       intro hj
@@ -145,8 +144,7 @@ theorem factor {N K : ℤ} (hN : 1 ≤ N) (hK0 : 0 ≤ K) : ∀ p ∈ BoundedMir
       refine ⟨1, p, 1, by simp, one_mem_unitUpperTriangular, one_mem _, one_mem _, ?_, hp, fun r c hr => ?_⟩
       · rw [Units.val_one]
         exact ⟨bd_one fun i j => (zero_lt_rP N K i j).le, bd_one fun _ _ => (eps_pos N).le⟩
-      · have := r.isLt
-        rw [hp.1 r c (by omega), Matrix.one_apply]
+      · rw [hp.1 r c (by omega), Matrix.one_apply]
     | succ j ih =>
       intro hj
       obtain ⟨W, m', L, e, hW, hWP, hL, hLV, hm', hrow'⟩ := ih (by omega)

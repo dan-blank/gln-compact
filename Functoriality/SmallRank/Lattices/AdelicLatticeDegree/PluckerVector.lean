@@ -404,7 +404,6 @@ theorem hull_shift {n : ℕ} {f g : ℕ → ℝ} {c : ℝ} (h : ∀ i ≤ n, f i
       field_simp; ring
     rw [key]
     apply div_le_div_of_nonneg_right _ (by linarith)
-    have := h a (by omega); have := h b hbn
     nlinarith [mul_le_mul_of_nonneg_left (h a (by omega)) h1, mul_le_mul_of_nonneg_left (h b hbn) h2]
 
 end TwistedTraceFormula.C.MaximalDegreePolygon

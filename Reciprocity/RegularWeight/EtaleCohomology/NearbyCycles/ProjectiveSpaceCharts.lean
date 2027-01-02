@@ -969,7 +969,6 @@ theorem factorisation_special_fibre (l : ℕ) : SpecialFibreFactorisation l := b
       (by rw [gam_w]; simp only [Category.assoc])
   have hm : xS ≫ pullback.fst (chartU O N i) Φ.i = (baseChangedChartFibres d.s d.n N j d.K').i ≫ nub d.s d.n N j ≫ bb d.s N j :=
     pullback.lift_fst _ _ _
-  have sq2 := isPullback_of_factors_through_mono big (pullback.fst (chartU O N i) Φ.i) xS hm
   have e3 : specMapOfRingHom₂ (ProjectiveSpaceSmoothCharts.polynomialToCoordinate O N j) ≫ specMapOfRingHom₂ (algebraMap O (Polynomial O)) = chartU O N i ≫ ProjSpace.π O N := by
     have e1 : algebraMap O (MvPolynomial (Fin N) O) = (ProjectiveSpaceSmoothCharts.polynomialToCoordinate O N j).comp Polynomial.C := by
       ext a; simp [ProjectiveSpaceSmoothCharts.polynomialToCoordinate]

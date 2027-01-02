@@ -39,8 +39,7 @@ theorem ex_c2 (hU : UnitaryLift.Unr E) (i₀ i₁ : AutomorphicRepresentationsGL
     subst e
     simp only [ε, Finset.mem_singleton] at this ⊢
     by_cases a : InfinitePlace.mk φ = i₀.1
-    · have b : InfinitePlace.mk φ ≠ i₁.1 := fun b => h' (a.symm.trans b)
-      simpa [a, h'] using this
+    · simpa [a, h'] using this
     · by_cases b : InfinitePlace.mk φ = i₁.1
       · simpa [b, h'.symm] using this
       · simpa [a, b] using this

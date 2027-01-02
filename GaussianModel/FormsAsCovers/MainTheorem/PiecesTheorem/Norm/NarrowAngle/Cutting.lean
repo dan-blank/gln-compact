@@ -36,7 +36,7 @@ theorem IsFrame.exists_even (b : σ.Between (-(1 / 10)) (1 / 10) E) (pos : 0 < K
     letI x := 145 * C ^ 2 * (loss h (s ^ K).g (s ^ K).x E + δ * size h E)
     ∃ J T, IsExt J E T ∧ σ.Between (-(1 / 10)) (3 / 20) J ∧ IsShare σ E J h C (145 * C ^ 2) A ∧ IsShare σ E T h C (145 * C ^ 2) A ∧ size h T ≤ x ∧
       K * loss h s.g s.x J ≤ 20 * cost r 1 * C ^ 3 * x := by
-  have C1 := F.one_le; have := cost_twist_constant_pos r 1; have := pi_gt_three; have δ0 := m.1; have := size_nonneg h E; have l0 := loss_nonneg h (s ^ K).g (s ^ K).x E
+  have C1 := F.one_le; have := cost_twist_constant_pos r 1; have := pi_gt_three; have δ0 := m.1; have l0 := loss_nonneg h (s ^ K).g (s ^ K).x E
   have one : δ ≤ 1 := m.2.trans (inv_le_one_of_one_le₀ (by linarith))
   have root (n : ℕ) : Dom A ((n / K * δ) • h) (n • s.g) := by
     have := d.smul (x := n / K) (by positivity)

@@ -238,7 +238,6 @@ theorem TB_of_BF_of_PA_of_PS (bf : BoundedFunctionRingProperties) (pa : PathsCom
   generalize rs (dr (HomologyTrivialStabilizer p κ.range O') d') O = N at *
   obtain ⟨_, z, θ, u⟩ := universalStatement_holds p Q g a b G₀ p2 hQ h3 h4 h5 O crO.1
   have ub := ub_of_uv hQ u
-  have cj : Continuous (Subgroup.inclusion le) := continuous_subtype_val.subtype_mk _
   obtain ⟨J, -, k⟩ := primitivesFromValuesAndPairing_holds p Q g a b G₀ p2 hQ h3 h4 h5 O _ z θ (O × O) u (kf_holds p Q g a b G₀ p2 hQ h3 h4 h5 O O crO.1 crO.1).2.1 ((uc p _).comp (.inl _ _)) ((uc p _).comp (.inr _ _))
     ⟨(·, 1), 1, by fun_prop, .const 1, fun _ _ => (mul_one _).symm⟩ ⟨(1, ·), 1, by fun_prop, .const 1, fun _ _ => (mul_one _).symm⟩
   have pr : ∀ ψ ω : Pt p O, Continuous ψ → Continuous ω → ∀ y, ψ y * ω y ≠ 1 → ∀ v ∈ ContinuousTwistedCocycles ψ, ∀ c ∈ ContinuousTwistedCocycles ω, ∃ s, IsCupProductPrimitive₂ ψ ω v c s := fun ψ ω cψ cω y n v s c t => by

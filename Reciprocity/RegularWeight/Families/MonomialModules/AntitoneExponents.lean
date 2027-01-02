@@ -57,7 +57,6 @@ theorem gen [Fintype V] (y : V × Bool → Fin N → ℤ) (h : ∀ v, Antitone (
   exact sum_mem fun v _ => single_mem v _ (h v)
 theorem antitone_generatorExponent (b : IxG V N) (v : V × Bool) : Antitone (exG b v) := by
   intro i j h
-  have h' : i.val ≤ j.val := h
   rcases b with b | b | b <;> simp only [exG]
   · split_ifs <;> omega
   · by_cases hv : v = b.1

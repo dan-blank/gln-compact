@@ -45,7 +45,6 @@ theorem St_d {b k : ℕ} (x : P n → K) (r : Fin (n + 1)) {c : Fin (n + 1)} (h 
 theorem St_step (b : ℕ) (i : Fin n) (hb : b ≤ i.val) (x : P n → K) (p : P n) (h1 : p.1.1.val + b = i.val) (h2 : p.1.2.val + b = n) (t : K) :
     PartialWordProduct b (i.val + 1) x * (transvection i.castSucc i.succ t * (Equiv.swap i.castSucc i.succ).permMatrix K) = PartialWordProduct b i.val (Function.update x p t) := by
   ext r c
-  have := i.2
   have := c.2
   have e1 : i.castSucc.val = i.val := rfl
   have e2 : i.succ.val = i.val + 1 := rfl
@@ -118,12 +117,10 @@ theorem switch {b : ℕ} (hb : b < n) (h : Q τ d z f (b + 1) n F) : Q τ d z f 
       · split_ifs <;> first | omega | rfl | (push_cast; ring)
   have s : S n (b + 1) n = S n b b := by
     ext p
-    have : p.1.1.val < p.1.2.val := p.2
     simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]; omega
   exact ⟨e ▸ h.1, fun g u x hu => s ▸ h.2 g u x (hu.trans (St_switch b hb x))⟩
 theorem step (L : LF τ d Kp) (hr : St_root τ d n) (hf : Measurable f) {b : ℕ} (i : Fin n) (hb : b ≤ i.val) (h : Q τ d z f b i.val F) :
     Q τ d z f b (i.val + 1) (R τ d n i (z * ((n : ℝ) - i.val)) F) := by
-  have hi := i.2
   have := sig L
   have e1 : E n z b i.val i.castSucc - E n z b i.val i.succ = z * ((n : ℝ) - i.val) := by
     simp only [E, Fin.val_succ, Fin.val_castSucc]
@@ -196,8 +193,6 @@ theorem word_factorisation_of_root_factorisation (L : LF τ d Kp) (h : St_root �
   have h1 := (whole L h hf n 0 (zero_add n)).2 g 1 0 (St_zero 0)
   have s : S n 0 n = Finset.univ := by
     ext p
-    have : p.1.1.val < p.1.2.val := p.2
-    have := p.1.2.2
     simp only [S, Finset.mem_filter, Finset.mem_univ, true_and, iff_true]; omega
   rw [mul_one, s, ← lintegral_eq_lmarginal_univ] at h1
   rw [lintegral_upperUnipotentMeasure (f := fun y => f (g * y * w0 n)) (hf.1.comp ((measurable_const_mul g).mul_const _))]

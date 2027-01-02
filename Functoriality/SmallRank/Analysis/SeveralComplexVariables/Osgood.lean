@@ -97,7 +97,6 @@ theorem flat_zero {h g : V → ℂ} {U : Set V} (hU : IsOpen U) (hh : Differenti
     ∃ ρ > 0, ∀ z, dist z b0 < ρ → g z = 0 → z ∈ U ∧ h z = 0 := by
   set L := fderiv ℂ g b0
   have hv0 : v ≠ 0 := by rintro rfl; simp at hv
-  have hnv : 0 < ‖v‖ := norm_pos_iff.2 hv0
   obtain ⟨ρ, hρ, hρU, hK0⟩ := strict_ball hU hg hb0 (ε := 1 / (2 * ‖v‖)) (by positivity)
   have K : ∀ y ∈ ball b0 ρ, ∀ t : ℂ, y + t • v ∈ ball b0 ρ → g (y + t • v) = g y → t = 0 := by
     intro y hy t hx hgt

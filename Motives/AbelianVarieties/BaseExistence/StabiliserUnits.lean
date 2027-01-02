@@ -12,7 +12,6 @@ theorem ae_not_of_small {α : Type*} [MeasurableSpace α] {μ : Measure α} {J :
   have key (n : ℕ) : ∀ᵐ v ∂μ, ¬(1 ≤ n * J v ∧ B v) := by
     rw [ae_iff]
     refine le_antisymm (ENNReal.le_of_forall_pos_le_add fun ε pos _ => ?_) zero_le
-    have pos' : (0 : ℝ) < ε := pos
     obtain ⟨g, i, z, l, b⟩ := h (ε / (n + 1)) (by positivity)
     have n0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     refine ((i.const_mul n).measure_le_integral (.of_forall fun v => mul_nonneg n0 (z v)) fun v m => ?_).trans ?_

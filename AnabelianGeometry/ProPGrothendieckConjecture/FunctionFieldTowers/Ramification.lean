@@ -66,8 +66,6 @@ theorem ram_arith {g g0 g' m d s : ℕ} (hg : 2 ≤ g) (hm : m ≠ 0) (h1 : g' �
     have := Nat.mul_le_mul_right (d + 1) (not_lt.1 hc)
     nlinarith
   have h5 : 2 * (g0 : ℤ) - 2 + d < 2 * g + 1 := by
-    have h1' : (g' : ℤ) ≤ m * g + 1 := by exact_mod_cast h1
-    have hs' : (s : ℤ) < m := by exact_mod_cast hs
     have hm'' : (0 : ℤ) < m := by exact_mod_cast hm'
     apply lt_of_mul_lt_mul_left _ hm''.le
     nlinarith

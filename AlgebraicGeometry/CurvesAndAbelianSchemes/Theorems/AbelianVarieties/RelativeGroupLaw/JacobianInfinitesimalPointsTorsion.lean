@@ -152,8 +152,7 @@ theorem finsupp_trichotomy {σ : Type} [Fintype σ] [DecidableEq σ] (d : σ →
     have : d j' ≤ ∑ i ∈ Finset.univ.erase j, d i :=
       Finset.single_le_sum (f := fun i => d i) (fun _ _ => Nat.zero_le _) (Finset.mem_erase.mpr ⟨hj'ne, Finset.mem_univ _⟩)
     omega
-  · have : 0 ≤ ∑ i ∈ Finset.univ.erase j, d i := Nat.zero_le _
-    omega
+  · omega
 
 theorem aeval_sub_linear_mem {σ : Type} [Fintype σ] [DecidableEq σ] (J : Ideal B') (k : ℕ) (hk : 1 ≤ k)
     (a : σ → B') (ha : ∀ i, a i ∈ J ^ k) (P : MvPolynomial σ B) :

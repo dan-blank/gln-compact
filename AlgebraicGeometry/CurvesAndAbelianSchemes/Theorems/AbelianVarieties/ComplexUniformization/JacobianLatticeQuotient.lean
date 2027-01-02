@@ -559,7 +559,6 @@ theorem solution
   simp only [hXt] at hpt hinjc hsurjc hrepr
 
   let ι : S →ₐ[ℂ] (Localization.Away g) := IsScalarTower.toAlgHom ℂ S (Localization.Away g)
-  have hι : ∀ s : S, ι s = algebraMap S (Localization.Away g) s := fun s => rfl
   have hunit : ∀ (σ : S →ₐ[ℂ] ℂ), σ g ≠ 0 → ∀ y : Submonoid.powers g, IsUnit (σ y) := by
     rintro σ hσ ⟨y, m, rfl⟩
     rw [map_pow]; exact (isUnit_iff_ne_zero.2 hσ).pow m
@@ -574,12 +573,6 @@ theorem solution
     intro τ
     show τ (algebraMap S (Localization.Away g) g) ≠ 0
     exact ((IsLocalization.Away.algebraMap_isUnit g).map τ).ne_zero
-  have hcompL : ∀ τ : (Localization.Away g) →ₐ[ℂ] ℂ, L (τ.comp ι) (hτg τ) = τ := by
-    intro τ
-    apply AlgHom.coe_ringHom_injective
-    refine IsLocalization.ringHom_ext (Submonoid.powers g) ?_
-    ext s
-    exact hL (τ.comp ι) (hτg τ) s
 
   obtain ⟨⟨a, ⟨gm, m, rfl⟩⟩, hax⟩ := IsLocalization.surj (Submonoid.powers g) x
   have hxval : ∀ τ : (Localization.Away g) →ₐ[ℂ] ℂ, τ x = (τ.comp ι) a / ((τ.comp ι) g) ^ m := by

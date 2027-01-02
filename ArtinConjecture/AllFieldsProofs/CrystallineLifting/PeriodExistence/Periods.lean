@@ -271,7 +271,6 @@ theorem periods (E : PField p) (hfd : FiniteDimensional ℚ_[p] E) (hK : ∀ z :
   let Z₀ := e₀ • L G₀ + e₁ • L G₁
   let Y₀ := e₀ • L H₀ + e₁ • L H₁
   have gL : ∀ G, (L G).map g = G.map τ := fun G => rfl
-  have gm : ∀ x y : AinfWithCoefficients p (PadicHodge.OE E), g x * g y = g (x * y) := fun x y => (map_mul g x y).symm
   have φL : ∀ G, (L G).map (mφ p (PadicHodge.OE E)).R = L (G.map (· ^ p)) := fun G => by
     ext i j
     simp only [L, Matrix.map_apply]
@@ -291,14 +290,14 @@ theorem periods (E : PField p) (hfd : FiniteDimensional ℚ_[p] E) (hK : ∀ z :
     rw [hD]
     simp only [Z₀, Matrix.map_add _ (map_add (mφ p (PadicHodge.OE E)).R), Matrix.map_add _ (map_add g), map_smul_hom,
       Matrix.map_mul, φL, gL, phi, phi1, ga', gd, Matrix.map_one g (map_zero g) (map_one g), Matrix.add_mul,
-      Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul, smul_smul, smul_add, gm, idem, i11, i01, i10,
+      Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul, smul_smul, smul_add, idem, i11, i01, i10,
       mul_one, Matrix.mul_one, Matrix.one_mul, map_zero, zero_smul, add_zero, zero_add, eq0, eq1, Matrix.mul_assoc]
     abel
   have hy0 : (Z₀ * Y₀).map g =
       (iR p (PadicHodge.OE E) (tm (pb p)) ^ N • (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) (AinfWithCoefficients p (PadicHodge.OE E)))).map g := by
     have e : τ (pb p) ^ N = g (iR p (PadicHodge.OE E) (tm (pb p)) ^ N) := by rw [map_pow]; rfl
     simp only [Z₀, Y₀, Matrix.map_add _ (map_add g), map_smul_hom, Matrix.map_mul, gL, Matrix.add_mul,
-      Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul, smul_smul, smul_add, gm, idem, i11, i01, i10,
+      Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul, smul_smul, smul_add, idem, i11, i01, i10,
       map_zero, zero_smul, add_zero, zero_add]
     rw [← Matrix.map_mul, ← Matrix.map_mul, hH0, hH1, map_smul_hom, Matrix.map_one τ (map_zero τ) (map_one τ), Matrix.map_one g (map_zero g) (map_one g),
       smul_smul, smul_smul, ← add_smul, ← add_mul, ← map_add, sum, map_one, one_mul, map_pow, e]

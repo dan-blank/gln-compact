@@ -104,8 +104,6 @@ theorem natCard_degree_eq (d : ℕ) : Nat.card {s : Fin (n + 1) →₀ ℕ // s.
         rw [Finsupp.card_toMultiset]
         simpa [Finsupp.sum] using h2⟩
       invFun := fun t => ⟨Multiset.toFinsupp (t : Multiset (Fin (n + 1))), by
-        have h1 := Finsupp.card_toMultiset (Multiset.toFinsupp (t : Multiset (Fin (n + 1))))
-        rw [Multiset.toFinsupp_toMultiset] at h1
         rw [Finsupp.degree_apply]
         have h2 : (t : Multiset (Fin (n + 1))).card = d := t.2
         simp [Finsupp.sum, h2]⟩

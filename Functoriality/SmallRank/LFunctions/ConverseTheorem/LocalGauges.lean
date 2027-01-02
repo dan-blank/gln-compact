@@ -85,7 +85,6 @@ theorem torusExponentBound_of_whittakerBound {b : ℝ} {W : LocalGL₆ (n + 1) v
   obtain ⟨s1, s2⟩ := h μ k hk
   refine ⟨fun e i => by simpa using s1 e i.castSucc i.succ (by simp), s2.trans ?_⟩
   have q1 : 1 ≤ qv v := (SymplecticTransfer.one_lt_residueCard₇ v).le
-  have q0 := SymplecticTransfer.residueCard_pos₃ v
   set S := ∑ i, (μ i).natAbs with hS
   rw [sum_abs, ← hS, one_mul, one_mul]
   set D := (n + 1) * (n + 1 - 1) / 2
@@ -105,7 +104,6 @@ theorem torusExponentBound_of_whittakerBound {b : ℝ} {W : LocalGL₆ (n + 1) v
   calc SymplecticTransfer.δnh v μ * qv v ^ (b * (S : ℝ)) * (1 + (S : ℝ)) ^ D
       ≤ qv v ^ ((n + 1) * S) * qv v ^ (⌈b⌉₊ * S) * qv v ^ (D * S) := by
         have := delta_bd (v := v) μ
-        have d0 : 0 ≤ SymplecticTransfer.δnh v μ := Finset.prod_nonneg fun _ _ => Real.rpow_nonneg q0.le _
         gcongr
     _ = qv v ^ (SphericalGaugeExponent n b * S) := by rw [← pow_add, ← pow_add, SphericalGaugeExponent]; congr 1; ring
 theorem spherical_whittaker_torusExponentBound {ρ : AutomorphicComparison.Rp (LocalGL₆ (n + 1) v)} (g : ρ.Good) {ψ Λ} (Sw : WhittakerFunctionalData ρ.π ψ Λ) {D : Multiset (Cl (ptV k v))}

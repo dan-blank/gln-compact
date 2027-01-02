@@ -144,24 +144,6 @@ theorem tripleAt_dzeta (h0 : I0 n b S ≤ z.ker) (dp : S.IsDeep) (hL1 : S.L1) (h
       rw [GPt.slope, η0]
       simp only [Pi.zero_apply, zero_mul, Finset.sum_const_zero]
       exact unr _ ⟨w.place, fun h => hw (S.mem_primes.2 h), (isTau_tau (hnw w dw)).1.1.1⟩
-  have kval : ∀ (v : F.Prime) (a c : Fin (n + 1)), Wild v → Out (up v) a c → (a.1 + 1 = c.1 ∨ c.1 + 1 = a.1) →
-      ∀ w : F.Prime, Wild w → up w = up v → v.place ∈ b.A → w.place ∉ b.A → z.pt.k v a c ≠ z.pt.k w a c := by
-    intro v a c hv ho had w hw hu' hvA hwA e
-    have L := isLocPt_universalPoint n b S
-    have ne : a ≠ c := fun h => by subst h; omega
-    have m1 : (upt n b S).k v a c ∈ maximalIdeal (Y n b S) := by
-      have := L.mem (.k v a c)
-      simpa [GPt.coord, Frame.o, ne, hvA] using this
-    have m2 : (upt n b S).k w a c - 1 ∈ maximalIdeal (Y n b S) := by
-      have := L.mem (.k w a c)
-      simpa [GPt.coord, Frame.o, ne, hw, hwA, hu', ho, had] using this
-    have m3 : (upt n b S).k v a c - (upt n b S).k w a c ∈ maximalIdeal (Y n b S) := by
-      refine le_maximalIdeal ?_ (show _ ∈ RingHom.ker z.f from ?_)
-      · exact RingHom.ker_ne_top z.f
-      · rw [RingHom.mem_ker, map_sub]; exact sub_eq_zero.2 e
-    have := sub_mem (sub_mem m1 m2) m3
-    rw [show (upt n b S).k v a c - ((upt n b S).k w a c - 1) - ((upt n b S).k v a c - (upt n b S).k w a c) = 1 by ring] at this
-    exact (maximalIdeal.isMaximal (Y n b S)).ne_top ((Ideal.eq_top_iff_one _).2 this)
   have two : ∀ (a c : Fin (n + 1)), (a.1 + 1 = c.1 ∨ c.1 + 1 = a.1) → z.corank a c = 1 → ∀ h ∈ z.arrows a c, ∃ β x : z.k,
       h = β • ((z.pt.entry a c, fun v => -z.pt.k v a c) : (F.G → z.k) × (F.Prime → z.k)) +
         x • ((fun g => z.pt.ratio a c g - 1, fun v => if Wild v ∧ up v = decide (c < a) then (1 : z.k) else 0) : (F.G → z.k) × (F.Prime → z.k)) := by

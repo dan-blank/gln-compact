@@ -413,7 +413,6 @@ theorem exists_inertia_isUnit_cyclotomic_sub_one (hp : 11 ≤ p) : ∃ g : Γ p,
   let e : Γ p →* (ZMod p)ˣ := (Units.map (PadicInt.toZMod (p := p)).toMonoidHom).comp (cyclotomicCharacterUnits ℤ_[p])
   have he : ∀ g, ((e g : (ZMod p)ˣ) : ZMod p) = PadicInt.toZMod (chi g) := fun g => rfl
   let t : Γ p →* (OE E)ˣ := (Units.map (algebraMap ℤ_[p] (OE E)).toMonoidHom).comp ((Units.map tz).comp e)
-  have ht : ∀ g, ((t g : (OE E)ˣ) : OE E) = algebraMap ℤ_[p] (OE E) (tz (e g)) := fun g => rfl
   have ker1 : ∀ g, ‖(epsL g : Qp p) - 1‖ < 1 → e g = 1 := fun g hg => by
     refine Units.ext ?_
     by_contra h

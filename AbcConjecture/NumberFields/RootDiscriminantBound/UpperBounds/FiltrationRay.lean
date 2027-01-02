@@ -39,7 +39,6 @@ theorem upperBoundOf : UpperBoundOf := by
   show (k : ℝ) * A.Phi q p T ≤ X + Y + C * R * Real.log (2 * R) +
     J * (k * ip (Fil.ind T).ctr x.ctr + (k : ℝ) ^ 2 / 2 + δ * (2 * nrm x.ctr + k))
   have hX' : -A.TwistedHeight q Λ (x ⊞₂ (k : ℝ≥0) • Fil.ind T) ≤ X := hX
-  have hY' : A.TwistedHeight q Λ x ≤ Y := hY
   have hdist' : Real.log q * dist p Λ ≤ J * (nrm x.ctr + δ) := hdist
   have hb' : Real.log q * (A.pl q).b x Λ + J * nrm x.ctr ^ 2 - δ * J * nrm x.ctr ≤ Real.log q * (A.pl q).b x p := by
     rw [← coneInner_self]; exact hb
@@ -79,7 +78,6 @@ theorem upperBoundOf : UpperBoundOf := by
   have key := norm_estimate a0 v0 e0 e1 k0 hδ hv2 (by rw [mul_comm]; exact hcs)
   have keyJ := mul_le_mul_of_nonneg_left key hJ
   have hdv := mul_le_mul_of_nonneg_left hdist' v0
-  have hxle : A.TwistedHeight q p x ≤ Y - J * a ^ 2 + δ * J * a := by linarith
   have hVle : -A.TwistedHeight q p (x ⊞₂ (k : ℝ≥0) • Fil.ind T) ≤ X + v * (J * (a + δ)) := by linarith
   have hPhi : (k : ℝ) * A.Phi q p T ≤
       A.TwistedHeight q p x - A.TwistedHeight q p (x ⊞₂ (k : ℝ≥0) • Fil.ind T) + C * R * Real.log (2 * R) := by linarith

@@ -69,7 +69,6 @@ theorem B_good (f : RamanujanSelberg.Form k) (σ : ℝ) (x : RamanujanSelberg.Pl
   have hm : (m : ℕ) - 1 + 1 = m := Nat.sub_add_cancel m.pos
   have hc : (((m : ℕ) - 1 : ℕ) : ℂ) + 1 = ((m : ℕ) : ℂ) := by rw [← Nat.cast_add_one, hm]
   have hN : (0 : ℝ) < (Ideal.absNorm v.asIdeal : ℝ) := by exact_mod_cast absNorm_place_pos v
-  have hm0 : (0 : ℝ) < ((m : ℕ) : ℝ) := by exact_mod_cast m.pos
   have hq : (0 : ℝ) < RamanujanSelberg.q v := ArtinGaloisProofs.i0.q_pos v
   simp only [B, dl, ArtinGalois.Pair.term, ArtinGalois.Pair.cuspFormDatum, ArtinGalois.Pair.ps, hm, hc]
   rw [good_roots f v h]
@@ -85,7 +84,6 @@ theorem B_good (f : RamanujanSelberg.Form k) (σ : ℝ) (x : RamanujanSelberg.Pl
       ((Ideal.absNorm v.asIdeal : ℝ) ^ (((m : ℕ) : ℝ) * σ))⁻¹ := by
     rw [← Real.rpow_neg hN.le]; ring_nf
   rw [h3]
-  have h4 : 0 < (Ideal.absNorm v.asIdeal : ℝ) ^ (((m : ℕ) : ℝ) * σ) := Real.rpow_pos_of_pos hN _
   field_simp
 
 theorem B_bad (hT : ArtinGalois.AutomorphicAnalyticInputs.Tree) (f : RamanujanSelberg.Form k) (hN : ArtinGalois.AutomorphicAnalyticInputs.IsNormalizedForm f) (σ : ℝ) (w : RamanujanSelberg.Pl k)

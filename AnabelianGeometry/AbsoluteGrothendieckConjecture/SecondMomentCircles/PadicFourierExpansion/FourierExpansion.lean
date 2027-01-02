@@ -119,8 +119,6 @@ theorem existsLevelCharacters_holds : ExistsLevelCharacters p := by
   intro e he ι _ n δ
   set F : Lat p ι → ℂ_[p] := fun x =>
     e ((∑ i, (((δ i).val : ℕ) : ℚ_[p]) * ((x i : ℤ_[p]) : ℚ_[p])) / (p : ℚ_[p]) ^ n) with hF
-  have hp0 : (p : ℚ_[p]) ^ n ≠ 0 :=
-    pow_ne_zero _ (by exact_mod_cast (Fact.out : p.Prime).ne_zero)
   have hpR : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   have hlev : Lev p F n := by
     intro x y hxy

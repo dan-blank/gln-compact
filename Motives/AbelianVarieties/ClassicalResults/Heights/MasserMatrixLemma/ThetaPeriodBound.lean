@@ -102,7 +102,6 @@ theorem inv_period_le {g : ℕ} {ι : Type} {period : (HomologyBasisIndex g → 
   have ne : (period fun i => a i) ≠ 0 := fun e => ha <| funext fun i => by
     simpa using congrFun (period.map_eq_zero_iff.1 e) i
   generalize (period fun i => a i) = w at *
-  have n0 : 0 < ‖w‖ := norm_pos_iff.2 ne
   have hA : 0 < 3 * π * ‖w‖ ^ 2 := by positivity
   let f (i) (s : ℂ) := θ i (s • w) * Complex.exp (-(3 * π * ‖w‖ ^ 2 : ℝ) * s ^ 2)
   have nf (i) (s : ℂ) : ‖f i s‖ = ‖θ i (s • w)‖ * exp (2 * (3 * π * ‖w‖ ^ 2) * s.im ^ 2 - 3 * π * ‖s • w‖ ^ 2) := by

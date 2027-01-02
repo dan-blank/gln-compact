@@ -366,7 +366,6 @@ theorem r4_fld (I : AutomorphicTensorProduct.In) (T : AutomorphicTransferInputs)
   intro π0 h k
   obtain ⟨⟨n, f⟩, hn, u⟩ := π0
   obtain rfl : n = 2 := h
-  have uP : (cf f two_pos).f.Unitary := u
   have hT := hT0 f u
   obtain ⟨S, S0, S1, hS⟩ := h4 K f pw u hT
   obtain ⟨-, -, -, -, c5⟩ := hp K K le_rfl fun _ => rfl

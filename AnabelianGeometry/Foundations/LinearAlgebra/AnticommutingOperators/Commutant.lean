@@ -67,7 +67,6 @@ theorem no_field (q : F[X]) [hq : Fact (Irreducible q)] (η : Module.End F L) (h
       map_smul' := fun k x => by
         show f (ψ k x) = ψ k (f x)
         exact congrArg (fun φ : Module.End F L => φ x) (hψ f hf k) }
-  have hlin : ∀ f hf x, lin f hf x = f x := fun _ _ _ => rfl
   have h2K : (2 : AdjoinRoot q) ≠ 0 := by
     have := (_root_.map_ne_zero (algebraMap F (AdjoinRoot q))).mpr (two_ne_zero (α := F))
     rwa [map_ofNat] at this

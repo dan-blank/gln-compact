@@ -78,7 +78,6 @@ lemma epsilonExponent_eq_artinConductor {ε : EpsilonFactorFunction} (hC : WeilD
     rw [← h2, h1]
     simp
   have h3 := ArtinGaloisProofs.BoundedConductorFiniteness₂.isCond_unique hf' hf
-  have h4 := key.2
   omega
 
 lemma conductorExponent_le_of_isCond {ε : EpsilonFactorFunction} (hC : WeilDeligneDictionary.Conductor ε) {n : ℕ} {V : WD x n} {f : ℕ} (hf : WeilDeligneDictionary.IsCond V f) :

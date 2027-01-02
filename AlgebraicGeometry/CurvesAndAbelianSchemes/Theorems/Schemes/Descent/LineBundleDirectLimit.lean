@@ -1087,7 +1087,6 @@ theorem solution
         · rw [Category.assoc, eh₂, ei₂, Category.id_comp] }
 
   let 𝓛' : X'R.Modules := (Scheme.Modules.pullback e.hom).obj 𝓛
-  have h𝓛' : IsInvertible 𝓛' := h𝓛.pullback e.hom
   have hO : ∀ k, pr'R ⁻¹ᵁ W k = e.hom ⁻¹ᵁ (c₀ ⁻¹ᵁ W k) := fun k => by
     rw [← Scheme.Hom.comp_preimage]; exact congrArg (· ⁻¹ᵁ W k) heh_c₀.symm
   let s' : ∀ k, Γ(𝓛', pr'R ⁻¹ᵁ W k) := fun k =>

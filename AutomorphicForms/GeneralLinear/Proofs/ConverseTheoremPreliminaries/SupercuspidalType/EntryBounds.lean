@@ -33,7 +33,6 @@ theorem inj_form {Q ρ : ℝ} (hρ : 1 < ρ) (hρm : ρ ^ m = Q) (hQ : 1 < Q)
       · right; exact hval _ hz
     · refine lt_of_le_of_lt (hle a b) (mul_lt_mul_of_pos_left ?_ (zpow_pos hd _))
       rw [← hρm, ← zpow_natCast]
-      have := b.2
       exact zpow_lt_zpow_right₀ hρ (by omega)
   · subst h2
     rw [hg, one_apply_eq, add_sub_cancel_left]
@@ -63,7 +62,6 @@ theorem chi_form {Q ρ : ℝ} (hm : 2 ≤ m) (hρ : 1 < ρ) (hρm : ρ ^ m = Q) 
     Ψ ((sup 0 g + ∑ a : Fin m, ∑ b : Fin m,
       if a.val + 1 = m ∧ b.val = 0 then g.val a b * δ.val ^ m / ϖ.val else 0) / 1) ≠ 1 := by
   have hd : 0 < ‖δ.val‖ := norm_pos_iff.2 δ.ne_zero
-  have h0 : 0 < ρ := by linarith
   have hQ0 : 0 < Q := by rw [← hρm]; positivity
   have hgo : ∀ c e : Fin m, c ≠ e → g.val c e = n c e := fun c e hce => by
     rw [hg, one_apply_ne hce, zero_add]

@@ -723,12 +723,11 @@ theorem coeffs (l : ι → ℂ) (s : Finset ι) :
     have f3 := coeff_fac (l j) 2
     simp only [zero_add, Nat.reduceAdd] at f1 f2 f3
     have f0' : constantCoeff ((1 - C (l j + 1) * X) * gs (l j)) = 1 := by rw [← coeff_zero_eq_constantCoeff_apply]; exact f0
-    have h0' : constantCoeff Q = 1 := by rw [← coeff_zero_eq_constantCoeff_apply]; exact h0
     generalize (1 - C (l j + 1) * X) * gs (l j) = F at f0 f1 f2 f3 f0' ⊢
     clear_value Q
     simp only [coeff_mul, Finset.card_insert_of_notMem hj, Finset.sum_insert hj]
     refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    simp [Finset.Nat.antidiagonal_succ, f0, f1, f2, f3, ← coeff_mul, h0, h1, h2, h3, f0', h0'] <;> push_cast <;> ring
+    simp [Finset.Nat.antidiagonal_succ, f0, f1, f2, f3, ← coeff_mul, h0, h1, h2, h3, f0'] <;> push_cast <;> ring
 theorem pp1 (lam : ι → ℂ) : UnitaryWhittaker.pp lam 1 = ∑ i, lam i := by
   rw [pp_eq_neg_coeff_gf, gf, show (1 : ℕ) + 1 = 2 from rfl, (coeffs _ _).2.2.1]; simp [ll, Finset.sum_add_distrib]; ring
 theorem pp2 (lam : ι → ℂ) : UnitaryWhittaker.pp lam 2 = ∑ i, lam i ^ 2 -
@@ -851,7 +850,6 @@ theorem Om_eq_smul_of_highestWeight {sg : ι → Bool} {E : ι → ι → End �
     simp only [if_true, End.mul_apply, ne_eq, not_true, and_false, if_false, zero_add]
     congr 1
     refine Finset.sum_congr rfl fun b hb => ?_
-    have := Finset.ne_of_mem_erase hb
     split_ifs <;> simp_all [eq_comm]
   rw [e, hp]
   have e2 : ∀ a b, (if sg a = sg b ∧ r b < r a then ((ν a - ν b : ℝ) : ℂ) • v + (2 : ℂ) • E b a (E a b v) else 0) =
@@ -1570,14 +1568,10 @@ theorem exists_subset_weight_sum_le (hch : CharacteristicIdentity) (D : Dat sg V
     have h1 : t * nrm D.ip v ≤ (ω - 2 * ∑ a ∈ J, ν a + N ^ 2) * nrm D.ip v := by
       have := hle; rw [show ((ipF (ι := ι) D.ip) w0 w0).re = nrm (ipF (ι := ι) D.ip) w0 from rfl] at this
       rw [nw] at this
-      have e : (ω - 2 * ∑ a ∈ J, ν a + N ^ 2) * nrm D.ip v =
-          ω * nrm D.ip v - 2 * ((∑ a ∈ J, ν a) * nrm D.ip v) + N ^ 2 * nrm D.ip v := by ring
       linarith [hw, f5]
     exact le_of_mul_le_mul_right h1 nv
   have hc' : (UnitaryWhittaker.pp (lam - ind I) 2).re ≤ t + (UnitaryWhittaker.pp lam 2).re - ω + N ^ 2 := by
     have h1 : (UnitaryWhittaker.pp (lam - ind I) 2).re * nrm (ipF (ι := ι) D.ip) y ≤ (t + (UnitaryWhittaker.pp lam 2).re - ω + N ^ 2) * nrm (ipF (ι := ι) D.ip) y := by
-      have e : (t + (UnitaryWhittaker.pp lam 2).re - ω + N ^ 2) * nrm (ipF (ι := ι) D.ip) y = t * nrm (ipF (ι := ι) D.ip) y +
-          ((UnitaryWhittaker.pp lam 2).re * nrm (ipF (ι := ι) D.ip) y - ω * nrm (ipF (ι := ι) D.ip) y) + N ^ 2 * nrm (ipF (ι := ι) D.ip) y := by ring
       linarith [ys, e7, e8]
     exact le_of_mul_le_mul_right h1 ny
   rw [pp2_ind] at hc'
@@ -1646,10 +1640,6 @@ theorem exp_w0 (D : Dat sg V) {ω : ℝ} {v : V} {ν : ι → ℝ} (hν : Wt D.E
     simp only [f2, End.mul_apply]
     rw [← re_inner_compactCasimir, hω, re_ip_self_smul D.pd]; simp
   rw [f6] at hw
-  have nw : nrm (ipF (ι := ι) D.ip) w0 = nrm D.ip v := by
-    rw [nrm_F, Finset.sum_eq_single J (fun S _ h => by simp [hw0, h, nrm]) (by simp)]; simp [hw0]
-  have e : (ω - 2 * ∑ a ∈ J, ν a + N ^ 2) * nrm D.ip v =
-      ω * nrm D.ip v - 2 * ((∑ a ∈ J, ν a) * nrm D.ip v) + N ^ 2 * nrm D.ip v := by ring
   linarith [hw, f5]
 end UnitaryBaseChange.UnitaryModuleCohomology
 end

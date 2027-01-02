@@ -217,7 +217,6 @@ theorem norm_auxOperator_le (N : ℕ) (s : Fin (rk K m) → ℝ) : ‖LLv (K := 
   refine Finset.sum_le_sum fun l _ => ?_
   rw [norm_smul, Real.norm_eq_abs, abs_mul, Nat.abs_cast]
   have := norm_le_pi_norm s (eκ (a, c, l)); rw [Real.norm_eq_abs] at this
-  have h1 : 0 ≤ ‖bR K l‖ := norm_nonneg _
   calc (N : ℝ) * |s (eκ (a, c, l))| * ‖bR K l‖ = N * ‖bR K l‖ * |s (eκ (a, c, l))| := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left this (by positivity)
 
@@ -231,9 +230,6 @@ theorem Aop_bd (b : Fin m) (N : ℕ) {Om S : Set (GL (Fin m) (AdeleRingProduct K
     (LocalHarmonicAnalysis.FlathNumberField.continuous_archimedeanMatrix₂ (R := ArchimedeanCompletionProduct K) (B := FiniteAdeles₄ K) (ι := Fin m)).continuousOn
   set R0 := |R0'|; set R1 := |R1'|
   set Lc : ℝ := N * (∑ l, ‖bR K l‖)
-  have R00 : 0 ≤ R0 := abs_nonneg _
-  have R10 : 0 ≤ R1 := abs_nonneg _
-  have L0 : 0 ≤ Lc := by positivity
   refine ⟨m * (m * (m * (R1 * (m * (m * (R0 * Lc) * R0))) * R1)), by positivity, fun g u hu' t y hy s eg hs => ?_⟩
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun x => ?_
   have b1 := d1_chain b (hu u hu') ((hR0 u (.inl hu')).trans (le_abs_self _))

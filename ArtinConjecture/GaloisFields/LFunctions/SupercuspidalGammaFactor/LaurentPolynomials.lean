@@ -138,8 +138,7 @@ theorem exists_cpow_eq {y : ℂ} (hy : y ≠ 0) : ∃ s : ℂ, (x.q : ℂ) ^ (-s
 theorem poly_one {p : Polynomial ℂ} (h0 : p.coeff 0 = 1) (h : ∀ y : ℂ, y ≠ 0 → p.eval y ≠ 0) : p = 1 := by
   by_cases hd : p.degree = 0
   · rw [Polynomial.eq_C_of_degree_eq_zero hd, h0, Polynomial.C_1]
-  · have hne : p ≠ 0 := fun h' => by simp [h'] at h0
-    have hd' : p.degree ≠ 0 := hd
+  · have hd' : p.degree ≠ 0 := hd
     obtain ⟨y, hy⟩ := IsAlgClosed.exists_root p hd'
     have hy0 : y ≠ 0 := by
       rintro rfl

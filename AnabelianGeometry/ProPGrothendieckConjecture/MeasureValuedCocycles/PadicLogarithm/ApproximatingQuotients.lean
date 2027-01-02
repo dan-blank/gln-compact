@@ -12,7 +12,6 @@ theorem norm_p_padicComplex₂ : ‖(p : ℂ_[p])‖ = (p : ℝ)⁻¹ := by
 
 theorem prime_mul_le_half_and_lt_one {t : ℝ} (h : t ≤ (p : ℝ) ^ (-2 : ℤ)) : p * t ≤ 1 / 2 ∧ t < 1 := by
   have h2 := two_le_prime_cast_real (p := p)
-  have h0 : (0 : ℝ) < p := by linarith
   have e : (p : ℝ) ^ (-2 : ℤ) = 1 / p ^ 2 := by simp [zpow_neg, zpow_ofNat]
   rw [e, le_div_iff₀ (by positivity)] at h
   constructor

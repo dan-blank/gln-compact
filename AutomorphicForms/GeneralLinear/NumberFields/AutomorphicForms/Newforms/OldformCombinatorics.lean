@@ -49,7 +49,6 @@ theorem mu_inj {γ γ' : Fin m → ℕ} (h : mu γ = mu γ') : γ = γ' := by
 theorem mu_anti (γ : Fin m → ℕ) : Antitone (mu γ) := fun a b h => by
   unfold mu mn
   refine Finset.sum_le_sum fun i _ => ?_
-  have : a.val ≤ b.val := h
   split_ifs <;> omega
 
 theorem mu_surj {j : ℕ} {x : Fin m → ℤ} (h : Antitone x) (h0 : 0 ≤ x) (hj : ∀ i, x i ≤ j) : ∃ γ ∈ Mon m j, mu γ = x := by

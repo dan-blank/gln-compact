@@ -92,7 +92,6 @@ theorem count_one (hφ : Eff φ) (h : HasHalfIntegralWeights (q v) β) : β.coun
   choose! e he using ex
   have S (f : ℂ → ℂ) : (β.map f).sum = ∑ z : β, f z := by rw [← Multiset.map_univ]; rfl
   have cl := QuaternionForms.Spin.isClosed_top
-  have cs := QuaternionForms.continuous_spinChar
   have cφ := hφ.choose_spec.continuous
   have ci := continuous_inl (t := t)
   have key (k : ℕ) : ∑ z : β, ((∑ i ∈ s, a i * ((z : ℂ) / ‖(z : ℂ)‖) ^ (e i : ℕ)) * if wt v z = 0 then 1 else 0) * ((z : ℂ) / ‖(z : ℂ)‖) ^ k = ip φ 1 := by

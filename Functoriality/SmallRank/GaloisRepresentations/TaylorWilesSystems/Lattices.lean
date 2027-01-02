@@ -154,7 +154,6 @@ theorem lift_fix (hFm : TameTaylorWilesSystems.T.FormsFiniteFreeBaseChange) (hH1
   let op : Finset (Fin a) → Module.End (kl l) (Γ → ι → kl l) := fun S =>
     hkR (D.tr w (kl l) ι) (IwahoriSubgroup₃ w a) (IwahoriSubgroup₃ w a) 1 (diagonalPowerOnSet ϖ S)
   have hiso : ∀ f ∈ Sk, f ∈ Iso (D.tr w (kl l) ι) (IwahoriSubgroup₃ w a) 1 := fun f hf => residual_forms_le_iwahori_invariants D 𝒜 hQ hwQ hb hf
-  have hopst : ∀ S, ∀ f ∈ Sk, op S f ∈ Sk := fun S f hf => iwahori_hecke_mem_residual_forms D 𝒜 hQ hwQ hb _ hf
   have hopop : ∀ S S', ∀ f ∈ Sk, op S (op S' f) = op S' (op S f) := fun S S' f hf => by
     have h1 := op_mul (D.tr w (kl l) ι) hH1 hq ϖ (nS S) (nS S') (hiso f hf)
     have h2 := op_mul (D.tr w (kl l) ι) hH1 hq ϖ (nS S') (nS S) (hiso f hf)

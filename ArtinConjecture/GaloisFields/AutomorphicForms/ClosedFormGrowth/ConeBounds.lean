@@ -52,7 +52,6 @@ theorem low_inv {C : Set X.H} (hC : IsCompact C) (hCc : C ⊆ X.cone) :
     have h2 := mv_norm (hm (x σ)) T0 (hT x hx σ)
     simp only [Fintype.card_fin] at h2
     nlinarith [norm_nonneg w]
-  have hq : 0 < N * T + 1 := by positivity
   calc c / (N * T + 1) ^ 2 * ‖v‖ ^ 2 ≤ c / (N * T + 1) ^ 2 * ((N * T + 1) * ‖w‖) ^ 2 :=
         mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hn 2) (by positivity)
     _ = c * ‖w‖ ^ 2 := by field_simp

@@ -219,8 +219,7 @@ theorem price_exists_small_optimal_subspace (p : 0 < ε) : ∀ᶠ t in 𝓝[>] 0
   filter_upwards [eventually_mem_nhdsWithin, (eventually_all_finset (Icc 1 b)).2 fun j _ => Ioo_mem_nhdsGT (s0 j)] with t (t0 : 0 < t) ts
   suffices k : ∃ δ > 0, ∀ᶠ i in D.𝒰, ∀ X, Ω X → Bdl X → ht X ≤ δ →
       (D.P i).meets (U i) t b (M · i) X ≤ c * (D.P i).μ.real ((D.P i).ζ ⁻¹' U i) * rk X + (e * (D.P i).μ.real ((D.P i).ζ ⁻¹' U i) + (b + 1) * ε) by
-    obtain ⟨δ, d, k⟩ := k; have C := D.C_nonneg
-    refine ⟨max (b / t) (D.C * (b + |c|) / δ), k.mono fun i k X => (o i).meets_le h (u i) t0 (m · i) (le_max_left ..) fun X a x => ?_⟩
+    obtain ⟨δ, d, k⟩ := k; refine ⟨max (b / t) (D.C * (b + |c|) / δ), k.mono fun i k X => (o i).meets_le h (u i) t0 (m · i) (le_max_left ..) fun X a x => ?_⟩
     obtain l | l := le_total (ht X) δ; · exact (k X a x l).trans (le_add_of_nonneg_right (mul_nonneg (by positivity) (ht_nonneg x)))
     have k := k ⊥ (Class.bot _) (Class.bot _) (by simpa using d.le)
     have j := (D.P i).meets_le (U := U i) (n := b) (F := (M · i)) t0 X ⊥

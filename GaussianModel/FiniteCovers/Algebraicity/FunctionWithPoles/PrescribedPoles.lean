@@ -52,8 +52,7 @@ set_option maxHeartbeats 800000 in
 theorem graphTheorem : GraphTheorem := by
   intro I X T L S ε seesaw E lt most
   obtain ⟨D, ρ, x, sub, h⟩ := Poles.exists_chosen T seesaw E lt most
-  have px := h.pos; have pP := L.P_pos; have pℓ := L.ℓ_pos; have pw := L.w_pos; have pn := X.card_pos I
-  have large : x.Large := by simpa using h.slight.large_inv
+  have px := h.pos; have pP := L.P_pos; have pℓ := L.ℓ_pos; have pw := L.w_pos; have large : x.Large := by simpa using h.slight.large_inv
   have x₁ := large.one_le
   have step : 200 * D.step 1 ≤ x⁻¹ := by grw [h.step_le]; field_simp; exact large.ofNat_le 200
   have θ₀ := h.slight.pos; have θ₁ := h.slight.lt_one

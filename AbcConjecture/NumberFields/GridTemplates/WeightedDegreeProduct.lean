@@ -27,7 +27,6 @@ theorem three_div_le {k : ℕ} (hk : 0 < k) : (3 * k : ℝ) / Size.sz k ≤ eC k
   nlinarith
 
 theorem thC_pos {k : ℕ} (s : ℕ) (hk : 0 < k) : 0 < thC k s := by
-  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
   have hq : 0 < qC k := by unfold qC; positivity
   have he : 0 < eC k := by unfold eC; positivity
   have hc : 0 < cC k s 1 := by

@@ -80,7 +80,6 @@ lemma nr_interp {f : Ω → ℂ} (hf : Good f) : nr μ 2 f ^ 3 ≤ nr μ 1 f * n
 
 lemma nr_pow (f : Ω → ℂ) {q : ℝ} (hq : 0 < q) {m : ℕ} (hm : 1 ≤ m) :
     nr μ q (f ^ m) = nr μ (q * m) f ^ m := by
-  have hm' : (0 : ℝ) < m := by exact_mod_cast hm
   have e : ∀ g, ‖(f ^ m) g‖ ^ q = ‖f g‖ ^ (q * m) := fun g => by
     rw [Pi.pow_apply, norm_pow, ← Real.rpow_natCast, ← Real.rpow_mul (norm_nonneg _), mul_comm]
   unfold nr
@@ -99,7 +98,6 @@ lemma nr_step (F : ℝ → Set (Ω → ℂ)) (hpow : ∀ l, 1 ≤ l → ∀ f �
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by linarith), mul_comm, Real.rpow_mul (by linarith),
       Real.rpow_natCast]
   rw [el] at h
-  have hL : 0 ≤ l ^ ε := Real.rpow_nonneg (by linarith) _
   have hm0 : m ≠ 0 := by omega
   have hCm : C ≤ C ^ m := le_self_pow₀ hC1 hm0
   have hB := nr_nonneg μ (2 * m) f

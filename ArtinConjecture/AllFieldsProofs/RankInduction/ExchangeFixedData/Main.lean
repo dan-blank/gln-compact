@@ -31,7 +31,6 @@ theorem omul_comm_of_tied_triangular (t : Fin (k + k + 1) → R) (ζ : R) (N y :
     by_cases hl : l.1 ≤ k
     · rw [hN, if_neg (by omega), mul_zero]
     · rw [cut i l (by omega), mul_zero, zero_mul]
-  have hi' := i.2
   rw [Finset.sum_eq_single (⟨i.1 - (k + 1), by omega⟩ : Fin (k + k + 1 + 1))
     (fun l _ hl => by
       rw [hN, if_neg (fun h => hl (Fin.ext (by simp only; omega))), mul_zero, zero_mul])
@@ -174,8 +173,6 @@ theorem Holds.tiedMat {𝔠 : Cond D.K} {P : Loc D.K (k + k + 1) R} (H : Holds (
   refine ⟨fun i m h => H _ (.tri v g i m h),
     fun i m h => H _ (.half v g i m hv ⟨(k + k + 1) / 2, rfl, by omega⟩),
     fun i m i' m' h h' => ?_⟩
-  have := i'.2
-  have := m'.2
   let a : Fin ((k + k + 1) / 2 + 1) := ⟨i.1, by omega⟩
   let c : Fin ((k + k + 1) / 2 + 1) := ⟨m.1, by omega⟩
   have ha : a.1 = i.1 := rfl

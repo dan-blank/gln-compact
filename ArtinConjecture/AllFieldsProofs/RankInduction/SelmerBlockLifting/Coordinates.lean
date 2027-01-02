@@ -65,7 +65,7 @@ theorem blockJoin_add (C : Cut n) (a₁ b₁ : MatrixVectorAlgebra C.k R) (a₂ 
 theorem blk_jn₁ (C : Cut n) (a₁ : MatrixVectorAlgebra C.k R) (a₂ : MatrixVectorAlgebra C.k' R) : blk C.c C.k (jn C a₁ a₂) = a₁ := by
   have hck : C.c + C.k ≤ n := by have := C.sum; cases h : C.first <;> simp [Cut.c, h] at * <;> omega
   have hin : ∀ i : Fin (C.k + 1), InCutBlock C (sh C.c i) := fun i => by
-    have := sh_val hck i; have := i.2; unfold InCutBlock; omega
+    have := sh_val hck i; unfold InCutBlock; omega
   ext i l
   · simp only [blk, jn, MatrixVectorAlgebra.mk_y, Matrix.submatrix_apply, Matrix.of_apply, hin, and_self, if_true]
     congr 1 <;> ext <;> simp [sh_val hck] <;> omega
@@ -73,9 +73,9 @@ theorem blk_jn₁ (C : Cut n) (a₁ : MatrixVectorAlgebra C.k R) (a₂ : MatrixV
     have hlt : C.c + i.1 < n := by have := i.2; omega
     rw [dif_pos hlt]
     have hne : C.c + i.1 ≠ C.edge := by
-      have := i.2; have := C.sum; cases h : C.first <;> simp [Cut.c, Cut.edge, h] at * <;> omega
+      have := C.sum; cases h : C.first <;> simp [Cut.c, Cut.edge, h] at * <;> omega
     have hio : InCutBlock C (Fin.castSucc (⟨C.c + i.1, hlt⟩ : Fin n)) := by
-      have := i.2; unfold InCutBlock; simp only [Fin.coe_castSucc]; omega
+      unfold InCutBlock; simp only [Fin.coe_castSucc]; omega
     simp only [hne, if_false, hio, if_true]
     rw [dif_pos (by simpa using i.2)]
     exact congrArg _ (Fin.ext (Nat.add_sub_cancel_left ..))
@@ -83,7 +83,7 @@ theorem blk_jn₁ (C : Cut n) (a₁ : MatrixVectorAlgebra C.k R) (a₂ : MatrixV
 theorem blk_jn₂ (C : Cut n) (a₁ : MatrixVectorAlgebra C.k R) (a₂ : MatrixVectorAlgebra C.k' R) : blk C.c' C.k' (jn C a₁ a₂) = a₂ := by
   have hck : C.c' + C.k' ≤ n := by have := C.sum; cases h : C.first <;> simp [Cut.c', h] <;> omega
   have hin : ∀ i : Fin (C.k' + 1), ¬ InCutBlock C (sh C.c' i) := fun i => by
-    have := sh_val hck i; have := i.2; have := C.sum; unfold InCutBlock
+    have := sh_val hck i; have := C.sum; unfold InCutBlock
     cases h : C.first <;> simp [Cut.c, Cut.c', h] at * <;> omega
   ext i l
   · simp only [blk, jn, MatrixVectorAlgebra.mk_y, Matrix.submatrix_apply, Matrix.of_apply, hin, and_self, if_false, not_false_eq_true,
@@ -93,9 +93,9 @@ theorem blk_jn₂ (C : Cut n) (a₁ : MatrixVectorAlgebra C.k R) (a₂ : MatrixV
     have hlt : C.c' + i.1 < n := by have := i.2; omega
     rw [dif_pos hlt]
     have hne : C.c' + i.1 ≠ C.edge := by
-      have := i.2; have := C.sum; cases h : C.first <;> simp [Cut.c', Cut.edge, h] at * <;> omega
+      cases h : C.first <;> simp [Cut.c', Cut.edge, h] at * <;> omega
     have hio : ¬ InCutBlock C (Fin.castSucc (⟨C.c' + i.1, hlt⟩ : Fin n)) := by
-      have := i.2; have := C.sum; unfold InCutBlock; cases h : C.first <;> simp [Cut.c, Cut.c', h] at * <;> omega
+      unfold InCutBlock; cases h : C.first <;> simp [Cut.c, Cut.c', h] at * <;> omega
     simp only [hne, if_false, hio]
     rw [dif_pos (by simpa using i.2)]
     exact congrArg _ (Fin.ext (Nat.add_sub_cancel_left ..))

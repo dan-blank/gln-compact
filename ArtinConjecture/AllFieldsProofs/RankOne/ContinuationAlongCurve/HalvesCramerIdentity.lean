@@ -123,7 +123,6 @@ theorem far_det_pair {χ : F.G →* Rˣ} {δ : 𝒯.G →* (𝕆 R)ˣ}
     have := congrArg (padicIntHom p (𝕆 R)) ha
     rw [map_sub, map_one, map_mul, map_natCast] at this
     rw [this]; exact Ideal.mul_mem_right _ _ (PComplete.mem_maximalIdeal p _)
-  have hcu : ∀ i, IsUnit (padicIntHom p (𝕆 R) ↑(fixingCyclotomicCharacter (s i ^ (p - 1)))) := fun i => (Units.isUnit _).map _
   have hT : ∀ g : u.K.fixingSubgroup, taut (𝒯 := 𝒯) χ g = algebraMap (𝕆 R) _ (δ (𝒯.π g) : 𝕆 R) * Iwasawa.of (𝕆 R) (𝒯.π g) := fun g => by
     rw [hδ]; simp [taut, locTw, MatRep.twist_apply, cpt, MatRep.pull, MatRep.ofChar]; exact mul_comm _ _
   have hπ : ∀ i, 𝒯.π (s i ^ (p - 1)) = g i ^ (p - 1) := fun i => by simp [hs]

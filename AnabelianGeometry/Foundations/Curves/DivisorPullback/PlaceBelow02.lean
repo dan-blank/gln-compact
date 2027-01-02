@@ -64,13 +64,9 @@ theorem finite_preimage_zP_singleton [IsAlgClosed k] (hF : IsFunField k F) (hK :
   refine D.support.finite_toSet.subset ?_
   intro P hP
   have hPV : VBs z P = V.1 := congrArg Subtype.val hP
-  have htV : t ∈ V.1 := (V.1.valuation_le_one_iff t).1 ht.1.le
   have hti : t⁻¹ ∉ V.1 := by
     rw [← V.1.valuation_le_one_iff, map_inv₀, not_le]
     exact (one_lt_inv₀ (zero_lt_iff.2 (Voc_unif_ne_zero V ht))).2 ht.1
-  have h1 : z t ∈ P.1 := by
-    have : t ∈ VBs z P := hPV ▸ htV
-    exact ValuationSubring.mem_comap.1 this
   have h2 : (z t)⁻¹ ∉ P.1 := by
     intro h
     apply hti

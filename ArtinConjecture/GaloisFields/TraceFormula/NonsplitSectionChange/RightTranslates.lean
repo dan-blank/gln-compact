@@ -37,7 +37,6 @@ theorem act_cont {n : ℕ} (N : Matrix (Fin n) (Fin n) Q.x.K) : Continuous fun s
 
 theorem mem_symmetricSpace_of_act {n : ℕ} (s N : Matrix (Fin n) (Fin n) Q.x.K) (hN : IsUnit N.det) (h : Q.InLocalSymmetricSpace (Q.act s N)) : Q.InLocalSymmetricSpace s := by
   unfold QL.InLocalSymmetricSpace QL.act at *
-  have hb : Q.entrywiseConjugate N⁻¹ * Q.entrywiseConjugate N = 1 := by rw [← conjMatrix_mul_eq₂, Matrix.nonsing_inv_mul _ hN, conjMatrix_one_eq_one]
   rw [conjMatrix_mul_eq₂, conjMatrix_mul_eq₂, conjMatrix_conjMatrix₄] at h
   have e : N⁻¹ * s * Q.entrywiseConjugate N * (Q.entrywiseConjugate N⁻¹ * Q.entrywiseConjugate s * N) = N⁻¹ * (s * Q.entrywiseConjugate s) * N := by
     have : Q.entrywiseConjugate N * Q.entrywiseConjugate N⁻¹ = 1 := by rw [← conjMatrix_mul_eq₂, Matrix.mul_nonsing_inv _ hN, conjMatrix_one_eq_one]

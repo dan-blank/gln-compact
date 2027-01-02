@@ -32,7 +32,7 @@ theorem whittaker_torus_eq_zero_of_mem_jacquetKernel (h : Cond ψ c) (hΛ : IsWh
   | mem _ m =>
     obtain ⟨u, hu, ξ, rfl⟩ := m
     have r := mem_unipotentRadicalGL.1 hu
-    have u1 : UniT u := fun a b l => r a b (by have : b.val ≤ a.val := l; simp only [om]; split_ifs <;> omega)
+    have u1 : UniT u := fun a b l => r a b (by simp only [om]; split_ifs <;> omega)
     obtain ⟨d, hd⟩ := exists_le_residueCard_zpow (v := v) ‖u.val i j‖
     filter_upwards [eventually_ge_atTop (d - c).toNat] with b hb μ e
     rw [map_sub, map_sub, ← pi_mul, ← inv_mul_cancel_right (tμ n v μ * u) (tμ n v μ),

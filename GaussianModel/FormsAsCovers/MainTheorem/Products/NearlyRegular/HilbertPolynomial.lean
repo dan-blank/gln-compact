@@ -112,7 +112,7 @@ theorem isPart_span {σ : Stability (Y.Cx H)} {F} {Z : GradedSubmodules (rowsOf 
     (z.T.tri.isExt.map (tw _ _ g)).above₁ n.mono (Slicing.above.mono (σ := σ.toSlicing) z.T.above le_rfl), Slicing.below.mono (σ := σ.toSlicing) z.T.below⟩
 
 theorem isTame_of_below {κ m C} {E F : Y.Cx H} (b : Transport.Frame.Below (Y.all.rich H) h C 1 F E) (t : IsTame h κ m E) (nef : IsConvex h.1) : IsTame h κ (2 * C * m) F := fun θ i => by
-  have := b.nonneg; have := i.1; have := size_nonneg h E; have := thin_nonneg (injective Y H) h (θ • h) E
+  have := b.nonneg; have := i.1; have := thin_nonneg (injective Y H) h (θ • h) E
   grw [mul_assoc, ← t θ i, Transport.gauge, (one_mul _).ge.trans b.size, thinAt, thin_le_of (c := C * Transport.gauge h θ E) (mul_nonneg b.nonneg (gauge_nonneg i.1.le))
     fun s u m => by grw [(one_mul _).ge.trans (b.loss s i.1.le i.2 (.refl (convex_smul nef i.1.le))), loss_le_thin u m]; rfl, Transport.gauge, ← sub_nonneg]
   ring_nf; positivity

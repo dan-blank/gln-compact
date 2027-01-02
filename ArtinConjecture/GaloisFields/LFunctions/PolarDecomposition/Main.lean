@@ -55,7 +55,6 @@ theorem ArtinGalois.MeanValueTheory.polarDecomposition_holds : ArtinGalois.MeanV
   have u4 : W.ι i ^ 4 ≤ W.ι i ^ 3 / 4 := by nlinarith [pow_pos hu0 3]
   have u5 : W.ι i ^ 5 ≤ W.ι i ^ 4 / 4 := by nlinarith [pow_pos hu0 4]
   have u5p : 0 < W.ι i ^ 5 := by positivity
-  have u3p : 0 < W.ι i ^ 3 := by positivity
   have hH1 : 1 ≤ W.H c i := by rw [TowerWithFamilies.H]; exact Real.one_le_rpow (by linarith) (by linarith)
   have hTE : W.T i ^ (c.C₁ + 1) = W.H c i * W.T i := by rw [Real.rpow_add hParameterPos, Real.rpow_one, TowerWithFamilies.H]
   have hHE : 16 * W.H c i ≤ W.T i ^ (c.C₁ + 1) := by rw [hTE]; nlinarith

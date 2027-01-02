@@ -59,7 +59,6 @@ theorem prime_mem_primeOfEmbedding (ι : Ω →+* Qb l) : (l : 𝓞 Ω) ∈ jsW 
 
 theorem span_prime_isMaximal_and_eq_comap (w : Ideal (𝓞 Ω)) [hw : w.IsPrime] (h : (l : 𝓞 Ω) ∈ w) :
     (Ideal.span {(l : ℤ)}).IsMaximal ∧ Ideal.span {(l : ℤ)} = w.comap (algebraMap ℤ (𝓞 Ω)) := by
-  have h0 : (l : ℤ) ≠ 0 := by exact_mod_cast (Fact.out : l.Prime).ne_zero
   have hm : (Ideal.span {(l : ℤ)}).IsMaximal :=
     PrincipalIdealRing.isMaximal_of_irreducible (Nat.prime_iff_prime_int.1 Fact.out).irreducible
   refine ⟨hm, hm.eq_of_le (Ideal.comap_ne_top _ hw.ne_top) ?_⟩

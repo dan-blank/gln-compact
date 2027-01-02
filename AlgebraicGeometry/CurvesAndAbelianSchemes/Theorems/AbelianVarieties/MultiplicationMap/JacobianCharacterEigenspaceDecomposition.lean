@@ -341,7 +341,6 @@ theorem solution
   have hn0 : n ≠ 0 := by rintro rfl; exact hn (by simp)
   let grp : CommGroup (SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f) := commGroupPt L hc
   let Gs : Subgroup (SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f) := torsionSubgroup L hc n
-  have hGs : ∀ x, x ∈ Gs ↔ x ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n := fun x => Iff.rfl
 
   have hcardG : Nat.card ↥Gs = n ^ (2 * g) := by
     change Nat.card ↥(L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n) = n ^ (2 * g)
@@ -448,7 +447,6 @@ theorem solution
     let eX : (↥Gs →* Kˣ) ≃ ↥X := Equiv.ofBijective (fun φ => ⟨toF φ, hXφ φ⟩)
       ⟨fun φ ψ h => toF_inj (congrArg Subtype.val h), fun χ => by
         obtain ⟨φ, hφ⟩ := exists_endOnPullback_eq χ.1 ((hX _).1 χ.2); exact ⟨φ, Subtype.ext hφ⟩⟩
-    have eX_val : ∀ φ, ((eX φ : ↥X) : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f → K) = toF φ := fun φ => rfl
     have eX_symm_val : ∀ χ : ↥X, toF (eX.symm χ) = χ.1 := fun χ => by
       have := congrArg Subtype.val (eX.apply_symm_apply χ); exact this
     have key : ∀ (a b : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f → K) (hab : a = b)

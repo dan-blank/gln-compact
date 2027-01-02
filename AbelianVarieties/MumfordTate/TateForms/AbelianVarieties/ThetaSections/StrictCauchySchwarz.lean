@@ -43,7 +43,6 @@ lemma symplecticForm_intCast_div (u w : Fin (g + g) → ℤ) (A B : ℝ) :
 
 lemma exists_expTwoPiI_div_thirtyTwo_eq (K : ℤ) : ∃ j : Fin 32, ee ((K : ℝ) / 32) = ee (((j : ℕ) : ℝ) / 32) := by
   have h0 : 0 ≤ K % 32 := Int.emod_nonneg _ (by norm_num)
-  have h1 : K % 32 < 32 := Int.emod_lt_of_pos _ (by norm_num)
   refine ⟨⟨(K % 32).toNat, by omega⟩, ?_⟩
   have h2 : (((K % 32).toNat : ℕ) : ℤ) = K % 32 := Int.toNat_of_nonneg h0
   have h3 : (((K % 32).toNat : ℕ) : ℝ) = ((K % 32 : ℤ) : ℝ) := by exact_mod_cast h2

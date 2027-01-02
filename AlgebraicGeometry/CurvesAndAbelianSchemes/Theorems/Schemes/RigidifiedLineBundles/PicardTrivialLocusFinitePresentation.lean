@@ -449,13 +449,6 @@ theorem _root_.AlgebraicGeometry.RelPicard.RigidifiedLineBundle.exists_isClosedI
   have hθi₁ : θi ≫ pullback.fst f t = ha.lift (pullback.fst f₀ t') (pullback.snd f₀ t' ≫ t)
       (by rw [pullback.condition, Category.assoc]) := pullback.lift_fst _ _ _
   have hθi₂ : θi ≫ pullback.snd f t = pullback.snd f₀ t' := pullback.lift_snd _ _ _
-  have hθθi : θ ≫ θi = 𝟙 _ := by
-    apply pullback.hom_ext
-    · rw [Category.assoc, hθi₁, Category.id_comp]
-      apply ha.hom_ext
-      · rw [Category.assoc, ha.lift_fst, hθ₁]
-      · rw [Category.assoc, ha.lift_snd, ← Category.assoc, hθ₂, pullback.condition]
-    · rw [Category.assoc, hθi₂, hθ₂, Category.id_comp]
   have hθiθ : θi ≫ θ = 𝟙 _ := by
     apply pullback.hom_ext
     · rw [Category.assoc, hθ₁, ← Category.assoc, hθi₁, ha.lift_fst, Category.id_comp]

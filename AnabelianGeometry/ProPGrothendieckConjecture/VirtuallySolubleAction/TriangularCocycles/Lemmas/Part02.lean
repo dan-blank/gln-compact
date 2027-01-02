@@ -5,7 +5,6 @@ namespace ProPGrothendieck.VirtuallySolubleAction
 open Matrix Filter Topology
 theorem limitCocycleContinuous_holds : LimitCocycleContinuous := by
   intro p _ U S _ _ _ _ _ ρ b f c r1 m cf t
-  have b1 : b 1 = 0 := by simpa [r1] using (m 1 1).2
   have k : Tendsto b (𝓝 1) (𝓝 0) := Metric.tendsto_nhds.2 fun ε e => by
     have e4 : 0 < ε / 4 := by positivity
     obtain ⟨n, y, h⟩ := nonempty_interior_of_iUnion_of_closed (f := fun n => ⋂ j ≥ n, {y | dist (f j y) (f n y) ≤ ε / 4})

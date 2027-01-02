@@ -22,7 +22,6 @@ theorem heat_equation_chartDeriv (hS : ShapeRow) (s : Std Φ Z c) (h : Pre Φ) (
   have hM : ∀ i j, HasDerivAt (fun t => Z (cv Φ ν y t) i j) (Z (sv Φ ν y) i j) 0 := fun i j =>
     (LinearMap.toContinuousLinearMap ((entryLinearMap ℂ ℂ i j).comp Z)).hasFDerivAt.comp_hasDerivAt (0 : ℂ) (hasDerivAt_chartCurve h hy)
   generalize Z (sv Φ ν y) = W at hW hM
-  have c2 := two_mul_pi_mul_I_ne_zero₂
   have ea : al Φ ν y = (4 * Real.pi * I : ℂ)⁻¹ • (A y * W * (A y)ᵀ) := by
     refine mulVec_injective (funext fun w => funext fun k => ?_)
     obtain ⟨x, p1, p2, p3, -⟩ := flat (ν := ν) h hy 0 w

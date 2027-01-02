@@ -83,7 +83,6 @@ theorem pxswd_of (hpb : DivisorPullbackExists₃) (hph : DivisorPushforwardExist
     exact ⟨z', hz', e'⟩
   · have hxn : ∀ (z : F) (j : Fin (rr' + 1)), (∀ P₁, M'.PlaceReducesTo₂ P₁ (X'.w j) → z ∈ P₁.1) → ∀ n < (0 : ℤ), S''.C.co (X'.ex z) j n = 0 :=
       fun z j hz => ((X'.xp.2.2 z).2.2.2 j).2.1.1 fun P₁ hP₁ => hz P₁ (((hsame' _).1 _).1 hP₁)
-    have hDsc : ∀ j ∈ {j' | ∃ j, X'.w j' = wf j}, ∃ j₀, X'.w j = wf j₀ := fun j hj => hj
     refine ⟨hla'', rfl, he, he i, hV, hpc, jumpPattern_of_ne, fun j n hn => ⟨hxn x j (fun P₁ hP₁ => (g2 _ (hpoleX' j) P₁ hP₁).1) n hn,
       hxn y j (fun P₁ hP₁ => (g2 _ (hpoleX' j) P₁ hP₁).2.1) n hn⟩, fun ι i₀ j hji n hn => ?_, fun ι D => hpb Ω F (E ι) (p ι) M.ff.1 (hff ι) D,
       fun ι D' => hph Ω F (E ι) (q ι) M.ff.1 (hff ι) D', ?_, ?_, ?_, ?_⟩

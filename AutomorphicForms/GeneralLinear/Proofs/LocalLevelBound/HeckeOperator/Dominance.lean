@@ -58,7 +58,7 @@ theorem iw1 (hb : St_bas) (hc : St_cmp) (hm : St_mat) (hi : SymmetricFunctions.L
     unfold ex
     split_ifs with h
     · rfl
-    · rw [← a0]; congr 1; exact Fin.ext (by have := j.2; simp; omega)
+    · rw [← a0]; congr 1; exact Fin.ext (by simp; omega)
 
 theorem dom (hb : St_bas) (hd : St_dif) {c : k} (hU : IsUnramifiedCharacterOff c {v}ᶜ) {ϖ : (v.adicCompletion k)ˣ} (hϖ : Unif v ϖ) {n : ℕ}
     {w : GL (Fin n) (v.adicCompletion k) → ℂ} (hW : IsLocalWhittakerType v c w) (L : Fin n → ℤ) (i j : Fin n) (hij : i.val + 1 = j.val) (hne : i ≠ j)

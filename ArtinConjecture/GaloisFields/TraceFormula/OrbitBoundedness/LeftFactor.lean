@@ -174,8 +174,7 @@ theorem sXm_low (hrn : r ≤ n) (h2r : 2 * r ≤ n) (P : Matrix (Fin n) (Fin n) 
   · rw [dif_pos h]
     have hq : i ≠ ⟨i.val - (n - r), by omega⟩ := by intro e; simp only [Fin.ext_iff] at e; omega
     rw [Fintype.sum_eq_add i _ hq fun l hl => ?_]
-    · have h2 : ¬ i.val - (n - r) < i.val - (n - r) := lt_irrefl _
-      simp only [QS.sX, Matrix.of_apply, if_true, one_mul, if_neg hq]
+    · simp only [QS.sX, Matrix.of_apply, if_true, one_mul, if_neg hq]
       rw [dif_pos ⟨hi, by (first | omega | (simp only [Fin.val_mk] at *; omega))⟩]
       simp only [Pi.neg_apply, QS.shiftedIndicatorMatrix]
       rw [if_pos ⟨by (first | omega | (simp only [Fin.val_mk] at *; omega)), by (first | omega | (simp only [Fin.val_mk] at *; omega))⟩]

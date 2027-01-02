@@ -74,7 +74,6 @@ lemma key_fd (par : IsDworkParameterAnyRank N n u) (hN : 1 < N) (hK0 : K0 N n u 
   obtain ⟨i, hi⟩ := ex_i par hK0 hgK
   have hiζ := hi ζ hζ.pow_eq_one
   set a : ZMod N := (u : ZMod N) ^ i.val with ha
-  have h3 : 3 ≤ N := par.three
   rcases mul_eq_zero.1 e with h | h
   · have h1 : ζ ^ a.val = ζ ^ 1 := by rw [← hiζ, pow_one, ← hw]; exact sub_eq_zero.1 h
     have h2 : a.val = 1 := hζ.pow_inj (ZMod.val_lt _) (by omega) h1
@@ -293,7 +292,7 @@ lemma ex_sig (par : IsDworkParameterAnyRank N n u) (hK0 : K0 N n u ≤ L) (he : 
     have e3 : n ∣ m := hord ▸ orderOf_dvd_of_pow_eq_one e2
     have m0 : 0 < m := by
       rcases Nat.eq_zero_or_pos m with h | h
-      · rw [h, mul_zero] at hm; have := par.np.pos; omega
+      · rw [h, mul_zero] at hm; omega
       · exact h
     have e4 := Nat.le_of_dvd m0 e3
     have : d = 1 := by
@@ -315,7 +314,6 @@ lemma ind_surj (par : IsDworkParameterAnyRank N n u) (hK0 : K0 N n u ≤ L) (le 
   have hN := one_lt par
   have N0 : NeZero N := ⟨by omega⟩
   set S : Set (Fin n) := {i | ∃ g ∈ Gal K', ActsOnRootsOfUnityByPow N g ((u : ZMod N) ^ i.val)} with hS
-  have h5 : (u : ZMod N) ^ n = 1 := par.ord ▸ pow_orderOf_eq_one _
   let i0 : Fin n := ⟨0, par.np.pos⟩
   have s0 : i0 ∈ S := ⟨1, one_mem _, by simpa [i0] using RootOfUnityExponent.actsByPow_one_of_mem_gal_cyclotomic hN (one_mem _)⟩
   let V : Submodule (Ql l) (Fin n → Ql l) :=
@@ -604,8 +602,6 @@ theorem twistM_of (clif : DworkFamily.ResidualMatchingAllRanks.CliffordCentralEx
       simp [θ, e, this]
   have hom : IsHom (Gal K) θ := fun a ha b hb => coe_inj (by
     rw [val _ (mul_mem ha hb), hη a ha b hb, Units.val_mul]
-    have := val a ha
-    have := val b hb
     simp only [Units.val_mul]
     push_cast
     rw [val a ha, val b hb])
@@ -686,7 +682,6 @@ theorem tower_sup_of_solvableStep {L₀ E : Fld} (h0 : Fd L₀) (hE : ∀ c, Gre
   let k : Fld := IntermediateField.fixedField H
   have e : Gal k = H := InfiniteGalois.fixingSubgroup_fixedField ⟨H, H.isClosed_of_isOpen hH⟩
   have l2 : Gal k ≤ Gal F := e ▸ Subgroup.map_subtype_le _
-  have a1 : F ≤ k := fun a ha => mem_of_fixed fun g hg => mem_Gal.1 (l2 hg) a ha
   have a2 : k ≤ E := fun a ha => mem_of_fixed fun g hg => mem_Gal.1 (e ▸ l1 hg) a ha
   have mk : ∀ g : Gal F, x g = 1 ↔ (g : G) ∈ Gal k := fun g => by
     rw [e]; exact ⟨fun h => ⟨g, h, rfl⟩, fun ⟨y, h, e⟩ => Subtype.ext e ▸ h⟩
@@ -795,7 +790,6 @@ lemma sup_realSubfield_cyclotomic_eq (par : IsDworkParameterAnyRank N n u) (hK0 
   obtain ⟨i, hi⟩ := ex_i par hK0 hgK
   have hiζ := hi ζ hζ.pow_eq_one
   set a : ZMod N := (u : ZMod N) ^ i.val with ha
-  have h3 : 3 ≤ N := par.three
   rcases mul_eq_zero.1 e with h | h
   · have h1 : ζ ^ a.val = ζ ^ 1 := by rw [← hiζ, pow_one, ← hw]; exact sub_eq_zero.1 h
     have h2 : a.val = 1 := hζ.pow_inj (ZMod.val_lt _) (by omega) h1

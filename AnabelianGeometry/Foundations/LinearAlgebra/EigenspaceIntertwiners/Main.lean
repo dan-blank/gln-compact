@@ -21,8 +21,6 @@ theorem eigenspaceIntertwinerStatement_holds : LA := by
     ∀ v, Pic.push (τ' σ.1) (T'.b v) = T'.b (M *ᵥ v) with hMm'
   have eP : T.mt φ = Pm.map (algebraMap ℚ_[l] ℂ_[l]) := rfl
   have eM : ∀ σ : ι, T.m (τ σ.1) = (Mm σ).map (algebraMap ℚ_[l] ℂ_[l]) := fun σ => rfl
-  have eP' : T'.mt φ' = Pm'.map (algebraMap ℚ_[l] ℂ_[l]) := rfl
-  have eM' : ∀ σ : ι, T'.m (τ' σ.1) = (Mm' σ).map (algebraMap ℚ_[l] ℂ_[l]) := fun σ => rfl
   have hinj : Function.Injective (fun M : Matrix (Fin T.w) (Fin T.w) ℚ_[l] => M.map (algebraMap ℚ_[l] ℂ_[l])) :=
     Matrix.map_injective (algebraMap ℚ_[l] ℂ_[l]).injective
   have hset : Set.range (fun o : Option ι => g (o.map Subtype.val)) =

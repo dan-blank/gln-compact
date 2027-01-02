@@ -254,7 +254,6 @@ theorem leviComponent_eq_one_of_component_eq_one {p : G K (∑ i, m i)} {l : ∀
   · have := h.1 w; rw [e] at this; exact levi_one this i
   · have := h.2.1 w; rw [e] at this; exact levi_one this i
   · refine Units.ext (Matrix.ext fun a b => ?_)
-    have e1 := congrArg (fun x : GL _ _ => x.val (finSigmaFinEquiv ⟨i, a⟩) (finSigmaFinEquiv ⟨i, b⟩)) e
     have e2 : (cA v (l i)).val a b = (cA v p).val (finSigmaFinEquiv ⟨i, a⟩) (finSigmaFinEquiv ⟨i, b⟩) :=
       congrArg (ev v) (h.2.2.2 i a b).symm
     rw [e2, e]; simp [Matrix.one_apply]

@@ -38,7 +38,6 @@ theorem sub_derivation_mem_lengthFiltration_two : x - T x ∈ lengthFiltration K
   rw [sub_deriv_eq_seriesCommutator hT hPP hC hl hx heq]; exact seriesCommutator_J hl hx
 
 theorem seriesCommutator_sub_mem_lengthFiltration_three : seriesCommutator l x - (seriesCommutator (l - T l) (T x) + seriesCommutator (T l) (T x)) ∈ lengthFiltration K R 3 := by
-  have h0 := sub_deriv_eq_seriesCommutator hT hPP hC hl hx heq
   have e : seriesCommutator l x - (seriesCommutator (l - T l) (T x) + seriesCommutator (T l) (T x)) = seriesCommutator l (x - T x) := by
     simp only [seriesCommutator, sub_truncMul, truncMul_sub]; abel
   rw [e]

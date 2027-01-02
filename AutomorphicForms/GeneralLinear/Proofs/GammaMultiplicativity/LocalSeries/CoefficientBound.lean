@@ -47,7 +47,6 @@ theorem fin_ineq (q : ℝ) (hq : 1 ≤ q) (m r₁ r₂ N : ℕ) (c₁ c₂ : ℝ
     (card : ℝ) * (q ^ (m * m * N) * (c₁ * (q ^ N) ^ r₁ * (c₂ * (q ^ N) ^ r₂))) ≤ c₁ * c₂ * (2 ^ m * q ^ (m * m) * q ^ r₁ * q ^ r₂) ^ N := by
   have e : c₁ * c₂ * (2 ^ m * q ^ (m * m) * q ^ r₁ * q ^ r₂) ^ N = ((2 : ℝ) ^ N) ^ m * (q ^ (m * m * N) * (c₁ * (q ^ N) ^ r₁ * (c₂ * (q ^ N) ^ r₂))) := by ring
   rw [e]
-  have q0 : 0 ≤ q := zero_le_one.trans hq
   refine mul_le_mul_of_nonneg_right ?_ (by positivity)
   have h3 : (N + 1) ^ m ≤ (2 ^ N) ^ m := Nat.pow_le_pow_left (Nat.lt_two_pow_self) m
   exact_mod_cast hcard.trans h3

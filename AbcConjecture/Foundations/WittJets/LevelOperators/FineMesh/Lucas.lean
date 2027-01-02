@@ -43,7 +43,6 @@ theorem exists_binom_sum (p : ℕ) [Fact p.Prime] [CharP K p] (k : ℕ) {g : ℤ
 variable {p : ℕ}
 
 theorem meshFloor_eq_meshFloor_add_div (hp : p ≠ 0) (j l : ℕ) (a : ℝ) : flr p j a = flr p (j + l) a / (p ^ l : ℕ) := by
-  have : (p : ℝ) ≠ 0 := by exact_mod_cast hp
   rw [flr, flr, ← Int.floor_div_natCast]
   congr 1
   push_cast
@@ -68,7 +67,6 @@ theorem digitFunctions_mul (hp : p ≠ 0) (D : ℕ) : ∀ f ∈ digitFunctions K
   rw [meshFloor_eq_meshFloor_add_div hp (D + k) l a, meshFloor_eq_meshFloor_add_div hp (D + l) k a, add_assoc, add_assoc, add_comm l k]
 
 theorem meshFloor_red_eq_emod (hp : p ≠ 0) (D k : ℕ) (a : ℝ) : flr p (D + k) (red p D a) = flr p (D + k) a % (p ^ k : ℕ) := by
-  have : (p : ℝ) ≠ 0 := by exact_mod_cast hp
   rw [Int.emod_def, ← meshFloor_eq_meshFloor_add_div hp, flr, flr, ← Int.floor_sub_intCast, red]
   congr 1
   push_cast

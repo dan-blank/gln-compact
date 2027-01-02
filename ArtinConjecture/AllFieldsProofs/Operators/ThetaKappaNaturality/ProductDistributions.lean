@@ -50,7 +50,6 @@ theorem exists_pi_fin [CommRing R] (n : ℕ) (μ : Fin n → Set X → R) (d : �
   induction n with
   | zero =>
     refine ⟨fun W => if (Fin.elim0 : Fin 0 → X) ∈ W then 1 else 0, fun U U' _ _ j => ?_, fun U => by simp⟩
-    have e (x : Fin 0 → X) : x = Fin.elim0 := funext fun i => i.elim0
     by_cases a : (Fin.elim0 : Fin 0 → X) ∈ U
     · have : (Fin.elim0 : Fin 0 → X) ∉ U' := fun b => Set.disjoint_left.1 j a b
       simp [a, this]

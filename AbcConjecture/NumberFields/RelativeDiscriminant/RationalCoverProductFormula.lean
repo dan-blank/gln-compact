@@ -14,7 +14,6 @@ open Fintype (card)
 private theorem sq_add_le_pow_four {s : ℕ} (hs : 1 ≤ s) :
     s * s + 2 * s + 2 ≤ (s + 1) ^ 4 := by
   have h4 : 4 ≤ (s + 1) ^ 2 := by nlinarith
-  have h : (s + 1) ^ 4 = (s + 1) ^ 2 * (s + 1) ^ 2 := by ring
   nlinarith [Nat.mul_le_mul_right ((s + 1) ^ 2) h4]
 
 private theorem sq_le_eight_mul (s : ℕ) : 2 * (s * s) + 10 * s + 6 ≤ 8 * (s + 1) ^ 2 := by

@@ -34,7 +34,6 @@ lemma exists_bound_iteratedFDeriv_scaledCutoff (i : ℕ) : ∃ B : ℝ, 0 ≤ B 
   have e' : iteratedFDeriv ℝ i (es m : V → ℝ) y =
       (((m : ℝ) + 1)⁻¹) ^ i • iteratedFDeriv ℝ i (et : V → ℝ) (((m : ℝ) + 1)⁻¹ • y) := congrFun e y
   rw [e', norm_smul]
-  have h0 : (0 : ℝ) < (m : ℝ) + 1 := by positivity
   have h1 : ‖(((m : ℝ) + 1)⁻¹) ^ i‖ ≤ 1 := by
     rw [norm_pow]
     apply pow_le_one₀ (norm_nonneg _)

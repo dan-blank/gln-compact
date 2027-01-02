@@ -62,7 +62,6 @@ theorem core (hApi : MeanValueSeriesProperties.MeanValueBasicProperties) (h71 : 
   set K32 := max K32₀ 1
   have hK₁ : 1 ≤ K₁ := le_max_right _ _
   have hKs : 1 ≤ Ks := le_max_right _ _
-  have hK32 : 1 ≤ K32 := le_max_right _ _
   set S₂ := ∑' p : B.P, (nm p : ℝ) ^ (-(2 : ℝ))
   refine ⟨K32 * Ks * (Ks * K₁ * K₁ * K₁) ^ (4 * c.A) * Real.exp (M ^ 2 * S₂ / 2), T₁, by positivity,
     fun i hi ψ u u' y' f cf k k' υ₁ α₁ υ₂ α₂ hstd A hA => ?_⟩

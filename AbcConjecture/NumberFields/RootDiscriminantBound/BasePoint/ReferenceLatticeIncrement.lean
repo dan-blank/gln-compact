@@ -74,7 +74,6 @@ theorem mergeBoundOf : MergeBoundOf := by
   have root : ∀ l : ℕ, (1 : ℝ) ≤ √2 ^ l ∧ √2 ^ l * √2 ^ l = 2 ^ l := fun l =>
     ⟨one_le_pow₀ (Real.one_le_sqrt.2 one_le_two), by rw [← mul_pow, Real.mul_self_sqrt zero_le_two]⟩
   have size : ∀ l ≤ K.j₀, ((2⁻¹ ^ l * m : ℝ≥0) : ℝ) * nrm (R.U l).ctr ≤ m * (g / √2 ^ l + 2 * K.er 60) := fun l hl => by
-    have s0 := one_pos.trans_le (root l).1
     refine (mul_le_mul_of_nonneg_left (cop l hl).2 (NNReal.coe_nonneg _)).trans_eq ?_
     push_cast
     rw [inv_pow, ← (root l).2]

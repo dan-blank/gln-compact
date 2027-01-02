@@ -233,8 +233,6 @@ theorem bound (h : n = r + (M + r)) (hM : 0 < M) (hr : 0 < r) {ω : Q.x.Kˣ →*
           have hSle' : (S μ : ℝ) ≤ ((∑ i, μ i : ℤ) : ℝ) + ((2 * r * c0 : ℕ) : ℝ) := by exact_mod_cast hSle
           have hσ' : ((r + 2 * r + (M + 2) * E : ℕ) : ℝ) + 1 ≤ σr := by
             have e : σr = s.re - ((n : ℝ) - r - 1) / 2 := by simp [hσ, Complex.div_re] <;> ring
-            have : (r : ℝ) ≥ 0 := by positivity
-            have : (n : ℝ) ≥ 0 := by positivity
             rw [e]; push_cast at hs ⊢; linarith
           push_cast at hge' hSle' hσ' ⊢
           have he0 : (0 : ℝ) ≤ (r : ℝ) + 2 * r + (M + 2) * E := by positivity

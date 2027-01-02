@@ -125,7 +125,6 @@ theorem cutInf_resInfty (g : RatFunc k) (h : RatFunc.X ^ 2 * g ∈ (cutInf : Val
   have hd : (g.num.natDegree : ℤ) - g.denom.natDegree ≤ -2 := by
     have := h; unfold RatFunc.intDegree at this; omega
   have hlt : g.num.natDegree < g.denom.natDegree := by omega
-  have hnum : g.num ≠ 0 := by rwa [Ne, RatFunc.num_eq_zero_iff]
   have hmod : g.num %ₘ g.denom = g.num := by
     rw [Polynomial.modByMonic_eq_self_iff (RatFunc.monic_denom g)]
     exact Polynomial.degree_lt_degree hlt

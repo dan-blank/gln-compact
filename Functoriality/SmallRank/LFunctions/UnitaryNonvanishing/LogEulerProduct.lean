@@ -34,7 +34,6 @@ theorem term_bd {a x : ℂ} (h : ‖x‖ ≤ 1 / 2) (ha : ‖a‖ ≤ 1) :
   set y := a * x
   have hy : ‖y‖ ≤ ‖x‖ := by
     simp only [y, norm_mul]; exact mul_le_of_le_one_left (norm_nonneg _) ha
-  have hy2 : ‖y‖ ≤ 1 / 2 := hy.trans h
   have n1 : ‖-y‖ < 1 := by rw [norm_neg]; linarith
   have := Complex.norm_log_one_add_sub_self_le n1
   rw [norm_neg] at this

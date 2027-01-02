@@ -217,9 +217,6 @@ theorem main (N m β : ℕ) (hm : 1 ≤ m) : ∃ c : ℕ, ∀ (E : ArtinSoluble.
     rwa [Matrix.det_one] at h1
   obtain ⟨r, hr⟩ := hdη.exists_left_inv
   let u0 : BdRPlus p ⊗[ℤ_[p]] UnitBallSubalgebra E := r * V.det
-  have hV : V.det = (1 + η0).det * u0 := by
-    show _ = _ * (r * V.det)
-    rw [← mul_assoc, mul_comm _ r, hr, one_mul]
   have hdet : ι' Z.det = T ^ N * u0 := by
     refine hK ((hTu.pow N).mul_left_cancel ?_)
     have h1 := congrArg Matrix.det hprod

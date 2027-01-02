@@ -78,6 +78,6 @@ theorem q1_dec {K : Type} [Field K] {m : ℕ} (hm : 0 < m) {B : GL (Fin m) K} (h
     · have ea : a = ⟨0, hm⟩ := Fin.ext (by show a.val = 0; omega)
       rw [ea, if_pos rfl, mul_inv_cancel₀ τ0]
   · rw [if_neg hc, mul_one]
-    exact hB a c (by have := Fin.le_def.1 hac; omega) hac
+    exact hB a c (by omega) hac
 
 end GeneralLinearForms.Proofs₂.NewformTheorem

@@ -20,7 +20,6 @@ private theorem powers_basis_of_fixed_by_stabilizer (iso : ∀ (s : G) (x : E), 
   classical
   set O := hO.toFinset with hOd
   have hm : ∀ β, β ∈ O ↔ ∃ s ∈ P, s • α = β := fun β => by simp [hOd]
-  have hα : α ∈ O := (hm α).2 ⟨1, P.one_mem, one_smul _ _⟩
   have hev : ∀ (s : G) (q : E[X]) (x : E), (q.map (MulSemiringAction.toRingHom G E s)).eval (s • x) = s • q.eval x := fun s q x =>
     Polynomial.eval_map_apply (MulSemiringAction.toRingHom G E s) x
   choose! r hrP hr using fun β (h : β ∈ O) => (hm β).1 h

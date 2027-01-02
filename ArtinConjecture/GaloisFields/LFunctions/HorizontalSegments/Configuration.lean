@@ -103,8 +103,7 @@ lemma other_members_mem_pool_and_strip {Q : ℝ} (g : Gd W c i Q) (hD : Dat W c 
   rw [update_xs_apply_of_ne t s a h]
   have e0 := g.e0
   have eb := g.eb
-  have ba := g.ba
-  rw [← dl_eq_bb] at eb ba
+  rw [← dl_eq_bb] at eb
   rcases kind_cases hM hP a with hk | ⟨p', w, hk, hc, hp', hS⟩
   · simp only [hk, kindPointMembers, List.mem_singleton]
     rintro u rfl

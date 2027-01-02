@@ -18,7 +18,6 @@ theorem main : DirichletAnalysis.UltrafilterLimitRules → ConvergentSeriesMeanZ
       positivity
     rw [ENNReal.ofReal_tsum_of_nonneg hnn hsum]
     refine ENNReal.tsum_le_tsum fun p => ?_
-    have hQp : 0 < Q p := lt_trans zero_lt_one (hQ p)
     have h1 : Q p ^ (-s) ≤ (Q p)⁻¹ := by
       rw [← Real.rpow_neg_one]
       exact Real.rpow_le_rpow_of_exponent_le (hQ p).le (by linarith)

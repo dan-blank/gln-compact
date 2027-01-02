@@ -106,7 +106,6 @@ theorem _root_.AbcNumberFields.Lifts.five_loc (a' : ℕ)
   obtain ⟨X₀, uX₀, nX₀⟩ := (fit _ X' (base_le_sz s n C₀ _) hX).2 p
   obtain ⟨L₀, uL₀, nL₀⟩ := hV.2 p
   obtain ⟨ρ₁, ρ₂⟩ := h.one_le_rho (2 * (a' + 1))
-  have hP0 : (0 : ℝ) ≤ ((p.1 : ℕ) : ℝ) ^ n := by positivity
   have hle : (p.1 : ℕ) ^ n ≤ s.sz n C₀ (ex n (j + 1) + 1) := by
     exact_mod_cast (by linarith [h.P_le_sz (ex n (j + 1)), h.pow_le_P] :
       ((p.1 : ℕ) : ℝ) ^ n ≤ s.sz n C₀ (ex n (j + 1) + 1))

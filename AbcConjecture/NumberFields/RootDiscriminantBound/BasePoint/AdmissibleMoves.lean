@@ -34,7 +34,6 @@ private theorem exponent_mul_log_bounds (hN : K.Nums) (hS : Shape K dep τ) (hR 
     hN.mul_div_le hN.J_pos.le (i := 13) (j := 47) (by norm_num)
   have ha0 : 0 ≤ K.J / (K.Q : ℝ) ^ 60 := div_nonneg hN.J_pos.le (hN.pow_pos' 60).le
   have hL0 : 0 ≤ K.L := hN.L_pos.le
-  have ht0 : (0 : ℝ) ≤ τ l := (τ l).coe_nonneg
   have ht1 : (τ l : ℝ) ≤ 1 := by exact_mod_cast hS.tau l
   have hrr0 : (0 : ℝ) ≤ rr K τ l := Nat.cast_nonneg _
   generalize K.J / (K.Q : ℝ) ^ 60 = a at *

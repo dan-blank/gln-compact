@@ -41,7 +41,6 @@ theorem rank_unique {r : R → ℝ} (left : ∀ x y, r (x * y) ≤ r x) (right :
     rw [(mono a.le).antisymm (mono a.ge)] at a'
     replace b : r v ≤ r x := mono (by rw [b, e, mul_inv_le_iff₀' q]; exact Nat.floor_le (by positivity))
     replace c : r x ≤ r w := mono (by rw [c, e, le_mul_inv_iff₀' q]; exact Nat.le_ceil _)
-    have z0 : 0 ≤ r z := zero ▸ mono (by simp)
     rw [a']
     refine mul_le_mul_of_nonneg_left (abs_le.2 ⟨?_, ?_⟩) q.le
     · nlinarith [Nat.lt_floor_add_one (n * ‖x‖)]

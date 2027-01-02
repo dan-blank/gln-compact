@@ -18,7 +18,7 @@ lemma rigid {π : Fin N → Fin N} (hinv : ∀ i, π (π i) = i)
   | succ d ih =>
     intro i j hij hlt l hil hlj
     rw [Fin.le_def] at hil hlj
-    have hi1 : i.val + 1 < N := by have := j.isLt; omega
+    have hi1 : i.val + 1 < N := by omega
     let i1 : Fin N := ⟨i.val + 1, hi1⟩
     have hi1v : i1.val = i.val + 1 := rfl
     have hne : i1 ≠ i := fun e => by rw [Fin.ext_iff] at e; omega
@@ -45,7 +45,7 @@ lemma rigid {π : Fin N → Fin N} (hinv : ∀ i, π (π i) = i)
       · have key := ih i1 j (by omega) hlt1
         have hj := key j (by rw [Fin.le_def]; omega) le_rfl
         rw [Fin.lt_def] at h hlt
-        have hl0 : i1.val + ((π i).val - (π i1).val) < N := by have := j.isLt; omega
+        have hl0 : i1.val + ((π i).val - (π i1).val) < N := by omega
         have k0 := key ⟨i1.val + ((π i).val - (π i1).val), hl0⟩ (by rw [Fin.le_def]; simp) (by rw [Fin.le_def]; simp; omega)
         simp only at k0
         have : π ⟨i1.val + ((π i).val - (π i1).val), hl0⟩ = π i := Fin.ext (by rw [k0]; omega)
@@ -136,7 +136,6 @@ lemma blocks (hN : Odd N) {π : Fin N → Fin N} (hinv : ∀ i, π (π i) = i) {
     · exact hinj.injOn
   rw [Fin.card_Iio, Fin.card_Ioi] at hc1 hc2
   have hsum : lo.val + hi.val + 1 = N := by have := hi.isLt; omega
-  have hlohi' : lo.val ≤ hi.val := hlohi
   refine ⟨lo.val, by omega, ?_, ?_, ?_⟩
   · intro i hi'
     have := F2 i (by rw [Fin.lt_def]; exact hi')

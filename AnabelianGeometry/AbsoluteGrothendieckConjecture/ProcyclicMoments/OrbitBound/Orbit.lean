@@ -55,10 +55,6 @@ theorem orbit_bound (Q : Dist p F) (hconj : ∀ g : F, Inv p Q fun x => g * x * 
     ‖(V.index : ℂ_[p]) * Q f‖ ≤ B := by
   classical
   set X := Fin h' → ZMod (p ^ 1)
-  have hJi : ∀ i, IsHom p W (fun y => J y i) := fun i =>
-    ⟨(continuous_apply i).comp_continuousOn hJ, fun x hx y hy => by
-      show J (x * y) i = J x i + J y i
-      rw [hJhom x hx y hy]; rfl⟩
   have hJ1 : J 1 = 0 := by
     have := hJhom 1 W.one_mem 1 W.one_mem
     simpa using this

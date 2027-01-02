@@ -58,7 +58,6 @@ theorem cc_le (e₂ s : ℝ) (z : W.Pt i) {Kd Kx : ℝ} (hKd : 0 ≤ Kd) (hφ : 
   simp only [cc, norm_mul]
   have h1 := ind_le s p q
   have h2 := norm_pc_le_two (s < (nm p : ℝ)) q j
-  have h3 : 0 ≤ (Kd + Kx) ^ 2 := sq_nonneg _
   calc ‖(ind s p q : ℂ)‖ * ‖bs W c i ψ e₂ z p q‖ * ‖pc (s < (nm p : ℝ)) q j‖
       ≤ 1 * (Kd + Kx) ^ 2 * 2 := by gcongr
     _ = _ := by ring

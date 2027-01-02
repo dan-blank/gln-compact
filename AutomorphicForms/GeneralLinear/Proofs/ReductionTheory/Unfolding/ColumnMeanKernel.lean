@@ -18,8 +18,6 @@ theorem core (ρ : H →* G) (Γ Δ : Subgroup H) [Countable Γ] [Countable Δ] 
     (hq : ∀ f : G → ℝ≥0∞, Measurable f → ∫⁻ g, f g ∂μ = ∫⁻ g in D, ∑' γ : Γ, f (ρ γ * g) ∂μ)
     (h1 : ν B = 1) (f : G → ℝ≥0∞) (mf : Measurable f) (hf : ∀ γ ∈ Γ, ∀ g, f (ρ γ * g) = f g) :
     ∫⁻ g in D, ∫⁻ y in B, f (y * g) ∂ν ∂μ = ∫⁻ g in D, f g ∂μ := by
-  have mb : Measurable (B.indicator (1 : G → ℝ≥0∞)) := measurable_one.indicator mB
-  have mw : Measurable (D.indicator (1 : G → ℝ≥0∞)) := measurable_one.indicator mD
   have mW : Measurable fun g => ∫⁻ y, B.indicator 1 y * D.indicator 1 (y⁻¹ * g) ∂ν :=
     Measurable.lintegral_prod_right' (f := fun z : G × G => B.indicator (1 : G → ℝ≥0∞) z.2 * D.indicator 1 (z.2⁻¹ * z.1))
       (by fun_prop)

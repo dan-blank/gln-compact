@@ -85,7 +85,6 @@ theorem exists_twist_ne_zero_at_half_add {T : AutomorphicTensorProduct.Types k (
       (isOpen_lt continuous_const Complex.continuous_re).mem_nhds (by norm_num)
     filter_upwards [this] with s hs
     have hs' : (0 : ℝ) + 2 ≤ s.re := by
-      have : 2 < s.re := hs
       linarith
     exact ((a.2.2 s hs').1).trans ((hF.2.2 s hs').1).symm
   rw [e]; exact hne

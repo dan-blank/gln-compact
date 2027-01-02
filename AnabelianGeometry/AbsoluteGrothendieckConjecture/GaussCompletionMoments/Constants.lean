@@ -106,7 +106,6 @@ theorem polyOfCoeffVector_coeff {H : Type*} [Field H] {n : ℕ} (x : Fin n → H
     intro b _
     rw [if_neg]
     intro e
-    have := b.isLt
     omega
 
 theorem polyOfCoeffVector_self {H : Type*} [Field H] (P : H[X]) (n : ℕ) (hn : P.natDegree < n) :

@@ -24,7 +24,6 @@ theorem solution
       fP ≫ Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away (r i * r j)))) =
         Limits.pullback.fst (ι i) (ι j) ≫ ι i ≫ f := by
   classical
-  set L := Localization.Away (r i * r j) with hL
 
   let L₁ := Localization.Away (algebraMap S (B i) (r j))
   let L₂ := Localization.Away (algebraMap S (B j) (r i))

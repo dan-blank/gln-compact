@@ -152,7 +152,6 @@ theorem isBase_halves {I : Type*} {l : Filter I} {H : General v L} {T U : I → 
     ((congrArg (HasSize · _ _) (H.emb.graph_onMap const.1)).mpr z)).tiltHt_le p.le
   rw [← d.pmap_down _ _ _ _ (v.const_Γ ..), Γ, H.emb.map_perm g (v.const_Γ ..), tiltHt_perm, show (d.pmap H.emb const v.const.bot cK).n = 2 from n] at this
   have σ0 := le.nonneg fun _ => tiltHt_nonneg p.le _
-  have t0 := sub_nonneg.2 t1
   have x : 0 ≤ (2 * c + s) * t * σ + (t - 1) * (Nat.card ι * (w * s)) := by positivity
   push_cast at this; linarith
 

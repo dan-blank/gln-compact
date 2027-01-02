@@ -110,11 +110,9 @@ theorem pos_S {M a b : ℕ} (hM : M = a + b) {l : Fin M → ℤ} (hl : Antitone 
     have h2 : l i - (i : ℕ) = l j - (j : ℕ) := Int.cast_injective h1
     rcases lt_trichotomy i j with c | c | c
     · have := hl c.le
-      have : (i : ℕ) < j := c
       omega
     · exact c
     · have := hl c.le
-      have : (j : ℕ) < i := c
       omega
   exact Finset.val_inj.1 (Multiset.map_injective inj e)
 
@@ -285,7 +283,6 @@ variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {
 theorem sub_zero {n : ℕ} (x : Fin (n + 1 + 1) → ℤ) (j : Fin (0 + 1)) : sub x ({0} : Finset (Fin (n + 1 + 1))) (0 + 1) j = x 0 + (n + 1) := by
   have h : ({0} : Finset (Fin (n + 1 + 1))).card = 0 + 1 := by simp
   have e : ({0} : Finset (Fin (n + 1 + 1))).orderEmbOfFin h j = 0 := by
-    have := (({0} : Finset (Fin (n + 1 + 1))).orderEmbOfFin h j).2
     have m := Finset.orderEmbOfFin_mem _ h j
     simpa using m
   simp only [sub, dif_pos h, e]
@@ -357,12 +354,11 @@ theorem hc_two (hT : CuspFormTwists₂) (hSm : StrongMultiplicityOneSplit) (hm :
     rw [sub_succ, w1]
   have eB : (fun i => sub (wt L i) (({0}ᶜ : Finset (Fin (n + 1 + 1))))ᶜ (0 + 1)) = wt l₁ := funext fun i => funext fun j => by
     rw [compl_compl, sub_zero]
-    have : j = 0 := Fin.ext (by have h2 := j.2; simp)
+    have : j = 0 := Fin.ext (by simp)
     rw [this, w2]
   have eB' : (fun i => sub (wt L i) ({0} : Finset (Fin (n + 1 + 1))) (0 + 1)) = wt l₁ := by
     have := eB
     simpa only [compl_compl] using this
-  have eA' : (fun i => sub (wt L i) (({0} : Finset (Fin (n + 1 + 1))))ᶜ (n + 1)) = wt l := eA
   obtain ⟨χ₀, χ₀', hχ₀, hB0⟩ := (hT E W).2 (n + 1) (0 + 1) μ (wt L) (fun _ => {0}ᶜ) (fun w => AutomorphicTensorProduct.sat (P.loc w))
     (fun w => AutomorphicTensorProduct.sat (P₁.loc w)) lam _ _ hm (fun _ => compl0_card n) (by rw [eA]; exact iA) (by rw [eB]; exact iB)
     (Filter.Eventually.of_forall fun w _ => hlam w)
@@ -437,7 +433,7 @@ theorem ex_T (h : SpectralInputs) (hK : Key) (hU : Up) (hD : Down) (hm : IsSplit
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hSm, hTw, -⟩ := id h
   have wZ : ∀ i, sub (wt L i) ({0} : Finset (Fin (n + 1 + 1))) (0 + 1) = wt l₁ i := fun i => funext fun j => by
     rw [sub_zero]
-    have : j = 0 := Fin.ext (by have h2 := j.2; simp)
+    have : j = 0 := Fin.ext (by simp)
     rw [this, w2]
   have wC : ∀ i, sub (wt L i) ({0} : Finset (Fin (n + 1 + 1)))ᶜ (n + 1) = wt l i := fun i => funext fun j => by
     rw [sub_succ, w1]
@@ -600,9 +596,6 @@ theorem core (h : SpectralInputs) (hK : Key) (hU : Up) (hD : Down) (hFRM : Aniso
     choose r hr using rr
     exact ⟨c' i, r, Z, by positivity, by simp [auxiliaryDatum], fun w a b => (Go'.sph i w a (fun e => b (hRS e)) _ (hi w a b)).2.2.1,
       fun w a _ _ => (hr w a).1, fun w a _ _ => (hr w a).2, z0, ze⟩
-  have n0 : n ≠ 0 := by
-    rintro rfl
-    simp at hev
   obtain ⟨i, hi⟩ : ∃ i, G.In W S lam i := by
     by_contra hno
     have G0 : ∀ k, G.part W S lam (τs k) = 0 := fun k => by

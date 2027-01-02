@@ -100,7 +100,6 @@ theorem wt_bound {L : Fld} [NumberField L] (hm : 0 < n) {ι : Ql p ≃+* ℂ} {�
     {C : ℕ} (hC : ∀ j, ∀ x ∈ μ j, |x| ≤ C) (τ : L →+* ℂ) (i : Fin n) : |wt τ i| ≤ ((C + n : ℕ) : ℤ) := by
   obtain ⟨j, a, ha, e⟩ := mem_wt hm A hw τ i
   have h1 := abs_le.1 (hC j a ha)
-  have h2 := i.2
   rw [e, abs_le]
   push_cast
   constructor <;> omega

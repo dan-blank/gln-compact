@@ -167,7 +167,6 @@ theorem rep_of {n : ℕ} (E : PField p) (hE : FiniteDimensional ℚ_[p] E) (H : 
     have n1 : ∀ x : PadicHodge.OE E, ‖nu E x‖ ≤ 1 := fun x => x.2.2
     have n2 : ‖(1 : Matrix (Fin n) (Fin n) (PadicAlgCl p)) i j‖ ≤ 1 := by
       by_cases e : i = j <;> simp [Matrix.one_apply, e]
-    have hps : 0 ≤ ‖(p : PadicAlgCl p)‖ ^ s := by positivity
     rw [eq]
     refine (norm_add_le _ _).trans ?_
     rw [norm_mul, norm_mul, norm_mul, norm_mul, norm_pow, norm_pow]

@@ -580,8 +580,7 @@ theorem sup_add {𝕜 : Type} [RCLike 𝕜] {n : ℕ} {u v : G 𝕜 n} (hu : Uni
   · rintro c - ⟨c1, c2⟩
     rcases lt_or_gt_of_ne c1 with q | q
     · rw [hu i c q.le, one_apply_ne q.ne', zero_mul]
-    · have q' := Fin.lt_def.1 q
-      have : j < c := Fin.lt_def.2 (by
+    · have : j < c := Fin.lt_def.2 (by
         have : c.val ≠ j.val := fun e => c2 (Fin.ext e)
         omega)
       rw [hv c j this.le, one_apply_ne this.ne', mul_zero]
@@ -591,7 +590,6 @@ theorem rev_val_eq_rev_nx_succ {n : ℕ} {k : Fin n → ℕ} (h : HasDisjointPai
   have e1 := nx_val_eq_succ h ha
   have e2 : ((nx a).rev).val = n - ((nx a).val + 1) := Fin.val_rev _
   have e3 : a.rev.val = n - (a.val + 1) := Fin.val_rev _
-  have a1 := (nx a).2
   omega
 theorem nS_val_apply {n : ℕ} {k : Fin n → ℕ} (h : HasDisjointPairBlocks k) {v : Fin n → ℝ} (hv : Sup k v) (r c : Fin n) :
     (nS v).val r c = (1 : Matrix (Fin n) (Fin n) ℝ) r c + if r = (nx c.rev).rev then v c.rev else 0 := by

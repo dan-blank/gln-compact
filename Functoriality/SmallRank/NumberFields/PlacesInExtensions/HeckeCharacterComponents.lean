@@ -342,7 +342,6 @@ theorem support_automorphicInduction_twist (LG : GammaComparisonOverExtensions) 
     (hB : IsWeakAutomorphicInduction C.le B A) (hB₁ : IsWeakAutomorphicInduction C.le B₁ A₁) {v : AutomorphicTensorProduct.Pl k} {w : AutomorphicTensorProduct.Pl k'} (hw : ov C.le v = {w})
     (χ : Chr (ptV k v)) (hχ : Continuous χ) (e : isobaricSupport B₁ w = (isobaricSupport B w).map (tw (cN C.le w χ))) :
     isobaricSupport A₁ v = (isobaricSupport A v).map (tw χ) := by
-  have hwv : und C.le w = v := BaseChangeAndInduction.mem_placesOver₆.1 (hw ▸ Finset.mem_singleton_self w)
   have key : ∀ (T : Isob k) (T' : Isob k'), AutomorphicTensorProduct.Unit T → AutomorphicTensorProduct.Unit T' → WBC C.le T T' → ∀ μ : Chr (ptV k v), Continuous μ →
       ip (isobaricSupport A₁ v) ((isobaricSupport T v).map (tw μ)) = ip ((isobaricSupport A v).map (tw χ)) ((isobaricSupport T v).map (tw μ)) := by
     intro T T' uT uT' hT μ hμ

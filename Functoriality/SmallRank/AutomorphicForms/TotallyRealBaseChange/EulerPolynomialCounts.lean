@@ -28,7 +28,6 @@ theorem ord_prod {I : Type*} (t : Finset I) (F : I → ℂ → ℂ) (o : I → �
   induction t using Finset.induction_on with
   | empty =>
     simp only [Finset.prod_empty, Finset.sum_empty]
-    have := (isMeromorphicNowhereLocallyZero_const (c := 1) one_ne_zero).2 s
     rw [meromorphicOrderAt_const, if_neg one_ne_zero]; rfl
   | insert a t ha ih =>
     simp only [Finset.prod_insert ha, Finset.sum_insert ha]
@@ -66,7 +65,6 @@ theorem sum_count_eq_of_eulerFactor_eventually_eq (L : GammaComparisonOverExtens
     ∑ i, ffP (p i) v s = ∑ j, ffP (q j) v s := by
   obtain ⟨c, c0, -, c2, -⟩ := L k I J p q E
   have e := c2 v 1 continuous_const
-  have mp := IsMeromorphicNowhereLocallyZero.prod (Finset.univ : Finset I) fun i _ => (meromorphicOrderAt_gamma_eq_count_sub gl (p i) v).1
   have mq := IsMeromorphicNowhereLocallyZero.prod (Finset.univ : Finset J) fun j _ => (meromorphicOrderAt_gamma_eq_count_sub gl (q j) v).1
   refine congrFun (eq_of_sub_shift_eq_of_bounded_support (f := fun s => ∑ i, ffP (p i) v s) (g := fun s => ∑ j, ffP (q j) v s)
     (bd_sum _ _ fun i _ => (meromorphicOrderAt_gamma_eq_count_sub gl (p i) v).2.2) (bd_sum _ _ fun j _ => (meromorphicOrderAt_gamma_eq_count_sub gl (q j) v).2.2) fun s => ?_) s

@@ -70,7 +70,6 @@ theorem main : ZSpanM := by
     (mod_inv (hGrW x n σ D hn _ (hW'wh i))) (conv1 i).1
   choose c1 hc1 using fun i => (conv1 i).2
   choose c2 hc2 using fun i => (conv2 i).2
-  have hφJ : ∀ j ∈ J, ∀ M, φ (cj j M) = φ M := hJφ
   have hhatJ : ∀ j ∈ J, ∀ M, godementJacquetFourier D φ (cj j M) = godementJacquetFourier D φ M := fun j hj M =>
     (godementJacquetFourier_comp_cj D φ j M).symm.trans (congrArg (fun f => godementJacquetFourier D f M) (funext fun N => hJφ j hj N))
   have hφD : IsSchwartzVanishingIf false (godementJacquetFourier D φ) :=

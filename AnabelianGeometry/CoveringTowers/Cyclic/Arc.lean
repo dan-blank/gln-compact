@@ -172,7 +172,6 @@ theorem pow_dvd_orbitSum_of_map_eq_zero {a : Iwasawa p T} (h : Iwasawa.map p j a
 
 private theorem sum_range_pow {k : ℕ} (hk : k ≤ p - 1) :
     ∑ i ∈ .range p, (i : V) ^ k = if k = p - 1 then -1 else 0 := by
-  have hp := (Fact.out : p.Prime).two_le
   have : ∑ i ∈ .range p, (i : V) ^ k = ZMod.castHom dvd_rfl V (∑ x : ZMod p, x ^ k) := by
     rw [map_sum]
     exact Finset.sum_nbij' Nat.cast ZMod.val (by simp) (by simp [ZMod.val_lt])

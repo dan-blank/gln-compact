@@ -134,7 +134,6 @@ theorem j11 : ArtinGalois.AutomorphicHeckeAnalysis.Mz.MassFormulaOfPieces := by
   have ht : 0 ≤ (W0 T Tw n gc).T i ^ (-((W0 T Tw n gc).N * ((W0 T Tw n gc).N - 1) / 4 : ℝ)) :=
     Real.rpow_nonneg (T_nonneg Tw i.1) _
   have hB0 : 0 ≤ B := le_trans (mul_nonneg (inv_nonneg.2 hCB.le) ht) hB1
-  have hρ0 : 0 < ρ := lt_of_lt_of_le (inv_pos.2 hCρ) hρ1
   have hCm : C_B * Cρ ≤ max C_L (C_B * Cρ) := le_max_right _ _
   have hCBρ : 0 < C_B * Cρ := mul_pos hCB hCρ
   refine ⟨π, ρ * B, x, hm.1, le_trans hcond (mul_le_mul_of_nonneg_right (le_max_left _ _) (pow_nonneg (T_nonneg Tw i.1) _)), hm.2,

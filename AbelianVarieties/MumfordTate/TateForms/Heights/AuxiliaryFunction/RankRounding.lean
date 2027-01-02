@@ -93,7 +93,6 @@ theorem CRank_angle (M : ℝ) (hM : 0 ≤ M) (X : Co g) (x : Fin (g + g) → ℝ
       √(1 - c) * √(CRank_N X x) * √(∑ β, ‖Y β‖ ^ 2) := by
     rw [← Real.sqrt_mul (by linarith), ← Real.sqrt_mul (by nlinarith [CRank_N_nonneg X x])]
     exact Real.le_sqrt_of_sq_le (by rw [mul_assoc]; exact hA)
-  have hpos : 0 < √(CRank_N X x) := Real.sqrt_pos.mpr hN
   rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
   have : M / √(CRank_N X x) * ‖∑ β, (starRingEnd ℂ) (X β x) * Y β‖ ≤
       M * √(1 - c) * √(∑ β, ‖Y β‖ ^ 2) := by

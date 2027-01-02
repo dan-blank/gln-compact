@@ -33,7 +33,6 @@ theorem unit_of_le {K : Type} [Field K] (ω : Kˣ →* ℂˣ) (h : ∀ z, ‖((�
   have a := h z
   have b := h z⁻¹
   have c1 := norm_nonneg ((ω z : ℂˣ) : ℂ)
-  have c2 := norm_nonneg ((ω z⁻¹ : ℂˣ) : ℂ)
   nlinarith
 
 section loc

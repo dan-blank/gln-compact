@@ -130,8 +130,7 @@ theorem rootsMap {f : ℕ} (hf : 0 < f) {z z' : ℂ} (g : ℂ → ℂ) (hz : z =
   · have h' := hz.mp h
     subst h; subst h'
     rw [rootsZero hf, Multiset.map_replicate, h0]
-  · have h' : z' ≠ 0 := fun e => h (hz.mpr e)
-    symm
+  · symm
     refine Multiset.eq_of_le_of_card_le ?_ ?_
     · refine (Multiset.le_iff_subset ((rootsNodup hf h).map hi)).mpr fun x hx => ?_
       obtain ⟨r, hr, rfl⟩ := Multiset.mem_map.mp hx

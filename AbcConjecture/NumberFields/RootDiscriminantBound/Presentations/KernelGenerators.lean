@@ -234,7 +234,6 @@ private theorem final_le {d S R E H X : ℝ} (hd : 1 ≤ d) (hS : 1 ≤ S) (hR :
     H + d * (S * X) * (8 * d ^ 2 * (S * R) + E ^ 2) ≤ E ^ 8 := by
   have hd2 : d ≤ d ^ 2 := by nlinarith
   have hR2 : R ≤ R ^ 2 := by nlinarith
-  have hdS : 0 ≤ d * S := by positivity
   have hM : 1 ≤ d ^ 2 * R ^ 2 * S := one_le_mul_of_one_le_of_one_le
     (one_le_mul_of_one_le_of_one_le (by nlinarith) (by nlinarith)) hS
   have hE6 : 6 ≤ E := by nlinarith

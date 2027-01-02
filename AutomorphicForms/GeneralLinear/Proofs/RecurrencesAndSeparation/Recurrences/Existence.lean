@@ -38,7 +38,6 @@ theorem polynomialShift_eq_sum_range (Q : ℂ[X]) (a : ℕ → ℂ) (j : ℕ) : 
 theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_avg → AdelicAnalysis.St_psi → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_char → AdelicAnalysis.St_cusp → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → MirabolicExpansion.St_co2 → ClassAdmissibility.ClassFiniteTranslateCombination → WhittakerRays.LevelVectorsFiniteDimensional → St_U → St_rec := by
   intro hb hc _ _ _ _ _ _ co1 _ _ adm1 hU k _ _ _ _ v f φ ϖ hϖ hCl
   have Bs := hb k
-  have C := hc k f.n
   have A := co1 k f.n 1
   have hq := q_gt v
   obtain ⟨-, -, M₀, hM₀, hL₀⟩ := id hCl

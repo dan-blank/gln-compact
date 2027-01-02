@@ -29,8 +29,7 @@ theorem exists_reindexSites [Countable ι] (j J J' : Site ↪ Site) (big : ∀ s
   obtain ⟨f, fresh⟩ := QuaternionForms.exists_sites_embedding (small.preimage j.injective)
   classical
   obtain ⟨h, c⟩ := GaussianFoundations.Site.exists_extend (small.union count') (f := fun s => if s ∈ D then s else j (f (0, s))) fun s _ t _ e => by
-    have := fresh (0, s); have := fresh (0, t)
-    dsimp only at e; split_ifs at e <;> simp_all
+    have := fresh (0, s); dsimp only at e; split_ifs at e <;> simp_all
   have fix {z : R} (l : Lies D z) : h • z = z := l.fixed fun s m => (c s (.inl m)).trans (by simp [m])
   obtain ⟨θ', inv⟩ := (QuaternionForms.Const.isUnit_coe (c := .mk (h • θ) (QuaternionForms.CField.smul_const h m)) |>.1 (u.map (MulSemiringAction.toRingHom _ R h))).exists_right_inv
   have inv : h • θ * θ' = 1 := congrArg QuaternionForms.Const.val inv

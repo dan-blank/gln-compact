@@ -189,7 +189,7 @@ theorem Near.amplify {W : v.IsFunctionFieldOf} {Q : L.Sub Unit} {R : Set Site} {
       rw [e']; linarith [mul_le_mul_of_nonneg_right r (sub_nonneg.2 (rk_le_one Q'))]
 
 theorem cap_nonneg (l : E.mass ≤ T.width) (A : L.Sub ι) : 0 ≤ cap ι T E (rk A) := by
-  have := T.unit_pos; have := sub_nonneg.2 l; have := E.mass_nonneg; have := rk_nonneg A; unfold cap; positivity
+  have := T.unit_pos; have := E.mass_nonneg; have := rk_nonneg A; unfold cap; positivity
 
 theorem Generated.exists_near (g : Generated v A) (W : v.IsFunctionFieldOf) (c : Fits v T E) (o : On T.sitesᶜ A) (p : 0 < ε) :
     ∃ X, Near W T E (red _ A) X ε ∧ cap ι T E (rk A) ≤ rk X + ε := by

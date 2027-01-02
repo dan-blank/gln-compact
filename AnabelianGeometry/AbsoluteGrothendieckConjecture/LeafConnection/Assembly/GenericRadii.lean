@@ -103,7 +103,6 @@ theorem exists_generic_radius_zpow [CompleteSpace CC] [IsAlgClosed CC] (hio : �
   have hL : Lin io (fun _ : Fin (0 + 1) => β) := ⟨hio, fun _ => ⟨h0, hβ⟩⟩
   have hp : (0 : ℝ) < p := zero_lt_one.trans c1_p_one
   have hnp := c1_norm_p hL
-  have hom : 0 < expConvergenceRadius p := padicExpRadius_pos
   obtain ⟨η, hη, hb⟩ := as_big hio hβ 1
   obtain ⟨s, hs, hs0, ⟨u, hu⟩, hg⟩ := c1_gen_big hL (expConvergenceRadius p / η)
   have up : ∀ (k : ℕ) a, (p : ℝ) ^ k * s * ‖β a‖ ≠ expConvergenceRadius p := fun k => by

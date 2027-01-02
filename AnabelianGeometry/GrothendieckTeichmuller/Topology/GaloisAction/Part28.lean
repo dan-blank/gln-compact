@@ -6,7 +6,6 @@ namespace PadicSections.GrothendieckTeichmullerTheory.GaloisActionOnCovers
 private theorem ratio_eq_of_affS_rel {I : Type} (i j k l : I) (hkl : k ≠ l) (a b : PlaneConfiguration I)
     (h : (affineSetoid I).r a b) : (a.1 i - a.1 j) / (a.1 k - a.1 l) = (b.1 i - b.1 j) / (b.1 k - b.1 l) := by
   obtain ⟨c, d, hc, e⟩ := h
-  have hne : a.1 k - a.1 l ≠ 0 := sub_ne_zero.mpr (a.2.ne hkl)
   rw [e i, e j, e k, e l,
     show c * a.1 i + d - (c * a.1 j + d) = c * (a.1 i - a.1 j) by ring,
     show c * a.1 k + d - (c * a.1 l + d) = c * (a.1 k - a.1 l) by ring,

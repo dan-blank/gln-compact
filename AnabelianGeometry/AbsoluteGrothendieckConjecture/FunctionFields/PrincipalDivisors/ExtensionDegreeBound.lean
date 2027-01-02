@@ -22,7 +22,6 @@ theorem pow_mul_mem_riemannRochSpace_poleDivisor {f : F} (hf : Transcendental k 
       (Finset.mem_univ j)
   have ha : (a : ℕ) ≤ m := Nat.lt_succ_iff.1 a.2
   have ha' : ((a : ℕ) : ℤ) ≤ m := by exact_mod_cast ha
-  have ha0 : (0 : ℤ) ≤ ((a : ℕ) : ℤ) := by positivity
   have h5 : ((a : ℕ) : ℤ) * ord V f ≥ -(((a : ℕ) : ℤ) * poleDivisor₆ k f V) := by nlinarith
   have h6 : ((a : ℕ) : ℤ) * poleDivisor₆ k f V ≤ m * poleDivisor₆ k f V := mul_le_mul_of_nonneg_right ha' h2
   linarith
@@ -49,8 +48,6 @@ theorem card_mul_le_dim_poleDivisor_key {f : F} (hf : Transcendental k f) {ι : 
   have h1 := hw'.fintype_card_le_finrank
   rw [Fintype.card_prod, Fintype.card_fin] at h1
   rw [dim_eq_finrank_riemannRochSpace]
-  have h2 : (((m + 1) * Fintype.card ι : ℕ) : ℤ) ≤ (Module.finrank k (RiemannRochSubspace₄ D) : ℤ) := by exact_mod_cast h1
-  push_cast at h2
   linarith
 
 theorem sum_poleDivisor_nonneg {ι : Type} [Fintype ι] (u : ι → F) : (0 : Dv k F) ≤ ∑ i, poleDivisor₆ k (u i) :=
@@ -70,7 +67,6 @@ theorem card_le_deg_poleDivisor₂ {f : F} (hf : Transcendental k f) {ι : Type}
   set C : Dv k F := ∑ i, poleDivisor₆ k (u i) with hCdef
   set m := (deg C).toNat + 1 with hmdef
   have hm : (m : ℤ) = deg C + 1 := by rw [hmdef]; push_cast; omega
-  have hm0 : (0 : ℤ) ≤ m := by positivity
   have h1 := card_mul_le_dim_poleDivisor_key hf u hu m
   have h2 := dim_riemannRoch_le_deg_add_one (D := (m : ℤ) • poleDivisor₆ k f + C) (by rw [deg_add, deg_smul]; nlinarith)
   rw [deg_add, deg_smul] at h2

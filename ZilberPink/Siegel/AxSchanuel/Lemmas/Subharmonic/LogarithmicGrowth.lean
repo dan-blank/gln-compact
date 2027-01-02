@@ -40,7 +40,6 @@ theorem logarithmicGrowthImplication_holds : LogarithmicGrowthImplication := by
   set A : ℝ := 125 * (2 + ∑ σ ∈ h𝓑fin.toFinset, |Ck (X.pr (σ (f I)).1)|) with hA
   have hsum : 0 ≤ ∑ σ ∈ h𝓑fin.toFinset, |Ck (X.pr (σ (f I)).1)| :=
     Finset.sum_nonneg fun _ _ => abs_nonneg _
-  have hA2 : 2 ≤ A := by rw [hA]; linarith
   have hlogA : 0 ≤ Real.log A := Real.log_nonneg (by linarith)
   refine ⟨Cφ * Real.log A + 3 * Cφ, fun u hre him q hq => ?_⟩
   have hu : u ∈ UpperHalfPlaneSet₃ := show 0 < u.im by linarith

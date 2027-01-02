@@ -440,11 +440,9 @@ open LocalHarmonicAnalysis.Lr (LowerLeftBlockIndex)
 open RankinSelbergTheory.UnitaryExponents (lowerLeftBlockMatrix miN)
 variable {j l : ℕ}
 def eN : LowerLeftBlockIndex (j + l) j ≃ Fin l × Fin j where
-  toFun p := (⟨p.1.1.val - j, by have := p.1.1.2; have := p.2.2; omega⟩, ⟨p.1.2.val, p.2.1⟩)
+  toFun p := (⟨p.1.1.val - j, by omega⟩, ⟨p.1.2.val, p.2.1⟩)
   invFun q := ⟨(Fin.natAdd j q.1, Fin.castAdd l q.2), by simp [Fin.natAdd, Fin.castAdd]⟩
   left_inv p := by
-    have := p.2.2
-    have := p.2.1
     refine Subtype.ext (Prod.ext (Fin.ext ?_) (Fin.ext ?_)) <;> (simp [Fin.natAdd, Fin.castAdd]; try omega)
   right_inv q := by
     refine Prod.ext (Fin.ext ?_) (Fin.ext ?_) <;> simp [Fin.natAdd, Fin.castAdd]
@@ -476,8 +474,6 @@ theorem jacobianLeftRightMul_holds : RankinSelbergTheory.UnitaryExponents.Jacobi
     rw [LinearMap.det_restrictScalars, LocalHarmonicAnalysis.Lr.A.abs_norm, LinearMap.det_toLin', det_kA, Complex.finrank_real_complex,
       norm_mul, norm_pow, norm_pow, mul_pow, ← pow_mul, ← pow_mul, mul_comm j, mul_comm l]
   have hp : 0 < ‖d.val.det‖ ^ (2 * j) * ‖a.val.det‖ ^ (2 * l) := by
-    have := norm_pos_iff.2 hd
-    have := norm_pos_iff.2 ha
     positivity
   have h0 : LinearMap.det L ≠ 0 := abs_pos.1 (hL ▸ hp)
   have me : MeasurableEmbedding L :=
@@ -872,11 +868,9 @@ theorem bijective_radicalPositionSplit {a : Fin (j + l) → ℤ × ℂ} (s : Sp 
       · exact Fin.castAdd_injective _ _ e.1
       · exact Fin.castAdd_injective _ _ e.2
     · simp only [eF, Sum.elim_inl, Sum.elim_inr, Subtype.mk.injEq, Prod.mk.injEq] at e
-      have := h'.2; have := p.2
       rw [← e.1] at h'
       simp at h'; omega
     · simp only [eF, Sum.elim_inl, Sum.elim_inr, Subtype.mk.injEq, Prod.mk.injEq] at e
-      have := h.2; have := p'.2
       rw [e.1] at h
       simp at h; omega
     · simp only [eF, Sum.elim_inr, Subtype.mk.injEq] at e

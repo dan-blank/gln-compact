@@ -33,7 +33,7 @@ theorem Fib.transfer {g k : I → ℝ → ℝ} {Δ b : I → ℝ} (h : Fib g Δ)
       · obtain ⟨δ, p, q, r⟩ := (((cg i _ le).eventually_lt_const (a.trans_lt (half_lt_self hε))).and
           (((ck i _ le).eventually_const_lt (not_le.1 n)).and (Ioo_mem_nhdsGT hb.1))).exists
         exact ⟨⟨δ, r.1⟩, r.2.le, p, q⟩
-      · exact ⟨⟨_, lt⟩, by have := pos_of_mul_pos_right lt c₀.le; dsimp only; nlinarith [hb.2], by linarith, not_le.1 n⟩
+      · exact ⟨⟨_, lt⟩, by dsimp only; nlinarith [hb.2], by linarith, not_le.1 n⟩
   obtain ⟨i, p, q⟩ := ((imp (fun i => δ i) (fun i => (δ i).2) ((hδ 1 one_pos).mono fun _ p => p.1)
     (fun ε hε => (hδ ε hε).mono fun _ p => p.2.1.le) ε₀ h₀).and (hδ 1 one_pos)).exists
   exact q.2.2.not_ge p

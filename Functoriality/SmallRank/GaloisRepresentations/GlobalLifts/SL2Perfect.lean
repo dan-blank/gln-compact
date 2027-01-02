@@ -124,7 +124,6 @@ lemma mem_SL2Subgroup {s : GL (Fin 2) (ZMod l)} : s ∈ Sg l ↔ s.val.det = 1 :
   rw [Sg, MonoidHom.mem_ker, Units.ext_iff]; rfl
 
 theorem perf (hl : 5 ≤ l) : Sg l ≤ ⁅Sg l, Sg l⁆ := by
-  have hp : l.Prime := Fact.out
   have h2 : (2 : ZMod l) ≠ 0 := fun e => by
     have := Nat.le_of_dvd (by norm_num) ((ZMod.natCast_eq_zero_iff 2 l).1 (by exact_mod_cast e)); omega
   have h3 : (3 : ZMod l) ≠ 0 := fun e => by
@@ -141,8 +140,7 @@ theorem perf (hl : 5 ≤ l) : Sg l ≤ ⁅Sg l, Sg l⁆ := by
   intro s hs
   refine d2 hl cN hc (fun c e => h3 ?_) s (mem_SL2Subgroup.1 hs)
   have e01 := congrFun (congrFun e 0) 1
-  have e00 := congrFun (congrFun e 0) 0
-  simp [commutatorElement_def, a, n] at e01 e00
+  simp [commutatorElement_def, a, n] at e01
   rw [mul_inv_cancel₀ h2] at e01
   linear_combination e01
 end TotallyRealModularity.SLTwoPerfect

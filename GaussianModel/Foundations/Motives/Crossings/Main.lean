@@ -67,7 +67,7 @@ theorem exists_chain (p : Nat.Primes) (pos : 0 < w) : ∃ T : ℝ → L.Sub Unit
   have pa := (mul_nonneg n (log_pos p).le).trans lt.le
   have : Kills c (max a 0 • c.ord p) α v _ := .of_le b tendsto_const_nhds ((kills o a h ξ _ n lt le_rfl).eventually.mono fun k z =>
     (excTo_mono (by rw [max_eq_left pa]) (c.K_anti b (isProfile_band n) le k)).trans z.le)
-  refine redLE_of_excTo (by have := sub_pos.2 lt; positivity) (excTo_eq_zero.2 fun d l => ?_)
+  refine redLE_of_excTo (by positivity) (excTo_eq_zero.2 fun d l => ?_)
   obtain ⟨g, x, fin⟩ := exists_approx c.square b
   refine (tendsto_nhds_unique ((tendsto_excAt tendsto_const_nhds (x.K f.factor) v d).congr fun i =>
     excAt_const f (c.σ.vanLaws.const ..) (c.σ.vanLaws.on ..) (fin i) v d) ((tendsto_excAt tendsto_const_nhds (x.curve f.k) v d).div_const _)).trans ?_

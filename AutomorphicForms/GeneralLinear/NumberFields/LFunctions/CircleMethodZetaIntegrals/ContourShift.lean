@@ -30,7 +30,6 @@ theorem s_line : St_line E := by
   set x₀ : ℝ := |Ck| + |T|
   have hx₀ : 0 ≤ x₀ := by positivity
   set L : ℝ := (2 * Real.pi)⁻¹ * ∫ t : ℝ, ‖lap η (c + t * Complex.I)‖ with hL
-  have hL0 : 0 ≤ L := mul_nonneg (by positivity) (integral_nonneg fun _ => norm_nonneg _)
   refine ⟨(|C| * L + 1) * Real.exp ((σ - c) * x₀), by positivity, fun ξ x α hα f hf hf1 g => ?_⟩
   obtain ⟨-, κ, hκ, hops⟩ := hker a ξ ha
   have hfb : Bc f := by
@@ -57,7 +56,6 @@ theorem s_line : St_line E := by
     positivity
   obtain ⟨J, hJ, ⟨σ₀, hJ1⟩, hJ2⟩ := hC ξ α hα f g hf hf1
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
-  have hcσ : c ≤ -σ := by linarith
   set b : ℝ := |σ₀| + |d| + 1
   have hb1 : σ₀ < b := by linarith [le_abs_self σ₀, abs_nonneg d]
   have hb2 : 0 ≤ b + d := by linarith [abs_nonneg σ₀, neg_abs_le d]

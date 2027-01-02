@@ -173,7 +173,6 @@ lemma gS_lt_iff {s t : Fin (a + b)} (hst : s < t) :
     obtain ⟨j, rfl⟩ := ex_out S hC ht
     have : k < j := (Sᶜ.orderEmbOfFin hC).lt_iff_lt.1 hst
     simp only [gS_orderEmbOfFin_compl, hs, ht, not_false_eq_true, iff_true, and_false]
-    have h' := Fin.lt_def.1 this
     simp only [Fin.lt_def, Fin.val_natAdd]
     omega
 

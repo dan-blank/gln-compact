@@ -31,8 +31,7 @@ theorem theta_nsmul_add_mem_sections (hN : ThetaFunctionFirstStatement) {p : ℕ
     intro i Y
     rcases hσ i with h | h
     · simp [e, h]
-    · have h' : σ i ≠ 1 := by rw [h]; norm_num
-      simp only [e, h', if_false, h, neg_one_zsmul]
+    · simp only [e, if_false, h, neg_one_zsmul]
       exact hε Y
   let E : Ω := ∏ i, e i
   have hE0 : E ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => he0 i

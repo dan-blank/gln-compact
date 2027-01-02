@@ -19,8 +19,7 @@ theorem exists_factor (d : Differentiable ℂ f) (ne : f 0 ≠ 0) (z : ℂ) :
   · exact ((d u).fun_div (d := fun u => (u - z) ^ k) (by fun_prop) (pow_ne_zero _ (sub_ne_zero.2 h))).congr_of_eventuallyEq
       ((eventually_ne_nhds h).mono fun v h => by simp [h])
   · simpa using e.eq_of_nhds
-  · have := sub_ne_zero.2 h
-    simp only [h, ite_false]; field_simp
+  · simp only [h, ite_false]; field_simp
 
 theorem exists_factors (d : Differentiable ℂ f) (ne : f 0 ≠ 0) (s : Finset ℝ) : ∃ g : ℂ → ℂ, Differentiable ℂ g ∧
     (∀ γ ∈ s, g γ ≠ 0) ∧ ∀ u, f u = (∏ γ ∈ s, (u - γ) ^ analyticOrderNatAt f γ) * g u := by

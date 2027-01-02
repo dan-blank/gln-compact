@@ -263,7 +263,6 @@ theorem sum_inner_derivative_eq_zero {w : Frm G Gf ι} (sm : IsSmoothForm₂ S w
         rw [abs_neg] at h1
         exact (norm_le_pi_norm (w ((g.e x).1 * S.ex (S.Y j) (-t), (g.e x).2) - w (g.e x)) P).trans h1
       rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_mul, abs_inv]
-      have ht' : 0 < |t| := abs_pos.2 ht
       calc |E j P Q| * |t|⁻¹ * _ ≤ |E j P Q| * |t|⁻¹ * (C j * |t|) := by gcongr
         _ = |E j P Q| * C j := by field_simp
     · have hF : ∀ j P, HasDerivAt (fun t => w ((g.e x).1 * S.ex (S.Y j) (-t), (g.e x).2) P)

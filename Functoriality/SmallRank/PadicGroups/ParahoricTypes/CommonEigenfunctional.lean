@@ -54,7 +54,6 @@ theorem eig_vec {ι : Type} (lam : ι → ℂ) : ∀ (n : ℕ) (P : Type) [AddCo
     · push Not at hA
       have nsurj : ¬ Function.Surjective S := fun h => h0 (LinearMap.ext fun z => by
         obtain ⟨w, rfl⟩ := h z; simp [φS])
-      have ninj : ¬ Function.Injective S := fun h => nsurj (LinearMap.injective_iff_surjective.1 h)
       have st : ∀ i, ∀ x ∈ LinearMap.range S, T i x ∈ LinearMap.range S := fun i x hx => by
         obtain ⟨w, rfl⟩ := hx; exact ⟨T i w, (cS i w).symm⟩
       have lt : finrank ℂ (LinearMap.range S) < finrank ℂ P := Submodule.finrank_lt (fun e => nsurj
@@ -185,7 +184,6 @@ theorem eventually_UT_dia_conj {ϖ : (Fv v)ˣ} (hϖ : Unif ϖ) {u : Gv v a} (h1 
       rw [← WithZero.exp_add, ← WithZero.exp_zero, WithZero.exp_le_exp]
       have g := ns_add_one_le_of_lt h
       simp only [Pi.smul_apply, nsmul_eq_mul]
-      have hk' : (M : ℤ) ≤ k := by exact_mod_cast hk
       nlinarith
     · rw [h1 i l h]
       by_cases e : i = l

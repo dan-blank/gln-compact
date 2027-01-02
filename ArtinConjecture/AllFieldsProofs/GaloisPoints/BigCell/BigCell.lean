@@ -253,8 +253,7 @@ theorem defect_zero (j : Fin n) (x y : Mat n R) : defect 0 j x y =
     rw [Finset.prod_congr rfl fun i hi => by rw [Matrix.updateRow_ne (Finset.ne_of_mem_erase hi), hd]]
     refine Finset.prod_bij (fun i _ => i.1) (fun i hi => ?_) (fun a _ b _ e => Subtype.ext e)
       (fun i hi => ?_) (fun _ _ => rfl)
-    · have h1 := i.2
-      have h2 : i.1.1 ≠ j.succ.1 := fun e => Finset.ne_of_mem_erase hi (Subtype.ext (Fin.ext e))
+    · have h2 : i.1.1 ≠ j.succ.1 := fun e => Finset.ne_of_mem_erase hi (Subtype.ext (Fin.ext e))
       simp at h2 ⊢; omega
     · simp at hi
       exact ⟨⟨i, by omega⟩, by simp [i₀, Fin.ext_iff]; omega, rfl⟩

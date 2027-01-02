@@ -38,7 +38,6 @@ theorem integral_kernel_operator_sq_le (E : ℕ → Submodule ℂ (X → ℂ)) (
     · exact mul_nonneg (mul_nonneg (hw _) (hw _)) (sq_nonneg _)
     · exact le_rfl))
   set m := ∫ x, ‖h x‖ ∂μ with hm
-  have hm0 : 0 ≤ m := integral_nonneg (fun x => norm_nonneg _)
   let I : Fin d → Fin d → ℂ := fun a b => ∫ x', e a x' * conj (e b x') * h x' ∂μ
   have hI0 : ∀ a b, j a + j b ≤ k → I a b = 0 := by
     intro a b hle
@@ -50,7 +49,7 @@ theorem integral_kernel_operator_sq_le (E : ℕ → Submodule ℂ (X → ℂ)) (
     simp only [Pi.mul_apply, Pi.star_apply, Complex.star_def]; ring
   have hIb : ∀ a b, ‖I a b‖ ≤ N (j a) * N (j b) * m := by
     intro a b
-    have ha := hc a; have hb := hc b
+    have hb := hc b
     calc ‖I a b‖ ≤ ∫ x', ‖e a x' * conj (e b x') * h x'‖ ∂μ := norm_integral_le_integral_norm _
       _ ≤ ∫ x', N (j a) * N (j b) * ‖h x'‖ ∂μ := by
           apply integral_mono
@@ -87,10 +86,9 @@ theorem integral_kernel_operator_sq_le (E : ℕ → Submodule ℂ (X → ℂ)) (
         · rfl
         · rw [show (∫ x', e a x' * conj (e b x') * h x' ∂μ) = 0 from hI0 a b (not_lt.mp hlt), mul_zero]
       · intro b _
-        have ha := hc a; have hb := hc b
+        have hb := hc b
         exact intg μ (by fun_prop)
     · intro a _
-      have ha := hc a
       refine integrable_finset_sum _ (fun b _ => ?_)
       have hb := hc b
       exact intg μ (by fun_prop)

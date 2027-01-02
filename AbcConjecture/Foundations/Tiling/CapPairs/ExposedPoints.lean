@@ -65,7 +65,6 @@ theorem exists_sharp_finset (hK : IsCompact K) (hne : K.Nonempty) {ε : ℝ} (h�
   obtain ⟨R, hR0, hR⟩ := hK.isBounded.exists_pos_norm_le
   have hπ := Real.pi_pos
   set δ := ε / 2 / Real.pi with hδ
-  have hδ0 : 0 < δ := by positivity
   have hη : 0 < δ / R ^ 2 := by positivity
   have hmax : ∀ θ, ∃ p, Sharp K p ∧ supp K θ ≤ dirForm θ p + δ := fun θ => by
     have hc : Continuous fun q : E2 => dirForm θ q + δ / R ^ 2 * ‖q‖ ^ 2 :=

@@ -27,7 +27,7 @@ theorem min_le_one_sub_re {z : ℂ} (h : ‖z‖ ≤ 1) (M : ℕ) : min 1 (M * (
   have pow : (((1 + z) / 2) ^ M).re ≤ exp (-(M * (1 - z.re) / 4)) := by
     grw [Complex.re_le_norm, norm_pow, half.trans (add_one_le_exp _), ← exp_nat_mul]
     exact exp_le_exp.2 (by linarith)
-  have s0 : 0 ≤ M * (1 - z.re) / 4 := by have := sub_nonneg.2 hi; positivity
+  have s0 : 0 ≤ M * (1 - z.re) / 4 := by positivity
   generalize M * (1 - z.re) / 4 = s at *
   have : exp (-s) * (s + 1) ≤ 1 := by grw [add_one_le_exp, ← exp_add]; simp
   nlinarith [min_le_left 1 s, min_le_right 1 s, exp_pos (-s)]
@@ -164,7 +164,6 @@ theorem _root_.FontaineMazurTheory.Local.Tower.logConductor_of_powers {V₂ : Co
   obtain ⟨B, hB⟩ := exists_isPlateau two_pos
   obtain ⟨γ, hγ⟩ := exists_isPlateau r0
   have ⟨a0, b0, _⟩ := lie
-  have l0 : 0 ≤ log (2 + C) := log_nonneg (by linarith)
   have Δ0 (N : Level Ω) := NumberField.logRootDiscr_nonneg N.Fixed
   obtain ⟨A, hA⟩ := ((eventually_ge_atTop (16 * (6 + 4 * b))).and (eventually_ge_atTop (|Weil.pairing γ 0| +
     8 * (6 * (|Weil.pairing B 0| + 5) + 4 * (NumberField.logRootDiscr N₀.Fixed + a) + (6 + 4 * b) * (2 * log (2 + C) + 2))))).exists
@@ -172,7 +171,6 @@ theorem _root_.FontaineMazurTheory.Local.Tower.logConductor_of_powers {V₂ : Co
   obtain ⟨K₁, _, _, law₁, π₁, V₁, Q₁, c₁, -, ker₁⟩ := T.jointCover (N ⊓ N₀)
   have both g : g ∈ N ⊓ N₀ ↔ g ∈ N ∧ g ∈ N₀ := .rfl
   obtain ⟨E, hE, e, form⟩ := c₁.exists_pullback c' (fun k h => (ker' k).2 (((ker₁ k).1 h).imp_left And.left)) hD.1
-  have M0 := M.coe_nonneg
   have cost := ((logCostWidthConstant_level T hB r1 N c₁ fun k h => ((ker₁ k).1 h).1.1).add ((logCostWidthConstant_level T hB r1 N₀ c₁ fun k h => ((ker₁ k).1 h).1.2).add
     (lie.pullback c₁ c fun k h => ker k ((ker₁ k).1 h).1.2 ((ker₁ k).1 h).2))).scale (A := (1 + M) * (2 + C)) (by nlinarith)
     (g0 (T.gauge (N ⊓ N₀) (M + 1))) fun x => ?_

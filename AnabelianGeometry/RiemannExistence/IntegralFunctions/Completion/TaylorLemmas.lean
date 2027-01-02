@@ -166,7 +166,6 @@ theorem completion_lemma6 (u v : ℂ) (hv : v ≠ 0) (huv : v - u ≠ 0) (N : �
     rw [div_pow, pow_succ]
     field_simp
   rw [hs, geom_sum_eq hq]
-  have hq1 : u / v - 1 ≠ 0 := sub_ne_zero.2 hq
   have e1 : u / v - 1 = -(v - u) / v := by field_simp; ring
   rw [e1]
   field_simp
@@ -210,7 +209,6 @@ theorem taylor_completion_lemma11 {n : ℕ} (g : (Fin n → ℂ) → ℂ) (c : F
       ∀ w ∈ ball c (R / 2), ‖g w - MvPolynomial.eval w P‖ ≤ C * ‖w - c‖ ^ N := by
   classical
   obtain ⟨M, hM⟩ := (isCompact_closedBall c R).exists_bound_of_continuousOn hg
-  have hM0 : 0 ≤ M := le_trans (norm_nonneg _) (hM c (mem_closedBall_self hR.le))
   set S : Set (Fin n → ℂ) := {ζ | ∀ i, ‖ζ i - c i‖ = R} with hS
   have hSb : ∀ ζ ∈ S, ζ ∈ closedBall c R := fun ζ hζ =>
     completion_lemma9 c ζ R hR.le fun i => le_of_eq (hζ i)

@@ -76,11 +76,9 @@ theorem sub_wt {N r : ℕ} (a : Fin N → ℤ) (ha : Antitone a) (s : ℂ) (M : 
     have e2 : a i - ((i : ℕ) : ℤ) = a j - ((j : ℕ) : ℤ) := by exact_mod_cast e
     rcases lt_trichotomy i j with h | h | h
     · have := ha h.le
-      have h' : (i : ℕ) < j := h
       omega
     · exact h
     · have := ha h.le
-      have h' : (j : ℕ) < i := h
       omega
   have nd : (Finset.univ.val.map f).Nodup := Multiset.Nodup.map inj Finset.univ.nodup
   set T : Finset (Fin N) := Finset.univ.filter fun j => f j ∈ M with hT

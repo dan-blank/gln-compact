@@ -657,7 +657,6 @@ def cD : ℝ := Fintype.card (AutomorphicRepresentationsGL.RP E) + 2 * Fintype.c
 theorem max_zero_log_mul_le {y T : ℝ} (hN : 1 ≤ N) (h0 : 0 ≤ y) (h : y ≤ Real.exp T) (hT : 0 ≤ T) :
     max 0 (Real.log (N * y)) ≤ Real.log N + T := by
   have n0 : (0 : ℝ) < N := by positivity
-  have l0 : 0 ≤ Real.log N := Real.log_nonneg (by exact_mod_cast hN)
   refine max_le (by positivity) ?_
   rcases h0.eq_or_lt with rfl | h1
   · simp; positivity
@@ -696,7 +695,6 @@ theorem lipschitz_size_realDiagonalElement (hN : 1 ≤ N) (s : Fin N → ℝ) : 
   set T := ∑ i, |s i|
   have T0 : 0 ≤ T := Finset.sum_nonneg fun _ _ => abs_nonneg _
   have T1 : ∑ i, |(-s) i| = T := by simp [T]
-  have l0 : 0 ≤ Real.log N := Real.log_nonneg (by exact_mod_cast hN)
   have hR : ∀ w, max 0 (Real.log (N * mxE ((dz (E := E) s).1.1 w)⁻¹.val)) ≤ Real.log N + T := fun w => by
     have e : ((dz (E := E) s).1.1 w)⁻¹ = (dz (E := E) (-s)).1.1 w := by rw [← realDiagonalElement_inv]; rfl
     refine max_zero_log_mul_le hN (MatrixEntryBounds₄.zero_le_maxEntryNorm _) (MatrixEntryBounds₄.maxEntryNorm_le₃ (Real.exp_pos _).le fun a b => ?_) T0
@@ -744,7 +742,6 @@ theorem qv_dz_mul_le {Z : Set (AdelicGeneralLinear E N)} (hZ : IsCompact Z) (hN 
 theorem pow_exp (B₀ B₁ : ℝ) {κ : ℝ} (hκ : 0 < κ) (h1 : 0 ≤ B₁) (m : ℕ) : ∃ M : ℝ, ∀ x y : ℝ, 0 ≤ x → 0 ≤ y → y ≤ B₀ + B₁ * x →
     y ^ m ≤ M * Real.exp (κ * x) := by
   set L := |B₀| + B₁ / κ
-  have L0 : 0 ≤ L := by positivity
   refine ⟨L ^ m * (m.factorial * Real.exp 1), fun x y x0 y0 h => ?_⟩
   have a : y ≤ L * (1 + κ * x) := h.trans (by
     have : L * (1 + κ * x) = |B₀| + |B₀| * κ * x + B₁ / κ + B₁ * x := by

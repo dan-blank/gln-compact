@@ -270,7 +270,6 @@ theorem isUniformizerLaurentPoly_L {y : Cb} (hy : isUniformizerLaurentPoly TD m 
   set M : ℕ := s.sup Int.natAbs with hMdef
   have hM : ∀ i ∈ s, -(M : ℤ) ≤ i ∧ i ≤ M := fun i hi => by
     have h1 : i.natAbs ≤ M := Finset.le_sup (f := Int.natAbs) hi
-    have h2 : ((i.natAbs : ℕ) : ℤ) ≤ (M : ℤ) := by exact_mod_cast h1
     rcases Int.natAbs_eq i with h | h <;> constructor <;> omega
   refine ⟨-(M : ℤ), 2 * M + 1, fun n => if ((n : ℤ) - M) ∈ s then c ((n : ℤ) - M) else 0,
     fun n => ?_, ?_⟩

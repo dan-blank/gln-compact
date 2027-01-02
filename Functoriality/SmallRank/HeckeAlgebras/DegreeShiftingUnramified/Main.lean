@@ -1431,7 +1431,6 @@ theorem glob_den {a : F} (a0 : a ≠ 0) (ha : ∀ w : Pl F, (l : 𝓞 F) ∈ w.a
   obtain ⟨b, c, hc, e⟩ := IsFractionRing.div_surjective (A := 𝓞 F) a
   have c0 : c ≠ 0 := nonZeroDivisors.ne_zero hc
   have cc : (c : F) ≠ 0 := by simpa using c0
-  have bb : (b : F) ≠ 0 := fun z => a0 (by rw [← e]; show (b : F) / (c : F) = 0; rw [z, zero_div])
   have e' : a * (c : F) = b := by rw [← e]; exact div_mul_cancel₀ _ cc
   let I : Ideal (𝓞 F) := Submodule.comap (LinearMap.mulLeft (𝓞 F) b) (Ideal.span {c})
   have memI : ∀ d, d ∈ I ↔ c ∣ b * d := fun d => Ideal.mem_span_singleton (x := b * d)

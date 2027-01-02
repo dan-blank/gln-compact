@@ -220,7 +220,6 @@ theorem irreducible_mk_comap {g : F} (hg0 : g ≠ 0)
     · exact Or.inr ((isUnit_mk_comap_iff hb0 hb).mpr hb0'.symm)
     exfalso
     have h1 := w.ramificationIndex_le_ord (F := F) ha0 hapos
-    have h2 := w.ramificationIndex_le_ord (F := F) hb0 hbpos
     omega
 
 private theorem isPrincipalIdealRing_comap :

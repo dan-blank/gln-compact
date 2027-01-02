@@ -72,7 +72,7 @@ theorem excess_bracket_move_le (e : Lowers α ρ E) (h : F.mass + E.mass + α.ma
     exc (bracket T T' α (F + E) F') (bracket T T' α F (F' + E)) ≤ T.unit * T'.unit * (ρ * α.mass + err C α) ∧
       exc (bracket T T' α F (F' + E)) (bracket T T' α (F + E) F') ≤ T.unit * T'.unit * (ρ * α.mass + err C α) := by
   obtain ⟨A, l, w, e⟩ := e
-  have := E.mass_nonneg; have := F.mass_nonneg; have := F'.mass_nonneg; have := T.unit_pos; have := T'.unit_pos
+  have := E.mass_nonneg; have := T.unit_pos; have := T'.unit_pos
   obtain ⟨D, r, i⟩ := exists_rules d m m' α (E := F) (E' := F') (by linarith) (by linarith)
   have a := (i _ ((box_le (T.sub F) (T'.sub F') E E).trans (inf_le_inf (K_le T (F + 0)) (K_le T' (F' + 0))))).trans
     (r.excess_box_le v (by simp; linarith) (by simp; linarith) l e)
@@ -101,7 +101,6 @@ theorem excess_bracket_nsmul_le {a a' b b' : Divisor G P} (l : b + b' ≤ a + a'
     have w : (i • a + j • b).mass + x + x' + α.mass ≤ T.width := by simp only [mass_add, mass_nsmul]; linear_combination h + (i : ℝ) * wa + (j : ℝ) * wb
     have w' : (i • a' + j • b').mass + x' + α.mass ≤ T'.width := by simp only [mass_add, mass_nsmul]; linear_combination h' + (i : ℝ) * wa' + (j : ℝ) * wb'
     generalize i • a + j • b = F, i • a' + j • b' = F' at *
-    have := mass_mono l; rw [mass_add, mass_add] at this
     have s := (excess_bracket_move_le d m m' p v ha (F := F + a) (F' := F') (by rw [mass_add]; linarith) (by linarith)).2
     have t := (excess_bracket_move_le d m m' p v hb (F := F + b) (F' := F') (by rw [mass_add]; linarith) (by linarith)).1
     have o : bracket T T' α (F + a + a') F' ≤ bracket T T' α (F + b + b') F' :=

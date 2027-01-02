@@ -82,8 +82,7 @@ theorem case1 (a b : Fin n) (hab : a.val + 1 = b.val) (h : b ≠ a) (B : GL (Fin
       (tv b a h z * B * tv b a h (-c)).val a a * (tv b a h z * B * tv b a h (-c)).val b b = B.val a a * B.val b b := by
   have hba : B.val b a = 0 := h0 b a (Fin.lt_def.2 (by omega))
   refine ⟨fun i j hj => ?_, fun i h1 h2 => ?_, ?_⟩
-  · have hj' := Fin.lt_def.1 hj
-    simp only [mul_tv_val_apply, tv_mul_val_apply]
+  · simp only [mul_tv_val_apply, tv_mul_val_apply]
     by_cases e1 : j = a
     · subst e1
       by_cases e2 : i = b

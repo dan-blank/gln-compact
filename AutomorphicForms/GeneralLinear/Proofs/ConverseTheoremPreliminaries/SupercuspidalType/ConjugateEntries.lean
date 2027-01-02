@@ -29,7 +29,6 @@ theorem inj_conj {K : Type} [NormedField K] {m : ℕ} (hm : 0 < m) {δ ϖ : K} (
   have hx' := hx (sh hm a) (sh hm b)
   have hd : 0 < ‖δ‖ := norm_pos_iff.2 hδ
   have hp : 0 < ‖ϖ‖ := norm_pos_iff.2 hϖ
-  have ha2 := a.2
   have hb2 := b.2
   have e1 := sh_val hm a
   have e2 := sh_val hm b

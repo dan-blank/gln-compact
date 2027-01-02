@@ -55,7 +55,6 @@ theorem int_of : PadicSections.G.LocalFieldIntegersDefinitions.Int := by
   let ρ' := ρA k ρ
   let te0 : O →* WittVector l O := WittVector.teichmuller l
   have hθ0 : ∀ x, θ0 x = θ₀ x := fun x => rfl
-  have hpr0 : ∀ x, pr0 x = WittVector.constantCoeff x := fun x => rfl
   have hρ' : ∀ c, ρ' c = ρ c := fun c => rfl
   have hstr : ∀ b, pr0 (te0 b) = b := fun b => WittVector.teichmuller_coeff_zero l b
   have hιζ : ι ζ = θ0 (te0 zb) := by

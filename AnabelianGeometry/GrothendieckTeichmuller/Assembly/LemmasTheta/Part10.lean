@@ -34,7 +34,6 @@ theorem eventually_norm_mul_add_eval2_lt_norm_mul (δ : K) (h : K[X]) {d : ℕ} 
   have hp0 : 0 < ‖p‖ := lt_of_lt_of_le (mul_pos hε htd) hp
   have h3 := norm_sub_norm_le (h.eval₂ ι t) (ι (h.coeff d) * t ^ d)
   rw [norm_mul, norm_pow] at h3
-  have hht : ‖h.eval₂ ι t‖ ≤ (‖ι (h.coeff d)‖ + 1) * ‖t‖ ^ d := by linarith
   have hCp : (‖ι (h.coeff d)‖ + 1) * ‖t‖ ^ d ≤ (‖ι (h.coeff d)‖ + 1) / ε * ‖p‖ := by
     calc (‖ι (h.coeff d)‖ + 1) * ‖t‖ ^ d = (‖ι (h.coeff d)‖ + 1) / ε * (ε * ‖t‖ ^ d) := by
           field_simp

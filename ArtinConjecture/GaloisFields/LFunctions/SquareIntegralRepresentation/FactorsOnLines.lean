@@ -131,7 +131,6 @@ theorem norm_Θψ (hn : ∀ p : B.P, 2 ≤ nm p) (y' : ℝ) (u : ℂ) (t : LineP
   have hp : (0 : ℝ) < nm p := by exact_mod_cast (by have := hn p; omega : 0 < nm p)
   have e : (nm p : ℝ) ^ (-(2 * y' + 2 * W.ι i)) * (nm p : ℝ) ^ (y' + W.ι i) = (nm p : ℝ) ^ (-(y' + W.ι i)) := by
     rw [← Real.rpow_add hp]; congr 1; ring
-  have h0 : 0 ≤ (∑ a, ‖off W.S (dt B (ψ a)) (bar p)‖) := Finset.sum_nonneg fun a _ => norm_nonneg _
   calc ‖az W ψ (ArtinGalois.CoefficientwiseIntegralClaims.lz W i y' t) p‖ * (nm p : ℝ) ^ (y' + W.ι i) * ‖1 - (nm p : ℂ) ^ (-ArtinGalois.CoefficientwiseIntegralClaims.lα W i y' t)‖
       ≤ ((∑ a, ‖off W.S (dt B (ψ a)) (bar p)‖) * (nm p : ℝ) ^ (-(2 * y' + 2 * W.ι i))) * (nm p : ℝ) ^ (y' + W.ι i) * 2 := by
         gcongr

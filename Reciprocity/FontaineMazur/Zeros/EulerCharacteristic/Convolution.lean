@@ -79,7 +79,6 @@ theorem reflect_conv (D E : Pt K → ℝ) : reflect (conv D E) = conv (reflect E
   simp only [conv, reflect_apply, ← integral_const_mul]
   rw [eq_comm, ← integral_mul_left_eq_self _ y]
   congr 1 with x
-  have := x.frequency_pos₂
   simp; field_simp
 
 theorem wt_conv (hD : IsTest D) (hE : IsTest E) : wt (conv D E) = wt D * wt E := by
@@ -167,14 +166,12 @@ theorem zeroPart_smul (hD : IsTest D) (a : ℝ) (x : Pt K) : zeroPart Q (a • D
 @[simp] theorem zeroPart_zero (x : Pt K) : zeroPart Q 0 x = 0 := by simpa using zeroPart_smul Q .zero 0 x
 
 theorem zeroPart_left (hD : IsTest D) (x y : Pt K) : zeroPart Q (left x D) y = x.freq * zeroPart Q D (x⁻¹ * y) := by
-  have := x.frequency_pos₂
   simp [zeroPart, pairing_left Q hD]; field_simp
 
 theorem zeroPart_right (hD : IsTest D) (x y : Pt K) : zeroPart Q (right x D) y = zeroPart Q D (y * x) := by
   simp [zeroPart, Q.map_right hD, mul_assoc]
 
 theorem zeroPart_reflect (hD : IsTest D) (x : Pt K) : zeroPart Q (reflect D) x = x.freq * zeroPart Q D x⁻¹ := by
-  have := x.frequency_pos₂
   simp [zeroPart, pairing_reflect Q hD]; field_simp; ring
 
 theorem integral_test_affine (hD : IsTest D) (hF : Continuous F) (a b : ℝ) :
@@ -190,7 +187,6 @@ theorem zeroPart_conv (hD : IsTest D) (hE : IsTest E) (y : Pt K) :
   convert (integral_test_affine hD (F := fun x => -(x.freq * Q E (x⁻¹ * y))) (by fun_prop) (y.freq * deg E) (wt E)).symm using 1
   · simp only [zeroPart, deg_conv hD hE, wt_conv hD hE, pairing_conv Q hD hE, mul_neg, integral_neg]; ring
   · congr! 3 with x
-    have := x.frequency_pos₂
     simp [zeroPart]; field_simp; ring
 
 theorem trace_conv_comm (hD : IsTest D) (hE : IsTest E) : Q.trace (conv D E) = Q.trace (conv E D) := by

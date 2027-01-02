@@ -119,7 +119,6 @@ theorem cell_diff {T : ℕ} {c : ι × Bool → ℝ} {e} (l : 2 * K ≤ c (e.1, 
   rintro v ⟨x, y⟩ i
   choose m x using x
   obtain ⟨j, s⟩ := e
-  have p := K.cast_nonneg (α := ℝ)
   obtain ⟨o, y⟩ := not_forall.1 y
   replace y := not_exists.1 y (m o)
   obtain rfl : o = j := by_contra fun ne => y (by simpa [ne] using x o)

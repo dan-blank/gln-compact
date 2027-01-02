@@ -119,13 +119,11 @@ theorem ComponentsInFiltration.toR (hm : Monotone Φ.F) (ha : ComponentsInFiltra
     linarith) (ha j hj)
 theorem InR.toI (hm : Monotone Φ.F) (ha : InR Φ γ m a) : ComponentsInFiltration Φ (γ + m) m a := fun j hj =>
   hm (mul_le_mul_of_nonneg_right (by
-    have : (j : ℤ) ≤ m := by exact_mod_cast hj
     linarith) (by positivity)) (ha j hj)
 theorem InR.add (hm : Monotone Φ.F) (ha : InR Φ γ m a) (hb : InR Φ γ m b) : InR Φ γ m (a + b) := by
   intro j hj
   have key : ∀ {c : WittVector p S}, InR Φ γ m c → ComponentsInFiltration Φ (γ + j) j c := fun hc i hi =>
     hm (mul_le_mul_of_nonneg_right (by
-      have : (i : ℤ) ≤ j := by exact_mod_cast hi
       linarith) (by positivity)) (hc i (hi.trans hj))
   exact (ComponentsInFiltration.add (key ha) (key hb)) j le_rfl
 theorem InR.sum (hm : Monotone Φ.F) {ι : Type*} {t : Finset ι} {c : ι → WittVector p S}

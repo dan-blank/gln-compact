@@ -142,7 +142,6 @@ theorem TensorLeModOne.of_asymptotic (hT : Integral T) (h0 : T ≠ 0)
   set c : ℝ := (Fintype.card (∀ v, X v) : ℝ) with hc
   have hc0 : 0 ≤ c := Nat.cast_nonneg _
   set N := (c + 1) ^ m with hN
-  have hN0 : 0 ≤ N := by positivity
   refine ((ThresholdClass.From.scale (h _ hη') (K := 4 * m) (by linarith)).and
     ((O.from_large N).and (O.from_large (N / (η / 3))))).mono ?_
   rintro C hC n ⟨⟨hCn, h⟩, hNn, hNη⟩ θ

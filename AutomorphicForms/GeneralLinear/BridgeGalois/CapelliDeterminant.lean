@@ -29,7 +29,6 @@ theorem has_iff {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (F : V →
     refine ⟨δ * (ρ / 2), by positivity, fun v hv => ?_⟩
     rcases eq_or_ne v 0 with rfl | v0
     · simp
-    have p := norm_pos_iff.2 v0
     have q : 0 < ‖v‖ / (ρ / 2) := by positivity
     obtain ⟨u, a, b⟩ := h (‖v‖ / (ρ / 2)) (by rw [abs_of_pos q, div_lt_iff₀ (half_pos r)]; exact hv) ((‖v‖ / (ρ / 2))⁻¹ • v)
       (by rw [norm_smul, norm_inv, Real.norm_of_nonneg q.le]; field_simp; norm_num)

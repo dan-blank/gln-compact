@@ -125,7 +125,6 @@ theorem core [IsAlgClosed E] [CharZero E] (hn : 0 < n) (h₁ : IsHom S R₁) (h�
   have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
   have k₁ : IsHom N R₁ := fun a ha b hb => h₁ a (hN ha) b (hN hb)
   have k₂ : IsHom N R₂ := fun a ha b hb => h₂ a (hN ha) b (hN hb)
-  have iS := irr_mono hN irr
   obtain ⟨X, hX⟩ := bn k₁ k₂ (complemented_of_irr irr) (completelyReducible_of_normal h₂ hN nm c₂) eN
   have Xi : X.val * (X⁻¹).val = 1 := by simp
   have iX : (X⁻¹).val * X.val = 1 := by simp
@@ -186,7 +185,6 @@ theorem core [IsAlgClosed E] [CharZero E] (hn : 0 < n) (h₁ : IsHom S R₁) (h�
     have A₂ := p₂ _ hi
     rw [inv_inv] at A₁ A₂
     rw [T₁, T₂, e, inv _ hg] at A₂
-    have z0 : ((η g : Eˣ) : E) ≠ 0 := (η g).ne_zero
     have i : (((η g)⁻¹ : Eˣ) : E) * (η g : E) = 1 := by simp
     calc ((η g ^ 2 : Eˣ) : E) * (R₁ g).val.trace = (η g : E) * ((η g : E) * (R₁ g).val.trace) := by
           rw [Units.val_pow_eq_pow_val]; ring

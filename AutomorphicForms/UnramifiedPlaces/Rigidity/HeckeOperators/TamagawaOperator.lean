@@ -14,12 +14,11 @@ variable {E : Type} [Field E] [NumberField E] {n : ℕ} {v : Place E} {ψ : AddC
 
 lemma strip_iff {l m : Fin n → ℤ} (h : l ≤ m) : Strip l m ↔ ∀ j j' : Fin n, j.1 + 1 = j'.1 → m j' ≤ l j := by
   refine ⟨fun a j j' e => a.2 j j' (by show j.1 < j'.1; omega), fun a => ⟨h, fun i i' e => ?_⟩⟩
-  obtain ⟨d, hd⟩ : ∃ d, i'.1 = i.1 + d + 1 := ⟨i'.1 - i.1 - 1, by have : i.1 < i'.1 := e; omega⟩
+  obtain ⟨d, hd⟩ : ∃ d, i'.1 = i.1 + d + 1 := ⟨i'.1 - i.1 - 1, by omega⟩
   clear e
   induction d generalizing i' with
   | zero => exact a i i' hd.symm
   | succ d ih =>
-    have := i'.2
     exact (a ⟨i.1 + d + 1, by omega⟩ i' (by show i.1 + d + 1 + 1 = _; omega)).trans ((h _).trans (ih _ rfl))
 
 lemma hasSum_tuple (j : ℕ) (G : (Fin n → ℤ) → ℂ) : HasSum (fun δ : Fin n → ℤ => if 0 ≤ δ ∧ ∑ i, δ i = j then G δ else 0)
@@ -224,16 +223,15 @@ lemma integral_row (s : SelfDual ψ) (δ μ : Fin n → ℤ) :
     refine congrArg ψ (Finset.sum_equiv (refl n) (fun p => ?_) fun p _ => ?_).symm
     · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
       change _ ↔ p.1.2.rev.1 + 1 = p.1.1.rev.1
-      have := p.1.1.2; have := p.1.2.2
       simp only [Fin.val_rev]; omega
     · simp only [_root_.zpow_neg, Units.val_inv_eq_inv_val, inv_div_inv]
       rfl
   · have c : (∀ j l : Fin n, j.1 + 1 = l.1 → δ l.rev + -μ l.rev ≤ -μ j.rev) ↔ ∀ j l : Fin n, j.1 + 1 = l.1 → δ j + μ l ≤ μ j := by
       refine ⟨fun h j l e => ?_, fun h j l e => ?_⟩
-      · have := h l.rev j.rev (by have := l.2; simp only [Fin.val_rev]; omega)
+      · have := h l.rev j.rev (by simp only [Fin.val_rev]; omega)
         simp only [Fin.rev_rev] at this
         omega
-      · have := h l.rev j.rev (by have := l.2; simp only [Fin.val_rev]; omega)
+      · have := h l.rev j.rev (by simp only [Fin.val_rev]; omega)
         omega
     by_cases h : ∀ j l : Fin n, j.1 + 1 = l.1 → δ j + μ l ≤ μ j
     · rw [ite_eq_left h, ite_eq_left (c.2 h)]

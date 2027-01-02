@@ -164,7 +164,6 @@ theorem measurable_pairFactor {π π₁ : B.Form} (h : B.rank π ≤ c.R) (h₁ 
     Measurable fun q => W.pf (γ q) (π, s q) (π₁, s₁ q) := by
   have hy := hs.ιy
   have ht : c.y = c.ϑ / 20 := rfl
-  have := th_pos c
   have := hs.ι0
   unfold TowerWithFamilies.pf
   refine (((measurable_pairL_comp hAx (rank_star hAx h) h₁ (by fun_prop) ?_).mul
@@ -230,7 +229,6 @@ theorem wt_meas (hnu : MeanValueSeriesProperties.ComplexMeasureProperties) {M : 
   have hχ : Continuous (W.χ c i) := (hnu B c W hAx i).2.1.continuous
   have hy := hs.ιy
   have ht' : c.y = c.ϑ / 20 := rfl
-  have := th_pos c
   have := hs.ι0
   have hω : ∀ (π : B.Form), B.rank π ≤ c.R → ∀ u : Q → ℂ, Continuous u →
       (∀ q, W.ι i ≤ (u q).re ∧ (u q).re ≤ 3 * W.ι i) →

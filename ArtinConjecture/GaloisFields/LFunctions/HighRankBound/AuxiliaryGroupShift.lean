@@ -29,7 +29,6 @@ lemma shifted_group_regularity_and_bound {σ Kν σ₀ σ₁ : ℝ} (X : Measure
       ∀ t : Fin m → ℝ, DifferentiableOn ℂ (fun w : ℂ => auxAt W c i Y ρ σ k fun gs =>
           HighRankIntegrand W c i a₀ la lo u (pre ++ ((α, List.ofFn fun a => (π a, w + t a * I)) :: gs)))
         {w | σ₀ < w.re ∧ w.re < σ₁}) := by
-  have hx := H.hx
   refine ⟨fun cf hr hcf => ?_, fun m π hπ hr => ?_, fun m π hπ hr t => ?_⟩
   · have hm : cf.length ≤ c.R := (length_le_listRank fun ξ _ => X.rk1 ξ.1).trans hr
     have h1 := appended_group_continuousOn_and_norm_le H X hkc hLk hkb hρ hσ k Unit Set.univ Set.univ hpre u hu0 hux
@@ -77,11 +76,9 @@ theorem aux_move {σ₀ σ₁ Kν εM : ℝ} (X₀ : MeasureLineHypotheses W c i
       ‖auxAt W c i Y ρ σ₀ k (fun gs => HighRankIntegrand W c i a₀ la lo u (pre ++ gs)) -
         auxAt W c i Y ρ σ₁ k (fun gs => HighRankIntegrand W c i a₀ la lo u (pre ++ gs))‖ ≤
           εM * BdI Km M P₀ nla nlo * k * (Kν * Lk) ^ k := by
-  have hx := H.hx
   have hσ0x : |σ₀| ≤ x := by rw [abs_of_pos hσ0]; linarith
   have hσ1x' : |σ₁| ≤ x := by rw [abs_of_pos (by linarith)]; exact hσ1x
   have hBd := BdI_nonneg H
-  have hK0 : 0 ≤ Kν := by linarith
   induction k with
   | zero => intro pre _ _; simp [auxAt]
   | succ k ih =>
@@ -154,7 +151,6 @@ theorem aux_move {σ₀ σ₁ Kν εM : ℝ} (X₀ : MeasureLineHypotheses W c i
     have h3 : ‖(2 * Real.pi : ℂ)⁻¹‖ = (2 * Real.pi)⁻¹ := by
       rw [norm_inv]; norm_cast; rw [Real.norm_eq_abs, abs_of_pos Real.two_pi_pos]
     rw [h3]
-    have hp := Real.pi_pos
     calc (2 * Real.pi)⁻¹ * ‖_‖ ≤ (2 * Real.pi)⁻¹ * (Lk * Real.pi * (Kν * Ek + εM * BB)) := by gcongr
       _ = Lk * (Kν * Ek + εM * BB) / 2 := by field_simp
       _ ≤ εM * BdI Km M P₀ nla nlo * ↑(k + 1) * (Kν * Lk) ^ (k + 1) := by

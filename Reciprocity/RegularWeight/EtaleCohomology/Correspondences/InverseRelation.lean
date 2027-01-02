@@ -483,8 +483,6 @@ theorem exists_fibre_points_equiv {A' A : IntegralModel₂ O K} (γ : WeightedCo
         ∃ a' : Sp (ResidueField O) ⟶ G'', a' ≫ p'' = 𝟙 _ ∧ a' ≫ g'' = b ≫ (gO γ s' V).ι},
       ∀ a, (e a).1 ≫ (gO γ s' V).ι = a.1 ≫ cι γ s := by
   obtain ⟨E, hE⟩ := CutPointsEquivalence.pts_equiv γ s' s hA V x hx hV
-  have hE' : ∀ b, (E.symm b).1 ≫ cι γ s = b.1 ≫ (gO γ s' V).ι := fun b => by
-    rw [← hE, Equiv.apply_symm_apply]
   let F : {a : Sp (ResidueField O) ⟶ cS γ s // ∃ _ : a ≫ (cι γ s ≫ γ.c₂) = x.1,
         (cι γ s ≫ γ.c₁) (a (closedPoint _)) ∈ s'.L ∧ ∃ a' : Sp (ResidueField O) ⟶ G', a' ≫ p' = 𝟙 _ ∧ a' ≫ g' = a} →
       {b : Sp (ResidueField O) ⟶ (gO γ s' V).toScheme //

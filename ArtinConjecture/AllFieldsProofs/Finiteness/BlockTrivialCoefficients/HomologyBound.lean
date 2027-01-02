@@ -50,7 +50,6 @@ theorem exists_rk {L : Type} [Field L] (Y : ArtinAllFields.OperatorCalculus.Cx L
 theorem finrank_le_of_rk {L : Type} [Field L] {Y : ArtinAllFields.OperatorCalculus.Cx L} {n : ℤ} {r : ℕ} (h : FiniteRankHomotopy (Fin r) (n - 1) n (n + 1) Y 1) :
     Module.Finite L (Y.homology n) ∧ Module.finrank L (Y.homology n) ≤ r := by
   obtain ⟨inj, sur, ei, eπ⟩ := HomotopyMultiplicities.pres n Y
-  let T : (Fin r → L) →ₗ[L] Y.X n := Fintype.linearCombination L h.t
   let f : Y.cycles n →ₗ[L] Fin r → L := LinearMap.pi fun l => h.s l ∘ₗ (Y.iCycles n).hom
   have le : f.ker ≤ (Y.homologyπ n).hom.ker := fun z (m : f z = 0) => by
     have d : (Y.d n (n + 1)).hom ((Y.iCycles n).hom z) = 0 := ei.le ⟨z, rfl⟩

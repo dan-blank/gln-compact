@@ -306,7 +306,6 @@ variable {R : Type u} [CommRing R] (I : Ideal R) {Γ X : Scheme.{u}}
 include hψ hψn hψn' in
 theorem preimage_singleton_eq_of_isIso_zero [IsIso (ψn 0)] (x : X) (hx : I ≤ (f.base x).asIdeal) :
     ∃ y : Γ, ψ.base ⁻¹' {x} = {y} := by
-  have _u := hψn'
   obtain ⟨x0, hx0⟩ := (FISO.mem_range_adicThickeningι_zero_iff I f x).mpr hx
   obtain ⟨q, hq⟩ : ∃ q, (ψn 0) q = x0 := (Scheme.Hom.homeomorph (ψn 0)).surjective x0
   refine ⟨adicThickeningι γ I 0 q, Set.eq_singleton_iff_unique_mem.mpr ⟨?_, ?_⟩⟩

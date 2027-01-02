@@ -125,7 +125,6 @@ theorem lamIff (cj : CjK E₀ K ψ) (hK : GoodAt E₀ K ψ) (hI : IsIwahoriSubgr
     have low : ∀ r s : Fin N, s < r → Valued.v (cw ψ (l⁻¹ * x * l) r s) < 1 := by
       intro r s hsr
       have h2 := hx'.2 r s hsr
-      have h3 : s.val < r.val := hsr
       rw [ent, cocharacterDiagEntry, cocharacterDiagEntry]
       split_ifs with a b b
       · simpa using h2
@@ -438,8 +437,7 @@ theorem unitaryCosetCount_of (c : UnitarySimilitudeGroupType B C) (cj : CjK E₀
     · have a' : l.val < i.val := a
       rw [if_pos (by omega), if_pos a', if_neg a.ne, one_mul]
     · subst a; simp
-    · have a' : i.val < l.val := a
-      rw [if_neg (by omega), if_neg (by omega), if_neg a.ne', inv_mul_cancel₀ (inv_ne_zero h0)]
+    · rw [if_neg (by omega), if_neg (by omega), if_neg a.ne', inv_mul_cancel₀ (inv_ne_zero h0)]
   · have h := p1 δ ((U1 _).1 hδ)
     obtain ⟨x, hx, e1, e2⟩ := h
     constructor

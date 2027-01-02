@@ -296,7 +296,6 @@ theorem key {α : FlagIndex n → ℂ} (hα : Sym α) (g : IsGenericSatakeParame
   obtain ⟨ℓ', a', b', c', m', m1', m2'⟩ := gen' hI h o H (hα.comp sy0) (g.comp sy0)
   let W0 : UnitaryWeylGroup n := ⟨w0 n, sy0⟩
   let W1 : UnitaryWeylGroup n := ⟨1, fun _ => rfl⟩
-  have ww : w0 n * w0 n = 1 := Equiv.ext Fin.rev_rev
   have p3 : ∀ τ, CommutesWithReversal τ → τ ≠ w0 n → φ (wp v τ) = 0 := fun τ x y =>
     (p2 ⟨τ, x⟩).trans (if_neg fun e => y (congrArg Subtype.val e))
   let T : Fn n v →ₗ[ℂ] Fn n v := LinearMap.pi fun x => ℓ' W0 ∘ₗ AutomorphicComparison.rtR _ ℂ x

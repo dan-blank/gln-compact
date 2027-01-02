@@ -87,8 +87,7 @@ theorem conj_columnUnipotent_mem_centerMulCompact {o c : Fin n} (ho : o.val = 0)
   refine mem_centreCompact_of_mem_integralGL (mem_maximalCompact_of_integral_of_det_eq_one (conj_le ht ho hc hj hz) ?_)
   have hC : IsUpperUnitriangularLocal (ColumnBlockUnipotent n hj z) := by
     refine ⟨fun i k (hik : k < i) => ?_, fun i => ?_⟩
-    · have hik' : k.val < i.val := hik
-      rw [Cu_val_eq_one_add_Ym, Matrix.add_apply, Matrix.one_apply_ne hik.ne']
+    · rw [Cu_val_eq_one_add_Ym, Matrix.add_apply, Matrix.one_apply_ne hik.ne']
       simp only [ColumnBlockMatrix₂, Matrix.of_apply]
       rw [dif_neg fun h => by omega]
       simp
@@ -118,7 +117,7 @@ theorem row_fix {L : Lam x n} {σ : LocalCorrespondence.Irr x n} {T : σ.V →�
     simp only [lowerUnipotentRow, Matrix.of_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]
     by_cases h1 : i = k
     · subst h1
-      rw [if_pos rfl, if_pos rfl, if_neg fun h => by have := congrArg Fin.val (h.1.symm.trans h.2); omega]
+      rw [if_pos rfl, if_pos rfl, if_neg fun h => by omega]
       field_simp [Units.ne_zero]
       simp
     · rw [if_neg h1, if_neg h1]

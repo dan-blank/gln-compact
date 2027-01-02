@@ -117,7 +117,6 @@ theorem chi_one : χ 1 ≠ 0 := by
   intro h
   apply hχ.ne
   funext g
-  have := chi_mul hχ g 1
   simpa [h, mul_self_eq_zero] using chi_mul hχ g g
 
 def chr : (RamanujanSelberg.Ad F)ˣ →* ℂ where

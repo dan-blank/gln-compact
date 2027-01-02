@@ -53,7 +53,6 @@ theorem normSq_shift_antitone (a : B.P → ℂ) (hpos : ∀ p : B.P, 0 < nm p) (
     (hFa : AnalyticOnNhd ℂ F {z | x₀ < z.re})
     (hF : ∀ z : ℂ, 0 < z.re → F z = z / (z + 1) * D (sh a z) (st a)) {x y : ℝ} (hy : 0 < y) (hyx : y ≤ x) :
     nsq (sh a (x : ℂ)) ≤ nsq (sh a (y : ℂ)) := by
-  have hx : 0 < x := lt_of_lt_of_le hy hyx
   by_cases hs : Summable fun p => ‖a p‖ ^ 2 * (nm p : ℝ) ^ (-(2 * y))
   · rw [normSq_shift_eq_tsum a hpos, normSq_shift_eq_tsum a hpos]
     exact (hs.of_nonneg_of_le (fun p => by positivity) (term_le a hpos hyx)).tsum_le_tsum

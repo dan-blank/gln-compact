@@ -532,22 +532,6 @@ theorem basis (hA : Coef p O) (p1 : ¬ IsUnit (p : O)) {P Q : Matrix (Fin n) (Fi
     ⟨0, Finset.mem_filter.2 ⟨Finset.mem_univ _, 1, by simp, fun j k => by simp⟩⟩
   set μ : Fin n → ℕ := fun j => m j with hμ
   have μh : ∀ j, μ j ≤ h := fun j => Nat.lt_succ_iff.1 (m j).2
-  have C1 : ∀ γ : Matrix (Fin n) (Fin n) O, γ.det ≠ 0 → (∀ j, Fil' hA P (μ j) fun i => γ i j) →
-      ∀ i ≤ h, ∀ x, Fil' hA P i x → ∀ j, μ j < i → γ.cramer x j = 0 := by
-    intro γ hγ hF i hi x hx j hj
-    by_contra hc
-    have := hmax (Function.update m j ⟨i, by omega⟩) (Finset.mem_filter.2 ⟨Finset.mem_univ _,
-      γ.updateCol j x, by rwa [← cramer_apply], fun k => by
-        rw [col_update]
-        by_cases hk : k = j
-        · subst hk; simpa using hx
-        · simpa [hk] using hF k⟩)
-    have : ∑ k, (m k : ℕ) < ∑ k, (Function.update m j ⟨i, by omega⟩ k : ℕ) :=
-      Finset.sum_lt_sum (fun k _ => by
-          by_cases hk : k = j
-          · subst hk; simp only [hμ] at hj; simp; omega
-          · simp [hk]) ⟨j, Finset.mem_univ _, by simp only [hμ] at hj; simp; omega⟩
-    simp only [hμ] at *; omega
   have hlam : ∑ j, lam j ≤ ∑ j, μ j := by
     have hl' : ∀ j, lam j ≤ h := fun j => wt_le hA hPQ p1 (hl j) (col_ne h0 j)
     have := hmax (fun j => ⟨lam j, Nat.lt_succ_of_le (hl' j)⟩) (Finset.mem_filter.2 ⟨Finset.mem_univ _, γ0, h0, hl⟩)

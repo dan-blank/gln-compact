@@ -22,8 +22,7 @@ lemma up {T K K' C C' u : ℝ} (hT : 1 ≤ T) (hK : 0 ≤ K) (h1 : K ≤ K') (h2
 lemma near_re (he : Env W c i) {x : ℝ} (hx : 0 ≤ x) (hxy : x ≤ c.y) {a : Ptc B} (ha : Near W c i x a) :
     0 ≤ a.2.re ∧ W.ι i ≤ a.2.re ∧ a.2.re ≤ 11 / 10 * c.y ∧ x ≤ a.2.re ∧ a.2.re ≤ 2 * W.ι i + x ∧ |a.2.re| ≤ 1 := by
   obtain ⟨-, h1, h2, -⟩ := ha
-  have := he.hi; have := he.hy; have := y_eq (c := c); have := theta_le (c := c); have := y_pos (c := c)
-  refine ⟨?_, ?_, ?_, ?_, ?_, abs_le.2 ⟨?_, ?_⟩⟩ <;> linarith
+  have := he.hi; have := he.hy; have := y_eq (c := c); have := theta_le (c := c); refine ⟨?_, ?_, ?_, ?_, ?_, abs_le.2 ⟨?_, ?_⟩⟩ <;> linarith
 
 lemma mv_bdd (h : W.Ax c) (he : Env W c i) {M : Set B.Form} {κ : Kind B} (hk : IsAdmissibleKind W c i M κ) {t : ℝ}
     (ht : t ∈ rng W c i κ) {x : ℝ} (hx : 0 ≤ x) (hxy : x ≤ c.y) : Bdd W c i (mv W i M κ t x) := fun a ha =>
@@ -44,10 +43,9 @@ lemma wt_le (h : W.Ax c) (hnu : MeanValueSeriesProperties.ComplexMeasureProperti
   have hT0 : 0 < W.T i := by linarith
   have hC := h.A1.2.2.1
   have hC1 := h.A1.2.1
-  have hiy := he.hy; have hy := y_pos (c := c); have hty := y_eq (c := c); have hth := theta_le (c := c)
+  have hy := y_pos (c := c); have hty := y_eq (c := c); have hth := theta_le (c := c)
   have hX := X_one (i := i) h
   set C₂ := c.C + 3 + 2 * c.C₁ * c.C with hC₂
-  have hC₂0 : 0 ≤ C₂ := by rw [hC₂]; nlinarith
   obtain ⟨-, -, hnu1, -⟩ := hnu B c W h i
   have one : ∀ a : Ptc B, Near W c i x a →
       ‖W.ω i a.1 a.2 * W.χ c i a.2‖ ≤ 2 * Kω * W.T i ^ (c.C + 3) * W.X i ^ (-x) / W.Res a.1 := by
@@ -98,7 +96,6 @@ lemma wt_le (h : W.Ax c) (hnu : MeanValueSeriesProperties.ComplexMeasureProperti
       nlinarith [one_le_pow₀ (n := 2) hKd]
     · nlinarith [Cn_nonneg₂ h]
   · obtain ⟨hc, -⟩ := hk
-    have hz := couple_re h hc
     simp only [rho] at hρ
     obtain ⟨h1, h2⟩ := hcl i hT.2 he π π' z hc (by linarith)
     simp only [kindPointMembers] at near
@@ -146,7 +143,7 @@ lemma norm_pairFactor_le_mul_rpow (h : W.Ax c) (hm : MeanValueSeriesProperties.M
   refine ⟨max 1 (Kd ^ 8 * K₂ ^ 2), T₂, le_max_left _ _, fun i hT he M hM κ κ₁ hk hk₁ t ht t₁ ht₁ x x₁ hx hxy hx₁ hxy₁ γ hγ => ?_⟩
   have hT1 : 1 ≤ W.T i := by linarith [he.hT]
   have hT0 : 0 < W.T i := by linarith
-  have hiy := he.hy; have hy := y_pos (c := c); have hty := y_eq (c := c); have hth := theta_le (c := c)
+  have hiy := he.hy; have hty := y_eq (c := c); have hth := theta_le (c := c)
   have hi := he.hi
   have n1 := near_of_mem_mems_pt_add h he hk ht x
   have n2 := near_of_mem_mems_pt_add h he hk₁ ht₁ x₁

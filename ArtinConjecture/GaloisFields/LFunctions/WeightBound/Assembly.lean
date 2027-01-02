@@ -64,7 +64,6 @@ theorem assemble (h1 : ArtinGaloisProofs.a12_wt.Bound) (h2 : ArtinGaloisProofs.a
   refine ⟨κ, hκ, fun Tw n hN hR => ⟨hK Tw n hN hR, ?_⟩⟩
   intro i π s hr hs0 hs1
   have hss := (hb k k' L K hS T gc hk).2 π
-  have hth : 0 < th R := by unfold th; positivity
   have hdom : -1 / (((base T).rank π : ℝ) ^ 2 + 1) < -s.re := by
     have h5 : th R ≤ 1 / (((base T).rank π : ℝ) ^ 2 + 1) := by
       unfold th

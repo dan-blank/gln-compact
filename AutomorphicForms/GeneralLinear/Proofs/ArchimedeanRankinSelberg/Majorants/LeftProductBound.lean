@@ -7,8 +7,6 @@ namespace GeneralLinearForms.Proofs₂.LeftMajorant
 theorem wbound (r c K₀ N₁ : ℕ) (A H z w C Bm : ℝ) (hA : 1 ≤ A) (hz : 1 ≤ z) (hH : 0 ≤ H) (hw0 : 0 ≤ w) (hB : 0 ≤ Bm)
     (hw : w * (A * z) ^ (r * N₁ + c + K₀) ≤ C * Bm * (H * z) ^ c) :
     w ≤ |C| * Bm * H ^ c * (A ^ (r * N₁))⁻¹ * (z ^ K₀)⁻¹ := by
-  have hA0 : 0 < A := by linarith
-  have hz0 : 0 < z := by linarith
   have h1 : A ^ (r * N₁) * z ^ c * z ^ K₀ ≤ (A * z) ^ (r * N₁ + c + K₀) := by
     rw [mul_pow, pow_add, pow_add, pow_add, pow_add]
     have a1 : 1 ≤ A ^ c * A ^ K₀ := one_le_mul_of_one_le_of_one_le (one_le_pow₀ hA) (one_le_pow₀ hA)
@@ -42,7 +40,6 @@ theorem asm (r c r₁ K₀ Nt N₁ d : ℕ) (hd : 1 ≤ d) (u e : Fin r → ℝ)
   have hH : 0 ≤ H := prod_nonneg fun i _ => le_max_of_le_left (hu i).le
   have hP : 0 < P := prod_pos fun i _ => by linarith [hu i]
   have hQ : 0 ≤ Q := prod_nonneg fun i _ => Real.rpow_nonneg (pow_nonneg (hu i).le _) _
-  have hz0 : 0 < z := by linarith
   have s1 := wbound r c K₀ N₁ A H z w C Bm hA hz hH hw0 hB hw
   have s2 : w' ≤ |D| * H ^ r₁ := hw'.trans (mul_le_mul_of_nonneg_right (le_abs_self D) (pow_nonneg hH _))
   have s3 := inv_pow_le_prod_min_one_pow r N₁ u A hA hu hAj
@@ -59,7 +56,6 @@ theorem asm (r c r₁ K₀ Nt N₁ d : ℕ) (hd : 1 ≤ d) (u e : Fin r → ℝ)
     have : 0 ≤ ((u i) ^ d) ^ (e i) := Real.rpow_nonneg (pow_nonneg (hu i).le _) _
     positivity
   have hm : 0 ≤ ∏ j, (min 1 (u j)) ^ N₁ := prod_nonneg fun j _ => pow_nonneg (le_min zero_le_one (hu j).le) _
-  have hyi : 0 ≤ ((1 + Yn) ^ K₀)⁻¹ := by positivity
   calc w * w' * Q ≤ (|C| * Bm * H ^ c * (∏ j, (min 1 (u j)) ^ N₁) * (P ^ K₀ * ((1 + Yn) ^ K₀)⁻¹)) * (|D| * H ^ r₁) * Q := by
         refine mul_le_mul_of_nonneg_right (mul_le_mul (s1.trans ?_) s2 hw0' (by positivity)) hQ
         exact mul_le_mul (mul_le_mul_of_nonneg_left s3 (by positivity)) s4 (by positivity) (by positivity)

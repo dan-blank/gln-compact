@@ -601,7 +601,6 @@ theorem IsState.pair_add_one (h : V.IsState) (k : V'.IsState) (b : I.K) :
 
 theorem IsState.add_one_add (h : V.IsState) (k : V'.IsState) (b : I.K) : V + φ.one A b + V' = V + V' + φ.one A b := by
   have s := h.add k
-  have t := s.add (isState_one b)
   have d : (V + V').pair (φ.one A 1) = V.pair (φ.one A 1) + V'.pair (φ.one A 1) := by
     linarith [s.balanced, h.balanced, k.balanced, le_pair_add V V' (φ.one A 1), le_pair_add V V' (φ.one A (-1))]
   have e := pair_add_self V' V

@@ -178,7 +178,6 @@ theorem tiny_of_zeros (W : Submodule ℚ (Ten ℚ J (g + g))) {k : Mat ℝ (g + 
     rw [div_le_iff₀ hR0, hR, mul_add, ← mul_assoc, ← Real.exp_add]
     simp only [neg_add_cancel, Real.exp_zero, one_mul]
     have := Real.exp_pos (-1); linarith
-  have hA0 : 0 ≤ A / R := by positivity
   calc A ^ L * (0 + M / R ^ L) = M * (A / R) ^ L := by
         rw [zero_add, div_pow, mul_div_assoc', mul_comm (A ^ L) M, mul_div_assoc]
     _ ≤ M * Real.exp (-1) ^ L := by gcongr

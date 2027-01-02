@@ -31,7 +31,6 @@ lemma differentiableAt_DL (ax : W.Ax c) {π π' : B.Form} (h : B.rank π ≤ c.R
 lemma differentiableAt_dc_shift (ax : W.Ax c) (i : W.Fam) {k : ℕ} (π : Fin k → B.Form) (hp : ∀ a, W.Pool c i (π a))
     (t : Fin k → ℝ) {w : ℂ} (h0 : 0 < w.re) (h1 : w.re ≤ 2 * c.y) :
     DifferentiableAt ℂ (fun w => dc W c i π fun a => w + t a * I) w := by
-  have hθ := ArtinGaloisProofs.ConfigMeasureFubini.theta_pos c
   have hy : w.re ≤ c.ϑ / 10 := by unfold Consts.y at h1; linarith
   unfold dc
   refine (DifferentiableAt.fun_finsetProd fun a _ => DifferentiableAt.fun_finsetProd fun b _ => ?_).mul
@@ -90,13 +89,11 @@ lemma norm_dc_le_at_endpoint (ax : W.Ax c) (i : W.Fam) {P : ℝ} (hP : 1 ≤ P) 
     (hend : ∃ a, |t a| = 3 * W.H c i) :
     ‖dc W c i π fun a => x + t a * I‖ ≤ (8 * P * W.H c i) ^ (4 * k * k + k) * Real.exp (-(W.H c i) ^ 2 / 4) := by
   have hH := ArtinGaloisProofs.ConfigMeasureFubini.H_one ax i
-  have hθ := ArtinGaloisProofs.ConfigMeasureFubini.theta_pos c
   have hy : x ≤ c.ϑ / 10 := by unfold Consts.y at hx'; linarith
   have hι : 0 < W.ι i := one_div_pos.2 (L_pos ax i)
   set S := 8 * P * W.H c i with hS
   have hS1 : 1 ≤ S := by rw [hS]; nlinarith
   have hPS : P ≤ S := by rw [hS]; nlinarith
-  have im6 : ∀ a b : Fin k, |t a| + |t b| ≤ 6 * W.H c i := fun a b => by linarith [ht a, ht b]
   have h1 : ‖∏ a, ∏ b, if a < b then W.pf 0 (π a, (x : ℂ) + t a * I) (π b, (x : ℂ) + t b * I) else 1‖ ≤ S ^ (4 * k * k) := by
     rw [norm_prod]
     refine (Finset.prod_le_prod₀ (fun a _ => norm_nonneg _) fun a _ => ?_).trans_eq

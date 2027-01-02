@@ -411,7 +411,6 @@ theorem chase_inj (hm : MayerVietorisThinPart) (φ₁ φ₂ φ₃ : Cos ι K →
   obtain ⟨hfi, hfd⟩ := hf
   have hfd' : dif (q + 1) f = 0 := hfd
   obtain ⟨b, hbi, hbd⟩ := hb
-  have kL₂ := kprod_ker (A := X.Lin) k₂
   have kP₂ := kprod_ker (A := X.Pln) k₂
   have kL₃ := kprod_ker (A := X.Lin) k₃
   have kP₃ := kprod_ker (A := X.Pln) k₃

@@ -35,7 +35,6 @@ theorem blind_exists_rank_boundary_independent [NeZero d] (k n : ℕ) (n0 : 0 < 
       |τ M| ≤ C * (δ + ε * ℓ) := by
   obtain ⟨j, j0, C₁, one, wide⟩ := exists_wide d k n
   obtain ⟨C₂, spreads⟩ := exists_grid d j
-  have C0 := one_pos.trans_le one
   obtain ⟨E, E0, eE⟩ : ∃ E > (0 : ℝ), E = 2 * n ^ 2 * (3 + C₁) + (n + n ^ 2) * (1 + 2 * C₁) := ⟨_, by positivity, rfl⟩
   refine ⟨j, j0, E * (C₂ + 1) + (n + n ^ 2), by positivity, ?_⟩
   intro P _ 𝕏 𝕐 H 𝒰 𝕋 Γ V X Y h W am e x K T τ τ' ε δ ℓ κ M rank agrees blind uniform ⟨few, T0, ⟨ε0, ε1⟩, δ0, ℓ0⟩ many reads levels

@@ -222,7 +222,6 @@ noncomputable def Psi (hI : ∀ p ∈ I, ∀ d : ℕ, homogeneousComponent d p �
   (KB (B := B) I d).liftQ (Psi' (B := B) I d ∘ₗ (SB (n := n) (B := B) d).subtype) (by
     intro q hq
     have hqI : (q : MvPolynomial (Fin (n + 1)) B) ∈ I' (B := B) I := by simpa using hq
-    have hqd : (q : MvPolynomial (Fin (n + 1)) B).IsHomogeneous d := q.2
     have hcomp : homogeneousComponent d (q : MvPolynomial (Fin (n + 1)) B) = q :=
       homogeneousComponent_of_mem (m := d) q.2 |>.trans (if_pos rfl)
     rw [LinearMap.mem_ker, LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype, ← hcomp]

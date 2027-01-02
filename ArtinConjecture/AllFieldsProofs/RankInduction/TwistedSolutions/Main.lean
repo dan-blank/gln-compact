@@ -80,7 +80,6 @@ theorem src_le' (C : Cut n) (S : D.K.Lev) (X : Finset D.K.Prime) [IsCNL (Tgt O D
   have hJ : sols O n S ⊔ tIdeal O D n {C.edge} ≤ I.comap (inS O D) := Ideal.map_le_iff_le_comap.1 le_sup_left
   have hT : twists O D S X ≤ I.comap (inQ O D n) := Ideal.map_le_iff_le_comap.1 le_sup_right
   have := IsCNL.isLocalRing (R := Tgt O D n ⧸ I)
-  have ne : I ≠ ⊤ := Ideal.Quotient.nontrivial_iff.1 inferInstance
   have : IsLocalHom (mkₐ O I) := ⟨(IsLocalHom.of_surjective (Ideal.Quotient.mk I) mk_surjective).1⟩
   set g : 𝒰 O D.K n →ₐ[O] Tgt O D n ⧸ I := (mkₐ O I).comp (inS O D) with hg
   have : IsLocalHom g := Rep.local_comp _ _

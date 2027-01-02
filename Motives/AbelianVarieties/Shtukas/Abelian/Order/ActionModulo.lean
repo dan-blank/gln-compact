@@ -196,7 +196,6 @@ theorem exists_matches {d : ℕ} {E : Subalgebra ℚ_[ℓ] (Matrix (Fin d) (Fin 
       rw [Int.cast_smul_eq_zsmul, ← map_zsmul, ← D.expand, map_sum]
       refine sum_le (by positivity) fun k => ?_
       rw [smul, norm_smul]; gcongr; exacts [this _, Cj _]
-    have B0 : 0 ≤ B' := by have := (big 0 0 (by omega) (by omega)).2; linarith
     have a1 := mul_le_mul_of_nonneg_right (big 2 2 (by omega) (by omega)).1 (norm_nonneg (φ a))
     have a2 : C ^ 3 * (B + B ^ 2) * η ≤ 1 / 2 := by
       have : C ^ 3 * (B + B ^ 2) ≤ C ^ 3 * (B ^ 3 + B ^ 3) := by gcongr; exacts [le_self_pow₀ B1 (by omega), by omega]

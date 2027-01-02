@@ -82,7 +82,6 @@ private theorem V1_step {δ : ℝ} (hδ : 0 ≤ δ) (t : E2) :
 
 private theorem zero_mem_hull {δ x : ℝ} (hδ : 0 < δ) (hx : 0 ≤ x) :
     (0 : E2) ∈ segment ℝ (lp δ) !₂[x, 0] := by
-  have hpos : 0 < x + δ := by linarith
   refine ⟨x / (x + δ), δ / (x + δ), by positivity, by positivity, by field_simp, ?_⟩
   ext i
   fin_cases i

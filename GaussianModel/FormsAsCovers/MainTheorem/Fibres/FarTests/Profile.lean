@@ -39,7 +39,6 @@ variable [NeZero n] [IsGauss (Fld n)] [RankOne n] {τ : P → (Y → ℝ) →ₗ
 
 theorem order_zero (h : Lies c τ) {F : ℝ → ℝ} {r} (a : Continuous F) (b : Continuous θ) (near : ∀ t, F t ≠ 0 → |t| ≤ r) (zero : ∀ t, graph (c p) t ≠ 0 → F (t + s) = 0) :
     τ p (fun y => F (s - Y.pos y) * θ y) = 0 := by
-  have := Y.continuous_pos
   obtain ⟨M, le⟩ := (Period.isCompact_abs_pos_sub_le r s).exists_bound_of_continuousOn b.continuousOn
   refine abs_nonpos_iff.1 ((h.abs_le_of (ρ := fun t => |F (s - t)| * M) (mild_of_compact (by fun_prop) (compact_of_near fun y z => abs_sub_comm s _ ▸ near _ (left_ne_zero_of_mul z)))
     (by fun_prop) (fun y => ?_) le_rfl 0 fun t => ?_).trans_eq (mul_zero _))
@@ -61,7 +60,7 @@ include cont small
 
 omit [NeZero n] [IsGauss (Fld n)] [RankOne n] in
 theorem window_profile : Period.Window (1 / 16) s (R.profile θ s) := by
-  have := Y.continuous_pos; have := R.smooth.1.continuous
+  have := R.smooth.1.continuous
   have near (y) (z : R.profile θ s y ≠ 0) := (abs_sub_comm ..).trans_le (R.narrow (left_ne_zero_of_mul z))
   refine ⟨⟨fun y => ?_, by unfold profile; fun_prop, compact_of_near near⟩, fun z => (near _ z).trans_lt R.small⟩
   obtain z | z := eq_or_ne (R.ψ (s - Y.pos y)) 0
@@ -70,7 +69,7 @@ theorem window_profile : Period.Window (1 / 16) s (R.profile θ s) := by
 
 theorem blend_near (h : Lies c τ) (m : θ ∈ mild Y) {u : P → ℝ} (eq : ∀ p, IsFinite (c p) → τ p θ = u p) : ∃ k, ∀ 𝔭 ∉ S, ∀ p, 0 < Cover.leg c 𝔭 p → IsFinite (c p) →
     |blend (R.V s) (R.W s) u p - τ p (R.profile θ s)| ≤ k * Cover.special c 𝔭 p := by
-  have := Y.continuous_pos; have cψ := R.smooth.1.continuous; have cβ := R.smooth.2.continuous
+  have cψ := R.smooth.1.continuous; have cβ := R.smooth.2.continuous
   have deg : (fdeg n : ℝ) ≠ 0 := mod_cast Module.finrank_pos.ne'
   have nice {F : ℝ → ℝ} {f : Y → ℝ} {r} (a : Continuous F) (near : ∀ {t}, F t ≠ 0 → |t| ≤ r) (b : Continuous f) : (fun y => F (s - Y.pos y) * f y) ∈ mild Y :=
     mild_of_compact (by fun_prop) (compact_of_near fun y z => abs_sub_comm s _ ▸ near (left_ne_zero_of_mul z))

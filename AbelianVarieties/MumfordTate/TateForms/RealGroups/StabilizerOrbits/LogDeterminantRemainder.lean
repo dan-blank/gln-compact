@@ -157,8 +157,6 @@ theorem matrixNorm_conj_remainder_le (Z b S S' : Mat ℝ m) :
     have c3 := matrixNorm_mul_four_le Z b Z Z
     have c4 := matrixNorm_mul_four_le Z Z b Z
     have c5 := matrixNorm_mul_five_le Z Z b Z Z
-    have : nm E ≤ nm Z * nm b * nm Z * nm Z + nm Z * nm Z * nm b * nm Z
-        + nm Z * nm Z * nm b * nm Z * nm Z := by linarith
     nlinarith
   have hS' : nm S' ≤ nm (S' - M') + (nm (1 : Mat ℝ m) + 2 * nm Z + 2 * nm Z ^ 2) := by
     have := nm_add (S' - M') M'

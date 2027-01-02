@@ -100,7 +100,6 @@ theorem branch_valuation_red_eq_one (hB : PadicSections.V.CurveBasicProperties.{
   have : IsAlgClosed κ := b.ok.1.2.1
   obtain ⟨hg1m, hg1m'⟩ := mem_and_inv_mem_of_valuation_eq_one₄ _ hg1v
   have hg10 : g1 ≠ 0 := by intro h0; rw [h0, map_zero] at hg1v; exact zero_ne_one hg1v
-  have hri := red_inv_of_mem M hg1m hg1m' hg10
   have hub0 : M.red w0.1 g1 ≠ 0 := by
     intro h0
     have h1 := red_mul_of_mem₃ M hg1m hg1m'
@@ -115,12 +114,10 @@ theorem branch_valuation_red_eq_one (hB : PadicSections.V.CurveBasicProperties.{
   obtain ⟨hzv, hrz⟩ := red_eq_one_of_valuation_sub_one_lt M hz
   obtain ⟨hzm, hzm'⟩ := mem_and_inv_mem_of_valuation_eq_one₄ _ hzv
   obtain ⟨d, hd⟩ := LtL_holds M w0.1 hh hh0
-  have hd0 : d ≠ 0 := by rintro rfl; rw [map_zero, zero_mul, map_zero] at hd; exact zero_ne_one hd
   obtain ⟨hy1m, hy1m'⟩ := mem_and_inv_mem_of_valuation_eq_one₄ _ hd
   set y1 := algebraMap Ω F d * hh with hy1
   set z := hh ^ p / f with hzdef
   have hy10 : y1 ≠ 0 := by intro h0; rw [h0, map_zero] at hd; exact zero_ne_one hd
-  have hz0 : z ≠ 0 := by intro h0; rw [h0, map_zero] at hzv; exact zero_ne_one hzv
   have hE0 : E ≠ 0 := by
     rw [hE]; exact div_ne_zero (mul_ne_zero (pow_ne_zero _ hf) ((_root_.map_ne_zero _).2 hc0))
       (mul_ne_zero ((_root_.map_ne_zero _).2 hq1) (zpow_ne_zero _ hu))

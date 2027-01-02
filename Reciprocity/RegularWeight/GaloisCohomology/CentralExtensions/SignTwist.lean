@@ -108,7 +108,6 @@ theorem step (hS : Sign) (hC : Cores) (hT : Tower) (hE : FramedDeformation.LpTwS
     (fun g hg => Or.inl hg.2) hF
   have hK : ∀ g, g ∈ Gal K ↔ g ∈ Gal M ∨ c * g ∈ Gal M := fun g => by rw [hKH]; exact mem_galAdjoinInvolution
   have hcK : c ∈ Gal K := (hK c).2 (Or.inr (by rw [hcc]; exact one_mem _))
-  have hKF : Gal K ≤ Gal (kp L) := by rw [hKH]; exact hHF
   have hcom : ∀ g ∈ Gal K, ψ g * (γ * (ψ c)⁻¹) = (γ * (ψ c)⁻¹) * ψ g := fun g hg => by
     rcases (hK g).1 hg with hg | hg
     · have : ψ g ∈ π.ker := by

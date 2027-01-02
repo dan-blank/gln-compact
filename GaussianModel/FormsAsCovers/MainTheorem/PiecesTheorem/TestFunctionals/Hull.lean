@@ -62,7 +62,6 @@ theorem exists_loose (r K : ℕ) [NeZero r] : ∃ b ≥ 1, ∀ᶠ N : ℕ in atT
   obtain ⟨b, late, q, D, D1, near⟩ := exists_near r (p := P + 1) (by omega)
   have := cost_twist_constant_pos r 1; have := Frame.slope_pos r; have := weight_pos r; have := pi_gt_three
   obtain ⟨W, hW⟩ : ∃ W, W = cost r 1 * ((r + 1) * (1 + 2 * D * weight r)) := ⟨_, rfl⟩
-  have W0 : 0 < W := hW ▸ by positivity
   obtain ⟨E, e₁, e₂⟩ := exists_ge_ge (408000 * C ^ 2 * (r + 1) ^ (b + 1)) ((100 * C ^ 2 * Frame.slope r + 10 * C * (1 + cost r 1) + 1) * (C * W))
   have large (x : ℝ) := tendsto_natCast_atTop_atTop.eventually_ge_atTop x
   refine ⟨b, by omega, ?_⟩

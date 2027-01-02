@@ -129,7 +129,6 @@ theorem inner_row (x) (φ : Lp ℂ 2 μ) : ⟪row f μ x, φ⟫_ℂ = ∫ g, f g
   exact tsum_congr fun b => by rw [enorm_smul, inv_inv, b.2, Real.enorm_eq_ofReal_abs]
 
 theorem coe_conv (φ) : conv (regular A μ) (lift μ) f φ =ᵐ[μ] fun x => ⟪row f μ x, φ⟫_ℂ := by
-  have m := (Lp.stronglyMeasurable φ).measurable
   have int (φ : Lp ℂ 2 μ) : Integrable φ μ := (Lp.memLp φ).integrable one_le_two
   have i : Integrable (fun p : A × A ⧸ Λ => f p.1 • φ (p.1⁻¹ • p.2)) ((lift μ).prod μ) :=
     ((MeasurePreserving.id (lift μ)).skew_product (g := fun g x => g⁻¹ • x) (by fun_prop)

@@ -179,8 +179,6 @@ theorem conj_ev {L : Fld} {U : Ultrafilter ℕ} {r : (ℕ → G) → GL (Fin N) 
       exact ⟨g, σ, h, hg, hσ, hI n hh, fun _ => ⟨hh, hs⟩⟩
   choose g σ h hg hσ hh hbad using hw
   have hg' : IsSequenceInSubgroup (Gal L) g := hg
-  have hσ' : IsSequenceInSubgroup (Gal L) σ := hσ
-  have hh' : IsSequenceInSubgroup (Gal L) h := hh
   have hσi : IsSequenceInSubgroup (Gal L) σ⁻¹ := fun n => (Gal L).inv_mem (hσ n)
   have ha2 : IsSequenceInSubgroup (Gal L) (g * σ) := fun n => (Gal L).mul_mem (hg n) (hσ n)
   have ha1 : IsSequenceInSubgroup (Gal L) (g * σ * h) := fun n => (Gal L).mul_mem (ha2 n) (hh n)

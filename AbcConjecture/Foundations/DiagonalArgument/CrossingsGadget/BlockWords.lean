@@ -223,10 +223,8 @@ theorem word_tri [Fintype Bl] {B : Blk X J z} {lo hi acc D i κ : ℕ} {I : X �
     rw [div_le_div_iff₀ (by positivity) (by positivity), ← pow_add, one_mul, add_comm]
     exact pow_le_pow_right₀ one_le_two h1)
   pole := by
-    have : (lo : ℤ) * card Bl ≤ p.b := by exact_mod_cast h2
     exact dvd2_mono (dvd2_word h x _ fun _ _ => Nat.zero_le _) (by push_cast; linarith)
   div := by
-    have : (p.ζ : ℤ) + lo * card Bl ≤ hi * κ := by exact_mod_cast h3
     exact dvd2_mono (dvd2_word h x _ fun _ hst => hst.2.2.2.le) (by linarith)
   norm := h4
 

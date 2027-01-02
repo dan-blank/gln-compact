@@ -91,7 +91,6 @@ theorem valuation_pow_mul_derivation_le_on_filtration (z : ∀ m, IsPrimitiveRoo
     have h2 := Y.odd
     omega
   have vp := H.val_prime_eq_inv₂ nv
-  have P0 : (0 : ℝ) < p := by exact_mod_cast hp.1.pos
   have st : ∀ j i, i < s →
       v (D (σ j (i + 1))) ^ p ≤ p * max (v (D (σ j i))) (X * p ^ (j + 1)) ^ p := by
     intro j i his

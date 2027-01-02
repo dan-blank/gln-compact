@@ -94,7 +94,6 @@ theorem lean_le : ∃ C : ℕ, ∀ ⦃c : Comb⦄ ⦃m : Fin c.J → Mark P⦄ �
   refine ⟨C₁ + C₂ + 844, fun c m t i Q R h E n k k' u κ e θ M T hb level legs far ξ few p cap tame tame' turns price others passes => ?_⟩
   obtain ⟨M', rfl⟩ := M.exists_extend (Lens.fst (B := u.κ))
   have B := T.bounded
-  have b := c.b_pos
   have one : 1 ≤ Q := by linarith [B.large]
   have pw {n} (l : n ≤ C₁ + C₂ + 844) : R * Q ^ n ≤ exp (Z.pos θ) :=
     (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ one l) (by linarith [T.one_le])).trans far

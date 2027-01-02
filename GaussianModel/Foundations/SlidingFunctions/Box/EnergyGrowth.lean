@@ -33,7 +33,6 @@ theorem mean_rise (M : Marked m) (Y : BddFlags y) (n : ∀ ζ, ‖y ζ‖ ≤ 1)
       2 * (h * ∫ z in E, ∫ ω, reply T m h t (y z⁻¹) z ω ∂window D 1 (ξ - Z.pos z)) + ∫ z in unitBand Z ξ, T.total (extra E h) z ^ 2 := by
   have c := confined_extra s k h
   have M' := c.marked Y
-  have M'' := M.add M'
   have i := (BddReal.const h).indicator k
   let G (z ω) := E.indicator (fun _ => h) z * reply T m h t (y z⁻¹) z ω
   have b : BddReal fun x : Z × _ => G x.1 x.2 := (i.comp measurable_fst).mul (by fun_prop)

@@ -271,7 +271,6 @@ theorem lift (f : C ⟶ C) : ∃ g : p.P ⟶ p.P, Nonempty (Homotopy (f ≫ p.u)
   have Hl_inr : ∀ i x k, Hl i x (Sum.inr k) = -((w' (i + 1) k : ModelCochains C i)).hom x := fun i x k => rfl
   let hmap : ∀ i j, (ComplexShape.down ℕ).Rel j i → (C.X i ⟶ p.P.X j) := fun i j hij =>
     (ModuleCat.ofHom (Hl i) : C.X i ⟶ p.P.X (i + 1)) ≫ eqToHom (congrArg p.P.X hij)
-  have hd0 : C.d 0 0 = 0 := C.shape 0 0 (by simp)
   have heq : f ≫ p.u - p.u ≫ g = Homotopy.nullHomotopicMap' hmap := by
     apply HomologicalComplex.hom_ext
     intro i

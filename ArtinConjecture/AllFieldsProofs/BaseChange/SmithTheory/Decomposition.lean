@@ -62,8 +62,6 @@ theorem decomp_fix {p : ℕ} [Fact p.Prime] [CharP κ p] {X : ArtinAllFields.Tr.
     rw [AlgebraicTopology.alternatingFaceMapComplex_map_f]
     simp only [tau, NatTrans.app_sum, ModuleCat.hom_sum]
     exact Finset.sum_congr rfl fun i _ => hPow n i
-  have hI : ∀ n : ℕ, (((chainsP κ).map (ArtinAllFields.Tr.fixι g)).f n).hom =
-      ArtinAllFields.Tr.TwistedCoefficientModule.map (Units.coeHom κ) (fun t : (ArtinAllFields.Tr.fix g).V.obj (op ⦋n⦌) => t.1) (fun _ _ => rfl) := fun n => rfl
   refine
     { pow := ?_
       mono := fun n => (key n).1

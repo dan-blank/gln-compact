@@ -24,7 +24,6 @@ theorem decay_of (e : E → ℝ) (L : E → E →L[ℝ] ℝ) (he : ∀ x, HasFDe
     obtain ⟨m, C', h⟩ := hP.2 0
     obtain ⟨D, hD⟩ := hdec (k + m)
     refine ⟨|C'| * D, fun x => ?_⟩
-    have hx := norm_nonneg x
     have h' : ‖P x‖ ≤ |C'| * (1 + ‖x‖) ^ m := by
       have := h x
       rw [norm_iteratedFDeriv_zero] at this

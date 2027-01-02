@@ -198,9 +198,7 @@ theorem iso_null (a : ℚ → G) (ha : ∀ s t, a (s + t) = a s * a t) (hr : ∀
   have Td : ∀ l ∈ Finset.range L, ∀ l' ∈ Finset.range L, l < l' → Disjoint (T l) (T l') := fun l hl l' hl' hll => by
     rw [Set.disjoint_left]
     intro m h1 h2
-    have hl1 := Finset.mem_range.1 hl
     have hl2 := Finset.mem_range.1 hl'
-    have b1 := δL l hl1
     have b2 := δL l' hl2
     have c0 : (l : ℚ) < l' := by exact_mod_cast hll
     set q : ℚ := l * δ - l' * δ with hq

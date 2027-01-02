@@ -152,7 +152,6 @@ theorem Degenerates.bell [Complete K₀] {ν' D} (h : P.Degenerates P₀ B B₀ 
   filter_upwards [att, att₀, lim, (tendsto_natCast_atTop_atTop (R := ℝ)).eventually_ge_atTop 1,
     ((tendsto_pow_atTop four_ne_zero).comp tendsto_natCast_atTop_atTop).eventually_ge_atTop (48 * ℓ ^ 2 * μ / C ^ 2)] with n ⟨R, _, att⟩ ⟨R₀, hR, att₀⟩ lim one large round
   let T := params C φ v n
-  have hn : (0 : ℝ) < n := by linarith
   have pos : 0 < T.A := by simp only [T, params]; positivity
   have ha : 0 < T.a := by simp only [T, params]; positivity
   obtain ⟨ξ, hξ, tiny⟩ := exists_pos_mul_lt (a := (1 / 4 : ℝ)) (by simp) (8 * C * ℓ)

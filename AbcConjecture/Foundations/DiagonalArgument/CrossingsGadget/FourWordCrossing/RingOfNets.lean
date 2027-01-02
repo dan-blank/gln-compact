@@ -102,7 +102,6 @@ lemma ring_zero (hm : ∀ cd : Bl → Cd → F, wt (S.blockMasks cd (some false)
     refine k.1.trans ?_
     rw [place_false, mul_comm]; omega
   · have h1 : j.1.1 + 1 ≤ c := hj.2 rfl
-    have h2 := c.2
     have h3 := Nat.mul_le_mul_left w (show x + 1 ≤ (x + 1 - (j.1.1 + 1)) + c by omega)
     have h4 := k.2
     rw [place_true]

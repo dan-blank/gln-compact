@@ -22,13 +22,11 @@ def signedIndexEquiv (n : ℕ) : Option (Bool × Fin n) ≃ Fin (2 * n + 1) wher
   left_inv u := by
     rcases u with _ | ⟨_ | _, i⟩
     · simp [enc, dec]
-    · have h1 : i.val + 1 ≠ 0 := by omega
-      have h2 : i.val + 1 ≤ n := by omega
+    · have h2 : i.val + 1 ≤ n := by omega
       simp [enc, dec, h2]
     · have h1 : 2 * n - i.val ≠ 0 := by omega
       have h2 : ¬ (2 * n - i.val ≤ n) := by omega
       simp [enc, dec, h2]
-      have := i.isLt
       refine ⟨h1, Fin.ext ?_⟩
       show 2 * n - (2 * n - i.val) = i.val
       omega

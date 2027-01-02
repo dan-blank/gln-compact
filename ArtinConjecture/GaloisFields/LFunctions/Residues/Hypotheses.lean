@@ -111,7 +111,7 @@ theorem DD_neg_zc_ne_zero : W.DD (π bb.1) (π a.1) (-(zc W c i (π a.1) (π bb.
   intro h0
   have hz1 := z_re h
   have hz2 := z_im h
-  have := h.E.dl2; have := h.E.L5; have := h.E.H0; have := h.E.dl0
+  have := h.E.dl2; have := h.E.H0; have := h.E.dl0
   obtain ⟨-, e⟩ := eq_and_eq_conj_of_DD_eq_zero h (h.pool _) (by rw [Complex.neg_im, abs_neg]; linarith)
     (by rw [Complex.neg_re]; linarith) h0
   have := congrArg Complex.re e

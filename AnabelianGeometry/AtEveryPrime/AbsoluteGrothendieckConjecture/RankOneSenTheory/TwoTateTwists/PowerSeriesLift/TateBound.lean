@@ -22,7 +22,6 @@ theorem tate_bound_cyclotomic_twist_of_ne_zero_atEveryPrime (hp3 : 2 ≤ p) {w :
       have := hε 1 U.one_mem (by unfold isOneModPow; simp [inertiaCyclotomicCharVal])
       have hε0 : 0 ≤ ε := (norm_nonneg _).trans this
       exact mul_nonneg (Real.rpow_nonneg (by positivity) _) hε0
-    have hon : 0 < ‖o‖ := norm_pos_iff.mpr ho
     have key := hcT ν o⁻¹ (ε / ‖o‖ ^ 2) (fun σ hσ hχ => ?_)
     · rw [norm_inv] at key
       have : ‖o‖ = ‖o‖ ^ 2 * ‖o‖⁻¹ := by field_simp

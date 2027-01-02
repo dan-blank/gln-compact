@@ -15,8 +15,6 @@ theorem key (c a b e f : ℝ) (hc : |c| ≤ 2) :
   set r := Real.sqrt (e ^ 2 + f ^ 2)
   have hp : p ^ 2 = a ^ 2 + b ^ 2 := Real.sq_sqrt (by positivity)
   have hr : r ^ 2 = e ^ 2 + f ^ 2 := Real.sq_sqrt (by positivity)
-  have hp0 : 0 ≤ p := Real.sqrt_nonneg _
-  have hr0 : 0 ≤ r := Real.sqrt_nonneg _
   have cs : |a * e + b * f| ≤ p * r := by
     rw [← Real.sqrt_mul (by positivity)]
     exact Real.abs_le_sqrt (by nlinarith [sq_nonneg (a * f - b * e)])

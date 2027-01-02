@@ -66,7 +66,6 @@ theorem defect_le_of_isShut (h : 𝒟.HasSmallQuotientKernels g q I e e) : I.spa
   refine .sum fun o m => .sum fun j _ => ?_
   obtain ⟨i, li, b, lb, r, lr, rfl⟩ := mem_box m
   have wide := s.wide; rw [F.span_grid s.wide.pos] at wide
-  have pos : (0 : ℚ≥0) < q := mod_cast s.wide.pos
   split_ifs with n; swap; exact (Under.const 0).mono (fun _ => le_rfl) (by positivity)
   obtain rfl | rfl | rfl | rfl : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 := by omega
   · refine key (x := F.first) (.head _) (r := r / q) (t := i / q) (grid_flat q 0 b) (by simp) ((inv_mul_le_iff₀ (by positivity)).1 ((h.first b (by omega)).kernel_le s.fine (by simp)

@@ -51,7 +51,6 @@ theorem sixteen_mul_le {a : ℕ} {G G' : ℕ → ℕ} (hs : Step a G G') (b : �
   have h2 : 16 * (2 * (b + 2)) ^ 4 = 256 * (b + 2) ^ 4 := by ring
   have h3 : 256 * (b + 2) ^ 4 ≤ (b + 2) ^ 100 := mul_pow_le_pow_hundred (j := 8) (by omega) (by norm_num) (by norm_num)
   have h4 := pow_hundred_le hs b
-  have h5 : 16 * (b + 4) ^ 4 ≤ 16 * (2 * (b + 2)) ^ 4 := Nat.mul_le_mul_left 16 h1
   omega
 
 theorem hundred_mul_le {a : ℕ} {G G' : ℕ → ℕ} (hs : Step a G G') (b : ℕ) : 100 * (b + 2) ^ 4 ≤ G' b :=

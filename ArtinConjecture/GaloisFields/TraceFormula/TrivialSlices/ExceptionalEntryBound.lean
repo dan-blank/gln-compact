@@ -53,7 +53,6 @@ theorem bound_B_split (hC : ConjStd) {N : ℕ} (v : (places k).V) (hsp : (places
       have := norm_z g hC z hz w₀
       rw [hzn] at this
       exact eq_inv_of_mul_eq_one_right this
-    have hζ0 : ‖(ζ : w₀.adicCompletion k)‖ ≠ 0 := norm_ne_zero_iff.2 ζ.ne_zero
     set B := (cpt wb (g.bar s)).val with hB
     have hsb : (cpt wb s).val = B⁻¹ := by
       rw [hB, bar_eq_inv g s hs, map_inv, Matrix.coe_units_inv, Matrix.nonsing_inv_nonsing_inv _ (isUnit_det_GL _)]

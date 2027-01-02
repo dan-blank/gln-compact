@@ -56,12 +56,10 @@ theorem sharp_img_over_le (d : Degree A) (he : IsPlaneBasis e) (g : Matrix ι ι
     rw [FiniteLengthSystem.length_top_eq, A.mass, Fintype.card_prod, Fintype.card_sum, Fintype.card_fin]
     push_cast
     ring
-  have hc0 : 0 ≤ c := (DegreeOverProof.zero_le_logHouse₃ _).trans (hc (Classical.arbitrary ι) (Classical.arbitrary ι))
   have hlog0 : 0 ≤ Real.log (supNorm (planeMatrix e g)) := Real.log_natCast_nonneg _
   have hlog := log_supNorm_planeMatrix_le e he g c hc
   have hmg := DegreeOverProof.sumLogRowSupport_le (planeMatrix e g)
   simp only [Fintype.card_prod, Fintype.card_sum, Fintype.card_fin, Nat.cast_mul, Nat.cast_add] at hmg
-  have hm : 0 ≤ m := Nat.cast_nonneg _
   have hD1 : 1 ≤ D := Nat.one_le_cast.2 (Module.finrank_pos (R := ℚ) (M := F))
   have hsplit : Real.log (1 + m * (D + D)) ≤ Real.log (1 + m) + Real.log (2 * D) := by
     rw [← Real.log_mul (by positivity) (by positivity)]
@@ -71,7 +69,6 @@ theorem sharp_img_over_le (d : Degree A) (he : IsPlaneBasis e) (g : Matrix ι ι
     rw [Real.log_mul two_ne_zero (by positivity)]
     have := Real.log_two_lt_d9
     nlinarith [sq_nonneg (Real.log D)]
-  have hs0 : 0 ≤ s := by positivity
   have hprod : FiniteLengthSystem.lg Y * Real.log (supNorm (planeMatrix e g)) ≤ m * (D + D) * (c + 8 * s) :=
     mul_le_mul hlg hlog hlog0 (by positivity)
   have hmD : 0 ≤ m * (D + D) := by positivity

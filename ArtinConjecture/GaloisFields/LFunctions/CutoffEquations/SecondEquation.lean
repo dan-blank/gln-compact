@@ -186,7 +186,6 @@ theorem goodMemberCutoffReduction_holds : ArtinGalois.MeanValueTheory.GoodMember
     rw [hre, hLX]
     linarith [neg_abs_le (ρ * σ W)]
   have hZ0 : 0 ≤ W.X i ^ (A₁ B : ℝ) * (Cd * (KT * W.X i ^ (-(M' : ℝ)))) := by
-    have := hXpos.le
     positivity
   calc _ ≤ ∑ ρ ∈ s, ‖f ρ * exp (-(ρ * u)) * act W i (ArtinGaloisProofs.SecondCutoffEquation.win W i x (x + aa B) (aa B - 1) ρ) TwistedPartialEulerProduct u (W.ev i τ)‖ :=
         norm_sum_le _ _
@@ -194,7 +193,7 @@ theorem goodMemberCutoffReduction_holds : ArtinGalois.MeanValueTheory.GoodMember
         refine Finset.sum_le_sum fun ρ hρ => ?_
         rw [norm_mul, norm_mul, mul_assoc]
         exact mul_le_mul_of_nonneg_left (mul_le_mul (hexp ρ hρ) (hact ρ) (norm_nonneg _)
-          (by have := hXpos.le; positivity)) (norm_nonneg _)
+          (by positivity)) (norm_nonneg _)
     _ = (∑ ρ ∈ s, ‖f ρ‖) * (W.X i ^ (A₁ B : ℝ) * (Cd * (KT * W.X i ^ (-(M' : ℝ))))) :=
         (Finset.sum_mul _ _ _).symm
     _ ≤ (KQ * W.X i ^ C') * (W.X i ^ (A₁ B : ℝ) * (Cd * (KT * W.X i ^ (-(M' : ℝ))))) :=

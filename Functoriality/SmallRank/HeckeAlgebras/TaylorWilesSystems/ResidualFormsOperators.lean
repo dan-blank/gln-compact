@@ -365,7 +365,6 @@ theorem lift_fix (hFm : TameTaylorWilesSystems.T.FormsFiniteFreeBaseChange) (hH1
   let op : Finset (Fin a) → Module.End (kl l) (Γ → ι → kl l) := fun S =>
     hkR (D.tr w (kl l) ι) (IwahoriSubgroup₃ w a) (IwahoriSubgroup₃ w a) 1 (diagonalPowerOnSet ϖ S)
   have hiso : ∀ f ∈ Sk, f ∈ Iso (D.tr w (kl l) ι) (IwahoriSubgroup₃ w a) 1 := fun f hf => residualForms_le_iwahoriFixed D 𝒜 hQ hwQ hb hf
-  have hopst : ∀ S, ∀ f ∈ Sk, op S f ∈ Sk := fun S f hf => iwahoriHecke_mem_residualForms D 𝒜 hQ hwQ hb _ hf
   have hopop : ∀ S S', ∀ f ∈ Sk, op S (op S' f) = op S' (op S f) := fun S S' f hf => by
     have h1 := op_mul (D.tr w (kl l) ι) hH1 hq ϖ (nS S) (nS S') (hiso f hf)
     have h2 := op_mul (D.tr w (kl l) ι) hH1 hq ϖ (nS S') (nS S) (hiso f hf)
@@ -475,7 +474,6 @@ theorem map_esymm {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (s : Mu
 
 theorem b2_mono (a n : ℕ) : Monotone (b2 a n) := by
   intro i j h
-  have h' : i.val ≤ j.val := h
   simp only [b2]
   split_ifs <;> omega
 
@@ -500,8 +498,6 @@ lemma parahoric_blockType (i : Fin d.q) : Par (d.w i) (d.bQ (d.w i)) = Par (d.w 
   split_ifs with h
   · refine par_congr fun x y => ?_
     simp only [b2, h, Pi.zero_apply, lt_self_iff_false, false_iff]
-    have := x.2
-    have := y.2
     split_ifs <;> omega
   · rfl
 
@@ -540,8 +536,7 @@ lemma taylorWilesPlaceHypotheses₂ (i : Fin d.q) : d.TaylorWilesPlaceHypotheses
     exact absurd this (Nat.not_lt_zero _)
   refine ⟨hfin, fun b hb => ?_, ?_, d.β_card i, rfl, c.card⟩
   · exact c.eig _ (d.frob_gal i) b (Polynomial.isRoot_of_mem_roots hb)
-  · obtain ⟨x, hx⟩ : rs c.E (d.Q.α i) ∈ (rs c.E).range := ⟨_, rfl⟩
-    by_cases h0 : rs c.E (d.Q.α i) = 0
+  · by_cases h0 : rs c.E (d.Q.α i) = 0
     · rw [αb, h0, inv_zero]; exact zero_mem _
     · have hF := Finite.isDomain_to_isField (rs c.E).range
       obtain ⟨y, hy⟩ := hF.mul_inv_cancel (a := ⟨rs c.E (d.Q.α i), _, rfl⟩)

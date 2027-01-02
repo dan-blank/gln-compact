@@ -55,8 +55,6 @@ theorem algebraMap_mem_place_iff_of_comap_eq {V' : Place k F'} {V : Place k F} (
 
 theorem one_le_ord_algebraMap_uniformizer {V' : Place k F'} {V : Place k F} (h : V'.1.comap (algebraMap F F') = V.1) {t : F}
     (ht : IsUnif V t) : 1 ≤ ord V' (algebraMap F F' t) := by
-  have h1 : 0 ≤ ord V' (algebraMap F F' t) := by
-    rw [← mem_iff_ord, algebraMap_mem_place_iff_of_comap_eq h, mem_iff_ord, ord_unif V ht]; norm_num
   have h2 : ¬ 0 ≤ ord V' (algebraMap F F' t)⁻¹ := by
     rw [← map_inv₀, ← mem_iff_ord, algebraMap_mem_place_iff_of_comap_eq h, mem_iff_ord, ord_inv, ord_unif V ht]; norm_num
   rw [ord_inv] at h2

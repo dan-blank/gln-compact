@@ -77,7 +77,6 @@ theorem exists_radius {Λ : Type} [PseudoMetricSpace Λ] {K : Set Λ} {γ : Λ �
   obtain ⟨⟨s, s0, a⟩, t, t0, b⟩ := And.intro (exists_unit a) (exists_unit b)
   have same (m : Mat k) : view m (s • v) (t • w) = view m v w := by
     simp only [view, star_smul, scaled t0, scaled (star_ne_zero.2 s0)]
-    have := norm_pos_iff.2 s0; have := norm_pos_iff.2 t0
     simp [pairing, len_smul, mulVec_smul]; field_simp
   simpa only [same] using near (x, s • v, t • w) ⟨p, a, b⟩ (y, s • v, t • w) ⟨q, a, b⟩ (by simpa)
 

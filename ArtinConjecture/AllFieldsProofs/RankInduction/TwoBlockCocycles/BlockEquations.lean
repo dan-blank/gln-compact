@@ -21,7 +21,6 @@ theorem hP_of (h : Γ) (m : ℕ) {P : Mat n k} (hP : IsUpperOffBlock C.edge P)
     Up (X (h * γ ^ m)⁻¹) * P * Up (X (h * γ ^ m)) - (sg C : k) • (Up (X (h * γ ^ m)⁻¹) * upperOffBlockPart C.edge (X (h * γ ^ m)).y) = P := by
   set D := Up (X (γ ^ m)) with hD
   set D' := Up (X (γ ^ m)⁻¹) with hD'
-  have hDD' : D * D' = 1 := Up_mul_inv X _
   have hD'D : D' * D = 1 := Up_inv_mul X _
   have e1 : Up (X (h * γ ^ m)⁻¹) = D' * Up (X h⁻¹) := by rw [_root_.mul_inv_rev, map_mul, Up_mul]
   have e2 : Up (X (h * γ ^ m)) = Up (X h) * D := by rw [map_mul, Up_mul]
@@ -50,8 +49,6 @@ theorem lower_block_equation_of_vec_eq (h : Γ) (m : ℕ) {Q : Mat n k} (hQ : Is
     Lo (X (h * γ ^ m)⁻¹) * Q * Lo (X (h * γ ^ m)) + (sg C : k) • (Lo (X (h * γ ^ m)⁻¹) * lowerOffBlockPart C.edge (X (h * γ ^ m)).y) = Q := by
   set D := Lo (X (γ ^ m)) with hD
   set D' := Lo (X (γ ^ m)⁻¹) with hD'
-  have hDD' : D * D' = 1 := Lo_mul_inv X _
-  have hD'D : D' * D = 1 := Lo_inv_mul X _
   have e1 : Lo (X (h * γ ^ m)⁻¹) = D' * Lo (X h⁻¹) := by rw [_root_.mul_inv_rev, map_mul, Lo_mul]
   have e2 : Lo (X (h * γ ^ m)) = Lo (X h) * D := by rw [map_mul, Lo_mul]
   have e3 : lowerOffBlockPart C.edge (X (h * γ ^ m)).y = lowerOffBlockPart C.edge (X h).y * D := by
@@ -67,7 +64,6 @@ theorem lower_block_equation_of_vec_eq (h : Γ) (m : ℕ) {Q : Mat n k} (hQ : Is
     funext r
     simp only [lowerOffBlockVec, hD, hD', Lo_γm X γ hγ, Lo_γm_inv X γ hγ hind, diag_conj_apply, div_pow, Pi.sub_apply,
       Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
-    have h1 : (X γ).y r.1.1 r.1.1 ^ m ≠ 0 := pow_ne_zero _ (d_ne_zero X γ hind _)
     have h2 : (X γ).y r.1.2 r.1.2 ^ m ≠ 0 := pow_ne_zero _ (d_ne_zero X γ hind _)
     field_simp
     ring

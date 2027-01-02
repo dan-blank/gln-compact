@@ -42,7 +42,6 @@ theorem exists_eval_lineSlope_eq_div_pow (x : Fin (n + 1) → ℂ) (m : MvPolyno
     obtain ⟨Q, M, hQ⟩ := hq
     refine ⟨P * (MvPolynomial.X 0 - MvPolynomial.C (x 0)) ^ M + Q * (MvPolynomial.X 0 - MvPolynomial.C (x 0)) ^ N,
       N + M, fun w hw => ?_⟩
-    have hu : w 0 - x 0 ≠ 0 := sub_ne_zero.2 hw
     rw [map_add, hP w hw, hQ w hw]; simp only [map_add, map_mul, map_pow, map_sub, MvPolynomial.eval_X,
       MvPolynomial.eval_C]
     field_simp; ring
@@ -255,7 +254,6 @@ theorem eval_lineSlope_eq_div_pow_of_le (x : Fin (n + 1) → ℂ) (m : MvPolynom
     (M : ℕ) (hNM : N ≤ M) : ∀ w, w 0 ≠ x 0 → MvPolynomial.eval (A5σ x w) m =
       MvPolynomial.eval w (mh * (MvPolynomial.X 0 - MvPolynomial.C (x 0)) ^ (M - N)) / (w 0 - x 0) ^ M := by
   intro w hw
-  have hu : w 0 - x 0 ≠ 0 := sub_ne_zero.2 hw
   rw [hm w hw]; simp only [map_mul, map_pow, map_sub, MvPolynomial.eval_X, MvPolynomial.eval_C]
   rw [show M = N + (M - N) by omega, pow_add]; field_simp
   congr 1; congr 1; omega
@@ -427,7 +425,6 @@ theorem genericLineReduction_proof : GenericLineReduction := by
     have : Dv ^ 1 * (fun y => (MvPolynomial.eval (A5σ x0 (p y.1)) U.δ)⁻¹) = ψ (u0 ^ (Nδ + 1)) := by
       funext y
       have hw0 := (hq_mem _ y.2).1
-      have hu := sub_ne_zero.2 hw0
       have hδh0 : MvPolynomial.eval (p y.1 : Fin (n + 1) → ℂ) δh ≠ 0 := by
         intro h0; apply (hq_mem _ y.2).2.1; rw [hδh _ hw0, h0, zero_div]
       rw [pow_one, Pi.mul_apply, hDvdef, hψ, hψ, map_mul, map_pow, hu0e, hδh _ hw0]

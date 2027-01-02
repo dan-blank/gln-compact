@@ -64,8 +64,6 @@ theorem existsApproximateInverseConstants_holds (h0 : M0) : ExistsApproximateInv
   have hQb : Q.map b.r = Polynomial.C (b.r d) * P.map b.r := by
     rw [Polynomial.map_sub, sub_eq_zero] at hR
     rw [← hR, Polynomial.map_mul, Polynomial.map_C]
-  have hrd : b.r d ≠ 0 := by
-    intro h; rw [h, Polynomial.C_0, zero_mul] at hQb; exact hQ hQb
   have hPΩ : P.map b.O.subtype ≠ 0 := by
     intro h; apply hP
     rw [Polynomial.map_injective _ Subtype.val_injective (h.trans (Polynomial.map_zero _).symm), Polynomial.map_zero]

@@ -30,7 +30,6 @@ theorem cob_sub (f g : List I → A) : cob (f - g) = cob f - cob g := by
   induction s generalizing f g with
   | nil => simp [cob_nil]
   | cons x s ih =>
-    have h : (fun t => (f - g) (x :: t)) = (fun t => f (x :: t)) - (fun t => g (x :: t)) := rfl
     simp only [Pi.sub_apply, cob_cons]
     rw [show (fun t => f (x :: t) - g (x :: t)) = (fun t => f (x :: t)) - (fun t => g (x :: t)) from rfl, ih,
       Pi.sub_apply]

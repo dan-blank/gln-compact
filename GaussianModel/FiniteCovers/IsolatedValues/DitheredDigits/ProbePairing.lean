@@ -15,7 +15,6 @@ theorem eventually_along (F : Coef Z) : ∃ A : ℝ, ∀ ⦃Q G : ℝ⦄ ⦃n : 
   obtain ⟨C, C1, -, lip⟩ := Linear.lipschitz_entries F.M F.continuous
   refine ⟨max 2 ((1 + 2 * C) * ∑ k, |F.v k|), fun Q G n i y z big level pos le close near => ?_⟩
   obtain ⟨two, big⟩ := max_le_iff.1 big
-  have q0 : 0 < Q := by linarith
   have g1 : 1 ≤ exp (F.a * Z.pos z / 2) := one_le_exp (by positivity)
   have e : F.M z = exp (F.a * Z.pos z / 2) • F.M (Z.phase z) := by conv_lhs => rw [← Z.real_mul_phase z, map_mul, F.M_real, smul_one_mul]
   generalize exp (F.a * Z.pos z / 2) = g at *

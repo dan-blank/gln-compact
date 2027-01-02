@@ -86,7 +86,6 @@ theorem HasCurves.exists_spread_le (h : R.HasCurves) : ∃ N Q k₀ : ℕ, 0 < N
     k₀ ≤ S.k → n = 2 * S.k → S.carry S.diff ≤ (N : ℝ)⁻¹ * S.logCardTops → ∀ q j, R.Good q → 1 ≤ j → Q ≤ q ^ j →
     (∀ p, R.Good p → p ^ 2 ≤ Q * q ^ j → S.carry (toZModPow n (R.trace p 1) • S.diff) ≤ (N : ℝ)⁻¹ * S.logCardTops) →
     S.spread (toZModPow n (R.trace q j)) S ≤ (1 - (N : ℝ)⁻¹) * S.logCardTops := by
-  have s0 : 0 < Fintype.card R.Index := Nat.pos_of_mul_pos_left R.dim_pos
   have ℓ0 : 0 < log R.ℓ := by linarith [R.half_le_log_ℓ]
   obtain ⟨A, A0, hA⟩ : ∃ A > (0 : ℝ), A = Fintype.card R.Index * log R.ℓ / 2 := ⟨_, by positivity, rfl⟩
   obtain ⟨ε, pos, small⟩ := exists_pos_mul_lt A0 (12000 * (Fintype.card R.Copy : ℝ) ^ 2)

@@ -32,7 +32,6 @@ theorem step {R : Type} [CommRing R] [Algebra ℂ R] {G : Type} [Group G] [Finty
   have e4 : |ε / 4| = ε / 4 := abs_of_pos (by positivity)
   have e4' : |-(ε / 4)| = ε / 4 := by rw [abs_neg, e4]
   have q4 : ε / 4 + ε / 4 < ε := by linarith
-  have hq4 : 0 < ε / 4 := by positivity
   have hp1 := hb (mem_ball_mk d (-(ε / 4)) (ε / 4) ε (by rw [e4', e4]; exact q4))
   have hp2 := hb (mem_ball_mk d (-(ε / 4)) (-(ε / 4)) ε (by rw [e4']; exact q4))
   have hp3 := hb (mem_ball_mk d (ε / 4) (ε / 4) ε (by rw [e4]; exact q4))

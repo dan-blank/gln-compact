@@ -62,7 +62,6 @@ theorem core (hF : IsFunField K L) (Z : HDiv K L) (B : Finset (HPlace K L)) (P :
     have h2 := hDV V
     rw [if_neg hV] at h2
     rw [Finsupp.add_apply, h2] at h1
-    have h3 : (Finsupp.instLE.le 0 Z) := hZ
     split_ifs at h1 <;> simp at h1 <;> omega
   · obtain ⟨s', hs'⟩ := ZeroSetFiniteness.unif_ex hF W'
     rw [hE W' s' hs']

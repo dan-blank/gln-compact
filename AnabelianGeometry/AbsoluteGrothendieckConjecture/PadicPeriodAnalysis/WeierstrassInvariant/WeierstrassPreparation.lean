@@ -158,7 +158,6 @@ theorem isWeierstrassPreparation_unique [CompleteSpace F] {G P w P' w' : MvPower
     (h : isWeierstrassPreparation G P w N) (h' : isWeierstrassPreparation G P' w' N') : N = N' ∧ P = P' ∧ w = w' := by
   obtain ⟨hP, hw, hw0, hG⟩ := h
   obtain ⟨hP', hw', hw0', hG'⟩ := h'
-  have hGT : G ∈ polyradiusTateAlgebra F 1 (fun _ => (1 : ℝ)) := by rw [hG]; exact mul_mem hP.1 hw
   have hwd := hasWeierstrassDegree_mul hP.1 hw (hasWeierstrassDegree_of_isDistinguishedSeries hP) hw0
   have hwd' := hasWeierstrassDegree_mul hP'.1 hw' (hasWeierstrassDegree_of_isDistinguishedSeries hP') hw0'
   rw [← hG, add_zero] at hwd

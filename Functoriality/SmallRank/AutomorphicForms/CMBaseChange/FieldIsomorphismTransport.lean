@@ -48,7 +48,6 @@ theorem exists_splE_below (σ : K ≃+* L) (w : AutomorphicTensorProduct.Pl L) :
   exact ⟨show (ptV K (plE σ w)).K ≃+* (ptV L w).K from completionTransportEquiv σ w, continuous_completionTransportEquiv w, fun a => completionTransportEquiv_toV w a⟩
 theorem additiveChar_apply_of_splE {σ : K ≃+* L} {u : AutomorphicTensorProduct.Pl K} {v : AutomorphicTensorProduct.Pl L} {e : (ptV K u).K ≃+* (ptV L v).K}
     (hs : IsSplitCompletionIso σ.toRingHom u v e) (b : (ptV K u).K) : ψv v (e b) = ψv u b := by
-  have hu : below σ.toRingHom v = u := below_of_ex hs
   have ps : WeilDeligneTheory.F.Std (K := L) (v := v) (ψv v) := WeilDeligneTheory.F.psi_std (ptV L v)
   have std : WeilDeligneTheory.F.Std (K := K) (v := u) ((ψv v).compAddMonoidHom e.toAddMonoidHom) := by
     refine ⟨fun y hy => ?_, fun a ha => ?_⟩

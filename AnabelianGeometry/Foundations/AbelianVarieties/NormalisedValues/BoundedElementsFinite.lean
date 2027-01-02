@@ -42,8 +42,7 @@ theorem val_transfer {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] (A : Valu
   · subst hγ
     have : y = 0 := by simpa using hle
     simp [this]
-  · have hγ' : algebraMap k Ω γ ≠ 0 := by simpa using hγ
-    have h1 : A.valuation (algebraMap k Ω (y / γ)) ≤ 1 := by
+  · have h1 : A.valuation (algebraMap k Ω (y / γ)) ≤ 1 := by
       rw [map_div₀, map_div₀]
       exact div_le_one_of_le₀ hle zero_le
     have h2 : y / γ ∈ w' := by

@@ -26,7 +26,6 @@ theorem price_exp_V1_sub_mul_log_div_le {Q : Type} [Fintype Q] (q : Q → E2) (h
       exacts [.inl (norm_zero.trans_le hR), .inr ⟨h, ⟨hh, le_rfl⟩, rfl⟩]
     · exact (hq p).imp_right fun e => ⟨h, ⟨hh, le_rfl⟩, e⟩
   have h2 := H.le_intrinsicVolume_endLegs hh s
-  have h3 : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
   rw [price, Fintype.card_bool, Nat.cast_ofNat]
   gcongr
   linarith

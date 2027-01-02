@@ -47,7 +47,6 @@ theorem ind (h : SmoothStableProperties A 𝒱) (i : ι) {g : GL (Fin n) 𝕜} {
       change _ * (T (e q) : AdelicBoundedContinuous k n) x = _
       rw [hT]
     have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB _ hw x)
-    have hc : 0 ≤ (2 * (n : ℝ) ^ 2 + 1) * C ^ 2 := by positivity
     have h3 : ∀ q, ‖archVectorFieldWord A w0 (RepresentationAtInfinitePlace A i g (D q vv)) x‖ ≤ ((2 * (n : ℝ) ^ 2 + 1) * C ^ 2) ^ m * B := fun q =>
       ih w0 hw0 _ (D q vv).2 B (fun w' hw' y => by
         rw [hD, ← archVectorFieldWord_append_singleton₂ (A := A) w' (P.1, q)]

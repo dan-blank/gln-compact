@@ -28,8 +28,6 @@ private theorem log_mul_sqrt_le {A : Host} {n : ℕ} {K : Ctx A n} (hN : K.Nums)
     exact hδ
   have hlog : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
   have h8 : (K.Q : ℝ) ^ 15 = (K.Q : ℝ) ^ 8 * (K.Q : ℝ) ^ 7 := by rw [← pow_add]
-  have h8' := (hN.pow_pos' 8).ne'
-  have h7' := (hN.pow_pos' 7).ne'
   calc Real.log (q : ℕ) * (√δ * r) = √δ * (Real.log (q : ℕ) * r) := by ring
     _ ≤ 1 / (K.Q : ℝ) ^ 15 * ((K.Q : ℝ) ^ 8 * K.lam * K.J) :=
         mul_le_mul hs hr (mul_nonneg hlog hr0) (by have := hN.pow_pos' 15; positivity)

@@ -64,7 +64,6 @@ theorem isSenOperatorAtRadius_unique {r r' : ℝ} (hr0 : 0 < r) (hrr : r ≤ r')
     {T T' : Matrix (Fin R) (Fin R) (MvPowerSeries (Fin g) ℂ_[p])} (hT : ∀ i j, T i j ∈ tateAlgebraEqualRadius ℂ_[p] g r)
     (hT' : ∀ i j, T' i j ∈ tateAlgebraEqualRadius ℂ_[p] g r')
     (hP : isSenOperatorAtRadius Y Ed r H U' T) (hP' : isSenOperatorAtRadius Y Ed r' H U' T') : T = T' := by
-  have hr'0 : 0 < r' := lt_of_lt_of_le hr0 hrr
   set M : Matrix (Fin R) (Fin R) (MvPowerSeries (Fin g) ℂ_[p]) := T - T' with hMdef
   have hMm : ∀ i j, M i j ∈ tateAlgebraEqualRadius ℂ_[p] g r := fun i j =>
     Subring.sub_mem _ (hT i j) (mem_tateAlgebraEqualRadius_padicComplex_of_radius_le hr0 hrr (hT' i j)).1

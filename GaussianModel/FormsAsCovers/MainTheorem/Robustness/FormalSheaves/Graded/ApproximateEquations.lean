@@ -49,7 +49,6 @@ theorem exists_layers {β} (h : P.IsNear β) (inside : ∀ t ∈ 𝓓, t ∈ P.�
     ∃ (e : ι → ℚ) (Y : Denom α 𝕐 𝓣 ζ D e) (X : P.Layers), (∀ r, IsSlim 𝕐 P.b P.top ζ (e r)) ∧ ∀ᶠ p in P.places, ∃ Z : X.J → Move α M 𝓣 ζ D e, (∀ j, (Z j).g.1 ∈ β) ∧
       ∀ t m, p.Thin X (fun j => (Z j).eqs Q mem Y q) (inside t m).2 (6 * .ofReal (P.ν / M.X.tower.v) * ζ + ζ) := by
   obtain ⟨pb, -, u, pu, room, layers⟩ := P.counts
-  have pb' : (0 : ℝ) < P.b := by positivity
   have pζ' := ENNReal.coe_pos.2 pζ
   obtain ⟨α, _, moves⟩ := exists_denom ι κ Q mem h.le h.settles pb lt pζ' P.top (((𝓒.compact ⊥).mul (𝓒.isCompact.inter_right isClosed_univ)).inter_right
     ((isClosed_closure (s := (𝔾 : Set (GL (Fin n) 𝔸)))).preimage continuous_subtype_val)) h.isOpen fun x m => ⟨h.sub ⟨x, m.1, rfl⟩, m.2⟩

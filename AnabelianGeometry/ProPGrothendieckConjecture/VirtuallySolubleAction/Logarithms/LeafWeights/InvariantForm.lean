@@ -49,7 +49,6 @@ theorem lfP_self_eq_zero : lfP i e u ξ ξ = 0 := by
   ext l; rw [quotientCoordinates_apply, ← mul_assoc, mul_comm _ u, hu]; simp
 theorem eq_smul_of_quotientCoordinates_eq_zero {w} (m : lfM ξ w = 0) (o : lfP i e u ξ w = 0) : w = (lfM w (Pi.single i 1) * u) • ξ := by
   obtain ⟨s, s1, q⟩ := exists_sign_intersectionForm_single i
-  replace s1 : (s : R) * s = 1 := by exact_mod_cast congrArg (Int.cast : ℤ → R) s1
   have a : w - (lfM w (Pi.single i 1) * u) • ξ = (w - (lfM w (Pi.single i 1) * u) • ξ) i • Pi.single i 1 := funext fun j => by
     by_cases j1 : j = i
     · simp [j1]

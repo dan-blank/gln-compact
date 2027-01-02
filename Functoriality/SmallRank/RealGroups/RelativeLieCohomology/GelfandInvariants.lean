@@ -552,7 +552,6 @@ theorem exists_smooth_ne_zero_kFinite : ∃ v ∈ SmoothVectors₄ S (ur X), v �
   have n0 := Ps_self X ν u u0
   set ε := ‖CoefficientAverage X ν u u u‖ / (‖u‖ * ‖u‖ + 1) with hε
   have ε0 : 0 < ε := by
-    have := norm_pos_iff.2 n0
     positivity
   have hW : (ur X).IsClosedInvariant ⊤ := ⟨isClosed_univ, fun _ _ _ => trivial⟩
   obtain ⟨v, ⟨-, vs⟩, d⟩ := Metric.mem_closure_iff.1 (mem_closure_smooth_vectors S μ hW (v := u) trivial) ε ε0

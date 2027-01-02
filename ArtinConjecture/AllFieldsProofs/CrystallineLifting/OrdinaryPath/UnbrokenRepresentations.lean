@@ -54,7 +54,6 @@ theorem slope_pow {N : ℕ} {A : Matrix (Fin N) (Fin N) (PadicAlgCl p)} {f k : �
   rw [Multiset.card_map] at h0 hN ⊢
   have h := hs t ht h0 hN
   rw [Multiset.prod_map_pow, Multiset.map_id', norm_pow, ← pow_mul, mul_comm k 2, pow_mul]
-  have hp : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   calc (‖t.prod‖ ^ 2) ^ k < ((p : ℝ) ^ ((f : ℤ) * e t.card)) ^ k :=
         pow_lt_pow_left₀ h (sq_nonneg _) hk.ne'
     _ = (p : ℝ) ^ (((f * k : ℕ) : ℤ) * e t.card) := by

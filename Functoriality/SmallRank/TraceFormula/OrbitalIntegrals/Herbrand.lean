@@ -104,7 +104,6 @@ theorem exists_det_smul_one_add_smul_ne_zero (σ : k →+* k) (hσ : ∀ x, σ (
     have r1 : 1 ≤ Nat.card D.range := Nat.card_pos
     have hq2 : 1 ≤ q ^ 2 := by nlinarith
     have c' : Nat.card D.ker * Nat.card D.range + 1 = q ^ 2 := by omega
-    have hr : Nat.card D.range ≤ q := h.trans hN
     nlinarith
   let P : k[X] := (-X).charpoly
   have hP0 : P ≠ 0 := (Matrix.charpoly_monic _).ne_zero
@@ -264,7 +263,6 @@ theorem charpoly_int {x : Matrix (Fin N) (Fin N) K} (hx : x ∈ IntegralMatrixSu
 theorem inv_mem' (R : Subring (Matrix (Fin N) (Fin N) K)) (hR : R ≤ IntegralMatrixSubring₃ K N)
     (hsc : ∀ c : K, ‖c‖ ≤ 1 → algebraMap K _ c ∈ R) {x : Matrix (Fin N) (Fin N) K} (hx : x ∈ R)
     (hd : ‖x.det‖ = 1) : x⁻¹ ∈ R := by
-  have hu : IsUnit x.det := isUnit_iff_ne_zero.2 (fun e => by simp [e] at hd)
   set χ := x.charpoly
   have c0 : χ.coeff 0 = (-1) ^ N * x.det := by
     rw [Matrix.det_eq_sign_charpoly_coeff]; simp [χ, ← mul_assoc, ← pow_add, ← two_mul, pow_mul]
@@ -662,7 +660,6 @@ lemma IsIntegralMatrix₁₁.adj {A : Matrix n n K} (ha : IsIntegralMatrix₁₁
 lemma IsIntegralMatrix₁₁.inv {A : Matrix n n K} (ha : IsIntegralMatrix₁₁ A) (hd : ‖A.det‖ = 1) : IsIntegralMatrix₁₁ A⁻¹ := by
   rw [Matrix.inv_def]
   refine IsIntegralMatrix₁₁.smul ?_ ha.adj
-  have : A.det ≠ 0 := by intro h; simp [h] at hd
   simp [Ring.inverse_eq_inv', hd]
 lemma IsIntegralMatrix₁₁.charpoly {A : Matrix n n K} (ha : IsIntegralMatrix₁₁ A) : IsIntegralPolynomial A.charpoly := by
   intro k
@@ -718,7 +715,6 @@ def MoebiusHomogenisation (d : ℕ) (A : L[X]) : L[X] :=
   ∑ i ∈ Finset.range (d + 1), C (A.coeff i * ξ ^ i) * ((X - C ω) ^ i * (X - C ω') ^ (d - i))
 lemma eval_Hd_of_ne {d : ℕ} {A : L[X]} (hA : A.natDegree ≤ d) {t : L} (ht : t ≠ ω') :
     (MoebiusHomogenisation ξ ω ω' d A).eval t = (t - ω') ^ d * A.eval (ξ * (t - ω) / (t - ω')) := by
-  have h0 : t - ω' ≠ 0 := sub_ne_zero.2 ht
   rw [MoebiusHomogenisation, eval_finset_sum, eval_eq_sum_range' (Nat.lt_succ_of_le hA), Finset.mul_sum]
   refine Finset.sum_congr rfl fun i hi => ?_
   have hi' : i ≤ d := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
@@ -729,8 +725,6 @@ lemma eval_Hd_of_ne {d : ℕ} {A : L[X]} (hA : A.natDegree ≤ d) {t : L} (ht : 
 lemma natDegree_Hd_le (d : ℕ) (A : L[X]) : (MoebiusHomogenisation ξ ω ω' d A).natDegree ≤ d := by
   refine natDegree_sum_le_of_forall_le _ _ fun i hi => ?_
   have hi' : i ≤ d := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
-  have hm : ((X - C ω) ^ i * (X - C ω') ^ (d - i) : L[X]).Monic :=
-    ((monic_X_sub_C _).pow _).mul ((monic_X_sub_C _).pow _)
   have hn : ((X - C ω) ^ i * (X - C ω') ^ (d - i) : L[X]).natDegree = d := by
     rw [((monic_X_sub_C _).pow _).natDegree_mul ((monic_X_sub_C _).pow _)]
     simp; omega

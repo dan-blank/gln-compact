@@ -55,7 +55,6 @@ theorem layerAt_le_iff {Z Z' : (Loc v a).Sub ι} :
   simpa [h.pos.ne', h.pos'.ne'] using congrArg (· = 0) (mul_excess_layerAt_eq v h Z Z')
 
 theorem layerAt_inf {Z'} (k : (twistAt v a (s + b)).pow ι ≤ Z') : layerAt v h (Z ⊓ Z') = layerAt v h Z ⊓ layerAt v h Z' := by
-  have l : (twistAt v a (s + b)).pow ι ≤ (twistAt v a s).pow ι := by gcongr; linarith [h.pos]
   refine eq_of_le_of_rk_le (Lax.inf_le ..) (le_of_mul_le_mul_left ?_ h.pos)
   have := mul_excess_layerAt_eq v h Z Z'
   rw [sup_eq_left.2 k, excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂, mul_sub, rk_layerAt, inf_right_comm] at this

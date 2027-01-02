@@ -34,11 +34,6 @@ theorem badPlacesInMonicChart_of (hM2 : M2) : BadPlacesInMonicChart := by
     have hex : ∃ P : HPlace κ (M.Fb i), Val P (M.red i M.t) ζ := by
       by_contra hno
       push Not at hno
-      have hx0 : M.red i M.t - algebraMap κ _ ζ ≠ 0 := by
-        intro h0
-        apply aeval_reduced_param_ne_zero M i (Polynomial.X - Polynomial.C ζ) (Polynomial.X_sub_C_ne_zero _)
-        rw [map_sub, Polynomial.aeval_X, Polynomial.aeval_C, ← red_eq_residue_of_mem₃ M i M.t (param_mem_partValuationRing M i)]
-        exact h0
       have hinl : InL (0 : HDiv κ (M.Fb i)) (M.red i M.t - algebraMap κ _ ζ)⁻¹ := by
         intro V t ht
         rw [Finsupp.coe_zero, Pi.zero_apply, neg_zero, zpow_zero, map_inv₀]

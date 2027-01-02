@@ -75,7 +75,6 @@ theorem connectingMap_part1
       show θ e.1 * T e.1 x + J e.1 x = θ e.1 * T e.1 y + J e.1 y
       rw [e1, hT _ _ _ hxy, hJ _ _ _ hxy]
       ring)
-  have hμ : ∀ (i : Fin k) (x : F), μf ⟨i, (x : F ⧸ Cyc (c i))⟩ = θ i * T i x + J i x := fun _ _ => rfl
   have hΨlc : ∀ w : V, IsLocallyConstant fun g : F => Ψ g w :=
     fun w => isLocallyConstant_of_mul_right_invariant hUo (fun x u hu => by rw [hΨU x u hu])
   have hμlc : IsLocallyConstant μf := isLocallyConstant_edge_of_forall c μf (fun i => by

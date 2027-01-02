@@ -565,8 +565,6 @@ theorem bad_V {p p' : κ[X]} {q v : κ} (hv : v ∉ bad p p' q) : v ^ 2 ≠ 1 �
     ∀ x x', p ≠ 0 → p' ≠ 0 → p.IsRoot x → p'.IsRoot x' → x ≠ 0 → v * x ≠ q ^ 3 * x' ∧ v * x ≠ q * x' := by
   have hS : ∀ i : Fin 8, v ≠ (![1, -1, q, -q, q ^ 3, -q ^ 3, q ^ 4, -q ^ 4] : Fin 8 → κ) i := fun i e => hv
     (Finset.mem_union_left _ (Finset.mem_union_left _ (e ▸ Finset.mem_image_of_mem _ (Finset.mem_univ i))))
-  have sq : ∀ (t : κ) (i j : Fin 8), v ≠ t ∨ v ≠ t → (v ≠ t → v ≠ -t → v ^ 2 ≠ t ^ 2) := fun t _ _ _ a b e =>
-    (sq_eq_sq_iff_eq_or_eq_neg.1 e).elim a b
   refine ⟨fun e => ?_, fun e => ?_, fun e => ?_, fun e => ?_, fun x x' h0 h0' hx hx' hx0 => ⟨fun e => ?_, fun e => ?_⟩⟩
   · exact (sq_eq_sq_iff_eq_or_eq_neg.1 (e.trans (one_pow 2).symm)).elim (hS 0) (hS 1)
   · exact (sq_eq_sq_iff_eq_or_eq_neg.1 e).elim (hS 2) (hS 3)

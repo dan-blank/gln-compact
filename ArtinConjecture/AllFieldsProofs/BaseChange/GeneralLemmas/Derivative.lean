@@ -62,7 +62,6 @@ theorem der'_hom_comp {η : F.G → ℤ_[p]} (h : η ∈ S.homs ℤ_[p]) (μ : S
       simp [this]
     rw [this, Pi.mul_apply, map_mul]; ring
   have zC : ∀ c : ℤ_[p], Φ (algebraMap _ _ c) = 0 := fun c => by
-    have one : (1 : F.G) ∈ clKer F.G S.set := one_mem _
     have k : ∀ f, S.IsFn f → f (1 : F.G) = 0 → der' f (algebraMap ℤ_[p] S.Λ c) = 0 := fun f hf f1 => by
       obtain ⟨k, rfl⟩ := hf
       rw [der', Pt.taylor_algebraMap, Lev.int_comp, ← mul_one (algebraMap _ (Iwasawa S.Λ S.LevelClassGroup) _), ← Algebra.smul_def, ← map_one (of S.Λ (G := S.LevelClassGroup)), moment_smul_left _ k.continuous, measureIntegral_of k.continuous]

@@ -159,7 +159,6 @@ theorem exists_geometric_series_inverse [CompleteSpace B] {X : B →L[K] B} {C �
       (∀ T : B →L[K] B, Commute T X → Commute T S) ∧ ‖S‖ ≤ D := by
   have hs : Summable (fun j : ℕ => X ^ j) :=
     Summable.of_norm_bounded ((summable_geometric_of_lt_one hθ0 hθ).mul_left C) h
-  have hs1 : Summable (fun j : ℕ => X ^ (j + 1)) := (summable_nat_add_iff 1).2 hs
   refine ⟨∑' j, X ^ j, ?_, ?_, ?_, ?_⟩
   · rw [mul_sub, mul_one, ← hs.tsum_mul_right]
     simp_rw [← pow_succ]

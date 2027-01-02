@@ -129,7 +129,6 @@ theorem place {A : ℕ} {s : ℝ} (hn : 1 ≤ n) (hs : A + n + 2 ≤ s) {v : Pl 
 def cL (K : Type) [Field K] [NumberField K] (L : ℕ) (v : Pl K) : ℕ := ⌈Real.logb (qv v) (‖(L : Fv K v)‖⁻¹)⌉₊
 theorem cL_le {L : ℕ} (hL : 0 < L) (v : Pl K) : qv v ^ (-(cL K L v : ℤ)) ≤ ‖(L : Fv K v)‖ := by
   have q1 := SymplecticTransfer.one_lt_residueCard₇ v
-  have q0 := SymplecticTransfer.residueCard_pos₃ v
   have y0 : 0 < ‖(L : Fv K v)‖ := norm_pos_iff.2 (Nat.cast_ne_zero.2 hL.ne')
   have k := (Real.logb_le_iff_le_rpow q1 (inv_pos.2 y0)).1 (Nat.le_ceil (Real.logb (qv v) (‖(L : Fv K v)‖⁻¹)))
   rw [Real.rpow_natCast] at k

@@ -45,7 +45,6 @@ theorem norm_polynomialWeight_antitone (Tw : Tower k) (Δ : Dat k) {u v : ℂ} (
   rcases Nat.eq_zero_or_pos p.2 with h | h
   · simp [h]
   · have h1 : (1 : ℝ) ≤ RamanujanSelberg.q p.1.1 := by linarith [two_le_q p.1.1]
-    have := q_pos p.1.1
     gcongr
 
 theorem coeff_mul_cpow_eq_polynomialWeight_mul_sub (Tw : Tower k) (Δ : Dat k) (t t' : Tw.Dat) (u : ℂ) (p : PS Tw) :

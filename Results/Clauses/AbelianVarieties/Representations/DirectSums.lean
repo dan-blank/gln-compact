@@ -185,7 +185,6 @@ theorem block_sum : St_block_sum := by
   · let e : (Σ i, Fin (d i)) ≃ Fin (∑ i, d i) := Fintype.equivOfCardEq (by simp)
     let F : (∀ i, Matrix (Fin (d i)) (Fin (d i)) k) →+* Matrix (Fin (∑ i, d i)) (Fin (∑ i, d i)) k :=
       (reindexAlgEquiv k k e).toRingEquiv.toRingHom.comp (blockDiagonal'RingHom (fun i => Fin (d i)) k)
-    have hF (M) : F M = (blockDiagonal' M).submatrix e.symm e.symm := rfl
     have cF : Continuous F := (continuous_id.matrix_blockDiagonal').matrix_submatrix e.symm e.symm
     let φ : G →* Matrix (Fin (∑ i, d i)) (Fin (∑ i, d i)) k :=
       F.toMonoidHom.comp (MonoidHom.pi fun i => (Units.coeHom _).comp (s i).toMonoidHom)

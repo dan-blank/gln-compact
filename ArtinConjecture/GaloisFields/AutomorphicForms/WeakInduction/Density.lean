@@ -18,7 +18,6 @@ theorem density {S : Set (Dat G)} (hL : Lin S) (hSf : ∀ x ∈ S, HasFiniteNorm
     {N : ℝ} (hN : 0 < N)
     (hp : ∀ i, ∃ (p : Dat F) (w : Dat G), HasFiniteNorm p ∧ nq p ≤ 1 ∧ w ∈ S ∧ nq w ≤ N ∧ 1 ≤ ‖ip (T i b) p‖ ∧
       ∀ u ∈ S, ip (T i (b - u)) p = ip (b - u) w) : MemDataClosure S b := by
-  have hD0 := infDistSq_nonneg hSf hb hL.1
   have hD : infDistSq S b ≤ 0 := by
     by_contra hD
     simp only [not_le] at hD
@@ -33,7 +32,6 @@ theorem density {S : Set (Dat G)} (hL : Lin S) (hSf : ∀ x ∈ S, HasFiniteNorm
     set s := √ε
     have hs0 : 0 ≤ s := Real.sqrt_nonneg _
     have hsN0 : 0 ≤ s * √N := mul_nonneg hs0 (Real.sqrt_nonneg _)
-    have hsN : s * √N ≤ 1 / 4 := by nlinarith [Real.sqrt_nonneg N]
     have hlow : 1 ≤ √(nq u) + s * √N := by
       have hi : ∀ i, 1 ≤ √(nq (T i u)) + s * √N := by
         intro i
@@ -68,7 +66,6 @@ theorem density {S : Set (Dat G)} (hL : Lin S) (hSf : ∀ x ∈ S, HasFiniteNorm
     have hsum := nq_add_expand huf hyf
     rw [add_sub_cancel, hb1] at hsum
     have hlow2 : 1 - 2 * (s * √N) ≤ nq u := by
-      have ht : 1 - s * √N ≤ √(nq u) := by linarith
       have := Real.sq_sqrt (nq_nonneg₂ huf)
       nlinarith
     have hy : nq (b - u) ≤ s * C := by

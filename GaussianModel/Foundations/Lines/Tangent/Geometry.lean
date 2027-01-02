@@ -83,7 +83,6 @@ theorem slope_le (hT : IsCompact T) (hQ : T ⊆ Ici 0) (h : ∃ β ∈ T, β.2 =
   obtain ⟨n, hn, n0, ρ, hρ, hρr, h⟩ := exists_gap (g := fun β => -β.1) hT continuous_snd (by fun_prop) (fun β h => (hQ h).2) h hr
   have n1 : 0 ≤ n.1 := (hQ hn).1
   refine ⟨(n.1 + 1) / ρ, by positivity, fun τ β hβ γ hγ hd => not_lt.1 fun hτ => hd.not_gt ?_⟩
-  have τ0 : 0 < τ := lt_trans (by positivity) hτ
   rw [div_lt_iff₀ hρ] at hτ
   have key {β} (hβ : β ∈ face T τ) : 0 ≤ β.2 ∧ β.2 < ρ ∧ β.1 ≤ n.1 ∧ -β.1 < -n.1 + r := by
     have l := hβ.2 n hn

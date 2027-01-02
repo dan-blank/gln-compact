@@ -92,7 +92,6 @@ theorem growthClosure_holds : GrowthClosure := by
   · set N := ‖(((p : C) ^ (n + 2)) ^ Fintype.card (Ix h))⁻¹‖ with hN
     have hL : 0 ≤ L := by simpa using nonneg_of_series_bounded (H 0 0)
     have hL' : 0 ≤ L' := by simpa using nonneg_of_series_bounded (H' 0 0)
-    have hN0 : 0 ≤ N := norm_nonneg _
     have key : ∀ i j a, Bd (p ^ n : ℝ) (N * L * L' * (M ^ i * M' ^ j)) (tr p α n a (F ^ i * F' ^ j)) := fun i j a => by
       convert bounded_tr_mul hp hn hα n (fun a => H a i) (fun a => H' a j) a using 1
       ring

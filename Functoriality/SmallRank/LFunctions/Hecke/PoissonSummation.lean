@@ -37,7 +37,6 @@ lemma pw0 {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (z : ℂ) :
   congr 1; push_cast; ring
 lemma mellin_complexGaussian_eq_complexGammaFactor {z : ℂ} (hz : z ≠ 0) {s : ℂ} (hs : 0 < s.re) :
     ∫ u : ℝ, gC u z * cexp (s * (2 * u : ℝ)) = 1 / 4 * Gammaℂ s * ((‖z‖ ^ 2 : ℝ) : ℂ) ^ (-s) := by
-  have n : 0 < ‖z‖ := norm_pos_iff.2 hz
   have := integral_exp_neg_mul_exp_sq_eq_Gamma₂ (a := 2 * π * ‖z‖ ^ 2) (by positivity) hs
   rw [pw0 (by positivity) (by positivity)] at this
   simp only [gC, show ∀ u : ℝ, s * (2 * u : ℝ) = 2 * s * u from fun u => by push_cast; ring]

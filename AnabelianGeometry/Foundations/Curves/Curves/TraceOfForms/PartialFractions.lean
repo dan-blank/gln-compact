@@ -85,7 +85,6 @@ theorem sum_residues_partial_fractions {ι : Type} [DecidableEq ι] (s : Finset 
       (P i j).coeff (n - 1) = if (j : ℕ) + 1 = m i then 1 else 0 := by
     intro i hi j
     have hd := hPdeg i hi j
-    have hj := j.2
     split_ifs with h
     · have : (P i j).natDegree = n - 1 := by omega
       rw [← this]; exact (hPmon i j).coeff_natDegree

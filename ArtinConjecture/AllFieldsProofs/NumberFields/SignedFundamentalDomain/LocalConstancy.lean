@@ -67,10 +67,6 @@ theorem ae_G2 (w : Mx n) : ∀ᵐ x : Vx n, G2 x w := by
     simp only [not_not]
     refine Measure.addHaar_submodule volume (Submodule.span ℝ (Set.range fun i => w i)) ?_
     intro h
-    have hr : w.rank = n + 1 := by
-      rw [Matrix.rank_eq_finrank_span_row]
-      show Module.finrank ℝ (Submodule.span ℝ (Set.range fun i => w i)) = n + 1
-      rw [h]; simp
     have hli : LinearIndependent ℝ (fun i => w i) := by
       rw [linearIndependent_iff_card_eq_finrank_span, Set.finrank, h]; simp
     exact (Matrix.linearIndependent_rows_iff_isUnit.1 hli).map Matrix.detMonoidHom |>.ne_zero (by simpa using hw)

@@ -1328,12 +1328,6 @@ theorem DerivedPatching.B.occurrenceTorsionToComplex_of_proFree (h1 : A1f) (h2 :
 
 theorem DerivedPatching.B.point_statement_holds : DerivedPatching.B.Zpt := by
   intro l _ E R₀ W t δ j 𝔞 u fd hD hu h𝔧 ⟨b, hb, hB⟩
-  have hδ : δ ≠ 0 := by
-    rintro rfl
-    obtain ⟨𝔧, -, h⟩ := h𝔧 1
-    have := hB 1 _ (h 0 (by simp))
-    simp only [pow_zero, map_one, norm_one, pow_one] at this
-    linarith
   have b0 : 0 ≤ b := by
     obtain ⟨𝔧, -, h⟩ := h𝔧 1
     simpa using (norm_nonneg _).trans (hB 1 _ (h 0 (by simp)))

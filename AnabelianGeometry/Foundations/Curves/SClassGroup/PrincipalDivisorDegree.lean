@@ -23,8 +23,6 @@ theorem deg_nonpos_of_isDivOf (hF : IsFunField ka K) {f : K} (hf0 : f ≠ 0) {Df
   let P : HDiv ka K := Finsupp.mapRange (fun n => max (-n) 0) (by simp) Df
   have hPV : ∀ V, P V = max (-(Df V)) 0 := fun V => Finsupp.mapRange_apply
   have hP0 : 0 ≤ P := by rw [Finsupp.le_def]; intro V; rw [hPV]; simp
-  have hZ0 : 0 ≤ Df + P := by
-    rw [Finsupp.le_def]; intro V; rw [Finsupp.add_apply, hPV]; simp; omega
   have key : ∀ N : ℕ, (N : ℤ) * Df.deg ≤ g := by
     intro N
     have hmem : ∀ h : LSp (N • (Df + P)), InL (N • P) ((h : K) * f ^ N) := by
@@ -56,8 +54,6 @@ theorem deg_nonpos_of_isDivOf (hF : IsFunField ka K) {f : K} (hf0 : f ≠ 0) {Df
     have h3 := finrank_riemannRochSpace_le_deg_add_one₂ hF hfd (N • P) (nsmul_nonneg hP0 N)
     rw [divisor_deg_nsmul₃, divisor_deg_add₁₅] at h2
     rw [divisor_deg_nsmul₃] at h3
-    have : (Module.finrank ka (LSp (N • (Df + P))) : ℤ) ≤ Module.finrank ka (LSp (N • P)) := by
-      exact_mod_cast h1
     nlinarith
   by_contra hpos
   push_neg at hpos

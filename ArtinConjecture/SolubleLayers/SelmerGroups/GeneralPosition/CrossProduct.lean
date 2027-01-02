@@ -110,7 +110,6 @@ theorem exists_cross (hL : ρ.Lined A E S Z Q 1) (reg' : ∀ v ∈ S \ Z, localI
     exact ho i (hL'.new.inj _ _ g hg (by rwa [he]))
   have kτ := IsContCocycle.unr hk.1 _ hτ
   have kτ' := IsContCocycle.unr hk'.1 _ hτ
-  have hoJ : o ∉ J.map e := by simp [ho]
   obtain ⟨G, hG, hΔ⟩ := hL'.exists_chart ((galVec_ne_iff hL' e he J).1 hJ).isUnit
   have e1 : k (inK K (Q' o).φ) () = G o (e w) := by
     have h2 := mem_graph'.1 (hG.le ⟨k, ⟨cocycles_mono hsub hk.1, hk.2⟩, rfl⟩) o

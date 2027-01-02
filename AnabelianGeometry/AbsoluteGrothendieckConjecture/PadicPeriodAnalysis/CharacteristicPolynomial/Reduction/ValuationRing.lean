@@ -59,7 +59,6 @@ theorem exists_tatePowerBounded_rep_of_norm_le_one (x : tateGaussField C' g (fun
   have hb : ‖b‖ = polyradiusGaussNorm (fun _ : Fin g => r) (v' : MvPowerSeries (Fin g) C') := by
     rw [hbdef, norm_coeff_mul_pow_sum r a ha, hJ]
   have hbpos : 0 < ‖b‖ := by rw [hb]; exact polyradiusGaussNorm_pos hr.out v'.2 hv0'
-  have hb0 : b ≠ 0 := norm_pos_iff.1 hbpos
   set c := tateConst (fun _ : Fin g => r) b⁻¹
   have hcn : ‖algebraMap _ (tateGaussField C' g (fun _ : Fin g => r)) c‖ = ‖b‖⁻¹ := by
     rw [norm_algebraMap_tateConst, norm_inv]

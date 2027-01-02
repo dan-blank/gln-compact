@@ -105,7 +105,6 @@ theorem class_number : ∃ u : ℤˣ, integ m ((⋃ a ∈ Finset.Ico 1 p, ann X 
     (u : ℤ) * ((1 - (p : ℂ_[p])⁻¹) * ArtinSoluble.P.padicLogarithm (1 + p : ℂ_[p])) := by
   have hV (v : ArtinSoluble.Z.K.Pl E) : v ∈ X.conn ↔ v.under (𝓞 E) ∈ X.conn := Iff.rfl
   obtain ⟨S⟩ := exists_setup (K := E) (r := 0) q hV (Module.finrank_self E)
-  have σ (i) : S.σ i = sg X := RingHom.ext (σ_alg S q i)
   have unit (x : E) : (∀ v ∈ X.conn, v.valuation E x = 1) ↔ ‖X.ι (sg X x)‖ = 1 := by
     simpa [le_antisymm_iff, DividesAt, forall_and] using and_congr (dvd_conn_iff_norm_le q (c := 1) (x := x)) (dvd_conn_iff_norm_le q (c := x) (x := 1))
   obtain ⟨u, hu⟩ := MixedLevelCochains.exists_fund X.conn S.rank

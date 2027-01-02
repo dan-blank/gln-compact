@@ -128,7 +128,6 @@ theorem graph_eq {x y} (h : x ∈ graph g s) (k : y ∈ graph g s) (e : x.1 = y.
 theorem graph_fg [IsNoetherianRing A] [Algebra A K] [Algebra A R] (al : ∀ a, algebraMap A _ a ∈ graph g s) {N : Submodule A K} (fg : N.FG) (I : Ideal A) :
     ∃ (M : Submodule A R) (l : ℕ), M.FG ∧ ∀ x ∈ graph g s, x.1 ∈ N → x.2 ∈ M ∧ ∀ e, x.1 ∈ I ^ (e + l) • N → x.2 ∈ I ^ e • M := by
   let G : Submodule A (K × R) := Subalgebra.toSubmodule ⟨(graph g s).toSubsemiring, al⟩ ⊓ N.comap (.fst A K R)
-  have sub : G.map (.fst A K R) ≤ N := Submodule.map_le_iff_le_comap.2 inf_le_right
   have := Module.Finite.iff_fg.2 fg
   obtain ⟨l, h⟩ := I.exists_pow_inf_eq_pow_smul ((G.map (.fst A K R)).comap N.subtype)
   refine ⟨G.map (.snd A K R), l, .map _ (Module.Finite.iff_fg.1 (.of_injective ((LinearMap.fst A K R).restrict (p := G) (q := N) fun _ m => m.2) fun x y e =>

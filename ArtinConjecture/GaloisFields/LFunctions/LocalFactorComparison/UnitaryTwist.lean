@@ -90,7 +90,6 @@ lemma unitaryTwist_mul_zpow_eq_mul_normPow (a : LocalCorrespondence.ArtinMapFami
   have hz0 : z ≠ 0 := by intro h; rw [h, norm_zero] at hz; exact zero_ne_one hz
   have hLq : Complex.log (x.q : ℂ) = ((Real.log (x.q : ℝ) : ℝ) : ℂ) := by
     rw [← Complex.ofReal_natCast, Complex.ofReal_log (Nat.cast_nonneg _)]
-  have hL0 : ((Real.log (x.q : ℝ) : ℝ) : ℂ) ≠ 0 := by rw [← hLq]; exact log_q_ne x
   set d := LocalCorrespondence.LF.deg w
   rw [coe_unitaryTwist, hnorm w, hArt w, Real.log_zpow]
   unfold LocalCorrespondence.LF.nrm

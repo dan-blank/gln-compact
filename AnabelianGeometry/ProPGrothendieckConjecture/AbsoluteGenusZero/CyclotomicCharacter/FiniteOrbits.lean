@@ -38,7 +38,6 @@ theorem as_fixed {l : ℕ} [CharP F l] (hl : 2 ≤ l) (s : F ≃ₐ[κ] F) {x w 
   have hK : ∀ c : κ⟮x⟯, s.toRingEquiv (algebraMap κ⟮x⟯ F c) = algebraMap κ⟮x⟯ F c := fun c =>
     as_fix (κ := κ) (S := {x}) s.toRingEquiv.toRingHom s.commutes (by rintro _ rfl; exact hx) c c.2
   let t : F ≃ₐ[κ⟮x⟯] F := AlgEquiv.ofRingEquiv hK
-  have ht : ∀ y, t y = s y := fun _ => rfl
   have htop : κ⟮x⟯⟮w⟯ = ⊤ := by
     apply restrictScalars_injective κ
     rw [adjoin_simple_adjoin_simple, restrictScalars_top]

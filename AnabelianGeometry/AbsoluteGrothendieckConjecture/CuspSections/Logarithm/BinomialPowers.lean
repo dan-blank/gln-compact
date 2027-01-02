@@ -16,7 +16,7 @@ def log_P (x : W0 R N → ℂ_[p]) (t : ℂ_[p]) : W0 R N → ℂ_[p] :=
 theorem log_x4 (hN : N ≤ 3) (x : W0 R N → ℂ_[p]) (hx : x emptyWord = 0) :
     truncMul x (truncMul x (truncMul x x)) = 0 := by
   funext w
-  have h := iterate_truncMul_apply_eq_zero_of_length_lt x hx 4 w (by have := w.2; omega)
+  have h := iterate_truncMul_apply_eq_zero_of_length_lt x hx 4 w (by omega)
   simpa [Function.iterate_succ_apply', truncMul_truncOne] using h
 
 theorem log_P_succ (hN : N ≤ 3) (x : W0 R N → ℂ_[p]) (hx : x emptyWord = 0) (t : ℂ_[p]) :

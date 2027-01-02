@@ -54,7 +54,6 @@ theorem wf_meas : Measurable (wf W φ s) :=
   (((hW.cont.comp (em_cont _)).measurable.mul hφ.cont.measurable).mul
     (RankinSelbergTheory.ad_cont.measurable.complex_ofReal.pow_const _))
 theorem wf_N : ∀ δ ∈ ΓR K n 0, ∀ z, wf W φ s (δ * z) = wf W φ s z := fun δ hδ z => by
-  have h := RankinSelbergTheory.C2.mem_top (F := K) (n := n)
   obtain ⟨γ, hγ, rfl⟩ := id hδ
   simp only [wf, map_mul]
   rw [W_em hW _ (uni_rat hδ), chi_rat b hδ, one_mul, hφ.inv, ad_G]

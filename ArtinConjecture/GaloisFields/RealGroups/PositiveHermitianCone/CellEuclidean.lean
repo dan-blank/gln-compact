@@ -133,11 +133,10 @@ variable (ι N) in
 def pZ : Vsp ι N := fun _ => ((rankMulCardExponent ι N : ℝ))⁻¹ • hermitianIdentity N
 
 theorem totalTrace_basePoint [Nonempty ι] (hN : 0 < N) : trL ι N (pZ ι N) = 1 := by
-  have hm : ((rankMulCardExponent ι N : ℕ) : ℝ) ≠ 0 := by exact_mod_cast (rankMulCardExponent_pos (ι := ι) hN).ne'
   rw [totalTrace_apply]
   simp only [pZ, hermitianIdentity, Submodule.coe_smul, Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin,
     Finset.sum_const, Finset.card_univ]
-  simp only [rankMulCardExponent, Nat.cast_mul] at hm ⊢
+  simp only [rankMulCardExponent, Nat.cast_mul]
   simp
   field_simp
 

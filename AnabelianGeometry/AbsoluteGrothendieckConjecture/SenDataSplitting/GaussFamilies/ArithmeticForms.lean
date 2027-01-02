@@ -61,7 +61,6 @@ theorem exists_dense_arithmetic_forms : ArithmeticFormsExistDense p := by
     exists_pow_lt_of_lt_one (by positivity) (inv_lt_one_of_one_lt₀ hp1)
   set x0 : G.CC := (p : G.CC) ^ N * (α : G.CC)
   have hx0n : ‖x0‖ ≤ 1 := by
-    have ha0 : 0 ≤ ‖(α : G.CC)‖ := norm_nonneg _
     rw [norm_mul, norm_pow, G.norm_p]
     rw [lt_div_iff₀ (by positivity)] at hN
     nlinarith [pow_nonneg (inv_nonneg.2 (Nat.cast_nonneg p : (0 : ℝ) ≤ p)) N]

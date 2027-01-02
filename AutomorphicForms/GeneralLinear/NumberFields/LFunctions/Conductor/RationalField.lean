@@ -109,7 +109,6 @@ theorem rationalConductorFormulaStep_holds : RationalConductorFormulaStep := by
     rwa [← e, ← this, Real.exp_log a.choose_spec.choose_spec.1.pos]
   have twist (f) (τ : ℝ) : P f → P fun z => exp (τ * Z.pos z * I) * f z := by
     rintro ⟨⟨d, hf⟩, f1, β, μ, ε, f2, f3, f, rfl, f4⟩
-    have cp := Z.continuous_pos
     have hw : IsChar 1 fun z => exp (τ * Z.pos z * I) := Automorphic.isChar_one_iff.2 ⟨by fun_prop, fun z => by rw [← norm_exp_ofReal_mul_I (τ * Z.pos z)]; simp,
       fun a b => by rw [Z.pos_mul, ← exp_add]; congr 1; push_cast; ring⟩
     have c : (∑' p, mass0 fun x => exp (τ * Z.pos (j p x) * I) * f (j p x)) = ∑' p, mass0 fun x => f (j p x) := tsum_congr fun p => condQ.congr fun g h => by simp [W.pos, h]

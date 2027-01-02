@@ -19,8 +19,6 @@ theorem solution
 
   let ρ : Γ(A, ⊤) →ₗ[K] F.cochain 𝒦 0 :=
     LinearMap.pi fun t => F.res (le_top : 𝒦.inter t ≤ ⊤)
-  have hρ : ∀ (s : Γ(A, ⊤)) (t : 𝒦.Idx 0), ρ s t = (A.presheaf.map (homOfLE (le_top : 𝒦.inter t ≤ ⊤)).op).hom s :=
-    fun _ _ => rfl
 
   have hker : ∀ s : Γ(A, ⊤), ρ s ∈ F.H0 𝒦 := by
     intro s

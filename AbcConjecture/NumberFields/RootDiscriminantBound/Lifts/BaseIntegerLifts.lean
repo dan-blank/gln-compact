@@ -112,7 +112,6 @@ private theorem height_le {t U n κ l J V z M : ℝ} (hU : 100 ≤ U) (h10n : 10
     gcongr
     nlinarith
   suffices h : (1 + 3 / √t) * M + l ^ 2 * (V * J) / t ^ 13 ≤ l ^ 2 * (V * J) / U ^ 3 / 2 by linarith
-  have hJ : 0 ≤ V * J := by positivity
   set X : ℝ := l ^ 2 * (V * J) with hX
   have hX0 : 0 ≤ X := by positivity
   have hY0 : 0 ≤ X / U ^ 3 := by positivity

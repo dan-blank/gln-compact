@@ -335,7 +335,7 @@ theorem sc_star {u : Pl E} (e : Ew E w ≃+* Ew E u) (he : ∀ x, Valued.v (e x)
       have : f.symm z ∈ W.comap f.toLinearMap := by rw [a]; trivial
       have h2 : f (f.symm z) ∈ W := this
       rwa [f.apply_symm_apply] at h2
-  · have hcb : c.val + 1 < N := by have := Fin.lt_def.1 hb; omega
+  · have hcb : c.val + 1 < N := by omega
     let c₂ : Fin N := Fin.rev ⟨c.val + 1, hcb⟩
     have h2 := cu c₂ ⟨Fin.rev c, Fin.lt_def.2 (by simp only [c₂, Fin.val_rev]; omega)⟩ (f.symm y)
     have h3 := Submodule.mem_map_of_mem (f := f.toLinearMap) h2

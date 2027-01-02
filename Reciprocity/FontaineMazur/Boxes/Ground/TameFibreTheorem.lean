@@ -184,7 +184,6 @@ theorem exists_expect_defect_le (C k : ℕ) : ∃ e : ℕ, ∀ {Λ : DepthSpace}
     large hδ depth hp good hj => ?_⟩
   obtain ⟨z', near⟩ := step tame
   have one : 1 ≤ L := by linarith
-  have pos : 0 < L := by linarith
   have pow {i j : ℕ} (h : i ≤ j) : L ^ i ≤ L ^ j := pow_le_pow_right₀ one h
   have hX : 0 < X := large.trans_lt' (by positivity)
   have p0 := hp.pos

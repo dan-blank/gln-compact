@@ -333,9 +333,6 @@ theorem int_conj (j : ℕ) (w : LocalGL₃ u) (hw : UnitarySimilitudeShimura.IsI
   rw [lam_eq, conj_apply]
   by_cases hab : b < a
   · rw [hu a b hab]; simp
-  have hab' : a.val ≤ b.val := by
-    have : ¬ b.val < a.val := hab
-    omega
   simp only [fundamentalCocharExponent]
   by_cases ha : a.val < j <;> by_cases hb : b.val < j
   · simp only [if_pos ha, if_pos hb, zpow_one, zpow_neg]

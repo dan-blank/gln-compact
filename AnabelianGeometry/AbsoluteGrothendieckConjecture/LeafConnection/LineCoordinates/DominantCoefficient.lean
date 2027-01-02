@@ -19,7 +19,7 @@ theorem c1_top_ex {ρ : ℝ} (h0 : 0 < ρ) {f : PowerSeries CC} (hf : IsRestrict
     by_contra hc
     push Not at hc
     exact hne (PowerSeries.ext fun n => by simp [hc n])
-  have hp : 0 < ‖coeff n0 f‖ * ρ ^ n0 := by have := norm_pos_iff.2 hn0; positivity
+  have hp : 0 < ‖coeff n0 f‖ * ρ ^ n0 := by positivity
   obtain ⟨n1, h1, h1m⟩ := Set.exists_max_image _ (fun n => ‖coeff n f‖ * ρ ^ n) (hfin _ hp) ⟨n0, Set.mem_setOf.2 le_rfl⟩
   have hp1 : 0 < ‖coeff n1 f‖ * ρ ^ n1 := hp.trans_le h1
   have hb : coeffBoundedAtRadius ρ f (‖coeff n1 f‖ * ρ ^ n1) := fun n => by

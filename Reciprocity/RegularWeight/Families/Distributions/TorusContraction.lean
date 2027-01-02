@@ -42,7 +42,6 @@ theorem torAn : TorusCosetAffineAction := by
     · have hβα : β.1.1 < α.1.1 := by
         have hα : α.1.1 < α.1.2 := α.2
         have hβ : β.1.1 < β.1.2 := β.2
-        have h' := congrArg Fin.val h
         simp only [PositiveRoot.ht] at hlt
         rw [Fin.lt_def] at hα hβ ⊢
         omega

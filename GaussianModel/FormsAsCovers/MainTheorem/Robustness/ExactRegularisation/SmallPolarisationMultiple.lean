@@ -100,8 +100,7 @@ theorem exists_settles (o : ℕ) (w : ℝ) : ∃ C > (0 : ℝ), ∀ᶠ c in 𝓝
     {f : X₀.Hom X pull} {l : Filter ι} {L : ι → Compare.Level X pull U} {t} {K ε : ℝ}, X.NearlyContainsPolytopes → X.IsBig U → (∃ c > (0 : ℝ), majorant ≤ c • U) → (∀ᶠ i in l, HasVertices f (L i)) →
       0 ≤ K → 0 ≤ ε → Compare.Decides f l (scaled f pos <| L ·) w t K ε → Compare.HasNearQuotientTests f l L t o (C * K) (C * K * ε) := by
   set p := plan d
-  have w0 := p.pos; have c₁ := cost_twist_constant_pos d 1; have c₂ := p.cost_errorConstant_nonneg d
-  obtain ⟨n, fine⟩ := ((tendsto_one_div_add_atTop_nhds_zero_nat.const_mul (d : ℝ)).eventually_le_const (u := p.w / 4) (by simpa)).exists
+  have w0 := p.pos; have c₁ := cost_twist_constant_pos d 1; obtain ⟨n, fine⟩ := ((tendsto_one_div_add_atTop_nhds_zero_nat.const_mul (d : ℝ)).eventually_le_const (u := p.w / 4) (by simpa)).exists
   obtain ⟨u, deg, v, inv⟩ := Frame.exists_quot d (p := .X ^ (o * (n + 1))) (by simp) 1
   obtain ⟨B, one, l₁, l₂⟩ := ((eventually_gt_atTop 0).and ((eventually_ge_atTop (p.C * 2 : ℝ)).and (eventually_ge_atTop (cost d 1 * cost d 1 * p.cost d)))).exists
   obtain ⟨S, S0, total⟩ := ((eventually_gt_atTop 0).and (eventually_ge_atTop (∑ j ∈ range (d + 1) ×ˢ p.rows, |u.coeff j.1 * p.coef j.2|))).exists

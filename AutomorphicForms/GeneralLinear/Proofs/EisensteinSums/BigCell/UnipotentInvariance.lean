@@ -12,7 +12,7 @@ open GeneralLinearForms.Proofs₂.UnipotentColumn (uni_add)
 
 variable {R : Type} [CommRing R] {i l : ℕ}
 
-def mx (X : Matrix (Fin l) (Fin i) R) : Blk (i + l) l → R := fun q => X ⟨q.1.1.val, q.2.1⟩ ⟨q.1.2.val - l, by have := q.1.2.2; have := q.2.2; omega⟩
+def mx (X : Matrix (Fin l) (Fin i) R) : Blk (i + l) l → R := fun q => X ⟨q.1.1.val, q.2.1⟩ ⟨q.1.2.val - l, by omega⟩
 theorem xm_mx_cancel (X : Matrix (Fin l) (Fin i) R) : xm (mx X) = X := by
   ext r s; simp [xm, mx, val_eC_inl, val_eC_inr]
 theorem par_mul (u u' : Blk (i + l) i → R) (a a' : GL (Fin i) R) (d d' : GL (Fin l) R) : ∃ u'' : Blk (i + l) i → R, uni u * bl a d * (uni u' * bl a' d') = uni u'' * bl (a * a') (d * d') := by
@@ -53,9 +53,7 @@ theorem cell_of (γ : GL (Fin (i + l)) R) (A : Matrix (Fin i) (Fin l) R) (B : Ma
     rw [hN, i1, i2, Units.val_mul, Units.val_mul, Units.val_mul, unipotent_val_eq_reindex_fromBlocks, unipotent_val_eq_reindex_swap_fromBlocks, blockWeyl_inv_val, h, n1, n2]
     simp only [reindex_apply, submatrix_mul_equiv, fromBlocks_multiply]
     congr 1
-    have q1 : A * d.inv * d.val = A := by rw [Matrix.mul_assoc, d.inv_val, Matrix.mul_one]
-    have q2 : d.val * (d.inv * D) = D := by rw [← Matrix.mul_assoc, d.val_inv, Matrix.one_mul]
-    simp [q1, q2, sub_eq_add_neg, Matrix.mul_assoc]
+    simp [ sub_eq_add_neg, Matrix.mul_assoc]
   have hu : IsUnit (B - A * d.inv * D).det := by
     have h1 : IsUnit N.val.det := (Matrix.isUnit_iff_isUnit_det _).1 N.isUnit
     rw [hv, det_reindex_self, det_fromBlocks_zero₂₁] at h1

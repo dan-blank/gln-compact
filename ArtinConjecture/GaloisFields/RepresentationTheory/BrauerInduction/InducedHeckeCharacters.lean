@@ -55,7 +55,6 @@ theorem piece (hM : Main) (hO : Ops) (hA : ArtinGalois.ArtinFamilyInduction.Arti
         ∀ (v : RamanujanSelberg.Pl F) (i : Qb →+* (lf v).Kb), RegularReciprocity.St.Over v i → ∀ w g (hg : g ∈ Gal F), RegularReciprocity.St.IsWeilGroupImage i w g →
           (θ.fin v).tr w = (∑ᶠ y : Γ, if h : y⁻¹ * π ⟨g, hg⟩ * y ∈ H then (ξ ⟨_, h⟩ : ℂ) else 0) / (Nat.card H : ℂ) := by
   obtain ⟨M, _, hFM, hlay, hmem⟩ := field F L hFL π hπ H hH
-  have hLM : Gal L ≤ Gal M := IntermediateField.fixingSubgroup_le hlay.2.1
   let χ : AbsGaloisRat → ℂˣ := fun g => if h : g ∈ Gal M then ξ ⟨π ⟨g, (hmem g).1 h |>.1⟩, ((hmem g).1 h).2⟩ else 1
   have hχ : ∀ (a : Gal F) (h : π a ∈ H), χ a = ξ ⟨π a, h⟩ := fun a h => dif_pos ((hmem a).2 ⟨a.2, h⟩)
   let ρ : AbsGaloisRat → GL (Fin 1) ℂ := fun g => Units.map (Matrix.scalar (Fin 1)).toMonoidHom (χ g)

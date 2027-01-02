@@ -74,8 +74,7 @@ theorem fixed_zero (h5 : 5 < l) {y : M2 l} (t : y.trace = 0) (h : ∀ S, conjAct
   have p := congrFun (congrFun e1 0) 0
   have q := congrFun (congrFun e1 0) 1
   have r := congrFun (congrFun e2 0) 0
-  have s := congrFun (congrFun e2 1) 0
-  simp at p q r s
+  simp at p q r
   rw [Matrix.trace_fin_two] at t
   simp at t
   have a0 : a = 0 := (mul_eq_zero.1 (show (2 : kl l) * a = 0 by linear_combination t - q - p)).resolve_left (two_ne h5)
@@ -281,7 +280,7 @@ theorem small (hl : 11 < l) : 2 * (bd l).card < Nat.card SL(2, ZMod l) := by
   have a := bd_card (l := l)
   have b := ModularityOverCMFields.ResidualHypothesesTransfer.sl_card_ge (l := l)
   have : 9 * l ^ 2 ≤ (l - 1) * l ^ 2 := Nat.mul_le_mul_right _ (by omega)
-  have : 0 < l ^ 2 := by have := (Fact.out : l.Prime).pos; positivity
+  have : 0 < l ^ 2 := by positivity
   omega
 theorem fin_k (fd : FiniteDimensional ℚ_[l] E) (D : AdjointTraceZero₂ E F ρb) : Finite D.k :=
   have := (oEx l E fd).1

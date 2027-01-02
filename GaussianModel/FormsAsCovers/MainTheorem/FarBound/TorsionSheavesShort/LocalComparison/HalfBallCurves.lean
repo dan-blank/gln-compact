@@ -54,7 +54,7 @@ theorem Fills.exists_units (h : L.Fills g) {φ : P → ℝ} : ∃ u ∈ L.units,
   obtain ⟨low, meet, kill⟩ := clears p region
   have pos : 0 ≤ z p + e p := add_nonneg (L.nonneg.1 p) (L.nonneg.2 p)
   have sum : (N + X + M) * (z p + e p) ≤ b * φ p := by grw [big, mem.1]
-  have p₁ := mul_nonneg N0.le pos; have p₂ := mul_nonneg X0 pos; have p₃ := mul_nonneg M.cast_nonneg pos
+  have p₂ := mul_nonneg X0 pos; have p₃ := mul_nonneg M.cast_nonneg pos
   have more {a u v : ℝ} (a0 : 0 < a) (h : B.y n p ≤ a * u) (x : a ≤ c) (y : u ≤ v) : B.y n p ≤ c * v :=
     h.trans (mul_le_mul x y (pos_of_mul_pos_right (ends.1.trans_le h) a0.le).le (a0.le.trans x))
   refine ⟨by linarith only [low, sum, p₂, p₃], min_le_iff.2 ((min_le_iff.1 meet).imp (fun h => by grw [h, mem.2, ← c₃]; exact le_of_eq (by ring)) fun h => by grw [h, c₁]),

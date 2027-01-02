@@ -593,8 +593,6 @@ theorem solution
         pullback.fst (pullback.fst f f ≫ f) f ≫ (pullback.fst f f ≫ f) := by
       rw [hlm, hp1, Category.assoc]
 
-    have hmulg : ∀ (x : SchemeHomOver (q1 ≫ f₀) f₀), (x.1 ≫ g) ≫ f = q1 ≫ f₀ ≫ Spec.map (CommRingCat.ofHom π) := by
-      intro x; rw [Category.assoc, hg.w, ← Category.assoc, x.2, Category.assoc]
     have hredU : g3 ≫ (pullback.lift (pullback.lift p1 p2 c12 ≫ m) p3 ((hlm p1 p2 c12).trans c13) ≫ m) =
         (L₀.mul (q1 ≫ f₀) (L₀.mul (q1 ≫ f₀) ⟨q1, rfl⟩ ⟨q2, d12.symm⟩) ⟨q3, d13.symm⟩).1 ≫ g := by
       have h1 : g3 ≫ pullback.lift p1 p2 c12 ≫ m = (L₀.mul (q1 ≫ f₀) ⟨q1, rfl⟩ ⟨q2, d12.symm⟩).1 ≫ g := by

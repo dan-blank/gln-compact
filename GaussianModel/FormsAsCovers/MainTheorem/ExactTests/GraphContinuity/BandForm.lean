@@ -47,7 +47,6 @@ theorem exists_value (pε : 0 < ε) : ∃ I : ℕ, ∀ᶠ l in atTop, ∀ {U : U
       (‖F.cls (F.near F.z U) θ‖ ≤ ε * (3 * rate F ^ (m + 1) + 1) ∧ |(f x.1).re| * (I + 2) ^ q ≤ ε) ∨
       ∃ i < I, F.z ≤ᶠ[U] π.e i ∧ Moderate A.Γ ((I + 2) ^ C) x ∧ ‖F.cls (F.near F.z U) (θ - (f x.1).re • π.Θ i)‖ ≤ ε * (3 * rate F ^ (m + 1) + 1)) := by
   obtain ⟨⟨a, low, lC⟩, e, thom⟩ := And.intro ((slender.exists_low fit one).and (eventually_gt_atTop C)).exists fit.exists_thom
-  have := rate_pos (F := F)
   have late s {δ : ℝ} (p : 0 < δ) := (tendsto_sum_nat_add fun i => |π.c i| * (i + 2) ^ s).eventually_le_const p
   obtain ⟨I, first⟩ := eventually_atTop.1 (late q pε)
   obtain ⟨T, pT, total⟩ := exists_ge_ge 0 (∑' i, |π.c (i + 0)| * (↑(i + 0) + 2) ^ 0)

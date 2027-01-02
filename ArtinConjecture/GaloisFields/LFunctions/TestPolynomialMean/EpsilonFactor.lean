@@ -25,7 +25,6 @@ theorem eps_part (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS
     {κ B : ℝ} (hκ : 0 ≤ κ) (hκB : κ ≤ B) :
     IsSeparatelyHolomorphicOnStrip κ B (fun u : Fin m → ℂ => (∏ a, eps Tw i (π a) (u a))⁻¹) ∧
       ∃ CE : ℝ, ∀ u ∈ strip m κ B, ‖(∏ a, eps Tw i (π a) (u a))⁻¹‖ ≤ CE := by
-  have hB0 : 0 ≤ B := hκ.trans hκB
   have H := fun a => (A.functionalEquation₃ k k' L K hS T gc hb Tw n (π a) hN (hπ a)).2 B
   choose Ke hKe0 hKe using H
   have hX : 0 < Tw.X i.1 := pow_pos (ArtinGaloisProofs.e_moments.T_pos Tw.toTower i.1) _
@@ -45,7 +44,6 @@ theorem eps_part (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS
     have h1 : 0 ≤ (u a).re := hκ.trans (hu a).1
     have h2 := (hu a).2
     have hl := hlow a (u a) h1 h2
-    have hp := hpos a (u a) h1 h2
     have e1 : ((Ke a)⁻¹ * Tw.X i.1 ^ (-((base T).rank (π a) * (u a).re)))⁻¹ =
         Ke a * Tw.X i.1 ^ ((base T).rank (π a) * (u a).re) := by
       rw [mul_inv, inv_inv, Real.rpow_neg hX.le, inv_inv]

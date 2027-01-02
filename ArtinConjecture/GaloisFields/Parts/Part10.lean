@@ -139,7 +139,6 @@ theorem exists_family_large_filter_card {k : Fld} [NumberField k] [IsCMField k] 
   obtain ⟨i, hi, hic⟩ := key
   have hi' : i ∈ {i : Fam Tw | i.1 = e} := (Set.Finite.mem_toFinset _).1 (hfs ▸ hi)
   refine ⟨i, hi', le_trans ?_ hic⟩
-  have hC1 : (0 : ℝ) < max CF 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
   rw [le_div_iff₀ hfc]
   calc δ / max CF 1 * x ^ (((Tw.N * (Tw.N - 1) : ℕ) : ℝ) / 4) * fs.card
       ≤ δ / max CF 1 * x ^ (((Tw.N * (Tw.N - 1) : ℕ) : ℝ) / 4) * (max CF 1 * x ^ ((Tw.N : ℝ) / 2)) :=
@@ -200,7 +199,6 @@ theorem weightEstimate_of_traceMean_estimates (hMS : ArtinGaloisProofs.TraceWeig
   obtain ⟨D, hA5, cL, eL, hcL, hL3⟩ := HK Tw gc hN2 (le_trans (le_max_left _ _) hg)
   obtain ⟨K, eM, hKM⟩ := HM Tw gc D hN2 (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hg) rfl rfl hA5
   obtain ⟨CF, hCF⟩ := hFC k hb Tw
-  have hC1 : (0 : ℝ) < max CF 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
   refine ⟨K, cL * (δ / max CF 1) ^ 2, by positivity, ?_⟩
   intro s b M η hs hb0 hη
   obtain ⟨c', hc', eA, hAC'⟩ := HA Tw gc D hN2 (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hg)

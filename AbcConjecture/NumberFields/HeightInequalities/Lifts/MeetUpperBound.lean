@@ -21,7 +21,6 @@ private theorem mul_dist_FZ_le_one {n j Q : ℕ} [NeZero Q] {l θ R : ℝ≥0} {
     (hpr : pr (fun ω => U ω ≠ U' ω) ≤ J⁻¹ ^ 3) : l * dist (FZ W U) (FZ W U') ≤ 1 := by
   obtain ⟨hent, h4, htJ⟩ := hN.ent
   have hJ : 16 ≤ J := by nlinarith
-  have hJ0 : 0 < J := by linarith
   have hτ0 : 0 ≤ J⁻¹ ^ 3 := by positivity
   have hτ : J⁻¹ ^ 3 ≤ 1 / 16 := by
     have : J⁻¹ ≤ 1 / 16 := by rw [inv_eq_one_div]; exact one_div_le_one_div_of_le (by norm_num) hJ
@@ -40,7 +39,6 @@ private theorem mul_dist_FZ_le_one {n j Q : ℕ} [NeZero Q] {l θ R : ℝ≥0} {
     Real.sqrt_le_sqrt (by nlinarith [mul_le_mul_of_nonneg_left card hτ0])
   have fano := hN.fano
   have hl : (0 : ℝ) ≤ l := l.coe_nonneg
-  have hs := Real.sqrt_nonneg (Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J)
   calc (l : ℝ) * dist (FZ W U) (FZ W U') ≤ l * (4 * √(Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J)) := by
         refine mul_le_mul_of_nonneg_left (near.trans ?_) hl
         simp only [NNReal.coe_one, mul_zero, zero_add, mul_one]

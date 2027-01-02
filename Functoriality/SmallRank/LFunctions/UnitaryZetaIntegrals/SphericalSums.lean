@@ -58,14 +58,12 @@ theorem Tq_le_rpow_mul_half_pow {b0 ς : ℝ} (hb : 0 ≤ b0) (h : b0 + n + 1 < 
   have hL : -(L : ℝ) ≤ μ w i := by exact_mod_cast h0 w i
   have hL0 : (0 : ℝ) ≤ L := Nat.cast_nonneg _
   have hς := le_abs_self ς
-  have hς0 := abs_nonneg ς
   rcases le_total 0 (μ w i : ℝ) with hm | hm
   · rw [abs_of_nonneg hm]
-    nlinarith [mul_nonneg hL0 (add_nonneg (add_nonneg hς0 hb) (by norm_num : (0 : ℝ) ≤ 2))]
+    nlinarith
   · rw [abs_of_nonpos hm]
     have : (-(μ w i : ℝ)) * (ς + i + 2 - n + b0) ≤ L * (|ς| + b0 + 2) := by
       have e1 : ς + i + 2 - n + b0 ≤ |ς| + b0 + 2 := by linarith
-      have e2 : 0 ≤ |ς| + b0 + 2 := by positivity
       calc _ ≤ (-(μ w i : ℝ)) * (|ς| + b0 + 2) := by gcongr; linarith
         _ ≤ _ := by gcongr; linarith
     nlinarith

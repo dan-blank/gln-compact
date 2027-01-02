@@ -184,7 +184,7 @@ theorem weightSizeSuccRank_holds (R r : ℕ) : ArtinGaloisProofs.a12_s4.WeightSi
   obtain ⟨CL, hCL⟩ := A.l1 k k' L K hS T gc hk R
   have hθ := th_pos R
   set X0 : ℝ := |C₂| + (|CA| + 4 + 2 * C4) + (2 * |CL| + 2 * C4) * (R : ℝ) ^ 2 + C4 + 2
-  have hX0 : 0 ≤ X0 := by simp only [X0]; have := abs_nonneg C₂; have := abs_nonneg CA; have := abs_nonneg CL; positivity
+  have hX0 : 0 ≤ X0 := by simp only [X0]; positivity
   set Lx : ℝ := X0 / (κ * (th R / 20))
   have hk0 : 0 < κ * (th R / 20) := by positivity
   have hLx0 : 0 ≤ Lx := div_nonneg hX0 hk0.le

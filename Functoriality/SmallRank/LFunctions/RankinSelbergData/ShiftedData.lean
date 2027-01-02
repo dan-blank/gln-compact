@@ -187,8 +187,7 @@ theorem padNice (glob : Glob) (hS : RankinSelbergTheory.Sha) (hP : RankinSelberg
     simp only [e]
     exact fe _
   · exact (e4 w).1.comp (dsub _).continuous
-  · have hv' := hv
-    have hg := ((paddingConverseDatum T.S A).gen v hv).1 _ (Multiset.mem_singleton_self _)
+  · have hg := ((paddingConverseDatum T.S A).gen v hv).1 _ (Multiset.mem_singleton_self _)
     obtain ⟨q1, q2, q3⟩ := loc_eq hS τ pos J v _ hg.2 (hL v hv _ (Multiset.mem_singleton_self _))
     simp only [paddingConverseDatum, Multiset.map_singleton, Multiset.prod_singleton, placesOver_refl₅, Finset.prod_singleton, one_mul]
     rw [q1, q2, q3]

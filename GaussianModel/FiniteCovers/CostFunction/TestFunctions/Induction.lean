@@ -50,8 +50,7 @@ theorem exists_exponent (d : ℝ) (K : ℕ) : ∃ A : ℕ, ∀ δ ∈ Ioc (0 : �
   have u : 2 ^ j ≤ δ⁻¹ ^ j := by grw [← two_le_inv m]
   refine ⟨δ ^ (j + 1), ⟨by positivity, (pow_le_of_le_one p.le (by linarith [m.2]) (by simp)).trans m.2⟩, ?_, ?_⟩
   · grw [← mul_assoc, h.1, u, pow_succ, inv_pow, inv_mul_cancel_left₀ (by positivity)]
-  · have := Real.log_natCast_nonneg n
-    grw [← l, ← pow_mul, ← pow_mul, ← mul_assoc (j + 1), pow_add δ⁻¹, mul_assoc (δ⁻¹ ^ _), inv_pow, mul_inv_cancel_left₀ (by positivity), ← u, ← h.2, Real.logb,
+  · grw [← l, ← pow_mul, ← pow_mul, ← mul_assoc (j + 1), pow_add δ⁻¹, mul_assoc (δ⁻¹ ^ _), inv_pow, mul_inv_cancel_left₀ (by positivity), ← u, ← h.2, Real.logb,
       ← (by linarith [Real.log_two_gt_d9] : 1 / 2 ≤ Real.log 2)]
     exact le_of_eq (by ring)
 

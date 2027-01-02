@@ -157,7 +157,7 @@ theorem isGaugeBounded_dualWhittaker {b : Bool} {W : G K (n + 1) → ℂ} (hW : 
     rw [dualWhittaker_mul]
     refine h2.trans ?_
     have l0 : 0 ≤ hI (LongWeylElement₂ K (n + 1) * iT g) := by
-      simp only [hI]; have := norm_nonneg (0 : ℝ); unfold nI; positivity
+      simp only [hI]; unfold nI; positivity
     calc C * hI (LongWeylElement₂ K (n + 1) * iT g) ^ B ≤ |C| * hI (LongWeylElement₂ K (n + 1) * iT g) ^ B := by
           gcongr; exact le_abs_self C
       _ ≤ |C| * hI g ^ B := by gcongr; exact archimedeanHeight_antidiagonal_invTranspose_le g
@@ -282,7 +282,6 @@ theorem LK_of_Gb_of_le {W : LocalGL₆ (n + 1) v → ℂ} (hZ : ∀ (z : (Fv K v
   intro k hk t ht e
   obtain ⟨μ, k₀, hk₀, rfl, hr⟩ := diag_split ht
   have q1 : 1 ≤ qv v := (SymplecticTransfer.one_lt_residueCard₇ v).le
-  have q0 : 0 < qv v := SymplecticTransfer.residueCard_pos₃ v
   let m := μ (Fin.last n)
   let μ' : Fin (n + 1) → ℤ := fun a => μ a - m
   have sc : tμ (n + 1) v μ' = GeneralLinearGroup.scalar _ (SymplecticTransfer.unif v ^ (-m)) * tμ (n + 1) v μ := by

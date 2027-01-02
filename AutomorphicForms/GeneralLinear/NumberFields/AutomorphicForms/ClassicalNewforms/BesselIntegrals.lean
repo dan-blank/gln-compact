@@ -19,9 +19,7 @@ lemma int_inv_cosh : Integrable fun u : ℝ => (Real.cosh u)⁻¹ := by
 
 lemma integrable_exp_neg_cosh_mul_cosh_pow {h : ℝ} (hh : 0 < h) (j : ℕ) : Integrable fun u : ℝ => Real.exp (-h * Real.cosh u) * Real.cosh u ^ j := by
   refine (int_inv_cosh.const_mul ((j + 1).factorial / h ^ (j + 1))).mono' (by fun_prop) (.of_forall fun u => ?_)
-  have c := Real.cosh_pos u
   have := Real.pow_div_factorial_le_exp (h * Real.cosh u) (by positivity) (j + 1)
-  have f : (0 : ℝ) < (j + 1).factorial := by positivity
   rw [Real.norm_of_nonneg (by positivity), neg_mul, Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos _)]
   refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_right this (by positivity))
   field_simp; ring
@@ -46,7 +44,6 @@ lemma int_E (hw : 0 < w.re) {g : ℝ → ℝ} (c : Continuous g) (hg : ∀ u, |g
   exact ((integrable_exp_neg_cosh_mul_cosh_pow (h := 2 * π * w.re) (by positivity) j).const_mul _).mono' (by fun_prop) (.of_forall fun u => norm_le j w (hg u) _ le_rfl)
 
 lemma abs_cc (u : ℝ) : |Real.cosh u ^ j * Real.cos (t * u)| ≤ Real.cosh u ^ j := by
-  have := Real.cosh_pos u
   rw [abs_mul, abs_of_pos (by positivity)]
   exact mul_le_of_le_one_right (by positivity) (Real.abs_cos_le_one _)
 
@@ -67,7 +64,6 @@ lemma K_deriv (hw : 0 < w.re) : HasDerivAt (K t j) (-2 * π * K t (j + 1) w) w :
   · rwa [integral_const_mul] at this
   · rw [norm_mul]
     refine mul_le_mul_of_nonneg_left ((norm_le (j + 1) z (abs_cc t _ u) _ hz.le).trans ?_) (norm_nonneg _)
-    have := Real.cosh_pos u
     refine mul_le_of_le_one_left (by positivity) (Real.exp_le_one_iff.2 ?_)
     have := mul_pos Real.pi_pos (sub_pos.2 hz)
     nlinarith
@@ -100,7 +96,6 @@ lemma K_real {y : ℝ} (hy : 0 < y) : HasDerivAt (fun y : ℝ => K t j y) (-2 * 
 
 lemma sqrt_deriv {y : ℝ} (hy : 0 < y) : HasDerivAt (fun y : ℝ => (√y : ℂ)) (√y / (2 * y)) y := by
   convert (Real.hasDerivAt_sqrt hy.ne').ofReal_comp using 1
-  have := Real.sqrt_pos.2 hy
   norm_cast; field_simp; exact Real.sq_sqrt hy.le
 
 lemma whittaker : Maass.Automorphic.Series.Whittaker (1 / 4 + (t : ℂ) ^ 2) 1 ((ArchimedeanType.maass t).W ·) := by

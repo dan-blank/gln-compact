@@ -220,7 +220,6 @@ theorem subsingleton_functions_bot : Subsingleton (Γ(Y, (⊥ : Y.Opens)) : Type
   let e := hT.uniqueUpToIso CommRingCat.punitIsTerminal
   refine ⟨fun a b => ?_⟩
   have h1 : ∀ x : Γ(Y, (⊥ : Y.Opens)), e.inv.hom (e.hom.hom x) = x := fun x => by
-    have := congrArg (fun φ => (ConcreteCategory.hom φ) x) e.hom_inv_id
     simp
   rw [← h1 a, ← h1 b, Subsingleton.elim (e.hom.hom a) (e.hom.hom b)]
 

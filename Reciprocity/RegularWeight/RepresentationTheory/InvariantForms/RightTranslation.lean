@@ -789,7 +789,6 @@ theorem cancel1 (hs : SemisimpleNormalFormStatements.SSr r) {W T W' T' : Submodu
   have hS : W.map φ ⊔ T.map φ = W' ⊔ T' := by rw [← Submodule.map_sup, hφ.1]
   have hd : W.map φ ⊓ T.map φ = ⊥ := InvariantSubspaceImage.map_disj r hφ le_sup_left le_sup_right h1
   have iW'' : InvariantFormCancellation.Inv r (W.map φ) := InvariantSubspaceImage.inv_map r hφ le_sup_left hWi
-  have iT'' : InvariantFormCancellation.Inv r (T.map φ) := InvariantSubspaceImage.inv_map r hφ le_sup_right hT
   suffices key : ∃ π, InvariantFormCancellation.IsoOn r (T.map φ) T' π by
     obtain ⟨π, hπ⟩ := key
     exact ⟨_, InvariantSubspaceIso.iso_comp r iT hπ⟩
@@ -939,7 +938,6 @@ theorem indep {X : Matrix (Fin n) (Fin n) k} (hX : Xᵀ = X) {S V V' T : Submodu
     obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.1 hab
     rw [form_add, form_add, h1 a ha, h2 b hb, h3 c hc, add_zero, add_zero]
   have hVS : V ≤ S := hsup ▸ le_sup_left.trans le_sup_left
-  have hV'S : V' ≤ S := hsup ▸ le_sup_right.trans le_sup_left
   have hTS : T ≤ S := hsup ▸ le_sup_right
   constructor
   · rw [eq_bot_iff]

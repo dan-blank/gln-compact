@@ -34,7 +34,6 @@ theorem gen_not_pt (L : IntermediateField K Ω) (P : C.CurvePlace₂) (hg : ∀ 
     ¬ C.IsRationalPointOver L P := by
   rintro ⟨⟨t, htL, ht⟩, -⟩
   have h0 := B.Voc_unif_ne_zero P ht
-  have t0 : t ≠ 0 := fun h => h0 (by simp [h])
   have hinv := (P.1.valuation_le_one_iff _).2 (hg t⁻¹ (inv_mem htL))
   rw [map_inv₀, inv_le_one₀ (zero_lt_iff.2 h0)] at hinv
   exact absurd ht.1 (not_lt.2 hinv)

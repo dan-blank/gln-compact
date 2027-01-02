@@ -74,10 +74,6 @@ theorem exists_derivation {A R : Type} [CommRing A] [CommRing R] [IsLocalRing R]
       ((m ^ k).mul_mem_left (h (ξ s * s' + s * ξ s')) (le hb))
     convert this using 1
     simp only [map_sub, map_mul, map_add, Derivation.map_sub, Derivation.map_add, Derivation.leibniz, smul_eq_mul]; ring
-  have D1 : D 1 = 0 := by
-    refine (uniq fun k => ?_).symm
-    obtain ⟨s, hs, -⟩ := dense 1 0
-    exact ⟨s, hs, s, by simp, by simp⟩
   refine ⟨.mk' (AddMonoidHom.mk' D addD).toIntLinearMap fun r r' => ?_, fun x => ?_⟩
   · show D (r * r') = r • D r' + r' • D r
     refine (uniq fun k => ?_).symm

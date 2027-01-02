@@ -169,7 +169,6 @@ theorem le_of_truncatedSum {θ : ℝ} (hD : 1 ≤ (D : ℝ)) (hθ₀ : 0 ≤ θ)
     (hcont : Continuous u) (hF : ∀ c > 0, ∀ x ∈ W.thick, ∀ y ∈ W.thick,
       truncatedSum W u c (W.proj x) - truncatedSum W u c (W.proj y) ≤ θ * c)
     (hx : x ∈ W.thick) (hy : y ∈ W.thick) : u x ≤ (1 + (D : ℝ)⁻¹) * u y := by
-  have hD₀ : (0 : ℝ) < D := by linarith
   obtain ⟨h, hh, hy₀⟩ : ∃ h > 0, u y = 2 * D * (D + 1) * h :=
     ⟨u y / (2 * D * (D + 1)), by positivity, by field_simp⟩
   have hstep : 2 * (D + 1) * h = (D : ℝ)⁻¹ * u y := by rw [hy₀]; field_simp

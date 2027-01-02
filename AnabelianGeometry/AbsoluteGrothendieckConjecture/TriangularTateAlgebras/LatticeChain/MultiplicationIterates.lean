@@ -181,7 +181,7 @@ theorem iteratedMulPVanishesModMaximal_holds : IteratedMulPVanishesModMaximal p 
         fun i => by rw [constantCoeff_subst_of_zero h0, hPc], fun i => IsRed.subst h0 h1 (hPr i),
         fun i hi => ?_, fun i => ?_⟩
       · beta_reduce
-        rw [bind_eq_C_constantCoeff_of_supported (hPl i) fun l (hl : l < i) => h2 l (by have : (l : ℕ) < i := hl; omega),
+        rw [bind_eq_C_constantCoeff_of_supported (hPl i) fun l (hl : l < i) => h2 l (by omega),
           hP0, map_zero]
       · rw [subst_comp_subst_apply (hasSubst_of_constantCoeff_zero h0) sZ, pow_succ,
           ← scale_scale₂, ← m_subst hZ hL hF p i, scale, subst_comp_subst_apply sZ (hasSubst_C_mul_X₂ _)]

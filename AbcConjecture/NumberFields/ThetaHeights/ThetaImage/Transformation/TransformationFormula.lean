@@ -101,7 +101,6 @@ private theorem characteristicAction_spec (γ : Matrix (Fin g ⊕ Fin g) (Fin g 
   set V := characteristicMatrix γ *ᵥ characteristicVector c +
     ((2 * t / 2 : ℕ) : ℤ) • characteristicShift γ with hV
   have hres := characteristicVector_vectorCharacteristic hM V
-  have hMc : ((2 * t : ℕ) : ℂ) ≠ 0 := by exact_mod_cast hM.ne'
   refine ⟨fun j => V (Sum.inl j) / (2 * t : ℕ), fun j => V (Sum.inr j) / (2 * t : ℕ), ?_, ?_⟩
   · ext j
     have h1 : (((characteristicAction γ hM c).1 j : ℕ) : ℤ) = V (Sum.inl j) % (2 * t : ℕ) :=

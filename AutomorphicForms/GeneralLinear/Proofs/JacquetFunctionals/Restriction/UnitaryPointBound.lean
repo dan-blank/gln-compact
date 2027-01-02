@@ -79,7 +79,6 @@ theorem step (N : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ G : GL (Fin (n + 1)) 𝕜 
     set c : ℝ := ∑ q : Fin n × Fin n × Bool, ‖li (single q.1 q.2.1 (if q.2.2 then (RCLike.I : 𝕜) else 1)) (md' (𝕜 := 𝕜) (n := n) (-1 / 2)) 1‖ with hc
     have hc0 : 0 ≤ c := Finset.sum_nonneg fun _ _ => norm_nonneg _
     set K : ℝ := (Fintype.card (Fin (n + 1) × Fin (n + 1) × Bool) : ℝ) with hK
-    have hK0 : 0 ≤ K := Nat.cast_nonneg _
     set η : ℝ := ((n + 1 : ℕ) : ℝ) * (((n + 1 : ℕ) : ℝ) * (1 * 1) * 1) with hη
     have hη0 : 0 ≤ η := by positivity
     refine ⟨C + c * C + K * (η * C), by positivity, fun G hG B hB o ho w hw x hx => ?_⟩

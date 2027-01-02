@@ -270,14 +270,12 @@ theorem exists_poly {γ : 𝒵 →ₜ* GalQ} (M : Motives.Conductors.Matches γ 
   have E1 := Motives.Arithmetic.one_le_genus E
   have big : 2 * x ≤ Λ.E := by nlinarith
   have big' : C * Motives.genus E + 4 ≤ Λ.E := by nlinarith
-  have g0 : 0 ≤ C * Motives.genus E := by positivity
   refine ⟨by linarith, by linarith, fun r hr => ?_, by linarith⟩
   have r0 := hr.1
   obtain ⟨B⟩ := bump (r / 2) ⟨by positivity, by linarith [hr.2]⟩
   refine seed π₀ E Λ π lev r hr _ _ B ?_
   have ey : Λ.E ≤ Λ.E / r := le_div_self (by linarith) r0 hr.2
   have : x / (r / 2) ≤ Λ.E / r := by rw [div_div_eq_mul_div]; gcongr; linarith
-  have x0 : 0 ≤ x / (r / 2) := by positivity
   generalize Λ.E / r = y at *
   have one : 1 ≤ y ^ n := one_le_pow₀ (by linarith)
   calc _ ≤ y ^ n * (y ^ n + C * Motives.genus E + 3) := by gcongr

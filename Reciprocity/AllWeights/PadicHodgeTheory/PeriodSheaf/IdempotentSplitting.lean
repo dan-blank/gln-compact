@@ -73,7 +73,6 @@ theorem bijective_away {A A' P P' : Type} [CommRing A] [CommRing A'] [CommRing P
     Function.Bijective (G.prod (Ideal.Quotient.mk (Ideal.span {algebraMap A P ε}))) := by
   obtain ⟨h₁, h₀⟩ := of_ker u hε ker
   have hu : IsUnit (algebraMap A P w) := IsLocalization.Away.algebraMap_isUnit w
-  have hu' : IsUnit (algebraMap A' P' w') := IsLocalization.Away.algebraMap_isUnit w'
   refine bijective_prod G (hε.map _) (fun z => ?_) (by rw [hG, h₁, map_one]) (fun x hx => ?_)
   · obtain ⟨n, b, hb⟩ := IsLocalization.Away.surj w' z
     obtain ⟨a, rfl⟩ := surj b

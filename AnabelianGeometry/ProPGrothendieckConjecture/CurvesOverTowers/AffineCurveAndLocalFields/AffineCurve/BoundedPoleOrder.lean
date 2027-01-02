@@ -95,7 +95,6 @@ theorem a2_tW (M : ℕ) (x : QuadraticArtinSchreierPoint p) : a2_th x (a2_W p M)
   rw [this]
   exact neg_mem (Ideal.pow_le_pow_right (Nat.lt_pow_self (Fact.out : p.Prime).one_lt).le (Ideal.pow_mem_pow (a2_m.2 (by simp [hy, evalAtPoint_second_coordinate])) _))
 theorem a2_K (p2 : p ≠ 2) (M : ℕ) (g : Rb p) : ∃ c : Fin M → Rb p, (a1_d g ≤ M → ∀ j, a1_d (c j) ≤ (2 * p + 2) * M) ∧ ∀ x, a2_e M x (fun j => a2_ev x (c j)) = Ideal.Quotient.mk _ g := by
-  have hp : p.Prime := Fact.out
   obtain ⟨u, v, rfl⟩ := exists_eq_aeval_add_aeval_mul₂ g
   let W := a2_W p M
   have dS : a1_d (a1_S : Rb p) ≤ p := by simpa using (poleOrder_aeval_add_le_iff p2 0 1 p).2 (by simp)

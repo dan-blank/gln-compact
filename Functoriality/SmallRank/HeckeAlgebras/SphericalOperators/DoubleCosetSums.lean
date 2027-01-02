@@ -68,8 +68,6 @@ theorem sum_left (g t : G) (ht : t ∈ U) (ψ : G → ℂ) (hψ : ∀ x, ∀ k �
     exact ⟨t⁻¹ * u, mul_mem (inv_mem ht) hu, by rw [QuotientGroup.eq, e]; simpa [mul_assoc] using hv⟩
 theorem sum_central (g z : G) (hz : ∀ x, z * x = x * z) (ψ : G → ℂ) (hψ : ∀ x, ∀ k ∈ U, ψ (x * k) = ψ x) :
     ∑ᶠ c ∈ UnitaryTraceComparison.dc U g, ψ (z * c.out) = ∑ᶠ c ∈ UnitaryTraceComparison.dc U (z * g), ψ c.out := by
-  have hz' : ∀ x, z⁻¹ * x = x * z⁻¹ := fun x => by
-    rw [inv_mul_eq_iff_eq_mul, ← mul_assoc, hz, mul_assoc]; simp
   refine sum_map (z * ·) (z⁻¹ * ·) (fun x k hk => ⟨k, hk, by simp [mul_assoc]⟩) (fun x k hk => ⟨k, hk, by simp [mul_assoc]⟩)
     (fun x => ⟨1, one_mem _, by simp⟩) (fun x => ⟨1, one_mem _, by simp⟩) ?_ ?_ ψ hψ
   · intro c hc
@@ -738,7 +736,6 @@ theorem fib_sum (hb : BiInv (Kw w (a + b)) f) (hκ : ∀ c, κc c ∈ Kw w (a + 
     rw [hcc c, unipotentIntegral_mul_maximalCompact hb _ _ _ (hκ c), Ph_gB_eq_mul_flat f x y _ hB, b₁, b₂, ← mul_assoc, ← mul_assoc, flat_K hb _ _ a₁ a₂]
   rw [Finset.sum_congr rfl each, Finset.sum_const, nsmul_eq_mul, ← mul_assoc]
   congr 1
-  have hq : (qv w : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (SymplecticTransfer.residueCard_ne_zero₄ w)
   have h2 : (F.card : ℂ) = ((qv w ^ (((a : ℤ) - i) * j) : ℝ) : ℂ) := by
     rw [← hcard]; simp
   rw [h2, ← Complex.ofReal_mul, ← zpow_add₀ (SymplecticTransfer.residueCard_ne_zero₄ w), ← Complex.ofReal_pow, ← Complex.ofReal_inv, ← zpow_natCast, ← zpow_neg]

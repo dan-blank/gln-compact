@@ -143,7 +143,7 @@ theorem sg_eq_iff_mem_leviIntegralPreimage (u : Fin a → Fin b → Fv E w) {r r
   obtain ⟨k1, k2⟩ := hr
   obtain ⟨k3, k4⟩ := hr'
   simp only at k1 k2 k3 k4
-  have i1 := SymplecticTransfer.mem_integralGLSubgroup.1 k1; have i2 := SymplecticTransfer.mem_integralGLSubgroup.1 k2; have i3 := SymplecticTransfer.mem_integralGLSubgroup.1 k3; have i4 := SymplecticTransfer.mem_integralGLSubgroup.1 k4
+  have i1 := SymplecticTransfer.mem_integralGLSubgroup.1 k1; have i4 := SymplecticTransfer.mem_integralGLSubgroup.1 k4
   set U := (Matrix.of u : Matrix (Fin a) (Fin b) (Fv E w)) with hU
   have hss : (s⁻¹).val * s.val = 1 := Units.inv_mul s
   have hss' : s.val * (s⁻¹).val = 1 := Units.mul_inv s

@@ -61,7 +61,7 @@ theorem dist_inf_mark_sections_le (m : T ∈ v.frames) (a : v.dom T A) (p : 0 < 
 def genericExcess₂ (A X : Ω.Sub ι) : ℝ := ⨆ y, exc (v.val y A) X
 
 theorem tendsto_farExc (a : v.field A) (X) : Tendsto (fun y => exc (v.val y A) X) (far G P) (𝓝 (v.genericExcess₂ A X)) := Values.tendsto_farExc v a X
-theorem excess_le_genericExcess (a : v.field A) (X y) : exc (v.val y A) X ≤ v.genericExcess₂ A X := have := a; Values.excess_le_supremumExcess v A X y
+theorem excess_le_genericExcess (a : v.field A) (X y) : exc (v.val y A) X ≤ v.genericExcess₂ A X := Values.excess_le_supremumExcess v A X y
 theorem exists_sample (a : v.field A) (p : 0 < ε) {q : P → Prop} (h : ∃ᶠ y in far G P, q y) : ∃ s : Finset P, s.Nonempty ∧ (∀ y ∈ s, q y) ∧
     ∀ X, v.genericExcess₂ A X - ε ≤ (∑ y ∈ s, exc (v.val y A) X) / s.card := Values.exists_sample v a p h
 

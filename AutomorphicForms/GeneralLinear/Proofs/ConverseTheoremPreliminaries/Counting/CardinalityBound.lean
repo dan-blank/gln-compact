@@ -45,7 +45,6 @@ theorem main : St_base → SliceMeasureIntegration → St_cnt → IntegralOverTr
   obtain ⟨R, hR⟩ := hK.exists_bound_of_continuousOn hom.1.continuousOn
   obtain ⟨R', hR'⟩ : ∃ R', R' = max R 0 := ⟨_, rfl⟩
   have RR : R ≤ R' := hR' ▸ le_max_left _ _
-  have R0 : 0 ≤ R' := hR' ▸ le_max_right _ _
   refine ⟨2 * R' * C0, r, fun x B hB hx f hf hinv hZ => ?_⟩
   obtain ⟨s, hcard, hs⟩ := hC x B hB hx
   obtain ⟨t, ht⟩ : ∃ t : G k m, t = dg fun i => zr k (x i) := ⟨_, rfl⟩

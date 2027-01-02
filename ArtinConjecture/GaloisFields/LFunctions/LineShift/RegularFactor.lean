@@ -68,7 +68,7 @@ lemma analyticAt_weight_inl (hAx : W.Ax c) (N : Num W c i) (hχ : Differentiable
     (s₀ : ℂ) (hs : InR W c i s₀) : AnalyticAt ℂ (fun s => wt W c i (.inl β, s)) s₀ := by
   have h1 : 0 < s₀.re := lt_of_lt_of_le N.io hs.1
   have h2 : s₀.re ≤ 2 * c.y := by
-    unfold Consts.y; have := hs.2.1; have := N.d2i; have := N.iotaAuxiliary; have := N.io; linarith
+    unfold Consts.y; have := hs.2.1; have := N.d2i; have := N.iotaAuxiliary; linarith
   exact (hAx.a5.ωhol i β hβ s₀ ⟨h1, h2⟩).mul (hχ.analyticAt s₀)
 
 lemma L0_strip (F : Fix W c i M π S mt bb π0 z0) (t : OtherUnmatchedIndex bb → ℝ) (ht : t ∈ Box' W c i π bb) :

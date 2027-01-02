@@ -147,7 +147,6 @@ theorem form_eq_zero_of_eigen_weights_sum_ne_one (hyp : MarkedGaloisHypotheses p
     unfold intersectionFormCp
     rw [hs, map_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    have hσσ : (σ0 : padicInertiaSubgroup p) = σ := rfl
     have q : ∀ u : (⊤ : Subgroup F), T ψ u = cyclotomicCharPow p σ k * σ • ψ u := fun u =>
       hψ.2 σ0 hσH u (Subgroup.mem_top _)
     have q' : ∀ u : (⊤ : Subgroup F), T ψ' u = cyclotomicCharPow p σ k' * σ • ψ' u := fun u =>

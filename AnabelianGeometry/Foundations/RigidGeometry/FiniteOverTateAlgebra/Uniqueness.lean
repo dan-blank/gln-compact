@@ -112,7 +112,6 @@ theorem independentOverTateAlgebra_of (hM1 : M1) : IndependentOverTateAlgebra :=
   have hl0 : (l : Ω) ≠ 0 := fun h => by
     have h3 := norm_prime_padicComplex_eq_inv₂ (l := l)
     rw [← hjl, h, map_zero, norm_zero] at h3
-    have h4 : (0 : ℝ) < (l : ℝ)⁻¹ := by positivity
     linarith
   have hlO : (l : Ω) ∈ b.O := (b.ok.2.2.1 _).2 (by rw [hjl, norm_prime_padicComplex_eq_inv₂]; exact hε1.le)
   have hred : ∀ i, M.red i A = 0 := by

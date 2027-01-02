@@ -14,7 +14,6 @@ theorem free_quotient_map_horizontal_atEveryPrime (p : ℕ) [Fact p.Prime] : Abs
   obtain ⟨U1, hU1, hU1k⟩ := hSt
   have hA : isJointlyContinuousAction p X.H0 X.F X.ρ := X.hyp.1.2.2.2.2.1
   have hp3 : 2 ≤ p := by
-    have h2 := (Fact.out : p.Prime).two_le
     have hne : 2 ≤ p := X.hyp.1.1
     omega
   have hab := hP.2.2.1

@@ -40,9 +40,7 @@ theorem exists_functionDivisor_eq_sub_canonical [IsAlgClosed ka] (hF : B.IsFunFi
   have hd0 : (0 : B.HDiv ka K).deg = 0 := by simp [deg_eq_sum_of_forall_deg_eq_one hdeg]
   rw [hd0] at r0
   rw [hE, hEd] at rE
-  have hKd : KK.deg = 2 * (g : ℤ) - 2 := by push_cast at r0 rK ⊢; linarith
   have hpos : 0 < Module.finrank ka (B.LSp (KK - E)) := by
-    have : (Module.finrank ka (B.LSp (KK - E)) : ℤ) = 1 := by push_cast at rE ⊢; linarith
     omega
   haveI := (hg.1 (KK - E)).1
   obtain ⟨x, hx⟩ := Module.finrank_pos_iff_exists_ne_zero.mp hpos

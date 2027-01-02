@@ -31,7 +31,6 @@ instance : IsProbabilityMeasure (ν 1) := isProbabilityMeasure_iff_real.2 (by si
 theorem power (h : HasHalfIntegralWeights (p : ℕ) β) (k : ℕ) : ∫ c, (β.map (sp (p : ℕ) k c)).sum ∂ν (((p : ℕ) : ℝ) ^ (-(k : ℝ) / 2)) = (β.map (· ^ k)).sum := by
   have p1 : (1 : ℝ) < (p : ℕ) := by exact_mod_cast p.2.one_lt
   have e : ∀ f : ℂ → ℂ, (β.map f).sum = ∑ z : β, f z := fun f => by rw [← Multiset.map_univ]; rfl
-  have := continuous_spinChar
   simp only [e, sp]
   rw [integral_finsetSum _ fun _ _ => Continuous.integrable_of_hasCompactSupport (by fun_prop) (.of_compactSpace _)]
   refine Finset.sum_congr rfl fun z _ => ?_

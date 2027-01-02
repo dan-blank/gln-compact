@@ -53,9 +53,6 @@ theorem rootMonomial_orthonormal_over_root_field (S : gaussFieldSetting p CC) {r
   set ev := MvPolynomial.eval₂ S.C'.subtype (fun i => r i m) with hev
   set DD := ∏ b, D b with hDD
   set A' := fun b => A b * ∏ b' ∈ Finset.univ.erase b, D b' with hA'
-  have hDD0 : ev DD ≠ 0 := by
-    rw [hDD, hev, MvPolynomial.eval₂_prod]
-    exact Finset.prod_ne_zero_iff.2 (fun b _ => hD b)
   have hv' : ∀ b, v b = ev (A' b) / ev DD := by
     intro b
     have hE : ev (∏ b' ∈ Finset.univ.erase b, D b') ≠ 0 := by

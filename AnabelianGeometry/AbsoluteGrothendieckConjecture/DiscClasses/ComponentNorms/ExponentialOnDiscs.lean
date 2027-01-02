@@ -40,7 +40,6 @@ theorem exists_p_pow_norm_lt_expConvergenceRadius {β : Fin (m + 1) → (Fin h �
     Finset.single_le_sum (f := r) (fun j _ => hr j) (Finset.mem_univ i)
   have hR0 : 0 ≤ R := Finset.sum_nonneg fun j _ => hr j
   set C' := max C 0
-  have hC0 : 0 ≤ C' := le_max_right _ _
   have hq0 : (0 : ℝ) ≤ (p : ℝ)⁻¹ := by positivity
   have hq1 : (p : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (by exact_mod_cast hp.out.one_lt)
   have hD : 0 < R * C' + 1 := by positivity

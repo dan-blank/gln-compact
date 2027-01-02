@@ -150,7 +150,7 @@ theorem FrobeniusLineData.hasFarBound [NeZero n] (ρ : FrobeniusLineData w n) (s
     with s edge main ⟨up, s1, large⟩
   generalize (s : ℝ) = s at *
   have r0 : 0 < primeClassSize w s := by unfold primeClassSize; positivity
-  have r1 := one_le_pow_mul_primeClassSize (w := w) s1 (e₁ + e₃); have z0 : 0 ≤ C.fast ∘ w.σ := w.grid.first.1
+  have z0 : 0 ≤ C.fast ∘ w.σ := w.grid.first.1
   obtain ⟨M, base, M0, near⟩ := (exists_outer C.classes).choose_spec.2
   have each := flat_plain (w := w) s
   choose f raw using raws s

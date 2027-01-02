@@ -153,7 +153,6 @@ theorem gapS {H : Type} [Group H] (s : H →* ℤ_[p]ˣ) (g : H) (c : ℕ) (h : 
     intro hc; apply h
     have := (PadicInt.norm_le_pow_iff_le_valuation w w0 (c + 1)).2 hc
     rw [inv_pow, ← zpow_natCast, ← zpow_neg]; exact this
-  have hc : w.valuation ≤ c := by omega
   rw [PadicInt.norm_eq_zpow_neg_valuation w0, inv_pow, ← zpow_natCast, ← zpow_neg]
   apply zpow_le_zpow_right₀ hp.le
   omega

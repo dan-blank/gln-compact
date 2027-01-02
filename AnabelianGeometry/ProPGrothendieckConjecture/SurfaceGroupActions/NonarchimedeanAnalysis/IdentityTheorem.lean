@@ -87,9 +87,7 @@ private lemma id_main (hw : ∃ w : C, 0 < ‖w‖ ∧ ‖w‖ < 1) {W : Set C} 
       ring
     · obtain ⟨M, hM⟩ := hc.1
       obtain ⟨K, K0, hK⟩ := id_bd h l
-      have cp : 0 < ‖c‖ := norm_pos_iff.2 c0
       set ρ := ‖c‖ / 2 / (|M| + 1) with hρ
-      have ρ0 : 0 < ρ := by positivity
       obtain ⟨Z, hZ⟩ := ih (S \ {z}) b (min (δ * ρ) (‖c‖ / 2 / K)) d1 (isBoundedApproximableOn_mono ha sub) (isBoundedApproximableOn_mono hb sub) (by positivity) fun t m => by
         rcases le_total ρ ‖t - z‖ with o | o
         · exact (mul_le_mul_of_nonneg_right (min_le_left _ _) (id_nn l t)).trans (far ρ t (sub m) o)

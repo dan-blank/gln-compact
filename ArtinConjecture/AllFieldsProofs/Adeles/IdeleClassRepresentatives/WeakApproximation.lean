@@ -103,7 +103,6 @@ lemma exists_rep {S : Set (FinitePlaceType K)} (hS : S.Finite) {m : K} (hm : m �
     · have := (hc w hw).1
       simp [hk0] at this
   let kU : Kˣ := Units.mk0 k hk0
-  have hyv : ∀ w, y.val w * (y⁻¹).val w = 1 := fun w => congrArg (fun x : FiniteAdeles₆ K => x w) y.mul_inv
   let t : ∀ w : FinitePlaceType K, w.adicCompletion K := fun w => if w ∈ S then ((princ K kU * y)⁻¹).val w else 1
   let t' : ∀ w : FinitePlaceType K, w.adicCompletion K := fun w => if w ∈ S then (princ K kU * y).val w else 1
   have hev : ∀ s : ∀ w : FinitePlaceType K, w.adicCompletion K, (∀ w, w ∉ S → s w = 1) →

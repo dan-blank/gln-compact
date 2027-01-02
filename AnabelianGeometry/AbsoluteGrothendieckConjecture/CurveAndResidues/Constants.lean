@@ -157,7 +157,7 @@ theorem const_iter {L : Type*} [Field L] [CharZero L] (k : Subfield L) {n : ℕ}
       · refine (Subfield.closure_le.mpr ?_) hzm
         rintro w (hw | ⟨l, hl, rfl⟩)
         · exact Subfield.subset_closure (Or.inl hw)
-        · exact Subfield.subset_closure (Or.inr ⟨l, by have := l.2; omega, rfl⟩)
+        · exact Subfield.subset_closure (Or.inr ⟨l, by omega, rfl⟩)
   apply key n
   refine (Subfield.closure_le.mpr ?_) hz
   rintro w (hw | ⟨l, rfl⟩)

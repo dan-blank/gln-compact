@@ -1364,10 +1364,6 @@ theorem core [Module.Finite R E] (I : Ideal R) (hI : I ≤ 𝔪) (hIN : ∃ N : 
 
   obtain ⟨N, hN⟩ := hIN
   have hm : 𝔪 ≠ ⊤ := (IsLocalRing.maximalIdeal.isMaximal R).ne_top
-  have hN1 : N ≠ 0 := by
-    rintro rfl
-    rw [pow_zero, Ideal.one_eq_top, top_le_iff] at hN
-    exact hm (top_le_iff.mp (hN ▸ hI))
 
   have h𝔞m : 𝔞 ≤ 𝔪 := by
     intro a ha

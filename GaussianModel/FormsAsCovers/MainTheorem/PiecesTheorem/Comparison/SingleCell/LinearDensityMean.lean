@@ -75,7 +75,7 @@ theorem eventually_linear [Summit.Generic.HasStandard (Y.all.axes H)] {W : ℕ �
       ∃ T : Summit.Strong.Rounded Y (h + twists 0 z z' (v, v + p, v)) (4 * ⌈l⁻¹⌉₊ * (η / boxSumErrorCostConstant d (Summit.Generic.reach d) / r)) ω,
         Mirrors T c (part Q.upper) (part Q.lower) (b + o) ∧ |p * v * μ n i (cut n * lin n T.chi) - D.t (Q₀ i)| ≤ Summit.Generic.Scale.slack d * η + ε := by
   have levels := (C 0).levels
-  have l0 := f.legs.1.1; have s0 := (levels.bounds f).2.1; have := flawCostConstant_pos (d := d) (twistCount d)
+  have l0 := f.legs.1.1; have := flawCostConstant_pos (d := d) (twistCount d)
   have := Transport.cost_twist_constant_pos d (Summit.Generic.reach d); have := Transport.cost_twist_constant_pos d 1; have := splitCostConstant_nonneg (r := d)
   have e0 : 0 < boxSumErrorCostConstant d (Summit.Generic.reach d) := by unfold boxSumErrorCostConstant; positivity
   have : 0 ≤ boxSumConstantCost d := by unfold boxSumConstantCost; positivity

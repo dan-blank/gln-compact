@@ -77,7 +77,6 @@ theorem dyadicSliceSum : DyadicSumOverSlices := by
       calc a i = (S j).indicator a i := (Set.indicator_of_mem hj a).symm
         _ ≤ ∑' j', (S j').indicator a i := ENNReal.le_tsum (f := fun j' => (S j').indicator a i) j
   set K : ℝ := A ^ 2 * Lv ^ (2 * O) * max 1 a0 ^ (2 * O) * a0⁻¹ ^ M * 2 ^ (2 * O) with hK
-  have hK0 : 0 ≤ K := by positivity
   have h2 : ∀ j : ℕ, ∑' i, (S j).indicator a i ≤ ENNReal.ofReal (K * (1 / 2) ^ j) := by
     intro j
     set x : ℝ := max 1 (2 ^ (j + 1) * a0) with hx

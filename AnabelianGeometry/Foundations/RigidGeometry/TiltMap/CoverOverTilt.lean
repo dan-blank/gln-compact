@@ -46,7 +46,6 @@ theorem exists_cover_of_lift_over_tilt (hL0 : L0) (hL2 : L2) {X : ModelInDiscsAt
   have hla : CB.ι E.la = algebraMap κ B a := by
     rw [hCι, U.xt.2.2.1 E.la, ← hc₀j, U.xt.2.1 c₀, hc₀r]
   obtain ⟨hn1, hn2, h2n⟩ := norm_la_and_sub_one_and_two_eq_one E
-  have hOk : IsLegendreParameter a := E.ok.2.1.1
   refine ⟨KB, iKB, CB, hCι, hla, ?_, ?_, ?_⟩
   · have e1 : ((2 : b.O) : Ω) = 2 := by norm_cast
     have e2 : b.r (2 : b.O) = 2 := map_ofNat b.r 2

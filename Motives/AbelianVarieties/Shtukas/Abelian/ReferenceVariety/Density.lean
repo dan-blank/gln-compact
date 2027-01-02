@@ -61,7 +61,6 @@ theorem Thin.rare (h : Thin A) {I : Index} {x : I → ℝ} (t : Tendsto x I.𝒰
   refine Tendsto.comp (g := fun x => ∑ q ∈ Galois.window ∅ x with q ∈ A, log q / q) (tendsto_order.2 ⟨fun a lt =>
     .of_forall fun _ => lt.trans_le (sum_nonneg fun q _ => div_nonneg (log_natCast_nonneg q) q.cast_nonneg), fun ε pos => ?_⟩) t
   have two : Tendsto (fun x : ℝ => exp (1 / 2) * x) atTop atTop := tendsto_id.const_mul_atTop (exp_pos _)
-  have l4 : 0 < log 4 := log_pos (by norm_num)
   filter_upwards [two.eventually (Chebyshev.eventually_primeCounting_le one_pos), two.eventually_gt_atTop 1,
     (tendsto_nat_floor_atTop.comp two).eventually (h (ε / 2 / (log 4 + 1) / exp (1 / 2)) (by positivity)),
     eventually_gt_atTop 0] with x a one b x0

@@ -47,7 +47,7 @@ theorem main : St_blk := by
     rw [Units.val_mul, row_val, row_val, mk_mul, Units.val_one, mk_one]
     congr 1 <;> simp
   · intro a c ha hc
-    have ha' : a = Fin.last m := Fin.ext (by have := a.2; simp only [Fin.val_last]; omega)
+    have ha' : a = Fin.last m := Fin.ext (by simp only [Fin.val_last]; omega)
     subst ha'
     rw [col_val]
     refine Fin.lastCases ?_ (fun c' => ?_) c

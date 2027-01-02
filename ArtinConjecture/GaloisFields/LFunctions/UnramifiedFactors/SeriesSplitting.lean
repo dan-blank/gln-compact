@@ -86,7 +86,6 @@ theorem diff_F (v : B.V) (hq : 1 < B.q v) (x0 M lam : ℝ) (hM : 0 ≤ M) (hlam 
     DifferentiableOn ℂ (fun u => ∑' p, F p u) {u | x0 < u.re} := by
   intro u0 hu0
   have hu0' : x0 < u0.re := hu0
-  have hd : 0 < u0.re - x0 := sub_pos.mpr hu0'
   have hε : 0 < lam * (u0.re - x0) / 2 := by positivity
   let U : Set ℂ := {u | x0 + (u0.re - x0) / 2 < u.re}
   have hU : IsOpen U := isOpen_lt continuous_const Complex.continuous_re

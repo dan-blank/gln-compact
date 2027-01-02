@@ -43,7 +43,6 @@ theorem exists_norm_pq_le_mul_exp (r : ℝ) (hr : 2 ≤ r) (P : ℂ[X]) : ∃ C 
   set K := ∑ i ∈ P.support, ‖P.coeff i‖ with hK
   have hK0 : 0 ≤ K := Finset.sum_nonneg fun _ _ => norm_nonneg _
   set N : ℝ := Real.log r * P.natDegree with hN
-  have hN0 : 0 ≤ N := mul_nonneg h1 (Nat.cast_nonneg _)
   refine ⟨max K N, fun s => ?_⟩
   have h := ev_le P ((r : ℂ) ^ (-s)) (Real.exp (Real.log r * ‖s‖))
     (Real.one_le_exp (mul_nonneg h1 (norm_nonneg _))) (by

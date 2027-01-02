@@ -20,8 +20,6 @@ theorem exists_val_add (e : ZMod M) {d : ℤ} (h : |d| ≤ M) :
   obtain ⟨k, hk⟩ : (M : ℤ) ∣ (e + d).val - (e.val + d) := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 (by simp)
   have a : (e.val : ℤ) < M := mod_cast e.val_lt
   have b : ((e + d).val : ℤ) < M := mod_cast (e + d).val_lt
-  have a' : (0 : ℤ) ≤ e.val := by positivity
-  have b' : (0 : ℤ) ≤ (e + d).val := by positivity
   obtain ⟨l, r⟩ := abs_le.1 h
   have : k < 2 := by nlinarith
   have : -2 < k := by nlinarith

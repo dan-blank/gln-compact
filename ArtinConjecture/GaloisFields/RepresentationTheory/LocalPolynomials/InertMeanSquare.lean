@@ -21,10 +21,8 @@ theorem sum_norm_sq_inertExpansion_le (n : ℕ) : ∃ K₀ : ℝ, 0 ≤ K₀ ∧
   set Kc := Fintype.card ((Fin n ⊕ Fin n) × Fin n) with hKc
   set Ω := (Finset.univ : Finset (Finset ((Fin n ⊕ Fin n) × Fin n))) with hΩ
   set Z : ℝ := C₀ * C₁ * dominantWeightHalfPowSum n * Q ^ Kc with hZ
-  have hZ0 : 0 ≤ Z := by have := dominantWeightHalfPowSum_nonneg n; positivity
   refine ⟨(Ω.card : ℝ) ^ 2 * Z ^ 2, by positivity, ?_⟩
   intro sp hsp hSp μ hprob hinv ζ e ι t f hf ho Yb Xb D0 hYb hXb hXY y x hy hx hD
-  have hD0 : 0 ≤ D0 := (norm_nonneg _).trans hD
   set N : ℕ := 2 ^ n * n.factorial with hN
   have hNpos : (0 : ℝ) < N := by rw [hN]; exact_mod_cast (by positivity : 0 < 2 ^ n * n.factorial)
   set φ : (Fin n → ℝ) → grp n sp := fun θ => ArtinGalois.PW.mkG n sp (diagonal (ArtinGalois.BaseChangeLemmaOfInputs.tSp (ep θ))) with hφ

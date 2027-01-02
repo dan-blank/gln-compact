@@ -14,7 +14,6 @@ theorem unique_pole [IsAlgClosed κ] (hBase : PadicSections.V.CurveBasicProperti
   obtain ⟨⟨g, hg⟩, hunif, -, hL0, -, hdeg, -⟩ := hBase κ F hF
   set D : HDiv κ F := ((g : ℤ) + 1) • Finsupp.single Q 1
   have hD : ∀ V, V ≠ Q → D V = 0 := fun V hV => by simp [D, Finsupp.single_apply, Ne.symm hV]
-  have hDQ : D Q = (g : ℤ) + 1 := by simp [D]
   have hdegD : HDiv.deg D = (g : ℤ) + 1 := by
     simp only [D, HDiv.deg]
     rw [Finsupp.smul_single, Finsupp.sum_single_index (by simp), hdeg]; simp

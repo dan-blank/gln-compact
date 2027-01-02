@@ -111,7 +111,6 @@ theorem stepB' (hM : ArtinGalois.LocalGlobalCompatibilityInputs.Main) (hRk : Art
   have hFE : F ≤ E := hEl.1
   have hEE' : E ≤ E' := hs.1
   have hE'L : E' ≤ L := hs.2.2.1
-  have hEL : E ≤ L := hEE'.trans hE'L
   intro SE' hSE' hAE' ψ' hψ' w' e' hw'u he' hie'
   letI := ArtinGalois.alg hFE; letI := ArtinGalois.alg hEE'; letI := ArtinGalois.alg (hFE.trans hEE')
   haveI : IsScalarTower F E E' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -130,15 +129,12 @@ theorem stepB' (hM : ArtinGalois.LocalGlobalCompatibilityInputs.Main) (hRk : Art
     rw [((hM.comp a ε r hL E' SE' hSE'.2).2 ψ' hψ').1, hRk F E' A SE' hA hSE' hAE', hm]
   refine ⟨hn', fun U' hU' μ μ'' hμ hμμ'' => ?_⟩
   obtain ⟨μ', hμ'o, hμ'⟩ := hRC _ _ e₁ μ hμ
-  have hμ''o := res_open hS hRC e' μ μ'' hμ hμμ''
   have hμ''μ' : ∀ g'' g', e₂.Im g'' g' → μ'' g'' = μ' g' := fun g'' g' hgg => by
     obtain ⟨g, hg₀⟩ := (hS.2.1 _ _ e₁ g').exists
     rw [hμμ'' g'' g (im_join e₁ e₂ e' hb hg₀ hgg), hμ' g' g hg₀]
   obtain ⟨U₁, hU₁⟩ := ArtinGaloisProofs.LocalParameterResInd.res_ex e₁ X
   obtain ⟨U₂, hU₂⟩ := ArtinGaloisProofs.LocalParameterResInd.res_ex e₂ U₁
   have hU₂' : LocalCorrespondence.WD.IsRes e' X U₂ := res_comp hS e₁ e₂ e' hb hU₁ hU₂
-  have hwu' : w.asIdeal.under (𝓞 F) = u.asIdeal := congrArg (·.asIdeal) hwu
-  have hunr : ArtinGalois.BrauerParameterFamilies.UnrIn E L hEL w := ArtinGaloisProofs.LocalParameterComposite.unrIn_top hFE hEL hwu' hu
   have hcomm : ∀ g g₁ : (lf w).W, ∃ g' : (lf w').W, e₂.Im g' (g * g₁ * g⁻¹ * g₁⁻¹) := by
     intro g g₁
     obtain ⟨γ, hγ, -⟩ := ArtinGaloisProofs.e_loc3.img_ex hemb g

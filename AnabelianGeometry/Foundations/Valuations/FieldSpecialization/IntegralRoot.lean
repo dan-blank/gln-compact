@@ -36,7 +36,6 @@ theorem mem_valuationRing_of_root_of_leadingCoeff_unit {Ω : Type} [Field Ω] (s
   have hlc : ((u : s.w) : Ω) = (q.leadingCoeff : Ω) := by rw [hu]
   have h1 : ((u : s.w) : Ω) * ((↑u⁻¹ : s.w) : Ω) = 1 := by
     rw [← MulMemClass.coe_mul, u.mul_inv]; rfl
-  have hne : ((u : s.w) : Ω) ≠ 0 := left_ne_zero_of_mul_eq_one h1
   have hz' : (z : Ω) = (q.leadingCoeff : Ω) * a := by
     exact hz
   have hmem : ((↑u⁻¹ * z : s.w) : Ω) = a := by

@@ -180,8 +180,6 @@ theorem tateBound_extPlus (hp3 : 3 ≤ p) (I : Type) [Nonempty I] (H H' : Subgro
     intro h; rw [h, norm_zero] at hlam; exact hun0 hlam.symm
   have hpl : ((p : ℝ) ^ (-((l + 1 : ℕ) : ℤ)))⁻¹ = (p : ℝ) ^ ((l : ℝ) + 1) := by
     rw [zpow_neg, inv_inv, ← Real.rpow_intCast]; push_cast; ring_nf
-  have hlaminv : ‖lam⁻¹‖ = (p : ℝ) ^ ((l : ℝ) + 1) := by
-    rw [norm_inv, hlam, hu, hpl]
   refine ⟨lam, lg, Λ, hlam0, hlgc, hY1, fun σ h => ha0 σ h, fun σ hσ j i => (hall σ hσ).2 j i, hΛt, ?_⟩
   · intro ε hε
     set q : ℤ_[p] → ℂ_[p] := fun x => (((x : ℚ_[p]) : ℂ_[p]))⁻¹ *

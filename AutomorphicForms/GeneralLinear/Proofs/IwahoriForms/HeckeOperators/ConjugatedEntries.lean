@@ -34,7 +34,6 @@ theorem dia_inv_conj_entry_bounds {i : ℕ} (τ : Kˣ) (hτ : ‖(τ : K)‖ < 1
       exact mul_le_one₀ (hN a b) (norm_nonneg _) hτ.le
     · rw [if_neg ha, if_neg hb, one_mul, mul_one]; exact hN a b
   · intro a b hab
-    have hab' : b.val < a.val := hab
     rw [partialDiagonal_inv_mul_mul_apply]
     by_cases ha : a.val < i <;> by_cases hb : b.val < i
     · rw [if_pos ha, if_pos hb, c1]; exact hl a b hab

@@ -209,7 +209,6 @@ theorem exists_vector [S.HasAverages] (hC : Count.CountTheorem) {δ} (const : S.
           rw [ht, map_smul, smul_right_injective _ c0 fx]))
   have su (j) := (sb (E : ℝ)⁻¹).smul (pos j).le
   have mem (j) := ((su j).mor_iff sp).1 (mor j)
-  obtain ⟨D, bw⟩ := S.box_wide one zero_le_one (by linarith)
   have first (j) : φ.Mor (fun i => ((u j : ℝ) • S.β (E : ℝ)⁻¹ i)) (S.RescaledSpreadFlag 1 1) (Lang.ray ℤ_[2] S.n fun i => (x j i).1) :=
     ((su j).mor_iff sx).2 fun y hy => S.map_ray (fun _ => .fst _ _ _) (x j) y ▸ ad _ (mem j y hy)
   have frac (j) := S.fraction_of_mor (φ := φ) (x := fun i => l i (x j i).1) (pos j) r hε (by linarith) zero_le_one (by linarith) <|

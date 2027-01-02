@@ -255,7 +255,7 @@ theorem trunc {c s : ℕ} (h : VariablesInRange 0 (i + 1) w) (hn : nrm D w ≤ 2
     Cong (1 / 2 ^ s) (kept H i w) (kept H (i + 1) w) := by
   obtain ⟨z, hz⟩ : TwoPowDvd (-0) (keptValueOn (fun e => InTruncationWindow H i e ∧ tot e ≤ 0) w) := twoPowDvd_keptValueOn fun _ _ h => h.2
   have hsmall := abs_keptValueOn_le (D := D) (w := w) (k := c + s)
-    (P := fun e => (InTruncationWindow H i e ∧ ¬ tot e ≤ 0) ∧ ¬ tot e ≤ H i) fun e _ h => by have := h.2; omega
+    (P := fun e => (InTruncationWindow H i e ∧ ¬ tot e ≤ 0) ∧ ¬ tot e ≤ H i) fun e _ h => by omega
   have hnext : kept H (i + 1) w = keptValueOn (fun e => (InTruncationWindow H i e ∧ ¬ tot e ≤ 0) ∧ tot e ≤ H i) w :=
     keptValueOn_congr fun e he => by rw [inTruncationWindow_succ_tot h he, not_le, and_assoc]
   refine ⟨z, ?_⟩

@@ -281,7 +281,6 @@ theorem tri_dist (ht : ∀ a, IsTri (h a)) (a : ι) (g g' : Dec (v a).1) (i j k 
     (hne : h a g i j * h a g' j k ≠ 0) : Nat.dist i j + Nat.dist j k = Nat.dist i k := by
   have h1 : ¬ Out (up (v a).1) i j := fun o => hne (by rw [(ht a).tri g i j o, zero_mul])
   have h2 : ¬ Out (up (v a).1) j k := fun o => hne (by rw [(ht a).tri g' j k o, mul_zero])
-  have := i.isLt; have := j.isLt; have := k.isLt
   rcases Bool.eq_false_or_eq_true (up (v a).1) with hu | hu <;>
     simp only [Out, hu, if_true, if_false, Bool.false_eq_true, not_lt, reduceIte] at h1 h2 <;>
     rw [Fin.le_iff_val_le_val] at h1 h2 <;> simp only [Nat.dist] <;> omega

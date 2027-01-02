@@ -66,8 +66,7 @@ theorem exists_approximates (pulls : ∀ᶠ ρ in 𝓖, Exact.Pulls ρ) (settles
     ∃ M ≥ 1, ∀ ε > 0, ∃ π : ℕ → Tests.Poly P, (∀ n, π n ∈ MvPolynomial.supported ℝ (whole P).Div) ∧
       ∃ B ≥ 1, ∀ᶠ ρ in 𝓖, ∀ᶠ H in polars P, Approximates k π M ε B ρ H := by
   obtain ⟨M, big, settles⟩ := ((eventually_ge_atTop b.B).and (k.finite_toSet.eventually_all.2 settles)).exists
-  have M1 := b.one_le.trans big; have c0 := cost_twist_constant_pos d 1
-  refine ⟨M ^ k.length, one_le_pow₀ M1, fun ε ε0 => ?_⟩
+  have M1 := b.one_le.trans big; refine ⟨M ^ k.length, one_le_pow₀ M1, fun ε ε0 => ?_⟩
   obtain ⟨η, η0, small⟩ := (Hall.Angles.Ordinary.small_mul (M ^ k.length * k.length) ε0).exists_gt
   choose! π vars A A0 each using fun x m => settles x m η η0
   obtain ⟨C, C1, each⟩ := ((eventually_ge_atTop 1).and (k.finite_toSet.eventually_all.2 fun x m => (eventually_ge_atTop (A x)).and (each x m))).exists

@@ -425,7 +425,6 @@ theorem conj_emb {L κ : Type} [Field L] [Field κ] [IsAlgClosed κ] (e₁ e₂ 
     haveI : Algebra.IsIntegral L κ := ⟨he⟩
     let φ' : κ →ₐ[L] κ := { φ with commutes' := fun x => RingHom.congr_fun hφ x }
     exact Algebra.IsAlgebraic.algHom_bijective φ'
-  have b1 := key e₁ h₁ (τ.comp σ) (by rw [RingHom.comp_assoc, hσ, hτ])
   have b2 := key e₂ h₂ (σ.comp τ) (by rw [RingHom.comp_assoc, hτ, hσ])
   have bij : Function.Bijective σ := ⟨σ.injective, fun x => by
     obtain ⟨y, hy⟩ := b2.2 x; exact ⟨τ y, hy⟩⟩

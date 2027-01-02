@@ -111,7 +111,6 @@ theorem restrictedDet_diagonal_kronecker (V' : LocalCorrespondence.WD x m) (d : 
   unfold restrictedDet
   rw [dif_pos hst]
   simp only [detOn_eq_restrictedDet, restrictedDet, dif_pos (hBi _)]
-  let g : ∀ i, V'.inertiaInvariantsKerMonodromy →ₗ[ℂ] V'.inertiaInvariantsKerMonodromy := fun i => (1 - (z * d i) • B).mulVecLin.restrict (hBi i)
   let E : InvariantRowsSubmodule V' n ≃ₗ[ℂ] (Fin n → V'.inertiaInvariantsKerMonodromy) :=
     { toFun := fun v i => ⟨fun j => v.1 (i, j), v.2 i⟩
       invFun := fun c => ⟨fun p => (c p.1).1 p.2, fun i => by simpa using (c i).2⟩

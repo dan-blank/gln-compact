@@ -14,7 +14,7 @@ theorem mk2_of (smk : MarkingOfThetaConjugate) (car : MarkingFixesProjector) (au
   have : NumberField k := ⟨⟩
   have l0 := lp.pos
   have : NeZero l := ⟨l0.ne'⟩
-  have lo : Odd l := lp.odd_of_ne_two (by have := Nat.le_of_dvd M0 d; omega)
+  have lo : Odd l := lp.odd_of_ne_two (by omega)
   obtain ⟨S, H⟩ := sys_and_nz_un_of_nul_ne_zero sys l0 hτ n0
   rw [← Nat.cast_mul] at v1
   have vl := v_dvd O (Dvd.intro_left M rfl) v1

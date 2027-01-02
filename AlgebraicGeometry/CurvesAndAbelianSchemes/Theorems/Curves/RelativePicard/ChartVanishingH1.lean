@@ -1031,7 +1031,6 @@ theorem _root_.AlgebraicCurve.CurveModel.exists_divisorClassMap
     have hw : (algebraMap (M.C.presheaf.stalk (P.1.base (IsLocalRing.closedPoint k))) M.C.functionField).range =
         (π (M.pointEquivPlace P)).toValuationSubring.toSubring := by
       apply SetLike.coe_injective
-      have e1 := hπ1 (M.pointEquivPlace P)
       have e2 := M.range_stalk_eq (pointEquivClosedPoint M.toBase P)
       rw [M.pointEquivPlace_apply]
       have e3 : ((M.placeOfPoint (pointEquivClosedPoint M.toBase P)).toValuationSubring : Set F) =

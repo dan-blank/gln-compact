@@ -63,8 +63,6 @@ theorem operatorIntegrand_bd (η : X.ValuedDifferentialForm X.q) (s : ℂ) (x : 
           (A * (∑ i, ‖X.e i‖ + ∑ i, ‖v i‖)) ^ Fintype.card X.ι * (Fintype.card X.δ * B *
             (E * (∑ i, ‖X.e i‖ + ∑ i, ‖v i‖) ^ X.q))))) := by
   set W0 := ∑ i, ‖X.e i‖ + ∑ i, ‖v i‖ with hW0
-  have hW : 0 ≤ W0 := add_nonneg (Finset.sum_nonneg fun _ _ => norm_nonneg _)
-    (Finset.sum_nonneg fun _ _ => norm_nonneg _)
   have hE : 0 ≤ E := (norm_nonneg (η x' a)).trans hη
   unfold ArtinGaloisProofs.KernelOperatorEquivariance.operatorIntegrand
   have hsc : ((X.detProduct₂ x' / X.detProduct₂ x : ℝ) : ℂ) ^ s * (((Fintype.card X.ι).factorial * X.q.factorial : ℕ) : ℂ)⁻¹ *

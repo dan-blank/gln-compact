@@ -271,7 +271,6 @@ lemma link (a b : P) (X : Type) [Fintype X] [Nonempty X] :
     generalize Nat.log 2 (Fintype.card (Fin k → X)) = n at *
     simp only [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow, Real.logb_pow, Nat.cast_ofNat,
       Nat.cast_succ] at h2 h3 h4
-    have := hp.nonneg (bitWire a b)
     rw [← abs_of_nonneg (k.cast_nonneg (α := ℝ)), ← abs_mul, abs_le]
     constructor <;> nlinarith
   by_contra h

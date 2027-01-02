@@ -56,11 +56,6 @@ theorem im_ex (h : LocalCorrespondence.LLC) {y : LF} (e : Ext x y) {f : ℕ} (hf
   obtain ⟨M⟩ := LocalCorrespondence.Fin0.modelNonempty_holds x
   obtain ⟨M', ho⟩ := WeilDeligneDictionary.exists_model_extension x y e M
   obtain ⟨ho', hdeg, him⟩ := WeilDeligneDictionary.Fin1.ovFact x y e M M' 1 ho
-  have hle : M'.pt.W ≤ M.pt.W := fun g hg => by
-    obtain ⟨w0, hw0, -⟩ := h.2.1.2.1 _ _ e (M'.θ.symm ⟨g, hg⟩)
-    have := (him _ w0).1 hw0
-    simp only [one_mul, inv_one, mul_one, MulEquiv.apply_symm_apply] at this
-    rw [this]; exact (M.θ w0).2
   have hWW : WeilDeligneTheory.WW M.pt.k M'.pt.P = M.pt.W := by
     have h2 : M'.pt.P = M.pt.P := by simpa using ho'.eq
     rw [h2]

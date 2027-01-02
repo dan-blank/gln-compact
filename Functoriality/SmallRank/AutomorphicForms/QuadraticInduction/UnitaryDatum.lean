@@ -62,7 +62,6 @@ theorem dat_unit (P : AutomorphicTensorProduct.Places) (uχ : UH χ) {v : Automo
     exact ⟨_, cont_comp e he.1 (continuous_heckeChar_localChar χ w), fun u => norm_localCharacter_eq_one uχ w _, h⟩
   · obtain ⟨w, hw⟩ := (not_splitIn_iff_exists_ov_eq_singleton P C v).1 hv
     obtain ⟨z, i, hz, hφ⟩ := φN_form P hv hb hw
-    have wm : w ∈ ov C.le v := by rw [hw]; exact Finset.mem_singleton_self w
     have zr : z.re = 0 := re_of_norm (x := ptV k' w) (by
       rw [← nu_unif, ← hz]; exact norm_localCharacter_eq_one uχ w _)
     have u1 : ∀ u, ‖((φN C χ v u : ℂˣ) : ℂ)‖ = 1 := fun u => by

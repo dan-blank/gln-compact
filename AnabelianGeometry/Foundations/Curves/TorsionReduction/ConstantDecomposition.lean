@@ -67,7 +67,6 @@ theorem exists_eq_const_add_mul_reduction_nonconstant (hRj : C.IsCurveReductionA
     have : (⟨c, hcw⟩ : s.w) = ⟨γ i0, hγw i0⟩ * ⟨_, hinv⟩ := rfl
     rw [this, map_mul, hcoef, mul_assoc, hρinv, mul_one]
   set δ : Fin n → Ω := fun i => γ i - c * α i with hδdef
-  have hδw : ∀ i, δ i ∈ s.w := fun i => sub_mem (hγw i) (mul_mem hcw (hαw i))
   have hδi0 : δ i0 = 0 := by
     simp only [hδdef, hcdef]; rw [mul_assoc, inv_mul_cancel₀ hα0, mul_one, sub_self]
   have hfδ : f - algebraMap Ω C.F c = ∑ i, algebraMap Ω C.F (δ i) * (b i : C.F) := by

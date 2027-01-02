@@ -71,11 +71,6 @@ theorem rho_chart {A : D.Cls} (S : A.Level) {E : PField p} [FiniteDimensional �
   have hID : u.I ≤ u.D := u.I_le_D
   have hmov : u.IsMoving := A.moving u huA
   have hwild : ¬ Wild v := fun h => hmov.not_mem_pPlaces h
-  have hvS : v ∈ S.1.primes := by
-    rw [Fld.Lev.mem_primes]
-    show u ∈ S.1
-    rw [← hγw]
-    exact (S.1.isLevel.1.1.smul_mem_iff hγ).2 hq
   set τ₀ : 𝔾 p := (tau v : 𝔾 p)
   set φ₀ : 𝔾 p := (frob v : 𝔾 p)
   obtain ⟨hτ, htame⟩ := isTau_tau hwild

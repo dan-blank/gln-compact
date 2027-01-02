@@ -76,7 +76,6 @@ theorem subsingleton_H1_sectionsOf_of_le_eulerChar_sub'
     apply le_antisymm
     · have h1 := hRR E₀
       have h2 := hγ.eq
-      have h3 : (0 : ℤ) ≤ ell (Kc - E₀) := by exact_mod_cast Nat.zero_le _
       omega
     · let E : Divisor K X.functionField := Kc + Finsupp.single v₀ 1
       have hKE : Divisor.degree (Kc - E) < 0 := by
@@ -112,9 +111,6 @@ theorem subsingleton_H1_sectionsOf_of_le_eulerChar_sub'
     (eO1.trans eS1).finrank_eq
   rw [eqM0, eqM1, eqO0, eqO1] at h
   rw [hrk0', hℓ0, map_zero] at hchi'
-  have hdeg : 2 * γ - 1 ≤ Divisor.degree D := by
-    push_cast at h hchi hchi'
-    omega
 
   have hKD : Divisor.degree (Kc - D) < 0 := by
     rw [map_sub, hKc]
@@ -238,8 +234,6 @@ theorem solution
   have h1z : Module.finrank K (𝒱.sectionsOf x (L ⊗ ((p.ker) ^ r).invModule)).H1 = 0 :=
     Module.finrank_zero_of_subsingleton
   have hgle : g ≤ r + 1 := by omega
-  have key : (Module.finrank K (𝒱.sectionsOf x (L ⊗ ((p.ker) ^ r).invModule)).H0 : ℤ) = r + 1 - g := by
-    omega
   omega
 end S_AlgebraicGeometry_subsingleton_H1_and_finrank_H0_sectionsOf_tensor_invModule_pow_ker_of_isAlgEquivZero
 end FermatProofs

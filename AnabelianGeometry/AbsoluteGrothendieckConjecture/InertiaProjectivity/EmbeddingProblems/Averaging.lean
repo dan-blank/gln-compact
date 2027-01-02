@@ -16,7 +16,6 @@ theorem avg_of_sect {G P' P : Type} [Group G] [Group P'] [Group P] [Finite P'] (
     rw [MonoidHom.mem_ker, map_mul, map_mul, map_inv, ht, ht, ht, map_mul, mul_inv_cancel]
   let c : G → G → q.ker := fun g k => ⟨t g * t k * (t (g * k))⁻¹, hcm g k⟩
   let act : G → q.ker →* q.ker := fun g => (MulAut.conjNormal (t g)).toMonoidHom
-  have hact : ∀ g (a : q.ker), ((act g a : q.ker) : P') = t g * a * (t g)⁻¹ := fun g a => rfl
   have hcinv : ∀ g a b : G, (a : G ⧸ G₁) = (b : G ⧸ G₁) → c g a = c g b := by
     intro g a b hab'
     have hm : a⁻¹ * b ∈ G₁ := QuotientGroup.eq.mp hab'

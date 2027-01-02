@@ -99,7 +99,6 @@ theorem Matches.cells {W : Finset (c → Op L)} {R η} (h : Matches W J R η) (c
   · obtain ⟨Q, -, o, d, -⟩ := h cS (fun _ _ => ⊥) (by simp)
     obtain rfl : P = fun _ _ => ⊥ := funext₂ fun a j => rk_eq_zero.1 (le_antisymm ((rk_mono (le a j)).trans (by simp)) (rk_nonneg _))
     exact ⟨Q, 0, o, d, by simp, fun j δ k => by simpa using k (Q true).exists_ne_bot.choose⟩
-  have rich := (Products.out (L := L)).rich
   obtain ⟨V, cV, TV, vE, vP⟩ := Site.exists_large ((Site.eventually_subset cT).and ((eventually_on E).and
     (Filter.eventually_all.2 fun a => Filter.eventually_all.2 fun j => eventually_on (P a j))))
   obtain ⟨κ, _, D, oD, rD⟩ := exists_of_rk (L := L) cV (inv_pos.2 pos).le

@@ -21,7 +21,6 @@ theorem log_taylor {w : ℂ} {d m : ℝ} (m0 : 0 < m) (h : m ≤ w.re) (k : m �
   have : 0 ≤ d ^ 2 * (d ^ 2 + 4 * w.im ^ 2) / (a * b) := by positivity
   have : d ^ 2 * a⁻¹ ≤ d ^ 2 * (m ^ 2)⁻¹ := by gcongr
   have : d ^ 2 * b⁻¹ ≤ d ^ 2 * (m ^ 2)⁻¹ := by gcongr
-  have : 0 ≤ d ^ 2 * a⁻¹ := by positivity
   rw [abs_le]; constructor <;> linarith
 
 theorem tendsto_log {z : ℂ} (h : 0 < z.re) :

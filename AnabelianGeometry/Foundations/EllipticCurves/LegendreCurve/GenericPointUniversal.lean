@@ -45,12 +45,6 @@ theorem not_sq {a : K} {x y : L} (hx : Transcendental K x) (hy : y ∈ Intermedi
     rw [← hpr, mul_pow, q])
   have hF0 : (X * (X - 1) * (X - C a) : K[X]) ≠ 0 := by
     intro h; have := F_deg a; rw [h, natDegree_zero] at this; norm_num at this
-  have hp0 : p ≠ 0 := by
-    rintro rfl
-    rw [zero_pow two_ne_zero, eq_comm, mul_eq_zero] at e
-    rcases e with e | e
-    · exact hF0 e
-    · exact hr0 (pow_eq_zero_iff two_ne_zero |>.mp e)
   have d := congrArg natDegree e
   rw [natDegree_pow, natDegree_mul hF0 (pow_ne_zero 2 hr0), natDegree_pow, F_deg] at d
   omega

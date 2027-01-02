@@ -15,13 +15,13 @@ section idx
 variable {V : Type} [Zero V] {q q' : ℕ}
 
 def SplitVectorFamily (e' : Fin q → V) (u : Fin q' → V) : Fin (q + q') → V × V := fun k =>
-  if h : k.val < q then (e' ⟨k.val, h⟩, 0) else (0, u ⟨k.val - q, by have := k.isLt; omega⟩)
+  if h : k.val < q then (e' ⟨k.val, h⟩, 0) else (0, u ⟨k.val - q, by omega⟩)
 
 def SplitVectorFamilySucc (e' : Fin q → V) (U : Fin (q' + 1) → V) : Fin (q + q' + 1) → V × V := fun k =>
-  if h : k.val < q then (e' ⟨k.val, h⟩, 0) else (0, U ⟨k.val - q, by have := k.isLt; omega⟩)
+  if h : k.val < q then (e' ⟨k.val, h⟩, 0) else (0, U ⟨k.val - q, by omega⟩)
 
 def ConcatenatedVectors {n : ℕ} (U : Fin (q' + 1) → V) (W : Fin n → V × V) : Fin (n + 1 + q') → V × V := fun k =>
-  if h : k.val < n then W ⟨k.val, h⟩ else (0, U ⟨k.val - n, by have := k.isLt; omega⟩)
+  if h : k.val < n then W ⟨k.val, h⟩ else (0, U ⟨k.val - n, by omega⟩)
 
 lemma Vd_add_index (e' : Fin q → V) (U : Fin (q' + 1) → V) (k : Fin (q' + 1)) :
     SplitVectorFamilySucc e' U ⟨q + k.val, by omega⟩ = (0, U k) := by

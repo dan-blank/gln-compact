@@ -60,7 +60,6 @@ theorem eventually_counts (R : Type) [CommRing R] [Adic R] (ι : Type) [Fintype 
         Counts R ι n b q (θ * (6 * √(2 * ε) + 1) * √U) (θ * (A + 1) * U) s := by
   classical
   have hC := fixed_index q hθ (C := 421) le_rfl
-  have L0 : 0 ≤ log (Adic.L R) := log_natCast_nonneg _
   filter_upwards [parameters 421 (Fintype.card ι) (V := 2 * A / ε + 1) hA (by positivity) hε hθ, eventually_ge_atTop 1,
     (tendsto_id.const_mul_atTop (half_pos hε)).eventually_ge_atTop 1,
     (tendsto_sqrt_atTop.const_mul_atTop hθ).eventually_ge_atTop (30000 * √(2 * log (5 ^ Fintype.card ι : ℕ))),
@@ -107,7 +106,6 @@ theorem countTheorem_of : CountTheorem := by
   rintro I R _ _ ι _ n b ε d q ⟨A, hA⟩ le hε ⟨-, hb⟩
   simp only [log_pow] at hb
   have U0 (i) := one_pos.trans_le (I.one_le i)
-  have L0 : 0 ≤ log (Adic.L R) := log_natCast_nonneg _
   let A' := max 1 (Fintype.card ι * log (Adic.L R) * A)
   obtain ⟨θ, -, θ0, h⟩ := I.diagonal_pos (P := fun θ i => ∃ (m : ℕ) (s : Fin (m + 1) → ℝ), (∀ j, 1 ≤ s j) ∧
       Counts R ι (n i) (b i) q (θ * (6 * √(2 * ε) + 1) * √(I.U i)) (θ * (A' + 1) * I.U i) s) fun θ hθ => by

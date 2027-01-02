@@ -68,7 +68,6 @@ theorem setup {B : Base} (c : Consts) (Y : Set (Option B.Form)) (n₀ : ℕ) (e�
     (hA : 2 * (A₁ B : ℝ) / ε₁ B + 1 ≤ c.A) (hY : IsFormClass₂ B c.R Y) (hN : ⌈2 * e₄⌉₊ + 2 ≤ W.N) :
     ∃ T₀ : ℝ, ∀ i, T₀ ≤ W.T i → ∀ vdm ψ η j, Adm W i Y n₀ 2 vdm ψ η j → Good c W i n₀ e₄ ψ η j := by
   set H : ℝ := ((hh B n₀ : ℕ) : ℝ) with hH
-  have hH0 : 0 ≤ H := Nat.cast_nonneg _
   refine ⟨Real.exp (2 * H ^ 2 + 5 * H + 4), fun i hi vdm ψ η j hadm => ?_⟩
   have hM : ArtinGalois.MeanValueSeriesProperties.Mono := ArtinGalois.MeanValueTheory.mono_holds
   obtain ⟨hbar, -, -, -, -, -, -, -⟩ := hM B.toPlaces hW.pl

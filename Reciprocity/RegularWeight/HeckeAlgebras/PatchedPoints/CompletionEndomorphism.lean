@@ -232,7 +232,7 @@ theorem partialSum_nonneg_of_domLe {m : ℕ} {b a : Fin m → ℤ} (h : PhiModul
         omega
       rw [e5, Finset.sum_sub_distrib]
       exact sub_nonpos.2 (h.2 _)
-    · rw [Finset.filter_eq_empty_iff.2 fun y _ hy => hy (by have := y.rev.2; omega)]
+    · rw [Finset.filter_eq_empty_iff.2 fun y _ hy => hy (by omega)]
       simp
   rw [e1]
   omega
@@ -347,7 +347,6 @@ theorem mem_iwahori_iff_of_transport {L L' : LocalDataAtPrime p O E} (I : LocalD
 end
 theorem exAnti {V : Type} {m : ℕ} (b : IxG V m) (v : V × Bool) : Antitone (exG b v) := by
   intro i j hij
-  have h : i.val ≤ j.val := hij
   rcases b with b | b | b <;> simp only [exG] <;> split_ifs <;> first | omega | (rename_i h1 h2; exact absurd ⟨h1.1, by omega⟩ h2)
 theorem exists_doubled_local_embedding (hIw : T.LocalIwahoriFactorisation) (hMk : T.MkP) {l : ℕ} [Fact l.Prime] {E : Cf l} [IsDiscreteValuationRing (OE E)] {ϖ : OE E}
     (hO : CoefficientRingConditions l (OE E) E ϖ) (LA Lc : LocalDataAtPrime l (OE E) E) (I : LocalDataIso LA Lc.dbl) {L : Fld} [NumberField L] [IsCMField L] {m : ℕ}
@@ -408,7 +407,7 @@ theorem st2 (hTw : TwMono) (hFib : FibPt) (hIw : T.LocalIwahoriFactorisation) (h
   obtain ⟨𝔠, c1, c2⟩ := hTw (OE E) (LA.IwahoriDominantMonoid N) P.Δ (LA.MonomialExponent N) ϖ LocalDataAtPrime.deg C 𝔞 φ χ
   obtain ⟨⟨M₁, hM₁⟩, -⟩ := hMo _ (OE E) _ _ _ _ _ 𝔞 PowerSeries.constantCoeff (goodB_constantCoeff_C hO)
   have hd := (hIw l (OE E) E ϖ LA hO N).2.2.2.2 C β β' 𝔞 hp hPI (fun _ k => (N : ℤ) - 1 - k.val) (ha ▸ (φ (P.t a)).2)
-    (fun _ x y hxy => by have : x.val < y.val := hxy; show (N : ℤ) - 1 - y.val < (N : ℤ) - 1 - x.val; omega)
+    (fun _ x y hxy => by show (N : ℤ) - 1 - y.val < (N : ℤ) - 1 - x.val; omega)
   have e : (⟨_, ha ▸ (φ (P.t a)).2⟩ : LA.IwahoriDominantMonoid N) = φ (P.t a) := Subtype.ext ha.symm
   rw [e] at hd
   have e2 : (((PowerSeries.constantCoeff : PowerSeries (OE E) →+* OE E).comp PowerSeries.C).toMonoidHom).comp χ = χ :=

@@ -102,8 +102,6 @@ theorem isObs {D : Setting p} {j : ℕ} {y : Arc p n} {A : D.Cls} (S₀ : A.Leve
   have hF : ∀ g h, ∀ i k, liftProductDefect x g h i k ∈ RingHom.ker π := fun g h => mem_of_map (by
     rw [← RingHom.mapMatrix_apply, liftProductDefect, map_sub, map_mul, RingHom.mapMatrix_apply, RingHom.mapMatrix_apply,
       RingHom.mapMatrix_apply, hx.x_map, hx.x_map, hx.x_map, ← hUm, sub_self])
-  have hxu : ∀ a, ∀ u ∈ inertiaOff D.K.G S.set, (uSol c S).x (a * u) = (uSol c S).x a := fun a u hu => by
-    rw [hUm, hUu u hu, mul_one]
   refine ⟨hcont, hcontW, ?_, ?_, ?_, ?_, ?_⟩
   · intro h a u hu
     show (liftProductDefect x (a * u) h).map t = (liftProductDefect x a h).map t

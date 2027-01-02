@@ -490,7 +490,6 @@ theorem mover (hF : F.SeparatedFamilyCondition) (τ0 : E) (x : X) (c : Fin (n + 
       intro i j hij
       have h1 := hF.anti x τ0 hij
       have h2 : D * c j ≤ D * c i := Nat.mul_le_mul_left _ (hc hij.le)
-      have h3 : ((D * c j : ℕ) : ℤ) ≤ ((D * c i : ℕ) : ℤ) := by exact_mod_cast h2
       simp only; omega
     have hdv : ∀ i, ((Q * p ^ M : ℕ) : ℤ) ∣ (fun i => F.H x τ0 i + ((D * c i : ℕ) : ℤ)) i - F.H x τ0 i := by
       intro i
@@ -599,7 +598,6 @@ theorem gap_update_of_antitone {x y : X} {τ0 : E} {D : ℕ} {c : Fin (n + 1) �
     rw [weight_update_self₂ F hH]
     have h1 := hgap i j hij
     have h2 : D * c j ≤ D * c i := Nat.mul_le_mul_left _ (hc hij.le)
-    have h3 : ((D * c j : ℕ) : ℤ) ≤ ((D * c i : ℕ) : ℤ) := by exact_mod_cast h2
     simp only; omega
   · rw [weight_update_of_ne₂ F hH h0]; exact hgap i j hij
 
@@ -660,7 +658,6 @@ theorem stage1_step (hF : F.SeparatedFamilyCondition) (s : T → Fin (n + 1) →
         have h3 : c0 * (n + 2) ^ (j.rev : ℕ) + c0 ≤ c0 * (n + 2) ^ (i.rev : ℕ) := by nlinarith
         have h4 : g ≤ c0 := by omega
         nlinarith [hD0]
-      have h3 : ((D m * c j : ℕ) : ℤ) + g ≤ ((D m * c i : ℕ) : ℤ) := by exact_mod_cast h2
       simp only; omega
     · have hv : F.val (y m) w = fun j => F.val x w j +
           ((D m * c0 : ℕ) : ℝ) * ((((n + 1) + 1) ^ (j : ℕ) : ℕ) : ℝ) := by
@@ -776,7 +773,6 @@ def topWeightShift (k c0 : ℕ) : Fin (n + 1) → ℕ := fun i => if (i : ℕ) +
 theorem shiftv_anti (k c0 : ℕ) : Antitone (topWeightShift (n := n) k c0) := by
   intro i j hij
   simp only [topWeightShift]
-  have : (i : ℕ) ≤ j := hij
   split_ifs <;> omega
 
 theorem shiftv_rev (k c0 : ℕ) (j : Fin (n + 1)) :
@@ -860,7 +856,6 @@ theorem anti (x : PtD ι n S T) (τ : EmT ι T) : StrictAnti ((pointFamily₂ ι
   show exW (x.1.1 τ.1) j < exW (x.1.1 τ.1) i
   rw [← e]
   have := l.anti τ.1 hij.le
-  have : (j : ℕ) > i := hij
   unfold exW
   omega
 

@@ -96,7 +96,6 @@ theorem hls (L : LF τ d Kp) (h1 : St_line τ d) (h2 : St_dual) : HardyLittlewoo
   have := sig L
   have hm := measurable_modulus₂ (K := K) (d := d)
   have p0 : 0 < 2 / (1 + z) := by positivity
-  have w0 : 0 < 1 - z := by linarith
   have P0 : 0 < 2 / (1 - z) := by positivity
   have hc : (2 / (1 + z)).HolderConjugate (2 / (1 - z)) := ⟨by rw [inv_div, inv_div]; ring, p0, P0⟩
   have e : ∀ x : ℝ≥0∞, (x ^ (2 / (1 - z))) ^ ((1 - z) / 2) = x := fun x => by

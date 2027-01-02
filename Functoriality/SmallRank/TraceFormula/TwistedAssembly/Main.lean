@@ -283,7 +283,6 @@ theorem heckeBd : HeckeBd := by
   have supp : ∀ y, φ y ≠ 0 → y ∈ tsupport φ := fun y hy => subset_tsupport _ hy
   refine ⟨B, max 1 (max (max R1 R2) (max D1 D2)), hB1, le_max_left _ _, fun m => ?_⟩
   set R := max 1 (max (max R1 R2) (max D1 D2))
-  have r0 : 1 ≤ R := le_max_left _ _
   have r1 : R1 ≤ R := ((le_max_left _ _).trans (le_max_left _ _)).trans (le_max_right _ _)
   have r2 : R2 ≤ R := ((le_max_right _ _).trans (le_max_left _ _)).trans (le_max_right _ _)
   have r3 : D1 ≤ R := ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
@@ -1058,7 +1057,6 @@ theorem approx {C₀ : ℝ} (h0 : 0 ≤ C₀) (hC : ∀ c : ιP N → ℝ, ‖c�
     rw [integral_mul_const, hF.one, one_mul] at a'
     exact a'
   have c1 : C₀ * s * ‖z‖ ≤ ε / 2 := by
-    have n : 0 ≤ C₀ * ‖z‖ := by positivity
     have q : s ≤ ε / (2 * (C₀ * ‖z‖ + 1)) := hs.trans (min_le_right _ _)
     have : s * (2 * (C₀ * ‖z‖ + 1)) ≤ ε := (le_div_iff₀ (by positivity)).1 q
     nlinarith [hF.s0]
@@ -1264,7 +1262,6 @@ theorem vec_A {f g b : H} {a n : ℝ} (ha : 0 ≤ a) (hn : 0 ≤ n) (hf : ‖f -
 theorem vec_F {f g b : H} {a n : ℝ} (ha : 0 ≤ a) (hn : 0 ≤ n) (hf : ‖f - b‖ ≤ a * n) (hg : ‖g - b‖ ≤ a * n) (hb : ‖b‖ ≤ n) :
     ‖f - ((1 / (2 * (1 + a)) : ℝ) : ℂ) • (f + g)‖ ≤ 3 * a * n := by
   set α : ℝ := 1 / (2 * (1 + a)) with hα
-  have p : 0 < 1 + a := by positivity
   have a0 : 0 ≤ α := by positivity
   have a1 : α ≤ 1 / 2 := by
     rw [hα, div_le_div_iff₀ (by positivity) (by norm_num)]; nlinarith
@@ -1353,8 +1350,6 @@ variable {N : ℕ}
 theorem nums {C₀ C y₂ s₁ : ℝ} (h0 : 0 ≤ C₀) (hC : 0 < C) (hy : 0 < y₂) (hs : 0 < s₁) : ∃ s : ℝ, 0 < s ∧ s ≤ s₁ ∧ s ≤ 1 ∧ 3 * (C₀ * s) ≤ 1 / 4 ∧
     65 * (3 * (C₀ * s)) ≤ (s ^ 2 / y₂) ^ 2 / (4 * (81 * (2 * C * s) ^ 4)) := by
   set T : ℝ := 4 * (81 * (2 * C) ^ 4) with hT
-  have T0 : 0 < T := by positivity
-  have c1 : 0 < C₀ + 1 := by positivity
   refine ⟨min s₁ (min 1 (min (1 / (12 * (C₀ + 1))) (1 / (195 * (C₀ + 1) * (y₂ ^ 2 * T))))), by positivity, min_le_left _ _,
     (min_le_right _ _).trans (min_le_left _ _), ?_, ?_⟩
   all_goals
@@ -1369,7 +1364,6 @@ theorem nums {C₀ C y₂ s₁ : ℝ} (h0 : 0 ≤ C₀) (hC : 0 < C) (hy : 0 < y
     rw [eR]
     have : s * (195 * (C₀ + 1) * (y₂ ^ 2 * T)) ≤ 1 := (le_div_iff₀ (by positivity)).1 e2
     rw [le_div_iff₀ (by positivity)]
-    have p : 0 < y₂ ^ 2 * T := by positivity
     have q : 0 ≤ s * (y₂ ^ 2 * T) := by positivity
     nlinarith
 theorem fam_of {μ : Measure (GC N)} {φ : GC N → ℝ} {cY : GC N → ιP N → ℝ} {s : ℝ} (hq : ∀ y, 4 * ∑ i, (cY y i) ^ 2 ≤ qf y)
@@ -1380,7 +1374,6 @@ theorem fam_of {μ : Measure (GC N)} {φ : GC N → ℝ} {cY : GC N → ιP N �
   have h1 : 4 * (cY x i) ^ 2 ≤ s ^ 2 := by
     have := Finset.single_le_sum (f := fun j => (cY x j) ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ i)
     have h2 := (hq x).trans (e x hx)
-    have t : (cY x i) ^ 2 ≤ ∑ j, (cY x j) ^ 2 := this
     linarith
   rw [Real.norm_eq_abs]
   have : |cY x i| ^ 2 ≤ s ^ 2 := by rw [sq_abs]; nlinarith [sq_nonneg (cY x i)]

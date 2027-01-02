@@ -105,7 +105,6 @@ theorem pair_reduced_le {ι : Type*} [Fintype ι] {Q} (F : Fibred (fun φ => red
     have := Finset.single_le_sum (f := R (φ (m z, τ z))) (fun j _ => sub_nonneg.2
       ((M j (B.cell p).profile p (B.cell p).width).1.trans ((isSpec_redJets ..).pair_le ..))) (Finset.mem_univ j)
     refine ((B.cell p).pair_reduced_le_pair_reduced_add (o j) k f g d).trans ?_
-    have := sub_le_iff_le_add.1 this
     linarith [le j]
   · rw [Finset.sum_congr rfl fun _ _ => mul_add .., Finset.sum_add_distrib, sum_cells_const B.profile c, mul_add _ (κ + _), add_le_add_iff_left]
     simp only [Finset.mul_sum]; rw [Finset.sum_comm]

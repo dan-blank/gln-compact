@@ -285,7 +285,6 @@ theorem P_small {M : ℕ} {w : BlockTensorSpace ρ} (hf : P A w (· ∈ Principa
     {p} (hp : p ∈ weightLeviGL v (mu β)) (m : ℕ) :
     P A w fun u => p * u * p⁻¹ ∈ PrincipalCongruenceSubgroupGL v (Fin n) m := by
   classical
-  have hp1 : p ∈ weightParabolicGL v (mu β) := (Subgroup.mem_inf.1 hp).1
   obtain ⟨m', hm'⟩ := exists_conj p m
   obtain ⟨k, hk⟩ := (glD v (Fin n)).shrink (μ := mu β) (m := max m' 1)
     (C := (PrincipalCongruenceSubgroupGL v (Fin n) M : Set (GL (Fin n) (Fv F v))) ∩ (OppositeUnipotentRadical₂ (F := F) (v := v) β : Set (GL (Fin n) (Fv F v))))

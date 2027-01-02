@@ -6,7 +6,6 @@ namespace MumfordTateTateForms.LG.LevelRing.T
 variable {K₀ : IntermediateField ℚ ℂ} {n g l M : ℕ} {Φ : Raw K₀ n g} {A : Subring (Tot Φ Φ.T → ℂ)} {X : Dat A n g Φ.ι} {a : Bool → A} {O : Set A}
 
 theorem FilteredModelConditions.loc (h : FilteredModelConditions M X a O) {x} (hx : x ∈ X.L) : x.1 ∈ K.locS (pp Φ) (C (K.dK Φ)) := by
-  have z : ∀ B, pp Φ B ∈ K.locS (pp Φ) (C (K.dK Φ)) := fun B => ⟨0, B, by simp⟩
   refine (Subring.closure_le (t := (K.locS (pp Φ) (C (K.dK Φ))).comap A.subtype)).2 ?_ (h.fx.L.le hx)
   rintro x (k | ⟨i | _ | _, rfl⟩)
   · obtain ⟨c, e, -⟩ := h.o1 x k

@@ -805,7 +805,6 @@ theorem exists_triangular_fontaineLaffaille_lift (hl11 : 11 ≤ l) (hH : H1u l) 
     exact this)
   obtain ⟨v, hv⟩ := ex_v hD h10
   have w0 : ∀ γ, (D γ).val 1 1 ≠ 0 := fun γ => (d_ne (h10 γ)).2
-  have v0 : ∀ γ, (D γ).val 0 0 ≠ 0 := fun γ => (d_ne (h10 γ)).1
   have ph : ∀ a, (D a).val 0 0 / (D a).val 1 1 = cy l (ZMod l) a * ((v ^ 2) a : (ZMod l)ˣ) := fun a => by
     have := w0 a
     rw [cy_zmod_eq_ce, MonoidHom.pow_apply, Units.val_pow_eq_pow_val, hv, div_eq_iff this]

@@ -49,7 +49,6 @@ theorem ab_le (t : G 𝕜 m) {a b : ℝ} {s δ : ℂ} (ha : a ≤ s.re) (hb : s.
   refine ENNReal.ofReal_le_ofReal ?_
   rw [ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands.ab_norm, ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands.ab_norm, ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands.ab_norm]
   have hX : 0 < ‖dt t‖ := norm_pos_iff.2 (ArchimedeanWhittakerTheory.SchwartzFiniteDifferences.glDet_ne_zero₃ t)
-  have hd : (0 : ℝ) ≤ dk 𝕜 := by positivity
   simp only [Complex.sub_re, Complex.ofReal_re]
   have p1 := Real.rpow_nonneg hX.le (dk 𝕜 * (a - δ.re))
   have p2 := Real.rpow_nonneg hX.le (dk 𝕜 * (b - δ.re))
@@ -196,7 +195,6 @@ theorem continuation_after_affine_substitution {c R₀ : ℝ} {r : ℕ} {η : �
       have := hMb y (φ s') (by rw [φre]; nlinarith) (by rw [φre]; nlinarith)
       rwa [show x + lam * (x + 3 / 2 - x) = x + 3 * lam / 2 by ring])
     (fun σ σ' hσ hσ' hd => by
-      have hη : 0 < η := by linarith
       have c1 : x < x + lam * (σ - x) := by nlinarith
       have c2 : x + lam * (σ - x) ≤ x + lam * η := by nlinarith
       have c3 : |x + lam * (σ' - x) - x| ≤ lam * η := by

@@ -67,7 +67,6 @@ theorem Bounded.exists_log (h : Bounded r S a) : ∃ H : ℂ → ℂ, (∀ z, a 
     exact .fun_sum fun α hα => (((((dN α).neg.const_add 1).clog (mem_slitPlane_of_norm_lt_one
       (lt hv (Multiset.mem_toFinset.1 hα) (by linarith)))).sub (dN α).neg).neg).const_smul _) (fun y hy => by
     have q : (2 : ℝ) ^ (a - y) < 1 := Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (by linarith)
-    have q' := sub_pos.2 q
     refine ⟨fun v => d * ((ResidueFieldSize v : ℝ) ^ ((a - y) * 2) * (1 - (2 : ℝ) ^ (a - y))⁻¹ / 2),
       (((summable_placeNorm_rpow (by linarith)).mul_right _).div_const _).mul_left _, fun v z hz => ?_⟩
     by_cases hv : v ∈ S

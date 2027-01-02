@@ -138,7 +138,6 @@ lemma heckeCharacter_eq_prod_sign_mul_finitePart₂ (a : IdeleGroup₄ k) : (ω 
   simp only [heckeCharacter_at_real_place_eq_sign h, Finset.prod_ite_mem, Finset.univ_inter]; rfl
 lemma finitePart_principalIdele_eq_sgn (u : kˣ) : wf ω (principalIdele₄ k u) = sgn (odd ω) (u : k) := by
   have e := heckeCharacter_eq_prod_sign_mul_finitePart₂ h (principalIdele₄ k u)
-  have e' := heckeCharacter_eq_prod_sign_mul_finitePart₂ (isOpenKernelHeckeCharacter_inv₂ h) (principalIdele₄ k u)
   rw [h.2] at e
   have s : (∏ w ∈ odd ω, (SignType.sign ((principalIdele₄ k u).1.1 w : ℝ) : ℂ)) = sgn (odd ω) (u : k) := rfl
   have s2 : sgn (odd ω) (u : k) * sgn (odd ω) (u : k) = 1 := by

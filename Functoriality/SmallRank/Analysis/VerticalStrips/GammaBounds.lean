@@ -15,7 +15,6 @@ theorem gam_bd {δ : ℝ} (hδ : 0 < δ) (n : ℕ) (a b : ℝ) (ha : 0 < a + n) 
     have ha' : 0 < a := by simpa using ha
     have hc : ContinuousOn Real.Gamma (Icc a b) := fun x hx =>
       (Real.differentiableAt_Gamma fun m hm => by
-        have : x ≤ 0 := by rw [hm]; simp
         linarith [hx.1]).continuousAt.continuousWithinAt
     obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn hc
     refine ⟨|M|, abs_nonneg _, fun w h1 h2 _ => ?_⟩
@@ -184,7 +183,6 @@ theorem dualGammaFactorBounds_one : Gd (fun _ => 1) fun _ => 1 := by
   refine ⟨differentiable_const _, differentiable_const _, fun _ _ => one_ne_zero, fun _ _ => one_ne_zero,
     fun _ _ => ⟨one_ne_zero, one_ne_zero⟩, fun _ _ => ⟨1, le_rfl, fun t _ _ => ?_⟩, fun _ _ => ⟨1, le_rfl, fun t _ _ _ => by simp⟩,
     fun _ => ⟨1, 0, le_rfl, fun t _ _ => by simp⟩⟩
-  have : (1 : ℝ) ≤ Real.exp (1 * |t.im|) := Real.one_le_exp (by positivity)
   simp
 
 section
@@ -208,7 +206,6 @@ theorem at_up (hl : 0 < l) (x y : ℝ) : ∃ C : ℝ, 1 ≤ C ∧ ∀ t : ℂ, x
     ‖At a β l κ t‖ ≤ C * Real.exp (C * |t.im|) := by
   obtain ⟨C, C0, h⟩ := inv_gam_bd (l * x + κ) (l * y + κ)
   set E := Real.exp (|β| * (|x| + |y|)) with hE
-  have E0 : 0 ≤ E := (Real.exp_pos _).le
   have P : 0 ≤ ‖a‖ * E * C := by positivity
   have pl : 0 ≤ Real.pi * l := by positivity
   refine ⟨1 + ‖a‖ * E * C + Real.pi * l, by linarith, fun t p q => ?_⟩
@@ -232,7 +229,6 @@ theorem at_lo (a0 : a ≠ 0) (hl : 0 < l) (x y : ℝ) : ∃ C : ℝ, 1 ≤ C ∧
     ‖(At a β l κ t)⁻¹‖ ≤ C := by
   obtain ⟨C, C0, h⟩ := gam_bd' hl (l * x + κ) (l * y + κ)
   set E := Real.exp (|-β| * (|x| + |y|)) with hE
-  have E0 : 0 ≤ E := (Real.exp_pos _).le
   have P : 0 ≤ ‖a⁻¹‖ * E * C := by positivity
   refine ⟨1 + ‖a⁻¹‖ * E * C, by linarith, fun t p q r => ?_⟩
   have re : ((l : ℂ) * t + κ).re = l * t.re + κ := by simp
@@ -247,7 +243,6 @@ theorem at_ratio (a0 : a ≠ 0) (hl : 0 < l) (σ : ℝ) : ∃ (C : ℝ) (N : ℕ
     ‖At a β l κ t / At a β l κ (1 - t)‖ ≤ C * |t.im| ^ N := by
   obtain ⟨C, N, C0, h⟩ := gam_pol hl (l * (1 - σ) + κ) (l * σ + κ)
   set E := Real.exp (β * σ) / Real.exp (β * (1 - σ)) with hE
-  have E0 : 0 ≤ E := by positivity
   have P : 0 ≤ E * (C * l ^ N) := by positivity
   refine ⟨1 + E * (C * l ^ N), N, by linarith, fun t p q => ?_⟩
   have y0 : t.im ≠ 0 := fun e => by rw [e] at q; simp at q; linarith
@@ -258,7 +253,6 @@ theorem at_ratio (a0 : a ≠ 0) (hl : 0 < l) (σ : ℝ) : ∃ (C : ℝ) (N : ℕ
     apply Complex.ext <;> simp [hY, p]
   have w2 : (starRingEnd ℂ) ((l : ℂ) * (1 - t) + κ) = ((l * (1 - σ) + κ : ℝ) : ℂ) + Y * I := by
     apply Complex.ext <;> simp [hY, p]
-  have g1 : Gamma (l * t + κ) ≠ 0 := gam_ne (by simp [hl.ne', y0])
   have g2 : Gamma (l * (1 - t) + κ) ≠ 0 := gam_ne (by simp [hl.ne', y0])
   have e : At a β l κ t / At a β l κ (1 - t) =
       cexp (β * t) / cexp (β * (1 - t)) * (Gamma (l * (1 - t) + κ) / Gamma (l * t + κ)) := by
@@ -273,7 +267,6 @@ theorem at_ratio (a0 : a ≠ 0) (hl : 0 < l) (σ : ℝ) : ∃ (C : ℝ) (N : ℕ
     rw [norm_div, n2, w1, ← norm_div]; exact b
   have n5 : |Y| ^ N = l ^ N * |t.im| ^ N := by rw [hY, abs_mul, abs_of_pos hl, mul_pow]
   rw [e, norm_mul, n3]
-  have T : 0 ≤ |t.im| ^ N := by positivity
   calc _ ≤ E * (C * |Y| ^ N) := by gcongr
     _ = E * (C * l ^ N) * |t.im| ^ N := by rw [n5]; ring
     _ ≤ _ := by gcongr; linarith
@@ -448,7 +441,6 @@ theorem VerticalStripFactorBounds.shift {Q Q' : ℂ → X → Prop} {A B : ℂ �
     have im2 : |(s + x p).im| ≤ |s.im| + 2 * |R| := by
       simp only [Complex.add_im]; exact (abs_add_le _ _).trans (by linarith)
     have key : C * Real.exp (C * |(s + x p).im|) ≤ D * Real.exp (D * |s.im|) := by
-      have Y : 0 ≤ |s.im| := abs_nonneg _
       calc _ ≤ C * Real.exp (C * (|s.im| + 2 * |R|)) := by gcongr
         _ = C * Real.exp (C * (2 * |R|)) * Real.exp (C * |s.im|) := by rw [mul_add, Real.exp_add]; ring
         _ ≤ _ := by
@@ -459,7 +451,6 @@ theorem VerticalStripFactorBounds.shift {Q Q' : ℂ → X → Prop} {A B : ℂ �
   · obtain ⟨C, C1, u⟩ := hd.lo (a - 2 * ‖p‖) (b + 2 * ‖p‖)
     refine ⟨C, C1, fun s h1 h2 h3 => ?_⟩
     have r := abs_le.1 (re p)
-    have i := im p
     have := i1 s p h3
     have t := u (s + x p) (by simp only [Complex.add_re]; linarith) (by simp only [Complex.add_re]; linarith) this
     have E : C ≤ C * Real.exp (C * |s.im|) := le_mul_of_one_le_right (by linarith) (Real.one_le_exp (by positivity))
@@ -524,7 +515,6 @@ theorem prod_eq_prod_pairBlocks (h : HasDisjointPairBlocksAt kk) (f : Fin m → 
     · simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
       have := nextIndex_val h ha
       have := nextIndex_val h hb
-      have : (nx a).val = (nx b).val := by rw [e]
       exact Fin.ext (by omega)
     · simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hb
       obtain ⟨j, x, y⟩ := hb
@@ -544,7 +534,6 @@ theorem blockStart_eq_self_of_not_second (h : ¬ sc kk i) : st kk i = i := dif_n
 theorem blockStart_nextIndex (h : HasDisjointPairBlocksAt kk) (hi : 0 < kk i) : st kk (nx i) = i := by
   have e : ∃ j : Fin m, j.val + 1 = (nx i).val ∧ 0 < kk j := ⟨i, (nextIndex_val h hi).symm, hi⟩
   rw [st, dif_pos e]
-  have := e.choose_spec.1
   have := nextIndex_val h hi
   exact Fin.ext (by omega)
 def bq (kk : Fin m → ℕ) (c : Fin m → ℂ) (i : Fin m) : ℂ := c (st kk i) + off kk i

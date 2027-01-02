@@ -27,8 +27,6 @@ theorem injective_blockShiftIndex (h : r ≤ n) : Function.Injective (sg n r h) 
   split_ifs at e' <;> simp at e' <;> omega
 
 theorem blockShiftPermMatrix_apply (h : r ≤ n) (i c : Fin n) : blockShiftPermMatrix (x := x) n r i c = if c = sg n r h i then 1 else 0 := by
-  have := c.isLt
-  have := i.isLt
   by_cases hi : n - r ≤ i.val
   · have hs : (sg n r h i).val = i.val - (n - r) := by simp [sg, hi]
     simp only [blockShiftPermMatrix, of_apply, Fin.ext_iff, hs, if_pos hi]
@@ -72,7 +70,7 @@ def kk (h : r ≤ n) (k : RamanujanSelberg.KO x.v r) : RamanujanSelberg.KO x.v n
       exact (integralEntries_upperLeftBlockEmbed _ h2).mul fun a b => integralEntries_blockShiftPermMatrix h b a⟩
 
 def mu' (n r : ℕ) (μ : Fin r → ℤ) (i : Fin n) : ℤ :=
-  if hi : n - r ≤ i.val then μ ⟨i.val - (n - r), by have := i.isLt; omega⟩ else 0
+  if hi : n - r ≤ i.val then μ ⟨i.val - (n - r), by omega⟩ else 0
 
 def dG (μ : Fin r → ℤ) : x.G r where
   val := diagonal fun i => (D.ϖ ^ μ i).val

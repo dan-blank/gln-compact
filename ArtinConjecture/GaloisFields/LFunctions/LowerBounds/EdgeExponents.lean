@@ -44,10 +44,7 @@ theorem core (X Y t A B K₁ c e d : ℝ) (hX : 1 ≤ X) (hY : 1 ≤ Y) (hK : 0 
   have hsplit : Z ^ (-(max A 0 + max B 0 + 1)) = Z ^ (-max A 0) * Z ^ (-max B 0) * Z ^ (-(1 : ℝ)) := by
     rw [← Real.rpow_add hZ0, ← Real.rpow_add hZ0]; ring_nf
   have he0 : 0 ≤ e := le_trans (mul_nonneg hc.le (Real.rpow_nonneg hZ0.le _)) hE
-  have p1 : 0 ≤ Z ^ (-max A 0) := Real.rpow_nonneg hZ0.le _
-  have p2 : 0 ≤ Z ^ (-max B 0) := Real.rpow_nonneg hZ0.le _
   have p3 : 0 ≤ Z ^ (-(1 : ℝ)) := Real.rpow_nonneg hZ0.le _
-  have pXY : 0 ≤ (X * Y) ^ (-B) := Real.rpow_nonneg (by linarith) _
   rw [hsplit, div_eq_mul_inv]
   calc K₁ * c * (Z ^ (-max A 0) * Z ^ (-max B 0) * Z ^ (-(1 : ℝ)))
       = (K₁ * Z ^ (-max B 0)) * (c * Z ^ (-max A 0)) * Z ^ (-(1 : ℝ)) := by ring

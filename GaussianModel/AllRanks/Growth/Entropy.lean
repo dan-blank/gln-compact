@@ -87,7 +87,6 @@ theorem dimLe_of_dense (r : k.Rich) (z : 0 ≤ d) {S : Set (Ω.Sub Unit)} (dense
       have c := ih _ (m.mul (φ.over_flow (q ^ a) x))
       rw [mul_right_comm, mul_right_comm M (φ.flow _ _)] at c
       simp only [run_succ, ← mul_assoc]; push_cast; linarith
-  have R := log_nonneg ((one_le_div y.pos).2 Y.rank_le_size)
   obtain ⟨δ, δ0, hδ⟩ := exists_pos_mul_lt (by positivity : 0 < ε / 3) (1 + log (Y.size / Y.rank))
   refine (far δ δ0).mp ?_
   filter_upwards [tendsto_natCast_atTop_atTop.eventually_ge_atTop (3 / ε)] with a big rel

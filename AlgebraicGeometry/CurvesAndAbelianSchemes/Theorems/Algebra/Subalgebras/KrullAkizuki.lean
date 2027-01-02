@@ -291,7 +291,6 @@ theorem length_quot_le_of_fg {P : Type*} [AddCommGroup P] [Module A P]
     exact hinjM e (by exact_mod_cast congrArg Subtype.val he)
 
   refine le_of_forall_mul_le hy hc fun k => ?_
-  have hak : a ^ k ≠ 0 := pow_ne_zero k ha
   calc (k : ℕ∞) * Module.length A (M₁ ⧸ smulRange a M₁)
         = Module.length A (M₁ ⧸ smulRange (a ^ k) M₁) := (length_quot_pow a hinjM k).symm
     _ ≤ Module.length A (E' ⧸ smulRange (a ^ k) E') + Module.length A (M₁ ⧸ E') := length_quot_le E' (a ^ k)

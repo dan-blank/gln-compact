@@ -631,7 +631,6 @@ theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restrict F = v)
       ← le_ord_iff_mem_pow_fiberCenter hw hπC, hord]
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
       ← le_ord_iff_mem_pow_fiberCenter hw hπC, hord]
-    have : 0 < w.ramificationIndex F := w.ramificationIndex_pos
     push_cast
     omega
 
@@ -3450,8 +3449,6 @@ theorem exists_ord_pos_and_forall_ord_neg (w : Place K F) (S : Finset (Place K F
         have hle : (w'.ord z).toNat ≤ S'.sup (fun p => (p.ord z).toNat) :=
           Finset.le_sup (f := fun p => (p.ord z).toNat) hw'
         have h1 : w'.ord z ≤ ((w'.ord z).toNat : ℤ) := Int.self_le_toNat _
-        have h2 : ((w'.ord z).toNat : ℤ)
-            ≤ ((S'.sup (fun p => (p.ord z).toNat) : ℕ) : ℤ) := by exact_mod_cast hle
         omega
       have hyr0 : y ^ r ≠ 0 := pow_ne_zero r hy0
       have hordeq : ∀ p : Place K F, p.ord (y ^ r * z) = (r : ℤ) * p.ord y + p.ord z :=
@@ -3476,8 +3473,6 @@ theorem exists_ord_pos_and_forall_ord_neg (w : Place K F) (S : Finset (Place K F
         have hle : (w'.ord z).toNat ≤ S'.sup (fun p => (p.ord z).toNat) :=
           Finset.le_sup (f := fun p => (p.ord z).toNat) hw'
         have h1 : w'.ord z ≤ ((w'.ord z).toNat : ℤ) := Int.self_le_toNat _
-        have h2 : ((w'.ord z).toNat : ℤ)
-            ≤ ((S'.sup (fun p => (p.ord z).toNat) : ℕ) : ℤ) := by exact_mod_cast hle
         omega
       have hyr0 : y ^ r ≠ 0 := pow_ne_zero r hy0
       have hone : (1 : F) + y ^ r ≠ 0 :=
@@ -3545,7 +3540,6 @@ theorem cotraceFiberLocalizedPolarApprox_holds
           (fun p => (-(p.ord (f * p.differentialCoeff ωF))).toNat) : ℕ) : ℤ) := by
       exact_mod_cast hle
     omega
-  have hr1' : (1 : ℤ) ≤ (r : ℤ) := by exact_mod_cast hr1
   have hur0 : u ^ r ≠ 0 := pow_ne_zero r hu0
   have hone : (1 : F) + u ^ r ≠ 0 :=
     one_add_ne_zero_of_ord_pos w
@@ -3581,8 +3575,7 @@ theorem cotraceFiberLocalizedPolarApprox_holds
         w.ord_mul (mul_ne_zero hf0 hur0) hinv0, w.ord_mul hf0 hur0,
         w.ord_inv, hordw_one, AlgebraicCurve.Place.ord_pow]
       have hru : (1 : ℤ) ≤ (r : ℤ) * w.ord u := by
-        have huw1 : (1 : ℤ) ≤ w.ord u := by omega
-        nlinarith [hr1', huw1]
+        nlinarith []
       push_cast at hin ⊢
       linarith
   ·
@@ -4362,7 +4355,6 @@ theorem x3x_trace_pi (R : Type*) [CommRing R] {ι : Type*} [Fintype ι]
     [∀ i, Module.Free R (S i)] [∀ i, Module.Finite R (S i)]
     (x : ∀ i, S i) :
     Algebra.trace R (∀ i, S i) x = ∑ i, Algebra.trace R (S i) (x i) := by
-  have _em := Classical.em
   classical
   let b : ∀ i, Module.Basis (Module.Free.ChooseBasisIndex R (S i)) R (S i) :=
     fun i => Module.Free.chooseBasis R (S i)
@@ -4393,7 +4385,6 @@ theorem x3x_trace_baseChange (R A B : Type*) [CommRing R] [CommRing A]
     [Module.Finite R B] (b : B) :
     Algebra.trace A (A ⊗[R] B) ((1 : A) ⊗ₜ[R] b)
       = algebraMap R A (Algebra.trace R B b) := by
-  have _em := Classical.em
   have h := LinearMap.trace_baseChange (Algebra.lmul R B b) A
   rw [Algebra.baseChange_lmul] at h
   exact h
@@ -4406,7 +4397,6 @@ theorem x3x_trace_decomposition_of_prod_iso (R A B : Type*)
     (e : (A ⊗[R] B) ≃ₐ[A] ∀ i, S i) (b : B) :
     algebraMap R A (Algebra.trace R B b)
       = ∑ i, Algebra.trace A (S i) (e ((1 : A) ⊗ₜ[R] b) i) := by
-  have _em := Classical.em
   rw [← x3x_trace_baseChange R A B b,
     ← Algebra.trace_eq_of_algEquiv e ((1 : A) ⊗ₜ[R] b),
     x3x_trace_pi A S]
@@ -4853,7 +4843,6 @@ theorem ramificationIdx_completion_eq
     (maximalIdeal (w'.restrict E).adicCompletionIntegers).ramificationIdx'
       (maximalIdeal w'.adicCompletionIntegers) = w'.ramificationIndex E := by
   set e := w'.ramificationIndex E with he
-  have hepos : 0 < e := w'.ramificationIndex_pos (F := E)
 
   obtain ⟨π, hπval⟩ := IsDedekindDomain.HeightOneSpectrum.adicCompletion.exists_uniformizer E
     (w'.restrict E).heightOneSpectrum

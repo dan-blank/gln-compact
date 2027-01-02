@@ -157,7 +157,6 @@ theorem isDeep [Serves K F] {I : Type*} {l : Filter I} {V : I → Values} {N : I
   obtain ⟨η, η0, small⟩ := exists_pos_mul_lt (ENNReal.ofReal_pos.1 δ0) a
   filter_upwards [bounded, deep.eventually (X.eventually_box (r := r) (D₀ := D₀) η0),
     (weak.tendsto (fun _ => Lat.between_hi _) tame).eventually_le_const (ENNReal.half_pos pos.ne')] with i ⟨long, area⟩ box fills
-  have u0 := (B i).pos
   have key (Q : Lat X.degrees) {x y z} (fin : x ≠ ∞) (a : x ≤ length Q.V (times Q.φ 𝓐 Q.hi) (times Q.φ 𝓐 Q.lo)) (b : length _ Q.hi Q.lo ≤ x + y)
       (c : length _ (Q.span 𝓐 Q.hi) (Q.hi ⊔ Q.span 𝓐 Q.lo) ≤ z) : length _ (Q.hi ⊓ Q.span 𝓐 Q.lo) Q.lo ≤ y + z := by
     replace a : x ≤ length Q.V (Q.span 𝓐 Q.hi) (Q.span 𝓐 Q.lo) := by simpa [word] using a

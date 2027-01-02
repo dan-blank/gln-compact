@@ -506,7 +506,6 @@ theorem lev_tw (K : _root_.IwahoriModel.LocalIsogenyCalculus) (hl : (L.l : κ) =
   have kF := IwahoriModel.OrderActionQuasiInverse.kernelAt_le_of_dividesAt L qFt.1 ⟨b2, ρF', hb2, _root_.IwahoriModel.ModuliPoints.IsogenyQuotientAtPlace.tw_fac L K hl mF mπ mρF e2⟩
   obtain ⟨eθ, hdθ⟩ := exists_degreeAt₂ L K u θ qθ
   have hθ0 : eθ = 0 := by
-    have hRA₁ : L.HasHeightAndDimension A₁ := rkq α.F hR (_root_.IwahoriModel.ModuliPoints.IsogenyQuotientAtPlace.tq L K hl α)
     have a1 := (K.dg O W L g κ u A C B1 t2'.F (_root_.IwahoriModel.ModuliPoints.IsogenyQuotientAtPlace.tq L K hl t2')).2.2.1 θ _ _ qθ (dgF t2' hR) hdθ
     rw [hθF] at a1
     have := (K.dg O W L g κ u A B1 B1 t1.F (_root_.IwahoriModel.ModuliPoints.IsogenyQuotientAtPlace.tq L K hl t1)).2.1 _ _ a1 (dgF t1 hR)

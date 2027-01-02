@@ -250,9 +250,7 @@ theorem stripNegative_of_monodromy (hMon : DiscMonodromyDichotomy₂ F) : ∃ κ
       rw [← Matrix.map_mul, hIM.2.1, Matrix.map_zero _ (map_zero _)]
     have hk : κ' * C₀ ≤ 1 / 8 := by
       rw [le_div_iff₀ (by positivity)] at hle
-      have : κ' * (8 * C₀) ≤ 1 := by simpa using hle
       linarith
-    have hs1 : -σ.im ≤ κ' * (u.im - c) := by linarith
     have h0 : 0 ≤ -σ.im * (C₀ / (u.im - c)) := mul_nonneg (by linarith) (div_nonneg hC₀.le hy.le)
     have h1 : -σ.im * (C₀ / (u.im - c)) ≤ 1 / 8 := by
       rw [mul_div_assoc', div_le_iff₀ hy]
@@ -450,7 +448,6 @@ theorem posSemidef_monodromyForm_on_frame (Z : Matrix RankFourIndex (Fin 2) ℂ)
     (Zᴴ * ((-Complex.I) • (Sfm ℂ * E)) * Z).PosSemidef := by
   have hSh : (Sfm ℂ)ᴴ = Sfm ℂ := MonodromyMajorant.hermitian_splitForm_conjTranspose_eq
   have h3 : Eᴴ * Sfm ℂ = -(Sfm ℂ * E) := by
-    have := form_id Z E hU hsq 0
     have h1 : Eᴴ * Sfm ℂ + Sfm ℂ * E + Eᴴ * Sfm ℂ * E = 0 := by
       rw [Matrix.conjTranspose_add, Matrix.conjTranspose_one] at hU
       have e : Eᴴ * Sfm ℂ + Sfm ℂ * E + Eᴴ * Sfm ℂ * E = (1 + Eᴴ) * Sfm ℂ * (1 + E) - Sfm ℂ := by noncomm_ring
@@ -493,8 +490,6 @@ theorem posSemidef_monodromyForm_on_frame (Z : Matrix RankFourIndex (Fin 2) ℂ)
   simp only [Complex.ofReal_re, Complex.ofReal_im, Complex.mul_im, Complex.I_re, Complex.I_im] at hpos
   have hz2 : -2 * z ≠ 0 := by intro h; linarith
   have hr : p / (-2 * z) * (-2 * z) = p := div_mul_cancel₀ p hz2
-  have e2 : 2 * y * z = -p + 2 * z := by
-    simp only [y]; linear_combination (-1 : ℝ) * hr
   nlinarith
 
 end DiscMaximumDecay
@@ -817,7 +812,6 @@ theorem majorantNormSq_div_four_le_perturb₂ (z : Matrix RankFourIndex (Fin 2) 
     simp only [Complex.neg_re] at h
     have : quadFormFour (Sfm ℂ) c = (star (z *ᵥ p) ⬝ᵥ (Sfm ℂ *ᵥ (z *ᵥ p))).re := rfl
     linarith [h.1]
-  have hxm : majorantNormSq₂ z x ≤ majorantNormSq₂ z v₀ := by linarith
   have hvv : majorantNormSq₂ z v ≤ 3 * majorantNormSq₂ z v₀ := by
     have e : v = v₀ + s • (E *ᵥ v₀) := by rw [hEv₀, hv₀]; abel
     have q := MajorantFiniteness.quadFormFour_parallelogram (majorantMatrix₂ z) v₀ (s • (E *ᵥ v₀))

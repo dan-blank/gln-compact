@@ -825,7 +825,6 @@ lemma ind_pol {e : ℕ} (polarization_condition : ∀ s ∈ Gal (kp M), s ∉ Ga
     IsPolarisedOnTraces₂ (2 * e) (kp L) L (eps l) (gen (ind h hθ)) := by
   intro s hs sn g hg
   obtain ⟨c', hc⟩ := hu.conj_ex
-  have ci := conj_inv hc
   have u : c' * s ∈ Gal L :=
     h.fdL.1.two c' (hu.conj_mem hc) s hs (h.fdL.1.cx c' hc) sn
   have hsq := conj_sq hc
@@ -1209,7 +1208,6 @@ namespace PolarisedDeformation.hf
 open PolarisedDeformation.hg
 theorem locWild : LocWild := by
   intro l _ L M P p fd le hP hp pP ab hpc
-  have LM : AutomorphyLiftingStatement.loc M P ≤ AutomorphyLiftingStatement.loc L P := inf_le_inf_left _ (Gal_anti le)
   let H := (AutomorphyLiftingStatement.loc M P).subgroupOf (AutomorphyLiftingStatement.loc L P)
   have cm : ∀ a b : AutomorphyLiftingStatement.loc L P, a * b * a⁻¹ * b⁻¹ ∈ H := fun a b => Subgroup.mem_subgroupOf.2
     ⟨(a * b * a⁻¹ * b⁻¹).2.1, ab _ a.2 _ b.2⟩

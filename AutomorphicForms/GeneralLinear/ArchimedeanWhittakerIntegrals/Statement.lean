@@ -13,7 +13,7 @@ def uk (k : 𝕜ˣ → ℂ) (t : 𝕜) : ℂ := if h : t = 0 then 0 else k (Unit
 def cj (j : ℕ) (t : 𝕜) (z : Fin j → 𝕜) : GL (Fin n) 𝕜 := gm fun a b =>
   if b.val = 0 then (if a.val = 0 then t else if h : a.val - 1 < j then z ⟨a.val - 1, h⟩ else 0) else if a = b then 1 else 0
 def uj (j : ℕ) (t : 𝕜) (y : Fin (n - 2 - j) → 𝕜) : GL (Fin n) 𝕜 := gm fun a b =>
-  if a.val = 0 then (if b.val = 0 then t else if h : j + 2 ≤ b.val then y ⟨b.val - (j + 2), by have := b.isLt; omega⟩ else 0) else if a = b then 1 else 0
+  if a.val = 0 then (if b.val = 0 then t else if h : j + 2 ≤ b.val then y ⟨b.val - (j + 2), by omega⟩ else 0) else if a = b then 1 else 0
 def lw (b : Tri r → 𝕜) : GL (Fin r) 𝕜 := gm fun a c => tri b c a
 def eps (𝕜 : Type) [RCLike 𝕜] (n : ℕ) : 𝕜ˣ := (-1) ^ (n - 1)
 def L3 (W : GL (Fin n) 𝕜 → ℂ) (kL : 𝕜ˣ → ℂ) (a : 𝕜ˣ) (g : GL (Fin n) 𝕜) (j : ℕ) (p : 𝕜 × (Fin j → 𝕜)) : ℂ :=

@@ -36,7 +36,6 @@ theorem core {A : Arith} {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → I
     have h2 : (0 : ℝ) ≤ n := n.cast_nonneg
     linarith
   have ht1 : (1 : ℝ) ≤ t := by linarith
-  have ht0 : (0 : ℝ) ≤ t := by linarith
   set u : ℝ := J ^ (1 / 20 : ℝ) with hu_def
   have hu0 : 0 ≤ u := Real.rpow_nonneg hJ0 _
   have hpow : ∀ j : ℕ, J ^ ((j : ℝ) / 20) = u ^ j := fun j => rpow_twentieth hJ0 j
@@ -90,7 +89,6 @@ theorem core {A : Arith} {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → I
     have h2 : t ^ 2 * (((k : ℝ) * ρ) ^ 2 * Real.log (2 * H * (k * ρ))) ≤ u * ((u ^ 2) ^ 2 * (2 * u * u ^ 2)) := by
       gcongr
       exact htt 2 (by norm_num)
-    have h3 : u * ((u ^ 2) ^ 2 * (2 * u * u ^ 2)) = 2 * u ^ 8 := by ring
     linarith
   have hkD : (k : ℝ) * d.D y ≤ u ^ 26 := by
     calc (k : ℝ) * d.D y ≤ k * u ^ 25 := mul_le_mul_of_nonneg_left (hD.trans h54.le) hk0'
@@ -111,7 +109,6 @@ theorem core {A : Arith} {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → I
     have h1 : ((k : ℝ) * ρ) ^ 2 * ht s ≤ (u ^ 2) ^ 2 * u ^ 30 := by
       calc ((k : ℝ) * ρ) ^ 2 * ht s ≤ ((k : ℝ) * ρ) ^ 2 * u ^ 30 := mul_le_mul_of_nonneg_left hts' (sq_nonneg _)
         _ ≤ (u ^ 2) ^ 2 * u ^ 30 := by gcongr
-    have h2 : (u ^ 2) ^ 2 * u ^ 30 = u ^ 34 := by ring
     have a1 := huu 30 39 (by norm_num)
     have a2 := huu 34 39 (by norm_num)
     have a3 : 2 * u ^ 39 ≤ u ^ 40 := by

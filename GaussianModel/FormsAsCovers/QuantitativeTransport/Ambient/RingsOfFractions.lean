@@ -10,7 +10,6 @@ theorem rk_schur [DecidableEq ι] [DecidableEq κ] (A : Matrix ι ι K) (X : Mat
     Mx.rk (fromBlocks A (X * diagonal σ) C (diagonal σ)) = Mx.rk (A - X * C) + Fintype.card κ := by
   choose τ a b using fun k => isUnit_iff_exists.1 (u k)
   have a : diagonal σ * diagonal τ = 1 := by simp [a]
-  have b : diagonal τ * diagonal σ = 1 := by simp [b]
   rw [← Mx.rk_one (A := K), ← Mx.rk_fromBlocks]
   generalize diagonal σ = D, diagonal τ = E at *
   have le {M N : Matrix (ι ⊕ κ) (ι ⊕ κ) K} (P Q : Matrix _ _ K) (e : P * N * Q = M) : Mx.rk M ≤ Mx.rk N := e ▸ (Mx.rk_mul_le_left ..).trans (Mx.rk_mul_le_right ..)

@@ -124,7 +124,6 @@ def weaken {B k k' : ℕ} {η η' K K' : ℝ} (D : Dither q B η k K) (a : η �
     few y := (D.few y).trans b }
 
 theorem IsCell.mono (h : IsCell q r) (le : r ≤ r') : IsCell q r' := fun B _ =>
-  have := log_natCast_nonneg B
   ⟨weaken (h B).some.toDither (by gcongr) (by gcongr) (by gcongr), (h B).some.diff⟩
 
 variable [Finite X] [Finite X']

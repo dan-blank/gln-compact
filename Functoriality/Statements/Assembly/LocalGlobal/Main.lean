@@ -19,7 +19,6 @@ theorem vol_sq (v : Pl k) : ClassFieldsTheory.H.vol v ^ 2 * ((ptV k v).q : ℝ) 
   simp
 theorem q_rpow_standardCharacterExponent (v : Pl k) : ((ptV k v).q : ℝ) ^ (standardCharacterExponent v : ℝ) = (ClassFieldsTheory.H.vol v ^ 2)⁻¹ := by
   have := vol_sq v
-  have h0 : ClassFieldsTheory.H.vol v ^ 2 ≠ 0 := pow_ne_zero _ (ClassFieldsTheory.H.vol_pos).ne'
   exact (eq_inv_of_mul_eq_one_right this)
 theorem disc_psi (k : Fld) [NumberField k] :
     ∏ᶠ v : Pl k, ((ptV k v).q : ℝ) ^ (standardCharacterExponent v : ℝ) = |(discr k : ℝ)| := by

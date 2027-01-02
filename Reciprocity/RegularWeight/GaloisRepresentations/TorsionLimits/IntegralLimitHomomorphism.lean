@@ -323,7 +323,6 @@ theorem near_sc {w : AdelicSymplecticBasics.Pl L} (J : Subgroup (GL (Fin Rank.r)
   rw [hVe] at this; exact this
 theorem sc_K {w : AdelicSymplecticBasics.Pl L} (u : (AdelicSymplecticBasics.Fv L w)ˣ) (hu : ‖u.val‖ = 1) :
     Matrix.GeneralLinearGroup.scalar (Fin Rank.r) u ∈ SymplecticTransfer.IntegralGLSubgroup w (Fin Rank.r) := by
-  have hi : ‖(u⁻¹ : (AdelicSymplecticBasics.Fv L w)ˣ).val‖ = 1 := by rw [Units.val_inv_eq_inv_val, norm_inv, hu, inv_one]
   refine Subgroup.subset_closure ⟨fun i j => ?_, fun i j => ?_⟩
   · show ‖Matrix.scalar (Fin Rank.r) u.val i j‖ ≤ 1
     rw [Matrix.scalar_apply, Matrix.diagonal_apply]; split_ifs <;> simp [hu]

@@ -162,8 +162,6 @@ theorem red_mem_adjoin_red (ht : t ∈ G.A)
   obtain ⟨i, hi, hmax⟩ := exists_coeff_max_valuation (O := O) s hs
   have hvd0 : O.valuation (s.coeff i) ≠ 0 := by rw [Valuation.ne_zero_iff]; exact hi
   set d := s.coeff i with hd
-  have hdF : algebraMap E F d⁻¹ ≠ 0 := by
-    rw [_root_.map_ne_zero]; exact inv_ne_zero hi
   have hq : ∀ n, (C d⁻¹ * s).coeff n ∈ O := fun n => by
     rw [Polynomial.coeff_C_mul]
     exact inv_mul_mem_of_valuation_le _ _ hvd0 (hmax n)
@@ -181,7 +179,6 @@ theorem red_mem_adjoin_red (ht : t ∈ G.A)
   have hQF : (Q : F) = algebraMap E F d⁻¹ * aeval t s := by
     rw [hQ, coe_eval_goodRedConstHom, ← Polynomial.eval₂_map, hsO', ← Polynomial.aeval_def, map_mul,
       Polynomial.aeval_C]
-  have hQ0 : (Q : F) ≠ 0 := by rw [hQF]; exact mul_ne_zero hdF hs0
   have hPF : aeval t r / aeval t s * (Q : F) = aeval t (C d⁻¹ * r) := by
     rw [hQF, map_mul, Polynomial.aeval_C]
     field_simp

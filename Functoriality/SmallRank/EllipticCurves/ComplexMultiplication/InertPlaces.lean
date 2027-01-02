@@ -100,7 +100,6 @@ theorem inert {ρ : Rep 2 ℤ_[l]} {θ θ' : G → ℤ_[l]ˣ} (hQ : IsQuadraticE
   have Rm : ∀ a ∈ Gal K, ∀ b ∈ Gal K, R (a * b) = R a * R b := fun a ha b hb => by
     simp only [hR]; rw [hρ a ha b hb]; group
   have m1 := conj_mem (hQ := hQ) hK hL hh
-  have m3 := conj_mem (hQ := hQ) hK hL m1
   have e1 : θ (φ * h * φ⁻¹) = θ' h := (hs φ hK hL h hh).symm
   have e2 : θ' (φ * h * φ⁻¹) = θ h := by
     rw [hs φ hK hL _ m1]
@@ -458,7 +457,6 @@ theorem case_inert (hT : EllipticTateModule.T.TateModuleGoodReduction) {W e} {ρ
   obtain ⟨z, b, e₁, y⟩ := unr_z uχ u
   obtain ⟨sph, sat⟩ := inert_sat C uχ uA wai ho hu hs b e₁
   have qpos := q_pos K P hP
-  have hq0 : ((normOfPlaceUnder K P : ℝ) : ℂ) ≠ 0 := by exact_mod_cast qpos.ne'
   have val : ((SymplecticTransfer.qv (pt L P hP).v : ℝ) : ℂ) ^ (-z) = -1 := by
     rw [y, x, th2, q2, map_neg, map_natCast]
     have : √(((normOfPlaceUnder K P ^ 2 : ℕ) : ℝ)) = normOfPlaceUnder K P := by

@@ -709,7 +709,6 @@ private theorem minLevel_lt_or_maxOrder_lt_of_blowup (hGeom : MonomialGeomInputs
         Finset.card_image_of_injective _
           (injective_oldIndex π (centerIdeal T.ideal T.mult T.boundary) T.boundary)
       rw [himg] at hcimg
-      have h1 := hx.1
       omega
     · obtain ⟨C, hC, -, hordeq⟩ :=
         exists_mem_components_orderAlong_eq hGeom hT π (centerIdeal T.ideal T.mult T.boundary)
@@ -793,10 +792,6 @@ private theorem minLevel_lt_or_maxOrder_lt_of_blowup (hGeom : MonomialGeomInputs
     rw [himg] at hcimg
     have hmin' : minLevel I' T.mult
         (transformedBoundary π (centerIdeal T.ideal T.mult T.boundary) T.boundary) ≠ 0 := h'
-    have hpos : 1 ≤ (chosenIndices I' T.mult
-        (transformedBoundary π (centerIdeal T.ideal T.mult T.boundary) T.boundary)).card := by
-      rw [hcardc']
-      exact Nat.pos_of_ne_zero hmin'
     have hlt2 : (oldPart π (centerIdeal T.ideal T.mult T.boundary) T.boundary
         (chosenIndices I' T.mult
           (transformedBoundary π (centerIdeal T.ideal T.mult T.boundary) T.boundary))).card

@@ -18,7 +18,6 @@ theorem hasDerivAt_period_and_eta_section_mulVec (h : Φ.Fam l) (ν : Fin n) {C 
     {τ} (hτ : τ ∈ Φ.T) {x' : Fin (g + g) → ℂ} {z : Fin g → ℂ} (hx' : Φ.P τ *ᵥ x' = z) (hx'' : Φ.η τ *ᵥ x' = 0) :
     HasDerivAt (fun t : ℂ => Φ.P (Φ.sec τ (t • Pi.single ν 1)) *ᵥ x') (periodTermDerivative C τ z) 0 ∧
     HasDerivAt (fun t : ℂ => Φ.η (Φ.sec τ (t • Pi.single ν 1)) *ᵥ x') (etaTermDerivative C τ z) 0 := by
-  have h2 := two_mul_pi_mul_I_ne_zero
   have hval : ∀ a, (2 * Real.pi * I : ℂ) * ∑ s, (C a s).1 τ * (Φ.per τ *ᵥ x') s =
       ∑ k', (C a (Fin.castAdd g k')).1 τ * z k' := by
     intro a

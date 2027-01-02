@@ -69,7 +69,6 @@ theorem y0_det {r : ℕ} (P : Matrix (Fin r) (Fin r) ℂ_[p]⟦X⟧) (Y : ℂ_[p
 theorem y0_c1 {f} (m : f ∈ k2T p) {K : ℝ} (h : ∀ z, ‖z‖ < (p : ℝ)⁻¹ → ‖f.2 z‖ ≤ ‖z‖ * (‖z‖ * K)) (K0 : 0 ≤ K) : coeff 1 f.1 = 0 := by
   obtain ⟨⟨M, b⟩, e⟩ := m
   by_contra n
-  have n := norm_pos_iff.2 n
   obtain ⟨z, z0, z1⟩ := NormedField.exists_norm_lt ℂ_[p] (lt_min (k2_p0 (p := p)) (show 0 < ‖coeff 1 f.1‖ / (K + 1) by positivity))
   rw [lt_min_iff, lt_div_iff₀ (by positivity)] at z1
   have : ‖coeff 1 f.1‖ * ‖z‖ ^ 1 ≤ ‖z‖ * (‖z‖ * K) := mp_max b z1.1 (fun w o => by

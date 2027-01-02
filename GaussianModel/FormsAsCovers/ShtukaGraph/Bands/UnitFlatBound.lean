@@ -17,7 +17,6 @@ theorem exists_definite (φ : Test (Fin n) ℝ) : ∃ A : Test (Fin n) ℝ, ∀ 
     have : 1 + ‖real ((φ.level : ℚ) • x)‖ ≤ φ.level * (1 + ‖real x‖) := by
       rw [Nat.cast_smul_eq_nsmul, map_nsmul, mul_one_add]; exact add_le_add (mod_cast NeZero.one_le) norm_nsmul_le
     grw [this, mul_pow, mul_assoc, Test.gauge, ← φ.le_seminorm k x]⟩
-  have p : IsPair M _ := ⟨⟨_, rfl⟩, even, fun _ => rfl⟩
   refine ⟨shrink φ.level (Test.cell M 0 1), fun x => ⟨?_, ?_, by rw [mirror_shrink N, mirror_shrink (inv_ne_zero N), inv_inv, Label.mirror_mirror_cell even]⟩⟩
   · rw [shrink_apply N, Test.cell_apply _ _ one_ne_zero]; split_ifs with m
     · exact l x

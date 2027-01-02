@@ -93,7 +93,7 @@ variable (h : s.Serves b ρ υ R) (one : 1 ≤ N)
 include h one
 
 theorem isPure (big : g.norm ≤ b.B) (middle : IsConvex ((1 : ℝ) • U.1 - fun p => s.H (ρ p, 0))) (wall : IsConvex (F - g.round N ρ υ)) : IsPure g.e N U F h.factorPolynomialData (g.θ N ρ υ) := by
-  have N0 := one_pos.trans_le one; have R1 := h.one_le; have B1 := s.one_le; have e0 := g.pos
+  have N0 := one_pos.trans_le one; have e0 := g.pos
   have pulls : Pulls (Exact.thin N ∘ fun p => (ρ p, υ p)) := h.pulls.line (Submodule.smul_mem _ N⁻¹ h.unit)
   have scale {T : Sheaves P} {θ χ M} : |T.op (N • θ) χ M| = N * |T.op θ χ M| := by simp [abs_of_pos N0]
   refine ⟨?_, (g.zero pulls).mono fun T k fit ε ε0 => .of_forall fun j _ _ t M on => ?_, fun {l C} two under => ?_⟩

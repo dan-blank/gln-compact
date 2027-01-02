@@ -51,7 +51,6 @@ theorem adapted_data_of_senCommutes_atEveryPrime (hE : AbsoluteGrothendieck.SenS
         fun σ hσ a => hHT.2.2.2.2.2.1 σ hσ k a)) lc lu hl
   have hGal' : galoisOpenActionCocycleData p M.h M.R act (H0 ⊓ G') U0 := restrictToOpenSubgroup_gal hGal
   have hp3 : 2 ≤ p := by
-    have h2 := (Fact.out : p.Prime).two_le
     have hne : 2 ≤ p := X.hyp.1.1
     omega
   obtain ⟨H1', T', n1', c1', hSen'⟩ :=

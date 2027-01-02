@@ -25,7 +25,6 @@ theorem ap_iff {π : AutomorphicRepresentationsGL.Cusp K (Fin n)} {u : ℕ} (hu 
       simp only [wtU, AutomorphicRepresentationsGL.rhoB, hm]; push_cast; ring
   have anti : ∀ τ, Antitone (wtU K (2 * m + 1) u τ) := fun τ a b hab => by
     have : (a.val : ℤ) ≤ b.val := by exact_mod_cast hab
-    have h1 : (1 : ℤ) ≤ u := by exact_mod_cast hu
     simp only [wtU, hm]; nlinarith
   exact ⟨fun h τ => ⟨anti τ, (h τ).trans (key τ).symm⟩, fun h τ => (h τ).2.trans (key τ)⟩
 
@@ -34,7 +33,6 @@ theorem wtOk_wtU_of_pos_of_odd {u : ℕ} (hu : 0 < u) (ho : Odd n) : IsDominantC
   have hm : (2 * m + 1 - 1) / 2 = m := by omega
   refine ⟨fun a b hab => ?_, fun i => ?_⟩
   · have : (a.val : ℤ) ≤ b.val := by exact_mod_cast hab
-    have h1 : (1 : ℤ) ≤ u := by exact_mod_cast hu
     simp only [wtU, hm]; nlinarith
   · have e : ((i.rev).val : ℤ) = 2 * m - i.val := by
       have := Fin.val_rev i

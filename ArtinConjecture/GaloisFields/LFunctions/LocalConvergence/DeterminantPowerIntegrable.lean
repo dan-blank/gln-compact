@@ -78,7 +78,6 @@ theorem inv_mul_mem_bounded_of_congruent {R a : ℝ} (hR : 1 ≤ R) (ha : 0 < a)
     (hgk : a ^ (k + 1) * R ^ n ≤ ‖g.val.det‖) (hgk' : ‖g.val.det‖ ≤ a ^ k * R ^ n)
     (hk : a ^ (k + 1) * R ^ n ≤ ‖g'.val.det‖) (hd : ∀ i j, ‖g'.val i j - g.val i j‖ ≤ a ^ (k + 1)) :
     g⁻¹ * g' ∈ Kb x n a⁻¹ := by
-  have hRn : 0 < R ^ n := pow_pos (one_pos.trans_le hR) n
   have hgi : ∀ i j, ‖g⁻¹.val i j‖ ≤ (a ^ (k + 1))⁻¹ := fun i j => (inv_bd hR g hg i j).trans (by
     rw [div_le_iff₀ (det_pos g), ← div_eq_inv_mul, le_div_iff₀ (pow_pos ha _), mul_comm]; exact hgk)
   have h1 : ∀ i j, ‖(g⁻¹ * g').val i j‖ ≤ 1 := fun i j => by
@@ -160,7 +159,6 @@ theorem det_fin (μ : Measure (x.G n)) [μ.IsHaarMeasure] {R : ℝ} (hR : 1 ≤ 
     have hp : (0 : ℝ) < (N : ℝ) ^ (n * n) := pow_pos (Nat.cast_pos.2 hN) _
     exact (mul_lt_mul_of_pos_left ht hp).trans_eq (mul_inv_cancel₀ hp.ne')
   have hs : Summable fun k : ℕ => c * w ^ k := (summable_geometric_of_lt_one (by positivity) hw).mul_left c
-  have hc0 : 0 ≤ c := by have := one_pos.trans_le hR; positivity
   refine lt_of_le_of_lt (ENNReal.tsum_le_tsum fun k => mul_le_mul' le_rfl (hμU k)) ?_
   have e : ∀ k, ENNReal.ofReal ((a ^ k * R ^ n) ^ t) * (((A * N ^ (k + 1)) ^ (n * n) : ℕ) * μ (Kb x n a⁻¹)) =
       ENNReal.ofReal (c * w ^ k) * μ (Kb x n a⁻¹) := fun k => by

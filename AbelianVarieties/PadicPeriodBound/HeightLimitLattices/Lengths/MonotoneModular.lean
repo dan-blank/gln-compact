@@ -135,7 +135,6 @@ theorem abs_height_fibre_length_le (F : FormLaws) (H : HtLaws dg C) {X : Obj A �
   have d := abs_le.1 (H.osum _ _ _ _ hX.word hY.word pX pY)
   have d' := abs_le.1 (H.osum _ _ _ _ hX.word hY.word hX.pos hY.pos)
   obtain ⟨e₁, e₂⟩ := le_mul_errorTerm H h0 (X.n + Y.n)
-  have e₃ : 0 ≤ (h + 1) * ((X.n + Y.n : ℕ) : ℝ) := by positivity
   rw [card_sum] at a₁ a₂ b₁ b₂ c₁ c₂
   have ef : (fib r X Y c).len dg r = HeightForForm dg (X.S.oplus Y.S : A.M.Sub _) (orthogonalSumForm X.Q Y.Q +
       Real.exp (2 * r) • normSqForm (fromCols c (-Y.a)) + Real.exp (2 * r) • normSqForm (fromCols X.a (0 : Matrix κ Y.ι ℝ))) -

@@ -11,7 +11,6 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E} 
 theorem laurent_yS (h1 : ∀ j, ‖χ j‖ = 1) (du : Bool) (w : Ov v) (i : Fin n) :
     LocalFactorsTheory.Laurent (residueCardAbove v) fun z => yS 𝔉 du χ z w i := by
   have hq := one_lt_placeResidueCard v
-  have q0 : (residueCardAbove v : ℂ) ≠ 0 := by exact_mod_cast (residueCardAbove_pos₂ v).ne'
   cases du
   · have : (fun z => yS 𝔉 false χ z w i) = fun z => χ ⟨w, (𝔉 w).β.blk i⟩ * (LocalFactorsTheory.powerPoint (residueCardAbove v) z ⟨w, (𝔉 w).β.blk i⟩)⁻¹ :=
       funext fun z => by simp [yS, yV, Fam.y, zc, qv_placeOver_eq_qE, LocalFactorsTheory.powerPoint, Complex.cpow_neg]

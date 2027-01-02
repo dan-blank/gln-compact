@@ -47,8 +47,6 @@ theorem main
   have hψsnd : ψ ≫ pullback.snd f f = g₂ ≫ jXs := by
     simp only [ψ, ψ₀, Category.assoc, pullback.lift_snd, Category.comp_id]
     exact pullbackRightPullbackFstIso_hom_snd ιs f (Spec.map r)
-  have hψfst : ψ ≫ pullback.fst f f = (iso.hom ≫ pullback.fst _ _) ≫ ιa := by
-    simp only [ψ, ψ₀, Category.assoc, pullback.lift_fst]
   have hrangeψ₀ : Set.range ψ₀.base = {q | (pullback.fst f f).base q = a} := by
     have h := Scheme.Pullback.range_map (Spec.map r ≫ ιs) f f f ιa (𝟙 X) (𝟙 _)
       (by rw [hr, Category.comp_id]) (by rw [Category.comp_id, Category.id_comp])

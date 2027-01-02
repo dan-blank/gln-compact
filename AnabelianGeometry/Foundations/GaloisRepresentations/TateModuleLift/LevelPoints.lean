@@ -76,7 +76,6 @@ theorem tateLiftAddHom_smul (X : ModelInDiscsAtInfinity M τ S.C) (T : PicardTor
   have hl1 : ‖(l : ℚ_[l])‖ < 1 := Padic.norm_p_lt_one
   have hl0 : 0 < ‖(l : ℚ_[l])‖ := norm_pos_iff.2 hlne
   set A := ‖(((l : ℚ_[l]) ^ n)⁻¹)‖ * ‖(v : Fin T.w → ℚ_[l])‖ with hA
-  have hA0 : 0 ≤ A := by positivity
   obtain ⟨K, hK⟩ := exists_pow_lt_of_lt_one (show (0 : ℝ) < 1 / (A + 1) by positivity) hl1
   have hKA : ‖(l : ℚ_[l])‖ ^ K * A ≤ 1 := by
     have h1 : ‖(l : ℚ_[l])‖ ^ K * (A + 1) < 1 := by rwa [lt_div_iff₀ (by positivity)] at hK

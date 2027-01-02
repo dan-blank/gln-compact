@@ -15,7 +15,6 @@ lemma final_arith {T H b Kω Cω Kg δ θ C₁ A : ℝ} {R N n : ℕ} (hT : 1 �
   have T0 : 0 < T := by linarith
   set P : ℕ := 9 * R + 16 * (R * R) + 12 * R with hP
   set K' := Kω * 8 * Kg ^ P * 2 ^ R * (1 + 9 * R * 3 ^ R) * 2 * (6 + 52 / θ) ^ R with hK'
-  have K0 : 0 ≤ K' := by positivity
   have e1 : b * ((Kω * T ^ Cω) * (8 * H * Real.exp (-H ^ 2 / 4)) *
         ((Kg * T ^ δ) ^ (9 * R) * (Kg * T ^ δ) ^ (16 * (R * R)) * (2 * (Kg * T ^ δ) ^ 12) ^ R)) *
         (1 + 9 * R * 3 ^ R) * (2 * ((6 + 52 / θ) * H) ^ R) =

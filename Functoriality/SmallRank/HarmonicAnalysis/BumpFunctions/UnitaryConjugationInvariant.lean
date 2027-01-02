@@ -15,7 +15,6 @@ theorem frobeniusNormSq_eq_trace {m : Type} [Fintype m] (B : Matrix m m ℂ) : (
   rw [Complex.normSq_eq_conj_mul_self]
   rfl
 theorem frobeniusNormSq_unitary_conj {m : Type} [Fintype m] [DecidableEq m] (B k : Matrix m m ℂ) (h : kᴴ * k = 1) : frob (k * B * kᴴ) = frob B := by
-  have h' : k * kᴴ = 1 := mul_eq_one_comm.1 h
   apply Complex.ofReal_injective
   rw [frobeniusNormSq_eq_trace, frobeniusNormSq_eq_trace]
   simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]

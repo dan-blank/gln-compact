@@ -129,7 +129,6 @@ theorem Through.hC_eq (hw : Through N z n w) (h : IsStar N z n) (h2 : 2 ≤ N.ca
 
 theorem Through.ray (hw : Through N z n w) {v} (hv : v ∈ N) (hn : nrm (z v) = n) (h0 : 0 < n) {θ : ℝ≥0}
     (hθ : θ ≤ 1) (η : StrongCurve₂ p M) : (1 - θ) * ip w η ≤ CurveFiltration.con v (z v) η - CurveFiltration.con v (θ • z v) η := by
-  have hθ' : (θ : ℝ) ≤ 1 := hθ
   have hd : dist (θ • z v) (z v) = (1 - θ) * n := by
     have := dist_ray θ 1 (z v)
     rwa [one_smul, NNReal.coe_one, abs_sub_comm, abs_of_nonneg (by linarith), ← nrm, hn] at this

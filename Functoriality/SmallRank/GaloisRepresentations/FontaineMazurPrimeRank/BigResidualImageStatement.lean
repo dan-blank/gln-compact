@@ -228,7 +228,6 @@ theorem clause3 (hr : IsHom H r) (hη : IsHom H η) (hd : ∀ g ∈ H, ∃ d : �
   refine ⟨_, ⟨g, hg, rfl⟩, ?_, (η g : kl l) * α, e, e1, ?_, ?_, ?_, e5⟩
   · obtain ⟨d, d0, hd1⟩ := hd g hg
     have lp : l.Prime := Fact.out
-    have hm : 0 < orderOf (r g) := Nat.pos_of_ne_zero fun h => ho (h ▸ dvd_zero l)
     have hd2 := order_prime d0 hd1
     have hp : TensorProductLifting.tw r η g ^ (orderOf (r g) * orderOf (η g)) = 1 := by
       have hc : ∀ m : ℕ, (TensorProductLifting.tw r η g ^ m).val = ((η g : kl l) ^ m) • ((r g) ^ m).val := fun m => by

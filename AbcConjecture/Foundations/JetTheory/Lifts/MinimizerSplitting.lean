@@ -32,7 +32,6 @@ theorem isMin_fix (L : CurveLat W.M W.mass) {ι Γ : Type} [Fintype ι] [Nonempt
 private theorem ev_copies (c : ℕ) : ∀ᶠ s : Sc in adm, 20 ≤ s.lam ∧ 0 < s.J ∧ ∃ N : ℕ, 0 < N ∧
     (s.lam ^ c) ^ 2 ≤ N * s.ti (c + 1) ^ 2 ∧ 16 * s.J⁻¹ * N ^ 2 * (s.lam ^ c) ^ 4 ≤ s.ti (c + 1) ^ 2 := by
   filter_upwards [ev_lam_ge 20, ev_J_ge 1, ev_J 64 (14 * c + 6)] with s hl hJ₁ hJ
-  have pos : 0 < s.lam := by linarith
   have one : 1 ≤ s.lam ^ (4 * c + 2) := one_le_pow₀ (by linarith)
   have low := Nat.le_ceil (s.lam ^ (4 * c + 2))
   have up : (⌈s.lam ^ (4 * c + 2)⌉₊ : ℝ) ≤ 2 * s.lam ^ (4 * c + 2) := by

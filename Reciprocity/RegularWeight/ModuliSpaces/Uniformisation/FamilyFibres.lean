@@ -295,8 +295,6 @@ theorem same_gam (ui : UnIff) (us : UniformisationSurjective) (rc : IwahoriModel
   have hm : (c.eG (δ * δ₀⁻¹)).1 = (c.eG δ).1 * ((c.eG δ₀).1)⁻¹ := by simp [map_mul, map_inv]
   have key : x.1 = rationalToAdelicGL₂ (γ₀⁻¹ * γ) * x.1 * (c.eG (δ * δ₀⁻¹)).1 := by
     rw [hg, hm]
-    have a1 : rationalToAdelicGL₂ γ * x.1 = x.1 * ((c.eG δ).1)⁻¹ := by
-      rw [eq_mul_inv_iff_mul_eq]; exact hx.symm
     have a2 : (rationalToAdelicGL₂ γ₀)⁻¹ * x.1 = x.1 * (c.eG δ₀).1 := by
       rw [inv_mul_eq_iff_eq_mul, ← mul_assoc]; exact hx₀
     calc x.1 = (rationalToAdelicGL₂ γ₀)⁻¹ * x.1 * (c.eG δ₀).1⁻¹ := by rw [a2, mul_assoc, mul_inv_cancel, mul_one]

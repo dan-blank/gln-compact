@@ -136,7 +136,6 @@ theorem five_mul_lineGap_le (a : ℕ) {N : Finset (OnePoint (ZMod p))} (h3 : N.c
 theorem lineGap_frob (a e : ℕ) (N : Finset (OnePoint (ZMod p))) :
     lineGap (fun _ => a) N 1 (X ^ p ^ e) = N.card * min (a : ℤ) (2 * p ^ e - a) - 2 * p ^ e := by
   have hq : p ^ e ≠ 0 := pow_ne_zero _ (Fact.out : p.Prime).ne_zero
-  have hX : lineDegree₂ (1 : (ZMod p)[X]) X = 1 := by simp [lineDegree₂]
   have hD : lineDegree₂ (1 : (ZMod p)[X]) (X ^ p ^ e) = p ^ e := by simp [lineDegree₂]
   have ho : ∀ v : OnePoint (ZMod p), ordAt v (p ^ e) (lineVanishingForm v 1 (X ^ p ^ e)) = p ^ e := by
     intro v

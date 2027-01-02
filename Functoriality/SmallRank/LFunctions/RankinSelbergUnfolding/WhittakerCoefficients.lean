@@ -112,7 +112,7 @@ theorem W_conj (h : IsNondegenerateAdeleCharacter χ) (hΦ : IsMirabolicAutomorp
 theorem W_coef (h : IsNondegenerateAdeleCharacter χ) (hΦ : IsMirabolicAutomorphic Φ) (hbc : (c : ℕ) = b + 1) {γ : GL (Fin n) F} (hγ : γ ∈ rowGrp n c F) (g) :
     PartialWhittakerCoefficient χ c Φ ((rG γ : GG F n).1 * g) =
       ∫ u in ColumnRadicalFundamentalDomain n F c, Φ (u.1.1 * g) * conj (ψ' χ b c (row b c γ) u.1) ∂νV n F c := by
-  rw [W_conj h hΦ (by have := c.2; omega) hγ]
+  rw [W_conj h hΦ (by omega) hγ]
   refine integral_congr_ae (.of_forall fun u => ?_)
   simp only [sA_conj hbc hγ u.2, AddChar.map_add_eq_mul]; rfl
 theorem W_row (h : IsNondegenerateAdeleCharacter χ) (hΦ : IsMirabolicAutomorphic Φ) {k} (hk : k + 1 ≤ n) {γ : GL (Fin n) F} (hγ : γ ∈ rowGrp n k F) (g) :

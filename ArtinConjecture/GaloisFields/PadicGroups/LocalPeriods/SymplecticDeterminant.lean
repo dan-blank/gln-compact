@@ -36,7 +36,6 @@ theorem det_eq_one_of_isDiag_symplectic {n : ℕ} (D : Matrix (Fin (2 * n + 1)) 
   · intro h
     have h' := congrArg Fin.val h
     simp only [Fin.val_rev] at h'
-    have := a.isLt
     omega
 
 theorem det_eq_one_of_mem_nonsplitGroup {n : ℕ} (g : grp n False) : g.val.val.det = 1 := by

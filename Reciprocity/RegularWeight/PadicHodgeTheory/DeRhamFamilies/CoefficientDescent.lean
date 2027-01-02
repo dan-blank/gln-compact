@@ -35,9 +35,6 @@ theorem fld (E : PadicCoeffField p) (d : ℕ) (u : Fin d → Qp p) :
   let N := Module.finrank E L
   let B : Module.Basis (Fin N) E L := Module.finBasis E L
   have hcard : Fintype.card (L →ₐ[E] Qp p) = N := AlgHom.card E L (Qp p)
-  have hN : (N : E) ≠ 0 := by
-    have : 0 < N := Module.finrank_pos
-    exact_mod_cast this.ne'
   let e : Fin N ≃ (L →ₐ[E] Qp p) := (Fintype.equivFinOfCardEq hcard).symm
   refine ⟨N, fun i => (B i : Qp p), fun l i => B.repr ⟨u l, IntermediateField.subset_adjoin _ _ ⟨l, rfl⟩⟩ i,
     fun i => Algebra.trace E L (B i) / N, fun l => ?_, fun v hv => ?_, fun v y hv => ?_⟩
@@ -138,7 +135,6 @@ theorem bdRPlus_eq_zero_of_fixed_of_theta_eq_zero (Z : Subgroup (Γ p)) (hZ : Is
   have e : y = G.fD p a := W.dD_injective ha
   have h1 : ((a : Qp p) : ℂ_[p]) = 0 := by rw [← G.thetaBdR_algClosureToBdRPlus, ← e, h0]
   have h2 : a = 0 := by
-    have := G.cA (p := p)
     exact (map_eq_zero (G.cA (p := p))).1 h1
   rw [e, h2, map_zero]
 
@@ -745,7 +741,6 @@ theorem fam_ex (hT : NormalisedTracesExist p) (hL : TateSenCoordinatewise p) (hD
     rw [e]
     refine (norm_prime_pow_mul_le₂ c0 _).trans ?_
     have h1 : ‖ψ b‖ ≤ 1 := nr b
-    have h2 : (0 : ℝ) ≤ (p : ℝ) ^ (-c0 : ℤ) := by positivity
     nlinarith [norm_nonneg (ψ b)]
   obtain ⟨M, V, Y, hP, hR⟩ := hDc Λ (BdRPlusWithCoefficients p A) σ (gD A) θ _ _ ℓ H1 m γ R' n Uc act dif hTS' hpm hCo hSm
   exact ⟨Hmm H1 m, γ, M, V, Y, act, dif, hP, fun g hg κ i k => (hR g hg).2.2 κ i k,

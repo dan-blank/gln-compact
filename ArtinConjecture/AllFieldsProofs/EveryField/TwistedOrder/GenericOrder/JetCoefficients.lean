@@ -81,7 +81,6 @@ theorem spreadA_series_unique {𝕜 E : Type*} [NormedField 𝕜] [NormedAddComm
   have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM 0)
   set K : ℝ := 2 * (M / ‖x₁‖ ^ n₀) / ‖x₁‖ with hK
   have hK0 : 0 ≤ K := by positivity
-  have hdpos : 0 < ‖d n₀‖ := norm_pos_iff.2 hn₀
   obtain ⟨x, hx0, hxs⟩ := hnt (min (min δ (‖x₁‖ / 2)) (‖d n₀‖ / (K + 1))) (by positivity)
   have hxδ : ‖x‖ < δ := lt_of_lt_of_le hxs ((min_le_left _ _).trans (min_le_left _ _))
   have hxh : ‖x‖ < ‖x₁‖ / 2 := lt_of_lt_of_le hxs ((min_le_left _ _).trans (min_le_right _ _))
@@ -93,7 +92,6 @@ theorem spreadA_series_unique {𝕜 E : Type*} [NormedField 𝕜] [NormedAddComm
     have := (hasSum_nat_add_iff' (f := fun n => x ^ n • d n) n₀).2 hs
     simpa [h0] using this
   have hs'' : HasSum (fun m => x ^ m • d (m + n₀)) 0 := by
-    have hxn : (x ^ n₀)⁻¹ ≠ 0 := inv_ne_zero (pow_ne_zero _ hx0)
     have := hs'.const_smul (x ^ n₀)⁻¹
     simp only [smul_zero, smul_smul] at this
     convert this using 2 with m
@@ -123,7 +121,6 @@ theorem spreadA_series_unique {𝕜 E : Type*} [NormedField 𝕜] [NormedAddComm
   have hle := htail.norm_le_of_bounded hgeo hbound
   rw [norm_neg] at hle
   have h2 : (M / ‖x₁‖ ^ n₀) * r * (1 - r)⁻¹ ≤ K * ‖x‖ := by
-    have h1r : 1 / 2 < 1 - r := by linarith
     have : r * (1 - r)⁻¹ ≤ 2 * r := by
       rw [← div_eq_mul_inv, div_le_iff₀ (by linarith)]; nlinarith
     calc (M / ‖x₁‖ ^ n₀) * r * (1 - r)⁻¹ = (M / ‖x₁‖ ^ n₀) * (r * (1 - r)⁻¹) := by ring

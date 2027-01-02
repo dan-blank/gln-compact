@@ -756,10 +756,7 @@ theorem nilpotentType_of_map_conj (hj : SemistableCompatibility.JordanRankBounds
     (hu : N.map i * u.val = u.val * J.map (Int.castRingHom B)) : TyN J N := by
   have hE : FiniteDimensional ℚ_[p] E := inferInstance
   let _ : Algebra ℚ_[p] (BmaxPlusWithCoefficients p (OE E)) := (qA (p := p) (OE E)).toAlgebra
-  let S : Subalgebra ℚ_[p] (BmaxPlusWithCoefficients p (OE E)) :=
-    { CoefficientUnramifiedSubring (OE E) K with algebraMap_mem' := fun q => SemistableCompatibility.ScalarSubringMembership.qA_mem_KS K q }
   let F := Algebra.adjoin ℚ_[p] (Set.range fun x : Fin n × Fin n => N x.1 x.2)
-  have le : F ≤ S := Algebra.adjoin_le (by rintro _ ⟨x, rfl⟩; exact hN x.1 x.2)
   have : Module.Finite ℚ_[p] F := Algebra.finite_adjoin_of_finite_of_isIntegral (Set.finite_range _) (by
     rintro _ ⟨x, rfl⟩
     exact int_inv (BreuilKisin.fn p) (BreuilKisin.PointClosedness.ffO hE) K.fixingSubgroup_isOpen fun g hg => galois_fixes_coefficientUnramifiedSubring (hN x.1 x.2) hg)

@@ -56,11 +56,8 @@ theorem exists_regular_with_prescribed_coeff (hB : CurveBasicProperties.{0}) (hE
       Finset.single_le_sum (f := fun W => (D0 W).toNat) (fun _ _ => Nat.zero_le _) hV
     have h2 : (s : ℤ) ≤ s * Dx V := by
       have := hZ V hV
-      have h0 : (0 : ℤ) ≤ s := by positivity
       nlinarith
     have h3 : D0 V ≤ ((D0 V).toNat : ℤ) := Int.self_le_toNat _
-    have h4 : (s : ℤ) = N + S := by rw [hs]; push_cast; ring
-    have h1' : ((D0 V).toNat : ℤ) ≤ S := by exact_mod_cast h1
     omega
   set c : HPlace k F → ℤ := fun V => s * Dx V - D0 V with hc
   set D : HDiv k F := D0 + ∑ V ∈ Z, Finsupp.single V (c V) with hD

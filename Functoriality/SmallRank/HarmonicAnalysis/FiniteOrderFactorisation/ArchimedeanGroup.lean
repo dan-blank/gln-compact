@@ -78,7 +78,6 @@ theorem four_3 (hn : 0 < n) (sf : Soft K n) {k : ℕ} {W : Set (ArchimedeanGL₄
   obtain ⟨Q, _, P, d, q1, q2⟩ := exists_archimedean_convolution_factorisation m hn hW k (sf.smoothInverse _ hD).2.1
   have Pc : ∀ q, SpectralComparison.IsContinuousCompactSupport₉ (adj (P q)) := fun q => ⟨adj_cont (sf.smoothInverse _ (q1 q).1).1, adj_cs (q1 q).1.1⟩
   have dc : ∀ q, SpectralComparison.IsContinuousCompactSupport₉ (adj (d q)) := fun q => ⟨(q1 q).2.2.1.cont, (q1 q).2.2.1.1⟩
-  have dc' : ∀ q, SpectralComparison.IsContinuousCompactSupport₉ (d q) := fun q => ⟨(q1 q).2.1.cont, (q1 q).2.1.1⟩
   have eD : D = fun x => ∑ q, cv m (adj (d q)) (adj (P q)) x := funext fun x => by
     have := congrFun q2 x⁻¹
     have e2 : (starRingEnd ℂ) (D x) = _ := this

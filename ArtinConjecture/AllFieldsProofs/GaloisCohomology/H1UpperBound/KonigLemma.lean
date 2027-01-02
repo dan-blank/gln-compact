@@ -62,7 +62,6 @@ theorem konig_holds : Konig p := by
     Nat.rec (motive := fun i => {x : Γ p → Fin m → ZMod (p ^ (k + i)) // LiftsToEveryLevel H R (k + i) x}) ⟨h, hs⟩
       (fun i s => ⟨F (k + i) s, hF1 (k + i) s⟩) i
   let t : (i : ℕ) → Γ p → Fin m → ZMod (p ^ (k + i)) := fun i => (seq i).1
-  have ht0 : t 0 = h := rfl
   have htz : ∀ i, ArtinSoluble.PoitouTate₃.Z1 (ArtinGalois.TateEulerIntegralRep.modPrimePowAction p (k + i) H R) H (t i) := fun i => (seq i).2.1
   have htc : ∀ i, ∀ g ∈ H, rdV (k + i) (k + i + 1) (Nat.le_succ _) (t (i + 1) g) = t i g :=
     fun i g hg => hF2 (k + i) (seq i) g hg

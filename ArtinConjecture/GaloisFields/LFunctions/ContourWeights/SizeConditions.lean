@@ -63,7 +63,6 @@ lemma geom : 0 < ee W i ∧ 2 * ee W i ≤ bb W i ∧ bb W i + ee W i ≤ W.ι i
   have h3 := s.step (show 2 < 3 by norm_num)
   rw [← s.iota_eq] at h1
   have e0 : 0 < ee W i := Real.rpow_pos_of_pos s.L0 _
-  have q0 : 0 < qq W i := Real.rpow_pos_of_pos s.L0 _
   simp only [Nat.cast_ofNat] at h5 h4 h1 h3
   change 2 * ee W i ≤ bb W i at h5
   change 2 * bb W i ≤ qq W i at h4
@@ -223,7 +222,6 @@ theorem exists_sizeConditions_and_bound_rpow (hs : Symm) (hnu : ArtinGalois.Mean
     calc _ = A' * W.T i ^ (d + d) := by rw [Tdd']; ring
       _ ≤ Q := mul_le_mul_of_nonneg_right (by linarith) (by linarith)
   · intro π p z z1 z2 z3
-    have i0 : 0 < W.ι i := by have := s.L0; unfold TowerWithFamilies.ι; positivity
     have z0 : 0 < z.re := by linarith
     have zy : z.re ≤ 2 * c.y := by linarith [s.y2]
     have hω := h1 i i1 π p.1 (p.2.trans (by linarith)) z z0 zy z3

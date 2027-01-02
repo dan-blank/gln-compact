@@ -64,7 +64,6 @@ theorem limitSecondOrderBound_holds : LimitSecondOrderBound := by
     simp only [d, coeff_mk]
     simp [a, IsStandardPartMap.hom_apply]
   set A := ∑ t ∈ Finset.range 3, ‖coeff t (PowerSeries.map H.hom (d j0))‖ with hA
-  have hA0 : 0 ≤ A := Finset.sum_nonneg fun _ _ => norm_nonneg _
   have hpos : 0 < ‖l (α · j0)‖ := norm_pos_iff.2 hj0
   refine ⟨|B| * A / ‖l (α · j0)‖, fun v δ hδ hv hs i j => ?_⟩
   choose lf hlf using H.sur

@@ -49,7 +49,6 @@ theorem tk_inv_mul_tk_eq {i : ℕ} (hi : i ≤ N) :
   rw [UnitaryTraceFormula.tk, UnitaryTraceFormula.tk, ← SymplecticTransfer.tμ_neg, ← SymplecticTransfer.tμ_add]
   congr 1
   funext a
-  have := a.isLt
   by_cases h : (a : ℕ) < i
   · simp [LocalHarmonicAnalysis.Sph.ind, UnitarySimilitudeShimura.HeckePolynomialTransfer.Lj, h]; omega
   · simp [LocalHarmonicAnalysis.Sph.ind, UnitarySimilitudeShimura.HeckePolynomialTransfer.Lj, h]; omega

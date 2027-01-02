@@ -1164,10 +1164,7 @@ theorem characterValue_comp_perm (p : Equiv.Perm (Fin (M + 1))) (ξ : Fin (M + 1
 theorem mem_integers_of_pow_succ_eq_one₂ {x : Ql l} {N : ℕ} (h : x ^ (N + 1) = 1) : x ∈ Ol l := by
   rcases (Ol l).mem_or_inv_mem x with h1 | h1
   · exact h1
-  · have hx : x ≠ 0 := fun e => by
-      rw [e, zero_pow (Nat.succ_ne_zero _)] at h
-      exact zero_ne_one h
-    have : x = x⁻¹ ^ N := by
+  · have : x = x⁻¹ ^ N := by
       rw [inv_pow]
       refine eq_inv_of_mul_eq_one_left ?_
       rw [← pow_succ', h]

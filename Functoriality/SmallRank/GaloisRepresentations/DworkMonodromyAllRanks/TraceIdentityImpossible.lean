@@ -773,7 +773,6 @@ lemma twistedExponentVector_ne_zero {w : ZMod (2 * N)} (hw : w = 1 ∨ w = -1) (
   · rw [neg_one_mul]; exact neg_ne_zero.2 h1
 
 lemma sum_twistedExponentVector_eq_zero (w : ZMod (2 * N)) : ∑ i, vx N n u w i = 0 := by
-  have hpos := par_pos h
   unfold vx
   rw [← mul_sum, Fin.sum_univ_castSucc]
   simp only [Fin.val_castSucc, Fin.val_last, Fin.is_lt, if_true, lt_irrefl, if_false]
@@ -1183,7 +1182,6 @@ theorem isVirtualCharacterSum_quadratic_fermatTwistedCount (J : Jac p j) (hpar :
     have hd := hk.dvd hN
     have hq := hk.qp.one_lt
     have hle := Nat.le_of_dvd (by
-      have := hk.qp.one_lt
       by_contra hcon
       have : GaloisComparison.qq (AutomorphyLiftingStatement.cyc N) P = 2 := by omega
       exact hk.two_notMem (by have := hk.q_mem; rw [‹GaloisComparison.qq (AutomorphyLiftingStatement.cyc N) P = 2›] at this; simpa using this)) hd

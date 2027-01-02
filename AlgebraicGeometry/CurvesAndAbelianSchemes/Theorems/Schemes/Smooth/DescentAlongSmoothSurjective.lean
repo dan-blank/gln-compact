@@ -1085,7 +1085,6 @@ theorem main {R : Type u₁} {S : Type u₂} {T : Type u₃} [CommRing R] [CommR
   have hd : Function.Injective (Extension.H1Cotangent.map d) :=
     (Extension.H1Cotangent.equiv d d').injective
   intro x y hxy
-  have := congrArg id hxy
   rw [hfac', hfac'] at hxy
   exact hinj (hd hxy)
 
@@ -1714,7 +1713,6 @@ theorem poly_step :
   let H := Algebra.H1Cotangent R S
   let e₀ : R' ⊗[R] S ≃ₐ[R'] D := polyEquiv R S n
   let algD : Algebra (R' ⊗[R] S) D := e₀.toRingHom.toAlgebra
-  have he₀ : ∀ y : R' ⊗[R] S, algebraMap (R' ⊗[R] S) D y = e₀ y := fun _ => rfl
   have he₁ : ∀ s : S, e₀ (algebraMap S (R' ⊗[R] S) s) = algebraMap S D s := by
     intro s
     change e₀ ((1 : R') ⊗ₜ[R] s) = algebraMap S D s

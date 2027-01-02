@@ -50,7 +50,6 @@ theorem hw_le_pow_mul_htA (w : InfinitePlace F) (γ : Sp n F) :
 theorem sep (w : InfinitePlace F) : ∃ c : ℝ, 0 < c ∧ ∀ (γ γ' : Sp n F) i j, γ.val i j ≠ γ'.val i j →
     1 ≤ |re w (γ.val i j) - re w (γ'.val i j)| * (c * (htA (ιG S0 γ) * htA (ιG S0 γ'))) := by
   classical
-  have hn := npos (n := n)
   refine ⟨(4 * n) ^ (Fintype.card (InfinitePlace F) - 1) * (2 * n) ^ 2, by
     have := NeZero.pos n; positivity, fun γ γ' i j h => ?_⟩
   have hx := sub_ne_zero.2 h

@@ -35,7 +35,6 @@ theorem k9_holds : K9 := fun L b0 fb K _ ι d f h1 h2 h3 h4 h5 D y a ht z hz hf 
     simp only [dist_eq_norm, add_sub_cancel_left, norm_mul, Complex.norm_real, norm_unitCirclePoint_eq_one₂, Real.norm_of_nonneg r.2.1, Real.norm_of_nonneg hρ.1.le]
     nlinarith [r.2.1, r.2.2, hρ.1, hρ.2]
   have hd1 : ∀ s, dist (z + ρ * unitCirclePoint₂ s) z < δ := fun s => by simpa using hd 1 s
-  have := continuous_unitCirclePoint
   let F : C(unitInterval × unitInterval, TubeAboutPowerCurve D ι) := ⟨fun x => ⟨⟨(z + (x.1 : ℝ) * (ρ * unitCirclePoint₂ x.2), (z + (x.1 : ℝ) * (ρ * unitCirclePoint₂ x.2)) ^ d + (R / 2 : ℝ)),
     (r1 _ (hδ (hd _ _)).1 _).2 fun j e => by
       have := (hδ (hd x.1 x.2)).2.2 j

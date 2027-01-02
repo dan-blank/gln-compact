@@ -1251,8 +1251,6 @@ theorem basis_core (hρ : IsRepL H ρ) [U.Normal] (hU : IsOpen (U : Set (Γ p)))
   let Ki : ℕ → Matrix (Fin n) (Fin n) (TT p)[X] := fun i => (k ^ i)⁻¹.val.map (algebraMap _ _)
   have KK : ∀ i, K i * Ki i = 1 := fun i => by
     simp only [K, Ki, ← alg_mul, Units.mul_inv, Matrix.map_one _ (map_zero _) (map_one _)]
-  have KK' : ∀ i, Ki i * K i = 1 := fun i => by
-    simp only [K, Ki, ← alg_mul, Units.inv_mul, Matrix.map_one _ (map_zero _) (map_one _)]
   have e1 : (∑ i ∈ Finset.range m, C (ε i) • ((VkP V i).val * K i)) *
       (∑ i ∈ Finset.range m, C (ε i) • (Ki i * (VkP V i)⁻¹.val)) = 1 :=
     glue (fun i => C (ε i)) _ _ (fun i j hi hj hij => by rw [← C_mul, hε.ortho i j hi hj hij, C_0])

@@ -26,7 +26,6 @@ theorem flow_zero (h : Flow ν τ) {β D : Z → ℂ} (hβ : Continuous β) (hD 
   have Kc : IsCompact K := (isCompact_Icc.prod cD).image
     (h.cont.comp ((continuous_neg.comp continuous_fst).prodMk continuous_snd))
   obtain ⟨M, hM⟩ := hD.bounded_above_of_compact_support cD
-  have M0 : ∀ z, 0 ≤ M := fun z => (norm_nonneg _).trans (hM z)
   have dd : ∀ t z, HasDerivAt (fun s => β (τ s z)) (D (τ t z)) t := fun t z => by
     have h1 := hd (τ t z)
     rw [← sub_self t] at h1

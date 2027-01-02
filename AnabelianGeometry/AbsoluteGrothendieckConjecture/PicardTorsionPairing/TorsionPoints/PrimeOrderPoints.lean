@@ -110,7 +110,6 @@ theorem exists_finset_subset_tor_card_eq_pow (d : ℕ) (f : Fin d → X.F) (hf :
     have h5 := hf.2 _ ((rep_eq_zero_iff_exists_eq_pow h1 h2).1 h3)
     funext i
     obtain ⟨c, hc⟩ := h5 i
-    have a1 := (ρ i).2
     have a2 := (ρ' i).2
     have hc1 : c = 1 := by
       have b1 : 0 < l * c := by omega

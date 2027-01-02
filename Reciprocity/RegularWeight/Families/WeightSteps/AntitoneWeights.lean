@@ -32,8 +32,6 @@ noncomputable def weightOfMultiset (m : ℕ) (s : Multiset ℤ) (a : Fin m) : �
 theorem weightOfMultiset_anti {m : ℕ} {s : Multiset ℤ} (hs : s.Nodup) (hc : s.card = m) : Antitone (weightOfMultiset m s) := by
   intro a b hab
   have hl : (s.sort (· ≤ ·)).length = m := by rw [Multiset.length_sort, hc]
-  have ha := a.isLt; have hb := b.isLt
-  have hab' : a.val ≤ b.val := hab
   obtain ⟨i, hi⟩ : ∃ i, i = m - 1 - b.val := ⟨_, rfl⟩
   obtain ⟨j, hj⟩ : ∃ j, j = m - 1 - a.val := ⟨_, rfl⟩
   have h := sort_gap hs i j (by omega) (by omega)
@@ -309,7 +307,7 @@ theorem weightsAndDirectionsExist_of (hK : KapOf) (hC : EmCov) (hS : EmSep) (hU 
     have hne : i ≠ l₀ := fun h => by subst h; have := hR.two; omega
     simp only [dir, if_neg hne, if_pos hε]
     have h1 : n₀ * mC - 1 - a'.val < n₀ * mC - 1 - a.val := by
-      have := a'.isLt; have : a.val < a'.val := haa'; omega
+      omega
     have h2 : M * (n₀ * mC - 1 - a'.val) * M' < M * (n₀ * mC - 1 - a.val) * M' :=
       mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left h1 hM) hM'
     exact_mod_cast h2

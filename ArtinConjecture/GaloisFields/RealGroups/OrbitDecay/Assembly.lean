@@ -39,7 +39,6 @@ theorem main : ArtinGalois.KA.IncreasingWeightHaarBound → ArtinGalois.Elliptic
   obtain ⟨g, hgu, -, hgs⟩ := hH90 N s hs
   have hsp : 0 < ArtinGalois.KA.entrywiseNorm s := mnorm_pos hN s hs
   set B : ℝ := max C3 0 * (c * ArtinGalois.KA.entrywiseNorm s) ^ (-(κ : ℝ)) with hB
-  have hB0 : 0 ≤ B := mul_nonneg (le_max_right _ _) (Real.rpow_nonneg (mul_pos hc hsp).le _)
   have hF0 := F0_int hsm.continuousOn hS hSu g hgu μ
   set f : ComplexMatrixCoords N → ℂ := fun x => ∫ o, S.indicator (fun x => v (orthogonalToComplex o * g * Matrix.of x)) x ∂μ with hfdef
   have hf : Integrable f volume := hF0.integral_prod_right

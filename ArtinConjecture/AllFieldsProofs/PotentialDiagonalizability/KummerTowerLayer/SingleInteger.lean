@@ -138,7 +138,6 @@ theorem step (L : PField p) (x : PadicHodge.Fl p) (hL : Plain L)
     have hgc0 : g c ≠ 0 := by rw [Ne, map_eq_zero_iff g g.injective]; exact hc0
     have e : (g r - r₀) / c = g c / c * g ((r - r₀) / c) + (g r₀ - r₀) / c := by
       rw [map_div₀, map_sub]; field_simp; ring
-    have hgr := hperm g hg.1 r hr
     have hgr₀ := hperm g hg.1 r₀ hr₀
     have hn1 : ‖g ((r - r₀) / c)‖ ≤ 1 := by rw [PadicHodge.norm_gal]; exact hdiv r hr r₀ hr₀
     have hn2 : ‖g c / c * g ((r - r₀) / c)‖ ≤ 1 := by

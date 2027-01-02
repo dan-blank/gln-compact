@@ -79,7 +79,6 @@ private lemma norm_thetaForm_le (n : Fin g → ℤ) :
   have hL := norm_dotProduct_le (intVec n) e.2
   have h1 : ‖e.1‖ ≤ ‖e‖ := norm_fst_le e
   have h2 : ‖e.2‖ ≤ ‖e‖ := norm_snd_le e
-  have hN := norm_nonneg (intVec n)
   have hg : (0 : ℝ) ≤ g := Nat.cast_nonneg g
   have h1' : (g : ℝ) ^ 2 * ‖intVec n‖ ^ 2 * ‖e.1‖ ≤ (g : ℝ) ^ 2 * ‖intVec n‖ ^ 2 * ‖e‖ :=
     mul_le_mul_of_nonneg_left h1 (by positivity)
@@ -203,7 +202,6 @@ private lemma exists_summable_exp_thetaForm {v : SymmetricCoordinateSpace g} (hv
     rw [hc, div_mul_eq_mul_div, one_mul, div_le_one (by positivity)]
     linarith
   set K : ℝ := (D + 2) ^ 2 / (2 * Real.pi * m) with hK
-  have hpi := Real.pi_pos
   refine ⟨r, hr0, ((summable_prod_of_summable_int (fun x => (Real.exp_pos _).le)
     (summable_exp_neg_mul_abs hc0) g).mul_left (Real.exp K)).of_nonneg_of_le
       (fun n => by positivity) fun n => ?_⟩

@@ -114,7 +114,6 @@ theorem spanningRowsGeneric_holds (h1 : SyP_1) (h1u : NonvanishingSeriesIsUnit) 
   obtain ⟨q', hq'⟩ : ∃ q' : ℕ, ∀ j', (m : ℤ) + n' + o j' ≤ q' := ⟨m + n' + ∑ j', (o j').toNat, fun j' => by
       have h1 : o j' ≤ ((o j').toNat : ℤ) := Int.self_le_toNat _
       have h2 : (o j').toNat ≤ ∑ i, (o i).toNat := Finset.single_le_sum (f := fun i => (o i).toNat) (fun _ _ => Nat.zero_le _) (Finset.mem_univ j')
-      have h2' : ((o j').toNat : ℤ) ≤ ((∑ i, (o i).toNat : ℕ) : ℤ) := by exact_mod_cast h2
       simp only [Nat.cast_add]; omega⟩
   obtain ⟨-, -, hprod⟩ := h2L l f r' k ρ R Ω κ P b S' F' M' τ' X' (m + q + q' + 2 * G0) G0 hG0
   choose μ hμk hμ using hprod m q (by omega)

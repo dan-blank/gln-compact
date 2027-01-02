@@ -27,7 +27,6 @@ theorem small {q s a : ℝ} (q1 : 1 < q) (s1 : 1 < s) (a0 : 0 ≤ a) (ha : a ^ 2
     rw [← Real.rpow_neg_one]; exact Real.rpow_le_rpow_of_exponent_le q1.le (by linarith)
   have aq : a < q := by
     by_contra h
-    have h := not_lt.1 h
     nlinarith
   calc a * q ^ (-s) ≤ a * q⁻¹ := mul_le_mul_of_nonneg_left l a0
     _ < q * q⁻¹ := mul_lt_mul_of_pos_right aq (inv_pos.2 q0)
@@ -176,7 +175,6 @@ theorem lim_eq (N1 N2 N3 : ℕ) (h1 h2 h3 : ℂ → ℂ) (c1 : ContinuousAt h1 1
   obtain ⟨d1, p1, b1, z1, B1⟩ := nb h1 c1 n1
   obtain ⟨d2, p2, b2, z2, B2⟩ := nb h2 c2 n2
   obtain ⟨d3, p3, b3, z3, B3⟩ := nb h3 c3 n3
-  have hN : (0 : ℝ) < (N3 : ℝ) + 1 := by positivity
   set ε : ℝ := 1 / (2 * ((N3 : ℝ) + 1)) with hε
   have ε0 : 0 < ε := by positivity
   have ε1 : ε * N3 ≤ 1 / 2 := by
@@ -227,7 +225,6 @@ theorem lim_eq (N1 N2 N3 : ℕ) (h1 h2 h3 : ℂ → ℂ) (c1 : ContinuousAt h1 1
     have x3 : ε * N3 * R ≤ 1 / 2 * R := mul_le_mul_of_nonneg_right ε1 R0.le
     have x4 : ε * T3 s = ε * Real.log ‖h3 s‖ + ε * N3 * R := by rw [l3]; ring
     linarith
-  have hb0 : 0 ≤ b := by linarith
   linarith
 end UnitaryTraceFormula.EulerProductPoleOrder
 end
@@ -261,7 +258,6 @@ theorem term (A B Y : Isob k) (S : Finset (AutomorphicTensorProduct.Pl k)) (a n 
   · have : c A Y S s (v, m) = c B Y S s (v, m) := by simp only [c, hs]
     rw [this, sub_self, norm_zero]; exact R0
   · have y0 : 0 ≤ SymplecticTransfer.qv v.1 ^ (-(((m : ℝ) + 1) * s)) := (Real.rpow_pos_of_pos (qp v.1) _).le
-    have m0 : (0 : ℝ) < (m : ℝ) + 1 := by positivity
     set W := SymplecticTransfer.qv v.1 ^ (-(((m : ℝ) + 1) * s)) / ((m : ℝ) + 1) with hW
     have W0 : 0 ≤ W := by positivity
     set p := pw (satI A v.1) (m + 1) with hp
@@ -357,7 +353,6 @@ theorem cnt (I : In) {A B : Isob k} (uA : AutomorphicTensorProduct.Unit A) (uB :
   intro ε ε0
   set a : ℝ := (rank A : ℝ) with ha
   set n : ℝ := (π.rk : ℝ) with hn
-  have n0 : 0 ≤ n := Nat.cast_nonneg _
   set ε' : ℝ := ε / (n + 1) with hε'
   have ε'0 : 0 < ε' := by positivity
   have nε : n * ε' ≤ ε := by

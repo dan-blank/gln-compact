@@ -93,7 +93,6 @@ theorem condLow_of (hEL : ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormT
     rw [← hUeq]
     exact (hct a ε r hIsL (LocalCorrespondence.lf v) φ.n ψ.n (φ.fin v) (ψ.fin v) U' hten).2.2 hunr
   have hNφ : φ.n = Tw.N := by rw [← hφn, hfN]
-  have hgψ : g.n = ψ.n := hψn
   refine ⟨fun v hv => ?_, fun v hvf => ?_, fun v => ?_⟩
   · have := (hdeep v hv).1; rw [hNφ, ← hψn] at this; exact this
   · by_cases hvd : v ∈ Tw.Sd

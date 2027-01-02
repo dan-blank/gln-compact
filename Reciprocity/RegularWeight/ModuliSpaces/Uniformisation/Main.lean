@@ -667,8 +667,6 @@ theorem roots_eq {α : F} (hα : IntermediateField.adjoin ℚ {α} = ⊤) :
   have hint : IsIntegral ℚ α := Algebra.IsIntegral.isIntegral α
   have hdeg : (minpoly ℚ α).natDegree = Module.finrank ℚ F := by
     rw [← IntermediateField.adjoin.finrank hint, hα, IntermediateField.finrank_top']
-  have nd : (((minpoly ℚ α).map (algebraMap ℚ ℂ)).roots).Nodup :=
-    nodup_roots ((minpoly.irreducible hint).separable.map)
   have nd' : (Finset.univ.val.map fun j : F →+* ℂ => j α).Nodup :=
     Multiset.Nodup.map (sep_of hα) Finset.univ.nodup
   refine (Multiset.eq_of_le_of_card_le ((Multiset.le_iff_subset nd').2 fun x hx => ?_) ?_).symm

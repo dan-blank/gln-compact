@@ -31,7 +31,6 @@ theorem add_one_le_wtN_sub_wtN {Em : Type} {m r' : ℕ} (h : ℕ) (ν₀ : Em �
     rw [← sum_sub_distrib]
     simp only [mul_sub]
   have hcl : (c (Fin.last r') : ℤ) ≤ (c (Fin.last r') : ℤ) * (δ (Fin.last r') e k - δ (Fin.last r') e k') := by
-    have : (1 : ℤ) ≤ δ (Fin.last r') e k - δ (Fin.last r') e k' := by omega
     nlinarith [Int.natCast_nonneg (c (Fin.last r'))]
   have hy' : ((h + 1 + r' * (X * B) : ℕ) : ℤ) ≤ (c (Fin.last r') : ℤ) := by exact_mod_cast hy
   push_cast at hy'

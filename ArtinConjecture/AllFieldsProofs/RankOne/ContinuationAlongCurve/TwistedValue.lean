@@ -84,9 +84,7 @@ theorem scal_twist_value {χ : F.G →* Rˣ} {δ : 𝒯.G →* (𝕆 R)ˣ}
     show _ • ι (An.ref (𝕆 R) ![k] g) = _
     simp only [An.ref, iw, Function.comp_apply, eq]
     by_cases hg : g ∈ Vec.cpt u.K 1
-    · have nd : ‖((g⁻¹).det : u.K)‖ = 1 := by
-        rw [map_inv, Units.val_inv_eq_inv_val, norm_inv, hg.2, inv_one]
-      simp only [hg, if_true, Set.indicator_of_mem, pt.z2, algebraMapCLM_apply]
+    · simp only [hg, if_true, Set.indicator_of_mem, pt.z2, algebraMapCLM_apply]
       simp
       have d1 : (g.det : u.K) = g.1 0 0 := Matrix.det_fin_one _
       have n1 : ‖(g.1 0 0)⁻¹‖ = 1 := by rw [← d1, norm_inv, hg.2, inv_one]

@@ -222,9 +222,7 @@ def kk2 (ε : A →ₐ[κ] κ) (G : Fin 2 → A →ₐ[κ] DualNumber κ) (hG : 
   commutes' c := by
     ext i
     · simp [TrivSqZeroExt.algebraMap_eq_inl]
-    · have := congrArg TrivSqZeroExt.snd ((G i).commutes c)
-      simp [TrivSqZeroExt.algebraMap_eq_inl] at this
-      simp [TrivSqZeroExt.algebraMap_eq_inl]
+    · simp [TrivSqZeroExt.algebraMap_eq_inl]
 theorem proj_comp_dualNumber_pair (ε : A →ₐ[κ] κ) (G : Fin 2 → A →ₐ[κ] DualNumber κ) (hG : ∀ i u, (G i u).fst = ε u) (i : Fin 2) :
     (TrivSqZeroExt.map (LinearMap.proj i : (Fin 2 → κ) →ₗ[κ] κ)).comp (kk2 ε G hG) = G i := by
   refine AlgHom.ext fun u => ?_

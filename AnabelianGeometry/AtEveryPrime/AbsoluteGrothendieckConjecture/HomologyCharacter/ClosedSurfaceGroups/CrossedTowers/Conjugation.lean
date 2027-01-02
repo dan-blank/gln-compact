@@ -448,7 +448,6 @@ theorem exists_open_conjSubgroupAction_fixing_crossed_atEveryPrime (z : T.KK) : 
   refine ⟨N', U', hN', hU', fun e' h1 h2 => ?_⟩
   rw [conjSubgroupAction_apply_atEveryPrime]
   have he : (((conjSubgroupEquivAtEveryPrime T f).symm e' : T.E) : GaloisCrossedProductAtEveryPrime A) = f⁻¹ * e' * f := conjSubgroupEquiv_symm_atEveryPrime T f e'
-  have he' : (e' : GaloisCrossedProductAtEveryPrime A) = f * ((conjSubgroupEquivAtEveryPrime T f).symm e' : GaloisCrossedProductAtEveryPrime A) * f⁻¹ := by rw [he]; group
   refine hz _ ?_ ?_
   · have h3 := conj_left_eq_conjAut_mul_crossed_atEveryPrime A f⁻¹ (e' : GaloisCrossedProductAtEveryPrime A)
     have h4 := hW1 (e' : GaloisCrossedProductAtEveryPrime A).right h2.2

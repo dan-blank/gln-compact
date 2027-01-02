@@ -60,9 +60,8 @@ theorem exists_hasMonomialValue_pow_factorial [IsAlgClosed Ω] {t : F} (ht : Tra
     have hlt' : (a : ℕ) < b := hlt
     set m := (b : ℕ) - a with hm
     have hm0 : 0 < m := Nat.sub_pos_of_lt hlt'
-    have hmle : m ≤ ν := by have := b.2; omega
+    have hmle : m ≤ ν := by omega
     have hb : (b : ℕ) = a + m := by omega
-    have hxb : (g b : F) * h ^ (b : ℕ) ≠ 0 := mul_ne_zero hgb (pow_ne_zero _ hh)
     have hid : h ^ m = ((g a : F) * (g b : F)⁻¹) *
         (((g b : F) * h ^ (b : ℕ)) * ((g a : F) * h ^ (a : ℕ))⁻¹) := by
       rw [hb, pow_add]

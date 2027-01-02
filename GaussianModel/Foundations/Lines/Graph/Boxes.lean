@@ -54,7 +54,7 @@ theorem excess_inner (c : Covers S μ box e Z t) (u : Set E) : excess S (inner b
     rw [Finset.iSup_insert]
     grw [excess_triangle S _ (e k ⊔ Z) Z, excess_sup_self S, c.2.2, excess_sup_le S _ _ _, excess_of_le S le_sup_left, zero_add, sup_comm,
       ih (h.covers_sup c k), ← measure_union (by grind) ((h.measurable k).diff c.2.1)]
-    exact measure_mono (by have := k.2; grind)
+    exact measure_mono (by grind)
 
 theorem covers_open (hZ : Lies S Z) (o : IsOpen u) (l : ∀ p ∈ u, ∃ v ∈ 𝓝 p, inner box e v ≤ Z) : Covers S μ box e Z u := by
   refine ⟨hZ, o.measurableSet, fun k => ENNReal.le_of_forall_pos_le_add fun ε p _ => ?_⟩

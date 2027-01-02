@@ -18,18 +18,12 @@ theorem exists_norm_eval_le_mul_pow_natDegree (p : ℂ[X]) :
 theorem norm_root_le_one_add_sum_norm_coeff (p : ℂ[X]) (hp : p.Monic) (a : ℂ) (ha : p.eval a = 0) :
     ‖a‖ ≤ 1 + ∑ i ∈ Finset.range p.natDegree, ‖p.coeff i‖ := by
   have h := Polynomial.IsRoot.norm_lt_cauchyBound hp.ne_zero ha
-  have h' : (‖a‖₊ : ℝ) < (cauchyBound p : ℝ) := NNReal.coe_lt_coe.2 h
-  rw [coe_nnnorm] at h'
   have hs : (Finset.range p.natDegree).sup (fun i => ‖p.coeff i‖₊) ≤
       ∑ i ∈ Finset.range p.natDegree, ‖p.coeff i‖₊ :=
     Finset.sup_le fun i hi =>
       Finset.single_le_sum (f := fun i => ‖p.coeff i‖₊) (fun _ _ => zero_le) hi
   have hc : (cauchyBound p : ℝ) ≤ 1 + ∑ i ∈ Finset.range p.natDegree, ‖p.coeff i‖ := by
     rw [cauchyBound, hp.leadingCoeff, nnnorm_one, div_one, NNReal.coe_add, NNReal.coe_one, add_comm]
-    have hs' : (((Finset.range p.natDegree).sup (fun i => ‖p.coeff i‖₊) : NNReal) : ℝ) ≤
-        ((∑ i ∈ Finset.range p.natDegree, ‖p.coeff i‖₊ : NNReal) : ℝ) := NNReal.coe_le_coe.2 hs
-    rw [NNReal.coe_sum] at hs'
-    simp only [coe_nnnorm] at hs'
     linarith
   linarith
 

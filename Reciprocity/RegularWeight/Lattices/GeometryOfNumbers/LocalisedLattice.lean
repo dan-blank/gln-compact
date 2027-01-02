@@ -484,7 +484,6 @@ theorem exists_family (c : Fin IwahoriModel.Rank.r) (W : Submodule F (BlockIndex
     · rintro ⟨k, rfl⟩
       refine ⟨e.symm (Sum.inl k), ?_, by simp [v]⟩
       have h1 := e1 k
-      have h2 := k.2
       exact Fin.le_def.2 (by omega)
   rw [hset, span_basis W bW]
 end UnitaryDualFamily

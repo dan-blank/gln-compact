@@ -114,7 +114,6 @@ theorem localPolynomialMeanContinuation_holds : LocalPolynomialMeanContinuation 
   have hε0 : 0 ≤ ε := le_max_of_le_left (Real.rpow_nonneg (by norm_num) _)
   have h1ε : 0 < 1 - ε := by linarith
   set D0 : ℝ := 4 ^ (n * n) / (1 - ε) ^ (3 * (n * n)) with hD0
-  have hD00 : 0 ≤ D0 := by positivity
   set Qs : ℝ := 2 * (2 * (2 : ℝ) ^ (2 * n + 1)) with hQs
   set C : ℝ := (D0 ^ 2 * (K1 + K2) + 1) * (Qs ^ 2 + 64) with hC
   have hC1 : D0 ^ 2 * K1 ≤ C := by

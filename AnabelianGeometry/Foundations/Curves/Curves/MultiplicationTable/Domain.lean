@@ -175,9 +175,7 @@ theorem table_mul_leading_term (d : Fin (m + 1) → ℕ) (a b : ℕ) (i j : Fin 
   refine ⟨?_, ?_⟩
   · rw [Polynomial.coeff_X_pow_mul', if_pos (Nat.le_add_right _ _), Nat.add_sub_cancel_left]
     rfl
-  · have h' : (c i j (i + j)).natDegree * (m + 1) + d (i + j) = d i + d j := by
-      rw [mul_comm]; exact h
-    rw [add_mul, add_mul]
+  · rw [add_mul, add_mul]
     linarith
 
 theorem eq_sum_tableRingMonomialBasis_repr_smul (hli : LinearIndependent K (MulTableMonomial K m c)) (f : MulTableRing K m c) :

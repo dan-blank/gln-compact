@@ -1093,7 +1093,6 @@ theorem free_main {Γ : Subgroup (GL RankFourIndex F)} {Λ : Submodule (𝓞 F) 
     have h1 := entry_bound (hc w) (Z' w) (Z'' w) _ (hrel w) (fun x => (hZ''.2 w x).1)
       (fun x => (hZ'.2 w x).2) i j
     have h2 := hsum w
-    have h3 := norm_nonneg (γ.val.map w.embedding i j)
     rw [hBd]
     nlinarith [sq_nonneg (‖γ.val.map w.embedding i j‖ - 1)]
   exact hsub (Set.mk_mem_prod hZ'.1 hZ''.1) γ hmem hrel

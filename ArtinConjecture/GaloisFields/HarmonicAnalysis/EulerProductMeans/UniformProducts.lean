@@ -17,12 +17,9 @@ theorem norm_prod_sub_prod_le {ι : Type*} (G : Finset ι) (x y : ι → ℂ) (�
     have hx' : ∀ v ∈ G, ‖x v‖ ≤ 1 + ε v := fun v hv => hx v (Finset.mem_insert_of_mem hv)
     have hy' : ∀ v ∈ G, ‖y v‖ ≤ 1 + ε v := fun v hv => hy v (Finset.mem_insert_of_mem hv)
     have hxa := hx a (Finset.mem_insert_self a G)
-    have hya := hy a (Finset.mem_insert_self a G)
-    have ea : 0 ≤ 1 + ε a := (norm_nonneg _).trans hxa
     have hP : ‖∏ v ∈ G, y v‖ ≤ ∏ v ∈ G, (1 + ε v) := by
       rw [norm_prod]; exact Finset.prod_le_prod₀ (fun v _ => norm_nonneg _) hy'
     have hP0 : 0 ≤ ∏ v ∈ G, (1 + ε v) := (norm_nonneg _).trans hP
-    have hS0 : 0 ≤ ∑ v ∈ G, ‖x v - y v‖ := Finset.sum_nonneg fun v _ => norm_nonneg _
     rw [Finset.prod_insert ha, Finset.prod_insert ha, Finset.prod_insert ha, Finset.sum_insert ha]
     have e : x a * ∏ v ∈ G, x v - y a * ∏ v ∈ G, y v =
         x a * (∏ v ∈ G, x v - ∏ v ∈ G, y v) + (x a - y a) * ∏ v ∈ G, y v := by ring

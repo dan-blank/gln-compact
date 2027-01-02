@@ -125,9 +125,6 @@ theorem sum_pair (hM : ArtinGalois.MeanValueSeriesProperties.Mono) (ax : W.Ax c)
         have hp1 : (1 : ℝ) ≤ nm p := by exact_mod_cast hp0
         simp only [TowerWithFamilies.chg, TowerWithFamilies.hm, TowerWithFamilies.hp, Pi.sub_apply, sh, (hm p).2.1, norm_mul,
           Complex.norm_natCast_cpow_of_pos hp0, Complex.neg_re, Complex.ofReal_re, neg_neg]
-        have a0 := norm_nonneg (a p)
-        have d0 := norm_nonneg (W.dat (B.star π) (bar p))
-        have d1 := norm_nonneg (W.dat π (bar p))
         have e : (nm p : ℝ) ^ (-(4 * x)) * (nm p : ℝ) ^ (2 * x) = (nm p : ℝ) ^ (-x) * (nm p : ℝ) ^ (-x) := by
           rw [← Real.rpow_add (by linarith), ← Real.rpow_add (by linarith)]; ring_nf
         have b1 : (nm p : ℝ) ^ z.re ≤ (nm p : ℝ) ^ (2 * x) := Real.rpow_le_rpow_of_exponent_le hp1 (abs_le.1 hz).2

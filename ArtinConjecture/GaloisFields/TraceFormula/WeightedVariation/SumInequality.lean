@@ -42,15 +42,6 @@ theorem final_alg (T Xv N KP CS Cy Lv Op OP OPp p r R M CP e a q0 : ℝ)
     ring_nf
   have b4 : Xv ^ OP ≤ Xv ^ OPp := by
     rw [exX, exX]; exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hOPp hN) hL)
-  have pK : 0 ≤ max KP 0 := le_max_right _ _
-  have pC : 0 ≤ max CS 0 := le_max_right _ _
-  have p2 : 0 ≤ (2 : ℝ) ^ p := Real.rpow_nonneg (by norm_num) _
-  have pCy1 : 0 ≤ Cy ^ OPp := Real.rpow_nonneg hCy0.le _
-  have pCya : 0 ≤ Cy ^ a := Real.rpow_nonneg hCy0.le _
-  have pCyp : 0 ≤ Cy ^ p := Real.rpow_nonneg hCy0.le _
-  have pLv : 0 ≤ Lv ^ p := Real.rpow_nonneg hLv0 _
-  have pm : 0 ≤ max 1 q0 ^ p := Real.rpow_nonneg (le_trans zero_le_one (le_max_left _ _)) _
-  have pq : 0 ≤ q0 ^ (-a) := Real.rpow_nonneg hqZeroPos.le _
   have pX : 0 ≤ Xv ^ OP := by rw [exX]; positivity
   calc max KP 0 * T ^ (CP * M) * Xv ^ OP * Cy ^ OPp * T ^ (-e * (M / 2)) *
         (2 * (max CS 0 * Lv ^ p * 2 ^ p * max 1 q0 ^ p * q0 ^ (-a)))

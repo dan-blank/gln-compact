@@ -76,19 +76,17 @@ theorem continuous_siegelUnipotent₂ : Continuous (UnitaryLift.nH : Skew n (Ade
 theorem mat_siegelLevi_adelic (a : GL (Fin n) (AdeleRingProduct E)) : mat (mH a) = fromBlocks a.val 0 0 (a⁻¹).valᴴ := rfl
 theorem mat_siegelUnipotent_adelic (b : Skew n (AdeleRingProduct E)) : mat (UnitaryLift.nH b) = fromBlocks 1 b.1 0 1 := rfl
 theorem rad_maximalParabolicWeight_iff {M : Matrix (EvenUnitaryIndex n) (EvenUnitaryIndex n) (AdeleRingProduct E)} : Rad (maximalParabolicWeight n n) M ↔ ∃ b, M = fromBlocks 1 b 0 1 := by
-  have e : ∀ i : Fin n, (if (i : ℕ) < n then (1 : ℤ) else 0) = 1 := fun i => if_pos i.2
-  have e' : ∀ i : Fin n, (if (i : ℕ) < n then (-1 : ℤ) else 0) = -1 := fun i => if_pos i.2
   constructor
   · intro h
     refine ⟨M.toBlocks₁₂, Matrix.ext ?_⟩
     rintro (i | i) (j | j)
-    · simpa [one_apply] using h (.inl i) (.inl j) (by simp [maximalParabolicWeight, e])
+    · simpa [one_apply] using h (.inl i) (.inl j) (by simp [maximalParabolicWeight])
     · rfl
-    · simpa using h (.inr i) (.inl j) (by simp [maximalParabolicWeight, e, e'])
-    · simpa [one_apply] using h (.inr i) (.inr j) (by simp [maximalParabolicWeight, e'])
+    · simpa using h (.inr i) (.inl j) (by simp [maximalParabolicWeight])
+    · simpa [one_apply] using h (.inr i) (.inr j) (by simp [maximalParabolicWeight])
   · rintro ⟨b, rfl⟩ (i | i) (j | j) h
     · simp [one_apply]
-    · simp [maximalParabolicWeight, e, e'] at h
+    · simp [maximalParabolicWeight] at h
     · simp
     · simp [one_apply]
 theorem mem_siegelRadical_iff₂ {g : EvenUnitaryGroup n (AdeleRingProduct E)} : g ∈ SiegelUnipotentRadical n (AdeleRingProduct E) ↔ ∃ b, UnitaryLift.nH b = g := by
@@ -443,7 +441,6 @@ theorem ex_mul' (hh : h + h = 1) {X : Matrix ι ι A} (e : X * X * X = 0) : ex h
 theorem ex_lo (hh : h + h = 1) {N : Matrix ι ι A} (e : N * N * N = 0) : ex h (lo h N) = 1 + N := by
   have e' : N * (N * N) = 0 := by rw [← Matrix.mul_assoc, e]
   have e4 : N * N * (N * N) = 0 := by rw [← Matrix.mul_assoc, e, Matrix.zero_mul]
-  have t : h • (N * N) + h • (N * N) = N * N := by rw [← add_smul, hh, one_smul]
   simp only [ex, lo, sub_eq_add_neg, Matrix.mul_add, Matrix.add_mul, Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_neg,
     Matrix.neg_mul, neg_neg, e, e', e4, smul_zero, add_zero, neg_zero, zero_add, smul_neg]
   module
@@ -902,7 +899,7 @@ theorem ht_sieg (u : UnitaryBorelDatum S) (hI : HasIwasawaDecomposition₂ u) (h
   have b2 : ht k.1 ≤ |R2| := (Real.le_norm_self _).trans ((hR2 k hk).trans (le_abs_self _))
   have b3 := ht_aT (E := E) t
   rw [← e] at b3
-  have p1 := h1 ω.1; have p2 := h1 a.1; have p3 := h1 k.1
+  have p2 := h1 a.1; have p3 := h1 k.1
   have := (hm (ω.1 * a.1) k.1).trans (mul_le_mul_of_nonneg_right (hm ω.1 a.1) (by linarith))
   have e1 : 1 ≤ Real.exp ‖t‖ := Real.one_le_exp (norm_nonneg _)
   calc ht (ω * a * k).1 = ht (ω.1 * a.1 * k.1) := rfl
@@ -1043,7 +1040,6 @@ theorem arithM {M : ℝ} (hM : 0 ≤ M) {J : ℕ} (hJ : M ≤ J) {c3 ε0 : ℝ} 
     ∃ C', 0 ≤ C' ∧ ∀ s X K : ℝ, 0 ≤ K → X ≤ K → (c3 * Real.exp (-s) ≤ ε0 → X ≤ K * (c3 * Real.exp (-s)) ^ (J + 1)) →
       X ≤ C' * K * Real.exp (-M * s) := by
   set c4 := max c3 1
-  have c41 : 1 ≤ c4 := le_max_right _ _
   set s0 := max 0 (Real.log (c4 / ε0))
   refine ⟨c4 ^ (J + 1) + Real.exp (M * s0), by positivity, fun s X K K0 h1 h2 => ?_⟩
   by_cases hs : s0 ≤ s
@@ -1375,8 +1371,6 @@ def cj (x : GL (Fin n) (AdeleRingProduct E)) (b : Skew n (AdeleRingProduct E)) :
 theorem mH_conj_nH₂ (x : GL (Fin n) (AdeleRingProduct E)) (b : Skew n (AdeleRingProduct E)) : mH x * UnitaryLift.nH b * (mH x)⁻¹ = UnitaryLift.nH (cj x b) := by
   rw [← map_inv]
   refine Subtype.ext (Units.ext ?_)
-  have e : (x⁻¹).val * x.val = 1 := Units.inv_mul x
-  have e' : x.valᴴ * (x⁻¹).valᴴ = 1 := by rw [← conjTranspose_mul, e, conjTranspose_one]
   have e2 : x.val * (x⁻¹).val = 1 := Units.mul_inv x
   have e2' : (x⁻¹).valᴴ * x.valᴴ = 1 := by rw [← conjTranspose_mul, e2, conjTranspose_one]
   show mat (mH x) * mat (UnitaryLift.nH b) * mat (mH x⁻¹) = mat (UnitaryLift.nH (cj x b))
@@ -1576,7 +1570,6 @@ theorem det_le {C D : Matrix (Fin n) (Fin n) ℂ} (h : C * Cᴴ + D * Dᴴ = 1) 
   set l := hM.1.eigenvalues with hl
   have sp' : C * Cᴴ = U.val * diagonal (fun i => (l i : ℂ)) * star U.val := sp
   have u1 : star U.val * U.val = 1 := U.2.1
-  have u2 : U.val * star U.val = 1 := U.2.2
   have d : star U.val * (D * Dᴴ) * U.val = diagonal fun i => 1 - (l i : ℂ) := by
     have e : D * Dᴴ = 1 - C * Cᴴ := eq_sub_of_add_eq' h
     rw [e, sp', Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, u1]

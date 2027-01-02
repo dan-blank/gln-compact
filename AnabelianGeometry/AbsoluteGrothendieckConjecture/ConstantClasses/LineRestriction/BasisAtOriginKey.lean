@@ -31,7 +31,6 @@ theorem exists_origin_matrices_key {K K1 : Type} [NontriviallyNormedField K] [Is
   obtain ⟨S, hS⟩ := T2_ring (K := K) hr hρ0
   let l : S →+* TT K1 r := ((restrictToLine₂ φ t).comp S.subtype).codRestrict (TT K1 r) fun x =>
     mem_tateAlgebra_of_convergent hr (convergent_restrictToLine hφ hr.le hρ ((hS _).1 x.2))
-  have hl : ∀ x : S, (l x : PowerSeries K1) = restrictToLine₂ φ t x := fun x => rfl
   have hln : ∀ x : S, g1 r (l x : PowerSeries K1) = g2 r ρ (x : IteratedPowerSeries K) := fun x =>
     gaussNorm_restrictToLine hφ hG hr hρ0 hρ ((hS _).1 x.2)
   have hl0 : ∀ x : S, (x : IteratedPowerSeries K) ≠ 0 → l x ≠ 0 := fun x hx h0 => by

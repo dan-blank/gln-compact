@@ -364,7 +364,7 @@ theorem span_top (hN : 0 < N) (hx : ∀ j, ∃ p : R[X], p.Monic ∧ p.natDegree
       by_cases he : (e j : ℕ) + 1 < N
       · have := mono_update x e j ⟨_, he⟩
         rw [← this]; exact hm _
-      · have he' : (e j : ℕ) + 1 = N := by have := (e j).isLt; omega
+      · have he' : (e j : ℕ) + 1 = N := by omega
         obtain ⟨p, hpm, hpd, hpc, hpe⟩ := hx j
         have hpow : x j ^ N = -∑ i : Fin N, p.coeff i * x j ^ (i : ℕ) := by
           have h0 := hpe

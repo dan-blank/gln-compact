@@ -94,7 +94,6 @@ theorem mod_sub {φ ψ : Fa K n} (a : Mod φ) (b : Mod ψ) : Mod (φ - ψ) := fu
     unfold ArchimedeanWhittakerTheory.ht
     rw [add_assoc]
     exact le_add_of_nonneg_right (by positivity)
-  have h0 : 0 ≤ ArchimedeanWhittakerTheory.ht x := by linarith
   calc ‖(φ - ψ) (g * (x, 1))‖ ≤ ‖φ (g * (x, 1))‖ + ‖ψ (g * (x, 1))‖ := norm_sub_le _ _
     _ ≤ C * ArchimedeanWhittakerTheory.ht x ^ N + C' * ArchimedeanWhittakerTheory.ht x ^ N' := add_le_add (h x) (h' x)
     _ ≤ |C| * ArchimedeanWhittakerTheory.ht x ^ (N + N') + |C'| * ArchimedeanWhittakerTheory.ht x ^ (N + N') :=

@@ -107,10 +107,8 @@ theorem AA_mul_D1_eq_D1_diagonal_mul {x y : LF} (e : Ext y x) (c : y.Kˣ) (h : y
   by_cases hi : i.val < m
   · by_cases hj : j.val < m
     · simp [QL.d1, hi, hj, -map_mul, extensionMap_apply, diagonalUnit_val, Matrix.diagonal_mul, tA, map_mul e.f]
-    · have : i ≠ j := fun he => hj (he ▸ hi)
-      simp [QL.d1, hi, hj]
+    · simp [QL.d1, hi, hj]
   · have : tA (Units.map (e.f : y.K →* x.K) c) i = 1 := by
-      have := i.isLt
       have e0 : m - i.val = 0 := by omega
       rw [tA, e0, pow_zero]
     rw [this, Units.val_one, one_mul]

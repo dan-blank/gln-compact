@@ -17,10 +17,6 @@ theorem slice_alg (KP Tc Xo Q OP OPp Cy M E a : ℝ) (hTc : 0 ≤ Tc) (hXo : 0 �
   have h2 : max 1 Q ^ OPp ≤ (Cy * Q) ^ OPp := Real.rpow_le_rpow (by linarith [le_max_left 1 Q]) hmax hOPp
   rw [Real.mul_rpow (by linarith) hQ.le] at h2
   have h3 : Q ^ OPp * Q ^ (-(M / 2)) = Q ^ (-a) := by rw [← Real.rpow_add hQ, ha]; ring_nf
-  have p1 : 0 ≤ max 1 Q ^ OP := Real.rpow_nonneg (by linarith [le_max_left 1 Q]) _
-  have p2 : 0 ≤ Q ^ (-(M / 2)) := Real.rpow_nonneg hQ.le _
-  have p3 : 0 ≤ Cy ^ OPp := Real.rpow_nonneg (by linarith) _
-  have p4 : 0 ≤ Q ^ OPp := Real.rpow_nonneg hQ.le _
   calc KP * Tc * Xo * max 1 Q ^ OP * Q ^ (-(M / 2)) * E
       ≤ max KP 0 * Tc * Xo * max 1 Q ^ OP * Q ^ (-(M / 2)) * E := by
         gcongr; exact le_max_left _ _

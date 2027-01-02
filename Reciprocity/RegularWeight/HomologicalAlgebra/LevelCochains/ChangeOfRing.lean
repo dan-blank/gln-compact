@@ -199,7 +199,6 @@ theorem NormFunctor.C.coSumM : NormFunctor.C.CoSum := by
   rw [Submodule.bot_smul, sup_bot_eq]
   rw [gc_kill] at hy
   let q : Fin r → (N →+ N') := fun i => (Pi.evalAddMonoidHom _ i).comp u.toAddMonoidHom
-  have hq : ∀ i x, q i x = u x i := fun _ _ => rfl
   have hd : ∀ i, _ := fun i => pX_comm_differential (ρ := ρ) (ρ' := ρ') (q i) (fun γ x => he γ x i)
   have hz : ∀ i, pX (ρ := ρ) (ρ' := ρ') (q i) j v ∈ (inhomogeneousCochainComplex ρ').Z ⊥ j := fun i =>
     (mem_Z_bot _ _ _).2 (by rw [← hd, (mem_Z_bot _ _ _).1 hv, map_zero])

@@ -73,7 +73,6 @@ theorem detNeZero {R : Type} [NormedCommRing R] [IsUltrametricDist R] [IsDomain 
   have : Nonempty (Fin n) := ⟨i0⟩
   obtain ⟨i, hi⟩ := Finite.exists_max fun i => ‖v i‖
   have hpos : 0 < ‖v i‖ := (norm_pos_iff.2 hi0).trans_le (hi i0)
-  have hdpos : 0 < ‖d‖ := norm_pos_iff.2 hd
   have e1 : d * v i = ∑ j, (W i j + (if i = j then d else 0)) * v j := by
     have e2 : ∑ j, W i j * v j = 0 := congrFun hW i
     simp [add_mul, Finset.sum_add_distrib, e2]
@@ -458,7 +457,6 @@ theorem solveAll [IsAlgClosed F] {n : ℕ} (hp : 0 < p) {G : Matrix (Fin n) (Fin
     {R : Matrix (Fin n) (Fin n) A.B} {θ g d f μ C : ℝ} (hS : ApproxRightInverse A G R θ g d f μ)
     (hC1 : θ / g ≤ C) (hC2 : f ≤ C) (y : Fin n → A.B1) :
     ∃ x, frobeniusSubId A G x = y ∧ ∀ i, ‖A.a1 (x i)‖ ≤ ‖y‖ := by
-  have hC0 : 0 ≤ C := hS.f0.trans hC2
   have hpn : (p : ℝ)⁻¹ ≥ 0 := by positivity
   have hpne : (p : ℝ)⁻¹ ≠ 0 := inv_ne_zero (by exact_mod_cast hp.ne')
   let gg : ℝ → ℝ := fun t => max t ((C * t) ^ ((p : ℝ)⁻¹))
@@ -646,7 +644,6 @@ theorem genMat [IsAlgClosed F] [IsDomain A.B1] (hm : ∀ f g : A.B1, ‖f * g‖
   obtain ⟨K', K'0, hK'⟩ := entryBound (Qm.map A.fa)
   have hr1 : A.ρ ^ p < 1 := pow_lt_one₀ A.ρ0.le A.ρ1 hp0.ne'
   have hr0 : 0 < A.ρ ^ p := pow_pos A.ρ0 p
-  have hμ0 : 0 < ‖ϖ‖ := by linarith
   have hE0 : 0 < K * (D * ‖ϖ‖ / (1 / 2)) ^ p := by positivity
   obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one
     (show 0 < (1 / 2) / (K * (D * ‖ϖ‖ / (1 / 2)) ^ p) by positivity) hr1

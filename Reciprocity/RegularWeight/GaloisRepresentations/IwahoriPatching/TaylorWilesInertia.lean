@@ -607,7 +607,6 @@ namespace FramedDeformation.ZGlMc
 theorem iwahori_patching_auxiliary_holds : ZGlSt.GradedModelExists := by
   intro l _ m K _ ι wt π r B U E₁ hR hE₁
   have fd : Fd K := hR.seed.bf.fd
-  have hcm : CM (kp K) K := fd.1
   have hpos : 0 < m := lt_trans Nat.zero_lt_one hR.seed.one
   obtain ⟨c, X, hc, hX⟩ := hR.pairingCondition
   have hPr := GlobalPolarisedPair.pair_of hR hc hX

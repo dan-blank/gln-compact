@@ -79,7 +79,7 @@ def tA (c : y.Kˣ) (i : Fin (r + 1)) : y.Kˣ := c ^ (r - i.val)
 theorem tA_last_eq_one (c : y.Kˣ) : tA c (Fin.last r) = 1 := by simp [tA]
 
 theorem tA_eq_mul_tA_succ (c : y.Kˣ) {i j : Fin (r + 1)} (h : i.val + 1 = j.val) : tA c i = c * tA c j := by
-  have : r - i.val = (r - j.val) + 1 := by have := j.isLt; omega
+  have : r - i.val = (r - j.val) + 1 := by omega
   rw [tA, tA, this, pow_succ']
 
 theorem tA_rev_mul_tA_eq_pow (c : y.Kˣ) (i : Fin (r + 1)) : tA c (Fin.rev i) * tA c i = c ^ r := by

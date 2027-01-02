@@ -128,7 +128,6 @@ theorem core (hp : h ≠ p) (hm : h ≠ m) (hpm : p ≠ m) (a c : Finset ι → 
     have := eps_iota (R := ℂ) i i
     rw [if_pos rfl] at this
     exact eq_sub_of_add_eq' this
-  have hsq : ∀ i : ι, eps ℂ i * eps ℂ i = 0 := eps_sq
   have a1 : Ep * (Eh * Ip) = -(Eh * (Ep * Ip)) := by rw [← mul_assoc, hEp, hEh, ee h p, neg_mul, mul_assoc]
   have a2 : Em * (Ep * Ih) = -(Ep * (Em * Ih)) := by rw [← mul_assoc, hEp, hEm, ee p m, neg_mul, mul_assoc]
   have a3 : Em * (Eh * Im) = -(Eh * (Em * Im)) := by rw [← mul_assoc, hEm, hEh, ee h m, neg_mul, mul_assoc]

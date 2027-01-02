@@ -52,7 +52,6 @@ theorem weil (a q : ℝ) (hq : a ^ 2 ≤ 4 * q) (w : ℂ) (h : w ^ 2 - a * w + q
   by_cases h0 : w.im = 0
   · rw [h0] at hr ⊢
     have : (2 * w.re - a) ^ 2 = 0 := by nlinarith
-    have h2 : 2 * w.re - a = 0 := by simpa using this
     nlinarith
   · have h2 : 2 * w.re = a := by
       have : w.im * (2 * w.re - a) = 0 := by linarith
@@ -156,7 +155,6 @@ theorem ellipticPurityWeightOne_of (mZ : TotallyRealModularity.TateModuleNonInte
     · refine ⟨-1, by norm_num, ?_, fun hn => absurd hnz hn⟩
       have t2 := congrArg (fun z : ℂ => ‖z‖) t
       simp only [norm_mul, Complex.norm_natCast, norm_one] at t2
-      have hq : ((EllipticTateModule.normOfPlaceUnder N P : ℕ) : ℝ) ≠ 0 := fun h0 => by rw [h0, zero_mul] at t2; exact zero_ne_one t2
       rw [eq_inv_of_mul_eq_one_right t2]
       norm_num
 

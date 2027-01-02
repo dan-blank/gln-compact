@@ -137,7 +137,6 @@ theorem exists_matching [Fintype β] (f f' : Ω → β) : ∃ e : Equiv.Perm Ω,
 theorem exists_condEntropy_le (n : ℕ) {ε : ℝ} (hε : 0 < ε) : ∃ δ > 0, ∀ {Ω α : Type} [Fintype Ω] (Y Z : Ω → α)
     (s : Finset α), #s ≤ n → (∀ ω, Y ω ∈ s) → pr (fun ω => Y ω ≠ Z ω) ≤ δ → condH Y Z ≤ ε := by
   have cont : Continuous fun p : ℝ => Real.binEntropy p + p * Real.log n := by
-    have := Real.binEntropy_continuous
     fun_prop
   obtain ⟨δ, hδ, h⟩ := Metric.continuous_iff.1 cont 0 ε hε
   refine ⟨δ / 2, half_pos hδ, fun Y Z s hn hs hp => (fano' Y Z id s hs).trans ?_⟩

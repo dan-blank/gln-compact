@@ -75,7 +75,6 @@ private lemma dotProduct_inv_mulVec_le {n : Type} [Fintype n] [DecidableEq n] (Y
     rw [mulVec_mulVec, mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hY.isUnit), one_mulVec]
   have hY0w : Y0 *ᵥ (Y0⁻¹ *ᵥ w) = w := by
     rw [mulVec_mulVec, mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hY0.isUnit), one_mulVec]
-  have hq0 : 0 ≤ w ⬝ᵥ Y⁻¹ *ᵥ w := by simpa using hY.inv.posSemidef.dotProduct_mulVec_nonneg w
   set z := Y⁻¹ *ᵥ w
   set y := Y0⁻¹ *ᵥ w
   have hqz : z ⬝ᵥ Y *ᵥ z = w ⬝ᵥ z := by rw [hYw, dotProduct_comm]
@@ -195,8 +194,6 @@ private lemma exists_inv_entry_bound (hS : K3a) {g : ℕ} (v0 : SymmetricCoordin
   have hb := hinv (Pi.single i 1 - Pi.single j 1)
   have ha0 := hM0 (Pi.single i 1 + Pi.single j 1)
   have hb0 := hM0 (Pi.single i 1 - Pi.single j 1)
-  have hpa := mul_nonneg hk (hp (Pi.single i 1 + Pi.single j 1))
-  have hpb := mul_nonneg hk (hp (Pi.single i 1 - Pi.single j 1))
   have h1 : 4 * |M i j| ≤ kap u * (p (Pi.single i 1 + Pi.single j 1) +
       p (Pi.single i 1 - Pi.single j 1)) := by
     rw [← abs_of_pos (four_pos : (0 : ℝ) < 4), ← abs_mul, ← h4, abs_le]
@@ -224,7 +221,6 @@ private lemma abs_complexStructure_le {g : ℕ} (τ : Pt g) (a : ℝ) (ha : 1 �
   simp only [Fintype.card_fin] at hXM hMX hXMX
   have hg : (0 : ℝ) ≤ g := Nat.cast_nonneg g
   set t : ℝ := (g : ℝ) + 1
-  have ht1 : 1 ≤ t := by linarith
   have hgt : (g : ℝ) ≤ t := by linarith
   have hta : 0 ≤ t ^ 2 * a ^ 3 := by positivity
   have ha2 : a * a ≤ a ^ 3 := by nlinarith

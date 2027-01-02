@@ -29,7 +29,6 @@ theorem cs {V : Type} [AddCommGroup V] [Module ℂ V] (B : V →ₗ[ℂ] V →�
   exact mul_le_mul (abs_re_le_norm _) (abs_re_le_norm _) (abs_nonneg _) (norm_nonneg _)
 variable {K : Type} [Field K] [NumberField K] {n : ℕ} {v : Pl K} {ρ : Rp (GLv (Fin n) v)} {m : ℕ}
 theorem mu_anti (c : ℤ) (a : Fin (n - 1) → ℕ) : Antitone (mu c a) := fun x y e => by
-  have : x.val ≤ y.val := e
   refine add_le_add le_rfl (Finset.sum_le_sum fun i _ => ?_)
   split_ifs <;> omega
 theorem mu_add (c d : ℤ) (a b : Fin (n - 1) → ℕ) : mu (c + d) (a + b) = mu c a + mu d b := funext fun x => by

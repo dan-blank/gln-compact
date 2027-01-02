@@ -146,7 +146,6 @@ theorem splitBaseChangeRefinement_of_steps (hQF : QuadraticStepExistence) (hL : 
   have bd : 2 * (n + 1) + 8 ≤ 2 ^ (2 * (n + 1) + 8 + 1) * Module.finrank ℚ k₁ := by
     have h1 := Nat.lt_two_pow_self (n := 2 * (n + 1) + 8)
     have h2 := Module.finrank_pos (R := ℚ) (M := k₁)
-    have h3 : 2 ^ (2 * (n + 1) + 8) ≤ 2 ^ (2 * (n + 1) + 8 + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
     calc 2 * (n + 1) + 8 ≤ 2 ^ (2 * (n + 1) + 8 + 1) * 1 := by omega
       _ ≤ _ := Nat.mul_le_mul_left _ h2
   obtain ⟨K₀, K, i0, i3, i4, h, Pi, W, G, hE, h₀, rq, deg, sa, σ, hσ, nσ⟩ :=

@@ -93,7 +93,6 @@ theorem completion_lemma18 {n : ℕ} (Q : MvPolynomial (Fin n) ℂ) (N : ℕ) (K
     apply MvPolynomial.funext
     intro v
     rw [map_zero, ← completion_lemma15]
-    have hv : 0 ≤ ‖v‖ := norm_nonneg v
     refine completion_lemma17 (CompletionDef1 v Q) N (K * ‖v‖ ^ N) (r / (‖v‖ + 1))
       (div_pos hr (by positivity)) ?_ k hk
     intro t ht

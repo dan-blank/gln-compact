@@ -152,7 +152,6 @@ theorem coeff_wronskian_eq_zero_of_degree_lt {R P : k[X]} (hR : R.degree < P.deg
         by_cases hR' : derivative R = 0
         · simp [hR']
         · have hRn : R.natDegree ≠ 0 := fun h0 => hR' (derivative_of_natDegree_zero h0)
-          have := natDegree_derivative_lt hRn
           omega
       have e2 : R.natDegree + (derivative P).natDegree ≤ 2 * P.natDegree - 2 := by
         omega
@@ -164,7 +163,6 @@ theorem coeff_wronskian_eq_zero_of_degree_lt {R P : k[X]} (hR : R.degree < P.deg
 
 theorem res_ratDeriv_thm {p : k[X]} (hp : p.Monic) (hirr : Irreducible p) (g : RatFunc k) :
     res p (ratDeriv g) = 0 := by
-  have hp0 : p ≠ 0 := hp.ne_zero
   have hB : g.denom = p ^ poleOrd p g * poleCofactor p g := (exact_split hp hirr g.denom_ne_zero).1
   have hC : ¬ p ∣ poleCofactor p g := (exact_split hp hirr g.denom_ne_zero).2
   have hC0 : poleCofactor p g ≠ 0 := by

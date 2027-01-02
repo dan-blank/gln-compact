@@ -1296,7 +1296,6 @@ theorem root {K : Fld} [NumberField K] {p : ℕ} (hp : p.Prime) (ω : Hecke K) {
         refine hS' v hv _ ?_
         have h1 := (pow_eq_one_iff_left hp.ne_zero).1 this
         generalize evI v (x * principalIdele₄ K b) = c at h1
-        have h2 : Valued.v ((c⁻¹ : (F.FinitePlaceCompletion v)ˣ) : F.FinitePlaceCompletion v) = 1 := by simp [h1]
         have h3 := Valued.toNormedField.norm_le_one_iff.2 h1.le
         have h4 := Valued.toNormedField.one_le_norm_iff.2 h1.ge
         exact le_antisymm h3 h4

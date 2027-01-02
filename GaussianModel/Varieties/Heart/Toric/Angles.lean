@@ -96,7 +96,6 @@ theorem between_cycles {Z} (t : IsExt Z E ((Twist R r 1).obj Z)) (h : (s.lines R
   induction N with
   | zero => exact z.mono
   | succ N ih =>
-    have := N.cast_nonneg (α := ℝ)
     exact ih ⟨(t.map (Up R r)).above₁ h.above.mono (Above.twist z.above (by simpa) le_rfl),
       (Below.twist (n := -1) ((t.map (Up R r)).below₃ (θ := b + N) z.below h.below.mono) (by simpa)).of_iso ((Up R r).mapIso (untwist 1 Z))⟩
 

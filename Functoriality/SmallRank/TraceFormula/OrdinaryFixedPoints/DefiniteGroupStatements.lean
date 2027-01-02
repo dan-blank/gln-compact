@@ -678,8 +678,7 @@ theorem isPositiveTwist_conj {I : Inf k B N} {γ : Bˣ} {lam : Qb} {t : Bˣ} {κ
       have hU := congrArg Units.val U
       simp only [Units.val_mul, Units.coe_star, mul_assoc] at hU ⊢
       exact hU.symm
-    · have hQP := (arch_unit (ψ := I.ψ) g).1
-      have hv' : I.ψ ↑g⁻¹ *ᵥ v ≠ 0 := fun e' => hv (by
+    · have hv' : I.ψ ↑g⁻¹ *ᵥ v ≠ 0 := fun e' => hv (by
         rw [← Matrix.one_mulVec v, ← (arch_unit (ψ := I.ψ) g).2, ← Matrix.mulVec_mulVec, e', Matrix.mulVec_zero])
       have ev' : I.ψ γ *ᵥ (I.ψ ↑g⁻¹ *ᵥ v) = I.φ lam • (I.ψ ↑g⁻¹ *ᵥ v) := by
         have : (γ : B) = ↑g⁻¹ * ((g * γ * g⁻¹ : Bˣ) : B) * g := by simp [mul_assoc]

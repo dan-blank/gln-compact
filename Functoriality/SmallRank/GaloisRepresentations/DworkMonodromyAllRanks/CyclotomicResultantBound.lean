@@ -312,7 +312,6 @@ theorem rootFullT : RootFullT := by
         have e' : -a = m • a := (eq_neg_of_add_eq_zero_left e).symm
         show R 0 (-a)
         rw [e']; exact hn a ha m }
-  have hmem : ∀ a, a ∈ H ↔ R 0 a := fun a => Iff.rfl
   have hR : ∀ x y, R x y ↔ y - x ∈ H := fun x y => ⟨fun h => by
       have := ht (-x) x y h
       rw [add_neg_cancel, ← sub_eq_add_neg] at this

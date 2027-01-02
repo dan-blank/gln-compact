@@ -83,7 +83,6 @@ theorem t0_geo (u : IsUniversalSurfaceCharacter x χ) (u' : IsUniversalSurfaceCh
   have ub' := ub_of_uv hQ u'
   let J := (Fin h' ⊕ Fin h') ⊕ (Fin h ⊕ Fin h)
   have cc := WithPiTopology.continuous_constantCoeff (σ := Fin h' ⊕ Fin h') ℤ_[p]
-  have X1 : ∀ i, χ (x i) - 1 = X i := fun i => by simp [u.2.2.2]
   obtain ⟨s, cs, hs⟩ := exists_continuous_eval_mvPowerSeries (p := p) (J := Option J) (fun i : Fin h' ⊕ Fin h' => X (some (.inl i))) (by simp)
   obtain ⟨ψ, cψ, hψ⟩ := exists_continuous_eval_mvPowerSeries (p := p) (fun i => χ' (Subgroup.inclusion le (x i)) - 1) (by simp [constantCoeff_universal_character₂ ub'])
   obtain ⟨φ, cφ, hφ⟩ := exists_continuous_eval_mvPowerSeries (p := p) (fun i => s (χ' (Subgroup.inclusion le (x i))) * (1 + X none * X (some (.inr i))) - 1) fun i => by
@@ -116,7 +115,6 @@ theorem t0_geo (u : IsUniversalSurfaceCharacter x χ) (u' : IsUniversalSurfaceCh
   · rintro r ⟨a, e⟩
     have := RingHom.congr_fun (continuous_eval_mvPowerSeries_ext (e := ρ.comp s) (e' := .id _) (cρ.comp cs) continuous_id fun i => by simp [hs, hρ]) r
     simpa [e, hρ] using this.symm
-  have iv : ∀ y, IsUnit (χ' y) := fun y => (Group.isUnit y).map χ'
   have cl : Continuous l := by
     refine ((WithPiTopology.continuous_constantCoeff ℤ_[p]).comp (d₀.1.comp u'.2.2.1)).congr fun y => ?_
     simp [d₀.2.2, constantCoeff_universal_character₂ ub']

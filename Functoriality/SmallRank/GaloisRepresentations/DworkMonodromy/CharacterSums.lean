@@ -437,7 +437,6 @@ lemma term {a0 a1 a2 A B : ℕ} (e0 : ∀ z : L, z ^ m = 1 → z ^ a0 * z ^ A = 
   have pu := D.chi_pow (t := t) hu
   have ps := D.chi_pow (t := t) hs
   have p1 := D.chi_pow (t := t) h1s
-  have pn := D.chi_pow (t := t) D.S_neg_one
   have hU := D.chi_ne (t := t) hu
   generalize chi m Q t u = U at *
   generalize chi m Q t s = X at *
@@ -645,10 +644,6 @@ theorem main_abs [CharZero L] (α β : ZMod m) (hα : α ≠ 0) :
       (val_pos' (neg_ne_zero.2 hα)) (val_pos' (neg_ne_zero.2 hβ)) (val_pos' hαβ)
       (ZMod.val_lt _) (ZMod.val_lt _) (ZMod.val_lt _)
       (fun z hz => pow_val_neg_mul_pow_val hz α) (fun z hz => pow_val_neg_mul_pow_val hz β) (fun z hz => pow_val_add_of_pow_eq_one₄ hz α β)
-    have ha : (fun i => ((![-α, -β, α + β] : Fin 3 → ZMod m) i).val) =
-        (![(-α).val, (-β).val, (α + β).val] : Fin 3 → ℕ) := by
-      funext i
-      fin_cases i <;> rfl
     have hsum : ∑ᶠ (ξ : Fin 3 → k) (_ : ξ ∈ ({ξ : Fin 3 → k | ∀ i, ξ i ^ m = 1} : Set (Fin 3 → k))),
           (∏ i, t (ξ i) ^ ((![-α, -β, α + β] : Fin 3 → ZMod m) i).val)⁻¹ *
             (Nat.card {x : Fin 3 → k // x ≠ 0 ∧ ∑ i, x i ^ m = 0 ∧ ∀ i, x i ^ Q = ξ i * x i} : L) =
@@ -1277,9 +1272,6 @@ lemma card_rootsFinset {F : Type*} [Field F] [IsAlgClosed F] {n : ℕ} (hn : (n 
   have hnd : (nthRoots n (1 : F)).Nodup := nodup_roots sep
   unfold rt
   rw [Multiset.toFinset_card_of_nodup hnd]
-  have hn0 : n ≠ 0 := by
-    rintro rfl
-    simp at hn
   have h := splits_iff_card_roots.1 (IsAlgClosed.splits (X ^ n - C (1 : F)))
   rw [natDegree_X_pow_sub_C] at h
   exact h

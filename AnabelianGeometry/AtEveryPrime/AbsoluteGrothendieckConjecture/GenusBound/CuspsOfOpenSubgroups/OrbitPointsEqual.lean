@@ -15,7 +15,6 @@ theorem mem_subgroup_of_eqv_in_orbit_atEveryPrime (h : TowerFormsPoints.InAtEver
     (hE : Eqv z.β x x') {m : X.F} (hm : m ∈ M.V) (hio : ∀ a, io' a = io (T.a m a)) : m ∈ M'.V := by
   classical
   have hp : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le
     have h2 : 2 ≤ p := X.hyp.1.1
     omega
   have hle : M'.V ≤ M.V := fun v hv => ((hW v).1 hv).1

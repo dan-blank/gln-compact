@@ -36,7 +36,6 @@ theorem line_conv {x w : X.H} {a b σ : ℝ} (ha : x + a • w ∈ X.cone) (hb :
     · exact absurd h (sub_ne_zero.2 hab.ne')
     · exact h
   have hα : α.im = 0 := by rw [hβ, mul_zero, add_zero] at ia; linarith
-  have key : (b - a) * (α.re + σ * β.re) = (b - σ) * (α.re + a * β.re) + (σ - a) * (α.re + b * β.re) := by ring
   have hpos : 0 < (b - σ) * (α.re + a * β.re) + (σ - a) * (α.re + b * β.re) := by
     rcases lt_or_eq_of_le h2 with h | h
     · nlinarith [mul_pos (sub_pos.2 h) ra, mul_nonneg (sub_nonneg.2 h1) rb.le]

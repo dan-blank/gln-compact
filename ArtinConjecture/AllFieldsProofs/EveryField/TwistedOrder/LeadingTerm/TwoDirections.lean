@@ -121,7 +121,6 @@ theorem lead_two_dir {p : ℕ} [Fact p.Prime] {G C : Type} [CommGroup G] [Topolo
       simpa [(hk x hx).2.2.2 i hi] using this
   have hdg : ‖cd α n‖ ≤ η := by
     refine le_of_forall_pos_le_add fun θ hθ => ?_
-    obtain ⟨β, hβ⟩ := hF (min ε (θ * ‖(p : C) ^ k‖ ^ n)) (lt_min hε (mul_pos hθ (pow_pos hq _)))
     have e1 := est n (fun j => c j - cd α j) (fun z => f (An.expChar (z • d) * An.expChar (z • δ)) - Chars.poly α (An.expChar (z • d) * An.expChar (z • δ))) k ε
       (fun z hz => by simpa [smul_sub, mul_sub] using (hk z hz).2.2.1.sub (hcd α _ (hk z hz).1)) fun z hz => hα _ (mem _ _ (hk z hz).1 (hk z hz).1)
     simp only [h0, zero_sub, norm_neg, ε, mul_div_cancel_right₀ _ (pow_pos hq n).ne'] at e1

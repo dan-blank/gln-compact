@@ -113,8 +113,7 @@ theorem gap_step (am : IsAmple 𝐀 g) (l : b - d • g ∈ (𝐀).nef) : 𝔤 (
 theorem gap_sat (large : IsLarge h.1) (l : a - (d + 2 : ℝ) • 𝐡 ∈ (𝐀).nef) {θ : ℝ≥0} : 𝔤 (sat u T a) (sat u T (a + (θ : ℝ) • 𝐡)) ≤ (d + 1) ^ 2 * θ * 𝔤 T ⊥ := by
   obtain rfl | pos := eq_zero_or_pos θ
   · simp
-  have d0 := d.cast_nonneg (α := ℝ); have θ0 := NNReal.coe_pos.2 pos
-  have nef {x : ℝ} (p : x ≤ d + 2) : a - x • 𝐡 ∈ (𝐀).nef := by convert add_mem l ((𝐀).nef.smul_mem (sub_nonneg.2 p) (show 𝐡 ∈ _ from (𝐀).mem)) using 1; module
+  have d0 := d.cast_nonneg (α := ℝ); have nef {x : ℝ} (p : x ≤ d + 2) : a - x • 𝐡 ∈ (𝐀).nef := by convert add_mem l ((𝐀).nef.smul_mem (sub_nonneg.2 p) (show 𝐡 ∈ _ from (𝐀).mem)) using 1; module
   let n := ⌊θ⁻¹⌋₊; have low : (n * θ : ℝ) ≤ 1 := mod_cast (NNReal.le_inv_iff_mul_le pos.ne').1 (Nat.floor_le zero_le)
   let M (j : ℕ) := sat u T (a + (θ : ℝ) • 𝐡 - (j * θ : ℝ) • 𝐡)
   have chain := QuaternionForms.Gauge.sum_chain' 𝔤 (X := M) (fun i j le => sat_anti k (sub_le_sub_left (smul_le_smul_of_nonneg_right (by gcongr) large.nonneg) _)) (n + 1)

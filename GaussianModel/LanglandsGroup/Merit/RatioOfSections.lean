@@ -63,7 +63,6 @@ theorem deg_fibre_rel (D : ι → L.Div) (F : μ → L.Div) (E : κ → L.Div) {
     (by rintro (k | k) x h <;> simpa [g] using h _ (by exact le_rfl)) (by in_class)
   have h₃ := deg_le_map (f := u) (D := G) (E := E) (X := R.prod S ⊓ ker f ⊓ ker g) (fun k x h => by simpa [u] using h _ (by exact le_rfl))
     (by in_class) fun x h e => by
-      have := h.1.2; have := h.2
       simp_all [f, g, u, funext_iff]
   have split {p : ((ι ⊕ κ) ⊕ μ ⊕ κ → L.M) → Prop} : (∃ v, p v) ↔ ∃ x y x' y', p (Sum.elim (Sum.elim x y) (Sum.elim x' y')) :=
     ⟨fun ⟨v, h⟩ => ⟨fun i => v (.inl (.inl i)), fun i => v (.inl (.inr i)), fun i => v (.inr (.inl i)), fun i => v (.inr (.inr i)),

@@ -429,7 +429,6 @@ theorem modEx_holds : ModEx := by
   choose Q hQ hdeg using fun i => hD (a i) (d i) (ξ i) (hw i)
   choose l lo h1 h2 h3 h4 using fun i => ex_one (hw i)
   let τ : ∀ i, (I → GL (Fin N) ℂ) →* WeilDeligneTheory.Mat (d i) ℂ := fun i => (ξ i).comp (Pi.evalMonoidHom (fun _ => GL (Fin N) ℂ) i)
-  have hτ : ∀ i g, τ i g = ξ i (g i) := fun _ _ => rfl
   let QQ : (∀ i, Fin (d i)) → (∀ i, Fin (d i)) → MvPolynomial (Var I N) ℂ := fun k k' =>
     ∏ j, MvPolynomial.rename (fun q => ((j, q) : Var I N)) (Q j (k j) (k' j))
   have hQQ : ∀ x k k', MvPolynomial.eval x (QQ k k') = DefiniteUnitaryGroup.piHom τ (nbP x) k k' := fun x k k' => by

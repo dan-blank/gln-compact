@@ -37,7 +37,7 @@ def Tm (p q : ℕ) (r : 𝕜) : Mx n 𝕜 := fun i k => if i = k then 1 else if 
 def ColumnEntriesMatrix (j : ℕ) (t : 𝕜) (z : Fin j → 𝕜) : Mx n 𝕜 := fun a b =>
   if b.val = 0 then (if a.val = 0 then t else if h : a.val - 1 < j then z ⟨a.val - 1, h⟩ else 0) else if a = b then 1 else 0
 def RowEntriesMatrix (j : ℕ) (t : 𝕜) (y : Fin (n - 2 - j) → 𝕜) : Mx n 𝕜 := fun a b =>
-  if a.val = 0 then (if b.val = 0 then t else if h : j + 2 ≤ b.val then y ⟨b.val - (j + 2), by have := b.isLt; omega⟩ else 0) else if a = b then 1 else 0
+  if a.val = 0 then (if b.val = 0 then t else if h : j + 2 ≤ b.val then y ⟨b.val - (j + 2), by omega⟩ else 0) else if a = b then 1 else 0
 
 theorem transvectionUnit_eq_gm (p q : ℕ) (r : 𝕜) : (tv p q r : GL (Fin n) 𝕜) = gm (Tm p q r) := rfl
 theorem cj_eq_gm_columnEntriesMatrix (j : ℕ) (t : 𝕜) (z : Fin j → 𝕜) : (cj j t z : GL (Fin n) 𝕜) = gm (ColumnEntriesMatrix j t z) := rfl
@@ -46,13 +46,12 @@ theorem uj_eq_gm_rowEntriesMatrix (j : ℕ) (t : 𝕜) (y : Fin (n - 2 - j) → 
 theorem isUnit_transvection_matrix (p q : ℕ) (h : q < p) (r : 𝕜) : IsUnit (of (Tm p q r : Mx n 𝕜)) := by
   refine unit_low _ (fun a b hab => ?_) (fun i => ?_)
   · unfold Tm; rw [if_neg hab.ne, if_neg]
-    rintro ⟨h1, h2⟩; have : a.val < b.val := hab; omega
+    rintro ⟨h1, h2⟩; omega
   · unfold Tm; rw [if_pos rfl]; exact one_ne_zero
 
 theorem isUnit_columnEntriesMatrix (j : ℕ) (t : 𝕜) (ht : t ≠ 0) (z : Fin j → 𝕜) : IsUnit (of (ColumnEntriesMatrix j t z : Mx n 𝕜)) := by
   refine unit_low _ (fun a b hab => ?_) (fun i => ?_)
-  · have : a.val < b.val := hab
-    unfold ColumnEntriesMatrix; rw [if_neg (by omega), if_neg hab.ne]
+  · unfold ColumnEntriesMatrix; rw [if_neg (by omega), if_neg hab.ne]
   · unfold ColumnEntriesMatrix
     by_cases hi : i.val = 0
     · rw [if_pos hi, if_pos hi]; exact ht
@@ -60,8 +59,7 @@ theorem isUnit_columnEntriesMatrix (j : ℕ) (t : 𝕜) (ht : t ≠ 0) (z : Fin 
 
 theorem isUnit_rowEntriesMatrix (j : ℕ) (t : 𝕜) (ht : t ≠ 0) (y : Fin (n - 2 - j) → 𝕜) : IsUnit (of (RowEntriesMatrix j t y : Mx n 𝕜)) := by
   refine unit_up _ (fun a b hab => ?_) (fun i => ?_)
-  · have : b.val < a.val := hab
-    unfold RowEntriesMatrix; rw [if_neg (by omega), if_neg hab.ne']
+  · unfold RowEntriesMatrix; rw [if_neg (by omega), if_neg hab.ne']
   · unfold RowEntriesMatrix
     by_cases hi : i.val = 0
     · rw [if_pos hi, if_pos hi]; exact ht

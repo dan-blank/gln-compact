@@ -974,7 +974,6 @@ theorem exists_hopfAlgebra_finitePart_of_henselianLocalRing
         rw [hcompF, hmulF, hmulF, LK.mul_natural, hcompF, hcompF]) }
   have hLFmul : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t (i ≫ gK)),
       LF.mul t x y = mulF t x y := fun t x y => rfl
-  have hLFone : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)), LF.one t = oneF t := fun t => rfl
   have hcommF : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t (i ≫ gK)),
       LF.mul t x y = LF.mul t y x := fun t x y => hinjF t (by
     show NeronModelInfra.schemeHomOverComp (mulF t x y) iF = NeronModelInfra.schemeHomOverComp (mulF t y x) iF

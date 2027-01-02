@@ -71,7 +71,6 @@ theorem margin_spread {V : Submodule ℝ S.N} [FiniteDimensional ℝ V] {f} (t :
   refine ⟨C ^ 2, fun f t m δ p => ?_⟩
   by_cases e : S.classOf f = 0
   · exact (t.principal e).margin.mono p.le (by positivity)
-  have pos := norm_pos_iff.2 e
   obtain ⟨z, q⟩ : ∃ z : Z, Z.exp z = (δ / (C * ‖S.classOf f‖)) ^ 2 :=
     ⟨Z.real (Real.log ((δ / (C * ‖S.classOf f‖)) ^ 2)), .trans (by simp) (Real.exp_log (by positivity))⟩
   have := (h _ (t.shift z) ⟨N.shift z (S.classOf f), by simp [classOf_shift t, N.mul_shift, unit _ m]⟩).shift z⁻¹

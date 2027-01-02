@@ -132,7 +132,6 @@ theorem untiltCocycleMatrix_sub_sharp_le (a : padicInertiaSubgroup p → Matrix 
     ‖untiltCocycleMatrix p TD a U vb n σ x y -
       TD.sharp ((iterateFrobeniusEquiv Cb p (n + 2)).symm (tiltCocycleMatrix p a U vb σ x y))‖ ≤
         (p : ℝ)⁻¹ := by
-  have hp : (0 : ℝ) ≤ (p : ℝ)⁻¹ := by positivity
   obtain ⟨hc0, hc1⟩ := AbsoluteGrothendieck.SenDataFromTilt.FormalGroupOperator.sharpRadiusElement_norm_pos_and_lt_one TD vb n h0 h1
   set e := iterateFrobeniusEquiv Cb p (n + 2) with he
   set yy := e.symm vb with hy

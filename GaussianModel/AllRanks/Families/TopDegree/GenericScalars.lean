@@ -84,7 +84,6 @@ theorem eventually_le_values [SMulCommClass R k M] {W : Submodule R (kˣ → M)}
       exact 𝔤.anti_right (by rintro _ ⟨v, -, rfl⟩; simp [hX])
   let r (t : kˣ) := (𝔤 (Y t) ⊥).toReal
   have sum (F : Finset kˣ) : ∑ t ∈ F, (r s - r t) ≤ (e + 1) * r s := by
-    have pos : 0 ≤ r s := ENNReal.toReal_nonneg
     rw [sum_sub_distrib, sum_const, nsmul_eq_mul]
     rcases le_total #F (e + 1) with l | l
     · exact (sub_le_self _ (by positivity)).trans (by gcongr; exact_mod_cast l)

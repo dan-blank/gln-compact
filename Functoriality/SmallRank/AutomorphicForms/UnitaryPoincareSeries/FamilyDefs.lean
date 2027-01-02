@@ -511,9 +511,7 @@ theorem iL_ne_zero_and_norm_inv_sub_one_le (𝔉 : FamilyOverPlaces n v) (ℓ : 
   refine (Finset.norm_prod_one_add_sub_one_le _ _).trans ?_
   set t := ∑ j, ‖((lf 𝔉 ℓ j).P.eval ((SymplecticTransfer.qv j.1.1 : ℂ) ^ (-z j)))⁻¹ - 1‖ with ht
   set A : ℝ := (2 * n : ℕ) * K with hA
-  have K0 : 0 ≤ K := by positivity
   have A0 : 0 ≤ A := by positivity
-  have t0 : 0 ≤ t := Finset.sum_nonneg fun _ _ => norm_nonneg _
   have t1 : t ≤ A * ε := by
     calc t ≤ ∑ j : FamilyBlockIndex 𝔉, K * ε := Finset.sum_le_sum fun j _ => (key j).2
       _ = (Fintype.card (FamilyBlockIndex 𝔉) : ℝ) * (K * ε) := by simp
@@ -1396,9 +1394,6 @@ theorem contour_integral_local_factor_identity (hExt : ExtensionByZeroAll) (hn :
     have hs' : b0 + 2 ≤ (1 / 2 - s).re := by simp only [Complex.sub_re, hre]; norm_num; linarith
     have hfe := (hFE.2.2 (1 / 2 - s) hs').2
     have e1 : (1 : ℂ) - (1 / 2 - s) = s + 1 / 2 := by ring
-    have e2 : (∏ᶠ v : RealSubfieldPlacesOutside σ0.S, eps (φ.F v) (ℒ.at σ v.1) (fun j => 1 - (1 / 2 - s) + φ.Z v j)) =
-        ∏ᶠ v : RealSubfieldPlacesOutside σ0.S, eps (φ.F v) (ℒ.at σ v.1) (fun j => s + 1 / 2 + φ.Z v j) := by
-      congr 1; funext v; congr 1; funext j; ring
     have e3 : g (1 / 2 + ς - τ * I) = g (1 / 2 - s) := by congr 1; rw [hs]; ring
     have htw : (∏ w ∈ σ0.S1, (SymplecticTransfer.qv w : ℂ) ^ (-(((k - pk.k) w : ℤ) * z w))) * monomialTwistFactor σ0 pk.k z = monomialTwistFactor σ0 k z := by
       simp only [UnitaryLift.monomialTwistFactor, ← Finset.prod_mul_distrib]

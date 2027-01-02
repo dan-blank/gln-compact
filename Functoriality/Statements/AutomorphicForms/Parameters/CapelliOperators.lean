@@ -292,8 +292,7 @@ theorem capelli_commutes_of_inclusions_commute {j : GLFin n 𝕜 →* GK K n} {j
     have e0 : (g * ((1 : ArchimedeanGL₃ K n), (1 : GF K n))) = g := mul_one g
     rw [e0] at e e'
     exact e'.symm.trans e
-  · have s1 : Sm (lieDerivativeAlong j' X ψ) := by rw [lieDeriv_eq_archimedeanDeriv h' hψ]; exact smooth_lieDerivative hψ _
-    rw [lieDeriv_eq_archimedeanDeriv h hψ, lieDeriv_eq_archimedeanDeriv h' hψ, lieDeriv_eq_archimedeanDeriv h' (smooth_lieDerivative hψ _), lieDeriv_eq_archimedeanDeriv h (smooth_lieDerivative hψ _)]
+  · rw [lieDeriv_eq_archimedeanDeriv h hψ, lieDeriv_eq_archimedeanDeriv h' hψ, lieDeriv_eq_archimedeanDeriv h' (smooth_lieDerivative hψ _), lieDeriv_eq_archimedeanDeriv h (smooth_lieDerivative hψ _)]
     exact archimedeanDeriv_comm_of_commute hψ (c Y X).symm
 theorem capelli_commutes_of_exp_eq {j : GLFin n 𝕜 →* GK K n} {j' : GLFin n 𝕜' →* GK K n} (sa : ∀ φ : Fa K n, Sm φ → SmoothAt j φ)
     (h : ∀ X, ∃ Y, ∀ t, j' (matrixExpGL X t) = j (matrixExpGL Y t)) : Cmt j j' := fun X φ hs u => by
@@ -486,8 +485,6 @@ theorem core {j : GLFin n 𝕜 →* GK K n} (G : Good j) {W V : Submodule ℂ (F
     have sc : ∀ u, Sm (capelli j u ψ) := fun u => smV _ (capV ψ hψ.1 u)
     refine ⟨?_, fun k hk => ⟨(sV ψ hψ.1).2.1 k hk, fun u => ?_⟩, fun h => ⟨(sV ψ hψ.1).2.2 h, fun u => ?_⟩⟩
     · have a := atInfinity_forall fun u => (sW _ (hψ.2 u)).1
-      have d1 := End.differentiableAt_exp_of_smooth sψ
-      have d2 := atInfinity_forall fun u => End.differentiableAt_exp_of_smooth ((smS K n).sub_mem (sc u) ((smS K n).smul_mem (c u) sψ))
       have d3 := atInfinity_forall fun u => End.differentiableAt_exp_of_smooth (sc u)
       have d4 := atInfinity_forall fun u => End.differentiableAt_exp_of_smooth ((smS K n).smul_mem (c u) sψ)
       refine End.atInfinitePlaces_imp ?_ (End.atInfinitePlaces_and (End.atInfinitePlaces_and (End.atInfinitePlaces_and a G.cl) (sV ψ hψ.1).1) (End.atInfinitePlaces_and d3 d4))

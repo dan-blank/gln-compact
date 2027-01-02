@@ -152,7 +152,6 @@ theorem IsLocPt.aeval_eigen (h : IsLocPt b S P) (hv : Deep v) {u} (hu : IsEigen 
   rw [← hα]
   obtain ⟨c, hce⟩ : ∃ c, c = (P.mat (frob v)).charpoly := ⟨_, rfl⟩
   rw [← hce] at hu
-  have hc : c.Monic := hce ▸ Matrix.charpoly_monic _
   have h0 : aeval α c = 0 := by rw [hα, hce]; exact Ot.aeval_charpoly P.t _
   let X' : F.G →* Ot P.t :=
     ⟨⟨fun g => Ot.of P.t (P.x g).y, by simp [h.one]⟩, fun g g' => by simp [h.mul]⟩
@@ -199,9 +198,8 @@ theorem IsLocPt.existsUnique_flagAt (h : IsLocPt b S P) (hw : w ∈ pPlaces p) :
     rw [← e, inv_smul_smul]
   let X' : F.G →* Ot P.t :=
     ⟨⟨fun g => Ot.of P.t (P.x g).y, by simp [h.one]⟩, fun g g' => by simp [h.mul]⟩
-  have hk1 := congrArg El.y ((h.uni v).uinv P.t).2.1
   have hk2 := congrArg El.y ((h.uni v).uinv P.t).2.2
-  simp only [groupMul_y_eq_algebraMul, El.one_y] at hk1 hk2
+  simp only [groupMul_y_eq_algebraMul, El.one_y] at hk2
   have unit : ∀ {y : Mat n R}, IsUni (!up v) y → IsUnit (Ot.of P.t y) := fun {y} hy =>
     isUnit_iff_exists.2 ⟨Ot.of P.t (uinv P.t y), by
       simpa using congrArg (fun g : El n R => Ot.of P.t g.y) (hy.uinv P.t).2.2, by

@@ -9,7 +9,6 @@ theorem eq_one_of_sum_eq_of_le_card {α : Type} (T : Finset α) (e : α → ℤ)
     have h3 : ∑ a ∈ T, (e a - 1) = d - T.card := by
       rw [Finset.sum_sub_distrib, hsum, Finset.sum_const, nsmul_eq_mul, mul_one]
     have h4 : 0 ≤ ∑ a ∈ T, (e a - 1) := Finset.sum_nonneg h0
-    have : (d : ℤ) ≤ T.card := by exact_mod_cast hc
     linarith
   intro a ha
   have := (Finset.sum_eq_zero_iff_of_nonneg h0).1 h2 a ha

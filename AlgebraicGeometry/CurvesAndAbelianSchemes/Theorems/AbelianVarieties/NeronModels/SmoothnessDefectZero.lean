@@ -241,7 +241,6 @@ theorem isSmoothAt_of_relations (g : B →ₐ[R] A) (hg : Function.Surjective g)
   have : Algebra.FinitePresentation R (B ⧸ J₀) :=
     Algebra.FinitePresentation.quotient ⟨(Set.finite_range z).toFinset, by simp [hJ₀]⟩
   set π : B ⧸ J₀ →ₐ[R] A := Ideal.Quotient.liftₐ J₀ g hJ₀le with hπdef
-  have hπmk : ∀ b : B, π (Ideal.Quotient.mk J₀ b) = g b := fun b => rfl
   have hπsurj : Function.Surjective π :=
     Ideal.Quotient.lift_surjective_of_surjective J₀ hJ₀le hg
   have hπcomp : π.toRingHom.comp (Ideal.Quotient.mk J₀) = g.toRingHom := RingHom.ext fun b => rfl
@@ -261,7 +260,6 @@ theorem isSmoothAt_of_relations (g : B →ₐ[R] A) (hg : Function.Surjective g)
     Localization.localRingHom 𝔓C p π.toRingHom rfl with hφ'
   set φq : Localization.AtPrime 𝔮C →+* Localization.AtPrime q :=
     Localization.localRingHom 𝔮C q π.toRingHom rfl with hφq
-  have hφsurj : Function.Surjective φ := localRingHom_surjective g.toRingHom hg p 𝔓 rfl
   have hχsurj : Function.Surjective χ :=
     localRingHom_surjective (Ideal.Quotient.mk J₀) Ideal.Quotient.mk_surjective 𝔓C 𝔓 h𝔓'
   have hφ'surj : Function.Surjective φ' := localRingHom_surjective π.toRingHom hπsurj p 𝔓C rfl
@@ -327,8 +325,6 @@ theorem isSmoothAt_of_relations (g : B →ₐ[R] A) (hg : Function.Surjective g)
       Module.finrank B Ω[B⁄R] := by
     rw [← eΩP.finrank_eq, Module.finrank_baseChange]
 
-  have hzker : ∀ i, algebraMap B (Localization.AtPrime 𝔓) (z i) ∈ RingHom.ker χ := fun i => by
-    rw [hχker]; exact Ideal.mem_map_of_mem _ (Ideal.subset_span ⟨i, rfl⟩)
   have hkerspan : RingHom.ker (algebraMap (Localization.AtPrime 𝔓) (Localization.AtPrime 𝔓C)) =
       Ideal.span (Set.range (fun i => algebraMap B (Localization.AtPrime 𝔓) (z i))) := by
     change RingHom.ker χ = _
@@ -785,7 +781,6 @@ theorem solution
     let iAR' : Algebra Γ(X, V) R' :=
       ((algebraMap (X.presheaf.stalk x) R').comp (algebraMap Γ(X, V) (X.presheaf.stalk x))).toAlgebra
     have : IsScalarTower Γ(X, V) (X.presheaf.stalk x) R' := IsScalarTower.of_algebraMap_eq fun _ => rfl
-    have hψ : algebraMap Γ(X, V) R' = pointHom a hxV := rfl
 
     set p : Ideal Γ(X, V) := (hV.primeIdealOf ⟨x, hxV⟩).asIdeal with hp
     set q : Ideal Γ(X, V) := (hV.primeIdealOf ⟨y, hyV⟩).asIdeal with hq

@@ -1388,12 +1388,6 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_pointDerivations_ob
     rw [Algebra.smul_def, Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, map_mul,
       hσ₂ s r, ← Algebra.smul_def]
   choose σL hσL using σlin
-  have hσsmul : ∀ (n : ℕ) (s : 𝒲.Idx n) (r : ResidueField T')
-      (x : letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s); (ResidueField T') ⊗[T'] Γ(pullback f f, 𝒲.inter s)),
-      letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-      σ s (r • x) = (r • (show (OModulePresheaf.unit (p₁ ≫ fk)).obj ((𝒲.comap bk).inter s) from σ s x)) := by
-    intro n s r x
-    rw [← hσL, ← hσL, map_smul]
 
   let := algebraOfHom fk Ue
   obtain ⟨c, hc0⟩ := exists_pointDerivations_pi

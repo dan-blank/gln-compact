@@ -45,7 +45,6 @@ theorem satEv_holds : GaloisOfStatements.SatEv := by
   have cs' : Multiset.card (AutomorphicTensorProduct.sat (P.loc (cP w))) = n := BaseChangeAndInduction.sat_card BaseChangeAndInduction.Main.glob P hn (hsph _ hc1)
   have hq := SatakeEvaluation.residueCard_ne_zero w
   have qc : SymplecticTransfer.qv (cP w) = SymplecticTransfer.qv w := UnitaryLift.residueCard_conjPlace₅ w
-  have hk : (k : ℕ) ≤ 2 * n := by have := k.2; omega
   simp only [siegelSatake, AlgHom.comp_apply, aeval_X, map_sum]
   have twC : ∀ c, tw p n S j (C c) = C c := fun c => by simp [tw, MvPolynomial.algebraMap_eq]
   have thC : ∀ c, thP p ι n S P (C c) = algebraMap (Ol p) (Ql p) c := fun c => by simp [thP]
@@ -230,9 +229,7 @@ theorem exists_nonneg_shift_decomposition (N L : ℕ) (R : ℤ) (f : ℕ → ℤ
       have hi : (z' - z).toNat ≤ L := by omega
       have e := hf _ hi z'
       have e2 := hnn _ hi z'
-      have e3 := hf 0 (by omega) z'
       rw [show z' - (((z' - z).toNat : ℕ) : ℤ) = z by omega] at e
-      simp only [Nat.cast_zero, sub_zero] at e3
       exact ⟨z', hz'.1, by linarith⟩
     have key : ∀ n : ℕ, ∀ z, R - n < z → 0 ≤ b z := by
       intro n
@@ -349,7 +346,6 @@ lemma uniq (f0 f1 a b a' b' : ℤ → ℤ) (B : ℤ) (hlo : ∀ k < B, f0 k = 0)
     omega
   · have := e0 k; have := e0' k; have := e1 k; have := e1' k
     show b k = b' k
-    have ih' : b (k - 1) = b' (k - 1) := ih
     omega
 
 theorem comb : CharacterDivision.Comb := by

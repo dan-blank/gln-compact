@@ -53,7 +53,6 @@ theorem decay (ν : Measure V) [ν.IsAddHaarMeasure] (L : V →L[ℝ] V →L[ℝ
   simp only [norm_iteratedFDeriv_zero, pow_zero, mul_one, Nat.cast_zero, mul_zero, zero_add] at key
   set F := ‖VectorFourier.fourierIntegral 𝐞 ν L.toLinearMap₁₂ f w‖ with hF
   set m := M * (ν K).toReal with hm
-  have hm0 : 0 ≤ m := by positivity
   have k0 : F ≤ m := by
     have := (key 0 0).trans (mul_le_mul_of_nonneg_left (hS 0 (Nat.zero_le _)) (by positivity))
     simpa using this

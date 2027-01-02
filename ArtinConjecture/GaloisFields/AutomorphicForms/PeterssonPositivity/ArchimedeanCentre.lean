@@ -72,7 +72,6 @@ theorem cenMove_holds : CenMove := by
   have hne : φ ≠ 0 := fun h => hx (by rw [h]; rfl)
   obtain ⟨⟨hc, -⟩, -⟩ := ArtinGaloisProofs.F8B_cen.cen_main hf hm.1.2.2.1 hφf hne
   set r := Fintype.card (InfinitePlace k)
-  have hr : 0 < r := Fintype.card_pos
   have hax := ab_pos x
   set m : ℕ := (2 * n + 1) * (2 * r) with hm'
   have hmpos : 0 < m := by positivity

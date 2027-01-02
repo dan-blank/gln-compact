@@ -825,7 +825,7 @@ variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}
 
 def pq (q : Fin n × Fin (n + 1)) : Prop := (q.1 : ℕ) < q.2
 def e1 : NP (n + 1) ≃ {q : Fin n × Fin (n + 1) // pq q} where
-  toFun x := ⟨(⟨x.1.1, by have := Fin.lt_def.1 x.2; have := x.1.2.2; omega⟩, x.1.2), Fin.lt_def.1 x.2⟩
+  toFun x := ⟨(⟨x.1.1, by omega⟩, x.1.2), Fin.lt_def.1 x.2⟩
   invFun q := ⟨(Fin.castSucc q.1.1, q.1.2), Fin.lt_def.2 q.2⟩
   left_inv x := by apply Subtype.ext; apply Prod.ext <;> rfl
   right_inv q := by apply Subtype.ext; apply Prod.ext <;> rfl
@@ -926,8 +926,6 @@ theorem dot_r (Y : NP (n + 1) → 𝕜) : z₀ ⬝ᵥ ((-Y) ∘ e2.symm) = -supA
   rw [← Equiv.sum_comp e2 (fun q => z₀ q * (-Y) (e2.symm q))]
   refine Finset.sum_congr rfl fun x _ => ?_
   simp only [Equiv.symm_apply_apply]
-  have h1 := Fin.lt_def.1 x.2
-  have h2 := x.1.2.2
   have e : ((n - 1 - x.1.1 : ℕ) = n - x.1.2) ↔ ((x.1.2 : ℕ) = x.1.1 + 1) := by omega
   show (if (n - 1 - x.1.1 : ℕ) = n - x.1.2 then (1 : 𝕜) else 0) * (-Y) x = _
   simp only [e]
@@ -952,7 +950,7 @@ theorem cu_jn_neg_eq_ml_Jn (Y : NP (n + 1) → 𝕜) :
   have vj : (j.rev : ℕ) = n - j := by simp [Fin.val_rev] <;> omega
   by_cases h : (i : ℕ) < j
   · have hp : pq (i, j) := h
-    have hl : ¬Fin.castSucc i.rev < j.rev := fun k => by have := Fin.lt_def.1 k; omega
+    have hl : ¬Fin.castSucc i.rev < j.rev := fun k => by omega
     simp only [jn, dif_pos hp, ArchimedeanWhittakerTheory.GaugeIntegrability₃.uMat, of_apply, dif_neg hl, c₀, Pi.neg_apply, Fin.ext_iff, vi, vj]
     have e : ((j : ℕ) = i + 1) ↔ (n - 1 - i = n - (j : ℕ)) := by omega
     simp only [e]

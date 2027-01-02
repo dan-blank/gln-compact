@@ -49,7 +49,6 @@ theorem eventually_values : ∀ᶠ K in atTop, ∀ ⦃e δ m b Box N⦄, Small K
   have δ₁ := sm.δ_le (C := 300) (i := 3) (by linarith)
   have δ₂ := sm.δ_le (i := 3) k₃
   have δ₃ := sm.mul_m_le (i := 3) k₂
-  have lp := mul_nonneg pδ.le (log_natCast_nonneg p)
   have o := isOpenProfile_stripOn T.H (ξ := ξ) (ℓ := δ) ph.le
   have eμ := T.mass_stripOn (h := h) (ξ := ξ) pδ.le
   have thin : 2 * mass (stripOn T.H h ξ δ) ≤ e ^ 3 := by nlinarith [hh.2, sm.mem.2]
@@ -92,7 +91,6 @@ theorem eventually_values : ∀ᶠ K in atTop, ∀ ⦃e δ m b Box N⦄, Small K
   have fin := en.fin i a
   have le : (cellOf k i).indicator (stripOn T.H h ξ δ) ≤ stripOn T.H h ξ δ := indicator_le_self' fun z _ => o.1 z
   have ms := mass_mono fin.isOpen.profile o.profile le
-  have m₀ := mass_nonneg fin.isOpen.profile
   have far' := remote _ (big.trans far)
   have z : 0 ≤ D i := by
     have van := vanishes_mult (w := T.w) (ξ := ξ) (s := T.w - e ^ 3) good fin.isOpen (by linarith) (fun z => ((le z).trans (Cells.slab_le_thickness ph.le z)).trans hh.2)

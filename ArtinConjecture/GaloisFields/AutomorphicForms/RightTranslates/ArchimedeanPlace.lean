@@ -108,7 +108,6 @@ theorem growth_span (Ω : Set (RamanujanSelberg.G k r)) (A : ℝ)
       ‖der l φ (a * g * b)‖ ≤ C * htI g ^ A)
     (G : RamanujanSelberg.G k r → ℂ) (hG : G ∈ TranslatedDerivativeSpan w N φ) :
     ∃ C : ℝ, ∀ a ∈ Ω, ∀ b ∈ Ω, ∀ g, IsArchimedeanElement g → ‖G (a * g * b)‖ ≤ C * htI g ^ A := by
-  have hp : ∀ g : RamanujanSelberg.G k r, 0 ≤ htI g ^ A := fun g => Real.rpow_nonneg (le_trans zero_le_one (ArtinGaloisProofs.EigenfunctionModule₂.htI_ge g)) A
   induction hG using Submodule.span_induction with
   | mem G h =>
     obtain ⟨l, rfl⟩ := h

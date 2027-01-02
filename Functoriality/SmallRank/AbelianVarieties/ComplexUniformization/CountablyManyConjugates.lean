@@ -13,7 +13,6 @@ variable {F : Type} [Field F] [IsAlgClosed F] [Countable F]
 theorem exists_embeddings (φ₀ : F →+* ℂ) (t : ℂ) (ht : t ∉ φ₀.range) :
     ¬ ({z | ∃ α : ℂ →+* ℂ, α.comp φ₀ = φ₀ ∧ α t = z} : Set ℂ).Countable := by
   let _ := φ₀.toAlgebra
-  have hal : ∀ a : F, algebraMap F ℂ a = φ₀ a := fun _ => rfl
   have htr : Transcendental F t := by
     intro h
     have hi := h.isIntegral

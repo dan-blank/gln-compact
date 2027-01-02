@@ -26,7 +26,6 @@ theorem norm_inv_mul_padicLogSeries_sub_le (d y : ℂ_[p]) (hne : y - 1 ≠ 0) (
       d * (y - 1)⁻¹ * (padicLogSeries p (1 + (y - 1)) - (y - 1)) := by
     rw [hy]
     field_simp
-  have hpos : 0 < ‖y - 1‖ := norm_pos_iff.2 hne
   have hl := norm_padicLogSeries_one_add_sub_le (p := p) (y - 1) hb
   rw [e, norm_mul, norm_mul, norm_inv]
   calc ‖d‖ * ‖y - 1‖⁻¹ * ‖padicLogSeries p (1 + (y - 1)) - (y - 1)‖

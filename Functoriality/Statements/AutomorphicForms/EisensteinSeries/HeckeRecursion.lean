@@ -81,7 +81,6 @@ def twoB (n j : ℕ) (h0 : 0 < j) (h1 : j < n) : Blocks n where
   r := 2
   blk a := if a.val < j then 0 else 1
   mono a b h := by
-    have : a.val ≤ b.val := h
     show (if a.val < j then 0 else 1 : Fin 2) ≤ if b.val < j then 0 else 1
     split_ifs <;> omega
   surj i := by

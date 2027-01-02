@@ -109,7 +109,6 @@ theorem high_eqv (X : Side p K) {Hs : Subgroup (GA K n)} (π : Submodule B (GA K
       (χ * eps p X.P B ^ n)⁻¹ (part T (X.cls (highLeviSnd p T Hs x)))) • f a := by
   obtain ⟨h1, h2, -, -⟩ := hf
   set F := fun b => f (a * part T b) with hF
-  have Fp (b : GA K (n + 1)) : F (part T b) = F b := by simp only [hF, part_part, Set.inter_self]
   have ind := h1 a
   set z := Subgroup.inclusion (highGrp_le Hs) x with hz
   obtain ⟨w, hw⟩ := exists_part_eq_radical_mul_leviProjectionAtPlaces z
@@ -231,7 +230,6 @@ theorem high_cpt (X : Side p K) {Hs : Subgroup (GA K n)} (π : Submodule B (GA K
     have e1 : y * part T (k * part T (levi (m.1, 1))) = (k * (j : GA K (n + 1))⁻¹) * (y * part T ((j : GA K (n + 1)) * part T (levi (m.1, 1)))) := by
       have cyk : k * y = y * k := by rw [← Tk, hy]; exact (part_commute T Tᶜ disjoint_compl_right k i).eq
       have cyj : (j : GA K (n + 1)) * y = y * j := by rw [← Tj, hy]; exact (part_commute T Tᶜ disjoint_compl_right (j : GA K (n + 1)) i).eq
-      set L := part T (part T (levi (m.1, (1 : GA K 1))))
       rw [map_mul (part T) k, Tk, map_mul (part T) (j : GA K (n + 1)), Tj]
       rw [← mul_assoc y (j : GA K (n + 1)), ← cyj, mul_assoc (j : GA K (n + 1)), mul_assoc k, inv_mul_cancel_left, ← mul_assoc, ← cyk,
         mul_assoc]

@@ -42,7 +42,7 @@ lemma initialProjectionProduct_mul_eq_zero (hcomm : ∀ i j, i ≠ j → D j * �
         subst hj'
         refine ⟨?_, by rw [mul_assoc, hπD, mul_zero]⟩
         rw [← mul_assoc, initialProjectionProduct_comm D π hcomm n _ le_rfl, mul_assoc, hDπ, mul_zero]
-    · exact ih j (by have := j.isLt; omega)
+    · exact ih j (by omega)
 
 theorem telescoping_homotopy_eq_one_sub (hDs : ∀ i, D i * s i + s i * D i = 1 - π i)
     (hanti : ∀ i j, i ≠ j → D j * s i + s i * D j = 0)

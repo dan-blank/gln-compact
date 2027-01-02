@@ -106,7 +106,6 @@ lemma Nice.bound_tsum {F : GA r E → ℂ} (h : Nice F) (t : ℝ) : ∃ C : ℝ,
 lemma wt_eq (j : ℝ) (g : GA r E) : wt j g = (max (1 - |detPos g - j|) 0 : ℝ) := rfl
 
 lemma cont_wt (j : ℝ) : Continuous (wt j : GA r E → ℂ) := by
-  have := continuous_detPos (n := r) (E := E)
   rw [funext (wt_eq j)]; fun_prop
 
 lemma norm_wt (j : ℝ) (g : GA r E) : ‖wt j g‖ = max (1 - |detPos g - j|) 0 := by

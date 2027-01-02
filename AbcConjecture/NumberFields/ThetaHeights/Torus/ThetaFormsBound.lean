@@ -296,7 +296,6 @@ private lemma eval_add_lattice {N k : ℕ} (hN : N ≠ 0) {τ : Matrix (Fin g) (
     eval (thetaFunctionVector N τ (z + latticePoint τ (fun j => (N : ℤ) * p j) 0)) G =
       formFactor N k τ p * fourierExp N (-fun j => ((k * N ^ 2 : ℕ) : ℤ) * p j) z *
         eval (thetaFunctionVector N τ z) G := by
-  have hN' : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hN
   have hvec : thetaFunctionVector N τ (z + latticePoint τ (fun j => (N : ℤ) * p j) 0) =
       exp (-(Real.pi * I * ((fun j => (((N : ℤ) * p j : ℤ) : ℂ)) ⬝ᵥ
           τ *ᵥ fun j => (((N : ℤ) * p j : ℤ) : ℂ))) -

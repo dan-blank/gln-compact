@@ -51,8 +51,7 @@ theorem weight_bound_on_line (R : ℕ) (hR : 1 ≤ R) (i : ArtinGalois.PW.Fam Tw
     have hmx : (c * (1 + ‖s‖)) ^ κ ≤ max (Tw.T i.1 ^ (ArtinGalois.PW.base T).rank π) ((c * (1 + ‖s‖)) ^ κ) := le_max_right _ _
     have h1 : max (Tw.T i.1 ^ (ArtinGalois.PW.base T).rank π) ((c * (1 + ‖s‖)) ^ κ) ^ (-(Tw.N * y)) ≤
         ((c * (1 + ‖s‖)) ^ κ) ^ (-(Tw.N * y)) :=
-      Real.rpow_le_rpow_of_nonpos hbk hmx (by have : (0:ℝ) ≤ Tw.N := by positivity
-                                              nlinarith)
+      Real.rpow_le_rpow_of_nonpos hbk hmx (by nlinarith)
     have h2 : ((c * (1 + ‖s‖)) ^ κ) ^ (-(Tw.N * y)) = (c * (1 + ‖s‖)) ^ (-(κ * Tw.N * y)) := by
       rw [← Real.rpow_mul (by linarith)]; ring_nf
     have h0 : 0 ≤ max (Tw.T i.1 ^ (ArtinGalois.PW.base T).rank π) ((c * (1 + ‖s‖)) ^ κ) ^ (-(Tw.N * y)) :=
@@ -68,7 +67,6 @@ theorem weight_bound_on_line (R : ℕ) (hR : 1 ≤ R) (i : ArtinGalois.PW.Fam Tw
   have key1 : -1 / ((R : ℝ) ^ 2 + 1) ≤ -(2 * y) := by
     rw [show (-1 : ℝ) / ((R : ℝ) ^ 2 + 1) = -th R by rw [hthR]; ring, hy]; linarith
   have key2 : -1 / ((R : ℝ) ^ 2 + 1) ≤ 2 * y := by
-    have : 0 < 1 / ((R : ℝ) ^ 2 + 1) := by positivity
     rw [neg_div]; linarith
   have hA1 : ‖AsC (W0 T Tw n gc) 1 (ArtinGalois.PW.conjugateDualForm π) (-s)‖ ≤
       Ke * ‖-2 * s + 1‖ * (c * (1 + ‖-2 * s‖)) ^ (CA * (2 * y) + 1) := by
@@ -129,7 +127,6 @@ theorem pair_factor_bound_on_line (R : ℕ) (hR : 1 ≤ R) (CL KL Kb C4 : ℝ) (
   have hsn' : ‖s'‖ ≤ y + |t'| := by
     calc ‖s'‖ ≤ ‖(y : ℂ)‖ + ‖(t' : ℂ) * I‖ := norm_add_le _ _
       _ = y + |t'| := by simp [Complex.norm_real, abs_of_pos hy0]
-  have hyq : y ≤ 1 / 4 := by rw [hy]; linarith
   have hVb : ∀ w : ℂ, ‖w‖ ≤ ‖s‖ + ‖s'‖ → c * c' * (2 + ‖w‖) ≤ V := by
     intro w hw
     rw [hV]
@@ -185,8 +182,6 @@ theorem pair_factor_bound_on_line (R : ℕ) (hR : 1 ≤ R) (CL KL Kb C4 : ℝ) (
   have hf1 : 1 ≤ 3 * (c * (1 + |t|)) := by nlinarith [abs_nonneg t]
   have hf2 : 1 ≤ 3 * (c' * (1 + |t'|)) := by nlinarith [abs_nonneg t']
   have hV1 : 1 ≤ V := by rw [hV]; exact one_le_mul_of_one_le_of_one_le hf1 hf2
-  have hV0 : 0 ≤ V := by linarith
-  have hM : 0 ≤ |KL| * (1 + (2 * y)⁻¹) := by positivity
   calc ‖(W0 T Tw n gc).DL ((ArtinGalois.PW.base T).star π) π' (0 - s - s')‖ *
         ‖(W0 T Tw n gc).DL π ((ArtinGalois.PW.base T).star π') (0 + s + s')‖ *
         ‖((W0 T Tw n gc).DL π π' (((t - t' : ℝ) : ℂ) * I))⁻¹‖ *

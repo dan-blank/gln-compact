@@ -200,7 +200,7 @@ theorem reveals (le : a.1 ≤ b.1) (keeps : Sends W W ((𝐦 ((𝐅).act j j 1))
     le_antisymm (le_iInf fun i _ m => m i trivial) fun _ m i _ => (Submodule.mem_iInf _).1 m i
   have comm := (follows k k' acts real (i := j) (j := j) (one_mem_secs_of_nonneg (by simp))).1
   have close := h.close.alike (κ := share s) (M' := blur.corner undo s.b.off s.b.n) le fun _ _ => blur.rank_corner undo s.b.off s.b.n
-  have := ε.coe_nonneg; have := mul_nonneg (share s).coe_nonneg e.coe_nonneg
+  have := mul_nonneg (share s).coe_nonneg e.coe_nonneg
   refine ⟨⟨close.1, worse close.le⟩, ?_, ?_, ?_, ?_⟩
   · rw [← same]
     refine le_trans (𝓢.G.mono ?_ fun x m i _ => ?_) (worse (gauge_rows blur undo (fun _ k => (blur.stable a k).hi) h.finite.1 h.out))

@@ -83,8 +83,6 @@ private lemma complexStructure_eigen (τ : Pt g) (hτ : (τ.map im).PosDef) (c :
     rw [← map_mul, Matrix.nonsing_inv_mul _ hdet, map_one]
   have h₁' : ∀ M : Pt g, F (τ.map im) * (F (τ.map im)⁻¹ * M) = M := fun M => by
     rw [← Matrix.mul_assoc, h₁, Matrix.one_mul]
-  have h₂' : ∀ M : Pt g, F (τ.map im)⁻¹ * (F (τ.map im) * M) = M := fun M => by
-    rw [← Matrix.mul_assoc, h₂, Matrix.one_mul]
   have hcx : toC (cx τ) = fromBlocks (F (τ.map re) * F (τ.map im)⁻¹)
       (-(F (τ.map im) + F (τ.map re) * F (τ.map im)⁻¹ * F (τ.map re))) (F (τ.map im)⁻¹)
       (-(F (τ.map im)⁻¹ * F (τ.map re))) := by

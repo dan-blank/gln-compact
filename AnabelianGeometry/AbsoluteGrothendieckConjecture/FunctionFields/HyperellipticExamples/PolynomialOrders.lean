@@ -65,7 +65,6 @@ theorem in_ord_aeval_le (V : Place k F) {x : F} (hx : ord V x < 0) (p : Polynomi
   right
   rw [ord_smul V hc, ord_pow]
   have h1 : i ≤ m := by have := Finset.mem_range.1 hi; omega
-  have h2 : (i : ℤ) ≤ m := by exact_mod_cast h1
   nlinarith
 
 theorem in_ord_aeval_pole (V : Place k F) {x : F} (hx : ord V x < 0) (p : Polynomial k) (hp : p ≠ 0) :

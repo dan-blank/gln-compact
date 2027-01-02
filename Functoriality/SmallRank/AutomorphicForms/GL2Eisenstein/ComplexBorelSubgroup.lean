@@ -66,8 +66,7 @@ theorem frob_eq (Z H : M2) (hZ : Z 1 0 = 0) (hH : Hᴴ = H) (hW : (Z - H)ᴴ = -
   have hE : ∀ a b, H a b = (Z a b + star (Z b a)) / 2 := fun a b => by
     have e1 := congrFun (congrFun hW a) b
     have e2 := congrFun (congrFun hH a) b
-    have e3 := congrFun (congrFun hH b) a
-    simp only [Matrix.conjTranspose_apply, Matrix.sub_apply, Matrix.neg_apply, star_sub] at e1 e2 e3
+    simp only [Matrix.conjTranspose_apply, Matrix.sub_apply, Matrix.neg_apply, star_sub] at e1 e2
     rw [e2] at e1
     linear_combination (-1 / 2) * e1
   rw [hH]
@@ -522,8 +521,7 @@ theorem mem_centralDirections_iff (hN : 0 < N) (x : I → GL (Fin N) ℂ) :
         · subst h
           have : Real.log (s i) / cN N * cN N = Real.log (s i) := div_mul_cancel₀ _ (cN_ne_zero hN)
           simp [ha, this, Real.exp_log (s0 i)]
-        · have h2 : i ≠ e (e.symm a) := by simpa using h
-          simp [h]
+        · simp [h]
     obtain ⟨w, hw, hv⟩ := P Finset.univ
     have : x = w := funext fun i => Units.ext (by rw [hs, hv]; simp)
     rwa [this]

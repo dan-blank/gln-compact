@@ -48,7 +48,6 @@ theorem uni_inv (u : GL (Fin n) R) (h1 : u.val.BlockTriangular id) (h2 : ∀ i, 
     · rw [h1 h, zero_mul]
     · have : j < k := by
         have h' : k.val ≠ j.val := fun e => hk.2 (Fin.ext e)
-        have h'' : i.val < k.val := h
         show j.val < k.val
         omega
       rw [t this, mul_zero]

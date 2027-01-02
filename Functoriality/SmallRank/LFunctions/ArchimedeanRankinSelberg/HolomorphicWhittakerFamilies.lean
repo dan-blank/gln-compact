@@ -108,7 +108,6 @@ theorem psi_dom (hI : IwasawaMeasureFormula) {α β R : ℝ} {W : G ℂ (n + 1) 
   obtain ⟨B₂, i₂, b₂⟩ := one σ₂ h2
   refine ⟨fun h => B₁ h + B₂ h, i₁.add i₂, fun τ hτ s s1 s2 h => ?_⟩
   have d0 := norm_pos_iff.2 (SchwartzFiniteDifferences.glDet_ne_zero₃ h)
-  have dd : (0 : ℝ) ≤ dk ℂ := by positivity
   have e : ‖ab (dt h) (s - 1 / 2)‖ = ‖dt h‖ ^ (dk ℂ * (s.re - 1 / 2)) := by
     rw [ab_norm (SchwartzFiniteDifferences.glDet_ne_zero₃ h)]; simp
   have q := rpow_le_rpow_add_rpow (a := dk ℂ * (σ₁ - 1 / 2)) (b := dk ℂ * (s.re - 1 / 2)) (c := dk ℂ * (σ₂ - 1 / 2)) d0 (by gcongr) (by gcongr)

@@ -609,7 +609,6 @@ theorem placeByPlace_of_pureSectionUnfoldingIdentity (hB : Base) (hL : Loc) (hU 
   obtain ⟨DN, hDN⟩ := gEx.2.1 μ inferInstance
   obtain ⟨XU, hUf⟩ := gUnf μ D DN inferInstance hD hDN
   have hEnt := gEnt μ D inferInstance hD σ φ hT.1 hφ
-  have hφW' := hφW
   have Left : ∀ᶠ t in RR, pairII μ D φ (Et t) = Dd t * ArchimedeanZetaIntegral₂ WR FR t * sphericalInverseParameterFactor t * LSd ℒ p σ S t *
       ∏ v ∈ S, EvenUnitaryZetaIntegral (W v) (f' v fun j => p.Z v j + -t) := by
     refine (eventually_of_forall_lt_re ⟨max X (max XU XB), fun t ht => ?_⟩ : ∀ᶠ t in RR, X < t.re ∧ XU < t.re ∧ XB < t.re).mono fun t ht => ?_

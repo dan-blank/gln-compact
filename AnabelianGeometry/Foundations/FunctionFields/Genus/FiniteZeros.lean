@@ -28,7 +28,6 @@ theorem card_le_deg_sum_single (hP : PlacesDiscretePosDegree E FE) (s : Finset (
     rw [Finset.sum_insert ha, CPMove_deg_add, CPMove_deg_single, Finset.card_insert_of_notMem ha]
     have := (hP a).2
     push_cast
-    have h1 : (1 : ℤ) ≤ (a.deg : ℤ) := by exact_mod_cast this
     linarith
 
 open Classical in

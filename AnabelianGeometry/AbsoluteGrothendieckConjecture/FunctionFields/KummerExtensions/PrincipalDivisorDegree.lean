@@ -23,8 +23,6 @@ theorem lineOrd_eq_zero_of_not_mem {f : RatFunc (Qb p)} (hf : f ≠ 0) {b : Qb p
 theorem support_finite_and_finsum_lineOrd_eq_zero {f : RatFunc (Qb p)} (hf : f ≠ 0) :
     (Function.support fun a : Option (Qb p) => lineOrd p a f).Finite ∧ ∑ᶠ a, lineOrd p a f = 0 := by
   classical
-  have hn := RatFunc.num_ne_zero hf
-  have hd := RatFunc.denom_ne_zero f
   set S := finiteZerosAndPoles₂ p f with hS
   have hsub : (Function.support fun a : Option (Qb p) => lineOrd p a f) ⊆ ↑(insert none (S.image some)) := by
     intro a ha

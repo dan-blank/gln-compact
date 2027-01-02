@@ -472,22 +472,15 @@ theorem finrank_semistableCocycles_le (hI : SemistableCompatibility.T.PeriodInva
   have := finite_semistable_invariants hI hK hH iP PQ
   let U : ι → Matrix (Fin n) (Fin n) (SemistablePeriodRing₂ p (OE F)) →ₗ[F] Matrix (Fin n) (Fin n) (BdRPlus p) := fun i =>
     LinearMap.mulRight F (G i).val ∘ₗ LinearMap.mulLeft F (M i)⁻¹.val ∘ₗ (semistableToDeRham₂ F l (γ i)).mapMatrix.toLinearMap
-  have hU : ∀ i Y, U i Y = (M i)⁻¹.val * Y.map (semistableToDeRham₂ F l (γ i)) * (G i).val := fun _ _ => rfl
   let J := Σ i : ι, {ab : Fin n × Fin n // (lam i ab.1 : ℤ) < lam i ab.2}
   let β : Matrix (Fin n) (Fin n) (SemistablePeriodRing₂ p (OE F)) →ₗ[F] (J → F) := LinearMap.pi fun x =>
     ll (lam x.1 x.2.1.1) ∘ₗ Matrix.entryLinearMap F _ x.2.1.1 x.2.1.2 ∘ₗ U x.1
-  have hβ : ∀ Y x, β Y x = ll (lam x.1 x.2.1.1) (U x.1 Y x.2.1.1 x.2.1.2) := fun _ _ => rfl
   have lk : ∀ a b (κ : F) u, a < b → Z.tD p ^ b ∣ u - Z.tD p ^ a * fD p κ → ll a u = κ :=
     fun a b κ u h e => by
       have := l2 a _ ((pow_dvd_pow _ h).trans e)
       rw [map_sub, mul_comm, show fD p κ * Z.tD p ^ a = κ • Z.tD p ^ a from rfl, map_smul, l1,
         smul_eq_mul, mul_one] at this
       exact sub_eq_zero.1 this
-  have UP : ∀ i (X : Matrix (Fin n) (Fin n) (BdRPlus p)) a b, Z.tD p ^ lam i b ∣
-      ((M i)⁻¹.val * (X * P.map (semistableToDeRham₂ F l (γ i))) * (G i).val) a b := fun i X a b => by
-    rw [Matrix.mul_assoc, Matrix.mul_assoc, g2, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
-      Matrix.mul_diagonal]
-    exact dvd_mul_left _ _
   have key := semistable_cocycle_dimension_count K.fixingSubgroup (semistableMatrixAlgHom F n) (fun g => (semistableGaloisAlgHom g).mapMatrix) (rF ρ) P (semistableFrobeniusAlgHom (F := F)).mapMatrix
     (semistableDerivative (F := F)).mapMatrix (N.map C) (p : F) (fun s => (semistableToDeRham₂ F l s).mapMatrix) (Matrix.GeneralLinearGroup.map C a) γ β
     (fun g x => Matrix.ext fun i j => (semistableGaloisAlgHom g).commutes _) (fun x => Matrix.ext fun i j => semistableFrobeniusAlgHom.commutes _)

@@ -41,7 +41,6 @@ theorem thetaDecayBound_holds (_hL2 : L2) (hS4 : S4) (_hA2 : A2) : ThetaNullSize
   set N : ℕ := 4 ^ g with hN
   set K0 : ℝ := Real.log (C / δ ^ N) with hK0
   set K1 : ℝ := (1 + |K0|) / δ with hK1
-  have hK1p : 0 < K1 := by positivity
   refine ⟨c, K1 + 1 / c'' + K1 / c, hc0, fun τ hτ T hT Y hY hineq => ?_⟩
   obtain ⟨γ, hγ⟩ := hred τ hτ
   set σ := act γ.1 τ with hσ
@@ -65,7 +64,6 @@ theorem thetaDecayBound_holds (_hL2 : L2) (hS4 : S4) (_hA2 : A2) : ThetaNullSize
     rw [Finset.prod_mul_distrib, Finset.prod_const, hbase.card T hT]
   have hd := hdT _ (hπT T hT)
   have hnσ : δ ≤ ‖thetaNull₂ M σ‖ := hi₀.trans (norm_le_pi_norm (thetaNull₂ M σ) i₀)
-  have hC : 0 < C := hδ.trans_le (hi₀.trans (hCb i₀))
   set t := trIm σ with ht
   have hts : (∑ i, (σ i i).im) = t := rfl
   rw [hts] at hd

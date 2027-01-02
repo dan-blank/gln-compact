@@ -200,7 +200,6 @@ theorem serJ_holds : ArtinGalois.HeckeEigenStandardLevel.HeckeTermsEqPairingOfCo
   set ω := X.conv φ d ϑ
   have hω : X.Closed false ω := (hS0 K N X).2 φ d X.q ϑ hφ hϑ
   have hω0 : X.Closed0 false ω := ⟨hω.smooth, hω.eqv, hω.lev, hω.scale, hω.basic, hω.closed⟩
-  have hn : X.q + 1 ≠ 0 := by omega
   let R : (FiniteAdelicGeneralLinear₂ K N → X.δ → ℂ) →+ (FiniteAdelicGeneralLinear₂ K N → (E → 𝒱.d) → ℂ) :=
     { toFun := fun f a j => f a (eq.symm j)
       map_zero' := rfl

@@ -77,7 +77,6 @@ theorem exists_fixedField_riemannHurwitz (hR : ProPCurveIsomorphisms.RiemannHurw
   have hS'c : S'.card ≤ n1 := by
     have := Finset.card_image_le (s := (Finset.univ : Finset (Fin n1))) (f := fun b => r1 (O1 b))
     rwa [Finset.card_univ, Fintype.card_fin] at this
-  have hcS : (S'.card : ℤ) ≤ n1 := by exact_mod_cast hS'c
   have hi : 0 < U.index := Nat.pos_of_ne_zero (by
     have := Subgroup.quotient_finite_of_isOpen U hU; exact Subgroup.index_ne_zero_of_finite)
   have hrh := hR k (cm_M0 HF) M1 S S' (fun W V hV h => hcov W V hV h)

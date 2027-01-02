@@ -27,7 +27,6 @@ lemma sqrt_mul_log_le_linear_of_large (X : ℝ) (hX : (10 : ℝ) ^ 14 ≤ X) :
     rw [← hs2, hlog]
     have : 0 ≤ s ^ 2 := by positivity
     nlinarith
-  have h3 : 3 ≤ s ^ 3 := by nlinarith
   have h4 : 2801 * s ^ 3 ≤ s ^ 4 := by
     have := mul_le_mul_of_nonneg_left hsb (pow_nonneg hs0 3)
     nlinarith

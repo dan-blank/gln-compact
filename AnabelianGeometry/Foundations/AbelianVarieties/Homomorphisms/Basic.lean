@@ -96,7 +96,6 @@ theorem homClosedUnderOperations_holds : HomClosedUnderOperations := by
   intro p K k Ω _ _ _ _ _ _ _ _ _ h h' h'' T T' T'' hT hT' hT''
   have s1 := St_of_OK hT
   have s2 := St_of_OK hT'
-  have _s3 := St_of_OK hT''
   exact ⟨fun u hu w hw => ⟨add_mem_thetaHom s2 hu hw, hm_neg s2 hu⟩, fun u hu w hw => comp_mem_thetaHom hu hw,
     id_mem_thetaHom s1, jInl_mem_Hom s1 s2, jInr_mem_Hom s1 s2, jFst_mem_Hom s1, jSnd_mem_Hom s2⟩
 

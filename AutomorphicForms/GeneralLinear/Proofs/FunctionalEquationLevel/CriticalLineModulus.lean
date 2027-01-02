@@ -66,7 +66,7 @@ theorem line (H H' F G : ℂ → ℂ) (c b : ℂ) (hH : Differentiable ℂ H) (h
       filter_upwards [hγ.eventually hev] with t ht
       exact (base _ (by simp [hs0]) ht).symm
     exact tendsto_nhds_unique t1 t2
-  refine ⟨‖c‖ * Real.exp (b.re / 2), -b.im, by have := norm_pos_iff.2 hc; positivity, fun s hs => ?_⟩
+  refine ⟨‖c‖ * Real.exp (b.re / 2), -b.im, by positivity, fun s hs => ?_⟩
   have := full s hs
   have e : (b * s).re = b.re / 2 + -b.im * s.im := by rw [Complex.mul_re, hs]; ring
   rw [e, Real.exp_add] at this

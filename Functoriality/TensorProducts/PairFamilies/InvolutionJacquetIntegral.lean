@@ -43,9 +43,6 @@ theorem lint_inv {f : G 𝕜 n → ℝ≥0∞} (hf : Measurable f) :
   obtain ⟨c0, c1⟩ := lintegral_coordinateUnitBall_pos (𝕜 := 𝕜) (n := n)
   have uc : Continuous (fun Y : NP n → 𝕜 => uN Y) := ArchimedeanWhittakerTheory.GaugeTorusIntegral.continuous_unipotentOfCoordinates₂
   have uni : ∀ Y : NP n → 𝕜, UniT (uN Y) := ArchimedeanWhittakerTheory.GaugeTorusIntegral.uniT_uN
-  have m2 : ∀ (F : G 𝕜 n → G 𝕜 n → ℝ≥0∞), Measurable (Function.uncurry F) →
-      Measurable (Function.uncurry fun Y Z : NP n → 𝕜 => F (uN Y) (uN Z)) := fun F hF =>
-    hF.comp ((uc.comp continuous_fst).prodMk (uc.comp continuous_snd)).measurable
   have mc : ∀ φ : (NP n → 𝕜) × (NP n → 𝕜) → G 𝕜 n, Continuous φ → Measurable fun p => f (φ p) := fun φ hφ => hf.comp hφ.measurable
   have mh : ∀ φ : (NP n → 𝕜) × (NP n → 𝕜) → G 𝕜 n, Continuous φ → Measurable fun p => H (φ p) := fun φ hφ => Hm.comp hφ.measurable
   have key : (∫⁻ Y : NP n → 𝕜, f (uN Y)⁻¹) * ∫⁻ Z : NP n → 𝕜, H (uN Z) = (∫⁻ Y : NP n → 𝕜, f (uN Y)) * ∫⁻ Z : NP n → 𝕜, H (uN Z) := by

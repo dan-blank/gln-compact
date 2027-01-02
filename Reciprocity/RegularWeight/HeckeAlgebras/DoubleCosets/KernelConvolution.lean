@@ -866,7 +866,7 @@ theorem iwahori_conditions_inv_conj_monomial (j : ℕ) (hj : j ≤ m) (a : GL (F
   · intro x y
     rw [inv_conj_monomial_entry]
     have hx := hv x; have hy := hv y
-    have := ((shiftPermutation m j)⁻¹ x).2; have := ((shiftPermutation m j)⁻¹ y).2
+    have := ((shiftPermutation m j)⁻¹ y).2
     unfold dd
     split_ifs at hx hy ⊢ with h1 h2 h3 h4 h5 h6 h7 h8 <;> first
       | rw [k1]; exact hi _ _
@@ -876,7 +876,6 @@ theorem iwahori_conditions_inv_conj_monomial (j : ℕ) (hj : j ≤ m) (a : GL (F
       | omega
   · intro x y hxy
     rw [inv_conj_monomial_entry]
-    have hxy' := Fin.lt_def.mp hxy
     have hx := hv x; have hy := hv y
     have := ((shiftPermutation m j)⁻¹ x).2; have := ((shiftPermutation m j)⁻¹ y).2
     unfold dd
@@ -894,7 +893,6 @@ theorem iwahori_conditions_conj_monomial (j : ℕ) (hj : j ≤ m) (a : GL (Fin m
   · intro x y
     rw [conj_monomial_entry]
     have hx := cyclicShift_val j hj x; have hy := cyclicShift_val j hj y
-    have := x.2; have := y.2
     unfold dd
     split_ifs at hx hy ⊢ with h1 h2 h3 h4 h5 h6 h7 h8 <;> first
       | rw [k2]; exact hi _ _
@@ -904,9 +902,7 @@ theorem iwahori_conditions_conj_monomial (j : ℕ) (hj : j ≤ m) (a : GL (Fin m
       | omega
   · intro x y hxy
     rw [conj_monomial_entry]
-    have hxy' := Fin.lt_def.mp hxy
     have hx := cyclicShift_val j hj x; have hy := cyclicShift_val j hj y
-    have := x.2; have := y.2
     unfold dd
     split_ifs at hx hy ⊢ with h1 h2 h3 h4 h5 h6 h7 h8 <;> first
       | (rw [k2]; exact hl _ _ (Fin.lt_def.mpr (by omega)))
@@ -1015,10 +1011,10 @@ theorem card_cut (j : ℕ) (hj : j ≤ m) : Fintype.card (DominantCosetRepresent
   have e : j * (m - j) = Fintype.card (Fin j × Fin (m - j)) := by simp
   rw [e]
   refine Fintype.card_congr
-    { toFun := fun p => (⟨p.1.1, p.2.1⟩, ⟨p.1.2 - j, by have := p.1.2.2; have := p.2.2; omega⟩)
+    { toFun := fun p => (⟨p.1.1, p.2.1⟩, ⟨p.1.2 - j, by omega⟩)
       invFun := fun q => ⟨(⟨q.1, by omega⟩, ⟨q.2 + j, by omega⟩), by simp⟩
       left_inv := fun p => by
-        apply Subtype.ext; apply Prod.ext <;> apply Fin.ext <;> simp; have := p.2.2; omega
+        apply Subtype.ext; apply Prod.ext <;> apply Fin.ext <;> simp; omega
       right_inv := fun q => by apply Prod.ext <;> apply Fin.ext <;> simp }
 
 theorem card_rep : Fintype.card (↥L.rep) = L.q := by rw [Fintype.card_coe, L.rep_card]

@@ -78,7 +78,6 @@ theorem continuousOn_auxAt_and_norm_le {Y ρ σ Kν Lk : ℝ} (X : MeasureLineHy
     have hGθ : ∀ z ∈ U ×ˢ V, Continuous fun θ : ℝ => G (z, θ) := fun z hz =>
       hGc.comp_continuous (continuous_const.prodMk continuous_id) fun θ => ⟨hz, Set.mem_univ _⟩
     set BG := Kν * (Bd * (Kν * Lk) ^ k)
-    have hBG : 0 ≤ BG := by positivity
     have hint : Integrable (fun θ : ℝ => Lk * (1 + θ ^ 2)⁻¹ * BG) :=
       (integrable_inv_one_add_sq.const_mul Lk).mul_const BG
     have hcont : ContinuousOn (fun z => ∫ θ : ℝ, kY Y ρ θ * G (z, θ)) (U ×ˢ V) := by
@@ -106,7 +105,6 @@ theorem continuousOn_auxAt_and_norm_le {Y ρ σ Kν Lk : ℝ} (X : MeasureLineHy
     calc (2 * Real.pi)⁻¹ * ‖∫ t : ℝ, kY Y ρ t * G (z, t)‖ ≤ (2 * Real.pi)⁻¹ * (Lk * Real.pi * BG) := by
           rw [← h2]; gcongr
       _ ≤ Bd * (Kν * Lk) ^ (k + 1) := by
-          have hp := Real.pi_pos
           rw [pow_succ]
           have : (2 * Real.pi)⁻¹ * (Lk * Real.pi * BG) = Lk * BG / 2 := by field_simp
           rw [this]
@@ -137,7 +135,6 @@ theorem differentiableOn_auxAt {Y ρ σ Kν Lk : ℝ} (X : MeasureLineHypotheses
         ∀ q ∈ V ×ˢ (Set.univ ×ˢ box W c i m), DifferentiableOn ℂ (fun w => auxAt W c i Y ρ σ k (Ψ'' m π (w, q))) U :=
       fun m π hπ hm => ih _ U _ _ Bd hU hBd (ha m π hπ hm) (hd m π hπ hm)
     set BG := Kν * (Bd * (Kν * Lk) ^ k)
-    have hBG : 0 ≤ BG := by positivity
     let G : ℂ → ℝ → ℂ := fun w θ => W.nu c i σ fun cf =>
       auxAt W c i Y ρ σ k fun gs => Ψ (w, p) (((ρ : ℂ) + θ * I, cf) :: gs)
     have hGb : ∀ w ∈ U, ∀ θ : ℝ, ‖G w θ‖ ≤ BG := by

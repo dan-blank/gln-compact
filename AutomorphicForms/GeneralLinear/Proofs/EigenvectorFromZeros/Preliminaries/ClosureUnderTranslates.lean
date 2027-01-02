@@ -46,8 +46,6 @@ theorem bound (ht : St_ht) (μ : G k (m + 1) →₀ ℂ) (r : ℕ) (C : ℝ) :
   rw [Finset.sum_mul, Finset.sum_mul]
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun y _ => ?_)
   rw [norm_mul]
-  have h1 := ((ht k (m + 1)).one g).1
-  have h2 := ((ht k (m + 1)).one y).1
   have h3 := ((ht k (m + 1)).one g).2.2.2 y
   have h4 := ((ht k (m + 1)).one (g * y)).1
   calc ‖μ y‖ * ‖T (g * y)‖ ≤ ‖μ y‖ * (|C| * A * (hh g * hh y) ^ r) := by

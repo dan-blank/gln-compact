@@ -57,7 +57,6 @@ theorem thBound (hD : ArtinGalois.OmegaClosedThetaDecay.ThD) {α : Frac X.ι} (h
   have hfcd : ContDiffOn ℝ ∞ f X.cone := (ThetaPieceScaling X r).contDiff.comp_contDiffOn (contDiffOn_psi3_left X w y)
   have hmaps : Set.MapsTo f X.cone (Dom X.ι ×ˢ Set.univ) := fun x' hx' =>
     ⟨ArtinGaloisProofs.ThetaSmoothness.dom_smul (hDom x' hx' y (hCc hy)) hr, Set.mem_univ _⟩
-  have hmin : 0 ≤ (min r r⁻¹) ^ M := pow_nonneg (le_min hr.le (inv_nonneg.2 hr.le)) _
   have hC' : ∀ i ≤ k, ‖iteratedFDerivWithin ℝ i (T X α) (Dom X.ι ×ˢ Set.univ) (f x)‖ ≤ CT * (min r r⁻¹) ^ M := by
     intro i hi
     rw [iteratedFDerivWithin_of_isOpen i hDO (hmaps hxc)]
@@ -112,7 +111,6 @@ theorem thBound (hD : ArtinGalois.OmegaClosedThetaDecay.ThD) {α : Frac X.ι} (h
   refine ((ContinuousLinearMap.mul ℝ ℂ _).norm_iteratedFDeriv_comp_left hTf (by exact_mod_cast le_top)).trans ?_
   have hm := ContinuousLinearMap.opNorm_mul_apply_le ℝ ℂ (((s : ℝ) : ℂ) ^ Fintype.card X.ι)
   rw [norm_pow, Complex.norm_real, Real.norm_of_nonneg (by positivity)] at hm
-  have hCT0 : 0 ≤ CT := Finset.sum_nonneg fun _ _ => abs_nonneg _
   calc ‖ContinuousLinearMap.mul ℝ ℂ (((s : ℝ) : ℂ) ^ Fintype.card X.ι)‖ * ‖iteratedFDeriv ℝ k (T X α ∘ f) x‖
       ≤ s ^ Fintype.card X.ι * (k.factorial * (CT * (min r r⁻¹) ^ M) * (2 * G' * s) ^ k) := by
         gcongr

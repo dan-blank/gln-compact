@@ -98,7 +98,6 @@ theorem superdiagChar_eq_of_lowerRightUnipotent (n r : ℕ) (u : Matrix (Fin n) 
       ext <;> simp <;> omega
     · rfl
   · intro q
-    have hq : q.1.1.val < q.1.2.val := q.2
     by_cases h : q.1.1.val + 1 = q.1.2.val
     · have h' : r + q.1.1.val + 1 = r + q.1.2.val := by omega
       simp only [if_pos h, if_pos h']

@@ -877,13 +877,10 @@ theorem main_pos {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
 
   let algO : Algebra k O := kO.hom.toAlgebra
   let A : Type u := O ⧸ IsLocalRing.maximalIdeal O ^ n
-  have halgA : ∀ c : k, algebraMap k A c = Ideal.Quotient.mk _ (kO.hom c) := fun c => rfl
   have hq : ∀ b ∈ IsLocalRing.maximalIdeal O ^ n, e₀.hom b = 0 := by
     intro b hb
     exact (he₀ b).mp (Ideal.pow_le_self (Nat.one_le_iff_ne_zero.mp hn) hb)
   let q : A →+* k := Ideal.Quotient.lift _ e₀.hom hq
-  have hqalg : ∀ c : k, q (algebraMap k A c) = c := fun c => by
-    rw [halgA]; exact hkO' c
 
   obtain ⟨sA, hsA⟩ : ∃ s : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of k),
       s = Spec.map (CommRingCat.ofHom (algebraMap k A)) := ⟨_, rfl⟩
@@ -1067,8 +1064,6 @@ theorem main_pos {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
   have : QuasiSeparatedSpace ↥(pullback f f) := quasiSeparatedSpace_of_quasiSeparated f₂
   let p₁ : SchemeHomOver f₂ f := ⟨pullback.fst f f, rfl⟩
   let p₂ : SchemeHomOver f₂ f := ⟨pullback.snd f f, pullback.condition.symm⟩
-  have hp₁ : p₁.1 = pullback.fst f f := rfl
-  have hp₂ : p₂.1 = pullback.snd f f := rfl
   obtain ⟨μ, hμ⟩ : ∃ m : pullback f f ⟶ G, m = (L.mul f₂ p₁ p₂).1 := ⟨_, rfl⟩
   have hΘW := coords_bijective f₂ A b
   rw [← hsA] at hΘW

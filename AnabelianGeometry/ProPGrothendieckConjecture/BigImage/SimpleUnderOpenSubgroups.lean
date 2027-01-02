@@ -37,7 +37,6 @@ theorem simpleUnderOpenSubgroups_of_premises (fk : ConeFrameCocycles) (sg : Norm
       exact ⟨_, X.g.normal_ker.conj_mem a u b, conj_pow.symm⟩
     refine Subgroup.closure_induction'' (p := fun e _ => ∀ c ∈ F, c ∘ X.α e ∈ F) (fun e o => let ⟨a, u, v⟩ := s e o; v ▸ r a u) (fun e o => let ⟨a, u, v⟩ := s e o; by rw [v, ← inv_pow]; exact r _ (inv_mem u))
       (by simp) (fun a b _ _ u v c z => by rw [map_mul]; exact v _ (u c z)) o
-  have g2 := X.U.sf.1
   let ε : Fin (2 * X.U.g - 2 + 2) ≃ Fin X.U.g ⊕ Fin X.U.g := (finCongr (by omega)).trans finSumFinEquiv.symm
   have op : ∀ ψ ∈ S.DiscFiniteOrderPoints X.τ, IsOpen (ψ.ker : Set X.U.Q) ∧ X.τ.ker ≤ ψ.ker := fun ψ ⟨n, u⟩ => ⟨ψ.ker.isOpen_of_mem_nhds (g := 1) ((Filter.eventually_all.2 fun i => ((continuous_apply i).comp (continuous_toAdd.comp cτ)).continuousAt.eventually_mem
     (show Metric.closedBall 0 ((p : ℝ) ^ (-n : ℤ)) ∈ nhds ((X.τ 1).toAdd i) by rw [map_one]; exact Metric.closedBall_mem_nhds 0 (zpow_pos (Nat.cast_pos.2 hp.out.pos) _))).mono fun y v => u y fun i =>

@@ -78,8 +78,7 @@ theorem cone_eq (cut : IsCutoff s ρ) (k : HasProfile D J U ψ) (w : Window (1 /
     (fun _ x _ y => add (⟨_, x⟩, ⟨_, y⟩) sum (bound test) (thick.slack J)) fun K k => (lip sum (bound test) M (fun J _ => thick.slack J) k).imp fun C l φ x ψ y m δ p u =>
       l J rfl rfl φ x ψ y ψ y (B.of_le J (h.supply.1 x) (h.supply.1 y) (u · |>.1)) (B.of_le J (h.supply.1 y) (h.supply.1 y) le_rfl)
         (((h.supply.1 x).support_le (u · |>.1)).trans m) m m δ p (u · |>.2)
-  have cρ := cut.1.continuous; have cg := dens.1; have cp := Y.continuous_pos
-  refine .trans (eq_of_forall_dist_le fun ε p => ?_) (sub_eq_zero.1 (radon_zero h.supply (radon.sub (isRadon_integral (by fun_prop))) w fun ε p => ?_))
+  have cρ := cut.1.continuous; have cg := dens.1; refine .trans (eq_of_forall_dist_le fun ε p => ?_) (sub_eq_zero.1 (radon_zero h.supply (radon.sub (isRadon_integral (by fun_prop))) w fun ε p => ?_))
   · obtain ⟨_, ⟨φ, m, u, x⟩, y⟩ := ((exists_under h.supply radon w.1 (half_pos p)).and_eventually (approx sum (bound test) thick _ (half_pos p))).exists
     exact abs_le.2 (by constructor <;> linarith [abs_le.1 x, abs_le.1 (y φ m u), eq φ m])
   obtain ⟨G, big⟩ := (isCompact_abs_pos_sub_le (1 / 16) s).exists_bound_of_continuousOn cg.continuousOn

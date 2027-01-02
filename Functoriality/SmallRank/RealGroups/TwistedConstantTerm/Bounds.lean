@@ -201,7 +201,6 @@ theorem fin2 {E0 c CF Ct R B : ℝ} (hE : 0 ≤ E0) (hc : 0 ≤ c) (hF : 0 ≤ C
     E0 * (Real.exp (c * (Ct * R + 1)) * (CF * Real.exp (CF * R) * B) * (Ct * R + 1)) ≤
       (E0 * Real.exp (c + 1) * CF + ((c + 1) * Ct + CF)) * Real.exp ((E0 * Real.exp (c + 1) * CF + ((c + 1) * Ct + CF)) * R) * B := by
   set S := Ct * R + 1 with hS
-  have S0 : 0 ≤ S := by positivity
   have s1 : S ≤ Real.exp S := by linarith [Real.add_one_le_exp S]
   have A0 : 0 ≤ E0 * Real.exp (c + 1) * CF := by positivity
   have G0 : 0 ≤ (c + 1) * Ct + CF := by positivity
@@ -543,7 +542,6 @@ theorem locLem_of (hE : EqvP) (hBd : TwistedConstantTermBound) : ∀ N, TwistedT
   obtain ⟨Cb, hCb, hbd⟩ := hBd bdMul bdStep parametricIntegralSmooth_holds N δ w I hI r Ct _ Pr hCt
   refine ⟨2 + Ct + Cb, fun R B k hR hk hb hB => ?_⟩
   have B0 : 0 ≤ B := (ChainKernelIdentities.kernelDerivativeSupNorm_nonneg r k).trans hB
-  have R0 : 0 ≤ R := by linarith
   have hρ : 0 ≤ Ct * R := by positivity
   have hsup : ∀ m' : GC N, inM I m'.val → Fn I k m' ≠ 0 → |tt m'| ≤ Ct * R := fun m' hm' hn =>
     hct R hR m' hm' (Fn_ne hb hm' hn)

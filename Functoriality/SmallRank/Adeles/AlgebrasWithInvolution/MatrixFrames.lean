@@ -421,7 +421,6 @@ def r2 : ℂ := ((Real.sqrt 2)⁻¹ : ℝ)
 
 theorem r2_sq : r2 * r2 + r2 * r2 = 1 := by
   have h : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
-  have h0 : Real.sqrt 2 ≠ 0 := by positivity
   simp only [r2, ← Complex.ofReal_mul, ← Complex.ofReal_add, ← mul_inv, h]
   norm_num
 

@@ -1308,7 +1308,6 @@ theorem spec_data {N : ℕ} (hN : Odd N) (hP : P.IsMaximal) {φ : G} (hF : IsFro
   have hγd' : (γ : Qb) = d * φ⁻¹ (γ : Qb) := by
     have := congrArg (fun x : Zb => (x : Qb)) hγd
     simpa only [algebraicInteger_coe_mul₂, coe_smul] using this
-  have hd0 : (d : Qb) ≠ 0 := fun h => hγ0 (by rw [hγd', h, zero_mul])
   have hσγ0 : φ⁻¹ (γ : Qb) ≠ 0 := fun h => hγ0 (by rw [hγd', h, mul_zero])
   have hz : φ⁻¹ (γ : Qb)⁻¹ / (γ : Qb)⁻¹ = d := by
     rw [map_inv₀, div_inv_eq_mul, inv_mul_eq_div, div_eq_iff hσγ0]
@@ -1348,7 +1347,6 @@ theorem spec_data {N : ℕ} (hN : Odd N) (hP : P.IsMaximal) {φ : G} (hF : IsFro
       have := congrArg (fun x : Zb => (x : Qb)) hεd
       simpa only [algebraicInteger_coe_mul₂, coe_smul] using this
     have hd₁0 : (d₁ : Qb) ≠ 0 := fun h => hη0 (by rw [hηd', h, zero_mul])
-    have hd₂0 : (d₂ : Qb) ≠ 0 := fun h => hε0 (by rw [hεd', h, zero_mul])
     have hσε0 : φ⁻¹ (ε : Qb) ≠ 0 := fun h => hε0 (by rw [hεd', h, mul_zero])
     have hσ0 : φ⁻¹ (η : Qb) ≠ 0 := fun h => hη0 (by rw [hηd', h, mul_zero])
     have hy₀2 : y₀ ^ (2 * N) = ((η : Qb) / ε) ^ (2 * N) := by
@@ -1511,8 +1509,6 @@ theorem coe_rootReductionUnit_inv_pow₂ {p : ℕ} [Fact p.Prime] (j : Qb →+* 
     ((iu j w⁻¹ ^ k : (kl p)ˣ) : kl p) = io j w ^ ((-(k : ZMod m)).val) := by
   haveI : NeZero m := ⟨hm.ne'⟩
   have hx : io j w ^ m = 1 := by rw [← rootReduction_pow₂ j hm hw, hw, rootReduction_one₂]
-  have hw0 : w ≠ 0 := fun h => by
-    rw [h, zero_pow hm.ne'] at hw; exact zero_ne_one hw
   have hinv : w⁻¹ = w ^ (m - 1) := by
     refine (eq_inv_of_mul_eq_one_left ?_).symm
     rw [← pow_succ, Nat.sub_add_cancel hm, hw]

@@ -58,8 +58,6 @@ theorem norm_root_le_pow_succ_of_monic {Q : ℂ[X]} (hQ : Q.Monic) {z : ℂ} (hz
   have hcb' : (cauchyBound Q : ℝ) ≤ X ^ C + 1 := by
     have := NNReal.coe_le_coe.2 hcb
     rwa [NNReal.coe_add, Real.coe_toNNReal _ hXC, NNReal.coe_one] at this
-  have hz' : ‖z‖ < cauchyBound Q := by
-    rw [← coe_nnnorm]; exact_mod_cast h1
   have h1X : 1 ≤ X ^ C := one_le_pow₀ (by linarith)
   have : X ^ (C + 1) = X ^ C * X := pow_succ _ _
   have h2 : X ^ C * 2 ≤ X ^ C * X := mul_le_mul_of_nonneg_left hX hXC

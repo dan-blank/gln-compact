@@ -54,7 +54,6 @@ theorem Halves.reaches (h : C.Halves t₀) (free : S.IsFree) {Z : ℝ → ∀ i,
     (base : s.Reaches (t₀ • X.first) l (Z b) r) {t} (z : 0 ≤ t) : ∃ e ≤ b, b - 3 * κ * t ≤ e ∧ (0 ≤ e → s.Reaches (t • X.first) l (Z e) r) := by
   refine h.induction (Q := fun t => ∃ e ≤ b, b - 3 * κ * t ≤ e ∧ (0 ≤ e → s.Reaches (t • X.first) l (Z e) r))
     (fun t _ l => ⟨b, le_rfl, sub_le_self _ (by positivity), fun _ => base.mono (first_mono X l)⟩) (fun t z trades ⟨e, x, y, i⟩ => ?_) z
-  have := mul_nonneg k z
   refine ⟨e - (t + 4⁻¹ * t) * κ, by linarith, by linarith, fun p => .step (add_smul (4⁻¹ * t) _ X.first ▸ i (by linarith)) free trades (convex_first X (by positivity))
     (deep _ p (by linarith)) (deep e (by linarith) x) (takes p (by linarith) x ?_)⟩
   rw [sub_sub_cancel, ← add_smul, mul_smul]; gcongr

@@ -38,22 +38,22 @@ theorem eventually_fv_tb_ne_zero (typ : D.IsGenericBasePoint y) (ι : K →+* �
     rcases g with _ | g
     · have e2 : ∀ᶠ z : ℂ × ℂ in 𝓝 (ι y.1, 0), ∀ x ∈ D.Gr, z.2 * x.eval₂ ι z.1 ≠ 1 :=
         (eventually_all_finset _).2 fun x hx =>
-          ContinuousAt.eventually_ne (by have := ce x; fun_prop) (by simp)
+          ContinuousAt.eventually_ne (by fun_prop) (by simp)
       have e3 : ∀ᶠ z : ℂ × ℂ in 𝓝 (ι y.1, 0), ∀ x ∈ D.Pl, z.1 - z.2 * x.2.eval₂ ι z.1 ≠ ι x.1 :=
         (eventually_all_finset _).2 fun x hx =>
-          ContinuousAt.eventually_ne (by have := ce x.2; fun_prop) (by simpa using tS _ (D.sl _ hx).1)
+          ContinuousAt.eventually_ne (by fun_prop) (by simpa using tS _ (D.sl _ hx).1)
       filter_upwards [e1, e2, e3] with z e1 e2 e3 h
       refine (inS D ι _ _).2 ⟨e1, fun x hx e => e2 x hx ?_, fun x hx e => e3 x hx ?_⟩
       · rw [← e]; exact mul_inv_cancel₀ h
       · simp only [Option.elim] at e; field_simp at e; linear_combination e
     · have e2 : ∀ᶠ z : ℂ × ℂ in 𝓝 (ι y.1, 0), ∀ x ∈ D.Gr, x ≠ g → g.eval₂ ι z.1 + z.2 - x.eval₂ ι z.1 ≠ 0 :=
         (eventually_all_finset _).2 fun x hx => eventually_imp_distrib_left.2 fun ne =>
-          ContinuousAt.eventually_ne (by have := ce x; have := ce g; fun_prop) fun e => tS y.1
+          ContinuousAt.eventually_ne (by fun_prop) fun e => tS y.1
             (D.gg g hg x hx ne.symm _ (ι.injective (by simpa [eval₂_at_apply] using e))) rfl
       have e3 : ∀ᶠ z : ℂ × ℂ in 𝓝 (ι y.1, 0), ∀ x ∈ D.Pl, ¬ x.2.IsRoot x.1 →
           x.2.eval₂ ι z.1 - (z.1 - ι x.1) * (g.eval₂ ι z.1 + z.2) ≠ 0 :=
         (eventually_all_finset _).2 fun x hx => eventually_imp_distrib_left.2 fun ne =>
-          ContinuousAt.eventually_ne (by have := ce x.2; have := ce g; fun_prop) fun e =>
+          ContinuousAt.eventually_ne (by fun_prop) fun e =>
             (typ.2 x hx ne).1 g hg (ι.injective (by simpa [eval₂_at_apply, sub_eq_zero] using e))
       filter_upwards [e1, e2, e3] with z e1 e2 e3 h
       have e4 : ∀ x ∈ D.Gr, g.eval₂ ι z.1 + z.2 ≠ x.eval₂ ι z.1 := fun x hx e => by

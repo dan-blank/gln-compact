@@ -94,9 +94,6 @@ theorem T2_slice (hr : 0 < r) (hρ : 0 < ρ) (f : IteratedPowerSeries K) : T2 r 
       intro i hi
       simp only [Set.mem_setOf_eq] at hi
       rw [g1_slice hr] at hi
-      have hbdd : BddAbove (Set.range fun j => ‖co f i j‖ * r ^ i * ρ ^ j) := by
-        obtain ⟨M, hM⟩ := T2_bdd hf
-        exact ⟨M, by rintro _ ⟨j, rfl⟩; exact hM ⟨(i, j), rfl⟩⟩
       obtain ⟨j, hj⟩ := exists_lt_of_lt_ciSup (lt_of_lt_of_le (half_lt_self hε) hi)
       exact ⟨(i, j), hj.le, rfl⟩
   · rintro ⟨ha, hb⟩

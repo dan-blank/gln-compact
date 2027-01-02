@@ -110,7 +110,7 @@ theorem unipotentInverseCoords_congr_of_gap_le : ∀ (m : ℕ) (s : UnipotentInd
       split_ifs with hk
       · rw [unip_lt v hk.1, unip_lt v' hk.1, unip_lt _ hk.2, unip_lt _ hk.2]
         congr 1
-        · exact hv _ (by simp only [gap] at hs ⊢; have := s.2; omega)
+        · exact hv _ (by simp only [gap] at hs ⊢; omega)
         · exact ih (gap (⟨(k, s.1.2), hk.2⟩ : UnipotentIndex n)) (by simp only [gap] at hs ⊢; omega) _ rfl v v'
             fun t ht => hv t (by simp only [gap] at hs ht ⊢; omega)
       · rfl
@@ -122,7 +122,7 @@ theorem Pc_congr_of_gap_lt (s : UnipotentIndex n) (v v' : UnipotentIndex n → x
   split_ifs with hk
   · rw [unip_lt v hk.1, unip_lt v' hk.1, unip_lt _ hk.2, unip_lt _ hk.2]
     congr 1
-    · exact hv _ (by simp only [gap]; have := s.2; omega)
+    · exact hv _ (by simp only [gap]; omega)
     · exact unipotentInverseCoords_congr_of_gap_le _ _ rfl v v' fun t ht => hv t (by simp only [gap] at ht ⊢; omega)
   · rfl
 

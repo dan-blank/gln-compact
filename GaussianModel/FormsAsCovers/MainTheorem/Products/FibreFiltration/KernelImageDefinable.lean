@@ -108,7 +108,6 @@ theorem gap_image_big (h : L.Over g N) (lin : ∀ j, IsLinear g (N j)) (σ : W.E
     gap_map_le (IsLinear.top (pos.add _)).part ((h.mono (le_top (a := N))).isLinear (fun _ => .top pos) K k).part (pos.add _), h.gap_top, add_zero]
 
 theorem gap_kernel_big (h : L.Over g N) (lin : ∀ j, IsLinear g (N j)) (keeps : ∀ j, N j ≤ σ.pull (N j)) : gap (g + L.up (K + k)) ↓(σ.pull (L.big K k N)) ↓(L.big K k (σ.pull <| N ·)) ≤ 0 := by
-  have pos := (lin 0).pos
   have le : L.big K k (σ.pull <| N ·) ≤ σ.pull (L.big K k N) := σ.gc_push.le_u (le_sup_left.trans ((push_big L σ).trans_le (L.big_mono fun _ => σ.gc_push.l_u_le _)))
   have rank {g} {A : W.Sub} (k : IsLinear g A) : exc (g + e) ↓(σ.push ⊤) ↓A = exc g ↓⊤ ↓(σ.pull A) := by
     rw [← Endo.map_principal, (IsLinear.top k.pos).part.excess_map_eq_comap_of_isTame (k.add e).part k.pos, Endo.comap_principal]

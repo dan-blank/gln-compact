@@ -23,7 +23,7 @@ theorem main : AdelicAnalysis.St_psi → AdelicAnalysis.St_avg → ReductionTheo
       intro p hp
       rw [C.top p Φ hp]
       refine ⟨hΦc, hΦ, fun y g hy => ?_⟩
-      have : y = 1 := (((hm (Ad k) n).z0 y).2.2.2.1).1 ⟨hy.1, fun a b _ hne => hy.2 a b (by have := b.2; omega) hne⟩
+      have : y = 1 := (((hm (Ad k) n).z0 y).2.2.2.1).1 ⟨hy.1, fun a b _ hne => hy.2 a b (by omega) hne⟩
       rw [this, sup_one, mul_zero, hψ.zero, one_mul, one_mul]
     | succ d ih =>
       intro p hp

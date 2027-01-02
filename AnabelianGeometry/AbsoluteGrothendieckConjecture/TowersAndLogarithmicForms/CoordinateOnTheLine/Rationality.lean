@@ -44,9 +44,6 @@ theorem exists_adjoin_eq_top_fixedField_of_degF (hG : GaloisTheoryStatement p) (
     Module.finrank_pos
   have h1 : Module.finrank (IntermediateField.adjoin (Qb p) {z | ∃ i j : Fin (r + 1), z = g i / g j}) (T.M ⊤) = 1 := by
     have : (X.n : ℤ) ≤ r + 2 := by omega
-    have hpos' : (1 : ℤ) ≤ (Module.finrank (IntermediateField.adjoin (Qb p) {z | ∃ i j : Fin (r + 1), z = g i / g j}) (T.M ⊤) : ℤ) := by
-      exact_mod_cast hpos
-    have hr1 : (1 : ℤ) ≤ r := by omega
     have : ((Module.finrank (IntermediateField.adjoin (Qb p) {z | ∃ i j : Fin (r + 1), z = g i / g j}) (T.M ⊤) : ℕ) : ℤ) ≤ 1 := by
       nlinarith
     omega

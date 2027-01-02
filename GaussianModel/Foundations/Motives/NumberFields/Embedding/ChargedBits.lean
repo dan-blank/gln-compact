@@ -44,7 +44,7 @@ theorem Raw.exists_bits (S : Raw L) : ∃ (B : BitPermutationGraphs L) (C : ℝ)
     mean_q _ := S.mean_flag _
     pair_q ξ η := by
       rw [pair, sum_smul_index (by simp), mul_sum]
-      exact sum_congr fun s _ => by have := Real.sqrt_pos.2 p; simp only [Finsupp.smul_apply, smul_eq_mul]; field_simp; rw [Real.sq_sqrt p.le]
+      exact sum_congr fun s _ => by simp only [Finsupp.smul_apply, smul_eq_mul]; field_simp; rw [Real.sq_sqrt p.le]
     gate_q t h k := maps h (S.graph_gate_sends_self · h fun a i b j => by simp [k a i b j]) (fun _ => le_rfl) t
     move_q {I g γ} ξ t h k := by
       obtain rfl : bits g = γ := Equiv.ext fun x => (g.comp_symm_eq _ _).2 (k x).symm

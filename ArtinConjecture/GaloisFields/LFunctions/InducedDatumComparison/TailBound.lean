@@ -77,11 +77,6 @@ theorem ser_diff {r : ℕ} (dat : Option (Fin r) → Dat k) (Δ : Dat k)
       congr 1; push_cast; ring
     have e2 : ((RamanujanSelberg.q p.1.1 : ℝ) : ℂ) ^ (-(((p.2 + 1 : ℕ) : ℂ) * u)) =
         (((RamanujanSelberg.q p.1.1 : ℝ) : ℂ) ^ (((p.2 + 1 : ℕ) : ℂ) * u))⁻¹ := Complex.cpow_neg _ _
-    have h3 : ((RamanujanSelberg.q p.1.1 : ℝ) : ℂ) ^ (((p.2 + 1 : ℕ) : ℂ) * u) ≠ 0 := by
-      rw [Ne, Complex.cpow_eq_zero_iff]; tauto
-    have h4 : (((RamanujanSelberg.q p.1.1 ^ ((((p.2 + 1 : ℕ) : ℝ)) / 2) : ℝ)) : ℂ) ≠ 0 := by
-      have : 0 < RamanujanSelberg.q p.1.1 ^ ((((p.2 + 1 : ℕ) : ℝ)) / 2) := Real.rpow_pos_of_pos hq _
-      exact_mod_cast this.ne'
     have h5 : ((p.2 : ℂ) + 1) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero p.2
     rw [e1, e2]
     simp only [Finset.sum_sub_distrib, ← Finset.sum_div, ← Finset.mul_sum]

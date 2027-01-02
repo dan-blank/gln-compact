@@ -200,7 +200,7 @@ theorem MarkedPrimeParameters.efficient (L : MarkedPrimeParameters I X) (T : The
     L.Efficient T := by
   replace h : L.Bounds T R := ⟨hR, le, few, many, h⟩
   obtain ⟨_, -, _, -⟩ := sizes L
-  have nonneg {w w'} (le : w ≤ w') : 0 ≤ L.ℓ * (w' - w) / L.w := by have := sub_nonneg.2 le; positivity
+  have nonneg {w w'} (le : w ≤ w') : 0 ≤ L.ℓ * (w' - w) / L.w := by positivity
   have quarter : L.w / 4 ≤ L.w / 2 := by linarith
   have eighth : L.w / 8 ≤ L.w / 2 := by linarith
   exact {

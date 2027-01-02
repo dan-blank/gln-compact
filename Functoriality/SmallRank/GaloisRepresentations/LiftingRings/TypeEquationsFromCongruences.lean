@@ -249,7 +249,7 @@ theorem sz_eq {n : ℕ} (β β' : SymplecticTransfer.Blocks n) (hr : β'.r = β.
   · exact h ⟨m, hm⟩
   · have h0 : ∀ (γ : SymplecticTransfer.Blocks n), γ.r ≤ m → AutomorphicTensorProduct.sz γ m = 0 := fun γ hγ => by
       simp only [AutomorphicTensorProduct.sz, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
-      intro i _ e; have := (γ.blk i).isLt; omega
+      intro i _ e; omega
     rw [h0 β' (by omega), h0 β (by omega)]
 
 end UnitaryFormTowers

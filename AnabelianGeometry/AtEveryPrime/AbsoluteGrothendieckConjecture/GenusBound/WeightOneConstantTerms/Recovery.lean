@@ -13,7 +13,6 @@ def w1_Y_atEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtE
   Matrix.of fun j r => form (z.c j) (M.ab (M.b r))
 
 theorem two_le_prime_of_context_atEveryPrime₃ (X : CtxAtEveryPrime p) : 2 ≤ p := by
-  have h2 := (Fact.out : p.Prime).two_le
   have h3 : 2 ≤ p := X.hyp.1.1
   omega
 

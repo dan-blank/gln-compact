@@ -52,7 +52,6 @@ theorem conds {l : ℕ} [Fact l.Prime] (l2 : l ≠ 2) {A : Type} [Field A] (i : 
     {α β α' β' : A} (h : m.val.charpoly.map i = (X - C α) * (X - C β))
     (h' : m'.val.charpoly.map i = (X - C α') * (X - C β')) :
     α ≠ β ∧ α ≠ i c * β ∧ α * α' ≠ i c ^ 2 * (β * β') ∧ α * α' ≠ i c ^ 4 * (β * β') := by
-  have pp : l.Prime := Fact.out
   obtain ⟨s, p⟩ := tr_of i m h
   obtain ⟨s', p'⟩ := tr_of i m' h'
   obtain ⟨a, b, ne⟩ := swap l2 i s p hn

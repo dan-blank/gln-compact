@@ -31,7 +31,6 @@ theorem normDefectOf : NormDefectOf := by
   obtain ⟨γ, μ, hγ⟩ := hT hR (by linarith) hq
   have htpos : (0 : ℝ) < t := by linarith [hR.big]
   have h3t : 3 / t ≤ 1 := by rw [div_le_one htpos]; linarith [hR.big]
-  have h3t₀ : 0 ≤ 3 / t := by positivity
   have hμ : ν - 3 / t ≤ μ := by
     have h := nrm_le_add_dist (q σ) (γ σ)
     rw [(hq σ).1, (hγ σ).1, dist_comm] at h

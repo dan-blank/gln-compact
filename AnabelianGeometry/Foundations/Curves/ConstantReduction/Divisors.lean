@@ -67,7 +67,6 @@ theorem constantReduction_div (hF : B.IsFunField κ F) (hL : B.IsFunField k L) (
     have := hRU (tR V) t ht
     rw [hrd, Finsupp.mapDomain_comp, Finsupp.mapDomain_apply_of_injective hinj] at this
     exact this
-  have hne : G.res f ≠ 0 := hf
   rw [hdv, dvF, dif_pos ⟨_, hK⟩]
   exact PadicSections.G.DivisorAutomorphismAction.isDivOf_unique hL (Exists.choose_spec _) hK
 

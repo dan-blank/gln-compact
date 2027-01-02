@@ -94,7 +94,7 @@ theorem exists_isUnits {c : P → Chain n} (U : Flat.IsUnits c) (h : G → Frame
   have le (φ : Test (Fin n) ℝ) (q : G × P) : |(look (c q.2) (h q.1)).G φ| ≤
       |C| * (n * n) ^ (2 * k) * (1 + (Chain.origin n).gauge k + I * (Test.mirror (Chain.origin n)).gauge k) * φ.gauge (k + (n + 1)) *
         (size (h q.1).1 ^ (2 * k) * majorant q.2) := by
-    have := majorant_pos q.2; have := size_pos (h q.1).1; have := φ.gauge_nonneg (k + (n + 1))
+    have := majorant_pos q.2; have := φ.gauge_nonneg (k + (n + 1))
     have a (ψ : Test (Fin n) ℝ) : |(c q.2).G (adelic (h q.1) • ψ)| ≤ |C| * (((n * n * size (h q.1).1) ^ 2) ^ k * ψ.gauge k) * majorant q.2 := by
       have := (adelic (h q.1) • ψ).gauge_nonneg k
       grw [b, ← gauge_adelic, ← le_abs_self C]

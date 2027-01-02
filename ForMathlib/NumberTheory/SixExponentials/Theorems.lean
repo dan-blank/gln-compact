@@ -44,12 +44,10 @@ private lemma exists_two_pow_le {K : Type*} [Field K] [NumberField K] (σ : K �
   obtain ⟨E, H, hE, hH, hEH, hmono⟩ := exists_monomial_bound α
   set X : ℝ := 1 + ∑ i, ‖x i‖ with hX
   set Y : ℝ := 1 + ∑ j, ‖y j‖ with hY
-  have hX0 : 0 ≤ X := by positivity
   have hY0 : 0 < Y := by positivity
   set d := Fintype.card ι
   set Q : ℝ := 2 ^ d with hQ
   set A : ℝ := c * Q * H with hA
-  have hA0 : 0 ≤ A := by positivity
   set D := Module.finrank ℚ K - 1
   refine ⟨H * (Q * A * Real.exp (5 * X * Y)) * (Q * A * H) ^ D, by positivity,
     fun N L hN hL hNL => ?_⟩

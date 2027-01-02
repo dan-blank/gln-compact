@@ -17,7 +17,6 @@ theorem rho_succ_pow (n : ℕ) : torsionPointRadius p (n + 1) ^ p = torsionPoint
   congr 1
   have h1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   have h2 : (0 : ℝ) < (p : ℝ) - 1 := by linarith
-  have h3 : (0 : ℝ) < (p : ℝ) ^ (n + 1) := by positivity
   rw [pow_succ]
   field_simp
 
@@ -50,7 +49,6 @@ theorem norm_one_add_pow_sub_one_sub_pow_le {w : ℂ_[p]} (hw : ‖w‖ ≤ 1) :
   have h2 : ‖w‖ ^ k ≤ ‖w‖ := by
     calc ‖w‖ ^ k ≤ ‖w‖ ^ 1 := pow_le_pow_of_le_one (norm_nonneg _) hw hk0
       _ = ‖w‖ := pow_one _
-  have h3 : (0 : ℝ) ≤ (p : ℝ)⁻¹ := by positivity
   calc ‖w‖ ^ k * ((p : ℝ)⁻¹ * ‖(m : ℂ_[p])‖) ≤ ‖w‖ * ((p : ℝ)⁻¹ * 1) := by
         gcongr
     _ = (p : ℝ)⁻¹ * ‖w‖ := by ring

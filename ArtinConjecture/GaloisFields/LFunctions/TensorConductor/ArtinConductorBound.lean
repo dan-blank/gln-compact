@@ -57,15 +57,12 @@ lemma codim_fixed_tensor_le₂ (P : x.W → Prop) {n m k l : ℕ} {V : WD x n} {
   have hW := finrank_le_n (fixP P W)
   have hVq : (Module.finrank ℂ (fixP P V) : ℚ) ≤ n := by exact_mod_cast hV
   have hWq : (Module.finrank ℂ (fixP P W) : ℚ) ≤ k := by exact_mod_cast hW
-  have hnm : (0:ℚ) ≤ n * m := by positivity
   by_cases hfull : fixP P V = ⊤ ∧ fixP P W = ⊤
   · have hUtop : fixP P U = ⊤ := by
       simp only [fixed_subspace_eq_top_iff] at hfull ⊢
       intro w hw
       exact tensor_apply_eq_one₂ h w (hfull.1 w hw) (hfull.2 w hw)
     rw [hUtop, finrank_top, Module.finrank_fin_fun]
-    have : (0:ℚ) ≤ ((n : ℚ) - Module.finrank ℂ (fixP P V)) + ((k : ℚ) - Module.finrank ℂ (fixP P W)) := by
-      linarith
     simp only [sub_self]
     positivity
   · have hlt : Module.finrank ℂ (fixP P V) < n ∨ Module.finrank ℂ (fixP P W) < k := by
@@ -82,7 +79,6 @@ lemma codim_fixed_tensor_le₂ (P : x.W → Prop) {n m k l : ℕ} {V : WD x n} {
     have hlq : (l : ℚ) ≤ n * m := by
       rw [hl]; push_cast
       exact mul_le_mul_of_nonneg_left (by exact_mod_cast hk) (by positivity)
-    have : (0:ℚ) ≤ Module.finrank ℂ (fixP P U) := by positivity
     nlinarith
 
 def ActsThroughRamificationGroup (L : IntermediateField x.K x.Kb) (i : ℕ) (w : x.W) : Prop :=
@@ -151,7 +147,6 @@ lemma nPart {d : ℕ} (X : WD x d) : (0 : ℚ) ≤ (Module.finrank ℂ X.inv : �
   · have : (Module.finrank ℂ X.inertiaInvariantsKerMonodromy : ℚ) ≤ Module.finrank ℂ X.inv := by exact_mod_cast h1
     linarith
   · have : (Module.finrank ℂ X.inv : ℚ) ≤ d := by exact_mod_cast h2
-    have : (0:ℚ) ≤ Module.finrank ℂ X.inertiaInvariantsKerMonodromy := by positivity
     linarith
 
 lemma artinCond_tensor_le {n m k l : ℕ} {V : WD x n} {W : WD x k} {U : WD x l} {L : IntermediateField x.K x.Kb} {N : ℕ}
@@ -170,7 +165,6 @@ lemma artinCond_tensor_le {n m k l : ℕ} {V : WD x n} {W : WD x k} {U : WD x l}
   obtain ⟨-, hU2⟩ := nPart U
   obtain ⟨hV1, -⟩ := nPart V
   obtain ⟨hW1, -⟩ := nPart W
-  have hnm : (0:ℚ) ≤ n * m := by positivity
   nlinarith
 
 end ArtinGaloisProofs.TensorProductConductor

@@ -161,7 +161,6 @@ theorem ramp_quadratic_bound_in_slope [Arith c] (m : (fun z => (a z : ℂ)) ∈ 
       simp [β.one_of_mem_closedBall (x := 𝒵.pos z) (by simpa [abs_of_pos i.1] using i.2.le)]⟩
   have b₁ := square_finite_band c (a := 0) (b := 1) zero_le_one
   have b₂ := square_finite_band c (a := 0) (b := 1) zero_le_two
-  have w := t.profile.add b₂.profile
   have l₁ : intervalSlab 𝒵 1 0 1 ≤ intervalSlab 𝒵 2 0 1 := fun z => by simp only [intervalSlab_apply]; split_ifs <;> norm_num
   refine ⟨2 * (c.square.E T + 2 * (mass (T + intervalSlab 𝒵 2 0 1) * comass (T + intervalSlab 𝒵 2 0 1)) + (2 * c.square.E (intervalSlab 𝒵 2 0 1) +
     c.square.E (intervalSlab 𝒵 1 0 1) + 2 * (mass (intervalSlab 𝒵 2 0 1) * comass (intervalSlab 𝒵 2 0 1)))), fun M l => ?_⟩
@@ -223,7 +222,6 @@ theorem exists_bump [Arith c] {ρ : URep G₀} (emb : Embeds ρ) {π₀ : Onto �
   · have lt : x / r * away ρ z.g < 2 := not_le.1 fun h => by simp [val, max_eq_right (sub_nonpos.2 h)] at pos
     rw [div_mul_eq_mul_div, div_lt_iff₀ r0] at lt
     refine lt_of_pow_lt_pow_left₀ 2 r0.le ((dist_le_away anti _).trans_lt ?_)
-    have : 0 ≤ away ρ z.g := hs_nonneg _
     subst eq
     nlinarith [mul_lt_mul_of_pos_right lt r0]
   · have : x / r * away ρ (a⁻¹ * a' * (b⁻¹ * b')) ≤ 1 := by

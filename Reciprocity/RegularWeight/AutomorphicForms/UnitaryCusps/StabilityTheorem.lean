@@ -444,7 +444,6 @@ lemma peterssonFactor_standardFrame (ζ : PlacewiseMatrix F) : petF (standardFra
 
 lemma vectorNormSq_pos {x : Fin IwahoriModel.Rank.r → ℂ} (hx : x ≠ 0) : 0 < FrameStability.euclideanNormSq x := by
   obtain ⟨i, hi⟩ := Function.ne_iff.1 hx
-  have h1 : 0 < ‖x i‖ := norm_pos_iff.2 hi
   exact lt_of_lt_of_le (by positivity) (FrameStability.norm_sq_le_euclideanNormSq x i)
 
 lemma pos_of_low {H : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) ℂ} (hH : H.IsHermitian) {κ : ℝ} (hκ : 0 < κ)
@@ -950,7 +949,6 @@ theorem conv_of (h1 : TermGramDeterminantBound F) (h2 : EpsteinOrbitSummability 
   have hp0 := SeriesBoundaryLimits.peterssonFactor_pos_of_isNeg hZ₀
   set ρ : ℝ := max 1 (∑ w, C w / c w) with hρ
   have hρ1 : 1 ≤ ρ := le_max_left _ _
-  have hρ0 : 0 < ρ := by linarith
   set K : ℝ := c₁ * (ρ ^ (IwahoriModel.Rank.r * Fintype.card (InfinitePlace F)))⁻¹ * (petF Z₀ / 2) with hK
   have hK0 : 0 < K := by positivity
   have hpet : ∀ᶠ Z in 𝓝 Z₀, petF Z₀ / 2 < petF Z :=

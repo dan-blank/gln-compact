@@ -7,7 +7,6 @@ open ArtinAllFieldsProofs.RankOneLaplace
 theorem swap_lt_of_ne_right {n : ℕ} (i j x y : Fin n) (hj : (j : ℕ) = i + 1) (hxy : x < y) (hx : x ≠ j) (hy : y ≠ j) :
     Equiv.swap i j x < Equiv.swap i j y := by
   rw [Fin.lt_def] at hxy ⊢
-  have hx' : (x : ℕ) ≠ j := fun e => hx (Fin.ext e)
   have hy' : (y : ℕ) ≠ j := fun e => hy (Fin.ext e)
   rw [Equiv.swap_apply_def, Equiv.swap_apply_def]
   split_ifs <;> simp only [Fin.ext_iff] at * <;> omega

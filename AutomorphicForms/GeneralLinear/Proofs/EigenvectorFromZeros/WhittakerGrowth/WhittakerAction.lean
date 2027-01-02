@@ -53,7 +53,6 @@ theorem exists_finsupp_act_eq_Tp (hcos : St_cos) (u : Pl k) (ϖ : (u.adicComplet
 theorem main : AdelicBasicFactsHold → EisensteinSums.MirabolicCoefficientProperties → RecurrencesAndSeparation.CoefficientTranslationLinearity → ShintaniRecursionMirabolic := by
   intro K hC hL k _ _ _ u J c ϖ F y hun hϖ hF hinv hP hy
   have B := K.bas k
-  have C := K.cmp k (J + 1)
   obtain ⟨D, hD⟩ := K.dif k
   have hc : ‖pv u (algebraMap k (Ad k) c)‖ = ‖pv u D.val‖ := hun.2 D hD u (by simp)
   have hq := GeneralLinearForms.Proofs₂.RankinSelbergEulerProduct₃.q_pos K u

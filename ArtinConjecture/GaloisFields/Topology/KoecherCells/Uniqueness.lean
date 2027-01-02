@@ -57,7 +57,6 @@ lemma eq_const_of_min_at_intrinsicInterior {C : Set E} (ℓ : E →L[ℝ] ℝ) (
   have h1 := hC _ hmem
   have h2 := hC v hv
   rw [map_add, map_smul, map_sub, hqm, smul_eq_mul] at h1
-  have h3 : 0 ≤ ε * (m - ℓ v) := by linarith
   have h4 : 0 ≤ m - ℓ v := nonneg_of_mul_nonneg_right (by linarith) hε
   linarith
 

@@ -44,8 +44,6 @@ theorem grid_cluster_lt (t b e m : ℕ) (ht : 0 < t) (hbe : b * m < e) (u gx gy 
     (hx : -((m : ℤ) - 1) ≤ gx ∧ gx ≤ (m : ℤ) - 1) (hy : -((m : ℤ) - 1) ≤ gy ∧ gy ≤ (m : ℤ) - 1) :
     u + ((t * b : ℕ) : ℤ) * gx + ((t * e : ℕ) : ℤ) * (-1) < u + ((t * b : ℕ) : ℤ) * gy + ((t * e : ℕ) : ℤ) * 1 := by
   push_cast
-  have h1 : (b : ℤ) * m < e := by exact_mod_cast hbe
-  have h2 : (0 : ℤ) < t := by exact_mod_cast ht
   have h3 : (0 : ℤ) ≤ b := by positivity
   have h4 : (b : ℤ) * (gx - gy) ≤ b * (2 * ((m : ℤ) - 1)) := mul_le_mul_of_nonneg_left (by linarith) h3
   nlinarith
@@ -305,7 +303,6 @@ theorem xBase : DeRhamInductionBase := by
   have hfd : FiniteDimensional ℚ M₁ := hF.fl1.fdM.1.fd
   obtain ⟨χ, hA, -⟩ := CharacterPowerConstruction.trivialCharacterAutomorphic_holds hH p ι M₁ hF.fl1.fdM
   have hpcr := CharacterPowerConstruction.PotCrystallineCharacterPower.isPotCrystalline_trivial_character (p := p) hH M₁ hF.fl1.fdM
-  have hθ : ∀ g : G, (fun _ : G => (1 : (Ol p)ˣ)) g = 1 := fun _ => rfl
   have hrep : IsRep (Gal M₁) (c1 (fun _ : G => (1 : (Ol p)ˣ))) := hA.att.1
   have hP : IsPrd (Gal M₁) (fun _ : G => (1 : (Ol p)ˣ)) (Fin.elim0 : Fin 0 → Rep 2 (Ol p)) (Fin.elim0 : Fin 0 → ℕ)
       (Equiv.ofUnique (Fin 1) ((t : Fin 0) → Fin ((Fin.elim0 : Fin 0 → ℕ) t + 1)))

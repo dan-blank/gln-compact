@@ -62,7 +62,6 @@ theorem exists_letter_majorant {c : Consts} {W : TowerWithFamilies B} (hW : W.Ax
       rw [div_le_iff₀ (by linarith)]
       rw [div_le_iff₀ hϑ] at hLϑ
       linarith
-    have h3 : 2 / L ≤ 2 := div_le_self (by norm_num) hL
     exact ⟨by linarith [(abs_le.1 h1).1], max_le (by linarith [(abs_le.1 h1).1]) (by positivity), by linarith⟩
   have hTε : ∀ y : ℝ, 0 ≤ y → 1 ≤ W.T i ^ y := fun y hy => Real.one_le_rpow (by linarith) hy
   have hKK : |K₁| ≤ |K₁| + |Km| + 1 ∧ |Km| ≤ |K₁| + |Km| + 1 := ⟨by linarith [abs_nonneg Km], by linarith [abs_nonneg K₁]⟩

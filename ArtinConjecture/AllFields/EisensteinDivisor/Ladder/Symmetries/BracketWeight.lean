@@ -156,7 +156,6 @@ theorem exists_derivation_extension_bracket_eq_mul (H : Hyp Th n) (σ : Site Th 
     simpa [GPt.χ, map_sub] using hu _ this
   have : HenselianRing R (maximalIdeal R) := IsAdicComplete.henselianRing R (maximalIdeal R)
   obtain ⟨xR, ⟨hxR, hoR⟩, -⟩ := hloc.existsUnique_inOrder hS (algebraMap O σ.𝒜.A) φ (maximalIdeal R) ht hd
-  have hδ' := hξ.δ
   have killR := kills_chr hloc hS hxR hoR hd ξ DR hDR hξ.δ hξ.η hξ.charpoly
   have aU : σ.Γ.a ∈ S.U := σ.Γ.mem.1
   have tl := (hloc.torus_last hS hxR ht hoR aU fun w d => .inr (hd w.1 w.2 d)).1

@@ -418,7 +418,6 @@ theorem exists_rat_of_mem_QA (r : k) (h : algebraMap k (Ad k) r ∈ RationalFini
     have := Nat.le_ceil (|(D : ℚ) * f r|)
     simp only [M]; push_cast; linarith
   rw [e3, abs_mul, Nat.abs_cast] at h2
-  have hM : (0 : ℚ) < M := Nat.cast_pos.2 (Nat.pos_of_ne_zero M1)
   nlinarith
 end UnitarySimilitudeShimura.AdelicSimilitudeGroup
 end
@@ -481,8 +480,6 @@ lemma q_bound (e : Module.Basis κ k B) : ∃ D₀ : ℕ, 0 < D₀ ∧ ∀ (M : 
     push_cast; ring
   rw [h3] at h2
   obtain ⟨m, hm⟩ := rat_int h2
-  have hM' : (0 : ℚ) < M := by exact_mod_cast hM
-  have hD' : (0 : ℚ) < D₀ := by exact_mod_cast D0
   have m0 : m ≠ 0 := fun e0 => by
     rw [e0] at hm
     have : ((M * D₀ : ℕ) : ℚ) * a ≠ 0 := mul_ne_zero (by push_cast; positivity) ha

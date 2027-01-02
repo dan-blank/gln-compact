@@ -253,7 +253,6 @@ private theorem radicalGood_of_real {c A S : ℝ} (hc : 0 < c) (hA : A = Real.pi
   have hS0 : 0 ≤ S := hS ▸ tsum_nonneg fun k => (Real.exp_pos _).le
   have h1 : 0 ≤ 4 * (g : ℝ) / c ^ 2 := by positivity
   have h2 : 0 ≤ 4 * S / A := by positivity
-  have hM1 : (1 : ℝ) ≤ M := by linarith
   have hM0 : (0 : ℝ) < M := by linarith
   have hMM : (M : ℝ) ≤ M ^ 2 := by nlinarith
   have hg : 4 * (g : ℝ) ≤ c ^ 2 * M ^ 2 := by

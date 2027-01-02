@@ -72,10 +72,7 @@ lemma fS_dep (g : GlobalChoices k) {N : ℕ} (x : Tri N → ConjFixedAdeles g) (
   simp only [fS, sM]
   refine Finset.sum_congr rfl fun l _ => ?_
   split_ifs with hl
-  · rw [h]; simp only [ht]; have := hl.1; have := hl.2
-    have a1 : p.1.1.val < l.val := hl.1
-    have a2 : l.val < p.1.2.val := hl.2
-    omega
+  · rw [h]; simp only [ht]; omega
   · rfl
 
 def Psi (g : GlobalChoices k) {N : ℕ} (x : Tri N → ConjFixedAdeles g) (b : Tri N → AntiInvariantAdeles g.c) : Tri N → AntiInvariantAdeles g.c := fun p => fS g x p b + b p

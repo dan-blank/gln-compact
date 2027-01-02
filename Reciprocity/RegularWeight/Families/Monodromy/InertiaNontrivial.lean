@@ -461,7 +461,6 @@ theorem exists_polarised_rep_trivial_multiplier (prx : PolarisedRepConstruction)
     rw [Θ.ht, mul_pow, kc_eq_algebraMap, ← map_pow, e1, map_one, one_mul]
   obtain ⟨lam, Jm, lmul, lconj, lloc, lpol, lgeo⟩ := pm (Θ.g h₀) (S.σ h₀) a (Θ.ovr h₀) ha hOm hNt
   set H : Subgroup (FunctionFieldGaloisGroup (kp L)) := (Gal L).comap S.σ with hH
-  have inH : ∀ {h}, h ∈ H ↔ S.σ h ∈ Gal L := Iff.rfl
   have hR : ∀ a ∈ H, ∀ b ∈ H, F.rhob (Θ.g (a * b)) = F.rhob (Θ.g a) * F.rhob (Θ.g b) := fun a ha b hb => by
     rw [map_mul, F.mul _ _ (Θ.in0 a ha) (Θ.in0 b hb)]
   have hl : ∀ a ∈ H, ∀ b ∈ H, lam (Θ.g (a * b)) = lam (Θ.g a) * lam (Θ.g b) := fun a ha b hb => by
@@ -534,8 +533,7 @@ theorem exists_polarised_rep_trivial_multiplier (prx : PolarisedRepConstruction)
     rw [← map_inv, ← map_mul, ← map_mul, r2, r1] at e
     apply Units.ext
     refine one_smul_eq hn _ ?_
-    have h2 : Jm.val * Jm⁻¹.val = 1 := by rw [← Units.val_mul]; simp
-    simpa [h2] using e
+    simpa using e
   · rw [hρ]
     exact dworkSpecialisationCompat_holds N n u q j J F L c S Θ Y par k0 hc c0
   · intro x pl' hx g hg hgL

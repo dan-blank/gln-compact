@@ -10,7 +10,7 @@ open Complex (I exp)
 variable {Y : Flow} {H : Subgroup Y}
 
 theorem isChar_exp_pos (Y : Flow) (τ : ℝ) : IsChar 1 fun z : Y => exp (τ * Y.pos z * I) :=
-  isChar_one_iff.2 ⟨by have := Y.continuous_pos; fun_prop, fun _ => by simp [Complex.norm_exp], fun _ _ => by
+  isChar_one_iff.2 ⟨by fun_prop, fun _ => by simp [Complex.norm_exp], fun _ _ => by
     simp [Y.pos_mul, mul_add, add_mul, Complex.exp_add]⟩
 
 theorem isChar_induced (o : IsOpen (H : Set Y)) {d} {f : H → ℂ} (c : IsChar d f) : IsChar (H.index * d) (ind f) := by

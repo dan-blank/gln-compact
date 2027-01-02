@@ -63,7 +63,6 @@ theorem Unimodular.isHaar_mconv {K : Set (G k n)} (hH : Unimodular H) (hK : IsCl
       rw [← (measurableEmbedding_mulRight p).lintegral_map, ht, lintegral_smul_measure, smul_eq_mul]
     simp only [← mul_assoc, inv κ hκ, right κ hκ, this]
     ring
-  have u := hK.unimodular_of_isCompact cpt
   have c0 := (Measure.measure_univ_pos.2 hν.ne_zero).ne'
   have c1 : ν .univ < ∞ := lt_of_le_of_lt (measure_mono_ae ((isHaar_ae_mem hν).mono fun g hg _ => hg)) cpt.measure_lt_top
   have k0 := key φ mφ right

@@ -66,7 +66,6 @@ theorem Near.group (near : h.Near w Q⁻¹ θ τ X) (far : h.Beyond Q ξ ε u) {
     (bad : ∀ g, weights D {ω | z g * (C.frob ω)⁻¹ ∈ B.bad ε ρ} ≤ .ofReal (Q⁻¹ ^ 2)) (many : Q⁻¹ ^ 6 * u ≤ ∑ g, mass (constIndicatorProfile u (U g))) :
     ∑ g, w * exc X (C.K w (constIndicatorProfile u (U g)) ⊔ B.avg C x ε (z g) τ) ≤ θ * ∑ g, mass (constIndicatorProfile u (U g)) := by
   have ⟨Q4, u0, u1⟩ := And.intro far.four_le far.thin
-  have Q0 : 0 < Q := by linarith
   have q : Q⁻¹ ≤ 1 / 4 := by rw [one_div]; gcongr
   have q1 : Q⁻¹ ≤ 1 := q.trans (by norm_num)
   have le g y : constIndicatorProfile u (U g) y ≤ Q⁻¹ ^ 2 / Q := (indicator_le_self' (fun _ _ => u0.le) y).trans <|
@@ -96,7 +95,6 @@ theorem Near.band_average_bound (near : h.Near w Q⁻¹ θ τ X) (far : h.Beyond
       (θ + Q⁻¹ + Q ^ 2 * ∑ g, volume.real (U g) * (weights D).real {ω | z g * (C.frob ω)⁻¹ ∈ B.bad ε ρ}) * u := by
   classical
   have ⟨Q4, u0, u1⟩ := And.intro far.four_le far.thin
-  have Q0 : 0 < Q := by linarith
   have op g := Local.isOpenProfile_constIndicatorProfile_Icc u0.le (o g) ((subset_insert ..).trans (pos g))
   have m0 g := Rules.mass_nonneg (op g).profile
   have total (s : Finset I) : ∑ g ∈ s, mass (constIndicatorProfile u (U g)) ≤ u :=

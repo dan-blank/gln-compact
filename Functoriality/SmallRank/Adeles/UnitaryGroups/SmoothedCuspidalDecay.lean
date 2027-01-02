@@ -41,7 +41,6 @@ theorem cuspDec [LinearOrder ι] (u : UnitaryBorelDatum S) (hI : HasIwasawaDecom
   set n : ℝ := (u.n : ℝ)
   have n0 : 0 ≤ n := Nat.cast_nonneg _
   set Mp := max M 0
-  have Mp0 : 0 ≤ Mp := le_max_right _ _
   obtain ⟨C, C0, H2⟩ := H1 ((n + 1) * (r' + Mp)) (by positivity)
   set T0 := (n + 1) * (2 * c' + 1) + 2 * c'
   set K0 := (r' + Mp) * (2 * c' + 2 * c' * (n + 1))
@@ -67,8 +66,7 @@ theorem cuspDec [LinearOrder ι] (u : UnitaryBorelDatum S) (hI : HasIwasawaDecom
       _ ≤ C * B * ((Real.exp K0 + Real.exp (r' * T0 + |M| * T0)) * Real.exp (-M * ‖t‖)) := by
           gcongr; linarith [Real.exp_pos K0]
       _ = _ := by ring
-  · have hT' : T0 < ‖t‖ := not_le.1 hT
-    set δ := (‖t‖ - 2 * c') / (n + 1) - 2 * c'
+  · set δ := (‖t‖ - 2 * c') / (n + 1) - 2 * c'
     have np : 0 < n + 1 := by positivity
     have δ1 : 1 ≤ δ := by
       have : (2 * c' + 1) * (n + 1) < ‖t‖ - 2 * c' := by linarith
@@ -329,7 +327,6 @@ theorem ncard_rational_points_le (hH : StHt E (EvenUnitaryIndex n)) (hM : StMeas
   obtain ⟨f5, f6⟩ := h5 R R1
   set A := {γ : ΓH E n | g⁻¹ * (γ.1 * x) ∈ K} with hA
   have rhs0 : 0 ≤ |C| * (2 * T) ^ (2 * |r0|) * unitaryQuotientHeight g ^ (2 * |r0|) := by
-    have : 0 < unitaryQuotientHeight g := by linarith
     positivity
   rcases A.eq_empty_or_nonempty with e | ⟨γ0, hγ0⟩
   · rw [e]; simpa using rhs0
@@ -467,7 +464,6 @@ theorem eH_mem_TestU {f : ArchimedeanMatrixH E n → ℝ} (sf : ContDiff ℝ ((�
   classical
   obtain ⟨h, hh⟩ : ∃ h, h = eH ν e fun y => (B0 f J y : ℂ) := ⟨_, rfl⟩
   rw [← hh]
-  have ch : Continuous h := hh ▸ continuous_eH ν ce c0
   have sh : HasCompactSupport h := hh ▸ hasCompactSupport_eH ν s0
   have cpf : Continuous fun g : AdelicUnitaryNN E n => (pF g.1 : FiniteAdelicGeneralLinear E n) :=
     (glMap_cont (f := RingHom.snd (ArchimedeanCompletionProduct E) (AutomorphicRepresentationsGL.FiniteAdeles₄ E)) continuous_snd).comp continuous_subtype_val

@@ -139,7 +139,6 @@ theorem insertion_assembly : AuxiliaryFactorMean.InsertionAssembly := by
     · exact norm_lf_shift_le W i hM hB (hpf _ _) hu g
     · refine (norm_sub_le _ _).trans (add_le_add (norm_lf_shift_le W i hM hB (hpf _ _) hu g) ?_)
       exact bias_bd W c i hM hB (hpf _ _) hu (o₀, g) (fun p => |Mb p|) fun p => (hMb p _).trans (le_abs_self _)
-  have hXp : 0 < W.X i ^ (c.A : ℝ) := Real.rpow_pos_of_pos (by linarith) _
   rw [← hSw]
   refine le_trans (le_of_eq ?_) (hk.trans ?_)
   rotate_left

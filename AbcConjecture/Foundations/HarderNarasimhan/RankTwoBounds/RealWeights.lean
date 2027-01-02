@@ -116,8 +116,6 @@ theorem deltaStar_of_le_one (h₁ : 2 ≤ (N.card : ℝ) * ω) (h₂ : ω ≤ 1)
   linarith
 
 theorem deltaStar_of_one_le (h3 : N.card = 3) (h₁ : 1 ≤ ω) (h₂ : 3 * ω ≤ 4) : (deltaStar N ω : ℝ) = 4 - 3 * ω := by
-  have h₁' : (1 : ℝ) ≤ ω := h₁
-  have h₂' : 3 * (ω : ℝ) ≤ 4 := by exact_mod_cast h₂
   have huv : (1 : ℝ≥0) < 4 / 3 := by
     rw [← NNReal.coe_lt_coe]
     norm_num
@@ -157,7 +155,6 @@ theorem deltaStar_le_off_windows (h3 : N.card = 3)
       (min_le_right _ _)
     have hb' : (lineGap (fun _ => lev p ω e) N f (f * X ^ p ^ j) : ℝ) ≤ 4 * (p : ℝ) ^ j - 3 * lev p ω e := by
       exact_mod_cast hb
-    have h0 : 0 ≤ 3 * (ω : ℝ) / 5 * p ^ e := by positivity
     linarith [four_mul_sub_le ω h hj]
 
 theorem exists_line_of_pos (h : 0 < deltaStar N ω) : ∃ (a : ℕ) (f g : (ZMod p)[X]), Even a ∧ IsCoprime f g ∧

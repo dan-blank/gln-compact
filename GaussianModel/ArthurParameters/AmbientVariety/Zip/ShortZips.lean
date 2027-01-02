@@ -90,7 +90,6 @@ theorem Below.turn (h : Below n x) (le : n + #(𝔗.C false) ≤ 𝔗.N) (b : �
     have := Nat.le_mul_of_pos_right #(τ.J false s \ 𝔗.C false) (Nat.pos_of_ne_zero ne)
     have := Nat.le_mul_of_pos_left #((𝔗.C false)ᶜ \ τ.J true t) (show 0 < #(τ.J true t ∩ 𝔗.C false) by omega)
     omega
-  have ne := 𝔗.prime.out.ne_zero
   have back : Sends y.back (τ.J false s) (τ.J false s ∩ (𝔗.C false)ᶜ) :=
     ((down ▸ ((sp true t).inv (τ.card ..).symm).map (iterateFrobenius K 𝔗.p (𝔗.e true))).mul
       (sends_proj.mono subset_rfl (by simp +contextual [fix, dual, subset_iff, or_imp]))).mul ((sp false s).inv (τ.card ..).symm)

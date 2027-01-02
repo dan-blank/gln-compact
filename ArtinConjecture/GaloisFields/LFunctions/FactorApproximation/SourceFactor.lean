@@ -38,7 +38,6 @@ lemma good_half (W : TowerWithFamilies B) (c : Consts) (i : W.Fam) (hAx : W.Ax c
     rw [Real.rpow_neg_one, TowerWithFamilies.ι, one_div]
   have h4 : W.𝓛 i ^ (-4 : ℝ) ≤ W.ι i := by simpa using hp 4 (by norm_num)
   have h5 : W.𝓛 i ^ (-5 : ℝ) ≤ W.ι i := by simpa using hp 5 (by norm_num)
-  have p4 : 0 ≤ W.𝓛 i ^ (-4 : ℝ) := Real.rpow_nonneg (by linarith) _
   have q4 : (W.𝓛 i ^ 4)⁻¹ ≤ W.ι i := by simpa using h4
   have q0 : 0 ≤ (W.𝓛 i ^ 4)⁻¹ := by positivity
   rcases κ with π | ⟨π, π', z⟩

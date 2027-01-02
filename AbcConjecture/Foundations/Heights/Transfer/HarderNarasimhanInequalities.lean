@@ -25,7 +25,6 @@ theorem curve_test (hM : M.mass = 1) (N N' : Finset (OnePoint K)) (hd : Disjoint
     HCone.ip (hInf p N (fun v => a v ⊞₂ r v) s) (hInf p N' q s) := by
   have hg := isHarderNarasimhan_strongCurve p N' q
   have hh := isHarderNarasimhan_strongCurve p N fun v => a v ⊞₂ r v
-  have h3' : (3 : ℝ) ≤ N'.card := by exact_mod_cast h3
   have hξ0 : ξ ≠ 0 := by rintro rfl; simp at hξ; linarith
   have h₁ := hh.le _ hg.fin
   have h₂ := HarderNarasimhan.CurveFiltration.inner_le_inner_fiber (hC p N' q) (hC p N fun v => a v ⊞₂ r v) s

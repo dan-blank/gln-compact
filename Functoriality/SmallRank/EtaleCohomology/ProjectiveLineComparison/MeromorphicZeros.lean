@@ -955,7 +955,6 @@ theorem norm_cauchyIntegral_le₂ (hρ : 0 < ρ) {B δ : ℝ} (hδ : 0 < δ) (hB
   have h := circleIntegral.norm_two_pi_i_inv_smul_integral_le_of_norm_le_const (c := 0) hρ.le
     (f := fun ζ => (ζ - z)⁻¹ * φ ζ) (C := δ⁻¹ * B) (fun ζ hζ => by
       rw [norm_mul, norm_inv]
-      have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB ζ hζ)
       exact mul_le_mul (inv_anti₀ hδ (hz ζ hζ)) (hB ζ hζ) (norm_nonneg _) (by positivity))
   rw [smul_eq_mul] at h
   exact h
@@ -1479,7 +1478,6 @@ theorem G_int {z : ℂ} (hz : z ∈ Rect a b p q) :
   have e : Bd a b p q (fun ζ => (chi a b ζ - chi a b z) * φ ζ * (ζ - z)⁻¹) =
       Bd a b p q (fun ζ => chi a b ζ * φ ζ * (ζ - z)⁻¹ - chi a b z * (φ ζ * (ζ - z)⁻¹)) := by
     congr 1; funext ζ; ring
-  have h2 : (2 * π * I : ℂ) ≠ 0 := two_pi_I_ne_zero
   simp only [CauchyCommutatorIntegral, BoundaryCauchyIntegral]
   rw [e, bd_sub_mul (chi a b z) hab.le hpq.le hF hV, cauchy hab hpq hc hd hz, mul_sub]
   congr 1

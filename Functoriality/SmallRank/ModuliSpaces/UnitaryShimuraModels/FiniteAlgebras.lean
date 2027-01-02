@@ -1754,8 +1754,6 @@ theorem stepM {δ : D.G} {m : ℕ} (hT : l.Triv δ) (hI : IsIntegralMatrix₅ (m
   obtain ⟨e, he⟩ : ∃ e, e = l.π ^ k₁ := ⟨_, rfl⟩
   obtain ⟨f, hf⟩ : ∃ f, f = l.b₀ ^ k₂ := ⟨_, rfl⟩
   obtain ⟨P, hP⟩ : ∃ P, P = (l.p : D.Z) ^ j := ⟨_, rfl⟩
-  have hee : e * e - e = P * s := by
-    rw [he, hP, ← pow_add, ← two_mul, hs]; push_cast; rfl
   have hff : f * f - f = P * s' := by
     rw [hf, hP, ← pow_add, ← two_mul, hs']; push_cast; rfl
   obtain ⟨E, hE⟩ : ∃ E, E = (1 - e) * (1 - f) := ⟨_, rfl⟩

@@ -119,8 +119,7 @@ set_option maxHeartbeats 800000 in
 theorem IsFaint.rank_le {m c : ℝ} (faint : IsFaint h y m E) (z : IsShort E) (am : IsAmple A h) (small : Dom A h (factors r • y.g)) (pos : 0 ≤ c)
     (mass : ∀ X, τ.mass X ≤ c * size h X) (θ) : rankAt τ θ (mulBy (y ^ smallRankExponent r) E) ≤ c * (smallRankCostConstant r * m) := by
   obtain ⟨σ, f⟩ := exists_plain (𝔸' := am.axes) R am
-  have := two_le_pi; have := (scale r).one_le_C; have := cost_twist_constant_pos r 1
-  obtain ⟨M, hM⟩ : ∃ M, M = (scale r).C * (6 * (ghostCostConstant r * (factors r * (reach r + 1)))) * m := ⟨_, rfl⟩
+  have := two_le_pi; have := (scale r).one_le_C; obtain ⟨M, hM⟩ : ∃ M, M = (scale r).C * (6 * (ghostCostConstant r * (factors r * (reach r + 1)))) * m := ⟨_, rfl⟩
   have low : σ.Lowers σ.toSlicing (tw 𝔸 R (y ^ factors r).g).obj (π / 8) := ((f.turns small).mono (by linarith)).above
   have each (k : ℤ) : ∃ (I : 𝔸.Mod R) (p : _ ⟶ I) (i : _), p ≫ i = mulBy (y ^ factors r) (quarter σ k E) ∧ size h I ≤ M := by
     have b := σ.between_slice (k * (π / 4)) (k * (π / 4) + π / 4) E

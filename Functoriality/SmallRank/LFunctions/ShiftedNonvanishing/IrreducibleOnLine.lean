@@ -38,7 +38,6 @@ theorem whittakerModelOverPlaces_irrS (hJ : IsJacquetFunctionalOverPlaces 𝔉 �
     (Q : Submodule ℂ (FnL n v)) (hQ : Q ≤ WhittakerModelOverPlaces 𝔉 ψ false y) (hR : IsRightInvariantSpace Q) : Q = ⊥ ∨ Q = WhittakerModelOverPlaces 𝔉 ψ false y := by
   set y0 : ZZ 𝔉 := fun j => y j + (-(x : ℂ)) with hy0d
   have hy0 : ∀ j, (y0 j).re = 0 := fun j => by simp [y0, hy]
-  have back : (fun j => y0 j + (x : ℂ)) = y := by funext j; simp [y0]
   set Q0 : Submodule ℂ (FnL n v) := Q.comap (tw (x : ℂ))
   have h1 : Q0 ≤ WhittakerModelOverPlaces 𝔉 ψ false y0 := fun W hW => by
     have := tw_mem hF (-(x : ℂ)) (hQ hW)

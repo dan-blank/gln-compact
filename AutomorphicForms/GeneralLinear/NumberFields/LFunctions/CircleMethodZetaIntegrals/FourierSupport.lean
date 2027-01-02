@@ -128,7 +128,6 @@ lemma isStep_localMatrixCharacter (ξ : Mat r r E) : IsStep (truncatedLocalMatri
     have := IsUltrametricDist.isClopen_closedBall (0 : Mv r v) (one_ne_zero (α := ℝ))
     convert this; ext; simp
   refine ⟨?_, HasCompactSupport.intro (isCompact_closedBall (0 : Mv r v) 1) fun x hx => if_neg (by simpa using hx)⟩
-  have := (IsLocallyConstant.iff_isOpen_fiber_apply ..).1 h2
   refine (IsLocallyConstant.iff_eventually_eq _).2 fun x => ?_
   by_cases hx : ‖x‖ ≤ 1
   · filter_upwards [h3.2.mem_nhds hx, (IsLocallyConstant.iff_eventually_eq _).1 h2 x] with y hy hy'

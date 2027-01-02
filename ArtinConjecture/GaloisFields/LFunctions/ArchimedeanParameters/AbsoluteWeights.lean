@@ -110,7 +110,6 @@ theorem ArtinGalois.FamilyConductorBounds.infGamS_holds : ArtinGalois.FamilyCond
     intro h0
     have h1 := congrArg Multiset.card (hstep.symm.trans h0)
     rw [ArtinGaloisProofs.infGamS.G, Multiset.card_map, φ0.dimC, Multiset.card_zero] at h1
-    have h2 := ((hM.comp a ε r hL k (single f) (fun _ => hs)).2 φ0 hφ0).1
     have h3 := f.pos
     have : φ0.n = f.n := ((((ArtinGaloisProofs.infGamS.env hM).2.2.1.1 a ε r hL k k).2.2.2.2.2 f φ0).1 hφ0).1.symm
     omega

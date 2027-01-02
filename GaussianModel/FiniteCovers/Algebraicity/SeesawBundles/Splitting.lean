@@ -18,7 +18,6 @@ theorem splitting_of_iso (g : Gated φ ψ fixed c L E) (mC : IsMarking K.Split C
       dist (GaussianFoundations.Flag.map ((s : ℝ) • C v) φ + E v) (GaussianFoundations.Flag.map (GaussianFoundations.Flag.map ((s : ℝ) • C v) φ + GaussianFoundations.Flag.map (L v) ψ) χ)) ≤ η) :
     Splitting φ ψ L E (fun v => ((s : ℝ) • C v)) (2 * η) := fun z t => by
   have l := g.prod.left.embed.toIsSpec
-  have r := g.prod.right.embed.toIsSpec
   have sum (x c : GaussianFoundations.Flag (W.Sub Unit)) (y : GaussianFoundations.Flag (W.Sub Unit)) : (GaussianFoundations.Flag.map (x + c : GaussianFoundations.Flag _) φ + GaussianFoundations.Flag.map y ψ) = ((GaussianFoundations.Flag.map x φ + GaussianFoundations.Flag.map y ψ) + GaussianFoundations.Flag.map c φ) := by
     simpa [GaussianFoundations.Flag.map_zero _] using ((indep g.prod).map_add_map_add_map_add_map x c y 0).symm
   have ms := mC.map (@HSMul.hSMul ℝ (GaussianFoundations.Flag _) _ instHSMul s)

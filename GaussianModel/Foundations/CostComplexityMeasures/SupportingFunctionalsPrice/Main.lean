@@ -67,7 +67,6 @@ lemma exists_rows (h : Seed.Claim) : ∃ γ > 0, ∀ n > 0, ∃ p, IsMonotoneAdd
 
 theorem swapArrayLowerBound_of_claim (h : Seed.Claim) : SwapArrayLowerBound := by
   obtain ⟨γ, hγ, h⟩ := exists_rows h
-  have l2 : 0 < log 2 := log_pos one_lt_two
   refine ⟨γ ^ 3 * log 2 / 72, by positivity, fun ρ₀ hρ => ?_⟩
   obtain ⟨n, hρ, hn⟩ := (((tendsto_const_div_atTop_nhds_zero_nat (6 / γ)).eventually_lt_const hρ).and
     (Filter.eventually_gt_atTop 0)).exists

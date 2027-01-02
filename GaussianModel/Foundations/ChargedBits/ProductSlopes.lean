@@ -90,8 +90,7 @@ theorem subDegree_le_of_near (p : 0 < m) (hb : Near E Y' Y b m) (ha : Near D X' 
     · have := sub_nonneg.2 (rk_mono l)
       linear_combination h + hb Z z l l' + (rk Z - rk Y') * u + mul_le_mul_of_nonneg_left k u' + r * w' + p
     · specialize H Z z; rw [dist_of_le l'] at H
-      have := sub_nonneg.2 (rk_mono l'); have := sub_nonneg.2 k
-      linear_combination h + H + (rk Y - rk Z) * BA + e + (rk Y - rk Y' - r) * u + (rk Z - (rk Y - r)) * w + mul_le_mul_of_nonneg_left (rk_mono l') w'
+      have := sub_nonneg.2 (rk_mono l'); linear_combination h + H + (rk Y - rk Z) * BA + e + (rk Y - rk Y' - r) * u + (rk Z - (rk Y - r)) * w + mul_le_mul_of_nonneg_left (rk_mono l') w'
   · have ramp s (l : 0 ≤ s) (l' : s ≤ B) : ∑ j : c.J, j.wt * max (j.μ - (s - b)) 0 ≤ (T - a - s) * rk X' + dg D X' + 2 * m := by
       obtain ⟨V, v, k⟩ := c.exists_sum_posPart_le_val_sub (s - b)
       obtain ⟨Z, z, u, u', h⟩ := ht (b - s) (by grw [abs_sub, abs_of_nonneg l]; linarith) V v

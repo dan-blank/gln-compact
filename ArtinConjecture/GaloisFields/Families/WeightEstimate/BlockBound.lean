@@ -67,9 +67,7 @@ theorem block_bound {B : Base} {c : Consts} {W : TowerWithFamilies B} (hW : W.Ax
     simp only [hfv]; exact integral_ofReal
   rw [hE, hI, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs] at h1
   have h3 := (le_abs_self _).trans h1
-  have hI0 : 0 ≤ ∫ g, ‖G g‖ ^ 2 ∂W.μK := integral_nonneg fun g => by positivity
   have hpow : 0 ≤ (L * L) ^ θ₁ := Real.rpow_nonneg (by linarith) _
-  have hpow' : 0 ≤ (L * L) ^ ε := Real.rpow_nonneg (by linarith) _
   have hmul : (L * L) ^ (θ₁ + ε) = (L * L) ^ θ₁ * (L * L) ^ ε := Real.rpow_add (by linarith) _ _
   have key : ∑ τ, W.mass i τ * ‖G (W.ev i τ).2‖ ^ 2 ≤ (1 + KE * K3 * (L * L) ^ (θ₁ + ε)) * ∫ g, ‖G g‖ ^ 2 ∂W.μK := by
     rw [hn1] at h2

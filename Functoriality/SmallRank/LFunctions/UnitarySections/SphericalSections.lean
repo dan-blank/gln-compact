@@ -215,7 +215,6 @@ theorem zetaIntegral_sphericalSection_eq (C : Ctx ψ 𝔉 𝒲 Λ θ) {du} {W₀
     have h1 : z' ∈ half (FamilyBlockIndex 𝔉) du X := fun i => (le_max_left _ _).trans_lt (hz' i)
     have h2 : sgn 𝔉 du z' ∈ shiftedOrthantTubeDomain _ θ := fun i => by
       have := (le_max_right X θ).trans_lt (hz' i)
-      have c := C.lt
       cases du <;> simp [sgn] at this ⊢ <;> linarith
     have e1 := (E z' h2).2.1
     have e2 := hz z' h1

@@ -179,8 +179,6 @@ theorem frameForm_apply (M : ℕ) (f : Frame g M) (x : baseOpen g) :
   have hn : frameDegree g = Fintype.card (SiegelIndex g) + (2 * g + 3) := by
     rw [card_siegelIndex, frameDegree]
     ring
-  have h2 : (2 * (Real.pi : ℂ) * I) ^ Fintype.card (SiegelIndex g) ≠ 0 :=
-    pow_ne_zero _ Complex.two_pi_I_ne_zero
   rw [hv, frameForm, modularJacobian, map_smul, map_mul, map_pow, hκ, ← hv, hJ, hn, smul_eq_mul, mul_pow,
     pow_add]
   field_simp

@@ -70,7 +70,7 @@ theorem excessLength_le_lenAt (q : Q.In Neutral) (l : Y ≤ Sheaf.box Q) (h : �
 theorem lenAt_mask [DecidablePred p] (v : 0 ≤ V) : lenAt V (mask p) Y = -vol (fun a => -if p a then V else 0) Y := by
   refine neg_inj.2 (vol_map_eq (g := .of fun x a => if p a then x (.inr a) else x (.inl a)) ?_ (fun a x h => ?_) (by simp +contextual) Y)
   · rintro (a | a) x h <;> have := h a <;> by_cases k : p a <;> simp_all
-  · have := h (.inl a); have := h (.inr a); by_cases k : p a <;> simp_all
+  · by_cases k : p a <;> simp_all
 
 theorem sum_lenAt_le {V : β → L.Div} (sep : Probe.Separate V) (p : β → α → Prop) [∀ k a, Decidable (p k a)] :
     ∑ k, lenAt (V k) (mask (p k)) Y ≤ -vol (fun a => -∑ k, if p k a then V k else 0) Y := by

@@ -26,7 +26,6 @@ lemma term_small (q : ℕ) (hq : 2 ≤ q) (ϑ : ℝ) (hϑ : 0 < ϑ) (a : ℂ) (h
   have h1 : (q : ℝ) ^ (-z).re ≤ 1 :=
     Real.rpow_le_one_of_one_le_of_nonpos (by exact_mod_cast (by omega : 1 ≤ q)) (by simp; linarith)
   have h2 := alpha_le q hq ϑ hϑ a ha
-  have h3 : 0 ≤ (q : ℝ) ^ (-z).re := by positivity
   nlinarith [norm_nonneg a]
 
 lemma one_sub_ne (x : ℂ) (hx : ‖x‖ < 1) : 1 - x ≠ 0 := by

@@ -53,7 +53,6 @@ theorem irreducible_dual (h : IsIrreducible T) : IsIrreducible (dual T) := ⟨h.
   have nd : (Matrix.toBilin' (1 : Matrix (Fin n) (Fin n) E)).Nondegenerate := LinearMap.BilinForm.nondegenerate_toBilin'_of_det_ne_zero' _ (by simp)
   have e := LinearMap.BilinForm.finrank_orthogonal nd W
   have le := W.finrank_le
-  have pos := h.1
   have dim : Module.finrank E (Fin n → E) = n := Module.finrank_fin_fun E
   rcases h.2 _ st' with z | z
   · rw [z, finrank_bot] at e

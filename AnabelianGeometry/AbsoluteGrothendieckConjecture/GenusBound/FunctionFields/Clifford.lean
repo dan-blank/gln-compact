@@ -12,9 +12,6 @@ theorem cliffordRegularForms_of_finiteDimensional (k : Type) [Field k] [CharZero
   have h1 := FunctionFieldAdelesRiemannRoch.succ_le_dim_baseDivisor_of_linearIndependent f hf
   have h2 := FunctionFieldAdelesRiemannRoch.deg_linearSystemDivisor (k := k) f
   obtain ⟨-, -, hRR, -⟩ := FunctionFieldAdelesRiemannRoch.riemannRochTheorem_holds k M (FunctionFieldAdelesRiemannRoch.linearSystemDivisor k f)
-  have h1' : ((r : ℤ) + 1) ≤ (FunctionFieldAdelesRiemannRoch.dm k (FunctionFieldAdelesRiemannRoch.LL (FunctionFieldAdelesRiemannRoch.linearSystemDivisor k f)) : ℤ) := by exact_mod_cast h1
-  have hD' : FunctionFieldAdelesRiemannRoch.sysDeg k f + N ≤ 2 * ((r : ℤ) + 1) := by
-    have := hD; push_cast [Nat.succ_eq_add_one] at this; exact this
   rcases Nat.eq_zero_or_pos (FunctionFieldAdelesRiemannRoch.dm k (FunctionFieldAdelesRiemannRoch.WW (FunctionFieldAdelesRiemannRoch.linearSystemDivisor k f))) with h0 | h0
   · rw [h0] at hRR
     push_cast at hRR

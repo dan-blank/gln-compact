@@ -491,8 +491,6 @@ theorem final_piece {XR X₂ X : Scheme.{u}} (c : XR ⟶ X₂) (P : X₂ ⟶ X) 
   have s4 : ((Scheme.Modules.pullbackComp c P).app M).hom.app (c ⁻¹ᵁ (P ⁻¹ᵁ U))
       (pullbackLocalSection c (pullbackLocalSection P m)) = pullbackLocalSection (c ≫ P) m :=
     Scheme.Modules.pullbackComp_hom_app_app_pullbackLocalSection c P M U m
-  have s5 : res ((Scheme.Modules.pullback (c ≫ P)).obj M) (le_top : c ⁻¹ᵁ V ≤ ⊤) sk =
-      res _ (c.preimage_mono hV) (res _ le_top sk) := (res_res _ _ _ _).symm
   calc _ = ((Scheme.Modules.pullbackComp c P).app M).hom.app (c ⁻¹ᵁ V)
           (res ((Scheme.Modules.pullback c).obj ((Scheme.Modules.pullback P).obj M)) (le_top : c ⁻¹ᵁ V ≤ ⊤)
             (pullbackLocalSection c tk)) := s1.symm

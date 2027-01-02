@@ -70,7 +70,6 @@ theorem namedPart_eq_prod_mul (τ : Fin 3 → ℕ) (ν : Fin k → Option (Fin J
   · rw [← prod_subtype (p := fun i => ν i = none) {i | ν i = none} (by simp) fun i => L (ω i) fun l => z l i,
       prod_filter, ← prod_mul_distrib]
     refine prod_congr rfl fun i _ => ?_
-    have := hω i
     cases hi : ν i <;> simp_all [part]
   · push Not at hω
     obtain ⟨i, hi⟩ := hω

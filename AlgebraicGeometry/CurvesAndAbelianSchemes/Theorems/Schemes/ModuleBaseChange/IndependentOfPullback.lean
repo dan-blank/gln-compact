@@ -52,7 +52,6 @@ theorem baseChangeHom_iso_comp {X T T' X₁ X₂ : Scheme.{u}} {π : X ⟶ T} {�
           (pushforward (θ.hom ≫ π₂)).map ((pullbackComp θ.hom g₂).hom.app F) := by
   apply hom_ext_of_unit_app_comp ψ
   intro U
-  have e₁ : ((θ.hom ≫ π₂) ≫ ψ) ⁻¹ᵁ U = ((θ.hom ≫ g₂) ≫ π) ⁻¹ᵁ U := by rw [h₁]
   have e₂ : (π₂ ≫ ψ) ⁻¹ᵁ U = (g₂ ≫ π) ⁻¹ᵁ U := by rw [h₂]
   have e₂θ : θ.hom ⁻¹ᵁ ((π₂ ≫ ψ) ⁻¹ᵁ U) = θ.hom ⁻¹ᵁ ((g₂ ≫ π) ⁻¹ᵁ U) := by rw [h₂]
 

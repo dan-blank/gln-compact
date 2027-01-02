@@ -43,7 +43,6 @@ theorem members (hM : ArtinGalois.MeanValueSeriesProperties.Mono) (hP : ArtinGal
   have hT : 0 < W.T i := by linarith [hW.T1 i]
   have hl := (Real.le_log_iff_exp_le hT).2 t5
   rw [max_le_iff] at hl
-  have hTe : 1 ≤ W.T i ^ e := Real.one_le_rpow (by linarith [hW.T1 i]) he.le
   have b : Big W i (K * W.T i ^ e) := by
     refine ⟨hW.T1 i, hl.1, ?_⟩
     refine (Real.log_le_rpow_div hT.le he).trans ?_
@@ -158,7 +157,6 @@ theorem main_b (hM : ArtinGalois.MeanValueSeriesProperties.Mono) (hP : ArtinGalo
       (pow_le_pow_left₀ (by positivity) (hKR hKC.2.1) 2)
     have h2 := e_cs hmass (g t t') (fun z => ArtinGalois.A9.LowProductTail W c i vdm ψ η j e₂ e₃ e₄ (v t) (v t') z)
     set Bd := ∫ s, ‖G t t' s‖
-    have hB0 : 0 ≤ Bd := integral_nonneg fun _ => norm_nonneg _
     refine le_of_pow_le_pow_left₀ two_ne_zero (by positivity) (h2.trans ?_)
     refine (mul_le_mul hgsq hm (Finset.sum_nonneg fun τ _ => mul_nonneg (hmass τ) (by positivity))
       (by positivity)).trans ?_
@@ -193,7 +191,6 @@ theorem main_b (hM : ArtinGalois.MeanValueSeriesProperties.Mono) (hP : ArtinGalo
           rw [integral_const_mul, Measure.volume_eq_prod, integral_prod_mul q q]
       _ ≤ _ := by
           rw [sq]
-          have h0 : 0 ≤ ∫ s, q s := integral_nonneg fun _ => norm_nonneg _
           gcongr
   calc _ ≤ ∑ t ∈ J, ∑ t' ∈ J, R ^ 4 * ∫ s, ‖G t t' s‖ :=
         Finset.sum_le_sum fun t _ => Finset.sum_le_sum fun t' _ => hQ t t'

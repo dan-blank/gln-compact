@@ -205,7 +205,6 @@ theorem exists_level {η : ℝ} (hη : 0 ≤ η) (k N : ℕ) (hN : 0 < N) [Bound
     linarith
   set Λ := p * (η / s) + q * (η / t)
   set w := v + (v + 2 * C) * Real.exp (-(k * η))
-  have hw : 0 ≤ w := by positivity
   obtain ⟨z, hz, hsum⟩ := exists_merge (fun A : L × L => M.rel A.1 A.2) (fun A A' => M.submodular _ _ _ _)
     (x := fun i : ℕ => pair P₀ P₁ Q₀ Q₁ B (P₀ Λ ⊔ P₁ Λ ⊔ B) (k * η) (i * (η / s)))
     (y := fun j : ℕ => pair P₁ P₀ Q₁ Q₀ B (P₀ Λ ⊔ P₁ Λ ⊔ B) (k * η) (j * (η / t)))

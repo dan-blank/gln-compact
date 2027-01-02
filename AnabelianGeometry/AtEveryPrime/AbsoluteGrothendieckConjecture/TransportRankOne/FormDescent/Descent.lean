@@ -16,7 +16,6 @@ variable {p : ℕ} [Fact p.Prime]
 theorem h2_Desc_atEveryPrime (hEx : GenusZeroDataExistAtEveryPrime p) : weightFormsDescendAtEveryPrime p := by
   intro X M M' z k' π hV hπ n la c' hwt hker
   have hp : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le
     have h2 : 2 ≤ p := X.hyp.1.1
     omega
   have hle : M'.V ≤ M.V := fun v hv => ((hV v).1 hv).1

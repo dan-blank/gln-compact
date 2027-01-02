@@ -202,8 +202,6 @@ theorem twist_unitary_and_conjSelfDual (I : AutomorphicTensorProduct.In) (h : k 
     (fun p hp => by rw [Multiset.mem_singleton.1 hp]; exact hQ.dual) ev
   exact TwistInfinitesimalCharacter.cuspidal_eq_of_cf_eq (Multiset.singleton_inj.1 e)
 theorem complexCharacter_neg_zero_apply (e : ℤ) (y : ℂˣ) : AutomorphicRepresentationsGL.chC (-e) 0 y = (UnramifiedReciprocity.sI y ^ e : ℂˣ) := by
-  have y0 := y.ne_zero
-  have n0 : ‖(y : ℂ)‖ ≠ 0 := norm_ne_zero_iff.2 y0
   rw [Units.val_zpow_eq_zpow_val, UnramifiedReciprocity.val_normDivSelf, AutomorphicRepresentationsGL.chC]
   simp only [mul_zero, Complex.cpow_zero, mul_one]
   rw [zpow_neg, ← inv_zpow]

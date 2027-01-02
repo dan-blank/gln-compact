@@ -31,7 +31,6 @@ theorem pairing_aeval_rootProducts_eq_zero {A A' : Multiset ℂ} : ∀ {B : V �
   | empty => intro B k _ _ y y'; simpa [RankinSelbergRootPolynomial, pr] using k y y'
   | cons a A ih =>
     intro B k k' e y y'
-    have c : ∀ y, z (z y - a • y) = z (z y) - a • z y := by simp
     have := ih (B := B ∘ₗ (z - a • 1)) (fun y y' => by simpa [pr, Algebra.algebraMap_eq_smul_one] using k y y')
       (fun y y' => k' _ _) (fun y y' => by simp [← e])
     have := pairing_aeval_eq_zero_of_scalar (B := B.compr₂ (aeval S (RankinSelbergRootPolynomial A A'))) (z := z) (z' := z') (S := S) (rootPolynomial_dvd_comp_scale a A') (fun y y' => by
@@ -433,7 +432,6 @@ theorem lowerUnipotentIntegral_transvection (S : WhittakerTypeFunctional ρ χ �
     rw [WhittakerFunctionals.transvectionGL_val_apply, lowerUnipotent_val₃, Matrix.add_apply, lowerBlockMatrix_apply]
     simp only [of_apply, Pi.single_apply, Fin.ext_iff, ite_apply, Pi.zero_apply]
     congr 1; split_ifs <;> first | rfl | omega
-  have l' : p.val < q.val := l
   have e1 : ((LeadingInclusionMatrix (Fv F v) n m)ᵀ * (WhittakerFunctionals.tv h t).val : Matrix (Fin m) (Fin n) (Fv F v)) = (LeadingInclusionMatrix (Fv F v) n m)ᵀ := Matrix.ext fun a b => by
     have := a.2
     rw [leadingInclusionMatrix_transpose_mul_apply hm.le, WhittakerFunctionals.transvectionGL_val_apply, if_neg (by simp [Fin.ext_iff]; omega), add_zero]; simp [LeadingInclusionMatrix, one_apply, Fin.ext_iff, eq_comm]
@@ -613,10 +611,7 @@ theorem le_lt {ρ : AutomorphicComparison.Rp (GG n v)} {ρ' : AutomorphicCompari
         simp only [fd, e, map_add, map_smul, lowerUnipotentIntegral_linear S.tilde_whittakerType hm.le hj, inverseTranspose_one₃, mul_one, E2.normDetPow_of_mem_integralGL _ (one_mem _)]; ring
       · simp only at e
         simp only [fd, e, Wf, map_add, map_smul, inverseTranspose_one₃, mul_one, E2.normDetPow_of_mem_integralGL _ (one_mem _), smul_eq_mul]; ring
-      · have := p.2
-        have := q.2
-        have h' : p.val < q.val := h
-        simp only [fd]
+      · simp only [fd]
         rw [tρ_app' (ρ := ρ.π) (WhittakerFunctionals.tv _ _), ← pi_mul, weylElement_mul_inverseTranspose_transvection hm.le, pi_mul, lowerUnipotentIntegral_transvection S.tilde_whittakerType hm _
           (by rw [tailReversal_val]; split_ifs <;> omega) (by rw [tailReversal_val]; split_ifs <;> omega)
           (by rw [Fin.lt_def, tailReversal_val, tailReversal_val]; split_ifs <;> omega), GelfandKazhdan.supA_tv_eq_ite_mul, GelfandKazhdan.supA_tv_eq_ite_mul, AddChar.inv_apply,

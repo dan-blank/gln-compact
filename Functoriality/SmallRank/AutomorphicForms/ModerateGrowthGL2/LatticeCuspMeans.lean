@@ -161,10 +161,8 @@ theorem ht_bd {A S : Set (GL (Fin m) (AdeleRingProduct K))} (hA : IsCompact A) (
     (LocalHarmonicAnalysis.FlathNumberField.continuous_archimedeanMatrix₂ (R := ArchimedeanCompletionProduct K) (B := FiniteAdeles₄ K) (ι := Fin m)).continuousOn
   set R0 := |R0'|
   set R1 := |R1'|
-  have R00 : 0 ≤ R0 := abs_nonneg _
   have hR0' : ∀ x ∈ A ∪ (fun a => a⁻¹) '' A, ‖matL (R := ArchimedeanCompletionProduct K) (B := FiniteAdeles₄ K) x‖ ≤ R0 := fun x hx => (hR0 x hx).trans (le_abs_self _)
   have hR1' : ∀ x ∈ S ∪ (fun a => a⁻¹) '' S, ‖matL (R := ArchimedeanCompletionProduct K) (B := FiniteAdeles₄ K) x‖ ≤ R1 := fun x hx => (hR1 x hx).trans (le_abs_self _)
-  have R10 : 0 ≤ R1 := abs_nonneg _
   refine ⟨1 + (m * R0 * (m * 1) * (m * R1) + m * R1 * (m * 1) * (m * R0)), by positivity,
     fun u hu y hy t T hT ht => ?_⟩
   have e1 : 1 ≤ Real.exp T := Real.one_le_exp hT

@@ -2243,7 +2243,6 @@ theorem semilinearComplexHom_bij (hu : Function.Bijective u) (j : ℕ) : Functio
   · have := congrArg (fun z : IntegralDuality.coch 𝒜.fr ℬ.fr N j => z.1 y) e
     exact this
   · obtain ⟨g, hg⟩ := Function.bijective_iff_has_inverse.1 hu
-    have hg' : ∀ v, g (u v) = v := hg.1
     have hu' : ∀ v, u (g v) = v := hg.2
     refine ⟨⟨fun y => g (w.1 y), fun γ y => hu.1 ?_, fun y hy => hu.1 ?_⟩, Subtype.ext (funext fun y => hu' _)⟩
     · rw [hρ, hu', hu', w.2.1 γ y]
@@ -2895,7 +2894,7 @@ theorem gapAnti {N : ℕ} {f : Fin N → ℤ} (hf : StrictAnti f) {i j : Fin N} 
       have h2 : f j < f ⟨i + n, hj'⟩ := hf (Fin.mk_lt_of_lt_val (by omega))
       push_cast
       omega
-  have := key ((j : ℕ) - i) i j (by have : (i : ℕ) ≤ j := h; omega)
+  have := key ((j : ℕ) - i) i j (by omega)
   omega
 
 variable {O ι : Type} [CommRing O]

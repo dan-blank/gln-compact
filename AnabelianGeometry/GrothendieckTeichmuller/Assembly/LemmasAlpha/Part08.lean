@@ -122,7 +122,6 @@ theorem me2 (l : BaseFacts) (xc : DataClosure) (hs : HS) (me : MeridianConjugacy
         rw [← hQ]; simp [eval_map]
       have tn : t + 0 - ι p.1.1 ≠ 0 := by rw [add_zero]; exact sub_ne_zero.2 (tS _ (D.sl _ p.2).1)
       have Q0 : Q.eval t = 0 := by rw [Qv]; simp [G, sl] at e; linear_combination e
-      have cq := Q.continuous
       have c1 : ∀ᶠ w in 𝓝 (0 : ℂ), ‖Q.eval (t + w) / (t + w - ι p.1.1)‖ < ε :=
         ContinuousAt.eventually_lt (ContinuousAt.norm (ContinuousAt.div (by fun_prop) (by fun_prop) tn))
           continuousAt_const (by simpa [Q0] using ε0)

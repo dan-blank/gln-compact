@@ -66,7 +66,6 @@ theorem continuous_matrixNorm₂ : Continuous (ArtinGalois.KA.entrywiseNorm (N :
 theorem mnorm_cI_pos₂ (hr : 1 ≤ r) (x : RamanujanSelberg.G k r) (w : InfinitePlace k) : 0 < ArtinGalois.KA.entrywiseNorm (cI w x) := by
   have h1 := matrixNorm_mul_le₃ (cI w x) (cI w x⁻¹)
   rw [← complexComponent_map_mul, mul_inv_cancel, complexComponent_one, matrixNorm_one] at h1
-  have h2 := mnorm_nonneg₂ (cI w x⁻¹)
   have h3 : (1 : ℝ) ≤ r := by exact_mod_cast hr
   rcases (mnorm_nonneg₂ (cI w x)).lt_or_eq with h | h
   · exact h

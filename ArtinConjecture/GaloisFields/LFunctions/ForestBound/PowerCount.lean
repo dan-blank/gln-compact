@@ -11,7 +11,6 @@ theorem final_arith (U K32 Q I₂ Cp Kk c0 card : ℝ) (R A nB m r n s : ℕ) (h
     (hc0 : 0 ≤ c0 ∧ c0 ≤ 1) (hKk : 0 ≤ Kk ∧ Kk ≤ U) :
     c0 * ((U ^ (m * m + m) * U ^ (r + n) * card * (2 * U) ^ m * (K32 * U ^ m)) * 2 ^ ((m : ℝ) * Cp) * (Q * Kk * I₂) ^ s) ≤
       (4 ^ (2 ^ R) * 2 ^ R * K32 * 2 ^ ((R : ℝ) * Cp) * (max 1 (Q * I₂)) ^ (2 * A)) * U ^ (R * R + 3 * R + 4 * A + nB + 1) := by
-  have hU0 : 0 ≤ U := zero_le_one.trans hU
   have e1 : (U ^ (m * m + m) * U ^ (r + n) * card * (2 * U) ^ m * (K32 * U ^ m)) * 2 ^ ((m : ℝ) * Cp) * (Q * Kk * I₂) ^ s =
       (U ^ (m * m + m + (r + n) + m + m)) * (card * 2 ^ m * K32 * 2 ^ ((m : ℝ) * Cp) * ((Q * I₂) ^ s * Kk ^ s)) := by
     rw [mul_pow, pow_add, pow_add, pow_add, pow_add, mul_pow (Q * Kk) I₂, mul_pow Q Kk]; ring
@@ -31,14 +30,12 @@ theorem final_arith (U K32 Q I₂ Cp Kk c0 card : ℝ) (R A nB m r n s : ℕ) (h
   have b4 : (2 : ℝ) ^ ((m : ℝ) * Cp) ≤ 2 ^ ((R : ℝ) * Cp) :=
     Real.rpow_le_rpow_of_exponent_le (by norm_num) (mul_le_mul_of_nonneg_right (by exact_mod_cast hm) hCp)
   have hKs : 0 ≤ Kk ^ s := pow_nonneg hKk.1 s
-  have hQs : 0 ≤ (Q * I₂) ^ s := pow_nonneg hQI s
   calc c0 * (U ^ (m * m + m + (r + n) + m + m) * (card * 2 ^ m * K32 * 2 ^ ((m : ℝ) * Cp) * ((Q * I₂) ^ s * Kk ^ s)))
       ≤ 1 * (U ^ (m * m + m + (r + n) + m + m) * (card * 2 ^ m * K32 * 2 ^ ((m : ℝ) * Cp) * ((Q * I₂) ^ s * Kk ^ s))) :=
         mul_le_mul_of_nonneg_right hc0.2 (by have := hcard.1; positivity)
     _ = (card * 2 ^ m * K32 * 2 ^ ((m : ℝ) * Cp) * (Q * I₂) ^ s) * (U ^ (m * m + m + (r + n) + m + m) * Kk ^ s) := by ring
     _ ≤ (4 ^ (2 ^ R) * 2 ^ R * K32 * 2 ^ ((R : ℝ) * Cp) * (max 1 (Q * I₂)) ^ (2 * A)) *
           U ^ (R * R + 3 * R + 4 * A + nB + 1) := by
-        have hc := hcard.1
         gcongr
         exact hcard.2
 

@@ -185,7 +185,6 @@ theorem homEq_cap_of_small {c : ℝ} {ch : (Fin (Fintype.card X.ι) → X.Z) →
     have hA' : A = iK K N g * p.1 * (h : FiniteAdelicGeneralLinear₂ K N) := by
       simp only [A]; rw [← hg]; exact hh
     have hB : B = fun b : Fin (m + 1) => X.act g (moved X g σ (n + b.val)) := funext fun b => by
-      have := b.isLt
       simp only [B, moved, seq, ← ArtinGaloisProofs.z6quo.act_mul, mul_inv_cancel, ArtinGaloisProofs.z6quo.act_one]
       rw [dif_pos]
     have hsj : ComponentAveragedIntersection X (n + 1) (m + 1) (X.tag σ) Y (fun i => X.act g (w i)) =

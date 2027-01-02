@@ -141,8 +141,6 @@ theorem core (Z : Set (RamanujanSelberg.Pl M))
   have hres := ae_zero_restrict_near_closed H.base.smo f co hfs hrel P fun i j hij h u hu =>
     (unr_near H (hfs i) (hfs j) hij u).1 (h u hu)
   have hPV : ∀ i j, P (V i j) ↔ j ∈ unramifiedMemberIndices S Z := fun i j => by
-    have e : EqAtAlmostAllPlaces (cuspFormDatum (V i j)) (cuspFormDatum (D.ξ i) * cuspFormDatum (S.f j)) :=
-      (Vd i j).mono fun w hw m hm => (hw m hm).trans (mul_comm _ _)
     simp only [unramifiedMemberIndices, Finset.mem_filter, Finset.mem_univ, true_and, P]
     exact forall₂_congr fun u hu => twist_swap H (hS.2 j) (D.ξs i) (D.ξ1 i) (Vs i j) (Vd i j) (hξu i u hu)
   have hPT : ∀ γ j, P (T γ j) ↔ ∀ x : K, γ (algebraMap K M x) = algebraMap K M x := fun γ j => by

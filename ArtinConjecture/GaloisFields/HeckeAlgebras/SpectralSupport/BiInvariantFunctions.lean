@@ -116,7 +116,6 @@ theorem hecke_phi {v : RamanujanSelberg.Pl k} {h : RamanujanSelberg.G k r → �
     rw [Set.Finite.mem_toFinset]
     constructor
     · rintro ⟨a, ha⟩
-      obtain ⟨b, hb⟩ := QuotientGroup.mk_out_eq_mul (RamanujanSelberg.KO v r) (a.1 * y⁻¹)
       have e3 : ((a.1 * y⁻¹ : GL (Fin r) (v.adicCompletion k)) : _ ⧸ RamanujanSelberg.KO v r) =
           (((cpt v g)⁻¹ : GL (Fin r) (v.adicCompletion k)) : _ ⧸ RamanujanSelberg.KO v r) := ha
       rw [QuotientGroup.eq] at e3

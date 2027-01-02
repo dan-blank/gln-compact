@@ -154,7 +154,6 @@ private theorem intSeries_nullMoment (hM : 0 < M) (s : Multiset (Fin g)) (c : Ch
   let k : (Fin g → ℤ) → Fin (8 * M ^ 2) := fun n =>
     ⟨(shiftPhase M c n % ((8 * M ^ 2 : ℕ) : ℤ)).toNat, by
       have h1 := Int.emod_lt_of_pos (shiftPhase M c n) hK
-      have h2 := Int.emod_nonneg (shiftPhase M c n) hK.ne'
       omega⟩
   refine ⟨fun j => ∑ n ∈ S, if k n = j then shiftWeight s M c n else 0, ?_, ?_⟩
   · rw [map_smul, hcoeff, smul_eq_mul, Finset.mul_sum]

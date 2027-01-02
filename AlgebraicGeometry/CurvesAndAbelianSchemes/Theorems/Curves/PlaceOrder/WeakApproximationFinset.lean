@@ -104,16 +104,11 @@ theorem exists_separating (v : Place K F) (S : Finset (Place K F)) :
 
         set M : ℕ :=
           ((Finset.cons w₀ S' hw₀).sup fun w => (1 - w.ord t₁).toNat) + 1 with hM
-        have hM1 : 1 ≤ (M : ℤ) := by
-          rw [hM]; push_cast; omega
         have hMw : ∀ w ∈ Finset.cons w₀ S' hw₀, -(M : ℤ) < w.ord t₁ := by
           intro w hw
           have h1 : (1 - w.ord t₁).toNat
               ≤ (Finset.cons w₀ S' hw₀).sup fun w' => (1 - w'.ord t₁).toNat :=
             Finset.le_sup (f := fun w' => (1 - w'.ord t₁).toNat) hw
-          have h3 : ((1 - w.ord t₁).toNat : ℤ)
-              ≤ (((Finset.cons w₀ S' hw₀).sup fun w' => (1 - w'.ord t₁).toNat : ℕ) : ℤ) := by
-            exact_mod_cast h1
           rw [hM]; push_cast; omega
         have hpow0 : t₂ ^ (M : ℤ) ≠ 0 := zpow_ne_zero _ ht₂0
         have hw₀lt : w₀.ord (t₂ ^ (M : ℤ)) < w₀.ord t₁ := by
@@ -187,8 +182,6 @@ theorem exists_forall_ord_eq_finset (S : Finset (Place K F)) (n : Place K F → 
     rw [v.ord_zpow, v.ord_coe_irreducible (hπ v), mul_one]
 
   set P : ℕ := (S.sup fun v => S.sup fun w => (n v - v.ord (a w)).toNat) + 1 with hP
-  have hP1 : 1 ≤ (P : ℤ) := by
-    rw [hP]; push_cast; omega
   have hPbound : ∀ v ∈ S, ∀ w ∈ S, n v - v.ord (a w) < (P : ℤ) := by
     intro v hv w hw
     have h1 : (n v - v.ord (a w)).toNat

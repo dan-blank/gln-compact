@@ -239,9 +239,6 @@ theorem solution
     have : ((ν (ν.symm y) : ↥(LinearMap.range (SchlessingerFibreProduct.μ V ι C))) : C) = SchlessingerFibreProduct.μ V ι C (ν.symm y) := rfl
     rw [LinearEquiv.apply_symm_apply] at this
     exact this.symm
-  have hνμ : ∀ (z : C ⊗[T'] V) (hz : SchlessingerFibreProduct.μ V ι C z ∈ LinearMap.range (SchlessingerFibreProduct.μ V ι C)), ν.symm ⟨_, hz⟩ = z := by
-    intro z hz
-    apply hμinj; rw [hμν]
 
   have hPdiff : ∀ p : C × C, p ∈ P ↔ p.2 - p.1 ∈ LinearMap.range (SchlessingerFibreProduct.μ V ι C) := by
     intro p

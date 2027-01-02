@@ -33,8 +33,6 @@ lemma res_ne {p : ℕ} (hp : p.Prime) (hpl : p ≠ l) {a b : (Ol l)ˣ} (ha : a ^
     have : u = 1 := Units.ext h
     rwa [mul_inv_eq_one] at this)
   have ru : IsLocalRing.residue (Ol l) u = 1 := by
-    have hb0 : IsLocalRing.residue (Ol l) (b : Ol l) ≠ 0 :=
-      (IsLocalRing.residue_ne_zero_iff_isUnit _).2 b.isUnit
     simp only [u, Units.val_mul, map_mul, e]
     rw [← map_mul, Units.mul_inv, map_one]
   have g1 := mul_geom_sum (u : Ol l) p

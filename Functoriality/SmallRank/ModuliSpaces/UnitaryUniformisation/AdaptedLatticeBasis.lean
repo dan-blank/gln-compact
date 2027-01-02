@@ -686,8 +686,6 @@ theorem adapted_true (h : SelfDual t Λ c) (hc : c ≠ 0) (ht : t ≠ 2) (hfg : 
   have h01 : hermitianProduct₂ (u 0) (c • y 0) = 1 := by
     rw [hermitianProduct_smul_right, huy]
     simp
-  have h10 : hermitianProduct₂ (c • y 0) (u 0) = 1 := by
-    rw [← conj_hermitianProduct₂, h01, map_one]
   have h11 : hermitianProduct₂ (c • y 0) (c • y 0) = 0 := by
     simp [hermitianProduct_smul_left₂, hermitianProduct_smul_right, hyy]
   have h00 := huu 0 0
@@ -699,10 +697,6 @@ theorem adapted_true (h : SelfDual t Λ c) (hc : c ≠ 0) (ht : t ≠ 2) (hfg : 
   have hz : hermitianProduct₂ (u 0) (basisColumn g (Sum.inr 1)) = 0 := by
     rw [hB0, hermitianProduct_smul_left₂, gram hg]
     simp [Sfm_apply]
-  have hx' : hermitianProduct₂ (basisColumn g (Sum.inl 1)) (u 0) = 0 := by
-    rw [← conj_hermitianProduct₂, hx, map_zero]
-  have hz' : hermitianProduct₂ (basisColumn g (Sum.inr 1)) (u 0) = 0 := by
-    rw [← conj_hermitianProduct₂, hz, map_zero]
   obtain ⟨g', hg', hcol⟩ := of_gram _ (gram_true h00 h01 h11 hx hz
     (by simp [gram hg, Sfm_apply]) (by simp [gram hg, Sfm_apply]) (by simp [gram hg, Sfm_apply]))
   have c0 : basisColumn g' (Sum.inl 0) = u 0 := by simp [hcol, correctedBasis]

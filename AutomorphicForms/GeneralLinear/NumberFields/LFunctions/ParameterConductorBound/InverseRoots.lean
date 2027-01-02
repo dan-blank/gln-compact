@@ -72,7 +72,6 @@ theorem factor [CompactSpace (WeilGroup.inertia p)] [MeasurableSpace (WeilGroup.
 
 theorem spin (k n : ℕ) (A : Multiset (ℂ × ℕ)) :
     ∫ q, tr k q A * spinChar n q ∂haarOn ⊤ = ps k ((A.filter (·.2 = n)).map Prod.fst) ∧ Continuous (tr k · A) := by
-  have c := continuous_spinChar
   induction A using Multiset.induction_on with
   | empty => simp [tr, ps, continuous_const]
   | cons x A ih =>

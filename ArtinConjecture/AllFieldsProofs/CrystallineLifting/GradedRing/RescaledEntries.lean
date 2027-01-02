@@ -90,8 +90,6 @@ theorem rescale_mul {n : ℕ} {R S : Type} [CommRing R] [CommRing S] (f : R →+
   · simp [hx i l h]
   rcases lt_or_ge j l with h' | h'
   · simp [hy l j h']
-  have a : i.val ≤ l.val := h
-  have b : l.val ≤ j.val := h'
   rw [map_mul, show j.val - i.val = (l.val - i.val) + (j.val - l.val) by omega, pow_add]
   ring
 

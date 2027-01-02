@@ -96,7 +96,6 @@ theorem exists_comp (mu : ∃ ζ : K, IsPrimitiveRoot ζ p) {V : MatRep K.fixing
   let B : ℕ := ∑ σ, (c * μ σ).natAbs + b.natAbs + c.natAbs + ∑ i, (w i).natAbs + (w ⊤).natAbs + 3
   let n : Emb p K → ℤ := c • μ + M • ((B : ℤ) • k)
   have hn : ∀ σ, n σ = c * μ σ + M * (B * k σ) := fun σ => by simp [n]
-  have n0 : ∑ σ, n σ = 0 := by simp [hn, Finset.sum_add_distrib, ← Finset.mul_sum, μ0, k0]
   have small (u : Kˣ) : ‖mono ((B : ℤ) • k) u‖ = 1 := mono_zero_sum (by simp [← Finset.mul_sum, k0]) u
   have npr (u : Kˣ) : ‖mono n u - 1‖ < 1 := by
     rw [Blk.SecAux.mono_add, mono_zsmul, mono_smul]

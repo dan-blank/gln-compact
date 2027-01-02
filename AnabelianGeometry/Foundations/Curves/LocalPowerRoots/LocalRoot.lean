@@ -51,7 +51,6 @@ theorem exists_local_root_of_unit_first_case [IsAlgClosed Ω] {w : M.SpecialFibr
   convert hU using 1
   have hc0' : algebraMap Ω F c0 ≠ 0 := (_root_.map_ne_zero _).2 hc0
   have hq1' : algebraMap Ω F q1 ≠ 0 := (_root_.map_ne_zero _).2 hq1
-  have huk : (t - algebraMap Ω F q2) ^ k ≠ 0 := zpow_ne_zero _ hu
   rw [mul_pow, ← map_pow, hr0, map_div₀, ← zpow_natCast ((t - algebraMap Ω F q2) ^ k), ← zpow_mul,
     mul_comm k]
   field_simp

@@ -46,8 +46,6 @@ theorem key_mat {b : ℕ} (hab : a + 1 = b) (hb : b = j + r - n + 1) (U : QL.Tri
   set P := C * nv Q n r j w with hPdef
   have hinv1 : nv Q n r j w * nv Q n r j (cHat Q r c) = 1 :=
     nv_mul_nv_eq_one_of_add_eq_zero Q h1 h2 h3 h4 h5 ha _ _ (fun i => by simp [w])
-  have hinv2 : nv Q n r j (cHat Q r c) * nv Q n r j w = 1 :=
-    nv_mul_nv_eq_one_of_add_eq_zero Q h1 h2 h3 h4 h5 ha _ _ (fun i => by simp [w])
   have e1 : upperLeftBlockEmbed n (Q.upperLeftEmbedSplit b r (Q.uT (extendByColumn Q hab U c)) * a₁) = C * upperLeftBlockEmbed n (Q.upperLeftEmbedSplit b r (Q.uT (extendByZeroColumn Q hab U)) * a₁) := by
     rw [M2 Q hab (by omega), Matrix.mul_assoc, upperLeftBlockEmbed_mul₃ Q (by omega)]
   have e2 : Q.splitBlockSectionMatrix n r j q.1 q.2.1 q.2.2.1.1 (fun _ => 0) * Q.nZS n r (j - 1) q.2.2.1.2 * C =
@@ -119,10 +117,10 @@ theorem sd_sum (v : Fin r → Q.x.K) (X X' : Fin (j - r) × Fin r → Q.x.K) (yd
   congr 1
   rw [Finset.sum_eq_single ⟨j - 1, by omega⟩, Finset.sum_eq_single ⟨j, h4⟩]
   · rw [if_pos ⟨by show j - 1 + 1 = j; omega, by show j - 1 + 1 = j; omega⟩]
-  · intro b _ hb; rw [if_neg (fun h => hb (Fin.ext (by have := h.1; simp only [Fin.val_mk] at this; show b.val = j; omega)))]
+  · intro b _ hb; rw [if_neg (fun h => hb (Fin.ext (by show b.val = j; omega)))]
   · simp
   · intro b _ hb; refine Finset.sum_eq_zero fun m _ => ?_
-    rw [if_neg (fun h => hb (Fin.ext (by have := h.2; show b.val = j - 1; omega)))]
+    rw [if_neg (fun h => hb (Fin.ext (by show b.val = j - 1; omega)))]
   · simp
 
 theorem psi_eq (v : Fin r → Q.x.K) (X X' : Fin (j - r) × Fin r → Q.x.K) (yd : QL.TYd n r j → Q.x.K)

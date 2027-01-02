@@ -87,7 +87,6 @@ theorem trAt_pre {X Z W : SmallScheme₂} {s : TruncationPiece X} {x : Z ⟶ X} 
     (h : z ≫ x = zx) : FibreTransportAtPoint.TrAt Λ s zx (ζ.comp β zx 0 h) (ζ.comp e zx 0 h) := by
   obtain ⟨v, hv, a, c, ha, hc, hac⟩ := he
   have hv' : (z ≫ v) ≫ s.Y.ι = zx := by rw [Category.assoc, hv, h]
-  have hzv : z ≫ (v ≫ s.Y.ι) = zx := by rw [hv, h]
   refine ⟨z ≫ v, hv', ζ.comp a (z ≫ v) 0 rfl, ζ.comp c zx 0 h, ?_, ?_, ?_⟩
   · rw [assoc0 ζ a (s.res K) rfl hv hv' h, ha]
   · rw [assoc0 ζ c (lc s.t K).ρ h (Category.comp_id x) (Category.comp_id zx) h, hc]

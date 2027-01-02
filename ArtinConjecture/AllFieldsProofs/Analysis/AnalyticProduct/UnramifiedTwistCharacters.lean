@@ -284,9 +284,7 @@ theorem exists_twists_aux (s : Bool) : ∃ θ : ℕ → Chars Kˣ ℂ_[p], Chars
         (Nat.lt_pow_self (n := m) (Fact.out : p.Prime).one_lt).le.trans
           (Nat.le_mul_of_pos_left _ (Nat.factorial_pos q))
       have h2 := Int.self_le_toNat (B σ)
-      have h3 : ((B σ).toNat : ℤ) ≤ (m : ℤ) := by exact_mod_cast hm
       have h4 : (m : ℤ) ≤ ((q.factorial * p ^ m : ℕ) : ℤ) := by exact_mod_cast h1
-      have h5 : (0 : ℤ) ≤ (m : ℤ) := by positivity
       linarith
     filter_upwards [Filter.eventually_all.2 hev] with m hm σ hσ
     exact hm σ hσ

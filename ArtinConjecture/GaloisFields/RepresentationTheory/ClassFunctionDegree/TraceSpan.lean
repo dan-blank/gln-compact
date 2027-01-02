@@ -141,7 +141,6 @@ theorem classDeg_gen (S : Finset ℤˣ) (hS1 : (1 : ℤˣ) ∈ S) (hSm : ∀ a �
   obtain ⟨G, hG, eG⟩ := havg F0 hF0
   set c : ℂ := ((Fintype.card (Equiv.Perm ι) * Fintype.card (ι → S) : ℕ) : ℂ) with hcdef
   have hc : c ≠ 0 := by
-    have h1 : 0 < Fintype.card (Equiv.Perm ι) := Fintype.card_pos
     have h2 : 0 < Fintype.card (ι → S) := Fintype.card_pos_iff.mpr ⟨fun _ => ⟨1, hS1⟩⟩
     simp only [c, ne_eq, Nat.cast_eq_zero]
     positivity

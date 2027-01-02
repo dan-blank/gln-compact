@@ -101,8 +101,7 @@ theorem AddsOn.deep (on : AddsOn σ (Thick fun δ => K.form (δ • γ)) t) (m :
   obtain ⟨A, pA, lip⟩ := exists_proj_res_le r n₀ pc
   obtain ⟨n, pn, de⟩ := (eventually_small R K reg (a := 2⁻¹) (by simp) γ).exists
   have one : Dominated R K reg 1 ((n : ℝ)⁻¹ • γ) := Objects.Dom.mono de (by norm_num)
-  have := imageCostMassFactor_pos; have := cos_wide; have pX := σ.mass_nonneg X
-  let C := 2 * b * imageCostMassFactor ^ 2 * (2 * σ.mass X + 1 + (2 * A * σ.mass X + (2 * σ.mass X + 1)) / cos (7 * π / 16) + 2 * A * σ.mass X) + b * imageCostMassFactor * A * σ.mass X
+  have := imageCostMassFactor_pos; have := cos_wide; let C := 2 * b * imageCostMassFactor ^ 2 * (2 * σ.mass X + 1 + (2 * A * σ.mass X + (2 * σ.mass X + 1)) / cos (7 * π / 16) + 2 * A * σ.mass X) + b * imageCostMassFactor * A * σ.mass X
   have inv := tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ)
   have lim := (((Tendsto.comp x (f := fun p : ℕ => (p : ℝ)⁻¹ * (n : ℝ)⁻¹) (x := atTop) (tendsto_nhdsWithin_iff.2 ⟨by simpa using inv.mul_const _,
     (eventually_gt_atTop 0).mono fun p _ => Set.mem_Ioi.2 (by positivity)⟩)).const_mul (b * imageCostMassFactor * c)).add (inv.const_mul C)).const_add (4 * a * σ.mass X)

@@ -67,12 +67,11 @@ theorem localAsai_eq_exp_bounded : ∃ x : ℝ, |x| ≤ RankinSelbergUnramifiedB
   refine ⟨x1 + x2 / 2, ?_, ?_⟩
   · have t1 := bd_fib_tsum v hq (2 * n + 1 : ℝ) (1 / 2) (by positivity) (by norm_num)
     have t2 := bd_fib_tsum v hq ((2 * n + 1 : ℝ) ^ 2) 1 (by positivity) one_pos
-    have hb1 := dyadicGeometricBound_pos 1 one_pos
     have ha : |x1 + x2 / 2| ≤ |x1| + |x2| / 2 := by
       calc |x1 + x2 / 2| ≤ |x1| + |x2 / 2| := abs_add_le _ _
         _ = |x1| + |x2| / 2 := by rw [abs_div, abs_two]
     unfold RankinSelbergUnramifiedBound
-    unfold dyadicGeometricBound at t1 t2 hb1
+    unfold dyadicGeometricBound at t1 t2
     unfold dyadicGeometricBound
     have : 0 ≤ (2 * n + 1 : ℝ) ^ 2 * (2 * (1 - (2 : ℝ) ^ (-(1 : ℝ)))⁻¹) := by positivity
     linarith

@@ -356,7 +356,6 @@ theorem glue {ι : Type} (V : ι → X.Opens) (cov : ⨆ a, V a = ⊤) (a : ∀ 
       Category.assoc, Category.assoc]
     congr 1
     rw [← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp]
-    have e := hp α β (i β) (i α) _ inf_le_left inf_le_right
     have e' (l) := hp α β l (i β) _ inf_le_left inf_le_right
     have e'' := hp α β (i α) (i β) _ inf_le_left inf_le_right
     refine ProjSpace.specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq R r

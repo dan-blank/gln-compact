@@ -28,7 +28,6 @@ theorem sizes : 10 ≤ L.ℓ ∧ L.ℓ ≤ L.P ∧ L.P ≤ L.ℓ * L.P ∧ L.ℓ
     10 * L.P ^ 3 ≤ L.P ^ 4 ∧ 10 * L.P ^ 4 ≤ L.w ∧ 2⁻¹ < L.u ∧ L.u < L.u' ∧ L.P⁻¹ ≤ 10⁻¹ ∧ L.W = L.w + 3 * L.P ^ 3 := by
   have a := L.large_ℓ.ofNat_le 10
   have b := L.large_P.ofNat_le 10
-  have := L.P_pos
   refine ⟨a, L.ℓ_le_P, by nlinarith, by gcongr; nlinarith, ?_, by rw [pow_succ' _ 3]; gcongr, mod_cast L.pow_le_w 10 4,
     by linarith [L.le_u, L.ε_le], by linarith [L.u_add_le, inv_pos.2 L.ℓ_pos], by gcongr, rfl⟩
   rw [pow_three]; gcongr; exact L.mild 2

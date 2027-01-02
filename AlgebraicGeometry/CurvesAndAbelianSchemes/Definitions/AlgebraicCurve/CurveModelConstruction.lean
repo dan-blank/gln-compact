@@ -1132,11 +1132,6 @@ theorem false_of_liftStruct_cross (S : ValuativeCommSq (gluedToBase K t))
     apply h₁'
     rw [← e₁, Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply, ι₀_mem_range_ιInf_iff]
     exact hn
-  have ht₂ : G₂ (tInvChart K t) ∈ maximalIdeal S.R := by
-    by_contra hn
-    apply h₂'
-    rw [← e₂, Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply, ιInf_mem_range_ι₀_iff]
-    exact hn
 
   let alg := CommRingCat.ofHom (algebraMap S.R S.K)
   have hov : Set.range (Spec.map alg ≫ Spec.map G₁).base ⊆ Set.range (f₀ K t).base := by

@@ -411,7 +411,6 @@ theorem split_par (S : SupercuspidalCorrespondenceExists) (C : TotallyRealAndCMF
   subst t0
   have hg := fun g (h : IsFrob k (ptV k v).P g) => character_frobenius_eq_one S π cc v a e3 e1 aux h
   have : a = trivialIrreducibleWeilCharacter k (ptV k v).P := by
-    have W := LocalCoefficients.wlf.weil
     have hm := hom1 a e3
     have ex : ∀ g ∈ WW k (ptV k v).P, a.1 g = 1 := fun g hW => by
       induction hW using Subgroup.closure_induction with

@@ -361,8 +361,6 @@ theorem schur_product_norm_le_geometricBound {t : Fin (2 * n + 1) → ℂ} {y y'
     refine prod_le_prod₀ (fun _ _ => by positivity) fun i _ => ?_
     rw [← _root_.inv_zpow', ← mul_zpow, ← norm_inv, ← norm_mul]
     exact zpow_le_zpow_left₀ (WhittakerFunctionals.Dom.nonneg ν i) (norm_nonneg _) (h' _ _)
-  have p0 : 0 < SuccWeightProduct μ := by linarith
-  have p0' : 0 < SuccWeightProduct ν := by linarith
   rw [norm_mul, norm_mul]
   refine (mul_le_mul (mul_le_mul a b (norm_nonneg _) (by positivity)) c (norm_nonneg _) (by positivity)).trans ?_
   refine le_of_eq_of_le ?_ (mul_le_mul (mul_le_mul_of_nonneg_left d (by positivity))

@@ -40,7 +40,6 @@ theorem lengthMod_chart_le (hM : IsMarks V univ N ε n h M) {p : ℕ} (good : la
   classical
   have ha : 0 ≤ a := (bound 1).1.trans (bound 1).2
   have hε := error_nonneg hM
-  have hp := log_natCast_nonneg p
   have int (g) : Integrable ((N.cell g).indicator (1 : K → ℝ)) (law.weighted p) :=
     (integrable_const 1).indicator (measurableSet_cell N g)
   have f0 : 0 ≤ V.chart p f := (V.chart p).nonneg hf fun g => (bound g).1

@@ -125,8 +125,6 @@ theorem snd_ne_zero_and_coordinate_sq (p : affine g) (hp : 4 < ‖p.1.1‖) :
     have hxm' : x ^ (2 * g + 1) ≠ 0 := pow_ne_zero _ hx0
     field_simp
     ring
-  have hs0 : coordinate g (p : Points g) ≠ 0 := by
-    intro h; rw [h, zero_pow two_ne_zero] at hs2; exact inv_ne_zero hx0 hs2.symm
   refine ⟨hy, hs2, ?_, ?_⟩
   · rw [inv_pow, hs2, inv_inv]
   · have hroot : rootAtZero g (coordinate g (p : Points g)) = rootAtInfinity g x := by

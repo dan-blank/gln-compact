@@ -527,7 +527,6 @@ theorem frob_cong (v : Over k w) (σ : ClosureValuationRing v.P ≃+* ClosureVal
     change (y : Qb) * g ((s : Zb) : Qb) = ((t : Zb) : Qb) * g (x : Qb)
     rw [← q1, ← q3]; ring
   have hs : (s : Zb) ∉ v.P := s.2
-  have ht : (t : Zb) ∉ v.P := t.2
   have mem : y ^ qw w * s - x * t ^ qw w ∈ v.P := by
     have h1 : (g • (s : Zb)) ^ qw w * (y ^ qw w * s - x * t ^ qw w) =
         t ^ qw w * (s * ((g • x) ^ qw w - x) - x * ((g • (s : Zb)) ^ qw w - s)) := by
@@ -686,8 +685,6 @@ theorem lift_indicator_eq_ite_mem_doubleCosetSet (j : ℕ) (x : UnitarySimilitud
 
 theorem mul_inv_mem_doubleCosetSet_iff_of_central {G : Type*} [Group G] (H : Subgroup G) {z : G} (hz : ∀ h, z * h = h * z) (s x : G) :
     x * z⁻¹ ∈ doubleCosetSet H s ↔ x ∈ doubleCosetSet H (s * z) := by
-  have hz' : ∀ h, z⁻¹ * h = h * z⁻¹ := fun h => by
-    rw [inv_mul_eq_iff_eq_mul, ← mul_assoc, hz, mul_assoc, mul_inv_cancel, mul_one]
   constructor
   · rintro ⟨h₁, h1m, h₂, h2m, e⟩
     exact ⟨h₁, h1m, h₂, h2m, by rw [show x = x * z⁻¹ * z by group, e, ← mul_assoc h₁ s z, mul_central_mul_comm hz (h₁ * s) h₂]⟩

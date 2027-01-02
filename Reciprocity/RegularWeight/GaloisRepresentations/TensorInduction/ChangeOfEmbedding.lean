@@ -761,7 +761,6 @@ theorem wd_false (hLW : SemistableCompatibility.T.WeilDeligneLaws p) (hL : Padic
   have e1 := norm_of _ (ev _ hcp.symm (Or.inr rfl))
   rw [map_pow, RingEquiv.apply_symm_apply] at e0 e1
   rw [ha₁, ← e0] at e1
-  have hA : 0 < ‖c‖ * ‖a₀‖ := mul_pos (norm_pos_iff.2 hc) (norm_pos_iff.2 ha₀)
   have : c * (q * a₀) = q * (c * a₀) := by ring
   rw [this] at e1
   simp only [norm_pow, norm_mul] at e1

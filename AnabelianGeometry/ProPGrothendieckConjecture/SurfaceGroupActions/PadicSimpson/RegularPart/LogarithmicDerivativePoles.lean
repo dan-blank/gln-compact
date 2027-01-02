@@ -87,7 +87,6 @@ theorem exists_valuation_eq_pow_of_pow_le (n : ℕ) : ∀ x ∈ L, x ∈ W → W
     exact ⟨j + 1, by rwa [map_div₀, div_eq_iff vp.ne', ← pow_succ] at f⟩
 variable [CharZero Ω]
 theorem valuation_derivation_le_uniformizer {x : Ω} (o : x ∈ L) (m : x ∈ W) : W.valuation (D x) ≤ W.valuation (D u) := by
-  have vp : 0 < W.valuation u := (Valuation.pos_iff _).2 h.2.1
   have c := h.2.2.1
   obtain ⟨P, z, n⟩ := exists_aeval_eq_zero_and_aeval_derivative_ne_zero (g.ha u h.2.1 c x)
   obtain ⟨j, l⟩ := exists_valuation_pow_le_of_isRationalPlace g h.2.1 c n

@@ -190,7 +190,6 @@ theorem eventually_stage [HasCopies L] (card : Fintype.card σ + 1 = frank n) {�
     rw [← (G.link i d).dir] at has
     exact twist_cancel (G.cross i d).g ▸ lifts 𝕜 (G.cross i d).swap.twisted ⟨Z.g, v⟩ ⟨⟨Z.stable, m⟩, (G.link i d).second, has⟩
   have M0 : 0 < T ^ n := pow_pos (mod_cast T0) _
-  have P0 : (0 : ℝ) < Fintype.card G.P := pos_of_mul_pos_right (lt_of_lt_of_le (by positivity) many) C0'.le
   have left := (onLines_chart (flaw_mem_Icc t K 𝕜 Y.g) η0.le (few Y farY.1) M0 Y.red).sum_simple_le (by rw [dY]; positivity)
     (by rw [ZMod.card, ← Nat.cast_lt (α := ℝ)]; push_cast; grw [Mp, min_le_right]; linarith) G.simple
   grw [meanY, ZMod.card, (div_le_iff₀ p0).2 (show ((T ^ n : ℕ) : ℝ) ≤ η * p by push_cast; grw [Mp, min_le_left]), dY,

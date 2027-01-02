@@ -144,7 +144,6 @@ lemma mul_superdiagonal_eq_add {R : Type} [CommRing R] {N : ℕ} {A B : Matrix (
     · have : j < l := by
         have : j.val < l.val := by
           have h2 : l ≠ j := hl.2
-          have h3 : i.val < l.val := h1
           have h4 : l.val ≠ j.val := fun e => h2 (Fin.ext e)
           omega
         exact this

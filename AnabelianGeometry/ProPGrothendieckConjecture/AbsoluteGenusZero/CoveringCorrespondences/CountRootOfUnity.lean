@@ -53,7 +53,6 @@ theorem s1_mid {k V ι : Type*} [Field k] [CharZero k] [AddCommGroup V] [Module 
     fun a h => by
       obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton.1 h
       rw [map_mul, hΦ, zero_mul]
-  have hρ : ∀ c : k[X], ρ (AdjoinRoot.mk _ c) = aeval (T d) c := fun c => rfl
   let _ : Module K V := Module.compHom V ρ.toRingHom
   have hs : ∀ (c : k[X]) (x : V), (AdjoinRoot.mk _ c : K) • x = aeval (T d) c x := fun c x => rfl
   have : IsScalarTower k K V := ⟨fun a b x => by

@@ -67,7 +67,6 @@ theorem u1_of (_ : B.ST) (sm : H.InertiaFieldSmooth) (dd : GoodReductionTowerFra
   clear D A1 A2
   simp only [SubmonoidClass.coe_pow] at A3
   generalize (Matrix.vandermonde fun i : Fin (j + 1) => (θ ^ N) ^ i.1).det = κ' at A3 e1
-  have q0 : p ^ (n + 1) ≠ 0 := (pow_pos hp.out.pos _).ne'
   have e6 : 1 * ((‖b' ^ p ^ (n + 1)‖ * ‖κ'‖ ^ p ^ (n + 1)) ^ e * (‖θ - 1‖ ^ p ^ (n + 1)) ^ A) = ‖κ‖ ^ p ^ (i + (n + 1)) := by rw [hκ, e1, e5]; ring
   have k0 : 0 < ‖κ ^ p ^ (i + (n + 1))‖ := by rw [norm_pow, hκ]; positivity
   refine ⟨((b' * κ') ^ p ^ (n + 1)) ^ e * ((θ - 1) ^ p ^ (n + 1)) ^ A / κ ^ p ^ (i + (n + 1)), ?_, fun J _ s N' U fv xm xg => ?_⟩
@@ -88,7 +87,6 @@ theorem u1_of (_ : B.ST) (sm : H.InertiaFieldSmooth) (dd : GoodReductionTowerFra
   have Mg : ∀ d ∈ I, X.T.af d (g (n + 1)) ∈ M := fun d o => xM _ (((de (hI ▸ o) _).trans_le (gi _).1).trans r1) (xg _ (by omega) d (hI ▸ o)).1
   have nm : (LevelSubgroupAt τ (n + 1)).Normal := Subgroup.normal_comap _
   have up := tower_fixedField_top_le X.T (LevelSubgroupAt τ (n + 1))
-  have m0 : m ≠ 0 := fun o => by simp [o] at m1
   refine G ((Matrix.of fun a l : Fin (j + 1) => X.T.af ((T ^ N) ^ a.1) (if l = Fin.last j then H (n + 1) else g (n + 1) ^ l.1)).det ^ e * (X.T.af T (g (n + 1)) - g (n + 1)) ^ A) (u1_up M1 hi ?_) ‖κ‖ (n + 1) _ fun a => ⟨?_, hasBoundedLeadingTerm_conjValuation (on (n + 1)) ?_ ?_ ?_ _⟩
   · rw [pow_add, pow_mul]
     refine Submodule.mul_mem_mul (Submodule.pow_mem_pow _ (u1_det fun a l => ?_) e) (M.pow_mem_pow (sub_mem (Mg T TI) (by simpa using Mg 1 I.one_mem)) A)

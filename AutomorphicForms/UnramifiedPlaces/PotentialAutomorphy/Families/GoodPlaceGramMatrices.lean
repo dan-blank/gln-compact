@@ -198,7 +198,6 @@ theorem dim_le {n j : ℕ} (hn : 2 ≤ n) {N : ℝ} {F : Fam n} {Ω ρ} (I : F.I
   set A : ℝ := ((n : ℝ) - 1 / 2) ^ (2 * j) with hA
   set C : ℝ := (n : ℝ) ^ (2 * j) with hC
   have A1 : 1 ≤ A := one_le_pow₀ (by linarith)
-  have C0 : 0 ≤ C := by positivity
   have m := m_mono F.mean I.full (bdd_mul (bdd_const (((d : ℝ) ^ 2 : ℝ) : ℂ)) (bdd_pow (bdd_mul_star bc bc) j))
     (bdd_add (bdd_const (((d : ℝ) ^ 2 * A : ℝ) : ℂ)) (bdd_mul (bdd_const ((4 * C : ℝ) : ℂ)) (bdd_mul_star bρ bρ))) fun w hw => by
       rw [Complex.mul_conj', Complex.mul_conj', ← pow_mul, ← Complex.ofReal_pow, ← Complex.ofReal_pow, ← Complex.ofReal_mul,

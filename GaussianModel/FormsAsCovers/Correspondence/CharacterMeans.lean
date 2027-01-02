@@ -63,7 +63,6 @@ theorem mean_near (le : ∀ v, |b v| ≤ B) (R : ℝ) {ε : ℝ} (e : 0 < ε) : 
     obtain out | inside := lt_or_ge R |Real.log (pnorm v.1) - x|
     · rw [Flow.shift, d _ (by simpa [pos, sub_eq_add_neg] using out), norm_zero]; positivity
     · exact (near _).trans (le_mul_of_one_le_right p (le_max_of_le_right (by linarith)))
-  have q := (abs_nonneg _).trans (le v)
   have w := weight_nonneg v
   rw [← weight, norm_mul, norm_mul, Real.norm_of_nonneg w, Real.norm_eq_abs (b v)]
   grw [this, le]

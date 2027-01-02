@@ -40,7 +40,6 @@ theorem exists_bounded_dual_functionals (K' : Subfield L) (hK'c : IsClosed (K' :
     exact ⟨‖cj‖, norm_nonneg _, fun w => cj.le_opNorm w⟩
   choose C hC0 hC using hcont
   set C0 : ℝ := ∑ j, C j with hyp100
-  have hC0nonneg : 0 ≤ C0 := Finset.sum_nonneg (fun j _ => hC0 j)
   have hCle : ∀ j, C j ≤ C0 := fun j =>
     Finset.single_le_sum (f := C) (fun j _ => hC0 j) (Finset.mem_univ j)
   have hq : 1 < ‖π‖⁻¹ := one_lt_inv_iff₀.mpr ⟨hπ0, hπ1⟩
@@ -96,8 +95,7 @@ theorem exists_bounded_dual_functionals (K' : Subfield L) (hK'c : IsClosed (K' :
     rw [e1, e2, Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply]
     by_cases hij : i = j
     · subst hij; simp [hc0]
-    · have hji : j ≠ i := fun h => hij h.symm
-      simp [hij, hji]
+    · simp [hij]
 
 end
 

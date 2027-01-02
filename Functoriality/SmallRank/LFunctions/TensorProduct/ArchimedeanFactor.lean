@@ -503,7 +503,6 @@ theorem bd_supp (I : In) (hA : GenericClassSegments) (hG : UnitaryCuspSmallCentr
   have e2 := ex_tw kχ (by rw [rank_class_twist (nu_cont _)]; exact cu.pos) e1 hχ
   refine ⟨_, ?_, e2⟩
   have hi'' : (i : ℝ) ≤ p.2 := by exact_mod_cast hi'
-  have hr := abs_nonneg r
   rw [abs_lt] at ht0'; rw [abs_le]
   constructor <;> [linarith [neg_abs_le r]; linarith [le_abs_self r]]
 theorem rk_le_rank {Z : Isob k} {ζ : CF k} (h : ζ ∈ Z) : ζ.rk ≤ rank Z :=

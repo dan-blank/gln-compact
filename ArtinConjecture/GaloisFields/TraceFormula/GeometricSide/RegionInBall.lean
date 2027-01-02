@@ -70,7 +70,6 @@ lemma pt_ball (hpl : ArtinGalois.PW.PlAx) (hb : SatakeBoundAndDual) (T : ArtinGa
   have hn1 : (1 : ℝ) ≤ nm p := by exact_mod_cast (by omega : 1 ≤ nm p)
   have hc := consts_theta_le R
   have hϑ : 0 < th R := by unfold th; positivity
-  have hc0 : 0 ≤ (⟨R, 0, 0⟩ : Consts).ϑ := by unfold Consts.ϑ; positivity
   have hterm : ∀ (ρ : (base T).Form) (u : ℂ), (base T).rank ρ ≤ R → -(th R / 8) < u.re →
       ‖sh ((W0 T Tw n gc).dat ρ) u p‖ ≤ max K₀ 0 * (nm p : ℝ) ^ (-(⟨R, 0, 0⟩ : Consts).ϑ / 2) := by
     intro ρ u hρ hu

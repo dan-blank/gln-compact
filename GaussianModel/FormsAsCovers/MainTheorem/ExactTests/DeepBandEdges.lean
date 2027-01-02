@@ -31,7 +31,7 @@ theorem eventually_tail {Φ} (s : Sound q (wider F) Z τ V W D π K) (pt : Point
     (h : ∀ j, j ≤ l j ∧ ξ j ∈ (wider F).polys ∧ ξ j ∈ shallow Y F.z W (2 * l j + 4) ∧ IsStep (wider F) Z W D π B (l j) (ξ j)) (pε : 0 < ε) :
     ∀ᶠ I : ℕ in atTop, ∀ᶠ T in F.theories, ∀ t, IsLong F τ W D (fun _ : Unit => Z.1) K T t →
       ∀ᶠ j in atTop, NormOn T (T.LiesOn (W - (l j : ℝ) • F.z)) (ξ j + π.upto D (2 * l j + 5) - π.upto D I) (ε * t) := by
-  have := local_to_sheaf_const_pos (wider F); have band := s.band
+  have band := s.band
   let b (i : ℕ) : ℝ := (i + 2) ^ (q + q) * (|K| * (2 * fee (wider F) + 2))
   have sum : Summable fun i => |π.c i| * b i := by simpa only [mul_assoc] using (s.summable (q + q)).mul_right (|K| * (2 * fee (wider F) + 2))
   obtain ⟨A, first⟩ := sum.vanishing (Iic_mem_nhds (show 0 < ε / 3 by positivity))

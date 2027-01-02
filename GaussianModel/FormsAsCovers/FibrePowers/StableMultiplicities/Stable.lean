@@ -77,7 +77,6 @@ theorem controls (s0 : 0 < s) (e0 : 0 < ε) (e1 : ε ≤ 1 / 2) (m : Systems k �
 theorem exists_controls (s0 : 0 < s) (e0 : 0 < ε) (e1 : ε ≤ 1 / 2) : ∃ δ > 0, ∀ Z, 𝓣.Small 𝒰 δ Z → ∃ Y, 𝓣.Negligible 𝒰 Y ∧
     ∀ M κ', 𝓣.Sharp 𝒰 W Y M κ' → ∀ᶠ n in 𝒰, Controls k ε (κ' n / κ n) ((S * φ.along s W) n) ((M * Z) n) := by
   have neg := g.negligible
-  have sD : 0 < (s : ℝ) ^ D := by positivity
   obtain ⟨r, r0 : 0 < r, near⟩ := (eventually_mem_nhdsWithin.and
     ((tendsto_add_rpow s0 D).eventually_lt_const (lt_add_of_pos_right _ (show 0 < ε ^ 2 / 2 * (s : ℝ) ^ D by positivity)))).exists
   refine (w.big (ε := ε ^ 6 / 4) (by positivity) r0).imp fun δ => .imp_right fun h Z z => ?_

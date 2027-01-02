@@ -47,8 +47,6 @@ theorem hA_gen (X : Fin (j - r) × Fin r → Q.x.K) (yd : QL.TYd n r j → Q.x.K
         vecMulVec (ev n (j - 1)) (extendByZeroFin n (fun c => X (⟨j - 1 - r, by omega⟩, c))) +
         vecMulVec (Q.splitBlockSectionMatrix n r j X yd yk (fun _ => 0) *ᵥ ev n (j - 1)) (tE n j s) +
         vecMulVec (ev n (j - 1)) (tE n j u) := by
-  have H' := H
-  obtain ⟨h2r, hrj, hjn, hl⟩ := H'
   have hsub : ∀ a : ℕ, a - r - (j - r) = a - j := fun a => by omega
   ext i c
   simp only [Matrix.sub_apply, Matrix.add_apply, vecMulVec_apply, Pi.sub_apply, mulVec_ev_apply,

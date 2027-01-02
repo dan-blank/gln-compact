@@ -18,7 +18,6 @@ theorem excess_sq_le {A : ℝ} (hA : 0 < A) (t : ℝ) : max (|t| - A) 0 ^ 2 ≤ 
   have e : t ^ 4 = |t| ^ 2 * |t| ^ 2 := by rw [sq_abs]; ring
   rcases le_total (|t| - A) 0 with h | h
   · rw [max_eq_right h]
-    have : (0 : ℝ) ≤ t ^ 4 := by positivity
     nlinarith
   · rw [max_eq_left h, e]
     have h₁ : (|t| - A) ^ 2 ≤ |t| ^ 2 := pow_le_pow_left₀ h (by linarith) 2

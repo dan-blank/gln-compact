@@ -107,7 +107,7 @@ theorem grp : ∀ U ∈ [princ v n m, lastRowCongruence v n m, lastColumnCongrue
 
 theorem row : 1 ≤ vol (lastRowCongruence v n m) * q v ^ (n * m) := by
   have := vol_row (v := v) (m := m) (fun i : Fin n => i.val + 1 = n) (N := 1)
-    (Finite.card_le_one_iff_subsingleton.2 ⟨fun a b => Subtype.ext (Fin.ext (by have := a.2; have := b.2; omega))⟩)
+    (Finite.card_le_one_iff_subsingleton.2 ⟨fun a b => Subtype.ext (Fin.ext (by omega))⟩)
   rwa [one_mul] at this
 
 theorem eq_jFin {y : G ℚ n} (h : glInfiniteComponent y = 1) (h' : ∀ w ≠ v, gv w y = 1) : y = finitePlaceEmbedding v (gv v y) := by

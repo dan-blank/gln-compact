@@ -108,7 +108,6 @@ theorem bound_steps : ∃ D : ℝ, ∀ (n : ℕ) (ψ : BoundedBorelProfile (p :=
     · simpa using h
     · have h₁ : (c.1 μ : ℝ) ≤ ψ.1 μ := by simpa using (hψ μ hμ).1
       have h₂ : ψ.1 μ ≤ p * R := le_trans (by simpa using (hψ μ hμ).2) (mul_le_mul_right (hR μ hμ) _)
-      have h₃ : (ψ.1 μ : ℝ) ≤ p * R := by exact_mod_cast h₂
       rw [mix_notMem _ _ _ (notMem_empty μ), abs_of_nonneg (by linarith)]
       linarith [(c.1 μ).2]
   | succ n ih =>
@@ -162,8 +161,6 @@ theorem tendsto_near {ψ₀ : BoundedBorelProfile (p := p)} (h : ∀ᵐ μ ∂B.
   have null : B.m (⋂ ε > (0 : ℝ), {μ | (ψ₀.1 μ : ℝ) ≤ c.1 μ + ε ∨ (p * c.1 μ : ℝ) ≤ ψ₀.1 μ + ε}) = 0 := by
     refine measure_mono_null (fun μ hμ => ?_) (ae_iff.1 h)
     intro hμ'
-    have h₁ : (c.1 μ : ℝ) < ψ₀.1 μ := hμ'.1
-    have h₂ : (ψ₀.1 μ : ℝ) < p * c.1 μ := by exact_mod_cast hμ'.2
     have h₃ := mem_iInter₂.1 hμ (min ((ψ₀.1 μ : ℝ) - c.1 μ) (p * c.1 μ - ψ₀.1 μ) / 2)
       (half_pos (lt_min (by linarith) (by linarith)))
     rcases h₃ with h₃ | h₃
@@ -188,8 +185,6 @@ theorem bound_near {ψ₀ : BoundedBorelProfile (p := p)} (h₀ : ∀ μ ∈ Ico
       (μ ∉ {μ | (ψ₀.1 μ : ℝ) ≤ c.1 μ + ε ∨ (p * c.1 μ : ℝ) ≤ ψ₀.1 μ + ε} → ψ.1 μ = χ.1 μ) := fun μ hμ => by
     obtain ⟨h₁, h₂⟩ := h₀ μ hμ
     obtain ⟨h₃, h₄⟩ := abs_le.1 (hψ μ hμ)
-    have h₁' : (c.1 μ : ℝ) ≤ ψ₀.1 μ := h₁
-    have h₂' : (ψ₀.1 μ : ℝ) ≤ p * c.1 μ := by exact_mod_cast h₂
     by_cases hh : μ ∈ {μ | p * c.1 μ ≤ ψ.1 μ}
     · have hh' : (p * c.1 μ : ℝ) ≤ ψ.1 μ := by exact_mod_cast hh
       rw [hχ, mix_mem hhi _ _ hh, smul_apply]

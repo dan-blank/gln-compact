@@ -67,8 +67,7 @@ theorem exists_pole_split [NeZero d] (one : 1 ≤ K) : ∃ C > 0, ∀ K' ≥ (0 
     sub_le_iff_le_add'.1 ((le_of_abs_le (abs_size_sub_le (e := .of (Y.all.cen V 1) (of_mem V 1)) d₄ da E)).trans slight)
   have t₁ : 0 ≤ thin (injective Y H) (q + Ω) g E := thin_nonneg ..
   have t₂ : 0 ≤ thin (injective Y H) (q + Ω) g' E := thin_nonneg ..
-  have s₁ := size_nonneg q E; have s₂ := size_nonneg (q + Ω) E
-  have thins : thin (injective Y H) (q + q + Ω + V) g E ≤ cost d 2 * ((1 + cost d 1) * thin (injective Y H) (q + Ω) g E) + (1 + cost d 1) * (B * thin (injective Y H) (q + Ω) g' E) := by
+  have s₁ := size_nonneg q E; have thins : thin (injective Y H) (q + q + Ω + V) g E ≤ cost d 2 * ((1 + cost d 1) * thin (injective Y H) (q + Ω) g E) + (1 + cost d 1) * (B * thin (injective Y H) (q + Ω) g' E) := by
     refine thin_le_of (by positivity) fun s u mem => (loss_add_le (y := .of (Y.all.cen V 1) (of_mem V 1)) d₄ (d₂.of_le n' two)
       (lift (x := 1) m.2.congr (one_le_two.trans two)) s E).trans (add_le_add ?_ (mul_le_mul_of_nonneg_left slight (by positivity)))
     grw [loss_le n' d₂, loss_le_thin u mem, ← le_mul_of_one_le_left t₁ (le_add_of_nonneg_right c₁.le)]
@@ -88,7 +87,6 @@ theorem exists_hodge [NeZero d] (one : 1 ≤ K) : ∃ C > 0, ∀ {H : (convex P)
     ((eventually_gt_atTop (0 : ℝ)).and ((tendsto_id.atTop_mul_const r0).eventually ((IsAmple.polar (A := X.self.all.rich H)).eventually g))).exists.imp fun L k =>
       ⟨k.1, fun p o => Holds.dom (X := X) (k := polar H) ⟨r0, H.2, o.round p nb⟩ k.1.le k.2⟩
   obtain ⟨L, L0, dΩ⟩ := round Ω
-  have κ := cost_twist_constant_pos d (1 + L)
   obtain ⟨δ, δ0, lt⟩ := exists_pos_mul_lt ε0 ((a * C + a + 1) * cost d (1 + L))
   have θ0 := lt_min (ω0 δ δ0) r0
   obtain ⟨k, eff⟩ := (late (big.smul θ0)).exists

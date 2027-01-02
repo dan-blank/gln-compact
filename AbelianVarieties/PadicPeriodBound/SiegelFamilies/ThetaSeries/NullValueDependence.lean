@@ -134,7 +134,6 @@ theorem dep_C (hS : Stk) (hT : TrnRow) (g : ℕ) : ∃ (e : ℕ) (Q : MP (Fin (d
     obtain ⟨C, c1, hC⟩ := norm_thetaSeries_le_mul_pow g
     exact ⟨C * H ^ g, by positivity, fun Ω x => hC H Ω x hH⟩
   set ρ := Real.exp (-(Real.pi * y / 16)) with hρ
-  have ρ0 : 0 < ρ := Real.exp_pos _
   have ρ1 : ρ < 1 := by rw [hρ, Real.exp_lt_one_iff, neg_lt_zero]; positivity
   obtain ⟨c, hc⟩ := exists_pow_lt_of_lt_one (by positivity : 0 < 1 / B) ρ1
   rw [lt_div_iff₀ B0] at hc

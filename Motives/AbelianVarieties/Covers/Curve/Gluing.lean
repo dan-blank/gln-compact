@@ -112,8 +112,7 @@ theorem kills_near (o : Over c p v) (pt : 0 < t) (n : 0 ≤ h) (l : h ≤ x) {y 
     (fr : ∀ u ∈ c.stab v, 𝒵.pos u = t → π u = y) {G : 𝒵 → ℝ} (g : Zeros.Within {1}ᶜ G) (lt : ξ < 𝒵'.pos z₀)
     (big : ∀ b, π b = z₀ * y⁻¹ * z₀⁻¹ → h + x * Real.exp t < G b) :
     ∃ δ > 0, Kills c (fun v => ∫ z, G z ∂c.κ v) (lift π h (ball z₀ δ)) v ((x - h) * Real.exp ξ * (c.κ v).real (level 𝒵 t)) := by
-  have nx := n.trans l; have := sub_nonneg.2 l
-  have nd : 0 ≤ (x - h) * Real.exp ξ * (c.κ v).real (level 𝒵 t) := by positivity
+  have nx := n.trans l; have nd : 0 ≤ (x - h) * Real.exp ξ * (c.κ v).real (level 𝒵 t) := by positivity
   have cpt {K : Set 𝒵'} (k : IsCompact K) := π.isProperMap.isCompact_preimage k
   have opn {K : Set 𝒵'} (k : IsOpen K) : IsOpen (π ⁻¹' K) := k.preimage π.hom.continuous
   have e₁ {a} (e : π a = 1) : 𝒵.exp a = 1 := by rw [← π.exp_hom, e, 𝒵'.exp_one]

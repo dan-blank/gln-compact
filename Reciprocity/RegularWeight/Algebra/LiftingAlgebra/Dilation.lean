@@ -176,8 +176,6 @@ theorem exists_dom {S A : Type} [CommRing S] [IsDomain S] [IsIntegrallyClosed S]
       exact (CompatibilityTheory.isIntegral_algebraMap_iff (B := integralClosure S M) Subtype.val_injective).1 this⟩
     exact Algebra.IsIntegral.finite
   let ι : A →+* C := f.codRestrict C hmem
-  have hι : ∀ a, ((ι a : C) : integralClosure S M) = f a := fun _ => rfl
-  have hcomap : ∀ s, ((algebraMap S C s : C) : integralClosure S M) = algebraMap S _ s := fun _ => rfl
   refine ⟨C, inferInstance, inferInstance, inferInstance, ι, Pb.comap (algebraMap C _), ?_, hfin,
     Ideal.comap_isPrime _ _, ?_, ?_, fun s => Subtype.ext (hf s), ?_⟩
   · intro x y h

@@ -102,7 +102,6 @@ theorem eq_one_of_mem_fineLocalSet_of_pow_eq_one (odd : p ≠ 2) {B : Blk n M K}
   have bl1 : bl B v A.val = 1 := by
     by_cases hB : v ∈ B.V
     · have p0 : (p : v.adicCompletion K) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-      have pv : Valued.v (p : v.adicCompletion K) ≠ 0 := by simpa using p0
       let t : Matrix (Fin M) (Fin M) (v.adicCompletionIntegers K) := Matrix.of fun i j => ⟨(bl B v A.val - 1) i j / p, by
         rw [IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers, map_div₀]
         exact div_le_one_of_le₀ (blk hB i j) zero_le⟩

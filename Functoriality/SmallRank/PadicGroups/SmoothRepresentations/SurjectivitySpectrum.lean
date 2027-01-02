@@ -88,7 +88,6 @@ theorem integral_aL_adjoint {k f f' : G → ℂ} (k1 : Continuous k) (k2 : HasCo
     ∫ x, aL μ k f x * starRingEnd ℂ (f' x) ∂μ =
       ∫ x, f x * starRingEnd ℂ (aL μ (fun y => starRingEnd ℂ (k y⁻¹)) f' x) ∂μ := by
   simp only [aL, ← integral_mul_const, ← integral_conj, ← integral_const_mul, map_mul, Complex.conj_conj]
-  have c : Continuous (starRingEnd ℂ) := Complex.continuous_conj
   rw [integral_integral_swap_of_hasCompactSupport (by unfold Function.uncurry; fun_prop)
     (HasCompactSupport.intro (f2'.prod k2) fun p hp => by
       by_contra z

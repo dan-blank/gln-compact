@@ -18,11 +18,6 @@ theorem exists_pair_mem_of_sum_eq_zero (φ : E → I) (hφ : Function.Surjective
     (h3 : ∀ w : E → ℤ_[p], ∑ e, w e = 0 → ∃ u, (u, w) ∈ S) :
     ∀ r : I → ℤ_[p], ∑ i, r i = 0 → ∃ w, (r, w) ∈ S := by
   intro r hr
-  have hdet : ∀ u u' w, (u, w) ∈ S → (u', w) ∈ S → u = u' := by
-    intro u u' w hu hu'
-    funext i
-    obtain ⟨e, rfl⟩ := hφ i
-    rw [(h2 _ _ hu e).2, (h2 _ _ hu' e).2]
   by_cases hE : ∃ e e' : E, e ≠ e'
   ·
     have hab : ∀ e, a e * b e = 1 := by

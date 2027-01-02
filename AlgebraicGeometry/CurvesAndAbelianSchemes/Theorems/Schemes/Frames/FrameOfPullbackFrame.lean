@@ -105,7 +105,6 @@ namespace FrameSpecSol
 variable {X : Scheme.{u}}
 
 theorem res_top (M : X.Modules) (m : Γ(M, ⊤)) : res M m ⊤ = m := by
-  have : (homOfLE (le_top : (⊤ : X.Opens) ≤ ⊤)) = 𝟙 _ := rfl
   simp [res]
 
 theorem IsFrame.of_openImmersion {Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenImmersion j] (M : X.Modules) (m : Γ(M, ⊤))
@@ -180,7 +179,6 @@ theorem main {X' : Scheme.{u}} (p : X' ⟶ X) (M : X.Modules) (hM : Scheme.Modul
   let pU : (↑(p ⁻¹ᵁ U) : Scheme.{u}) ⟶ ↑U := p ∣_ U
   have hcomm : pU ≫ j = j' ≫ p := morphismRestrict_ι p U
   let z' : ↑(p ⁻¹ᵁ U) := ⟨z, hyU⟩
-  have hjz' : j' z' = z := rfl
 
   let MU : (↑U : Scheme.{u}).Modules := (Scheme.Modules.pullback j).obj M
   let τ : Γ(MU, ⊤) := eU.inv.app ⊤ (show Γ((SheafOfModules.unit (↑U : Scheme.{u}).ringCatSheaf :

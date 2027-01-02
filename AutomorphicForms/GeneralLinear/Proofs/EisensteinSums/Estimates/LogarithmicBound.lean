@@ -54,7 +54,6 @@ theorem main : CompactSupportZetaIntegral := by
   set ν := Measure.pi fun _ : ι => muM μ n n with hν
   have hKf : ν K < ⊤ := hKc.measure_lt_top
   have hP0 : 0 ≤ ∏ i, P i := Finset.prod_nonneg fun i _ => (norm_nonneg _).trans (hP i 0)
-  have hS0 : 0 ≤ ∑ i, B i := Finset.sum_nonneg fun i _ => hB0 i
   obtain ⟨C, hC⟩ := fin ((∏ i, P i) * M * Real.exp ((∑ i, B i) * (((n : ℝ) + 1) / 2)) * ν.real K) (∑ i, B i)
     (by positivity)
   refine ⟨C, fun s => le_trans ?_ (hC ‖s‖ (norm_nonneg _))⟩

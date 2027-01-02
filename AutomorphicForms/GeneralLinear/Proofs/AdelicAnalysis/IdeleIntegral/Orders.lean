@@ -51,8 +51,7 @@ theorem ord (hb : AdeleComponentProperties k) (hq : ∀ v : Pl k, 2 ≤ q v) (a 
     apply hv
     have e := nrm_mul_inv a v
     have h0 : ‖pv v a.val‖ = 1 := by
-      have := norm_nonneg (pv v a.val); have := norm_nonneg (pv v (a⁻¹).val)
-      exact le_antisymm h1 (by nlinarith)
+      have := norm_nonneg (pv v a.val); exact le_antisymm h1 (by nlinarith)
     rw [hJ v] at h0
     have := zpow_right_injective₀ (by linarith [hq v] : (0:ℝ) < q v) (by linarith [hq v] : q v ≠ 1)
       (h0.trans (zpow_zero _).symm)

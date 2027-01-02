@@ -86,7 +86,7 @@ theorem xDer3_of_K (hPt : IntegrandPointwiseDifferentiable) (hC : ArtinGalois.Au
   by_cases ht : slice g _ r (Φa * Φf) M t = 0
   · rw [ht]; exact continuous_const
   · have hM : ((0 : ℕ) : ℝ) ≤ M := by
-      have := le_of_max_le_right hM₀; push_cast; linarith
+      push_cast; linarith
     exact (hκ κ hκ' l Φa hA M h1 h2 0 hM Φf B Lv y hB hinv hS r hr t ht [] le_rfl).1
 
 end ArtinGaloisProofs.SliceDerivativeRegularity

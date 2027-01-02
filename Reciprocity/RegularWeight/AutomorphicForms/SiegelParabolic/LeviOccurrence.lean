@@ -43,7 +43,6 @@ theorem occurs_iff_limit_nonvanishing (hFib : T.FibreTowerFinite) (hExt : T.ExtP
     exact_mod_cast this
 theorem exponent_strictAnti {V : Type} (m : ℕ) (v : V × Bool) : StrictAnti (exG (V := V) (m := m) (.inl ()) v) := by
   intro i j hij
-  have : i.val < j.val := hij
   simp only [exG]
   split_ifs <;> omega
 section
@@ -431,7 +430,6 @@ theorem exponent_antitone {V : Type} (m : ℕ) (b : IxG V m) (v : V × Bool) : A
   rcases b with _ | x | x
   · exact (DiagonalOccurrence.exponent_strictAnti m v).antitone
   · intro i j hij
-    have : i.val ≤ j.val := hij
     simp only [exG]
     split_ifs with h1 h2 <;> first | omega | exact absurd ⟨h1.1, by omega⟩ h2
   · intro i j _

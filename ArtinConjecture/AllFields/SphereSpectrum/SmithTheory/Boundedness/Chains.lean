@@ -81,7 +81,6 @@ theorem bdd (char : (p : R) = 0) {φ : Γ₀ →* Γ₀} (E : Ext p Γ φ) (T : 
     (sub : ∀ s, s ≠ [] → ∀ f, f ∈ Φ.sub s ↔ f ∈ 𝒮 ∧ ∀ a q, f a q ≠ 0 → pt a q ∈ 𝒰 s) (null : ∀ s, ∀ f ∈ Φ.null s, f = 0)
     {π u} (hπ : ∀ i, E.g • i = π i) (hu : ∀ f, mv E.g f = u f) : Bdd (Φ.map Φ π u) b := by
   obtain rfl := funext hπ; obtain rfl := funext hu
-  have act' (γ) := (funext (act γ)).symm
   have im : Φ.IsMap Φ φ (E.g • ·) (mv E.g) := ⟨fun γ i => by simp only [← act, ← mul_smul, E.conj], fun _ _ => ⟨by simp, by simp⟩,
     fun γ _ _ f _ => by simp only [← ρ, ← Module.End.mul_apply, ← map_mul, E.conj], fun s ne f m => by
       rw [sub _ (by simpa)] at m ⊢

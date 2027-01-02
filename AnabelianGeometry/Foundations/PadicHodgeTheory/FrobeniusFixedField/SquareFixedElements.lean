@@ -98,7 +98,6 @@ theorem exists_eq_padic_add_padic_mul_of_fixed {D : HilbertFormsHodgeTate.BmaxPe
       obtain ⟨α, hα⟩ := hpq c₂ d₀ hc₂k hd₀k hc₂R hd₀R hc₂φ hd₀φ
       obtain ⟨β, hβ⟩ := hpq d₀ d₀ hd₀k hd₀k hd₀R hd₀R hd₀φ hd₀φ
       have hβ0 : algebraMap ℚ_[l] ℂ_[l] β ≠ 0 := by rw [← hβ]; exact mul_ne_zero hd₀0 hd₀0
-      have hβ0' : β ≠ 0 := fun h => hβ0 (by rw [h, map_zero])
       refine ⟨a₁ / 2, α / (2 * β), ?_⟩
       have hc₂v : c₂ = algebraMap ℚ_[l] ℂ_[l] α / algebraMap ℚ_[l] ℂ_[l] β * d₀ := by
         rw [← hα, ← hβ]; field_simp

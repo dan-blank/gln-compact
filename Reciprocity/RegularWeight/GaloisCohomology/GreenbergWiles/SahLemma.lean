@@ -1098,7 +1098,6 @@ theorem mem_II_of_recL_mem_OU (P : Ideal Zb) (hP : P.IsMaximal) (w : (xP E P hP)
     (h : weilReciprocityMap (xP E P hP) w ∈ CompletionUnits (IsPerfectModEll.ptK E P hP)) : (w : G) ∈ LocalInertiaGroup E.K P := by
   have e := ord_weilReciprocityMap ClassFieldsTheory.classFieldTheory_of_reciprocity (xP E P hP) w
   have h0 : od (weilReciprocityMap (xP E P hP) w) = 0 := h
-  have e2 : -deg (xP E P hP).k (xP E P hP).P (w : G) = 0 := e.symm.trans h0
   have h2 := isDeg_deg w.2
   rw [show deg (xP E P hP).k (xP E P hP).P (w : G) = 0 by omega] at h2
   exact isDeg_zero.1 h2

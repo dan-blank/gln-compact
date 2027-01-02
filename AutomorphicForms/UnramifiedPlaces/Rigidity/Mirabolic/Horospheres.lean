@@ -55,8 +55,6 @@ theorem horo (hil : HilbertPeterssonConvolutionStatement) (mira : MirabolicUnfol
     push_cast
     nlinarith
   obtain ⟨M₀, hM₀, hs, hs'⟩ := hd.small hσ
-  have hV : 0 ≤ (slabMeasure r).real Set.univ := measureReal_nonneg
-  have hV' : 0 ≤ (slabMeasure (r + 1)).real Set.univ := measureReal_nonneg
   have hκ' : 0 < κ⁻¹ := inv_pos.2 hκ
   obtain ⟨C', hC', hfin⟩ := final C hδ (K := (slabMeasure r).real Set.univ + κ⁻¹ * (slabMeasure (r + 1)).real Set.univ)
     (A := κ⁻¹ * (C * (2 * Real.exp (-ln M₀)) ^ C)) (A' := 3 * (r + 1) / 2 * (slabMeasure r).real Set.univ) (by positivity) (by positivity) (by positivity)

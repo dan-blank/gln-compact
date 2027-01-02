@@ -105,7 +105,6 @@ theorem mk_le {H : ℝ} {f : Nat.Primes → ℝ} (h : HasTotalWeightAtMost H fun
   nlinarith [Real.log_two_gt_d9, sq_nonneg (f q)]
 theorem ex_le {𝒬 : Finset Nat.Primes} {k : Type} [Fintype k] [Nonempty k] {f g : Nat.Primes → k → ℝ} {φ : Nat.Primes → ℝ} {c : ℝ} (n : (0 : ℝ) < 𝒬.card)
     (h : ∀ q ∈ 𝒬, ∀ a, f q a ≤ g q a + φ q) (s : ∑ q ∈ 𝒬, φ q ≤ c * 𝒬.card) : MeanOverPrimesAndTests 𝒬 f ≤ MeanOverPrimesAndTests 𝒬 g + c := by
-  have k0 : (0 : ℝ) < card k := Nat.cast_pos.2 card_pos
   have := Finset.sum_le_sum fun q l => Finset.sum_le_sum fun a (_ : a ∈ Finset.univ) => h q l a
   simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Finset.mul_sum] at this
   rw [MeanOverPrimesAndTests, MeanOverPrimesAndTests, div_add' _ _ _ (by positivity)]

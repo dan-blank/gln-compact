@@ -554,7 +554,6 @@ theorem _root_.UnitaryConverseTheorem.Prop44.fam {P : Type} [TopologicalSpace P]
   refine ⟨Θ, G, h1, h7, fun Λ p hΛ hp => ⟨fun θ hθ x₂ => h2 θ hθ x₂ p, fun ζ hζ => ?_, ?_,
     fun θ hθ => ?_, fun θ hθ x₁ => h6 θ hθ x₁ p⟩⟩
   · refine (h3 Λ p hΛ hp ζ hζ).trans ?_
-    have : 0 ≤ Λ ^ M := by positivity
     exact mul_le_mul (by gcongr; exact le_abs_self _) (rpow_mul_rpow_neg_add_le_two_mul_inv_sq hN hε hb hς) (by positivity)
       (by positivity)
   · obtain ⟨B, hB1, hB2⟩ := h4 Λ p hΛ hp
@@ -709,7 +708,6 @@ theorem step1 : StStep1 := by
     · simpa only [if_pos h0] using (hF _ p (le_max_left _ _) (le_max_right _ _)).smooth 1 h0 x₂
     · simp only [if_neg h0]; exact contDiff_const
   · refine ((hF Λ p hΛ hp).split ζ hζ).trans ?_
-    have hΛM : 0 ≤ Λ ^ M := by positivity
     rw [add_mul, add_mul]
     refine add_le_add ?_ ?_
     · calc _ = 2 * |C| * Λ ^ M * (nrm D ^ 2)⁻¹ := by ring
@@ -873,7 +871,6 @@ theorem cmp_levels (hK : 1 ≤ K) (hC₀ : 1 ≤ C₀) (hC₃ : 1 ≤ C₃) (hε
   obtain ⟨C₁, hC₁, hsm⟩ := exists_small_nat S
   set d := Module.finrank ℚ F
   set q : ℝ := (Fintype.card (GIx F n) : ℝ) with hq
-  have hq0 : 0 ≤ q := Nat.cast_nonneg _
   set c₄ : ℝ := Cb * C₀ * (C₁ * C₃ ^ S.card) with hc₄
   have hc₄0 : 0 ≤ c₄ := by positivity
   refine ⟨Ci * (2 * C * (1 + q * K * c₄) ^ M) * (1 + c₄ ^ K), by positivity,
@@ -911,8 +908,7 @@ theorem cmp_levels (hK : 1 ≤ K) (hC₀ : 1 ≤ C₀) (hC₃ : 1 ≤ C₃) (hε
     rw [Metric.mem_closedBall, dist_eq_norm] at hy
     nlinarith [hx.1]
   set A := C * Λ' ^ M with hA
-  have hA0 : 0 ≤ A := by have : 0 ≤ Λ' := by linarith
-                         positivity
+  have hA0 : 0 ≤ A := by positivity
   have key := hint (Arch F n) (fun y => G (y, x.2) p - G₁ (y, x.2) p) b x₀ h (2 * A * N ^ (2 * b''))
     (2 * A * N⁻¹) t ((b2 _ _).sub (a2 _ _)) hh0 hbh' ht (fun i hi y hy => by
       have hi' : (i : WithTop ℕ∞) ≤ K := by exact_mod_cast hi

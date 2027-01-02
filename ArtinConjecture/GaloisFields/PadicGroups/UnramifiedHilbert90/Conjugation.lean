@@ -45,16 +45,11 @@ theorem sig_sig (z : Q.x.K) : Q.σ (Q.σ z) = z := by
   have hg' : a0 + a1 * Q.σ z + a2 * Q.σ z ^ 2 = 0 := by
     have := congrArg Q.σ hg
     simpa [map_add, map_mul, map_pow, s0, s1, s2] using this
-  have hg'' : a0 + a1 * Q.σ (Q.σ z) + a2 * Q.σ (Q.σ z) ^ 2 = 0 := by
-    have := congrArg Q.σ hg'
-    simpa [map_add, map_mul, map_pow, s0, s1, s2] using this
   have key : (Q.σ z - z) * (a2 * (Q.σ z + z) + a1) = 0 := by linear_combination hg' - hg
   rcases mul_eq_zero.1 key with h | h
   · have : Q.σ z = z := sub_eq_zero.1 h
     rw [this, this]
-  · have key2 : (Q.σ (Q.σ z) - Q.σ z) * (a2 * (Q.σ (Q.σ z) + Q.σ z) + a1) = 0 := by
-      linear_combination hg'' - hg'
-    have h' : a2 * (Q.σ (Q.σ z) + Q.σ z) + a1 = 0 := by
+  · have h' : a2 * (Q.σ (Q.σ z) + Q.σ z) + a1 = 0 := by
       have := congrArg Q.σ h
       simpa [map_add, map_mul, s1, s2] using this
     have h3 : a2 * (Q.σ (Q.σ z) - z) = 0 := by linear_combination h' - h

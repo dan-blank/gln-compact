@@ -123,7 +123,6 @@ theorem key {ι : Type*} (m : Multiset ι) (y : ι → ℝ) (Hx : ι → ℂ →
     · have hQ : ¬ s₀ = c₀ := fun h => hP ((eqc w 0 u).1 h)
       rw [if_neg hP, if_neg hQ]; simp
   rw [Multiset.sum_map_sub, t1, t2, t3]
-  have h := hFord.symm.trans (hordEq.trans hGord)
   omega
 
 end GeneralLinearForms.Proofs₂.EulerProductPoleOrder₃

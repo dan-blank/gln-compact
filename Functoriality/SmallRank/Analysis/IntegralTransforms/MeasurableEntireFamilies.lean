@@ -108,8 +108,7 @@ theorem H_ex (hq : Differentiable ℂ Q) (h1 : Differentiable ℂ A₁) (h0 : Di
       (((h1.const_mul _).sub (h0.const_mul _)).const_mul _), fun s hs => ?_, fun s hs => ?_, fun s a b => ?_⟩
     · rw [(Es s).1 hs |>.2]; exact (e s (.inl hs)).symm
     · rw [(Es s).2 hs]; exact (e s (.inr hs)).symm
-    · have hA0 : 0 ≤ A := (norm_nonneg _).trans (bd0 hA)
-      have b1 := Eb s a b
+    · have b1 := Eb s a b
       have b2 : ‖(c * pr : ℂ)‖ ≤ C * B * B' := Rb
       have b3 := bd0 hA
       have b4 := bd0 hA'

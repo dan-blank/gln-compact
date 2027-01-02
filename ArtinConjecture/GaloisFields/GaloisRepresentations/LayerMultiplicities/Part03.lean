@@ -101,7 +101,6 @@ theorem stepC (hM : ArtinGalois.LocalGlobalCompatibilityInputs.Main) (hRk : Arti
     {E₀' : Fld} [NumberField E₀'] (hFE₀' : F ≤ E₀') (hE₀'l : ArtinGalois.FieldTowers.ALayer F L E₀')
     (hmap : E₀.map ((δ⁻¹ : AbsGaloisRat) : Qb →ₐ[ℚ] Qb) = E₀') (hGE₀' : Gal E₀' = RelativeDecompositionGroup F iu L) :
     Q r A X iu E₀' hFE₀' := by
-  have hS : LocalCorrespondence.LocalDataNonempty := hM.llc.2.1
   intro SE' hSE' hAE' ψ' hψ' w' e' hw'u he' hie'
   obtain ⟨SE'', ψ'', hSE'', hAE'', hψ'', hnn, hC⟩ := hCM a ε r hL F L h hfd hg A hA u E₀ E₀' hFE₀ hFE₀' hE₀l hE₀'l
     (δ⁻¹) (inv_mem hδ) hmap SE₀ hSE₀ hAE₀ ψ₀ hψ₀

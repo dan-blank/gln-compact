@@ -114,7 +114,7 @@ theorem key (α : At (c := c) s M) (m : y ∈ Lo s e) (f : ∀ h, IntegralMapPai
   have l₂ := fun i p => lt i (Finset.mem_union_right x p)
   have d₁ : Disjoint (x' : Set ℕ) (Set.Ico I (2 * I)) := Set.disjoint_left.2 fun i p r => (l₂ i p).not_ge r.1
   have r₁ : ∀ i ∈ (x' : Set ℕ) ∪ Set.Ico I (2 * I), i < 2 * I := fun i p => p.elim (fun p => by have := l₂ i p; omega) (·.2)
-  have m₁ : ∀ i i', CopyShiftRelation x' I i i' → i ∈ (x' : Set ℕ) ∧ i' ∈ Set.Ico I (2 * I) := fun i i' p => ⟨p.1, by have := l₂ i p.1; have := p.2; constructor <;> omega⟩
+  have m₁ : ∀ i i', CopyShiftRelation x' I i i' → i ∈ (x' : Set ℕ) ∧ i' ∈ Set.Ico I (2 * I) := fun i i' p => ⟨p.1, by have := l₂ i p.1; constructor <;> omega⟩
   have g₁ := @shear_mem_good (J := J) (t := t) (F := F) (V := V) (f := f) (u := lu₁) (d := d₁) (lt := r₁) (sub := fun _ p r => Finset.disjoint_left.1 d r p) (m := m₁)
   have g₂ := @shear_mem_good (J := J) (t := t) (F := F) (V := V) (f := f) (u := lu₂) (d := d₁.symm) (lt := fun i p => r₁ i p.symm) (sub := fun i p r => (l₁ i r).not_ge p.1)
     (m := fun _ _ p => (m₁ _ _ p).symm)

@@ -164,7 +164,6 @@ theorem continuous_pairFactor_verticalLine (ax : W.Ax c) {π π' : B.Form} (h : 
   have hs : B.rank (B.star π) ≤ c.R := (ax.a4.star π).2.1.le.trans h
   have hs' : B.rank (B.star π') ≤ c.R := (ax.a4.star π').2.1.le.trans h'
   have hy : σ ≤ c.ϑ / 10 := by unfold Consts.y at hσ'; linarith
-  have hθ := theta_pos c
   unfold TowerWithFamilies.pf
   refine (((continuous_DL_comp ax hs h' _ (by fun_prop) ?_ ?_).mul (continuous_DL_comp ax h hs' _ (by fun_prop) ?_ ?_)).mul
     (continuous_DL_inv_comp ax h h' _ (by fun_prop) ?_)).mul (continuous_DL_inv_comp ax h' h _ (by fun_prop) ?_)

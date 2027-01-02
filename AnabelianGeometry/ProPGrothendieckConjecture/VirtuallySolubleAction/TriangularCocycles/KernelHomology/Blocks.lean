@@ -89,7 +89,6 @@ theorem h4_core (eg : TwoLinesComparison) (ln : LineDenseInHull) (p2 : p ≠ 2) 
   have fx : ∀ f ∈ ContinuousTwistedCocycles (1 : Pt p ψ.ker), ∀ y, f y = ∑ j, ε (ι (α y j)) * f (x j) := fun f m y => by
     simpa only [← (hs 0).2.1, (hs 0).2.2, RingHom.comp_apply] using f1 y _ _ (cc 0) f (by rwa [show (constantCoeff.comp (e 0)).toMonoidHom.comp ω = 1 from MonoidHom.ext (c1 0)])
   have Jv : ∀ a, ∀ c ∈ ContinuousTwistedCocycles (ψ ^ a), ∀ k, (J k).map ε *ᵥ v c = v (c ∘ r k) := fun a c m k => funext fun i => (fx _ (ev a c m).2 (ρ k (x i))).symm
-  have zs : ∀ a, isGroupInvariantSubmodule (ruP p r) (ContinuousTwistedCocycles (ψ ^ a)) := fun a => (coboundaries_cocycles_invariant_and_le (ψ := ψ ^ a) ((IsLocallyConstant.continuous t).pow a) fun k => ⟨(cr k).1, fun y => by simp [(cr k).2]⟩).2.1
   obtain ⟨B, hB⟩ : ∃ B, B = b.sum fun k c => c • (J k).map ε := ⟨_, rfl⟩
   have Bv : ∀ a, ∀ c ∈ ContinuousTwistedCocycles (ψ ^ a), B *ᵥ v c = v (linearCombination ℂ_[p] (ruP p r) b c) := fun a c m => by
     simp only [hB, r_ap, Finsupp.sum, sum_mulVec, smul_mulVec, Jv a c m, map_sum, map_smul]; rfl

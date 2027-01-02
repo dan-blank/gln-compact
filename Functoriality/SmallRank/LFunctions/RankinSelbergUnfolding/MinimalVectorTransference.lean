@@ -180,7 +180,6 @@ theorem up_dd' {ω S : Set (GL (Fin n) (AdeleRingProduct F))} (hω : IsCompact �
   rw [ew] at this
   refine this.trans ?_
   push_cast
-  have B0 : 0 ≤ B' := Finset.sum_nonneg fun _ _ => abs_nonneg _
   calc _ ≤ (N : ℝ) * M * (c' * (B' * Real.exp c * Real.exp (-t i))) := by gcongr; exact b1.trans (by gcongr)
     _ ≤ (N * M * (c' * (B' * Real.exp c)) + 1) * Real.exp (-t i) := by nlinarith [Real.exp_pos (-t i)]
 theorem trans (hn : 0 < n) : ∃ C > (0 : ℝ), ∀ h : GA F (Fin n), dd' h ^ (n - 1) ≤ C * dd h := by

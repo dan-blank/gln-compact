@@ -39,7 +39,6 @@ theorem coneKernel_bd2 (s : ℂ) {Dd : ℕ} (hDd : EvP X (ArtinGaloisProofs.Gind
   obtain ⟨Cd, hCd, bd⟩ := norm_fderiv_dete_le_one_add_norm_pow X hDd hB hBc
   obtain ⟨CT, hCT, bT⟩ := tT_fd X hB hBc
   set F : ℝ := (N.factorial : ℝ) ^ Fintype.card X.Φ
-  have hF : 0 ≤ F := by positivity
   refine ⟨C0 * (‖s‖ * F * Cd + CT), by positivity, fun x hx x' hx' => ?_⟩
   have hxc := hBc hx
   have hdp := ArtinGaloisProofs.z6quo.coneDeterminant_pos_of_mem X hx'

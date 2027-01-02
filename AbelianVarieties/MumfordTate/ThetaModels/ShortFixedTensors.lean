@@ -43,7 +43,6 @@ theorem grBlk_transpose (R : Mat S n) (c : S) : (grBlk R c)ᵀ = grBlk Rᵀ c :=
 theorem gr_ne (x : Fin n) (y : Fin 1) : Fin.castAdd 1 x ≠ Fin.natAdd n y := by
   intro h
   have := congrArg Fin.val h
-  have := x.2
   simp only [Fin.val_castAdd, Fin.val_natAdd] at *
   omega
 

@@ -44,7 +44,6 @@ theorem main : AdelicAnalysis.St_bas → NumberFieldPlaces.St_q1 → AdelicAnaly
     obtain ⟨x, hx, ex⟩ := hmem _ (hβm i)
     obtain ⟨y, hy, ey⟩ := hmem _ (hβm j)
     have cx : conj x ≠ 0 := (_root_.map_ne_zero _).2 (hx0 x hx)
-    have cy : conj y ≠ 0 := (_root_.map_ne_zero _).2 (hx0 y hy)
     have hqc : ((q v : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hq.ne'
     rw [ex, ey] at h
     have h2 : conj y = (q v : ℝ) * conj x := by

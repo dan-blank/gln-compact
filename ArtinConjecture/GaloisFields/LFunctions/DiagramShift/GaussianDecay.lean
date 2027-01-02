@@ -57,14 +57,12 @@ lemma norm_tint_le_prod_bounds (e₁ : ℝ) (a₀ : B.P → ℂ) (med : Fin n �
   have n2 := norm_nonneg (∏ a, srcF W (W.T i ^ e₁) a₀ d ξ α a)
   have n3 := norm_nonneg (∏ l, longLegFactor W lg d ξ α l)
   have n4 := norm_nonneg (∏ k, mediumLegFactor W med d ξ α k)
-  have n5 := norm_nonneg (∏ a, wt W c i (ξ a))
   have n6 := norm_nonneg (W.placewiseMean i 1 (a₀ + ∑ a, sh (chG W (ξ a)) (α a)))
   simp only [norm_mul]
   have k1 : 0 ≤ (Kp ^ m) ^ m := n1.trans h1
   have k2 : 0 ≤ Ks ^ m := n2.trans h2
   have k3 : 0 ≤ Kl ^ r := n3.trans h3
   have k4 : 0 ≤ Km ^ n := n4.trans h4
-  have k5 : 0 ≤ ∏ a, ‖wt W c i (ξ a)‖ := Finset.prod_nonneg fun a _ => norm_nonneg _
   have k6 : 0 ≤ Kb := n6.trans hb
   calc _ ≤ (Kp ^ m) ^ m * Ks ^ m * Kl ^ r * Km ^ n * (∏ a, ‖wt W c i (ξ a)‖) * Kb * 1 := by
         gcongr

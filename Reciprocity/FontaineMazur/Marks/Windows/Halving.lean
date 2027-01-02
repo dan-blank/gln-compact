@@ -270,7 +270,6 @@ theorem iterate : ∃ (c : ℝ≥0) (C : ℕ), ∀ᶠ K : ℕ in atTop, ∀ l > 
       nlinarith [show (0 : ℝ) ≤ l / K ^ 5 by positivity]
     set a : ℝ := len l ^ 2 + 16 * l ^ 2 / K
     set E : ℝ := (c + 1072 : ℝ≥0) * l ^ 2 * K ^ (5 * C + 5)
-    have a_nonneg : 0 ≤ a := by positivity
     have a_le : a ≤ 20 * l ^ 2 := by
       nlinarith [len_le hl, len_nonneg (l := l), div_le_self (a := 16 * (l : ℝ) ^ 2) (by positivity) one]
     have log_le : Real.log (38 * K * 2 ^ 2 ^ j : ℕ) ≤ 38 * K + 2 ^ j * Real.log 2 := by

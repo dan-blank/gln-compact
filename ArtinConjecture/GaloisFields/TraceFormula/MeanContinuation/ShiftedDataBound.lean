@@ -14,7 +14,6 @@ theorem sh_bound {B : Base} (W : TowerWithFamilies B) (π : B.Form) (K θ e : �
   unfold sh
   rw [norm_mul, norm_natCast_cpow_of_pos hpos, Complex.neg_re]
   have h1 : (nm p : ℝ) ^ (-u.re) ≤ (nm p : ℝ) ^ e := Real.rpow_le_rpow_of_exponent_le hq hu
-  have h0 : 0 ≤ (nm p : ℝ) ^ (-u.re) := by positivity
   have hK : 0 ≤ K * (nm p : ℝ) ^ (-θ) := (norm_nonneg _).trans hπ
   calc ‖W.dat π p‖ * (nm p : ℝ) ^ (-u.re) ≤ (K * (nm p : ℝ) ^ (-θ)) * (nm p : ℝ) ^ e := by
         gcongr; exact hoff.trans hπ

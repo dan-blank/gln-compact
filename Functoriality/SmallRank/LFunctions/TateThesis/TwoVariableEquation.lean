@@ -24,7 +24,6 @@ theorem Dec_Phi (Φ : 𝓢(C2, ℂ)) (M : ℕ) : ∃ A, Dec (⇑Φ) M A := by
     _ = _ := by ring
 theorem mellin_snd_decay {D : C2 → ℂ} (hm : Measurable D) {A : ℝ} (hD : Dec D 3 A) (k : ℤ) {v : ℂ} (h1 : -1 < v.re) (h2 : v.re < 1 / 2) :
     TC fun x => ∫ y, D (x, y) * chC k v y := by
-  have A0 : 0 ≤ A := le_trans (by positivity) (hD 0 0)
   have w := wM_int 3 k h1 (by push_cast; linarith)
   have mχ := LocalHarmonicAnalysis.Lr.Z.measurable_chC₂ k v
   refine ⟨?_, A * ∫ y, ‖wM 3 y * chC k v y‖, fun x => ?_⟩
@@ -38,7 +37,6 @@ theorem mellin_snd_decay {D : C2 → ℂ} (hm : Measurable D) {A : ℝ} (hD : De
       calc _ ≤ A * (‖wM 3 x‖ * ‖wM 3 y‖) * ‖chC k v y‖ := by gcongr
         _ = _ := by ring
     rw [integral_const_mul] at b
-    have p : 0 < (1 + ‖x‖) ^ 3 := by positivity
     rw [wM_norm] at b
     calc _ ≤ (A * ((1 + ‖x‖) ^ 3)⁻¹ * ∫ y, ‖wM 3 y * chC k v y‖) * (1 + ‖x‖) ^ 3 := by gcongr
       _ = _ := by field_simp
@@ -63,7 +61,6 @@ theorem partialMellinTransform_tate_condition (Φ : 𝓢(C2, ℂ)) (k : ℤ) {v 
 theorem fubini_fourier_partialMellin_eq_integral (Φ : 𝓢(C2, ℂ)) (k : ℤ) {v : ℂ} (h1 : -1 < v.re) (h2 : v.re < 1 / 2) (x : ℂ) :
     FT (PartialMellinTransform Φ k v) (-x) = ∫ y, Bf (sw Φ) y x * chC k v y := by
   obtain ⟨A, hA⟩ := Dec_Phi Φ 3
-  have A0 : 0 ≤ A := le_trans (by positivity) (hA 0 0)
   have mχ := LocalHarmonicAnalysis.Lr.Z.measurable_chC₂ k v
   have P := (wM_int 3 0 (v := 0) (by simp) (by simp; norm_num)).mul_prod (wM_int 3 k h1 (by push_cast; linarith))
   have pc : Continuous fun z : ℂ => psi (z * -x) := psi_cont.comp (by fun_prop)
@@ -71,7 +68,6 @@ theorem fubini_fourier_partialMellin_eq_integral (Φ : 𝓢(C2, ℂ)) (k : ℤ) 
     refine Integrable.mono' (P.norm.const_mul A) ?_ (.of_forall fun p => ?_)
     · exact (((measurable_schwartz_twoVariable Φ).mul (mχ.comp measurable_snd)).mul (pc.measurable.comp measurable_fst)).aestronglyMeasurable
     · have := hA.le p.1 p.2
-      have c0 : p.1 = 0 ∨ p.1 ≠ 0 := eq_or_ne _ _
       simp only [norm_mul, norm_psi, mul_one]
       have e : ‖chC 0 0 p.1‖ = 1 := by simp [chC]
       rw [e, mul_one]
@@ -153,7 +149,6 @@ theorem Bf_act_Jn_mul_d1_inv {a : ℂ} (ha : a ≠ 0) (Φ : 𝓢(C2, ℂ)) (u v 
   have s := int_scale ha fun z => Φ (z * a⁻¹, u) * psi (z * -v)
   have e2 : ∀ b, a * b * a⁻¹ = b := fun b => by field_simp
   simp only [e2] at s
-  have z2 : ((‖a‖ ^ 2 : ℝ) : ℂ) ≠ 0 := by simpa using ha
   simp only [secondFactorIntegratedOperator_apply, act_ap, J_d1_val ha, e, sw_apply_eq_swap]
   have s3 : ∫ z, Φ (z, u) * psi (z * -(a * v)) = ∫ b, Φ (b, u) * psi (a * b * -v) := by
     refine integral_congr_ae (.of_forall fun z => ?_)

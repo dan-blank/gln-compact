@@ -19,7 +19,6 @@ theorem NH_block_entries {x : EvenUnitaryGroup n A} (hx : x ∈ EvenUnitaryBorel
   have h := radical_mat_of_mem_evenUnipotent hx
   refine ⟨fun i j hij => ?_, fun i j => ?_⟩
   · have := h (.inl i) (.inl j) (by
-      have : (j : ℕ) ≤ i := hij
       show (n : ℤ) - (i : ℕ) ≤ n - (j : ℕ); omega)
     rw [this]; simp [one_apply]
   · have := h (.inr i) (.inl j) (by

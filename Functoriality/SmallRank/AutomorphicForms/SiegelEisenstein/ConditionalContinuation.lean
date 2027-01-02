@@ -365,7 +365,6 @@ theorem scale (ν : Measure (AdelicSiegelRadical E n)) [ν.IsHaarMeasure] : ∃ 
       ENNReal.ofReal (Real.exp (AutomorphicRepresentationsGL.dK E * n ^ 2 * t)) * v := by
   let r : AdelicSiegelRadical E n → SiegelRadicalRealCoordinates E n := rU
   have hr : Continuous r := continuous_siegelRadical_realCoordinates
-  have hW : MeasurableSet (FiniteIntegralSiegelRadical E n) := Wf_open.measurableSet
   let lam := (ν.restrict (FiniteIntegralSiegelRadical E n)).map r
   have hl : ∀ B, MeasurableSet B → lam B = ν (r ⁻¹' B ∩ FiniteIntegralSiegelRadical E n) := fun B hB => by
     rw [Measure.map_apply hr.measurable hB, Measure.restrict_apply (hr.measurable hB)]
@@ -726,7 +725,6 @@ theorem psi_sum (hI : HasIwasawaDecomposition₂ (unitaryDatumH E n)) (hT : StHt
   have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
   have x1 : 1 / 2 ≤ x := by linarith
   have w0 : 0 < μ.real Ω := ENNReal.toReal_pos (Measure.measure_pos_of_mem_nhds μ hΩ1).ne' hΩ.measure_lt_top.ne
-  have cx : 0 < c ^ x := Real.rpow_pos_of_pos c0 x
   refine ⟨(c ^ x * μ.real Ω)⁻¹ * (C.toReal * K), r, by positivity, fun g s => ?_⟩
   have hg : 0 < ht g.1 ^ r := Real.rpow_pos_of_pos (one_pos.trans_le (hT.1 _)) r
   let f : AdelicUnitaryNN E n → ℝ≥0∞ := {y | g⁻¹ * y ∈ Ω}.indicator fun _ => 1

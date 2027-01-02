@@ -13,7 +13,6 @@ theorem exists_val_ne_of_mem_of_not_mem [IsAlgClosed K] (hL : IsFunField K L) {R
     (hy : algebraMap F L y ∈ R'.1) (hy' : algebraMap F L y ∉ R.1) :
     ∃ z : F, ∃ a a' : K, Val R (algebraMap F L z) a ∧ Val R' (algebraMap F L z) a' ∧ a ≠ a' := by
   set Y := algebraMap F L y with hYdef
-  have hY0 : Y ≠ 0 := fun e => hy' (e ▸ R.1.zero_mem)
   have hRy : 1 < R.1.valuation Y := by
     rw [← not_le, R.1.valuation_le_one_iff]; exact hy'
   have hR'y : R'.1.valuation Y ≤ 1 := (R'.1.valuation_le_one_iff _).2 hy

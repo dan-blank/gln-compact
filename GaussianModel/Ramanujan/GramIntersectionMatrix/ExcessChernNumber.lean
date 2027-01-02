@@ -113,7 +113,6 @@ theorem integral_eq (hq : 1 < q) {a b : ℕ} {u v : R} (I : R →ₗ[ℚ] ℚ) (
   simp only [LinearMap.comp_apply] at main norm
   rw [(((l.smul q).twist (r.smul q) r a).mul (r.twist (l.smul q) l b)).2] at main
   rw [((l.fall (r.smul q) a).mul F).2] at norm
-  have := sub_ne_zero.2 hq.ne
   rw [twist_left _ _ _ hq, twist_left _ _ _ hq, norm, ← mul_assoc, main, qBinom_one, geom_sum_eq hq.ne', ← neg_div_neg_eq]
   simp only [eval_fall, eval_C, eval_smul, eval_X, smul_eq_mul, fall_sq _ hq, neg_sub]
   ring

@@ -1073,7 +1073,7 @@ theorem conv (X : Ext ℝ) (se : Sw p e e') (su : Sw p u u') (s : u p.a - u p.b 
 def AdjacentPairsDisjoint (p q : Adj n) : Prop := p.a ≠ q.a ∧ p.a ≠ q.b ∧ p.b ≠ q.a ∧ p.b ≠ q.b
 theorem AdjacentPairsDisjoint.cm {p q : Adj n} (h : AdjacentPairsDisjoint p q) : RotationsCommute p q := fun s t => Units.ext (by
   ext i j
-  have := p.ne; have := q.ne; obtain ⟨_, _, _, _⟩ := h
+  have := p.ne; obtain ⟨_, _, _, _⟩ := h
   rw [Units.val_mul, Units.val_mul, rr_val_eq_rot p, rot_l, rot_r]
   simp only [isRot_rr q t _ _]; grind)
 theorem conv_all (X : Ext ℝ) (A : Set (Adj n)) (k0 : ∀ p, 0 < κ p) (dj : ∀ p ∈ A, ∀ q ∈ A, p ≠ q → AdjacentPairsDisjoint p q)

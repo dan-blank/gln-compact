@@ -76,9 +76,9 @@ theorem bounded_NN_apply (h2 : 2 * r < n) (hrj : r < j) (hL : n < j + r) (hjn : 
   · exact Bd_congr (fun q _ => N_low Q _ _ hrj i c hi) (Bd_const _)
   by_cases hc : c.val < j
   · exact Bd_congr (fun q _ => NN_apply_of_col_lt Q _ _ hrj i c hc) (Bd_const _)
-  have ec : c = ⟨j + (c.val - j), by have := c.isLt; omega⟩ := Fin.ext (by simp only; omega)
+  have ec : c = ⟨j + (c.val - j), by omega⟩ := Fin.ext (by simp only; omega)
   refine Bd_congr (fun q _ => by rw [ec]) ?_
-  exact bounded_NN_upper_right Q S hH h2 hrj hL hjn i (by omega) ⟨c.val - j, by have := c.isLt; omega⟩
+  exact bounded_NN_upper_right Q S hH h2 hrj hL hjn i (by omega) ⟨c.val - j, by omega⟩
 
 theorem bounded_H0_apply (h2 : 2 * r < n) (hrj : r < j) (hL : n < j + r) (hjn : j < n) (i c : Fin n) :
     Bd S (fun q => H0 Q n r j q.1.1 q.1.2.1 q.1.2.2.1 q.1.2.2.2 q.2 i c) := by

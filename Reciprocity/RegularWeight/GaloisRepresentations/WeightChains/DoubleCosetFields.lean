@@ -369,7 +369,6 @@ theorem core (I : PatchingInputRecord L n₀ mC l ι E) {r : ℕ} (b : I.Base r)
     rw [ok.lo.sAr]
     simp only [ReciprocityAssembly.powerSeriesVariableInclusion]
     congr 1
-  have hC : ∀ o : OE E, algebraMap (OE E) b.A.R o = MvPowerSeries.C o := fun o => rfl
   have hσs : ∀ (a : Fin r → ℕ) (i : Fin r), σs b (I.x b e hc) a i =
       MvPowerSeries.X (iσ I.q r i) - MvPowerSeries.C (I.ϖ ^ (I.c + 2) * ((a i : ℕ) : OE E)) := fun a i => rfl
   have hnorm : ∀ (a : Fin r → ℕ) (i : Fin r), ‖((I.ϖ ^ (I.c + 2) * ((a i : ℕ) : OE E) : OE E) : Ql l)‖ < 1 :=

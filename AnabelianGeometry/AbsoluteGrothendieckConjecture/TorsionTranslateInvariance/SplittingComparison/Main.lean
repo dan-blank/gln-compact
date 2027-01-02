@@ -55,7 +55,6 @@ theorem cmp_main : SplittingComparisonReduction p := by
   have hημ : min (min eM eS) (min c μ) ≤ μ := (min_le_right _ _).trans (min_le_right _ _)
   have hd := cs_diff hio hL0 hL1 hη0 hb
   have hs1 := hSys β1 fun a => (hd a).trans ((min_le_left _ _).trans (min_le_right _ _))
-  have hI1 := exponentials_independent_of_sys hFun hio hL1 hr ha hs1
   choose m0 m1 hm1 hm2 using fun q : Fin R × Fin R =>
     hM' q β1 hL1 fun i => (hb i).trans ((min_le_left _ _).trans ((min_le_left _ _).trans (heM' q)))
   let N0 : Matrix (Fin n × Fin R) (Fin n × Fin R) (PowerSeries CC) := fun k l => m0 (k.2, l.2) k.1 l.1

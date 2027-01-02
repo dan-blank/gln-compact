@@ -30,7 +30,6 @@ namespace ApproximatePointInterpolation
 open Classicality
 theorem exG_anti {V : Type} {m : ℕ} (v : V × Bool) : StrictAnti (exG (V := V) (m := m) (.inl ()) v) := by
   intro i i' h
-  have : i.val < i'.val := h
   simp only [exG]
   split <;> omega
 theorem nilpotent_mono_ideal {A Δ : Type} [CommRing A] [Monoid Δ] {I J : Ideal A} (h : I ≤ J) {M : ProfiniteCoefficientModule A Δ} (hM : IsTopologicallyNilpotentOn J M) : IsTopologicallyNilpotentOn I M :=

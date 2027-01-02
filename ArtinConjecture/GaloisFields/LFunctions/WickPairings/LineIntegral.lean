@@ -220,7 +220,6 @@ theorem line_bound (hx : Cx W c i e₂ Kn Kw) (hv : UnshiftedWickData W c i M Y 
       Integrable fun t => w t * g x (u t) * MQ (c.R < ·) x t := fun x hx =>
     ⟨((gcb x hx).mul (mcb _ x hx)).int hw, (((gcb x hx).mul (mcb _ x hx)).int hw).congr
       (Eventually.of_forall fun t => by ring)⟩
-  have hI : 0 ≤ ∫ t, ‖w t‖ := integral_nonneg fun t => norm_nonneg _
   have hterm : ∀ L : List (Tm (Fin r₁ ⊕ Fin r₂)), (∀ x ∈ L, x ∈ T) →
       Integrable (fun t => (L.map fun x => w t * (g x (u t) * MQ (· ≤ c.R) x t) + w t * g x (u t) * MQ (c.R < ·) x t).sum) ∧
       ‖∫ t, (L.map fun x => w t * (g x (u t) * MQ (· ≤ c.R) x t) + w t * g x (u t) * MQ (c.R < ·) x t).sum‖ ≤

@@ -26,7 +26,6 @@ theorem decide_blockIndex_inl_lt_inr (i k : Fin Rank.r) : decide (Rank.r ≤ ((I
 theorem decide_blockIndex_rev_inr_lt_inl (i k : Fin Rank.r) : decide (Rank.r ≤ ((IwahoriModel.VH.ix4 (.inr i) : Fin (2 * Rank.r)).rev : ℕ)) <
     decide (Rank.r ≤ ((IwahoriModel.VH.ix4 (.inl k) : Fin (2 * Rank.r)).rev : ℕ)) := by
   have := k.2
-  have := i.2
   rw [Fin.val_rev, Fin.val_rev, coe_blockIndex_inl, coe_blockIndex_inr, decide_eq_false (by omega), decide_eq_true (by omega)]
   decide
 variable {F : Fld} [NumberField F] [IsCMField F]

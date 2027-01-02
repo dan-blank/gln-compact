@@ -175,7 +175,6 @@ theorem exists_finset_conj_pow_mem_card_le {H : Type} [Group H] (Γ : Subgroup H
       (Nat.mul_le_mul_right _ hT), fun γ hγ hr => ?_⟩
   obtain ⟨x, hx, y, hy, e⟩ := hR _ hr
   obtain ⟨t, ht, x', hx', e'⟩ := h x hx
-  have hc : ∀ k : ℕ, a ^ k * y = y * a ^ k := fun k => ((show Commute a y from hY y hy).pow_left k).eq
   have e2 : γ = t * (x' * y) := by
     have h1 : γ = a ^ n * ((a ^ n)⁻¹ * γ * a ^ n) * (a ^ n)⁻¹ := by group
     rw [h1, e, ← mul_assoc t, ← e']
@@ -281,7 +280,6 @@ theorem bound {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [
       ∀ γ ∈ Γ, γ ∈ P → (a ^ n)⁻¹ * γ * a ^ n ∈ O' * O'⁻¹ → γ ∈ s) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ g, ∑' n : ℕ, ENNReal.ofReal (q ^ n)⁻¹ *
       ∑' γ : Γ, {g | (a ^ n)⁻¹ * g ∈ O'}.indicator (fun _ => (1 : ℝ≥0∞)) (γ.1 * g) ≤ C := by
-  have hq0 : 0 < q := by linarith
   set Qs := O' * O'⁻¹ with hQs
   have hQc : IsCompact Qs := hO'.mul hO'.inv
   have conj : ∀ (n : ℕ) (γ γ0 g : H), (a ^ n)⁻¹ * (γ * g) ∈ O' → (a ^ n)⁻¹ * (γ0 * g) ∈ O' →

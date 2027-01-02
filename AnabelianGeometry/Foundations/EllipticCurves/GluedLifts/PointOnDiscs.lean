@@ -75,7 +75,6 @@ theorem u7a (hAx : AxLemma₄) (hN1 : N1) (hL1 : L1) {E : El P b a ε} {S : Sv P
   have hρ0 : 0 ≤ ρ := le_trans (inv_nonneg.2 (Nat.cast_nonneg l)) P.ul.2.2.1
   have hρ1 : ρ < 1 := P.ul.2.2.2.1
   haveI hU : IsUltrametricDist S.K := S.C.um.1
-  have h1K : ‖(1 : S.K)‖ ≤ 1 := S.C.um.2.2.1
   obtain ⟨-, -, -, -, ⟨c0, hcj, hcr⟩, -, -⟩ := E.ok
   have hxc := X.xp.1
   have hxa := X.xp.2.2

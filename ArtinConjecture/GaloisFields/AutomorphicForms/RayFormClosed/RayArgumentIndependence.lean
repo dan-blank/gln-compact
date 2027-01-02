@@ -18,7 +18,6 @@ lemma term_summable (h1a : T1a) [Nonempty J] {α : Frac J} (hα : Good α) {G : 
   have h2 := ArtinGaloisProofs.ThetaSmoothness.det_R_bound l A
   unfold ArtinGaloisProofs.ThetaSmoothness.term
   rw [norm_mul]
-  have hD : 0 ≤ D := by positivity
   calc ‖α l (Matrix.of G *ᵥ star l) * cexp (-herm (Matrix.of G) l l)‖ *
         ‖(Matrix.of fun i => Matrix.of (A i) *ᵥ star l).det‖
       ≤ ‖α l (Matrix.of G *ᵥ star l) * cexp (-herm (Matrix.of G) l l)‖ * (D * (1 + ‖l‖) ^ Fintype.card J) := by

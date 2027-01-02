@@ -199,10 +199,6 @@ private theorem genT_not_pow (t : M) (htr : Transcendental K t) (a : ↥K⟮t⟯
     intro h0; rw [h0] at hrs
     simp only [map_zero, div_zero] at hrs
     exact ht0 (ha'.trans (by rw [hrs, zero_pow hp.out.ne_zero]))
-  have hr0 : r ≠ 0 := by
-    intro h0
-    rw [h0, zero_pow hp.out.ne_zero, sub_zero, mul_eq_zero] at hinj
-    exact hs0 (pow_eq_zero_iff hp.out.ne_zero |>.mp (hinj.resolve_left X_ne_zero))
   have hdeg : (X * s ^ p).natDegree = (r ^ p : K[X]).natDegree := by
     have := sub_eq_zero.mp hinj; rw [this]
   rw [natDegree_mul X_ne_zero (pow_ne_zero _ hs0), natDegree_X, natDegree_pow,

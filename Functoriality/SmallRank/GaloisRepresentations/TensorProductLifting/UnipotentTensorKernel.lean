@@ -668,7 +668,6 @@ theorem rank_kron_one (Z : Matrix (Fin a) (Fin a) K) : (Z ⊗ₖ (1 : Matrix (Fi
   have h6 : finrank K kz = a - Z.rank := by simp only [kz]; omega
   have h7 : finrank K kk = a * c - (Z ⊗ₖ (1 : Matrix (Fin c) (Fin c) K)).rank := by simp only [kk]; omega
   have h8 : Z.rank ≤ a := by omega
-  have h9 : (Z ⊗ₖ (1 : Matrix (Fin c) (Fin c) K)).rank ≤ a * c := by omega
   rw [h6, h7] at h1
   have h10 := Nat.mul_sub c a Z.rank
   have h11 : c * a = a * c := mul_comm _ _

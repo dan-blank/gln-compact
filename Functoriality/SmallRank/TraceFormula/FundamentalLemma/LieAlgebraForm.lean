@@ -1154,7 +1154,6 @@ theorem exists_xi {q : ℕ} {ϖ : K} (h : IsUnramifiedQuadratic₂ K q ϖ) {P : 
         rw [ex]
     rw [Finset.card_product, hc] at hle
     by_contra hh
-    have : q + 1 ≤ s0.card := not_le.1 hh
     nlinarith
   have n0 : ‖(0 : K)‖ ≤ 1 := by simp
   set z := rep 0 with hz
@@ -1208,7 +1207,6 @@ theorem exists_xi {q : ℕ} {ϖ : K} (h : IsUnramifiedQuadratic₂ K q ϖ) {P : 
     have t1 := (Finset.mem_filter.1 ht).2
     have t0 : t ≠ 0 := by intro e; simp [e] at t1
     have ts0 : star t ≠ 0 := by intro e; rw [star_eq_zero] at e; exact t0 e
-    have ts1 : ‖star t‖ = 1 := by rw [iso, t1]
     have key : ∀ u ∈ s1.filter (fun x => f x = f t), ‖u / t‖ = 1 ∧ ‖u / t - star (u / t)‖ < 1 := by
       intro u hu
       obtain ⟨hu1, hu2⟩ := Finset.mem_filter.1 hu

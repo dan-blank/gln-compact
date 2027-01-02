@@ -43,7 +43,6 @@ lemma summable_singlePlaceLogTerm (h1 : NumberFieldPlaces.St_q1) (f : PlaceExpon
   rw [hn, hQx, hqq, mul_pow]
   have hb' := hb j
   rw [hQt] at hb'
-  have hpx : 0 ≤ (q v ^ (-x)) ^ (j : ℕ) := pow_nonneg (Real.rpow_nonneg hq0.le _) _
   calc ‖f (v, j)‖ * Real.log (q v) * (q v ^ (-x)) ^ (j : ℕ)
       ≤ C * (q v ^ t) ^ (j : ℕ) * Real.log (q v) * (q v ^ (-x)) ^ (j : ℕ) := by
         gcongr

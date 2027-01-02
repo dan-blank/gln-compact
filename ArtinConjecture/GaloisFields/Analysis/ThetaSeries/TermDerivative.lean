@@ -107,7 +107,6 @@ theorem theta_bound (h1a : T1a) (h1b : ThetaDecayAtZero) [Nonempty J] {α : Frac
   rw [hQ, theta_smul, norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hs0]
   have hK1 : c1 ≤ max (max c1 c2) 0 := le_trans (le_max_left _ _) (le_max_left _ _)
   have hK2 : c2 ≤ max (max c1 c2) 0 := le_trans (le_max_right _ _) (le_max_left _ _)
-  have hsp : 0 ≤ s ^ Fintype.card J := by positivity
   split_ifs with h
   · have := hc1 H hH Q' hQ'n r hr h
     calc s ^ Fintype.card J * ‖theta α (r • H) Q'‖ ≤ s ^ Fintype.card J * (c1 * r ^ N) := by gcongr

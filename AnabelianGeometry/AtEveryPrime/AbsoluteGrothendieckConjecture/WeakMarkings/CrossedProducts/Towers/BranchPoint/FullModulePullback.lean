@@ -18,7 +18,6 @@ theorem exists_full_module_pullback_atEveryPrime (h : InAtEveryPrime p) {X Y : C
     ∃ (Mf : ModAtEveryPrime X) (M' : ModAtEveryPrime Y) (z' : PtAtEveryPrime M'), Mf.V = U ∧ M'.V = ⊤ ∧ M'.IsFull ∧ (L0.GaussPoint₂AtEveryPrime.AlgAtEveryPrime z') A' ∧
       ∀ v, Mf.ab v = 0 ↔ M'.ab (π v) = 0 := by
   have hp : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le
     have h2 : 2 ≤ p := X.hyp.1.1
     omega
   obtain ⟨M', hM'V, hf'⟩ := (h.h.ex.2.2.2 Y).1 ⊤ isOpen_univ

@@ -274,8 +274,6 @@ lemma sum_pow_top : ∑ x : ZMod p, x ^ (p - 1) = -1 := by
   simp [Nat.cast_sub hp.one_le]
 
 lemma sum_eval_top (f : (ZMod p)[X]) (hm : f.Monic) (h : f.natDegree = p - 1) : ∑ x : ZMod p, f.eval x = -1 := by
-  have hp := (Fact.out : p.Prime)
-  have e : f = (f - X ^ (p - 1)) + X ^ (p - 1) := by ring
   have d : (f - X ^ (p - 1)).natDegree < p - 1 ∨ f - X ^ (p - 1) = 0 := by
     by_cases z : f - X ^ (p - 1) = 0
     · exact Or.inr z
@@ -444,7 +442,6 @@ theorem gauss_norm {p : ℕ} [Fact p.Prime] [CharZero C] (hp : ‖(p : C)‖ < 1
   have t2 : ‖∑ i ∈ (range p).erase k, π ^ i * d i‖ < r ^ k := by
     refine sum_lt _ _ (pow_pos r0 k) fun i hi => ?_
     have hi' := Finset.mem_erase.1 hi
-    have hip := Finset.mem_range.1 hi'.2
     rw [norm_mul, norm_pow]
     rcases lt_or_gt_of_ne hi'.1 with h | h
     · calc r ^ i * ‖d i‖ ≤ r ^ i * r ^ (p - 1) := by gcongr; exact dlt i h
@@ -540,7 +537,6 @@ theorem stick_sum {p : ℕ} [Fact p.Prime] [CharZero C] (hp : ‖(p : C)‖ < 1)
   have χa : ∀ i x, χ i x = ω x ^ (m - b i) := fun i x => MulChar.pow_apply' _ (by have := b1 i; omega) _
   let ψ : AddChar (ZMod p) C := AddChar.zmodChar p hz.pow_eq_one
   have hψ : ψ.IsPrimitive := AddChar.zmodChar_primitive_of_primitive_root p hz
-  have hnp : ∀ x ∈ A, ‖x‖ ≤ 1 := hA1
   have gs : ∀ χ' : MulChar (ZMod p) C, gaussSum χ' ψ = ∑ y ∈ Ico 1 p, χ' (y : ZMod p) * ζ ^ y := fun χ' => by
     rw [gaussSum, sum_zmod, Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot pp.pos]
     simp only [Nat.cast_zero, MulChar.map_zero, zero_mul, zero_add]
@@ -1482,9 +1478,6 @@ theorem stk : StickelbergerHodgeTateWeights := by
   refine ⟨1, Or.inl rfl, fun l _ j J m s a m0 hlm s2 ha hs P hP hl => ?_⟩
   have pl := (Fact.out : l.Prime)
   have : NeZero m := ⟨m0.ne'⟩
-  have m1 : m ≠ 1 := by
-    rintro rfl
-    exact ha ⟨0, by omega⟩ (Subsingleton.elim _ _)
   have hlnm : ¬ l ∣ m := fun h => by
     have h1 : m ∣ l - 1 := (Nat.modEq_iff_dvd' pl.one_le).1 hlm.symm
     have h2 := Nat.le_of_dvd m0 h

@@ -85,7 +85,6 @@ theorem exists_relation_of_twists (hM : 0 < M) {ι : Type} [Fintype ι] [Decidab
     ring
   have hkey : 0 < keyCount g M := by
     unfold keyCount
-    have := Nat.factorial_pos (M ^ (2 * g))
     positivity
   have hSpos : 1 ≤ S := by
     rw [hS']

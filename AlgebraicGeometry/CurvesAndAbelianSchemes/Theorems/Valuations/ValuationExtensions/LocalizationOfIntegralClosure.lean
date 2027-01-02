@@ -17,11 +17,6 @@ theorem val_le_one_of_isIntegral (O : ValuationSubring E) (O' : ValuationSubring
     rw [map_zero] at hgt
     exact absurd hgt (by simp)
   have hvb0 : O'.valuation b ≠ 0 := (Valuation.ne_zero_iff _).mpr hb0
-  have hn : p.natDegree ≠ 0 := by
-    intro h0
-    have h1 : p = 1 := hpm.natDegree_eq_zero.mp h0
-    rw [h1, Polynomial.eval₂_one] at hpe
-    exact one_ne_zero hpe
   have hrel : ∑ i ∈ Finset.range (p.natDegree + 1),
       algebraMap ↥O F (p.coeff i) * b ^ i = 0 := by
     rw [← Polynomial.eval₂_eq_sum_range]
@@ -117,15 +112,6 @@ theorem exists_rep [Algebra.IsAlgebraic E F] (O : ValuationSubring E) (O' : Valu
   set n := p.natDegree with hndef
   have hvx : O'.valuation x ≤ 1 := (O'.valuation_le_one_iff x).mpr hxO
 
-  have hn0 : n ≠ 0 := by
-    intro h0
-    have hc : p = Polynomial.C (p.coeff 0) := Polynomial.eq_C_of_natDegree_eq_zero h0
-    rw [hc, Polynomial.aeval_C] at hpe
-    have : p.coeff 0 = 0 := by
-      have := (map_eq_zero (algebraMap E F)).mp hpe
-      exact this
-    rw [this, map_zero] at hc
-    exact hp0 hc
 
   have hrel0 : ∑ i ∈ Finset.range (n + 1), algebraMap E F (p.coeff i) * x ^ (i : ℤ) = 0 := by
     have h1 := hpe
@@ -227,13 +213,6 @@ theorem exists_rep [Algebra.IsAlgebraic E F] (O : ValuationSubring E) (O' : Valu
     rw [Algebra.smul_def]
     rfl
 
-  have hTmemW : ∀ j ≤ n, tail A x n j ∈ W := by
-    intro j hj
-    rw [tail]
-    refine Submodule.sum_mem _ fun i hi => ?_
-    have hi' := Finset.mem_Ico.mp hi
-    rw [hsmul (A i) (hAmemO i (Finset.mem_range.mpr hi'.2)) _]
-    refine Submodule.smul_mem _ _ (hgen _ (by omega) (by omega))
 
   have hstab : ∀ j ≤ n, ∀ w ∈ W, tail A x n j * w ∈ W := by
     intro j hj w hw
@@ -284,7 +263,6 @@ theorem exists_rep [Algebra.IsAlgebraic E F] (O : ValuationSubring E) (O' : Valu
     · rw [tail]
       refine Valuation.map_sum_lt _ one_ne_zero fun i hi => ?_
       have hi' := Finset.mem_Ico.mp hi
-      have hnn : (0 : ℤ) ≤ (i : ℤ) - ((k + 1 : ℕ) : ℤ) := by omega
       have hz : x ^ ((i : ℤ) - ((k + 1 : ℕ) : ℤ)) = x ^ (i - (k + 1)) := by
         rw [← zpow_natCast x (i - (k + 1))]
         congr 1

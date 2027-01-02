@@ -833,8 +833,6 @@ theorem chi_const (h : LF F q ϖ) (g : V ≃ₗ[F] V) {T U : Submodule (oF F) V}
   have e2 : chi q U T = - chi q T U := by unfold chi; ring
   have a1 := UnitaryTraceFormula.IntegralClosureIndex.chi_add h (lat_map g hT) (lat_map g hU) hU
   have a2 := UnitaryTraceFormula.IntegralClosureIndex.chi_add h (lat_map g hT) hU hT
-  have a3 := UnitaryTraceFormula.IntegralClosureIndex.chi_add h (lat_map g hT) (lat_map g hU) hT
-  have a4 := UnitaryTraceFormula.IntegralClosureIndex.chi_add h (lat_map g hU) hU hT
   linarith
 
 theorem ix_const_of_lattice (h : LF F q ϖ) (g : V ≃ₗ[F] V) {T U : Submodule (oF F) V} (hT : Lat (F := F) T) (hU : Lat (F := F) U)

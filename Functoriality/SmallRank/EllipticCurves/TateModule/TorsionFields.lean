@@ -523,8 +523,7 @@ lemma conN (hl : 120 < l) (hN : ∀ s : GL (Fin 2) (ZMod l), s.val.det = 1 → �
   have N : ∀ {M S S' : Matrix (Fin 2) (Fin 2) (ZMod l)}, In H M → S * S' = 1 → S.det = 1 → In H (S * M * S') := by
     rintro M S S' ⟨g, a, rfl⟩ e d
     exact ⟨_, hN ⟨S, S', e, mul_eq_one_comm.1 e⟩ d g a, rfl⟩
-  have := nz hl 2; have := nz hl 4; have := nz hl 15; have := nz hl 16
-  have A : ∃ p q r s : ZMod l, r ≠ 0 ∧ In H !![p, q; r, s] := by
+  have := nz hl 2; have := nz hl 4; have := nz hl 15; have A : ∃ p q r s : ZMod l, r ≠ 0 ∧ In H !![p, q; r, s] := by
     have c := In.eta a
     by_cases r0 : h.val 1 0 = 0
     · by_cases q0 : h.val 0 1 = 0

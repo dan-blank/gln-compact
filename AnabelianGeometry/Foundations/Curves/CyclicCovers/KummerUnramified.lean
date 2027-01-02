@@ -38,9 +38,6 @@ theorem kummerUnramified_of (_hkd : KummerCoverDegree) : KummerUnramified := by
   rw [ha] at hft
   have htv0 : V.1.valuation t ≠ 0 := Voc_unif_ne_zero V ht
   have ht0 : t ≠ 0 := fun h => htv0 (by rw [h, Valuation.map_zero])
-  have hmem : ∀ x : F, algebraMap F C.E x ∈ W.1 ↔ x ∈ V.1 := fun x => by
-    unfold FunctionFieldPlaceLiesOver at hW
-    rw [← hW, ValuationSubring.mem_comap]
   set u : F := f * t ^ (-((n : ℤ) * a)) with hu
   have hu1 : V.1.valuation u = 1 := by
     rw [hu, map_mul, map_zpow₀, hft, ← zpow_add₀ htv0, add_neg_cancel, zpow_zero]

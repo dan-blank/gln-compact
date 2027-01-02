@@ -37,7 +37,6 @@ theorem irreducible_map_of_separably_closed_in {F Ω : Type} [Field F] [Field Ω
     Irreducible (f.map (algebraMap F Ω)) := by
   classical
   have nu : ¬ IsUnit (f.map (algebraMap F Ω)) := fun u => hi.not_isUnit ((isUnit_map _).1 u)
-  have n0 : f.map (algebraMap F Ω) ≠ 0 := map_ne_zero hi.ne_zero
   obtain ⟨g, gm, gi, gd⟩ := exists_monic_irreducible_factor _ nu
   obtain ⟨g₀, e⟩ := (mem_lifts _).1 (mem_lifts_of_monic_dvd_separable h hs gm gd)
   have d0 : g₀ ∣ f := by rwa [← e, map_dvd_map'] at gd

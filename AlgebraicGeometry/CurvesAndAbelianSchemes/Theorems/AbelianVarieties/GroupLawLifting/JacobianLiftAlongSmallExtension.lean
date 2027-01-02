@@ -320,7 +320,6 @@ theorem solution
   let qP : pullback f f ⟶ Spec (CommRingCat.of S) := pullback.fst f f ≫ f
   let πP := pullback.fst qP σ
   let πK := pullback.snd qP σ
-  have hσ : Spec.map (CommRingCat.ofHom r) = σ := rfl
 
   have w₁ : (πP ≫ pullback.fst f f) ≫ f = πK ≫ σ := by
     rw [Category.assoc]; exact pullback.condition

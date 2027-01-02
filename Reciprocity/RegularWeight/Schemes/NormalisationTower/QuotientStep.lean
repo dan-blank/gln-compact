@@ -235,8 +235,6 @@ lemma isAffineHom_pM : IsAffineHom (pM h τ ov) := by
   obtain ⟨V, hV, hx, -⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
     (TopologicalSpace.Opens.mem_top x)
   refine ⟨V, hx, hV, ?_⟩
-  have := pM_preimage_eq_opensRange h τ ov ⟨V, hV⟩
-  simp only at this
   have : IsAffine ((cv h τ ov).X ⟨V, hV⟩) := inferInstanceAs (IsAffine (Spec _))
   rw [pM_preimage_eq_opensRange h τ ov ⟨V, hV⟩]; exact isAffineOpen_opensRange (H := (cv h τ ov).map_prop _) _
 

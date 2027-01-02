@@ -196,7 +196,6 @@ theorem iota_comp_structureMap (H : QuotientStepHypotheses) (S : SmallT M) (sK :
   exact congrArg (· ≫ M.f) (pCg S _ _ _ _ _ _ (one_mul _)).symm
 
 theorem eOver (H : QuotientStepHypotheses) (S : SmallT M) (sK : T.sm K) : (eK H S sK).hom ≫ M.f = (dat S sK H.E K).p ≫ M.f := by
-  have e1 : (smallLevelIsoQuotient H S sK K sK (lvK sK)).hom ≫ (eK H S sK).hom = S.e.hom := by simp [eK]
   have e2 : (eK H S sK).hom = (smallLevelIsoQuotient H S sK K sK (lvK sK)).inv ≫ S.e.hom := by simp [eK]
   rw [e2, Category.assoc, ← cancel_epi (smallLevelIsoQuotient H S sK K sK (lvK sK)).hom, Iso.hom_inv_id_assoc]
   have := iota_comp_structureMap H S sK K sK (lvK sK) (good_quotient_datum S sK H.E K (lvK sK)).rt

@@ -164,7 +164,6 @@ theorem kron_lt {n m : ℕ} (f : Fin n → ℕ) (hf : ∀ k, f k < m) : ∑ k, f
     simp only [Fin.val_zero, pow_zero, mul_one]
     rw [pow_succ]
     generalize ∑ k : Fin n, f k.succ * m ^ (k : ℕ) = s at h1 ⊢
-    have : s + 1 ≤ m ^ n := h1
     nlinarith
 
 variable {J : Type} [Fintype J]
@@ -464,7 +463,7 @@ theorem pos_cover (m : ℕ) (o : Bool) (y : Fin (2 * m)) : (∃ a, y = cellBlock
   · cases o
     · right; exact ⟨⟨y.val, h⟩, Fin.ext (by simp [cellBlockPosition, posB])⟩
     · left; exact ⟨⟨y.val, h⟩, Fin.ext (by simp [cellBlockPosition, posB])⟩
-  · have h2 : y.val - m < m := by have := y.2; omega
+  · have h2 : y.val - m < m := by omega
     cases o
     · left; exact ⟨⟨y.val - m, h2⟩, Fin.ext (by simp [cellBlockPosition, posB]; omega)⟩
     · right; exact ⟨⟨y.val - m, h2⟩, Fin.ext (by simp [cellBlockPosition, posB]; omega)⟩
@@ -596,7 +595,7 @@ theorem digits_zero (G : ℤ) (hG : 0 < G) : ∀ (k : ℕ) (a : ℕ → ℤ), (�
     have h0 : a 0 = 0 := by
       have hd : G ∣ a 0 := ⟨-(∑ i ∈ Finset.range k, a (i + 1) * G ^ i), by linarith⟩
       have := ha 0
-      exact Int.eq_zero_of_abs_lt_dvd hd (by have := abs_nonneg (a 0); linarith)
+      exact Int.eq_zero_of_abs_lt_dvd hd (by linarith)
     rw [h0, add_zero] at hs
     have hs' : ∑ i ∈ Finset.range k, a (i + 1) * G ^ i = 0 := by
       rcases mul_eq_zero.1 hs with h | h
@@ -755,7 +754,6 @@ theorem ex_ne {V Emb : Type} [Fintype V] [Fintype Emb] {r ρ m : ℕ} (pl : Emb 
       · rw [if_neg ho] at hk ⊢
         have hs : 0 ≤ ∑ τ ∈ Finset.univ.filter (pl · = v), e τ := Finset.sum_nonneg fun τ hτ => by
           have := hsign rfl τ; rw [(Finset.mem_filter.1 hτ).2, if_neg ho] at this; exact this
-        have hc0 : (0 : ℤ) ≤ ((J.filter (pc · = v)).card : ℤ) := by positivity
         have hs0 : ∑ τ ∈ Finset.univ.filter (pl · = v), e τ = 0 := by linarith
         refine ⟨(Finset.sum_eq_zero_iff_of_nonneg fun τ hτ => ?_).1 hs0, ?_⟩
         · have := hsign rfl τ; rw [(Finset.mem_filter.1 hτ).2, if_neg ho] at this; exact this
@@ -785,13 +783,10 @@ theorem ex_ne {V Emb : Type} [Fintype V] [Fintype Emb] {r ρ m : ℕ} (pl : Emb 
     have hsum := Finset.card_nsmul_le_sum _ _ _ hτ
     rw [nsmul_eq_mul, hemb, Finset.sum_sub_distrib] at hsum
     have hJ := card_filter_le_card_univ_filter pc J v
-    have hI := card_I0 pc o v
-    rw [exists_place_above₆] at hJ hI
+    rw [exists_place_above₆] at hJ
     have hp := hpos v
-    have hI' : (0 : ℤ) ≤ (((Finset.univ.filter fun l => o (pc l)).filter (pc · = v)).card : ℤ) := by positivity
     simp only [FactorExponent]
     push_cast at hJ hsum
-    have hdv : (1 : ℤ) ≤ (dv v : ℤ) := by exact_mod_cast hp
     nlinarith
 theorem ex_bound {V Emb : Type} [Fintype V] [Fintype Emb] {r ρ m : ℕ} (pl : Emb → V) (β : Emb → Fin (2 * m) → ℤ)
     (Ic : Fin r → V → Finset (Fin (2 * m))) (pc : Fin ρ → V) (k : ℕ) (i : Fin r) (e : Emb → ℤ) (J : Finset (Fin ρ))
@@ -806,7 +801,6 @@ theorem ex_bound {V Emb : Type} [Fintype V] [Fintype Emb] {r ρ m : ℕ} (pl : E
       (fun _ _ _ => abs_nonneg _)).trans (Finset.sum_le_sum fun τ _ => ?_))
     refine (abs_sub _ _).trans (add_le_add ((Finset.abs_sum_le_sum_abs _ _).trans ?_) (hbox τ))
     exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun _ _ _ => abs_nonneg _
-  have h0 : (0 : ℤ) ≤ ((J.filter (pc · = v)).card : ℤ) := by positivity
   rw [abs_le] at h1 ⊢
   constructor <;> linarith [h1.1, h1.2]
 end FactorExponentBound

@@ -179,8 +179,6 @@ theorem frobeniusProductMatrix_map_galois_eq {n : ℕ} {E : PField p} {e₀ e₁
     (h1 : (PadicHodge.mσ (PadicHodge.OE E) g).R e₁ = e₁) :
     (XnT E e₀ e₁ h w a k).map (Polynomial.map (PadicHodge.mσ (PadicHodge.OE E) g).B) = XnT E e₀ e₁ h w a k := by
   have hσr : ∀ r, (PadicHodge.mσ (PadicHodge.OE E) g).B (PadicHodge.rB p _ r) = PadicHodge.rB p _ ((PadicHodge.mσ (PadicHodge.OE E) g).R r) := fun r => PadicHodge.Mor.morphism_map_toBmax _ r
-  have ha : ∀ x : PadicHodge.OE E, (PadicHodge.mσ (PadicHodge.OE E) g).B (PadicHodge.rB p _ (PadicHodge.aR p _ x)) = PadicHodge.rB p _ (PadicHodge.aR p _ x) := fun x => by
-    rw [hσr, PadicHodge.Mor.morphism_map_coeff]; rfl
   have hRa : ∀ x : PadicHodge.OE E, (PadicHodge.mσ (PadicHodge.OE E) g).R (PadicHodge.aR p _ x) = PadicHodge.aR p _ x := fun x => by
     rw [PadicHodge.Mor.morphism_map_coeff]; rfl
   let Ψ := Polynomial.mapRingHom (PadicHodge.mσ (PadicHodge.OE E) g).B

@@ -69,7 +69,6 @@ theorem chartChange_values_transfer (M : GaussModel b F) (w : M.SpecialFibrePlac
   obtain ⟨c2, hQ2, hw2⟩ := hQ _ hNa
   have hr1 : b.r c1 ≠ 0 := by
     intro h0
-    have hv := vx1 hw1
     rw [h0] at hw1
     have : w.2.1.valuation (M.red w.1 δ - algebraMap κ _ 0) < 1 := hw1
     rw [map_zero, sub_zero, hδ1] at this

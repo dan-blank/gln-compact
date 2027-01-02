@@ -58,7 +58,6 @@ theorem sq_le_avg (u : ℂ → ℂ) (z : ℂ) (r : ℝ) (hr : 0 < r)
       continuous_const.intervalIntegrable _ _
     rw [intervalIntegral.integral_sub hi1 hi2, intervalIntegral.integral_const_mul,
       intervalIntegral.integral_const, smul_eq_mul] at hmono
-    have hcnn : 0 ≤ ‖c‖ := norm_nonneg _
     nlinarith [mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 2 * ‖c‖)]
   set F : ℂ → ENNReal := (ball z r).indicator (fun w => ENNReal.ofReal (‖u w‖ ^ 2)) with hF
   have hFc : ContinuousOn (fun w => ENNReal.ofReal (‖u w‖ ^ 2)) (ball z r) :=

@@ -56,7 +56,6 @@ theorem eq_fderiv_of_locally_additive {V W : Type*} [NormedAddCommGroup V] [Norm
   have hpos : 0 < ‖ℓ v - T v‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hne)
   have hv0 : v ≠ 0 := by
     intro h; subst h; simp [h0] at hne
-  have hnv : 0 < ‖v‖ := norm_pos_iff.mpr hv0
 
   have hlo := hT.isLittleO
   rw [Asymptotics.isLittleO_iff] at hlo
@@ -121,7 +120,6 @@ theorem linearMap_eq_of_forall_sub_mem {g g' : ℕ} (Λ' : Submodule ℤ (Fin g'
   refine LinearMap.ext fun v => ?_
   by_contra hne
   have hS : T₁ v - T₂ v ≠ 0 := sub_ne_zero.mpr hne
-  have hpos : 0 < ‖T₁ v - T₂ v‖ := norm_pos_iff.mpr hS
 
   set t : ℂ := ((δ / (2 * ‖T₁ v - T₂ v‖) : ℝ) : ℂ) with ht
   have ht0 : t ≠ 0 := by
@@ -292,7 +290,6 @@ theorem solution
     (hC1.contDiffAt (isOpen_ball.mem_nhds (mem_ball_self hε'))).hasStrictFDerivAt' hD' one_ne_zero
   set ginv := hstrict.localInverse F' D' 0 with hginv
   have hleft : ∀ᶠ w in 𝓝 (0 : Fin g' → ℂ), ginv (F' w) = w := hstrict.eventually_left_inverse
-  have hginv0 : ginv (F' 0) = 0 := hstrict.localInverse_apply_image
   have hginvD : HasFDerivAt ginv (D'.symm : (Fin g' → ℂ) →L[ℂ] (Fin g' → ℂ)) (F' 0) :=
     hstrict.to_localInverse.hasFDerivAt
 
@@ -330,7 +327,6 @@ theorem solution
     exact appLE_apply_congr_pt key0 U' (t' i) _ _
 
   set ℓ : (Fin g → ℂ) → (Fin g' → ℂ) := fun v => ginv (c v) with hℓ
-  have hℓ0 : ℓ 0 = 0 := by show ginv (c 0) = 0; rw [hc0]; exact hginv0
 
   have hkey : ∀ᶠ v in 𝓝 (0 : Fin g → ℂ), H v = ((ℓ v : Fin g' → ℂ) : (Fin g' → ℂ) ⧸ Λ'.toAddSubgroup) ∧ ‖ℓ v‖ < ρ₀ := by
     obtain ⟨U₁, fs, ε₁, h₀, hε₁, hsurj⟩ := hyp290 0 ρ₀ hρ₀pos

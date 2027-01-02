@@ -40,8 +40,6 @@ theorem placeValue_one₇ (V : C.CurvePlace₂) : C.vl V 1 = 1 := by
   have he : algebraMap Ω C.F (1 - Classical.choose hex) = 1 - algebraMap Ω C.F (Classical.choose hex) := by
     simp
   rw [← he] at hs
-  have hle : V.1.valuation (algebraMap Ω C.F (1 - Classical.choose hex)) ≤ 1 :=
-    (V.1.valuation_le_one_iff _).2 (V.2.1 _)
   have hle' : V.1.valuation (algebraMap Ω C.F (1 - Classical.choose hex))⁻¹ ≤ 1 := by
     rw [← map_inv₀]; exact (V.1.valuation_le_one_iff _).2 (V.2.1 _)
   have hpos : 0 < V.1.valuation (algebraMap Ω C.F (1 - Classical.choose hex)) :=

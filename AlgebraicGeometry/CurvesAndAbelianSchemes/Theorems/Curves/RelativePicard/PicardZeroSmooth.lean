@@ -1137,7 +1137,6 @@ theorem solution
     intro P _ _ p hp
     rw [← Submodule.Quotient.mk_eq_zero]
     have h1 : (quotTensorEquivQuotSMul P I) ((1 : R⧸I) ⊗ₜ[R] p) = Submodule.Quotient.mk p := by
-      have := quotTensorEquivQuotSMul_mk_tmul I (1 : R) p
       simp
     rw [← h1, hp, map_zero]
   let q₁ : P₁ →ₗ[R] (R ⧸ I) ⊗[R] P₁ := (TensorProduct.mk R (R ⧸ I) P₁) 1
@@ -1644,10 +1643,6 @@ theorem solution
   obtain ⟨L', hL'inv, e0', e1', e01', he0', he1'⟩ :=
     hGI 𝒱B cB P0' P1' hrk0' hrk1' σ'
 
-  have hPullInv : Scheme.Modules.IsInvertible
-    ((Scheme.Modules.pullback (baseChangeSnd c ι)).obj L') := by
-    first
-    | exact hL'inv.pullback (baseChangeSnd c ι)
   obtain ⟨isoL⟩ : Nonempty
     (((Scheme.Modules.pullback (baseChangeSnd c ι)).obj L') ≅ M.L) :=
     hN5 c 𝒱 I ι hι M.L M.isInvertible J0 J1 J01 φ0 φ1 φ01 hφρ0 hφρ1 hψ0 hψ1 hψ01

@@ -38,7 +38,6 @@ theorem norm_poleRemovedIntegrand_le (M s t B : ℝ) (hM : t - s < M) (f : ℂ �
   obtain ⟨D, hD⟩ := (isCompact_closedBall z ρ).exists_bound_of_continuousOn
     ((differentiableOn_poleRemovedIntegrand M s t hM f hf z hz).continuousOn.mono hsub)
   have hD0 : 0 ≤ D := (norm_nonneg _).trans (hD z (Metric.mem_closedBall_self hρ.le))
-  have hB0 : 0 ≤ B := (norm_nonneg _).trans (hb z hz)
   obtain ⟨C, hC, hk⟩ := norm_cauchyKernel_le M ρ (by linarith) hρ
   refine ⟨max (D * (1 + ρ ^ 2)) (C * (B + B)) * (2 + 2 * z.im ^ 2), fun u hu => ?_⟩
   have main : ‖gg M f z u‖ ≤ max (D * (1 + ρ ^ 2)) (C * (B + B)) * (1 + (u.im - z.im) ^ 2)⁻¹ := by

@@ -241,12 +241,10 @@ theorem Df_ne (μ : Par k m) : ∃ T : ℝ, TateProductDenominator e l u z e' l'
   refine ⟨-T, mul_ne_zero ?_ ?_⟩
   · refine Finset.prod_ne_zero_iff.2 fun w _ => Finset.prod_ne_zero_iff.2 fun i _ => Finset.prod_ne_zero_iff.2 fun j _ =>
       inverseRealGammaFactor_ne_zero ?_
-    have := hT (.inr (.inl (w, i, j))); have := hT (.inl ())
-    simp at *; linarith
+    have := hT (.inr (.inl (w, i, j))); simp at *; linarith
   · refine Finset.prod_ne_zero_iff.2 fun w _ => Finset.prod_ne_zero_iff.2 fun i _ => Finset.prod_ne_zero_iff.2 fun j _ =>
       inverseComplexGammaFactor_ne_zero ?_
-    have := hT (.inr (.inr (w, i, j))); have := hT (.inl ())
-    simp at *; linarith
+    have := hT (.inr (.inr (w, i, j))); simp at *; linarith
 theorem prod_tateFactor_eq_numerator_div_denominator (u' : RP k → Fin m → ℂ) (z' : CP k → Fin m → ℂ) (s : ℂ) :
     (∏ w, ∏ i, ∏ j, BaseChangeAndInduction.gR (e w i + e' w j) (u w i + u' w j) s) * (∏ w, ∏ i, ∏ j, BaseChangeAndInduction.gC (l w i + l' w j) (z w i + z' w j) s) =
       ιc e l e' l' * (TateProductNumerator e l u z e' l' (u', z') s / TateProductDenominator e l u z e' l' (u', z') s) := by

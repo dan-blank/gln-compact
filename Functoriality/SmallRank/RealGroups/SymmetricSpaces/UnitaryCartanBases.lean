@@ -62,7 +62,6 @@ theorem sB (P : Fin N → Fin N → Prop) [DecidableRel P] (f : Fin N → Fin N 
   · simp
 theorem sum_m (a b : Fin N) (Z : Matrix (Fin N) (Fin N) ℂ) :
     ∑ m, cv a b m Z • yv a b m = single a b (Z a b) + single b a (star (Z a b)) := by
-  have e : ∀ z : ℂ, ((z.re : ℂ) + (z * -Complex.I).re * Complex.I) = z := fun z => Complex.ext (by simp) (by simp)
   ext c d
   simp only [Fintype.sum_bool, cv, yv, wv, if_true, Bool.false_eq_true, if_false, Matrix.add_apply, Matrix.smul_apply,
     single_apply, conjTranspose_apply]
@@ -208,8 +207,6 @@ theorem noncompactCoordinate_basis (i i' : NoncompactBasisIndex sg) : cp sg i' (
   have hy : ¬ (a' = b' ∧ b' = a') := fun h => by rw [h.1, hb'] at ha'; exact units_int_one_ne_neg_one ha'.symm
   by_cases h : a = a' ∧ b = b' <;> cases m <;> cases m' <;> simp [h, hx, hy, wv, FlaggedIndexPair.eq_iff]
 theorem ck_X_eq_ite (j j' : IK sg) : ck sg j' (X sg j) = if j = j' then 1 else 0 := by
-  have h2 : (Real.sqrt 2 : ℂ) ≠ 0 := by simp
-  have h3 : (Real.sqrt 2 : ℂ) ^ 2 = 2 := by rw [← Complex.ofReal_pow]; simp
   rcases j with ⟨a, b, m, hab, e⟩ | a <;> rcases j' with ⟨a', b', m', hab', e'⟩ | a'
   · simp only [ck, skewBasisCoordinate, X, xv, pa, pb, wk, Sum.elim_inl, Sum.inl.injEq, FlaggedIndexPair.eq_iff, Matrix.sub_apply,
       conjTranspose_apply, single_apply]
@@ -219,7 +216,6 @@ theorem ck_X_eq_ite (j j' : IK sg) : ck sg j' (X sg j) = if j = j' then 1 else 0
   · simp only [ck, skewBasisCoordinate, X, xv, pa, pb, wk, Sum.elim_inl, Sum.elim_inr, id, reduceCtorEq, if_false, Matrix.sub_apply,
       conjTranspose_apply, single_apply]
     have : ¬ (a = a' ∧ b = a') := by rintro ⟨rfl, rfl⟩; exact lt_irrefl _ hab
-    have : ¬ (b = a' ∧ a = a') := by rintro ⟨rfl, rfl⟩; exact lt_irrefl _ hab
     simp [*]
   · simp only [ck, skewBasisCoordinate, X, xv, pa, pb, wk, Sum.elim_inl, Sum.elim_inr, id, reduceCtorEq, if_false, Matrix.sub_apply,
       conjTranspose_apply, single_apply]

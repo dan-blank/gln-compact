@@ -58,7 +58,6 @@ private theorem geo (K : Type) [Finite K] (L : ℕ) (x : X K) (hL : Odd L) (hI :
       ∀ r, (σ r).1.1 = z.1.1 ∧ (σ r).1.2 = x.1.2 + ((1 - (r : ℝ)) / L) • z.1.2 := by
   have h0 : (L : ℝ) ≠ 0 := by exact_mod_cast hL.pos.ne'
   have := Fintype.ofFinite K
-  have hN : 0 ≤ ‖x.1.2‖ := norm_nonneg _
   set ε : ℝ := 1 / (4 * (‖x.1.2‖ + 1)) with hε
   have hp : 0 < ε := by positivity
   have hn : ∀ r ∈ Set.Ioc (0 : ℝ) 1, ∀ i, ‖((r * ε) • x.1.2) i‖ ≤ 1 / 4 := fun r hr i => by
@@ -66,7 +65,6 @@ private theorem geo (K : Type) [Finite K] (L : ℕ) (x : X K) (hL : Odd L) (hI :
     rw [Pi.smul_apply, norm_smul, Real.norm_of_nonneg (mul_pos hr.1 hp).le, mul_assoc]
     have h2 : ε * ‖x.1.2 i‖ ≤ ε * (‖x.1.2‖ + 1) :=
       mul_le_mul_of_nonneg_left (by linarith [norm_le_pi_norm x.1.2 i]) hp.le
-    have h3 : 0 ≤ ε * ‖x.1.2 i‖ := by positivity
     nlinarith [hr.1, hr.2]
   have hS : ∀ r ∈ Set.Ioc (0 : ℝ) 1, IsAdmissibleTuple (r • ε • x.1.2) := fun r hr => by
     rw [smul_smul]; exact admissible_smul_of_norm_le x.2 (mul_pos hr.1 hp).ne' (hn r hr)

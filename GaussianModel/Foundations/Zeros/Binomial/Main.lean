@@ -135,8 +135,7 @@ theorem thick_layers {a b : ℕ} (ha : 0 < a) (hb : 0 < b) (hε : 0 < ε) : ∀�
     fun σ x y => by rw [α₁, β₁] at x y; refine (narrowProfile_eq_of_mem_inner γ r₀ ?_ ?_).ge <;> rw [γ₀] <;> linarith)
   have k := t.no_room l₁ l₂ w₁ w₂ (fun s n => (tame_narrowProfile_inf_const α g (by linarith) a₀.le r₀ r₁ n).1) bA.2 bP.2 ends mB' eT hq L₀.le
   have := Rules.comass_nonneg t.fin.profile; have := Rules.mass_nonneg t.right.fin.profile; have := Rules.mass_nonneg t.fin.profile
-  have := α.rIn_pos; have := α.rOut_pos; have := γ.rOut_pos
-  have : 0 ≤ a + b - δ := by linarith only [a₁, b₀, δ₁]
+  have := α.rIn_pos; have := α.rOut_pos; have : 0 ≤ a + b - δ := by linarith only [a₁, b₀, δ₁]
   grw [towerDeg, hA, hB, nA, fine, ← mA] at k
   nth_grw 1 [← mB] at k
   grw [mB', α₀, α₁, β₀, γ₁] at k

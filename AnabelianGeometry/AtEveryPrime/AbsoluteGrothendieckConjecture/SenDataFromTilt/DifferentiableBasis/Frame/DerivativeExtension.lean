@@ -142,9 +142,6 @@ theorem frameUniformDerivative_of_two_le_atEveryPrime (hp3 : 2 ≤ p) : frameUni
     show ∑' j', ((toCzeroMatrixRing Y hY ^ p).1 j' j) * g j' i =
       ∑' j', (matrixPadicPow p Y1 (a g1)).1 j' j * g j' i
     rw [ha1, hmpow1]
-  have hupinv : (p : ℝ) ^ (-((l + 1 : ℕ) : ℤ)) ≤ (p : ℝ)⁻¹ := by
-    rw [← zpow_neg_one]
-    exact zpow_le_zpow_right₀ hp1.le (by push_cast; omega)
   have hall : ∀ σ ∈ H'', σ ∈ S := by
     intro σ hσ
     refine dense_closed_atEveryPrime hp3 hSclosed hSH hSmul hSker hg1S ?_ σ hσ ?_

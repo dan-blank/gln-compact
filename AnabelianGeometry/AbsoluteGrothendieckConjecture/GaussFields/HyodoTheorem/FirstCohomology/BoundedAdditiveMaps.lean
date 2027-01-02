@@ -194,7 +194,6 @@ theorem bounded_additive_eq_zero_on_kummerCongruence (s : Fin S.g → isometricA
     rw [this, norm_mul, norm_pow, S.norm_p]
     exact mul_le_mul_of_nonneg_left (hB τ hτG) (by positivity)
   by_contra hne
-  have hpos : 0 < ‖ψ σ‖ := norm_pos_iff.2 hne
   have hB0 : 0 ≤ B := le_trans (norm_nonneg _) (hB σ hσ)
   have hp1 : (p : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (by exact_mod_cast hp.one_lt)
   obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (by positivity : 0 < ‖ψ σ‖ / (B + 1)) hp1

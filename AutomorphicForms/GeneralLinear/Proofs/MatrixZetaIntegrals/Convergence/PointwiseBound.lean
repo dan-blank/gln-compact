@@ -38,8 +38,6 @@ theorem pt (B : AdeleComponentProperties k) (hl : IdeleLogNormProperties k) (hm 
   set κ₀ : ℝ := d * Real.log (n.factorial * C ^ n) with hκ₀
   set κ₁ : ℝ := n * (d * Real.log 2) with hκ₁
   have hC0 : 0 ≤ C := by linarith
-  have hc₂0 : 0 < c₂ := by positivity
-  have hc₃0 : 0 < c₃ := by positivity
   refine ⟨c₂ ^ a * c₃ ^ (d * (n * n)) * Real.exp ((τ + n * n) * κ₀ + τ * κ₁), by positivity, ?_⟩
   intro y o t₀ hy hoo hI
   set b := y * dg t₀ with hbdef

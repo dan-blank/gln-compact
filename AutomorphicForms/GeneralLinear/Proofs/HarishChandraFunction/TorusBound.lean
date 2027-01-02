@@ -97,7 +97,6 @@ theorem X_tor {n : ℕ} {D : GL (Fin (n + 1)) K → ℝ} {ν} (hmat : ReductionT
   set C0 := ∏ i : Fin (n + 1), (i.val.factorial : ℝ) with hC0
   have C1 : 0 < C0 := Finset.prod_pos fun i _ => by positivity
   set A := C0 ^ (l * d) * ((n + 1 : ℕ) : ℝ) ^ (N * (1 - l) * d) with hA
-  have A0 : 0 < A := by positivity
   refine ⟨A * (∫⁻ κ, GindikinKarpelevichIntegral.ff (l * d) κ ∂ν).toReal, by positivity, fun t => ?_⟩
   obtain ⟨P, hP, h⟩ := D1 (hmat K _) L hD t
   have u0 := Real.sqrt_pos.2 (E_pos t)

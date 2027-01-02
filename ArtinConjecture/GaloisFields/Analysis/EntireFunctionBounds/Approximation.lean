@@ -36,10 +36,10 @@ theorem ArtinGalois.InducedDatumApproximation.approx_holds : ArtinGalois.Induced
   set S : ℝ := Real.sinh (Real.pi * (3 + a) / 4) with hSdef
   have hθ : 0 < θ := by
     apply mul_pos
-    · rw [Real.sinh_pos_iff]; have := Real.pi_pos; positivity
+    · rw [Real.sinh_pos_iff]; positivity
     · rw [Real.cos_pi_div_four]; positivity
   have hS : 0 < S := by
-    rw [hSdef, Real.sinh_pos_iff]; have := Real.pi_pos; positivity
+    rw [hSdef, Real.sinh_pos_iff]; positivity
   set c : ℝ := C' + K0 * C' + 2 with hcdef
   refine ⟨2 * S * c / θ, ?_⟩
   intro A hA C hC
@@ -121,7 +121,6 @@ theorem ArtinGalois.InducedDatumApproximation.approx_holds : ArtinGalois.Induced
       Real.log_exp]
     ring
   rw [hLB] at hge
-  have hL₂pos : 0 < ‖L₂ (t * I)‖ := norm_pos_iff.2 hne
   have hdiv : L₁ (t * I) / L₂ (t * I) - Complex.exp (h (t * I)) = F (t * I) / L₂ (t * I) := by
     rw [hFdef]; field_simp
   rw [hdiv, norm_div]

@@ -53,7 +53,6 @@ theorem ncard_lattice_points_box_le {C : Set (AutomorphicRepresentationsGL.Finit
     ring
   let e := (Module.finBasisOfFinrankEq ℝ (ArchimedeanCompletionProduct K) rk).equivFunL
   let M := ‖e.toContinuousLinearMap‖
-  have M0 : 0 ≤ M := norm_nonneg _
   have fN : {q : K | φK K q ∈ (e.symm '' Metric.closedBall 0 1) ×ˢ ((fun p : AutomorphicRepresentationsGL.FiniteAdeles₄ K × AutomorphicRepresentationsGL.FiniteAdeles₄ K => p.1 - p.2) '' (C ×ˢ C))}.Finite :=
     D.disc _ (((isCompact_closedBall 0 1).image e.symm.continuous).prod ((hC.prod hC).image continuous_sub))
   refine ⟨fN.toFinset.card * (2 * M + 3) ^ Module.finrank ℚ K, by positivity, fun T hT => ?_⟩
@@ -201,7 +200,7 @@ theorem card_points_conj_le_exp (hN : 0 < N) (s : Soft K N) {c0 : ℝ} (hc : 0 <
     refine Finset.prod_le_prod₀ (fun p _ => Nat.cast_nonneg _) fun p _ => ?_
     rw [← Set.ncard_eq_toFinset_card _ (lf p)]
     exact (hcl (T p) (T1 p)).2
-  refine (mul_le_mul F2 Tc (Nat.cast_nonneg _) (Finset.prod_nonneg fun p _ => by have := T1 p; positivity)).trans (le_of_eq ?_)
+  refine (mul_le_mul F2 Tc (Nat.cast_nonneg _) (Finset.prod_nonneg fun p _ => by positivity)).trans (le_of_eq ?_)
   have eP : P ^ (Module.finrank ℚ K * (a * (N - a))) =
       Real.exp ((Module.finrank ℚ K : ℝ) * a * ((N : ℝ) - a) * N * m) := by
     rw [hP, ← Real.exp_nat_mul]; push_cast [Nat.cast_sub ha]; congr 1; ring

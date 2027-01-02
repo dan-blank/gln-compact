@@ -248,7 +248,6 @@ theorem kill (φ : Hom X Y) {p f : ℕ} [Fact p.Prime] [Module.Finite T 𝒦] [M
   have hG : Fintype.card G = p ^ f := by simp [G, ZMod.card]
   let E := GroupTensorPower T G 𝒦
   let w : X.P E := ∑ i : G, P.map X (inc T G 𝒦 i) k₀
-  have hker : Hom.app φ _ k₀ = 0 := (hk 𝒦 k₀).2 ⟨AlgHom.id T 𝒦, pmap_id X k₀⟩
   have hF : Hom.app φ _ w = 0 := by
     rw [map_sum]
     refine Finset.sum_eq_zero fun i _ => ?_

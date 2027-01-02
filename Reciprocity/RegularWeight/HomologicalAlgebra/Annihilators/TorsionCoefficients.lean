@@ -1152,8 +1152,6 @@ theorem eps_inj : Function.Injective (zmodToRatAddCircle₂ n) := by
   obtain ⟨z, hz⟩ := hm
   rw [zsmul_eq_mul, mul_one, eq_div_iff (by exact_mod_cast NeZero.ne n)] at hz
   have hz' : z * (n : ℤ) = (m.val : ℤ) := by exact_mod_cast hz
-  have hn : (0 : ℤ) < n := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)
-  have hv' : (m.val : ℤ) < n := by exact_mod_cast hv
   have h0 : z = 0 := by
     rcases lt_trichotomy z 0 with h | h | h
     · nlinarith

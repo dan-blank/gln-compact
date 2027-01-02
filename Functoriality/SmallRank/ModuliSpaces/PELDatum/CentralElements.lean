@@ -184,7 +184,6 @@ theorem rho_surj (n : ℕ) (Y : Matrix (Fin D.N) (Fin D.N) (Kw w)) (hY : IsInteg
       simp)
   obtain ⟨t, ht⟩ : ∃ t : Ew k w, Valued.v t = WithZero.exp (n : ℤ) :=
     HeightOneSpectrum.valuedAdicCompletion_surjective k w _
-  have ht0 : t ≠ 0 := fun e => by rw [e, map_zero] at ht; exact WithZero.exp_ne_zero ht.symm
   set W : Set (Ad k ⊗[k] B) := (fun x => algebraMap (Ew k w) (LocalAlgebraAt B w) t * pr B w x) ⁻¹' ordOf B ψ with hW
   have hWo : IsOpen W := (ord_top ψ).1.preimage (continuous_const.mul (continuous_auxiliary w))
   have h0W : (0 : Ad k ⊗[k] B) ∈ W := by

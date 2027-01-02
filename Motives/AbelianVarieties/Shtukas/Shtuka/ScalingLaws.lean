@@ -137,7 +137,6 @@ theorem eventually_dist_clip_le_of_tame {y z : ∀ i, W.Flag (Ω i)} (t : I.Tame
   intro ε hε
   obtain ⟨b, hb, e⟩ := t (ε / 3) (by positivity)
   filter_upwards [e, h (ε / 3) (by positivity), I.tendsto_sqrt.eventually_ge_atTop b] with i e h le
-  have p := I.sqrt_pos i
   have l : b * √(I.U i) ≤ I.U i := by nlinarith [I.sq_sqrt i]
   have c : clip (y i) (-(b * √(I.U i))) (b * √(I.U i)) ∈ Set.Icc (GaussianFoundations.Flag.const (-I.U i)) (GaussianFoundations.Flag.const (I.U i)) :=
     FiniteCoverTheory.Flags.InCap.mono (clip_mem_Icc_const _ (by nlinarith)) (neg_le_neg l) l

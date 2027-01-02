@@ -29,7 +29,6 @@ theorem good_away {φ : 𝔸.Affine X} {d M} (E : φ.Elements d N M) (s : X.Form
   obtain ⟨u, hu⟩ := E.exists_map E' (y.toAway N)
   have bij (n : ℕ) : Bijective fun m : L => s.val ^ n • m := by simpa only [smul_iterate] using (E'.bijective s (hg ▸ hx ▸ y.inverts_away N)).iterate n
   have pow (n : ℕ) a : s.val ^ n ∈ X.deg (n • s.deg + a - a) := by simpa using X.pow_mem s.mem n
-  have deg (n : ℕ) a : n • y.g + d a = d (n • s.deg + a) := eq_sub_iff_add_eq.1 (by rw [← E.sub, add_sub_cancel_right, map_nsmul, hg])
   have ker m (z : u m = 0) : ∃ a ∈ Submonoid.powers s.val, a • m = 0 := by
     obtain ⟨a, z⟩ := E.ker_le u (S := Submodule.torsion' X.A M (Submonoid.powers s.val)) (fun a m z => by
       obtain ⟨n, z⟩ := (y.toAway_eq_zero (m := Tot.of N _ m)).1 (by simpa [hu] using z)

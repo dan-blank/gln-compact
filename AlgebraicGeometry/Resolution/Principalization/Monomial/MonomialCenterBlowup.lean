@@ -153,7 +153,6 @@ private theorem newIndex_or_exists_oldIndex {X' X : Scheme.{u}} (π : X' ⟶ X)
     i = newIndex π Z L ∨ ∃ j : Fin L.length, oldIndex π Z L j = i := by
   have hlen := transformedBoundary_length π Z L
   have hi : (i : ℕ) < (transformedBoundary π Z L).length := i.isLt
-  have hlt : (i : ℕ) < L.length + 1 := by omega
   rcases Nat.lt_or_ge (i : ℕ) L.length with hj | hj
   · exact Or.inr ⟨⟨(i : ℕ), hj⟩, Fin.val_injective (by rw [oldIndex_val])⟩
   · refine Or.inl (Fin.val_injective ?_)

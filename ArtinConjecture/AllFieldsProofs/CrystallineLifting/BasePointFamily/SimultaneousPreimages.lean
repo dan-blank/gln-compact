@@ -133,7 +133,6 @@ theorem exists_common [∀ n, IsDomain (Z n)] (hpZ : ∀ n, (p : Z n) ∈ maxima
     Ideal.finite_quotient_pow (IsNoetherian.noetherian _) _
   have ho : IsOpen {x : G | f x = 1} := by
     refine isOpen_iff_mem_nhds.2 fun a ha => ?_
-    have h1 : f 1 = 1 := map_one f
     filter_upwards [(Filter.eventually_all).2 fun n : F => eventually_entry (hx n.1).cont K a] with b hb
     refine (funext fun n => ?_ : f b = f a).trans ha
     exact (sub n _ _).2 (hb n)

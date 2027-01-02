@@ -192,7 +192,6 @@ theorem exists_cyclotomicPeriod_associated : ∃ (t : B) (ε : PreTilt R p) (ξ 
     fil p R 1 = Ideal.span {jB p R C t} ∧ Eig 1 1 t ∧ kerTheta p R = Ideal.span {ξ} ∧
     teichmuller p ε ^ p - 1 = ξ * (teichmuller p ε - 1) ∧
     Associated t (ιb p R C (teichmuller p ε ^ p - 1)) := by
-  have hp : p.Prime := Fact.out
   obtain ⟨ε, t, hε, hprim, h1, ht, hfil⟩ := exists_eps (p := p) (R := R) C
   have h0 := (teichmuller_mem_fil C).1 ht.mem_fil
   have hj : jB p R C (lg p R C (ε 0)) = t := (isLog_teichmullerLog h0).unique ht

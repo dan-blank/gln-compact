@@ -102,7 +102,7 @@ theorem card_le {G : Type} [TopologicalSpace G] [CompactSpace G] [MeasurableSpac
       · simp_rw [mul_assoc, integral_const_mul, hon]
         simp [Subtype.val_inj]
       · intro i _
-        have := hc i.1; have := hc i₀.1
+        have := hc i₀.1
         exact intg μ (by fun_prop)
     rw [← h2]; simp [h1]
   have := hli.fintype_card_le_finrank

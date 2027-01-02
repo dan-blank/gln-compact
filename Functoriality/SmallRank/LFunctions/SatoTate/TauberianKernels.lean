@@ -167,7 +167,6 @@ lemma bounds {k h : ℝ → ℝ} {B : Set ℝ} {A ε C : ℝ} (hε : 0 < ε) (hk
       exact setIntegral_mono_on (hi.mono_set sdiff_subset) ((hkO.mono_set sdiff_subset).const_mul C)
         (measurableSet_Ioi.diff hB) fun u hu => mul_le_mul_of_nonneg_right (hC u hu.1) (k0 u)
     have b3 : c * (∫ u in B, k u) ≤ c := by
-      have : (∫ u in B, k u) ≤ 1 := m1.trans m2
       nlinarith
     have b4 : C * (∫ u in Ioi (0 : ℝ) \ B, k u) ≤ C * ε :=
       mul_le_mul_of_nonneg_left (by rw [d2]; linarith) C0
@@ -179,7 +178,6 @@ lemma fin {h A C τ r : ℝ} (hτ : 0 < τ) (hτ1 : τ ≤ 1 / 2) (h0 : 0 ≤ h)
   have C0 : 0 ≤ C := h0.trans hC
   have a0 := abs_nonneg A
   have a1 := le_abs_self A
-  have a2 := neg_abs_le A
   rw [abs_le]
   constructor
   · have e1 : A * (1 - r) ≤ |A| * (2 * τ) :=
@@ -227,7 +225,6 @@ lemma step {h : ℝ → ℝ} {A C τ : ℝ} (hτ : 0 < τ) (hm : Measurable h)
   simp only [Real.dist_eq, sub_zero, abs_lt] at t1 t2
   have hx0 : 0 ≤ h x := h0 x (by simp only [mem_Ioi]; linarith)
   have r0 := Real.exp_pos (-(2 * τ))
-  have s0 := Real.exp_pos (2 * τ)
   constructor
   · have := (key (x + τ) y1).1 (Real.exp (-(2 * τ)) * h x) (by positivity)
       (fun u hu => up x u (by linarith [hu.1]) (by linarith [hu.2]))
@@ -254,7 +251,6 @@ theorem tendsto_mul_exp_neg_of_fourier_kernel (S : ℝ → ℝ) (A C : ℝ) (hS 
     have h2 := mul_le_mul_of_nonneg_right h1 (Real.exp_pos (-u)).le
     rwa [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at h2
   have C0 : 0 ≤ C := (h0 1 (by simp)).trans (hC 1 (by simp))
-  have W0 : 0 < 4 * C + 4 * |A| + 2 := by positivity
   refine Metric.tendsto_nhds.2 fun η hη => ?_
   have hτ : 0 < min (1 / 2 : ℝ) (η / (2 * (4 * C + 4 * |A| + 2))) := lt_min (by norm_num) (by positivity)
   generalize hτd : min (1 / 2 : ℝ) (η / (2 * (4 * C + 4 * |A| + 2))) = τ at hτ

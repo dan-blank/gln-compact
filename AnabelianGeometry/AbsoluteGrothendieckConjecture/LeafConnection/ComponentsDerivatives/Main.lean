@@ -10,11 +10,9 @@ theorem weightZeroOneDecomposition_of_thetaApprox (p : ℕ) [Fact p.Prime] (hTr 
   obtain ⟨k0, h0⟩ := Function.ne_iff.1 B.c_ne
   have hL := linear_basisExponent B
   set Q := ∑ i, ‖o i‖ * (L * ‖o' i‖) with hQ
-  have hQ0 : 0 ≤ Q := sum_nonneg fun _ _ => by positivity
   have hS1 : ∀ i, 0 ≤ (∑ l, ‖B.β i (Pi.single l 1)‖) * (p : ℝ) := fun i =>
     mul_nonneg (sum_nonneg fun _ _ => norm_nonneg _) (Nat.cast_nonneg _)
   set S := ∑ i, (∑ l, ‖B.β i (Pi.single l 1)‖) * (p : ℝ) with hS
-  have hS0 : 0 ≤ S := sum_nonneg fun i _ => hS1 i
   have h1 : 0 ≤ 2 * S * Q := by positivity
   have h2 : 0 ≤ (p : ℝ) ^ B.h * Q := by positivity
   refine ⟨1 + 2 * S * Q + (p : ℝ) ^ B.h * Q, by linarith, fun r hr => ?_⟩

@@ -265,10 +265,6 @@ theorem e1_main (hc : Cov S Y p) (b : Y → ℂ) (hb : SmoothY p b) (hs : HasCom
     ∫ z, trY p (fun y => ‖dzOnCover p b y‖ ^ 2) z = ∫ z, trY p (fun y => ‖dbarOnCover p b y‖ ^ 2) z := by
   have hp := hc.cov
   have hDz : ∀ y, y ∉ tsupport b → localSectionFDeriv p b y = 0 := fun y hy => localSectionFDeriv_eq_zero_of_notMem_tsupport b hy
-  have hzA : ∀ y, y ∉ tsupport b → ‖dzOnCover p b y‖ ^ 2 = 0 := by
-    intro y hy
-    rw [dzOnCover_eq_localSectionFDeriv, hDz y hy]
-    simp
   have hzB : ∀ y, y ∉ tsupport b → ‖dbarOnCover p b y‖ ^ 2 = 0 := by
     intro y hy
     rw [dbarOnCover_eq_localSectionFDeriv, hDz y hy]

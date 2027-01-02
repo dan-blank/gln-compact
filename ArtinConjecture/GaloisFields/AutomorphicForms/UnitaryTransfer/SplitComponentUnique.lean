@@ -92,7 +92,6 @@ theorem nodup_map_intCast_stepWeights (b κ : ℕ) (hκ : 0 < κ) : ((ArtinGaloi
   refine (Finset.Icc (-(b : ℤ)) b).nodup.map fun x y h => ?_
   simp only [Function.comp] at h
   have h' : ((x * κ : ℤ) : ℂ) = ((y * κ : ℤ) : ℂ) := h
-  have := Int.cast_injective h'
   exact mul_right_cancel₀ (by exact_mod_cast hκ.ne') (Int.cast_injective h')
 
 theorem exists_int_add_half_of_mem_stepWeights {b κ : ℕ} {z : ℂ} (hz : z ∈ (ArtinGalois.Data.stepWeights b κ).map fun x : ℤ => (x : ℂ)) :

@@ -38,7 +38,6 @@ theorem inv_one_add_sub_one_mem {R : Type} [CommRing R] [IsLocalRing R] {𝒜 : 
     (1 + a)⁻¹ - 1 ∈ I • 𝒜.toSubmodule := by
   have hmul : ∀ y ∈ 𝒜, a * y ∈ IsLocalRing.maximalIdeal R • 𝒜.toSubmodule := fun y hy =>
     Submodule.smul_mono_left hI (smulOrder_mul ha hy)
-  have h1a : (1 : Mat n R) + a ∈ 𝒜 := add_mem (one_mem 𝒜) (smulOrder_le I ha)
   have hle : 𝒜.toSubmodule ≤ 𝒜.toSubmodule.map (LinearMap.mulLeft R (1 + a)) := by
     refine Submodule.le_of_le_smul_of_le_jacobson_bot hfg (IsLocalRing.maximalIdeal_le_jacobson ⊥) ?_
     intro y hy

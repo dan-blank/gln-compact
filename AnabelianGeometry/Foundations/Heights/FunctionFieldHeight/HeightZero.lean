@@ -37,7 +37,6 @@ theorem height_zero_of (hC0 : C0) (hS0a : S0a) (hPj : PolarDivisorStatement) (hP
   obtain ⟨D, ⟨hD, -⟩, -, hdeg0, -⟩ := hPj k Ω E E le_rfl (Fin N) a hE hE ha
   have h2D := hx0 E hE hτE hfl (m ^ 2) 0 N ψ c a D hB hψ hD
   have hD0 : D.deg = 0 := by
-    have : (2 * D.deg : ℚ) = 0 := by rw [h2D]; ring
     exact_mod_cast (by linarith : (D.deg : ℚ) = 0)
   have hrat := hdeg0 hD0
   obtain ⟨j0, hj0⟩ : ∃ j, a j ≠ 0 := by

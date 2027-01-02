@@ -51,7 +51,6 @@ private theorem basic_sizes (F : Type) [Field F] [NumberField F] :
     exact pow_le_pow_left₀ (by linarith) h3μ 3
   have hxb : x ≤ 24 * (finrank ℚ F : ℝ) ^ 2 * coverRadius F := by
     rw [hx]
-    have hμ0 : 0 ≤ coverRadius F := by linarith
     have h1 : (digits F : ℝ) * finrank ℚ F ≤ 3 * (finrank ℚ F : ℝ) ^ 2 := by nlinarith
     nlinarith
   have hxb2 : x ≤ 12 * coverRadius F ^ 2 := by nlinarith
@@ -234,7 +233,6 @@ private theorem budget_digits_error_bound (l : ℕ) (X d g : ℝ) (hl : 2 ≤ l)
     have := mul_nonneg hX0 (by linarith : (0 : ℝ) ≤ L ^ 2 - 4)
     rw [hQ]; nlinarith
   have hLQ : L ≤ L * X := by nlinarith
-  have hQ4 : 4 ≤ Q := by rw [hQ]; nlinarith
   have he2 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
   have hr : ((l + 1 + 1 + 3 * l + (l + 1) : ℕ) : ℝ) = 5 * L + 3 := by push_cast; ring
   have hHM : Real.exp (200 * L * X) ^ (l + 1 + 1 + 3 * l + (l + 1)) =
@@ -277,7 +275,6 @@ private theorem budget_digits_error_bound (l : ℕ) (X d g : ℝ) (hl : 2 ≤ l)
   have h640 : Real.exp (10 * L * (4 * (16 * L * X))) = Real.exp (640 * Q) := by congr 1; ring
   have hin : 1 + (d * (2 * ((2 * g) ^ l * g)) + 2 ^ (3 * l) * (2 ^ l * (Real.exp (4 * (16 * L * X)) + 2)) *
       Real.exp (200 * L * X) ^ (l + 1 + 1 + 3 * l + (l + 1))) ≤ Real.exp (2 + 2000 * Q) := by
-    have hE : Real.exp (1335 * Q + 2) ≤ Real.exp (2000 * Q) := Real.exp_le_exp.2 (by linarith)
     have hu : d * (2 * ((2 * g) ^ l * g)) ≤ Real.exp (2000 * Q) := by
       calc d * (2 * ((2 * g) ^ l * g)) ≤ Real.exp X * Real.exp (1 + 3 * X * (L + 1)) := by gcongr
         _ = Real.exp (X + (1 + 3 * X * (L + 1))) := by simp only [Real.exp_add]
@@ -359,7 +356,6 @@ theorem numberSystemOf : NumberSystemOf := by
   set εK : ℝ := Real.exp (-(Λ / 2)) with hεK
   set εC : ℝ := Real.exp (-(Λ / 4)) with hεC
   set εS : ℝ := εC / (5 * d * D + 1) with hεS
-  have hD0 : 0 < D := by positivity
   have hl2n : 2 ≤ l := by exact_mod_cast hl2
   have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast Module.finrank_pos (R := ℚ) (M := F)
   obtain ⟨hRMD, hAX'⟩ := budget_multiplier_digits_log_bounds l X d g hl2n hX1 hd1 hdX hg1 hg3
@@ -369,7 +365,6 @@ theorem numberSystemOf : NumberSystemOf := by
     (Real.exp_pos _) hεC9
   let S : Set F := {h | InDual (fun i => value sc (c i)) h ∧
     NearDual (fun i => value sc (c i)) ((s' : F) * h) εS}
-  have hεS0 : 0 < εS := by positivity
   obtain ⟨a, ha0, hah, haS⟩ := hCD F S D εC (by linarith [Real.log_nonneg (show (1 : ℝ) ≤ 2 * d * G by
       nlinarith [show (1 : ℝ) ≤ d by exact_mod_cast Module.finrank_pos (R := ℚ) (M := F)])])
     (Real.exp_pos _) (Real.exp_le_one_iff.2 (by linarith [show (0 : ℝ) ≤ Λ from by positivity])) (by
@@ -461,7 +456,6 @@ theorem numberSystemOf : NumberSystemOf := by
   refine ⟨m, hm.trans (le_trans ?_ hyp370)⟩
   have hηK' : η * (1 + C * HM) ≤ εK * (1 + C * HM) :=
     mul_le_mul_of_nonneg_right hηK (by positivity)
-  have hA0 : 0 ≤ Real.exp A := (Real.exp_pos _).le
   gcongr
 
 end AbcNumberFields.DegreeFree

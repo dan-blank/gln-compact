@@ -147,7 +147,6 @@ theorem geo_k {τ r K ρ : ℝ} (τ0 : 0 < τ) (h1 : r * τ < ρ) (h2 : ρ < (K 
       rw [this, Real.exp_add]; ring
     · have g : Summable fun m : ℕ => Real.exp (r * τ - ρ) ^ m :=
         summable_geometric_of_lt_one (by positivity) (Real.exp_lt_one_iff.2 (by linarith))
-      have g' := (g.mul_left (C * κ * Real.exp (ρ * 0) * 1))
       refine (summable_nat_add_iff 1).1 ?_
       refine ((summable_nat_add_iff 1).2 (g.mul_left (C * κ))).congr fun m => ?_
       have : ¬ (0 : ℤ) ≤ -((m + 1 : ℕ) : ℤ) := by push_cast; omega
@@ -1599,8 +1598,6 @@ theorem part1 (dt : Dat A S) (mj : ∀ g : ArchimedeanGL₄ E n × FiniteAdelicG
   obtain ⟨b1, b2⟩ := hb _ hx'
   have hk : k ∈ hfin.toFinset := by
     rw [Set.Finite.mem_toFinset]
-    have p0 := adelicModulus_pos A e hn hd (x * (BoundedConductorFiniteness.jS f s)⁻¹)
-    have et := Real.exp_pos (ν * k)
     constructor
     · rw [div_le_iff₀ b₂0]
       calc c ≤ _ := a6.1

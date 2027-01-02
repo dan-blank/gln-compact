@@ -46,7 +46,6 @@ theorem conj_basis [Fintype κ] [DecidableEq κ] {C : B →+* Z} {e : κ → B} 
     simpa [mulVec, dotProduct, Finset.sum_mul, Finset.mul_sum, mul_assoc] using Finset.sum_comm
   have u (r : κ → B) : h.rem (∑ l, b l * C (r l)) = diagonal e *ᵥ r := funext fun i => by rw [h.rem_eq (r := r) (by simp), mulVec_diagonal]
   have c {M : Matrix κ κ B} {r} (k : S * M * S = diagonal fun _ => r) : M * S = S * diagonal fun _ => r := by simp [← k, ← mul_assoc, s]
-  have c' : S * diagonal e = (diagonal fun _ => p) * S := by simp [← d, mul_assoc, s]
   have v (l k) : S l k * p = e l * S l k := by simpa using (congrFun₂ (c d) l k).symm
   refine ⟨⟨fun k => ?_, fun k => ?_, fun f => ⟨S *ᵥ h.rem f, by simpa [t, s] using h.sub_rem f⟩, fun r m k => ?_⟩, fun a r m k => ⟨m, fun i => ?_⟩⟩
   · have : S * diagonal e * S * (S * diagonal e * S) = S * diagonal e * S := by

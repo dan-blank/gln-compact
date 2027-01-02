@@ -13,7 +13,7 @@ theorem ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.compactMir
   obtain ⟨N0, hN0⟩ := exists_pow_lt_of_lt_one hδ (inv_lt_one_of_one_lt₀ (one_lt_residueCard₁₅ x))
   have hN : (1 : ℤ) ≤ N0 + |c| + 1 := by have := abs_nonneg c; omega
   have hNc : -((N0 : ℤ) + |c| + 1) ≤ c := by have := neg_abs_le c; omega
-  have hK0 : 0 ≤ c + 2 * ((N0 : ℤ) + |c| + 1) := by have := neg_abs_le c; omega
+  have hK0 : 0 ≤ c + 2 * ((N0 : ℤ) + |c| + 1) := by omega
   have hε : qq x ^ (-((N0 : ℤ) + |c| + 1)) < δ :=
     calc qq x ^ (-((N0 : ℤ) + |c| + 1)) ≤ qq x ^ (-(N0 : ℤ)) :=
           zpow_le_zpow_right₀ (one_lt_residueCard₁₅ x).le (by have := abs_nonneg c; omega)

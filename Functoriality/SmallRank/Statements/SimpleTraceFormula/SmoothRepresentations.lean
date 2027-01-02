@@ -283,7 +283,6 @@ theorem mem_glUniformizerDomain_iff (hn : 0 < n) {g : GLv (Fin n) v} : g ∈ GLU
     Module.finrank_self, mul_one]
   rw [← zpow_natCast, ← zpow_natCast, ← _root_.zpow_mul, ← _root_.zpow_neg, zpow_lt_zpow_iff_right₀ hq,
     zpow_le_one_iff_right₀ hq]
-  have : (0 : ℤ) < n := by exact_mod_cast hn
   push_cast
   constructor <;> rintro ⟨a, b⟩ <;> constructor <;> nlinarith
 theorem isClopen_WG (hn : 0 < n) : IsClopen (GLUniformizerDomain v n) := by

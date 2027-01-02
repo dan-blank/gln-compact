@@ -26,9 +26,7 @@ theorem norm_unit (Bs : AdeleComponentProperties k) {v : Pl k} {t : (v.adicCompl
   simpa using this
 
 theorem blockScalar_mem_integralGL (Bs : AdeleComponentProperties k) (C : AdelicGLComponentProperties k n) {v : Pl k} {t : (v.adicCompletion k)ˣ} (h : Valued.v t.val = 1) : (blockScalarDiagonal 1 t : GL (Fin n) _) ∈ KO v n := by
-  have h' : Valued.v (t⁻¹).val = 1 := by rw [Units.val_inv_eq_inv_val, map_inv₀, h, inv_one]
   have n1 := norm_unit Bs h
-  have n2 := norm_unit Bs h'
   refine (C.ko v _).2 fun a b => ⟨?_, ?_⟩
   · show ‖(Matrix.diagonal fun a : Fin n => if a.val < 1 then (t : v.adicCompletion k) else 1) a b‖ ≤ 1
     by_cases e : a = b

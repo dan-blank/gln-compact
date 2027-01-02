@@ -33,7 +33,6 @@ lemma lintegral_exp_norm_lt_top (μ : Measure F) [μ.IsAddHaarMeasure] {r : ℝ}
   obtain ⟨N, hNdef⟩ : ∃ N : ℝ, N = (Module.finrank ℝ F : ℝ) + 1 := ⟨_, rfl⟩
   have hN : 0 < N := by rw [hNdef]; positivity
   have hC : 0 ≤ (min (r / N) 1 ^ N)⁻¹ := by
-    have : 0 < min (r / N) 1 := lt_min (div_pos hr hN) one_pos
     positivity
   calc ∫⁻ y, ENNReal.ofReal (Real.exp (-(r * ‖y‖))) ∂μ
       ≤ ∫⁻ y, ENNReal.ofReal ((min (r / N) 1 ^ N)⁻¹) * ENNReal.ofReal ((1 + ‖y‖) ^ (-N)) ∂μ := by

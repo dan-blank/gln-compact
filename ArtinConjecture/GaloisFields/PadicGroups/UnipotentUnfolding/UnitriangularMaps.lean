@@ -31,8 +31,6 @@ theorem mv_box {m : ℕ} {u : GL (Fin m) x.K} (h : UniT u) {R : ℝ} (R1 : 1 ≤
   · rw [norm_mul]
     refine (mul_le_mul (hu i k) (hw k) (norm_nonneg _) (zero_le_one.trans R1)).trans ?_
     rw [← pow_succ']
-    have a' : i.val < k.val := a
-    have := k.isLt
     exact pow_le_pow_right₀ R1 (by omega)
 
 theorem mv_pres (D : Ms x) {m : ℕ} {u : GL (Fin m) x.K} (h : UniT u) :

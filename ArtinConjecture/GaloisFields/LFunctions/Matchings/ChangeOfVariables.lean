@@ -69,8 +69,6 @@ theorem pairFactor_zero_symm (h4 : W.A4 c) (hS : ArtinGalois.A6.Symm) {a b : Ptc
     obtain ⟨hs₁, hk₁, -, -⟩ := h4.star π₁
     have d1 := (hS B c W h4 (B.star π) π₁ (hk.trans_le h) h₁ z hz).2
     rw [hs] at d1
-    have d2 := (hS B c W h4 π₁ (B.star π) h₁ (hk.trans_le h) z hz).2
-    rw [hs] at d2
     have q1 : B.star π₁ = π ↔ B.star π = π₁ :=
       ⟨fun e => by rw [← e, hs₁], fun e => by rw [← e, hs]⟩
     have q2 : π₁ = B.star π ↔ π = B.star π₁ :=

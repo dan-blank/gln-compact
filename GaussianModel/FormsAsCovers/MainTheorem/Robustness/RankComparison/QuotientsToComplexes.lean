@@ -47,7 +47,7 @@ theorem mirrors {n o K : ℕ} {u r c cv σ D A Z} {M : GradedRightModule 𝕋.ba
     Mirrors L τ ((15 + 13 * c) * η) (3 * x + 2 * (n ^ d * r) + 6 * b + 2) A Z (Tower.cx S) (Tower.rel S R) := by
   obtain ⟨⟨x0, η0, c0, r0, u0, u1⟩, two, o₁, o₂⟩ := And.intro pos large
   have o₀ := two; rify at o₀ o₁ o₂
-  have d0 := d.cast_nonneg (α := ℝ); have b0 := b.coe_nonneg; have size : 0 ≤ n ^ d * r := by positivity
+  have d0 := d.cast_nonneg (α := ℝ); have size : 0 ≤ n ^ d * r := by positivity
   refine ⟨fun t o k => ?_, Tower.rel_const S R, ?_⟩
   · exact (Tower.irreg_le_and_isoDefect_le S R (x := t) ⟨by linarith [o.1], by linarith [o.2]⟩ ⟨by linarith [o.1], by linarith [o.2]⟩ η0 c0 (null _) (h.ties t o) k).imp_left (·.trans (by gcongr; linarith))
   rintro k g θ δ ⟨v, w⟩ s ⟨a₁, a₂⟩ ⟨b₁, b₂⟩ many narrow small letter p₁ p₂ p₃ p₄
@@ -66,7 +66,7 @@ theorem mirrors {n o K : ℕ} {u r c cv σ D A Z} {M : GradedRightModule 𝕋.ba
   have main := Tower.rel_respects S R (δ := θ + δ + (θ + θ + θ) * b) (n := k) (e := θ • L.p) solutionsNearlyGenerate₂ x0 (by positivity) small dom (amp _ _ l₁ l₂) (amp b₁ b₂ (by linarith) (by linarith))
     (proper.convex (n - (b₁ + o + d + 1 + u)) (n - (b₂ + o + d + 1 + u))) (proper.convex (b₁ + o + d + 1 + u) (b₂ + o + d + 1 + u)) (proper.row θ θ) rfl (room.imp_right sub_nonneg.1) mono takes den
     (X.self.sec_le (proper.le (b₁ - a₁ - v - (k + 1) * θ) (b₂ - a₂ - w - (k + 1) * θ)) num) unit near
-    (by grw [← show δ ≤ θ + δ + (θ + θ + θ) * b by nlinarith only [θ0, b0]]; linarith) two (proper.le (b₁ - a₁ - k * θ) (b₂ - a₂ - k * θ))
+    (by grw [← show δ ≤ θ + δ + (θ + θ + θ) * b by nlinarith only [θ0]]; linarith) two (proper.le (b₁ - a₁ - k * θ) (b₂ - a₂ - k * θ))
   exact main.mono L.ample.nef le_rfl (by linarith only [δ0])
 
 variable (L 𝕋) in

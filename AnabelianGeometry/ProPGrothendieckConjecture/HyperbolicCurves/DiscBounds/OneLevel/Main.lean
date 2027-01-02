@@ -185,7 +185,6 @@ theorem k0_of (hR : RestrictionCompositionFormRules ∧ OrderOfZeroOfForms ∧ G
   obtain ⟨μ, hμ⟩ := NormedField.exists_lt_norm ℂ_[p] (max M 0)
   have μ0 := (le_max_right _ _).trans_lt hμ
   have pn : (p : ℂ_[p]) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-  have r1 := norm_pos_iff.2 r0
   have G1 : 0 < ‖(X.ev V G : ℂ_[p])‖ := norm_pos_iff.2 (by simpa using GV)
   obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (p ^ 12 * ‖μ‖ / (‖ρ‖ * ‖(X.ev V G : ℂ_[p])‖)) ((inv_lt_iff_one_lt_mul₀ (zero_lt_one.trans p1)).1 dv.2.1)
   obtain ⟨c, i⟩ := I n

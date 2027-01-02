@@ -32,7 +32,7 @@ theorem mul_cm (v : UnipotentIndex n → x.K) (c : Fin n → x.K) (i j : Fin n) 
       rw [this, mul_zero]
     · simp
   · rw [dif_neg h]
-    have hn : j.val + 1 = n := by have := j.isLt; omega
+    have hn : j.val + 1 = n := by omega
     simp only [mulVec, dotProduct]
     refine Finset.sum_congr rfl fun k _ => ?_
     simp only [cm, of_apply, if_pos hn]
@@ -58,7 +58,7 @@ theorem trace_cm (v : UnipotentIndex n → x.K) (c : Fin n → x.K) :
     · simp
     · intro b _ hb; rw [if_neg]; intro e; exact hb (Fin.ext e.symm)
     · simp
-  · have h2 : i.val + 1 = n := by have := i.isLt; omega
+  · have h2 : i.val + 1 = n := by omega
     rw [dif_neg h, if_pos h2, mulVec_last v c i h2, Finset.sum_eq_zero, zero_add]
     intro j _; rw [if_neg]; have := j.isLt; omega
 
@@ -75,7 +75,6 @@ theorem hess_Lm (v : UnipotentIndex n → x.K) (c : Fin n → x.K) :
       exact (ArtinGaloisProofs.HessenbergFourierIdentity.unip_lt v (i := i) (j := ⟨j.val + 1, h1⟩) (Fin.lt_def.2 (by rw [Fin.le_def] at hij; show i.val < j.val + 1; omega))).symm
     · rw [dif_neg h1, dif_neg h1]; rfl
   · rw [dif_neg hij]
-    have hji : j.val < i.val := by rw [Fin.le_def] at hij; omega
     have h1 : j.val + 1 < n := by have := i.isLt; omega
     rw [dif_pos h1]
     by_cases h2 : i.val = j.val + 1

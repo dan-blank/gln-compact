@@ -293,16 +293,13 @@ theorem pos_low (β : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r)
   have hn : 0 < euclideanNormSq x := by
     obtain ⟨i, hi⟩ := Function.ne_iff.mp hx
     exact Finset.sum_pos' (fun _ _ => by positivity) ⟨i, Finset.mem_univ _, by
-      have : 0 < ‖x i‖ := norm_pos_iff.mpr (by simpa using hi)
       positivity⟩
   set t : ℝ := 1 / Real.sqrt (euclideanNormSq x) with ht
   have hs := Real.sq_sqrt hn.le
-  have hsq : 0 < Real.sqrt (euclideanNormSq x) := Real.sqrt_pos.mpr hn
   have ht2 : t ^ 2 * euclideanNormSq x = 1 := by rw [ht, div_pow, hs]; field_simp
   have hmem : (t : ℂ) • x ∈ S := by show euclideanNormSq _ = 1; rw [vectorNormSq_real_smul, ht2]
   have h1 : matrixQuadForm β x0 ≤ matrixQuadForm β ((t : ℂ) • x) := hmin hmem
   rw [quad_scale] at h1
-  have ht0 : 0 < t ^ 2 := by rw [ht]; positivity
   have : matrixQuadForm β x0 * (t ^ 2 * euclideanNormSq x) ≤ t ^ 2 * matrixQuadForm β x := by rw [ht2, mul_one]; exact h1
   nlinarith
 
@@ -385,8 +382,6 @@ theorem std_arc {B : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) 
     (hζ : InDom ζ) (u : ℕ → ℂ) (R : ℝ) (hp : ∀ m, 0 ≤ (u m).im) (hR : ∀ m, |(u m).re| ≤ R)
     (ht : Tendsto (fun m => (u m).im) atTop atTop) :
     IsStandardBoundarySequence (fun m => placewiseTranslate ζ B (u m)) ⟨c, fun w i j => ζ w i.1 j.1⟩ := by
-  have hz : ∀ (w : InfinitePlace F) (i j : Fin IwahoriModel.Rank.r), c < i ∨ c < j → B.map w.embedding i j = 0 := fun w i j hij => by
-    simp [h.supp i j hij]
   have hent : ∀ m (w : InfinitePlace F) (i j : Fin IwahoriModel.Rank.r), c < i ∨ c < j → placewiseTranslate ζ B (u m) w i j = ζ w i j := fun m w i j hij => by
     simp [placewiseTranslate, h.supp i j hij]
   refine ⟨fun m => translate_mem_domain h hζ (hp m), ?_, ?_, ?_, ?_⟩
@@ -910,8 +905,6 @@ theorem decay_arc (hD : TDecay) {Γ : Subgroup (GL BlockIndex₅ F)} {K : ℕ} {
     rw [act_split, add_smul]; abel
   have hneg : ∀ w : ℂ, -1 ≤ w.im → IsNeg (Φ w) := fun w hw =>
     hE.2.2 _ (by simp; linarith) Z hZ
-  have hneg' : ∀ w : ℂ, -2 ≤ w.im → IsNeg (Φ w) := fun w hw =>
-    hE.2.2 _ (by simp; linarith) Z hZ
   let ψ : ℂ → ℂ := fun w => if -1 ≤ w.im then f (Φ w) else 0
   have hψ : ∀ w, -1 ≤ w.im → ψ w = f (Φ w) := fun w h => if_pos h
   have hcomp : ContinuousOn (fun w => f (Φ w)) {w : ℂ | -1 ≤ w.im} :=
@@ -987,7 +980,6 @@ theorem decay_arc (hD : TDecay) {Γ : Subgroup (GL BlockIndex₅ F)} {K : ℕ} {
 
 theorem det_bound {a : ℝ} (M : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) ℂ) (h : ∀ i j, ‖M i j‖ ≤ a) :
     M.det.re ≤ (IwahoriModel.Rank.r).factorial * a ^ IwahoriModel.Rank.r := by
-  have ha : 0 ≤ a := (norm_nonneg _).trans (h ⟨0, IwahoriModel.Rank.pos⟩ ⟨0, IwahoriModel.Rank.pos⟩)
   refine (Complex.re_le_norm _).trans ?_
   rw [Matrix.det_apply]
   refine (norm_sum_le _ _).trans ?_
@@ -1026,7 +1018,6 @@ theorem det_re_le_pow_at_place (z q : Matrix BlockIndex₅ (Fin IwahoriModel.Ran
           (fun b _ => nn a b) (Finset.mem_univ j)
       _ ≤ c := Finset.single_le_sum (f := fun a => ∑ j, (‖z a j‖ + ‖q a j‖))
           (fun a _ => Finset.sum_nonneg fun b _ => nn a b) (Finset.mem_univ a)
-  have hc0 : 0 ≤ c := (nn (Sum.inl ⟨0, IwahoriModel.Rank.pos⟩) ⟨0, IwahoriModel.Rank.pos⟩).trans (hcz _ _)
   refine ⟨(IwahoriModel.Rank.r).factorial * (2 * IwahoriModel.Rank.r * c ^ 2) ^ IwahoriModel.Rank.r, by positivity, fun y s hy hs => ?_⟩
   have hent : ∀ a j, ‖(z + s • q) a j‖ ≤ y * c := fun a j => by
     have h1 : ‖(z + s • q) a j‖ ≤ ‖z a j‖ + ‖s‖ * ‖q a j‖ := by
@@ -1079,7 +1070,6 @@ theorem vanishesAlongUnipotents_of_cusp (hD : TDecay) (wit : WittIsotropicSubspa
   obtain ⟨A, hA, hAb⟩ := peterssonFactor_unipotent_le_pow E Z hn
   set d := Fintype.card (InfinitePlace F) with hd
   set Cn : ℝ := M ^ 2 * A ^ K * Real.exp (4 * Real.pi) with hCn
-  have hCn0 : 0 ≤ Cn := by positivity
   have hT := (Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero (2 * IwahoriModel.Rank.r * d * K)).const_mul Cn
   rw [mul_zero] at hT
   refine squeeze_zero' ?_ ?_ hT
@@ -1100,7 +1090,6 @@ theorem vanishesAlongUnipotents_of_cusp (hD : TDecay) (wit : WittIsotropicSubspa
             rw [← Real.exp_nat_mul, ← Real.exp_add]; ring_nf
           rw [mul_pow, e2, mul_pow, ← pow_mul, hCn]; ring
       _ ≤ _ := by
-          have : 0 ≤ y ^ (2 * IwahoriModel.Rank.r * d * K) := by positivity
           gcongr
 
 end MajorantArcScaling
@@ -1261,7 +1250,6 @@ theorem series_ratio {Γ Γ' : Subgroup (GL BlockIndex₅ F)} (hle : Γ' ≤ Γ)
   have b2 := (hs j).hom G h hG hh
   rw [← a2, ← a1, norm_mul, norm_pow]
   rw [← b2, ← b1, norm_mul, norm_pow]
-  have hD := norm_nonneg (placeDetProduct h)
   have h1 : ‖s j Z‖ ^ m ≤ formFamilySup s Z ^ m := pow_le_pow_left₀ (norm_nonneg _) (norm_le_formFamilySup s Z j) m
   calc ε * (‖placeDetProduct h‖ ^ k * ‖s j Z‖) ^ m = ‖placeDetProduct h‖ ^ (k * m) * (ε * ‖s j Z‖ ^ m) := by
         rw [mul_pow, ← pow_mul]; ring

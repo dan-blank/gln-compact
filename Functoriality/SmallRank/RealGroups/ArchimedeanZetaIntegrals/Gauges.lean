@@ -344,7 +344,6 @@ theorem dom_sharp {νs : Measure (ArchimedeanGL₃ K n)} (c1 : C1 νs) {c : Par 
   obtain ⟨C2', h2⟩ := hF N
   obtain ⟨C3, h3⟩ := hf
   set Cc := |C2'| * |C3|
-  have Cc0 : 0 ≤ Cc := by positivity
   set D : ArchimedeanGL₃ K n → ℝ := fun h => Cc * (phI c (archimedeanEmbedding n.le_succ h) / simpleRootProduct (archimedeanEmbedding n.le_succ h) ^ N * phI c' h) with hD
   have rp : ∀ h : ArchimedeanGL₃ K n, 0 < simpleRootProduct (archimedeanEmbedding n.le_succ h) := fun h => rootGauge_pos _
   have Dc : Continuous D := by
@@ -355,7 +354,6 @@ theorem dom_sharp {νs : Measure (ArchimedeanGL₃ K n)} (c1 : C1 νs) {c : Par 
     refine (hi.const_mul Cc).mono' ?_ (Eventually.of_forall fun h => ?_)
     · exact (Dc.mul (RankinSelbergTheory.LocalIntegrandEulerProduct.continuous_archimedeanAbsDet₂.rpow_const fun h => .inl (RankinSelbergTheory.LocalIntegrandEulerProduct.archimedeanAbsDet_pos h).ne')).aestronglyMeasurable
     · have a0 := RankinSelbergTheory.LocalIntegrandEulerProduct.archimedeanAbsDet_pos h
-      have q0 := Real.rpow_nonneg a0.le (σ - 1 / 2)
       have p1 := archimedeanGauge_pos₃ c (archimedeanEmbedding n.le_succ h)
       have p2 := archimedeanGauge_pos₃ c' h
       have e1 : simpleRootProduct (archimedeanEmbedding n.le_succ h) ^ M ≤ simpleRootProduct (archimedeanEmbedding n.le_succ h) ^ N := pow_le_pow_right₀ (one_le_rootGauge _) hM
@@ -529,8 +527,6 @@ theorem lp_of {W : ℂ → ArchimedeanGL₃ K (n + 1) → ℂ} {w : ℂ → Arch
     have := hC τ hτ' (eI K (n + 1) * g) x
     rw [rootGauge_triangularNormOne_mul isTriangularNormOneDiagonal_alternatingSign] at this
     refine this.trans ?_
-    have e0 := ht_pos (eI K (n + 1))
-    have g0 := ht_pos g
     have x0 := ht_pos x
     have a1 : ht (eI K (n + 1) * g) ^ r1 ≤ (ht (eI K (n + 1)) * ht g) ^ max r1 r2 :=
       (pow_ht_mono _ (le_max_left _ _)).trans (by have := ht_pos (eI K (n + 1) * g); gcongr; exact ht_mul _ _)
@@ -561,7 +557,6 @@ theorem EG_const_mul {x : ℝ} {A B G : ℂ → ℂ} (c : ℂ) (h : IsEntireGlui
   have e1 : Real.exp (C * s.im ^ 2) ≤ Real.exp ((‖c‖ * |C| + |C|) * s.im ^ 2) := Real.exp_le_exp.2 (by
     gcongr
     nlinarith [le_abs_self C, mul_nonneg c0 a0])
-  have e0 := Real.exp_pos ((‖c‖ * |C| + |C|) * s.im ^ 2)
   rw [norm_mul]
   calc ‖c‖ * ‖G s‖ ≤ ‖c‖ * (|C| * Real.exp ((‖c‖ * |C| + |C|) * s.im ^ 2)) := by
         gcongr
@@ -811,15 +806,13 @@ variable {K : Type} [Field K] [NumberField K] {m : ℕ}
 theorem st_le (k : Fin m → ℕ) (i : Fin m) : (st k i).val ≤ i.val := by
   unfold st
   split_ifs with h
-  · have := h.choose_spec.1
-    omega
+  · omega
   · exact le_rfl
 
 theorem le_st (k : Fin m → ℕ) (i : Fin m) : i.val ≤ (st k i).val + 1 := by
   unfold st
   split_ifs with h
-  · have := h.choose_spec.1
-    omega
+  · omega
   · omega
 
 def Cap (k : RP K → Fin m → ℕ) : Set (Par K m) :=
@@ -870,7 +863,6 @@ theorem pt_mem (k : RP K → Fin m → ℕ) : pt K m ∈ BlockParameterCone₂ k
   refine ⟨fun i j hij => ⟨fun w hne => ?_, fun w => ?_⟩, fun i => ⟨fun w => ?_, fun w => ?_⟩⟩
   · have h1 := st_le (k w) i
     have h2 := le_st (k w) j
-    have h3 : i.val < j.val := hij
     have h4 : (st (k w) i).val ≠ (st (k w) j).val := fun h => hne (Fin.ext h)
     change ((pt K m).1 w (st (k w) j)).re < ((pt K m).1 w (st (k w) i)).re
     rw [pt1, pt1]
@@ -943,7 +935,6 @@ theorem norm_dslope_le_of_sphere_bound {h : ℂ → ℂ} (hd : Differentiable �
     have hn : ‖z‖ = R := by simpa using hz
     have z0 : z ≠ 0 := by
       intro e; rw [e, norm_zero] at hn; linarith
-    have M0 : 0 ≤ M := (norm_nonneg _).trans (hb z hn)
     rw [dslope_of_ne _ z0, slope_def_field, h0, sub_zero, sub_zero, norm_div, hn]
     exact (div_le_self (norm_nonneg _) hR).trans (hb z hn)
   · rw [closure_ball _ Rp.ne']
@@ -1004,9 +995,6 @@ theorem ft_parameterDslope {W : ℂ → ArchimedeanGL₃ K m → ℂ} (hW : FT W
       have T : TendstoLocallyUniformly (fun (n : ℕ) g => ParameterDslope W ((n + 1 : ℂ)⁻¹) g) (ParameterDslope W 0) atTop := by
         rw [Metric.tendstoLocallyUniformly_iff]
         intro ε hε g₁
-        have Mp : 0 < Φ g₁ + 1 := by
-          have := (norm_nonneg _).trans (bΦ g₁ 0 (by simp))
-          linarith
         refine ⟨{g | Φ g < Φ g₁ + 1}, (cΦ.tendsto g₁).eventually_lt_const (lt_add_one _), ?_⟩
         have L : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1) * (2 * (Φ g₁ + 1))) atTop (𝓝 (0 * (2 * (Φ g₁ + 1)))) :=
           tendsto_one_div_add_atTop_nhds_zero_nat.mul_const _
@@ -1098,7 +1086,6 @@ open HolomorphicFamilyLeadingTerm
 
 theorem leadP : DivisionByLeastPower := by
   intro K _ _ m W g₀ hW h1
-  have an : AnalyticAt ℂ (W · g₀) 0 := (hW.hol g₀).analyticAt 0
   have hne : analyticOrderAt (W · g₀) 0 ≠ ⊤ := by
     intro ht
     have ev := analyticOrderAt_eq_top.1 ht

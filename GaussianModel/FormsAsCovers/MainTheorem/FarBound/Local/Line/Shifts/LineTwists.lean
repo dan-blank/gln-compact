@@ -149,7 +149,6 @@ theorem IsPlain.turn (h : L.IsPlain z W m η) (w : IsTestValue (L.stage R) z.N 1
   obtain ⟨e, eq, deg, value⟩ : ∃ e, 𝐟 ((r : ℝ) • L.fits.endsOn (insert i J)) = e ∧ e.g = (r : ℝ) • (L.fits.tip (i, true) + L.fits.tip (i, false) + L.fits.endsOn J) ∧
     X'.self.all.value e.x = 1 := ⟨_, rfl, congrArg ((r : ℝ) • ·) (endsOn_insert _ new), value_form g0⟩
   have same : 𝐟 e.g = e := eq ▸ rfl
-  have e0 : 0 ≤ e.g.1 := eq ▸ g0
   rw [eq] at level ⊢
   have along (p : ℝ) D (l : |p| ≤ 3) (eq : D = B + p • e.g) := have l : |p * r| ≤ 3 * r := by grw [abs_mul, l, abs_of_pos r0]
     place _ _ _ D ⟨l, l, l⟩ (by rw [eq, deg]; module)

@@ -64,7 +64,6 @@ theorem exists_steady_covered [Nonempty P] (N o : ℕ) : ∃ C > (0 : ℝ≥0), 
   refine ⟨_, pos, relations φ 𝒵, R1.trans (div_mul_cancel₀ _ big.3.ne').ge, fun t mem => ?_⟩
   replace flat := flat t mem
   obtain ⟨strict, early⟩ : 1 < t ∧ t ≤ o := by obtain ⟨t, k, rfl⟩ := mem; exact ⟨Nat.one_lt_cast.2 k.1, Nat.cast_le.2 k.2⟩
-  have late := strict.le
   replace far : N + 3 * d + t + 2 ≤ n := by linarith only [far, early]
   have lasts ⦃G : Deg h⦄ (up : 0 ≤ G.1) (cv : IsConvex G.1) (fine : IsFine 𝒵 (K' • ((convex P).polar h + G)) E) ⦃a : Deg h⦄ (x : IsConvex a.1)
       (y : IsConvex ((N + 3 * d + 1 : ℝ) • (convex P).polar h - a).1) : Far.Double.equationDefect (A := Native.free Y pos) (fun D : Deg h => Free.rows Y pos ↑(D + t • (convex P).polar h))

@@ -31,7 +31,6 @@ theorem kPhi : BasicFunctionHeckeProperties := by
   intro F k _ _ _ _ _ G Q hD hDy t ht
   have hq2 : (2 : ℝ) ≤ (Q.x.q : ℝ) := two_le_residueCard_splitPlace (Q := Q)
   have hq1 : (1 : ℝ) ≤ (Q.x.q : ℝ) := by linarith
-  have hq0 : (0 : ℝ) < (Q.x.q : ℝ) := by linarith
   set a₀ := ⌈rt t⌉₊ with ha₀def
   set At := ⌈ct t⌉₊ with hAtdef
   set C : ℝ := if t = 1 then 1 else max (max (rt t) ((Q.x.q : ℝ) ^ (a₀ + At))) (ct t ^ 2) with hCdef
@@ -136,7 +135,6 @@ theorem kPhi : BasicFunctionHeckeProperties := by
       · rw [if_neg h]
         exact (hctq h).trans (pow_le_pow_right₀ hq1 (by omega))
     rw [pow_add]
-    have hp : (0 : ℝ) ≤ (Q.x.q : ℝ) ^ Dm := by positivity
     exact ⟨mul_le_mul hb g2 (by linarith [(hG j).2]) (by positivity),
       mul_le_mul hb g1 (by linarith [(hG j).1]) (by positivity)⟩
   refine ⟨⟨⟨V, hV, fun s g₁ g₂ hg₁ hg₂ hu₁ hu₂ => hinv s g₁ g₂ (hVK g₁ hg₁) (hVK g₂ hg₂) hu₁ hu₂⟩,

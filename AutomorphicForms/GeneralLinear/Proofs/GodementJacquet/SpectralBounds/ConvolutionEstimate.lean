@@ -45,10 +45,8 @@ theorem core (hb : St_base) (hs : SliceMeasureIntegration) (hm : 0 < n) (α : G 
     ((∫ y, α y ∂(Measure.haar : Measure (G k n))) / 2) ^ 2 * n2 φ ≤ n2 (cv α φ) := by
   obtain ⟨hc, ⟨B, hB⟩, hq, hz⟩ := hφ
   have : IsFiniteMeasure (mu0 k n) := (hs k n hm).1
-  have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 1)
   let ψ : AdelicBoundedContinuous k n := BoundedContinuousFunction.ofNormedAddCommGroup (fun g => conj (φ g))
     (continuous_conj.comp hc) B (fun g => by simpa using hB g)
-  have hψ : ∀ g, ψ g = conj (φ g) := fun g => rfl
   have hαr : Integrable α (Measure.haar : Measure (G k n)) := hα.integrable_of_hasCompactSupport hcp
   have hαi : Integrable (fun y => (α y : ℂ)) (Measure.haar : Measure (G k n)) := hαr.ofReal
   have hφi : Integrable φ (mu0 k n) := bi _ φ hc B hB

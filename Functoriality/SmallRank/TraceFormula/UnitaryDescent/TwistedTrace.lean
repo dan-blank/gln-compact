@@ -42,7 +42,6 @@ theorem tw_place [FiniteDimensional ℂ (fx σ Jv)] (ne : fx σ Jv ≠ ⊥) {θ 
     have e1 : κ * (κ * A) * κ = A * κ := by rw [← mul_assoc, kk1, one_mul]
     have e2 : κ * κ * κ = κ := by rw [kk1, one_mul]
     have h1 := tw (κ * A) y (t y)
-    have h2 := tw κ (Λ A y) (t _)
     have h3 := tw κ y (t y)
     rw [e1, L.mul] at h1
     rw [e2] at h3

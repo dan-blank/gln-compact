@@ -9,7 +9,6 @@ open ArtinSchreierPicard (Val IsPrincipalDivisorOf Ac OnK PicardTorsionBasis)
 theorem exists_eq_red_div_red₂ {l f r : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {R Ω κ F : Type} [NormedCommRing R] [Field Ω] [Field κ] [Field F] [Algebra Ω F]
     {P : HeightTwoPeriodRing k ρ f R} {b : ConstantFieldWithResidueMap l Ω κ} {M : GaussModel b F} {τ : Au l → ConstantPreservingAut₃ Ω F} {S : Sv P r} (X : ModelInDiscsAtInfinity M τ S.C) (j : Fin (r + 1))
     (y : M.Fb (X.w j).1) : ∃ x1 ∈ DiscRegularFunctions X j, ∃ x2 ∈ DiscRegularFunctions X j, M.red (X.w j).1 x2 ≠ 0 ∧ y = M.red (X.w j).1 x1 / M.red (X.w j).1 x2 := by
-  have hVb : ∀ y ∈ M.V (X.w j).1, ∀ n, ‖S.C.co (X.ex y) j n‖ ≤ 1 := fun y hy n => ((X.xp.2.2 y).2.2.2 j).1.1 hy n
   have hVi : ∀ y, (∀ n, ‖S.C.co (X.ex y) j n‖ ≤ 1) → y ∈ M.V (X.w j).1 := fun y hy => ((X.xp.2.2 y).2.2.2 j).1.2 hy
   have reduction_mul₂ : ∀ y ∈ M.V (X.w j).1, ∀ y' ∈ M.V (X.w j).1, M.red (X.w j).1 (y * y') = M.red (X.w j).1 y * M.red (X.w j).1 y' :=
     fun y hy y' hy' => by

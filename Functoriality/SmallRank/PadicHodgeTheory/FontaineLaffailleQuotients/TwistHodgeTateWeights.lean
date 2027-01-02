@@ -41,8 +41,7 @@ theorem finrank_sub {H : Subgroup (Γ l)} (e : Fin m ≃ Fin n) {τ : LRep l m} 
   rw [Submodule.mem_map_equiv, mem_sub e h γ i]
   have : (fun a => φ.symm y (e a)) = y := by
     funext a
-    have := congrFun (φ.apply_symm_apply y) a
-    simp [φ, LinearEquiv.funCongrLeft, LinearMap.funLeft] at this ⊢
+    simp [φ, LinearEquiv.funCongrLeft, LinearMap.funLeft]
   rw [this]
 
 theorem ht_tw (hL : PadicHodge.T.HodgeTateDeRhamProperties l) {H : Subgroup (Γ l)} {ρ ρ' : LRep l n} {q : LRep l 1}

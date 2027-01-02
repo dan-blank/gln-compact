@@ -188,7 +188,6 @@ theorem sig_lt (d : Fin k → ℕ) {i j : Fin k} (h : i < j) (a : Fin (d i)) (b 
   rw [Fin.lt_def, e1, e2]
   have h1 := part_succ d i
   have h2 : part d (i.1 + 1) ≤ part d j.1 := part_mono d (Nat.succ_le_of_lt h)
-  have := a.2
   omega
 def blk (d : Fin k → ℕ) (a : Fin (∑ i, d i)) : Fin k := (finSigmaFinEquiv.symm a).1
 theorem blk_mono (d : Fin k → ℕ) : Monotone (blk d) := fun a b h => by

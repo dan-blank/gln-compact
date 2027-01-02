@@ -19,7 +19,7 @@ theorem vecMul_boundary (c : Finset (Fin (r + 1)) → MvPolynomial (Fin (r + 1))
   funext b
   rw [Koszul.d_eq_sum, vecMul, dotProduct]
   refine Fintype.sum_of_injective Subtype.val Subtype.val_injective _ _ (fun T h => ?_) fun a => by exact mul_comm (c a.1) _
-  rw [Koszul.coef_eq_zero _ fun e => h ⟨⟨T, by have := b.2; omega⟩, rfl⟩, zero_smul]
+  rw [Koszul.coef_eq_zero _ fun e => h ⟨⟨T, by omega⟩, rfl⟩, zero_smul]
 
 theorem boundary_mul : boundary k r (n + 1) * boundary k r n = 0 := by
   funext a

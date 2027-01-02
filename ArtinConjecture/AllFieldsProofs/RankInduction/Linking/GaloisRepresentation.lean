@@ -30,7 +30,6 @@ theorem xAlg_one [𝔶.IsPrime] (h : IsBase A 𝔶) {S : D.K.Lev} (hs : sols O n
     (fun g g' => by rw [hP.rep.mul, t0])
   have e : ∀ g, (xk 𝔶).x g = (((uS O D.K n).map (mkₐ O 𝔶)).x g).map (algebraMap (𝒰 O D.K n ⧸ 𝔶) (Kap 𝔶)) := fun g => rfl
   have h1 : (xk 𝔶).x 1 = 1 := by rw [e]; exact hx.1
-  have hm : ∀ g g', (xk 𝔶).x (g * g') = groupLaw₂ 0 ((xk 𝔶).x g) ((xk 𝔶).x g') := fun g g' => by rw [e, e, e]; exact hx.2 g g'
   exact ArtinAllFieldsProofs.ComplementaryBlockProjection.algOf_one (xk 𝔶).x h1
 theorem xAlg_mul [𝔶.IsPrime] (h : IsBase A 𝔶) {S : D.K.Lev} (hs : sols O n S ≤ 𝔶) (g g' : D.K.G) :
     xAlg 𝔶 (g * g') = xAlg 𝔶 g * xAlg 𝔶 g' := by
@@ -100,10 +99,6 @@ theorem adMat_one : adMat (1 : MatrixVectorAlgebra n k) = 1 := by
     intro b; funext a
     rcases a with ⟨i, l⟩ | j | u <;> rcases b with ⟨i', l'⟩ | j' | u' <;>
       simp [cLV, coord, basisV, MatrixVectorAlgebra.e, MatrixVectorAlgebra.z, Matrix.single_apply, Pi.single_apply, eq_comm]
-  have hinjV : ∀ q ∈ (⊤ : Submodule k (MatrixVectorAlgebra n k × k)), ∀ q' ∈ (⊤ : Submodule k (MatrixVectorAlgebra n k × k)), cLV q = cLV q' → q = q' := by
-    intro q _ q' _ h
-    exact Prod.ext (MatrixVectorAlgebra.ext (Matrix.ext fun i l => congrFun h (.inl (i, l))) fun j => congrFun h (.inr (.inl j)))
-      (congrFun h (.inr (.inr ())))
   have eV : ∀ z, adMat z = ArtinAllFieldsProofs.ComplementaryBlockProjection.matOf cLV basisV (ArtinAllFieldsProofs.ComplementaryBlockProjection.adLin z) := fun z => rfl
   rw [eV, ArtinAllFieldsProofs.ComplementaryBlockProjection.adLin_one]
   exact ArtinAllFieldsProofs.ComplementaryBlockProjection.matOf_one cLV basisV hδV
@@ -418,22 +413,6 @@ theorem seq_exact {G : Type} [Group G] (X : G →* MatrixVectorAlgebra n k) :
       · simp [ArtinAllFieldsProofs.ComplementaryBlockProjection.idO, hi]
       · simp [ArtinAllFieldsProofs.ComplementaryBlockProjection.idO, hi]
       · simp [ArtinAllFieldsProofs.ComplementaryBlockProjection.idO]
-  have hinjH : ∀ q ∈ ArtinAllFieldsProofs.ComplementaryBlockProjection.hSub (R := k) (InCutBlock C) C.edge, ∀ q' ∈ ArtinAllFieldsProofs.ComplementaryBlockProjection.hSub (R := k) (InCutBlock C) C.edge,
-      cLH q = cLH q' → q = q' := by
-    intro q hq q' hq' h
-    rw [ArtinAllFieldsProofs.ComplementaryBlockProjection.mem_hSub] at hq hq'
-    have hc : q.2 = q'.2 := congrFun h (.inr (.inr ()))
-    refine Prod.ext (MatrixVectorAlgebra.ext (Matrix.ext fun i l => ?_) fun j => ?_) hc
-    · by_cases hil : (InCutBlock C i ↔ InCutBlock C l)
-      · by_cases hi : InCutBlock C i
-        · rw [hq.1 i l hi (hil.1 hi), hq'.1 i l hi (hil.1 hi)]
-        · have hl : ¬ InCutBlock C l := fun h => hi (hil.2 h)
-          rw [hq.2.1 i l hi hl, hq'.2.1 i l hi hl, hc]
-      · exact congrFun h (.inl ⟨(i, l), hil⟩)
-    · by_cases hj : j = edgeIndex C
-      · subst hj; exact congrFun h (.inr (.inl ()))
-      · have hj' : j.1 ≠ C.edge := fun e => hj (Fin.ext e)
-        rw [hq.2.2 j hj', hq'.2.2 j hj']
   let cLB : (MatrixVectorAlgebra n k × k) →ₗ[k] (IxB C → k) :=
     { toFun := coordB C
       map_add' := fun q q' => by

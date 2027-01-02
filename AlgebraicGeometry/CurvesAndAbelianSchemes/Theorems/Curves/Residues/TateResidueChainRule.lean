@@ -795,7 +795,6 @@ theorem poleWindowFinite_of_DVRQuotPowKFinite
   intro u _ πh hπh M
   have := hDVR u πh hπh M
 
-  have e := (poleWindowShiftEquiv u πh hπh M).toLinearMap
   let e' := Submodule.Quotient.equiv
     ((adicIntegersKSubmod u).comap (poleWindowKSubmod u πh M).subtype)
     (piPowKSubmod u πh M)
@@ -1702,7 +1701,6 @@ theorem tateCommTrace_leibniz_snd (pA f g h : V →ₗ[K] V)
     [FiniteDimensional K (LinearMap.range (tateCommRestrict pA (f ∘ₗ h) g))] :
     tateCommTrace pA f (g ∘ₗ h)
       = tateCommTrace pA (f ∘ₗ g) h + tateCommTrace pA (f ∘ₗ h) g := by
-  set A := LinearMap.range pA
   set F := piRestrict pA f
   set G := piRestrict pA g
   set H := piRestrict pA h

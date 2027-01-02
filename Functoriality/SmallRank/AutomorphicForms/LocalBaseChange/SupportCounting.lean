@@ -201,7 +201,6 @@ theorem rk_add {x : Pt} (S T : Multiset (Cl x)) : rk (S + T) = rk S + rk T := by
 theorem eq_of_le_rk {x : Pt} {S Y : Multiset (Cl x)} (hle : Y ≤ S) (hrk : rk S ≤ rk Y) (hS : AllCuspidal S) : S = Y := by
   obtain ⟨R, rfl⟩ := Multiset.le_iff_exists_add.1 hle
   rw [rk_add] at hrk
-  have h0 : rk R = 0 := by omega
   suffices R = 0 by rw [this, add_zero]
   refine Multiset.eq_zero_of_forall_notMem fun a ha => ?_
   have h1 := (hS a (Multiset.mem_add.2 (Or.inr ha))).pos

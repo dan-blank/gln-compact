@@ -145,7 +145,6 @@ theorem comm_bd (l : ℕ) : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, 0 ≤ B ∧ �
     rw [hN] at h1 h3
     have h1' : (finrank ℂ (RestrictedAdjoinAlgebra (insert a S') W) : ℝ) + finrank ℂ W1 * N ≤ N * N := by exact_mod_cast h1
     have n0 : (0 : ℝ) ≤ N := by positivity
-    have n1 : (0 : ℝ) ≤ finrank ℂ W1 := by positivity
     by_cases e : (N : ℝ) - finrank ℂ W1 ≤ ε * N
     · nlinarith [mul_nonneg q n0]
     push Not at e
@@ -1160,7 +1159,7 @@ theorem IsLeviSubgroupDatum.pos (h : IsLeviSubgroupDatum D ν) : ∃ ν' : Fin n
   have p : ∀ a, 0 < ν a - b + 1 := fun a => by have : b ≤ ν a := hb ⟨a, rfl⟩; omega
   refine ⟨fun a => ν a - b + 1, p, fun a c => by simp, fun g => ⟨fun hg => ?_, ?_⟩⟩
   · obtain ⟨x, rfl⟩ := (G2.mem_leviSp_one_iff_exists_mSH g).1 (mem_leviSp.2 fun a c e => mem_leviSp.1 hg a c (by
-      have := p; rcases a with a | a <;> rcases c with c | c <;> simp only [wtL, Sum.elim_inl, Sum.elim_inr] at e ⊢
+      rcases a with a | a <;> rcases c with c | c <;> simp only [wtL, Sum.elim_inl, Sum.elim_inr] at e ⊢
       exacts [absurd rfl e, by have := p a; have := p c; omega, by have := p a; have := p c; omega, absurd rfl e]))
     obtain ⟨y, rfl⟩ := (h.rng x).2 (mem_weightLeviGL.2 fun a c e => mem_leviSp.1 hg (.inl a) (.inl c) (by simpa [wtL] using e))
     exact ⟨y, rfl⟩

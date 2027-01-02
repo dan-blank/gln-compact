@@ -559,7 +559,6 @@ theorem H1q (hn : 0 < n) {Φ' : AdelicRowVector K (Fin n) → ℝ} (h0 : ∀ x, 
     RankinSelbergCharacterAtPlace w σ g * Φ2 Φ' g * hwr w (-τ) g * qq w (σ - τ) g =
       ENNReal.ofReal (InvariantWeightComplexPlace w Φ' σ τ g) * ENNReal.ofReal (LocalHarmonicAnalysis.Lr.ph 0 (g.1.2 w)) := by
   have a0 := ad_pos' g; have a1 := zero_lt_adI_complexPlace g.1; have N0 := nw_lr_pos_complexPlace w hn g; have D0 := normSqDet_pos w g
-  have P0 := LocalHarmonicAnalysis.Lr.L.sphericalFunction_pos (𝕜 := ℂ) 0 (g.1.2 w)
   simp only [RankinSelbergCharacterAtPlace, Φ2, hwr, qq, InvariantWeightComplexPlace]
   have q1 : 0 ≤ ad g ^ σ * nw w (lr g) ^ (-(n : ℝ) * σ) := mul_nonneg (Real.rpow_nonneg a0.le _) (Real.rpow_nonneg N0.le _)
   have q2 : 0 ≤ adI g.1 ^ (-τ) * nw w (lr g) ^ (-(n : ℝ) * -τ) := mul_nonneg (Real.rpow_nonneg a1.le _) (Real.rpow_nonneg N0.le _)
@@ -697,7 +696,6 @@ theorem H1q (hn : 0 < n) {Φ' : AdelicRowVector K (Fin n) → ℝ} (h0 : ∀ x, 
     RankinSelbergCharacterAt w σ g * Φ2 Φ' g * hwr w (-τ) g * qq w (σ - τ) g =
       ENNReal.ofReal (InvariantWeightRealPlace w Φ' σ τ g) * ENNReal.ofReal (LocalHarmonicAnalysis.Lr.ph 0 (g.1.1 w)) := by
   have a0 := ad_pos' g; have a1 := zero_lt_adI_realPlace g.1; have N0 := nw_lr_pos_realPlace w hn g; have D0 := normSqDet_pos w g
-  have P0 := LocalHarmonicAnalysis.Lr.L.sphericalFunction_pos (𝕜 := ℝ) 0 (g.1.1 w)
   simp only [RankinSelbergCharacterAt, Φ2, hwr, qq, InvariantWeightRealPlace]
   have q1 : 0 ≤ ad g ^ σ * nw w (lr g) ^ (-(n : ℝ) * σ) := mul_nonneg (Real.rpow_nonneg a0.le _) (Real.rpow_nonneg N0.le _)
   have q2 : 0 ≤ adI g.1 ^ (-τ) * nw w (lr g) ^ (-(n : ℝ) * -τ) := mul_nonneg (Real.rpow_nonneg a1.le _) (Real.rpow_nonneg N0.le _)
@@ -984,12 +982,10 @@ theorem key (hD : IsRationalFundamentalDomain 0 μ DN) (hn : 0 < n) (mΦw : Meas
   have lΦ2 : IsLeftInvariantUnder₂ (Zs w) (Φ2 (n := n) Φ') := leftInvariant_leftInvarianceSetReal w (fun γ hγ g => Φ2_rat w hΦ hn hγ g) (fun u g => Φ2_z w hΦ hn u g)
   have lq : IsLeftInvariantUnder₂ (Zs w) (qq w (n := n) (σ - τ)) := leftInvariant_leftInvarianceSetReal w (fun γ hγ g => qq_rational_mul_realPlace w hn _ hγ g) (fun u g => qq_zw_mul_realPlace w _ u g)
   have lH1 : IsLeftInvariantUnder₂ (Zs w) H1 := ((lHs σ).mul lΦ2).mul (lhw _)
-  have lH2 : IsLeftInvariantUnder₂ (Zs w) H2 := ((lHs σ).mul lΦ2).mul (lhw _)
   have lWt : IsLeftInvariantUnder₂ (Zs w) Wt := (lHs σ).mul lΦ2
   have kFs : IsRightInvariantUnder₄ (jR w) (LocalHarmonicAnalysis.Lr.MaximalCompactGL ℝ n) Fs := fun k hk x => by simp only [Fs, compactAverageNormSqReal_mul_jR w W hk]
   have kGs : IsRightInvariantUnder₄ (jR w) (LocalHarmonicAnalysis.Lr.MaximalCompactGL ℝ n) Gs := fun k hk x => by simp only [Gs, compactAverageNormSqReal_mul_jR w W' hk]
   have kH1 : IsRightInvariantUnder₄ (jR w) (LocalHarmonicAnalysis.Lr.MaximalCompactGL ℝ n) H1 := fun k hk x => by simp only [H1, Hs_K w hn σ hk, Phi2_mul_jR w hΦ hn, radialWeight_mul_maximalCompact w hn _ hk]
-  have kH2 : IsRightInvariantUnder₄ (jR w) (LocalHarmonicAnalysis.Lr.MaximalCompactGL ℝ n) H2 := fun k hk x => by simp only [H2, Hs_K w hn σ hk, Phi2_mul_jR w hΦ hn, radialWeight_mul_maximalCompact w hn _ hk]
   have kWt : IsRightInvariantUnder₄ (jR w) (LocalHarmonicAnalysis.Lr.MaximalCompactGL ℝ n) Wt := fun k hk x => by simp only [Wt, Hs_K w hn σ hk, Phi2_mul_jR w hΦ hn]
   have kq : IsRightInvariantUnder₄ (jR w) (LocalHarmonicAnalysis.Lr.MaximalCompactGL ℝ n) (qq w (σ - τ)) := fun k hk x => qq_mul_jR_of_mem_KU w _ hk x
   have hWW : ∀ x, Wt x ^ 2 ≤ H1 x * H2 x := fun x => le_of_eq (by

@@ -666,8 +666,6 @@ theorem idem_pow {R : Type} [Monoid R] [Finite R] (x : R) : ∃ k : ℕ, 1 ≤ k
           _ = x ^ (i + t + q * (d + 1)) := by rw [← pow_add]
           _ = x ^ (i + t) := ih
     refine ⟨(i + 1) * (d + 1), by nlinarith, ?_⟩
-    have hk : (i + 1) * (d + 1) = i + (i * d + d + 1 - 0) - 0 := by
-      simp only [Nat.sub_zero]; ring
     have := step (i * d + d + 1) (i + 1)
     have e1 : i + (i * d + d + 1) + (i + 1) * (d + 1) = 2 * ((i + 1) * (d + 1)) := by ring
     have e2 : i + (i * d + d + 1) = (i + 1) * (d + 1) := by ring
@@ -1063,8 +1061,6 @@ theorem mem_radical_annihilator_smul {δ : D.G} (hT : l.Triv δ) (hI : IsIntegra
   obtain ⟨e, he⟩ : ∃ e, e = l.π ^ k₁ := ⟨_, rfl⟩
   obtain ⟨f, hf⟩ : ∃ f, f = l.b₀ ^ k₂ := ⟨_, rfl⟩
   obtain ⟨P, hP⟩ : ∃ P, P = (l.p : D.Z) ^ j := ⟨_, rfl⟩
-  have hee : e * e - e = P * s := by
-    rw [he, hP, ← pow_add, ← two_mul, hs]; push_cast; rfl
   have hff : f * f - f = P * s' := by
     rw [hf, hP, ← pow_add, ← two_mul, hs']; push_cast; rfl
   obtain ⟨E, hE⟩ : ∃ E, E = (1 - e) * (1 - f) := ⟨_, rfl⟩
@@ -1263,7 +1259,6 @@ theorem padic_quot {G F : Type*} [AddCommGroup G] [Finite G] [AddCommGroup F] (p
     have hx0 : x = 0 := hmul (by simpa using h0)
     rw [hx0, addOrderOf_zero] at hx
     exact hp.one_lt.ne hx
-  have hGpos : Nat.card G ≠ 0 := Nat.card_pos.ne'
   have hK : Nat.card f.ker ≠ 0 := Nat.card_pos.ne'
   have hF : Nat.card F ≠ 0 := Nat.card_pos.ne'
   rw [← hcard, padicValNat.mul hK hF, padicValNat.eq_zero_of_not_dvd hnd, zero_add]

@@ -34,7 +34,6 @@ lemma rot_val (a : Fin n) : (finRotate n a).val = if a.val + 1 = n then 0 else a
 lemma rot_symm (a : Fin n) : ((finRotate n).symm a).val = pr n a.val := by
   obtain ⟨c, rfl⟩ := (finRotate n).surjective a
   rw [Equiv.symm_apply_apply, rot_val, pr]
-  have := c.isLt
   by_cases h : c.val + 1 = n
   · rw [if_pos h, if_pos rfl]; omega
   · rw [if_neg h, if_neg (by omega)]; omega

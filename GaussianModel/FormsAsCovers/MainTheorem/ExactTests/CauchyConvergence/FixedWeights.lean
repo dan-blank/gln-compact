@@ -85,8 +85,7 @@ theorem eventually_still (h : IsSlender A.At F.z τ V W y₀ η) (fit : Fit A y�
   obtain ⟨a, low, lC⟩ := ((h.exists_low fit one).and (eventually_gt_atTop C)).exists
   obtain ⟨e, thom⟩ := fit.exists_thom
   obtain ⟨k, frame⟩ := fit.crude.frame
-  have := rate_pos (F := F); have := linearApproxConst_pos (m := m) (F := F)
-  obtain ⟨u, u₁, u₂, u₃⟩ := ((convex_divisor_aux_of_bounded fun L => 2 * ((L ^ a) ^ b) ^ e).and ((convex_divisor_aux_of_bounded fun L => ((L ^ a) ^ b) ^ e * (1 + ((L ^ a) ^ b) ^ e)).and
+  have := rate_pos (F := F); obtain ⟨u, u₁, u₂, u₃⟩ := ((convex_divisor_aux_of_bounded fun L => 2 * ((L ^ a) ^ b) ^ e).and ((convex_divisor_aux_of_bounded fun L => ((L ^ a) ^ b) ^ e * (1 + ((L ^ a) ^ b) ^ e)).and
     (convex_divisor_aux_of_bounded fun L => (L ^ a) ^ b * (3 * rate F ^ (m + 1) * L ^ q)))).exists
   obtain ⟨r, r₀, r₁, r₂, r₃⟩ := ((convex_divisor_aux_of_bounded (· ^ C)).and ((convex_divisor_aux_of_bounded fun L => L ^ u * (3 * rate F ^ (m + 1) * L ^ q)).and ((convex_divisor_aux_of_bounded (· ^ u)).and
     (convex_divisor_aux_of_bounded fun L => (L * (L ^ a) ^ b) ^ C * ((m + 2 : ℕ) * (L ^ a) ^ b) * L ^ u * (2 * ((L ^ a) ^ b) ^ 3 * (1 + Fintype.card (Idx (m + 2)) * ((L ^ a) ^ b) ^ k) ^ 2) *

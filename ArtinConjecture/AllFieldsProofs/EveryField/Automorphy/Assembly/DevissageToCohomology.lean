@@ -57,8 +57,6 @@ abbrev gk {𝔫 : ArtinAllFields.EF.Sh.Num D.K} {S : D.K.Lev} {Sj : Finset (Adel
 
 theorem heckeIndex_sub_one_lt {𝔫 : ArtinAllFields.EF.Sh.Num D.K} {S : D.K.Lev} {Sj : Finset (AdelicSymplecticBasics.Pl 𝔫.fld)} (j : Gd 𝔫 S Sj) :
     gk j - 1 < D.N := by
-  have h1 := j.2.2.1
-  have h2 := j.2.2.2
   simp only [gk]
   omega
 

@@ -26,7 +26,6 @@ theorem sharp_mul_rows (le : m ≤ n) (W : GLv u n → ℂ) (g x) : sharp m W (g
   simp only [sharp_eq le, io, transposeInv_mul, mul_assoc]
   rw [← mul_assoc (weylUnit _ le) (weylUnit _ le), weylUnit_mul_self, one_mul]
 theorem io_single_neg_eq_el_cl (le : m ≤ n) (r : Fin (n - m - 1)) (hr : r.val + j + 1 = n) (b : Fin m → kv u) : io le (Pi.single r (-b)) = el (cl j b) := by
-  have := r.2
   have e1 : of (block n 1 (-Pi.single r (-b))) = 1 + rw (m + r) b := by
     ext a c
     simp only [of_apply, block, Matrix.add_apply, rw_ap, Units.val_one, one_apply, ← Pi.single_neg, neg_neg, Pi.single_apply, Fin.ext_iff, ite_apply, Pi.zero_apply]

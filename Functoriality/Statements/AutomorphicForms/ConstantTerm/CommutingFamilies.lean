@@ -214,7 +214,6 @@ theorem zy : TwistedFamilyCasimirFinite := by
     · obtain ⟨U, _, a, b, _⟩ := (hw.2 ⟨p, h⟩).1
       exact b w a
   let wX : Y → SmoothKFiniteSpan K n := fun y => ⟨w y, mS.2 (fw y)⟩
-  have wE : inY K n Y wX = w := rfl
   let Z : RP K ⊕ CP K ⊕ CP K → Set (Module.End ℂ (Y → SmoothKFiniteSpan K n)) :=
     Sum.elim (fun p => ZsE Y (jR p)) (Sum.elim (fun p => ZsE Y (jC p)) fun p => ZsE Y ((jC p).comp (cj n)))
   have hc : ∀ t t', ∀ a ∈ Z t, ∀ b ∈ Z t', a * b = b * a := by

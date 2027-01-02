@@ -83,7 +83,6 @@ private lemma divisor_aeval_at_pole {x : F} (hx : Transcendental ℂ x) {p : Pol
       refine Or.inr ?_
       have hi' : i < p.natDegree := lt_of_le_of_ne (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)) hne
       rw [V.places_divisor_smul _ hc, V.places_divisor_smul _ hlc, hpow, hpow]
-      have : (i : ℤ) < p.natDegree := by exact_mod_cast hi'
       nlinarith)
   rw [Polynomial.aeval_eq_sum_range]
   refine ⟨key.1, ?_⟩
@@ -284,11 +283,9 @@ private lemma exists_linearIndependent [Nonempty X] {g : ℕ} {K : X →₀ ℤ}
           rw [h2, mul_neg]
           omega
         · have hlt : m i + 1 ≤ M := by omega
-          have hBpos : 0 < B p := by omega
           nlinarith
       · have hzi : V.dv (z i) p = B p := hzQ i p i₀.1.2 (fun h' => h1 (Subtype.ext h'.symm))
         rw [hzi]
-        have hBpos : 0 < B p := by omega
         nlinarith)).1
   exact key hsum'
 

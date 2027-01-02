@@ -112,8 +112,7 @@ theorem eventually_sum {b : Place F → ℂ} (re : Spreads Fr (b · |>.re) 0) (i
     · grw [← mul_sum, ← mul_sum, total u fun v m => by simpa [(mem.1 m).2] using (all v (mem.1 m).1).2.1]; linarith
   have rest : ‖∑ 𝔭 ∈ s with ¬((pnorm 𝔭).Prime ∧ j 𝔭 = 1), a 𝔭 * (β 𝔭 * g (t, j 𝔭 * log (pnorm 𝔭) - L))‖ ≤ ε / 6 := by
     refine (norm_sum_le_of_le (n := fun 𝔭 => B * G * (|C| * (exp (-L) * log (pnorm 𝔭)))) _ fun 𝔭 m => ?_).trans ?_
-    · have := log_natCast_nonneg (pnorm 𝔭)
-      grw [size (mem_filter.1 m).1, (all 𝔭 (mem_filter.1 m).1).2.2, ← le_abs_self C, mul_assoc C]
+    · grw [size (mem_filter.1 m).1, (all 𝔭 (mem_filter.1 m).1).2.2, ← le_abs_self C, mul_assoc C]
     · grw [← mul_sum, ← mul_sum, higher _ j fun 𝔭 m => ⟨(all 𝔭 (mem_filter.1 m).1).2.1, (mem_filter.1 m).2⟩]; linarith
   refine le_of_eq_of_le (congrArg _ ?_) ((norm_add_le_of_le (norm_add_le_of_le main error) rest).trans (by linarith))
   rw [← sum_filter_add_sum_filter_not s fun 𝔭 => (pnorm 𝔭).Prime ∧ j 𝔭 = 1, ← sum_add_distrib, add_left_inj]

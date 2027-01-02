@@ -12,13 +12,9 @@ theorem fin_eq_of_eq_add_mul (n : ℕ) (i j : Fin n) (t : ℤ) (h : ((i : ℕ) :
   have hj := j.isLt
   rcases lt_trichotomy t 0 with ht | ht | ht
   · have : (n : ℤ) * t ≤ -(n : ℤ) := by nlinarith
-    have : (0 : ℤ) ≤ (i : ℕ) := by positivity
-    have : ((j : ℕ) : ℤ) < n := by exact_mod_cast hj
     linarith
   · subst ht; apply Fin.ext; simpa using h
   · have : (n : ℤ) ≤ (n : ℤ) * t := by nlinarith
-    have : (0 : ℤ) ≤ (j : ℕ) := by positivity
-    have : ((i : ℕ) : ℤ) < n := by exact_mod_cast hi
     linarith
 
 theorem T3a_c1 (hG1 : G1) (ν M : ℕ) (hν : 1 ≤ ν) (hνM : ν ≤ M) (σ : Au l) (hσ : Iso σ)
@@ -53,7 +49,6 @@ theorem T3a_c1 (hG1 : G1) (ν M : ℕ) (hν : 1 ≤ ν) (hνM : ν ≤ M) (σ : 
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [map_mul, map_pow, G0_A_fixQ σ hσ, mul_sub]
   rw [hsa]
-  have hP0 : 0 ≤ ‖z - 1‖ := norm_nonneg _
   apply IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity)
   intro j _
   have hb := hcb j

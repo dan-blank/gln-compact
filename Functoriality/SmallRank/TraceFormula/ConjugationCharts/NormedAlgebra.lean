@@ -203,7 +203,6 @@ def IsUltrametricRingNorm (r : RingNorm B) : Prop := ∀ x y, r (x + y) ≤ max 
 theorem sub_mem {r : RingNorm B} (hr : IsUltrametricRingNorm r) {s : ℝ} (hs : s < 1) {a b : B} (ha : r (a - 1) ≤ s) (hb : r (b - 1) ≤ s) :
     r (a * b - 1) ≤ s := by
   have e : a * b - 1 = (a - 1) * (b - 1) + ((a - 1) + (b - 1)) := by noncomm_ring
-  have h0 : 0 ≤ s := (apply_nonneg r _).trans ha
   rw [e]
   refine (hr _ _).trans (max_le ((map_mul_le_mul r _ _).trans ?_) ((hr _ _).trans (max_le ha hb)))
   nlinarith [apply_nonneg r (a - 1), apply_nonneg r (b - 1)]

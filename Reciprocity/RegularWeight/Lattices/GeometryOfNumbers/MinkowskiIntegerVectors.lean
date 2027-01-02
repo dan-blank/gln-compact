@@ -95,7 +95,6 @@ theorem minkowski_exists_bounded_integer_vector : ∃ R : ℝ, 0 < R ∧ ∀ A :
   let idx := b1.indexEquiv (realBasis g)
   let bG : Module.Basis (Fin g × Fin 2) ℝ (Fin g → ℂ) := b1.reindex idx
   set c₀ := |(realBasis g).det bG| with hc₀
-  have hc₀0 : 0 ≤ c₀ := abs_nonneg _
   set R : ℝ := max 1 (c₀ / κ + 1) with hR
   have hR1 : 1 ≤ R := le_max_left _ _
   have hR0 : 0 < R := by linarith
@@ -221,7 +220,6 @@ theorem majorantNormSq_smul₂ (z : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.
 theorem nrm_scale (d : F) (hd : d ≠ 0) : ∃ D : ℝ, 0 < D ∧ ∀ (Z : InfiniteFrame F) (v : BlockIndex₅ → F), nrmF Z (d • v) = D * nrmF Z v := by
   refine ⟨∏ w : InfinitePlace F, ‖w.embedding d‖ ^ 2, Finset.prod_pos fun w _ => ?_, fun Z v => ?_⟩
   · have : w.embedding d ≠ 0 := by simpa using hd
-    have := norm_pos_iff.mpr this
     positivity
   · unfold nrmF
     rw [← Finset.prod_mul_distrib]
@@ -544,7 +542,6 @@ theorem growth_of_epstein_summable (h2 : EpsteinOrbitSummability F) : Stabiliser
   have hp0 := (SeriesBoundaryLimits.peterssonFactor_pos_of_isNeg hneg).le
   have hS0 := sum_nonneg Γ L k (actF g.val (standardFrame ζ))
   have hb := hB g hg ζ hζ
-  have hC' := hC0 g hg
   change seriesAbsSum Γ L k Z ^ 2 * petF Z ^ k ≤ _
   rw [hs1, Real.rpow_natCast]
   have hsum : B g ^ 2 * C g ^ k ≤ ∑ g ∈ G₀, B g ^ 2 * C g ^ k :=

@@ -92,9 +92,6 @@ theorem core (fo : GeneralLinearForms.ConverseTheoremPreliminaries.FiniteOrderIn
     convert this using 2 with s
     rw [g1 s]; ring
   · intro s
-    have k2 := g2 (1 - s)
-    rw [sub_sub_cancel, show (1 - s - 1 + u * I : ℂ) = u * I - s by ring] at k2
-    have k1 := g1 s
     have hz := GeneralLinearForms.Proofs₂.ParameterQuadraticCharacter.cancel (f := D)
       (g := fun s => Pf s * H s * E' s * (u * I - s) ^ m - c₁ * exp (b * (1 - s)) * Qf s * conj (H (conj (1 - s))) * E s * (s - 1 - u * I) ^ m)
       hD ?_ hD0 ?_ s

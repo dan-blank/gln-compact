@@ -34,7 +34,7 @@ def ConjugatedQuotientCoords {n r : ℕ} (h : r ≤ n) (b : Tri r → Q.y.K) (u 
     Tri n → Q.y.K := fun p =>
   if h1 : n - r ≤ p.1.1.val then
     b ⟨(⟨p.1.1.val - (n - r), by omega⟩, ⟨p.1.2.val - (n - r), by omega⟩),
-      Fin.mk_lt_mk.2 (by have := Fin.lt_def.1 p.2; omega)⟩
+      Fin.mk_lt_mk.2 (by omega)⟩
   else if h2 : p.1.2.val < n - r then
     u ⟨(⟨p.1.1.val, by omega⟩, ⟨p.1.2.val, h2⟩), Fin.mk_lt_mk.2 (Fin.lt_def.1 p.2)⟩
   else QuotientOffDiagonalBlock Q b X ⟨p.1.1.val, by omega⟩ ⟨p.1.2.val - (n - r), by omega⟩

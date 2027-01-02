@@ -38,9 +38,7 @@ theorem levelCharacter_conj_centreCompact {ϖ : x.Kˣ} {e : ℕ} (ψ₀ : AddCha
     change (k₀⁻¹).val.map f * (1 + ((ϖ : x.K) ^ (e - 1)) • X.map f) * k₀.val.map f = _
     rw [Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, Matrix.mul_smul, Matrix.smul_mul, ← Matrix.map_mul,
       Units.inv_mul, Matrix.map_one _ (map_zero f) (map_one f)]
-  · have e1 : kb.val = k₀.val.map res := rfl
-    have e2 : (kb⁻¹).val = (k₀⁻¹).val.map res := by rw [← map_inv]; rfl
-    unfold thetaV
+  · unfold thetaV
     congr 1
     simp only [Matrix.map_mul]
     change Matrix.trace (β * ((kb⁻¹).val * X.map res * kb.val)) = Matrix.trace (kb.val * β * (kb⁻¹).val * X.map res)

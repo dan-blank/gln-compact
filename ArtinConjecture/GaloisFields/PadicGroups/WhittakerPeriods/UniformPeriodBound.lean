@@ -23,7 +23,6 @@ theorem per_bound3 (m : ℕ) : ∃ C : ℝ, 0 < C ∧ ∀ (e : ℕ) (d : Fin (m 
       (t⁻¹ * u * g * t ∈ RamanujanSelberg.KO Q.x.v (m + 1) → ‖W₂ g‖ ≤ 1)) →
     ‖LocalCorrespondence.iwasawaIntegral₂ Q.Dy (fun h : Q.y.G m => W₁ (D1 Q (Q.up h)) * W₂ (D1 Q (Q.up h)))‖ ≤ C * (Q.x.q : ℝ) ^ (((Kx m : ℕ) : ℝ) * (e : ℝ)) := by
   have hy : (1 : ℝ) < Q.y.q := ArtinGaloisProofs.TorusConjugationUnipotent.one_lt_q
-  have hx : (1 : ℝ) < Q.x.q := ArtinGaloisProofs.TorusConjugationUnipotent.one_lt_q
   have hq' : Q.y.q = Q.x.q := ArtinGaloisProofs.a5_l5s.q_eq Q.e Q.deg1
   have hN : (Q.x.q : ℝ) ≤ (Q.y.q : ℝ) ^ 1 := le_of_eq (by rw [pow_one, hq'])
   haveI : CompactSpace (RamanujanSelberg.KO Q.y.v m) := by

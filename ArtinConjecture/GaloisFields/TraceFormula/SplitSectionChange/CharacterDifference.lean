@@ -18,7 +18,6 @@ theorem first_section_superdiag_pred_eq_add (i c : Fin n) (h : (i : ℕ) + 1 = c
       (Tm Q hr hj (x, (q, ζ))).2.2.2.1.1 (Tm Q hr hj (x, (q, ζ))).2.2.2.1.2 i c =
     Q.factoredUnipotentSection n r j q.1 q.2.1 q.2.2.1.1 q.2.2.1.2 i c +
       (if (i : ℕ) = j - 1 then v1 n r j x (a0 Q (q, ζ)) j + mm n r j (2 * Q.dv) x (a0 Q (q, ζ)) j else 0) := by
-  have hc := c.isLt
   rw [factoredUnipotentSection_apply2 Q (j - 1) (by omega), factoredUnipotentSection_apply2 Q j hr.le]
   simp only [tY1 Q hr hj x (q, ζ), tX Q hr hj x (q, ζ), tZ1 Q hr hj x (q, ζ)]
   have e1 : FlatFirstColumnEntry n r j (a0 Q (q, ζ)) i c = 0 := flatFirstColumnEntry_eq_zero _ (by omega)
@@ -61,7 +60,6 @@ theorem second_section_superdiag_pred_eq_add (i c : Fin n) (h : (i : ℕ) + 1 = 
     Q.factoredUnipotentSection n r (j - 1) 0 0 (Tm Q hr hj (x, (q, ζ))).2.2.2.2.1 (Tm Q hr hj (x, (q, ζ))).2.2.2.2.2 i c =
     Q.factoredUnipotentSection n r j 0 0 q.2.2.2.1 q.2.2.2.2 i c + (if (i : ℕ) = j - 1 then
       (if n - r ≤ j then v2 n r j x (a0 Q (q, ζ)) j + mm n r j (2 * Q.dv) x (a0 Q (q, ζ)) j else 0) else 0) := by
-  have hc := c.isLt
   rw [factoredUnipotentSection_apply2 Q (j - 1) (by omega), factoredUnipotentSection_apply2 Q j hr.le]
   simp only [lowerLeftBlockEntry_zero, deltaCoordEntry_zero, zero_mul, Finset.sum_const_zero, add_zero, zero_add,
     tK2 Q hr hj x (q, ζ), tZ2 Q hr hj x (q, ζ)]

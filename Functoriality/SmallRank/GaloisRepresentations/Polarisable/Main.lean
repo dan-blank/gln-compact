@@ -349,7 +349,6 @@ theorem cpow_half_eq_sqrt_zpow (N : ℕ) (e : ℤ) {q : ℝ} (hq : 0 ≤ q) :
   have h : ((N : ℂ) - 1 - e) / 2 = (((N : ℤ) - 1 - e : ℤ) : ℂ) * ((1 / 2 : ℝ) : ℂ) := by push_cast; ring
   rw [h, Complex.cpow_int_mul, ← Complex.ofReal_cpow hq, ← Real.sqrt_eq_rpow]
 theorem complexCharacter_neg_zero_eq_zpow (e : ℤ) (y : ℂˣ) : AutomorphicRepresentationsGL.chC (-e) 0 y = (UnramifiedReciprocity.sI y ^ e : ℂˣ) := by
-  have y0 := y.ne_zero
   rw [Units.val_zpow_eq_zpow_val, UnramifiedReciprocity.val_normDivSelf, AutomorphicRepresentationsGL.chC]
   simp only [mul_zero, Complex.cpow_zero, mul_one]
   rw [zpow_neg, ← inv_zpow]

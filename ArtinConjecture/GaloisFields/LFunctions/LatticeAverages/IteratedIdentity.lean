@@ -85,7 +85,6 @@ theorem whittakerUnipotentIntegral_succ_column (hA : WhittakerOrbitalStep) (D : 
   set s : ℝ := ρ / (x.q : ℝ) ^ l with hsdef
   have hs : 0 < s := div_pos hρ hT
   have hrn : r ≤ n := by omega
-  have hP0 : 0 < P := zero_lt_one.trans_le hP
   have hR0 : 0 < R := zero_lt_one.trans_le hR
   have hrj : r ≤ r + i + 1 := by omega
   have key := hA x D n r (r + i + 1) (by omega) hi σ F hFW _ (ind_lc (x := x) (r := r) hs.ne') (ind_supp (x := x) (r := r) s) a

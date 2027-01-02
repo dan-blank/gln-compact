@@ -14,7 +14,7 @@ def ev (n : ℕ) : Fin n → ℂ := fun j => if j.val + 1 = n then 1 else 0
 
 theorem Cm_low (z : Fin n → ℂ) {i j : Fin n} (h : j < i) : UpperBidiagonalMatrix z i j = 0 := by
   have h1 : j ≠ i := ne_of_lt h
-  have h2 : j.val ≠ i.val + 1 := by have := Fin.lt_def.mp h; omega
+  have h2 : j.val ≠ i.val + 1 := by omega
   simp [UpperBidiagonalMatrix, h1, h2]
 
 theorem det_Cm (z : Fin n → ℂ) : (UpperBidiagonalMatrix z).det = ∏ i, z i := by

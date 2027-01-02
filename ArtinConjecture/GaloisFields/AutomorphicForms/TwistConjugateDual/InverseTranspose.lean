@@ -92,8 +92,8 @@ theorem isCuspForm_dualForm {φ : RamanujanSelberg.G F n → ℂ} (h : Ramanujan
     exact ⟨C, fun g => dualForm_apply φ g ▸ hC _⟩
   cusp i h0 h1 μ _ D hD g := by
     let L : (RamanujanSelberg.Blk n i → RamanujanSelberg.Ad F) ≃ₜ+ (RamanujanSelberg.Blk n (n - i) → RamanujanSelberg.Ad F) :=
-      { toFun := fun x p => -x ⟨(p.1.2.rev, p.1.1.rev), by rw [Fin.val_rev]; have := p.2; omega, by rw [Fin.val_rev]; have := p.2; omega⟩
-        invFun := fun y p => -y ⟨(p.1.2.rev, p.1.1.rev), by rw [Fin.val_rev]; have := p.2; omega, by rw [Fin.val_rev]; have := p.2; omega⟩
+      { toFun := fun x p => -x ⟨(p.1.2.rev, p.1.1.rev), by rw [Fin.val_rev]; omega, by rw [Fin.val_rev]; omega⟩
+        invFun := fun y p => -y ⟨(p.1.2.rev, p.1.1.rev), by rw [Fin.val_rev]; omega, by rw [Fin.val_rev]; omega⟩
         left_inv := fun x => funext fun p => by simp
         right_inv := fun x => funext fun p => by simp
         map_add' := fun x y => funext fun p => neg_add _ _

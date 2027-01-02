@@ -142,8 +142,6 @@ theorem discrete_exists_norm_eq_zpow_of_mem_maxUnramified₂ (hB : integralSpanR
   rw [norm_smul, norm_pow, Padic.norm_p] at hn
   refine ⟨(k : ℤ) - n, ?_⟩
   rw [zpow_sub₀ hp0.ne', zpow_natCast, zpow_natCast]
-  have hpk : (0 : ℝ) < (p : ℝ) ^ k := pow_pos hp0 k
-  have hpn : (0 : ℝ) < (p : ℝ) ^ n := pow_pos hp0 n
   rw [inv_pow] at hn
   field_simp at hn ⊢
   linarith

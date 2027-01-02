@@ -102,8 +102,7 @@ theorem corner_atom_admissible_fixed (h : Hyp T s m) (β : G.Blk T.dep) :
   · show (1 : ℝ≥0) / 2 ≤ (Pi.single β (1 : ℝ≥0) : G.Blk T.dep → ℝ≥0) β
     rw [Pi.single_eq_same]
     exact half_le_one
-  · have := le_cube h
-    have := one_le h
+  · have := one_le h
     show |(0 : ℝ)| ≤ 2 * (m : ℝ) ^ 3
     rw [abs_zero]
     positivity

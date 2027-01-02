@@ -71,7 +71,7 @@ theorem foxDerivative_padic_pow_of_mem_rad (e : Multiplicative ℤ_[p] →* M.V)
   refine PadicInt.denseRange_natCast.induction_on (p := fun c : ℤ_[p] => M.D (e (Multiplicative.ofAdd c)) =
     (MvPowerSeries.C c : padicIntMvPowerSeries p M.h) • M.D (e (Multiplicative.ofAdd 1))) c ?_ fun k => ?_
   · exact isClosed_eq ((continuous_foxDerivative M).comp (he.comp continuous_ofAdd))
-      (by have := MvPowerSeries.WithPiTopology.continuous_C (σ := Fin M.h) (R := ℤ_[p]); fun_prop)
+      (by fun_prop)
   · induction k with
     | zero => simp [foxDerivative_one₃]
     | succ k ih =>

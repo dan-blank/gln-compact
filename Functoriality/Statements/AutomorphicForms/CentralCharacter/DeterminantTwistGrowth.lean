@@ -53,7 +53,6 @@ theorem ab_up : ∃ (C : ℝ) (N : ℕ), 1 ≤ C ∧ ∀ h : ArchimedeanGL₃ K 
   have hr : ‖rI h‖ ≤ T := by
     have := norm_nonneg (rI h⁻¹); simp only [T, ArchimedeanWhittakerTheory.ht]; linarith
   set S := max A A' * T ^ n with hS
-  have S0 : 0 ≤ S := by have := A1.trans (le_max_left A A'); positivity
   have b1 : ∀ w, |(h.1 w).val.det| ≤ S := fun w => by
     have m : ‖(h.1 w).val‖ ≤ T := ((norm_le_pi_norm (rI h).1 w).trans (norm_fst_le _)).trans hr
     have := hA (h.1 w).val T m T1

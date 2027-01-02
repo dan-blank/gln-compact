@@ -76,7 +76,6 @@ theorem crossing_pow (a : ℕ) : ∀ᶠ j : ℕ in atTop, ∀ H m, T.Fine j H m 
   filter_upwards [one, two, eventually_pow_le (K * 20), eventually_pow_le (K' * 20), eventually_cast_ge 200] with j one two f f' big H m fine t h mem d ξ far hyp p good k
   have j₁ : (1 : ℝ) ≤ j := by linarith
   have ph : 0 < h := lt_of_lt_of_le (by positivity) mem.1
-  have := log_prime_pos p
   obtain ⟨Z', q, A, M, eb, small, far, g, c⟩ : ∃ (Z' : Flow) (q : Onto Z Z') (A : Stage D Z'), Models T m t ((j : ℝ) ^ (a + 1))⁻¹ ∅ q A ∧ A.b = j ^ b ∧
       A.ε ≤ (((j : ℝ) ^ (b + a + 1)) ^ 3)⁻¹ ∧ A.R ^ 20 ≤ exp ξ ∧ p ∈ A.C.good ∧
       (A.R ^ 6 ≤ log p ∨ A.Tiles ∧ log p * A.ε ≤ (((j : ℝ) ^ (b + a + 1)) ^ 3)⁻¹ ∧ 2 * h * log p + 4 * A.b ≤ A.w) := by

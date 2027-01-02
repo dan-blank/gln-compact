@@ -41,7 +41,6 @@ theorem gen_of_placeReductionInjectiveOnFinite (hsep : placeReductionInjectiveOn
   have hN1 : 2 * (g : ℤ) - 1 - E.deg ≤ N := Int.self_le_toNat _
   set M : ℕ := N + (E.deg + N).toNat + 1 with hM
   have hM1 : E.deg + N ≤ ((E.deg + N).toNat : ℤ) := Int.self_le_toNat _
-  have hM2 : (M : ℤ) = N + ((E.deg + N).toNat : ℤ) + 1 := by rw [hM]; push_cast; ring
   let D : ℕ → B.HDiv κ F := fun j => E + Finsupp.single x ((N : ℤ) - j)
   have hD : ∀ j, D (j + 1) = D j - Finsupp.single x 1 := fun j => by
     simp only [D]

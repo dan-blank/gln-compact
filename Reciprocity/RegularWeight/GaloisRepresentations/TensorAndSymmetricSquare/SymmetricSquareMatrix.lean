@@ -508,7 +508,6 @@ theorem dihedral (hF : IsFiniteOverRat F) (hρ : IsRep F ρ) (hirr : St.Irr F ρ
     rw [inv_inv] at this
     exact this.2 hh0
   obtain ⟨x11, x01, x10⟩ := mono_anti (hm _ (inv_mem hh)) (det_conjugatedMatrix_ne_zero hP _) hi0
-  obtain ⟨y11, y01, y10⟩ := mono_anti (hm _ hh) (det_conjugatedMatrix_ne_zero hP _) hh0
   have hxy := congrFun (congrFun (conjugatedMatrix_mul₂ hρ hP (inv_mem hh) hh) 0) 0
   rw [inv_mul_cancel, conjugatedMatrix_one hρ hP, Matrix.one_apply_eq, Matrix.mul_apply, Fin.sum_univ_two, hi0, zero_mul,
     zero_add] at hxy

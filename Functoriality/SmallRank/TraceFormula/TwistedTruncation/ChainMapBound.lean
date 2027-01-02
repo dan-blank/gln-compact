@@ -104,10 +104,8 @@ theorem step_of_field_at_first_place [DecidableEq (AutomorphicRepresentationsGL.
   have hR0 : 0 ≤ R := by linarith
   have hρc : ∀ j s, |ρ j s| ≤ c := fun j s => by simpa using hρ.bd j 0 (Nat.zero_le _) s
   have hc0 : 0 ≤ c := (abs_nonneg _).trans (hρc ⟨0, hNpos⟩ 0)
-  have hP0 : 0 ≤ c ^ (N / 2) := pow_nonneg hc0 _
   have hT1 : 1 ≤ T := by nlinarith [mul_nonneg hTm0 ha0]
   have hT0 : 0 < T := by linarith
-  have hTa : Tm * (a * R) ≤ T := by nlinarith [mul_nonneg (mul_nonneg hTm0 ha0) hR0]
   rcases hc0.eq_or_lt with hc00 | hcpos
   · have : ∀ m : AdelicGeneralLinear E N, ProfileProduct N ρ T (halfPolygonVector h2 m) * standardFlagPolygonIndicator h2 (SymmetricBreakSet N B) m = 0 := fun m => by
       have : ProfileProduct N ρ T (halfPolygonVector h2 m) = 0 := by
@@ -657,7 +655,6 @@ theorem ker_meas [MeasurableSpace (AdelicGeneralLinear E N)] [BorelSpace (Adelic
     exact (((FundamentalDomainFolding.continuous_adelicInvolution.comp continuous_subtype_val).inv.mul continuous_const).mul continuous_const).mul continuous_subtype_val
   exact hm.comp hc.measurable
 theorem cL_nonneg (hN : 1 ≤ N) : 0 ≤ WeightedUnfolding.cL N E := by
-  have : 0 ≤ Real.log N := Real.log_nonneg (by exact_mod_cast hN)
   unfold WeightedUnfolding.cL
   positivity
 end LevelDataPolygons
@@ -692,10 +689,8 @@ theorem gaps_pos (d1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) (dd 
   rw [e] at b2
   have ca : (a : ℝ) ≤ N := by exact_mod_cast a2.le
   have cb : ((N - a : ℕ) : ℝ) ≤ N := by exact_mod_cast Nat.sub_le _ _
-  have q0 : 0 ≤ WeightedUnfolding.cL N E * R := mul_nonneg hc hR0
   have q1 : 4 * (WeightedUnfolding.cL N E * R) * a ≤ 4 * (WeightedUnfolding.cL N E * R) * N := mul_le_mul_of_nonneg_left ca (by positivity)
   have q2 : 4 * (WeightedUnfolding.cL N E * R) * ((N - a : ℕ) : ℝ) ≤ 4 * (WeightedUnfolding.cL N E * R) * N := mul_le_mul_of_nonneg_left cb (by positivity)
-  have q3 : 4 * (WeightedUnfolding.cL N E * R) * N < T := by nlinarith
   constructor <;> linarith
 theorem part (d1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) (dd : DegreeDuality) (fa : PolygonSymmetryOfKernelSupport) (cp : MahlerCompactness) (i : Fin (N / 2))
     {J : Subgroup (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))} (hJo : IsOpen (J : Set (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))))
@@ -872,7 +867,6 @@ theorem bound_single_break_empty_level (hU : LeviUnfolding) (hC : ConstantTermSt
   obtain ⟨r', C, C', T1, hch⟩ := hr0 r hr
   obtain ⟨c, hc0, hadm⟩ := exists_admP_rI (N := n + 1) hχ r'
   refine ⟨C, C' * c ^ ((n + 1) / 2), 1 + |T1| + |Tp|, by linarith [abs_nonneg T1, abs_nonneg Tp], fun R Bd s t k hR hBd hs hUh hL => ?_⟩
-  have hR0 : 0 ≤ R := by linarith
   have hs1 : 0 < s := by nlinarith [abs_nonneg T1, abs_nonneg Tp]
   have hsT1 : T1 * R ≤ s := by nlinarith [le_abs_self T1, abs_nonneg Tp]
   have hsTp : Tp * R ≤ s := by nlinarith [le_abs_self Tp, abs_nonneg T1]
@@ -905,8 +899,6 @@ namespace EmptyLevelBound
 theorem term_le {Ci Ci' a R B S s : ℝ} {D : ℕ} (hS : |Ci| ≤ S) (ha : 1 ≤ a) (hR : 0 ≤ R) (hB : 1 ≤ B) :
     Ci' * Real.exp (Ci * (a * R)) * (a * Real.exp (a * R) * B) ^ D * Real.exp (-s) ≤
       |Ci'| * a ^ D * Real.exp ((S * a + D * a) * R) * B ^ D * Real.exp (-s) := by
-  have ha0 : 0 ≤ a := by linarith
-  have hB0 : 0 ≤ B := by linarith
   have e : Real.exp ((S * a + D * a) * R) = Real.exp (S * (a * R)) * Real.exp (a * R) ^ D := by
     rw [← Real.exp_nat_mul, ← Real.exp_add]
     congr 1
@@ -1040,7 +1032,6 @@ theorem truncatedIntegralAsymptConst_of_unfolding (hIB : LeviIntegrationByPartsT
   obtain ⟨M, hM⟩ : ∃ M, M = (∑ i, |Ci' i|) * a ^ D * Real.exp ((S * a + D * a) * R) * B ^ D := ⟨_, rfl⟩
   have hM0 : 0 ≤ M := by
     rw [hM]
-    have := Finset.sum_nonneg (s := Finset.univ) fun i (_ : i ∈ Finset.univ) => abs_nonneg (Ci' i)
     positivity
   have key := EmptyLevelBound.mvt (g := fun s => JT d (FT h2 χ s) (TwistedTraceFormula.tf d (TwistedTraceFormula.complexPlacesProduct A) (EmptyLevelBound.avg O)))
     (g' := fun s => -s⁻¹ * ∑ i, JT d (EmptyLevelBound.DerivTruncationFunction h2 χ s i) (TwistedTraceFormula.tf d (TwistedTraceFormula.complexPlacesProduct A) (EmptyLevelBound.avg O))) hTT

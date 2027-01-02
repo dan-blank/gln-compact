@@ -91,8 +91,6 @@ theorem frame_apart (x y : Point p) (h : x ≠ y) :
   have h₁ := hc 0 1
   have h₂ := hc 0 2
   have h₃ := hc 1 2
-  have inj : ∀ a b : ZMod p, algebraMap _ K a = algebraMap _ K b ↔ a = b := fun _ _ =>
-    (algebraMap (ZMod p) K).injective.eq_iff
   apply h
   rcases x with j | x <;> rcases y with j' | y
   · induction j using OnePoint.rec <;> induction j' using OnePoint.rec <;> simp_all [frame]

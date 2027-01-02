@@ -563,7 +563,6 @@ theorem Gm_map {B : Type} [CommRing B] (f : A →+* B) (b c x : A) :
 
 theorem Gm_form [StarRing A] {b x : A} (h1 : b + star b = 1) (h2 : x * star x = -1) :
     (BlockChangeOfBasis₂ n b (star b) x)ᴴ * OddFormMatrix n A * BlockChangeOfBasis₂ n b (star b) x = 1 := by
-  have e2 : star x * x = -1 := by rw [mul_comm]; exact h2
   simp only [BlockChangeOfBasis₂, OddFormMatrix, UnitaryLift.EvenFormMatrix, Matrix.fromBlocks_conjTranspose, Matrix.fromBlocks_multiply, Matrix.conjTranspose_smul,
     Matrix.conjTranspose_one, Matrix.conjTranspose_zero, Matrix.mul_zero, Matrix.zero_mul, Matrix.mul_one,
     add_zero, zero_add, Matrix.mul_smul, smul_smul, ← add_smul, star_neg, star_mul',

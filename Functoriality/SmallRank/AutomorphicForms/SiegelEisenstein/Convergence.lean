@@ -22,9 +22,6 @@ theorem mH_conj_mem_UH₃ (a : GL (Fin n) (AdeleRingProduct E)) {u : AdelicUnita
     rw [← map_inv]
     show _ = UnitaryLift.mat (mH a) * UnitaryLift.mat (UnitaryLift.nH b) * UnitaryLift.mat (mH a⁻¹)
     rw [mat_siegelLevi_adelic, mat_siegelLevi_adelic, mat_siegelUnipotent_adelic, fromBlocks_multiply, fromBlocks_multiply]
-    have e1 : a.val * (a⁻¹).val = 1 := by rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
-    have e2 : (a⁻¹).valᴴ * a.valᴴ = 1 := by rw [← conjTranspose_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one,
-      conjTranspose_one]
     simp [inv_inv, Matrix.mul_assoc]
     rw [← Matrix.coe_units_inv, ← conjTranspose_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one, conjTranspose_one]
 variable {π : AutomorphicRepresentationsGL.Cusp E (Fin n)} {du : Bool} {f : AdelicUnitaryNN E n → ℂ}

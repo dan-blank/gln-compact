@@ -34,7 +34,7 @@ theorem yfull_inj {c c' : YCo k N r} (h : yfull N r c = yfull N r c') : c = c' :
     simp only at h1 h2 h3
     have := congrFun (congrFun e i) j
     simp only [yM, of_apply, if_neg h1.ne] at this
-    have hc : i < j ∧ ¬ j.val < r ∧ ¬ N - r ≤ i.val := ⟨h1, by have : i.val < j.val := h1; omega, by have : i.val < j.val := h1; omega⟩
+    have hc : i < j ∧ ¬ j.val < r ∧ ¬ N - r ≤ i.val := ⟨h1, by omega, by omega⟩
     rw [dif_pos hc, dif_pos hc, dif_pos (And.intro h2 h3), dif_pos (And.intro h2 h3)] at this
     exact this
   · obtain ⟨⟨i, j⟩, h1, h2, h3, h4⟩ := p
@@ -197,7 +197,7 @@ theorem exists_bijective_ubA_eq_conj (g : GlobalChoices k) (hr : 2 * r < N) (x�
         have : p.1.1.val + (N - p.1.2.val) < q.1.1.val + (N - q.1.2.val) := by
           rcases a1 with u | u <;> rcases a2 with v | v
           · exact absurd (Subtype.ext (Prod.ext u v)) e
-          all_goals (first | (have := congrArg Fin.val u; omega) | (have := congrArg Fin.val v; omega) | omega)
+          all_goals (first | (omega) | (omega) | omega)
         exact h0 (by rw [h q this, sub_self, mul_zero])
     have : ∑ q : QL.OffBlockIndex N r, dgM N r (x₁ : RamanujanSelberg.G k r)⁻¹ (x₃ : RamanujanSelberg.G k r)⁻¹ p.1.1 q.1.1 *
         dgM N r (x₁ : RamanujanSelberg.G k r) x₃ q.1.2 p.1.2 * (b q - b' q) = b p - b' p := by

@@ -32,7 +32,6 @@ theorem H6m_at [IsUltrametricDist CC] [CharZero CC] (S : gaussFieldSetting p CC)
   have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast (Fact.out : p.Prime).one_lt.le
   have hp0 : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   have hee : e ≤ (p : ℝ) ^ 2 * e := le_mul_of_one_le_left he (one_le_pow₀ hp1)
-  have he2 : 0 ≤ (p : ℝ) ^ 2 * e := mul_nonneg (pow_nonneg hp0.le _) he
   have hnp : ‖(p : CC)‖ = (p : ℝ)⁻¹ := S.norm_p
   have hnp1 : ‖(p : CC)‖ ≤ 1 := by rw [hnp]; exact inv_le_one_of_one_le₀ hp1
   have hsum0 : ∀ σ τ : isometricAutFixing S.FF, (τ ∈ kummerKernel S κ ∨ σ ∈ kummerKernel S κ) →

@@ -152,8 +152,6 @@ theorem maj {u b k : GLv (Fin m) v} (hu : UniT u) (hb : b.val.BlockTriangular id
   refine ⟨Real.exp_le_one_iff.2 a1, fun a c Q ac Q0 hQ => ?_⟩
   have p0 : a.rev ≠ 0 := fun h => by
     have : (a : ℕ) = n := by have := congrArg Fin.val h; simp [Fin.val_rev] at this; omega
-    have := c.2
-    have : (a : ℕ) < c := ac
     omega
   have := a2 _ p0
   rw [sx] at this
@@ -214,7 +212,6 @@ theorem Sk_zero {u : LocalUnipotentSubgroup m v} (h : u ∈ Sk m v 0) : u.1 ∈ 
   simpa [Sk, e] using h
 theorem small_mem {u : LocalUnipotentSubgroup m v} {k : ℕ} (h : ∀ a c, a < c → ‖u.1.val a c‖ ≤ qv v ^ (k : ℤ)) : u ∈ Sk m v k := by
   have hu : UniT u.1 := mem_localUnipotent_iff.1 u.2
-  have e1 : (tμ m v (kμ m k))⁻¹ = tμ m v (-kμ m k) := (tμ_neg _).symm
   have e2 : tμ m v (kμ m k) = (tμ m v (-kμ m k))⁻¹ := by rw [tμ_neg, inv_inv]
   show (tμ m v (kμ m k))⁻¹ * u.1 * tμ m v (kμ m k) ∈ IntegralGLSubgroup v (Fin m)
   rw [e2, inv_inv]

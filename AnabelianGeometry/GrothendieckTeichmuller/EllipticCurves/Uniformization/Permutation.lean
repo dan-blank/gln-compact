@@ -48,7 +48,6 @@ private theorem periodCoord_smul_sub_one (g : SL(2, ℤ)) (τ : ℍ) (v : V) :
 
 private theorem wp_smul_eq_automorphyFactor_sq_mul (g : SL(2, ℤ)) (τ : ℍ) (v : V) :
     wp (g • τ) v = ((g 1 0 : ℂ) * τ + g 1 1) ^ 2 * wp τ (rm (v - ![0, 1]) g + ![0, 1]) := by
-  have hm := sl2_denom_ne_zero g τ
   have key : ∀ x y : ℂ, 1 / (x / ((g 1 0 : ℂ) * τ + g 1 1) - 2 * (y / ((g 1 0 : ℂ) * τ + g 1 1))) ^ 2
       - 1 / (2 * (y / ((g 1 0 : ℂ) * τ + g 1 1))) ^ 2 =
       ((g 1 0 : ℂ) * τ + g 1 1) ^ 2 * (1 / (x - 2 * y) ^ 2 - 1 / (2 * y) ^ 2) := by

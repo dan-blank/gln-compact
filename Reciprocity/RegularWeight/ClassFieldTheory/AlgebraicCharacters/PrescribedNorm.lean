@@ -225,10 +225,6 @@ theorem exp_smul_mul {N : Matrix (Fin n) (Fin n) E} (hN : IsNilpotent N) (x y : 
 theorem charpoly_exp {R N : Matrix (Fin n) (Fin n) E} (hN : IsNilpotent N) {c : E} (hc : c ≠ 1)
     (c0 : c ≠ 0) (rel : R * N = c • (N * R)) (s : E) :
     (R * exp (s • N)).charpoly = R.charpoly := by
-  have d0 : (1 - c⁻¹) ≠ 0 := by
-    intro h; apply hc
-    have : c⁻¹ = 1 := by linear_combination -h
-    simpa using congrArg (·⁻¹) this
   set u : E := s / (1 - c⁻¹) with hu
   let U : (Matrix (Fin n) (Fin n) E)ˣ :=
     ⟨exp (u • N), exp ((-u) • N), by rw [exp_smul_mul hN, add_neg_cancel, zero_smul, exp_zero],
@@ -343,7 +339,6 @@ theorem exists_pow_mul_degree_eq [FiniteDimensional ℚ N1]
   obtain ⟨a1, a10, e1⟩ := pow_rel hN1 hz w1
   obtain ⟨a2, a20, e2⟩ := pow_rel hN1 hz w2
   set E : ℤ := WeilDeligneTheory.deg M Q z * a1 * a2 with hE
-  have E0 : E ≠ 0 := by rw [hE]; positivity
   have key : (V.ρ.toHomUnits w1) ^ (E * f0) = (V.ρ.toHomUnits w2) ^ (E * f) := by
     have L : (V.ρ.toHomUnits w1) ^ (E * f0) = (V.ρ.toHomUnits z) ^ (WeilDeligneTheory.deg M Q w1 * a1 * (a2 * f0)) := by
       rw [show E * f0 = (WeilDeligneTheory.deg M Q z * a1) * (a2 * f0) by rw [hE]; ring, zpow_mul, e1, ← zpow_mul]

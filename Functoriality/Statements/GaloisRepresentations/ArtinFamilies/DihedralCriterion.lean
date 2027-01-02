@@ -25,8 +25,7 @@ theorem exists_proportional_of_minors_eq (u1 u2 u3 v1 v2 v3 : ℂ) (hv : ¬ (v1 
 theorem eq_smul_one_add_smul_of_commute (X A : M2) (hX : ¬ ∃ c : ℂ, X = c • 1) (h : A * X = X * A) :
     ∃ a b : ℂ, A = a • 1 + b • X := by
   have e : ∀ i j, (A * X) i j = (X * A) i j := fun i j => by rw [h]
-  have e00 := e 0 0; have e01 := e 0 1; have e10 := e 1 0; have e11 := e 1 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two] at e00 e01 e10 e11
+  have e00 := e 0 0; have e01 := e 0 1; have e10 := e 1 0; simp only [Matrix.mul_apply, Fin.sum_univ_two] at e00 e01 e10
   have hv : ¬ (X 0 1 = 0 ∧ X 1 0 = 0 ∧ X 0 0 - X 1 1 = 0) := by
     rintro ⟨h1, h2, h3⟩
     apply hX

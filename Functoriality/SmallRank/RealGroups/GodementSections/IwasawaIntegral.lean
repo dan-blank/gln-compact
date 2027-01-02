@@ -266,7 +266,6 @@ theorem part1b (β β' σ : ℝ) (hβ : 0 ≤ β) (hβ' : 0 ≤ β') (hσ : β +
     Finset.prod_nonneg fun a _ => mul_nonneg (Real.exp_pos _).le (Real.rpow_nonneg (maxExp_pos _).le _)
   have A2 : 0 ≤ ∏ a, exp (dk 𝕜 * (rhoB n a).re * t a) * mx (t a) ^ (dk 𝕜 * β') :=
     Finset.prod_nonneg fun a _ => mul_nonneg (Real.exp_pos _).le (Real.rpow_nonneg (maxExp_pos _).le _)
-  have A3 : 0 ≤ ∏ a, exp (t a * (dk 𝕜 * σ)) := Finset.prod_nonneg fun a _ => (Real.exp_pos _).le
   calc _ = (∏ a, exp (dk 𝕜 * (rhoB n a).re * t a) * mx (t a) ^ (dk 𝕜 * β)) *
         (∏ a, exp (dk 𝕜 * (rhoB n a).re * t a) * mx (t a) ^ (dk 𝕜 * β')) * (∏ a, exp (t a * (dk 𝕜 * σ))) *
         ((∏ p : NP n, ((1 + exp (t p.1.1) / exp (t p.1.2)) ^ (n * M))⁻¹) * ((1 + ‖lr (dg (𝕜 := 𝕜) t * k)‖) ^ (n * M))⁻¹) := by
@@ -300,7 +299,6 @@ theorem K_ent {k : G 𝕜 n} (hk : k ∈ MaximalCompactGL 𝕜 n) (a c) : ‖k.v
 theorem ent_bd (A B X : Matrix (Fin n) (Fin n) 𝕜) (hA : ∀ i j, ‖A i j‖ ≤ 1) (hB : ∀ i j, ‖B i j‖ ≤ 1) (i j) :
     ‖(A * X * B) i j‖ ≤ (n : ℝ) ^ 2 * ‖fun a b => X a b‖ := by
   set S := ‖fun a b => X a b‖
-  have S0 : 0 ≤ S := norm_nonneg _
   have hX : ∀ a b, ‖X a b‖ ≤ S := fun a b =>
     (norm_le_pi_norm (X a) b).trans (norm_le_pi_norm (fun a b => X a b) a)
   have h1 : ∀ b, ‖(A * X) i b‖ ≤ n * S := fun b => by
@@ -325,7 +323,6 @@ theorem inv_bd {ι : Type} [Fintype ι] (q : ι → ℝ) {S D : ℝ} (S0 : 0 ≤
           fun i _ => pow_le_pow_left₀ (by linarith [hq i]) (h i) _
       _ = _ := by rw [Finset.prod_const, Finset.card_univ, ← pow_mul, mul_pow, mul_comm M]
   have Dp : 0 < D ^ (Fintype.card ι * M) := by positivity
-  have Sp : 0 < (1 + S) ^ (Fintype.card ι * M) := by positivity
   rw [Finset.prod_inv_distrib]
   calc ((1 + S) ^ (Fintype.card ι * M))⁻¹
       = D ^ (Fintype.card ι * M) * (D ^ (Fintype.card ι * M) * (1 + S) ^ (Fintype.card ι * M))⁻¹ := by field_simp
@@ -480,8 +477,6 @@ theorem gaugeIntegrand_iwasawa_le {β : ℝ} (σ : ℝ) (hβ : 0 ≤ β) {b k₀
   set P3 := ∏ a, exp (dk 𝕜 * (rhoB n a).re * s a) * mx (s a) ^ (dk 𝕜 * β)
   set P4 := ∏ a, exp (s a * (dk 𝕜 * (σ + (n - 1) / 2)))
   have p4 : 0 ≤ P4 := Finset.prod_nonneg fun a _ => (Real.exp_pos _).le
-  have p3 : 0 ≤ P3 := Finset.prod_nonneg fun a _ => mul_nonneg (Real.exp_pos _).le (Real.rpow_nonneg (maxExp_pos _).le _)
-  have p12 : 0 ≤ P1 * P2 := mul_nonneg (Finset.prod_nonneg fun a _ => by positivity) (Finset.prod_nonneg fun a _ => by positivity)
   calc _ ≤ (D ^ (Fintype.card (Fin n ⊕ NP n) * M) * (P1 * P2)) * (gg β 0 (b * k₀) * P3) * P4 :=
         mul_le_mul_of_nonneg_right (mul_le_mul ib gs (gauge_nonneg_gl₂ _ _ _) (by positivity)) p4
     _ = _ := by ring
@@ -541,7 +536,6 @@ theorem part2 (hI : IwasawaMeasureFormula) (β σ : ℝ) (hβ : 0 ≤ β) (hσ :
   obtain ⟨-, ⟨c, c0, ct, hc⟩, -⟩ := hI 𝕜 n
   have : (μG 𝕜 n).IsMulLeftInvariant := by unfold μG; infer_instance
   have d0 := realDegree_pos (𝕜 := 𝕜)
-  have σ0 : 0 < σ := by linarith
   set M : ℕ := ⌈2 * (dk 𝕜 : ℝ) * σ⌉₊ + dk 𝕜 + 1 with hM
   have hM1 : 2 * dk 𝕜 * σ ≤ M := by
     have := Nat.le_ceil (2 * (dk 𝕜 : ℝ) * σ)
@@ -584,8 +578,6 @@ end ArchimedeanWhittakerTheory.GaugeIntegrability₃
 namespace ArchimedeanWhittakerTheory.GodementSections
 theorem gauge_integrable_of_iwasawaMeasureFormula (h : IwasawaMeasureFormula) : GaugeIntegrability₂ := fun 𝕜 _ n β β' σ hβ hβ' => by
   refine ⟨fun hσ => ?_, fun hσ => ArchimedeanWhittakerTheory.GaugeIntegrability₃.part2 h β σ hβ hσ⟩
-  have σ0 : 0 < σ := by linarith
-  have d0 := ArchimedeanWhittakerTheory.GaugeIntegrability₃.realDegree_pos (𝕜 := 𝕜)
   obtain ⟨M, hM⟩ := exists_nat_ge (2 * (LocalHarmonicAnalysis.Lr.dk 𝕜 : ℝ) * σ)
   refine ⟨n * M, ArchimedeanWhittakerTheory.GaugeIntegrability₃.part1a β β' σ hβ hβ' hσ fun a => hM.trans ?_, ArchimedeanWhittakerTheory.GaugeIntegrability₃.part1b β β' σ hβ hβ' hσ hM⟩
   have : 1 ≤ n := by have := a.pos; omega

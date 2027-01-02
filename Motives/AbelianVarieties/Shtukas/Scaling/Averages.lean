@@ -351,7 +351,6 @@ theorem eventually_precision (c : ℝ) (k : ℕ) : ∀ᶠ κ : ℕ in Filter.atT
     ∃ (η : ℝ) (m : ℕ), 0 < η ∧ m * η = 1 ∧ c * (η * M) ≤ 1 ∧ 1 ≤ η ^ k * M ^ κ := by
   obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (|c| + 2) one_lt_two
   filter_upwards [Filter.eventually_ge_atTop ((n + 1) * k)] with κ hκ M hM
-  have M0 : 0 < M := by linarith
   have pos : (0 : ℝ) < (⌊|c| * M⌋₊ + 1 : ℕ) := by positivity
   refine ⟨_, ⌊|c| * M⌋₊ + 1, inv_pos.2 pos, mul_inv_cancel₀ pos.ne', ?_, ?_⟩
   · rw [mul_left_comm, inv_mul_le_one₀ pos]

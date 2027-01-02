@@ -176,8 +176,7 @@ lemma pure_s {q : ℕ} (q1 : 1 < q) {w : ℝ} (hs : s * N = (q : ℂ)⁻¹ • (
     rw [← sum v]
     refine Submodule.sum_mem _ fun x _ => ?_
     by_cases c : ((x.1 : ℕ) : ℤ) - 2 * (x.2 : ℕ) = -k
-    · have := x.2.2
-      exact ⟨_, mem x.1 (x.2 - k) (π x v) _ (by omega), by rw [sh, Nat.sub_add_cancel (by omega)]⟩
+    · exact ⟨_, mem x.1 (x.2 - k) (π x v) _ (by omega), by rw [sh, Nat.sub_add_cancel (by omega)]⟩
     · simp [van _ v hv x c]
 theorem pure_of {q : ℕ} (q1 : 1 < q) {w : ℝ} {B : End ℂ V} (hB : A * B = 1)
     (hA : A * N = (q : ℂ)⁻¹ • (N * A)) {n} (hn : N ^ n = 0)
@@ -213,7 +212,6 @@ theorem pure_of {q : ℕ} (q1 : 1 < q) {w : ℝ} {B : End ℂ V} (hB : A * B = 1
       (Real.rpow_pos_of_pos q0 _) (fun k => (h k).2) hp p0 (μ := μ⁻¹)
       (by rw [eq_inv_smul_iff₀ μ0, ← map_smul, e1])
     rw [norm_inv, Complex.norm_natCast] at b1 b2
-    have m0 := norm_pos_iff.2 μ0
     rw [Real.rpow_neg q0.le, mul_comm, ← div_eq_mul_inv, ← inv_div,
       inv_le_inv₀ (by positivity) (Real.rpow_pos_of_pos q0 _)] at b2
     rw [inv_pow, ← div_eq_mul_inv] at b1

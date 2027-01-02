@@ -350,7 +350,6 @@ theorem IsLocalizationUpToTorsion.H {K : Cx A} {K' : Cx B} (φ : Cx.Hom σ K K')
     | succ q =>
       obtain ⟨w', hw⟩ := hx
       obtain ⟨k, w, e⟩ := (h q).2 w'
-      have hz : K.d (q + 1) z.1 = 0 := z.2
       obtain ⟨m, e'⟩ := (h (q + 1)).1 (s ^ k • z.1 - K.d q w) (by
         rw [map_sub, φ.comm, e, map_smulₛₗ, map_smulₛₗ, RingHom.id_apply, hw]
         exact sub_self _)

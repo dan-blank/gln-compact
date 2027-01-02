@@ -137,8 +137,6 @@ private lemma exists_norm_thetaTerm_le {g : ℕ} (a b : Fin g → ℂ) {Ω₀ : 
   obtain ⟨δ, hδd⟩ : ∃ δ : ℝ, δ = min 1 (c / (2 * (G ^ 2 + 1))) := ⟨_, rfl⟩
   have hG : 0 ≤ G := hGd ▸ Nat.cast_nonneg g
   have hA : 0 ≤ A := hAd ▸ norm_nonneg _
-  have hM : 0 ≤ M := by rw [hMd]; positivity
-  have hZ : 0 ≤ Z := by rw [hZd]; positivity
   have hδ : 0 < δ := hδd ▸ lt_min one_pos (by positivity)
   have hδ1 : δ ≤ 1 := hδd ▸ min_le_left _ _
   have hGδ : G ^ 2 * δ ≤ c / 2 := by

@@ -113,8 +113,6 @@ theorem schwarzPick_halfPlane_re_pos {f : ℂ → ℂ} {c : ℝ} (hf : Different
     simp [G, this, hpe]
   have hsq := sqDiff c u w
   have hpos : 0 < 4 * (u.im - c) * (w.im - c) := by
-    have := sub_pos.2 hu
-    have := sub_pos.2 hw
     positivity
   have hlt : ‖u - w‖ < ‖u - reflectHorizontalLine c w‖ := by
     apply lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _)
@@ -153,8 +151,6 @@ theorem schwarzPick_halfPlane_bound {f : ℂ → ℂ} {c : ℝ} (hf : Differenti
   have hS := schwarzPick_halfPlane_re_pos hf hp hw hu
   obtain ⟨y, hy⟩ : ∃ y, y = u.im - c := ⟨_, rfl⟩
   obtain ⟨y₀, hy₀⟩ : ∃ y₀, y₀ = w.im - c := ⟨_, rfl⟩
-  have hy1 : 1 ≤ y₀ := by linarith
-  have hyy : y₀ ≤ y := by linarith
   have hR := hp u hu
   have hP := hp w hw
   obtain ⟨F, hF⟩ : ∃ F, F = f u := ⟨_, rfl⟩
@@ -206,7 +202,6 @@ theorem schwarzPick_halfPlane_bound {f : ℂ → ℂ} {c : ℝ} (hf : Differenti
         _ ≤ ‖F + (starRingEnd ℂ) p‖ + ‖(starRingEnd ℂ) p‖ := norm_sub_le _ _
         _ = B + ‖p‖ := by rw [hBd, Complex.norm_conj]
     have h8 := Complex.re_le_norm p
-    have hy1' : 1 ≤ y := by linarith
     nlinarith [norm_nonneg p]
 end UnitaryCusps.DiscMajorantBound
 end
@@ -359,7 +354,6 @@ theorem placeCmp {Z : ℂ → Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) ℂ
   · exact one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le hD1 hD1) hy₃
   obtain ⟨y, hy⟩ : ∃ y, y = u.im - c := ⟨_, rfl⟩
   have hy1 : 1 ≤ y := by linarith
-  have hy3 : 1 ≤ y ^ 3 := one_le_pow₀ hy1
   obtain ⟨a1, a2⟩ := hD u h2 h3 v
   obtain ⟨b1, b2⟩ := hD w le_rfl (by simp) v
   rw [← hy] at a1 a2 ⊢
@@ -406,7 +400,6 @@ theorem majorant_polynomial_growth_along_disc (F : Type) [Field F] [NumberField 
   refine ⟨∏ pl, E pl, hC, fun u h2 h3 v => ?_⟩
   obtain ⟨y, hy⟩ : ∃ y, y = u.im - c := ⟨_, rfl⟩
   have hy1 : 1 ≤ y := by linarith
-  have hy0 : 0 < y := by linarith
   have key : ∀ m m₀ : InfinitePlace F → ℝ, (∀ pl, 0 ≤ m pl) →
       (∀ pl, m pl ≤ E pl * y ^ 3 * m₀ pl) →
       ∏ pl, m pl ≤ (∏ pl, E pl) * y ^ (3 * Fintype.card (InfinitePlace F)) * ∏ pl, m₀ pl := by
@@ -618,9 +611,7 @@ theorem unit_det {Λ : Submodule (𝓞 F) (BlockIndex₅ → F)} (hf : Λ.FG) (h
     exact Finset.prod_eq_one fun w _ => by rw [← map_mul, e, map_one]
   simp only [InfinitePlace.norm_embedding_eq]
   have p1 : 0 ≤ ∏ w : InfinitePlace F, w A.det := Finset.prod_nonneg fun w _ => apply_nonneg _ _
-  have p2 : 0 ≤ ∏ w : InfinitePlace F, w B.det := Finset.prod_nonneg fun w _ => apply_nonneg _ _
   have q1 := (one_le_sq_iff₀ p1).1 h1
-  have q2 := (one_le_sq_iff₀ p2).1 h2
   nlinarith
 
 end UnitaryCusps.CuspProjectorGeometry
@@ -780,7 +771,6 @@ theorem col_inv (h : prU F c * δ⁻¹.val * prU F c = δ⁻¹.val * prU F c) :
   set U := prU F c
   have hU : U * U = U := prU_mul_self F c
   set y := δ⁻¹.val * U + (1 - U) with hy
-  have y1 : y * U = δ⁻¹.val * U := by rw [hy, add_mul, mul_assoc, hU, sub_mul, hU, one_mul, sub_self, add_zero]
   have y2 : U * y = δ⁻¹.val * U := by rw [hy, mul_add, ← mul_assoc, h, mul_sub, hU, mul_one, sub_self, add_zero]
   have hu : IsUnit y := by
     rw [← Matrix.mulVec_injective_iff_isUnit]

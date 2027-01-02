@@ -149,7 +149,6 @@ theorem ev_Del (n : ℕ) {C₀ : ℕ} (h : 1 ≤ C₀) [Bd (n : ℝ)] : ∀ᶠ s
     s.Del n C₀ ≤ ((n + 4) * C₀ + 21) * s.t ∧ (2 * s.J ^ C₀) ^ (n + 3) * s.J ^ 20 ≤ s.base n C₀ := by
   filter_upwards [ev_J_ge 2 (AbcNumberFields.Lifts.T_num (by norm_num)), ev_two_pow n, ev_t 0 (AbcNumberFields.Lifts.T_num (by norm_num))] with s h2 hn ht
   set N := (n + 4) * C₀ + 20 with hN
-  have hJ : 0 < s.J := by linarith
   have hJN : 1 ≤ s.J ^ N := one_le_pow₀ (by linarith)
   have hlow : s.J ^ N ≤ s.base n C₀ := Nat.le_ceil _
   have hup : (s.base n C₀ : ℝ) ≤ s.J ^ (N + 1) :=

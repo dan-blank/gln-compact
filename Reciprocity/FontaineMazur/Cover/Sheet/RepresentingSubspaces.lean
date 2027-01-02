@@ -50,7 +50,6 @@ theorem Contains.neg_val_le (h : Contains V N a Y D) (fine : IsNegligible ε d N
   rw [← Finset.sum_mul] at sum
   rw [relVal_of_ge defect.lat_le, val_o, X.size_farDepth _ hc.2, deg_base] at span
   have := abs_le.1 (abs_sum_val_sub_one_le g)
-  have e0 : 0 ≤ e := by linarith
   nlinarith [hD.deg_nonneg, defect.jets.lt]
 
 variable (V d N t S a) in

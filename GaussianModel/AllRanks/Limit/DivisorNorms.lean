@@ -113,7 +113,6 @@ theorem TameLE.interpolate {δ : ℝ} (h : TameLE (2 * k + 1) u M) (hδ : 0 < δ
   rcases le_total 1 δ with h1 | h1
   · exact (h.anti (by omega)).mono (le_mul_of_one_le_right hM h1)
   intro J hJ
-  have J0 : 0 < J := one_pos.trans_le hJ
   rcases le_total (δ ^ 2 * J) 1 with h2 | h2
   · refine ⟨_, .zero (by positivity), (hu.mono ?_).congr fun _ => (sub_zero _).symm⟩
     rw [le_div_iff₀ (by positivity)]

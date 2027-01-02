@@ -55,9 +55,6 @@ theorem splitBlockSectionMatrix_apply_lowerLeft (hrj : r ≤ j) (hjn : j < n) (X
 theorem splitBlockSectionMatrix_apply_deltaCoord (hrn : r ≤ n) (X : Fin (j - r) × Fin r → Q.x.K) (yd : QL.TYd n r j → Q.x.K) (yk : QL.TYk n r j → Q.x.K)
     (p : QL.TYd n r j) :
     Q.splitBlockSectionMatrix n r j X yd yk (fun _ => 0) ⟨r + p.1.1.val, by omega⟩ ⟨r + p.1.2.val, by omega⟩ = yd p := by
-  have h1 := p.1.1.isLt
-  have h2 := p.1.2.isLt
-  have h3 : p.1.1.val < p.1.2.val := p.2.1
   have h4 := p.2.2
   have hne : (⟨r + p.1.1.val, by omega⟩ : Fin n) ≠ ⟨r + p.1.2.val, by omega⟩ := by
     intro e; simp only [Fin.mk.injEq] at e; omega
@@ -71,9 +68,6 @@ theorem splitBlockSectionMatrix_apply_deltaCoord (hrn : r ≤ n) (X : Fin (j - r
 theorem splitBlockSectionMatrix_apply_baseCoord (hrn : r ≤ n) (X : Fin (j - r) × Fin r → Q.x.K) (yd : QL.TYd n r j → Q.x.K) (yk : QL.TYk n r j → Q.x.K)
     (p : QL.TYk n r j) :
     Q.splitBlockSectionMatrix n r j X yd yk (fun _ => 0) ⟨r + p.1.1.val, by omega⟩ ⟨r + p.1.2.val, by omega⟩ = yk p := by
-  have h1 := p.1.1.isLt
-  have h2 := p.1.2.isLt
-  have h3 : p.1.1.val < p.1.2.val := p.2.1
   have h4 := p.2.2
   have hne : (⟨r + p.1.1.val, by omega⟩ : Fin n) ≠ ⟨r + p.1.2.val, by omega⟩ := by
     intro e; simp only [Fin.mk.injEq] at e; omega

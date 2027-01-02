@@ -86,7 +86,6 @@ theorem smooth_add_of_galVec (large : S.Large) (deep : S.IsDeep) (pairS : IsPair
       funext k
       rcases k with k | k <;> simp [A'mul, Bmul]
   let γ : ClassGroupModTorsion (T.add q.w) →ₜ* Multiplicative (Fin 1 ⊕ Fin 1 → ℤ_[p]) := ⟨γ0, IsFiniteZpModule.continuous (p := p) γ0⟩
-  have γapp : ∀ x, (γ x).toAdd (Sum.inl 0) = A' x := fun x => rfl
   have γτ : γ τb = Multiplicative.ofAdd (Pi.single (Sum.inl 0) 1) := by
     show Multiplicative.ofAdd _ = _
     congr 1

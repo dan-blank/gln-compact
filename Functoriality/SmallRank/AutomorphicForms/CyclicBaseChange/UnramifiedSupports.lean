@@ -113,7 +113,6 @@ theorem unr_char {k : Fld} [NumberField k] {η : Hecke k} {v : AutomorphicTensor
         ((SymplecticTransfer.qv v : ℝ) : ℂ) ^ (-(-Complex.log ζ / Complex.log (SymplecticTransfer.qv v : ℂ))) :=
       SupportCharacterSeparation.nu_unif (x := ptV k v) _
     rw [nu1]
-    have hq0 : ((SymplecticTransfer.qv (ptV k v).v : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (show SymplecticTransfer.qv v ≠ 0 by linarith)
     rw [Complex.cpow_def_of_ne_zero (by exact_mod_cast (show SymplecticTransfer.qv v ≠ 0 by linarith)), hlq']
     rw [show (↑(Real.log (SymplecticTransfer.qv v)) : ℂ) * -(-Complex.log ζ / ↑(Real.log (SymplecticTransfer.qv v))) = Complex.log ζ by
       have hlqc : ((Real.log (SymplecticTransfer.qv v) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hlq

@@ -66,7 +66,6 @@ theorem adet_eq_one_of_isCompact {U : Subgroup (FiniteAdelicGeneralLinear₂ K N
     have h2 := norms_le_uniformBound u⁻¹ (U.inv_mem hu)
     have hinv : f u * f u⁻¹ = 1 := by rw [← hmul, mul_inv_cancel, hone]
     have hp := hpos u
-    have hp' := hpos u⁻¹
     by_contra hne
     rcases lt_or_gt_of_ne hne with hlt | hgt
     · apply h2

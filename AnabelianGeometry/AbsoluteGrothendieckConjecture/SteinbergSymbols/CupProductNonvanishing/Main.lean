@@ -50,7 +50,6 @@ theorem nz_of (hK : KummerCharacters p) : CupProductNonzero p := by
   have hxl : ‖x‖ < 1 := hx.trans_lt (pow_lt_one₀ hF.pos.le hF.lt (by omega))
   have hu0 := SteinbergSymbolBasics.one_sub_ne hxl
   let u : Eˣ := Units.mk0 (1 - x) hu0
-  have hom_u : cl p (1 - x) = cls p u := SteinbergSymbolBasics.cl_of_ne hu0
   have hnp : ∀ b : E, b ^ p ≠ 1 - x := fun b hb => hom0 ((SteinbergSymbolBasics.cl_eq_zero_iff hu0).2 ⟨b, hb⟩)
   have hζΩ : IsPrimitiveRoot (ζ : PadicAlgCl p) p :=
     hF.prim.map_of_injective (algebraMap E (PadicAlgCl p)).injective

@@ -15,7 +15,7 @@ def elementaryMatrixOneTwo (y : x.K) : Matrix (Fin n) (Fin n) x.K := of fun i j 
 def uL (v : Fin (n - 1) → x.K) : Matrix (Fin n) (Fin n) x.K := of fun i j => if i = j then 1 else
   if h : j.val + 1 = n ∧ i.val < n - 1 then v ⟨i.val, h.2⟩ else 0
 def uR (r : Fin (n - 1) → x.K) : Matrix (Fin n) (Fin n) x.K := of fun i j => if i = j then 1 else
-  if h : i.val = 0 ∧ 0 < j.val then r ⟨j.val - 1, by have := j.isLt; omega⟩ else 0
+  if h : i.val = 0 ∧ 0 < j.val then r ⟨j.val - 1, by omega⟩ else 0
 def InPrincipalCongruenceSubgroup (m : ℕ) (j : Matrix (Fin n) (Fin n) x.K) : Prop := ∀ a b, ‖(j - 1) a b‖ ≤ (x.q : ℝ) ^ (-(m : ℤ))
 def IsElementaryFunction (D : Ms x) (f : x.K → ℂ) (m : ℕ) (Φ : Fn x n) : Prop := 0 < m ∧ IsLocallyConstant f ∧ HasCompactSupport f ∧
   (∀ v t j, t ≠ 0 → InPrincipalCongruenceSubgroup m j → Φ (unip v * dg t * j) = (psiN D v)⁻¹ * f t) ∧

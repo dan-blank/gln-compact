@@ -26,7 +26,6 @@ theorem vol_lb [AdeleTopologyProperties k] (hq : ∀ v : Pl k, 1 < q v) (hB : Ad
   obtain ⟨F, hFc, hFcov⟩ := hcov ε M hε hε2 hM
   set S := {y : G k n | Near Set.univ ε M y}
   set X := ε ^ finrank ℝ (Matrix (Fin n) (Fin n) (EE k)) * Real.exp ((n * n : ℕ) * ln M)
-  have hX : 0 < X := by positivity
   have hsub : T0 ⊆ ⋃ g ∈ F, (fun y => g⁻¹ * y) ⁻¹' S := fun y hy => by
     obtain ⟨g, hg, hn⟩ := hFcov y hy.2
     exact Set.mem_biUnion hg hn

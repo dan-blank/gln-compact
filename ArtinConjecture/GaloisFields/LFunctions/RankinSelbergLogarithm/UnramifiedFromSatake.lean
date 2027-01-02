@@ -64,7 +64,6 @@ theorem main {F : Type} [Field F] [NumberField F] (hD : ConductorInfCharCompat) 
   have hcond : ∏ v ∈ Rf, RamanujanSelberg.q v ^ aExp f v ≤ cond f := by
     unfold ArtinGalois.AutomorphicAnalyticInputs.cond; rw [hfp]
     exact le_mul_of_one_le_right (by linarith [hP1 Rf]) harch
-  have hc0 : 0 ≤ cond f := le_trans (by linarith [hP1 Rf]) hcond
   rw [hcard, ← Finset.prod_const, ← Finset.prod_filter_mul_prod_filter_not Rf (fun v => v ∈ Tf)]
   have h1 : ∏ v ∈ Rf.filter (fun v => v ∈ Tf), M ≤ M ^ Tf.card := by
     rw [Finset.prod_const]

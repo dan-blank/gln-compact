@@ -63,7 +63,6 @@ theorem torusSU (n : ℕ) (y y' : Fin n → ℂ) (hy : ∀ i, ‖y i‖ < 1) (hy
   obtain ⟨C₀, C₀0, hC₀⟩ := schur_bd_y n r0 h2 h3.le
   obtain ⟨C₂, C₂0, hC₂⟩ := schur_mix_bd n hρ1
   set K : ℝ := C₂ * C₀ * C₀ * ((2 * n + 1).factorial : ℝ) ^ 2 with hK
-  have hK0 : 0 ≤ K := by positivity
   set w : (Fin (2 * n) → ℝ) → ℂ := fun θ =>
     (((‖weylNumeratorGL (0 : Fin (2 * n + 1) → ℤ) (ArtinGalois.BaseChangeLemmaOfInputs.snocInvProd (ep θ))‖ ^ 2 : ℝ)) : ℂ) with hw
   have hwc : Continuous w := by

@@ -36,7 +36,6 @@ theorem unitFrameCoreReduction_holds : UnitFrameCoreReduction := by
   intro hsit hzero hval hpairs hlaw ι _ _ dep n k hne hdep _hk ε hε hε1 εb hCk A ρ v₀ σ₀ hA hv par
   have hne' : Nonempty (G.Blk dep) := ⟨⟨(hne.some, 0), (hdep hne.some).1⟩⟩
   set b : ℝ := (Fintype.card (WittPolynomials.Var dep) : ℝ)
-  have εb' : 100 * (b + 1) * ε ≤ 1 := εb
   intro p _ _ W ζ ξ σ l E V y hC hU hσ hp
   obtain ⟨P, PA, PN, PR, Pε, ok, vol⟩ := par σ ((le_max_left _ _).trans hσ)
   obtain ⟨cut, two⟩ := AbcNumberFields.E.EffectiveCorrespondence.coreLarge (ρ := ρ) (a := ε * (ε / A)) σ ((le_max_right _ _).trans hσ)
@@ -58,7 +57,6 @@ theorem unitFrameCoreReduction_holds : UnitFrameCoreReduction := by
     let S := G.situationAtPrime d ok hcut h
     have near := (abs_le.1 S.l0_near).1
     have small : 10 * b * P.ε ≤ 1 / 2 := by rw [Pε]; nlinarith
-    have pos : 0 ≤ P.r * volume.real (Spx (WittPolynomials.Var dep) P.N) := hv.le.trans vol
     rw [base d D m h]
     change -(10 * b * P.ε * (P.r * volume.real (Spx _ P.N))) ≤
       S.X.l0 S.P - P.r * volume.real (Spx _ P.N) at near

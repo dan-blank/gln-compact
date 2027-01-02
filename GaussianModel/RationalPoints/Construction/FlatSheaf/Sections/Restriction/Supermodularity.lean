@@ -163,7 +163,6 @@ theorem cut (c : w.Cuts l H₀ H₁ H₂ H₃ K K' b C) (k : H₃ ≤ K) (k' : B
   refine ((((((cut.add r₁).add r₂).add r₃).add (e.lift s s₀ s₃)).add below).add e.h0).mono fun i => ?_
   have p' := e.p₀.inf k'
   have h' := e.h₀.inf k'
-  have := e.h_le
   have m₁ := w.rk_modular (S ⊓ H₃) P₀ i
   have m₂ := w.rk_modular (S ⊓ H₃ ⊓ K') (P₀ ⊓ K') i
   have k₁ := w.super ((s.inf e.h₃).inf k') p' i

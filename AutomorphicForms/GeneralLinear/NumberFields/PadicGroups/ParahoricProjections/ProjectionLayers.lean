@@ -165,7 +165,6 @@ theorem main (h8 : ε ≤ 1 / 8) (x) (hx : ∀ i : Fin m, Odd i.val → e i x = 
       refine ⟨fun i hi => this.1 i (by omega), this.2.trans ?_⟩
       rw [pow_succ', mul_assoc (4 * ε)]; exact mul_le_mul_of_nonneg_left ih.2 (by positivity)
   refine ⟨(a t).2, fun t' h => ?_⟩
-  have s0 : 0 ≤ ∑ i, ‖e i x‖ := by positivity
   have b : ‖L e t' x - L e t x‖ ≤ 2 * ((4 * ε) ^ t - (4 * ε) ^ t') * ∑ i, ‖e i x‖ := by
     induction t', h using Nat.le_induction with
     | base => simp

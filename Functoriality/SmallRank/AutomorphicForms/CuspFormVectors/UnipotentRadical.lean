@@ -25,7 +25,6 @@ theorem uni_val (x : Blk n i → A) (a b : Fin n) :
 theorem blk_pos (x : Blk n i → A) {a b : Fin n} (h : a.val < i ∧ i ≤ b.val) : blk x a b = x ⟨(a, b), h⟩ := dif_pos h
 theorem blk_neg (x : Blk n i → A) {a b : Fin n} (h : ¬ (a.val < i ∧ i ≤ b.val)) : blk x a b = 0 := dif_neg h
 theorem ne_of_blk {a b : Fin n} (h : a.val < i ∧ i ≤ b.val) : a ≠ b := fun e => by
-  have := congrArg Fin.val e
   omega
 theorem uni_ent (x : Blk n i → A) (p : Blk n i) : (uni x).val p.1.1 p.1.2 = x p := by
   rw [uni_val, one_apply_ne (ne_of_blk p.2), zero_add, blk_pos _ p.2]
@@ -210,7 +209,6 @@ theorem cusp_to (hE : IsAdelicModelComparison e) (h1 : ∀ γ, e (GeneralLinearG
     ((Γ1 K (Fin n)).subgroupOf _) (Phi_mem c hE h1) ν E hν hF
   refine (a3.setIntegral_preimage_emb (Phi c hE).measurableEmbedding _ E).symm.trans ?_
   have hc : c.val + 1 < n := by
-    have := Fin.lt_def.1 hb
     omega
   refine Eq.trans ?_ (hφ.cusp (c.val + 1) (by omega) hc μ _ a2 (e.symm g.1))
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)

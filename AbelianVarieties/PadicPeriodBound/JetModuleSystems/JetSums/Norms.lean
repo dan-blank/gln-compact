@@ -135,7 +135,6 @@ theorem norm_depthJetSum_sq_le (u : JetTheory.Unif fun ω α => E α ω) (d : σ
   refine mul_le_mul (Nat.cast_le.2 (sum_le_sum fun α _ => by split_ifs <;> omega)) (le_trans ?_ wd_le) (by positivity) (Nat.cast_nonneg _)
   exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 (card_filter_le _ _)) L.le
 theorem dist_clip_le_of_subGaussian {L : Type} [RkLat L] {x : Fil L} (h : HasSubGaussianMoments x) {r : ℝ≥0} (r0 : 0 < r) : dist x (x.clip r) ≤ 4 * nrm x ^ 2 / r := by
-  have : (0 : ℝ) < r := r0
   refine (abs_le_of_sq_le_sq' ((h.dist_clip_sq_le_of_subGaussian le_rfl r0 one_le_two).trans (le_of_eq ?_)) (by positivity)).2
   push_cast; field_simp; ring
 

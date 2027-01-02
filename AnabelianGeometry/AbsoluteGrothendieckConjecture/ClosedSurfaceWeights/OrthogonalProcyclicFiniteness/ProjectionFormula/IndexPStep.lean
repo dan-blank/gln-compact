@@ -112,7 +112,6 @@ theorem homCorestriction_res [Fintype (U ⧸ W.subgroupOf U)] (hle : W ≤ U) {l
     (hl : IsHom p U l) (x : U) :
     homCorestriction p U W l x = (Fintype.card (U ⧸ W.subgroupOf U) : ℤ_[p]) * l x := by
   classical
-  have hlW : IsHom p W l := ⟨hl.1.mono hle, fun x hx y hy => hl.2 x (hle hx) y (hle hy)⟩
   rw [homCorestriction_apply]
   have hterm : ∀ q : U ⧸ W.subgroupOf U, l ((q.out⁻¹ * x * (x⁻¹ • q).out : U) : F) =
       - l (q.out : F) + l x + l ((x⁻¹ • q).out : F) := by

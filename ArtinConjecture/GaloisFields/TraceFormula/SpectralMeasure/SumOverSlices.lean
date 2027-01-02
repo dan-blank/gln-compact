@@ -78,7 +78,6 @@ theorem glue : Glue := by
     exact measurable_const.mul (Finset.measurable_sum _ fun e _ => (hd0m m (π ∘ e)).comp (meas_comp e))
   have hdb : ∀ {m : ℕ} (π : Fin m → ArtinGalois.PW.Form k) x, ‖dΛ π x‖ ≤ 1 := by
     intro m π x
-    have hf : (0 : ℝ) < m.factorial := by exact_mod_cast Nat.factorial_pos m
     simp only [dΛ, norm_mul, norm_inv, Complex.norm_natCast]
     calc ((m.factorial : ℝ))⁻¹ * ‖∑ e : Equiv.Perm (Fin m), d0 m (π ∘ e) (x ∘ e)‖
         ≤ ((m.factorial : ℝ))⁻¹ * ∑ e : Equiv.Perm (Fin m), (1 : ℝ) := by
@@ -107,7 +106,6 @@ theorem glue : Glue := by
       (∃ B, ∀ s, ‖F s‖ ≤ B) → HasSum (fun t => ∫ s, F s * (Λt t).d π s ∂(Λt t).ν π) (∫ s, F s * dΛ π s ∂νΛ π) := by
     intro m π hπ F hF ⟨B, hB⟩
     have := hfin' π
-    have hνπ : νΛ π = Measure.sum (fun t : Function.support w => (Λt t).ν π) := by simp only [νΛ, hπ, if_true]
     have hone : ∀ e : Equiv.Perm (Fin m), HasSum (fun t : Function.support w => ∫ s, F s * (Λt t).d π s ∂(Λt t).ν π)
         (∫ x, F x * d0 m (π ∘ e) (x ∘ e) ∂νΛ π) := by
       intro e

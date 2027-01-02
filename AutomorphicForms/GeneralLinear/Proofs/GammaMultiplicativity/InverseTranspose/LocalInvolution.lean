@@ -72,7 +72,7 @@ theorem involution_unipotent (hmat : ReductionTheory.St_mat) (y : GL (Fin n) R) 
       refine Finset.sum_congr rfl fun b _ => ?_
       simp only [Fin.revPerm_apply, involution_entry, Fin.rev_rev, Fin.val_rev, Nat.zero_le, true_and]
       by_cases h : a.val + 1 = b.val
-      · have h' : n - (b.val + 1) + 1 = n - (a.val + 1) := by have := b.2; omega
+      · have h' : n - (b.val + 1) + 1 = n - (a.val + 1) := by omega
         rw [if_pos h, if_pos h', ← h', pow_succ]
         have := hsq (n - (b.val + 1))
         linear_combination (-(y⁻¹).val a b) * this

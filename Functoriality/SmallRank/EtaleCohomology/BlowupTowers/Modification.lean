@@ -90,7 +90,6 @@ theorem main (hW : BlowupTowerProperties) (hWp : StWp) (hI : StInt) : StMod Λ l
   have hσ₂s : σ₂ ≫ snd₂ = aW ≫ tW := pullback.lift_snd _ _ _
   let σ₁ : O.toScheme ⟶ pullback snd₂ tW := pullback.lift σ₂ aW hσ₂s
   have hσ₁g : σ₁ ≫ g₁ = σ₂ := pullback.lift_fst _ _ _
-  have hσ₁s : σ₁ ≫ sn₁ = aW := pullback.lift_snd _ _ _
   have hσ₁ : σ₁ ≫ fs = O.ι := by simp only [fs]; rw [reassoc_of% hσ₁g, hσ₂f]
   have hcp : IsCompact (O : Set T₀) := by
     simp only [O, TopologicalSpace.Opens.coe_iSup]

@@ -573,8 +573,6 @@ theorem tensorAtTowerTop_holds (I : In) : TensorAtTowerTop := fun K _ τ τ' σ 
   have uM' := TowerSupportLifts.centre_unr sM' (TowerSupportLifts.unr_of_fix I τ' w fτ')
   have dmM : ∀ p ∈ M, dm p.1 = 1 := fun p m => by
     obtain ⟨y, e⟩ := uM p m; rw [e]; exact dim_charClass (nu_cont y)
-  have dmM' : ∀ p ∈ M', dm p.1 = 1 := fun p m => by
-    obtain ⟨y, e⟩ := uM' p m; rw [e]; exact dim_charClass (nu_cont y)
   have ps : PS (isobaricSupport {τ} w) := fun a m => by
     rw [supI_singleton] at m
     obtain ⟨y, e⟩ := TowerSupportLifts.unr_of_fix I τ w fτ a m; rw [e]; exact dim_charClass (nu_cont y)

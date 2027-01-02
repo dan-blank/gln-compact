@@ -364,7 +364,6 @@ theorem lvlN : LevelBoundedByGammaExponent := fun x ψ m ρ f G m0 g w h => by
   obtain _ | _ | k := m
   · omega
   · have := one gamLE G g h
-    have c0 : (0 : ℤ) ≤ WeilDeligneTheory.cond x (LocalCoefficients.Loc.ch1 ρ) := by positivity
     obtain ⟨Λ, y, p, q, r⟩ := lvl_one (k := (f + ((0 + 1) * cψ ψ : ℕ)).toNat) g G (by unfold cψ; omega)
     exact ⟨by unfold cψ; omega, y, fun e => q (by simp [e]), r⟩
   · obtain ⟨a, Λ, y, p, q, r⟩ := big gamLE gamOps G (cond_n G) g w h

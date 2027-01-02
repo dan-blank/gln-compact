@@ -41,7 +41,6 @@ theorem series_right {a : B.P → ℂ} {K θ : ℝ} (M : ℕ)
         refine (norm_add_le _ _).trans ?_; rw [norm_mul, norm_div]; simp
     _ ≤ 1 * (K * S) + K ^ 2 * S / 2 := by
         rw [units_norm]
-        have h2 := div_le_div_of_nonneg_right n2 (show (0 : ℝ) ≤ 2 by norm_num)
         linarith
     _ ≤ (K + K ^ 2) * S := by
         have h3 := mul_nonneg (sq_nonneg K) hS

@@ -66,7 +66,6 @@ theorem core {a : ArtinMapFamily} {ε : EpsilonFactorFunction} (ha : IsArt a) (h
   rw [cond_eq hfV]
   refine ⟨cU, fU + l * d, ?_, fun s => by rw [hepsU s]; push_cast; rfl⟩
   have hl : l = n * k := hT.1
-  have hd0 : ((d.natAbs : ℕ) : ℤ) = |d| := Int.natCast_natAbs d
   have hkm : (k : ℤ) ≤ m := by exact_mod_cast hk
   have hlm : (l : ℤ) ≤ n * m := by
     rw [hl]; push_cast
@@ -77,7 +76,6 @@ theorem core {a : ArtinMapFamily} {ε : EpsilonFactorFunction} (ha : IsArt a) (h
     exact mul_le_mul_of_nonneg_left (neg_le_abs d) (by positivity)
   have h2 : (k : ℤ) * |d| ≤ m * |d| := mul_le_mul_of_nonneg_right hkm habs0
   have h3 : f'W ≤ c := (le_abs_self f'W).trans hf'W
-  have hfW' : (fW : ℤ) ≤ c + m * |d| := by linarith
   have h4 : (n * m : ℤ) * (fV + fW) ≤ n * m * (fV + (c + m * |d|)) :=
     mul_le_mul_of_nonneg_left (by linarith) (by positivity)
   have h5 : |(l : ℤ) * d| ≤ n * m * |d| := by

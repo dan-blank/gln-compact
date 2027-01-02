@@ -110,7 +110,6 @@ theorem exists_leftFinite_peterWeyl_integral_ne_zero (h : PeterWeylDensity) {T :
     exact (hT.norm.pow 2).integral_pos_of_hasCompactSupport_nonneg_nonzero
       (HasCompactSupport.of_compactSpace _) (fun _ => by positivity) (x := k0) (by simpa using hk)
   set B := ∫ k, ‖T k‖ ∂μ
-  have B0 : 0 ≤ B := integral_nonneg fun _ => norm_nonneg _
   set e := (∫ k, ‖T k‖ ^ 2 ∂μ) / (B + 1) with he
   obtain ⟨α, ac, ae, af⟩ := h K (fun k => starRingEnd ℂ (T k)) (Complex.continuous_conj.comp hT) e (by positivity)
   have lf : IsLeftFinite α := Submodule.finiteDimensional_of_le (S₂ := Submodule.span ℂ

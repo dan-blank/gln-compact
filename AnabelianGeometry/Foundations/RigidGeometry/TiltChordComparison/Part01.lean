@@ -27,9 +27,6 @@ theorem tiltChord_point_comparison_of (hG0 : G0) (hL0 : L0) (hL2 : L2) (hG1 : G1
     rw [h2]; exact P.ul.2.2.1
   have hρ0 : 0 ≤ ρ := (norm_nonneg _).trans hlρ
   have hρ1 : ρ < 1 := P.ul.2.2.2.1
-  have hodd : Odd (l ^ (2 * f)) := (hp.odd_of_ne_two hl2).pow
-  have hlaq : (E.la : ℂ_[l]) ^ l ^ (2 * f) = E.la :=
-    pow_pow_two_mul_eq_self₃ (by exact_mod_cast congrArg Subtype.val hlaq2) f
   have norms_le_uniformBound : ∀ {δ : ℝ}, δ < 1 → ∀ {D : Pt E.la.1} {x y : ℂ_[l]}, D ∈ NearOriginSubgroup E.la.1 δ → HasAffineCoordinates₂ D x y → 1 < ‖x‖ :=
     fun hδ _ _ _ hDe hC => one_lt_norm_x_of_mem_nearOriginSubgroup₃ hD h2n hla1 hla2 hδ hDe hC
   have hEbd : ∀ δ ≥ (0 : ℝ), ∀ g ∈ E.C.toCe.G δ, E.γ g ∈ NearOriginSubgroup E.la.1 δ := fun δ hδ g hg => by
@@ -68,7 +65,6 @@ theorem tiltChord_point_comparison_of (hG0 : G0) (hL0 : L0) (hL2 : L2) (hG1 : G1
   have hβE : Y.β z n ∈ NearOriginSubgroup (algebraMap κ B a) 1 := ((Y.be.2.1 (Y.β z)).1 ⟨z, rfl⟩).2 n
   obtain ⟨δβ, hδβ, hδβ0, hβδ⟩ := exists_lt_one_mem_nearOriginSubgroup hlaB1 hβE
   have hx'1 : ‖x'‖ ≤ 1 := hSh.2.2.1
-  have hk : ∀ j n, S.C.co x' j n ∈ k.1 := fun j n => ((hSh.2.2.2.2.2 j).1 n).1
   obtain ⟨x₀, hx₀1, hx₀s⟩ := exists_norm_sub_eq_one_forall_mem (insert 0 (insert 1 (insert (E.la : ℂ_[l])
       ((Finset.univ.filter fun j => e j = 0).image fun j => S.C.co x' j 0)))) (by
       intro c hc
@@ -223,9 +219,6 @@ theorem tiltChord_point_comparison_of (hG0 : G0) (hL0 : L0) (hL2 : L2) (hG1 : G1
   have hcn : ∀ u v : ℂ_[l], ‖u‖ ≤ 1 → ‖v‖ ≤ 1 → ‖1 + (E.la : ℂ_[l]) - 2 * u - v‖ ≤ 1 := fun u v hu hv => by
     rw [show 1 + (E.la : ℂ_[l]) - 2 * u - v = 1 + E.la + -(u + u) + -v by ring]
     exact padicComplex_norm_add_le₂ (padicComplex_norm_add_le₂ (padicComplex_norm_add_le₂ norm_one.le hla1.le) (by rw [norm_neg]; exact h2x u hu)) (by rw [norm_neg]; exact hv)
-  have hcn1 : ∀ u v : ℂ_[l], ‖u‖ ≤ 1 → ‖v‖ ≤ 1 → ‖1 + (E.la : ℂ_[l]) - u - v‖ ≤ 1 := fun u v hu hv => by
-    rw [show 1 + (E.la : ℂ_[l]) - u - v = 1 + E.la + -u + -v by ring]
-    exact padicComplex_norm_add_le₂ (padicComplex_norm_add_le₂ (padicComplex_norm_add_le₂ norm_one.le hla1.le) (by rw [norm_neg]; exact hu)) (by rw [norm_neg]; exact hv)
   have hDn := norm_one_add_sq_mul_add_mul_cube_eq_one (hcn x₁ x₀ hx11 hx₀1) hy11.le hα1
   have hDn0 : 1 + ((x₁ - x₀) / (y₁ + y₀)) ^ 2 * (1 + (E.la : ℂ_[l]) - 2 * x₁ - x₀) + y₁ * ((x₁ - x₀) / (y₁ + y₀)) ^ 3 ≠ 0 :=
     fun h => by rw [h, norm_zero] at hDn; exact zero_ne_one hDn

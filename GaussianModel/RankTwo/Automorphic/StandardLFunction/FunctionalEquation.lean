@@ -74,7 +74,7 @@ theorem mirror_eq [HasUnitarity] (s) : mirror X.L s = X.dual.L (1 - s) := by
     refine congrFun (sym_congr ?_ ?_) k
     · rw [← add_mul, ← map_add, u]; field
     · rw [mul_mul_mul_comm, ← c]; field
-  have := X.dual.entire; have := differentiable_mirror X.entire
+  have := differentiable_mirror X.entire
   simpa using eq_of_far (L := fun s => mirror X.L (1 - s)) (by fun_prop) X.dual.entire _ (fun s l => HasSum.unique (by
     simpa [mirror, conj_euler, e, Complex.cpow_conj _ _ (Complex.natCast_arg.trans_ne Real.pi_ne_zero.symm)] using
       Complex.hasSum_conj'.2 (X.hasSum_roots (s := conj s) l)) (X.dual.hasSum_roots l)) (1 - s)

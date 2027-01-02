@@ -62,7 +62,6 @@ theorem map_iota : (Measure.pi fun _ : Fin 2 => Q.Dy.dx).map (iota Q) = Q.Dx.dx 
   set g : (Fin 1 → Q.x.K) → ℂ := f ∘ H with hg
   have g_lc : IsLocallyConstant g := f_lc.comp_continuous H.continuous
   have g_cs : HasCompactSupport g := f_cs.comp_homeomorph H
-  have gH : ∀ z : Q.x.K, g (fun _ => z) = f ((quadraticCoordHomeomorph Q).symm z) := fun z => rfl
   have hx : ∀ u : Fin 2 → Q.y.K, LocalCorrespondence.hat Q.Dx g (fun _ => iota Q u) =
       ((c : ℝ) : ℂ)⁻¹ * LocalCorrespondence.hat Q.Dy f (finTwoSwapMeasurableEquiv Q u) := by
     intro u
@@ -116,7 +115,6 @@ theorem map_iota : (Measure.pi fun _ : Fin 2 => Q.Dy.dx).map (iota Q) = Q.Dx.dx 
     field_simp at hxx
     linear_combination -hxx
   have hr : (c : ℝ) * c = 1 := by exact_mod_cast hc2
-  have hpos : (0 : ℝ) ≤ c := c.2
   have : (c : ℝ) = 1 := by nlinarith
   exact_mod_cast this
 

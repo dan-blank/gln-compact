@@ -24,8 +24,7 @@ theorem isTest_zero (D : Support A) : D.IsTest (R := R) 0 := ⟨by simp, fun X _
 theorem isTest_tilt [Algebra ℚ R] (D : Support A) {t : 𝔸.Mod R → ℝ} (add : ∀ ⦃X Y Z⦄, IsExt X Y Z → D.Has X → D.Has Y → D.Has Z → t Y = t X + t Z)
     (le : ∀ ⦃X⦄, D.Has X → |t X| ≤ a * size D.h X) (tiny : huge r * (|s| * a + |μ| * huge r) ≤ 1) : D.IsTest fun X => s * t X - μ * lean D.h X := by
   refine ⟨fun X Y Z e x y z => by rw [add e x y z, lean_add _ e]; ring, fun X x => ?_⟩
-  have p := huge_pos (r := r); have z := size_nonneg D.h X; have c := C_pos (r := r)
-  have big : (numbers r).C ≤ huge r := by linarith [le_huge (r := r) (n := 1)]
+  have p := huge_pos (r := r); have z := size_nonneg D.h X; have big : (numbers r).C ≤ huge r := by linarith [le_huge (r := r) (n := 1)]
   grw [abs_sub, abs_mul, abs_mul, D.abs_lean_le, (D.window R).mass_le, big, le x]; linear_combination size D.h X * tiny
 
 abbrev raise (D : Support A) (h : G) (le : h - D.h ∈ A.nef) : Support A := { D with

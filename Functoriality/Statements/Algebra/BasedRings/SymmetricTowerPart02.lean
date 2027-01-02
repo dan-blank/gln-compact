@@ -132,7 +132,6 @@ theorem firstReducibleHasShape_holds : TransferCuspidality.FirstReducibleHasShap
       0 < B.ip X' (S (k + 2)) → 2 * B.rk X = (k : ℤ) + 2 → 2 * B.rk X' = (k : ℤ) + 4 → Even k →
       B.Shape π ω S (k + 2) := by
     intro X hX X' hX' hs ho ho' r1 r2 hev
-    have hk : 1 ≤ k := by omega
     have hY := key X hX ho
     have rY : B.rk (π * X - ω * S (k + 1)) = 0 := by rw [rankAtPoint]; omega
     have eqX : π * X = ω * S (k + 1) := sub_eq_zero.mp ((hL.rk0 _ hY).2.1 rY)

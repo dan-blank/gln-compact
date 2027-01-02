@@ -308,7 +308,6 @@ theorem pr_aa_eq_one (t : ℝ) : pr hA (aa t : GA K (Fin n)) = 1 := Subtype.ext 
   · exact Prod.ext (Prod.ext (funext fun _ => Units.ext (Subsingleton.elim _ _))
       (funext fun _ => Units.ext (Subsingleton.elim _ _))) (Units.ext (Subsingleton.elim _ _))
   · have := (Loc.fieldDegree_pos₃ (K := K)).ne'
-    have : (n : ℝ) ≠ 0 := by positivity
     rw [← Loc.splitCentre_add, tau, ideleNorm_det_scalarExp hA, Real.log_exp, Fintype.card_fin, mul_div_cancel_left₀ _ (by positivity),
       neg_add_cancel, Loc.splitCentre_zero])
 theorem apply_scalarExp_mul_of_central_zero {V : Submodule ℂ (GA K (Fin n) → ℂ)} (h : Cen V 0) {φ} (hφ : φ ∈ V) (t : ℝ) (g) :
@@ -433,7 +432,6 @@ theorem CC_surj (hF : FlathTheorem) (hC : T.Cusps) (hn : 0 < n) (π : Cusp K (Fi
     ∃ (ρ : SymplecticTransfer.CuspFin K S0 ι) (t : ℝ), TwistedCuspForm₂ o hA ρ t = π := by
   obtain ⟨s, hs, h⟩ := h
   have := (Loc.fieldDegree_pos₃ (K := K)).ne'
-  have : (n : ℝ) ≠ 0 := by positivity
   obtain ⟨ρ, e⟩ := C0_surj (S0 := S0) o hA (π.twAbs (-((s.im / (n * dg K) : ℝ) * Complex.I))) (hF _ _ _) (by
     convert cen_tw hA hC h _
     rw [mul_neg, ← mul_assoc, ← Complex.ofReal_natCast, ← Complex.ofReal_mul, ← Complex.ofReal_mul,

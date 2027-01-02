@@ -56,8 +56,7 @@ lemma inv_entry {P : Matrix (Fin N) (Fin N) ℂ} (hP : P.PosDef) {c : ℝ}
   · rw [← h0] at hwi; have : ‖w i‖ = 0 := le_antisymm hwi (norm_nonneg _); rw [this]; norm_num
   · by_cases hc : c ≤ 0
     · nlinarith [norm_nonneg (w i)]
-    · have hc : 0 < c := not_le.mp hc
-      have : c * ‖w‖ ≤ 1 := by nlinarith
+    · have : c * ‖w‖ ≤ 1 := by nlinarith
       nlinarith
 
 variable {K : Type} [Field K] [NumberField K] (X : Setup K N)

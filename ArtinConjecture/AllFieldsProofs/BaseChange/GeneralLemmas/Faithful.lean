@@ -102,7 +102,6 @@ theorem general_faithful (hS : S.HasSplitArtinAndInjectiveUnits) (h : Minimal S.
   classical
   by_contra hi
   obtain ⟨d, eq, eq1⟩ := IsFiniteZpModule.exists_equiv (p := p) S.LevelClassGroup
-  let T := CommGroup.torsion S.LevelClassGroup
   let v : Fin N → Fin d → ℤ_[p] := fun k => Multiplicative.toAdd (eq (g k)).2
   have vi : v i ≠ 0 := fun e => hi (by
     have e' : eq (g i) = ((eq (g i)).1, 1) := Prod.ext rfl (Multiplicative.toAdd.injective e)
@@ -190,7 +189,6 @@ theorem general_faithful (hS : S.HasSplitArtinAndInjectiveUnits) (h : Minimal S.
         let η : M := fun k => if k ∈ D then ⟨ψ, hψ⟩ else 0
         have de : diff e η = -ψ := by simp [diff, η, iD, jD]
         have dne : ∀ f, f ≠ e → diff f η = 0 := fun f ne => by
-          have := Diff f ne
           by_cases hk : f.1.1 ∈ D <;> simp_all [diff, η]
         have vH : val η = ψ (S.out H) := by
           have hs : ∀ s : Finset (Fin N), ψ (S.out (∏ k ∈ s, hh k)) = ∑ k ∈ s, ψ (S.out (hh k)) := fun s => by

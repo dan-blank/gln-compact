@@ -38,7 +38,6 @@ theorem ri {c : Consts} (W : TowerWithFamilies B) (hW : W.A3 c) (hB : B.toPlaces
     have := ((hT.1.1 B.toPlaces hB).1 p).2.2.2; exact_mod_cast this
   have hnm : ∀ p : B.P, (1 : ℝ) ≤ nm p := fun p => by linarith [hnm2 p]
   have hY0 : (0 : ℝ) < Y := by linarith
-  have hx0 : 0 < x := by linarith
   have hsum1 : Summable fun p => ‖sh b ((1 : ℝ) : ℂ) p * Θ (bar p)‖ := by
     refine hsum.of_nonneg_of_le (fun p => norm_nonneg _) fun p => ?_
     rw [norm_mul, sh_norm _ _ _ (hnm p)]
@@ -81,7 +80,6 @@ theorem ri {c : Consts} (W : TowerWithFamilies B) (hW : W.A3 c) (hB : B.toPlaces
     have h2 := hKG w (by rw [abs_le]; constructor <;> linarith [hw.1, hw.2])
     have h3 := hDb w hw
     have h4 := hHb w hw.1 hw.2
-    have : 0 ≤ (1 + w.im ^ 2)⁻¹ := by positivity
     calc Y ^ w.re * ‖KernelEntireNumerator w‖ * ‖D (sh b w) Θ‖ * ‖H w‖ ≤ Y * (KG * (1 + w.im ^ 2)⁻¹) * Real.exp S * KH := by
           gcongr
       _ = _ := by ring
@@ -108,7 +106,6 @@ theorem ri {c : Consts} (W : TowerWithFamilies B) (hW : W.A3 c) (hB : B.toPlaces
           refine ⟨by linarith, (div_le_one (by linarith)).2 this |>.trans (le_max_left _ _)⟩
       have hb := hFb z hzU hz2
       rw [div_eq_mul_one_div]
-      have h0 : 0 ≤ Y * KG * Real.exp S * KH * (1 + z.im ^ 2)⁻¹ := by positivity
       calc ‖VerticalLineIntegrand Y b Θ H z‖ * (1 / ‖z‖) ≤ (Y * KG * Real.exp S * KH * (1 + z.im ^ 2)⁻¹) * max 1 (1 / δ) := by
             gcongr
             exact hz0.2
@@ -127,7 +124,7 @@ theorem ri {c : Consts} (W : TowerWithFamilies B) (hW : W.A3 c) (hB : B.toPlaces
     simp [VerticalLineIntegrand, Gk_zero_eq_one, sh_zero]
   rw [hF0]
   have hπ : (2 * Real.pi : ℂ) ≠ 0 := by
-    have := Real.pi_pos; exact_mod_cast (by positivity : (2 * Real.pi : ℝ) ≠ 0)
+    exact_mod_cast (by positivity : (2 * Real.pi : ℝ) ≠ 0)
   rw [mul_add, ← mul_assoc, inv_mul_cancel₀ hπ, one_mul]
   ring
 

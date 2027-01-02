@@ -286,7 +286,6 @@ theorem not_sum (hn : 0 < n) {π : Cusp K (Fin n)} (u : π.Unitary) {T : Finset 
     (fun v => ?_) (z2.mul_left c⁻¹))
   obtain ⟨k, k1, kn, hk⟩ := newton (α v.1) hn (norm_esymm_top_eq_one hn u (hα v.1 v.2))
   have q2 := qS2 T v
-  have q0 : 0 < qS T v := by linarith
   have one := ((summable_prod_of_nonneg nn).1 z).1 v
   have le1 : DirichletSeriesPositivity.logEulerSeriesTerm (qS T) (cS α) (1 / n) (v, k - 1) ≤ ∑' j, DirichletSeriesPositivity.logEulerSeriesTerm (qS T) (cS α) (1 / n) (v, j) :=
     one.le_tsum (k - 1) fun j _ => nn _
@@ -1084,7 +1083,6 @@ theorem not_sum' (hn : 0 < n) {T : Finset (Pl K)} {α : Pl K → Fin n → ℂ} 
     (fun v => ?_) (z2.mul_left c⁻¹))
   obtain ⟨k, k1, kn, hk⟩ := newton (α v.1) hn (hα v.1 v.2)
   have q2 := qS2 T v
-  have q0 : 0 < qS T v := by linarith
   have one := ((summable_prod_of_nonneg nn).1 z).1 v
   have le1 : DirichletSeriesPositivity.logEulerSeriesTerm (qS T) (cS α) (1 / n) (v, k - 1) ≤ ∑' j, DirichletSeriesPositivity.logEulerSeriesTerm (qS T) (cS α) (1 / n) (v, j) :=
     one.le_tsum (k - 1) fun j _ => nn _

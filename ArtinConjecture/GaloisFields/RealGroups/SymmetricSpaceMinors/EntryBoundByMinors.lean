@@ -13,8 +13,8 @@ theorem dMin_eq (p : Matrix (Fin N) (Fin N) ℂ) (j : ℕ) (hj : j ≤ N) :
     ArtinGalois.KA.dMin p j hj = pm p (fun k : Fin N => j ≤ k.val) := by
   unfold ArtinGalois.KA.dMin pm
   exact det_sub_congr p (fun a : Fin (N - j) => (⟨j + a.val, by omega⟩ : Fin N)) _
-    ⟨fun a => ⟨⟨j + a.val, by omega⟩, by simp⟩, fun k => ⟨k.1.val - j, by have := k.1.isLt; omega⟩,
-      fun a => by ext; simp, fun k => by ext; simp; have := k.2; omega⟩ (fun _ => rfl)
+    ⟨fun a => ⟨⟨j + a.val, by omega⟩, by simp⟩, fun k => ⟨k.1.val - j, by omega⟩,
+      fun a => by ext; simp, fun k => by ext; simp; omega⟩ (fun _ => rfl)
 
 theorem principalMinor_single (p : Matrix (Fin N) (Fin N) ℂ) (i : Fin N) :
     pm p (fun k : Fin N => k.val = i.val) = p i i := by
@@ -30,7 +30,7 @@ theorem re_mul_of_pos {z w : ℂ} (hz : 0 < z) : (z * w).re = z.re * w.re := by
 
 theorem pm_empty_eq_one (p : Matrix (Fin N) (Fin N) ℂ) : pm p (fun k : Fin N => N ≤ k.val) = 1 := by
   unfold pm
-  have : IsEmpty {k : Fin N // N ≤ k.val} := ⟨fun k => by have := k.1.isLt; have := k.2; omega⟩
+  have : IsEmpty {k : Fin N // N ≤ k.val} := ⟨fun k => by omega⟩
   exact det_isEmpty
 
 theorem prod_sub_le {s : Finset (Fin N)} (f : Fin N → ℝ) (hf : ∀ j, 1 ≤ f j) :
@@ -103,7 +103,6 @@ theorem entry_le (i k : Fin N) : ‖p i k‖ ≤ PrincipalMinorProduct p := by
   have hk := diag_le_D p hp hq hd k
   have hpi := Complex.pos_iff.1 (hp.diag_pos (i := i))
   have hpk := Complex.pos_iff.1 (hp.diag_pos (i := k))
-  have hD := one_le_D p hp hq hd
   by_cases hik : i = k
   · subst hik
     have : ‖p i i‖ = (p i i).re := by

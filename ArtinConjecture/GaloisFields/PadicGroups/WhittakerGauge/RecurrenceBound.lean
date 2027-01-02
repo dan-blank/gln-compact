@@ -132,7 +132,6 @@ theorem rate (f : (Fin (m + 1) → ℤ) → κ → ℂ) (B C A : ℝ) (ζ : ℂ)
       (∀ s : ℕ, s < D i → ‖f (fun l => ν l + s * dir i l) k‖ ≤ M) →
       ∀ t : ℕ, ‖f (fun l => ν l + t * dir i l) k‖ ≤ L * B ^ t * M) :
     ∃ C' : ℝ, 0 ≤ C' ∧ ∀ ν k, ‖f ν k‖ ≤ C' * (B ^ 3) ^ ∑ l, (ν l).natAbs := by
-  have hB0 : 0 < B := by linarith
   have key : ∀ T : Finset (Fin m), ∃ C₁ : ℝ, 0 ≤ C₁ ∧ ∀ ν k, ν (Fin.last m) = 0 →
       (∀ i, i ∉ T → gap ν i < c + D i) → ‖f ν k‖ ≤ C₁ * B ^ ∑ i, (gap ν i).toNat := by
     intro T

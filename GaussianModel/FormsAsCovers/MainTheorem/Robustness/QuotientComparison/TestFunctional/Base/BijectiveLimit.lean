@@ -106,7 +106,6 @@ theorem exists_diagonal (am : Weak.ample H a) (cZ : IsConvex Z.1)
     ∃ g : I → S, Tendsto (g · |>.1) tripleUltrafilter (Y.nearby Z) ∧ ∀ l, (W l).dim a ≤ Mx.rk ((W l).act a (a + Z) (mk₃ (g · |>.1))) := by
   have top := (Weak.ample H).add am cZ
   have cv {θ : ℝ} (p : 0 < θ) : IsConvex (a + Z + θ • 𝐡 - a).1 := by rw [add_assoc, add_sub_cancel_left]; exact Divisors.add_mem cZ (big.smul p).convex
-  have le {x y : ℝ} (l : x ≤ y) (b : Deg H) : (a + Z + x • 𝐡 - b).1 ≤ (a + Z + y • 𝐡 - b).1 := sub_le_sub_right (add_le_add le_rfl (smul_le_smul_of_nonneg_right l big.nonneg)) _
   choose δ pδ ker using fun k : ℕ => (eventually_mem_nhdsWithin.and (eventually_all.2 fun l => thick l (1 / (k + 1)) (by positivity))).exists
   have each (i : ℕ) : ∃ f : S, Y.IsNearly (1 / (i + 1)) Z f ∧ ∀ k ∈ Finset.Iic i, ∃ σ γ, σ ∈ Y.all.sec ↑(a + Z + δ k • 𝐡 - (a + Z)) ∧ γ ∈ Y.all.sec ↑(a + Z + δ k • 𝐡 - a) ∧
       ‖Y.fn σ * f - Y.fn γ‖ ≤ 1 / (i + 1) ∧ ∀ l, (W l).dim a - 4 * (1 / (k + 1)) ≤ Mx.rk (T l a (a + Z + δ k • 𝐡) γ) := by

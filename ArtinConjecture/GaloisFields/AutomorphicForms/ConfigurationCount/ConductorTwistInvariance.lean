@@ -64,7 +64,6 @@ theorem chi_ex (t : ℝ) : ∃ χ : RamanujanSelberg.G k 1 → ℂ, RamanujanSel
     rw [h2' β hβ]
     have hb : β 0 * ((SymplecticTransfer.qv v : ℝ) : ℂ) ^ ((t : ℂ) * Complex.I) = 1 := by
       simpa [AutomorphicRepresentationsGL.ms] using e.symm
-    have hq : ((RamanujanSelberg.q v : ℝ) : ℂ) ≠ 0 := residueCard_cast_ne_zero₁₀ v
     have hb' : β 0 = ((RamanujanSelberg.q v : ℝ) : ℂ) ^ (-((t : ℂ) * Complex.I)) := by
       rw [Complex.cpow_neg]
       exact eq_inv_of_mul_eq_one_left hb

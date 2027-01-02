@@ -147,8 +147,6 @@ theorem continuous_integral_locDist (V : L.Div) : Continuous fun p : L.Sub ι ×
 
 theorem integral_locDist {V : L.Div} (h : 0 ≤ V) : ∫ v, order V v * locDist v (order V v) X Y = ddeg V * distAt V X Y := by
   have c := continuous_integral_locDist (ι := ι) V
-  have l : Continuous (lenAt (ι := ι ⊕ ι) V (.fst + .snd)) :=
-    (LipschitzWith.of_dist_le' (K := ddeg V) fun X X' => by rw [Real.dist_eq]; exact abs_lenAt_sub_le _ X X' h).continuous
   have d : Continuous fun p : L.Sub ι × L.Sub ι => ddeg V * distAt V p.1 p.2 := by unfold distAt; fun_prop
   refine (congrFun (c.ext_on (Degrees.dense.prod Degrees.dense) d ?_) (X, Y) :)
   rintro ⟨X, Y⟩ ⟨x : Bdl X, y : Bdl Y⟩

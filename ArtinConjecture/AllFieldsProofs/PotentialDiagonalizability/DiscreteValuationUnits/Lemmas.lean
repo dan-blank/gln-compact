@@ -41,7 +41,6 @@ theorem not_isUnit_of_tiltNorm_lt_one {p : ℕ} [Fact p.Prime] {u : Fl p} (h : n
     show ‖((PreTilt.untilt u : PadicComplexIntegers₃ p) : ℂ_[p])‖ = _
     rw [← hv]
   have h3 := nOC (((v⁻¹ : (PadicComplexIntegers₃ p)ˣ) : PadicComplexIntegers₃ p))
-  have h4 := norm_nonneg (((v⁻¹ : (PadicComplexIntegers₃ p)ˣ) : PadicComplexIntegers₃ p) : ℂ_[p])
   have h5 := norm_nonneg ((v : PadicComplexIntegers₃ p) : ℂ_[p])
   rw [h2] at h
   nlinarith

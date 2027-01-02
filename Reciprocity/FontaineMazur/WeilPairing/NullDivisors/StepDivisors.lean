@@ -100,7 +100,7 @@ theorem IsSmooth.exists_step_fold_eq (hν : IsSmooth ν) (h0 : 0 ≤ ν) (hp : 2
   have lim : Tendsto h atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop (tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop)
   obtain ⟨r, hr⟩ : ∃ r : ℕ → ℝ → ℝ, ∀ m u, r m u = ⌈u / h m⌉ * h m := ⟨_, fun _ _ => rfl⟩
-  have mono (m) : Monotone (r m) := fun u v _ => by have := pos m; rw [hr, hr]; gcongr
+  have mono (m) : Monotone (r m) := fun u v _ => by rw [hr, hr]; gcongr
   have close (m u) : |r m u - u| ≤ h m := by
     have h1 := (div_le_iff₀ (pos m)).1 (Int.le_ceil (u / h m))
     have h2 := (lt_div_iff₀ (pos m)).1 (sub_lt_iff_lt_add.2 (Int.ceil_lt_add_one (u / h m)))

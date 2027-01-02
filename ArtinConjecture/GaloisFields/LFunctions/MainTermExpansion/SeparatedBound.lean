@@ -101,7 +101,6 @@ theorem separatedBoundImplication_holds : SeparatedBoundImplication := by
     rw [← hNr]
     push_cast
     have h1 : Nr * (((r : ℝ) + 1) * (M + θ) - η' * M + (O - ((r : ℝ) + 1) * M)) ≤ Nr * (1 + |O|) - Nr * η' * M := by
-      have hN0 : 0 ≤ Nr := by positivity
       have : ((r : ℝ) + 1) * (M + θ) - η' * M + (O - ((r : ℝ) + 1) * M) ≤ 1 + |O| - η' * M := by
         nlinarith [le_abs_self O]
       nlinarith
@@ -112,7 +111,6 @@ theorem separatedBoundImplication_holds : SeparatedBoundImplication := by
     set ρ' : ℝ := min ρ 1 with hρ'def
     have hρ'0 : 0 < ρ' := lt_min hρ one_pos
     set D : ℝ := max 1 ρ'⁻¹ with hDdef
-    have hD1 : 1 ≤ D := le_max_left _ _
     set Kr : ℝ := (((r + 2) ^ (r + 1) : ℕ) : ℝ) * ((4 * Real.pi) ^ (r + 1) * D ^ ((r + 1) * (r + 1)) *
       (|K₁| * ((2 + M) ^ (r + 1)) ^ (η * M))) with hKrdef
     refine ⟨|K₀| + Kr, fun i c' t s hs hsep => ?_⟩
@@ -132,13 +130,11 @@ theorem separatedBoundImplication_holds : SeparatedBoundImplication := by
       have := hsep b b' hne
       rw [h, sub_self, norm_zero] at this
       linarith
-    have hcond0 : ∀ π : Form k, 0 ≤ (base T).cond π := fun π => ArtinGaloisProofs.NormSquareSeriesBound.cond_nonneg T π
     have hbase1 : 1 ≤ ∏ b, (base T).cond (c'.2.1 b) * (1 + ‖s b‖) :=
       Finset.one_le_prod₀ fun b _ => one_le_mul_of_one_le_of_one_le (ArtinGaloisProofs.a4c.cond_ge_one _) (by linarith [norm_nonneg (s b)])
-    have hbase0 : 0 ≤ ∏ b, (base T).cond (c'.2.1 b) * (1 + ‖s b‖) := by linarith
     have hA0 : 0 ≤ |K₁| * (∏ b, (base T).cond (c'.2.1 b) * (1 + ‖s b‖)) ^ (C₂ * (M + 1 - κ')) *
         (W0 T Tw n gc).T i ^ C₃ := by
-      have := hParameterPos i; have := Real.rpow_nonneg hbase0 (C₂ * (M + 1 - κ')); positivity
+      have := hParameterPos i; positivity
     have hbd' : ∀ u : Fin c.1 → ℂ, (∀ a, κ' ≤ (u a).re ∧ (u a).re ≤ κ) →
         ‖PsiE T Tw n gc R i c.2.1 x c'.2.1 s u‖ ≤ (|K₁| * (∏ b, (base T).cond (c'.2.1 b) * (1 + ‖s b‖)) ^ (C₂ * (M + 1 - κ')) *
           (W0 T Tw n gc).T i ^ C₃) * (W0 T Tw n gc).X i ^ (∑ a, ((base T).rank (c.2.1 a) : ℝ) * (u a).re) *
@@ -146,9 +142,7 @@ theorem separatedBoundImplication_holds : SeparatedBoundImplication := by
       intro u hu
       have hnn : 0 ≤ (∏ b, (base T).cond (c'.2.1 b) * (1 + ‖s b‖)) ^ (C₂ * (M + 1 - κ')) * (W0 T Tw n gc).T i ^ C₃ *
           (W0 T Tw n gc).X i ^ (∑ a, ((base T).rank (c.2.1 a) : ℝ) * (u a).re) * ∏ a, (1 + |(u a).im|) ^ (-2 : ℝ) := by
-        have := hParameterPos i; have := hX1 i; have := Real.rpow_nonneg hbase0 (C₂ * (M + 1 - κ'))
-        have : 0 ≤ ∏ a, (1 + |(u a).im|) ^ (-2 : ℝ) := Finset.prod_nonneg fun a _ => by positivity
-        positivity
+        have := hParameterPos i; have := hX1 i; positivity
       calc ‖PsiE T Tw n gc R i c.2.1 x c'.2.1 s u‖ ≤ _ := hbd u hu
         _ = K₁ * ((∏ b, (base T).cond (c'.2.1 b) * (1 + ‖s b‖)) ^ (C₂ * (M + 1 - κ')) * (W0 T Tw n gc).T i ^ C₃ *
           (W0 T Tw n gc).X i ^ (∑ a, ((base T).rank (c.2.1 a) : ℝ) * (u a).re) * ∏ a, (1 + |(u a).im|) ^ (-2 : ℝ)) := by ring
@@ -171,8 +165,6 @@ theorem separatedBoundImplication_holds : SeparatedBoundImplication := by
       rw [e1]
       have h1 : C₂ * (η' * M + 1) ≤ C₂' * (η' * M + 1) := mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
       have h2 : C₂' * η' * M ≤ η / 4 * M := mul_le_mul_of_nonneg_right hη'2 (by linarith)
-      have h3 : C₂' * (η' * M + 1) = C₂' * η' * M + C₂' := by ring
-      have h4 : 0 ≤ η * M := mul_nonneg hη.le (by linarith)
       linarith
     exact tail_bound T Tw n gc R r i c c' x t s η η' C₂ C₃ K₀ K₁ M θ κ' B O₁ ρ' hpt (hX1 i) (hParameterPos i) hs hθ0 hθ1 hM4 hη
       hη'0 hκ'def hexp (le_max_right _ _)

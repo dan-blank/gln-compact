@@ -22,8 +22,6 @@ theorem wedgeConnection_mulVec_wedge (T : Matrix (Fin R) (Fin R) S) (μ : S) (c 
   simp only [lzA, wg, divNat_finProdFinEquiv, modNat_finProdFinEquiv, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul, Finset.sum_ite_eq',
     Finset.mem_univ, if_true, Finset.sum_ite_irrel, Finset.sum_const_zero, mulVec, dotProduct, mul_sub,
     Finset.sum_sub_distrib, Finset.sum_mul, Finset.mul_sum]
-  have e1 : ∀ (a : Fin R) (u w : Fin R → S) (z : S), ∑ x, T a x * (u x * z) = ∑ x, T a x * u x * z :=
-    fun a u w z => Finset.sum_congr rfl fun _ _ => by ring
   have e2 : ∀ (a : Fin R) (u : Fin R → S) (z : S), ∑ x, T a x * (z * u x) = ∑ x, z * (T a x * u x) :=
     fun a u z => Finset.sum_congr rfl fun _ _ => by ring
   have e3 : ∀ (a : Fin R) (u : Fin R → S) (z : S), ∑ x, T a x * (u x * z) = ∑ x, T a x * u x * z :=

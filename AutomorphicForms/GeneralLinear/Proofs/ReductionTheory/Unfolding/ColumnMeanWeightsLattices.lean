@@ -31,7 +31,6 @@ theorem unfoldR (ρ : H →* G) (Δ : Subgroup H) [Countable Δ] (Z : Set G) (hZ
     (ν : Measure G) (hν : ∀ᵐ y ∂ν, y ∈ Z) (hr : ∀ δ ∈ Δ, ν.map (· * ρ δ) = ν) (B : Set G) (mB : MeasurableSet B)
     (hB : ∀ y ∈ Z, ∃! δ : Δ, ρ δ * y ∈ B) (u : G → ℝ≥0∞) (mu : Measurable u) :
     ∫⁻ y, u y ∂ν = ∑' δ : Δ, ∫⁻ y, B.indicator 1 y⁻¹ * u (y * ρ δ) ∂ν := by
-  have mb : Measurable (B.indicator (1 : G → ℝ≥0∞)) := measurable_one.indicator mB
   calc ∫⁻ y, u y ∂ν = ∫⁻ y, ∑' δ : Δ, B.indicator 1 (ρ δ * y⁻¹) * u y ∂ν :=
         lintegral_congr_ae (hν.mono fun y hy => by
           simp only []
@@ -56,7 +55,6 @@ theorem tsum_lintegral_indicator_eq_measure (ρ : H →* G) (Γ Δ : Subgroup H)
     (hB : ∀ y ∈ Z, ∃! δ : Δ, ρ δ * y ∈ B) (hD : ∀ g, ∃! γ : Γ, ρ γ * g ∈ D) (g : G) :
     ∑' γ : Γ, ∫⁻ y, B.indicator 1 y * D.indicator 1 (y⁻¹ * (ρ γ * g)) ∂ν = ν B := by
   have mb : Measurable (B.indicator (1 : G → ℝ≥0∞)) := measurable_one.indicator mB
-  have mw : Measurable (D.indicator (1 : G → ℝ≥0∞)) := measurable_one.indicator mD
   have s1 : ∀ γ : Γ, ∫⁻ y, B.indicator 1 y * D.indicator 1 (y⁻¹ * (ρ γ * g)) ∂ν =
       ∫⁻ y, B.indicator 1 (ρ γ * y * (ρ γ)⁻¹) * D.indicator 1 (ρ γ * (y⁻¹ * g)) ∂ν := by
     intro γ

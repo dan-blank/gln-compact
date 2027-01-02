@@ -151,7 +151,6 @@ theorem smoothKFinite_rightDirectionalDeriv {φ : Fa K n} (h : Fin' φ) (Y : Arc
       show rightDirectionalDeriv₂ Y φ (g * (k, 1)) = _
       congr 1
       have a1 := RankinSelbergTheory.A1.matrixRealisation_inv_mul k
-      have a2 : rI k * rI k⁻¹ = (1 : ArchimedeanMatrixAlgebra₂ K n) := by rw [← map_mul, mul_inv_cancel, map_one]
       show Y = rI k⁻¹ * (rI k * Y * rI k⁻¹) * rI k
       simp only [mul_assoc, a1, mul_one]
       rw [← mul_assoc, a1, one_mul]

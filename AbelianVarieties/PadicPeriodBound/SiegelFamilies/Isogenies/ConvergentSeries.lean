@@ -95,7 +95,6 @@ theorem mem_convergentSeries_of_pderiv_stable (A : Set (PS n p)) {Q : ℂ_[p]} (
       convert ih e le_rfl _ (hd ν f hf) using 2
       rw [e1, coeff_C_mul, coeff_pderiv_mvPowerSeries, map_add, Finsupp.degree_single, Nat.cast_mul]
       ring
-  have n0 := norm_pos_iff.2 Q0
   refine ev_bd (k := 0) (le_max_left 1 (‖Q‖⁻¹ * p)) (Bd.mono (fun d => ?_) (by positivity) (le_max_right _ _))
   have f0 : 0 < ‖((∏ i, (d i).factorial : ℕ) : ℂ_[p])‖ := norm_pos_iff.2 (Nat.cast_ne_zero.2 (Nat.prod_factorial_pos _ _).ne')
   have := k d f hf

@@ -1537,7 +1537,6 @@ variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} [FiniteDimensional ℚ
 omit [FiniteDimensional ℚ_[p] E] in
 theorem aB_unit {a : OE E} (ha : a ≠ 0) : IsUnit (aB (p := p) (OE E) a) := by
   have h0 : ((G.toE E a : E) : Qp p) ≠ 0 := fun h => ha (Subtype.ext h)
-  have h1 : (G.toE E a : E) ≠ 0 := fun h => h0 (by rw [h]; rfl)
   obtain ⟨k, a', ha'⟩ := G.exists_OE_coe_eq_pow_mul (G.toE E a)⁻¹
   have e : a * a' = (p : OE E) ^ k := by
     apply Subtype.ext

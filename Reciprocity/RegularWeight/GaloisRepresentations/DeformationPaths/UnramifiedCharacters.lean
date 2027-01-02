@@ -889,10 +889,6 @@ theorem der_core (δ : S.P.R → M)
     simp only [c, hmul, S.mul, map_add, map_mul, add_smul, Finset.sum_add_distrib, smul_sub,
       Finset.smul_sum, mul_smul]
     abel
-  have c0 : c 0 = 0 := by
-    have := cadd 0 0
-    rw [add_zero] at this
-    exact left_eq_add.1 this
   have cι : ∀ r, c (S.ι r) = 0 := fun r => by
     have : δ (S.ι r) = 0 := hbase r
     simp [c, S.base, this]

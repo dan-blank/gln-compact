@@ -30,14 +30,12 @@ theorem divisionMatrix : DivisionMatrix := by
     rcases lt_trichotomy (i : ℕ) k with h | h | h
     · have hne : i ≠ k := fun h' => by rw [h'] at h; exact lt_irrefl _ h
       obtain ⟨c, hc⟩ : ∃ c, (k : ℕ) = i + c + 1 := ⟨k - i - 1, by omega⟩
-      have hk := k.isLt
       have h₁ : (k : ℕ) + 1 - i - 1 = c + 1 := by omega
       have h₂ : (k : ℕ) - i - 1 = c := by omega
       have h₃ : e - 1 - c = (e - 1 - (c + 1)) + 1 := by omega
       rw [ite_eq_left (by omega), ite_eq_left h, ite_eq_right hne, h₁, h₂, h₃]
       ring
     · have hik : i = k := Fin.ext h
-      have hk := k.isLt
       have h₃ : e = (e - 1) + 1 := by omega
       rw [ite_eq_left (by omega), ite_eq_right (by omega), ite_eq_left hik]
       simp only [h, Nat.add_sub_cancel_left, Nat.sub_self, pow_zero, one_mul, Nat.sub_zero, mul_one]
@@ -48,8 +46,7 @@ theorem divisionMatrix : DivisionMatrix := by
       ring
   · intro i j
     by_cases h : (i : ℕ) < j
-    · have hj := j.isLt
-      exact Or.inr ⟨(j : ℕ) - i - 1, by omega, by simp only [quotientMatrix, ite_eq_left h]⟩
+    · exact Or.inr ⟨(j : ℕ) - i - 1, by omega, by simp only [quotientMatrix, ite_eq_left h]⟩
     · exact Or.inl (by simp only [quotientMatrix, ite_eq_right h])
 
 end AbcNumberFields.DegreeFree.Layer.Bounded

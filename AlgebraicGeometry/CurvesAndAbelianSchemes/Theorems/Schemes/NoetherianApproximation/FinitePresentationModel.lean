@@ -190,7 +190,6 @@ theorem m1_main
   let T : Subalgebra A₀ A := i.1
   let e' : CommRingCat.of (A ⊗[↥T] A') ≅ CommRingCat.of B := e.toRingEquiv.toCommRingCatIso
   let eS : Spec (CommRingCat.of B) ≅ Spec (CommRingCat.of (A ⊗[↥T] A')) := Scheme.Spec.mapIso e'.op
-  have heS : eS.hom = Spec.map e'.hom := rfl
   let e₁ : Spec (CommRingCat.of (A ⊗[↥T] A')) ≅ X := (X.isoSpec ≪≫ eS).symm
   let inR := CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := ↥T) (A := A) (B := A')).toRingHom
   let inL := CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom (R := ↥T) (A := A) (B := A'))
@@ -1006,10 +1005,7 @@ theorem solution
       QuasiCompact f₀ ∧ QuasiSeparated f₀ ∧ LocallyOfFinitePresentation f₀ ∧
       IsPullback π g f₀ (Spec.map (CommRingCat.ofHom (algebraMap R A))) := by
   classical
-  let X0 := X₀ a b
   let PI := TwoOpenGlue.π a b jU jV hcov kU kV hW πU πV πW hWU hWV
-  have hπf : PI ≫ f₀ u₀ v₀ a b hab = g ≫ Spec.map (CommRingCat.ofHom (algebraMap R A)) :=
-    π_f₀ u₀ v₀ a b hab g jU jV hcov kU kV hW πU πV πW hWU hWV hU hV
   refine ⟨X₀ a b, f₀ u₀ v₀ a b hab, PI, iU a b, iV a b, inferInstance, inferInstance, leftInclusion_comp_gluedStructureMap u₀ v₀ a b hab,
     rightInclusion_comp_gluedStructureMap u₀ v₀ a b hab, gluingInclusions_comm a b, range_union a b, isPullback_charts a b,
     (leftInclusion_comp_gluedProjection a b jU jV hcov kU kV hW πU πV πW hWU hWV).symm, (rightInclusion_comp_gluedProjection a b jU jV hcov kU kV hW πU πV πW hWU hWV).symm,

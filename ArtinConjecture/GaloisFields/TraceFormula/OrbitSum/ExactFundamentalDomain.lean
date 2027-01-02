@@ -20,10 +20,10 @@ lemma mulEntryRemainder_eq_of_eq_lower_height (γ γ' x : Tri N → R) (p : Tri 
   unfold brT; congr 1
   refine Finset.sum_congr rfl fun l _ => ?_
   split_ifs with hl
-  · rw [h]; simp only [ht]; have a1 : p.1.1.val < l.val := hl.1; have a2 : l.val < p.1.2.val := hl.2; omega
+  · rw [h]; simp only [ht]; omega
   · rfl
 
-lemma ht_lt (p : Tri N) : ht p < N := by simp only [ht]; have := p.1.2.isLt; omega
+lemma ht_lt (p : Tri N) : ht p < N := by simp only [ht]; omega
 
 variable (S : Subring R) (Λ : Set R) (hΛ : ∀ a ∈ Λ, a ∈ S) (h0 : (0 : R) ∈ Λ) (D : Set R)
   (hD : ∀ s ∈ S, ∃! a, a ∈ Λ ∧ a + s ∈ D)

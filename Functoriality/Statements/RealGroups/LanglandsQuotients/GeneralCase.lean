@@ -23,8 +23,7 @@ theorem blk_list {α : Type} {n : ℕ} (l : List α) (d : α → ℕ)
     have h1 := c.lt_sizeUpTo_index_succ j'
     have h2 := c.sizeUpTo_index_le j
     have h3 : c.sizeUpTo (c.index j').succ ≤ c.sizeUpTo (c.index j) :=
-      c.monotone_sizeUpTo (by have := not_le.1 hc; simp only [Fin.val_succ]; omega)
-    have : (j : ℕ) ≤ j' := h
+      c.monotone_sizeUpTo (by simp only [Fin.val_succ]; omega)
     omega
   refine ⟨⟨c.length, c.index, mono, fun i => ⟨_, c.index_embedding i ⟨0, c.one_le_blocksFun i⟩⟩⟩, a, ?_,
     fun i => ?_⟩

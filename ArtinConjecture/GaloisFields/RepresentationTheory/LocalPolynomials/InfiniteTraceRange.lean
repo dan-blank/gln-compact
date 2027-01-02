@@ -24,8 +24,7 @@ theorem torusDiagonalEntry_apply (hn : 1 ≤ n) (t : ℂ) (i : Fin (2 * n + 1)) 
   have hne' : i2 n ≠ i1 hn := (i12 hn).symm
   unfold dd
   by_cases h1 : i = i1 hn
-  · have : i ≠ i2 n := h1 ▸ i12 hn
-    simp [hne, hne', h1, this]
+  · simp [hne, hne', h1]
   · by_cases h2 : i = i2 n <;> simp [hne, hne', h1, h2]
 
 theorem conj_dd_mul_dd (hn : 1 ≤ n) (t : ℂ) (ht : ‖t‖ = 1) (i : Fin (2 * n + 1)) : conj (dd hn t i) * dd hn t i = 1 := by
@@ -54,7 +53,6 @@ theorem det_diagonal_torusDiagonalEntry (hn : 1 ≤ n) (t : ℂ) (ht : ‖t‖ =
 
 theorem torusDiagonalEntry_mul_pair_eq_one (hn : 1 ≤ n) (t : ℂ) (ht : ‖t‖ = 1) (i j : Fin (2 * n + 1)) (h : i.val + j.val = 2 * n + 1) :
     dd hn t i * dd hn t j = 1 := by
-  have hne : i1 hn ≠ i2 n := i12 hn
   have hne' : i2 n ≠ i1 hn := (i12 hn).symm
   have h1 : conj t * t = 1 := by rw [Complex.conj_mul', ht]; simp
   have h2 : t * conj t = 1 := by rw [mul_comm]; exact h1
@@ -65,14 +63,13 @@ theorem torusDiagonalEntry_mul_pair_eq_one (hn : 1 ≤ n) (t : ℂ) (ht : ‖t�
     simp only [i1, i2, Fin.ext_iff]; omega
   by_cases a1 : i = i1 hn
   · have b2 : j = i2 n := hi1.1 a1
-    have b1 : j ≠ i1 hn := fun h' => i12 hn (h'.symm.trans b2)
-    simp [hne, hne', a1, b1, b2, h2]
+    simp [ hne', a1, b2, h2]
   · by_cases a2 : i = i2 n
     · have b1 : j = i1 hn := hi2.1 a2
-      simp [hne, hne', a1, a2, b1, h1]
+      simp [ hne', a1, a2, b1, h1]
     · have b2 : j ≠ i2 n := fun h' => a1 (hi1.2 h')
       have b1 : j ≠ i1 hn := fun h' => a2 (hi2.2 h')
-      simp [hne, hne', a1, a2, b1, b2]
+      simp [ hne', a1, a2, b1, b2]
 
 theorem torusDiagonalEntry_zero (hn : 1 ≤ n) (t : ℂ) : dd hn t 0 = 1 := by
   have a1 : (0 : Fin (2 * n + 1)) ≠ i1 hn := by
@@ -116,8 +113,7 @@ theorem trace_diagonal_dd (hn : 1 ≤ n) (t : ℂ) : (diagonal (dd hn t)).trace 
   have : dd hn t = fun i => 1 + ((if i = i1 hn then t - 1 else 0) + (if i = i2 n then conj t - 1 else 0)) := by
     funext i; rw [torusDiagonalEntry_apply hn]
     by_cases a1 : i = i1 hn
-    · have : i ≠ i2 n := a1 ▸ i12 hn
-      simp [hne, hne', a1, this]
+    · simp [hne, hne', a1]
     · by_cases a2 : i = i2 n <;> simp [hne, hne', a1, a2]
   rw [this, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.sum_ite_eq']
   simp only [Finset.mem_univ, if_true, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
@@ -165,8 +161,6 @@ theorem range_inf {n : ℕ} (hn : 1 ≤ n) (sp : Prop) (ζ : ℂ) (hζ : ζ ≠ 
   have h3 := Real.injOn_cos (hθ k) (hθ k') h2
   simp only [θ] at h3
   have h4 : (k : ℝ) + 1 = (k' : ℝ) + 1 := by
-    have hk : (0:ℝ) < (k:ℝ) + 1 := by positivity
-    have hk' : (0:ℝ) < (k':ℝ) + 1 := by positivity
     field_simp at h3; linarith
   exact_mod_cast (by linarith : (k : ℝ) = k')
 

@@ -22,7 +22,7 @@ theorem main : InducedSpaceStability → ElementaryMatricesGenerateUnipotent →
   let i0 : IncreasingIndexPair n := ⟨(Fin.rev q, Fin.rev p), hlt⟩
   have hadj : i0.1.1.val + 1 = i0.1.2.val := by
     show (Fin.rev q).val + 1 = (Fin.rev p).val
-    rw [Fin.val_rev, Fin.val_rev]; have := q.2; omega
+    rw [Fin.val_rev, Fin.val_rev]; omega
   let β' : 𝕜 → ℂ := fun τ => deriv (fun r : ℝ => β (τ + (r : 𝕜) * star c)) 0
   let b : IncreasingIndexPair n → 𝕜 → ℂ := fun i => if i = i0 then β' else β
   have hb : ∀ i, IsSmoothCompactlySupported (b i) := fun i => by

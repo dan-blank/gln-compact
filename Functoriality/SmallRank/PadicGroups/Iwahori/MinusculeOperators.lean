@@ -264,7 +264,7 @@ theorem injective_torus_of_antitone (h : Antitone μ) : Inj hs (tG v μ) := by
       let d : Fin n → ℤ := fun i => if μ i = c + N + 1 then 1 else 0
       have d1 : Antitone d := fun i j l => by have := h l; have := b i; simp only [d]; split_ifs <;> omega
       have d2 : Antitone (μ - d) := fun i j l => by
-        have := h l; have := b j; have := b i; simp only [d, Pi.sub_apply]; split_ifs <;> omega
+        have := h l; have := b i; simp only [d, Pi.sub_apply]; split_ifs <;> omega
       rw [← sub_add_cancel μ d, ← ee hs d2 d1 hy] at e
       have := inj1 hs (fun j => by simp only [d]; split_ifs <;> simp) d1 1
       rw [perm_one, one_mul] at this

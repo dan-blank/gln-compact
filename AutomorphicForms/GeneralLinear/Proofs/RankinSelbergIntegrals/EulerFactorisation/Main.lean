@@ -21,7 +21,6 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysi
   set Q : ℝ := (R + ‖s₀‖) * (1 + R) + (R + ‖s₀‖) * |CI| + 1 with hQ
   have hR0 : 0 < R := by linarith
   have hD0 : 0 ≤ D := by positivity
-  have hQ0 : 0 ≤ Q := by positivity
   refine ⟨max (D * Q / c) Cz, fun S ε₁ M M' a b b₀ E P K' hε₁ hM' hF hb hβ' hbn hbi hmeas hZ0 hZa hLoc hCont => ?_⟩
   obtain ⟨hIint, hIdiff, hIbd⟩ := hCI (a 0) b hF.ga hb hmeas hZa
   obtain ⟨hZd, hZlow⟩ := hZc S ε₁ M M' a b b₀ hε₁ hM' hF hb hβ' hbn hbi hmeas hZ0 hZa
@@ -75,7 +74,6 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysi
         rw [norm_mul]
         exact mul_le_mul hss ((norm_add_le _ _).trans (add_le_add hJ hIp)) (norm_nonneg _) (by positivity)
       refine h1.trans ?_
-      have hA : 0 ≤ R + ‖s₀‖ := by positivity
       have hB : 0 ≤ (R + ‖s₀‖) * (1 + R) := by positivity
       have hC : 0 ≤ (R + ‖s₀‖) * |CI| := by positivity
       rw [hQ]; nlinarith [mul_nonneg hB hK', mul_nonneg hC hK']
@@ -92,8 +90,6 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysi
           have hm2 : Cz ≤ max (D * Q / c) Cz := le_max_right _ _
           have he : Real.exp (-Cz * ln M') ≤ Real.exp (-max (D * Q / c) Cz * ln M') := by
             apply Real.exp_le_exp.mpr; nlinarith
-          have h0 : 0 ≤ D * Q / c := by positivity
-          have h1 : 0 ≤ 1 + K' := by linarith
           calc D * Q / c * (1 + K') * Real.exp (-Cz * ln M') ≤ max (D * Q / c) Cz * (1 + K') * Real.exp (-Cz * ln M') := by gcongr
             _ ≤ _ := by gcongr
   · intro s hs hs2

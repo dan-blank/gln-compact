@@ -378,8 +378,6 @@ theorem sort_eq {N : ℕ} {a b : Fin N → ℤ} {s : ℝ} (ha : Antitone a) (hb 
     have e' : a i + b (π i) - (i : ℕ) - (π i : ℕ) = a j + b (π j) - (j : ℕ) - (π j : ℕ) := by exact_mod_cast e
     have h1 := ha l.le
     have h2 := hb q
-    have h3 : (i : ℕ) < j := l
-    have h4 : (π i : ℕ) ≤ π j := q
     omega
   have e : π j = j.rev := Fin.rev_eq_iff.1 (m.apply_eq (x := j))
   have := r j

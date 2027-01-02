@@ -683,7 +683,6 @@ theorem exists_algEquiv
     exact this
   have hkB' : ∀ y : G j₀ ⊗[R₀] B, stepT f B h₀ (φ₁ (ψ₁ y)) = stepT f B h₀ y := by
     intro y
-    have h₀' : j₀ ≤ j := hj₂.trans hj₂'
     have := congrArg (stepT f B hj₂') (hkB y)
     rw [AlgHom.comp_apply, AlgHom.id_apply, stepT_stepT, stepT_stepT] at this
     exact this

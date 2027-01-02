@@ -1117,9 +1117,6 @@ theorem _root_.AlgebraicGeometry.PolarisedAbelianScheme.exists_levelLifts_of_roo
   obtain ⟨m, r, hr, exists_opens_agree_mem⟩ := exists_cover_theta0 δ u (algebraMap S S₁) x hx
   choose xj θ₀ hxj hxjx hθ₀ using exists_opens_agree_mem
 
-  have hdj : ∀ j, IsUnit ((d : ℕ) : Localization.Away (r j)) := fun j => by
-    have := (hd.map (algebraMap S S₁)).map (algebraMap S₁ (Localization.Away (r j)))
-    rwa [map_natCast, map_natCast] at this
   have hζj : ∀ j, (((Units.map (algebraMap S₁ (Localization.Away (r j)) : S₁ →* Localization.Away (r j)) ζ : (Localization.Away (r j))ˣ) : Localization.Away (r j))) ^ d = 1 :=
     fun j => by rw [Units.coe_map, MonoidHom.coe_coe, ← map_pow, hζ, map_one]
   have hζuj : ∀ j (i : ℕ), 0 < i → i < d →

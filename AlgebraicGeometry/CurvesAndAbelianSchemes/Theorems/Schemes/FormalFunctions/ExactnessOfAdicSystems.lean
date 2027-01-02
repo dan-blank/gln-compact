@@ -489,7 +489,6 @@ theorem isQuasicoherent_trunc (hEq : E.IsQuasicoherent) (k : ℕ) : (trunc I E k
   intro U f
   obtain ⟨hE1, hE2⟩ := hEq U f
   have hDf : IsAffineOpen (P.basicOpen f) := U.2.basicOpen f
-  set D : P.affineOpens := ⟨P.basicOpen f, hDf⟩ with hD
 
   set fD : ℕ → Γ(P, P.basicOpen f) := fun n => (P.presheaf.map (homOfLE (P.basicOpen_le f)).op).hom (f ^ n)
     with hfD

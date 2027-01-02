@@ -157,8 +157,6 @@ theorem scalarDegreeShift_pos : 0 < AntidiagonalForm.dK E := by
     obtain ⟨w⟩ : Nonempty (InfinitePlace E) := inferInstance
     exact Fintype.card_pos_iff.2 ⟨⟨w, IsTotallyComplex.isComplex w⟩⟩
   unfold AntidiagonalForm.dK
-  have l := Real.log_pos (show (1 : ℝ) < 2 by norm_num)
-  have : (0 : ℝ) < Fintype.card (AutomorphicRepresentationsGL.CP E) := by exact_mod_cast this
   positivity
 theorem fin_pairs (h1 : DegreeInvariance) (hN : 1 ≤ N) {L : Set (AdelicGeneralLinear E N)} (hL : IsCompact L) :
     {p : ↥(RationalLevi E (N := N) I) × ℤ | AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ p.1.1 * sc2 E p.2 ∈ L}.Finite := by
@@ -304,7 +302,6 @@ theorem deg_flow {Y : Matrix (Fin N) (Fin N) ℂ} (hY : Yᴴ = Y) : ∃ c : ℝ,
   obtain ⟨B, hBd⟩ : ∃ B, B = columnMatrix₄ (fun j => ((Module.finBasis K W j : W) : Fin N → K)) := ⟨_, rfl⟩
   have hB : HasNonzeroMaximalMinor B := hBd ▸ AntidiagonalForm.nz_columnMatrix_of_linearIndependent ((Module.finBasis K W).linearIndependent.map' W.subtype (Submodule.ker_subtype W))
   have dd : ∀ y : AutomorphicRepresentationsGL.GA K (Fin N), deg y W = degB y B := fun y => by rw [hBd]; rfl
-  obtain ⟨k, hk⟩ : ∃ k, k = finrank K W := ⟨_, rfl⟩
   have e := MatrixEntryBounds₄.basisDegree_mul_jC x w (AutomorphicRepresentationsGL.matrixExpGL Y s) B
   have e' : deg (x * AutomorphicRepresentationsGL.jC w (AutomorphicRepresentationsGL.matrixExpGL Y s)) W - deg x W = Real.log (nuC w (x.1.2 w) B) - Real.log (nuC w (x.1.2 w * AutomorphicRepresentationsGL.matrixExpGL Y s) B) := by
     rw [dd, dd, e]; ring

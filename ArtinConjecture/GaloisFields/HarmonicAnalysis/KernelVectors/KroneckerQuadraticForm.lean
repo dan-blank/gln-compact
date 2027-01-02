@@ -154,8 +154,7 @@ lemma posSemidef_diagonal_sub_of_blocks [DecidableEq k] (H : k → k → ℂ) (d
     · rw [hblk a a' h]; simp only [mul_zero, zero_mul]
       refine (Finset.sum_eq_zero fun m _ => ?_)
       by_cases ha : deg a = m
-      · have : deg a' ≠ m := fun h' => h (ha.trans h'.symm)
-        simp [xm, this]
+      · simp [xm]
       · simp [xm, ha]
   have hdiag : ∑ a, Λ (deg a) * ‖x a‖ ^ 2 = ∑ m ∈ S, Λ m * ∑ a, ‖xm m a‖ ^ 2 := by
     simp_rw [Finset.mul_sum]

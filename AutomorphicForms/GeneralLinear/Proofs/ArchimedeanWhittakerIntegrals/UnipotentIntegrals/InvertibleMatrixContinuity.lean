@@ -55,7 +55,6 @@ theorem kab (k' : 𝕜ˣ → ℂ) (hk : IsRapidDecayAtZeroAndInfinity k') (e : �
   have h1' := h1 (Units.mk0 t ht)
   have h2' := h2 (Units.mk0 t ht)
   rw [Units.val_mk0] at h1' h2'
-  have hme : 0 ≤ md t ^ e := Real.rpow_nonneg hm.le _
   rcases le_total ‖t‖ 1 with h | h
   · have hx : max ‖t‖ ‖t‖⁻¹ ≤ (md t)⁻¹ := by
       have a1 : md t ≤ ‖t‖ := by

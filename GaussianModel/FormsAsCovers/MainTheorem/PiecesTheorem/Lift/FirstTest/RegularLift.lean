@@ -52,7 +52,7 @@ theorem dif_sq (M : 𝒞) (c p) : dif 𝔹 M c p ≫ dif 𝔹 M c (p + 1) = 0 :=
   refine biproduct.hom_ext' _ _ fun T => biproduct.hom_ext _ _ fun U => ?_
   have sq : ∑ V : Idx r (p + 1), Koszul.coef 𝔹.cen U.1 V.1 * Koszul.coef 𝔹.cen V.1 T.1 = 0 := by
     refine .trans (Fintype.sum_of_injective Subtype.val Subtype.val_injective _ (fun V => Koszul.coef 𝔹.cen U.1 V * Koszul.coef 𝔹.cen V T.1) (fun V n => ?_) fun _ => rfl) ?_
-    · exact mul_eq_zero_of_right _ (Koszul.coef_eq_zero _ fun e => n ⟨⟨V, by have := T.2; omega⟩, rfl⟩)
+    · exact mul_eq_zero_of_right _ (Koszul.coef_eq_zero _ fun e => n ⟨⟨V, by omega⟩, rfl⟩)
     simpa [-Koszul.d_d, Koszul.d_eq_sum, Pi.single_apply] using congrFun (Koszul.d_d 𝔹.cen (Pi.single T.1 (1 : Subring.center B))) U.1
   rw [dif, dif, Category.assoc, Category.assoc, biproduct.ι_matrix_assoc, biproduct.matrix_π, biproduct.lift_desc, comp_zero, zero_comp]
   refine (Away R κ).ι.map_injective (((Away R κ).ι.map_sum ..).trans (GrMod.hom_ext fun g => (GrMod.sum_app ..).trans (.trans ?_

@@ -938,8 +938,7 @@ theorem good_lev (D : Dat hF hN π χ lam) {M : ℕ} (hM : 0 < M) (hW : ∀ z : 
       change ψ 1 = 1
       exact map_one ψ
     exact hc3 h1 ⟨y, subset_closure hy, by simp [one_mem]⟩
-  · obtain ⟨f₁, f₂⟩ := (⟨hf, f0⟩ : f ∈ π ∧ f ≠ 0)
-    refine (Submodule.ne_bot_iff _).2 ⟨ExtendedForm hF hN χ f, ⟨⟨f, hf, rfl⟩, ?_⟩, fun e => f0 (eq_zero_of_Yf_eq_zero D hf e)⟩
+  · refine (Submodule.ne_bot_iff _).2 ⟨ExtendedForm hF hN χ f, ⟨⟨f, hf, rfl⟩, ?_⟩, fun e => f0 (eq_zero_of_Yf_eq_zero D hf e)⟩
     refine HeckeEigenvectors.fix_lev (fun g hg => ?_) (Hk.mem_subgroupFixedVectors₂.2 fun b hb => ?_)
     · obtain ⟨u, hu, e⟩ := (hI g).1
       have e1 : a g = unitaryToSimilitude₃ u := Subtype.ext e.symm

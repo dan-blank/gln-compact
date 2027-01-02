@@ -1341,7 +1341,6 @@ variable {G A ι κ Gf δ : Type} [Group G] [TopologicalSpace G] [MeasurableSpac
 open CoefficientSmoothing SmoothingCommutationBounds BiequivariantKernelDerivative
 theorem flt_bd {p : G × Gf} {B : ℝ} (hB : ‖c p‖ ≤ B) (a) : ‖flt w c a p‖ ≤ (∑ a, ∑ b, ‖w.W p.1 a b‖) * B := by
   have B0 : 0 ≤ B := (norm_nonneg _).trans hB
-  have s0 : 0 ≤ ∑ a, ∑ b, ‖w.W p.1 a b‖ := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _
   refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun P => ?_
   have s1 : ∑ b, ‖w.W p.1 a b‖ ≤ ∑ a, ∑ b, ‖w.W p.1 a b‖ :=
     Finset.single_le_sum (f := fun a => ∑ b, ‖w.W p.1 a b‖) (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _) (Finset.mem_univ a)
@@ -1379,7 +1378,6 @@ theorem bounded_rightDerivative_smoothing (hs : ∀ c : Frm G Gf ι δ, IsSmooth
     continuous_finset_sum _ fun a _ => continuous_finset_sum _ fun b _ => ((wc w).matrix_elem a b).norm
   obtain ⟨M, hM⟩ := k2.isCompact.exists_bound_of_continuousOn cf.continuousOn
   let D : ℝ := ∑ a, ∑ b, ‖w.dW Z a b‖
-  have D0 : 0 ≤ D := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _
   refine ⟨C1 * (|M| * B) + D * (|C2| * B), fun x => ?_⟩
   have ce : ∀ y, Continuous fun z => sh x.1 c (z, y) := fun y => (hc y).comp (continuous_const.mul continuous_id)
   have u1 : IsSmoothForm S (formSmoothing w μ Φ (sh x.1 c)) := isSmoothForm_formSmoothing hs h ce

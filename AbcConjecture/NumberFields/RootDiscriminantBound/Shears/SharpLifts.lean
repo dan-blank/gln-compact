@@ -114,7 +114,6 @@ private theorem sharp_lower (hlb : LiftBasic) (hL : L.Units) (h : L.Sharp z w o 
   have hH : (0 : ℝ) ≤ L.H := by linarith [hL.size.2.2.1]
   have hpow : (L.U : ℝ) ^ 31 ≤ (L.U : ℝ) ^ 36 := pow_le_pow_right₀ (by linarith) (by norm_num)
   have hJx : (L.U : ℝ) ^ 30 * L.x * L.U ≤ L.J := by
-    have e : (L.U : ℝ) ^ 30 * L.x * L.U = (L.U : ℝ) ^ 31 * L.x := by ring
     have h1 := mul_le_mul_of_nonneg_right hpow hx
     have h2 : (L.U : ℝ) ^ 36 * L.x ≤ (L.U : ℝ) ^ 36 * (L.H + L.x) :=
       mul_le_mul_of_nonneg_left (by linarith) (by positivity)
@@ -223,7 +222,6 @@ private theorem sharp_sum (hlb : LiftBasic) (hls : LiftSum) (hL : L.Units) (h : 
     have h1 := mul_le_mul_of_nonneg_right hk' h0
     have h3 : 0 ≤ (L.U : ℝ) * ((L.U : ℝ) - 2) * L.h :=
       mul_nonneg (mul_nonneg (by linarith) (by linarith)) h0
-    have h2 : (L.U : ℝ) * L.h ≤ (L.U : ℝ) ^ 2 * L.h / 2 := by nlinarith
     linarith
   have hc : c ≤ L.U := le_trans (Nat.le_add_right c c') hok.cnt
   have hc' : c' ≤ L.U := le_trans (Nat.le_add_left c' c) hok.cnt

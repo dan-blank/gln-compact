@@ -33,7 +33,6 @@ theorem sequenceToTateSeries_equiv (ι : ℤ_[p] →+* ℂ_[p]) (a : padicInerti
     (v : Fin R × (Fin g →₀ ℕ) → ℂ_[p]) :
     ((U σ).map (MvPowerSeries.map ι)).mulVec (fun j => semilinearSeriesAction ι a σ (sequenceToTateSeries c v j)) =
       sequenceToTateSeries c (semilinearMatrixAction p (twistedSubstMatrix ι a U c) σ v) := by
-  have hsc : σ • c ≠ 0 := fun hh => hc ((smul_eq_zero_iff_eq σ).1 hh)
   funext i
   ext L
   rw [sequenceToTateSeries_coeff]

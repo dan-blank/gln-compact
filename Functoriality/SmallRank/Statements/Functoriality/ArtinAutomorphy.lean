@@ -424,8 +424,8 @@ theorem symPowerWeilDeligne_one (V : WeilDeligneRep₂ x.k x.P ℂ 2) (h) : symP
   rfl
 theorem exists_conj_eq_of_sq_eq_zero (N : Mat 2 ℂ) (h : N ^ 2 = 0) (h0 : N ≠ 0) : ∃ A B : Mat 2 ℂ, A * B = 1 ∧ B * N * A = E2 := by
   have e := fun i j => congrFun (congrFun h i) j
-  have a := e 0 0; have b := e 0 1; have c := e 1 0; have d := e 1 1
-  simp only [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.zero_apply] at a b c d
+  have a := e 0 0; have b := e 0 1; have d := e 1 1
+  simp only [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.zero_apply] at a b d
   by_cases q : N 0 1 = 0
   · have p : N 0 0 = 0 := by simpa [q] using a
     have s : N 1 1 = 0 := by simpa [q] using d

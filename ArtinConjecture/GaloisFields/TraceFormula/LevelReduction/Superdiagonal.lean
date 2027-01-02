@@ -45,19 +45,16 @@ theorem sup_key (X : Fin (j - r) × Fin r → Q.x.K) (yd : QL.TYd n r j → Q.x.
     (if i.val + 1 = c.val then Q.splitBlockSectionMatrix n r (j - 1) (LowerLevelSectionBlock H X yd y) (LowerLevelOffRowCoords H yd s) (LowerLevelRowCoords H yd yk (s + u)) (fun _ => 0) i c else 0) =
       (if i.val + 1 = c.val then Q.splitBlockSectionMatrix n r j X yd yk (fun _ => 0) i c else 0) +
         (if i.val + 1 = j ∧ c.val = j then s ⟨0, by have := H.2.2.1; omega⟩ + u ⟨0, by have := H.2.2.1; omega⟩ else 0) := by
-  have H' := H
-  obtain ⟨h2r, hrj, hjn, hl⟩ := H'
   rw [hA_gen H X yd yk y s u]
   by_cases hic : i.val + 1 = c.val
   · rw [if_pos hic, if_pos hic]
-    have hsub : ∀ a : ℕ, a - r - (j - r) = a - j := fun a => by omega
     simp only [Matrix.sub_apply, Matrix.add_apply, vecMulVec_apply, Pi.sub_apply, mulVec_ev_apply,
       show j - 1 < n by omega, dite_true, ev, extendByZeroFin, tE, QS.splitBlockSectionMatrix, Matrix.of_apply, Pi.add_apply, Fin.ext_iff,
       Fin.val_mk]
     rcases Nat.lt_or_ge i.val r with hi1 | hi1 <;> rcases Nat.lt_or_ge i.val (j - 1) with hi2 | hi2 <;>
       rcases Nat.lt_or_ge i.val j with hi3 | hi3 <;>
       simp (disch := omega) only [dif_pos, dif_neg, if_pos, if_neg, mul_zero, zero_mul, sub_zero, add_zero, zero_add,
-        mul_one, one_mul, sub_self, dite_eq_ite, ite_self, hsub, and_true, true_and] <;>
+        mul_one, one_mul, sub_self, dite_eq_ite, ite_self, and_true, true_and] <;>
       first | (exfalso; omega) | rfl | ring1 | (congr 1; ring1) |
         (simp only [show c.val - j = 0 by omega]; ring1) | (simp only [show c.val - j = 0 by omega]; congr 1; ring1)
   · rw [if_neg hic, if_neg hic, if_neg (fun h => hic (by omega)), add_zero]

@@ -214,9 +214,8 @@ theorem slice_subst_scaledVariable [Finite τ] {P : MvPowerSeries τ R} (hP : Is
           omega
         have hw : AvoidsVariables T (d - β) := by
           intro j hj
-          have h1 := hu j hj
           have h3 := hd j
-          simp only [Finsupp.tsub_apply, Finsupp.add_apply, hδ j hj] at h1 h3 ⊢
+          simp only [Finsupp.tsub_apply, Finsupp.add_apply, hδ j hj] at h3 ⊢
           omega
         have htd : degreeInVariables T d = degreeInVariables T β := by
           rw [← tsub_add_cancel_of_le hle, degreeInVariables_add, tdeg_eq_zero_of_tOff T hw, zero_add]

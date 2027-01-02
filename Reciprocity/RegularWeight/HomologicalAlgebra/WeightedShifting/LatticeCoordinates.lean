@@ -160,7 +160,6 @@ theorem crossed (hp : IsSiegelProjection prq) (hreal : ∀ Y ∈ L, ∃ a ∈ Si
     (hx : ∀ x : ΓM, ∀ Y ∈ L, PI L p (cjA ((x.1 : GL (Fin Rank.r) F).val) Y)) (g h : ↥(unitaryCongruenceSubgroup S J ⊓ siegel F)) :
     P *ᵥ LatticeCoordinates.integralCoordinatesModPow L b p k (uD (g * h)) = P *ᵥ LatticeCoordinates.integralCoordinatesModPow L b p k (uD g) +
       rho b k P P' hPP hP'P hx (π g) *ᵥ (P *ᵥ LatticeCoordinates.integralCoordinatesModPow L b p k (uD h)) := by
-  have hc : uD h = uD h := rfl
   rw [UnipotentBlockConjugation.unipotentPart_mul, ← cjA_apply, crd_add_of_PI b k (hint g) (by
       obtain ⟨n, hn, hm⟩ := hint h
       exact pi_of_smul hn (by rw [← map_nsmul]; exact pIntegral_cjA_aB hp hreal hint g _ hm)),
@@ -1008,7 +1007,6 @@ theorem normDetTwistedWeightLattice_of_cx_of_loc (hC : TwistedWeightDirectSumman
     · intro i hi
       have : σ = τs i := RingHom.ext fun x => hi x
       exact hσ (this ▸ h2 i)
-  have hj' : (B : ℤ) + Rank.r ≤ j := by exact_mod_cast hj
   have hlam : ∀ σ t, -(B : ℤ) ≤ lam σ t ∧ lam σ t ≤ B := fun σ t => abs_le.mp (hB σ t)
   by_cases hs : sg
   · obtain ⟨c, nC, hcore⟩ := core hC ι lam ρC e hwt W hWe true (j : ℤ)
@@ -1136,8 +1134,7 @@ theorem cong_of (ι : Ql p ≃+* ℂ) (σ : F →+* ℂ) (u : Pl F) (hσ : OvA �
     have hpk : WithZero.exp (-(m : ℤ)) ≤ (u.valuation F ((p : ℕ) : F)) ^ k := by
       calc WithZero.exp (-(m : ℤ)) ≤ WithZero.exp ((k : ℤ) * (-(Module.finrank ℚ F : ℤ))) := by
             rw [WithZero.exp_le_exp]
-            have : ((k * Module.finrank ℚ F : ℕ) : ℤ) ≤ m := by exact_mod_cast hm
-            push_cast at this; linarith
+            linarith
         _ = WithZero.exp (-(Module.finrank ℚ F : ℤ)) ^ k := by rw [← WithZero.exp_nsmul, nsmul_eq_mul]
         _ ≤ _ := pow_le_pow_left₀ zero_le (val_p_ge u hu) k
     exact div_le_one_of_le₀ (hvx.trans hpk) zero_le
@@ -1332,7 +1329,7 @@ theorem siegelUnipotentGenerator_holds : SiegelUnipotentCoordinates.SiegelUnipot
       split_ifs
       · refine Subgroup.subset_closure ⟨hk1, fun a b hab => ?_⟩
         have hz : nl u Ym a b = 0 := nl_isUR u Ym a b (by
-          intro h; have h5 := h.1; have h6 := h.2; have h7 : b.val < a.val := hab; omega)
+          intro h; omega)
         rw [cmp_val, Matrix.add_apply, Matrix.one_apply_ne (ne_of_gt hab), hz, add_zero, norm_zero]
         exact zero_lt_one
       · exact hk1

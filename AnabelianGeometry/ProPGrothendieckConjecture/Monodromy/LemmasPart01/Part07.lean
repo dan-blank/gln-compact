@@ -20,7 +20,6 @@ theorem finiteOrderPointsDense_holds : B.MonodromyStatementFour := by
   refine ⟨F, _, _, ‹_›, r, C, ρ, ε, _, ⟨σ, a, m1, m2⟩, e1, e2, e3, fun e _ => congrFun (Continuous.ext_on d (continuous_trace_mul (fun y => .proj y ∘ₗ Submodule.subtype _) (fun l o => Subtype.ext (funext o)) (fun y l => (QuotientGroup.isQuotientMap_mk Δ).continuous_iff.2 ?_) 1)
     (continuous_trace_mul (fun y : Σ i, Ge (C i) => .proj y.2 ∘ₗ Submodule.subtype _ ∘ₗ .proj y.1) (fun l o => funext fun i => Subtype.ext (funext fun y => o ⟨i, y⟩)) (fun y l => c l y.1 y.2) ε) t) e, rfl⟩
   choose c hc using fun e : N => (h1 _).1 (inv_mem e.2) y
-  have := x.1
   exact (l.2.1.comp (((x.1.isClosedEmbedding x.2.1).isInducing.comp .subtypeVal).continuous_iff.2 (.congr (by fun_prop) fun e => (hc e).symm))).congr fun e => (h5 e l _ y (by rw [hc]; group)).symm
 theorem monodromyLemma1_holds : B.MonodromyLemma4 := by
   intro p _ K κ P E _ _ _ _ _ _ _ _ _ _ _ j π _ x _ te O

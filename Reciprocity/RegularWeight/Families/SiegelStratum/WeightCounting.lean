@@ -207,7 +207,6 @@ theorem epsEx (ceb : ConcreteClassicalityStatement) (hO : CoefficientRingConditi
   obtain ⟨ε, ζ, hε, -⟩ := ceb p O E ϖ L hO m ρ Γ Γ' σt σ π s ιP Pt PG ex a₀ o mm C _ _ 𝔞 𝔟 (h + 1) h hc ha
     (by rw [generalLinearWeight_unitaryWeight_cancel, generalLinearWeight_unitaryWeight_cancel]; exact hb) (Nat.lt_succ_self h) (fun e i j => by
       have := gap e i j
-      have hm : (0 : ℤ) ≤ m := Int.natCast_nonneg m
       rw [unitaryWeight_position_eq_add, unitaryWeight_position_eq_add]
       cases o (L.pl e) <;> simp <;> omega)
   exact ⟨ε, hε⟩

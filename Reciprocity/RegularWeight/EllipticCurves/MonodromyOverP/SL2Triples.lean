@@ -527,9 +527,8 @@ theorem exists_conj_jordanBlock_of_sq_eq_zero (N : Matrix (Fin 2) (Fin 2) F) (h0
     ∃ Z : GL (Fin 2) F, jordanBlockTwo₂ F * Z.val = Z.val * N := by
   have e00 := congrFun (congrFun h0 0) 0
   have e01 := congrFun (congrFun h0 0) 1
-  have e10 := congrFun (congrFun h0 1) 0
   have e11 := congrFun (congrFun h0 1) 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.zero_apply] at e00 e01 e10 e11
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.zero_apply] at e00 e01 e11
   by_cases hb : N 0 1 = 0
   · have ha : N 0 0 = 0 := by rw [hb, zero_mul, add_zero] at e00; exact mul_self_eq_zero.1 e00
     have hd : N 1 1 = 0 := by rw [hb, mul_zero, zero_add] at e11; exact mul_self_eq_zero.1 e11

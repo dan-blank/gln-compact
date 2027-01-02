@@ -154,8 +154,6 @@ theorem lift_of (hD : SplitPlaceDecomposition) (hH : HeckeD) (hS : ConstituentSp
   set Z := UnitaryBaseChange.DefiniteFrameBoxes.conjTransposeFrame n unr so with hZ
   have hB : ∀ w : Pl k, w ∉ Z.SB := fun w => Finset.notMem_empty w
   have hs₁ : cP w₁ ≠ w₁ := (hp w₁ hw₁).1
-  have hKm1 : ∀ x ∈ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w₁ (2 * n + 1) 2, x ∈ SymplecticTransfer.IntegralGLSubgroup w₁ (Fin (2 * n + 1)) :=
-    fun x hx => ArtinGaloisProofs.UnitaryCountDimensionReduction.Km_le_Kw w₁ (2 * n + 1) 2 hx
   have hcK : ∀ (g : FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)) (w : Pl k), prW w g.1 ∈ Z.K w → prW (cP w) g.1 ∈ Z.K (cP w) := fun g w hg => by
     have h := Z.K_star w g.1 hg
     have e1 : prW (cP w) (star g.1) * prW (cP w) g.1 = 1 := by

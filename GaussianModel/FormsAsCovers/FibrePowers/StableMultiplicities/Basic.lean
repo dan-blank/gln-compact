@@ -135,7 +135,6 @@ theorem covers (h : HasPiece k c X T) (x : X.Over k ⊤) (t : T.Over k ⊤) (z :
     have b := hull_le_mul_left r (t.mul y) (x.pow m) l
     rw [mul_left_comm] at b
     rw [pow_succ' X, mul_assoc]
-    have := sub_nonneg.2 o
     linear_combination a + c * b + (1 - c) * ih
 
 end HasPiece

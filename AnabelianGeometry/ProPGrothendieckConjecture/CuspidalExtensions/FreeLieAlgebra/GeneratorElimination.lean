@@ -131,8 +131,7 @@ theorem mem_Sh_iff_pairwise_lt {n a : ℕ} (π : Equiv.Perm (Fin n)) :
     exact ⟨fun i j hi hj hij => h _ _ hij (Or.inl (by simp; omega)), fun i j hi hj hij => h _ _ (by simp [Fin.lt_def]; omega) (Or.inr (by simp))⟩
   · rintro ⟨h, h'⟩ i j hij (hj | hi)
     · exact h i j (by have := i.2; have : i.1 < j.1 := hij; omega) (by have := j.2; omega) hij
-    · have hij' : i.1 < j.1 := hij
-      have := h' (i - a) (j - a) (by have := i.2; omega) (by have := j.2; omega) (by omega)
+    · have := h' (i - a) (j - a) (by have := i.2; omega) (by have := j.2; omega) (by omega)
       convert this <;> omega
 
 theorem sum_eq_sum_filter_finRange {n a : ℕ} (ha : a ≤ n) {M : Type} [AddCommMonoid M] (f : List (Fin n) → List (Fin n) → M) :

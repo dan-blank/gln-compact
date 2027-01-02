@@ -47,7 +47,6 @@ theorem abs_sum_norm_sq_sub_one_le (B : Matrix (Fin r) (Fin r) 𝕜) (e : ℝ) (
       _ ≤ ∑ j : Fin r, e := Finset.sum_le_sum_of_subset_of_nonneg (Finset.erase_subset _ _) fun _ _ _ => he
       _ = r * e := by simp
   have h4 : 0 ≤ ∑ j ∈ Finset.univ.erase i, ‖B j i‖ ^ 2 := Finset.sum_nonneg fun _ _ => by positivity
-  have h0 : (0 : ℝ) ≤ r * e := by positivity
   obtain ⟨h5, h6⟩ := abs_le.1 h2
   have hy1 : ‖B i i‖ ^ 2 ≤ 1 + 3 * e := by nlinarith [norm_nonneg (B i i)]
   have hy2 : 1 - 2 * e ≤ ‖B i i‖ ^ 2 := by nlinarith [norm_nonneg (B i i)]

@@ -628,7 +628,6 @@ lemma posDef_of_infinitePlace_eq (hN : 0 < N) {φ φ' : k →+* ℂ} {ψ ψ' : B
     obtain ⟨j, hj⟩ : ∃ j, w j ≠ 0 := by
       by_contra hn; push Not at hn; exact w0 (funext hn)
     exact Finset.sum_pos' (fun a _ => by positivity) ⟨j, Finset.mem_univ _, by
-      have := norm_pos_iff.2 hj
       positivity⟩
   rw [s, smul_eq_mul, ← Complex.ofReal_mul, Complex.zero_lt_real] at p
   exact pos_of_mul_pos_left p sp.le

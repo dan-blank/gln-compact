@@ -439,7 +439,6 @@ theorem strictMono_fin_add_le {m k : ℕ} {f : Fin k → Fin m} (hf : StrictMono
 theorem strictMono_fin_le_sub_add {m k : ℕ} {f : Fin k → Fin m} (hf : StrictMono f) (x : Fin k) :
     (f x : ℕ) ≤ m - k + x := by
   have h1 := strictMono_fin_add_le hf (k - 1 - x) x (by omega)
-  have h2 := (f ⟨x + (k - 1 - x), by omega⟩).isLt
   omega
 
 theorem enum_le {m k : ℕ} (hk : k ≤ m) (I : CardSubset m k) (x : Fin k) : sortedEnum I x ≤ lastColumns hk x := by

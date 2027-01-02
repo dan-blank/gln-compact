@@ -701,7 +701,6 @@ theorem kap_p (t : ℕ) (x : ℤ_[p]) : kap (t + 1) ((p : ℤ_[p]) * x) = kap t 
     rw [← e, hn1]; exact ZMod.cast_natCast (pow_dvd_pow p (by omega)) n
   have e1 : PadicInt.toZModPow (t + 1) ((p : ℤ_[p]) * x) = ((p * n : ℕ) : ZMod (p ^ (t + 1))) := by
     rw [map_mul, hn1, map_natCast]; push_cast; rfl
-  have hp : (p : ℂ) ≠ 0 := by exact_mod_cast hn
   apply Units.ext
   simp only [kap, e1, hn0, Circle.toUnits_apply, Units.val_mk0]
   rw [ZMod.toCircle_natCast, ZMod.toCircle_natCast]
@@ -1117,7 +1116,6 @@ theorem big (h : IsIntegralRepCongruentOne H R) (ra : IsRam e a) {m0 T m N : ℕ
       have h4 := step h ra (T := T) (j := j) (by omega) (by omega) h1 h2 k2
       have h5 := ra.tot _ _ (isTotallyRamifiedOpenSubgroup_filtration h (T := T) (j := j) (k := j + 1) (by omega) (by omega))
       rw [h5]
-      have hej : 1 ≤ e (inertiaCongruenceFiltration h T j) := ra.pos _ (isOpen_gG h (by omega))
       have h6 : e (inertiaCongruenceFiltration h T j) ≤ e (inertiaCongruenceFiltration h T m0) * min w (e (inertiaCongruenceFiltration h T j)) := by
         rcases le_total w (e (inertiaCongruenceFiltration h T j)) with k | k
         · rwa [min_eq_left k]

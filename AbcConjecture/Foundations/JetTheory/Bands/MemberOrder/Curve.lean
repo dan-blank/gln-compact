@@ -32,7 +32,6 @@ theorem le_con_through (hw : Through N y m w) {v} (hv : v ∈ N) (z : FiberFiltr
   linarith
 theorem mul_inner_le_con_smul (hw : Through N y m w) {v} (hv : v ∈ N) (hn : nrm (y v) = m) {θ : ℝ≥0} (hθ : θ ≤ 1)
     (η : StrongCurve₂ p M) : θ * ip w η ≤ CurveFiltration.con v (θ • y v) η := by
-  have hθ' : (θ : ℝ) ≤ 1 := hθ
   have hd : dist (y v) (θ • y v) = (1 - θ) * m := by
     have := dist_ray 1 θ (y v)
     rwa [one_smul, NNReal.coe_one, abs_of_nonneg (by linarith), ← nrm, hn] at this

@@ -195,7 +195,6 @@ theorem closure_sH (hB : Bump S g.μG) {Z : Set (L2CochainSpace ι g)} (hZ : IsC
     W ∈ Z := by
   refine hZ.closure_subset (Metric.mem_closure_iff.2 fun δ hδ => ?_)
   set c : ℝ := (Fintype.card (Finset ι) : ℝ) with hc
-  have c0 : 0 ≤ c := Nat.cast_nonneg _
   set N : ℝ := c + 1 with hN
   have Np : 0 < N := by positivity
   set η : ℝ := δ / (2 * N) with hη

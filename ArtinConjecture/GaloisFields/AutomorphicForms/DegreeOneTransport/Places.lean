@@ -79,7 +79,6 @@ theorem inertia_one (h : Module.finrank F K = 1) (w : RamanujanSelberg.Pl K) : w
   have h1 := ArtinGaloisProofs.e_adj.fd_pos (F := F) w
   have h2 : ArtinGaloisProofs.e_adj.fd F w ≤ w.asIdeal.ramificationIdx (𝓞 F) * ArtinGaloisProofs.e_adj.fd F w :=
     Nat.le_mul_of_pos_left _ (Ideal.ramificationIdx_pos _ _)
-  have h3 : w.asIdeal.ramificationIdx (𝓞 F) * ArtinGaloisProofs.e_adj.fd F w ≤ 1 := hle
   have : ArtinGaloisProofs.e_adj.fd F w = 1 := by omega
   exact this
 

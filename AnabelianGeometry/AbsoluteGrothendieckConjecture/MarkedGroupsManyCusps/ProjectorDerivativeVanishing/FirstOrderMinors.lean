@@ -90,7 +90,6 @@ theorem firstOrder_minor_bound_at_level (hp2 : p ≠ 2) (g m k : ℕ)
       (max 1 (matrixSupNorm Th)) ^ (g + 1) := ⟨_, rfl⟩
   have hBc0 : 0 ≤ Bc := by
     rw [hBc]
-    have : 0 ≤ max 1 (matrixSupNorm Th) := zero_le_one.trans (le_max_left _ _)
     positivity
   have hcB : ∀ J2 i a', ‖c J2 i a'‖ ≤ Bc := by
     intro J2 i a'
@@ -171,7 +170,6 @@ theorem firstOrder_minor_bound_at_level (hp2 : p ≠ 2) (g m k : ℕ)
   by_cases hJc : ∃ c0 : Fin m, cu g c0 ∈ J
   · obtain ⟨c0, hc0⟩ := hJc
     rw [hcol 0 (isLevelTorsionPoint_zero₂ p) (zeroCuspCoords_zero p) J hJ c0 hc0, norm_zero]
-    have : 0 ≤ max 1 (matrixSupNorm Th) := zero_le_one.trans (le_max_left _ _)
     positivity
   · push_neg at hJc
     obtain ⟨J0, hyp189⟩ : ∃ J0 : Finset (Fin (g * 2)), J0 = Finset.univ.filter (fun i => ab m i ∈ J) :=

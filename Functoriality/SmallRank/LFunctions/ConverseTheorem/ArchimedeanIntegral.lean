@@ -88,10 +88,8 @@ def S : ArchimedeanTorusIndex K n → ℝ
   | (.inr _, b) => 2 * (b.val + 1)
 theorem one_le_S (i : ArchimedeanTorusIndex K n) : 1 ≤ S i := by
   obtain ⟨w | w, b⟩ := i
-  · simp only [S]; have : (0 : ℝ) ≤ b.val := by positivity
-    linarith
-  · simp only [S]; have : (0 : ℝ) ≤ b.val := by positivity
-    linarith
+  · simp only [S]; linarith
+  · simp only [S]; linarith
 theorem archimedeanAbsDet_torus (y : ArchimedeanTorusIndex K n → ℝ) : adI (τ y) = Real.exp (∑ i, S i * y i) := by
   rw [archimedeanAbsDet_eq_prod, Fintype.sum_prod_type, Fintype.sum_sum_type, Real.exp_add, Real.exp_sum, Real.exp_sum]
   congr 1

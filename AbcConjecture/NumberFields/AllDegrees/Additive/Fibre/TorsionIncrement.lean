@@ -84,9 +84,6 @@ theorem torsionGainOf : TorsionGainOf := by
     hdiv, hx, ?_⟩
   obtain ⟨-, hint, -, hsteps, -⟩ := hShape A C s Q hne hQ
   set y := fibAt C s Q with hy
-  have hz : ∀ v, HarderNarasimhan.IsIntegerLabel (z v) R := fun v => by
-    have := C.E.int v
-    rwa [C.lab v, C.range v] at this
   have hlog : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ =>
     Real.log_nonneg (Nat.one_le_cast.2 ℓ.2.one_lt.le)
   obtain ⟨-, hint, -, hsteps, -⟩ := hShape A C s Q hne hQ

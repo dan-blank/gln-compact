@@ -43,7 +43,6 @@ theorem exK {k : Fld} {W : WeierstrassCurve Qb} {B : Finset ℕ} {r : G → GL (
         have := diagonal_mul_antidiagonal x.2 y
         rw [← hm a x.1 _ (inv_mem x.1), mul_inv_cancel, r_one pk.hom] at this
         exact not_both 1 one this⟩ }
-  have hH : ∀ g, g ∈ H ↔ g ∈ Gal k ∧ dg (r g).val := fun g => Iff.rfl
   obtain ⟨N, hN, hr⟩ := pk.fz
   have : FiniteDimensional ℚ (N ⊔ k : Fld) := IntermediateField.finiteDimensional_sup _ _
   obtain ⟨K, hK, e⟩ := fld_of_sub (N := N ⊔ k) H this fun g hg => by

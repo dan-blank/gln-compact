@@ -44,7 +44,7 @@ theorem rank_le_defect_of_comp_eq_zero {a} (e : a = c + 0 • 𝔸.h) (φ : O �
 theorem rank_le_flaw_of_koszul_comp_eq_zero {b} (e : b = c + (r + 1) • 𝔸.h) (φ : M.obj b ⟶ O) (z : ∀ U T, M.act (b - 𝔸.h) b (Koszul.coef 𝔸.cen U T).1 ≫ φ = 0) : rank φ ≤ koszulHomologyLength₃ 𝔸 M c := by
   subst e
   refine rank_le_flaw_of_bounds_le_ker φ (r + 1) (onPoints φ ∘ₗ .proj ⟨univ, by simp⟩)
-    (fun _ ⟨v, e⟩ => ⟨fun _ => v, funext fun U => absurd U.1.card_le_univ (by have := U.2; rw [Fintype.card_fin]; omega), e⟩) ?_
+    (fun _ ⟨v, e⟩ => ⟨fun _ => v, funext fun U => absurd U.1.card_le_univ (by rw [Fintype.card_fin]; omega), e⟩) ?_
   rintro _ ⟨v, rfl⟩
   exact (congrArg (onPoints φ) (delta_apply ..)).trans ((map_sum ..).trans (sum_eq_zero fun T _ => (onPoints_comp (M.act _ _ _) φ _).trans (by rw [z, map_zero]; rfl)))
 

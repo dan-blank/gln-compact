@@ -19,7 +19,7 @@ def G0 (n : ℕ) (v : Pl F) : Subgroup (GL (Fin n) (Fv F v)) where
 theorem K_le_G0 : IntegralGLSubgroup v (Fin n) ≤ G0 n v := fun _ h => norm_det_integralGLSubgroup h
 theorem G0_open : IsOpen (G0 n v : Set (GL (Fin n) (Fv F v))) := Subgroup.isOpen_mono K_le_G0 integralGLSubgroup_open
 theorem unitriangular_of_mem_maximalRadical {j} {u : GL (Fin n) (Fv F v)} (h : u ∈ unipotentRadicalGL (om n j) (Fv F v)) : UniT u := fun a b c =>
-  mem_unipotentRadicalGL.1 h a b (by have : (b : ℕ) ≤ a := c; simp only [om]; split_ifs <;> omega)
+  mem_unipotentRadicalGL.1 h a b (by simp only [om]; split_ifs <;> omega)
 def HasCompactCoefficients (δ : SqInt v (Fin n)) : Prop := ∀ x y, ∃ K, IsCompact K ∧ ∀ g ∈ G0 n v, δ.ip x (δ.π g y) ≠ 0 → g ∈ K
 theorem rec_zero {V : Type} [AddCommGroup V] [Module ℂ V] (T : Module.End ℂ V) (ℓ : V →ₗ[ℂ] ℂ) (p : Polynomial ℂ)
     (h0 : p.eval 0 ≠ 0) (hp : ∀ y, ℓ (Polynomial.aeval T p y) = 0) (y) (h : ∀ᶠ k in atTop, ℓ ((T ^ k) y) = 0) :

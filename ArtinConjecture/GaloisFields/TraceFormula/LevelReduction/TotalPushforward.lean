@@ -14,7 +14,7 @@ variable {G : Glob F k} (Q : QS G)
 section Maps
 variable {n r j : ℕ} (H : IsLevelReductionRange n r j)
 
-def levelLastRowSumEquiv : (Fin (j - 1 - r) × Fin r) ⊕ Fin r ≃ Fin (j - r) × Fin r := lastRowSumEquiv (by have := H.2.1; omega)
+def levelLastRowSumEquiv : (Fin (j - 1 - r) × Fin r) ⊕ Fin r ≃ Fin (j - r) × Fin r := lastRowSumEquiv (by omega)
 def deltaIndexLevelEquiv : QL.TYd n r (j - 1) ⊕ Fin (n - j) ≃ QL.TYd n r j := tydLevelSplitEquiv H.1 H.2.1 H.2.2.1 H.2.2.2
 def baseIndexLevelEquiv : QL.TYk n r j ⊕ Fin (n - j) ≃ QL.TYk n r (j - 1) := tykLevelSplitEquiv H.1 H.2.1 H.2.2.1 H.2.2.2
 

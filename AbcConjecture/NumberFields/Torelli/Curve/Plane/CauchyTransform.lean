@@ -28,7 +28,6 @@ theorem cauchy_transform (h : ContDiff ℝ ∞ f) (hc : HasCompactSupport f) : �
   set L := ContinuousLinearMap.mul ℝ ℂ
   set v : ℂ → ℂ := convolution PlaneK f L volume with hv
   have h1 : ContDiff ℝ 1 f := h.of_le (by simp)
-  have hvapp : ∀ z, v z = ∫ t, PlaneK t * f (z - t) := fun z => rfl
   refine ⟨v, hc.contDiff_convolution_right L locallyIntegrable_cauchyKernel h, fun z => ?_, ?_⟩
   ·
     have hge : ∀ e : ℂ, Continuous fun x => fderiv ℝ f x e := fun e =>
@@ -78,7 +77,6 @@ theorem cauchy_transform (h : ContDiff ℝ ∞ f) (hc : HasCompactSupport f) : �
         ((h.continuous.tendsto z).neg.div_const _).mono_left nhdsWithin_le_nhds
       refine ht.congr' ?_
       filter_upwards [self_mem_nhdsWithin] with u hu
-      have h0 : u - z ≠ 0 := sub_ne_zero.2 hu
       have hπ : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
       simp only [Φ, PlaneK]
       have h0' : z - u ≠ 0 := sub_ne_zero.2 (Ne.symm hu)

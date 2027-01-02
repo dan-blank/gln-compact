@@ -95,7 +95,6 @@ theorem u7c (hAx : AxLemma₄) (E : El P b a ε) (X : ModelInDiscsAtInfinity M �
     · exact k.1.toSubring.zero_mem
   have hlk : (E.la : ℂ_[l]) ∈ k.1 := (Subring.closure_le (t := k.1.toSubring)).2 (fun _ hc => hc.1) E.la.2
   have hcn : ∀ c : b.O, ‖b.j c‖ ≤ 1 := fun c => (b.ok.2.2.1 c).1 c.2
-  have hla1 : ‖(E.la : ℂ_[l])‖ ≤ 1 := (norm_lift_parameter_eq_one E).1.le
   have exc : ∀ c : b.O, X.ex (algebraMap Ω F c) = S.C.c (b.j c) := fun c => X.xp.1 c
   have key : ∀ j, IsSmallOnDisc₂ S.C.toLr j (((p1.2 - S.C.c (b.j cy)) * w) ^ 2 + 1 + S.C.c E.la.1 - p1.1 - S.C.c (b.j cx) - p0.1) ρ ∧
       IsSmallOnDisc₂ S.C.toLr j ((p1.2 - S.C.c (b.j cy)) * w * (p0.1 - S.C.c (b.j cx)) + S.C.c (b.j cy) + p0.2) ρ := by

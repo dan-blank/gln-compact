@@ -42,7 +42,6 @@ theorem cont_wd {f : GL (Fin n) ℝ → ℂ} (hf : IsSmoothOnRealGroup f) (w : L
 end r1
 
 theorem rp {a e : ℝ} (ha : 0 < a) (N : ℕ) (he : |e| ≤ N) : a ^ e ≤ max a a⁻¹ ^ N := by
-  have h0 : 0 ≤ max a a⁻¹ := ha.le.trans (le_max_left _ _)
   rcases le_total 1 a with h | h
   · calc a ^ e ≤ a ^ (N : ℝ) := Real.rpow_le_rpow_of_exponent_le h ((le_abs_self e).trans he)
       _ = a ^ N := Real.rpow_natCast a N

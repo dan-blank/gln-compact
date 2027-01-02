@@ -117,7 +117,6 @@ lemma inertTowerProperty_prime (ℓ : ℕ) (hℓ : ℓ.Prime) : InertTowerProper
 
 lemma inertTowerProperty_mul (a b : ℕ) (ha : InertTowerProperty a) (hb : InertTowerProperty b) : InertTowerProperty (a * b) := fun L Y P hL hY hP hs => by
   obtain ⟨L₁, t₁, f₁, d₁, i₁, q₁⟩ := ha L Y P hL hY hP hs
-  have le₁ := (PolarisedDeformation.ke.fieldTower_isUnramifiedCMField_and_le t₁ hL).2
   have := hY.fin
   have := f₁.1.fd
   obtain ⟨Y₁, fin₁, le₂, nrm⟩ := CharactersWithLocalConditions.exists_normal (Y ⊔ L₁)

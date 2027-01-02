@@ -1471,7 +1471,6 @@ def IntegralBlockRadical (j : ℕ) : Subgroup (Gv v a) where
 theorem UT_mm_of_intC (j : ℕ) {c : Matrix (Fin a) (Fin a) (Fv v)} (hc : IsIntegralMatrix₄ c) : IsIntegralUnitriangular (mm j c).val := by
   refine ⟨fun i k h => ?_, fun i => ?_, fun i k => ?_⟩
   · have : i ≠ k := fun e => by simp [e] at h
-    have h' : k.val < i.val := h
     simp only [blockUnipotent_val₃, Matrix.add_apply, Matrix.one_apply_ne this, upperRightBlock₅, zero_add]
     rw [if_neg (by omega)]
   · simp only [blockUnipotent_val₃, Matrix.add_apply, Matrix.one_apply_eq, upperRightBlock₅]
@@ -1496,7 +1495,6 @@ theorem firstS_mem {j : ℕ} (i : Fin a) : i ∈ firstS a j ↔ i.val < j := by 
 def nj (a j : ℕ) : Fin a → ℤ := fun i => if i ∈ firstS a j then 1 else 0
 theorem diagonalPowerOnSet_eq_uniformiserDiagonal (ϖ : (Fv v)ˣ) (j : ℕ) : diagonalPowerOnSet ϖ (firstS a j) = uniformiserDiagonal₂ ϖ (nj a j) := rfl
 theorem nj_antitone (a j : ℕ) : Antitone (nj a j) := fun i k h => by
-  have h' : i.val ≤ k.val := h
   simp only [nj, firstS_mem]
   split_ifs <;> omega
 

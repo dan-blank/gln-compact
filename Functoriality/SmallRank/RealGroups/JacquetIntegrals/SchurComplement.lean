@@ -24,7 +24,7 @@ theorem sum_eq_sum_iT_add_sum_iB {M : Type} [AddCommMonoid M] (F : Fin (N + s) �
 theorem col_cases (j : Fin (N + s)) : (∃ l, j = iL l) ∨ ∃ a, j = iR a := by
   by_cases h : j.val < N
   · exact Or.inl ⟨⟨j, h⟩, Fin.ext rfl⟩
-  · exact Or.inr ⟨⟨j - N, by have := j.2; omega⟩, Fin.ext (by simp [iR]; omega)⟩
+  · exact Or.inr ⟨⟨j - N, by omega⟩, Fin.ext (by simp [iR]; omega)⟩
 
 section blocks
 variable (M b : Matrix (Fin (N + s)) (Fin (N + s)) 𝕜)
@@ -90,7 +90,7 @@ theorem tt_det (g : GL (Fin (N + s)) 𝕜) (h : bt g.val = 0) : (tt g.val).det �
 theorem p_det (hM : M.det ≠ 0) {V : Matrix (Fin N) (Fin s) 𝕜} (h : bottomRightBlock₃ M = pM M * V) : (pM M).det ≠ 0 := by
   intro h0
   obtain ⟨a, ha, e⟩ := Matrix.exists_vecMul_eq_zero_iff.2 h0
-  let A : Fin (N + s) → 𝕜 := fun i => if h : s ≤ i.val then a ⟨i - s, by have := i.2; omega⟩ else 0
+  let A : Fin (N + s) → 𝕜 := fun i => if h : s ≤ i.val then a ⟨i - s, by omega⟩ else 0
   have hB : ∀ k, A (iB k) = a k := fun k => by
     simp only [A, iB]; rw [dif_pos (by omega)]; congr 1; exact Fin.ext (by simp)
   have hT : ∀ c, A (iT c) = 0 := fun c => by
@@ -112,7 +112,7 @@ theorem p_det (hM : M.det ≠ 0) {V : Matrix (Fin N) (Fin s) 𝕜} (h : bottomRi
 theorem z_det (hM : M.det ≠ 0) (hp : (pM M).det ≠ 0) : (zM M).det ≠ 0 := by
   intro h0
   obtain ⟨x, hx, e⟩ := Matrix.exists_mulVec_eq_zero_iff.2 h0
-  let U : Fin (N + s) → 𝕜 := fun j => if h : j.val < N then -(vM M *ᵥ x) ⟨j, h⟩ else x ⟨j - N, by have := j.2; omega⟩
+  let U : Fin (N + s) → 𝕜 := fun j => if h : j.val < N then -(vM M *ᵥ x) ⟨j, h⟩ else x ⟨j - N, by omega⟩
   have hL : ∀ l, U (iL l) = -(vM M *ᵥ x) l := fun l => by
     simp only [U, iL]; rw [dif_pos l.2]
   have hR : ∀ c, U (iR c) = x c := fun c => by
@@ -125,7 +125,7 @@ theorem z_det (hM : M.det ≠ 0) (hp : (pM M).det ≠ 0) : (zM M).det ≠ 0 := b
     funext i
     rw [hr]
     by_cases h : s ≤ i.val
-    · obtain ⟨k, rfl⟩ : ∃ k : Fin N, i = iB k := ⟨⟨i - s, by have := i.2; omega⟩, Fin.ext (by simp [iB]; omega)⟩
+    · obtain ⟨k, rfl⟩ : ∃ k : Fin N, i = iB k := ⟨⟨i - s, by omega⟩, Fin.ext (by simp [iB]; omega)⟩
       have e1 := congrFun (congrArg (fun B => B *ᵥ x) (pv hp)) k
       simp only [← Matrix.mulVec_mulVec] at e1
       simp only [Matrix.mulVec, dotProduct, pM, bottomRightBlock₃, of_apply] at e1
@@ -332,7 +332,7 @@ def dE : ((AboveDiagonalIndex₃ N → 𝕜) × (Fin N → Fin s → 𝕜) × (A
     · exact congrArg Y (Subtype.ext (Prod.ext (Fin.ext rfl) (Fin.ext rfl)))
     · exact congrArg Y (Subtype.ext (Prod.ext (Fin.ext rfl) (Fin.ext (by show N + (t.1.2.val - N) = t.1.2.val; omega))))
     · exact congrArg Y (Subtype.ext (Prod.ext (Fin.ext (by show N + (t.1.1.val - N) = t.1.1.val; omega))
-        (Fin.ext (by show N + (t.1.2.val - N) = t.1.2.val; have : t.1.1.val < t.1.2.val := t.2; omega))))
+        (Fin.ext (by show N + (t.1.2.val - N) = t.1.2.val; omega))))
 section ent
 variable (y : AboveDiagonalIndex₃ N → 𝕜) (T : Matrix (Fin N) (Fin s) 𝕜) (x : AboveDiagonalIndex₃ s → 𝕜)
 theorem uG_dF_iL_iL (a b : Fin N) : (uG (dF (y, T, x))).val (iL a) (iL b) = (uG y).val a b := by
@@ -959,9 +959,9 @@ instance ti2 : Unique (AboveDiagonalIndex₃ 2) where
     have h' : a < b := h
     refine Subtype.ext (Prod.ext (Fin.ext ?_) (Fin.ext ?_))
     · show a.val = 0
-      have : a.val < b.val := h'; have := b.2; omega
+      omega
     · show b.val = 1
-      have : a.val < b.val := h'; have := b.2; omega
+      omega
 def ev : (AboveDiagonalIndex₃ 2 → ℝ) ≃ₗ[ℝ] ℝ := LinearEquiv.funUnique (AboveDiagonalIndex₃ 2) ℝ ℝ
 theorem ev_haar (μ : Measure (AboveDiagonalIndex₃ 2 → ℝ)) [μ.IsAddHaarMeasure] : ∃ c : ℝ≥0, c ≠ 0 ∧ μ.map ev = c • (volume : Measure ℝ) := by
   have : (μ.map ev).IsAddHaarMeasure := AddEquiv.isAddHaarMeasure_map _ ev.toAddEquiv ev.toContinuousLinearEquiv.continuous
@@ -1030,7 +1030,6 @@ theorem norm_Lg_sub_ne_norm_Lg_add (g : GL (Fin 2) ℝ) : ‖BottomRowLinearForm
   simp at h2
   have hd := gl_det g
   rw [Matrix.det_fin_two] at hd
-  have hp := Real.pi_pos
   refine hd (mul_left_cancel₀ (show 8 * π ≠ 0 by positivity) ?_)
   linear_combination -h2
 theorem f2_blk (k2 : Fin 2 → ℕ) (h1 : k2 1 = 0) {D : ℝ → ℂ} : HasVanishingLowModes k2 (f2 (k2 0) D) := by
@@ -1071,7 +1070,7 @@ variable {N s m : ℕ}
 theorem iT_ne_iB_blockIndex (a : Fin s) (k : Fin N) : (iT a : Fin (N + s)) ≠ iB k := fun h => by
   have := congrArg Fin.val h
   simp only [iT, iB] at this
-  have := a.2; omega
+  omega
 theorem gm_one {n : ℕ} : gm (1 : Matrix (Fin n) (Fin n) ℝ) = 1 := gm_coe (1 : GL (Fin n) ℝ)
 section rot
 variable {R : GL (Fin (N + s)) ℝ} {θ : ℝ}
@@ -1155,7 +1154,7 @@ theorem rec_step {k : Fin (N + s) → ℕ} {χ : Fin (N + s) → ℝ → ℂ} (h
   have b1 : BDl fun c => k (iB c) := fun c hc0 => by
     obtain ⟨j, hj, h0⟩ := hb _ hc0
     have hj' : j.val = c.val + s + 1 := hj
-    exact ⟨⟨c.val + 1, by have := j.2; omega⟩, rfl, by
+    exact ⟨⟨c.val + 1, by omega⟩, rfl, by
       rw [← h0]; exact congrArg k (Fin.ext (by simp only [iB]; omega))⟩
   obtain ⟨fN, WN, BN⟩ := IH (fun c => k (iB c))
     (fun c x => χ (iB c) x * (‖x‖ : ℂ) ^ (-(Module.finrank ℝ ℝ : ℂ) * s / 2)) b1 (fun c => (hq _).tw _)
@@ -1177,7 +1176,7 @@ theorem exists_jacquetSection_hasVanishingLowModes (m : ℕ) : ∀ (k : Fin m �
     by_cases h0 : k 0 = 0
     · refine rec_step (s := 1) (N := m') hb hq hc (ih m' (by omega)) (fun χs h _ => ⟨_, witness_rank_one (h 0), fun i j _ hj => ?_⟩)
         fun a h => ?_
-      · have := j.2; have := i.2; omega
+      · omega
       · have : a = 0 := Subsingleton.elim _ _
         subst this
         exact absurd h0 h.ne'
@@ -1252,7 +1251,7 @@ theorem st_succ {κ : Fin m → ℕ} {i j : Fin m} (hi : 0 < κ i) (hj : j.val =
   have h : ∃ a : Fin m, a.val + 1 = j.val ∧ 0 < κ a := ⟨i, hj.symm, hi⟩
   unfold st
   rw [dif_pos h]
-  exact Fin.ext (by have := h.choose_spec.1; omega)
+  exact Fin.ext (by omega)
 theorem st_self {κ : Fin m → ℕ} (hb : BDl κ) {i : Fin m} (hi : 0 < κ i) : st κ i = i := by
   rcases st_cases κ i with h | ⟨h1, h2⟩
   · exact h
@@ -1282,11 +1281,9 @@ theorem off_abs {κ : Fin m → ℕ} {B : ℝ} (hB : ∀ i, (κ i : ℝ) ≤ B) 
   · rw [abs_of_nonneg (by positivity)]; linarith [hB i]
   · rw [abs_le]; constructor
     · linarith [hB (st κ i)]
-    · have : (0 : ℝ) ≤ κ (st κ i) := by positivity
-      have := hB (st κ i); linarith
+    · have := hB (st κ i); linarith
 theorem cone_loc {κ : Fin m → ℕ} {B : ℝ} (hB : ∀ i, (κ i : ℝ) ≤ B) (hB0 : 0 ≤ B) {i j : Fin m} (hij : i < j) :
     (B + 1) * ((m : ℝ) - (st κ j).val) + (off κ j).re < (B + 1) * ((m : ℝ) - (st κ i).val) + (off κ i).re := by
-  have hij' : i.val < j.val := hij
   have a1 := abs_le.1 (off_abs hB i)
   have a2 := abs_le.1 (off_abs hB j)
   by_cases h : (st κ i).val < (st κ j).val

@@ -73,7 +73,6 @@ theorem radical_pow_factorial_annihilates (X : Side p K) (B : Blk N M K) (fin : 
           (X.emb.comp ((ArtinAllFields.Ch.par (EndAndLeviPositions.stp N K k)).subtype.comp (rad (EndAndLeviPositions.stp N K k)).subtype)))
         ((⟨z.1, hz⟩ : fixAll (EndAndLeviPositions.stp N K k)) • ·) (fun f b => f ((X.emb z.1)⁻¹ * b)) x -
       (chi S δ B I₀ u ^ (n₀ * (p ^ nodupWordCount (Module.finrank ℚ (Matrix (Fin N) (Fin N) K))).factorial)) • x := by
-  have leS : B.V ⊆ S := le.trans hδ.lev.wild
   have := isClosed_stabAt X B fin S (isCompactOpenSubgroupAt_lvl (M := M) B.V hm)
   have := rad_normal (EndAndLeviPositions.stp N K k)
   have := sigmaCompact (K := K) (N := N)

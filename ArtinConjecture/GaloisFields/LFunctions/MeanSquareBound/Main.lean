@@ -29,8 +29,6 @@ lemma main (hT : MeanValueTheory.BasicEstimatesConjunction) (hS : A6.Schur) (ha 
   have hK : ∀ z : ℂ, |z.re| ≤ 1 → ‖G z‖ ≤ Kg * (1 + ‖z‖) ^ (-(n : ℝ)) := fun z hz =>
     (hKg' z hz).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))
   set NA : ℝ := (W.N : ℝ) * c.A
-  have hNA0 : 0 ≤ NA := by positivity
-  have hQ0 : 0 < Q := by linarith
   set Λ := 2 * Real.exp (c.ϑ / 2) / (c.ϑ / 2) * Kg * Q with hΛ
   set R₁ := Kb * ((NA + 1) * Real.exp (3 * (NA + 1)) * Kg) * (1 / (ε / 2)) with hR₁
   refine ⟨Λ * Ka + 8 * (R₁ * (8 * Real.pi)), max (max Ta Tb) (Real.exp (16 / c.ϑ)), by positivity, fun i hi M hMc g hg s hs half hh => ?_⟩
@@ -71,7 +69,6 @@ lemma main (hT : MeanValueTheory.BasicEstimatesConjunction) (hS : A6.Schur) (ha 
     intro μ h
     have hp : (0 : ℝ) < len μ := by exact_mod_cast (hlen μ μ).2.1
     simpa [hJ'] using ((Real.log_lt_iff_lt_exp hp).1 h).le
-  set P := W.H c i ^ (3 * E) * Real.exp (-c.ϑ / 2 * L₀)
   have hH1 : 1 ≤ W.H c i := Real.one_le_rpow hT1 (by linarith [hA.A1.2.1])
   have hP : 2 * Real.exp (-c.ϑ / 2 * L₀) / (c.ϑ / 2) * Kg * (Q * W.H c i ^ (3 * E)) =
       Λ * (W.T i ^ (3 * E * c.C₁ - c.ϑ / 2 * e₁)) := by
@@ -141,7 +138,6 @@ lemma main (hT : MeanValueTheory.BasicEstimatesConjunction) (hS : A6.Schur) (ha 
     rw [hu']
     refine List.single_le_sum (fun x hx => ?_) _ (List.mem_map.2 ⟨u, List.mem_flatMap.2 ⟨y, hy, List.mem_flatMap.2 ⟨a, ha', hu⟩⟩, rfl⟩)
     simp only [List.mem_map] at hx; obtain ⟨y, -, rfl⟩ := hx; exact (f_pos _).le
-  have hNA : 0 ≤ NA := by positivity
   have hz1 : |z₀.re| ≤ 1 := by linarith
   have hLι : W.𝓛 i * W.ι i = 1 := by rw [TowerWithFamilies.ι]; field_simp
   have hbd : ∀ L : ℝ, |L| ≤ (NA + 1) * W.𝓛 i → |L * z₀.re| ≤ 3 * (NA + 1) := fun L h => by
@@ -150,8 +146,8 @@ lemma main (hT : MeanValueTheory.BasicEstimatesConjunction) (hS : A6.Schur) (ha 
     linear_combination 3 * (NA + 1) * hLι
   have he1L : 0 ≤ e₁ * W.𝓛 i := mul_nonneg he0 (by linarith)
   have hd := dslope_bd hL (z := z₀) (M := 3 * (NA + 1))
-    (hbd L₀ (abs_le.2 ⟨by linarith [mul_nonneg hNA (by linarith : 0 ≤ W.𝓛 i)], by linarith⟩))
-    (hbd L₁ (abs_le.2 ⟨by linarith [mul_nonneg hNA (by linarith : 0 ≤ W.𝓛 i)], by linarith⟩))
+    (hbd L₀ (abs_le.2 ⟨by linarith, by linarith⟩))
+    (hbd L₁ (abs_le.2 ⟨by linarith, by linarith⟩))
   have hPh : ‖ExpSlopeProduct G L₀ L₁ z₀‖ ≤ (NA + 1) * W.𝓛 i * Real.exp (3 * (NA + 1)) * (Kg * f z₀.im) := by
     rw [ExpSlopeProduct, norm_mul]
     refine mul_le_mul (hd.trans ?_) ((hK z₀ hz1).trans (mul_le_mul_of_nonneg_left (rpow_le_f _ (by linarith)) hKg)) (norm_nonneg _) (by positivity)

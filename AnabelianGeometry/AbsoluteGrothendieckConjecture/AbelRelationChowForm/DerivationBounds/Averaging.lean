@@ -17,7 +17,6 @@ theorem x2_avg {p : ℕ} [Fact p.Prime] (K L : Subfield CC) (D : CC → CC) (Λ 
     (m : ℕ) (hm : 2 ≤ m) (hpm : ¬ p ∣ m) (ζ : CC) (hζ : IsPrimitiveRoot ζ m) :
     ‖t * D z‖ ≤ max ‖z‖ (C * (‖t‖ * Λ * p) ^ (m + 1)) := by
   have hpp : p.Prime := Fact.out
-  have hp0 : (0 : ℝ) ≤ p := by exact_mod_cast hpp.pos.le
   set ρ := ‖t‖ * Λ * p with hρdef
   have hρ0 : 0 ≤ ρ := by positivity
   set f := x2_ser D t z with hfdef

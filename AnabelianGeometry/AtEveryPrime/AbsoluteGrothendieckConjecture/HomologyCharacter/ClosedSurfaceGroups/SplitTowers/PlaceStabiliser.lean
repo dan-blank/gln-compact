@@ -594,7 +594,6 @@ theorem kummerFunctionOrder_holds₄_atEveryPrime : kummerFunctionOrderAtEveryPr
     rintro rfl
     rw [zero_pow (NeZero.ne _)] at hs
     exact hF (Subtype.ext hs.symm)
-  have hvs : O.1.valuation s ≠ 0 := (Valuation.ne_zero_iff _).2 hs0
   have hvt : O.1.valuation (t : T.KK) ≠ 0 := (Valuation.ne_zero_iff _).2 ht'.2.1
   obtain ⟨i, hi, hg⟩ := (Nat.dvd_prime_pow hp).1 (Int.natCast_dvd_natCast.1 (Int.gcd_dvd_right n (p ^ j : ℕ)))
   obtain ⟨m, hm⟩ : ((p ^ i : ℕ) : ℤ) ∣ n := hg ▸ Int.gcd_dvd_left n _

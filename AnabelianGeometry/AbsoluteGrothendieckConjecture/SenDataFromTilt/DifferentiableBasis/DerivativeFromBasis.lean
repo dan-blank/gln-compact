@@ -117,7 +117,6 @@ theorem derivativeFromDiffBasis_holds : derivativeFromDiffBasis p := by
     have t2 := (hlim.mono_left (nhdsWithin_mono _ hS'')).mul_const ‖mA‖
     rw [zero_mul] at t2
     have hAcol : tendstoZeroCofinite p (fun k => mA.1 k i0) := mA.2.2 i0
-    have hAconst : ∀ k j, mA.1 k j = mA.1 k i0 := fun k j => rfl
     have t3 : Tendsto (fun σ => ‖mG‖ * ‖czeroMatrixGaloisHom σ mA - mA‖) (𝓝[S] 1) (𝓝 0) := by
       have h0 := (orbit_c0 hAcol).mono_left (nhdsWithin_le_nhds (s := S))
       have := h0.const_mul ‖mG‖

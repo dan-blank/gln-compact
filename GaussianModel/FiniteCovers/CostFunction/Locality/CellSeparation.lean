@@ -47,8 +47,7 @@ theorem core_le_target (U n z) : core T U n z ≤ T.B.ψ z := mul_le_of_le_one_l
 theorem core_le (U n) : core T U n ≤ U.indicator T.B.ψ := le_indicator (fun z _ => core_le_target T U n z) fun _ h => (core_of_notMem T h).le
 
 theorem continuous_core (U n) : Continuous (core T U n) := by
-  have := continuous_targetProfileOn T.H; have := continuous_infDist_pt (insert (Z.real 10) Uᶜ)
-  exact .mul (by unfold cut room; fun_prop) ‹_›
+  have := continuous_targetProfileOn T.H; exact .mul (by unfold cut room; fun_prop) ‹_›
 
 theorem isOpen_core (U n) : IsOpenProfile (core T U n) :=
   .of_continuous (.of_continuous (continuous_core ..) T.B.profile.4.mul_left (core_nonneg T U n)) (continuous_core ..)

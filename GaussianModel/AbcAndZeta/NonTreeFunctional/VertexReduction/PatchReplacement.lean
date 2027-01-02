@@ -328,7 +328,6 @@ theorem card_endLabels_and_patch_le (edges : e + 1 + card A ≤ 2 ^ t)
   have ends : card (EndLabels Λ A g) ≤ 2 ^ (2 * u) := by
     rw [Fintype.card_fun, Fintype.card_bool]
     log_bound
-  have long : t + 2 ≤ u := by lia
   have members : card (Option (LabelledVertex Λ A g)) ≤ 2 ^ (32 * u) := by
     grw [Fintype.card_option, Fintype.card_prod, ShortList.card_le, Fintype.card_prod (Dart _)]
     log_bound

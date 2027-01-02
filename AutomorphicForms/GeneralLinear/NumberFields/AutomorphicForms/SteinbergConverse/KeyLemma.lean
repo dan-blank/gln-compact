@@ -20,7 +20,6 @@ lemma arith (Cp Co Cs Cb : ℝ) (hp : 0 ≤ Cp) (a z : ℝ≥0∞) (ha : a ≠ �
   obtain ⟨K, hK⟩ : ∃ K : ℝ≥0, .ofReal Cp * (a * .ofReal Co * z) ^ 2 * .ofReal Cs * .ofReal Cb = (K : ℝ≥0∞) :=
     ⟨_, (ENNReal.coe_toNNReal (by finiteness)).symm⟩
   refine ⟨√K, Real.sqrt_nonneg _, fun w B H e Q N S V hB hH hQ h1 h2 h3 h4 => ?_⟩
-  have h0 : 0 ≤ H := by linarith
   have : ‖w‖ₑ ^ 2 ≤ K * .ofReal (H * Real.exp e * Q ^ 2) :=
     calc _ ≤ .ofReal (Cp * B * H * Real.exp e) * (a * (.ofReal (Co * Q) * (z * S))) ^ 2 := h1.trans (by gcongr)
       _ = .ofReal Cp * (a * .ofReal Co * z) ^ 2 * (.ofReal B * S ^ 2) * .ofReal (H * Real.exp e * Q ^ 2) := by

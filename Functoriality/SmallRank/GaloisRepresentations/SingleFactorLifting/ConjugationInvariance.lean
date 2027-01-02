@@ -814,7 +814,6 @@ theorem exists_auxiliary_place_of_step (ok : Ok hy m k K F D c) (st : TwoTypedFo
       (∃ x, (red rB φ).val.charpoly = X ^ m - Polynomial.C x) := by
   have big := ok.big; have := st.bZ
   have hm := ok.pk
-  have m3 := hm.pm.two_le; have m2 := hm.m2
   have mf : m < c.Z := by
     have := Nat.self_le_factorial m
     have : m.factorial ≤ m.factorial * (m * k + 1) := Nat.le_mul_of_pos_right _ (by omega)
@@ -1033,8 +1032,7 @@ theorem step (ok : Ok hy m k K F D c) (st : TwoTypedFormsState c D A B W b) :
       (HasTypedTransfer F B (D ∪ W) → HasTypedTransfer F B' (D ∪ (W ∪ Orb K w))) ∧ (HasTypedTransfer F A' (D ∪ (W ∪ Orb K w)) → HasTypedTransfer F A (D ∪ W)) := by
   have big := ok.big; have bZ := st.bZ
   have hm := ok.pk
-  have m3 := hm.pm.two_le; have m2 := hm.m2
-  have m0 := hm.pm.pos; have k0 := hm.pk.pos
+  have m3 := hm.pm.two_le; have m0 := hm.pm.pos; have k0 := hm.pk.pos
   obtain ⟨t, ht, hs, Pt, hPt, htP⟩ := exists_lt_splitsCompletelyPrime ok.fN ok.gN (b ^ (m * m * k) + b)
   haveI : Fact t.Prime := ⟨hs.1⟩
   obtain ⟨ι⟩ := CellEstimates.HeckeCongruences.exists_iota t
@@ -1149,7 +1147,6 @@ theorem three (ok : Ok hy m k K F D c) {πa πb : Cusp K (Fin m)} (st : TwoTyped
     A₂t, B₂t, kA₂, kB₂, F₂, G₂⟩ := step ok s₁
   obtain ⟨A₃, B₃, w₃, q₃, t₃, θ₃, s₃, b₃, e₃, wm₃, qp₃, tp₃, qw₃, dw₃, o₃, g₃,
     A₃t, B₃t, kA₃, kB₃, F₃, G₃⟩ := step ok s₂
-  have bZ := st.bZ
   have m1 : w₁ ∈ ∅ ∪ Orb K w₁ := .inr (mem_orb K w₁)
   have m1' : w₁ ∈ ∅ ∪ Orb K w₁ ∪ Orb K w₂ := .inl m1
   have m2 : w₂ ∈ ∅ ∪ Orb K w₁ ∪ Orb K w₂ := .inr (mem_orb K w₂)
@@ -1170,7 +1167,7 @@ variable {A B : Cusp K (Fin m)} {w : Fin 3 → Ideal Zb} {q t : Fin 3 → ℕ} {
 
 theorem Three.inj (th : Three c k D A B w q t θ b) : ∀ i j, q i = q j → i = j := by
   have z := th.zt; have o := th.ord
-  have a0 := z 0; have a1 := z 1; have a2 := z 2
+  have a1 := z 1; have a2 := z 2
   intro i j h; fin_cases i <;> fin_cases j <;> simp at h ⊢ <;> omega
 
 theorem Three.orb (th : Three c k D A B w q t θ b) {P : Ideal Zb}

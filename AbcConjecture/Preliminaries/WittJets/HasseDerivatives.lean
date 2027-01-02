@@ -143,7 +143,6 @@ theorem not_dvd (hT : Shifts w rk T) {P F : MvPolynomial σ k} {t : ℕ} (hP : P
   have hFpr : Prime F := hF.prime
   have hFD : ¬ F ∣ D := by
     intro hdvd
-    have hF0 : F ≠ 0 := hF.ne_zero
     have hW : WeightedDegreeLe w (weightedTotalDegree w F) F := (weightedDegreeLe_iff _ _).2 le_rfl
     have h1 := hT.weight_add_le_of_shifts hW i 1
     obtain ⟨c, hc⟩ := (ne_zero_iff).1 hD

@@ -68,7 +68,6 @@ theorem uc (hslz : ConverseTheoremPreliminaries.SliceMeasureIntegration) (hno : 
     have hx' : ip (w : G k f.n → ℂ) v₁ ≠ 0 := by
       rw [innerProduct_eq_conj]; exact (map_ne_zero _).2 hx
     set vol := (mu0 k f.n).real Set.univ with hvol
-    have vol_ne_zero₃ : 0 ≤ vol := measureReal_nonneg
     have hδ : 0 < ‖ip (w : G k f.n → ℂ) v₁‖ := norm_pos_iff.2 hx'
     have hden : 0 < 2 * (‖v₁‖ * vol + 1) := by positivity
     obtain ⟨β, hβ, hap⟩ := hapx k 𝕜 μ ι A f M 𝒰 hμ hCS w hw (‖ip (w : G k f.n → ℂ) v₁‖ / (2 * (‖v₁‖ * vol + 1))) (div_pos hδ hden)

@@ -592,7 +592,7 @@ theorem nb_neg_eq_inv (X : LowerLeftBlockIndex n j → 𝕜) : nb j (-X) = (nb j
   rw [← oppositeUnipotent_add, neg_add_cancel, oppositeUnipotent_zero])
 theorem oppositeUnipotent_apply (X : LowerLeftBlockIndex n j → 𝕜) (p : LowerLeftBlockIndex n j) : (nb j X).val p.1.1 p.1.2 = X p := by
   show (1 + nM j X) _ _ = _
-  rw [Matrix.add_apply, nM_apply_index, one_apply_ne (by have := p.2; omega), zero_add]
+  rw [Matrix.add_apply, nM_apply_index, one_apply_ne (by omega), zero_add]
 theorem isClosedEmbedding_oppositeUnipotent : IsClosedEmbedding (nb (𝕜 := 𝕜) (n := n) j) :=
   Function.LeftInverse.isClosedEmbedding (f := fun g p => g.val p.1.1 p.1.2) (fun X => funext (oppositeUnipotent_apply X))
     (by fun_prop) continuous_oppositeUnipotent
@@ -1052,7 +1052,7 @@ variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ} {χ : Fin (n + 1) → 𝕜 → �
 def ix (n : ℕ) : LowerLeftBlockIndex (n + 1) n ≃ Fin n where
   toFun p := ⟨p.1.2, p.2.1⟩
   invFun b := ⟨(Fin.last n, b.castSucc), b.2, le_rfl⟩
-  left_inv p := Subtype.ext (Prod.ext (Fin.ext (by have := p.1.1.2; have := p.2.2; simp; omega)) rfl)
+  left_inv p := Subtype.ext (Prod.ext (Fin.ext (by simp; omega)) rfl)
   right_inv _ := rfl
 def ps (𝕜 : Type) [RCLike 𝕜] (n : ℕ) : (Fin n → 𝕜) ≃L[𝕜] (LowerLeftBlockIndex (n + 1) n → 𝕜) :=
   (LinearEquiv.funCongrLeft 𝕜 𝕜 (ix n)).toContinuousLinearEquiv

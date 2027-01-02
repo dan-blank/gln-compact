@@ -70,7 +70,6 @@ theorem linear_of_add {μ : ℝ → ℝ≥0∞} (zero : μ 0 = 0) (add : ∀ s t
 
 theorem gauge_idem [Nominal γ] {Λ : Type} [Ring Λ] [Module Λ M] (G : Gauge Λ) (l : k →+* Module.End Λ M) {X Y : Submodule Λ M}
     (h : ∀ a, a ⫫ z → X.map (l a) ≤ X ∧ Y.map (l a) ≤ Y) {q : k} (p : q ⫫ z) : G (X.map (l q)) Y = .ofReal ‖q‖ * G X Y := by
-  have mul a b x : l a (l b x) = l (a * b) x := by simp
   have mono {a b : k} (p : a ⫫ z) (q : b ⫫ z) (r : ‖a‖ ≤ ‖b‖) : G (X.map (l a)) Y ≤ G (X.map (l b)) Y := by
     obtain ⟨⟨x, y⟩, rfl, o⟩ := (p.prod q).exists_fresh (P := fun u : k × k => u.1 * b * u.2 = a) (by simpa using exists_factor r)
       fun g e u f => by simpa [(Prod.mk.inj e).1, (Prod.mk.inj e).2] using congrArg (g • ·) f

@@ -32,7 +32,6 @@ theorem p1_unit {a : ℤ_[p]} (ha : ‖a - 1‖ ≤ (p : ℝ) ^ (-1 : ℤ)) : Is
 theorem p1_free : AbsoluteGrothendieck.ScaledProcyclicMoments.GrowthDescent.FreenessStep p := by
   intro F _ _ _ V Vk h π Ω A l' i₀ k z x g hVo hAb hC hΩ hT hk hz hA hAz hAz' hl' hVk hx hx1 hg
     hfix
-  have hxV : x ∈ V := ((hVk x).1 hx).1
   have hr1 : ∀ {a : ℤ_[p]}, PadicInt.toZModPow k a = 0 → ‖a‖ ≤ (p : ℝ) ^ (-1 : ℤ) := by
     intro a ha
     rw [toZModPow_eq_zero_iff_norm_le] at ha

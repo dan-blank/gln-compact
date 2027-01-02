@@ -22,8 +22,7 @@ theorem exists_denominator (nef : IsConvex h.1) (pw : 0 ≤ w.1) (pv : 0 ≤ v.1
   have m : t ∈ Y.all.sec g := one_mul t ▸ k.mem (D := g.1) c (by simp [posPart_nonneg]) (Y.all.one le_rfl)
   refine ⟨_, ⟨_, _, m, unit, rfl⟩, of_mem .., fun I => (Robustness.Hodge.loss_le_of_broad (g := g + v) (K := 3) nef pw (dw.sub (dg.add dv)).congr (Y.all.mul m (Y.all.one pv))
     ((mul_one t).symm ▸ k.mono (by grw [← le_posPart]; exact le_of_eq (by push_cast; abel))) I).trans ?_⟩
-  have := cost_twist_constant_pos d 3; have := cost_twist_constant_pos d 1
-  gcongr
+  have := cost_twist_constant_pos d 3; gcongr
   grw [Tests.Filtration.of_mul m (Y.all.one pv) rfl, ← loss_tw nef ((one_smul ℝ h).symm ▸ dv), along, loss_eq_sum, loss_eq_sum, loss_eq_sum, ← Finset.sum_add_distrib]
   exact Finset.sum_le_sum fun j _ => by rw [lossAt_tw, add_assoc]; exact lossAt_mul (by simpa using of_mem (F := Y.all) v 1) ..
 
@@ -66,7 +65,6 @@ theorem abs_le_of_parts (F : Turned.IsFrame (Y.all.rich H) h C σ) (nef : h ∈ 
     simp only [D, add_smul, smul_add]
     exact (this.of_le nef (mul_le_of_le_one_left (by positivity) (inv_mul_le_one_of_le₀ (mod_cast Nat.div_le_of_le_mul (by linarith)) K.cast_nonneg))).add
       (tiny _ (j.mod_lt m.add_one_pos).le)
-  have one {x g} (l : 1 ≤ x) (k : Dom (Y.all.rich H) (x⁻¹ • h) g) : Dom (Y.all.rich H) h g := one_smul ℝ h ▸ k.of_le nef (inv_le_one_of_one_le₀ l)
   rw [← loss_form (W := K • v) (nsmul_nonneg v0 K), ← power]
   refine F.alternate nef reg pos mδ (by rwa [Tests.Cox.form_g]) (y := fun j => (Y.all.cox H).form (D (j + 1) - D j)) (d := D) (fun _ => Tests.Cox.form_g ..)
     (fun i j l top => ?_) ?_ (w := fun j => if j % (m + 1) = m then c * (1 + cost d 3) else 0) a0 (by positivity) (fun j => by dsimp; positivity) ?_ t.add

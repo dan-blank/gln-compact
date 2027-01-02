@@ -47,8 +47,6 @@ theorem pow_smul_mem_kunnethSpan (s : Λ) (N : ℕ) : ∀ (K : D Λ (Sp κ)) [K.
     have : K₃.IsLE (N : ℤ) := h3le _ hKN
     have hvanishThirdBelow : ∀ i : ℤ, i < N → ∀ x : EtaleHypercohomology K₃ i, x = 0 := fun i hi x =>
       @Subsingleton.elim _ ((isGE_iff_hypercohomology K₃ N).1 inferInstance i hi) x 0
-    have hvanishThirdAbove : ∀ i : ℤ, (N : ℤ) < i → ∀ x : EtaleHypercohomology K₃ i, x = 0 := fun i hi x =>
-      @Subsingleton.elim _ ((isLE_iff_hypercohomology K₃ N).1 inferInstance i hi) x 0
     have hvanishFirstAbove : ∀ i : ℤ, (N : ℤ) - 1 < i → ∀ x : EtaleHypercohomology K₁ i, x = 0 := fun i hi x =>
       @Subsingleton.elim _ ((isLE_iff_hypercohomology K₁ _).1 h1le i hi) x 0
     let B := T.b.lcomp (g := 𝟙 _) (N : ℤ) N (done Λ _) (𝟙 _) (by simp) (by omega)

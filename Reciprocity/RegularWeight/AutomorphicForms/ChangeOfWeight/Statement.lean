@@ -214,13 +214,6 @@ theorem strongWeightChange_of_potentiallyIwahoriLevel (hW2C : W2C) (hTow : Tower
   have hUp1 := hUp n K (K ⊔ L₁) π π₁ hK htw1 hun hu₁ hbc
   have hatt₁ : AutomorphyLifting.E.IsAttachedHalfExponent π₁ ι (AutomorphyLifting.E.hf n) r := (hAt0.1 (K ⊔ L₁) π₁ le₁).1 hbc
   have hsp : ∀ P : Ideal Zb, P.IsMaximal → Sph π P → Sph π₁ P := fun P _ h => (hUp1.2.2.2.2.2.2 P).2.1 h
-  have hover : ∀ P : Ideal Zb, P.IsMaximal → Off B₀ P → ¬ Off B P → P ∈ {P : Ideal Zb | P.IsMaximal ∧ ¬ Off (B.erase p) P} ∨ (p : Zb) ∈ P := by
-    intro P hP h₀ hBP
-    by_cases hpP : (p : Zb) ∈ P
-    · exact .inr hpP
-    · refine .inl ⟨hP, fun o => hBP fun q hq qp qP => ?_⟩
-      have : q ≠ p := fun e => hpP (e ▸ qP)
-      exact o q (Finset.mem_erase.2 ⟨this, hq⟩) qp qP
   have sphOff : ∀ P : Ideal Zb, P.IsMaximal → Off B₀ P → Off B P → Sph π P := by
     intro P hP h₀ hBP
     refine (hBatt P hP fun q hq qp qP => ?_).1
@@ -638,7 +631,6 @@ theorem inv_fourier (ψ : A → B → Ql l) (h0 : ∀ a, ψ a 0 = 1)
 theorem coef_zero (ψ : A → B → Ql l) (hB : ∀ a b b', ψ a (b + b') = ψ a b * ψ a b')
     (h0 : ∀ a, ψ a 0 = 1) (H : AddSubgroup B) (F : B → Ql l)
     (hF : ∀ y, ∑ h : H, F (y + h) = 0) (a : A) (ha : ∀ h ∈ H, ψ a h = 1) : coef ψ F a = 0 := by
-  have hneg : ∀ y, ψ a (-y) * ψ a y = 1 := fun y => by rw [← hB, neg_add_cancel, h0]
   have sh : ∀ h : H, ∑ y, F y * ψ a (-y) = ∑ y, F (y + h) * ψ a (-y) := by
     intro h
     refine (Fintype.sum_equiv (Equiv.addRight (h : B)) _ _ (fun y => ?_)).symm

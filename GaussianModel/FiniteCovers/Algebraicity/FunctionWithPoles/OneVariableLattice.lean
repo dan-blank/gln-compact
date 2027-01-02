@@ -14,7 +14,6 @@ theorem gain_line (ξ Y) : T.gain (D.line ha) ξ Y = a * T.gain L.B (ξ + a.log)
   have e₂ (p γ δ) : T.fit (legMark _ ha.le) p γ δ Y = T.fit (legMark _ zero_le_one) p γ δ Y := by
     rw [T.fit_eq_dim_mrk_fits, T.fit_eq_dim_mrk_fits]; congr 1; ext; simp [T.mem_fits, cong_leg]
   have e₃ (b γ) : L.B.mark b γ = legMark _ zero_le_one := rfl
-  have := X.card_pos I
   simp only [Pretheory.gain, Fintype.sum_bool, base_mark, cond, e₁, e₂, e₃, Family.mean_const, legMark_up, legMark_down,
     twistMark_up, twistMark_down, zero_add, add_zero, K.log_one, one_mul, ← mul_sub, ← Finset.mul_sum, Finset.sum_const,
     Finset.card_univ, nsmul_eq_mul, base_primes, Marking.dvd_primes, Fintype.card_unique, Nat.cast_one]
@@ -81,7 +80,6 @@ theorem bounds (E : L.Efficient T) (one : 1 ≤ a) (le : 200 * a ^ 2 ≤ L.P) : 
   · obtain ⟨u, e, hu⟩ := level hv
     have : |T.h1 L.B w u - T.h1 L.B w' u| ≤ L.ℓ * (w' - w) / L.w := abs_sub_le_iff.2
       ⟨by linarith [E.h1_le_add (by linarith) h₂ h₃ hu], by linarith [E.h1_anti (by linarith) h₂ h₃ hu]⟩
-    have pos := sub_nonneg.2 h₂
     rw [D.h1_line T ha _ e, D.h1_line T ha _ e, ← mul_sub, abs_mul, abs_of_pos ha]
     grw [this, ← big]; exact le_of_eq (by ring)
   · have := E.bezout (N := 1) (w := w) (ξ + a.log) one_ne_zero (by linarith) (by simpa) h₃ low

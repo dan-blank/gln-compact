@@ -35,7 +35,6 @@ theorem up_cont : Continuous (up m.le_succ : G k m → G k (m + 1)) := Continuou
 
 theorem uni_uni {R : Type} [CommRing R] {i : ℕ} (X : Blk n i → R) : Uni (uni X : GL (Fin n) R) := fun a b hab => by
   show (1 + blk X : Matrix (Fin n) (Fin n) R) a b = _
-  have : b.val ≤ a.val := hab
   rw [Matrix.add_apply, blk, Matrix.of_apply, dif_neg (by omega), add_zero, Matrix.one_apply]
 
 variable [AdeleTopologyProperties k]

@@ -350,7 +350,6 @@ theorem norm_unit (hL : IsLoc Lc pv κ) (v : Lc.V) (u : (Lc.K v)ˣ) (h1 : u.val 
   have h3 : ‖κ v u‖ * ‖κ v (u⁻¹).val‖ = 1 := by
     rw [← norm_mul, ← map_mul, Units.mul_inv, map_one, norm_one]
   have h4 : 0 ≤ ‖κ v u‖ := norm_nonneg _
-  have h5 : 0 ≤ ‖κ v (u⁻¹).val‖ := norm_nonneg _
   nlinarith
 
 theorem norm_pi_lt (hL : IsLoc Lc pv κ) (v : Lc.V) : ‖κ v (Lc.ϖ v)‖ < 1 := by

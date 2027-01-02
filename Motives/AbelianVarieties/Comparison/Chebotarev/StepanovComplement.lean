@@ -118,7 +118,6 @@ theorem chebotarev_of (sq : AbelianMotives.ModelBaseHypothesis.WindowBounds) : C
   have ok : IsOpen (r.ker : Set GalQ) := ker ▸ isOpen_normalCore o
   have good (p) (hp : p ∈ T) : p.val ∉ S := mt mem_primes.2 (mem_primes_window.1 hp).1
   replace up := up L L1 (by
-    have l0 := log_natCast_nonneg H.normalCore.index
     calc C₁ * (1 + log H.normalCore.index + logSum S) ≤ (|C₁| + 1) * (2 * (H.index : ℝ) ^ 2 * (1 + logSum S)) :=
           mul_le_mul (by linarith [le_abs_self C₁])
             (by nlinarith only [log_index_normalCore H, m2, S0]) (by positivity) (by positivity)

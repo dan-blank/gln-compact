@@ -84,7 +84,6 @@ theorem isFil_comp {x : Fil L} (hx : (range x.step).Finite) {R : ℝ} (hR : With
 theorem ell_le_of_near {x y : Fil L} {R ε : ℝ} (hx : Within x R) (hy : Within y R)
     (h : ∀ a, rel (x.step a) (y.step a) ≤ ε) {r : ℝ} (hr : 0 < r) :
     ell x y r ≤ (Ioc 0 (2 * R)).indicator (fun _ => 2 * R * ε) r := by
-  have hε : 0 ≤ ε := (rel_nonneg _ _).trans (h 0)
   rcases le_or_gt r (2 * R) with hr' | hr'
   · rw [indicator_of_mem (mem_Ioc.2 ⟨hr, hr'⟩)]
     calc ell x y r ≤ ∫ a, (Ioc (-R) R).indicator (fun _ => ε) a := by
@@ -115,7 +114,6 @@ theorem dist_le_of_near {x y : Fil L} {R ε : ℝ} (hR : 0 ≤ R) (hx : Within x
     dist x y ≤ √(16 * R ^ 2 * ε) := by
   have hi : Integrable ((Ioc 0 (2 * R)).indicator fun _ : ℝ => 2 * R * ε) :=
     (integrableOn_const measure_Ioc_lt_top.ne).integrable_indicator measurableSet_Ioc
-  have hε : 0 ≤ ε := (rel_nonneg _ _).trans (h 0)
   rw [dist_def]
   refine Real.sqrt_le_sqrt ?_
   calc 2 * ∫ r in Ioi (0:ℝ), (ell x y r + ell y x r)

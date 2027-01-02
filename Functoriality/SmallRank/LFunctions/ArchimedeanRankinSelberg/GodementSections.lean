@@ -524,7 +524,6 @@ theorem normalised_rankinSelberg_equal_rank_godement {c : ℂ} (hc : ∀ (α α'
       c * (iL l μ (n + 1) l' μ' n s * AdjacentRankRankinSelbergIntegral s (V (s + μ' n)).2 w) := by
   have hu := hS'.2.2 n (by omega)
   obtain ⟨hu1, hu2⟩ := abs_le.1 hu
-  have h0' := hS'.1
   rw [hc α α' (l' n) (μ' n) s W w Φ Θ hu h0 hs hW hw, iL_succ_succ_eq_mul_iZ, hV _ (by simp; linarith), rankinSelberg_succ_smul]
   change _ * _ * (c * AdjacentRankRankinSelbergIntegral s (TwistedMatrixConvolution (Tq Φ Θ) W (lam (n + 1) (l' n) (s + μ' n))) w) = _
   ring
@@ -642,7 +641,6 @@ theorem exists_norm_hy_le_mul_wt {Φ : (Fin n → Fin (n + 1) → 𝕜) → ℂ}
     refine e0.trans ?_
     conv_lhs => rw [e1]
     refine (pn_mul_le₂ _ _).trans ?_
-    have p0 := pn_nonneg₂ (P0 h 0 * g.val)
     calc _ ≤ ((n + 1 : ℕ) : ℝ) * pn (P0 h 0 * g.val) * R := by gcongr
       _ = _ := by ring
   have h2 := wt_of N (by positivity) h1
@@ -838,7 +836,6 @@ theorem exists_pk_godementSection (hI : IwasawaMeasureFormula) (hP : PGF) {l : �
   refine ⟨(c * ∑ i, C (J i) * t i).totalDegree, c * ∑ i, C (J i) * t i, le_rfl, fun k hk => ?_⟩
   have key : ∀ h : G ℂ n, GodementSectionIntegrand (chC (l n) (μ n)) f Φ k h =
       ∑ i, ev (t i) (fun a => k.val a.1 a.2) * GodementSectionIntegrand (chC (l n) (μ n)) f (Q i) 1 h := fun h => by
-    have e1 : hy h 0 k = P0 h 0 * k.val := rfl
     have e2 : hy h 0 (1 : G ℂ (n + 1)) = P0 h 0 := by
       show P0 h 0 * (1 : G ℂ (n + 1)).val = _
       simp

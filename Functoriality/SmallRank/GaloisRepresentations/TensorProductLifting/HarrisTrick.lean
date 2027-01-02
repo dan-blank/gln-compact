@@ -463,7 +463,6 @@ theorem hs_core (hFl : K.Fl) (hBc : K.BaseChangeSupercuspidalSplit) (hAt : K.At)
     (sa : AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen ra)) (sb : AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen rb)) (s' : AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen r'))
     (ei : Iso (Gal K) (red ra) (red rb)) (im : Ims (2 * (m * k)) K ra r') (pt : PT πb π')
     (hi : l = 2 → ∀ z : Qb, z ^ 2 = -1 → z ∈ K) : PT πa π' := by
-  have lp : l.Prime := Fact.out
   obtain ⟨dv, two, hq⟩ := id dg
   obtain ⟨ima, im', irt, bg⟩ := im
   have fdK := fa.rg.fd
@@ -472,7 +471,6 @@ theorem hs_core (hFl : K.Fl) (hBc : K.BaseChangeSupercuspidalSplit) (hAt : K.At)
   have m'0 : 0 < m' := pm.pm'.pos
   rw [funext (mt1.red_tensor ra r')] at irt
   have ira := irr_left irt m'0
-  have ir' := irr_right irt m0
   have e1 : Iso (Gal K ⊓ Gal (cyc l)) (red ra) (red rb) := ei.mono inf_le_left
   have irb := ira.iso e1
   have imb := imageBigOrPrimeToEll_of_iso ei ima

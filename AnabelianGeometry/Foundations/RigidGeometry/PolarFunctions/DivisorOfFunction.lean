@@ -211,7 +211,6 @@ theorem series_order_bound_regular_of (hN : N1) (hC : DiscParameterDivision) (hD
       (by rw [hsh, map_zero, sub_zero]; congr 1; ext n; simp)
     rw [map_zero, sub_zero] at hvh
     set x := (Q j 0).1.valuation (algebraMap (M.Fb (X.w j).1) (L (X.w j).1) (M.red (X.w j).1 (X.ta j)))
-    have hu0 := (hU j 0 (by simp)).1
     have hx0 : x ≠ 0 := by
       intro h0
       have hne : M.red (X.w j).1 (X.ta j) ≠ 0 := fun h0 => Voc_unif_ne_zero (X.w j).2 (X.pl.2.2.2.2 j).2.2.1 (by rw [h0, map_zero])

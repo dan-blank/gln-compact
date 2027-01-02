@@ -59,7 +59,6 @@ theorem osc (b : V → ℂ) (l : V → ℝ) (U : Set V) (hU : IsOpen U) (hb : Co
   obtain ⟨D, hD1, hD⟩ := exists_bound_on_compact_of_le (tsupport b) U hc hbU (fun i => iteratedFDerivWithin ℝ i l U)
     (fun i => hl.continuousOn_iteratedFDerivWithin (by exact_mod_cast le_top) uU) N
   refine ⟨2 ^ N * B * (N ! * D ^ N), by positivity, fun t p hp y => ?_⟩
-  have hT : (0 : ℝ) ≤ (1 + |t|) ^ N := by positivity
   by_cases hy : y ∈ tsupport b
   swap
   · have h0 : iteratedFDeriv ℝ p (fun y => b y * cexp (I * t * l y)) y = 0 := by

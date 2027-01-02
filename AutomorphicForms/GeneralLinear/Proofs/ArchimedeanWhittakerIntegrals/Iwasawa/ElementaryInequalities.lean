@@ -11,7 +11,6 @@ lemma arith (w a T G h B K₂ c₁ : ℝ) (N s r M' e u : ℕ) (hw : 0 ≤ w) (h
     (H1 : w * G ^ (e * (N + s * r)) ≤ |B| * T ^ M' * h ^ r) (H2 : h ≤ K₂ * (T * a) ^ s) (H3 : a ≤ c₁ * G ^ e * T ^ u) :
     w * a ^ N ≤ |B| * K₂ ^ r * c₁ ^ (N + s * r) * T ^ (M' + s * r + u * (N + s * r)) := by
   have a0 : 0 ≤ a := by linarith
-  have T0 : 0 ≤ T := by linarith
   have A1 : h ^ r ≤ K₂ ^ r * (T * a) ^ (s * r) := by
     calc h ^ r ≤ (K₂ * (T * a) ^ s) ^ r := pow_le_pow_left₀ h0 H2 r
       _ = _ := by rw [mul_pow, pow_mul]

@@ -451,7 +451,6 @@ theorem two_pow_mul_norm_FI_le {r : ℕ} {y v₀ : ArchimedeanRowVector K ι} {�
     refine hx (mem_closedBall_zero_iff.2 ((iter_sup ha r x h).trans ?_))
     have : (r : ℝ) * ‖τ • v₀‖ ≤ r * 1 := mul_le_mul_of_nonneg_left hn (Nat.cast_nonneg r)
     linarith
-  have hM : 0 ≤ τ ^ r * M := (norm_nonneg _).trans (hb 0)
   have hfin : (μI K ι) (Metric.closedBall 0 (ρ + r)) < ⊤ := (isCompact_closedBall _ _).measure_lt_top
   rw [ArchimedeanFourierTransform₂, ← setIntegral_eq_integral_of_forall_compl_eq_zero (s := Metric.closedBall (0 : ArchimedeanRowVector K ι) (ρ + r)) fun x hx => by
     rw [hsup x hx, zero_mul]]
@@ -562,7 +561,7 @@ theorem fid (K : Type) [Field K] [NumberField K] (ι : Type) [Fintype ι] [Decid
     rw [hu, norm_div, RCLike.norm_conj, hi, Complex.norm_real, norm_norm, div_self hn.ne']
   obtain ⟨τ, hτ⟩ : ∃ τ : ℝ, τ = ‖y‖⁻¹ / 4 := ⟨_, rfl⟩
   have hτ0 : 0 ≤ τ := by rw [hτ]; positivity
-  have hτ1 : τ ≤ ‖y‖⁻¹ := by rw [hτ]; have := inv_nonneg.2 hn.le; linarith
+  have hτ1 : τ ≤ ‖y‖⁻¹ := by rw [hτ]; linarith
   have hτ2 : τ ≤ 1 := hτ1.trans (inv_le_one_of_one_le₀ hy)
   have hm : 0 < Fintype.card (CP K) := Fintype.card_pos_iff.2 ⟨w⟩
   have hP : ∀ x : ArchimedeanRowVector K ι, ‖∏ w' ∈ Finset.univ.erase w, F w' fun j => (x j).2 w'‖ ≤ W ^ (Fintype.card (CP K) - 1) := fun x => by
@@ -628,7 +627,7 @@ theorem pack {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimens
   set V : ℝ := μ.real (Metric.ball (0 : F) (1 / 2)) with hV
   have V0 : 0 < V := by
     refine ENNReal.toReal_pos (Metric.measure_ball_pos μ _ (by norm_num)).ne' measure_ball_lt_top.ne
-  refine ⟨3 ^ r * (∫ x, h x ∂μ) / V, by have : 0 ≤ ∫ x, h x ∂μ := (integral_nonneg (fun x => h0 x)); positivity, fun {α} v s1 s2 => ?_⟩
+  refine ⟨3 ^ r * (∫ x, h x ∂μ) / V, by positivity, fun {α} v s1 s2 => ?_⟩
   have fin : ∀ u : Finset α, ∑ a ∈ u, ‖v a‖⁻¹ ^ r ≤ 3 ^ r * (∫ x, h x ∂μ) / V := fun u => by
     classical
     have disj : Set.Pairwise (u : Set α) (Function.onFun Disjoint fun a => Metric.ball (v a) (1 / 2)) := fun a _ b _ ab => by
@@ -664,7 +663,6 @@ theorem pack {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimens
       rw [e, Finset.mul_sum, Finset.sum_mul]
       exact Finset.sum_le_sum lo
     rw [le_div_iff₀ V0]
-    have t3 : (0 : ℝ) < 3 ^ r := by positivity
     calc _ = 3 ^ r * ((3 ^ r)⁻¹ * (∑ a ∈ u, ‖v a‖⁻¹ ^ r) * V) := by field_simp
       _ ≤ _ := by gcongr
   have sm : Summable fun a => ‖v a‖⁻¹ ^ r := summable_of_sum_le (fun a => by positivity) fin
@@ -786,9 +784,7 @@ theorem pl : AffinePoissonEstimate K ι := by
     rw [e, norm_smul, Real.norm_of_nonneg li.le, inv_mul_eq_div, one_le_div hl]; exact this
   obtain ⟨p1, p2⟩ := hC v s1 s2
   set W : ℝ := ∫ x, ‖b x‖ ∂μf K ι with hW
-  have W0 : 0 ≤ W := integral_nonneg fun x => norm_nonneg _
   set c : ℝ := (ad g)⁻¹ * A * lam⁻¹ ^ r * W with hc'
-  have c0 : 0 ≤ c := by positivity
   have hbd : ∀ a : α, ‖RankinSelbergTheory.FT Φ (rv a.1)‖ ≤ c * ‖v a‖⁻¹ ^ r := fun a => by
     have t1 := ht a.1 a.2.2 a.2.1
     have e : ‖v a‖⁻¹ = lam * ‖T a.1‖⁻¹ := by
@@ -919,7 +915,6 @@ theorem lam_bd {Nr d₁ fr Lg g x u : ℝ} (hN : 1 ≤ Nr) (hd : 1 ≤ d₁) (x0
   have b3 : Real.exp (2 * u) ≤ Nr * (1 + x) := (Real.le_log_iff_exp_le p1).1 b2
   have b4 : 2 * Nr ≤ Real.exp u := (Real.log_le_iff_le_exp (by linarith)).1 h2
   have e2 : Real.exp (2 * u) = Real.exp u * Real.exp u := by rw [← Real.exp_add]; ring_nf
-  have pu := Real.exp_pos u
   have b5 : 2 * Nr * Real.exp u ≤ Nr * (1 + x) := by
     rw [e2] at b3; nlinarith
   have b6 : 2 * Real.exp u ≤ 1 + x := by
@@ -1158,7 +1153,6 @@ theorem minorNorm_standardMatrix_eq_one {F : Type} [NormedField F] [IsUltrametri
       rw [det_eq_zero_of_row_eq_zero a fun c => ?_]
       · simp
       · have : s a ≠ Fin.castLE hN c := fun e => by
-          have := c.2
           rw [e] at ha
           exact absurd ha (by simp)
         simp [stM, this]

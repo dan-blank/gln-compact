@@ -24,7 +24,6 @@ def pos : UnipotentCoordinateIndex N r → Fin N × Fin N := Sum.elim (fun p => 
 theorem isCoordinatePosition_pos (t : UnipotentCoordinateIndex N r) : IsCoordinatePosition N r (pos t).1 (pos t).2 := by
   rcases t with ⟨⟨i, j⟩, h1, h2, h3⟩ | ⟨⟨i, j⟩, h1, h2, h3, h4⟩
   · simp only [pos, Sum.elim_inl] at h1 h2 h3 ⊢
-    have : i.val < j.val := h1
     exact ⟨h1, by omega, by omega⟩
   · exact ⟨h1, h2, h3⟩
 

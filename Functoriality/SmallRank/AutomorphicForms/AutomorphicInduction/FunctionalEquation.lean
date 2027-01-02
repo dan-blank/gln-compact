@@ -552,7 +552,6 @@ theorem dvd_of_period {c : ℂ} (hc : c ≠ 0) (f : ℤ) {m : ℕ} (hm : 0 < m) 
   rw [hlc] at hn
   have hm0 : (m : ℂ) ≠ 0 := by exact_mod_cast hm.ne'
   have hl0 : (Real.log q : ℂ) ≠ 0 := by exact_mod_cast hl
-  have hpi : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, Complex.I_ne_zero]
   have e3 : (f : ℂ) = -(n * m) := by
     field_simp at hn
     linear_combination -hn

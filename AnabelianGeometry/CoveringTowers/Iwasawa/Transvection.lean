@@ -46,7 +46,6 @@ theorem powerMap_mem_ker_character (m : ℤ_[p]) {t : T} (ht : t ∈ (character 
 theorem pow_dvd_of_powerMap_sub (m : ℤ_[p]) (u : T) (n : ℕ) :
     (of p u - 1) ^ n ∣ of p (powerMap m u) - ∑ k ∈ .range n, Ring.choose m k • (of p u - 1) ^ k := by
   have := isTopologicalGroup p T
-  have := PadicInt.continuous_choose (p := p)
   refine PadicInt.denseRange_natCast.induction_on m (isClosed_dvd (by fun_prop)) fun m => ?_
   have h : (.X : Polynomial ℤ_[p]) ^ n ∣
       (.X + 1) ^ m - ∑ k ∈ .range n, (m.choose k : ℤ_[p]) • .X ^ k :=

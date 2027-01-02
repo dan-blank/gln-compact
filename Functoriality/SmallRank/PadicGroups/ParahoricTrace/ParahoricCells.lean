@@ -484,7 +484,6 @@ theorem heckeRelationMatrix_eq_zero (h : Hy U Fn T r) (hu : IsUnlinkedParameter 
   obtain ⟨f, hf, rfl⟩ := ex_f (v := v) (z := z) c
   have g := principalSeries_irreducible_of_unlinked hu
   have hs : Smooth (RP v z).π := g.1
-  set t := Sat T (Hk.sup h.hT) (al v z) with ht
   have key : f ∈ PowCompKernel (hk (LineParahoric v N) (RP v z).π U) (HeckeDifferenceOperator h z) := by
     refine gen_all (ρ := (RP v z).π) isCompact_parahoric₃ integralGLSubgroup_open hs g.2 (Hk.mem_subgroupFixedVectors₂.2 sphericalVector_mem_fixed) sphericalVector_ne_zero _ (fun B LB hB => ?_)
       (Hk.mem_subgroupFixedVectors₂.2 hf)

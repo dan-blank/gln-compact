@@ -227,7 +227,6 @@ theorem cpt_M (h1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) (hd : D
     have e6 := hB' _ (Set.inv_mem_inv.2 hg) (AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ g * (sc2 E s * m)) (f j)
     rw [mul_inv_cancel, rk] at e6
     have e4' : deg (AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ g * (sc2 E s * m)) (standardFlagSubspace E N j.1) ≤ (adelicDegreeFunction h2 (AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ g * (sc2 E s * m))).p j.1 := e4
-    have e1' : deg (AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ g * (sc2 E s * m)) (f j) = deg (sc2 E s * m) (standardFlagSubspace E N j.1) := e1
     show deg (1 : AdelicGeneralLinear E N) (standardFlagSubspace E N j.1) - j.1 * B - j.1 * B' ≤ deg (1 : AdelicGeneralLinear E N) (f j)
     linarith
   have hr : rl f := ⟨g, fun j => rfl⟩

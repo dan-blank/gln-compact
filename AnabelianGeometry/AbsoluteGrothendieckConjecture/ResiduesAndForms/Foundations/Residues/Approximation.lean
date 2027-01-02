@@ -218,7 +218,6 @@ theorem approx_exists_of_arch (V : ValuationSubring F) (hV : V ≠ ⊤) (hVa : a
       exact pow_lt_one₀ zero_le' (hzS W hW) hM1
     rw [← W.valuation_le_one_iff, map_mul, map_div₀, hlow, div_one]
     have h1 := hN W hW M (by omega)
-    have hc0 : 0 < W.valuation c := (Valuation.pos_iff _).mpr hc
     rw [map_pow]
     calc W.valuation z ^ M * W.valuation c ≤ W.valuation c⁻¹ * W.valuation c :=
           mul_le_mul_of_nonneg_right h1.le zero_le'

@@ -56,8 +56,6 @@ theorem wordTopOf : WordTopOf := by
   have e₁ : K.er 10 * K.J * nrm ((a.mv z)⁻¹ • ((1 : ℕ) : ℝ≥0) • Fil.ind (x.eval V.val)).ctr ≤
       K.er 10 * K.J := mul_le_of_le_one_right (mul_nonneg (hK.geomScale_pos 10).le hJ.le) hn
   have e₂ : (K.Q : ℝ) ^ 11 * K.lam * K.J * (((1 : ℕ) : ℝ) / (K.Q : ℝ) ^ 15) = K.er 4 * K.J := by
-    have := hK.pow_pos' 15
-    have := hK.pow_pos' 4
     simp only [Ctx.er, Ctx.lam, Nat.cast_one]
     field_simp
   have e₃ : K.er 10 + K.er 4 + K.er 40 ≤ K.er 2 := by

@@ -103,7 +103,6 @@ theorem fourier {X : Type} [MeasurableSpace X] [TopologicalSpace X] [OpensMeasur
         simp only [Pi.smul_apply, smul_eq_mul, mul_assoc]; rw [integral_const_mul, x.2, mul_zero]⟩
   refine norm_le_zero_iff.1 (le_of_forall_pos_le_add fun e e0 => ?_)
   set N := ∫ x, ‖Ψ x‖ ∂μ
-  have N0 : 0 ≤ N := integral_nonneg fun _ => norm_nonneg _
   obtain ⟨f', c', a, b⟩ := WhittakerFunctionals.peterWeylDensity_holds K f cf (e / (N + 1)) (by positivity)
   have z := (sp f' (span_char (Submodule.span ℂ (range fun p : K × K => fun k => f' (p.1 * k * p.2))) (fun g φ k => by
       induction k using Submodule.span_induction with

@@ -73,8 +73,7 @@ theorem gr_dec_atEveryPrime (hyp : MarkedGaloisHypothesesAtEveryPrime p H1 V ρ1
   have hsplit : ∀ i u, ψ i u = ψ0 i u + ψ1 i u := by
     intro i u
     by_cases h0 : k i = 0
-    · have h1 : k i ≠ 1 := by omega
-      simp [ψ0, ψ1, h0, h1]
+    · simp [ψ0, ψ1, h0]
     by_cases h1 : k i = 1
     · simp [ψ0, ψ1, h0, h1]
     · have hz : ψ i = 0 := by

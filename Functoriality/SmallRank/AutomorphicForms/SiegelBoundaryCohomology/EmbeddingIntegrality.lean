@@ -351,9 +351,7 @@ theorem levi_conj_unipotent (M : GLa F 2) {c : Matrix (Fin 2) (Fin 2) F} (hc : c
   show (UnitaryLift.mH M⁻¹).1.val * (unitaryRationalToAdelic F (UnitaryLift.nH ⟨c, skew_of hc⟩)).1.val * (UnitaryLift.mH M).1.val = _
   rw [mH_val_eq_fromBlocks, mH_val_eq_fromBlocks, rat_val, nH_val_eq_fromBlocks, nH_val_eq_fromBlocks, fromBlocks_map]
   have h1 : (M⁻¹).val * M.val = 1 := M.inv_mul
-  have h2 : (M⁻¹⁻¹).valᴴ * (M⁻¹).valᴴ = 1 := by
-    rw [inv_inv, ← conjTranspose_mul, h1, conjTranspose_one]
-  simp [fromBlocks_multiply, h1, h2, inverseCongruenceMatrix]
+  simp [fromBlocks_multiply, h1, inverseCongruenceMatrix]
   rw [← conjTranspose_mul, ← Matrix.coe_units_inv, h1, conjTranspose_one]
 theorem siegelUnipotent_add₄ {A : Type} [CommRing A] [StarRing A] (a b : UnitaryLift.Skew 2 A) :
     UnitaryLift.nH (a + b) = UnitaryLift.nH a * UnitaryLift.nH b := by

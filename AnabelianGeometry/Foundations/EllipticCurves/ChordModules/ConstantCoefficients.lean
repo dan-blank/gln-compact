@@ -37,7 +37,6 @@ theorem norm_leading_coeff_curve_defect_le (j : Fin (r' + 1)) :
   set M : ℤ := -(3 * (T.e j : ℤ)) with hM
   have hxl : ∀ i < N, ‖S'.C.co T.x j i‖ ≤ ρ := fun i hi => norm_le_radius_of_lt_one P ((hj j).1 i).1 (((hj j).1 i).2.2.1 hi)
   have hyl : ∀ i < M, ‖S'.C.co T.y j i‖ ≤ ρ := fun i hi => norm_le_radius_of_lt_one P ((hj j).1 i).2.1 (((hj j).1 i).2.2.2 hi)
-  have hN0 : N ≤ 0 := by omega
   have hla : ‖E.la.1‖ ≤ 1 := norm_le_one_of_mem_integerSubring E.la.2
   have hsn : ∀ s : ℂ_[l], ‖s‖ ≤ 1 → ‖T.x - S'.C.c s‖ ≤ 1 := fun s hs =>
     ultrametric_norm_sub_le_of_le₈ hx1 ((norm_laurent_const_le S'.C.toLr s).trans hs)

@@ -66,7 +66,6 @@ theorem IsRay.antitoneOn_busemannQuotient (h : IsRay γ c) (n : X) :
 omit [Hadamard X] in
 theorem IsRay.le_busemannQuotient (h : IsRay γ c) (n : X) {t : ℝ≥0} (ht : 0 < t) :
     -(c * dist n (γ 0)) ≤ busemannQuotient γ n t + dist n (γ 0) ^ 2 / (2 * t) := by
-  have ht' : (0 : ℝ) < t := ht
   have tri := dist_triangle n (γ 0) (γ t)
   rw [h.dist_base] at tri
   have sq := pow_le_pow_left₀ dist_nonneg tri 2
@@ -107,7 +106,6 @@ theorem IsRay.busemann_sub_busemann_le₂ (h : IsRay γ c) (h' : IsRay γ' c') {
   refine le_of_tendsto (((h.tendsto_busemannQuotient n).sub (h'.tendsto_busemannQuotient n)).sub
     ((h.tendsto_busemannQuotient n').sub (h'.tendsto_busemannQuotient n'))) ?_
   filter_upwards [eventually_gt_atTop 0] with t ht
-  have ht' : (0 : ℝ) < t := ht
   have q := quad n n' (γ t) (γ' t)
   have := mul_le_mul_of_nonneg_left (hD t) (dist_nonneg (x := n) (y := n'))
   simp only [busemannQuotient, ← sub_div]

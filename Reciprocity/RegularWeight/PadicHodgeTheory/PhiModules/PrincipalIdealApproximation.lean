@@ -111,12 +111,10 @@ theorem norm_term_eq_max₂ (c : F) (k : ℤ) :
 
 theorem rad_le (hp : 1 ≤ p) (k : ℤ) (hk : 0 ≤ k) : (A.ρ ^ p) ^ k ≤ A.ρ ^ k := by
   rw [← zpow_natCast, ← zpow_mul]
-  have h1 : (1 : ℤ) ≤ p := by exact_mod_cast hp
   exact zpow_le_zpow_right_of_le_one₀ A.ρ0 A.ρ1.le (by nlinarith)
 
 theorem rad_ge (hp : 1 ≤ p) (k : ℤ) (hk : k ≤ 0) : A.ρ ^ k ≤ (A.ρ ^ p) ^ k := by
   rw [← zpow_natCast, ← zpow_mul]
-  have h1 : (1 : ℤ) ≤ p := by exact_mod_cast hp
   exact zpow_le_zpow_right_of_le_one₀ A.ρ0 A.ρ1.le (by nlinarith)
 
 theorem norm_term_of_nonneg (hp : 1 ≤ p) (c : F) (k : ℤ) (hk : 0 ≤ k) :

@@ -65,7 +65,6 @@ theorem eig_pow {K : Type} [Field K] {n : ℕ} (B : Matrix (Fin n) (Fin n) K) (�
 
 theorem D1.lv_mem_W (u : D.EigenspaceOverK) : lv D.K D.w u.1 ∈ D.W := by
   rw [LinearMap.mem_ker, ← lv_aeval_map]
-  have h := Module.End.mem_eigenspace_iff.mp u.2
   have e : aeval (Matrix.toLin' D.OperatorMatrixOverK) ((minpoly F D.θ).map (algebraMap F D.K)) u.1 = 0 := by
     by_cases hu : u.1 = 0
     · rw [hu, map_zero]

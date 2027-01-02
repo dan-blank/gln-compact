@@ -77,7 +77,6 @@ theorem exists_approx_inverse_prod_exp_strip (hA : EntireApproximationStrip) (s 
       rw [e]
       have a4 := hWη u hu
       have a5 := norm_add_le (W u * ((exp (-Q u) - exp (-F u)) * exp (F u)) * T) (W u * T - 1)
-      have a6 : C * (L * ε * B) * D = ε * N - ε := by rw [hN]; ring
       linarith
 
 theorem isOpen_verticalStrip (s t : ℝ) : IsOpen (OpenVerticalStrip s t) :=

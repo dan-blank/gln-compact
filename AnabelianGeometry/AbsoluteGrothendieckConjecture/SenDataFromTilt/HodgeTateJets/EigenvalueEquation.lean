@@ -31,7 +31,6 @@ theorem differenceQuotient_geom_sum_identity (a q s d e : ℂ_[p]) (k : ℕ) (ha
     a ^ k * (q * (s - d) - (e - k * d)) =
       (q * (a ^ k * s - d) - e) + (1 - a ^ k) * e -
         ((∑ j ∈ Finset.range k, a ^ j) - a ^ k * k) * d := by
-  have h1 : a - 1 ≠ 0 := sub_ne_zero.2 ha
   have hg : (∑ j ∈ Finset.range k, a ^ j) = q * (a ^ k - 1) := by
     rw [geom_sum_eq ha, hq, div_eq_inv_mul]
   rw [hg]

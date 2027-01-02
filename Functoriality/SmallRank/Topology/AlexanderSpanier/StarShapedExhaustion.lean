@@ -792,7 +792,6 @@ theorem homotopy_dist_estimate (hC : IsCompact C) (hφ : Continuous φ) (hi : Se
     (hC.uniformContinuousOn_of_continuous hφ.continuousOn) (η' / 2) (by positivity)
   obtain ⟨M, hM⟩ := hC.exists_bound_of_continuousOn (f := fun w => φ w - φ p)
     (hφ.sub continuous_const).continuousOn
-  have hM0 : 0 ≤ M := le_trans (norm_nonneg _) (hM p hp0)
   refine ⟨⌈2 * M / η'⌉₊ + 1, Nat.succ_pos _, η, hη, fun k hk s hs y hy z hz hzy => ?_⟩
   set N : ℕ := ⌈2 * M / η'⌉₊ + 1 with hN
   have hNpos : (0:ℝ) < N := by positivity

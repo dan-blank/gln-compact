@@ -57,7 +57,6 @@ theorem fderiv_bd {h : E → ℂ} {z : E} {R M : ℝ} (hR : 0 < R) (hM : 0 ≤ M
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun x => ?_
   rcases eq_or_ne x 0 with rfl | hx
   · simp
-  have hn : 0 < ‖x‖ := norm_pos_iff.2 hx
   have h0 : (0 : ℂ) ∈ ball (0 : ℂ) (R / ‖x‖) := mem_ball_self (by positivity)
   have := slope_bd hR hx hd hb h0
   rw [dslope_same, line_deriv hR hd] at this
@@ -120,7 +119,6 @@ theorem hol_lim [FiniteDimensional ℂ E] (f : ℕ → E → ℂ) (v : E → ℂ
     rw [hasFDerivAt_iff_isLittleO_nhds_zero, Asymptotics.isLittleO_iff]
     intro c hc
     set K := 4 * M / R ^ 2 with hKd
-    have hK0 : 0 ≤ K := by positivity
     have hpos : 0 < min R (c / (K + 1)) := lt_min hR (by positivity)
     filter_upwards [ball_mem_nhds (0 : E) hpos] with x hx
     have hx' : ‖x‖ < min R (c / (K + 1)) := by simpa using hx
@@ -322,8 +320,6 @@ theorem eventually_posDef_neg_realPart_sub_smul {ζ : ℕ → PlacewiseMatrixTwo
   unfold euclideanNormSqTwo
   set a := ‖x 0‖ with ha
   set b := ‖x 1‖ with hb
-  have ha0 : 0 ≤ a := norm_nonneg _
-  have hb0 : 0 ≤ b := norm_nonneg _
   have h4 : 2 * (a * (2 * C) * b) ≤ K * a ^ 2 + β * b ^ 2 := by
     have e : β * (K * a ^ 2 + β * b ^ 2 - 2 * (a * (2 * C) * b)) = ((2 * C) * a - β * b) ^ 2 := by
       linear_combination a ^ 2 * hKβ
@@ -332,7 +328,6 @@ theorem eventually_posDef_neg_realPart_sub_smul {ζ : ℕ → PlacewiseMatrixTwo
     linarith
   have e1 : (K + β + c) * a ^ 2 ≤ (Q 0 0).re * a ^ 2 := by gcongr
   have e2 : (3 * μ / 2) * b ^ 2 ≤ (Q 1 1).re * b ^ 2 := by gcongr
-  have e3 : μ = 2 * β := by rw [hβd]; ring
   nlinarith
 
 theorem sub_star_norm (a : ℂ) : ‖a - star a‖ ≤ 2 * ‖a‖ := by
@@ -392,7 +387,6 @@ theorem std_reg {ζ : ℕ → PlacewiseMatrixTwo F} {δ : BoundaryDatum F} (h : 
   | some z =>
     have hs : IsKlingenStandardSeq ζ z := h
     obtain ⟨B, hB⟩ := finite_bound fun w => 1 / (-(z w).re)
-    have hB' : 0 < max B 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
     have hcw : ∀ w, 1 / (2 * max B 1) ≤ -(z w).re / 2 := by
       intro w
       have hμ : 0 < -(z w).re := by have := hs.neg w; linarith
@@ -598,7 +592,6 @@ theorem sieg_two {A B : Matrix (Fin 2) (Fin 2) ℂ} (hS : (Aᴴ * B + Bᴴ * A).
             simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc]
         _ = _ := by rw [h1, h2, Matrix.mul_one, Matrix.one_mul, conjTranspose_mul, add_comm]
     rwa [e] at this
-  have hdn : 0 < ‖B.det‖ := norm_pos_iff.2 hd
   refine tendsto_atTop.2 fun T => ?_
   set r := max 1 (T / ‖B.det‖) with hr
   have hr1 : 1 ≤ r := le_max_left _ _
@@ -709,11 +702,9 @@ theorem sieg_one {A B : Matrix (Fin 2) (Fin 2) ℂ} (hinj : ∀ x, A *ᵥ x = 0 
     have := norm_nonneg (u 0 * v 1 - u 1 * v 0)
     nlinarith [norm_nonneg μ]
   have hc : 0 < ‖star (a 0) * a 0 + star (a 1) * a 1‖ / ((‖μ‖ + 1) * ‖u 0 * v 1 - u 1 * v 0‖) := by
-    have := norm_pos_iff.2 hdU
     positivity
   refine tendsto_atTop_mono (fun m => ?_) (hgrow.const_mul_atTop hc)
   have h0 : 0 < (‖μ‖ + 1) * ‖u 0 * v 1 - u 1 * v 0‖ := by
-    have := norm_pos_iff.2 hdU
     positivity
   rw [div_mul_eq_mul_div, div_le_iff₀ h0, mul_comm]
   linarith [hkey m]
@@ -1515,7 +1506,6 @@ theorem conv_of (h1 : TermGeGramDeterminant F) (h2 : EpsteinOrbitSummability₂ 
   have hp0 := BoundaryValueTerms.peterssonFactor_pos₄ hZ₀
   set ρ : ℝ := max 1 (∑ w, C w / c w) with hρ
   have hρ1 : 1 ≤ ρ := le_max_left _ _
-  have hρ0 : 0 < ρ := by linarith
   set K : ℝ := c₁ * (ρ ^ (2 * Fintype.card (InfinitePlace F)))⁻¹ * (petF Z₀ / 2) with hK
   have hK0 : 0 < K := by positivity
   have hpet : ∀ᶠ Z in 𝓝 Z₀, petF Z₀ / 2 < petF Z :=

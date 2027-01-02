@@ -53,7 +53,6 @@ theorem exists_chain (hJ : ∀ b, IsJets a (u b) (J b)) (h : ∀ b, Follows a (u
       (∀ b, (withCoeff G b).sub (Γ b) ≤ K s ∧ (onJets G b).sub (J b γ s) ≤ K s) ∧
       (0 ≤ s → s ≤ a → u false * u true *
         (s * (weight m (A false) + weight m (A true) - m.mean - 3 * (‖m‖ ^ 2 / (2 * r)) - 2 * ε) - 4 * r ^ 2) ≤ 1 - val (K s)) := by
-  have r0 := r.coe_nonneg
   have ha : 0 ≤ a := by linarith
   have hu (b) := (hJ b).pos
   have bounded := m.isBounded_truncate r

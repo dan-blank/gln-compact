@@ -11,7 +11,6 @@ section M
 variable {l : ℕ} [Fact l.Prime] {Ω κ F : Type} [Field Ω] [Field κ] [Field F] [Algebra Ω F] {b : ConstantFieldWithResidueMap l Ω κ} (M : GaussModel b F)
 theorem npos (hM1 : M1) : 0 < M.n := by
   by_contra h0
-  have hn : M.n = 0 := Nat.eq_zero_of_not_pos h0
   obtain ⟨N, e, -, hsp, hli⟩ := (hM1 l Ω κ F b M M.t (Or.inl rfl)).2.2
   have hN : IsEmpty (Fin N) := by
     rw [isEmpty_iff]; intro s

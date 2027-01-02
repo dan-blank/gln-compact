@@ -30,8 +30,6 @@ theorem uni_pow_bd {κ : Type} [Fintype κ] [DecidableEq κ] (T : Matrix κ κ �
           have := hT j a b
           rw [Int.norm_eq_abs] at this
           have hC0 : 0 ≤ C * (j + 1) := (abs_nonneg _).trans this
-          have hj1 : (0 : ℝ) < j + 1 := by positivity
-          have hC : 0 ≤ C := nonneg_of_mul_nonneg_left hC0 hj1
           have : (j : ℝ) ≤ k := by exact_mod_cast hjk
           nlinarith
         rw [h1, mul_comm]
@@ -133,7 +131,6 @@ theorem uni : UnipotentOfLinearGrowth := by
   set γ : ℝ := (((ν ^ (m + 2)) a b : ℤ) : ℝ)
   have hγ : 1 ≤ |γ| := hγ0
   set S : ℝ := ∑ c, |(((ν ^ m) c b : ℤ) : ℝ)|
-  have hS : 0 ≤ S := Finset.sum_nonneg fun c _ => abs_nonneg _
   have hbound : ∀ n : ℕ, |α + n * β + (n.choose 2 : ℝ) * γ| ≤ C * (n + 1) * S := fun n => by
     have e : α + n * β + (n.choose 2 : ℝ) * γ = (((T ^ n * ν ^ m) a b : ℤ) : ℝ) := by
       rw [hexp n, Matrix.add_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.smul_apply]
@@ -147,7 +144,6 @@ theorem uni : UnipotentOfLinearGrowth := by
     exact mul_le_mul_of_nonneg_right this (abs_nonneg _)
   set K : ℝ := C * S + |α| + |β|
   have hK0 : 0 ≤ K := by
-    have : 0 ≤ C * S := mul_nonneg (by linarith) hS
     positivity
   obtain ⟨n, hn⟩ : ∃ n : ℕ, 2 * K + 4 ≤ n := ⟨⌈2 * K + 4⌉₊, Nat.le_ceil _⟩
   have hb := hbound n

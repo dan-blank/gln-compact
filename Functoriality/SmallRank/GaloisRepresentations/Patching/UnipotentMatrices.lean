@@ -161,9 +161,6 @@ theorem root_of_unity_eq_one_of_norm_sub_one_pow_le {α : Ql l} {m : ℕ} (h : �
     rw [eval_one_cyclotomic_prime] at this
     simpa [eval_prod] using this
   have e0 : 0 < ‖α - 1‖ := norm_pos_iff.2 (sub_ne_zero.2 hα)
-  have a0 : a ≠ 0 := by
-    rintro rfl
-    exact absurd (norm_l (l := l)) (not_lt.2 (by simpa using hn))
   have e1 : ‖α - 1‖ < 1 := by
     by_contra c
     exact absurd (norm_l (l := l)) (not_lt.2 ((one_le_pow₀ (not_lt.1 c)).trans hn))

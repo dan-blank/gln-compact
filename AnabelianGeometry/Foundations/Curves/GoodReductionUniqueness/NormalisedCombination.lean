@@ -74,8 +74,6 @@ theorem exists_const_mul_normalised_combination {A F L ι : Type} [Field A] [Fie
     by_cases hi : i ∈ c.support
     · left
       rw [← O.valuation_le_one_iff, map_div₀]
-      have h0 : O.valuation (c i0) ≠ 0 := by
-        rw [Ne, Valuation.zero_iff]; exact ha0
       exact div_le_one_of_le₀ (hmax i hi) zero_le'
     · right; exact hi
   refine ⟨c i0, c.support, fun i => if h : i ∈ c.support then

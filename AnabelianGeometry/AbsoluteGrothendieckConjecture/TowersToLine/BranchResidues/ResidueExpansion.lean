@@ -47,7 +47,6 @@ theorem exists_expansion_in_uniformiser (b : Place k F) {t : F} (ht : IsUnif b t
 theorem dx_div_dx_uniformiser_mem (b : Place k F) {t z : F} (ht : IsUnif b t) (hz : z ∈ b.1) :
     dx k F z / dx k F t ∈ b.1 := by
   have hdx := dx_ne_zero_of_uniformiser b ht
-  have ht0 : t ≠ 0 := ht.1
   have htm : t ∈ b.1 := (b.1.valuation_le_one_iff _).1 ht.2.1.le
   obtain ⟨s, hs0, hs⟩ := dlog_exists_mul_dx_mem b
   obtain ⟨N, hN⟩ := cutex_arch b t (s * dx k F t) ht.2.1 (mul_ne_zero hs0 hdx)

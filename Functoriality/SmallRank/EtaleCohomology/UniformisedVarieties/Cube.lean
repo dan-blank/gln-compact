@@ -674,7 +674,7 @@ theorem surj_G (t : Cube (n + 1)) (y : (OpenCubeCylinder n).E →₀ Λ) (hy : y
     ∃ x ∈ Fib (Λ := Λ) (HalfCylinderDisjointUnion n) t, CylinderCoefficientMap Λ n x = y := by
   classical
   let σ : (OpenCubeCylinder n).E → (HalfCylinderDisjointUnion n).E := fun w => if h : xc w < 1 then ⟨true, (⟨w, h⟩ : (LowerHalfOpenCylinder n).E)⟩ else
-    ⟨false, (⟨w, by have := not_lt.1 h; show (-1 : ℝ) < xc w; linarith⟩ : (UpperHalfOpenCylinder n).E)⟩
+    ⟨false, (⟨w, by show (-1 : ℝ) < xc w; linarith⟩ : (UpperHalfOpenCylinder n).E)⟩
   have hσ : ∀ w, dS (σ w) = w := fun w => by
     by_cases h : xc w < 1
     · simp only [σ, dif_pos h]; rfl

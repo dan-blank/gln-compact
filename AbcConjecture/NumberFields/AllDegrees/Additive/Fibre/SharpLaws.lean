@@ -93,7 +93,6 @@ theorem abs_mean_le {A : Host} {y : A.M.F} {R : ℕ} (hy : HarderNarasimhan.IsIn
 theorem neg_sum_mul_le {k : ℕ} (t L B : ℝ) (x M : Fin k → ℝ) (hx : ∀ v, |x v - t| ≤ L) (hM : ∀ v, |M v| ≤ B) :
     -∑ v, x v * M v ≤ -t * ∑ v, M v + k * (L * B) := by
   have h : ∀ v, -(x v * M v) ≤ -t * M v + L * B := fun v => by
-    have e : x v * M v = t * M v + (x v - t) * M v := by ring
     have := neg_abs_le ((x v - t) * M v)
     rw [abs_mul] at this
     have := mul_le_mul (hx v) (hM v) (abs_nonneg _) ((abs_nonneg _).trans (hx v))
@@ -111,9 +110,6 @@ theorem margin_le (F : Type) [Field F] [NumberField F] (K : ℕ) :
     have : (1 : ℝ) ≤ Module.finrank ℚ F := by exact_mod_cast Module.finrank_pos
     have := Real.log_nonneg this
     linarith
-  have hmg : 0 ≤ mg (4 * K + 1) := by
-    unfold mg
-    exact mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by push_cast; linarith [(Nat.cast_nonneg K : (0 : ℝ) ≤ K)]))
   have one : ∀ j ∈ Finset.range (2 * K), volumeMargin F (j + 2) 1 + volumeMargin F (2 * j + 1) j ≤
       30 * K * l ^ 2 + 4 * mg (4 * K + 1) := fun j hj => by
     have hj := Finset.mem_range.1 hj
@@ -193,7 +189,6 @@ theorem sharpLawsOf : SharpLawsOf := by
   have hQc : ((Q : ℕ) : ℝ) = ((q : ℕ) : ℝ) ^ m := by simp [hQdef]
   have hn0 : (A.pl q).vol n = 0 := ((A.pl q).nu_ray_laws y y).2.1
   have hst : A.B.IsStable q n := hA.1.nu q y hy
-  have hh0 := house_nonneg (s : A.F)
   have hs : ∀ v, s ≠ N v * Q := fun v e => by
     have h1 : house (s : A.F) = |((N v * Q : ℤ) : ℝ)| := by
       have c : (((N v : A.O) * (Q : A.O) : A.O) : A.F) = ((N v * Q : ℤ) : A.F) := by simp

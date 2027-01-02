@@ -458,7 +458,6 @@ theorem norm_eq {k K : Type} [Field k] [NumberField k] [Field K] [NumberField K]
     (h : ∀ x, x ∈ v.asIdeal ↔ RingOfIntegers.mapRingHom (σ : k →+* K) x ∈ w.asIdeal) :
     Ideal.absNorm v.asIdeal = Ideal.absNorm w.asIdeal := by
   let φ : 𝓞 k ≃+* 𝓞 K := RingOfIntegers.mapRingEquiv σ
-  have hm : v.asIdeal = w.asIdeal.comap (φ : 𝓞 k →+* 𝓞 K) := Ideal.ext h
   have hm' : w.asIdeal = v.asIdeal.map (φ : 𝓞 k →+* 𝓞 K) := by
     ext y
     refine Iff.trans ?_ (Ideal.mem_map_of_equiv φ y).symm

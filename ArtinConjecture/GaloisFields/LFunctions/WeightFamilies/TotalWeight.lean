@@ -66,10 +66,7 @@ theorem theta_reg (hM : ArtinGalois.MeanValueSeriesProperties.Mono) (hW : W.Ax c
     (∀ p, Measurable fun t => ArtinGalois.CoefficientwiseIntegralClaims.Θ W i ψ y' u t p) ∧ ∃ M, ∀ t p, ‖ArtinGalois.CoefficientwiseIntegralClaims.Θ W i ψ y' u t p‖ ≤ M := by
   obtain ⟨K, hKφ, hKψ⟩ := exists_bound_phi_and_off_dt hW hY hM
   refine ⟨fun p => ?_, (K + h * K) * 2, fun t p => ?_⟩
-  · have h0 : (nm p : ℂ) ≠ 0 := by
-      have := ((hM _ hW.pl).1 p).2.2.2
-      exact_mod_cast (by omega : nm p ≠ 0)
-    simp only [ArtinGalois.CoefficientwiseIntegralClaims.Θ, ArtinGalois.CoefficientwiseIntegralClaims.Θφ, ArtinGalois.CoefficientwiseIntegralClaims.Θψ, Pi.add_apply, Pi.sub_apply, sh, az, Finset.sum_apply, ArtinGalois.CoefficientwiseIntegralClaims.lυ,
+  · simp only [ArtinGalois.CoefficientwiseIntegralClaims.Θ, ArtinGalois.CoefficientwiseIntegralClaims.Θφ, ArtinGalois.CoefficientwiseIntegralClaims.Θψ, Pi.add_apply, Pi.sub_apply, sh, az, Finset.sum_apply, ArtinGalois.CoefficientwiseIntegralClaims.lυ,
       ArtinGalois.CoefficientwiseIntegralClaims.lz, ArtinGalois.CoefficientwiseIntegralClaims.lα, nm_cpow_neg_eq_exp hM hW.pl]
     exact Continuous.measurable (by fun_prop)
   · obtain ⟨-, -, -, h2⟩ := (hM _ hW.pl).1 p

@@ -76,7 +76,7 @@ theorem eventually_spread (k : Ω → α) {t δ : ℝ} (l : t < 1) (p : 0 < δ) 
   obtain z | q := (ent_nonneg k).eq_or_lt'
   · refine .of_forall fun s N n h => (prob_mono₇ fun x e => e.not_ge (p.le.trans' ?_)).trans (prob_false.trans_le p.le)
     exact mul_nonpos_of_nonneg_of_nonpos (prob_nonneg₆ _) (by simpa [z, logb_nonpos_iff one_lt_two n] using h)
-  have η : 0 < (1 - t) * ent k / 2 := by have := sub_pos.2 l; positivity
+  have η : 0 < (1 - t) * ent k / 2 := by positivity
   filter_upwards [(Values.large_numbers (fun x => logb 2 (pr (k · = k x))) η).eventually_le_const p,
     (tendsto_natCast_atTop_atTop.const_mul_atTop η).eventually_ge_atTop (-logb 2 δ)] with s rare big N n h
   refine (prob_mono₇ fun x e => ?_).trans ((values_prob_eq_prob _).ge.trans rare)

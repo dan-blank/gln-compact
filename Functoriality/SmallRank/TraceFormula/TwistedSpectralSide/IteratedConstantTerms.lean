@@ -582,8 +582,6 @@ theorem le_cut : TwistedTraceFormula.S.UB K l.β ≤ TwistedTraceFormula.S.UB K 
     rw [not_le] at e
     exact_mod_cast e
   have h2 := l.β.lt_of e'
-  have h3 : (l.β.blk a : ℕ) < l.β.blk b := e'
-  have h4 : ((l.e i).symm c).1 < a → ((l.e i).symm c).1 < b := fun z => z.trans h2
   split_ifs at h1 <;> first | omega | tauto
 theorem vw {v} (hv : v ∈ TwistedTraceFormula.S.UB K (blockCut hb)) : ∃ u ∈ TwistedTraceFormula.S.UB K l.β, ∃ w ∈ ComapUnipotentRadical (jH K _) c,
     jH K n v = jH K n u * leviBlockEmbedding₂ l i w := by

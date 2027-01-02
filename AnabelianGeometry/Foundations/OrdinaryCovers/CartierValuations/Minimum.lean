@@ -35,8 +35,6 @@ theorem frobeniusTermOrderGeImplication_holds (q : ℕ) : FrobeniusTermOrderGeIm
     have hq0 : (0 : ℤ) ≤ q := by positivity
     have hi' : ((i : ℕ) : ℤ) < q := by exact_mod_cast i.isLt
     have hj' : ((j : ℕ) : ℤ) < q := by exact_mod_cast j.isLt
-    have hi0 : (0 : ℤ) ≤ ((i : ℕ) : ℤ) := by positivity
-    have hj0 : (0 : ℤ) ≤ ((j : ℕ) : ℤ) := by positivity
     rcases lt_trichotomy a b with hab | hab | hab
     · have h2 : (a + 1) * (q : ℤ) ≤ b * q := mul_le_mul_of_nonneg_right (by omega) hq0
       nlinarith

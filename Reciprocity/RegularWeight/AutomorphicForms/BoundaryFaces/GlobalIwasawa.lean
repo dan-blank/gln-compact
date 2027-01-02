@@ -1079,7 +1079,7 @@ theorem bm_of_sgM (m : GL (Fin (2 * Rank.r)) (Fv F w)) (hm : AutomorphicCohomolo
   rcases a with i | i <;> rcases b with j | j
   · rfl
   · have := hm (IwahoriModel.VH.ix4 (.inl i)) (IwahoriModel.VH.ix4 (.inr j))
-      (fun h => by have := SiegelLeviMatrix.rank_le_blockIndex_inr j; have := blockIndex_inl_lt_rank i; have := h.1 (blockIndex_inl_lt_rank i); omega)
+      (fun h => by have := SiegelLeviMatrix.rank_le_blockIndex_inr j; have := h.1 (blockIndex_inl_lt_rank i); omega)
     simp only [bm, submatrix_apply, fromBlocks_apply₁₂, Matrix.zero_apply]; exact this
   · have := hm (IwahoriModel.VH.ix4 (.inr i)) (IwahoriModel.VH.ix4 (.inl j))
       (fun h => by have := SiegelLeviMatrix.rank_le_blockIndex_inr i; have := h.2 (blockIndex_inl_lt_rank j); omega)

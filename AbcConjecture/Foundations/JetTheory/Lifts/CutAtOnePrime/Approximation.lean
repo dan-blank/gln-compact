@@ -106,7 +106,6 @@ theorem mod_fano {δ τ : ℝ} {x : (NameSampleSpace → Γ) → W.M.F} (hx : Eq
   have mono : Real.binEntropy (pr fun ω => E ω ≠ E' ω) ≤ Real.binEntropy τ :=
     Real.binEntropy_strictMonoOn.monotoneOn ⟨h0, by linarith⟩ ⟨h0.trans hτ, by linarith⟩ hτ
   refine (Mod hx h hE hE').trans ?_
-  have := Real.log_natCast_nonneg (Fintype.card Γ)
   gcongr
   refine fano.trans ?_
   gcongr

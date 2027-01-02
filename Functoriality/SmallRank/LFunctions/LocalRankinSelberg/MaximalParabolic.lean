@@ -1019,7 +1019,6 @@ theorem mid_I (D : SquareIntegrableExponents.Desc π m c) (r2 : β.r = 2) (w : H
   have m0 := D.pos
   have bl : ∀ a : Fin n, mu β a = if a.val < m then 0 else -1 := fun a => by
     have h1 := D.un.div a
-    have h2 := (β.blk a).2
     have h3 := Nat.div_eq_zero_iff_lt m0 (x := a.val)
     simp only [mu]; split_ifs <;> omega
   have o1 : om n m = mu β + fun _ => 1 := funext fun a => by simp only [om, Pi.add_apply, bl]; split_ifs <;> rfl

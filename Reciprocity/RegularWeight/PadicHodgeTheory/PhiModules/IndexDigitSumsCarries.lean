@@ -882,9 +882,7 @@ theorem cross_of (hp : 1 < p) (h1 : Function.Injective A.a1) (h2 : Function.Inje
     nlinarith [e5]
   have e7 := le_of_mul_le_mul_left e6 (mul_pos pi pj)
   have e8 := (zpow_right_strictAnti₀ hρ A.ρ1).le_iff_ge.1 e7
-  have hp' : (1 : ℤ) < p := by exact_mod_cast hp
   by_contra hc
-  have hc' : j < i := not_le.1 hc
   nlinarith
 
 theorem frobenius_uniformizer_zpow₂ (i : ℤ) : A.φ (A.a2 ((A.π ^ i : A.Bˣ) : A.B)) = A.a1 ((A.π ^ i : A.Bˣ) : A.B) := by

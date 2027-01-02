@@ -84,7 +84,7 @@ theorem pairing_sum_dotProduct_mul_left_mul_right (A B : G 𝕜 n) (x y : Mt �
 theorem ps_cont (b : Bool) : Continuous (ps b : 𝕜 → ℂ) := by
   unfold ps
   have : Continuous fun x : 𝕜 => ((dk 𝕜 * RCLike.re x : ℝ) : ℂ) := by
-    have := RCLike.continuous_re (K := 𝕜); fun_prop
+    fun_prop
   fun_prop
 theorem ftM_comp_sw (h : LebesgueHaarComparison 𝕜 n) [(μG 𝕜 n).IsMulRightInvariant] (A B : G 𝕜 n) {Θ : Mt 𝕜 n → ℂ} (cΘ : Continuous Θ)
     (b : Bool) (y : Mt 𝕜 n) : matrixFourierTransform b (fun x => Θ (sw A.val B.val x)) y =
@@ -145,7 +145,6 @@ open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}
 def nx (x : Mt 𝕜 n) : ℝ≥0∞ := (ENNReal.ofReal (‖(of x).det‖ ^ (dk 𝕜 * n)))⁻¹
 theorem measurable_nx : Measurable (nx : Mt 𝕜 n → _) := by
-  have := det_cont (𝕜 := 𝕜) (n := n)
   have c : Continuous fun x : Mt 𝕜 n => ‖(of x).det‖ ^ (dk 𝕜 * n) := by fun_prop
   exact (ENNReal.continuous_ofReal.comp c).measurable.inv
 theorem haarDensity_mul_detModulus (g : G 𝕜 n) : nx g.val * nd g = 1 := by

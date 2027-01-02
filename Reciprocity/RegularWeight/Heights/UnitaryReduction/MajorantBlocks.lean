@@ -55,7 +55,6 @@ theorem posDef_diagBlk {A D : Msq n} (hA : A.PosDef) (hD : D.PosDef) :
       · exact add_pos (hA.dotProduct_mulVec_pos h1) (hD.dotProduct_mulVec_pos h2)
 
 theorem posDef_mkBlk {A X : Msq n} (hA : A.PosDef) : (mkBlk A X).PosDef := by
-  have hu : IsUnit A.det := (isUnit_iff_isUnit_det _).1 hA.isUnit
   have hD := posDef_diagBlk hA hA.inv
   have hL : Function.Injective (fromBlocks 1 X 0 1 : DoubledBlockMatrix n).mulVec :=
     mulVec_injective_of_isUnit ((isUnit_iff_isUnit_det _).2 (by simp))
@@ -570,13 +569,11 @@ theorem star_indicatorAdele [IsCMField E] (S : Finset (Pl E)) (hS : ∀ w, Unita
   apply AutomorphicRepresentationsGL.ext_ev fun u => ?_
   have hv := (UnitaryLift.cA E).val (indicatorAdele S) (UnitaryLift.cP u)
   rw [show AutomorphyLiftingStatement.conjPlace E (UnitaryLift.cP u) = u from AutomorphyLiftingStatement.cPl_cPl u] at hv
-  have hs : star (indicatorAdele S) = (UnitaryLift.cA E).c (indicatorAdele S) := rfl
   have hid : AutomorphicRepresentationsGL.ev u (star (indicatorAdele S)) * AutomorphicRepresentationsGL.ev u (star (indicatorAdele S)) = AutomorphicRepresentationsGL.ev u (star (indicatorAdele S)) := by
     rw [← map_mul, ← star_mul', indicatorAdele_mul_self]
   change Valued.v (AutomorphicRepresentationsGL.ev u (star (indicatorAdele S))) = Valued.v (AutomorphicRepresentationsGL.ev (UnitaryLift.cP u) (indicatorAdele S)) at hv
   rw [ev_indicatorAdele]
   rw [ev_indicatorAdele] at hv
-  have hu := hS u
   rcases idem_cases hid with h | h <;> rw [h] at hv ⊢ <;> split_ifs at hv ⊢ <;> simp_all
 end UnitaryCusps.UnitarySymmetricSpace₂.UnitaryWeakApproximation
 

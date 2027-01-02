@@ -162,15 +162,10 @@ theorem tri_on {b Ay Ex : Matrix (Fin m) (Fin m) K} (hb : ∀ k j, k < j → b k
     refine tri_zero hb hd i (fun j => i < j ∧ (c : ℕ) - a ≤ (j : ℕ) - i ∧ (i, j) ≠ (a, c)) ?_ ?_
     · rintro j k ⟨h1, h2, _⟩ hjk
       refine ⟨lt_trans h1 hjk, ?_, ?_⟩
-      · have : (j : ℕ) < k := hjk
-        omega
+      · omega
       · intro h
         simp only [Prod.mk.injEq] at h
         obtain ⟨hi, hk⟩ := h
-        have : (j : ℕ) < k := hjk
-        have : (i : ℕ) < j := h1
-        have e1 : (i : ℕ) = a := congrArg Fin.val hi
-        have e2 : (k : ℕ) = c := congrArg Fin.val hk
         omega
     · rintro j ⟨h1, h2, h3⟩
       rw [hrow i j h1]
@@ -183,12 +178,10 @@ theorem tri_on {b Ay Ex : Matrix (Fin m) (Fin m) K} (hb : ∀ k j, k < j → b k
         · exfalso
           rcases eq_or_lt_of_le hik with h | h
           · exact h3 (by rw [h])
-          · have : (k : ℕ) < i := h
-            have : (i : ℕ) < j := h1
-            omega
+          · omega
   refine ⟨fun i j h h' h'' => h1 i j h h' h'', ?_⟩
   have h2 := hrow a c hac
-  rw [sum_low hb a c fun k hk => h1 a k (lt_trans hac hk) (by have : (c : ℕ) < k := hk; omega)
+  rw [sum_low hb a c fun k hk => h1 a k (lt_trans hac hk) (by omega)
     (by intro h; simp only [Prod.mk.injEq] at h; exact absurd h.2 (ne_of_gt hk))] at h2
   rw [h2]
   refine Finset.sum_eq_single a (fun k _ hk => ?_) (fun h => absurd (Finset.mem_univ a) h)

@@ -82,8 +82,7 @@ theorem rational_functional_commutator_identity : A1b := by
       fun F => by ext i j; simp [Matrix.sum_apply]
     rw [hmap, map_mul_ratCast, ratCast_mul_map, hmapsum] at hb
     simp only [smul_ratCast_map] at hb
-    have hid : ∀ M : Mat g ℚ, M.map (Rat.cast : ℚ → ℚ) = M := fun M => by ext i j; simp
-    simpa [hid] using hb
+    simpa using hb
   ·
     unfold InSymplecticLieAlgebra at ha ⊢
     have h0 := congrArg (fun M : Mat g ℝ => M.map l) ha

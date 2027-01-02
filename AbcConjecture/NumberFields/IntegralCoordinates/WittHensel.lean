@@ -66,8 +66,6 @@ theorem truncEq (n : ℕ) (x y : WittVector p k) :
 omit [PerfectRing k p] in
 theorem subIff (n : ℕ) (x y : WittVector p k) :
     (∀ i < n, (x - y).coeff i = 0) ↔ ∀ i < n, x.coeff i = y.coeff i := by
-  have h0 : ∀ i < n, (x - y).coeff i = 0 ↔ (x - y).coeff i = (0 : WittVector p k).coeff i := by
-    intro i _; simp
   rw [← truncEq p n x y, ← sub_eq_zero, ← map_sub, ← (WittVector.truncate n).map_zero,
     truncEq p n (x - y) 0]
   simp

@@ -40,7 +40,7 @@ theorem iterated_induction_data (hlineX : EisensteinSums.RightLineEisensteinSumE
     rw [neg_neg] at h2 h3
     refine ⟨fun _ => -(R : ℝ), Φ, F, U, fun j => ?_, h1, ?_, ?_, h4⟩
     · rw [neg_neg]
-      have : j = Fin.last 0 := by ext; have := j.isLt; simp
+      have : j = Fin.last 0 := by ext; simp
       rw [this, Fin.snoc_last]
     · rw [ofFnSnoc]; simpa using h2
     · rw [ofFnSnoc]; simpa using h3

@@ -1232,7 +1232,7 @@ theorem rad_loc {wt : Fin 2 → ℤ} {x : GLv (Fin 2) v} (h : SymplecticTransfer
       simp [Matrix.one_apply, apply_ite (AutomorphicRepresentationsGL.ev w)]
 theorem rad_mem {U : Subgroup u.d.g.H} (hU : U ∈ u.d.g.𝒩) (b : Fv E v) : pV u v (nUp v b) ∈ U := by
   obtain ⟨c, ⟨d, hcd⟩, rfl⟩ := hU
-  have c0 : c = 0 := Fin.ext (by have := d.2; have : c.val < d.val := hcd; simp; omega)
+  have c0 : c = 0 := Fin.ext (by simp; omega)
   subst c0
   have e1 : (pV u v (nUp v b) : AutomorphicRepresentationsGL.GA E (Fin 2)).1 = 1 := map_one (UnitaryBaseChange.MatrixLatticeDatum.eI (A0 E 1) 1).symm
   have e2 : (pV u v (nUp v b) : AutomorphicRepresentationsGL.GA E (Fin 2)).2 = ArithmeticGroupCohomology.localToAdelicGL v (nUp v b) := ContinuousMulEquiv.apply_symm_apply _ _
@@ -1542,7 +1542,7 @@ theorem eH_one_fst_apply (w : AutomorphicRepresentationsGL.GA E (Fin (1 + 1))) (
   exact h3
 theorem memU (u : GLTwoHarmonicDatum E) {U : Subgroup u.d.g.H} (hU : U ∈ u.d.g.𝒩) (w : u.d.g.H) : w ∈ U ↔ u.d.g.e w ∈ AdelicUnipotentSubgroup E := by
   obtain ⟨c, ⟨d, hcd⟩, rfl⟩ := hU
-  have c0 : c = 0 := Fin.ext (by have := d.2; have : c.val < d.val := hcd; simp; omega)
+  have c0 : c = 0 := Fin.ext (by simp; omega)
   subst c0
   have r0 : ∀ r : AutomorphicRepresentationsGL.RP E, False := fun r => absurd (IsTotallyComplex.isComplex r.1) (InfinitePlace.not_isComplex_iff_isReal.2 r.2)
   rw [AutomorphicRepresentationsGL.mem_adelicUnipotentRadical]

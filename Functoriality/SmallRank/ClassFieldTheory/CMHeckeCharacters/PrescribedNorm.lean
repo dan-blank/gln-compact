@@ -15,7 +15,6 @@ noncomputable section
 namespace UnitaryTraceFormula.PolarisableRepresentation
 open UnitaryTraceFormula.UnramifiedReciprocity
 theorem sI_uR_eq_one_of_pos (r : ℝˣ) (h : 0 < (r : ℝ)) : sI (uR r) = 1 := Units.ext (by
-  have : (r : ℂ) ≠ 0 := by exact_mod_cast r.ne_zero
   rw [val_normDivSelf]
   show (‖((r : ℝ) : ℂ)‖ : ℂ) / ((r : ℝ) : ℂ) = 1
   rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos h]

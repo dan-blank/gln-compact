@@ -125,8 +125,6 @@ lemma moves_of {h : ℕ} {a b Q Cm : ℝ} (hab : a ≤ b) (hQ : 1 ≤ Q) (hCm : 
       rw [show Wd * (Wd * Wd * (Wd * Wd)) = Wd ^ 5 by ring]; exact pow_le_pow_right₀ hW (by omega)
     have e2 : Wd * (Wd * Wd * Wd ^ h) ≤ Wd ^ (2 * h + 5) := by
       rw [show Wd * (Wd * Wd * Wd ^ h) = Wd ^ (h + 3) by ring]; exact pow_le_pow_right₀ hW (by omega)
-    have e3 : Wd * (Wd * Wd ^ h * Wd) ≤ Wd ^ (2 * h + 5) := by
-      rw [show Wd * (Wd * Wd ^ h * Wd) = Wd ^ (h + 3) by ring]; exact pow_le_pow_right₀ hW (by omega)
     have e4 : Wd * (Wd * Wd ^ h * Wd ^ h) ≤ Wd ^ (2 * h + 5) := by
       rw [show Wd * (Wd * Wd ^ h * Wd ^ h) = Wd ^ (2 * h + 2) by ring]; exact pow_le_pow_right₀ hW (by omega)
     rw [← prod_pow_eq z Cm (2 * h + 5), ← prod_pow_eq z' Cm (2 * h + 5), ← hZd, ← hZd']

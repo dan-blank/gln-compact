@@ -56,7 +56,6 @@ theorem E_ge (t : Fin (m + 1) → 𝕜ˣ) (T : ℝ) (h : ∀ i, ‖(t i).val‖ 
 theorem ph_lp_bound (hmat : ReductionTheory.St_mat) {μ Kp} (L : LF (K := 𝕜) μ (dd 𝕜) Kp) (b p : ℝ) (hb : dd 𝕜 * m / 2 ≤ b) (hp : 2 < p) (ν : Measure (SL (m + 1) 𝕜)) (hν : ν.IsHaarMeasure) :
     MemLp (fun h => ph h.1 ^ b) (ENNReal.ofReal p) ν := by
   have : BorelSpace (SL (m + 1) 𝕜) := ⟨rfl⟩
-  have b0 : 0 ≤ b := le_trans (by positivity) hb
   obtain ⟨ε, hε, h⟩ := lp (hmat 𝕜 (m + 1)) L (fun x => ph x ^ b) (measurable_ph₃.pow_const b) (fun x => Real.rpow_nonneg (lpBoundAuxiliary_pos x).le _) (fun θ θ0 θ1 => by
     set N : ℝ := ((m + 1 : ℕ) : ℝ) with hN
     have N0 : 0 < N := by positivity

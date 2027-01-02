@@ -54,7 +54,7 @@ theorem mn_mul_left_of_Tg (b g : GL (Fin n) K) (t : Fin n → Kˣ) (hb : IsUpper
   · intro a c h
     have h' : c < a := h
     have h1 : r c < r a := by
-      rw [Fin.lt_def]; simp only [hr]; have := Fin.lt_def.1 h'; omega
+      rw [Fin.lt_def]; simp only [hr]; omega
     rw [submatrix_apply, hb _ _ h1.le, if_neg h1.ne']
 
 theorem mn_mul_right_of_Tg (b g : GL (Fin n) K) (t : Fin n → Kˣ) (hb : IsUpperTriangularWithDiagonal₂ b t) (i : Fin n) :

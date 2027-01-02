@@ -491,7 +491,7 @@ theorem Smooth_add {T : Type} [CommRing T] {σ : Γ p → T →+* T} {x y : T} (
   obtain ⟨U, h1, h2⟩ := hx
   obtain ⟨V, h3, h4⟩ := hy
   exact ⟨U ⊓ V, h1.inter h3, fun g hg => by
-    have := h2 g hg.1; have := h4 g hg.2; simp_all⟩
+    simp_all⟩
 theorem open_stab (a : Qp p) : ∃ U : Subgroup (Γ p), IsOpen (U : Set (Γ p)) ∧ ∀ g ∈ U, g a = a :=
   ⟨MulAction.stabilizer _ a, stabilizer_isOpen_of_isIntegral a, fun _ h => h⟩
 
@@ -518,7 +518,6 @@ theorem cmp_dens (A : Type) [CommRing A] [Algebra ℤ_[p] A] (y : BdRPlusWithCoe
   obtain ⟨y', ⟨U, hU, h2⟩, r', d', e'⟩ := h1 (m + c) x
   rw [JR_eq_span_p_sup_span_xi] at hx
   obtain ⟨s, s', hs⟩ := sup_pow_mem hx
-  obtain ⟨u, hu⟩ := (isUnit_p_bdRPlus (p := p)).pow c
   obtain ⟨U', hU', h3⟩ := open_stab ((p : Qp p) ^ c)⁻¹
   have h4 : jD p A (fD p ((p : Qp p) ^ c)⁻¹) * p ^ c = 1 := by
     have := congrArg (fun x => jD p A (fD p x)) (inv_mul_cancel₀ (pow_ne_zero c (natCast_p_ne_zero_algClosure (p := p))))

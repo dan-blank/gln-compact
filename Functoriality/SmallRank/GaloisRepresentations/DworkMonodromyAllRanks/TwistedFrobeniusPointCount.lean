@@ -573,7 +573,6 @@ theorem Env.bd_one (h : Env m Q tc mu Kf Rf) (a : Fin s → ℕ) (i0 k1 : Fin s)
           simp [nz, hk0, fB, this, extendedChar_exponent_zero]
         · rw [piecewise_eq_of_notMem _ _ _ hT]
     · simp [hsum]
-  have hp : (T0 a).piecewise (fun _ => dl F E) (fB m Q tc a) = (T0 a).piecewise (fun _ => dl F E) (fB m Q tc a) := rfl
   rw [key, hB0, hD, zero_sub]
   rfl
 
@@ -1034,7 +1033,6 @@ theorem Env.core (h : Env m Q tc mu Kf Rf) (a : Fin s → ℕ) (i0 k1 : Fin s) (
     refine sum_congr rfl fun x _ => ?_
     by_cases hz : ∀ i, x i ≠ 0
     · have hx0 : x ≠ 0 := fun e => hz i0 (by rw [e]; rfl)
-      have hn : ¬ ∃ i, x i = 0 := fun ⟨i, hi⟩ => hz i hi
       by_cases hF : DworkFormValue₂ m i0 lam t x = 0 <;> simp [hz, hx0, hF]
     · have hn : ∃ i, x i = 0 := by simpa using hz
       by_cases hc : x ≠ 0 ∧ DworkFormValue₂ m i0 lam t x = 0
@@ -1273,7 +1271,6 @@ theorem sum_abs {M r Q : ℕ} {t : k → L} (D : Dat (M + 1) Q t) (hN : ((M + 1 
     exact card_Hf hN
   have hdw : ∀ s ∈ RootsOfUnityFinset₃ k (Q - 1), DworkFamily.dw (M + 1) (s ^ (Q - 2)) 1 = DworkFormValue₂ (M + 1) (0 : Fin (M + 1)) lam s⁻¹ := by
     intro s hs
-    have hs0 := ne_zero_of_mem_rootsOfUnityFinset₂ hQ0 hs
     have hs1 := (mem_rootsOfUnityFinset_iff₂ hQ0).1 hs
     have : s ^ (Q - 2) = s⁻¹ := by
       exact eq_inv_of_mul_eq_one_left (by rw [← pow_succ, show Q - 2 + 1 = Q - 1 by omega, hs1])

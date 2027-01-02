@@ -38,11 +38,9 @@ theorem sat_integral {S : Finset (Pl E)} {a b : ℕ}
           exact this)
     refine ⟨fun i => ?_, fun j => ?_⟩
     · have := F.1 (i.val + 1) (by omega)
-      have hi : 1 ≤ i.val + 1 ∧ i.val + 1 ≤ a := ⟨by omega, by omega⟩
-      simpa [dif_pos hi] using this
+      simpa using this
     · have := F.2 (j.val + 1) (by omega)
-      have hj : 1 ≤ j.val + 1 ∧ j.val + 1 ≤ b := ⟨by omega, by omega⟩
-      simpa [dif_pos hj] using this
+      simpa using this
   intro z
   induction z using MvPolynomial.induction_on with
   | C c =>

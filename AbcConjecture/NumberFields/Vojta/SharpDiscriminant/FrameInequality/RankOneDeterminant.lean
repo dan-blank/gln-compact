@@ -67,7 +67,6 @@ theorem rankOneDet : RankOneDet := by
       ring
   have hdet : (A + vecMulVec ρ g).det = ((A + vecMulVec ρ g) * T).det := by rw [det_mul, hT, mul_one]
   rw [hdet]
-  have hR0 : (0 : ℝ) ≤ R := zero_le_one.trans hR
   calc w ((A + vecMulVec ρ g) * T).det ≤ ∏ k, (if k = k₀ then R else 1) := by
         refine RankOneDet.abv_det_le_prod_of_isNonarchimedean hw _ _ (fun k => by split_ifs <;> linarith) fun a k => ?_
         rw [hN]

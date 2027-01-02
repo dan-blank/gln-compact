@@ -48,7 +48,6 @@ theorem ch1_all : ComponentChowForm := by
     (fun c a u => Subtype.ext (by simp [mul_smul, ← Finset.smul_sum]))
     (fun a u v => Subtype.ext (by simp [mul_add]))
     (fun c a u => Subtype.ext (by simp))
-  have hμ : ∀ a u, (μ a u : M.F) = (∑ j, a j • w j) * u := fun _ _ => rfl
   obtain ⟨F, h1, h2, h3, h4⟩ := ch1_alg hU hT μ
   refine ⟨F, h1, h2, fun a b => ?_, fun a z hz hza hE => ?_⟩
   · simp only [hZ']

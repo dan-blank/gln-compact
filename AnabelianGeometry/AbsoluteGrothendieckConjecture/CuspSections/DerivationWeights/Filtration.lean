@@ -55,7 +55,7 @@ theorem mem_J3 {x : W0 R 3 → K} :
 
 theorem eq_zero_of_mem_lengthFiltration_four {x : W0 R 3 → K} (h : x ∈ lengthFiltration K R 4) : x = 0 := by
   funext w
-  exact h w (by have := w.2; omega)
+  exact h w (by omega)
 
 theorem lengthFiltration_mono₃ {j k : ℕ} (h : j ≤ k) : lengthFiltration K R k ≤ lengthFiltration K R j :=
   fun _ hx w hw => hx w (by omega)

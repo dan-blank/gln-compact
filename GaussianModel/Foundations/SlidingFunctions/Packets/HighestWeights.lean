@@ -33,7 +33,6 @@ theorem exists_exposed : ∃ H ∈ 𝔭, ∃ μ : ℝ, HasEigenvalue H μ ∧ (�
     ∀ Y ∈ span ℂ (𝔭 : Set (End ℂ V)), ∃ c : ℂ, ∀ v ∈ eigenspace H μ, ‖v‖ = 1 → ⟪v, Y v⟫_ℂ = c := by
   obtain ⟨t, rfl⟩ := IsNoetherian.noetherian 𝔭
   let q (Y : End ℂ V) (v : V) := (⟪v, Y v⟫_ℂ).re
-  have cq (Y) : Continuous (q Y) := Complex.continuous_re.comp (continuous_id.inner Y.continuous_of_finiteDimensional)
   obtain ⟨u, unit, max⟩ := (isCompact_sphere (0 : V) 1).exists_isMaxOn (f := fun v => ∑ Y ∈ t, q Y v ^ 2)
     (NormedSpace.sphere_nonempty.2 zero_le_one) (by fun_prop)
   rw [mem_sphere_zero_iff_norm] at unit

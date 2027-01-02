@@ -36,9 +36,6 @@ theorem massPolynomialBound_holds : ArtinGalois.AutomorphicHeckeAnalysis.MassPol
       _ ≤ ∑' c : Cf (base T) r, ∫⁻ t, ENNReal.ofReal (Cc c.2.1 t ^ (η * M) *
             ∏ a, ‖eps Tw i (c.2.1 a) (line M t a)‖) ∂Ω.ν c.2.1 := (by refine le_trans ?_ (ENNReal.le_tsum cfg); exact le_rfl)
       _ ≤ ENNReal.ofReal B := hKL i
-  have hfin : Ω.ν ![π] Set.univ ≠ ⊤ := by
-    have := (Ω.fin 1 ![π]).1
-    exact measure_ne_top _ _
   have h2 := ENNReal.toReal_mono ENNReal.ofReal_ne_top hF
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hc0.le, ENNReal.toReal_ofReal'] at h2
   have e : max B 0 * Kε * (base T).cond π ^ Aε = max B 0 / c0 := by

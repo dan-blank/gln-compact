@@ -13,8 +13,8 @@ def spl (R r : ℕ) (hR : 0 < R) : (Fin (R - 1) × Fin r) ⊕ Fin r ≃ Fin R ×
     constructor
     · rintro (⟨a, b⟩ | b) (⟨c, d⟩ | d) e <;> simp only [Sum.elim_inl, Sum.elim_inr, Prod.mk.injEq, Fin.mk.injEq] at e
       · rw [Fin.ext e.1, e.2]
-      · have := a.isLt; omega
-      · have := c.isLt; omega
+      · omega
+      · omega
       · rw [e.2]
     · rintro ⟨i, c⟩
       by_cases l : i.val < R - 1

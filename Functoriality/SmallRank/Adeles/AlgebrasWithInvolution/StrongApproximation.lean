@@ -397,7 +397,6 @@ theorem root_near (hN : 0 < N) {I : Type} (φ : I → E →+* ℂ) (hs : Functio
     (h : ∀ i a b, ‖A.map (φ i) a b - (1 : Matrix (Fin N) (Fin N) ℂ) a b‖ < 1 / (2 * N)) (χ : E →+* ℂ) (z : ℂ)
     (hz : (A.charpoly.map χ).IsRoot z) : ‖z - 1‖ < 1 := by
   obtain ⟨i, hi⟩ := hs (InfinitePlace.mk χ)
-  have n0 : (0 : ℝ) < N := Nat.cast_pos.2 hN
   have k : (N : ℝ) * (1 / (2 * N)) < 1 := by field_simp; norm_num
   rw [← charpoly_map] at hz
   refine (eig_near (fun a b => ?_) hz).trans_lt k
@@ -473,7 +472,7 @@ theorem good (hN : 0 < N) (A : Arc (E := E) 𝔅 N) {h : 𝔅} (hd : (ι h).det 
       rw [Matrix.map_one _ (map_zero _) (map_one _), transpose_one, mul_one, ggi, one_mul, t3 _ rfl]) (hZ' w0)
   have E3 := eventually_all.2 fun i =>
     ev (continuous_twistedGramProduct _ _ _ Complex.continuous_conj (c2 i) (c2 i)) (x := (fun p => t p.1, s)) (s2 i)
-      (ev_close 1 (δ := 1 / (2 * N)) (by have : (0 : ℝ) < N := Nat.cast_pos.2 hN; positivity))
+      (ev_close 1 (δ := 1 / (2 * N)) (by positivity))
   obtain ⟨b, b1, b2, e1, e2, e3⟩ := sl2 O (fun p : T => DefiniteUnitaryGroup.Ew E p.1) (fun p => algebraMap E _) A.φ
     (fun a c ε hε => by
       obtain ⟨α, k1, k2, k3⟩ := sa_add A.φ A.bij.1 z (fun i => z3 _) T z1 z2

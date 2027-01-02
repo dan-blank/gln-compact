@@ -35,9 +35,7 @@ theorem Θ_decay (hn : ∀ p : B.P, 2 ≤ nm p) (hι : 0 ≤ W.ι i) (hϑ : 0 �
   have h1 := rpow_le_one' hn p (x := -(y' + W.ι i)) (by linarith)
   have h4 : (nm p : ℝ) ^ (-c.ϑ) ≤ (nm p : ℝ) ^ (-c.ϑ / 2) :=
     Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast le_trans one_le_two (hn p)) (by linarith)
-  have h5 : 0 ≤ (nm p : ℝ) ^ (-(y' + W.ι i)) := by positivity
   have h6 := majorant_nonneg₅ W ψ p
-  have h8 : 0 ≤ (nm p : ℝ) ^ (-c.ϑ) := by positivity
   have : PlaceDataMajorant W ψ p * (nm p : ℝ) ^ (-(y' + W.ι i)) ≤ K * (nm p : ℝ) ^ (-c.ϑ / 2) :=
     calc PlaceDataMajorant W ψ p * (nm p : ℝ) ^ (-(y' + W.ι i)) ≤ PlaceDataMajorant W ψ p * 1 := mul_le_mul_of_nonneg_left h1 h6
       _ ≤ K * (nm p : ℝ) ^ (-c.ϑ) := by linarith [hFb p]

@@ -88,7 +88,6 @@ theorem exists_energy (v : K × K) : ∃ E : ℝ, ∀ (Λ : ℝ≥0) (hΛ : Λ �
   have hy : dist ((S.lab hΛ R).data.hn.fib v) (Λ • S.L₁) ≤ 3 * c :=
     (hfix _).trans ((add_le_add (add_le_add d₀ d₁) d'').trans (by linarith))
   refine (nrm_sq_sub_le hx hy).trans ?_
-  have : (1 : ℝ) ≤ Λ := h₁
   rw [nrm_smul, mul_assoc (4 * c)]
   exact mul_le_mul_of_nonneg_left (by nlinarith) (by positivity)
 

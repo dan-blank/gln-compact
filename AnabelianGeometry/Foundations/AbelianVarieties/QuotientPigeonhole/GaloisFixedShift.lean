@@ -52,7 +52,6 @@ theorem proportional_reduction_of_proportional (hp : p.Prime) (hU : IsUniversalD
   set β : Ω := b * T.ThetaTranslateProduct B₀ X / T.ThetaTranslateProduct B Y with hβ
   have hg : ∀ j, ψ j Y / T.ThetaTranslateProduct B Y = β * (ψ₀ j X / T.ThetaTranslateProduct B₀ X) := by
     intro j; rw [hb j, hβ]; field_simp
-  obtain ⟨j₁, hj₁⟩ := hB.2.2.2 (T.red s Y)
   obtain ⟨j₂, hj₂⟩ := hB₀.2.2.2 (T.red s X)
   by_cases hw : β ∈ s.w
   · refine ⟨T.ThetaTranslateProduct B (T.red s Y) * s.ρ ⟨β, hw⟩ / T.ThetaTranslateProduct B₀ (T.red s X), fun j => ?_⟩

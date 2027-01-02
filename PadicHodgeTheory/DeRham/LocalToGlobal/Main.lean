@@ -21,7 +21,6 @@ variable (p) in
 theorem loc : Loc p := by
   intro d _ _ ρ cont hρ C m₀
   obtain ⟨P, Δ, ε₁, hΔP, hΔ, hε₁, H⟩ := localIdentity p d ρ cont (fun h => hρ h.isAdmissible) (C + 2)
-  have hQ : (0 : ℝ) < ((P + (C + 2) : ℕ) : ℝ) := by positivity
   have hε : 0 < min ε₁ (1 / ((P + (C + 2) : ℕ) : ℝ) / 2) := lt_min hε₁ (by positivity)
   replace H := H _ hε (min_le_left _ _)
   obtain ⟨K₀, H⟩ := H

@@ -20,7 +20,6 @@ theorem exists_level_bound {r' : ℕ} (n n' G0 : ℕ) (ν : Fin (r' + 1) → ℤ
   refine ⟨n + n' + (∑ j', (ν j').toNat) + G0, by omega, by omega, fun j' => ?_, fun j' => ?_, fun j' => ?_, fun j' => ?_⟩ <;>
   · have h1 : ν j' ≤ ((ν j').toNat : ℤ) := Int.self_le_toNat _
     have h2 : (ν j').toNat ≤ ∑ i, (ν i).toNat := Finset.single_le_sum (f := fun i => (ν i).toNat) (fun _ _ => Nat.zero_le _) (Finset.mem_univ j')
-    have h2' : ((ν j').toNat : ℤ) ≤ ((∑ i, (ν i).toNat : ℕ) : ℤ) := by exact_mod_cast h2
     simp only [Pi.zero_apply, Nat.cast_add]
     omega
 end PadicSections.G.LocalCurveModels.Q

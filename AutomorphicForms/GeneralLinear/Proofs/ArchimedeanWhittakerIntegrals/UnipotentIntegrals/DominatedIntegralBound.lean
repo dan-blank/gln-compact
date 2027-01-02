@@ -76,7 +76,6 @@ theorem gen (μ : Measure 𝕜) [μ.IsAddHaarMeasure] (W : GL (Fin n) 𝕜 → �
     simp only [hb]; rw [Real.rpow_neg (by positivity), Real.rpow_natCast]
   have hpt : ∀ g R, 1 ≤ R → HasEntriesBoundedBy R g → ∀ p, ‖WeightedTranslateIntegrand W X κ s g p‖ ≤ |C| * |D| * R ^ M * b p := by
     intro g R hR hg p
-    have hR0 : 0 ≤ R := by linarith
     unfold WeightedTranslateIntegrand
     by_cases hp : p.1 = 0
     · rw [hp, hκ0, mul_zero, norm_zero]; simp only [hb]; positivity
@@ -84,7 +83,6 @@ theorem gen (μ : Measure 𝕜) [μ.IsAddHaarMeasure] (W : GL (Fin n) 𝕜 → �
       rw [hX3 p hp] at h1
       have h2 := hD p.1 hp
       set mx := max ‖p.1‖ ‖p.1‖⁻¹
-      have hmx : 0 ≤ mx := le_max_of_le_left (norm_nonneg _)
       set w := ‖W (X p * (s * g))‖
       have hw : 0 ≤ w := norm_nonneg _
       have h3 : (1 + ‖p‖) ^ N ≤ (1 + ‖(fun a b => (X p).val a b : Mx n 𝕜)‖) ^ N := by

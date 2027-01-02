@@ -122,7 +122,6 @@ theorem near_g {J : Type} [Fintype J] (b : J → Mx 𝕜 n) (l : J → Mx 𝕜 n
   refine ⟨_, exp_nhds ev, fun E j A r ι c w c1 hι hcc hK g ⟨X, a, e⟩ => ?_⟩
   subst e
   refine (near_X hι b l hb hcc hκ w hK X).trans ?_
-  have L0 : 0 ≤ ∑ q, |l q X| := Finset.sum_nonneg fun _ _ => abs_nonneg _
   have : (Fintype.card J * κ ^ 2 + 2 * ‖c‖ + 1) ≤ Q := by simp only [Q]; linarith
   calc _ ≤ (∑ q, |l q X|) * (Q * ‖SumOfImages₃ E A ι w‖) := by gcongr
     _ = ((∑ q, |l q X|) * Q) * ‖SumOfImages₃ E A ι w‖ := by ring

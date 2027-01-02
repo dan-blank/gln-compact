@@ -75,7 +75,6 @@ theorem l_prime (hd : DegOne u l) : l.Prime := by
     calc Valued.v (p : DefiniteUnitaryGroup.Ew E u) ^ (f : ℕ) ≤ WithZero.exp (-1 : ℤ) ^ (f : ℕ) := pow_le_pow_left₀ zero_le' hv _
       _ = _ := by rw [← WithZero.exp_nsmul]; congr 1; simp
   have h3 := WithZero.exp_le_exp.1 h2
-  have h4 : ((f : ℕ) : ℤ) ≤ 1 := by linarith
   have hf1 : (f : ℕ) = 1 := by have := f.pos; omega
   rw [hcard, hf1, pow_one]; exact hp
 
@@ -828,7 +827,6 @@ theorem valued_upper_block_lt_one (hd : DegOne u l) {hl : l ≠ 0} {P : Ixh → 
   by_cases hPa : P a
   swap
   · rw [hr a c hPa, map_zero]; exact zero_lt_one
-  have l0 := IwahoriModel.DegreeOnePlaceValuation.l_ne hd
   obtain ⟨w, hw, hz⟩ := hf ⟨Pi.single c 1, single_int c, rfl⟩
   simp only [hM] at hz
   have h0 : s (M *ᵥ (((dlt u l hl b)⁻¹.val)ᵀ *ᵥ Pi.single c 1) - ((dlt u l hl b)⁻¹.val)ᵀ *ᵥ w) = 0 := by

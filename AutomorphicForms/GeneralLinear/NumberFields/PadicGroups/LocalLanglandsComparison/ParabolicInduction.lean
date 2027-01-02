@@ -24,7 +24,7 @@ theorem two (s : Fin 2 → Type) [∀ i, AddCommGroup (s i)] [∀ i, Module ℂ 
 
 variable {m m' : ℕ} (h : 0 < m) (h' : 0 < m')
 abbrev blocks : SymplecticTransfer.Blocks (m + m') := ⟨2, fun a => if a.val < m then 0 else 1,
-  fun a b e => by have : a.val ≤ b.val := e; dsimp only; split_ifs <;> omega,
+  fun a b e => by dsimp only; split_ifs <;> omega,
   Fin.forall_fin_two.2 ⟨⟨⟨0, by omega⟩, by simp [h]⟩, ⟨⟨m, by omega⟩, by simp⟩⟩⟩
 def fst : (blocks h h').B (0 : Fin 2) ≃ Fin m where
   toFun a := ⟨a.1, by simpa using a.2⟩

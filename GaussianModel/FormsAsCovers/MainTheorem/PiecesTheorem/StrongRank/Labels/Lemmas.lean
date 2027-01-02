@@ -41,7 +41,7 @@ theorem exists_worst {E : ℝ} (pos : 0 ≤ E) (b c x B₁ B₂ B₃ t : ℝ) : 
 
 theorem gap_le {r b m m₀ g g' τ τ' D D' e : ℝ} (p : r ∈ Set.Icc 0 b) (q : m ∈ Set.Icc 0 m₀) (le : g ≤ g') (τ0 : 0 ≤ τ) (l : τ' ≤ 2 * τ) (k : D ∈ Set.Icc 0 D')
     (small : b * m₀ * (3 + 2 * D') * τ ≤ e) : r * m * (g + 3 * τ + τ' * D) ≤ e + r * (m * g') := by
-  have := p.1; have := q.1; have := k.1; have := p.1.trans p.2; have := q.1.trans q.2; have := k.1.trans k.2
+  have := p.1; have := q.1; have := k.1; have := q.1.trans q.2; have := k.1.trans k.2
   grw [← small, ← p.2, ← q.2, le, l, k.2]; linarith only
 
 section

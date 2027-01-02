@@ -63,7 +63,7 @@ theorem solAlg_sub {R : Type} [CommRing R] (P : Sol D.K n R) (c k : ℕ) (hck : 
         _ = _ := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hU, one_mul]
     · symm; apply Finset.prod_eq_one; intro i hi
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
-      have := i.isLt; omega
+      omega
   simp only [solAlg, intervalBlock, Sol.sub, submatrixElement, blockParameter₂, MatrixVectorAlgebra.mk_u, dif_pos hj, ht]
   rw [mul_assoc, hinv, hsub, split, mul_comm (∏ i : Fin (n + 1) with c + j.1 + 1 < i.1 ∧ i.1 ≤ c + k, y' i i)]
 

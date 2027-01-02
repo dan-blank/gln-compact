@@ -292,7 +292,6 @@ private theorem evalRoot_coverZ (𝓜 : Model γ s Φ Unit) (𝒞 : Classes Φ �
       have hk : ∀ j, 0 ≤ μ.2 j + (g * g + g + 1 : ℕ) := by
         intro j
         have := (h𝒞.2 f.1 j).2 i μ hz
-        have : g ≤ g * g + g + 1 := by omega
         omega
       simp only [Option.elim]
       rw [evalRoot_numer c x u hx Θ v 𝓜 g hv _ _ _ _ _ (by omega) hk, monoVal]

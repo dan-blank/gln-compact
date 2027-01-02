@@ -384,7 +384,7 @@ theorem jordan (N : Matrix (Fin a) (Fin a) K) {e : ℕ} (hN : N ^ e = 0) : ∃ �
   let μ : Sh a :=
     { κ := {i // 0 < k i}, ν := fun i => k i, pos := fun i => i.2
       blk := fun x => ⟨(η x).1, (η x).2.pos⟩, lev := fun x => k (η x).1 - 1 - (η x).2
-      lt := fun x => by have := (η x).2.pos; dsimp only; omega
+      lt := fun x => by dsimp only; omega
       inj := fun x y h h' => η.injective (by
         replace h := congrArg Subtype.val h
         generalize η x = p at *

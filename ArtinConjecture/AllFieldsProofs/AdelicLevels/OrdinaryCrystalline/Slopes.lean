@@ -67,7 +67,6 @@ theorem slopes_mem (b κ : ℕ) (hκ : 0 < κ) (hev : 2 ∣ κ) {H : Subgroup (�
     have hroot := Polynomial.isRoot_of_mem_roots hmem
     apply hdet
     rw [Matrix.det_eq_sign_charpoly_coeff, Polynomial.coeff_zero_eq_eval_zero, hroot.eq_zero, mul_zero]
-  have hd0 : ∀ a, d a ≠ 0 := fun a => hR0 _ (by rw [hd]; exact Multiset.mem_map_of_mem _ (Finset.mem_univ a))
   set x : Fin (2 * b + 1) → ℝ := fun a => Real.logb p ‖d a‖ / f with hx
   have hseq : s = (Finset.univ : Finset (Fin (2 * b + 1))).val.map x := by
     obtain ⟨r', N', hwd', hs'⟩ := hs

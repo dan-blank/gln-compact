@@ -27,7 +27,6 @@ theorem norm_le_one_iff_mem_closure_subring_closure (te : O →* D.A) (θ : R �
       add_mem' := fun {a b} ha hb => (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
       zero_mem' := by show ‖(0 : R)‖ ≤ 1; simp
       neg_mem' := fun {a} ha => by show ‖-a‖ ≤ 1; rw [norm_neg]; exact ha }
-  have hU : ∀ y, y ∈ U ↔ ‖y‖ ≤ 1 := fun y => Iff.rfl
   have hUcl : IsClosed (U : Set R) := isClosed_le continuous_norm continuous_const
   have hSU : S ≤ U := by
     rw [hS, Subring.closure_le]

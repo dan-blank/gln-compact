@@ -95,7 +95,6 @@ theorem wirtinger_comp_holomorphic {X Y E : Type} [NormedAddCommGroup X] [Normed
 
 theorem der_extend (W : Forms n) : Der e (fun t => extend (exp t) W) fun t => extend (exp t) (vary e W) := fun t x hx => by
   have m := Capelli.retract_mem hx (exp_ne_zero t)
-  have z := hx.2
   have r : HasDerivAt (fun t => retract (exp t) x) (rowScalingField (retract (exp t) x)) t := by
     convert (((hasDerivAt_exp t).div_const (detAt x)).smul_const (rowScalingField x)).const_add (retract 0 x) using 1
     · ext <;> simp [Capelli.retract_eq, rowScalingField]; ring

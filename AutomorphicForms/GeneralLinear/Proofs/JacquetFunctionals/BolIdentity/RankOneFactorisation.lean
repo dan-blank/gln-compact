@@ -46,7 +46,6 @@ theorem m2 (el : ElementaryMatricesGenerateUnipotent) {p q a b : Fin n} (hpq : p
     · subst ha
       have hb : b ≠ q := fun e => hne ⟨rfl, e⟩
       have hqb : q < b := by
-        have h1 : a.val < b.val := hab
         have h2 : b.val ≠ q.val := fun e => hb (Fin.ext e)
         show q.val < b.val
         omega
@@ -57,7 +56,6 @@ theorem m2 (el : ElementaryMatricesGenerateUnipotent) {p q a b : Fin n} (hpq : p
     · by_cases hb : b = q
       · subst hb
         have hap : a < p := by
-          have h1 : a.val < b.val := hab
           have h2 : a.val ≠ p.val := fun e => ha (Fin.ext e)
           show a.val < p.val
           omega

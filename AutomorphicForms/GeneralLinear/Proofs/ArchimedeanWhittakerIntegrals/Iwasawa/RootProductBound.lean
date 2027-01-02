@@ -74,7 +74,6 @@ lemma chain {m : ℕ} (t : Fin (m + 1) → 𝕜ˣ) (i : Fin (m + 1)) : ‖(t 0).
 lemma last_le {m : ℕ} (t : Fin (m + 1) → 𝕜ˣ) :
     ‖(t (Fin.last m)).val‖ ≤ (∏ i, ‖(t i).val‖) * Pi' t ^ (m * m) * (‖(t 0).val‖⁻¹) ^ m := by
   have h0 : 0 < ‖(t 0).val‖ := norm_pos_iff.mpr (t 0).ne_zero
-  have hP := zero_le_one.trans (Pi_one t)
   have h1 : ‖(t 0).val‖ ^ m ≤ Pi' t ^ (m * m) * ∏ i : Fin m, ‖(t i.castSucc).val‖ := by
     calc ‖(t 0).val‖ ^ m = ∏ _i : Fin m, ‖(t 0).val‖ := by simp
       _ ≤ ∏ i : Fin m, (Pi' t ^ m * ‖(t i.castSucc).val‖) :=

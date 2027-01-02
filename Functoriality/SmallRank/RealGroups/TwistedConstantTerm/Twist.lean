@@ -133,7 +133,6 @@ theorem blockIndex_rev {I : Finset ℕ} (hI : IsThetaStableBreakSet N I) (a : Fi
       have := hI.1 i hi'.1
       have h3 := hI.2 i hi'.1
       simp only [Finset.coe_filter, Set.mem_setOf_eq, Fin.val_rev] at hi' ⊢
-      have := a.2
       exact ⟨h3, by omega⟩
     · intro i hi
       have := hI.1 i (Finset.mem_filter.1 hi).1

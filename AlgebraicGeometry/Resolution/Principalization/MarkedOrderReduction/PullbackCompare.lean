@@ -777,8 +777,7 @@ private theorem concat_step_main (s : BlowupData X) (t : BlowupData (s.obj s.len
       concatMap s t s' t' c e (j + 1) hj ≫ (s.concat t).down hd := by
   by_cases hlt : j < s'.length
   · by_cases h1 : j + 1 < s'.length
-    · have hcj : c.idx j < s.length := c.idx_lt_data j hlt
-      have hc1 : c.idx (j + 1) < s.length := c.idx_lt_data (j + 1) h1
+    · have hc1 : c.idx (j + 1) < s.length := c.idx_lt_data (j + 1) h1
       have hmono : c.idx j ≤ c.idx (j + 1) := le_of_lt (c.idx_lt_succ_data j hlt)
       rw [BlowupData.concat_map_lt s' t' hlt,
         concatMap_eq_lowerMap s t s' t' c e j (le_of_lt hj) hlt

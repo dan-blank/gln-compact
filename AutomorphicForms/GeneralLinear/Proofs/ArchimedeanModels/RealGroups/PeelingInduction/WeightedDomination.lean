@@ -26,7 +26,6 @@ theorem moderateGrowth_entryNorm_pow (M : ℕ) : LG (MonoidHom.id (GL (Fin n) �
       refine (hb x).trans ?_
       rw [mul_assoc]
       refine mul_le_mul_of_nonneg_left ((bn_le_of_Bn₂ hx).trans ?_) h0
-      have : (0 : ℝ) ≤ n * (n * 2) := by positivity
       nlinarith
     rw [MonoidHom.id_apply, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (pow_nonneg h1 M), ← mul_pow]
     exact pow_le_pow_left₀ h1 h2 M

@@ -227,7 +227,6 @@ theorem move {σ : Γ p} {L : ℕ → IntermediateField ℚ_[p] (Qp p)} (T : Tow
     obtain ⟨t, t0, ht⟩ : ∃ t : ℝ, 0 ≤ t ∧ t ^ p ^ n = θ :=
       ⟨_, Real.rpow_nonneg h0 _, Real.rpow_inv_natCast_pow h0 (pow_pos hp.pos n).ne'⟩
     let δ : Module.End ℚ_[p] (Qp p) := σ.toLinearMap - 1
-    have hδ : ∀ w, δ w = σ w - w := fun w => rfl
     have e : ∀ k w, ((δ + 1) ^ k) w = (σ ^ k) w := fun k w => by
       induction k with
       | zero => rfl
@@ -793,7 +792,6 @@ theorem big (U : Subgroup (Γ p)) (hU : IsOpen (U : Set (Γ p))) {s : Γ p} (hs 
     ∃ y : Qp p, (‖y‖ ≤ 1 ∧ ∀ g ∈ U, chi g = 1 → g y = y) ∧ η ≤ ‖s y - y‖ := by
   let χ : U →* ℤ_[p]ˣ := MonoidHom.mk' (fun g => cyclotomicCharacter (Qp p) p g.1.toRingEquiv) fun a b =>
     Units.ext (chi_mul a.1 b.1)
-  have hχ : ∀ g : U, (χ g : ℤ_[p]) = chi g.1 := fun _ => rfl
   have hc : Continuous fun g : U => (χ g : ℤ_[p]) :=
     (Units.continuous_val.comp (cyclotomicCharacter.continuous p ℚ_[p] (Qp p))).comp continuous_subtype_val
   have hq0 : 0 < ‖(p : ℤ_[p])‖ := by rw [PadicInt.norm_p]; have := hp.out.pos; positivity

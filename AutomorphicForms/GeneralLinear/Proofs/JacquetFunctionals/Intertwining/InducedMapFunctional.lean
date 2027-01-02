@@ -27,7 +27,6 @@ theorem main : InducedSpaceStability → St_k2 → SmoothNormPolynomialGrowth �
   have hl := hlam 𝕜 μ n c hSD hc
   have h1 := hind1 𝕜 n L' L ℓ hC hBT
   let T : (GL (Fin n) 𝕜 → ℂ) →ₗ[ℂ] (GL (Fin n) 𝕜 → ℂ) := LinearMap.pi fun g => ℓ.comp (LinearMap.funLeft ℂ ℂ fun x => x * g)
-  have hT : ∀ f, T f = functionalRightTranslate ℓ f := fun f => rfl
   set Λ := (lam μ c L).comp T with hΛ
   have hΛf : ∀ f, Λ f = lam μ c L (functionalRightTranslate ℓ f) := fun f => rfl
   have hCΛ : Ctk (NormalisedPrincipalSeries (n := n) L') Λ := by

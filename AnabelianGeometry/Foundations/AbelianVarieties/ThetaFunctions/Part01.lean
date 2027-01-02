@@ -68,7 +68,6 @@ theorem ps_of (hS0a : S0a) (hS0c : S0c) (hDv : Dv) : S3 → ThetaFunctionFourthS
     obtain ⟨L4, hL4, h12, -⟩ := hC.2.2.1 L1 L2 hL1.2 hL2.2
     obtain ⟨L, hL, h43, -⟩ := hC.2.2.1 L4 L3 hL4.2 hL3.2
     have hXL : T.IsFixedOverSubfield L X := isRationalPoint_mono ((le_sup_left.trans h12).trans (le_sup_left.trans h43)) hX1
-    have hYL : T.IsFixedOverSubfield L Y := isRationalPoint_mono ((le_sup_right.trans h12).trans (le_sup_left.trans h43)) hY2
     have hZL : T.IsFixedOverSubfield L Z := isRationalPoint_mono (le_sup_right.trans h43) hZ3
     have hmm1 : 2 ≤ m ^ 2 - 1 := by omega
     obtain ⟨hd1, -, -, hd4⟩ := hS0a p K k Ω hp hU h T hT L hL

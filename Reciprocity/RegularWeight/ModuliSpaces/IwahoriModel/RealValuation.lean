@@ -138,13 +138,8 @@ theorem nu_mul {g h : Γ} (hg : BdGam γ g) (hh : BdGam γ h) : nuGr γ (g * h) 
     exact ne_of_gt (lt_of_lt_of_le (zpow_pos h0 a) ha)
   have e1 := nu_add_le h0 h1 (bd_mul h0 hg hh) hi
   rw [mul_assoc, mul_inv_cancel₀ hne, mul_one] at e1
-  have e2 := nu_add_le h0 h1 hh hi
-  have z0 := nu_zpow h0 h1 0
-  rw [zpow_zero] at z0
-  rw [mul_inv_cancel₀ hne, z0] at e2
   have e3 := nu_inv_nonneg h0 h1 hh
   have e4 := nu_add_le h0 h1 hg hh
-  push_cast at e2
   linarith
 
 theorem nu_nonneg {g : Γ} (hg : BdGam γ g) (h : g ≤ 1) : 0 ≤ nuGr γ g := by

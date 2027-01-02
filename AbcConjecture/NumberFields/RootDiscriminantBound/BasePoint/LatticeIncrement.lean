@@ -70,16 +70,10 @@ private theorem gain_error_le (h : K.Nums) {ℓ N X₀ Xₐ : ℝ} (hN : 1 ≤ N
     have c₃ := h.geomScale_antitone (i := 9) (j := 41) (by norm_num)
     linarith [h.geomScale_pos 9, h.geomScale_pos 10, h.geomScale_pos 42]
   have hmP := mul_le_mul_of_nonneg_right hm hP
-  have h42P : 0 ≤ K.er 42 * (N * (K.lam * K.J)) := mul_nonneg (h.geomScale_pos 42).le hP
   have hsplit : ℓ * (N * K.er 50 * X₀ + K.er 60 * (Xₐ + 2 * (N * K.er 50)) + 1) =
       ℓ * (N * K.er 50 * X₀) + ℓ * (K.er 60 * (Xₐ + 2 * (N * K.er 50))) + ℓ := by ring
   have hgoal : N * ((K.er 9 - 2 * K.er 10) * K.lam * K.J) =
       K.er 9 * (N * (K.lam * K.J)) - 2 * (K.er 10 * (N * (K.lam * K.J))) := by ring
-  have hmP' : 2 * (K.er 10 * (N * (K.lam * K.J))) + 3 * (K.er 42 * (N * (K.lam * K.J))) ≤
-      K.er 9 * (N * (K.lam * K.J)) := by
-    have : (2 * K.er 10 + 3 * K.er 42) * (N * (K.lam * K.J)) =
-        2 * (K.er 10 * (N * (K.lam * K.J))) + 3 * (K.er 42 * (N * (K.lam * K.J))) := by ring
-    linarith
   rw [hsplit, hgoal]
   linarith
 end

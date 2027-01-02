@@ -67,7 +67,6 @@ theorem top (b : Balanced θ κ S P Q e) : θ.val Q ≤ θ.val P + 2 * e := by l
 theorem drop_le (b : Balanced θ κ S P Q e) (s : IsSpan S) (cap : Capped θ U (S P) (S Q) e) (κp : 0 ≤ κ) (Up : 0 ≤ U) (δp : 0 < δ) :
     δ * θ.drop P Q (-δ) ≤ (5 * κ + 3 * δ + 7 * U + 2) * e := by
   have ep := b.nonneg
-  have rp := len_mono b.le
   refine le_of_forall_pos_le_add fun ε pos => ?_
   obtain ⟨n, np, small⟩ := ((Filter.eventually_gt_atTop 0).and
     (((tendsto_const_div_atTop_nhds_zero_nat δ).mul_const (κ * (len Q - len P) + 9 * e)).eventually_le_const (u := ε) (by simpa))).exists
@@ -107,7 +106,6 @@ theorem drop_le (b : Balanced θ κ S P Q e) (s : IsSpan S) (cap : Capped θ U (
   have d₁ : θ.drop (S P) (S Q) (v + h) ≤ (v + h) * (len (S Q) - len (S P)) + 2 * e :=
     θ.drop_le (s.mono b.le) fun N a l => by nlinarith [cap.le a l, len_mono l]
   have r : len (S Q) - len (S P) ≤ κ * (len Q - len P) + 2 * e := by linarith [b.low le_rfl b.le, b.first]
-  have gv : G v = κ * θ.drop P Q v - θ.drop (S P) (S Q) (v + h) := rfl
   rw [eq] at small
   linarith [mul_le_mul_of_nonneg_left r (show 0 ≤ v + h by linarith), mul_le_mul_of_nonneg_left b.top κp, mul_le_mul_of_nonneg_left hi ep]
 

@@ -572,7 +572,6 @@ theorem _root_.AlgebraicGeometry.Polarisation.nonempty_mumfordBundle_pullback_sc
       (by rw [Category.assoc, RelativeGroupLaw.schemeNsmul_over]; exact pullback.condition)
   let σ := (pullbackSymmetry f f).hom
   let D := Scheme.Modules.dual 𝓜'
-  have hD := h𝓜'.dual_monoidalV2.1
   let 𝓜2 := 𝓜'.tensorPow 2
   have h𝓜2 : Scheme.Modules.IsInvertible 𝓜2 := h𝓜'.tensorPow_monoidalV2 2
 

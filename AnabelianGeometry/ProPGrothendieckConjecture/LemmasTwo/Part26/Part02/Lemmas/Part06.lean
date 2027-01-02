@@ -34,7 +34,6 @@ theorem leafData_of_abv_pow_sub_lt_norm (iso : ∀ d a, v (T.af d a) = v a) (inn
   have f2 : v (y ^ p ^ 1) = 1 := g2_one na f1 v.map_one
   have y0 := ky.1
   have e : (p : T.KK) ^ 1 * D y / y - algebraMap _ _ ϱ = (D (y ^ p ^ 1 - 1 - ϱ • X) + -(algebraMap _ _ ϱ * (y ^ p ^ 1 - 1))) / y ^ p ^ 1 := by
-    obtain ⟨q, hq⟩ := Nat.exists_eq_add_one.2 hp.out.pos
     rw [map_sub, map_sub, D.map_smul, dx, D.map_one_eq_zero, D.leibniz_pow, Algebra.smul_def ϱ, pow_one, pow_one]
     generalize algebraMap (Qb p) T.KK ϱ = w
     have : y ^ p = y ^ (p - 1) * y := by rw [← pow_succ, Nat.sub_add_cancel hp.out.pos]

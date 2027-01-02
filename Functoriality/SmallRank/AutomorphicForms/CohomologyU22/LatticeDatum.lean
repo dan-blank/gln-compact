@@ -414,8 +414,7 @@ theorem setH : UnitarySetting (archimedeanDataTwoTwo E) (gH hM hDc) (Archimedean
   mem x := mem_aux x
   th := ⟨fun x => Prod.ext (by
       show _ = 1 * (ArchimedeanSymmetricSpace₂ E).θ _ * 1⁻¹
-      have e : (ArchimedeanSymmetricSpace₂ E).θ (eUh x).1 = (eUh x).1 := rfl
-      simp [e]
+      simp
       rfl) rfl, (ArchimedeanSymmetricSpace₂ E).K.one_mem, one_mul 1⟩
   K k := (SA_K k).trans (forall_congr' fun i => (UnitaryWhittaker.mem_realUnitaryMaximalCompact (S := IndefiniteUnitarySymmetricSpace.Sg sgF) (g := k i)).trans mul_eq_one_comm)
   θ x := rfl

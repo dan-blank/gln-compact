@@ -318,7 +318,6 @@ end Red
 
 theorem tateNagataSubstitution_thm : tateNagataSubstitution := by
   intro C' _ _ _ g r hr a ha ε _ N hN
-  have ha0 : a ≠ 0 := fun h => by rw [h, norm_zero] at ha; linarith
   have hs : ∀ j, ‖(fun j => a / a ^ N j) j‖ * r ^ N j ≤ r := fun j => by
     simp only [norm_div, norm_pow, ha]
     rw [div_mul_cancel₀ _ (pow_ne_zero _ hr.ne')]

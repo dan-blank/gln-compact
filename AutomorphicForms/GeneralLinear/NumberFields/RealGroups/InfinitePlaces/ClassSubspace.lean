@@ -26,7 +26,6 @@ theorem unit_ae {M : (Ad k)ˣ} (hM : IsModulus₂ Set.univ M) : ∀ᶠ v in cofi
   have m3 : ‖pv u M.val‖ * ‖pv u (M⁻¹).val‖ = 1 := by
     rw [← norm_mul, ← map_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one, map_one, norm_one]
   have p1 := norm_nonneg (pv u M.val)
-  have p2 := norm_nonneg (pv u (M⁻¹).val)
   nlinarith
 
 theorem fix {n : ℕ} {M : (Ad k)ˣ} (hM : IsModulus₂ Set.univ M) {w : G k n → ℂ} (h : Lev Set.univ M w) {u : Pl k} (hu : ‖pv u M.val‖ = 1) :

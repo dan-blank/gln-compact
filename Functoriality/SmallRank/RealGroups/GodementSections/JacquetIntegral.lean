@@ -360,7 +360,6 @@ theorem wt_K (N : ℕ) (M : G 𝕜 n) {k : G 𝕜 n} (hk : k ∈ MaximalCompactG
   conv_lhs => rw [e]
   refine (pn_mul_le₂ _ _).trans ?_
   have := supNorm_le_one_of_mem_maximalCompact (inv_mem hk)
-  have := pn_nonneg₂ (M * k).val
   nlinarith [Nat.cast_nonneg (α := ℝ) n, mul_nonneg (Nat.cast_nonneg (α := ℝ) n) (pn_nonneg₂ (M * k).val)]
 end ArchimedeanWhittakerTheory.GodementSections.G4
 end
@@ -471,7 +470,6 @@ theorem key_t {N' : ℕ} (m' : ℕ) (e t : Fin n → ℝ) {k : G 𝕜 n} (hk : k
       ∫⁻ Z : AboveDiagonalIndex₃ n → 𝕜, ENNReal.ofReal (∏ p, ps0 (dk 𝕜 + 1) (Z p)) := by
   set R : ℝ := ∏ a, ((1 + Real.exp (t a)) ^ m')⁻¹ with hR
   set w : ℝ := ∏ a, Real.exp (t a) ^ ((dk 𝕜 : ℝ) * (e a + ((n : ℝ) - 1 - a))) with hw
-  have R0 : 0 ≤ R := Finset.prod_nonneg fun _ _ => by positivity
   have w0 : 0 ≤ w := Finset.prod_nonneg fun _ _ => by positivity
   have n0 : (0 : ℝ) ≤ (1 + n) ^ N' := by positivity
   have s1 : ∀ Y : AboveDiagonalIndex₃ n → 𝕜, ENNReal.ofReal (wt N' (uG Y * (ExpDiagonalMatrix t * k)).val) *
@@ -482,7 +480,6 @@ theorem key_t {N' : ℕ} (m' : ℕ) (e t : Fin n → ℝ) {k : G 𝕜 n} (hk : k
     have e2 : ∏ p : AboveDiagonalIndex₃ n, ps0 (dk 𝕜 + 1) (((diagonal fun p : AboveDiagonalIndex₃ n => dE (𝕜 := 𝕜) (t p.1.2)) *ᵥ Y) p) =
         ∏ p : AboveDiagonalIndex₃ n, ps0 (dk 𝕜 + 1) (dE (t p.1.2) * Y p) :=
       Finset.prod_congr rfl fun p _ => by rw [mulVec_diagonal]
-    have P0 : 0 ≤ ∏ p : AboveDiagonalIndex₃ n, ps0 (dk 𝕜 + 1) (dE (𝕜 := 𝕜) (t p.1.2) * Y p) := Finset.prod_nonneg fun _ _ => decayWeight_nonneg₂ _ _
     rw [e1, e2, ← ENNReal.ofReal_mul (wt_nn _ _), ← ENNReal.ofReal_mul (by positivity)]
     refine ENNReal.ofReal_le_ofReal ?_
     have h1 := wt_K N' (uG Y * ExpDiagonalMatrix t) hk
@@ -626,7 +623,7 @@ theorem lintegral_matrixWeight_mul_sphericalSection_ne_top (hI : IwasawaMeasureF
   have p0 := (LocalHarmonicAnalysis.Lr.F.zero_lt_sphericalFunction μ x).le
   simp only [mul_inv_cancel_left]
   rw [hd, ← hex, ← ENNReal.ofReal_mul (wt_nn _ _), ← ENNReal.ofReal_mul (by have := wt_nn N (g⁻¹ * x).val; positivity),
-    ← ENNReal.ofReal_mul (wt_nn _ _), ← ENNReal.ofReal_mul (by have := wt_nn N x.val; positivity)]
+    ← ENNReal.ofReal_mul (wt_nn _ _), ← ENNReal.ofReal_mul (by positivity)]
   refine ENNReal.ofReal_le_ofReal ?_
   calc _ ≤ ((1 + n * pn g.val) ^ N * wt N x.val) * ph μ x * (‖dt g⁻¹‖ ^ ((dk 𝕜 : ℝ) * (σ + ((n : ℝ) - 1) / 2)) * ‖dt x‖ ^ ((dk 𝕜 : ℝ) * (σ + ((n : ℝ) - 1) / 2))) := by
         gcongr
@@ -658,7 +655,7 @@ theorem lintegral_matrixWeight_mul_transpose_ne_top (hI : IwasawaMeasureFormula)
   have p0 := (LocalHarmonicAnalysis.Lr.F.zero_lt_sphericalFunction μ (tr (Jn n 𝕜 * x))).le
   simp only [hg]
   rw [hd, ← hex, ← ENNReal.ofReal_mul (wt_nn _ _), ← ENNReal.ofReal_mul (by have := wt_nn N (q * x).val; positivity),
-    ← ENNReal.ofReal_mul (wt_nn _ _), ← ENNReal.ofReal_mul (by have := wt_nn N x.val; positivity)]
+    ← ENNReal.ofReal_mul (wt_nn _ _), ← ENNReal.ofReal_mul (by positivity)]
   refine ENNReal.ofReal_le_ofReal ?_
   calc _ ≤ ((1 + n * pn (q⁻¹).val) ^ N * wt N x.val) * ph μ (tr (Jn n 𝕜 * x)) * (‖dt q‖ ^ ((dk 𝕜 : ℝ) * (-σ + ((n : ℝ) + 1) / 2)) * ‖dt x‖ ^ ((dk 𝕜 : ℝ) * (-σ + ((n : ℝ) + 1) / 2))) := by
         gcongr
@@ -1062,7 +1059,6 @@ theorem norm_comp_hy_le_wt_of_isCompact (Φ : SchwartzMatrixSpace 𝕜 n (n + 1)
   obtain ⟨c0, c00, hc0⟩ := schwartz_dec Φ N
   have hcont : Continuous fun g : G 𝕜 (n + 1) => pn (g⁻¹).val := continuous_pn.comp (Units.continuous_val.comp continuous_inv)
   obtain ⟨R, hR⟩ := hS.exists_bound_of_continuousOn hcont.continuousOn
-  have R0 : 0 ≤ |R| := abs_nonneg _
   refine ⟨c0 * (1 + (n + 1 : ℕ) * |R|) ^ N, by positivity, fun g hg h => ?_⟩
   have h1 : pn h.val ≤ ((n + 1 : ℕ) * |R|) * pn (P0 h 0 * g.val) := by
     have e0 : pn h.val ≤ pn (P0 h 0) := pn_le_of_entry_le (pn_nonneg₂ _) fun a b => by

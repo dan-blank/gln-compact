@@ -262,7 +262,6 @@ theorem th_mem_KK {k : GL ι (AdeleRingProduct E)} (hk : k ∈ AdelicMaximalComp
   obtain ⟨⟨-, h2⟩, h3⟩ := LocalHarmonicAnalysis.FlathNumberField.mem_adelicMaximalCompact_iff.1 hk
   refine LocalHarmonicAnalysis.FlathNumberField.mem_adelicMaximalCompact_iff.2 ⟨⟨fun w => (empty_case w).elim, fun w => ?_⟩, fun v => ?_⟩
   · have hw : (k.val.map (eC w)) * (k.val.map (eC w))ᴴ = 1 := h2 w
-    have hw' : (k.val.map (eC w))ᴴ * (k.val.map (eC w)) = 1 := mul_eq_one_comm.1 hw
     have hi : (k⁻¹).val.map (eC w) = (k.val.map (eC w))ᴴ := by
       have e : (k⁻¹).val.map (eC w) * k.val.map (eC w) = 1 := by
         rw [← Matrix.map_mul, Units.inv_mul, Matrix.map_one _ (map_zero _) (map_one _)]

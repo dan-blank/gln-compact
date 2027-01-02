@@ -79,8 +79,7 @@ theorem Zr_commutator (x : MatrixVectorAlgebra n k) : HasZeroBlockPart C (x * U 
     by_cases hi : InCutBlock C i
     · simp [U_y, hi, h.1 hi]
     · simp [U_y, hi, mt h.2 hi]
-  · have hs := side_edge C h
-    have ne := (Fin.castSucc_lt_succ (i := j)).ne
+  · have ne := (Fin.castSucc_lt_succ (i := j)).ne
     simp only [MatrixVectorAlgebra.sub_u, Pi.sub_apply, MatrixVectorAlgebra.mul_u, U_u, U_y, Pi.zero_apply]
     by_cases hi : InCutBlock C j.succ <;> simp [ne, ne.symm, hi] <;> ring
 

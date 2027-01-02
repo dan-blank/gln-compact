@@ -174,8 +174,7 @@ theorem snorm_lastHalfCoords_le (hW : W4Norm S) {n : ℕ} (hn1 : D.n1 ≤ n) {w 
   rw [key, hgφ] at hge
   have h3 : (p : ℝ) ^ n * (S.snorm (Y.jt n (lastHalfCoords w i)) * ‖S.vr‖) ≤
       (p : ℝ) ^ n * (maxOnePowExponent D * firstHalfSupNorm D n w) := by
-    have := hge.trans hsum
-    linarith [this]
+    linarith
   have h4 := le_of_mul_le_mul_left h3 hpn
   rw [connectionBoundBeta, div_mul_eq_mul_div, le_div_iff₀ (norm_vr_pos (S := S))]
   exact h4

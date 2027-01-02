@@ -94,8 +94,6 @@ theorem exists_near (r K : ℕ) [NeZero r] : ∃ N : ℕ, ∀ (l : Stage r) (�
   have mid : Dom l.A ((K : ℝ) • l.h) ((K : ℝ) • l.h) := .of_abs nef K.abs_cast.le
   have dom {c j} (d : Dom l.A ((K : ℝ) • l.h) c) (le : j ≤ N) : Dom l.A (((N + K : ℕ) : ℝ) • l.h) (c + j • l.h) :=
     (d.add (.of_abs nef (j.abs_cast.trans_le (Nat.cast_le.2 le)))).congr
-  have win {c} (w : c ∈ l.window N) : Dom l.A (((N + K : ℕ) : ℝ) • l.h) (c + -((K : ℝ) • l.h)) :=
-    (Dom.sub (h := N • l.h) (g := c) ⟨add_mem (nsmul_mem nef N) (by simpa using add_mem w.1 nef), w.2⟩ mid).congr
   obtain ⟨Q, q⟩ := bare l 𝔸 e (M.twist (-((K : ℝ) • l.h)))
   have m0 := (len_nonneg _).trans (bound _ (dom mid le_rfl)).1
   have η0 := koszulHomologyLength_nonneg₂.trans (bound _ (dom mid le_rfl)).2

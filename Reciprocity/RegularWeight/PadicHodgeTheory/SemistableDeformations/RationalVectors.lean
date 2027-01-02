@@ -293,7 +293,6 @@ theorem desc (hR : T.PeriodRingPropertiesAll p) (hF : T.Fn p) (hS : T.BreuilKisi
     exact mO.1 (sum_mem fun k _ => mul_mem (hK (π.k0 i k).1) (mO.2 (hS.phi.2.2 _ (hc k j))))
   let A' : Matrix (Fin N) (Fin N) (Ainf p) := Matrix.of fun i j => s j i
   have e2 : b.𝒜 * c.map φ = c * A' := Matrix.ext fun i j => congrFun (e j) i
-  have cφ : ∀ a, c0 (φ a) = c0 a ^ p := fun _ => rfl
   have hA : c0 b.𝒜.det ≠ 0 := fun h0 => by
     have := congrArg (fun X => c0 (Matrix.det X)) b.ht
     simp only [Matrix.det_mul, map_mul, h0, zero_mul, Matrix.det_smul, Matrix.det_one, mul_one,
@@ -409,7 +408,6 @@ theorem auxiliary_rational_vectors_statement : SemistableCompatibility.T.UBc p :
   let G : GL (Fin N) (B0 p) →* GL (Fin N) (B0 p) := Matrix.GeneralLinearGroup.map πB
   let F : GL (Fin N) (B0 p) →* GL (Fin N) (B0 p) := Matrix.GeneralLinearGroup.map (fB _)
   have GF : ∀ y, G (F y) = F (G y) := fun y => Units.ext (Matrix.ext fun _ _ => π_f _)
-  have GG : ∀ y, G (G y) = G y := fun y => Units.ext (Matrix.ext fun _ _ => πB_π _)
   have GA : G π.A0 = π.A0 := Units.ext (Matrix.ext fun i j => fx _ (π.k0 i j).1)
   have ZY : b.Z.map (iB ℤ_[p]) * b.Y.map (iB _) = iB ℤ_[p] (mu p) ^ h • (1 : Matrix _ _ (B0 p)) := by
     rw [← Matrix.map_mul, b.ZY, map_smul', map_pow]

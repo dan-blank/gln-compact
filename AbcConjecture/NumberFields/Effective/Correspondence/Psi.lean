@@ -146,7 +146,6 @@ theorem totalE : TotalE := by
   set V := volume.real (Spx (WittPolynomials.Var dep) S.P.N)
   have hV : 0 ≤ V := measureReal_nonneg
   set E := S.P.ε * (S.P.r * V) with hE
-  have hE0 : 0 ≤ E := by positivity
   have lower : S.P.r * V - C₀ * E ≤ V * (S.BlockPowerProduct * lg (S.cell t)) := by
     nlinarith [mul_le_mul_of_nonneg_left m₁ hV]
   have upper : (1 + C * S.P.ε) * (V * (S.BlockPowerProduct * lg (S.cell t))) ≤ S.P.r * V + (C + (1 + C) * C₀) * E := by
@@ -196,7 +195,6 @@ theorem cokerE : CokerE := by
 
 theorem circleLengthImplication_holds : CircleLengthImplication := by
   intro tot cok ι _ _ dep C₀ S hS t ht Z hO hM
-  have hC₂ : 0 ≤ cokernelConst (nb dep) C₀ := by unfold cokernelConst cLo cV; positivity
   show |lg (S.circ t Z) - (lg Z - lg (S.X.O S.P))| ≤ (cTot (nb dep) C₀ + cokernelConst (nb dep) C₀ + 2) * S.P.ε * S.X.l0 S.P
   obtain ⟨t₁, t₂⟩ := abs_le.1 (tot dep C₀ S hS t ht)
   have gap := cok dep C₀ S hS t ht
@@ -208,7 +206,6 @@ theorem circleLengthImplication_holds : CircleLengthImplication := by
   rw [S.m.lift_top, top_inf_eq] at u₁ u₂
   rw [inf_eq_left.2 hM] at z₁ z₂
   rw [length_pow₃] at exch
-  have pos : 0 ≤ cokernelConst (nb dep) C₀ * S.P.ε * S.X.l0 S.P := mul_nonneg (mul_nonneg hC₂ S.ok.ε_pos.le) S.l0_pos.le
   rw [BlockActionData.circ, abs_le]
   constructor <;> linarith [psi_l0_sub S]
 

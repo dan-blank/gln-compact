@@ -78,8 +78,7 @@ theorem exists_mild (band : IsBand (whole P) z W) (d : v ∈ (whole P).Div) (dG 
   have part {v} (d : v ∈ (whole P).Div) (le : ∀ p, |v p| ≤ D p) := eventually_mild (κ := κ) (G := G) (D := D) (E := (v ⊔ 0) ⊓ (4 : ℝ) • G) dz dW (by divisor)
     (le_inf le_sup_right (smul_nonneg zero_le_four pG)) (fun _ => min_le_right ..) fun p => min_le_of_left_le ((max_le (le_abs_self _) (abs_nonneg _)).trans (le p))
   have eq {v : P → ℝ} {l : ℕ} {p} (deep : (l + 1) * z p < W p) (a : |v p| ≤ 4 * G p) (b : |v p| ≤ D p) : far z W ((v ⊔ 0) ⊓ (4 : ℝ) • G) l p = max (v p) 0 := by
-    have low := max_le (le_abs_self (v p)) (abs_nonneg _); have : 0 ≤ z p := band.nonneg p
-    refine (min_eq_left (min_le_of_left_le (low.trans (b.trans ((top p).trans (max_le ?_ ?_)))))).trans (min_eq_left (low.trans a)) <;> dsimp
+    have low := max_le (le_abs_self (v p)) (abs_nonneg _); refine (min_eq_left (min_le_of_left_le (low.trans (b.trans ((top p).trans (max_le ?_ ?_)))))).trans (min_eq_left (low.trans a)) <;> dsimp
     · grw [← le_max_left]; nlinarith [l.cast_nonneg (α := ℝ)]
     · positivity
   refine ⟨fun l => X (far z W ((v ⊔ 0) ⊓ (4 : ℝ) • G) l) * Θ - X (far z W ((-v ⊔ 0) ⊓ (4 : ℝ) • G) l) * Θ, fun l => ⟨_, .sub (.of (by unfold far; divisor)) (.of (by unfold far; divisor)), fun p deep a => ?_⟩,

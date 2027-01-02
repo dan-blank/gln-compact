@@ -16,7 +16,6 @@ theorem lev_id : Lev id := ⟨monotone_id, 1, fun a => by simp⟩
 
 theorem level_clip (A : ℝ≥0) : Lev fun a => max (-A) (min A a) := by
   refine ⟨monotone_const.max (monotone_const.min monotone_id), A, fun a => ?_⟩
-  have hA : (0 : ℝ) ≤ A := A.2
   have bound : |max (-(A : ℝ)) (min A a)| ≤ A :=
     abs_le.2 ⟨le_max_left _ _, max_le (by linarith) (min_le_left _ _)⟩
   nlinarith [abs_nonneg a]
@@ -25,7 +24,6 @@ theorem lipschitz_clip (A : ℝ≥0) : LipschitzWith 1 fun a : ℝ => max (-(A :
   (LipschitzWith.id.const_min _).const_max _
 
 theorem sub_clip_sq (A : ℝ≥0) (a : ℝ) : (a - max (-(A : ℝ)) (min A a)) ^ 2 = max (|a| - A) 0 ^ 2 := by
-  have hA : (0 : ℝ) ≤ A := A.2
   rcases le_total a (-A) with h₁ | h₁
   · rw [min_eq_right (by linarith), max_eq_left h₁, abs_of_nonpos (by linarith), max_eq_left (by linarith)]
     ring

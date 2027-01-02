@@ -52,7 +52,7 @@ theorem main : AdelicAnalysis.St_bas → LocalZetaFunction.ScaledCharacterConduc
   obtain ⟨ν, hν⟩ := nu _ n J hJc
   have hJU : ∀ y ∈ J, Uni y := fun y hy => ((hJ y).1 hy).1
   have hUJ : U ≤ J := fun y hy => (hJ y).2 ⟨((hU y).1 hy).1, fun p s hps => (((hU y).1 hy).2 p s hps.ne).trans (t1.le.trans
-    (one_le_zpow₀ hq.le (mul_nonneg hr0 (by have : p.val < s.val := hps; omega))))⟩
+    (one_le_zpow₀ hq.le (mul_nonneg hr0 (by omega))))⟩
   obtain ⟨e, -, -, he⟩ := nuF k v n c t₁ J ν c0 t0 hJU hJc hν
   have hE := rootElement_aux_ne Bs (c := c) hCT hU hFc hν hJU fun x hx => hch.one x (hx.trans tρ.le)
   have e₁ : PrincipalSeriesWhittakerFunction v c F 1 = (q v : ℂ) ^ (r * dN n) * eN v c ν F (wl n) := (h₁ r hr1 J ν hJ hν).symm

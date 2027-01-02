@@ -61,8 +61,7 @@ theorem measurable_groupPairFactor_of_band (hW : W.Ax c) (hB : Big W c i) {m : �
   have hp' : B.rank b.1 ≤ c.R := (hb₁ 0 b hb').1.1
   have hps : B.rank (B.star a.1) ≤ c.R := by rw [(hW.a4.star _).2.1]; exact hp
   have hps' : B.rank (B.star b.1) ≤ c.R := by rw [(hW.a4.star _).2.1]; exact hp'
-  have := hB.ιpos; have := hB.ιy; have := hB.th; have := hB.ypos
-  have r : ∀ v, W.ι i ≤ a.2.re + (s v).re ∧ a.2.re + (s v).re ≤ 3 / 2 * W.ι i + c.y ∧
+  have := hB.ιpos; have := hB.ιy; have := hB.th; have r : ∀ v, W.ι i ≤ a.2.re + (s v).re ∧ a.2.re + (s v).re ≤ 3 / 2 * W.ι i + c.y ∧
       W.ι i ≤ b.2.re + (s₁ v).re ∧ b.2.re + (s₁ v).re ≤ 3 / 2 * W.ι i + c.y ∧ -(2 * c.y) ≤ (γ v).re := fun v => by
     obtain ⟨-, x1, x2⟩ := hb v a ha
     obtain ⟨-, x3, x4⟩ := hb₁ v b hb'
@@ -81,8 +80,7 @@ theorem measurable_groupPairFactor_of_band (hW : W.Ax c) (hB : Big W c i) {m : �
 
 theorem wt_meas (hW : W.Ax c) (hB : Big W c i) (hχ : Differentiable ℂ (W.χ c i)) {m : ℕ} (κ : Kind B) {s : V m → ℂ}
     (hs : Continuous s) (hb : ∀ v, MembersInShiftedBand W c i κ (s v)) : Measurable fun v => wt W c i (κ, s v) := by
-  have := hB.ιpos; have := hB.ιy; have := hB.th; have := hB.ypos
-  have hwx : ∀ a ∈ kindPointMembers (κ, 0), ∀ z : V m → ℂ, Continuous z → (∀ v, z v = a.2 + s v) →
+  have := hB.ιpos; have := hB.ιy; have := hB.th; have hwx : ∀ a ∈ kindPointMembers (κ, 0), ∀ z : V m → ℂ, Continuous z → (∀ v, z v = a.2 + s v) →
       Measurable fun v => W.ω i a.1 (z v) * W.χ c i (z v) := by
     intro a ha z hz hzv
     refine (comp_meas (hW.a5.ωhol i a.1 (hb 0 a ha).1.1) hz fun v => ?_).mul (hχ.continuous.comp hz).measurable

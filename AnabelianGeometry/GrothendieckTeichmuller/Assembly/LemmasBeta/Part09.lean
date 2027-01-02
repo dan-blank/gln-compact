@@ -10,7 +10,7 @@ theorem xi_ex {K : Type} [Field K] {d : ℕ} {f : K[X]} (D : ClosedPlaneData K d
   have zx : ∀ x : K, z - ι x ≠ 0 := fun x => by
     simpa using nz (X - C x) (X_sub_C_ne_zero _) (by rw [natDegree_X_sub_C]; omega)
   have cp : ∀ l : K × K[X], Continuous fun w : ℂ × ℂ => (w.1 - ι l.1) * (w.1 ^ d + w.2) - l.2.eval₂ ι w.1 :=
-    fun l => by have := continuous_polynomial_eval2_complex ι l.2; fun_prop
+    fun l => by fun_prop
   have f0 := eval_eq_sub_mul_pow_sub_eval (ι := ι) (X_sub_C_j0_mul_X_pow_sub_eq D) z
   rw [hz] at f0
   have e1 : ∀ᶠ w : ℂ × ℂ in 𝓝 (z, 0), ‖Z.fb D ι (w.1, w.1 ^ d + w.2)‖ < 1 :=
@@ -27,7 +27,7 @@ theorem xi_ex {K : Type} [Field K] {d : ℕ} {f : K[X]} (D : ClosedPlaneData K d
           linear_combination e + f0
   have e3 : ∀ᶠ w : ℂ × ℂ in 𝓝 (z, 0), ∀ h ∈ D.Gr, h ≠ X ^ d → ‖w.2‖ < ‖h.eval₂ ι w.1 - w.1 ^ d‖ :=
     (eventually_all_finset _).2 fun h hh => eventually_imp_distrib_left.2 fun hn =>
-      ContinuousAt.eventually_lt (by fun_prop) (by have := continuous_polynomial_eval2_complex ι h; fun_prop) (by
+      ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) (by
         simpa using nz (h - X ^ d) (sub_ne_zero.2 hn)
           ((natDegree_sub_le _ _).trans (max_le (D.deg.1 _ hh) (by simp))))
   obtain ⟨r, r0, hr⟩ := Metric.nhds_basis_closedBall.eventually_iff.1 ((e1.and e2).and e3)
@@ -86,7 +86,6 @@ theorem xiClauseSix_holds : Z.xiClauseSix := fun L wr K _ ι d f h1 h2 h3 h4 h5 
     wn _ u0 cu (fun t => by rw [hb, (hf t).2]; ring) fun s => (hs s).1.2,
     ρ * (‖φ z‖ / 2) / (‖z - δ0‖ + ρ), by have := hρ.1; positivity, fun γ h01 hγ => ?_⟩
   have cb : Continuous (Z.fb D ι) := by
-    have := continuous_polynomial_eval2_complex ι D.j0.1.2
     unfold Z.fb; fun_prop
   obtain ⟨θ, a, b⟩ := wr ⟨fun s => Z.fb D ι (γ s), by fun_prop⟩ (ρ * φ z) 1 (congrArg (Z.fb D ι) h01)
     fun s => by

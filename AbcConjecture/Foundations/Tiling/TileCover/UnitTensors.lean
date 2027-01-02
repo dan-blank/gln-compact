@@ -21,7 +21,6 @@ theorem ex_unit_le {V : Type} [Fintype V] [DecidableEq V] (M : Type) [Fintype M]
     (hG : 0 < G) {v : ℝ} (hv : V1 y ≤ v) : (WeightedPlacedTensor.unit M y).ex F G ≤ Real.exp (v * Real.log (Fintype.card M) / G) := by
   refine (ex_le_exp F _).trans ?_
   rw [WeightedPlacedTensor.value_unit_eq_V1_mul_log_card]
-  have := Real.log_natCast_nonneg (Fintype.card M)
   gcongr
 
 theorem ex_shift (a : WeightedPlacedTensor) (c : E2) : (a.shift c).ex F G = a.ex F G := by

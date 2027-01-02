@@ -62,7 +62,6 @@ theorem torusC : TorusC := by
   set ρ : Fin n → ℤ := fun i => (n : ℤ) - i.val with hρd
   have hρ : ∀ i, 0 < ρ i := fun i => by simp only [hρd]; have := i.isLt; omega
   obtain ⟨r, hr⟩ := hev
-  have hr1 : 1 ≤ r := by omega
   have hrn : r ≤ n := by omega
   set i₀ : Fin n := ⟨n - r, by omega⟩ with hi₀
   have hρi₀ : ρ i₀ = r := by simp only [hρd, hi₀]; push_cast [Nat.cast_sub hrn]; ring

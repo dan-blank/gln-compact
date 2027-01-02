@@ -53,7 +53,6 @@ theorem frobenius_valuation_add_pow_sub_pow_sub_pow_le (x y : N) : w ((x + y) ^ 
   have hp := (Fact.out : p.Prime)
   by_cases hx : x = 0
   · simp [hx, hp.ne_zero]
-  have x0 : 0 < w x := w.pos_iff.2 hx
   have m : y / x ∈ w.integer := by
     show w (y / x) ≤ 1
     rw [map_div₀]; exact div_le_one_of_le₀ h zero_le

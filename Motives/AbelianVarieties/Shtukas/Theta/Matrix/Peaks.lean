@@ -173,7 +173,6 @@ theorem MatrixConditionReduction.peaks {W : HeightedPlaceSystem} {A Ω : Type} [
     simp only [Pi.inv_apply, X₀, X, Fintype.card_fin]
     generalize (D : ℝ) ^ 2 = k at h pos
     convert div_le_div_of_nonneg_right h (sq_nonneg k) using 1 <;> field_simp
-  have X0 := X.dim_nonneg 𝒰
   have sub : X₀.dim 𝒰 ≤ X.dim 𝒰 := le_of_tendsto_of_tendsto' (X₀.tendsto_dim 𝒰) (X.tendsto_dim 𝒰) fun D => by
     gcongr; exact (Fintype.card_fin _).trans_le (m D).is_le
   rw [hx] at most main

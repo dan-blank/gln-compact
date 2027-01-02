@@ -22,7 +22,6 @@ theorem le_addValuation_one_add_pow_sub_terms (p : ℕ) [hp : Fact p.Prime] (hvp
   have hi' := Finset.mem_range.mp hi
   have hc : (1 : WithTop ℝ) ≤ v (((q + 2).choose (i + 2) : ℕ) : N) := by
     rw [← hq]; exact choose_val v p hvp (by omega) (by omega)
-  have ht0 : 0 ≤ v t := le_trans (by exact_mod_cast hβ) ht
   have h2 : ((β + β : ℝ) : WithTop ℝ) ≤ v (t ^ (i + 2)) := by
     rw [pow_succ]
     exact coe_add_le_addValuation_mul v (le_addValuation_pow_of_nonneg v hβ ht (by omega)) ht

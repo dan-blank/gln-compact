@@ -95,7 +95,6 @@ theorem Base.two {v : WildPrime F} (t : v ∈ 𝔠.tie) : n = 2 * (n / 2) + 1 :=
 theorem Base.sec_aux {v : WildPrime F} {i : Fin (n + 1)} (t : v ∈ 𝔠.tie) (hi : n / 2 < i.1) :
     ∃ i' : Fin (n / 2 + 1), (sh 0 i' : Fin (n + 1)) = lo i ∧ (sh (n / 2 + 1) i' : Fin (n + 1)) = i := by
   have := H.two t
-  have := i.2
   refine ⟨⟨i.1 - (n / 2 + 1), by omega⟩, ?_, ?_⟩ <;> apply Fin.ext <;> simp only [sh, Fin.ofNat, lo_val]
   · exact Nat.mod_eq_of_lt (by omega) |>.trans (by omega)
   · exact (Nat.mod_eq_of_lt (by omega)).trans (by omega)

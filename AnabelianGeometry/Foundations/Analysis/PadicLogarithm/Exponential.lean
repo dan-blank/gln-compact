@@ -74,7 +74,6 @@ theorem lipschitz_norm_padicLogarithm_sub_id_sub_le [CompleteSpace K] (h1 : ‖(
     have key : ((k + 1 + 1 : ℕ) : ℝ) * ρ ^ (k + 1) ≤ 1 / l := by
       rw [hρ, inv_pow, ← pow_mul]
       rw [show 2 * (k + 1) = (2 * k + 1) + 1 by ring, pow_succ]
-      have hpos : (0:ℝ) < (l : ℝ) ^ (2 * k + 1) := by positivity
       rw [show ((k + 1 + 1 : ℕ) : ℝ) = ((k + 2 : ℕ) : ℝ) by push_cast; ring]
       rw [← div_eq_mul_inv, div_le_div_iff₀ (by positivity) hl0]
       nlinarith

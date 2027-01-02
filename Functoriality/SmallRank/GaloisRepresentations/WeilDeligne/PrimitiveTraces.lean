@@ -354,8 +354,6 @@ theorem EquivariantJordanDecomposition.sl2 [CharZero E] {N : End E V} {P : ℕ �
     fun j i p hp => hf j i ⟨p, hp⟩
   have hN : ∀ i v, N ((N ^ i) v) = (N ^ (i + 1)) v := fun i v => by rw [pow_succ']; rfl
   obtain ⟨c, c1, c2, c3⟩ := J.comp hn
-  have k1 : ∀ (x : EquivariantJordanDecomposition.JordanBlockIndex n), ∀ p ∈ P x.1, EquivariantJordanDecomposition.ι N P x.1 x.2 (c x ((N ^ (x.2 : ℕ)) p)) = (N ^ (x.2 : ℕ)) p :=
-    fun x p hp => congrArg (EquivariantJordanDecomposition.ι N P x.1 x.2) congr($(c1 x) ⟨p, hp⟩)
   have k2 : ∀ (x y : EquivariantJordanDecomposition.JordanBlockIndex n), x ≠ y → ∀ p ∈ P y.1, c x ((N ^ (y.2 : ℕ)) p) = 0 :=
     fun x y hxy p hp => congr($(c2 x y hxy) ⟨p, hp⟩)
   have G : Gr h (fun x : EquivariantJordanDecomposition.JordanBlockIndex n => 2 * (x.2 : ℕ) - (x.1 : ℕ)) fun x => EquivariantJordanDecomposition.ι N P x.1 x.2 ∘ₗ c x := by

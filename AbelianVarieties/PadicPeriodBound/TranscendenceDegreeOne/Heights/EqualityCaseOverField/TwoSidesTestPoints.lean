@@ -69,7 +69,6 @@ theorem exists_tiling_of_much_smaller_side {V : Type} [Fintype V] [DecidableEq V
       have w : (0 : ℝ) < (a.e j u * (a'.e j u / a.e j u) : ℕ) := Nat.cast_pos.2 (mul_pos (a.pos j u) o)
     · exact (one_le_div w).2 (Nat.cast_le.2 (Nat.mul_div_le _ _))
     · have : (a'.e j u : ℝ) ≤ (a.e j u * (a'.e j u / a.e j u + 1) : ℕ) := Nat.cast_le.2 (Nat.lt_mul_div_succ _ (a.pos j u)).le
-      have o' : (0 : ℝ) < (a'.e j u / a.e j u : ℕ) := Nat.cast_pos.2 o
       rw [div_le_iff₀ w]; refine this.trans_eq ?_
       simp only [Pi.inv_apply, Function.comp, Nat.cast_mul, Nat.cast_succ]; field_simp).sub_const 1
   rw [Finset.prod_const_one, sub_self] at q

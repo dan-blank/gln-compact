@@ -45,8 +45,6 @@ theorem dualPos_of_le (hR : R.Unstable) (hP : P.Unstable) (h : Compat P R) {θ �
     memberInner_smul_fst] at htri
   push_cast at htri
   have habs : |(2 : ℝ) - θ * (p + 1)| ≤ 2 * σ - 2 + θ * (p - 1) := by
-    have h₁' : (θ : ℝ) ≤ σ := h₁
-    have h₂' : (2 : ℝ) ≤ σ + p * θ := by exact_mod_cast h₂
     rw [abs_le]
     constructor <;> linarith
   have h₃ := mul_le_mul_of_nonneg_right habs hr
@@ -77,7 +75,6 @@ theorem NW_le_add_quadratic {ε θ σ t : ℝ≥0} (hR : R.Unstable) (h : Compat
   have hYP : Compat Y P := hY.compat (compatible_smul_left P.compatible_self _) (compatible_smul_left h.symm _)
   have hYR : Compat Y R := hY.compat (compatible_smul_left h _) (compatible_smul_left R.compatible_self _)
   have ht' : (t : ℝ) = 1 - ε * σ := by
-    have : (ε : ℝ) * σ + t = 1 := by exact_mod_cast ht
     linarith
   have e : ∀ Z, Compat P Z → Compat R Z → ipL Y Z = ε * θ * ipL P Z + (1 - ε * σ) * ipL R Z := fun Z hP hR => by
     rw [hY.ipL (compatible_smul_left hP _) (compatible_smul_left hR _), memberInner_smul_fst, memberInner_smul_fst, ht', NNReal.coe_mul]
@@ -127,7 +124,6 @@ theorem exists_larger (hR : R.Unstable) (hP : P.Unstable) (h : Compat P R) (sat 
   have h0 : θ ≠ 0 := by rintro rfl; simp at hθ
   have h2 : 2 - p * θ < 1 := by
     rw [← NNReal.coe_lt_coe, NNReal.coe_sub_def, max_lt_iff]
-    have : (1 : ℝ) < p * θ := by exact_mod_cast hθ
     exact ⟨by push_cast; linarith, by simp⟩
   obtain ⟨σ, hσ, hσ'⟩ := exists_nnrat_btwn (max_lt hθ' h2)
   rw [max_lt_iff] at hσ

@@ -26,7 +26,6 @@ theorem contract_swap {n : ℕ} (h : Fin (n + 1) → G) (j : Fin n) :
       Fin.contractNth (Fin.castSucc j) (· * ·) h := by
   funext k
   simp only [Fin.contractNth, Function.comp_apply, Fin.val_castSucc]
-  have h1 : j.castSucc ≠ j.succ := by simp [Fin.ext_iff]
   split_ifs with ha hb
   · rw [swap_apply_of_ne_of_ne] <;> simp [Fin.ext_iff] <;> omega
   · have e1 : k.castSucc = j.castSucc := Fin.ext (by simp [hb])

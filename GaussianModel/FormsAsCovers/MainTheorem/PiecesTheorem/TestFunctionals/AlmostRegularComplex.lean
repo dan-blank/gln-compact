@@ -50,8 +50,7 @@ set_option maxHeartbeats 600000 in
 theorem IsNear.narrow (k : IsNear κ h K M Q η) (w : IsWindow A h a b N C σ) (small : κ.Small A ((2 * C)⁻¹ • h)) (le : N ≤ K) : ∃ E X Y : 𝔸.Mod R,
     IsNear κ h K M E ((1 + 4 * cost r K * C ^ 2) * η) ∧ σ.Between (-(1 / 5)) (1 / 5) E ∧ (∀ ⦃t⦄, κ.IsAdditive h t → t Q = t X + t E + t Y) ∧
       size h X + size h Y ≤ 2 * C ^ 2 * η ∧ ∀ F ∈ [E, X, Y], κ.Has h F ∧ ∀ θ ∈ Set.Icc 0 1, κ.gauge h θ F ≤ (4 * C) ^ 2 * κ.gauge h θ Q := by
-  have one := w.one_le; have := cost_twist_constant_pos r K; have nef := w.ample.nef; have := pi_gt_three
-  have c := σ.cuts (1 / 5) Q; have c' := σ.cuts (-(1 / 5)) (σ.lo (1 / 5) Q)
+  have one := w.one_le; have := cost_twist_constant_pos r K; have nef := w.ample.nef; have c := σ.cuts (1 / 5) Q; have c' := σ.cuts (-(1 / 5)) (σ.lo (1 / 5) Q)
   obtain ⟨hL, hY⟩ := w.has_cut small c k.has
   obtain ⟨hX, hE⟩ := w.has_cut small c' hL
   obtain ⟨uL, uY⟩ := w.under_cut (κ := κ) (η := (κ.gauge h · Q)) c.isExt c.below.mono c.above fun _ _ => le_rfl

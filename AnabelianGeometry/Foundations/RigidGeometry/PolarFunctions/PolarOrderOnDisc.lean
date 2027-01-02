@@ -46,7 +46,6 @@ theorem hasPolarOrderLe_one : HasPolarOrderLe L j (1 : K) 0 := by
   intro n hn; rw [UnitCoefficientShift.co_one, if_neg (by omega)]
 
 theorem hasPolarOrderLe_mul {x y : K} {a b : ℕ} (hx : HasPolarOrderLe L j x a) (hy : HasPolarOrderLe L j y b) : HasPolarOrderLe L j (x * y) (a + b) := by
-  have := PolarOrderBound.pol_mul (L := L) (x := x) (y := y) (a := a) (c := b)
   intro n hn
   have h := L.mu x y j n
   have e : (fun i : ℤ => L.co x j i * L.co y j (n - i)) = fun _ => 0 := by

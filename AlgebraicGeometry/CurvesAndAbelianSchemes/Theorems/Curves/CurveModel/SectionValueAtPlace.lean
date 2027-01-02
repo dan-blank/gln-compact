@@ -86,8 +86,6 @@ theorem appLE_constSec (M : CurveModel K L) (c : K) (U : M.C.Opens)
     rw [z.2]
     rw [Scheme.Hom.appLE]
     simp
-  have : (z.1 ≫ M.toBase).appLE ⊤ ⊤ (show (⊤ : (Spec (CommRingCat.of K)).Opens) ≤ (z.1 ≫ M.toBase) ⁻¹ᵁ ⊤ from le_top) =
-      (z.1 ≫ M.toBase).appLE ⊤ ⊤ le_top := rfl
   rw [h]
   rfl
 

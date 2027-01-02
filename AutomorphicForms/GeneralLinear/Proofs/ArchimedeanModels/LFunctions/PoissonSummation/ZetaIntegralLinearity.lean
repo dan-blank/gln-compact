@@ -18,7 +18,6 @@ theorem side (ziB : WeightedSupNormZetaIntegralBound) (μ : Measure 𝕜) (hμ :
   obtain ⟨P, C, h⟩ := ziB 𝕜 μ ι n σ hμ hσ
   have hW := (h (InversePowerWeight P) (fun _ => 1) (fun _ => 1) 1 (wt_cont P) continuous_const (wt_bd P) (fun _ => by simp) (σ : ℂ) (by simp)).1
   set Cw := ∫ X, ‖ZIi (InversePowerWeight P) (fun _ => 1) (σ : ℂ) X‖ ∂Measure.pi fun _ : ι => muM μ n n with hCw
-  have hCw0 : 0 ≤ Cw := integral_nonneg fun _ => norm_nonneg _
   have hK0 : 0 ≤ K := (norm_nonneg _).trans (hK 1)
   choose Cd hCd using fun i => dI i P
   set B := 1 + ∑ i, |Cd i| with hBdef

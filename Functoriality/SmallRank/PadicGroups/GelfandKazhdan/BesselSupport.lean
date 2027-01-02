@@ -18,7 +18,6 @@ theorem run (h : ∀ a b : Fin m, (b : ℕ) = a + 1 → π a < π b → (π b : 
     let a' : Fin m := ⟨a + 1, by omega⟩
     have ea : (a' : ℕ) = a + 1 := rfl
     have ne : ∀ z : Fin m, (z : ℕ) ≠ a → (π z : ℕ) ≠ π a := fun z hz q => hz (congrArg _ (π.injective (Fin.ext q)))
-    have l : (π a : ℕ) ≤ π b := l
     have := ne b (by omega)
     have := ne a' (by omega)
     rcases lt_or_ge (π a) (π a') with q | q
@@ -27,8 +26,7 @@ theorem run (h : ∀ a b : Fin m, (b : ℕ) = a + 1 → π a < π b → (π b : 
       · simp
       · obtain ⟨r1, r2⟩ := ih a' b (by omega) (by show (π a' : ℕ) ≤ π b; omega) c x y
         exact ⟨by omega, r2.trans q2.symm⟩
-    · have q : (π a' : ℕ) ≤ π a := q
-      have r := ih a' b (by omega) (by show (π a' : ℕ) ≤ π b; omega)
+    · have r := ih a' b (by omega) (by show (π a' : ℕ) ≤ π b; omega)
       have r1 := (r b (by show (a' : ℕ) ≤ b; omega) le_rfl).1
       let z : Fin m := ⟨a + 1 + (π a - π a'), by omega⟩
       have ez : (z : ℕ) = a + 1 + (π a - π a') := rfl
@@ -37,7 +35,7 @@ theorem run (h : ∀ a b : Fin m, (b : ℕ) = a + 1 → π a < π b → (π b : 
 theorem mirror (h : ∀ a b : Fin m, (b : ℕ) = a + 1 → π a < π b → (π b : ℕ) = π a + 1 ∧ e a = e b) (a : Fin m) :
     π (π a).rev = a.rev ∧ e (π a).rev = e a := by
   have R : ∀ a b : Fin m, a ≤ b → π a ≤ π b → ∀ c, a ≤ c → c ≤ b → (π c : ℕ) + a = π a + c ∧ e c = e a :=
-    fun a b l => run h (b - a) a b (by have : (a : ℕ) ≤ b := l; omega)
+    fun a b l => run h (b - a) a b (by omega)
   obtain ⟨s, s1, s2⟩ := (univ.filter fun b => b ≤ a ∧ π b ≤ π a).exists_min_image id ⟨a, by simp⟩
   obtain ⟨t, t1, t2⟩ := (univ.filter fun b => a ≤ b ∧ π a ≤ π b).exists_max_image id ⟨a, by simp⟩
   simp only [mem_filter, mem_univ, true_and, id] at s1 s2 t1 t2
@@ -57,14 +55,9 @@ theorem mirror (h : ∀ a b : Fin m, (b : ℕ) = a + 1 → π a < π b → (π b
       rcases lt_or_ge b s with q | q
       · exact q.not_ge (s2 b ⟨q.le.trans s1.1, hy.le.trans s1.2⟩)
       · have := (r b q k).1
-        have : (s : ℕ) ≤ b := q
-        have : (π b : ℕ) < π s := hy
         omega
   rw [Fin.card_Iio, Fin.card_Ioi] at c
   have r1 := r a s1.1 t1.1
-  have : (s : ℕ) ≤ a := s1.1
-  have : (a : ℕ) ≤ t := t1.1
-  have := t.2
   have ev : ((π a).rev : ℕ) = m - (π a + 1) := Fin.val_rev _
   have r2 := r (π a).rev (by show (s : ℕ) ≤ _; omega) (by show _ ≤ (t : ℕ); omega)
   exact ⟨Fin.ext (by rw [Fin.val_rev]; omega), r2.2.trans r1.2.symm⟩

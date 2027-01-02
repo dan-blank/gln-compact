@@ -44,16 +44,13 @@ open ArtinGalois.AutomorphicHeckeAnalysis
 
 theorem unmatchedResidueSmall_holds : UnmatchedResidueSmall := by
   intro m k₀ E p κ' σ κ A X ρ rk Ψ μ hX hρ hA hrk hκ'σ hσκ hsep hre hbd hvan hc hQ
-  have hX0 : 0 < X := by linarith
   set D : ℝ := max 1 ρ⁻¹ with hD
-  have hD0 : 0 ≤ D := le_trans zero_le_one (le_max_left _ _)
   have hdpos : 0 < min 1 ρ := lt_min one_pos hρ
   have hDm : D = (min 1 ρ)⁻¹ := by
     rcases le_total 1 ρ with h | h
     · rw [min_eq_left h, inv_one, hD, max_eq_left (inv_le_one_of_one_le₀ h)]
     · rw [min_eq_right h, hD, max_eq_right ((one_le_inv₀ hρ).2 h)]
   set Ee : ℝ := (∑ a, rk a) * σ - (σ - κ') with hEe
-  have hXE : 0 ≤ X ^ Ee := Real.rpow_nonneg hX0.le _
   have hRHS : 0 ≤ (4 * Real.pi) ^ m * D ^ (m * k₀) * A * X ^ Ee := by positivity
   let u : ({a // μ a = none} → ℝ) → Fin m → ℂ := fun t a =>
     if h : μ a = none then (κ' : ℂ) + t ⟨a, h⟩ * I else p ((μ a).get (Option.ne_none_iff_isSome.1 h))
@@ -129,7 +126,6 @@ theorem unmatchedResidueSmall_holds : UnmatchedResidueSmall := by
       rw [norm_div, div_le_iff₀ hdp]
       have hΨ := hbd (u t) (hstrip t)
       have hXe : X ^ (∑ a, rk a * (u t a).re) ≤ X ^ Ee := Real.rpow_le_rpow_of_exponent_le hX (hexp t)
-      have hP : 0 ≤ ∏ f : {a // μ a = none}, (1 + (t f) ^ 2)⁻¹ := Finset.prod_nonneg fun _ _ => by positivity
       have hΨ' : ‖Ψ (u t)‖ ≤ A * X ^ Ee * ∏ f : {a // μ a = none}, (1 + (t f) ^ 2)⁻¹ :=
         hΨ.trans (mul_le_mul (mul_le_mul_of_nonneg_left hXe hA) (hIm t) (Finset.prod_nonneg fun _ _ => by positivity)
           (by positivity))

@@ -758,8 +758,6 @@ theorem inv_near (hD : T.DeRhamRingEmbedding p A) (κ : ℕ) (hκ : 0 < κ) (m :
     { PrimeXiPowerSubgroup hD κ 0 with
       mul_mem' := fun a b => by simpa using mul_mem_deRhamLattice hD a b
       one_mem' := ⟨1, 0, by simp⟩ }
-  have hS : ∀ i j, (1 + X) i j ∈ S := fun i j => add_mem (by
-    rw [Matrix.one_apply]; split_ifs; exacts [S.one_mem, S.zero_mem]) (GD_le_GD_of_le_of_le hD le_rfl (by omega) (hX i j))
   let I : Ideal S :=
     { carrier := {x | x.1 ∈ PrimeXiPowerSubgroup hD κ 1}
       add_mem' := fun a b => (PrimeXiPowerSubgroup hD κ 1).add_mem a b
@@ -901,7 +899,6 @@ theorem Dat.near (δ : Dat lam o) (hA : Coef p A) (hM : T.AmaxCoefficientPropert
   have UP : U * (r⁻¹.val • P') = (1 : BmaxPlusWithCoefficients p A) • tB p A ^ h • δ.P := by
     apply smul_cancel nz
     rw [one_smul, ← UW, hP', Matrix.mul_smul, Matrix.mul_smul, smul_smul, Units.mul_inv_cancel_right]
-  have comm : U * U.adjugate = U.det • 1 := Matrix.mul_adjugate U
   refine ⟨⟨r⁻¹.val • P', δ.Q * U, δ.c + h, canc _ _ ?_, δ.A0, ?_, δ.sm, w * δ.γ,
     Units.map (algebraMap (BdRPlusWithCoefficients p A) _).toMonoidHom (u ^ h) * L'⁻¹, ?_⟩, rfl, hγ'⟩
   · rw [← Matrix.mul_assoc, UP, one_smul, Matrix.smul_mul, ← Matrix.mul_assoc, δ.PQ]

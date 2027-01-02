@@ -14,7 +14,6 @@ theorem hat_of_test {f : Addr n → ℂ} (e : ∀ u, f (shift u) = t • φ u) (
   exact congrArg _ (funext fun u => by simp [e, conj_psi]; ring)
 
 theorem mass_ripple_le (ψ : Profile (Addr n)) (f h θ ξ) : |(((PhaseProfile.ripple ψ f h).turn θ).profileAtFrequency ξ).mass - ψ.mass| ≤ ‖Twisted.hat f ξ‖ := by
-  have := continuousCircleCharacter ξ
   have i : Integrable fun u => f u * conj (wave ξ u * θ : ℂ) := ψ.integrable.mono' (Continuous.aestronglyMeasurable (by fun_prop)) (.of_forall (by simpa))
   simp only [Divisor.mass_eq_integral, PhaseProfile.frequency_apply, PhaseProfile.turn_apply, PhaseProfile.ripple_apply, Circle.coe_mul, ← RCLike.re_to_complex]
   grw [integral_add ψ.integrable i.re, add_sub_cancel_left, integral_re i, RCLike.abs_re_le_norm]
@@ -51,7 +50,6 @@ theorem isTight (pair : IsPair K φ κ ν ε) {p : I → ℝ} {A : I → Profile
     simp only [smul_eq_mul, ← mul_assoc, mul_right_comm (p _) _⁻¹, ← Finset.sum_mul, h₁, h.β_eq, h.mass]
     exact congrArg _ (funext fun u => by field_simp)
   have cont (i) : Continuous fun g => embed (sample κ ν ξ (θ i) g) := by
-    have := continuousCircleCharacter ξ
     simp only [sample, map_smul]; exact .fun_smul (by fun_prop) ((continuous_embed κ).comp shift.symm.continuous)
   obtain ⟨d, c, small, k⟩ := pair.near
   refine ⟨by simpa [avg, Divisor.mass_eq_integral, w0.ne'] using real 1 continuous_const, cont, le_of_eq_of_le (congrArg (‖· - embed φ'‖) ?_) near, _,

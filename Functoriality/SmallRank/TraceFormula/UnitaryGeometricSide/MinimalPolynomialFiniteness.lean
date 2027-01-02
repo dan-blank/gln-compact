@@ -364,7 +364,6 @@ theorem proj (hS : UnitaryBaseChange.TwistedSetting A g S w s₀ t) (hN : 0 < N)
 theorem dsc_Tf_of_injective (hS : UnitaryBaseChange.TwistedSetting A g S w s₀ t) (hN : 0 < N) (hinj : Function.Injective (UnitaryBaseChange.rat (E := E) (𝔅 := 𝔅)))
     (b : 𝔅ˣ) (hX : IsCompact {x | (S.θ x)⁻¹ * (s₀⁻¹ * gk A b 0) * x ∈ ({s₀⁻¹ * gk A b 0} : Set A.ArchimedeanGLProduct)}) :
     UnitaryBaseChange.Ct.MeetsCompactsFinitely ((UnitaryBaseChange.twC b).map (UnitaryBaseChange.rat (E := E))) := fun Q hQ => by
-  set T := stab g.Γ g.θ.toMonoidHom (g.e.symm (gk A b 0, UnitaryBaseChange.rat b))
   let Q' := g.e.symm '' ({x | (S.θ x)⁻¹ * (s₀⁻¹ * gk A b 0) * x ∈ ({s₀⁻¹ * gk A b 0} : Set A.ArchimedeanGLProduct)} ×ˢ Q)
   have hQ' : IsCompact Q' := (hX.prod hQ).image g.e.symm.continuous
   refine ((twisted_stabilizer_discrete (g := g) (g.e.symm (gk A b 0, UnitaryBaseChange.rat b)) Q' hQ').image fun x => (g.e x).2).subset ?_
@@ -924,8 +923,6 @@ theorem disj (hS : UnitaryBaseChange.TwistedSetting A g S w s₀ t) (hN : 0 < N)
   have e4 : (sc N) ^ (((j : ℕ) : ℤ) + 2 * n - ((j' : ℕ) : ℤ)) = 1 := by
     rw [_root_.zpow_sub, e3, mul_inv_cancel]
   have := sc_pow_eq_one hN e4
-  have hj := j.2
-  have hj' := j'.2
   ext; omega
 theorem cover (hS : UnitaryBaseChange.TwistedSetting A g S w s₀ t) (hinj : Function.Injective (UnitaryBaseChange.rat (E := E) (𝔅 := 𝔅)))
     {φ : UnitaryBaseChange.FiniteAdelicUnits₃ E 𝔅 → ℂ} {Φ : A.ArchimedeanGLProduct → Matrix (Finset ι) (Finset ι) ℝ} {V : Set A.ArchimedeanGLProduct}
@@ -959,7 +956,6 @@ theorem cover (hS : UnitaryBaseChange.TwistedSetting A g S w s₀ t) (hinj : Fun
         rw [star_mul, ← UnitaryBaseChange.Ct.rat_star]; simp only [map_mul]; group
       rw [this, ← hc]; exact subset_tsupport _ hB⟩
   have h0 := Int.emod_nonneg m (by norm_num : (2 : ℤ) ≠ 0)
-  have h1 := Int.emod_lt_of_pos m (by norm_num : (0 : ℤ) < 2)
   refine ⟨(⟨q, hq⟩, ⟨(m % 2).toNat, by omega⟩), g.e.symm (gk A c (m / 2), UnitaryBaseChange.rat c), mem_gam hS c _, ?_⟩
   apply g.e.injective
   unfold rep

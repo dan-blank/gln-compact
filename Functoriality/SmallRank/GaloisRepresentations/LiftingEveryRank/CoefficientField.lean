@@ -64,7 +64,6 @@ theorem iharaAvoidanceParahoricEveryRank_of_tameGal (hPA : RankTwoModularityLift
   have fK : FiniteDimensional ℚ K := hk.bf.fd.1.fd
   obtain ⟨T, hYT, hTr, hCov, hTm⟩ := th2.exists_representatives_cover_ell fK hY.dv Y.T
     (fun P hP => ⟨hY.reps.1 P hP, .inl (T_U hP)⟩) hY.reps.2
-  have hCov' : Cov l K T (∅ ∪ Y.U K) := by rwa [Set.empty_union]
   have hTm' : ∀ P ∈ T, P.IsMaximal ∧ (P ∈ (∅ : Set (Ideal Zb)) ∪ Y.U K ∨ (l : Zb) ∈ P) := by
     rwa [Set.empty_union]
   have hne : T.Nonempty := by

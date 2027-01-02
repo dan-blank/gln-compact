@@ -24,7 +24,6 @@ theorem isDivOf_red_scaled {i : Fin M.n} {h : F} {c' : Ω} {Es : HDiv κ (M.Fb i
   obtain ⟨hym, hyv⟩ := mem_and_valuation_eq_one_of_red_ne_zero₂ M hd.1
   have hc' : c' ≠ 0 := by
     rintro rfl; rw [map_zero, zero_mul, map_zero] at hyv; exact zero_ne_one hyv
-  have hy0 : algebraMap Ω F c' * h ≠ 0 := by intro h0; rw [h0, map_zero] at hyv; exact zero_ne_one hyv
   have hcF : algebraMap Ω F c' ≠ 0 := (_root_.map_ne_zero _).2 hc'
   set u := d / c' with hu
   have hz : algebraMap Ω F d * h = algebraMap Ω F u * (algebraMap Ω F c' * h) := by

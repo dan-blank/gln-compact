@@ -24,8 +24,6 @@ theorem cred_round (q m : ℕ) (hq : 0 < q) (A0 X : Mat ℝ g) (hX : Xᵀ = X) :
     set z := (m * A0 i j - (if i = j then (1 : ℝ) else 0)) / q with hz
     have h1 := Int.floor_le z
     have h2 := Int.lt_floor_add_one z
-    have hqz : (q : ℝ) * z = m * A0 i j - (if i = j then (1 : ℝ) else 0) := by
-      rw [hz]; field_simp
     have e : ((Matrix.of fun i j => (q : ℤ) * ⌊(m * A0 i j - (if i = j then 1 else 0)) / q⌋ +
         (if i = j then 1 else 0) : Mat ℤ g) i j : ℝ) - m * A0 i j = q * ((⌊z⌋ : ℝ) - z) := by
       simp only [Matrix.of_apply]

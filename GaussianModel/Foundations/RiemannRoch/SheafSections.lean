@@ -152,7 +152,6 @@ theorem sections_strict (s : Ω.Λ.Strict Y) (o : On Ω.Sᶜ Y) : Ω.sections k 
 theorem generation (f : Mat ι κ) (d : images Ω.Resolved F) (l : w ≤ w') (l' : w' ≤ k) :
     (w' - w) * rk ((sat F).map f) - H1 ⊥ F w ≤ exc ((Ω.sections k F ⊓ (Ω.T k w').left ι).map (f.right (Fin k))) ((Ω.T k w).left κ) := by
   have o := (sat_of_images d).1
-  have m : (Ω.T k w).left ι ≤ (Ω.T k w').left ι := left_mono (Ω.T_mono k l)
   have e := Γ_inf_Δ (f := f) o (l.trans l')
   have s := sections_le_Γ (k := k) o
   have a := (excess_mono₃ (a := Ω.sections k F ⊓ (Ω.T k w').left ι ⊓ ((Ω.T k w).left κ).comap (f.right (Fin k))) (by order) le_rfl).trans

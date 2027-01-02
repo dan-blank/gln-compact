@@ -204,7 +204,6 @@ theorem rho_spec {n : ℕ} {H : Subgroup (PadicHodge.Γ p)} {V : LRep p n} (hV :
     exact c.trans (max_le (a.trans UnramifiedQuadraticCyclotomic.p_lt.le) b)
   let M : ∀ x ∈ H, Matrix (Fin n) (Fin n) (PadicHodge.OE E) := fun x hx =>
     Matrix.of fun i j => ⟨(V x).val i j, hval x hx i j, (hle x hx i j)⟩
-  have hM : ∀ x hx, (M x hx).map Subtype.val = (V x).val := fun x hx => rfl
   have h1' : V 1 = 1 := by
     have := hV.2.1 1 H.one_mem 1 H.one_mem
     rw [one_mul] at this

@@ -61,7 +61,6 @@ theorem Almost.step (h : Almost M θ ω) (hp : ∀ y g, 4 * M.κ * ‖y - M g‖
   have h₃ a b : ‖M (ω a b) - M (p (y a b))‖ ≤ 2 * θ := by
     grw [norm_sub_le_norm_sub_add_norm_sub _ (y a b), near a b (ω a b), norm_sub_rev, h₂, two_mul]
   have h₄ a b v : ‖via M ω a b v - M (p (y a b))‖ ≤ 3 * θ := by grw [norm_sub_le_norm_sub_add_norm_sub _ (M (ω a b)), h₁, h₃]; linarith
-  have θ0 := (norm_nonneg _).trans (h₂ 0 0)
   have h₅ a b : ‖y a b - M (p (y a b))‖ ≤ 9 * M.κ * θ ^ 2 := by
     set n := y a b - M (p (y a b))
     have := norm_le_of_avg (x := fun v => ⟪n, via M ω a b v⟫) (c := ⟪n, M (p (y a b))⟫) (r := M.κ * ‖n‖ * (3 * θ) ^ 2)

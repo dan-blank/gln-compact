@@ -73,7 +73,6 @@ theorem exists_exchange {W : Finset ℕ} {x : ℕ} (pos : 0 < x) (le : x ≤ #W)
     grind
   have ne := powersetCard_nonempty.2 le
   have W₀ := pos.trans_le le
-  have S₀ := ne.card_pos
   have sum (f : Finset ℕ → ℕ → ℝ) : ∑ s ∈ W.powersetCard x, f s #s = ∑ s ∈ W.powersetCard x, f s x :=
     sum_congr rfl fun s h => by rw [(mem_powersetCard.1 h).2]
   have e : ∑ t ∈ Ω, r' (σ t).1 t.2.1 = ∑ t ∈ Ω, r' t.1 t.2.2 := sum_nbij' σ σ mem mem (fun t _ => inv t) (fun t _ => inv t) fun _ _ => rfl

@@ -10,8 +10,6 @@ theorem cliffordRegularForms_holds : CliffordGenusBound := by
   obtain ⟨r, rfl⟩ : ∃ r, m = r + 1 := ⟨m - 1, by omega⟩
   have h1 := succ_le_dim_baseDivisor_of_linearIndependent f hf
   have h2 := deg_linearSystemDivisor (k := k) f
-  have h1' : ((r : ℤ) + 1) ≤ (dm k (LL (linearSystemDivisor k f)) : ℤ) := by exact_mod_cast h1
-  have hD' : sysDeg k f + 2 ≤ 2 * ((r : ℤ) + 1) := by exact_mod_cast hD
   have h0 : 0 < dm k (WW (linearSystemDivisor k f)) := by
     rw [formsWithDivisorGe_eq_riemannRoch_canonical_sub, dim_riemannRoch_pos_iff]
     refine ⟨1, one_ne_zero, fun V => ?_⟩

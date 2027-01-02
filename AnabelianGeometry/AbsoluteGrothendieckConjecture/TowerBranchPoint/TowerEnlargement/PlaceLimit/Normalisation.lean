@@ -80,7 +80,6 @@ theorem exists_normalisation_at_place {t : F} (ht : IsUnif b t) (Gf : Fin n → 
   have tE : Tendsto (fun N => ∑ l ∈ So, G.θ l * io N (t * derivativeWrtParameter p t (K l))) 𝒰 (𝓝 0) := by
     have := tendsto_finsetSum So fun l hl => (hlim _ (valuation_uniformizer_mul_derivative_lt_one b ht (hKo l hl))).const_mul (G.θ l)
     simpa using this
-  have tτ : Tendsto (fun N => io N t) 𝒰 (𝓝 0) := hlim t ht.2.1
   have hτ0 : ∀ N, io N t ≠ 0 := fun N => (map_ne_zero _).2 ht.1
   have hB : ∀ N, ∑ l ∈ Soᶜ, G.θ l * io N (mm l) = io N t ^ e * ∑ l ∈ Soᶜ, G.θ l * io N (K l) := fun N => by
     rw [← sum_mul_mul_eq_mul_sum]; exact Finset.sum_congr rfl fun l _ => by simp only [mm, map_mul, map_pow]

@@ -25,7 +25,6 @@ theorem emb_mem_eisAt (a : At Pa σ 𝔤 c) {i : ℕ} (hi : i ≤ n + 2) (q : Fi
 
 theorem T_first_le (H : Pa.Imports) (a : At Pa σ 𝔤 c) (e : ℕ → Bool) {i : Fin (n + 1)} (lt : j < i) :
     a.T e (j + 1) ≤ a.T e (i + 1) ⊔ eisAt a (i + 1) := by
-  have lt' : j.1 < i.1 := lt
   have key : ∀ d : ℕ, j.1 + 1 + d ≤ i.1 + 1 → a.T e (j + 1) ≤ a.T e (j + 1 + d) ⊔ eisAt a (i + 1) := by
     intro d
     induction d with

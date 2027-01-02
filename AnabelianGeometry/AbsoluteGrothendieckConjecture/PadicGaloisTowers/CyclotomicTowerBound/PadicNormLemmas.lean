@@ -131,7 +131,6 @@ theorem prim_norm (hp2 : p ≠ 2) {ξ : ℂ_[p]} (hξ : IsPrimitiveRoot ξ p) :
     refine (IsUltrametricDist.norm_add_le_max _ _).trans ?_
     rw [hξ1, norm_neg, norm_one, max_self]
   by_contra hcon
-  have hcon := not_lt.1 hcon
   have h2 : ‖ξ - 1‖ ^ (p - 1) ≤ ‖ξ - 1‖ ^ 2 :=
     pow_le_pow_of_le_one (norm_nonneg _) ha1 (by omega)
   have h3 : ‖ξ - 1‖ ^ 2 ≤ (p : ℝ)⁻¹ * (p : ℝ)⁻¹ := by

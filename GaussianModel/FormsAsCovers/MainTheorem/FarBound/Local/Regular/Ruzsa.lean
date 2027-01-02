@@ -58,8 +58,7 @@ theorem few_of_corner_translates (fV : V.Finite) (h : Close K δ r (tens {σ} V)
     refine ⟨z, ?_, ?_⟩
     · obtain ⟨u, eq⟩ := d _ (.inr rfl)
       have : min ‖q‖ ‖σ‖ ≤ ‖q * z‖ := by rw [← e, mul_assoc, eq, ← mul_assoc]; exact rank_mul_le_left ..
-      have := ann.norm_mul (d _ (.inl rfl)); have := ann.norm; have := norm_nonneg σ; have := norm_nonneg q
-      push_cast; grind
+      have := ann.norm_mul (d _ (.inl rfl)); have := ann.norm; have := norm_nonneg σ; push_cast; grind
     have two : Close K δ r (tens {emb K F c * σ} V) (od '' B) := close_mono (close_lmul (ev (emb K F c)) h) (by rw [← tens_lmul, image_singleton]; exact subset_span) <|
       image_subset_iff.2 <| forall_mem_image.2 fun x m => by
         rw [mem_preimage, (commute_evenEmbedding_oddEmbedding ..).eq, ← map_ev]; exact Submodule.smul_mem _ (MulOpposite.op (ev c)) (subset_span (mem_image_of_mem _ m))

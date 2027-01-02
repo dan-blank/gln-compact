@@ -107,6 +107,6 @@ theorem exists_sample {σ : Type} [Countable σ] (Γ : Flat c L'') [Γ.KeepsScal
   obtain ⟨r, m⟩ := (CompactExhaustion.choice Z).exists_mem_nhds z.lim
   filter_upwards [up (j, l, (w.1, w.2), r) _ (half_pos e), z.tendsto m, ((cB j l w).tendsto _ |>.comp z.tendsto).eventually_le_const
     (lt_add_of_pos_right _ (half_pos e))] with n ⟨δ, l, k⟩ m x
-  exact (k _ m).imp fun V v => ⟨v.1, v.2.1.trans (by linarith), by have : ht V ≤ B j _ w _ + δ := v.2.2; dsimp at x; linarith⟩
+  exact (k _ m).imp fun V v => ⟨v.1, v.2.1.trans (by linarith), by dsimp at x; linarith⟩
 
 end GaussianFoundations.Points.Isotropic

@@ -46,7 +46,6 @@ theorem map_iwahoriHecke_of_intertwining {A B X Z : Type} [Field A] [Field B] {�
 
 theorem anti_first (j : ℕ) : Antitone fun i : Fin m => if i ∈ TameTaylorWilesSystems.firstS m j then (1 : ℤ) else 0 := by
   intro a b hab
-  have := Fin.le_iff_val_le_val.1 hab
   simp only [TameTaylorWilesSystems.firstS, Finset.mem_filter, Finset.mem_univ, true_and]
   split_ifs <;> omega
 

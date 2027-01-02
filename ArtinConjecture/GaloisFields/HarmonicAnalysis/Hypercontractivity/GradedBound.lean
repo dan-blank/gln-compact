@@ -151,7 +151,6 @@ theorem core_holds : GradedL2L4Bound := by
           rw [Finset.prod_ite, Finset.prod_const, Finset.prod_const_one, mul_one]
       _ ≤ Abad ^ nq N0 := pow_le_pow_right₀ hAbad (hG.cardFilterLe N0)
   rw [hF4, hF2]
-  have hsum0 : 0 ≤ ∑ a, ‖c a‖ ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hsum0' : 0 ≤ ∑ a, ‖c' a‖ ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
   calc _ ≤ (∏ v, A v) * (∑ a, ‖c' a‖ ^ 2) ^ 2 := htens
     _ ≤ Abad ^ nq N0 * (l ^ (2 * ε') * ∑ a, ‖c a‖ ^ 2) ^ 2 :=

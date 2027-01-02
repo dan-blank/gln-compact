@@ -118,7 +118,6 @@ theorem pullback_incl_eq_zero_of_slabGluingHypothesis (hMV : ClosedMayerVietoris
     (fun x _ => mem_iUnion.2 ⟨x, by simp only [mem_Ioo]; constructor <;> linarith [hε x]⟩)
   obtain ⟨a, ha0, ha, hbad⟩ := PartitionPointsAvoidingSet.pts lo (min δ 1) (lt_min hδ one_pos) Bad hB
   have hm : min δ 1 ≤ δ := min_le_left _ _
-  have hm1 : min δ 1 ≤ 1 := min_le_right _ _
   have hmp : 0 < min δ 1 := lt_min hδ one_pos
   have hmono : ∀ i, lo ≤ a i := by
     intro i; cases i with

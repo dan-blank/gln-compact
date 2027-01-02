@@ -21,8 +21,6 @@ theorem systemDivisors_of_seriesPoles (hLm : RiemannRochSpaceSeriesPoles) (hQ : 
   let C : ℤ := ∑ j, |c j|
   have hcC : ∀ j, |c j| ≤ C := fun j =>
     Finset.single_le_sum (f := fun j => |c j|) (fun j _ => abs_nonneg _) (Finset.mem_univ j)
-  have hC0 : 0 ≤ C := Finset.sum_nonneg fun j _ => abs_nonneg _
-  have hr : (1 : ℤ) ≤ r' + 1 := by omega
   refine ⟨(g + C).toNat, (g + C).toNat + g, (2 * g + C + (g + C).toNat * (r' + 1)).toNat, ?_, ?_⟩
   · intro j z hz
     have hdD : (g : ℤ) ≤ HDiv.deg (Δ j z + (g + C).toNat • D0 X') := by

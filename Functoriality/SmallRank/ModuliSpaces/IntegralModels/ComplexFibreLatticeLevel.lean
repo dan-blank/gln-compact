@@ -351,7 +351,6 @@ end CongruenceSubgroupPowers
 open CongruenceSubgroupPowers in
 theorem boundedElementLevelPropertiesLattice_holds : BoundedElementLevelPropertiesLattice := by
   intro k _ _ D p q n r h3 h4 δ hp hq hqp hqn hδ
-  have hn : 0 < n := by omega
   have hq0 : 0 < q := by omega
   have hM₁ : 0 < n * q ^ (2 * r) := by positivity
   have hM₂ : 0 < n * q ^ (4 * r) := by positivity

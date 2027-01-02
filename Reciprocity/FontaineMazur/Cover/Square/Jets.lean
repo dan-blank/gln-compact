@@ -55,7 +55,6 @@ theorem HasBoundedSlopes.slopeDeficit_jets_le (bounded : HasBoundedSlopes G V) (
   obtain ⟨C, hC, bound⟩ := bounded (|R| + 2)
   have hR : R ≤ |R| + 2 := by linarith [le_abs_self R]
   refine ⟨2 * C + 2 * |R|, by positivity, fun {E E' T} t {d d' S S'} h h' {u τ τ' A B D} hτ hτ' hA hB hD lt' lt s ε pos => ?_⟩
-  have hd := h.pos
   have hd' := h'.pos
   have := h.isSpace
   have := h'.isSpace

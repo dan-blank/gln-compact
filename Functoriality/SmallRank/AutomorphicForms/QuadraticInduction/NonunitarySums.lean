@@ -201,7 +201,6 @@ theorem ex4 (I : In) (Q : QuadraticTowerSquare F) (hg : GalOver F Q.k) {U : Isob
     (ex : ExactInductionAtSplit Q.le A (dbl Q.χ₁ (dbl Q.χ₂ U))) : IsExactAtSplitPlaces Q.le U A := by
   intro v x e he
   obtain ⟨l1, l2, c⟩ := sp4 Q he
-  have hx := placeUnder_eq_of_splE he
   have hall : ∀ x' ∈ ov Q.le v, ∃ e', IsSplitCompletionIso (incl Q.le) v x' e' := fun x' m => exists_splitIso_of_same_place_below hg he (BaseChangeAndInduction.mem_placesOver₆.1 m)
   have T := CompositumBaseChange.localSupport_eq_sum_of_exactInductionAtSplit ex v hall
   rw [Finset.sum_congr rfl (g := fun _ => (isobaricSupport A x).map (pull e.toRingHom)) fun x' m => by

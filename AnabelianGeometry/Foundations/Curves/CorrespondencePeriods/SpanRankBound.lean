@@ -61,7 +61,6 @@ theorem exists_pow_smul_at_eq_zero_of_mem_span (S : Sv P r) (V : Submodule ℚ_[
     set c' : ℚ_[l] := (l : ℚ_[l]) ^ M * c with hc'
     have hc1 : ‖c'‖ ≤ 1 := by
       rw [hc', norm_mul, norm_pow]
-      have h0 : 0 ≤ ‖c‖ := norm_nonneg _
       have : ‖(l : ℚ_[l])‖ ^ M * (‖c‖ + 1) < 1 := by
         rw [lt_div_iff₀ (by positivity)] at hM; linarith
       nlinarith [pow_nonneg (norm_nonneg (l : ℚ_[l])) M]

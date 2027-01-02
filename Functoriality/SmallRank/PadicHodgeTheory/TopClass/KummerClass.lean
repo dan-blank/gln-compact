@@ -405,7 +405,6 @@ theorem gI (hch : ChartTopCohomology p) (d : ℕ) : ∃ c : ℕ, ∀ {R₀ : Typ
     obtain ⟨T, hT⟩ := hT s hx
     let φ := al R₀ R (Localization.Away s)
     obtain ⟨e, M, he, hω⟩ := kaehler_localization_spanning s hT
-    have hu : IsUnit (IntegralBaseChange.r ι (φ s)) := (IsLocalization.Away.algebraMap_isUnit s).map _
     have key (m : Fr ι d R) : ∃ (N : ℕ) (x : IntegralBaseChange ι R), (∀ y, TraceFormOnFormalSums ι τ ((y * IntegralBaseChange.r ι s ^ N) • m) =
         BaseChangedTraceForm ι τ (exteriorPower.ιMulti R d e) (y * x)) ∧ ρA ι φ n d (Ψ ι n (IntegralBaseChange.r ι s ^ N • m)) =
           IntegralBaseChange.map ι φ (IntegralBaseChange.r ι s ^ (M * d) * x) • hc ι n T := by

@@ -65,7 +65,6 @@ theorem step (s : (Fin n → ℤ) → ℂ) (c : Finset (Fin n) → ℝ) (hc : �
       have hsq0 := sq_sum l I0
       rw [← hμl, hM] at hsq0
       have hnn : 0 ≤ ∑ j, (l + ind I) j ^ 2 := Finset.sum_nonneg fun j _ => sq_nonneg _
-      have hIc' : (I.card : ℤ) = I0.card := by exact_mod_cast hIc
       rw [ihM (∑ j, (l + ind I) j ^ 2).toNat (by omega) (l + ind I) (fun j => ?_) ?_ (by omega)]
       · simp
       · rw [sum_ind, hsuml, hIc]; ring

@@ -216,8 +216,6 @@ theorem torsionPointFunctor_finitelyRepresented (io : IsogOf) [IsNoetherianRing 
     have : (0 : X.Pt (𝟙 _ ≫ spm (rm s))).1 = s ≫ e0 X := by rw [zero_val, specMap_ringHomOfSpec, Category.id_comp]
     rw [← this]
     exact Subtype.ext_iff
-  have hw : ∀ {T : Type} [CommRing T] (s : Sp T ⟶ Sp R), Y.g0 s ≫ X.f = (Y.X s).f ≫ s := fun s => by
-    rw [(Y.b0 s).pb.w, specMap_ringHomOfSpec]
   refine ⟨_, pullback.snd μ (e0 X), inferInstance, ⟨⟨fun {_ _ s} Q => pullback.lift (Q.1.1 ≫ Y.g0 s) s
     ((key Q.1).1 Q.2), fun _ => pullback.lift_snd _ _ _, fun ψ _ _ h Q => ?_, fun Q Q' h => ?_,
     fun {T _ s} z hz => ?_⟩⟩⟩

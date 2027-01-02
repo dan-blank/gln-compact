@@ -670,7 +670,6 @@ lemma twistedThetaIntegral_isBigO (h : Good Φ) (H : Wt V β) (p) (r : ℝ) : (f
     (.of_forall fun h => (cc_mul _ _).le.trans (hC (Real.log x, h)))).trans ?_
   rw [integral_const_mul, integral_const_mul, mul_comm (Real.exp _), ← mul_assoc, Real.norm_of_nonneg (by positivity),
     Real.rpow_def_of_pos (by linarith), mul_comm _ r]
-  have : 0 ≤ ∫ h, |β h| := integral_nonneg fun _ => abs_nonneg _
   have := Real.log_nonneg hx
   gcongr; linarith [le_max_right 2 (-r)]
 set_option maxHeartbeats 800000 in
@@ -807,8 +806,7 @@ def thetaWeakFEPair {N : ℕ} (h : Lev N Φ) (H : Wt V β) (p : ArchimedeanSignW
   hg_top r := by simpa [ThetaSeriesWithZeroTerm] using twistedThetaIntegral_isBigO (HasLevel₃.good_fourierTransform h) H.neg p.inv r
 lemma archimedeanGammaProduct_ne_zero (p : ArchimedeanSignWeight K) {s : ℂ} (hs : 0 < s.re) : ArchimedeanGammaProduct p t s ≠ 0 := by
   refine mul_ne_zero (Finset.prod_ne_zero_iff.2 fun w _ => ?_) (Finset.prod_ne_zero_iff.2 fun w _ => Gammaℝ_ne_zero_of_re_pos ?_)
-  · have hn : (0 : ℝ) ≤ ((p.2 w).natAbs : ℝ) := by positivity
-    have hz : 0 < (s + t w * I / 2 + ((p.2 w).natAbs : ℂ) / 2).re := by
+  · have hz : 0 < (s + t w * I / 2 + ((p.2 w).natAbs : ℂ) / 2).re := by
       have : (s + t w * I / 2 + ((p.2 w).natAbs : ℂ) / 2).re = s.re + ((p.2 w).natAbs : ℝ) / 2 := by simp
       rw [this]; positivity
     rw [← Gammaℝ_mul_Gammaℝ_add_one]
@@ -889,7 +887,6 @@ variable (h : HasInfinityType ω p t)
 include h
 lemma HasInfinityType.inv : HasInfinityType ω⁻¹ p.inv (-t) := ⟨h.cont.inv, by simp [h.triv], by simp [h.un], by simp [h.sum], fun a => by
   have s := sg2 p a
-  have s0 : Sg p a ≠ 0 := left_ne_zero_of_mul_eq_one s
   rw [wf_inv, MonoidHom.inv_apply, Units.val_inv_eq_inv_val, h.split, mul_inv, mul_inv, ← Complex.exp_neg, Lg_neg_left,
     eq_inv_of_mul_eq_one_right s]
   simp⟩

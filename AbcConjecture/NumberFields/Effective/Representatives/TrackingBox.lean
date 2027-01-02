@@ -54,7 +54,6 @@ theorem trkExistsPrime (hT : Transfer) : TrackingExistsPrime := by
   have t := (hc P hP hP4).2.2.1
   have lip : dist (A.reduceFiltration P y) (A.reduceFiltration P y') ≤ dist y y' := by
     simpa using (AbcFoundations.Arith.lipschitz_reduceFil (A := A) P).dist_le_mul y y'
-  have tr0 : 0 ≤ S.tr := Real.sqrt_nonneg _
   have tri1 := dist_triangle4 (w P E) (A.reduceFiltration P y) (A.reduceFiltration P y') (w' P E)
   have tri2 := dist_triangle4 (A.reduceFiltration P y) (w P E) (w' P E) (A.reduceFiltration P y')
   rw [dist_comm (w P E) (A.reduceFiltration P y)] at tri1

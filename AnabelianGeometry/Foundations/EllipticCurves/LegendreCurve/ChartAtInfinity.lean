@@ -46,10 +46,6 @@ theorem inf_val {a : K} (Q : HPlace K L) {x y : L} (q : y ^ 2 = x * (x - 1) * (x
   have hx0 : x ≠ 0 := by rintro rfl; exact hx (zero_mem _)
   have ht : Q.1.valuation x⁻¹ < 1 := by
     rw [PadicSections.G.LegendreSpecialization.lt_one_iff, inv_inv]; exact Or.inr hx
-  have hx1 : x - 1 ≠ 0 := by
-    intro h; apply hx; rw [sub_eq_zero.mp h]; exact one_mem _
-  have hxa : x - algebraMap K L a ≠ 0 := by
-    intro h; apply hx; rw [sub_eq_zero.mp h]; exact Q.2.1 a
   constructor
   · refine val_lt (a := a) Q (n := 2) two_ne_zero ht ht ?_
     field_simp

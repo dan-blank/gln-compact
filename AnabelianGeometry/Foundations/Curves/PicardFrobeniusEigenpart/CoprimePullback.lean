@@ -36,11 +36,9 @@ private theorem map_eq_zero_of_torsion_not_dvd {G : Type} [AddCommGroup G] (A : 
         rintro rfl
         rw [pow_zero, one_mul] at hNe
         exact hm (hNe ▸ hpN)
-      have hm0 : m ≠ 0 := by rintro rfl; simp at hNe; exact hN0 hNe
       have hpk : 2 ≤ N.minFac ^ k := le_trans hpr.two_le (Nat.le_self_pow hk _)
       have hmN : m < N := by
         rw [hNe]
-        have : 0 < m := Nat.pos_of_ne_zero hm0
         nlinarith
       have hlm : ¬ l ∣ m := fun h => hlN (hNe ▸ Dvd.dvd.mul_left h _)
       have hcop : Nat.Coprime (N.minFac ^ k) m :=

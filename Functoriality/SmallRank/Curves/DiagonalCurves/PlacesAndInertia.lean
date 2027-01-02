@@ -66,7 +66,6 @@ theorem decomposition_eq_frobenius_pow_mul_inertia_mul_gal (k N : Fld) (P : Idea
   set d := deg k P w
   have := finiteIndex_gal_of_finiteDimensional N
   obtain ⟨r, r0, hr⟩ := (Gal N).exists_pow_mem_of_index_ne_zero Subgroup.FiniteIndex.index_ne_zero φ
-  have r1 : (1 : ℤ) ≤ r := by exact_mod_cast r0
   have hm : (0 : ℤ) ≤ d + r * d.natAbs := by
     have : (0 : ℤ) ≤ d + d.natAbs := by omega
     nlinarith [Int.natCast_nonneg d.natAbs]

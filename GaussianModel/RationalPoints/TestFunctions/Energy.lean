@@ -47,7 +47,7 @@ theorem tendsto_total (h : Converges l F f) : Tendsto (fun i => S.total (F i)) l
     (Real.norm_of_nonneg (by have := π.m_pos; have := π.rep.root_nonneg; positivity)).trans_le (b k π))
 
 theorem norm_cls_le (h : Test f) (π : S.Zero) : ‖S.cls f π‖ ≤ S.total f * π.rep.root := by
-  have := π.m_pos; have := π.rep.root_nonneg
+  have := π.rep.root_nonneg
   grw [← le_hasSum (hasSum_total h) π fun π _ => by have := π.m_pos; have := π.rep.root_nonneg; positivity, ← π.one_le_m, ← π.one_le_root, ← π.one_le_root]
   simp
 

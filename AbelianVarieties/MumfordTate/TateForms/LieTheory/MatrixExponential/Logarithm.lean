@@ -186,11 +186,9 @@ theorem entryNorm_exp_sub_exp_sub_le {X Y : Mat F n} {r : ℝ} (h : nm X ≤ r) 
     rw [norm_inv_factorial_eq] at h1
     have h3 := matrix_norm_pow_sub_pow_le h h' (k + 1)
     have h4 := inv_factorial_succ_le_half_pow k
-    have hA : 0 < ((Nat.factorial (k + 1) : ℝ)) := by positivity
     have hf : ((Nat.factorial (k + 2) : ℕ) : ℝ) = ((k : ℝ) + 2) * (Nat.factorial (k + 1) : ℝ) := by
       rw [show k + 2 = (k + 1) + 1 from rfl, Nat.factorial_succ]
       push_cast; ring
-    have hk2 : (0 : ℝ) < (k : ℝ) + 2 := by positivity
     have hrk : r ^ (k + 1) ≤ r := by
       rw [pow_succ]
       exact mul_le_of_le_one_left hr0 (pow_le_one₀ hr0 hr)

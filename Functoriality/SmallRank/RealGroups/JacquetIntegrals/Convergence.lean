@@ -178,7 +178,6 @@ theorem jac0_holds : ArchimedeanWhittakerTheory.R.JacquetGindikinKarpelevichOpen
     exact integral_mono I.norm (i.const_mul M) b
   have T : TT σ ≤ (∏ w, C₁ w) * ∏ w, C₂ w := by
     have d1 : ∀ w, 0 ≤ C₁ w := fun w => (Ik_nonneg _ _).trans (n₁ w (fun i => (μ₀.1 w i).re) (fun i => by simpa using (p₁ w).le)).2
-    have d2 : ∀ w, 0 ≤ C₂ w := fun w => (Ik_nonneg _ _).trans (n₂ w (fun i => (μ₀.2 w i).re) (fun i => by simpa using (p₂ w).le)).2
     exact mul_le_mul (Finset.prod_le_prod₀ (fun w _ => Ik_nonneg _ _) fun w _ => (n₁ w _ (hμ.1 w)).2)
       (Finset.prod_le_prod₀ (fun w _ => Ik_nonneg _ _) fun w _ => (n₂ w _ (hμ.2 w)).2)
       (Finset.prod_nonneg fun w _ => Ik_nonneg _ _) (Finset.prod_nonneg fun w _ => d1 w)

@@ -157,7 +157,6 @@ private lemma genericPoly_coeff (D j : ℕ) :
   · exact Finset.sum_eq_zero fun k _ => by
       rw [Polynomial.coeff_monomial, ite_eq_right_iff]
       intro hkj
-      have := k.isLt
       omega
 
 private lemma bounded_X {σ : Type} {D : ℕ} (hD : 1 ≤ D) (k : σ) : Bounded D (X k : MvPolynomial σ ℤ) := by
@@ -267,9 +266,6 @@ private lemma ht_factor_coeff_le {G : ℕ → ℕ} (hR : Lang.RootHeight G) (hQ 
   have hGD : (0 : ℝ) ≤ G D := Nat.cast_nonneg _
   have hroot0 : (0 : ℝ) ≤ G D * (1 + (D + 1) * h) := by positivity
   have hpL : p.map (algebraMap F p.SplittingField) ≠ 0 := Polynomial.map_ne_zero hp
-  have hw : w ≠ 0 := by
-    rintro rfl
-    simp at hk₀
   have hwpL : w.map (algebraMap F p.SplittingField) ∣ p.map (algebraMap F p.SplittingField) :=
     Polynomial.map_dvd _ hwp
   have hsplit : (w.map (algebraMap F p.SplittingField)).Splits :=

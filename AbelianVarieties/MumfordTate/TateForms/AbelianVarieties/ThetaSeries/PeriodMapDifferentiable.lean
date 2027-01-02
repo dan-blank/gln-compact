@@ -72,7 +72,6 @@ lemma sq_le_sq_mul_pow_six {C X : ℝ} (hC : 1 ≤ C) (hX0 : 0 ≤ X) (h6 : 1 �
   rcases le_total 1 X with h | h
   · have a1 : X ^ 2 ≤ X ^ 6 := pow_le_pow_right₀ h (by norm_num)
     have a2 : 1 ≤ C ^ 2 := one_le_pow₀ hC
-    have a3 : 0 ≤ X ^ 6 := by positivity
     nlinarith
   · have h46 : X ^ 6 ≤ X ^ 4 := pow_le_pow_of_le_one hX0 h (by norm_num)
     have h4 : 1 ≤ C ^ 2 * X ^ 4 := h6.trans (mul_le_mul_of_nonneg_left h46 (sq_nonneg C))

@@ -164,7 +164,6 @@ theorem dist_step_aux (l : t + c ≤ 1) (p : 0 ≤ a) :
     dist (P.l (P.U.A t ⊓ P.U.x a) ⊓ P.r (P.V.A c) ⊔ G) (if a ≤ t then P.R (t + c) ⊓ P.X a ⊔ G else G) ≤ c ^ 2 + 23 * h := by
   have f := g.fine; have q := Leg.sq_le (n := k); obtain ⟨c0, c1⟩ := g.mem; have t1 : t ≤ 1 := by linarith
   have r := abs_le.1 (P.abs_rk_inf (P.U.rk_A_x t1 p) (P.V.scale_A.near c g.mem) ⟨le_max_right .., max_le (by linarith) zero_le_one⟩)
-  have e : 0 ≤ η := by simp
   split_ifs with u; swap
   · rw [max_eq_right (by linarith)] at r; rw [dist_comm, dist_of_le le_sup_right]; grw [rk_sup_le]; linarith [sq_nonneg c]
   have b := g.half.tri_sub_tri_le_rk_band ⟨by linarith, l⟩ ⟨p, u.trans t1⟩; rw [add_sub_cancel_right, inf_assoc, inf_comm] at b

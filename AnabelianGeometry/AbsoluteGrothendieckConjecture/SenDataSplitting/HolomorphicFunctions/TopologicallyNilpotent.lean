@@ -48,7 +48,6 @@ theorem exists_pow_boundedRepresentation_half (S : fn_Set io β r Ξ) : ∃ L : 
   have hl := AbsoluteGrothendieck.W71.Ch.pointMap_padicInt_linear S.hβ
   have hom : 0 < expConvergenceRadius p := padicExpRadius_pos
   set M := ∑ i, ‖β (Pi.single i 1)‖ + 1 with hM
-  have hM0 : 0 < M := by positivity
   have hp1 : (p : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (by exact_mod_cast hp.out.one_lt)
   obtain ⟨l, hlt⟩ := exists_pow_lt_of_lt_one (show 0 < expConvergenceRadius p / (2 * r * M) by have := S.hr; positivity) hp1
   refine ⟨p ^ l, pow_pos hp.out.pos l, fun i => ?_⟩

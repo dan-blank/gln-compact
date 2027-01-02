@@ -14,7 +14,6 @@ theorem AxV_C_axV_of (hAx : AxLemma₄) : AxV := by
   have hε1 : max ρ (1 / 2 : ℝ) < 1 := max_lt hρ (by norm_num)
   have hε0 : (0 : ℝ) < max ρ (1 / 2 : ℝ) := lt_max_of_lt_right (by norm_num)
   have hs1 : max ((l : ℝ)⁻¹) (max ρ (1 / 2 : ℝ)) < 1 := max_lt (inv_lt_one_of_one_lt₀ hl1) hε1
-  have hs0 : (0 : ℝ) < max ((l : ℝ)⁻¹) (max ρ (1 / 2 : ℝ)) := lt_max_of_lt_right hε0
   have hC0 : (0 : ℝ) < max c 1 := lt_max_of_lt_right one_pos
   have hCε : 0 < max c 1 * max ρ (1 / 2 : ℝ) := mul_pos hC0 hε0
   obtain ⟨i, hi⟩ := exists_pow_lt_of_lt_one (inv_pos.mpr hCε) hs1

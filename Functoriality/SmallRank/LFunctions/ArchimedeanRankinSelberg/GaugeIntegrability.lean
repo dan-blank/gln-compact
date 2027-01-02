@@ -126,8 +126,6 @@ theorem Bd_le (x : Gc n) : ArchimedeanWhittakerTheory.Jac.Bd x ≤ ((1 + (n : �
   have := op_le x.val
   have := op_le (x⁻¹).val
   have h : 1 + ‖x.val‖ + ‖(x⁻¹).val‖ ≤ hM x := by unfold hM; linarith
-  have : 0 ≤ ‖x.val‖ := norm_nonneg _
-  have : 0 ≤ ‖(x⁻¹).val‖ := norm_nonneg _
   gcongr
 theorem gt1 (β : ℝ) (N : ℕ) (hβ : 0 ≤ β) : ∃ (C : ℝ) (r : ℕ), ∀ g x : Gc n, gg β N (g * x) ≤ C * hM x ^ r * gg β N g := by
   set A : ℝ := ∑ a : Fin n, (|dk ℂ * (rhoB n a).re| + dk ℂ * β) with hA
@@ -237,9 +235,7 @@ theorem dom (g2 : GT2) (H : Hy b α W W') (h : j < M) : ∃ (Φ : Gc j → ℝ) 
     refine (h2 g y).trans (mul_le_mul_of_nonneg_right ?_ (gauge_nonneg_gl₂ _ _ _))
     exact mul_le_mul (le_abs_self _) hy this (abs_nonneg _)
   have my : 0 ≤ hM y ^ (r1 + r2) := pow_nonneg (by linarith [hM_ge y]) _
-  have mx' : 0 ≤ hM x ^ (r1 + r2) := pow_nonneg (by linarith [hM_ge x]) _
   have n1 := gauge_nonneg_gl₂ (𝕜 := ℂ) β 0 g
-  have n2 := gauge_nonneg_gl₂ (𝕜 := ℂ) β N g
   have w0 := wt_nn (M := M) t
   have e1 : ∀ i, ‖W i (g * y) * W' i (g * x)‖ ≤ (|c i| * |c' i|) * (|C1| * |C2|) * hM y ^ (r1 + r2) * hM x ^ (r1 + r2) * (gg β N g * gg β 0 g) := fun i => by
     have a1 : ‖W i (g * y)‖ ≤ |c i| * (|C1| * hM y ^ (r1 + r2) * gg β 0 g) :=
@@ -275,10 +271,7 @@ theorem continuous_whittakerProductIntegral (g2 : GT2) (H : Hy b α W W') (h : j
     have := p0 t
     have a1 := hM_ge (g * y)
     have a2 := hM_ge (g * x)
-    have b1 : 0 ≤ hM (g * y) := by linarith
-    have b2 : 0 ≤ hM (g * x) := by linarith
     have b3 := hM_ge (g0 * y)
-    have b4 : 0 ≤ A * (hM (g0 * y) + 1) ^ q := mul_nonneg A0 (pow_nonneg (by linarith) _)
     gcongr
   · refine Continuous.continuousAt (f := fun g : Gc M => WhittakerProductIntegrand W W' h.le (g * y) (g * x) t) ?_
     unfold WhittakerProductIntegrand

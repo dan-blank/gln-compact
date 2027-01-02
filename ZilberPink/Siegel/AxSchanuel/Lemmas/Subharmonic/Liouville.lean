@@ -40,7 +40,6 @@ private lemma not_isLocalMax_add (hK2a : K2a) {S : Finset ℂ} {ψ : ℂ → ℝ
   have hlocf : IsLocalMax (fun w => f w + ε * G w) z := by
     filter_upwards [hmaxz, ball_mem_nhds z hr] with w hw hwb
     have hfw := (hbound f hf w hwb).2.2
-    have hw' : ψ w + ε * G w ≤ ψ z + ε * G z := hw
     show f w + ε * G w ≤ f z + ε * G z
     rw [hfz]
     linarith

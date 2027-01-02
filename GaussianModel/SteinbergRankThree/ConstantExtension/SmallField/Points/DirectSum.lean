@@ -21,7 +21,6 @@ theorem exists_near_of_tens {E : SubField Ω} (p : E.HasPackings) {X} {V : Ω.Su
   have e : Y.tens V = (V.tens Y).reindex (.prodComm ..) := by ext; simp [and_comm]
   refine E.cancel (C := pack (packAlong ι Φ) (X.reindex (.prodComm ..))) (E := pack Φ V) ?_ (E.pack (E.packAlong m) (E.reindex x)) ?_
   · have : Indep Y Φ := by sites
-    have := i.symm
     unfold pack; indep
   rw [← q.pack_tens (by sites), (q.along ι).dist_pack (Indep.base (by sites)) (Indep.base (by sites)), q.rk_base, q.rk_pack (by sites), e, ← mul_div_assoc]
   exact div_lt_div_of_pos_right ((dist_comap_le ..).trans_lt h) (Nat.cast_pos.2 Nat.card_pos)

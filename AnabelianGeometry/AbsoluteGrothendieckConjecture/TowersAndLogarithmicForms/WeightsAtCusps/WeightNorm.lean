@@ -77,7 +77,6 @@ theorem weightFunctionRelations.nrm {g : ℂ_[p] → ℂ_[p]} (h : weightFunctio
   rw [norm_intCast_eq_one_of_not_dvd _ (fun hd => by
     have h1 : (p : ℤ) ∣ i := (dvd_neg).1 ((dvd_add_left (dvd_mul_right _ _)).1 hd)
     exact absurd (Int.le_of_dvd hi0 h1) (by omega)), norm_mul, norm_pow, norm_prime_padicComplex₈, inv_pow] at hn
-  have hp' : (0 : ℝ) < (p : ℝ) ^ (μ + 1) := pow_pos (by exact_mod_cast hp) _
   field_simp at hn
   exact hn
 

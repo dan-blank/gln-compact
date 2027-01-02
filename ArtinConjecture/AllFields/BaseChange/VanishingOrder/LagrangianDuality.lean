@@ -14,7 +14,6 @@ theorem lagrangian {k W C : Type} [Field k] [AddCommGroup W] [Module k W] [AddCo
   have := finrank_comap f (B.orthogonal L)
   have := Submodule.finrank_sup_add_finrank_inf_eq f.range (B.orthogonal L)
   have := Submodule.finrank_mono (le_inf ((B.orthogonal_le (le_sup_left (a := f.range) (b := L))).trans h.le) (B.orthogonal_le le_sup_right))
-  have := B.finrank_orthogonal hB L
   have := B.finrank_orthogonal hB (f.range ⊔ L)
   have := B.finrank_orthogonal hB f.range
   rw [h] at this

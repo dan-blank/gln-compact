@@ -850,7 +850,6 @@ theorem dltI_firstS_revM (hk : k ≤ m) : lastColumnsMinor hk (firstS hk) (rever
     simp only [submatrix_apply, reversalMatrix₂, of_apply, PEquiv.toMatrix_apply, Equiv.toPEquiv_apply,
       Option.mem_def, Option.some.injEq]
     have := a.isLt
-    have := c.isLt
     congr 1
     apply propext
     simp only [Fin.ext_iff, Fin.revPerm_apply, Fin.val_rev, lastColumns, Fin.val_castLE]
@@ -1059,11 +1058,11 @@ def entryMinorRows (i j : Fin m) {k : ℕ} (hk : k + 1 + j = m) : Fin (k + 1) �
 theorem entryMinorRows_strictMono (i j : Fin m) (hij : i < j) {k : ℕ} (hk : k + 1 + j = m) :
     StrictMono (entryMinorRows i j hk) := by
   intro a b h
-  have hb : (b : ℕ) ≠ 0 := by have := Fin.lt_def.1 h; omega
+  have hb : (b : ℕ) ≠ 0 := by omega
   simp only [entryMinorRows, dif_neg hb]
   by_cases ha : (a : ℕ) = 0
-  · simp only [dif_pos ha, Fin.lt_def]; have := Fin.lt_def.1 hij; omega
-  · simp only [dif_neg ha, Fin.lt_def]; have := Fin.lt_def.1 h; omega
+  · simp only [dif_pos ha, Fin.lt_def]; omega
+  · simp only [dif_neg ha, Fin.lt_def]; omega
 
 def entryMinorRowSet (i j : Fin m) (hij : i < j) (k : ℕ) (hk : k + 1 + j = m) : CardSubset m (k + 1) :=
   ofMono (entryMinorRows i j hk) (entryMinorRows_strictMono i j hij hk)
@@ -1212,8 +1211,7 @@ theorem term_le (i j k : Fin m) (x : ℕ) :
     (if i < j then (Pi.single (minorIndexOfColumn j) x : Fin m → ℕ) else 0) k ≤
       if (k : ℕ) + 1 < m then (if i < j then x * ((j : ℕ) - i) else 0) else 0 := by
   by_cases hij : i < j
-  · have hl : (i : ℕ) < j := hij
-    simp only [if_pos hij]
+  · simp only [if_pos hij]
     rw [Pi.single_apply]
     by_cases h1 : k = minorIndexOfColumn j
     · have h2 : (k : ℕ) + 1 < m := by rw [h1]; simp only [minorIndexOfColumn]; omega

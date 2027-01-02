@@ -52,7 +52,6 @@ theorem low {r' : ℕ} (μ : Fin (r' + 1) → ℤ) (c : ℕ) (h : ∀ i j : Fin 
     (i : Fin (r' + 1)) : μ (Fin.last r') - c * (r' + 1) ≤ μ i := by
   have := down μ c h (r' - i.val) i (by omega)
   have hi : ((r' - i.val : ℕ) : ℤ) ≤ r' + 1 := by omega
-  have hc : (0 : ℤ) ≤ c := by positivity
   nlinarith
 
 theorem abs_sum {r' : ℕ} (μ : Fin (r' + 1) → ℤ) (c : ℕ) (h : ∀ i j : Fin (r' + 1), j.val = i.val + 1 → μ j - c ≤ μ i)
@@ -92,7 +91,6 @@ theorem cone_core (n N c₁ c₂ β S₁ S₂ L₁ L₂ : ℤ) (hn1 : 1 ≤ n) (
   have p1 : 0 ≤ N * n ^ 2 * c₁ := by positivity
   have p2 : 0 ≤ N * n ^ 2 * c₂ := by positivity
   have p3 : 0 ≤ n * β := by positivity
-  have hC0n : 0 ≤ C0 := by positivity
   have e₁ : (N - n) * S₁ + n * S₂ ≥ -C0 := by
     have t1 : N * (n * (L₁ - c₁ * n)) ≤ N * S₁ := mul_le_mul_of_nonneg_left b₁ hN0
     have t2 : n * (S₁ - S₂) ≤ n * (N * L₁ + β) := mul_le_mul_of_nonneg_left g₁ (by omega)

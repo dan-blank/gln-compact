@@ -77,7 +77,7 @@ theorem left (L : LF τ d Kp) {y : 𝔾} (hy : Uni y) {F : (ℙ → K) → ℝ�
     · rw [hy _ k h1.le, if_neg h1.ne', zero_mul, zero_mul]
     · rw [um_apply_eq_dite, um_apply_eq_dite]
       split_ifs with h2
-      · rw [h ⟨(k, p.1.2), h2⟩ (by have := k.2; have : p.1.1.val < k.val := h1; simp only; omega)]
+      · rw [h ⟨(k, p.1.2), h2⟩ (by simp only; omega)]
       · rfl
       · rfl
 

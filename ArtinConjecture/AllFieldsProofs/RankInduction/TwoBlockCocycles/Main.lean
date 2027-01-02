@@ -40,7 +40,6 @@ theorem main {k E Γ : Type} [Field k] [AddCommGroup E] [Module k E] [Group Γ] 
   obtain ⟨R, hR⟩ := LinearMap.exists_rightInverse_of_surjective (Λ C X)
     (LinearMap.range_eq_top.2 (Λ_surj X γ hγ hind hspan))
   set c := Ψ y' (Matrix.single (E0 C) (E1 C) 1) (R ⟨Matrix.single (E1 C) (E0 C) 1, isLowerOffBlock_single (by simp [j0])⟩)
-  have hsg : (sg C : k) * sg C = 1 := by unfold sg; split_ifs <;> ring
   refine ⟨φ0 + (edgeCoeffLinear C k).smulRight ((sg C : k) • c), fun g a ha => ?_⟩
   have key : y' g a = (edgeCoeffLinear C k (act X g a) - edgeCoeffLinear C k a) • ((sg C : k) • c) := by
     have hP := isUpperOffBlock_upperOffBlockPart (e := C.edge) a.1.y

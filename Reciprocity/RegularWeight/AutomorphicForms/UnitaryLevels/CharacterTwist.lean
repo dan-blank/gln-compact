@@ -119,8 +119,6 @@ theorem twist_of (hOp : CharacterOnCosets.ChiOp) (hUp : CharacterOnCosets.Charac
   let ρB : ∀ n, 𝒬.WeylInvariantLevelRing J n →+* 𝒬.WeylInvariantLevelRing J n := fun n => (twistInvariantsEquiv 𝒬 J n (fun i => (d n i)⁻¹) (fun i => (x n i)⁻¹) : 𝒬.WeylInvariantLevelRing J n →+* 𝒬.WeylInvariantLevelRing J n)
   have hBF : ∀ n, (ρB n).comp (ρF n) = RingHom.id _ := fun n =>
     RingHom.ext fun r => Subtype.ext ((twistRingEquiv₃ 𝒬 J n (d n) (x n)).symm_apply_apply r.1)
-  have hFB : ∀ n, (ρF n).comp (ρB n) = RingHom.id _ := fun n =>
-    RingHom.ext fun r => Subtype.ext ((twistRingEquiv₃ 𝒬 J n (d n) (x n)).apply_symm_apply r.1)
   have hnF : ∀ n {X Y : ModuleCat.{0} A} (f : X ⟶ Y) v, tD Pk Pk' H hP n Y (((Pk.𝒟.F n).map f).hom v) =
       ((Pk'.𝒟.F n).map f).hom (tD Pk Pk' H hP n X v) := fun n X Y f v => tD_naturality Pk Pk' H hP n f v
   have hnB : ∀ n {X Y : ModuleCat.{0} A} (f : X ⟶ Y) v, tD Pk' Pk H' hP' n Y (((Pk'.𝒟.F n).map f).hom v) =

@@ -1492,7 +1492,6 @@ theorem rightDerivative_of_formSmoothing_eq (hΦ : EulerPoincareKernel S μ Φ) 
   have fc : ∀ q, Continuous fun z => c (z, x.2) q := fun q => (continuous_apply q).comp (hc x.2)
   have sm : ∀ q, IsLocallySmoothRestriction S.toLG fun z' => ∫ z, bK w Φ p q z * c (z' * z, x.2) q ∂μ := fun q =>
     smooth_integral_mul_translate (μ := μ) (Sm_bK_of_eulerPoincareKernel w hΦ p q) (hasCompactSupport_bK w hΦ p q) (f := fun z => c (z, x.2) q) (fc q)
-  have h1 := (hasDerivAt_pi.1 ((hs x.2).hR Z x.1) p).deriv
   have h2 : ∀ t : ℝ, c (x.1 * S.toLG.ex Z t, x.2) p = ∑ q, ∫ z, bK w Φ p q z * c (x.1 * S.toLG.ex Z t * z, x.2) q ∂μ := fun t => by
     conv_lhs => rw [← hfix]
     exact smoo_apply_eq_sum_integral_bK w hΦ hc _ p

@@ -221,7 +221,6 @@ theorem away (p : ℕ) (hp : p.Prime) (hpP : (p : Zb) ∈ P) : IsLocalization.Aw
     · exact ⟨(0, 1), by simp [hz]⟩
     obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective P.primeCompl y
     rw [toQ_mk'] at hy
-    have hs0 : algebraMap Zb Qb s ≠ 0 := algebraMap_Zb_ne_zero (fun h => s.2 (h ▸ P.zero_mem))
     have ha : a ≠ 0 := fun h => hz (by simp [h] at hy; exact hy.symm)
     have ha0 := algebraMap_Zb_ne_zero ha
     obtain ⟨n, hn, c, hc⟩ := exists_nat_dvd a ha

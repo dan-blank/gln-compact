@@ -33,13 +33,11 @@ theorem leadingPrincipalMinor_succ_rows {h : Matrix (Fin m) (Fin m) F} (kk : Fin
   have hlo : (lead h ((kk : ℕ) + 1) (Nat.succ_le_of_lt kk.isLt)).IsLowerTriangular := by
     intro a b hab
     have hab' : a < b := OrderDual.toDual_lt_toDual.1 hab
-    have := b.isLt
     exact hr _ _ (by simp only [Fin.val_castLE]; rw [Fin.lt_def] at hab'; omega)
       ((castLE_lt_iff _ a b).2 hab')
   have hlo' : (lead h kk (le_of_lt kk.isLt)).IsLowerTriangular := by
     intro a b hab
     have hab' : a < b := OrderDual.toDual_lt_toDual.1 hab
-    have := b.isLt
     exact hr _ _ (by simp only [Fin.val_castLE]; rw [Fin.lt_def] at hab'; omega)
       ((castLE_lt_iff _ a b).2 hab')
   rw [leadingPrincipalMinor, leadingPrincipalMinor, det_of_isLowerTriangular _ hlo, det_of_isLowerTriangular _ hlo',

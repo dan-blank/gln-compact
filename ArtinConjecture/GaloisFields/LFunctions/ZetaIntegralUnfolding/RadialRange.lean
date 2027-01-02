@@ -24,7 +24,6 @@ lemma fin1 (a : ℝ) (q M p D : ℕ) (t : ℝ) (ht : 0 < t) (ht1 : t ≤ 1) (ha 
   have h3 : (1 + t) ^ (D + 1) ≤ 2 ^ (D + 1) := pow_le_pow_left₀ (by linarith) (by linarith) _
   have h4 : 1 ≤ 2 ^ (D + 1) * ((1 + t) ^ (D + 1))⁻¹ := by
     rw [← div_eq_mul_inv, le_div_iff₀ (by positivity), one_mul]; exact h3
-  have h5 : 0 ≤ t ^ (a - q - M) := Real.rpow_nonneg ht.le _
   calc t ^ (a - q - M) * (1 + t) ^ p ≤ 1 * 2 ^ p := mul_le_mul h1 h2 (by positivity) zero_le_one
     _ ≤ 2 ^ p * (2 ^ (D + 1) * ((1 + t) ^ (D + 1))⁻¹) := by
         rw [one_mul]; exact le_mul_of_one_le_right (by positivity) h4
@@ -47,7 +46,6 @@ lemma fin2 (a : ℝ) (q M p D : ℕ) (t : ℝ) (ht1 : 1 ≤ t) (ha : a + p + D +
     rw [← div_eq_mul_inv, le_div_iff₀ (by positivity)]
     calc (t ^ (D + 1))⁻¹ * (1 + t) ^ (D + 1) ≤ (t ^ (D + 1))⁻¹ * (2 ^ (D + 1) * t ^ (D + 1)) := by gcongr
       _ = 2 ^ (D + 1) := by field_simp
-  have h5 : 0 ≤ t ^ (a - q - M) := Real.rpow_nonneg ht.le _
   calc t ^ (a - q - M) * (1 + t) ^ p ≤ t ^ (a - q - M) * (2 ^ p * t ^ p) := by gcongr
     _ = 2 ^ p * (t ^ (a - q - M) * t ^ p) := by ring
     _ ≤ 2 ^ p * (2 ^ (D + 1) * ((1 + t) ^ (D + 1))⁻¹) :=

@@ -80,7 +80,7 @@ theorem exists_outcome : ∃ J N : ℕ, ∃ Γ : ℝ, ∀ {P ι : Type} [Divisor
     choose V reg close slight using fun σ => out (L.raise σ n) (liftingCondition.exists_isHeart σ n) slim (F.ample_of_rest (kp _) _ n) (F.convex_le le n)
     rw [L.weight] at reg close slight
     have am := F.ample_of_rest (hp _) (E'.Y n) n; have sheaf := (E'.isSheaf n).pow (κ n); have := (W.isSheaf n).lengths
-    have u := E'.pos n; have := μ0 n; have few := (Nat.cast_nonneg _).trans (card n)
+    have u := E'.pos n; have few := (Nat.cast_nonneg _).trans (card n)
     have r0 := (div_pos (E₁.pos n) (E.pos n)).le
     refine ⟨fun σ => GradedSubmodules.map (i n).hom (V σ), fun σ => ⟨(ball am.axes sheaf am (convex_lift (feeds.shrink (J := R) (by omega)).1 n)
       (Rough.isNear_iff.1 ((reg σ).mono (Rough.ray_mono le_self_add)) am.axes rfl)).iso (i n), fun a cv dom => ?_⟩, _, O, _, r0, fun j => ⟨(lies j).1, (lies j).2.1, ?_⟩, fun σ => ?_⟩

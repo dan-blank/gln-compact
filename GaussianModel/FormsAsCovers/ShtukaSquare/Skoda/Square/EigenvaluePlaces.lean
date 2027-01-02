@@ -191,7 +191,6 @@ theorem Exceeds.exists_rules (ex : Exceeds S 𝓖 𝔞 D b) (h : Facts S 𝓖 K)
         obtain ⟨a', c, j, m, e⟩ := m.const a c
         simp only [List.mem_cons, List.not_mem_nil, or_false] at m
         obtain rfl | rfl := m; exacts [e ▸ (h.fixed_const c).1, e ▸ (h.fixed_const c).2]) fin (C := 20 * C * C') (by positivity) fun {y t} p l => by
-        have o : (0 : ℝ) < t := mod_cast p
         have k := f.has_mono (f.zero _ (below t p y (Volume.points_smul p Q ▸ l))) le_rfl (scale _ (by positivity))
         obtain ⟨s, e⟩ := lift _ (f.isFunction k)
         exact ⟨s, e.symm, by

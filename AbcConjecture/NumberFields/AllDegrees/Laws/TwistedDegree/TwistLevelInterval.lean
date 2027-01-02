@@ -29,7 +29,6 @@ theorem rest_const (A : Host) (a c : ℝ) (k : ℝ≥0) :
   ext1
   funext t
   rw [Heights.FiltrationInterval.rest_step, Fil.const_step, Fil.const_step, Fil.const_step]
-  have hk : (0 : ℝ) ≤ k := NNReal.coe_nonneg _
   rcases le_or_gt t a with ht | ht
   · rw [ite_eq_left ht]
     refine if_congr ⟨fun h => le_max_of_le_left (le_min h ht), fun h => ?_⟩ rfl rfl

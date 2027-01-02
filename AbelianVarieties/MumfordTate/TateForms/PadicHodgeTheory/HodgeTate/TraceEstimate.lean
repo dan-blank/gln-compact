@@ -136,8 +136,6 @@ theorem fixed_pow_apply_of_conj_mem {γ : Gp p} (H : Subgroup (Gp p)) (nrm : ∀
 theorem norm_le_rpow_neg_inv_index_of_fixed (H : Subgroup (Gp p)) {N : ℕ} (hN : H.index = N) (hN0 : N ≠ 0)
     {u : PadicAlgCl p} (hu : ∀ s ∈ H, s u = u) (h1 : ‖u‖ < 1) :
     ‖u‖ ≤ (p : ℝ) ^ (-(1 / (N : ℝ))) := by
-  have hp : p.Prime := Fact.out
-  have hP0 : (0 : ℝ) < p := by exact_mod_cast hp.pos
   have hfin : Finite (Gp p ⧸ H) := by
     apply Nat.finite_of_card_ne_zero
     rw [← Subgroup.index_eq_card, hN]; exact hN0

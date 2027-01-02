@@ -20,8 +20,6 @@ variable {n r j : ℕ} (H : IsLevelReductionRange n r j)
 theorem tE_vecMul_uJS_eq_tE_vecMul (t : Fin (n - j) → Q.x.K) (X : Fin (j - r) × Fin r → Q.x.K) (yd : QL.TYd n r j → Q.x.K)
     (yk : QL.TYk n r j → Q.x.K) :
     tE n j t ᵥ* Q.splitBlockSectionMatrix n r j X yd yk (fun _ => 0) = tE n j (t ᵥ* (uniM H yk).val) := by
-  have H' := H
-  obtain ⟨h2r, hrj, hjn, hl⟩ := H'
   funext c
   simp only [vecMul, dotProduct]
   rw [sum_ge (j := j) _ (fun k hk => by simp [tE, show ¬ j ≤ k.val by omega])]

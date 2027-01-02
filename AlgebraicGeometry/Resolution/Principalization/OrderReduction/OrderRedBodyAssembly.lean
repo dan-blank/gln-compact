@@ -186,7 +186,6 @@ theorem trimValid : MaxContactFunctor.TrimValid.{u} := by
   have key : ∀ L : List T.scheme.IdealSheafData,
       MarkedTriple.BoundaryEquiv T.boundary L → (T.withBoundary L).Valid := by
     intro L hL
-    have hL' := hL.symm
     apply MarkedTriple.validBoundaryReplacement <;> assumption
   rw [MaxContactBody.trim_def]
   apply key
@@ -814,8 +813,6 @@ theorem mainFunctor_isPullbackSeq_of_smooth
           ((T.pullbackAlong Y q h).withBoundary E').mult).Nonempty := by
         rw [hidS, hmultS]
         exact Set.nonempty_iff_ne_empty.mpr hempS
-      have _hypS : Hironaka.MaxContactFunctor.Hyp (fun d => d ≤ n)
-          ((T.pullbackAlong Y q h).withBoundary E') := ⟨hP', hOS, hneS, hV'⟩
       have htrimv : (Hironaka.MaxContactBody.trim T).Valid := trimValid.{u} T hV
       have hpbv : (Hironaka.MaxContactFunctor.trimPullbackTriple T q h E').Valid := by
         unfold Hironaka.MaxContactFunctor.trimPullbackTriple

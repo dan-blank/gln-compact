@@ -134,7 +134,6 @@ theorem inv_mem_and_red_inv₂ {i : Fin M.n} {a : F} (ha : a ∈ M.V i) (h0 : M.
   have := (M.rd i).2.1
   rw [red_eq_R_of_mem M ha] at h0 ⊢
   obtain ⟨u, hu⟩ := isUnit_of_map_unit (M.R i) _ (isUnit_iff_ne_zero.2 h0)
-  have ha0 : a ≠ 0 := by intro e; apply h0; have : (⟨a, ha⟩ : M.V i) = 0 := Subtype.ext e; rw [this, map_zero]
   have hinv : a⁻¹ = ((u⁻¹ : (M.V i)ˣ) : M.V i) := by
     have h1 : (u : M.V i) * ((u⁻¹ : (M.V i)ˣ) : M.V i) = 1 := Units.mul_inv u
     rw [hu] at h1

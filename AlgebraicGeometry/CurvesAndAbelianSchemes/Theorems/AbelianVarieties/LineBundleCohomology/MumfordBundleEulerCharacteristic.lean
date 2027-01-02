@@ -170,7 +170,7 @@ theorem ker_bottomRowProj_succ (n : ℕ) : LinearMap.ker (bottomRowProj D (n + 1
   apply le_antisymm
   · intro b hb
     rw [LinearMap.mem_ker, bottomRowProj_apply] at hb
-    refine ⟨fun j => b ⟨(j.1.1, j.1.2 + 1), by have := j.2; omega⟩, ?_⟩
+    refine ⟨fun j => b ⟨(j.1.1, j.1.2 + 1), by omega⟩, ?_⟩
     funext i
     obtain ⟨⟨p, q⟩, hi⟩ := i
     cases q with
@@ -1083,7 +1083,7 @@ namespace MumfordBundleEulerLength
 theorem finrank_HTot_eq_zero {k : Type _} [Field k] (D : DoubleComplex.Bounded k) (n : ℕ)
     (hn : 2 * D.N ≤ n + 1) : Module.finrank k (DoubleComplex.TotalComplexCohomology D n) = 0 := by
   have hC : ∀ i : DoubleComplex.Diag n, Subsingleton (D.C i.1.1 i.1.2) := fun i =>
-    D.hBound _ _ (by have := i.2; omega)
+    D.hBound _ _ (by omega)
   have : Subsingleton (DoubleComplex.Tot D n) := inferInstance
   have : Subsingleton (LinearMap.ker (DoubleComplex.dTot D n)) :=
     ⟨fun a b => Subtype.ext (Subsingleton.elim _ _)⟩
@@ -1402,7 +1402,6 @@ theorem finrank_eq_length_aux {k : Type u} [Field k] [IsAlgClosed k] (L : Type v
     have hN : IsSimpleModule L N := isSimpleModule_iff_isAtom.mpr hNat
 
     obtain ⟨I, hI, ⟨e⟩⟩ := isSimpleModule_iff_quot_maximal.mp hN
-    have hIm : I = IsLocalRing.maximalIdeal L := IsLocalRing.eq_maximalIdeal hI
     have hN1 : Module.finrank k N = 1 := by
       let : Field (L ⧸ I) := Ideal.Quotient.field I
       have : Module.Finite k (L ⧸ I) :=
@@ -1670,7 +1669,6 @@ theorem card_le_height_add_card {K : Type u} [Field K] {S : Type u} [CommRing S]
     {ι σ : Type} [Finite ι] [Finite σ] (P : Algebra.SubmersivePresentation K S ι σ)
     (𝔭 : Ideal S) [𝔭.IsMaximal] : (Nat.card ι : ℕ∞) ≤ 𝔭.height + Nat.card σ := by
   classical
-  let A := P.Ring
   have hsurj : Function.Surjective (algebraMap P.Ring S) := P.algebraMap_surjective
   let 𝔪 : Ideal P.Ring := 𝔭.comap (algebraMap P.Ring S)
   have : 𝔪.IsMaximal := Ideal.comap_isMaximal_of_surjective _ hsurj

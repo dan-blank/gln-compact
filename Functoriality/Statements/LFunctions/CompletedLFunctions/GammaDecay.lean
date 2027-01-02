@@ -18,7 +18,6 @@ theorem norm_Gamma_mul_im_pow_le_of_shift (C : ℝ) : ∀ (k : ℕ) (a b : ℝ),
     have im1 : (w + 1).im = w.im := by simp
     rw [im1] at h'
     have hn : |w.im| ≤ ‖w‖ := Complex.abs_im_le_norm w
-    have g0 : 0 ≤ ‖Gamma w‖ * |w.im| ^ k := by positivity
     calc ‖Gamma w‖ * |w.im| ^ (k + 1) = ‖Gamma w‖ * |w.im| ^ k * |w.im| := by ring
       _ ≤ ‖Gamma w‖ * |w.im| ^ k * ‖w‖ := by gcongr
       _ = ‖w‖ * ‖Gamma w‖ * |w.im| ^ k := by ring

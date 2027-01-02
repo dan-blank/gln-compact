@@ -38,8 +38,7 @@ theorem half {c : k} (c0 : c ≠ 0) : ∃ B : ℝ, ∀ b : EE k, b ≠ 0 → ∃
   refine ⟨(2 * t)⁻¹ • e j, ?_, ?_⟩
   · rw [ee, mul_smul_comm, map_smul, mul_right_comm _ b, ht, ← exp_pi_mul_I, smul_eq_mul, mul_inv, inv_mul_cancel_right₀ t0]
     congr 1; push_cast; ring
-  · have := norm_pos_iff.2 t0
-    rw [norm_smul, norm_inv, norm_mul, mul_assoc, Real.norm_ofNat, inv_mul_le_iff₀ (by positivity)]
+  · rw [norm_smul, norm_inv, norm_mul, mul_assoc, Real.norm_ofNat, inv_mul_le_iff₀ (by positivity)]
     nlinarith [mul_le_mul (norm_le_pi_norm e j) ‹‖b‖ ≤ _› (norm_nonneg _) (norm_nonneg _), mul_nonneg (norm_nonneg (e j)) (norm_nonneg b)]
 theorem invariant_rightTranslation_sub_one_pow {φ : AdelicBoundedContinuous k n} (h : IsInvariantRationalUnipotentFromRow n φ) (z) (j : ℕ) : IsInvariantRationalUnipotentFromRow n (((RightTranslationOperator₂ z - 1) ^ j) φ) := by
   induction j with

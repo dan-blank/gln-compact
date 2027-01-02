@@ -62,7 +62,6 @@ private lemma cusp_gain {δ C₁ η t τS : ℝ} (m k : ℕ) (hδ : 0 < δ) (hC 
   set q := C₁ / δ with hq
   have hq1 : 1 ≤ q := by rw [hq, le_div_iff₀ hδ]; linarith
   set a := q ^ (2 * (m + 1)) with ha
-  have ha1 : 1 ≤ a := one_le_pow₀ hq1
   have hC₁ : C₁ = δ * q := by rw [hq]; field_simp
   have hlog : (k + 1 : ℝ) * Real.log (4 * a) ≤ δ * (k + 1) * τS * η := by
     have h1 : Real.log (4 * a) ≤ δ * η ^ 2 * t := by
@@ -70,7 +69,6 @@ private lemma cusp_gain {δ C₁ η t τS : ℝ} (m k : ℕ) (hδ : 0 < δ) (hC 
     have h2 : δ * η ^ 2 * t ≤ δ * η * τS := by
       have := mul_le_mul_of_nonneg_left hS (by positivity : (0 : ℝ) ≤ δ * η)
       nlinarith
-    have h3 : (0 : ℝ) ≤ k + 1 := by positivity
     nlinarith
   have hexp : Real.exp (-(δ * (k + 1) * τS * η)) ≤ ((4 * a) ^ (k + 1))⁻¹ := by
     rw [← Real.exp_log (by positivity : (0 : ℝ) < 4 * a), ← Real.exp_nat_mul, ← Real.exp_neg]

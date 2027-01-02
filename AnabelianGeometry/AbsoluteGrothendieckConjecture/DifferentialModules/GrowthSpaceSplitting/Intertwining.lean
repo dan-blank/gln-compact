@@ -130,7 +130,6 @@ theorem spl_slow_gr (α : CC) (ρ q : ℝ) (hρ : ρ ≤ q) (c : Fin m → y.Ψ)
   simp only [Point.GrowthSpace₂, Set.mem_setOf_eq]
   intro s hs
   have hlpos : 0 < ‖l‖ := norm_pos_iff.mpr hl
-  have hl' : ‖l‖ ≠ 0 := hlpos.ne'
   obtain ⟨C, hC⟩ := hc' (s / ‖l‖) (hρ.trans_lt ((lt_div_iff₀ hlpos).2 hs))
   refine ⟨(∑ i, ‖b i‖) * C, fun k => ?_⟩
   rw [spl_pow_inter y x l hl b U hsh hb α k c, norm_smul, norm_pow]

@@ -74,7 +74,6 @@ theorem fubini {P : Set (V n × V n)} (m : MeasurableSet P) (u : IsCompact U) (p
     _ ≤ _ := by grw [lintegral_add_right _ measurable_const, lintegral_indicator_const_le, le s, setLIntegral_const]
   have c := add_le_add a b
   rw [measure_add_measure_compl m, ← univ_prod_univ, Measure.prod_prod, Measure.restrict_apply_univ, ← ofReal_measureReal (μ := volume) u.measure_ne_top] at c
-  have q : 0 ≤ volume.real U := measureReal_nonneg
   simp (disch := positivity) only [← ENNReal.ofReal_mul, ← ENNReal.ofReal_add, ENNReal.ofReal_le_ofReal_iff] at c
   nlinarith
 

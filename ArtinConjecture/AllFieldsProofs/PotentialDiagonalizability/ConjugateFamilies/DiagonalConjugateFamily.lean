@@ -83,7 +83,6 @@ theorem step (H : Subgroup (PadicHodge.Γ p)) (ρ : PadicHodge.LRep p n) (hL : P
     have e : (fun x : Cir p => ((r x g : Matrix (Fin n) (Fin n) (PadicHodge.Qp p)) i j : ℂ_[p])) =
         lf (c : PadicAlgCl p) (C ((ρ g : Matrix (Fin n) (Fin n) (PadicHodge.Qp p)) i j) * X ^ a i) (a j) := by
       funext x
-      have hx := pt_ne (c : PadicAlgCl p) hc x
       have e1 : (r x g : Matrix (Fin n) (Fin n) (PadicHodge.Qp p)) i j = pt (c : PadicAlgCl p) x ^ a i *
           (ρ g : Matrix (Fin n) (Fin n) (PadicHodge.Qp p)) i j * (pt (c : PadicAlgCl p) x)⁻¹ ^ a j := by
         show ((dT a (uPt c x) * ρ g * (dT a (uPt c x))⁻¹ : GL (Fin n) (PadicAlgCl p)) :

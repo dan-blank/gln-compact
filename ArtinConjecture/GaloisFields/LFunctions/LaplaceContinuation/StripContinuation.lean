@@ -30,16 +30,12 @@ theorem lap_holds : ∀ (M M₁ θ A₂ : ℝ), 0 < θ → θ < M → M₁ < M �
   obtain ⟨Cp, hCp0, hCp⟩ := poly_exp |A₂|
   refine ⟨Cδ * Real.pi * (Real.exp (M ^ 2) * (|M| + 1) + Real.exp (9 / 4) * Cp), by positivity, ?_⟩
   intro ν ρ H g₀ Q K K₂ hν hρ hQ hd he hgr hline hEq
-  have hK : 0 ≤ K := by
-    have h := hgr (-1) (by norm_num) (by norm_num; linarith)
-    exact nonneg_of_mul_nonneg_left (le_trans (norm_nonneg _) h) (Real.exp_pos _)
   have hQ0 : 0 ≤ Q := le_trans (norm_nonneg _) (hQ 0)
   have hK₂ : 0 ≤ K₂ := by
     have h := hline 0
     have : 0 < (1 + |(0 : ℝ)|) ^ A₂ := Real.rpow_pos_of_pos (by norm_num) _
     exact nonneg_of_mul_nonneg_left (le_trans (norm_nonneg _) h) this
   set ν' := (ν Set.univ).toReal
-  have hν' : 0 ≤ ν' := ENNReal.toReal_nonneg
   set Φ : ℂ → ℂ := fun w => 2 * cexp (w ^ 2) * g₀ w with hΦ
   have hΦd : DifferentiableOn ℂ Φ {w | w.re < θ} := fun w hw =>
     (((differentiableAt_const (2 : ℂ)).mul (by fun_prop : DifferentiableAt ℂ (fun w : ℂ => cexp (w ^ 2)) w)).differentiableWithinAt).mul (hd w hw)
@@ -161,16 +157,11 @@ theorem lap_holds : ∀ (M M₁ θ A₂ : ℝ), 0 < θ → θ < M → M₁ < M �
       Real.exp (9 / 4) * K₂ * Cp * (1 + |τ|) ^ |A₂| * (Real.exp (τ ^ 2) * Real.exp (-τ ^ 2)) by ring,
       ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one]
     gcongr
-  have hLn : 0 ≤ ‖Lη η u‖ := norm_nonneg _
   calc ‖Lη η u‖ * (Real.exp (-u.re ^ 2) * Real.exp (-τ ^ 2)) / 2
       ≤ ((AL η + BR η) * (Cδ * Real.pi)) * (1 * Real.exp (-τ ^ 2)) / 2 := by gcongr
     _ = (Cδ * Real.pi) * (AL η * Real.exp (-τ ^ 2) + BR η * Real.exp (-τ ^ 2)) / 2 := by ring
     _ ≤ (Cδ * Real.pi) * (2 * Q * ν' * Real.exp (M ^ 2) * (|M| + 1) * Y + Real.exp (9 / 4) * K₂ * Cp * Y) / 2 := by gcongr
     _ ≤ Cδ * Real.pi * (Real.exp (M ^ 2) * (|M| + 1) + Real.exp (9 / 4) * Cp) * (Q * ν' + K₂) * Y := by
-        have hY0 : 0 ≤ Y := by positivity
-        have a1 : 0 ≤ Real.exp (M ^ 2) * (|M| + 1) := by positivity
-        have a2 : 0 ≤ Real.exp (9 / 4) * Cp := by positivity
-        have a3 : 0 ≤ Q * ν' := mul_nonneg hQ0 hν'
         have key : (2 * Q * ν' * Real.exp (M ^ 2) * (|M| + 1) * Y + Real.exp (9 / 4) * K₂ * Cp * Y) / 2 ≤
             (Real.exp (M ^ 2) * (|M| + 1) + Real.exp (9 / 4) * Cp) * (Q * ν' + K₂) * Y := by
           rw [← sub_nonneg]

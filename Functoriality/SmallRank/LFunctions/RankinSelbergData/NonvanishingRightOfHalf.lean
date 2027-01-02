@@ -625,7 +625,6 @@ theorem reducedNorm_character_of_open_ker {k : Type} [NontriviallyNormedField k]
   have nalg : ∀ l : L, IsAlgebraic k l := fun l => Algebra.IsAlgebraic.isAlgebraic l
   have n0 : ∀ l, nL l = 0 ↔ l = 0 := fun l => ⟨fun h => by_contra fun hl =>
     (spectralNorm_zero_lt hl (nalg l)).ne' h, fun h => by rw [h]; exact spectralNorm_zero⟩
-  have nneg : ∀ l, nL (-l) = nL l := fun l => spectralNorm_neg (nalg l)
   have n1 : nL 1 = 1 := spectralNorm_one
   have hα : nL α = 1 := by
     have e : nL α ^ c = 1 := by

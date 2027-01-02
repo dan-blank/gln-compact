@@ -118,7 +118,6 @@ theorem exists_classMoment_eq_sum_levelMoment {M : ℕ} (hM : 0 < M) (v : Fin g 
   have hMz : (M : ℤ) ≠ 0 := by exact_mod_cast hM.ne'
   have hMpos : (0 : ℤ) < M := by exact_mod_cast hM
   have hMr : (M : ℝ) ≠ 0 := by exact_mod_cast hM.ne'
-  have hMc : (M : ℂ) ≠ 0 := by exact_mod_cast hM.ne'
   let a : Fin g → Fin M := fun j => ⟨(v j % M).toNat, by
     have := Int.emod_nonneg (v j) hMz
     have := Int.emod_lt_of_pos (v j) hMpos

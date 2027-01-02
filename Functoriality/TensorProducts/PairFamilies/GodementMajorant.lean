@@ -17,7 +17,6 @@ theorem dom {p : Fin n → PP C} {d : Fin n → ℝ} {f : ℂ → Fn 𝕜 n} (hs
   obtain ⟨ε, ε0, hε⟩ := fr_eps hΦ hS
   obtain ⟨K₀, N, K0, hK⟩ := fbd hsec hfc R
   set A : ℝ := (dk 𝕜 : ℝ) * (‖p₀.2‖ + |R| * |d₀| + ((n : ℝ) + 1) / 2) with hA
-  have A0 : 0 ≤ A := by positivity
   have hQ : ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂.HasPolynomialGrowthAwayFromDetZero ε fun h : G 𝕜 n => K₀ * ArchimedeanWhittakerTheory.Jac.hL h ^ N * (‖dt h‖ ^ (-A) + ‖dt h‖ ^ A) :=
     ((ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂.HasPolynomialGrowthAwayFromDetZero.const K0).mul ((ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂.PG_hL_of_pos ε0).pow N)).mul ((ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂.PG_norm_dt_rpow ε0 (-A)).add (ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂.PG_norm_dt_rpow ε0 A))
   obtain ⟨D, hD⟩ := ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂.base_int (𝕜 := 𝕜) (m := n) ArchimedeanWhittakerTheory.GodementSections.iwasawaMeasureFormula_holds
@@ -51,7 +50,6 @@ theorem dom {p : Fin n → PP C} {d : Fin n → ℝ} {f : ℂ → Fn 𝕜 n} (hs
     rw [Real.rpow_neg dpos.le, Real.rpow_natCast]
   rw [t, ← div_eq_mul_inv, div_le_iff₀ (by positivity)] at h1
   have w : G4.wt (D + q) h.val = ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂.ph0 (D + q) (EuclideanFourierIntegrals.mv h) := rfl
-  have Q0 : 0 ≤ K₀ * ArchimedeanWhittakerTheory.Jac.hL h ^ N * (‖dt h‖ ^ (-A) + ‖dt h‖ ^ A) := hQ.1 h
   calc ‖GodementIntegrand₂ (C.ch p₀.1 (p₀.2 + τ * d₀)) (f τ) Φ g h‖
       = ‖Φ (hy h 0 g)‖ * ‖f τ h⁻¹‖ * ‖C.ch p₀.1 (p₀.2 + τ * d₀) (dt h) * ab (dt h) ((n + 1) / 2)‖ := by
         simp only [GodementIntegrand₂, norm_mul]

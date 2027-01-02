@@ -336,7 +336,6 @@ theorem exists_res_tri {T : Set Y} (hT : IsClosed T) (K : D Λ Y) : ∃ (J P : D
   obtain ⟨J, φ, hφ, -, -⟩ := exists_isExt0 (Λ := Λ) U.ι ((derivedEtalePullback Λ U.ι).obj K)
   obtain ⟨a, ha, -⟩ := DerivedArrowOver.IsExt0.bij hφ (IsPullback.id_horiz U.ι).flip (DerivedArrowOver.cartesianArrow U.ι K) (DerivedArrowOver.cart_isCartesianOfDegree _ _) 0 (DerivedArrowOver.id _)
   have c0 : ((DerivedArrowOver.cartesianArrow U.ι K).comp a (U.ι ≫ 𝟙 Y) 0 rfl (add_zero 0)).IsCartesianOfDegree := by
-    have := ha
     exact ha ▸ DerivedArrowOver.IsCartesianOfDegree.comp (DerivedArrowOver.id_isCartesianOfDegree _) hφ.1 _ _
   obtain ⟨P, R, rfl⟩ := Tri.exists_cone a
   have hs : IsSub T R.a := ⟨by
@@ -1569,7 +1568,6 @@ theorem ind_uniq (g : V ⟶ X) [IsOpenImmersion g] {T : Set V} {TX : Set X} (hT 
     {c₁ : EtaleHypercohomology P'₁ 0} {c₂ : EtaleHypercohomology P'₂ 0} (hb₁ : E.comp b₁ g m = θ₁.comp e'₁ g m) (hb₂ : E.comp b₂ g m = θ₂.comp e'₂ g m)
     (hc₁ : e'₁.act c₁ 0 = ρ₁) (hc₂ : e'₂.act c₂ 0 = ρ₂) : b₁.act c₁ m = b₂.act c₂ m := by
   have hg : ∀ x : GPt X, x.pt ∈ TX → ∃! y : Sp x.Ω ⟶ V, y ≫ g = x.x := fun x hx => ind_lift_open g x (hr hx)
-  have hB₁ : Bdd P'₁ := ind_bdd g hr he₁ hv₁ ⟨0, IsRes.isGE h₁ 0⟩
   have hB₂ : Bdd P'₂ := ind_bdd g hr he₂ hv₂ ⟨0, IsRes.isGE h₂ 0⟩
   obtain ⟨ψ, hψ, -⟩ := IsRes.lift (DerivedArrowOver.id (done Λ V)) h₂ h₁ hT (fun _ h => h)
   rw [DerivedArrowOver.comp_id] at hψ

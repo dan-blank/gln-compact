@@ -83,7 +83,6 @@ omit [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)] in
 theorem near_clip_of_tame {y : ∀ i, W.Flag (Ω i)} (h : I.Tame y) : Near (fun i => clip (y i) (-I.U i) (I.U i)) y := fun ε hε => by
   obtain ⟨b, hb, h⟩ := h (ε / 2) (by positivity)
   filter_upwards [h, I.tendsto_sqrt.eventually_ge_atTop b] with i h le
-  have r := I.sqrt_pos i
   have le : b * √(I.U i) ≤ I.U i := by nlinarith [Real.sq_sqrt (I.U_nonneg i)]
   have cap := clip_mem_Icc_const (y i) (a := -(b * √(I.U i))) (b := b * √(I.U i)) (by nlinarith)
   generalize clip (y i) (-(b * √(I.U i))) (b * √(I.U i)) = z at h cap

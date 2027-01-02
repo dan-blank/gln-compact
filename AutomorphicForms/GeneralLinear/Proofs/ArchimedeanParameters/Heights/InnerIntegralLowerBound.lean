@@ -18,7 +18,6 @@ theorem low (m : ℕ) (W : GL (Fin (m + 1)) 𝕜 → ℂ) (U : Set (GL (Fin (m +
         ‖inI (fun x => ((‖W x‖ ^ 2 / (1 + ‖lastRow₃ x‖) ^ A : ℝ) : ℂ) * mp x.val.det (1 - ε)) o t‖ := by
   obtain ⟨V, hV, B, hB, hVB⟩ := nb (inter_mem hU (good (𝕜 := 𝕜) (n := m + 1) (1 - ε)))
   set M : ℝ := (m + 1 : ℕ) * ((1 + r0) * 2) with hM
-  have hM0 : 0 ≤ M := by positivity
   refine ⟨V, hV, B ∩ ({t : 𝕜 | ∀ i : Fin (m + 1), 1 / 2 < md t ^ (2 * (i.val : ℝ) - (m + 1 : ℕ))} ∩ {t : 𝕜 | t ≠ 0}),
     inter_mem hB (inter_mem (half_lt_modulus_rpow_mem_nhds_one (m + 1)) (isOpen_ne.mem_nhds one_ne_zero)),
     C * C / (1 + M) ^ A * (1 / 2) * (1 / 2) ^ m, by positivity, fun o ho t ht h0 hlt => ?_⟩
@@ -34,7 +33,7 @@ theorem low (m : ℕ) (W : GL (Fin (m + 1)) 𝕜 → ℂ) (U : Set (GL (Fin (m +
   have hq : 0 < md (t 0) := md_pos h0
   have hT0 : (T 0).val = t 0 := rfl
   have hdη : 0 < md η.val.det := md_pos (by
-    have := η.isUnit.map (Matrix.detMonoidHom); exact (Matrix.isUnit_iff_isUnit_det _).1 η.isUnit |>.ne_zero)
+    exact (Matrix.isUnit_iff_isUnit_det _).1 η.isUnit |>.ne_zero)
   unfold inI
   rw [dif_pos hne]
   change _ ≤ ‖(((‖W (dg T * o)‖ ^ 2 / (1 + ‖lastRow₃ (dg T * o)‖) ^ A : ℝ) : ℂ) * mp (dg T * o).val.det (1 - ε)) * _‖

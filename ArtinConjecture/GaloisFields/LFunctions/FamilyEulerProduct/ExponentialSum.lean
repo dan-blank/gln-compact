@@ -47,7 +47,6 @@ theorem partialL_term_eq_logEulerProductTerm (hM : ArtinGalois.PW.MemShape) (hk 
       exact_mod_cast Nat.sub_add_cancel hm
     unfold LogEulerProductTerm
     simp only [hc, Nat.sub_add_cancel hm, hsat]
-    have hq0 : ((Ideal.absNorm (wOf p).asIdeal : ℕ) : ℂ) ≠ 0 := by exact_mod_cast hq.ne'
     rw [← Complex.cpow_nat_mul, show ((ArtinGalois.AW.Places.deg p : ℕ) : ℂ) * (-(1 / 2 + u)) =
       -((ArtinGalois.AW.Places.deg p : ℂ) * (1 / 2 + u)) by ring, Complex.cpow_neg]
     show _ = psm _ _ * psm _ _ * (((Ideal.absNorm (wOf p).asIdeal : ℕ) : ℂ) ^ _)⁻¹ / _
@@ -111,8 +110,7 @@ theorem summable_logEulerProductTerm (hP : ArtinGaloisProofs.TensorFunctionalEqu
         exact this
       rw [h0, norm_zero]
       positivity
-    · set a := (ArtinGalois.AsaiFamilyMasses.W0 T Tw n gc).dat π p
-      have htr : ‖(ArtinGalois.AsaiFamilyMasses.W0 T Tw n gc).tracePowerAtPrime i p ((ArtinGalois.AsaiFamilyMasses.W0 T Tw n gc).ev i τ).2 /
+    · have htr : ‖(ArtinGalois.AsaiFamilyMasses.W0 T Tw n gc).tracePowerAtPrime i p ((ArtinGalois.AsaiFamilyMasses.W0 T Tw n gc).ev i τ).2 /
           (Real.sqrt (ArtinGalois.AW.Places.deg p) : ℂ)‖ ≤ Tw.N := by
         have htr0 : (ArtinGalois.AsaiFamilyMasses.W0 T Tw n gc).tracePowerAtPrime i p ((ArtinGalois.AsaiFamilyMasses.W0 T Tw n gc).ev i τ).2 =
             ((satAt Tw τ.1 (wOf p)).map (· ^ ArtinGalois.AW.Places.deg p)).sum :=

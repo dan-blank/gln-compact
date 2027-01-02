@@ -22,7 +22,6 @@ include h
 omit [TotallyDisconnectedSpace Γ] in
 theorem exists_cocycle_eventually_eq_exp_atEveryPrime {w : Γ → E} (hw : ∀ s t, w (s * t) = w s * s • w t) (cw : Continuous w) (z2 : ∀ s, χ s = 1 → w s = 1) {g : Γ} {m : ℤ_[p]} (m1 : IsCharacterLogarithmAtEveryPrime χ g m) (m0 : (m : ℚ_[p]) ≠ 0)
     (v1 : g • w g = w g) (nv : ‖w g - 1‖ ≤ ((p : ℝ)⁻¹ ^ 2)) : ∃ a : E, ‖a‖ ≤ ((p : ℝ)⁻¹ ^ 2) ∧ ∀ᶠ s in 𝓝 1, ∀ l, IsCharacterLogarithmAtEveryPrime χ s l → w s = exp ((l : ℚ_[p]) • (m : ℚ_[p])⁻¹ • a) := by
-  have p1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   obtain ⟨a, a1, a2⟩ := (ex_holds₂_atEveryPrime p E hp h.one).2 _ nv
   have sa : ∀ r : ℤ_[p], ‖(r : ℚ_[p]) • a‖ ≤ ((p : ℝ)⁻¹ ^ 2) := fun r => (norm_smul_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _) r.2).trans a1)
   refine ⟨a, a1, ?_⟩

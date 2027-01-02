@@ -205,7 +205,6 @@ theorem small_value_exponent_le_neg_exp_sq (x c L₂ L : ℝ) (ν : ℕ) (hxν :
   have hcν : c ^ ν = Real.exp (x * Real.log c) := by
     rw [hxν, Real.exp_nat_mul, Real.exp_log hc]
   have hexp : x ^ 2 + 1 ≤ x ^ 3 + x * Real.log c := by
-    have hx2 : 1 ≤ x ^ 2 := one_le_pow₀ hx
     have h1 : (2 - Real.log c) * x ^ 2 ≤ x * x ^ 2 :=
       mul_le_mul_of_nonneg_right hxc (by positivity)
     have hxx : x ≤ x ^ 2 := by nlinarith

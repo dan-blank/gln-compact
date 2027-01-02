@@ -32,7 +32,6 @@ theorem one (l : 𝒱 →ₗ[ℂ] ℂ) (T1 T2 T3 : 𝒱 →ₗ[ℂ] 𝒱) (F1 : 
     ∃ p ∈ 𝒰, (∀ v : 𝒱, l (T3 (T2 (T1 v))) = ip (v.1 : G k n → ℂ) p) ∧
       ‖p‖ ≤ |C1| * (|Cp| * |Cn| * |Cg| * √((mu0 k n).real Set.univ)) * Bp := by
   set V := (mu0 k n).real Set.univ with hV
-  have hV0 : 0 ≤ V := measureReal_nonneg
   have hc : Function.Injective (co𝒱 𝒱) := fun a b h => Subtype.ext (DFunLike.coe_injective h)
   obtain ⟨Λ, hΛ⟩ := ext_fun (co𝒱 𝒱) hc (l ∘ₗ T3 ∘ₗ T2)
   set K := |Cp| * |Cn| * |Cg| * Bp with hK

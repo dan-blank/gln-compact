@@ -886,7 +886,6 @@ theorem tr_val (hl : x.IsLocalExtension y) {n D i : ℕ} (hv : ∀ f, x.IsExt y 
     rw [map_mul, hv f ((isExt_iff hl.1).2 hf)]
     refine (mul_le_of_le_one_right' hb).trans ((pow_le_pow_left' ha n).trans ?_)
     rw [← WithZero.exp_nsmul, exp_le_exp, hD, nsmul_eq_mul]
-    have : (i : ℤ) * n ≤ D := by exact_mod_cast hi
     nlinarith
   by_contra hn
   have hn := not_le.1 hn

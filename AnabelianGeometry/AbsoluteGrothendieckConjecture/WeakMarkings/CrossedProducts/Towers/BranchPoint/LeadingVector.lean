@@ -61,9 +61,6 @@ theorem no_main (h : In p) (hsep : ∀ (X : Ctx p) (A : Arith X) (_ : 2 ≤ X.n)
     group
   obtain ⟨t', h2⟩ := h1 (e : CrossedProductGroup A)
   have hx := self_cyc (t * X.x c * t⁻¹)
-  have hx1 : conjOnKernel₂ (e : CrossedProductGroup A) (t * X.x c * t⁻¹) ≠ 1 := fun h0 => conj_ne_one_of_ne_one (cuspElement_ne_one X c) (by
-    rw [← conjOnKernel_inv_conjOnKernel₂ (e : CrossedProductGroup A) (t * X.x c * t⁻¹), h0]
-    exact map_one (semidirectConjOnKernel _))
   have h3 : ∀ b ∈ Cyc (t' * X.x c * t'⁻¹), conjOnKernel₂ (e : CrossedProductGroup A)⁻¹ b ∈ Cyc (t * X.x c * t⁻¹) := fun b hb => by
     have h4 := map_mem_cyc_map₂ (semidirectConjOnKernel (e : CrossedProductGroup A)⁻¹) (no_cont _) (h2 _ hx)
     rw [show semidirectConjOnKernel (e : CrossedProductGroup A)⁻¹ (conjOnKernel₂ (e : CrossedProductGroup A) (t * X.x c * t⁻¹)) = _ from conjOnKernel_inv_conjOnKernel₂ _ _] at h4

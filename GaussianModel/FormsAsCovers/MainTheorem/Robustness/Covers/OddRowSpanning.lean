@@ -37,7 +37,7 @@ theorem thick_piece (π : A.Piece) (x : 3 * c.T ≤ b ∧ b ≤ c.K) {𝒢} (mem
     (fun q => ample_of (am q) (sub_pos.2 ((div_lt_one n0).2 many)) ((((π.high q).add ((A.r q).pos 0 (c.K - b + c.T) ((c.K + 1 - c.T) / (2 * c.T)) rfl le_rfl (by linarith)
       (div_nonneg (by linarith) (by positivity))).1).smul (x := d / c.steps d) (by positivity)).congr (by match_scalars <;> field_simp <;> ring)) _) (c.steps d)
   simp only [← Nat.cast_smul_eq_nsmul ℝ, smul_inv_smul₀ n0.ne', add_sub_cancel] at key
-  have := 𝔠.M.X.tower.v_pos; have := vol.pos; have := π.mem.1
+  have := 𝔠.M.X.tower.v_pos; have := π.mem.1
   exact (key.shift mem (by grw [le, π.mem.2])).congr (A.eventually_isLargeIndexLevel.mono fun q h t => congrArg (site γ) (iSup_pos h))
 
 abbrev row (t : ℚ) (b : ℝ) := E.clock.fst.row E.Q (A.whole.lat b) t

@@ -35,8 +35,7 @@ theorem Shadows.steps [Fintype ι] [RamanujanBound.IsHard k] (closed : Separably
       (∀ l, M.tilt j (P ⊓ Z ⊓ j (D l)) ≤ 0) ∧ (∀ l, M.tilt j (j Y ⊓ Z' ⊓ j (D' l)) ≤ 0) ∧
       SameGraded (fun i => up j (M.letter i)) (η * rk Z) n (fun l => P ⊓ Z ⊓ j (D l)) fun l => j Y ⊓ Z' ⊓ j (D' l) := by
   obtain ⟨B, sub, good, semi⟩ := m.exists_ring h tight
-  have d := s.apart; have d' := M.disjoint
-  let N := Mod.pad ⟨M.sites ∪ M.spare, M.countable.union M.spare_countable, B, fun l => sub (M.mem_of_lies (l.mono (by grind)))⟩ s.countable
+  have d := s.apart; let N := Mod.pad ⟨M.sites ∪ M.spare, M.countable.union M.spare_countable, B, fun l => sub (M.mem_of_lies (l.mono (by grind)))⟩ s.countable
   have sites : N.sites = M.sites ∪ M.spare ∪ W := rfl
   have shades := shades_of_solved (N := N) s.countable (d.mono_left Set.subset_union_left) s.rk_eq s.le fun u m =>
     ⟨(good u m.1).2.1, Lies.mono m.2 (by grind)⟩

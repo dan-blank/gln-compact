@@ -126,8 +126,6 @@ theorem _root_.GaussianCohomology.Formula.exists_automorphism (c : S.Countable) 
   let γ (g : κ → R) := ∑ k, E (some k) none * g k
   have cB {b} (m : b ∈ B) (i j) := commute_words ((o i j).mono (by simp)) (fun _ => (cE (oz _) ..).symm) m
   have le : B ≤ ratWords S z := words_mono fun _ l => Lies.mono l (by simp)
-  have lying {U} (m : Definable B U) : Lying (.id R) (S ∪ Tᶜ) U := fun x l => m.keeps fun _ m =>
-    (commute_words (l.mono (by grind)) (fun j => (Apart.commute ⟨S, oz j, l.mono (by simp)⟩)) m).symm
   have arrow {g : κ → R} (og : ∀ k, Lies S (g k)) (hom : ∀ j k, Commute (z j) (g k)) : IsArrow B (E none none) (γ g) :=
     ⟨by simp [u.mul], by simp [γ, mul_sum, u.mul'], by simp [γ, sum_mul, mul_assoc, ← (cE (og _) _ _).eq, u.mul'],
       fun m => ⟨cB m .., .sum_left _ _ _ fun k _ => (cB m ..).mul_left (commute_words (og k) (hom · k) (le m))⟩⟩

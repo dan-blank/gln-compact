@@ -33,7 +33,6 @@ theorem main : IntegrableKernelOperatorBounded → AnnihilatedVectorsClosedInvar
     have hwU : w ∈ 𝒰 := hU.1.closure_subset_iff.2 (fun v hv => hv.1) hw
     refine ⟨hwU, fun x g => ?_⟩
     by_contra hne
-    have hpos : 0 < ‖cJ μ A i F (RankinSelbergDefinitions.RightTranslationOperator₂ (jE x) w) g‖ := norm_pos_iff.2 hne
     obtain ⟨v, hv, hd⟩ := Metric.mem_closure_iff.1 hw (‖cJ μ A i F (RankinSelbergDefinitions.RightTranslationOperator₂ (jE x) w) g‖ / (K + 1)) (by positivity)
     have h1 := congrFun (hlin (-1) (RankinSelbergDefinitions.RightTranslationOperator₂ (jE x) v) (RankinSelbergDefinitions.RightTranslationOperator₂ (jE x) w)) g
     rw [Pi.add_apply, Pi.smul_apply, hv.2 x g, smul_zero, zero_add] at h1

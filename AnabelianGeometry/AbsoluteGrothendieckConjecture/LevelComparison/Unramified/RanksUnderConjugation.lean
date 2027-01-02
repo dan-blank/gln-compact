@@ -52,7 +52,6 @@ theorem relIndex_le_card_mul_relIndex {N N' W : Subgroup F} (h3 : N ≤ nz N') (
     change (t i * _)⁻¹ * (u : F) ∈ N'
     rw [hw]
     have h2 : (w : F) ∈ N' := hW w.2
-    have hu : (t i)⁻¹ * u ∈ nz N' := h3 (N.mul_mem (N.inv_mem (ht1 i hi)) u.2)
     have h4 := conj_mem_of_mem_normaliser₂ (h3 (N.inv_mem u.2)) (conj_mem_of_mem_normaliser₂ (h3 (ht1 i hi)) (conj_mem_of_mem_normaliser₂ (h3 (N.inv_mem (ht1 i hi))) ha))
     have h5 := N'.mul_mem (N'.inv_mem h2) h4
     convert h5 using 1

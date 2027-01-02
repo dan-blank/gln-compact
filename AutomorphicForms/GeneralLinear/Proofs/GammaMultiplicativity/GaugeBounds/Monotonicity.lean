@@ -66,7 +66,7 @@ theorem step (K : ℝ) (hK : 0 ≤ K) (M₁ M : (Ad k)ˣ) (r₁ r : ℝ) (N D : 
     apply mul_nonneg hK
     apply mul_nonneg _ (Real.exp_pos _).le
     split_ifs
-    · have := norm_nonneg (pinf β.val); positivity
+    · positivity
     · exact le_rfl
 
 theorem up1 (hln : IdeleLogNormProperties k) {m : ℕ} (A : G k m → ℂ) (r₁ r : ℝ) (hr : r₁ ≤ r)
@@ -82,7 +82,7 @@ theorem up1 (hln : IdeleLogNormProperties k) {m : ℕ} (A : G k m → ℂ) (r₁
     apply mul_nonneg _ (Real.exp_pos _).le
     unfold gz
     split_ifs
-    · have := norm_nonneg (pinf (rt t i).val); positivity
+    · positivity
     · exact le_rfl
   have h2 : ∏ i, gz (N + D) M₁ (rt t i).val * Real.exp (-r₁ * ln (rt t i)) ≤ ∏ i : Fin m, K * (gz N M (rt t i).val * Real.exp (-r * ln (rt t i))) :=
     Finset.prod_le_prod₀ (fun i _ => hnn i) fun i _ => step K hK M₁ M r₁ r N D hM hf _

@@ -125,7 +125,6 @@ theorem chord_line_leading_coeff_bounds :
   haveI := S.C.um.1
   obtain ⟨-, -, hx1, hy1, -, hj⟩ := T.sh.1
   have hm := norm_chord_slope_le_one T
-  have hρ0 := heightTwoPeriodRing_radius_nonneg P
   have hρ1 : ρ < 1 := P.ul.2.2.2.1
   have hco : ∀ j i, W.C.co (W.ψ T.y - W.C.c T.m * (W.ψ T.x - W.C.c (T.p 2).1) - W.C.c (T.p 2).2) j i =
       S.C.c (S'.C.co T.y j i) - T.m * (S.C.c (S'.C.co T.x j i) - (if i = 0 then (T.p 2).1 else 0)) -

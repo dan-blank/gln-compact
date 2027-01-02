@@ -83,17 +83,11 @@ private lemma digits_of_chain {b : Fin (finrank ℚ F) → 𝓞 F} {G : ℝ} (hG
           · rw [abs_mul, abs_of_nonneg (pow_nonneg (by positivity : (0 : ℝ) ≤ g) _)]
             have h1 := pow_le_pow_right₀ hg0 (hcard k)
             have h3 := hn k i
-            have : 0 ≤ (g : ℝ) ^ (Finset.univ.filter (fun j => ¬ sel k j = true)).card := by
-              positivity
             calc _ ≤ (4 * finrank ℚ F * max (house ((a * x : 𝓞 F) : F))
                   (2 * finrank ℚ F * G * R) + 1) *
                   (g : ℝ) ^ (Finset.univ.filter (fun j => ¬ sel k j = true)).card := by gcongr
               _ ≤ _ := by gcongr
           · simp only [abs_zero]
-            have : 0 ≤ 4 * (finrank ℚ F : ℝ) * max (house ((a * x : 𝓞 F) : F))
-                (2 * finrank ℚ F * G * R) + 1 := by
-              have := le_max_left (house ((a * x : 𝓞 F) : F)) (2 * finrank ℚ F * G * R)
-              positivity
             positivity
       _ = _ := by simp
 
@@ -186,7 +180,6 @@ private lemma chain_sizes (a : 𝓞 F) (M : ℕ → 𝓞 F) (D : ℕ) (E A : ℝ
     (∀ k (w : InfinitePlace F), w (M k : F) ≤ 4 ^ (D + 1) * Real.exp A * w (M (k + 1) : F)) ∧
       (∀ w : InfinitePlace F, 1 ≤ w (M 0 : F)) ∧
       ∀ w : InfinitePlace F, w (M (2 ^ D - 1) : F) ≤ (4 * E) ^ (D + 1) * w (a : F) := by
-  have h2D : (0 : ℝ) < 2 ^ D := by positivity
   refine ⟨fun k w => ?_, fun w => ?_, fun w => ?_⟩
   · have hc : (cut (k + 1) : ℝ) ≤ cut k + 1 := by
       exact_mod_cast (show cut (k + 1) ≤ cut k + 1 by rw [hcut, hcut]; omega)
@@ -263,7 +256,6 @@ theorem infiniteDigits_holds : InfiniteDigits := by
       rw [div_le_one h2D]
       exact pow_le_pow_right₀ (by norm_num) i.2.le
     have := hlam0 w
-    have hm : (0 : ℝ) ≤ w.mult := Nat.cast_nonneg _
     calc (w.mult : ℝ) * (lam w * 2 ^ (i : ℕ) / 2 ^ digits F)
         = (w.mult : ℝ) * lam w * (2 ^ (i : ℕ) / 2 ^ digits F) := by ring
       _ ≤ (w.mult : ℝ) * lam w * 1 := by gcongr
@@ -299,7 +291,6 @@ theorem infiniteDigits_holds : InfiniteDigits := by
             Real.exp A * Real.exp (-(lam w * 2 ^ (i : ℕ) / 2 ^ digits F)) := by
           rw [← Real.exp_add]; ring_nf
         rw [hx] at h1 h2
-        have := Real.exp_pos (-(lam w * 2 ^ (i : ℕ) / 2 ^ digits F))
         rw [hE]
         constructor <;> nlinarith [Real.exp_pos A]
       · simp only [hf, hsel, hxw, ht, Fin.lastCases_castSucc, hb', Bool.false_eq_true, ite_false,
@@ -355,7 +346,6 @@ theorem infiniteDigits_holds : InfiniteDigits := by
   have hlast' : ∀ w : InfinitePlace F, 2 * finrank ℚ F * G * w (M (2 ^ digits F - 1) : F) ≤
       2 * finrank ℚ F * G * (4 * E) ^ (digits F + 1) * w (a : F) := by
     intro w
-    have : (0 : ℝ) ≤ 2 * finrank ℚ F * G := by positivity
     calc 2 * finrank ℚ F * G * w (M (2 ^ digits F - 1) : F)
         ≤ 2 * finrank ℚ F * G * ((4 * E) ^ (digits F + 1) * w (a : F)) := by
           gcongr; exact hlast w

@@ -491,7 +491,6 @@ include W
 theorem FieldPlaceMatching.no_fix {x : CP L} (h1 : cs σ x = x) (h2 : τs σ x = RingHom.id ℂ) : False := by
   refine W.ne (AlgEquiv.ext fun a => ?_)
   have := AutomorphicRepresentationsGL.complexEmbedding_transport σ.toRingEquiv x a
-  have h3 : τs σ x = RingHom.id ℂ := h2
   rw [show AutomorphicRepresentationsGL.tau σ.toRingEquiv x = RingHom.id ℂ from h2, show AutomorphicRepresentationsGL.cpE σ.toRingEquiv x = x from h1] at this
   exact (AutomorphicRepresentationsGL.coE x).injective this.symm
 theorem FieldPlaceMatching.ram (p : RP F) : cs σ (w (.inl p)) = w (.inl p) ∧ τs σ (w (.inl p)) = starRingEnd ℂ := by

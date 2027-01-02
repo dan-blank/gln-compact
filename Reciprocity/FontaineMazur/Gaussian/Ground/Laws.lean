@@ -22,7 +22,6 @@ theorem tendsto_charFun_pow [IsProbabilityMeasure μ] (sq : Integrable (· ^ 2) 
       rw [charFun_apply_real, integral_congr_ae (g := fun _ => 1) (zero.mono fun a h => by simp_all)]
       simp
     simp [one]
-  have pos' : 0 < √(v : ℝ) := Real.sqrt_pos.2 pos
   have key := tendsto_charFun_inv_sqrt_mul_pow (P := μ) (X := fun a => (√v)⁻¹ * a) (by fun_prop)
     (by rw [integral_const_mul, mean, mul_zero])
     (by simp [mul_pow, integral_const_mul, var, pos.ne']) (√v * t)

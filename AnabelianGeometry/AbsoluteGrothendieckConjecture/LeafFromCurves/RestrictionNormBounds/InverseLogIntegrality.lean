@@ -62,7 +62,6 @@ theorem intS_inverseLogScaledFamily (hN : W4Norm S) (hk : D.RestrictionMapIdenti
   have hz : HasSubst (inverseLogScaledFamily D m W') := hasSubst_of_constantCoeff_zero (constantCoeff_inverseLogScaledFamily hW)
   have hl : HasSubst D.l := hasSubst_of_constantCoeff_zero D.coord.1
   have hZ' : HasSubst Z' := hasSubst_of_constantCoeff_zero hZ'c
-  have hW' : HasSubst W' := hasSubst_of_constantCoeff_zero hW
   refine D.cl (Fin S.g) (inverseLogScaledFamily D m W') (constantCoeff_inverseLogScaledFamily hW) fun a ha => ?_
   set b := ((p : ℚ_[p]) ^ m)⁻¹ • a with hb
   have hbA : S.mono b 1 ∈ S.A m ⊤ :=

@@ -1049,7 +1049,6 @@ theorem resStar_simplePole (v : Place K F) (S : CompletionResidueSection v) (f :
     · have hge : (0 : ℤ) ≤ v.ord (v.uniformizer * f) :=
         (v.mem_iff_ord_nonneg (mul_ne_zero v.uniformizer_ne_zero hf0)).mp hf
       rw [v.ord_mul v.uniformizer_ne_zero hf0, v.ord_uniformizer] at hge
-      have := Int.self_le_toNat (-v.ord f)
       omega
   rw [← aCoeff_clearedHat_of_le v S f hM]
   unfold clearedHat

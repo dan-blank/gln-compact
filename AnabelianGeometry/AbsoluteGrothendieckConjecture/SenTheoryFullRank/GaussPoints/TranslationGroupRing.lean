@@ -75,7 +75,6 @@ theorem comp_twist (S : W4Base p Cp G) {C1 : Subfield Cp} (hC1c : IsClosed (C1 :
     (hs : ∀ b ∈ s, b ∈ S.lat n) {a : padicRationalSpace p S.h → Cp} (ha : ∀ b ∈ s, a b ∈ C1)
     {β : padicRationalSpace p S.h} (hβ : β ∈ s.image (classRepresentative S s)) :
     S.gauss (expSumClassComponent S s (fun b => Y b * a b) β) = S.gauss (expSumClassComponent S s a β) := by
-  have hom := componentDecomposition_lemma1 (p := p)
   obtain ⟨b0, hb0, hb0β⟩ := mem_image.1 hβ
   have hβs : β ∈ s := hb0β ▸ (classRepresentative_spec S hb0).1
   have hF : ∀ b ∈ s.filter (fun b => classRepresentative S s b = β), b ∈ s ∧ b - β ∈ aedeca_small S := by
@@ -101,15 +100,6 @@ theorem comp_twist (S : W4Base p Cp G) {C1 : Subfield Cp} (hC1c : IsClosed (C1 :
     rw [hYb, map_mul, map_mul, map_mul]
     ring
   have hsm : ∀ b ∈ F, b - β ∈ aedeca_small S := fun b hb => (hF b hb).2
-  have hEC : ∀ b ∈ F, a b * E b ∈ C1 := by
-    intro b hb
-    refine mul_mem (ha b (hF b hb).1) ?_
-    refine normedFieldExpSeries_mem_closed_subfield S.norm_p C1 hC1c (hG.1 _ (hsm b hb)) ?_
-    rw [lieCoordPairing_eq_sum]
-    refine sum_mem fun x _ => mul_mem (hC1 (linearFormLieCoords_mem S _ x)) ?_
-    cases x with
-    | inl j => exact hδC j
-    | inr l => exact hδ'C l
   rw [hstep, gaussNorm_C_mul_eq_norm_mul, norm_character_eq_one_of_mem_lat S hG.1 hY hYT (hs β hβs), one_mul]
   unfold expSumClassComponent
   rw [← hFdef]

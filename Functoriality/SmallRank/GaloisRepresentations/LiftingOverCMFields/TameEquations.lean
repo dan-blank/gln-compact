@@ -93,11 +93,10 @@ theorem charpoly_of_sub_one_sq_eq_zero {K : Type} [Field K] (M : Matrix (Fin 2) 
   have e : ∀ i j, ((M - 1) ^ 2 : Matrix (Fin 2) (Fin 2) K) i j = 0 := fun i j => by rw [h]; rfl
   have e00 := e 0 0
   have e01 := e 0 1
-  have e10 := e 1 0
   have e11 := e 1 1
   simp only [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.one_apply_eq,
     Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide), Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide),
-    sub_zero] at e00 e01 e10 e11
+    sub_zero] at e00 e01 e11
   set a := M 0 0 - 1 with ha
   set d := M 1 1 - 1 with hd
   set b := M 0 1
@@ -106,9 +105,6 @@ theorem charpoly_of_sub_one_sq_eq_zero {K : Type} [Field K] (M : Matrix (Fin 2) 
     by_contra hne
     have hb : b = 0 := by
       have : b * (a + d) = 0 := by linear_combination e01
-      exact (mul_eq_zero.1 this).resolve_right hne
-    have hc : c = 0 := by
-      have : c * (a + d) = 0 := by linear_combination e10
       exact (mul_eq_zero.1 this).resolve_right hne
     have h1 : a = 0 := by simpa [hb] using e00
     have h2 : d = 0 := by simpa [hb] using e11
@@ -187,7 +183,6 @@ theorem away {F : Fld} {P : Ideal Zb} {ρb : Rep 2 (kl l)} {τ : G} {c : (OE E)�
     ⟨fE, h2, hq, isUnit_one, by simp [n], tu⟩
   have rc := reg_cc (E := E) h2 hq hcl hc1
   set σ := (ρv τ).val with hσ
-  have hV : V Rv (van Rv (V Rv (TameTaylorWilesSystems.TypeIdealOfEigenvalues n (cc c) Rv σ))) = V Rv (TameTaylorWilesSystems.TypeIdealOfEigenvalues n (cc c) Rv σ) := th3.V_van _
   have hkc := TameTaylorWilesSystems.L.tDim l 2 2 _ E 1 n Rv _ σ ts (cc c) fun j => (rc.2 j).2
   have hk1 := TameTaylorWilesSystems.L.tDim l 2 2 _ E 1 n Rv _ σ ts (fun _ => 1) fun j => by simp
   obtain ⟨hG, -⟩ := TameTaylorWilesSystems.L.chi l 2 2 _ E 1 n Rv _ σ ts (cc c) rc

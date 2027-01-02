@@ -166,7 +166,6 @@ include hl hk small full
 theorem interval_height {t : ℝ} (ht : t ∈ Set.Icc (max (l : ℝ) (min θ (2 * l))) (2 * l)) :
     NearHeightLE (1 / k + 1 / k) (A.digitPoint (fun _ => window 1 t (2 * l)) (vec fun o => N o))
       (2 * l * k ^ 97 + 2 * l * k ^ 97) := by
-  have pos : (0 : ℝ) < l := hl
   obtain ⟨lo, hi⟩ := ht
   have := (le_max_left ..).trans lo
   obtain ⟨T, indep, small_T, noise⟩ := noise_exists_independent_bounded_hasFullNorm A Unit full.isLocal
@@ -261,7 +260,6 @@ theorem small_height {δ : Type} (w : δ → 𝓞 F) (s : Finset δ) : ∃ (c : 
     obtain ⟨b, b_eq⟩ : ∃ b : ℝ≥0, b = house (w j : F) := ⟨.mk _ (house_nonneg _), rfl⟩
     refine ⟨2 * c * 50 ^ C + 7800 * (4 + b), 2 * C + 4, fun k hk l hl θ V mem full => ?_⟩
     have hk' : (1 : ℝ) ≤ k := mod_cast hk
-    have hk'' : (1 : ℤ) ≤ k := mod_cast hk
     choose! n e n_le e_le eq using fun x (hx : x ∈ smallCombinations w (insert j s) k) => hx
     obtain ⟨S, T, indep, S_le, T_le, both⟩ := exists_fullPair (A := A) hl (local_of_full full)
       (fun x => n x + ∑ i ∈ s, e x i * w i) fun x => e x j

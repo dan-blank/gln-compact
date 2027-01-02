@@ -81,7 +81,6 @@ theorem at_most_two_poles_of_finrank_two {t : M} (h2 : Module.finrank k⟮t⟯ M
     show max 0 (-ord V t) ≠ 0
     rcases hV with rfl | rfl | rfl <;> omega
   rw [Finset.sum_insert (by simp [hc.1, hc.2.1]), Finset.sum_pair hc.2.2] at h4
-  have h5 : ((2 : ℕ) : ℤ) = ∑ V ∈ hf.toFinset, max 0 (-ord V t) := h3
   omega
 
 theorem key_exists_fixed_place_of_finrank_eq_two (σ : M ≃ₐ[k] M) (ho : Odd (orderOf σ)) {t : M} (h2 : Module.finrank k⟮t⟯ M = 2)

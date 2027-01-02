@@ -15,7 +15,6 @@ theorem supremumBoundForClasses_holds (k : Type) [Field k] [NumberField k] [Adel
   obtain ⟨Φ, hΦ, hops⟩ := hκ.ops
   set e := min c 1
   have e0 : 0 < e := lt_min hc one_pos
-  have e1 : e ≤ 1 := min_le_right _ _
   have ha : Bdd fun i v => conj (D.a i v) := fun i v => by rw [Complex.norm_conj, D.norm]; split_ifs <;> simp
   have hm : 1 ≤ m := by omega
   have hη' : ContDiff ℝ ∞ fun t => conj (η t) := Complex.conjCLE.contDiff.comp hη
@@ -89,7 +88,6 @@ theorem supremumBoundForClasses_holds (k : Type) [Field k] [NumberField k] [Adel
     rw [← Real.exp_neg, Real.exp_le_exp]
     nlinarith [min_le_left c 1]
   have q3 : (1 - e) * (m + N) - s ≤ -σ := by
-    have : (1 - e) * (m + N) - s = (1 - e) * (m + |B|) - e ^ 2 * s := by simp only [N]; ring
     have p : 0 ≤ e * (m + |B|) := by positivity
     linarith [le_abs_self σ]
   calc _ ≤ Q ^ (m : ℝ) * (C * Q ^ N * Real.exp (-s * x)) := by gcongr

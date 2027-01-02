@@ -18,7 +18,6 @@ theorem forms_sum_ne_top {α : Type*} (cond : α → ℝ) (P : α → Prop) (hc 
     (hC : 0 ≤ C) (hK : ∀ Q ≥ (1 : ℝ), {x | P x ∧ cond x ≤ Q}.Finite ∧ (({x | P x ∧ cond x ≤ Q}.ncard : ℕ) : ℝ) ≤ K * Q ^ C) :
     ∑' x, (if P x then ENNReal.ofReal (cond x ^ (-(C + 2))) else 0) ≠ ⊤ := by
   set Q₀ := C + 2 with hQ₀
-  have hQ0 : 0 < Q₀ := by linarith
   have hK0 : 0 ≤ K := by
     have := (hK 1 le_rfl).2
     rw [Real.one_rpow, mul_one] at this

@@ -101,7 +101,6 @@ theorem lagrangianStatement_of_noBasePoint : FunctionAndNormValues₂ → FlowEx
     rw [Finset.sum_congr rfl fun η (b : η ∈ nonBridgeHalfEdges X) => on η (Finset.mem_filter.1 b).2, Finset.sum_congr rfl fun j _ => oz j, Finset.sum_neg_distrib, ← e3, Finset.sum_congr rfl e5] at e1
     rw [Finset.sum_add_distrib] at e2
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_one] at e1
-    have e4 : (n : ℤ) = X.G.eu := by rw [← e2]; exact (eq_add_neg_iff_add_eq.1 e1).symm
     omega
   refine ⟨hn, fun j e => ?_, ?_, fun j => placeResidue (z j).2 (f (z j).1)⁻¹, fun j e => ?_, fun i l => ?_⟩
   · obtain ⟨g, hg, g0, g1⟩ := exists_ordw_eq_sectionLeastOrder hF hG hB (z j) (hz.2.1 j).1

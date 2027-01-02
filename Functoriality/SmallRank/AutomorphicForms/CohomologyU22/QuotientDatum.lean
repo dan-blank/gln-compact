@@ -79,7 +79,6 @@ theorem quot22 (u : UnitaryTwoTwo E) (L : ArithmeticGroupCohomology.Level ℂ (U
   ker γ h := by
     obtain ⟨b, h1, h2⟩ := exists_rational_of_latticeImage u γ
     have e2 : u.ef γ.1.2 = 1 := by rw [← ratUU_latticeProjection, h, map_one]
-    have e3 : γ.1.2 = 1 := u.ef.injective (e2.trans (map_one _).symm)
     have e4 : b = 1 := by
       apply u.eq.injective
       apply rat_inj

@@ -182,8 +182,7 @@ theorem htLE_iff_integral : HtLE x h ↔ (∀ᵐ a, (x.step a).FinDeg) ∧
 omit [E.IsNeutral] in
 private theorem deg_add_deg_le {T : E.Sub} (hS : S.FinDeg) (hT : T.FinDeg) :
     S.deg + T.deg ≤ (S ⊔ T).deg + (S ⊓ T).deg := by
-  have cut (S : E.Sub) : S.cut E.o E.o = E.o := (S.cut_eq le_rfl le_rfl le_rfl).trans (by simp)
-  simpa [contact, lengthMod, Bundle.Sub.red, cut, relVal] using liouville hS hT le_rfl
+  simpa [contact, lengthMod, Bundle.Sub.red, relVal] using liouville hS hT le_rfl
 
 theorem Bundle.Sub.height_sup_add_height_inf_le (S T : E.Sub) :
     (S ⊔ T).height + (S ⊓ T).height ≤ S.height + T.height := by

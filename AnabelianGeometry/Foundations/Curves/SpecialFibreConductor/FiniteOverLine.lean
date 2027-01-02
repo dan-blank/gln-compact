@@ -105,7 +105,6 @@ theorem nf_pure {x : L} (hx : ∀ c : κ, x ≠ algebraMap κ L c) :
       simp only [φ, LinearMap.mulLeft_apply, map_mul, hE V s hs] at hy
       have hEV : E V = -(Dx V) := by have := hpole V hxV; rw [pdiv_apply] at this ⊢; omega
       rw [hEV] at hy
-      have hpos : 0 < V.1.valuation s ^ (-(Dx V)) := zero_lt_iff.2 (zpow_ne_zero _ h0)
       have e : V.1.valuation s ^ (-(((k + 1 : ℕ) : ℤ) * Dx V)) = V.1.valuation s ^ (-(Dx V)) * V.1.valuation s ^ (-((k : ℤ) * Dx V)) := by
         rw [← zpow_add₀ h0]; congr 1; push_cast; ring
       rw [e] at hy

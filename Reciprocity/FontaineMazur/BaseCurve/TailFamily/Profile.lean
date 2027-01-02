@@ -153,7 +153,6 @@ theorem eventually_deviation_le : ∀ᶠ L : ℕ in atTop, ∀ F, IsLong L F →
   filter_upwards [eventually_pow_le_card 8 72, eventually_exp_neg_sq_le one_pos 12, eventually_gt_atTop 0]
     with L card small pos F hF
   refine le_trans ?_ small
-  have := hF.card_pos
   rw [exp_le_exp, neg_div, neg_le_neg_iff, kappa_eq]
   field_simp
   linarith [card F hF]

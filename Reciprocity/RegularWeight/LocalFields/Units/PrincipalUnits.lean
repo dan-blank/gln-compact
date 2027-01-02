@@ -114,7 +114,6 @@ theorem unit_iff (r : ClosedUnitBallSubring₁₂ l) : IsUnit r ↔ ‖(r : Padi
     have h2 := congrArg norm h1
     rw [norm_mul, norm_one] at h2
     have := norm_nonneg ((u : ClosedUnitBallSubring₁₂ l) : PadicAlgCl l)
-    have := norm_nonneg (((u⁻¹ : (ClosedUnitBallSubring₁₂ l)ˣ) : ClosedUnitBallSubring₁₂ l) : PadicAlgCl l)
     nlinarith
   · intro h
     have h0 : (r : PadicAlgCl l) ≠ 0 := by intro e; rw [e, norm_zero] at h; exact zero_ne_one h
@@ -150,8 +149,7 @@ theorem exists_close (a : PadicAlgCl l) (s : Multiset (PadicAlgCl l))
     rw [Multiset.map_cons, Multiset.prod_cons, norm_mul] at h
     by_cases hb : ‖a - b‖ < 1
     · exact ⟨b, Multiset.mem_cons_self _ _, hb⟩
-    · have h1 : 1 ≤ ‖a - b‖ := le_of_not_gt hb
-      have h2 : ‖(t.map fun b => a - b).prod‖ < 1 := by
+    · have h2 : ‖(t.map fun b => a - b).prod‖ < 1 := by
         have := norm_nonneg (t.map fun b => a - b).prod
         nlinarith
       obtain ⟨c, hc, hc'⟩ := ih h2

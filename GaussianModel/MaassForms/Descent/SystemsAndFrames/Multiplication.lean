@@ -38,7 +38,7 @@ theorem step₁ (e : Disjoint (φ.about S.x) (ψ₁.about S.x)) : ∀ᶠ σ in s
       exc X (σ.K φ ⊓ U₁) ≤ 20 * γ * r * rk σ.N := by
   filter_upwards [rk_le_of_van pw t₂.on (t₂.rk_eq ▸ pr) ψ₁ pγ, excess_system_kernel_le pw t₁.neutral t₁.on (t₁.rk_eq ▸ pr) φ pγ] with σ h₂ h₁ X n l v v'
   rw [t₂.rk_eq] at h₂; rw [t₁.rk_eq] at h₁
-  have pa := σ.corankPos; have pN := σ.rk_pos
+  have pN := σ.rk_pos
   have n₁ := Neutral.inf σ.neutral t₁.neutral
   have J := S.isIdeal ψ₁
   have second := h₂ (σ.N ⊓ U₂ ⊓ (X ⊔ σ.N ⊓ U₁)) (Neutral.inf (Neutral.inf σ.neutral t₂.neutral) (Neutral.sup n n₁)) inf_le_left

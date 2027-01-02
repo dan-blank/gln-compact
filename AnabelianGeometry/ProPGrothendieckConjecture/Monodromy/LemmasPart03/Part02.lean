@@ -182,7 +182,6 @@ theorem dn_h (hm : m ≠ 0) (o : IsOpen (ψ.ker : Set (Ω ≃ₐ[K] Ω))) (T) (h
   have c := abs_le.1 (hC s h1 h2)
   rw [← mul_le_mul_iff_right₀ (one_pos.trans_le n1), ← abs_of_pos (one_pos.trans_le n1), ← abs_mul, abs_of_pos (one_pos.trans_le n1), mul_sub, mul_inv_cancel_left₀ (one_pos.trans_le n1).ne', abs_le]
   have := le_abs_self (∑' v, b v)
-  have := abs_nonneg (∑' v, b v)
   constructor <;> nlinarith
 omit u
 theorem dn_z {n : ℕ} [NeZero n] (χ : (Ω ≃ₐ[K] Ω) →* Multiplicative (ZMod n)) (s : Function.Surjective χ) (o : IsOpen (χ.ker : Set (Ω ≃ₐ[K] Ω))) (hm : m ≠ 0) : ∃ φ q, q.IsMaximal ∧ (m : 𝓞 Ω) ∉ q ∧ IsFrobeniusElementAt φ q ∧ IsUnit (χ φ).toAdd := by

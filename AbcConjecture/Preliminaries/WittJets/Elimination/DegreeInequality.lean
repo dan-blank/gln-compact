@@ -42,7 +42,6 @@ theorem num_aux {δ W s M N : ℕ} (hδ : 0 < δ) (hW : 0 < W) (hs : 0 < s) (hN 
     have hsκ : s < κ * (2 * W) := by
       rw [hκe, Nat.add_mul, one_mul]; exact Nat.lt_div_mul_add (by omega)
     have h5 : δ * W ≤ (4 * M * κ) * W := by
-      have : 2 * N ≤ 2 * (M * s) := by omega
       have h6 : M * s ≤ M * (κ * (2 * W)) := Nat.mul_le_mul_left _ hsκ.le
       nlinarith
     have h7 : δ ≤ 4 * M * κ := Nat.le_of_mul_le_mul_right h5 hW

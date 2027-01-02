@@ -65,7 +65,6 @@ theorem eN_mul_dg_mul_eq_prod_character_mul {χ : ℕ → (v.adicCompletion k)ˣ
 theorem nr_le (hq : 2 ≤ q v) (hr : r ≤ r') (hJ : IsNr v r J) (hJ' : IsNr v r' J') : J ≤ J' := fun y hy => by
   obtain ⟨h1, h2⟩ := (hJ y).1 hy
   refine (hJ' y).2 ⟨h1, fun a b hab => (h2 a b hab).trans (zpow_le_zpow_right₀ (by linarith) (mul_le_mul_of_nonneg_right hr ?_))⟩
-  have : a.val < b.val := hab
   omega
 
 theorem step [SecondCountableTopology (GL (Fin n) (v.adicCompletion k))] (hm : St_mat) (hq : 2 ≤ q v) {ρ : ℝ}

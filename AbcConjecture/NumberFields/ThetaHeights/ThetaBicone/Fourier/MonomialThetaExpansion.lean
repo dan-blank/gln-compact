@@ -69,7 +69,6 @@ private lemma hasSum_prod_fintype {ι α : Type*} [Fintype ι] (f : ι → α �
 
 private lemma summable_exp_gaussian_linear {a C : ℝ} (ha : 0 < a) (hC : 0 ≤ C) (s : ℝ) :
     Summable fun k : ℤ => Real.exp (-a * ((k : ℝ) + s) ^ 2 + C * |(k : ℝ) + s|) := by
-  have hpi := Real.pi_pos
   have hb := (summable_pow_mul_jacobiTheta₂_term_bound ((2 * a * |s| + C) / (2 * Real.pi))
     (T := a / Real.pi) (by positivity) 0).mul_left (Real.exp (C * |s|))
   refine hb.of_nonneg_of_le (fun k => (Real.exp_pos _).le) fun k => ?_

@@ -149,7 +149,6 @@ theorem below_slack (h : W.Fin X) : M.Below (fun i j => (M.spot i j).slack (s i 
     have v := h0_sub_h1 ⊥ B (a + P.shift M.x + (M.pole m).order)
     rw [← x.rk_H (l γ), e] at u
     simp only [ht_bot, rk_bot, sub_zero, Function.comp] at v k
-    have := h1_nonneg b (a + P.shift M.x + (M.pole m).order)
     exact abs_le.2 ⟨by linarith [u.1], by linarith [u.2]⟩
   filter_upwards [near q.a₀, near q.a₁, near q.a₂, near q.a₃] with m h₀ h₁ h₂ h₃
   filter_upwards [d.eventually_width_mul_excess_le h.1 n m j (by positivity : 0 < η / 8)] with γ e

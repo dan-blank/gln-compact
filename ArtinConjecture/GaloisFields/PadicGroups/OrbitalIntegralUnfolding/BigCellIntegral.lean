@@ -67,7 +67,7 @@ theorem superdiagonalSum_unitriangular_eq_neg_conj (d : Tri r → Q.x.K) : sd Q 
       simp only [ArtinGaloisProofs.InertUnramifiedVector.conjMatrix_apply, uK_apply_eq_ite]
       by_cases h1 : i < t
       · by_cases h2 : t < j
-        · exfalso; have := Fin.lt_def.1 h1; have := Fin.lt_def.1 h2; omega
+        · exfalso; omega
         · rw [if_neg ht.2, dif_neg h2, map_zero, mul_zero]
       · rw [if_neg (Ne.symm ht.1), dif_neg h1, zero_mul]
     · simp

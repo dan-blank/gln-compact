@@ -159,7 +159,6 @@ theorem exRam (x : LF) (M : ℕ) : ∃ χ : x.Kˣ →* ℂˣ, Continuous χ ∧
   have hq : (0 : ℝ) < x.q := by
     exact_mod_cast (lt_trans Nat.zero_lt_one (NumberField.HeightOneSpectrum.one_lt_absNorm x.v) : 0 < x.q)
   obtain ⟨t, ht0, ht⟩ := NormedField.exists_norm_lt x.K (lt_min (zero_lt_one : (0 : ℝ) < 1) (zpow_pos hq (-(M : ℤ))))
-  have ht0' : t ≠ 0 := norm_pos_iff.1 ht0
   have hu : (1 + t) ≠ 0 := by
     intro h
     have : t = -1 := by linear_combination h

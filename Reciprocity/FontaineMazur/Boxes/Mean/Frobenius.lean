@@ -29,7 +29,6 @@ theorem isTight {D : ℕ → Type} [∀ t, AddCommGroup (D t)] [∀ t, Finite (D
     (h := fun p v z => along ι (c (log p - y) ((r.S t).frob v) z)) fun _ _ _ => add _ _
   simp only [inv_one, one_mul, L.low_self] at this
   refine this fun b hb => le_trans (le_of_eq ?_) (walk t c (fun z => (hc z).mono (by linarith)) b hb y hy)
-  have := R.rank_pos
   rw [balanced.total_eq]
   field_simp
 

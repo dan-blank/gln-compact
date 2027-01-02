@@ -114,7 +114,6 @@ theorem pow_bound {a : C(G, ℂ) →L[ℂ] C(G, ℂ)} (ha : Sym μ a) (f : C(G, 
     have := (ContinuousToL2₂ μ).le_opNorm ((a ^ 0) f)
     rw [← h, zero_mul] at this
     exact absurd b0 (not_lt.2 this)
-  have hfn : 0 < ‖f‖ := norm_pos_iff.2 hf0
   refine ⟨b 0 / (‖ContinuousToL2₂ μ‖ * ‖f‖), b 1 / b 0, by positivity, by positivity, fun n => ?_⟩
   have h1 : b n ≤ ‖ContinuousToL2₂ μ‖ * (‖a ^ n‖ * ‖f‖) :=
     ((ContinuousToL2₂ μ).le_opNorm _).trans (mul_le_mul_of_nonneg_left ((a ^ n).le_opNorm f) hJ.le)

@@ -16,7 +16,6 @@ theorem h0_jets (G : Axis c) (b : Bdl B) (o : On G.sitesᶜ B) (m : 0 ≤ μ) (l
     (eventually_lt_nhds (sub_pos.2 l))) eventually_mem_nhdsWithin).exists
   filter_upwards [diagonals_le (G.factor.jets (w := μ + δ) (by positivity) (by simp; linarith) pos), diagonals_le (c.square.eventually_mass_le pos),
     Grid.eventually_small c, diagonals_le (c.square.eventually_diagonal one_pos)] with α ⟨_, _, j⟩ (e : mass α ≤ δ) ⟨s, _, _⟩ diag
-  have l' : μ + δ ≤ G.width := by linarith
   have q (w) : GaussianFoundations.IsSubbundlePair (G.K α ⊓ G.T w) (G.T w) := ⟨G.bundle_kernel_inf_truncation s w, by in_class, inf_le_right⟩
   have T := G.T_mono (add_le_add le_rfl e : μ + mass α ≤ μ + δ)
   have r : rk (G.T (μ + mass α)) - rk (G.K α ⊓ G.T (μ + mass α)) = mass α / G.width := by

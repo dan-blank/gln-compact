@@ -87,7 +87,6 @@ end
 theorem tateBound_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : TateBoundNoTwistedInvariants₃AtEveryPrime p := by
   intro X M z s H hH
   have hp3 : 2 ≤ p := by
-    have h2 := (Fact.out : p.Prime).two_le
     have h3 : 2 ≤ p := X.hyp.1.1
     omega
   exact ⟨tate_bound_gaussField₂_atEveryPrime hp3 s H hH, fun y hy => eq_zero_of_twisted_invariant₃_atEveryPrime hp3 s H hH y hy⟩

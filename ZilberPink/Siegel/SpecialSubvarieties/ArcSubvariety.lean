@@ -212,7 +212,6 @@ theorem SiegelZilberPink.WeaklySpecialDomains.T2_of : SiegelZilberPink.L2 → Si
   obtain ⟨𝔥₂, hadm₂, hsub₂, -, hmd₂⟩ := (specialDomainsAdmissible₃ g (τ 0)).2.2.1 𝔩 hnor
   have hslice := ((specialDomainsAdmissible₃ g (τ 0)).2.1 𝔥 hadm).2.2.2.2.2 hmd.le
   rw [← hslice] at hmd₂
-  have hle : SiegelZilberPink.md 𝔥₂ (τ 0) ≤ SiegelZilberPink.sd (τ 0) + a := by omega
   obtain ⟨hnor₂, hdom₂, -⟩ := (specialDomainsAdmissible₃ g (τ 0)).2.1 𝔥₂ hadm₂
   obtain ⟨hS₂, hdimS₂⟩ := (hALG g M 𝒯 hlvl).1 𝔥₂ (τ 0) hnor₂
   have hact1 : ∀ x : SiegelZilberPink.Pt g, SiegelZilberPink.act (1 : SiegelZilberPink.Sp g).1 x = x := by

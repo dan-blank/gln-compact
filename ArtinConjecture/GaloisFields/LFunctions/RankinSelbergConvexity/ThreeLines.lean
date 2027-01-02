@@ -77,7 +77,6 @@ theorem rpow_small {t a η : ℝ} (ht0 : 0 ≤ t) (ht : t < 1) (ha : 0 < a) (hη
 
 theorem strip_mem {y : ℝ} {z : ℂ} (hz : ‖z‖ < 2) :
     1 < (3 + (y : ℂ) * I + z).re ∧ (3 + (y : ℂ) * I + z).re < 5 ∧ |(3 + (y : ℂ) * I + z).im| ≤ |y| + 2 := by
-  have h1 := abs_le.1 ((abs_re_le_norm z).trans hz.le)
   have h1' := abs_lt.1 ((abs_re_le_norm z).trans_lt hz)
   have h2 := (abs_im_le_norm z).trans hz.le
   refine ⟨?_, ?_, ?_⟩ <;> simp
@@ -148,7 +147,6 @@ theorem edge (C c M : ℝ) (hC : 0 ≤ C) (hc : 1 ≤ c) (hM : 1 ≤ M) {ε η :
           linarith
         linarith [Real.log_le_log (hpos z hz2) (hM' _ h2).1, Real.pi_pos])
       one_pos (mem_ball_zero_iff.2 (by linarith))
-    have n0 := norm_nonneg w
     have q1 : 2 * (m + 1) * ‖w‖ / (1 - ‖w‖) ≤ 2 * (m + 1) * (1 / 2) / (1 / 2) :=
       div_le_div₀ (by positivity) (by gcongr) (by norm_num) (by linarith)
     have q2 : ‖φ 0‖ * (1 + ‖w‖) / (1 - ‖w‖) ≤ m * (3 / 2) / (1 / 2) :=
@@ -177,7 +175,6 @@ theorem edge (C c M : ℝ) (hC : 0 ≤ C) (hc : 1 ≤ c) (hM : 1 ≤ M) {ε η :
       two_pos (mem_ball_zero_iff.2 hw2)
     refine this.trans ?_
     rw [← add_div, div_le_iff₀ (by linarith)]
-    have hBp : 0 ≤ B := by linarith
     calc _ ≤ 2 * ((A + C) * (Real.log X + 1)) * 2 + m * 4 := add_le_add (by gcongr)
           (mul_le_mul hφ0 (by linarith) (by positivity) hm0.le)
       _ ≤ (2 * (A + C) + 4 * m) * 2 * (Real.log X + 1) := by nlinarith
@@ -294,7 +291,6 @@ theorem core (C c M : ℝ) (hC : 0 ≤ C) (hc : 1 ≤ c) (hM : 1 ≤ M) {e : ℝ
   have eF : F s.re = G s := by simp [F, re_add_im]
   rw [eF, ofReal_re, sub_zero, sub_zero] at key
   set t := s.re / (1 + ε) with ht
-  have ht0 : 0 ≤ t := by positivity
   have ht1 : t ≤ 1 := by rw [ht, div_le_one (by linarith)]; exact h1
   have h1t : 1 - t ≤ max (1 - s.re) 0 + ε := by
     have : t * (1 + ε) = s.re := div_mul_cancel₀ _ (by linarith)

@@ -108,7 +108,6 @@ theorem translationInvariance_of_coefficientBounds (hP1 : InverseCoefficientBoun
     rw [norm_div, norm_sub_rev x₁, hxt1, div_one]; exact ultrametric_norm_sub_le_of_le₈ hy1' hyt
   have hml0 : ‖(y + C.c ((y₀ - yt) / (x₀ - xt)) * (x - C.c x₀) + C.c y₀)‖ ≤ 1 := ultrametric_norm_add_le_of_le₁₁ (ultrametric_norm_add_le_of_le₁₁ hy1 (mle (cle _ hΛ0) (hxc _ hb0.1))) (cle _ hy0)
   have hl1 : ‖(y - C.c ((y₁ - yt) / (x₁ - xt)) * (x - C.c x₁) - C.c y₁)‖ ≤ 1 := ultrametric_norm_sub_le_of_le₈ (ultrametric_norm_sub_le_of_le₈ hy1 (mle (cle _ hΛ1) (hxc _ hb1.1))) (cle _ hy1')
-  have hal0n : ‖((PointFraction C x y xt yt - PointFraction C x y x₀ y₀) * C.c (xt - x₀)⁻¹)‖ ≤ 1 := by rw [A0a]; exact mle (mle hml0 hi0n) hit0n
   have hai0n : ‖(PointFraction C x y a₀ b₀ - C.c ((y₀ - yt) / (x₀ - xt)))‖ ≤ 1 := by
     rw [A0b]
     exact mle (ultrametric_norm_sub_le_of_le₈ (ultrametric_norm_sub_le_of_le₈ hy1 (mle (cle _ hΛ0) (hxc _ hb0.1))) (cle _ hy0)) hiq0n

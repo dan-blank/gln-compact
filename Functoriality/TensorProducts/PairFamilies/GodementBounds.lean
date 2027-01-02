@@ -62,7 +62,6 @@ theorem fbd {p : Fin n → PP C} {d : Fin n → ℝ} {f : ℂ → Fn 𝕜 n} (hs
       _ ≤ _ := add_le_add (add_le_add (q1.trans s1) (mul_le_mul r1 s2 (abs_nonneg _) (abs_nonneg _))) (q2.trans s3)
   have b2 := hph _ N₀ hN (Jn n 𝕜 * y)
   have b3 : ArchimedeanWhittakerTheory.Jac.hL (Jn n 𝕜 * y) ≤ cJ * ArchimedeanWhittakerTheory.Jac.hL y := localHeight_mul_le₂ _ _
-  have hy1 := ArchimedeanWhittakerTheory.Jac.one_le_hL₂ y
   calc ‖f τ y‖ ≤ K₁' * ph (μ ∘ Fin.rev) (Jn n 𝕜 * y) := b1
     _ ≤ K₁' * (Cd * ArchimedeanWhittakerTheory.Jac.hL (Jn n 𝕜 * y)) ^ (n * N₀) := mul_le_mul_of_nonneg_left b2 (le_max_right _ _)
     _ ≤ K₁' * (Cd * (cJ * ArchimedeanWhittakerTheory.Jac.hL y)) ^ (n * N₀) := by

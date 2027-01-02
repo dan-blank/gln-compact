@@ -442,7 +442,6 @@ theorem xt_eq_sz {β : SymplecticTransfer.Blocks n} {b : Fin s → ℕ} (hs : β
   · exact (hb ⟨i, h⟩).symm
   · symm
     refine Finset.card_eq_zero.2 (Finset.filter_eq_empty_iff.2 fun a _ z => h ?_)
-    have := (β.blk a).2
     omega
 
 theorem sz_pos (β : SymplecticTransfer.Blocks n) (n0 : 0 < n) : 0 < AutomorphicTensorProduct.sz β 0 := by
@@ -894,7 +893,6 @@ theorem transfer_aux_eq (hF : H.Fill) (hS : PolarisedDeformation.K.Sim) (hFl : P
       FieldTower₃ K L ∧ (∀ P ∈ D, loc K P ≤ Gal L) ∧ π₁.Unitary ∧ π₁'.Unitary ∧ IsWeakBaseChangeOf πa π₁ ∧ IsWeakBaseChangeOf πa' π₁' ∧
       PTa π₁ π₁' A₁ ∧ ∀ P hP, P ∉ D → (P ∉ U → Sph A₁ P) ∧
         AutomorphicTensorProduct.ParCl (pt L P hP).v (π₁.loc _) (π₁'.loc _) (A₁.loc _) := by
-  have lp : l.Prime := Fact.out
   have fK := fa.rg.fd
   have dv := dg.1
   have two := dg.2.1
@@ -1006,7 +1004,6 @@ theorem transfer_aux_eq (hF : H.Fill) (hS : PolarisedDeformation.K.Sim) (hFl : P
       obtain ⟨j, -, rfl⟩ := Multiset.mem_map.1 hy
       have j0 : (0 : ℤ) ≤ ((j : ℕ) : ℤ) := by positivity
       have j1 : ((j : ℕ) : ℤ) ≤ (((m ^ 1 * k : ℕ)) : ℤ) - 1 := by
-        have := j.2
         omega
       have s0 : (0 : ℤ) ≤ (s : ℤ) := by positivity
       have q1 := mul_nonneg s0 j0
@@ -1110,7 +1107,7 @@ theorem M.tensor_product_transfer (hF : H.Fill) (hS : K.Sim) (hFl : K.Fl) (hIU :
   have hb := mh1.hf2 (pm.pm'.odd_of_ne_two fun z => by have := pm.lt; have := pm.pm.two_le; omega)
   have oc : Odd (m ^ 1 * k) := by simpa using (pm.pm.odd_of_ne_two pm.m2).mul (pm.pk.odd_of_ne_two pm.k2)
   have hc := mh1.hf2 oc
-  have hd := mh1.hf2 (((pm.pm.odd_of_ne_two pm.m2).mul (pm.pm'.odd_of_ne_two fun z => by have := pm.lt; have := pm.pm.two_le; omega)).mul oc)
+  have hd := mh1.hf2 (((pm.pm.odd_of_ne_two pm.m2).mul (pm.pm'.odd_of_ne_two fun z => by omega)).mul oc)
   have c1 : ((m ^ 1 * k : ℕ) : ℤ) = (m : ℤ) * k := by push_cast; ring
   have c2 : ((m * m' * (m ^ 1 * k) : ℕ) : ℤ) = (m : ℤ) * m' * (m * k) := by push_cast; ring
   have c3 : ((m ^ 2 * k : ℕ) : ℤ) = (m : ℤ) ^ 2 * k := by push_cast; ring

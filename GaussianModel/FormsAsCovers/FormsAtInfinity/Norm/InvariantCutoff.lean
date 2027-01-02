@@ -185,7 +185,6 @@ theorem exists_cutoff {Γ : Subgroup (SpecialLinearGroup (Fin n) ℂ)}
     have u : sqG x + sqU x < A T := (add_le_add (by simpa using! sum_le_sum (s := univ) fun i _ => sqLen_le ((norm_le_pi_norm _ i).trans r.1))
       (mul_le_mul (sqLen_le r.2.1) (sqLen_le r.2.2) (sqLen_nonneg _) (by positivity))).trans_lt (lt_add_one _)
     have v : 2 < b * sqU x := by
-      have : 0 ≤ b := by positivity
       grw [← le_sqU, ← h.p, ← h.α, div_mul_cancel₀ _ (by positivity)]; norm_num
     obtain ⟨c, d⟩ : Continuous (sqG (n := n)) ∧ Continuous (sqU (n := n)) := by simpa [translate] using continuous_sq (n := n) 1
     filter_upwards [sub, ((c.add d).tendsto x).eventually_le_const u, ((d.tendsto x).const_mul b).eventually_const_le v] with y sub u v

@@ -377,8 +377,7 @@ theorem contDiffAt_psi (p : ParabolicData S) (t : ℝ) {y0} (hy : y0 ∈ S.U) : 
   rw [← ContinuousLinearMap.coe_toContinuousLinearEquivOfDetNeZero _ dt] at d
   have i1 := q.to_localInverse d (by simp)
   have i2 := (q.hasStrictFDerivAt' d (by simp)).eventually_right_inverse
-  have i3 := q.localInverse_apply_image d (by simp)
-  simp only [g0] at i1 i2 i3
+  simp only [g0] at i1 i2
   obtain ⟨h, j1, j2⟩ : ∃ h : RealCoordinateSpace ι → RealCoordinateSpace ι, ContDiffAt ℝ ∞ h (S.pt q0) ∧ ∀ᶠ y in 𝓝 (S.pt q0), S.pt (g (h y)) = y :=
     ⟨_, i1, i2⟩
   let Mf : ℝ × RealCoordinateSpace ι → A := fun z => S.r (g (h z.2)) * NormedSpace.exp (z.1 • p.A0.1)

@@ -105,7 +105,6 @@ theorem solution
 
   let R₀ : Type u := Γ(Spec (CommRingCat.of S), ⊤)
   let S' : Type u := Γ(pullback x q, ⊤)
-  let fst := pullback.fst x q
   let algR₀ : Algebra S R₀ := (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.toAlgebra
   let alg' : Algebra R₀ S' := (pullback.fst x q).appTop.hom.toAlgebra
   let algS' : Algebra S S' := ((pullback.fst x q).appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom).toAlgebra

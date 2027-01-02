@@ -142,7 +142,6 @@ theorem exists_aimed [NeZero d] [Fintype κ] [Finite J] {ρ} (f : X₀.Hom X (·
   have slight : c + G.R * N * σ ≤ 2 * σ / G.t * S.t := by
     rw [et, div_mul_eq_mul_div, ← mul_assoc, mul_div_cancel_right₀ _ t0.ne']; linarith only [(div_le_iff₀ (by positivity)).1 late]
   have θ0 := numbers.2.2.2.1.1
-  have ε0 : 0 < 2 * σ / G.t := by positivity
   have flat (t : ℝ) : (m.μ (t • G.w)).1 = t • W := by rw [m.eq, Submodule.coe_smul, G.eq.1]; rfl
   refine ⟨t₁, _, S, S.aim D G.big.1 wide.1 ⟨(θ0.trans wide.1).le, wide.2⟩,
     ⟨⟨rfl, rfl, rfl⟩, slight, fun {L ζ Λ} l k => S.isPlaced _ _ _ _ ?_, fun T ψ sub => ⟨?_, fun N K y η l k units => ?_⟩⟩, ⟨ek, ee, eq, ez, et⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩

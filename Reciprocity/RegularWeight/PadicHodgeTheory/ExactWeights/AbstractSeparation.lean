@@ -404,8 +404,6 @@ theorem prod_le_X {w : ℕ} (x : Fin w → ℝ) (S : Finset (Fin w)) (X : ℝ) (
   have hB : ∏ a ∈ Sᶜ, x a ≤ 1 :=
     Finset.prod_le_one₀ (fun a _ => hx0 a) fun a ha => hq a (Finset.mem_compl.1 ha)
   have hA0 : 0 ≤ ∏ a ∈ S, x a := Finset.prod_nonneg fun a _ => hx0 a
-  have hB0 : 0 ≤ ∏ a ∈ Sᶜ, x a := Finset.prod_nonneg fun a _ => hx0 a
-  have : 0 ≤ X ^ S.card := pow_nonneg (by linarith) _
   nlinarith
 
 theorem card_low {I : Type} [Fintype I] (deg : I → ℕ) (N : ℕ → ℕ)
@@ -1058,7 +1056,6 @@ theorem far_sum_lt {L A B : Multiset ℤ} {a m : ℤ} {N : ℕ} (hN : L.card < N
   have h2 := map_sum_le B (fun b => (N : ℤ) * (b - m)) (a - m - 1)
     (fun z hz => by have := hfar z (Multiset.mem_of_le hB hz); show (N : ℤ) * (z - m) ≤ a - m - 1; omega)
   rw [sum_affine] at h2
-  have hcN : (B.card : ℤ) ≤ N := by exact_mod_cast (show B.card ≤ N by omega)
   have hNp : (0 : ℤ) < N := by exact_mod_cast (show 0 < N by omega)
   have h3 : (N : ℤ) * (B.sum - m * B.card) ≤ N * (a - m - 1) := by
     have : (B.card : ℤ) * (a - m - 1) ≤ N * (a - m - 1) := by nlinarith
@@ -1070,7 +1067,6 @@ theorem far_sum_lt {L A B : Multiset ℤ} {a m : ℤ} {N : ℕ} (hN : L.card < N
 
 theorem isSeparatedMultiset_cons {L : Multiset ℤ} {a m : ℤ} {N : ℕ} (hs : IsSeparatedMultiset L) (hN : L.card < N)
     (hm : ∀ l ∈ L, m ≤ l) (hfar : ∀ l ∈ L, (N : ℤ) * (l - m) < a - m) : IsSeparatedMultiset (a ::ₘ L) := by
-  have hNp : (1 : ℤ) ≤ N := by exact_mod_cast (show 1 ≤ N by omega)
   have hnot : a ∉ L := by
     intro ha; have := hfar a ha; have := hm a ha; nlinarith
   refine ⟨Multiset.nodup_cons.2 ⟨hnot, hs.1⟩, ?_⟩
@@ -1222,7 +1218,6 @@ theorem box_split (M' : Multiset ℤ) (j r0 : ℕ) (lo hi t S0 Kz : ℤ) (hcard 
     have h3 : ((Rr.erase r).card : ℤ) = (r0 : ℤ) - 1 := by
       rw [Multiset.card_erase_of_mem hr, hcR, Nat.pred_eq_sub_one]; omega
     rw [h3] at h2
-    have h4 : A.sum ≤ Kz := by rw [← hsA]; exact hlow
     nlinarith
 
 theorem comb_step {W L U A B A1 : Multiset ℤ} {k : ℕ} {lo : ℤ} {Kk : ℝ} (hAB : A + B = W)
@@ -1292,7 +1287,6 @@ theorem mover (hF : F.Ok) (τ0 : E) (x : X) (c : Fin (n + 1) → ℕ) (hc : Anti
       intro i j hij
       have h1 := hF.anti x τ0 hij
       have h2 : D * c j ≤ D * c i := Nat.mul_le_mul_left _ (hc hij.le)
-      have h3 : ((D * c j : ℕ) : ℤ) ≤ ((D * c i : ℕ) : ℤ) := by exact_mod_cast h2
       simp only; omega
     have hdv : ∀ i, ((Q * p ^ M : ℕ) : ℤ) ∣ (fun i => F.H x τ0 i + ((D * c i : ℕ) : ℤ)) i - F.H x τ0 i := by
       intro i
@@ -1401,7 +1395,6 @@ theorem gap_weight_update {x y : X} {τ0 : E} {D : ℕ} {c : Fin (n + 1) → ℕ
     rw [weight_update_self F hH]
     have h1 := hgap i j hij
     have h2 : D * c j ≤ D * c i := Nat.mul_le_mul_left _ (hc hij.le)
-    have h3 : ((D * c j : ℕ) : ℤ) ≤ ((D * c i : ℕ) : ℤ) := by exact_mod_cast h2
     simp only; omega
   · rw [weight_update_of_ne F hH h0]; exact hgap i j hij
 

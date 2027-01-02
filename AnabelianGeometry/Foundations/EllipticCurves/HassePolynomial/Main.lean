@@ -20,7 +20,6 @@ theorem step {κ : Type} [Field κ] (l : ℕ) [hl : Fact l.Prime] (hl2 : l ≠ 2
   have hr : ringChar Fk = l := ringChar.eq Fk l
   have hF2 : ringChar Fk ≠ 2 := by rw [hr]; exact hl2
   obtain ⟨n, -, hn⟩ := FiniteField.card Fk l
-  have hq : Fintype.card Fk - 1 = l ^ (n : ℕ) - 1 := by rw [hn]
   have hc := PadicSections.G.LtHsC.count hF2 a' ha0 ha1
   rw [hn, PadicSections.G.LtHsB.coeff_q l hl2 a' hH n n.pos, sub_zero] at hc
   have e2 : ((PadicSections.G.LocalCurveModels.LegendreAffineCurve a')⁄Fk) = PadicSections.G.LocalCurveModels.LegendreAffineCurve a' := by

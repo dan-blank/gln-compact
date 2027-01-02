@@ -34,8 +34,7 @@ lemma leg_le (h : W.Ax c) (hm : MeanValueSeriesProperties.Mono) (he : Env W c i)
   have hn' : nsq a ≤ W.𝓛 i := by
     rwa [part_eq h fun p hp => (hs p hp).trans (Real.rpow_le_rpow_of_exponent_le hX hσA)] at hn
   have hx' : 0 ≤ x' := by rcases hβ with ⟨-, h'⟩ | ⟨-, h'⟩ <;> linarith
-  have hi := he.hi; have hy := he.hy; have hy0 := y_pos (c := c)
-  have := norm_pr_sh_chG_le h hm he (Real.one_le_rpow hX hσ) hs hn' (ξ := mv W i M κ t x) (β := β)
+  have hi := he.hi; have hy := he.hy; have := norm_pr_sh_chG_le h hm he (Real.one_le_rpow hX hσ) hs hn' (ξ := mv W i M κ t x) (β := β)
     (v := x' + 3 * W.ι i) (by linarith) (fun b hb => by
       have hb' := near_of_mem_mems_pt_add h he hk ht x b hb
       obtain ⟨b0, -, b2, -, b4, -⟩ := near_re he hx hxy hb'

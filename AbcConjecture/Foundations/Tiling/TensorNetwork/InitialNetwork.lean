@@ -87,7 +87,6 @@ omit [Fintype B] [DecidableEq B] [Fintype Z] in
 theorem card_list {b : B} (hb : ¬D.pt b = true) : Real.log (list Z₀ W₀ t b).card ≤
     Real.log (Fintype.card W₀) + Fintype.card Z₀ * Real.log (Fintype.card t.Lb) := by
   have hl : 0 ≤ Fintype.card Z₀ * Real.log (Fintype.card t.Lb) := by
-    have := Real.log_natCast_nonneg (Fintype.card t.Lb)
     positivity
   simp only [list, hb, card_product, card_univ, Fintype.card_fun, Bool.false_eq_true, ite_false, card_singleton,
     mul_one, Nat.cast_mul, Nat.cast_pow]

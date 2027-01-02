@@ -452,7 +452,6 @@ theorem glob (hn : 0 < n) (A : Arc (E := E) B n) (hsg : ∀ i a, A.sg i a = 1) (
       rw [inv_inj] at e3
       have e4 : (1 + m) * r * m ^ k = r * m ^ k := by exact_mod_cast e3
       have h5 : 0 < m * (r * m ^ k) := Nat.mul_pos (by omega) (Nat.mul_pos r1 (Nat.pow_pos (n := k) (by omega)))
-      have e5 : (1 + m) * r * m ^ k = r * m ^ k + m * (r * m ^ k) := by ring
       linarith
     · exact ⟨r, j, r1, r2, r3, h0⟩
   have r0 : (r : E) ≠ 0 := by exact_mod_cast r1.ne'
@@ -591,7 +590,6 @@ theorem landC (hn : 0 < n) (A : Arc (E := E) B n) (hsg : ∀ i a, A.sg i a = 1) 
         simp [smul_smul]
       rw [e1] at j1 j2
       rw [← map_inv₀] at j2
-      have k1 : algebraMap E M κ * star (algebraMap E M κ) ≠ 0 := by simp [k0]
       have v1 := vle _ j1
       have v2 := vle _ j2
       rw [map_inv₀, inv_le_one₀ (by simpa [zero_lt_iff, α0] using k0)] at v2
@@ -1097,8 +1095,6 @@ theorem mem_KU_iff_norm_eq_one_of_division (hN : 0 < N) [Algebra.IsCentral E B] 
     pow_eq_one_iff_of_nonneg (norm_nonneg _) hN.ne']
   have h1 : reducedNorm₂ N (Ew E w) (x : LocalAlgebraAt B w) * reducedNorm₂ N (Ew E w) ((x⁻¹ : (LocalAlgebraAt B w)ˣ) : LocalAlgebraAt B w) = 1 := by
     rw [← hn.mul, Units.mul_inv, hn.one]
-  have h1' := congrArg Valued.v h1
-  rw [map_mul, map_one] at h1'
   rw [← nle, ← nle]
   have h2 : ‖reducedNorm₂ N (Ew E w) (x : LocalAlgebraAt B w)‖ * ‖reducedNorm₂ N (Ew E w) ((x⁻¹ : (LocalAlgebraAt B w)ˣ) : LocalAlgebraAt B w)‖ = 1 := by
     rw [← norm_mul, h1, norm_one]

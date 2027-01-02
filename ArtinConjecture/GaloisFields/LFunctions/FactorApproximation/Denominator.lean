@@ -161,7 +161,6 @@ theorem denominatorApproximation_holds : DenominatorFactorReduction := by
         rw [TowerWithFamilies.ι]; exact one_div_mul_cancel (show W.𝓛 i ≠ 0 by linarith)
       have l9 : Real.log 9 ≤ 8 := by have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 9 by norm_num); linarith
       have ι2 : W.ι i ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) hL2
-      have l0 : 0 ≤ Real.log 9 := Real.log_nonneg (by norm_num)
       have := mul_le_mul l9 ι2 hι.le (by norm_num)
       push_cast
       linear_combination 3 * this + 6 * e₁ * e

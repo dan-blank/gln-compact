@@ -26,7 +26,6 @@ theorem exists_triv {K : Type} [Field K] [NumberField K] {n : ℕ} {π : Cusp K 
   obtain ⟨s, hs, he⟩ := h
   have hs' : s = (s.im : ℂ) * Complex.I := by
     apply Complex.ext <;> simp [hs]
-  have pi0 : (0 : ℝ) < 2 * Real.pi := by positivity
   rcases lt_trichotomy s.im 0 with t | t | t
   · refine ⟨2 * Real.pi / (-s.im) / d, by have : 0 < -s.im := by linarith
                                           positivity, s, he, ?_⟩
@@ -70,10 +69,9 @@ theorem glob_ex (hG : BaseChangeAndInduction.Glob) (hE : BaseChangeAndInduction.
   have b1 := (b _ (mem i)).1
   have b2 := (b _ (mem j)).2
   rw [norm_inv] at b2
-  have p : 0 < ‖α j‖ := norm_pos_iff.2 n0
   have b3 : 1 < SymplecticTransfer.qv v * ‖α j‖ ^ 2 := by
     have : (‖α j‖⁻¹) ^ 2 * ‖α j‖ ^ 2 = 1 := by field_simp
-    nlinarith [sq_nonneg ‖α j‖, pow_pos p 2]
+    nlinarith [sq_nonneg ‖α j‖]
   refine lt_of_pow_lt_pow_left₀ 2 (by positivity) ?_
   have : ‖α i‖ ^ 2 < SymplecticTransfer.qv v * (SymplecticTransfer.qv v * ‖α j‖ ^ 2) := by nlinarith
   calc _ < _ := this

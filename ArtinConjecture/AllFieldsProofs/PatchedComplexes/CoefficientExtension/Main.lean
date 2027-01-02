@@ -30,7 +30,6 @@ theorem chi_pKer {g : F.G} (h : ↑g ∈ EisensteinLadder.pKer S) : chi x g = 1 
 theorem triple_pKer (t : Triple S A (chi x) b c e) {z : F.G} (hz : ↑z ∈ EisensteinLadder.pKer S) : b z = 0 ∧ c z = 0 ∧ e z = 0 := by
   obtain ⟨_, hb⟩ := t.fst
   obtain ⟨_, hc⟩ := t.snd
-  have off : ∀ g ∈ inertiaOff F.G S.set, ↑g ∈ EisensteinLadder.pKer S := fun g ⟨_, a, m⟩ => EisensteinLadder.inertia_le_pKer a ⟨m, g.2⟩
   have pw {f : F.G → R} (f1 : f 1 = 0) (y : F.G) (add : ∀ n : ℕ, f (y * y ^ n) = f y + f (y ^ n)) : f (y ^ p) = 0 := by
     have : ∀ n : ℕ, f (y ^ n) = n * f y := fun n => by
       induction n with

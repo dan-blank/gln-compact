@@ -114,7 +114,6 @@ theorem exists_of_tails [IsFiniteMeasure μ] [IsFiniteMeasure μ'] (S : Submonoi
     have b : k ∈ balanced 𝒰 μ μ' := Submodule.smul_mem _ _ (sub_mem (b K (by linarith)) (b N pos))
     refine ⟨_, _, b.1, b.2, eventually_most.1 (ev.mono (q := fun x => |k x - h x| ≤ ε) fun x p => ?_)⟩
     have := intervalIntegral.norm_integral_le_of_norm_le_const (f := fun a => M x a - h x) fun a m => near p (sub (Ioc_subset_Icc_self (uIoc_of_le lt.le ▸ m)))
-    have d := sub_pos.2 lt
     rw [intervalIntegral.integral_sub (i ..) intervalIntegrable_const, Real.norm_eq_abs, ← div_le_iff₀ (by positivity), ← abs_div] at this
     convert this using 2; simp [k, intervalIntegral.integral_interval_sub_left, i]; field_simp
   · obtain ⟨C, b⟩ := bd M (Algebra.subset_adjoin m)

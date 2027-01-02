@@ -13,7 +13,6 @@ theorem choose_t {Q ρ : ℝ} (m : ℕ) (hρ0 : 0 < ρ) (hρm : ρ ^ m = Q) (δ 
     (hab : a + 1 = b ∨ (a + 1 = m ∧ b = 0)) :
     ∃ t : K, t ≠ 0 ∧ ‖t‖ * (‖δ.val‖ * ρ) ^ a * ρ ≤ (‖δ.val‖ * ρ) ^ b ∧
       (if a + 1 = b then t else 0) + (if a + 1 = m ∧ b = 0 then t * δ.val ^ m / ϖ.val else 0) = δ.val * z := by
-  have hd : 0 < ‖δ.val‖ := norm_pos_iff.2 δ.ne_zero
   have hδ := δ.ne_zero
   have hϖ0 := ϖ.ne_zero
   have hQ : 0 < Q := by rw [← hρm]; positivity

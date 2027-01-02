@@ -14,7 +14,6 @@ theorem main : WhittakerAsymptoticLowerBound → GeneralLinearForms.ArchimedeanR
   obtain ⟨f, hf, U, C, r0, hUo, h1U, hC, hr, hW⟩ := hasy 𝕜 μ hμ (m + 1) c L x hc hlen
   obtain ⟨ε, hε, A, hI⟩ := hUn f hf
   by_contra hcon
-  have hre : x.2.re ≤ -1 / 2 := not_lt.1 hcon
   obtain ⟨V, hV, B, hB, c', hc', hlow⟩ := low m (Wf μ c (L ++ [x]) f) U (hUo.mem_nhds h1U) C r0
     (x.2.re + (((m + 1 : ℕ) : ℝ) - 1) / 2) ε A hC hr hW
   obtain ⟨V0, hV0, hVo, h1V⟩ := mem_nhds_iff.1 hV

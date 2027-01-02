@@ -127,7 +127,6 @@ theorem v_bound {b n : ℕ} {e E Ab H : ℝ} (hb : 1 ≤ b) (hn : 1 ≤ n) (he0 
   generalize hAg : aPar b n e = A at hA20 hAAb hHZ ⊢
   generalize hZg : Real.exp (-A ^ 2 / 2) = Z at hHZ ⊢
   have hA0 : 0 < A := by linarith
-  have hπ : 0 < Real.pi := Real.pi_pos
   have hb0 : (b:ℝ) ≠ 0 := ne_of_gt (by linarith)
   have hn0 : (n:ℝ) ≠ 0 := ne_of_gt (by linarith)
   have key : 7 * n * H * b * E ^ 3 * Ab ^ 2 * (Z / (2 * Real.pi * n) * (e * (e / A)) * (e / A / b))
@@ -157,11 +156,9 @@ theorem x_bound {b n : ℕ} {e E Ab H : ℝ} (hb : 1 ≤ b) (hn : 1 ≤ n) (he0 
   have hZ0 : 0 < Z := by rw [← hZg]; exact Real.exp_pos _
   have hA0 : 0 < A := by linarith
   have hAb1 : 1 ≤ Ab := by linarith
-  have hπ : 0 < Real.pi := Real.pi_pos
   have hb0 : (b:ℝ) ≠ 0 := ne_of_gt (by linarith)
   have hn0 : (n:ℝ) ≠ 0 := ne_of_gt (by linarith)
   have hD : 0 < e ^ 2 * ((Z / (2 * Real.pi * n)) ^ b * (e * (e / A)) ^ b * (e * (e / A)) ^ b) := by
-    have : (0:ℝ) < n := by linarith
     positivity
   have key : E ^ 2 * (7 * n * H * b * E ^ 3 * Ab ^ 2) ^ (2 * b) *
       (e ^ 2 * ((Z / (2 * Real.pi * n)) ^ b * (e * (e / A)) ^ b * (e * (e / A)) ^ b))
@@ -235,7 +232,6 @@ theorem dictionaryNatBoundOfConstant_holds : DictionaryNatBoundOfConstant := by
   have hE2 : 1 ≤ E ^ 2 := one_le_pow₀ hE
   have hE3 : 1 ≤ E ^ 3 := one_le_pow₀ hE
   set M := (b:ℝ) * n * E ^ 3 * Ab * Y ^ (2 * b) with hM
-  have hF' : F = 100 * M + 100 := by rw [hF, hM]; ring
   have hM0 : Ab ≤ M := by
     have : M = Ab * ((b * n) * E ^ 3 * Y ^ (2 * b)) := by rw [hM]; ring
     rw [this]; exact le_mul_of_one_le_right (by linarith)

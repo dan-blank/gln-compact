@@ -25,7 +25,6 @@ set_option maxHeartbeats 800000 in
 theorem topOfOf_holds : TopOfOf := by
   intro hG hWig hPsi E _ _ N hN hPar wt V _ _ ρ L S T _ _ a θ s k hw hLS hs hx hI
   obtain ⟨n, rfl⟩ : ∃ n, N = n + 1 := ⟨N - 1, by omega⟩
-  have hG' := hG
   obtain ⟨hHWD, hGN, hCusp, hCohN, hWtN, hArch, hVec, hZS⟩ := hG
   have hCoh := AutomorphicCohomology.cohIso_holds
   obtain ⟨l, W, hU, hla, hWa, hWe, e, he⟩ := wt_red hHWD hw

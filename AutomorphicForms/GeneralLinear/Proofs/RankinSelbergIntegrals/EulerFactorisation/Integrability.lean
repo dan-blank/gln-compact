@@ -24,7 +24,6 @@ theorem pt_bound {x y : ℂ} {Kb : ℝ} (hy : ‖y‖ ≤ Kb) (w : ℂ) (l σ : 
   have : (w * (l : ℂ)).re = w.re * l := by simp
   rw [this]
   have h1 := Real.exp_le_exp.mpr hw
-  have h2 : 0 ≤ Real.exp (w.re * l) := (Real.exp_pos _).le
   calc ‖x‖ * ‖y‖ * Real.exp (w.re * l) ≤ ‖x‖ * Kb * Real.exp (σ * l) := by gcongr
     _ = Kb * (‖x‖ * Real.exp (σ * l)) := by ring
 

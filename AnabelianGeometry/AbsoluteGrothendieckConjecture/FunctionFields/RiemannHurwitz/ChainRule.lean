@@ -29,7 +29,6 @@ theorem derivation_eq_zero_of_apply_X_eq_zero (D : Derivation k F F') (hx : D (a
   have hrat : ∀ g : RatFunc k, D (algebraMap (RatFunc k) F g) = 0 := fun g => by
     rw [← RatFunc.num_div_denom g, map_div₀, algebraMap_polynomial_eq_aeval_X, algebraMap_polynomial_eq_aeval_X, Derivation.leibniz_div, hpoly, hpoly]
     simp
-  have hint : IsIntegral (RatFunc k) a := Algebra.IsIntegral.isIntegral a
   have key : ∀ q : (RatFunc k)[X], D (aeval a q) = aeval a (derivative q) • D a := by
     intro q
     induction q using Polynomial.induction_on' with

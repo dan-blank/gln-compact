@@ -29,7 +29,7 @@ theorem gap {N a : ℕ} (s : Fin a ↪o Fin N) (k : ℕ) : ∀ i j : Fin a, i.va
   | zero => intro i j h; have : i = j := Fin.ext (by omega); subst this; simp
   | succ k ih =>
     intro i j h
-    have hj : j.val - 1 < a := by have := j.2; omega
+    have hj : j.val - 1 < a := by omega
     have h1 := ih i ⟨j.val - 1, hj⟩ (by simp; omega)
     have h2 : (⟨j.val - 1, hj⟩ : Fin a) < j := by
       rw [Fin.lt_def]; simp; omega
@@ -42,8 +42,7 @@ theorem sub_anti {N a : ℕ} (l : Fin N → ℤ) (hl : Antitone l) (S : Finset (
   intro i j hij
   simp only [sub, dif_pos h]
   have h1 : l (S.orderEmbOfFin h j) ≤ l (S.orderEmbOfFin h i) := hl ((S.orderEmbOfFin h).monotone hij)
-  have h2 := gap (S.orderEmbOfFin h) (j.val - i.val) i j (by have : i.val ≤ j.val := hij; omega)
-  have h3 : i.val ≤ j.val := hij
+  have h2 := gap (S.orderEmbOfFin h) (j.val - i.val) i j (by omega)
   omega
 
 section ok

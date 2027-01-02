@@ -72,9 +72,7 @@ theorem mix_anti_iff (hn : 1 ≤ n) (x y : Fin n → ℤ) :
       (by show n - 1 ≤ n; omega)
     rw [mix_indexEquiv_inl_inl, mix_indexEquiv_inr] at this
     rwa [lastEntry_eq_of_one_le hn]
-  · have l' : (i : ℕ) ≤ j := l
-    have := j.2
-    have := hm (a := ixE n (.inl (.inr j))) (b := ixE n (.inl (.inr i))) (by show 2 * n - (j : ℕ) ≤ 2 * n - i; omega)
+  · have := hm (a := ixE n (.inl (.inr j))) (b := ixE n (.inl (.inr i))) (by show 2 * n - (j : ℕ) ≤ 2 * n - i; omega)
     rw [mix_indexEquiv_inl_inr, mix_indexEquiv_inl_inr] at this
     omega
   · have := hm (a := ixE n (.inr ())) (b := ixE n (.inl (.inr ⟨n - 1, by omega⟩)))

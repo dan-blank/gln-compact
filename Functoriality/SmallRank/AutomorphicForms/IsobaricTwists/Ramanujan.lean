@@ -258,7 +258,6 @@ theorem nodup_neg_add_rho_of_antitone {l : Fin N → ℤ} (hl : Antitone l) : (A
       linear_combination e
     have e3 : l a - l b + (b : ℕ) - (a : ℕ) = 0 := by exact_mod_cast e2
     have h1 := hl h.le
-    have h2 : (a : ℕ) < b := h
     omega
   refine Multiset.Nodup.map (fun a b e => ?_) Finset.univ.nodup
   have e' : (l a : ℂ) + rhoB N a = (l b : ℂ) + rhoB N b := neg_injective e

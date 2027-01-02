@@ -29,8 +29,7 @@ theorem solution
       P.presheaf.map (homOfLE e.le).op x = P.presheaf.map (homOfLE e.le).op y → x = y := by
     intro P U₁ U₂ e x y h
     subst e
-    have : (homOfLE (le_refl U₁)).op = 𝟙 _ := Quiver.Hom.unop_inj (Subsingleton.elim _ _)
-    simpa [this] using h
+    simpa using h
 
   let q : ∀ i j : Fin r, Away 𝒜 (F i) := fun i j =>
     Away.mk 𝒜 (hF i) 1 (F j) (by simpa only [one_smul] using hF j)

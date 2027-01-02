@@ -1400,8 +1400,6 @@ private theorem crossGFam_pair_two_BDiffNormalForm (hu0 : u ≠ 0) (hv0 : v ≠ 
   have huc : u ^ c ≠ 0 := pow_ne_zero _ hu0
   have hva : v ^ a ≠ 0 := pow_ne_zero _ hv0
   have hvc : v ^ c ≠ 0 := pow_ne_zero _ hv0
-  have hum : u ^ ((a - 1 - i) + (c - 1 - i') + 1) ≠ 0 := pow_ne_zero _ hu0
-  have hvm : v ^ ((a - 1 - i) + (c - 1 - i') + 1) ≠ 0 := pow_ne_zero _ hv0
 
   have hGu : Gz u ((i : ℤ) + i' + 1 - c)
       = u ^ (i + i' + 1) * (u ^ c)⁻¹ - u ^ c * (u ^ (i + i' + 1))⁻¹ := by

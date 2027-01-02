@@ -71,7 +71,6 @@ theorem exists_transfer : ∃ C : ℕ, ∀ᶠ n : ℝ in atTop, ∀ U, n ≤ U �
       (inv_le_one_of_one_le₀ (by linarith)) m.succ_ne_zero).trans ?_
     · grw [norm, S.norm_le, low]; apply le_of_eq; field_simp
     · rw [← hK]; field_simp; linarith
-  have nonneg : 0 ≤ Θ (q, j) := test_nonneg _
   have half : d * (Θ (q, j) / M) ≤ 2⁻¹ := by grw [tiny, dle]; field_simp; norm_num
   have bernoulli := one_add_mul_sub_le_pow (a := 1 - Θ (q, j) / M) (by nlinarith) d
   grw [Complex.norm_real, ← Real.le_norm_self, small, ← exp_add, show n / 4 + -n ≤ -1 by linarith] at upper

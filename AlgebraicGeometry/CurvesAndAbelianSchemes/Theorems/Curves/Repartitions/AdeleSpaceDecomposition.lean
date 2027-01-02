@@ -554,7 +554,6 @@ theorem range_lSpaceQuotientToAdeleBddQuotient {D₁ D₂ : Divisor K F} (hD : D
             adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) := hx
     refine ⟨α, ?_, rfl⟩
 
-    have hdiag2 : (diagonalHom K F (f : F)) ∈ adeleBdd D₂ := diagonal_mem_adeleBdd_iff.mpr f.2
     have hsub : (α : Place K F → F) - diagonalHom K F (f : F) ∈ adeleBdd D₁ := by
       have hq := (Submodule.Quotient.eq _).mp hxeq.symm
       simpa using hq
@@ -643,15 +642,9 @@ theorem finrank_adeleBddSup_quotient [IsCurveOver K F] [Nonempty (Place K F)]
       = finrank K (adeleBdd D₂ ⧸ B) :=
     (LinearEquiv.finrank_eq (eL.trans e2)).symm
 
-  have hcast : (finrank K (adeleBdd D₂ ⧸ A) : ℤ)
-      = (finrank K (adeleBdd D₂ ⧸ B) : ℤ) + ((ell D₂ : ℤ) - (ell D₁ : ℤ)) := by
-    have hb : (ell D₂ : ℤ)
-        = (finrank K (B.map A.mkQ : Submodule K (adeleBdd D₂ ⧸ A)) : ℤ) + (ell D₁ : ℤ) := by
-      exact_mod_cast hdimB
-    push_cast [hdim2]; linarith
   have hgoal : (finrank K (adeleBdd D₂ ⧸ B) : ℤ)
       = Divisor.degree D₂ - ↑(ell D₂) - (Divisor.degree D₁ - ↑(ell D₁)) := by
-    linarith [hdimA, hcast]
+    linarith [hdimA]
 
   clear_value eL
   exact hsup ▸ ⟨hfin_iso, by rw [hdim_iso]; exact hgoal⟩

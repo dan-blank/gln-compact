@@ -31,8 +31,6 @@ theorem riemannHurwitz_of_places_over_finset (hR : ProPCurveIsomorphisms.Riemann
   rw [Finset.card_univ] at h3
   have h5 : (Finset.univ.image O).card = (Finset.univ : Finset G).card := by
     rw [Finset.card_univ]
-    have h2' : ((S' ∪ Finset.univ.image O).card : ℤ) ≤ S'.card + (Finset.univ.image O).card := by
-      exact_mod_cast h2
     push_cast at h1
     have : (Fintype.card G : ℤ) ≤ (Finset.univ.image O).card := by linarith
     omega

@@ -48,7 +48,6 @@ theorem dominated {Δ : (I → ℝ) → ℝ} {g : (I → ℝ) → ℂ} {lo hi : 
     ∃ C e : ℝ, 0 < e ∧ ∀ t, (∀ i, 0 < t i) → 0 < Δ t ∧ (Δ t + (Δ t)⁻¹) ^ (Q + 1) * ‖g t‖ ≤ C * Real.exp (-e * ∑ i, t i) := by
   obtain ⟨C, e, he, hC⟩ := hg (q * (Q + 1))
   set d : ℝ := e / 2 / (Q + 1 : ℕ)
-  have d0 : 0 < d := by positivity
   refine ⟨(|hi| * ((2 * q).factorial / d ^ (2 * q)) + lo⁻¹) ^ (Q + 1) * |C|, e / 2, by positivity, fun t ht => ?_⟩
   set S := ∑ i, t i
   have S0 : 0 < S := Finset.sum_pos (fun i _ => ht i) Finset.univ_nonempty
@@ -69,7 +68,6 @@ theorem dominated {Δ : (I → ℝ) → ℝ} {g : (I → ℝ) → ℂ} {lo hi : 
     · calc (Δ t)⁻¹ * S ^ q ≤ (lo * S ^ q)⁻¹ * S ^ q := by gcongr
         _ = lo⁻¹ := by rw [mul_inv, mul_assoc, inv_mul_cancel₀ (by positivity), mul_one]
         _ ≤ _ := le_mul_of_one_le_right (inv_pos.2 hlo).le (Real.one_le_exp (by positivity))
-  have := inv_pos.2 D0
   calc (Δ t + (Δ t)⁻¹) ^ (Q + 1) * ‖g t‖ ≤ (Δ t + (Δ t)⁻¹) ^ (Q + 1) * (|C| * S ^ (q * (Q + 1)) * Real.exp (-e * S)) := by
         refine mul_le_mul_of_nonneg_left ((hC t ht).trans ?_) (by positivity)
         gcongr; exact le_abs_self _

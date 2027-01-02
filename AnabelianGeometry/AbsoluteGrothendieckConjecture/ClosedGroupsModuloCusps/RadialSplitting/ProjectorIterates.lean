@@ -116,7 +116,6 @@ theorem e1_iter (hc : holomorphicClosureProperties β) (hP : IsGradedKernelProje
       have a6 := congrArg (fun z => T' *ᵥ z) a5
       simp only [mulVec_add, mulVec_smul] at a6
       funext i
-      have b0 := congrFun eg i
       have b1 := congrFun a1 i
       have b2 := congrFun a2 i
       have b3 := congrFun a3 i
@@ -124,7 +123,7 @@ theorem e1_iter (hc : holomorphicClosureProperties β) (hP : IsGradedKernelProje
       have b5 := congrFun a5 i
       have b6 := congrFun a6 i
       have b7 := congrFun eH i
-      simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at b0 b1 b2 b3 b4 b5 b6 b7 ⊢
+      simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at b1 b2 b3 b4 b5 b6 b7 ⊢
       linear_combination b7 - b2 + 2 * b1 - X * b4 - X * b6 + X * b5 + X * b3
   choose nx hnx using step
   let v0 : {v // Q v} := ⟨e *ᵥ c, mulVec_apply_mem_of_mem (holomorphicSubring hc) he h1, by rw [mulVec_mulVec, hP.idem], e *ᵥ g,

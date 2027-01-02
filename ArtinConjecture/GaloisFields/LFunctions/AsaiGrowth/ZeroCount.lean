@@ -46,8 +46,6 @@ theorem re_lower (F : ℂ → ℂ) (c : ℂ) (ρ Mb : ℝ) (hρ : 0 < ρ) (hMb :
       apply Complex.ext <;> simp
     rw [this, Complex.norm_real, Real.norm_eq_abs]
   rw [h0] at hbc
-  have hx := norm_nonneg (w - c)
-  have hden : ρ / 3 ≤ ρ - ‖w - c‖ := by linarith
   have hden0 : 0 < ρ - ‖w - c‖ := by linarith
   have t1 : 2 * Mb * ‖w - c‖ / (ρ - ‖w - c‖) ≤ 4 * Mb := by
     rw [div_le_iff₀ hden0]; nlinarith

@@ -41,7 +41,6 @@ theorem uni_mem {b : Blk n 1 → v.adicCompletion k} (hb : ∀ p, ‖b p‖ ≤ 
     rw [add_sub_cancel_left, blk, of_apply, dif_neg fun h => ha h.1]; simp
 theorem uni_uni {R : Type} [CommRing R] {i : ℕ} (b : Blk n i → R) : Uni (uni b) := fun a c h => by
   show (1 + blk b) a c = _
-  have : c.val ≤ a.val := h
   rw [Matrix.add_apply, blk, of_apply, dif_neg (by omega), add_zero, one_apply]
 theorem diagonal_mem_congruenceSubgroup {u : (v.adicCompletion k)ˣ} (h : Valued.v u.val = 1) : blockScalarDiagonal 1 u ∈ RowCongruenceSubgroup₂ B C v t := by
   refine ⟨blockScalar_mem_integralGL B C h, fun a ha c => ?_⟩

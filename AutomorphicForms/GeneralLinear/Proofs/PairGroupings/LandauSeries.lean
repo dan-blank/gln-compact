@@ -42,7 +42,6 @@ theorem main : NumberFieldPlaces.St_q1 → DirichletAnalysis.St_landau → Euler
   refine ⟨hr.summable, ?_⟩
   rw [hr.tsum_eq]
   have hpos : 0 < 1 / (x - 1) := by
-    have : 0 < x - 1 := by linarith
     positivity
   by_cases h3 : x ≤ 3
   · have e : nl H 0 1 x = ((1 / (x - 1) : ℝ) : ℂ) - logDeriv H x := by

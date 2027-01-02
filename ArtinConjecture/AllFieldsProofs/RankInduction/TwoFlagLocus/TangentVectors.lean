@@ -141,7 +141,7 @@ theorem exists_tan_L {b : ℕ} (hb : b + 2 * D.b ≤ k) (h0 : b₀ = b ∨ b₀ 
       rw [fT ⟨v, h⟩]
       rintro (i | i) (j | j) o <;> simp only [val_ee_inl_eq, val_ee_inr_eq_add] at o
       · simp [ct _ _ i j o]
-      · have := i.2; omega
+      · omega
       · rfl
       · simp [ct _ _ i j (by simpa using o)]
     · rw [T0 h]; exact zero_mem _

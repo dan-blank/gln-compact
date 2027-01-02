@@ -275,7 +275,6 @@ theorem diagonalPowerOnSet_eq_dia_indicatorExponent (ϖ : (Fv v)ˣ) (S : Finset 
 theorem ex_anti (k : ℕ) : Antitone (indicatorExponent₂ (TameTaylorWilesSystems.firstS m k)) := by
   intro i j hij
   simp only [indicatorExponent₂, TameTaylorWilesSystems.firstS, Finset.mem_filter, Finset.mem_univ, true_and]
-  have : i.val ≤ j.val := hij
   split_ifs <;> omega
 
 theorem u_comm {T N : Type} [CommRing T] [AddCommGroup N] [Module T N] (ρ : Representation T (Gv v m) N)

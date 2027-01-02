@@ -543,7 +543,6 @@ theorem term_le (c : F) (C : ℝ) (hc : ‖c‖ ≤ C) (k : ℕ) :
   have e : (P.π : R) ^ (k + 1) = ((P.π ^ ((k + 1 : ℕ) : ℤ) : Rˣ) : R) := by
     rw [zpow_natCast, Units.val_pow_eq_pow_val]
   have hC : 0 ≤ C := (norm_nonneg c).trans hc
-  have hr := (zero_lt_rm P).le
   rw [P.maxNorm_apply, e, P.term1, P.term2, zpow_natCast, zpow_natCast]
   apply max_le
   · exact mul_le_mul hc (pow_le_pow_left₀ (pow_nonneg P.ρ0.le _) (le_max_left _ _) _)
@@ -1263,7 +1262,6 @@ theorem nu_carry (c0 : F) (C : ℝ) (h : ‖c0‖ ≤ C) (L : ℕ) (q : Ainf p) 
   rw [teichmuller_one_eq_one, one_mul, tiltNorm_one₃, one_mul] at e
   rw [localizedNorm_teichmuller_mul ha hN h0 h1, nu_alg hN h0 h1, e]
   have hq := hN.nonneg r q h0 h1
-  have hr : 0 ≤ r ^ (L + 1) := pow_nonneg h0.le _
   calc ‖c0‖ * (r ^ (L + 1) * N r q) ≤ ‖c0‖ * (r ^ (L + 1) * 1) := by gcongr; exact hq.2
     _ ≤ C * r ^ (L + 1) := by rw [mul_one]; gcongr
 

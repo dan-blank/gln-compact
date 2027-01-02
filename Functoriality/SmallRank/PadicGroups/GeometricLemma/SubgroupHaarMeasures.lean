@@ -191,7 +191,6 @@ theorem star (hν : IsSubgroupHaarMeasure V ν) (hν₁ : IsSubgroupHaarMeasure 
   have := hν.fin
   have := hν₁.fin
   have h1' := hJ'.inf hW hWV
-  have h1 := hJ.inf hW hWV
   let T : Set (G × G) := {p | p.1⁻¹ * p.2 ∈ J}
   have hT : MeasurableSet T := hJ.meas.preimage (by fun_prop)
   let k : G → G → ℂ := fun r x => T.indicator (fun p => h p.2) (r, x)

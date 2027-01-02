@@ -148,7 +148,6 @@ lemma continuedMean_perm {ϑ : ℝ} (hϑ : 0 < ϑ) {i : W.Fam} {f : W.K → ℂ}
     congr 1
     · exact Fintype.sum_equiv e.symm _ _ fun x => by simp
     · exact Fintype.sum_equiv e.symm _ _ fun x => by simp
-  have hl : line σ (t ∘ e) = (line σ t) ∘ e := rfl
   rw [continuedMean_eq W hϑ hH (line_mem hϑ hσ _), continuedMean_eq W hϑ hG (line_mem hϑ hσ _)]
   congr 1
   exact Prod.ext (funext fun a => by simp [hL, line]) (funext fun a => by simp [hL, line])

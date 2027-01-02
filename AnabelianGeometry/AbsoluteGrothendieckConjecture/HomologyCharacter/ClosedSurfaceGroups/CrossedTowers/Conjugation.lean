@@ -563,7 +563,6 @@ theorem exists_open_conjSubgroupAction_fixing_crossed (z : T.KK) : ∃ (N : Subg
   refine ⟨N', U', hN', hU', fun e' h1 h2 => ?_⟩
   rw [conjSubgroupAction_apply]
   have he : (((conjSubgroupEquiv T f).symm e' : T.E) : GaloisCrossedProduct A) = f⁻¹ * e' * f := conjSubgroupEquiv_symm T f e'
-  have he' : (e' : GaloisCrossedProduct A) = f * ((conjSubgroupEquiv T f).symm e' : GaloisCrossedProduct A) * f⁻¹ := by rw [he]; group
   refine hz _ ?_ ?_
   · have h3 := conj_left_eq_conjAut_mul_crossed A f⁻¹ (e' : GaloisCrossedProduct A)
     have h4 := hW1 (e' : GaloisCrossedProduct A).right h2.2

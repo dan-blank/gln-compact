@@ -50,7 +50,7 @@ theorem sk_step (Good : G → Prop) (bc : ∀ c ∈ C, ∀ y ∉ C, B y c = 0) (
   · beta_reduce
     by_cases k : s.1 < m
     · rw [e1 s k, e1 t (lt_trans l k)]; exact h.2 _ _ l
-    · have kt : t.1 < m := by have := s.2; have : t.1 < s.1 := l; omega
+    · have kt : t.1 < m := by omega
       rw [e2 s k, e1 t kt, map_add, map_zsmul, hw, bc c hc' _ (h.1 _)]; simp
   · beta_reduce
     by_cases k : s.1 < m

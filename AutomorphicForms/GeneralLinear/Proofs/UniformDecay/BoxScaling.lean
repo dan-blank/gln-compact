@@ -22,7 +22,6 @@ theorem zr_inv_eq_zr_neg (L : IdeleLogNormProperties k) (x : ℝ) : (zr k x)⁻�
 
 theorem geo (X A B e w : ℝ) (Q R : ℕ) (hX : 0 ≤ X) (hA : 0 ≤ A) (hB : 0 ≤ B) (he : 0 ≤ e) (hw : 1 ≤ w)
     (h1 : X ≤ A / w ^ (2 * Q + R)) (h2 : X ≤ B * e ^ 2 * w ^ R) : X ≤ Real.sqrt (A * B) * e / w ^ Q := by
-  have w0 : 0 < w := by linarith
   have hY : 0 ≤ Real.sqrt (A * B) * e / w ^ Q := by positivity
   rw [← pow_le_pow_iff_left₀ hX hY two_ne_zero]
   have h3 : X ^ 2 ≤ (A / w ^ (2 * Q + R)) * (B * e ^ 2 * w ^ R) := by

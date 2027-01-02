@@ -67,7 +67,6 @@ theorem mul (x : V.Linear X t) (y : V.Linear Y t') : V.Linear (X * Y) (t + t') :
   obtain ⟨A', h', e', a'⟩ := y.exists_split c r r'
   obtain ⟨R, l, c', q⟩ := On.exists_countable_family (S := Sᶜ) (X := Sum.elim ![K', B'] A') (by simp [*])
   have q₀ : On R K' := q (.inl 0)
-  have q₁ : On R B' := q (.inl 1)
   have q₂ : On R (Finset.univ.sup A') := Class.finsetSup _ fun i _ => q (.inr i)
   obtain ⟨A, h, e, a⟩ := x.exists_split c' (by apart) (by apart)
   have : On Rᶜ (Finset.univ.sup A) := by in_class

@@ -69,7 +69,6 @@ theorem padicInt_pow_prime_sub_one_eq_add_remainder {p : ℕ} [hp : Fact p.Prime
   set x := u - 1 with hx
   have hxp : ‖x‖ ≤ (p : ℝ)⁻¹ := padicInt_norm_le_inv_prime_of_lt_one₂ hu
   have hpn : ‖(p : ℤ_[p])‖ = (p : ℝ)⁻¹ := PadicInt.norm_p
-  have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.out.one_lt
   have hpinv : 0 < (p : ℝ)⁻¹ := by positivity
   have hu' : u = x + 1 := by rw [hx]; ring
   set T : ℕ → ℤ_[p] := fun i => if i < 2 then 0 else x ^ i * (p.choose i : ℤ_[p]) with hT
@@ -179,7 +178,6 @@ theorem principalUnit_pow_prime_ne_one {p : ℕ} [hp : Fact p.Prime] (hp2 : 2 < 
   have hxp : ‖x‖ ≤ (p : ℝ)⁻¹ := padicInt_norm_le_inv_prime_of_lt_one₂ hu
   have hxpos : 0 < ‖x‖ := norm_pos_iff.2 hx0
   have hpn : ‖(p : ℤ_[p])‖ = (p : ℝ)⁻¹ := PadicInt.norm_p
-  have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.out.one_lt
   have hpinv : 0 < (p : ℝ)⁻¹ := by positivity
   have hu' : u = x + 1 := by rw [hx]; ring
   set T : ℕ → ℤ_[p] := fun i => if i < 2 then 0 else x ^ i * (p.choose i : ℤ_[p]) with hT
@@ -253,7 +251,6 @@ theorem principalUnit_eq_one_of_pow_eq_one {p : ℕ} [hp : Fact p.Prime] (hp2 : 
     have h1 : ‖u ^ p - 1‖ < 1 := (padicInt_norm_pow_sub_one_le₄ u p).trans_lt hu
     have h2 : (u ^ p) ^ k' = 1 := by rw [← pow_mul]; exact h
     have hlt : k' < p * k' := by
-      have := hp.out.two_le
       nlinarith
     exact principalUnit_pow_prime_ne_one hp2 hu hne (ih k' hlt h1 hk' h2)
   · have := padicInt_norm_pow_sub_one_of_not_dvd₃ hu hpk

@@ -43,7 +43,6 @@ theorem gauss [dx.IsAddHaarMeasure] (g : GoodPsi x ψ) (hχ : Continuous χ) :
     have := (hasSupportAndPeriodLevel_characterTestFunction hi).scale γ
     rwa [cond_inv] at this
   generalize hm : (cond x χ : ℤ) + 1 + |od γ| = m at L1 L2
-  have m0 : 0 ≤ m := by have := abs_nonneg (od γ); omega
   set M := max m (nPsi x ψ + m) with hM
   have key := fourierInversion_fubini (dx := dx) g L1.int M (1 : x.K)
   have F : ∀ z : x.K, ∫ y, phi χ y * ψ (z * (y - 1)) ∂dx =

@@ -102,7 +102,6 @@ theorem op_nu' (ax : W.Ax c) (hnu : MeanValueSeriesProperties.ComplexMeasureProp
     (hfin : {κ | IsAdmissibleKind W c i M κ}.Finite) (hcard : ({κ | IsAdmissibleKind W c i M κ}.ncard : ℝ) ≤ Q) (hH : 6 * W.H c i ≤ Q)
     (hpf : ∀ ξ ξ₁, OnC W c i M ξ → OnC W c i M ξ₁ → ‖pfG W 0 ξ ξ₁‖ ≤ Q) (hwt : ∀ ξ, OnC W c i M ξ → ‖wt W c i ξ‖ ≤ Q) :
     IsOp W c i (nuP W c i M) (((c.R : ℝ) + 1) * Q ^ (c.R * c.R + 3 * c.R)) := by
-  have hQ0 : (0 : ℝ) ≤ Q := zero_le_one.trans hQ
   have hf : ∀ m, {κ : Fin m → Kind B | (∀ a, IsAdmissibleKind W c i M (κ a)) ∧ ∑ a, kindRank (κ a) ≤ c.R}.Finite := fun m =>
     (Set.Finite.pi' fun _ : Fin m => hfin).subset fun _ h => h.1
   let P : ∀ m : ℕ, (Fin m → Kind B) → (Fin m → ℝ) → ℂ := fun m κ t => ((m.factorial : ℂ) * (2 * Real.pi) ^ m)⁻¹ *
@@ -281,7 +280,6 @@ theorem integrable_wA_and_integral_norm_le (hcut : LabelledConfigurationBounds.C
     have := Real.log_le_sub_one_of_pos (show 0 < W.T i by linarith)
     unfold TowerWithFamilies.ι
     rw [hLlog]
-    have hl : 0 < Real.log (W.T i) := by rw [← hLlog]; linarith
     field_simp
     linarith
   calc Real.exp (4 * e₂) * (|K| / (4 * W.ι i)) * Real.pi

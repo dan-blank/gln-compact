@@ -384,7 +384,6 @@ theorem prW_rat_val_eq_one_tmul (w : Pl E) (b : 𝔅ˣ) : (prW w (rat b)).val = 
 theorem separable_charpoly_prI_rat {v : V E} (hv : ¬ Split v) (γ : 𝔅ˣ) (hsep : (minpoly E γ.val).Separable)
     (hN : (minpoly E γ.val).natDegree = 2 * n + 1) :
     ((Z.prI hv (rat γ)).val.m.charpoly.map (evO (UnitaryLift.chosenPlaceAbove₂ v))).Separable := by
-  have hw := (UnitaryLift.chosenPlaceAbove₂ v).2
   rw [← Matrix.charpoly_map, ← Matrix.charpoly_reindex (ixE n)]
   have e := congrArg Units.val (gl_prW_eq_ev_pr Z (Z.nS hv) (UnitaryLift.chosenPlaceAbove₂ v) (rat γ))
   rw [ev'_val] at e
@@ -428,7 +427,6 @@ theorem ex_d (hLM : InertPointwiseMatching) (hU : UnitaryLift.Unr E) (hn : 1 ≤
   have hy : ∀ w (hi : cP w = w), y w =
       psU Z (Z.nS (orb_inert hi) w (mem_orb w)) (ev' ⟨w, mem_orb w⟩ (dv (orb w) (orb_inert hi))) := fun w hi => by
     have h1 : w ∉ W.W := fun h => (W.spec w).2 (Or.inl h) hi
-    have h2 : cP w ∉ W.W := fun h => (W.spec w).2 (Or.inr h) hi
     simp only [y, h1, hi, if_false, dif_pos]
   obtain ⟨d, hd⟩ := Z.glue y (((L.ae).and (Z.ae (rat γ))).mono fun w ⟨h1, h2⟩ => by
     by_cases a : w ∈ W.W
@@ -512,7 +510,6 @@ theorem ex_j (L : FrameLevel₂ Z) (W : UnitaryTraceComparison.Half E) (H : Fini
   have hy : ∀ w (hi : cP w = w), y w =
       psU Z (Z.nS (orb_inert hi) w (mem_orb w)) (ev' ⟨w, mem_orb w⟩ (jv (orb w) (orb_inert hi))) := fun w hi => by
     have h1 : w ∉ W.W := fun h => (W.spec w).2 (Or.inl h) hi
-    have h2 : cP w ∉ W.W := fun h => (W.spec w).2 (Or.inr h) hi
     simp only [y, h1, hi, if_false, dif_pos]
   have hyJ : ∀ w, y w ∈ L.Jw w := fun w => by
     by_cases a : w ∈ W.W

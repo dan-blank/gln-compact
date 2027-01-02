@@ -118,8 +118,6 @@ theorem slope_inj (C : Const p) {w : ℕ} (hd : (p ^ 2 - 1) ∣ w) (hw : w = 0 �
       omega
     simp only [Const.h, Fin.val_last] at e
     push_cast at e
-    have h5' : ((j : ℕ) : ℤ) + 1 ≤ 2 * C.b := by exact_mod_cast h5
-    have hk : (0 : ℤ) < C.κ := by exact_mod_cast C.κ_pos
     rcases h4 with h4 | h4
     · subst h4; simp at e; rcases e with e | e <;> [omega; exact C.κ_pos.ne' e]
     · have : 2 * (C.b : ℤ) * C.κ < ((w / 2 : ℕ) : ℤ) := by

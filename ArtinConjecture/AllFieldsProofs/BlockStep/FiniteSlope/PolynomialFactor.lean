@@ -73,9 +73,6 @@ theorem finish {𝔒 : Type} [CommRing 𝔒] [IsDomain 𝔒] [IsDiscreteValuatio
   have Fcyc (g : 𝔄) (j) {x} (h : x ∈ cyc C (J ϖ j) k) : F g x ∈ cyc C (J ϖ j) k := cyc_map (op g) h
   have Fbdy (g : 𝔄) (j) {x} (h : x ∈ boundary₂ C (J ϖ j) k) : F g x ∈ boundary₂ C (J ϖ j) k := map_mem_boundaries (op g) h
   let Fl (x : C.X k) : 𝔄 →ₗ[DiscRing₂ 𝔒] C.X k := ⟨⟨fun g => F g x, fun g g' => Fadd g g' x⟩, fun a g => Fsmul a g x⟩
-  have zcomm (m : ℕ) (p : Polynomial (DiscRing₂ 𝔒)) : z ^ m * Polynomial.aeval z p = Polynomial.aeval z p * z ^ m := by
-    have : z ^ m = Polynomial.aeval z ((Polynomial.X : Polynomial (DiscRing₂ 𝔒)) ^ m) := by simp
-    rw [this, ← map_mul, ← map_mul, mul_comm]
   have Jb (j : ℕ) : DiscRing₂.I 𝔒 • (⊤ : Submodule (DiscRing₂ 𝔒) (C.X k)) ≤ boundary₂ C (J ϖ j) k :=
     (Submodule.smul_mono_left (I_le_J ϖ j)).trans le_sup_right
   have stepA : ∀ j m, ∀ x ∈ cyc C (J ϖ j) k, Cm ε • F v x - Cm ε • F (Ψ m * z ^ m) x ∈ boundary₂ C (J ϖ j) k := by

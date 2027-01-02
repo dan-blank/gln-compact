@@ -61,7 +61,6 @@ theorem height_le_three_mul_height_of_OP (hc : AdelicGLComponentProperties k n) 
   have h2 := P_nonneg hc x'
   have h3 := archimedeanSize_nonneg (glInfiniteComponent x)
   have h4 := archimedeanSize_one_le_two (k := k) (n := n)
-  have h5 := archimedeanSize_nonneg (1 : GL (Fin n) (EE k))
   calc (1 + nm 1) * FiniteHeight₃ x' ≤ 3 * FiniteHeight₃ x := mul_le_mul (by linarith) h1 h2 (by norm_num)
     _ ≤ 3 * ((1 + nm (glInfiniteComponent x)) * FiniteHeight₃ x) := by nlinarith [P_nonneg hc x]
 

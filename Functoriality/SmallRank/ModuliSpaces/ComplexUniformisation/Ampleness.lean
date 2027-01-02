@@ -414,8 +414,7 @@ theorem exists_K (hi : i ≫ ProjSpace.π ℂ M = f) (y : ComplexPointsOver f) :
   refine ⟨l, h3, fun q => ?_⟩
   have h5 := hl q (Finset.mem_univ _)
   rw [← h4 q, norm_mul] at h5
-  have h6 : 0 < ‖ev _ (uu i l₀ l) y‖ := norm_pos_iff.2 h2
-  nlinarith [mul_le_mul_of_nonneg_right (le_refl 1) h6.le]
+  nlinarith
 
 theorem isAffineOpen_chartPreimage [IsAffineHom i] (l : Fin (M + 1)) : IsAffineOpen (ChartPreimage i l) := (isAffineOpen_Dl l).preimage i
 
@@ -744,7 +743,6 @@ theorem ext1 {A : Y.Opens} (hA : IsAffineOpen A) (v : Γ(Y, A)) (w : Γ(Y, Y.bas
     ∃ (n : ℕ) (t : Γ(Y, A)), ∀ y : ComplexPointsOver f, In y (Y.basicOpen v) → ev A t y = ev A v y ^ n * ev _ w y := by
   obtain ⟨n, t, ht⟩ := exists_eq_pow_mul_of_isAffineOpen Y A hA v w
   refine ⟨n, t, fun y hy => ?_⟩
-  have hyA := hy.mono (Y.basicOpen_le v)
   have h2 : Y.presheaf.map (homOfLE (Y.basicOpen_le v)).op t =
       (Y.presheaf.map (homOfLE (Y.basicOpen_le v)).op v) ^ n * w := ht
   have h3 := congrArg (fun q => ev _ q y) h2
@@ -1496,7 +1494,6 @@ theorem exists_ratio [LocallyOfFiniteType f] [IsReduced Y] {t t₀ : ∀ i, Γ(Y
   let D : ω.I → Y.Opens := fun i => Y.basicOpen (t₀ i)
   let gi : ∀ i, Γ(Y, D i) := fun i => Y.presheaf.map (homOfLE (Y.basicOpen_le _)).op (t i) * u i
   have hgi : ∀ i (z : ComplexPointsOver f), In z (D i) → ev _ (gi i) z * ev _ (t₀ i) z = ev _ (t i) z := fun i z hz => by
-    have hz' : In z (PullbackCoverOpen ω a i) := hz.mono (Y.basicOpen_le _)
     rw [ev_mul _ _ hz, ev_res _ _ hz, mul_assoc, mul_comm (ev _ (u i) z), hu i z hz, mul_one]
   have huniq : ∀ i j (z : ComplexPointsOver f), In z (D i) → In z (D j) → ev _ (gi i) z = ev _ (gi j) z := fun i j z hi hj => by
     have hi' : In z (PullbackCoverOpen ω a i) := hi.mono (Y.basicOpen_le _)

@@ -26,7 +26,6 @@ theorem exists_le_pow_prime_pow {X : ℝ} (hX : 1 < X) (V : ℝ) : ∃ n : ℕ, 
 
 theorem one_lt_and_pow_eight_mul_sq_lt_three {X : ℝ} (hX : X = 1 + 1 / (8 * (p : ℝ) ^ 2)) : 1 < X ∧ X ^ (8 * p ^ 2) < 3 := by
   have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.out.pos
-  have h8 : (0 : ℝ) < 8 * (p : ℝ) ^ 2 := by positivity
   refine ⟨?_, ?_⟩
   · rw [hX]
     have : 0 < 1 / (8 * (p : ℝ) ^ 2) := by positivity

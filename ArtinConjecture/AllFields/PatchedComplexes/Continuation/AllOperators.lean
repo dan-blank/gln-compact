@@ -18,7 +18,6 @@ theorem val_frac (m : ℕ) {fs rG d₁ b₁} (hrG : OperatorCalculus.Val ((toLoc
     (e₁ : toLoc σ ((maximalIdeal a.R).comap a.f) m d₁ * rG = toLoc σ ((maximalIdeal a.R).comap a.f) m b₁) : a.f d₁ * val fs - a.f b₁ ∈ a.X (n + 2) ⊔ a.𝔧 ^ m := by
   have goodG := a.good fun _ => true
   let G := (maximalIdeal a.R).comap a.f
-  have leG : GenericPointIdeal σ ≤ G := Ideal.map_le_iff_le_comap.2 (goodG.global.trans_eq (by rw [Pt.pull_id, ← a.base_eq]; rfl))
   have cG := cuts_loc H a a.f goodG hw G rfl m
   obtain ⟨ν, hν⟩ := goodG.defines H.imports hw
   have hG : a.f d₁ * val fs - a.f b₁ ∈ a.X (n + 2) ⊔ a.𝔧 ^ m := by
@@ -90,7 +89,6 @@ theorem all_cross {C : Type} [CommRing C] (m : ℕ) (γ : s.X →+* C) (le : s.�
   have QG : Q ≤ G := comapG ▸ Ideal.comap_mono (le_maximalIdeal ne)
   have QP : Q ≤ P := by rw [show Q = s.𝔪.comap s.φ from (seed_comap s).symm]; exact Ideal.comap_mono (le_maximalIdeal mp.ne_top)
   have leG : GenericPointIdeal σ ≤ G := Ideal.map_le_iff_le_comap.2 (goodG.global.trans_eq (by rw [Pt.pull_id, ← a.base_eq]; rfl))
-  have leP : GenericPointIdeal σ ≤ P := Ideal.map_le_iff_le_comap.2 (goodP.global.trans_eq (by rw [Pt.pull_id, ← a.base_eq]; rfl))
   have cG := cuts_loc H a a.f goodG hw G rfl m
   have cP := cuts_loc H a s.φ goodP hw' P rfl m
   obtain ⟨rG, hrG⟩ := cG.exists_val fs

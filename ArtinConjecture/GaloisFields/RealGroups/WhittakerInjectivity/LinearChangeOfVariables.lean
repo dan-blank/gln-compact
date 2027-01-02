@@ -22,7 +22,6 @@ def rowReplacedIdentity (n j : ℕ) (w : Fin j → ℝ) : Matrix (Fin n) (Fin n)
 theorem rowReplacedIdentity_isLowerTriangular (n j : ℕ) (w : Fin j → ℝ) : (rowReplacedIdentity n j w).IsLowerTriangular := by
   intro a b h
   have h' : a < b := OrderDual.toDual_lt_toDual.1 h
-  have hv := Fin.lt_def.1 h'
   simp only [rowReplacedIdentity, Matrix.of_apply]
   split_ifs with h1 h2 h3
   · exfalso; omega

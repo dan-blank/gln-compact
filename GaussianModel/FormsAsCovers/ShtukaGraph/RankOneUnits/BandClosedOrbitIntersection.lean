@@ -141,7 +141,7 @@ theorem eventually_vanishes (cyc : ∀ᶠ p in cofinite, IsCyclic c p) (b : IsBu
     obtain rfl : j = 1 := Int.cast_eq_one.1 <| mul_right_cancel₀ (log_pos p).ne' (show (j : ℝ) * log p = 1 * log p by simpa [ℓ] using e)
     simp
   rw [node_eq loc fun y m e => congrArg _ (one y m e)] at ne ⊢
-  have p0 := Integers.prime_pos p; have := Z.exp_pos u
+  have := Z.exp_pos u
   have q : 0 < c.ord p w.place := (ord_nonneg ..).lt_of_ne' (right_ne_zero_of_mul (right_ne_zero_of_mul ne))
   convert (ov p q).crosses (k.shift u) (o.shift z) (log_pos p).ne' (mul_nonneg this.le (n (u * w.period⁻¹ * z⁻¹))) fun y m e x h => ?_ using 1
   · rw [log_mul_ord, seen, Flow.exp.eq_1 Z w.period, ℓ]; ring

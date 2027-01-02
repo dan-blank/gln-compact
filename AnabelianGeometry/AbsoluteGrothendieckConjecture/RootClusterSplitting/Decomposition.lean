@@ -157,7 +157,6 @@ theorem exists_idempotentClusterDecomposition_piece (m : ℕ) : ∀ (U e0 : B �
   have hmax' : ∀ a ∈ P.roots, ‖a - a1‖ ≤ ‖aj - a1‖ := fun a ha =>
     hmax a (Multiset.mem_toFinset.mpr ha)
   set μ := ‖aj - a1‖ with hμ
-  have hm1 : ((1 : ℝ) / m) ≠ 0 := (one_div_pos.mpr (Nat.cast_pos.mpr hm)).ne'
   by_cases hsplit : ε < μ ^ m
   ·
     have hμ0 : 0 < μ := by

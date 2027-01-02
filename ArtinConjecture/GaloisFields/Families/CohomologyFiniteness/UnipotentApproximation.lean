@@ -127,6 +127,6 @@ theorem clear (V : AddSubgroup (AutomorphicRepresentationsGL.FiniteAdeles₄ K))
           subst hbj
           rw [if_pos hab, h1 j j le_rfl, Matrix.one_apply_eq, mul_one]
           exact hβ a
-    · exact ⟨ν, h1, fun a b hab hb => h2 a b hab (by have := b.2; omega)⟩
+    · exact ⟨ν, h1, fun a b hab hb => h2 a b hab (by omega)⟩
 
 end ArtinGaloisProofs.FiniteDoubleCosetDecomposition

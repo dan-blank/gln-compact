@@ -24,7 +24,6 @@ theorem norm_uEigenvalue_le_of_jacquetExponentBound (K : Type) [Field K] [Number
   by_cases hc : c = 0
   · subst hc
     simp only [norm_zero]
-    have := Real.rpow_pos_of_pos hq0 ((i : ℝ) * t)
     positivity
   obtain ⟨hcard, hun, hO, ⟨hfin, hrep⟩, -⟩ := GT.locF K v
   let _ : Fintype (𝓞 K ⧸ v.asIdeal) := Fintype.ofFinite _

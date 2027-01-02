@@ -102,8 +102,6 @@ theorem sized_slices_identity_integrable_summable (Z : Fix k r) {Sg T₀ : Finse
     have t2 := hTV Sg (Sgt j) _ L' B' ν₁ (νt j) d₁ (dt j) hreg.2.1 (hdata j).1 hInH' (hdata j).2.1 hL' hLev' hB'
       hSob' hSM₁ (hdata j).2.2
     haveI : IsFiniteMeasure (νt j) := (hdata j).2.2.1
-    have i1 : Integrable (fun x => ‖d₁ x‖) ν₁ := Integrable.of_bound (μ := ν₁) hSM₁.2.1.norm.aestronglyMeasurable 1
-        (Filter.Eventually.of_forall fun x => by rw [norm_norm]; exact hSM₁.2.2.1 x)
     have i2 : Integrable (fun x => ‖dt j x‖) (νt j) :=
       Integrable.of_bound (μ := νt j) (hdata j).2.2.2.1.norm.aestronglyMeasurable 1
         (Filter.Eventually.of_forall fun x => by rw [norm_norm]; exact (hdata j).2.2.2.2.1 x)

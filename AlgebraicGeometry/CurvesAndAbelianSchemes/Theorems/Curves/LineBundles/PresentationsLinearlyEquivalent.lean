@@ -94,7 +94,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F]
 
   set P : ℕ := 1 + (T.sup fun w => T.sup fun w' =>
     (1 - n w - w.ord (β w')).toNat) with hP
-  have hP1 : 1 ≤ (P : ℤ) := by rw [hP]; push_cast; omega
   have hPbd : ∀ w ∈ T, ∀ w' ∈ T, -n w - w.ord (β w') < (P : ℤ) := by
     intro w hw w' hw'
     have h1 : (1 - n w - w.ord (β w')).toNat

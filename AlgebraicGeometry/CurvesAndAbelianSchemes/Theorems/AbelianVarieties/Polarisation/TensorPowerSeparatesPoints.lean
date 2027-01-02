@@ -461,7 +461,6 @@ theorem solution
   have E2 : sliceAt f x ≫ pullback.fst f f = pullback.fst f (𝟙 _) := by simp only [sliceAt, pullback.lift_fst]
   have E3 : sliceAt f x ≫ pullback.snd f f = pullback.snd f (𝟙 _) ≫ x.1 := by simp only [sliceAt, pullback.lift_snd]
 
-  obtain ⟨edual⟩ := h𝓛₀.pullback_dual_monoidalV2 x.1
   have Ψ : (Scheme.Modules.pullback (sliceAt f x)).obj (mumfordBundle f L 𝓛₀) ≅
       (Scheme.Modules.pullback (L.mulRight (𝟙 _) x)).obj 𝓛₀ ⊗
         ((Scheme.Modules.pullback (pullback.fst f (𝟙 _))).obj (Scheme.Modules.dual 𝓛₀) ⊗
@@ -528,7 +527,6 @@ theorem solution
     ∃ s : 𝟙_ A.Modules ⟶ 𝓝, Scheme.Modules.pullbackSection a s = 0 ∧ Scheme.Modules.pullbackSection b s ≠ 0 := by
   by_contra H
   push Not at H
-  let t₁ : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of k) := 𝟙 _
   let a' : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f := ⟨a, ha⟩
   let b' : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f := ⟨b, hb⟩
   let : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))

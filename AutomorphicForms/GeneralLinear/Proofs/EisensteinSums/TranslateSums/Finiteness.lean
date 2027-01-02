@@ -91,7 +91,7 @@ theorem core (hb : AdeleComponentProperties k) (hc : AdelicGLComponentProperties
       show ‖pv v Md.val * pv v (rt t' i).val‖ ≤ 1
       by_cases hi : i.val + 1 < m + 1
       · rw [norm_mul]; exact mul_le_one₀ (iM v) (norm_nonneg _) (it i hi v)
-      · have il : i = Fin.last m := Fin.ext (by have := i.isLt; simp only [Fin.val_last]; omega)
+      · have il : i = Fin.last m := Fin.ext (by simp only [Fin.val_last]; omega)
         have rl : rt t' i = t' (Fin.last m) := by rw [rt, dif_neg hi, inv_one, mul_one, il]
         rw [rl, last_entry (up m.le_succ (cO S h)) x y' κ' t' (fun j => by
           rw [(M1.up m m.le_succ _).2.2.2.2 (Fin.last m) j, dif_neg (by simp)]) uy eq, ← map_mul, Finset.mul_sum, map_sum]

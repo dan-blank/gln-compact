@@ -327,7 +327,6 @@ theorem keyU [IsDomain O] [ValuationRing O] (hL : LiftP O K) (ν : TraitValuatio
     have hdv : m ∣ q ^ N := ⟨o, algebraMap_injective_fractionField e2⟩
     rw [ν.dvd m _ hm0 (pow_ne_zero _ hq0), v_pow ν hq0] at hdv
     have hvq : ν.v (σ D.f₂) = ν.v (σ D.f₁) + ν.v q := by rw [hq, ν.mul _ _ h1 hq0]
-    have hqpos : 0 < ν.v q := by linarith
     rw [hvq, add_le_add_iff_left, div_le_iff₀ (by positivity)]
     nlinarith
   · exfalso

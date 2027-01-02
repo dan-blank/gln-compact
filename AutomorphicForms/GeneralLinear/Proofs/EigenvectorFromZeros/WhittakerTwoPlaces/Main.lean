@@ -47,7 +47,6 @@ theorem whittakerCoeff_scalar_pow_eq_zero_of_lt (hk : AdelicBasicFacts) (hyp510 
 theorem main : AdelicBasicFactsHold → EisensteinSums.MirabolicCoefficientProperties → RecurrencesAndSeparation.CoefficientTranslationLinearity → HeckePolynomialsAreTranslateSums → HeckeSumsFiniteRepresentatives → HeckeSumOnWhittakerFunction → ShintaniWhittakerFormula → St_p2n → St_wd := by
   intro hk hC hcoL hpeR hepR hepW hyp510 hp2n k _ _ _ _ m c S T u₀ δ ϖ₀ M a Θ Θβ aw v u₁ u₂ u₃ p p' f₂ f₃ P₁ d₁ P₂ d₂ ϖ ϖ₁ ϖ₂ ϖ₃ Q hm V Ch ha hϖ hϖ₁ hϖ₂ hϖ₃ hQ
   obtain ⟨vT, u2T, u3T, v2, v3, h23⟩ := Ch.vT
-  have hc := hk.cmp k (m + 1)
   have hc' := hk.cmp k m
   have v1 : v ≠ u₁ := fun e => Ch.u1 (e ▸ V.sub vT)
   have u21 : u₂ ≠ u₁ := fun e => Ch.u1 (e ▸ V.sub u2T)

@@ -139,7 +139,6 @@ theorem Eigen.isHodgeTensor_iff_card_filter_eq {a α} (E : Eigen b a α) {ξ : M
     have him := congrArg Complex.im (congrFun heq i0)
     rw [hreal] at him
     simp [hw'] at him
-    have hwi : (w i0 : ℝ) ≠ 0 := by exact_mod_cast hi0
     have hm0 : m = 0 := by
       rcases him with h1 | h1
       · exact h1

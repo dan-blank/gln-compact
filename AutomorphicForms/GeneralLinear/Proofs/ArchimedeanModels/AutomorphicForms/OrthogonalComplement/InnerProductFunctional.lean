@@ -54,7 +54,6 @@ theorem cs [IsFiniteMeasure (mu0 k n)] (a v : AdelicBoundedContinuous k n) : ‖
     exact integral_nonneg fun g => sq_nonneg _
   have hd := discrim_le_zero hq
   unfold discrim at hd
-  have hB0 : 0 ≤ B := integral_nonneg fun g => mul_nonneg (norm_nonneg _) (norm_nonneg _)
   have : B ^ 2 ≤ n2 (v : G k n → ℂ) * n2 (a : G k n → ℂ) := by nlinarith
   calc ‖ip (a : G k n → ℂ) v‖ ^ 2 ≤ B ^ 2 := by gcongr
     _ ≤ _ := this

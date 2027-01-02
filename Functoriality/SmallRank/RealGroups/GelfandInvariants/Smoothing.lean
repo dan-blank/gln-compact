@@ -409,7 +409,6 @@ theorem bump (μ : Measure (GC N)) [μ.IsHaarMeasure] [μ.IsMulRightInvariant] {
   have p : 0 < ∫ x, bs (N := N) ε x ∂μ := Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero (x := 1) hc (hasCompactSupport_bs e0)
     nn (by simp [bs, bq, auxQuadraticFunction_one, Real.smoothTransition.one])
   set c := ∫ x, bs (N := N) ε x ∂μ
-  have hin : ∀ x, ((x⁻¹ : GC N)⁻¹ : GC N) = x := inv_inv
   refine ⟨fun x => c⁻¹ * bs ε x, ⟨?_, ?_, fun x => mul_nonneg (inv_pos.2 p).le (nn x), fun x => ?_⟩, fun k hk x => ?_, ?_, fun x hx => ?_⟩
   · have := (smooth_bs (N := N) ε).comp (f := fun z : ℂ => ((c⁻¹ : ℝ) : ℂ) * z) (contDiff_const.mul contDiff_id)
     have t : IsLocallySmoothRestriction (SymmetricComplexGL N).toLG fun x : GC N => ((c⁻¹ * bs ε x : ℝ) : ℂ) := by simpa using this
@@ -1160,9 +1159,7 @@ lemma Ctx.regA {R F Qf : H →L[ℂ] H} {C : Submodule ℂ H} (h : Ctx R C F Qf)
   rw [norm_smul, Real.norm_of_nonneg hγ.le]
   have q1 := hQn _ (h.gF.pL'.1 z hz)
   have nz := norm_nonneg z
-  have c1 : (4 * (1 / 32 : ℝ) ^ 2 + 6 * (1 / 32) ^ 4 + 4 * (1 / 32) ^ 6 + (1 / 32) ^ 8) ≤ 1 / 128 := by norm_num
   have c2 : (4 * (1 / 32 : ℝ) + 6 * (1 / 32) ^ 3 + 4 * (1 / 32) ^ 5 + (1 / 32) ^ 7) ≤ 1 / 4 := by norm_num
-  have p1' := p1.trans (mul_le_mul_of_nonneg_right c1 nz)
   have p2' := p2.trans (mul_le_mul_of_nonneg_right c2 nz)
   have q2 : γ * ‖Qf (pL' F z)‖ ≤ (γ * e) * ((1 / 4) * ‖z‖) := by
     rw [mul_assoc]
@@ -1200,7 +1197,6 @@ lemma Ctx.norm_pL_cfc_le {R F Qf : H →L[ℂ] H} {C : Submodule ℂ H} (h : Ctx
     calc _ ≤ β * ‖(1 + F) z‖ := k1
       _ ≤ β * (3 * ‖z‖) := mul_le_mul_of_nonneg_left k2 hβ0
       _ = _ := by ring
-  have hz := h.mem hχ hc
   have c1 := gT.1 c hc
   have c2 := gT.1 _ c1
   have c3 := gT.1 _ c2

@@ -101,7 +101,6 @@ noncomputable def ofSpectralPoint : PFun P where
     rcases isEmpty_or_nonempty V with hV | hV
     · simp only [log_pushVal_onePlace h y _ fun u => hV.elim u, max_self, add_zero, le_refl]
     have h1 := one_pos.trans_le (one_le_pushVal h y hS)
-    have h2 := one_pos.trans_le (one_le_pushVal h y hT)
     have h3 := one_pos.trans_le (one_le_pushVal h y (unitOn_ne_zero (A := Bool) (univ : Finset V)))
     refine (Real.log_le_log (one_pos.trans_le (one_le_pushVal h y hST)) (pushVal_add h y hS)).trans ?_
     rw [Real.log_mul (lt_max_of_lt_left h1).ne' h3.ne']

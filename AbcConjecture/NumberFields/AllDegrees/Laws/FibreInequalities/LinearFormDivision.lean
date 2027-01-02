@@ -24,9 +24,7 @@ theorem natAbs_divUp_le {α β : ℤ} {M : ℕ} (hα : α.natAbs ≤ M) (hβ : �
     (m : Fin (e + 1)) : (HarderNarasimhan.divUp α β e j m).natAbs ≤ M ^ (e - 1) := by
   unfold HarderNarasimhan.divUp
   split_ifs with h
-  · have hm := m.2
-    have hj := j.2
-    calc _ ≤ M ^ ((m - j - 1 : ℕ) + (e - (m - j) : ℕ)) := natAbs_pow_mul_le hα hβ _ _
+  · calc _ ≤ M ^ ((m - j - 1 : ℕ) + (e - (m - j) : ℕ)) := natAbs_pow_mul_le hα hβ _ _
       _ = M ^ (e - 1) := by congr 1; omega
   · simp
 
@@ -34,8 +32,7 @@ theorem natAbs_divDown_le {α β : ℤ} {M : ℕ} (hα : α.natAbs ≤ M) (hβ :
     (m : Fin (e + 1)) : (HarderNarasimhan.divDown α β e j m).natAbs ≤ M ^ (e - 1) := by
   unfold HarderNarasimhan.divDown
   split_ifs with h
-  · have hj := j.2
-    calc _ ≤ M ^ ((j - m : ℕ) + (e - 1 - (j - m) : ℕ)) := natAbs_pow_mul_le hβ hα _ _
+  · calc _ ≤ M ^ ((j - m : ℕ) + (e - 1 - (j - m) : ℕ)) := natAbs_pow_mul_le hβ hα _ _
       _ = M ^ (e - 1) := by congr 1; omega
   · simp
 

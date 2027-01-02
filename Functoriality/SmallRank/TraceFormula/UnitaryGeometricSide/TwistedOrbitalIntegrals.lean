@@ -406,7 +406,6 @@ theorem coverA (hS : UnitaryBaseChange.TwistedSetting A g S w s₀ t) (hinj : Fu
         rw [star_mul, ← UnitaryBaseChange.Ct.rat_star]; simp only [map_mul]; group
       rw [this, ← hc]; exact subset_tsupport _ hB⟩
   have h0 := Int.emod_nonneg m (by norm_num : (2 : ℤ) ≠ 0)
-  have h1 := Int.emod_lt_of_pos m (by norm_num : (0 : ℤ) < 2)
   refine ⟨(⟨q, hq⟩, ⟨(m % 2).toNat, by omega⟩), g.e.symm (gk A c (m / 2), UnitaryBaseChange.rat c), mem_gam hS c _, ?_⟩
   apply g.e.injective
   unfold rep

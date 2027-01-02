@@ -25,7 +25,6 @@ theorem main : SymmetricFunctions.St_cauchy → SatakeBoundOfPieriSummable := by
     rintro rfl
     simp at hlt
     linarith
-  have hzn : 0 < ‖z‖ := norm_pos_iff.2 hz0
   have hA : 0 ≤ ∑' j : ℕ, ‖s (pad n fun _ : Fin 1 => j)‖ ^ 2 / Q ^ j :=
     tsum_nonneg fun j => by positivity
   have hK : 0 ≤ ((a.erase z).map fun w => 1 + ‖w‖ * ‖z‖⁻¹).prod :=
@@ -69,7 +68,6 @@ theorem main : SymmetricFunctions.St_cauchy → SatakeBoundOfPieriSummable := by
   have h1t0 : 0 ≤ 1 - t := by linarith
   have hL1 := mul_le_mul_of_nonneg_right hbd h1t0
   have hL2 := mul_le_mul hL1 hE (norm_nonneg _) ((mul_nonneg (norm_nonneg _) h1t0).trans hL1)
-  have hL3 := mul_le_mul_of_nonneg_right (hL1.trans hB) hK
   nlinarith
 
 end GeneralLinearForms.Proofs₂.JacquetShalikaSeriesBound

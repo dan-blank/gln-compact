@@ -23,7 +23,6 @@ theorem exists_excess_le_cells (F : Rules.Factor c.square) (p : IsProfile α) (i
   | zero => exact ⟨0, by simp [exc]⟩
   | succ n h =>
     obtain ⟨J, d, l⟩ := h
-    have a : c.Alg (F.K α) := F.alg_K α
     obtain ⟨y, ⟨v, add⟩, dI, dB⟩ := ((F.val_K.and (F.van_add_graph J)).and
       (((c.eventually_dom (c.alg_of_const i)).and (c.eventually_dom (c.alg_of_const b))).comap Subtype.val)).exists
     obtain ⟨dK, v⟩ : y.1.Dom (F.K α) ∧ y.1 (F.K α) = _ := v α p

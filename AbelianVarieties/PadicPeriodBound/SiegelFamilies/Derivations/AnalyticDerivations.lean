@@ -32,7 +32,6 @@ variable (h : Φ.Fam l)
 include h
 theorem per_dir {τ} (hτ : τ ∈ Φ.T) (s t r) : 2 * Real.pi * I * (Φ.per τ *ᵥ dir Φ τ s t) r = (t • Pi.single s 1 : Fin (g + g) → ℂ) r := by
   rw [dir, mulVec_smul, mulVec_mulVec, mul_nonsing_inv _ (per_det h hτ).isUnit, one_mulVec, Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
-  have := two_pi_I_ne_zero
   field_simp
 theorem analyticAt_period_mulVec {w : DerivationAmbientSpace n g} (hw : w.1 ∈ Φ.T) (s) : AnalyticAt ℂ (fun w : DerivationAmbientSpace n g => (Φ.per w.1 *ᵥ w.2) s) w :=
   Finset.analyticAt_fun_sum Finset.univ fun j _ => (an1 (h.an.2.1 s j _ hw)).mul (an2 j w)

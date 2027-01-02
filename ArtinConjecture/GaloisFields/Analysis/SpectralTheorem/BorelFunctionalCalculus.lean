@@ -50,7 +50,6 @@ theorem sesquilinearForm_zero_right (hC : Calc T μ hat) (f : (ι → ℂ) → �
 
 theorem norm_sesquilinearForm_le_two_mul_norm_mul_norm (hC : Calc T μ hat) (f : (ι → ℂ) → ℂ) (hf : IsBoundedMeasurableFun f) (B : ℝ) (hB : ∀ x, ‖f x‖ ≤ B)
     (a b : H) : ‖sf μ f a b‖ ≤ 2 * B * ‖a‖ * ‖b‖ := by
-  have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0)
   rcases eq_or_ne a 0 with rfl | ha
   · rw [sesquilinearForm_zero_left hC f hf]; simp
   rcases eq_or_ne b 0 with rfl | hb

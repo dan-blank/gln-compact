@@ -58,8 +58,6 @@ theorem minimalDivisorDegreeLowerBound_of_riemannRoch (hRR : RiemannRochAlgClose
       Module.finrank (IsLocalRing.ResidueField O) (LSp X) := Submodule.finrank_mono hX.2.1
   have hup := RPlaceKLo_upperG hRR G.isFunField_reduction G.isGenus_reduction X
   obtain ⟨-, -, -, hl0, -⟩ := CBaseT_base _ Fb G.isFunField_reduction
-  have hg0 := (G.isGenus_reduction.1 0).2
-  rw [CPMove_deg_zero, hl0] at hg0
   have hRS : ReducedRiemannRochSpan G V N = ReductionSpan G (LSp (PlaceMultipleDivisor₂ V N)) := rfl
   rw [← hRS] at hdim
   rw [hdegV] at hlow

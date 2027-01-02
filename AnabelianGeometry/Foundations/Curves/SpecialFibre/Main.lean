@@ -24,7 +24,6 @@ theorem specialFibre_maximum_principle (hM1 : M1) (w : M.SpecialFibrePlace) (a :
   refine ⟨specialFibrePointHom M hM1 w ea * (specialFibrePointHom M hM1 w e)⁻¹, fun w' hs => ?_, fun Q hQ => ?_⟩
   · have hv1 := val_red_specialFibrePointHom_of_samePoint M hM1 hs e
     have hv2 := val_red_specialFibrePointHom_of_samePoint M hM1 hs ea
-    have hm := mem_of_val' hv1
     have hne : M.red w'.1 e.1 ≠ 0 := fun h => by
       have := val_one hv1 he0; rw [h, map_zero] at this; exact zero_ne_one this
     have hinv : (M.red w'.1 e.1)⁻¹ ∈ w'.2.1 :=

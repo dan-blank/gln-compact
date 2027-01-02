@@ -729,16 +729,16 @@ theorem gap_le_sum_movedWeight_sub {a : (k →+* ℂ) → Fin (n + 1) → ℤ} (
   rw [e1, e2]
   have h1 : ∑ τ' with NonPolarizableAndCovers.OvT ι τ' w, a τ' i' ≤ ∑ τ' with NonPolarizableAndCovers.OvT ι τ' w, a τ' i :=
     Finset.sum_le_sum fun τ' _ => ha τ' h.le
-  have hii : (i' : ℕ) ≥ 1 := by have := Fin.lt_def.1 h; omega
+  have hii : (i' : ℕ) ≥ 1 := by omega
   set t0 : Fin n := ⟨n - i', by omega⟩
   have hsub : Finset.univ.filter (fun t : Fin n => (t : ℕ) < i'.rev) ⊆
       Finset.univ.filter (fun t : Fin n => (t : ℕ) < i.rev) := fun t ht => by
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.val_rev] at ht ⊢
-    have := Fin.lt_def.1 h; omega
+    omega
   have ht0 : t0 ∈ Finset.univ.filter (fun t : Fin n => (t : ℕ) < i.rev) \
       Finset.univ.filter (fun t : Fin n => (t : ℕ) < i'.rev) := by
     simp only [Finset.mem_sdiff, Finset.mem_filter, Finset.mem_univ, true_and, Fin.val_rev, t0, not_lt]
-    have := Fin.lt_def.1 h; omega
+    omega
   have e3 := Finset.sum_sdiff (f := fun t : Fin n => (s t : ℤ)) hsub
   have h4 : (s t0 : ℤ) ≤ ∑ t ∈ Finset.univ.filter (fun t : Fin n => (t : ℕ) < i.rev) \
       Finset.univ.filter (fun t : Fin n => (t : ℕ) < i'.rev), (s t : ℤ) :=
@@ -1041,7 +1041,7 @@ theorem card_ex {n : ℕ} (i : Fin (n + 2)) (t : Fin n) :
     simp only [Finset.mem_map, Finset.mem_filter, Finset.mem_univ, true_and, Fin.valEmbedding_apply, Finset.mem_Ioo]
     constructor
     · rintro ⟨l, ⟨h1, h2⟩, rfl⟩; exact ⟨h2, h1⟩
-    · rintro ⟨h1, h2⟩; exact ⟨⟨x, by have := i.2; omega⟩, ⟨h2, h1⟩, rfl⟩
+    · rintro ⟨h1, h2⟩; exact ⟨⟨x, by omega⟩, ⟨h2, h1⟩, rfl⟩
   rw [e, Nat.card_Ioo, ex]; omega
 
 theorem U_prod {n : ℕ} (x : Fin n → Ql p) (s : Fin n → ℕ) (i : Fin (n + 2)) :

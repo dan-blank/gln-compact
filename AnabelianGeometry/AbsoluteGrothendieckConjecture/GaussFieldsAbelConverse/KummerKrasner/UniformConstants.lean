@@ -117,7 +117,6 @@ theorem HyC_S (N : ℕ) (r0 : ℝ) (S : gaussFieldSetting p CC) (hN : S.F.natDeg
   have hb2 : (p : ℝ) ^ (-(k : ℝ)) / (r0 * (p : ℝ) ^ (-(((3 + 2 * m0 : ℕ)) : ℝ))) =
       (p : ℝ) ^ (-(k : ℝ)) * (p : ℝ) ^ (((3 + 2 * m0 : ℕ)) : ℝ) / r0 := by
     rw [Real.rpow_neg hp0.le (((3 + 2 * m0 : ℕ)) : ℝ)]
-    have : (0 : ℝ) < (p : ℝ) ^ (((3 + 2 * m0 : ℕ)) : ℝ) := Real.rpow_pos_of_pos hp0 _
     field_simp
   rw [hb2] at hb
   refine hb.trans ?_

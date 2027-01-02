@@ -36,7 +36,6 @@ theorem mean_expand (hMeanStatement : ArtinGalois.MeanValueSeriesProperties.Mean
   set cf : ℂ := (-1) ^ (k + k') / ((k.factorial : ℂ) * k'.factorial) with hcf
   have hc0 : cf ≠ 0 := by
     rw [hcf]
-    have := k.factorial_ne_zero; have := k'.factorial_ne_zero
     exact div_ne_zero (pow_ne_zero _ (by norm_num)) (mul_ne_zero (by exact_mod_cast k.factorial_ne_zero)
       (by exact_mod_cast k'.factorial_ne_zero))
   set mm : (B.P →₀ ℕ) × (B.P →₀ ℕ) → ℂ := fun q =>

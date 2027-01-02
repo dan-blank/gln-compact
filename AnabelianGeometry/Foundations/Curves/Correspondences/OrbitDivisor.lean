@@ -31,7 +31,6 @@ theorem orb [IsAlgClosed Ω] [CharZero Ω] [IsAlgClosed K] [Algebra.IsAlgebraic 
   let j : F'' →ₐ[F] K := IsAlgClosed.lift
   let eF : Fin d → (CompositumField₃ F e →ₐ[F] F'') := fun k =>
     { (ek k).toRingHom with commutes' := fun x => congrArg (fun g : F →ₐ[Ω] F'' => g x) (hcomp k) }
-  have heF : ∀ k x, eF k x = ek k x := fun _ _ => rfl
   let τ : Fin d → (F' →ₐ[Ω] K) := fun k => ((j.comp (eF k)).restrictScalars Ω).comp (qm F e)
   have hτ : ∀ k z, τ k z = j (ek k (qm F e z)) := fun _ _ => rfl
   have hinjF : Function.Injective fun k => j.comp (eF k) := by

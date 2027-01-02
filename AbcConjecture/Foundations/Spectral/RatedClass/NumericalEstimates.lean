@@ -39,7 +39,6 @@ theorem accuracy_le {u N n : ℕ} {C : ℝ} (hu : 1 ≤ u) (hn : 1 ≤ n) (hC : 
   have h4 : (N : ℝ) ≤ 100 * ((N / 100 : ℕ) + 1) := by exact_mod_cast hAN
   have h5 := Real.log_two_gt_d9
   refine (add_le_add le_rfl h2).trans (h3.trans_le (Real.exp_le_exp.2 ?_))
-  have h6 : 3 * (C * n) ≤ (N / 100 : ℕ) := by linarith
   nlinarith
 
 theorem exists_onset_log (K a : ℝ) (hK : 0 ≤ K) (ha : 1 ≤ a) {η : ℝ} (hη : 0 < η) : ∃ n₀ : ℝ, ∀ C ≥ (1 : ℝ), ∀ n : ℝ,
@@ -90,7 +89,6 @@ theorem count_le {u k n g : ℕ} (hu : 1 ≤ u) (hn : 1 ≤ n) (hk : k ≤ 2 * n
   have h3 : ((k + 1) ^ 3) ^ g ^ 2 * (u * k + 1) ^ g ^ 2 ≤ (3 * u * n) ^ (4 * g ^ 2) := by
     calc _ ≤ ((3 * u * n) ^ 3) ^ g ^ 2 * (3 * u * n) ^ g ^ 2 := by gcongr
       _ = _ := by rw [← mul_pow, ← pow_succ, ← pow_mul]
-  have h4 : (0 : ℝ) < 3 * u * n := by positivity
   calc _ ≤ (((3 * u * n) ^ (4 * g ^ 2) : ℕ) : ℝ) := by exact_mod_cast h3
     _ = Real.exp (4 * g ^ 2 * Real.log (3 * u * n)) := by
       rw [← Real.exp_log (x := ((_ : ℕ) : ℝ)) (by positivity)]; push_cast; rw [Real.log_pow]; push_cast; rfl
@@ -99,12 +97,10 @@ theorem length_le {κ h k n u X : ℝ} (hκ : 0 ≤ κ) (hh : 0 < h) (hk : 0 ≤
     (hX : X ≤ 208 / 100 * u * (k * (κ * h) ^ 2) * Real.log 2) :
     √2 / (2 * h) * X + 4 * (κ * h) * (3 * (k * u * Real.log 2)) ≤
       u * (n * ((3 / 2 * κ ^ 2 + 13 * κ) * Real.log 2)) := by
-  have l2 : 0 < Real.log 2 := Real.log_pos one_lt_two
   have hs : √2 ≤ 1415 / 1000 := Real.sqrt_le_iff.2 ⟨by norm_num, by norm_num⟩
   have hn : 0 ≤ n := by nlinarith [mul_nonneg hh.le hk]
   have h1 : √2 / (2 * h) * X ≤ 1415 / 1000 / (2 * h) * (208 / 100 * u * (k * (κ * h) ^ 2) * Real.log 2) :=
     (mul_le_mul_of_nonneg_left hX (by positivity)).trans (by gcongr)
-  have hw : 0 ≤ u * Real.log 2 := by positivity
   calc _ ≤ 1415 / 1000 / (2 * h) * (208 / 100 * u * (k * (κ * h) ^ 2) * Real.log 2) +
         4 * (κ * h) * (3 * (k * u * Real.log 2)) := by gcongr
     _ = u * Real.log 2 * ((14716 / 10000 * κ ^ 2 + 12 * κ) * (h * k)) := by field_simp; ring

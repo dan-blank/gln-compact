@@ -45,7 +45,6 @@ theorem main : JointContinuityOfEntireFamily := by
   have a := hlip p.2 hp1.1 p.1 hs4
   have hn : ‖p.1 - s₀‖ < η / 2 / (M / (ε / 4) + 1) := by
     rw [← dist_eq_norm]; exact lt_of_lt_of_le (Metric.mem_ball.mp hp2) (min_le_right _ _)
-  have hK : 0 ≤ M / (ε / 4) := by positivity
   have b : M / (ε / 4) * ‖p.1 - s₀‖ < η / 2 := by
     have h3 : (M / (ε / 4) + 1) * ‖p.1 - s₀‖ < η / 2 := by rwa [lt_div_iff₀ (by positivity), mul_comm] at hn
     nlinarith [norm_nonneg (p.1 - s₀)]

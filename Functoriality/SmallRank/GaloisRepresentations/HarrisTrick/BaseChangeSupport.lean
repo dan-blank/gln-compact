@@ -1480,10 +1480,6 @@ theorem top_rel (S : da.Sp) (B2 : BaseChangeAndInduction.LocBC2) (hUp : K.Up) (h
       have := da.localCharacterOnGalois_mul hP (ω i) ((ω i)⁻¹ * ω j) g
       rw [e0] at this
       exact this
-    have r0 : ∀ i, ∀ g ∈ Ine P ⊓ Gal Mt, chQ (pt Mt P hP) (ω i) g ≠ 0 := fun i g hg h0 => by
-      have := tR i g hg
-      rw [h0, zero_pow hp.ne_zero] at this
-      exact zero_ne_one this
     have D1 := galoisChar_eq_one_of_twist_fixes_type S B2 x hn h tLM uAm bAm hPD hP sa cua cD stb hp hpP (fun g hg => by
       have t1 := congrArg (· ^ p) (mD g hg)
       simp only [mul_pow, tR i g hg, tR j g hg, one_mul] at t1
@@ -1537,7 +1533,6 @@ lemma lch_restriction_eq_cN (le : K ≤ K') {ξ : Gal K →* ℂˣ} {ξ' : Gal K
   have l := LocalCoefficients.BaseChangeRankOne.lePt le P hP
   have hw : (w : G) ∈ (pt K P hP).W := ((LocalCoefficients.wlf.weil.sub _ _ l).1.le w.2).1
   refine Units.ext ?_
-  have a1 := DefiniteUnitaryGroup.weilCharacter_apply (x := pt K' P hP) (lch η' (pt K' P hP).v) w
   have a2 := DefiniteUnitaryGroup.weilCharacter_apply (x := pt K' P hP) (kb2.nc le P hP (lch η (pt K P hP).v)) w
   have a3 := kb2.galoisChar_compNorm_apply_weil le P hP (lch η (pt K P hP).v) w.2
   have a4 := DefiniteUnitaryGroup.weilCharacter_apply (x := pt K P hP) (lch η (pt K P hP).v) ⟨w, hw⟩

@@ -53,7 +53,6 @@ theorem ForgettingKernelMonotone.groupStatement_of_pureBraidPremises (H : PureBr
         rw [← Subgroup.mem_bot, ← hb]
         exact ⟨(e _ hd).1 ((hcs s hs).symm.map _), (e' _ hd).1 ((hcs s' hs').symm.map _)⟩
       · refine ForgettingKernelMonotone.mono _ _ (fun x => ?_) c ih
-        have h1 : r x.1 ≤ t + 1 := x.2
         have h2 : r x.1 ≠ t + 1 := fun e => h ⟨_, e⟩
         change r x.1 ≤ t
         omega

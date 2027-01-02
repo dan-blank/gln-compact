@@ -80,7 +80,6 @@ theorem ch1_gen (M : CoordinatisedFunctionField k) : ∃ E : Dv k M.F, (∀ f �
 theorem ch1_zero {A : Dv k M.F} (hA : 1 ≤ deg A) {b : M.F} (hb : b ∈ RiemannRochSubspace₄ A) : ∃ P, b = 0 ∨ -A P < ord P b := by
   by_contra hc
   push Not at hc
-  obtain ⟨P⟩ : Nonempty (Place k M.F) := exists_place
   have : dv k b ≤ -A := fun V => (hc V).2
   have := deg_mono this
   rw [deg_principal_divisor_eq_zero₂, deg_neg] at this

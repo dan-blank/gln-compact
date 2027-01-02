@@ -63,7 +63,6 @@ theorem θ_le (hB : ∀ v, 2 ≤ B.q v) (hι : 0 ≤ W.ι i) (x : ℝ) (s : Line
     have : (nm p : ℝ) ^ (-(lα W i s).re) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos h1 (by simpa [lα] using hι)
     linarith
   have hu : ((x : ℂ) + lυ W i (x : ℂ) s).re = W.ι i := by simp [lυ]
-  have hp0 : 0 ≤ (nm p : ℝ) ^ (-W.ι i) := by positivity
   have hr : ‖W.φ p‖ ≤ CommonSizeBound W ψ p ∧ ∑ a, ‖off W.S (dt B (ψ a)) (bar p)‖ ≤ CommonSizeBound W ψ p :=
     ⟨le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => norm_nonneg _), le_add_of_nonneg_left (norm_nonneg _)⟩
   constructor

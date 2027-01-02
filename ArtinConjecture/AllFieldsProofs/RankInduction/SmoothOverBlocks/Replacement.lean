@@ -44,9 +44,6 @@ theorem IsFlaggedData.char_inv (H : IsFlaggedData P) (v : WildPrime F) (g i) : P
 theorem IsFlaggedData.inv_char (H : IsFlaggedData P) (v : WildPrime F) (g i) : P.δ v g⁻¹ i * P.δ v g i = 1 := by rw [mul_comm, H.char_inv]
 
 theorem IsFlaggedData.repl (H : IsFlaggedData P) (G : Good V δ' y') : IsFlaggedData (repl P V δ' y') := by
-  have inv_tors (v : WildPrime F) (g : Dec v.1) (i) (m : ↑g ∈ Tors v.1) : P.δ v g⁻¹ i = 1 := by
-    have := H.inv_char v g i
-    rwa [(H.loc.chr v i).tors g m, mul_one] at this
   refine ⟨⟨fun v i => ?_, fun v => ?_, fun v g m => ?_⟩, fun v g => ?_, fun v g i => ?_, fun v g j m => ?_⟩ <;> by_cases a : v ∈ V
   · simpa only [replace_delta_of_mem a] using G.chr v a i
   · simpa only [δ_not a] using H.loc.chr v i

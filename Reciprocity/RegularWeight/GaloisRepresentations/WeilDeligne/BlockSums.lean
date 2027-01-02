@@ -1244,7 +1244,7 @@ theorem purePair_diagonal_derivMatrix (ι : Qp p ≃+* ℂ) {q : ℝ} (hq : 1 < 
     funext a
     simp only [dMat_pow_mv]
     by_cases h : 2 * (a.val : ℤ) - k = -i
-    · have hak : a.val + i < k + 1 := by have := a.2; omega
+    · have hak : a.val + i < k + 1 := by omega
       rw [extendByZeroNat, dif_pos hak]
       simp only []
       rw [if_pos (by push_cast; omega), Nat.add_sub_cancel, extendByZeroNat_val]

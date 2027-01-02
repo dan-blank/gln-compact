@@ -89,7 +89,6 @@ theorem loc_le {x : ι → K} {y : κ → K} (hy : y ≠ 0) {N : ℝ} (hN : 1 �
     (h₁ : ∀ (v : AbsoluteValue K ℝ) i, v (x i) ≤ N * ⨆ j, v (y j))
     (h₂ : ∀ v : AbsoluteValue K ℝ, IsNonarchimedean v → ∀ i, v (x i) ≤ ⨆ j, v (y j)) :
     logHeight x ≤ Module.finrank ℚ K * Real.log N + logHeight y := by
-  have N0 : 0 < N := zero_lt_one.trans_le hN
   rcases eq_or_ne x 0 with rfl | hx
   · rw [logHeight_zero]
     exact add_nonneg (mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg hN)) (logHeight_nonneg _)

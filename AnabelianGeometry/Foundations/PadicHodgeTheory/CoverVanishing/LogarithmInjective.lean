@@ -12,7 +12,6 @@ theorem eq_zero_of_log_eq_zero (hN1 : N1) (hN2 : N2) (hN3 : N3) (hL2 : L2) (hL3 
     (htor : ∀ n, ∃ δ < (1 : ℝ), ∀ y ∈ C.toCe.G 1, l ^ n • y = 0 → y ∈ C.toCe.G δ) (hlg : ∀ p, V.lg p x = 0) :
     x = 0 := by
   obtain ⟨K', _, C', ψ, L', hC'ι, hψ, hLo', hlgd⟩ := V.hat
-  have hCι := V.md.1
   obtain ⟨hρ0, hρ1, hlρ, hlC, hlR, -⟩ := heightTwoPeriodRing_norm_bounds P
   have hl := (Fact.out : l.Prime)
   obtain ⟨w0, hw0h, hw01, -, hw0x⟩ := (mem_filtration_iff_normalForm C'.toCe 1 zero_le_one _).1 ((ψ x).1 0).2

@@ -53,7 +53,6 @@ theorem nonempty_level (h : UPlus) (large : h.choose ≤ first) (isOpen : IsOpen
   have discr := unramified.logRootDiscr_le hm wild
   rw [Nat.cast_mul, log_mul (by positivity) (by positivity)] at discr
   have := logRootDiscr_nonneg F
-  have : (0 : ℝ) ≤ first := by positivity
   have two_le : 2 ≤ γ := by linarith
   have first_le : first ≤ γ := by linarith
   obtain ⟨M, φ, law, fibres⟩ := h.choose_spec F first γ large

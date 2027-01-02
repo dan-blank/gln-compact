@@ -100,9 +100,6 @@ theorem solution
     have hmem : a ∈ IsLocalRing.maximalIdeal R := (IsLocalRing.mem_maximalIdeal a).mpr hna
     rw [← hcomap, Ideal.mem_comap] at hmem
     exact ((IsLocalRing.mem_maximalIdeal _).mp hmem) ha
-  have hϖm : algebraMap R (Z.presheaf.stalk ζ) ϖ ∈ IsLocalRing.maximalIdeal (Z.presheaf.stalk ζ) := by
-    rw [← Ideal.mem_comap, hcomap]
-    exact (IsLocalRing.mem_maximalIdeal ϖ).mpr hϖ.not_isUnit
 
   have hgreg : IsSMulRegular ((Spec (CommRingCat.of R)).presheaf.stalk (z.base ζ)) (g.hom ϖ) := by
     let : Algebra Γ(Spec (CommRingCat.of R), ⊤) ((Spec (CommRingCat.of R)).presheaf.stalk (z.base ζ)) :=

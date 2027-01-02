@@ -139,7 +139,6 @@ lemma _root_.Algebra.moduleTopology_le [IsTopologicalModule R S] :
     moduleTopology R M ≤ moduleTopology S M := by
   let : TopologicalSpace M := moduleTopology S M
   have : ContinuousAdd M := continuousAdd S M
-  have ⟨isCts_smul⟩ : ContinuousSMul S M := continuousSMul S M
   suffices ContinuousSMul R M from _root_.moduleTopology_le R M
   constructor
   suffices Continuous (fun rm ↦ algebraMap R S rm.1 • rm.2 : R × M → M) by
@@ -153,7 +152,6 @@ lemma _root_.moduleTopology.trans [IsTopologicalRing R] [Module.Finite R S] [IsM
   let : TopologicalSpace M := moduleTopology R M
   have : IsModuleTopology R M := isModuleTopology R M
   have : ContinuousAdd M := continuousAdd R M
-  have ⟨isCts_smul⟩ : ContinuousSMul R M := continuousSMul R M
   suffices ContinuousSMul S M from _root_.moduleTopology_le S M
   constructor
   let bil : S →ₗ[R] M →ₗ[R] M := {

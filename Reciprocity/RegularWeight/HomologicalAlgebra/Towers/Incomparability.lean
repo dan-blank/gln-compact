@@ -510,7 +510,6 @@ theorem noInfiniteJordanChain_holds : T.NoInfiniteJordanChain := by
     { toFun := fun x => ⟨⟨t x.1.1, hle (htΛ _ (Submodule.mem_comap.mp x.2))⟩, htΛ _ (Submodule.mem_comap.mp x.2)⟩
       map_add' := fun x y => by ext; simp
       map_smul' := fun c x => by ext; simp }
-  have hTx : ∀ x : Λ', (((T x : Λp)) : L) = t ((x : Λp) : L) := fun x => rfl
   have hpow : ∀ n (x : Λ'), ((((T - μ • LinearMap.id : Module.End O Λ') ^ n) x : Λp) : L) =
       ((subEig t μ) ^ n) ((x : Λp) : L) := by
     intro n

@@ -658,7 +658,6 @@ theorem b_sharp {n D c d₂ s : ℕ} {L₀ M₀ M₀'' L' M'' Mn : Fld} {σM₀ 
           else 0 := by
   obtain ⟨κ, hκ⟩ := RepresentativeMatching.match2 rM r2 le1 le2 c1 c2 hτ
   set σx := productCosetRepresentatives σM' σ₂' with hσx
-  have gML : Gal M₀ ≤ Gal L₀ := Gal_anti le1
   have gMM : Gal M₀'' ≤ Gal M₀ := Gal_anti le2
   set cx : Fin (2 * n) × Fin d₂ → G := fun x => (σM₀ (κ x).1)⁻¹ * (τ * σx x) with hcx
   have hcxM : ∀ x, cx x ∈ Gal M₀ := fun x => by

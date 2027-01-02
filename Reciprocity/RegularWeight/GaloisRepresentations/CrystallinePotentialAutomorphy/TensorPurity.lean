@@ -469,7 +469,6 @@ open InducedPairSetup
 
 theorem k_big {C : ℤ} {t : ℕ} (ht : 0 < t) : 4 * C < ((((4 * C).toNat + 1 : ℕ) * t : ℕ) : ℤ) := by
   have h1 : 4 * C ≤ ((4 * C).toNat : ℤ) := Int.self_le_toNat _
-  have h2 : (1 : ℤ) ≤ t := by exact_mod_cast ht
   push_cast
   nlinarith
 

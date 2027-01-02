@@ -951,7 +951,6 @@ theorem free_main {Γ : Subgroup (GL BlockIndex₅ F)} {Λ : Submodule (𝓞 F) 
     have h1 := entry_bound (hc w) (Z' w) (Z'' w) _ (hrel w) (fun x => (hZ''.2 w x).1)
       (fun x => (hZ'.2 w x).2) i j
     have h2 := hsum w
-    have h3 := norm_nonneg (γ.val.map w.embedding i j)
     rw [hBd]
     nlinarith [sq_nonneg (‖γ.val.map w.embedding i j‖ - 1)]
   exact hsub (Set.mk_mem_prod hZ'.1 hZ''.1) γ hmem hrel
@@ -1344,7 +1343,6 @@ theorem stepDiagonalMatrix_norm {s b : ℝ} (hs : 0 < s) (hb : s ≤ b) (X : Ran
     split_ifs
     · rw [Complex.norm_real, Real.norm_of_nonneg hs.le]; exact hb.trans (le_max_left _ _)
     · simp
-  have h0 : 0 ≤ max b 1 := le_trans zero_le_one (le_max_right _ _)
   rw [stepDiagonalMatrix_entry, norm_mul, norm_mul]
   gcongr
   · exact h i
@@ -1366,7 +1364,6 @@ theorem scale_std {ζ : ℕ → PlacewiseMatrix F} {δ : CuspBoundaryDatum F} (h
   · rw [stepDiagonalMatrix_form]; exact (hs.dom m w).conjTranspose_mul_mul_same (hinj m)
   · simpa only [stepDiagonalMatrix_entry, if_neg (not_le.mpr i.2), if_neg (not_le.mpr j.2), one_mul, mul_one] using hs.lim w i j
   · obtain ⟨C, hC⟩ := hs.bdd
-    have h0 : 0 ≤ max b 1 := le_trans zero_le_one (le_max_right _ _)
     refine ⟨max b 1 * C * max b 1, fun m w i j => ⟨?_, fun hij => ?_⟩⟩
     · have e : stepDiagonalMatrix δ.1 (t m) * ζ m w * stepDiagonalMatrix δ.1 (t m) - (stepDiagonalMatrix δ.1 (t m) * ζ m w * stepDiagonalMatrix δ.1 (t m))ᴴ =
           stepDiagonalMatrix δ.1 (t m) * (ζ m w - (ζ m w)ᴴ) * stepDiagonalMatrix δ.1 (t m) := by

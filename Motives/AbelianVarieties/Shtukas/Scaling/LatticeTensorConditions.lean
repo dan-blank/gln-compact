@@ -107,7 +107,6 @@ theorem gap_stair {T : ℕ → R} {X : ℕ → Λ} {μ : ℝ} (one : GaussianFou
     refine ⟨e ▸ inf_le_right.trans (cond_mono le_rfl (mono m.le_succ)), ?_⟩
     have h1 := FiniteCoverTheory.Flags.excess_mono_left ih.1 (cond φ ⊤ (T (m + 1)) (X m))
     rw [GaussianFoundations.excess_of_ge₂ (cond_mono (anti m.le_succ) le_rfl), GaussianFoundations.excess_eq_rank_sub_rank_inf₂, ← e, (hT _).len_cond, (hT _).len_cond] at h1
-    have h2 := ih.2
     rw [sum_range_succ]
     have h3 := mul_le_mul_of_nonneg_left (FiniteCoverTheory.Flags.rk_monotone (mono m.le_succ)) (sub_nonneg.2 (hμ (m + 1)))
     simp only [GaussianFoundations.excess_of_ge₂ le_top, Nat.succ_eq_add_one, Nat.cast_add, Nat.cast_one] at *

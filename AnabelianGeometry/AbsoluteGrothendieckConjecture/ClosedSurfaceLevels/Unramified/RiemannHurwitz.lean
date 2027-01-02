@@ -50,7 +50,6 @@ theorem riemannHurwitzFormula_of_levelTrees₂ (hL : LevelTrees p) (hO : OneCase
     have h6 := Rk_unique₂ f6 r1
     have h7 : al ≤ m := by simpa using Fintype.card_le_of_injective a f3
     obtain ⟨g1, g2⟩ := f7 de' r2
-    have h8 : (de : ℤ) = 2 * γ - 2 + al := by omega
     have hfin : V'.relIndex (N ⊓ nz V') ≠ 0 := by
       have e : V' = N' ⊓ (N ⊓ nz V') := by
         rw [← inf_assoc, inf_eq_left.2 h2, ((hO hp Γ E π g n α β x hH N' h1).1 _ (Or.inl hV')).2.2.2]

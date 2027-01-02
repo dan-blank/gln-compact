@@ -252,7 +252,6 @@ theorem mem_gal_conjEmb {L' : Fld} {γ g : G} : g ∈ Gal (conjEmb L' γ).fieldR
   · rintro h _ ⟨⟨x, hx⟩, rfl⟩
     have h1 := h x hx
     have h2 : (γ * g * γ⁻¹) x = γ (g (γ⁻¹ x)) := rfl
-    have h3 : conjEmb L' γ ⟨x, hx⟩ = γ⁻¹ x := rfl
     show g (γ⁻¹ x) = γ⁻¹ x
     rw [h2] at h1
     calc g (γ⁻¹ x) = γ⁻¹ (γ (g (γ⁻¹ x))) := (AlgEquiv.symm_apply_apply γ _).symm

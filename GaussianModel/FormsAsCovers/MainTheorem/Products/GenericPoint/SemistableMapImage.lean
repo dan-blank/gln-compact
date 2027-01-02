@@ -46,8 +46,7 @@ theorem exists_balance (r₁ : ℕ) (wide : side d (r₁ + 5) 0 + (r₁ + 5) < q
   refine ⟨C, c₁, ?_⟩
   rintro P ι _ X H F W e σ τ g N ε ζ l m rfl b ⟨ε0, ε1⟩ m0 lin slow flat ⟨𝓨, 𝓩, _, ⟨first, models⟩, second, ker, low, im, next, size⟩
   obtain ⟨cost, base, card⟩ := numbers (F := F) rfl
-  have pos := lin.pos; have εm := mul_pos ε0 m0; have A0 := b.nonneg; have linZ := (lin.add e).pull pos σ flat; have q0 := wide.pos
-  have scale {a b : ℝ} (h : a ≤ b) := mul_le_mul_of_nonneg_right h εm.le
+  have pos := lin.pos; have εm := mul_pos ε0 m0; have A0 := b.nonneg; have linZ := (lin.add e).pull pos σ flat; have scale {a b : ℝ} (h : a ≤ b) := mul_le_mul_of_nonneg_right h εm.le
   rw [abs_of_nonneg A0] at l₁ c₄
   have rank {g} (k : IsLinear g N) : exc (g + e) ↓(σ.push ⊤ ⊔ N) ↓N = exc g ↓⊤ ↓(σ.pull N) := by
     rw [principal_sup, excess_sup_left₂, sup_idem, excess_eq_zero_of_le le_rfl, add_zero, ← Endo.map_principal, (IsLinear.top k.pos).part.excess_map_eq_comap_of_isTame (k.add e).part k.pos, Endo.comap_principal]

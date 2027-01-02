@@ -773,7 +773,6 @@ theorem det_nb_eq_one (j : ℕ) (X : LowerLeftBlockIndex n j → 𝕜) : (nb j X
     show (1 + nM j X) a b = 0
     rw [Matrix.add_apply, Matrix.one_apply_ne hab'.ne, zero_add]
     simp only [nM]; rw [dif_neg]
-    have : a.val < b.val := hab'
     omega
   rw [Matrix.det_of_isLowerTriangular _ h]
   refine Finset.prod_eq_one fun a _ => ?_
@@ -804,7 +803,7 @@ theorem isClosed_low_inv (j : ℕ) (r : ℝ) : IsClosed {x : GLFin n 𝕜 | Low 
   (low_closed j r).preimage continuous_inv
 theorem card_blockIndex {j : ℕ} (hj : j ≤ n) : Fintype.card (LowerLeftBlockIndex n j) = j * (n - j) := by
   let e : LowerLeftBlockIndex n j ≃ {a : Fin n // ¬ a.val < j} × {b : Fin n // b.val < j} :=
-    { toFun := fun p => (⟨p.1.1, by have := p.2.2; omega⟩, ⟨p.1.2, p.2.1⟩)
+    { toFun := fun p => (⟨p.1.1, by omega⟩, ⟨p.1.2, p.2.1⟩)
       invFun := fun q => ⟨(q.1.1, q.2.1), q.2.2, not_lt.1 q.1.2⟩
       left_inv := fun p => rfl
       right_inv := fun q => rfl }
@@ -830,7 +829,6 @@ theorem core (j : ℕ) [MeasurableSpace (SLn 𝕜 n)] [BorelSpace (SLn 𝕜 n)] 
     (((nbS_cont j).comp continuous_fst).mul (continuous_fst.comp continuous_snd) |>.mul (continuous_snd.comp continuous_snd))
   have fK : ν K ≠ ⊤ := cK.measure_lt_top.ne
   set C₁ : ℝ := 2 * n * M + 2 * n * n * M with hC₁
-  have C₁0 : 0 ≤ C₁ := by positivity
   rw [← finrank_blockIndex_fun (𝕜 := 𝕜) hj]
   set d := Module.finrank ℝ (LowerLeftBlockIndex n j → 𝕜) with hd
   refine ⟨(ν K).toReal * C₁ ^ d, fun r r0 a ha => ?_⟩
@@ -1101,7 +1099,6 @@ theorem hold_aux (n : ℕ) [MeasurableSpace (SLn 𝕜 n)] [BorelSpace (SLn 𝕜 
     ∃ x₀ : R.E, x₀ ≠ 0 ∧ Dec fun h => ⟪x₀, R.ρ h x₀⟫_ℂ := by
   have c1 : Continuous fun y : SLn 𝕜 n => (cc (res R) x y).re := Complex.continuous_re.comp (cc_cont _ _)
   set κ : ℝ := ‖x‖ ^ 2 / 2 with hκ
-  have x0 : 0 < ‖x‖ := norm_pos_iff.2 hx
   have κ0 : 0 < κ := by positivity
   have h1 : κ < (cc (res R) x 1).re := by
     have : (cc (res R) x 1).re = ‖x‖ ^ 2 := by
@@ -1297,7 +1294,6 @@ theorem part_dec (A : Adm χ ν P S) {p} (hp : p ∈ P) (p0 : p ≠ 0) (dec : �
   have R := sj_re_rhoB_eq n b.1
   set s := sj j (fun a : Fin n => (rhoB n a).re) with hs
   set w := sj j ν
-  have q0 : 0 < q := by linarith
   have d0 : (0 : ℝ) < dk 𝕜 := by exact_mod_cast realDegree_pos₁₁
   set e := CyclicBaseChange.V.ex 𝕜 n j q + dk 𝕜 * (w - s) with he
   have ee : CyclicBaseChange.V.ex 𝕜 n j q = dk 𝕜 * (2 / q * s) := by
@@ -1349,7 +1345,6 @@ theorem sj_nonpos_of_decA (A : Adm χ ν P S) {p} (hp : p ∈ P) (p0 : p ≠ 0) 
   rw [e, div_mul_eq_mul_div, le_div_iff₀ (by positivity)] at h
   change w * (R + 1 + w) ≤ w * R at h
   have h3 : 0 < w * (1 + w) := mul_pos s (by linarith)
-  have h4 : w * (R + 1 + w) = w * R + w * (1 + w) := by ring
   linarith
 
 theorem nu_zero (an : Antitone ν) (s0 : sj n ν = 0) (h : ∀ j, Brk ν j → sj j ν ≤ 0) : ν = 0 := by

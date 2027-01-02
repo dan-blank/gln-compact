@@ -10,7 +10,6 @@ variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : ArtinGalois.Z.Setup
 
 theorem norm_det_le {J : Type} [Fintype J] [DecidableEq J] (A : Matrix J J ℂ) (c : ℝ)
     (hc : ∀ i j, ‖A i j‖ ≤ c) : ‖A.det‖ ≤ (Fintype.card J).factorial * c ^ Fintype.card J := by
-  have c0 : ∀ i j, 0 ≤ c := fun i j => (norm_nonneg _).trans (hc i j)
   rw [Matrix.det_apply]
   calc ‖∑ σ : Equiv.Perm J, Equiv.Perm.sign σ • ∏ i, A (σ i) i‖
       ≤ ∑ σ : Equiv.Perm J, ‖Equiv.Perm.sign σ • ∏ i, A (σ i) i‖ := norm_sum_le _ _
@@ -60,7 +59,6 @@ theorem hasSum_main (hT : T1a) (P : ∀ σ, Matrix (Fin N) (Fin N) ℂ → Matri
               (Finset.mem_univ i)
     have hd := norm_det_le _ _ hent
     have hb1 := hbd (X.form x x') rfl l
-    have hC0 : 0 ≤ C0 := by positivity
     unfold ThetaSummandAt
     rw [norm_mul]
     calc ‖X.frac P φ a a' v' v l (Matrix.of (X.form x x') *ᵥ star l) *

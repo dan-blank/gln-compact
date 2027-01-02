@@ -43,7 +43,6 @@ private theorem mulHeight_intCast_le {K : Type} [Field K] [AdmissibleAbsValues K
       exact Finset.prod_le_one₀ (fun v _ => Real.iSup_nonneg_of_nonnegHomClass v.val _)
         fun v _ => hnon v
     · rw [finprod_of_infinite_mulSupport hfin]
-  have hM0 : 0 ≤ M ^ totalWeight K := by positivity
   calc _ ≤ M ^ totalWeight K * 1 := by
         gcongr
         · exact finprod_nonneg fun v => Real.iSup_nonneg_of_nonnegHomClass v.val _

@@ -87,7 +87,6 @@ lemma dense_deg1 (hc : Chebotarev) {k : Fld} [NumberField k] {X : Type} [Topolog
   simp only [Set.mem_preimage, inv_mul_cancel_right, Set.mem_ofPred_eq] at q
   have kM : k ≤ M := le_sup_left.trans c2
   have hφ : φ ∈ Gal k := by
-    have := mul_mem (Gal_anti kM p4) hg
     have := inv_mem ((mul_mem_cancel_right (inv_mem hg)).1 (Gal_anti kM p4))
     simpa using this
   have hD : Dec P ≤ Gal k := fun g' hg' => by

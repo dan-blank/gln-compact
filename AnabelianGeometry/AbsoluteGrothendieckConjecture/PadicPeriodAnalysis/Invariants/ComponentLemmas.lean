@@ -35,8 +35,6 @@ theorem prod_rad_pow_nonneg (J : Fin S.g →₀ ℕ) : 0 ≤ J.prod (S.rad · ^ 
 theorem exp_weight_factor_le_pow (t : padicRationalSpace p S.h) (i : Fin S.g) (k : ℕ) :
     ‖S.lin t i ^ k / (k.factorial : Cp)‖ * S.rad i ^ k ≤
       (S.rad i * ‖S.lin t i‖ / expConvergenceRadius p) ^ k := by
-  have hf : (0 : ℝ) < ‖((k.factorial : ℕ) : Cp)‖ :=
-    norm_pos_iff.2 (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
   have hom : 0 < expConvergenceRadius p ^ k := pow_pos componentDecomposition_lemma1 k
   rw [norm_div, norm_pow, div_pow, div_mul_eq_mul_div, ← mul_pow, mul_comm ‖S.lin t i‖]
   exact div_le_div_of_nonneg_left (pow_nonneg (mul_nonneg (aedeca_rad_pos S i).le

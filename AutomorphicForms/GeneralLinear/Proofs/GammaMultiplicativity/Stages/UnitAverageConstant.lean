@@ -17,7 +17,7 @@ theorem uni_lo {R : Type} [CommRing R] {i l n : ℕ} (h : i + l = n) (y : GL (Fi
   rw [lo_val]
   split_ifs with h1 h2 h2
   · subst h2; rw [hy _ _ le_rfl, if_pos rfl]
-  · rw [hy _ _ (by show b.val - i ≤ a.val - i; have : b.val ≤ a.val := hab; omega), if_neg]
+  · rw [hy _ _ (by show b.val - i ≤ a.val - i; omega), if_neg]
     intro he
     apply h2
     have := congrArg Fin.val he

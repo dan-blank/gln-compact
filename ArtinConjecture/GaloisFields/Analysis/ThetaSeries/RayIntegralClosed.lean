@@ -58,7 +58,6 @@ theorem closed (h1a : T1a) (h1b : ThetaDecayAtZero) [Nonempty J] {α : Frac J} (
     have hp : t ^ Fintype.card J * t ^ (Fintype.card J + 1) ≤ t := by
       rw [← pow_add]
       simpa using pow_le_pow_of_le_one h0 h1 (show 1 ≤ Fintype.card J + (Fintype.card J + 1) by omega)
-    have hc0 : 0 ≤ c := by positivity
     calc t ^ Fintype.card J * ‖theta α (t • H) B‖ ≤ t ^ Fintype.card J * (c * t ^ (Fintype.card J + 1)) := by
           gcongr
       _ = c * (t ^ Fintype.card J * t ^ (Fintype.card J + 1)) := by ring

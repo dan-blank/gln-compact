@@ -381,7 +381,6 @@ theorem core0 (hA : StHeckeA) (hB : StHeckeB) (hR : RankOneDatumShortAndAffineRo
         (by simpa [hΛ] using e)
       exact Subtype.ext (Subtype.ext this))
   have lθ : ∀ μ y, l (θ (.ofAdd μ) y) = laurentEval z (xx μ) * l y := fun μ y => by rw [← lx]; exact l1 _ _
-  have W' : (⟨⟨W, hW⟩, WI⟩ : fx π (UnitaryIwahori (m + 1) v)) = ⟨⟨W, hW⟩, WI⟩ := rfl
   have q0 := qc0 (v := v)
   obtain ⟨c, hc⟩ : ∃ c : (Fin (m + 1) → ℤ) → ℂ, ∀ μ, c μ = laurentEval z (xx μ) * (qv v : ℂ) ^ (-hρU μ) := ⟨_, fun _ => rfl⟩
   have c0 : ∀ μ, c μ ≠ 0 := fun μ => hc μ ▸ mul_ne_zero (by
@@ -628,7 +627,6 @@ theorem inv (e : W μ (l a) = W μ (l b)) {y : V} (hy : IsIwahoriAndElementFixed
 theorem sum (e : 1 ≤ W lam (l a) - W lam (l b)) {y : V} (hy : IsIwahoriAndElementFixed π (S hw) y) :
     IsIwahoriAndElementFixed π (S hw) (qc v • ej hs I_cpt (π (tU lam) y) + ej hs I_cpt (π (tU (rf (hne hw) lam)) y)) := by
   have ab := position_adjacent_pair (n := n) hw
-  have N : (0 : ℤ) ≤ n := by positivity
   have h1 := star2S hs hw (π (tU lam) y) fun c hc => apply_translate_eq_of_conj_mem_iwahori hy.1 ((Fr.mon_t (v := v) lam).bd (bounded_conj_adjacentRootElement hw (Fr.mon_t (v := v) lam).sym (m := 0)
     (by simpa using hc) (by simp only [Pg, Equiv.Perm.one_apply]; nlinarith)))
   have := iwahoriFixed_add_average_reflection_mem hs hw (ej_mem_fx hs I_cpt (π (tU lam) y))
@@ -721,7 +719,7 @@ theorem whittakerArgument_adjacentRootElement {i j : Fin n} (hj : (j : ℕ) = i 
     rw [mat_xA]
     simp [Matrix.add_apply, single_apply, l, eq_comm]
   have cov : i ⋖ j := ⟨Fin.lt_def.2 (by omega), fun k h1 h2 => by
-    have := Fin.lt_def.1 h1; have := Fin.lt_def.1 h2; omega⟩
+    omega⟩
   have Z : ∀ p q, (p ≠ i ∨ q ≠ j) → p ⋖ q → (mat (xA h e c : OddUnitaryAtPlace n v)).toBlocks₁₁.toBlocks₁₁ p q = 0 := fun p q x y => by
     rw [X, one_apply_ne (fun z => y.ne (Sum.inl_injective (Sum.inl_injective z))), if_neg (by tauto)]; simp
   rw [whittakerArgument, supA, Finset.sum_eq_zero (s := Finset.univ) (f := fun i => eA n _ i * _) fun p _ => ?_, add_zero,
@@ -794,7 +792,6 @@ theorem W_ζ (x : OddUnitaryIndex n) : W (ζ (hne hw)) x = pp x + pp (τG (hne h
   show W (lB n + rf (hne hw) (lB n)) x = _
   rw [W_add, cocharacterWeight_borel_eq_position, weight_reflectCocharacter, cocharacterWeight_borel_eq_position]
 theorem eventually_dominant_nsmul_add (h : W μ (l b) ≤ W μ (l a)) : ∀ᶠ k : ℕ in atTop, D (k • ζ (hne hw) + μ) := by
-  have ab := position_adjacent_pair (n := n) hw
   refine eventually_all.2 fun i => eventually_all.2 fun j => (eventually_ge_atTop (W μ i - W μ j).toNat).mono
     fun k hk x => ?_
   simp only [W_add, W_nsmul, W_ζ hw]
@@ -829,7 +826,6 @@ theorem core [FiniteDimensional ℂ (fx π (UnitaryIwahori n v))] (H : HeckeRela
   refine ⟨i1, ?_⟩
   have H' := hne hw
   have H2 := nsw hw
-  have Hn := nl a
   have wa : W (ev a) (l a) = 1 := by show wtL (ev a) a = 1; simp [wt_ev]
   have wb : W (ev a) (l b) = 0 := by show wtL (ev a) b = 0; simp [wt_ev, H'.symm, H2]
   have ea : W (ev a) (l b) < W (ev a) (l a) := by omega
@@ -1361,7 +1357,6 @@ theorem heisenbergElement_mem_borelRadical (hw : wtB n a = 1) {x b : Fv F v} (h)
   rw [single_apply, single_apply, single_apply, if_neg, if_neg, if_neg]; simp
   all_goals rintro ⟨rfl, rfl⟩; omega
 theorem whittakerArgument_heisenbergElement (hi : (i : ℕ) + 1 = n) (x b : Fv F v) (h) : UnitaryLift.whittakerArgument (rankOneRootElement (Sum.inl i) x b h) = -star x := by
-  have H := ne3 (Sum.inl i : SymplecticIndex₂ n)
   unfold UnitaryLift.whittakerArgument supA
   rw [Finset.sum_eq_zero, zero_add, Finset.sum_eq_single i]
   · simp [eA, hi, mat_rankOneUnipotent, single_apply, one_apply]
@@ -1490,7 +1485,6 @@ theorem D_k (k : ℕ) : Fr.D (k • zt n) := fun r s e => by
   rw [W_nsmul', W_nsmul']; exact mul_le_mul_of_nonneg_left (by have := D_z (n := n) r s e; rwa [weight_eq_stepTowardZero, weight_eq_stepTowardZero] at this) (by positivity)
 theorem D_gen (hi : (i : ℕ) + 1 = n) (h : μ i = 0) : ∃ k : ℕ, Fr.D (k • zt n + μ) := by
   have hw := wa hi
-  obtain ⟨p0, p1, p2⟩ := Rb.positions_of_weight_eq_one hw
   have Wz : ∀ c : OddUnitaryIndex n, -1 ≤ pp c → pp c ≤ 1 → Fr.W μ c = 0 ∧ StepTowardZero (pp c) = 0 := fun c x y => ⟨by
     rcases pp_lt_neg_one_or_eq_or_one_lt hw c with z | rfl | rfl | rfl | z
     · omega
@@ -1508,7 +1502,6 @@ theorem D_gen (hi : (i : ℕ) + 1 = n) (h : μ i = 0) : ∃ k : ℕ, Fr.D (k •
       obtain ⟨b1, b2⟩ := Wz s (by omega) b.2
       rw [a1, a2, b1, b2]
     · have d : 1 ≤ StepTowardZero (pp s) - StepTowardZero (pp r) := by unfold StepTowardZero; split_ifs <;> omega
-      have k0 : (0 : ℤ) ≤ k := by positivity
       nlinarith
   obtain ⟨k, hk⟩ := E.exists
   exact ⟨k, hk⟩
@@ -1608,7 +1601,6 @@ theorem part2 [FiniteDimensional ℂ (fx π (UnitaryIwahori n v))] (K : SkewResi
     rw [hRX] at hx; obtain ⟨x', b, hb, h1, h2, rfl⟩ := hx
     rw [hRs]
     obtain ⟨p0, p1, p2⟩ := Rb.positions_of_weight_eq_one (wa hi)
-    have n1 : (1 : ℤ) ≤ n := by omega
     have W1 : Fr.W (zt n + Pi.single i 1) (l (Sum.inl i : SymplecticIndex₂ n)) = 1 := by
       rw [Fr.W_add, weight_eq_stepTowardZero, W_e hi, p0]; norm_num [StepTowardZero, UnitPartInt]
     have Ws : Fr.W (zt n + Pi.single i 1) (l (Sum.inl i : SymplecticIndex₂ n).swap) = -1 := by
@@ -1823,7 +1815,6 @@ theorem xA_conj {μ : Fin n → ℤ} {i j : Fin n} (hj : (j : ℕ) = i + 1) (hμ
 theorem inv_torusElement_conj_xB_mem_iwahori {μ : Fin n → ℤ} {i : Fin n} (hi : (i : ℕ) + 1 = n) (hμ : μ i < 0) {x b : Fv F v} (h)
     (hx : ‖x‖ ≤ qv v) (hb : ‖b‖ ≤ qv v ^ (2 : ℤ)) : (tU μ : OddUnitaryAtPlace n v)⁻¹ * rankOneRootElement (.inl i) x b h * tU μ ∈ UnitaryIwahori n v := by
   have P : (0 : ℤ) ≤ (2 * n + 1) * (-μ i - 1) := mul_nonneg (by omega) (by omega)
-  have hn : (n : ℤ) - i = 1 := by omega
   refine (monomial_torusElement μ).bd fun p q => ?_
   have hx' : ‖x‖ ≤ qv v ^ (1 : ℤ) := by simpa using hx
   rw [mat_rankOneUnipotent, Matrix.add_apply, Matrix.add_apply, Matrix.add_apply]

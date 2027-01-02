@@ -24,7 +24,6 @@ theorem apply_mul_blockUnipotent_of_iwahoriFixed (B : AdeleComponentProperties k
   · show ‖(1 - blk δ) a e‖ ≤ 1
     exact norm_sub_le_one_of_le_one₂ (h1 a e) (integral_block_of_forall_norm_le_one hδ a e)
   · show Valued.v ((1 + blk δ) a e) < 1
-    have hae' : e.val < a.val := hae
     rw [Matrix.add_apply, one_apply_ne (ne_of_gt hae), blk_not _ (by omega)]
     simp
 

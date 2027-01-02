@@ -38,7 +38,7 @@ instance [a : Small l r V] [b : Small l r W] : Small l r fun n => V n ⊕ W n :=
   have ⟨a, p⟩ := a.1; have ⟨b, q⟩ := b.1; ⟨a + b, (p.and q).mono fun _ h => by simpa [add_mul] using add_le_add h.1 h.2⟩
 
 theorem of_tendsto {t : ℝ} (h : Tendsto (fun n : ℕ+ => (card (V n) / n ^ r : ℝ)) l (𝓝 t)) : Small l r V :=
-  have ⟨C, lt⟩ := exists_nat_gt t; ⟨C, (h.eventually_le_const lt).mono fun n h => mod_cast (div_le_iff₀ (by have := n.pos; positivity)).1 h⟩
+  have ⟨C, lt⟩ := exists_nat_gt t; ⟨C, (h.eventually_le_const lt).mono fun n h => mod_cast (div_le_iff₀ (by positivity)).1 h⟩
 end Small
 
 variable {S} {n : I → ℕ+} {U V W : I → Type} {b : X.G}

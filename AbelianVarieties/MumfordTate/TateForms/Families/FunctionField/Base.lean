@@ -87,7 +87,6 @@ theorem isIntegral_natCast_complex (m : ℕ) : IsIntegral ℤ (m : ℂ) := by
 
 theorem add_mul_le_mul_succ_linear (A B M0 Q s : ℕ) : M0 + Q * s ≤ (A + B + 2 * M0 + 2 * Q) * (s + 1) := by
   have h1 : Q * s ≤ (A + B + 2 * M0 + 2 * Q) * s := Nat.mul_le_mul_right _ (by omega)
-  have h2 : (A + B + 2 * M0 + 2 * Q) * (s + 1) = (A + B + 2 * M0 + 2 * Q) * s + (A + B + 2 * M0 + 2 * Q) := by ring
   linarith
 
 theorem pow_mul_three_pow_le_two_pow (b k δ i M0 Q s : ℕ) (hb : b ≠ 0) (hi : i < δ) :

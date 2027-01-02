@@ -407,14 +407,11 @@ theorem xI_shift (hm : m ≤ n) {V : GLv (Fin n) v → ℂ} {c} (hV : HasCentral
   · simp only [rt, mul_assoc, wnm_mul_dg hm]
   · intro i hi; simp [tailReversal_val, hi]
   · intro i hi
-    have := i.2
     simp only [tailReversal_val, hi, if_false]
     rw [if_neg (by omega), ← _root_.zpow_neg, ← _root_.zpow_add, Fin.val_rev]; congr 1; omega
   · intro i hi
-    have := i.2
     rw [← _root_.zpow_neg, ← _root_.zpow_add, Fin.val_rev]; congr 1; simp only; omega
   · intro i hi hi'
-    have := i.2
     rw [← _root_.zpow_neg, ← _root_.zpow_add, Fin.val_rev]; congr 1; simp only; omega
 theorem tilde_dA_mul {W : GLv (Fin m) v → ℂ} {c} (hV : HasCentralScalarCharacter (tilde W) c) (a : (Fv F v)ˣ) (n : ℕ) (h : GLv (Fin m) v) :
     tilde (fun g => W (dA m a * g)) h =

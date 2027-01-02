@@ -65,8 +65,6 @@ theorem psi_pow {p h : ℕ} (T : ThetaVarietyData K Ω) (hT : T.IsThetaVariety p
   rw [hX3] at hPKc
   have hχc := chi_ne T ((E * ν) • b) c
   have hx0 := chi_ne T ((E * ν) • b) b
-  have hD : T.χx ((E * ν) • b) c ^ E * T.χx ((E * ν) • b) b ^ (∑ i ∈ Finset.range (E + 1), i) ≠ 0 :=
-    mul_ne_zero (pow_ne_zero _ hχc) (pow_ne_zero _ hx0)
   have hf3 : f (c + (E + 1) • b) ≠ 0 := by
     intro h0
     have : f (c + b) ^ E = 0 := by rw [← hPKc, h0, zero_pow hE]; simp

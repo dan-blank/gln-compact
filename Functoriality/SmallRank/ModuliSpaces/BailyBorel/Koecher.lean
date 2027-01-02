@@ -1039,7 +1039,6 @@ theorem arc_map {U : Y.Opens} (g : Γ(Y, U)) (hW : IsAffineOpen (Y.basicOpen g))
     · show Spec.map (CommRingCat.ofHom σ') ≫ hW.fromSpec = _
       rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
     · have hin := In_jp_of_isAffineOpen hW σ' hc'
-      have hU : In (jp hW σ' hc') U := hin.mono (Y.basicOpen_le _)
       rw [← ev_res (Y.basicOpen_le g) t hin, eval_pointOfRingHom hW σ' hc']
       show χ (σ _) = _
       rw [show σ _ = lam t from hσ t]
@@ -1059,7 +1058,6 @@ theorem point_eq_of_values_eq (hP : CharactersAndPoints) {U : Y.Opens} (g : Γ(Y
   refine complexPointsOver_ext_of_ev_eq hW h h' fun b => ?_
   obtain ⟨K, t', e⟩ := ((hP Y f U).2.2.1 g _ (Y.basicOpen_le g) rfl).2.1 b
   have key : ∀ q : ComplexPointsOver f, In q (Y.basicOpen g) → ev U t' q = ev U g q ^ K * ev _ b q := fun q hq => by
-    have hU := hq.mono (Y.basicOpen_le g)
     have := congrArg (fun u => ev _ u q) e
     beta_reduce at this
     rwa [ev_res _ _ hq, UnitarySimilitudeShimura.AutomorphicAmpleness.ev_mul _ _ hq, UnitarySimilitudeShimura.AutomorphicAmpleness.ev_pow _ _ hq, ev_res _ _ hq] at this

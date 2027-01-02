@@ -365,8 +365,7 @@ theorem mul_pow_sub_mul_pow_succ_le_amGm (m : ℕ) (hm : 0 < m) (b χ u : ℝ) (
   · have h1 : 0 ≤ χ * u ^ (m + 1) := by positivity
     simp
     linarith
-  · have hm' : (0 : ℝ) < m := by exact_mod_cast hm
-    obtain ⟨c, hc0, hc⟩ : ∃ c : ℝ, 0 < c ∧ c = (m : ℝ) * b / (((m : ℝ) + 1) * χ) :=
+  · obtain ⟨c, hc0, hc⟩ : ∃ c : ℝ, 0 < c ∧ c = (m : ℝ) * b / (((m : ℝ) + 1) * χ) :=
       ⟨_, by positivity, rfl⟩
     obtain ⟨v, hv, rfl⟩ : ∃ v : ℝ, 0 < v ∧ u = c * v := ⟨u / c, by positivity, by field_simp⟩
     have hK : 0 ≤ amGmConstant m * b ^ (m + 1) / χ ^ m := by positivity

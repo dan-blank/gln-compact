@@ -286,8 +286,7 @@ theorem frobeniusMatrix_char_inv (H : Subgroup (Γ p)) (f : ℕ) (ψ : Γ p → 
     (h : EichlerShimuraIwahori.HasFrobeniusMatrix H (chL ψ) f (Matrix.scalar (Fin 1) c)) : EichlerShimuraIwahori.HasFrobeniusMatrix H (chL ψ⁻¹) f (Matrix.scalar (Fin 1) c⁻¹) := by
   obtain ⟨W, e, f₁⟩ := h
   refine ⟨W⁻¹, fun g hg => ?_, m1_ext ?_⟩
-  · obtain ⟨W', e'⟩ := adm_inv H ψ ⟨W, e⟩
-    exact m1_ext (by
+  · exact m1_ext (by
       have a := congrFun (congrFun (e g hg) 0) 0
       rw [act_00] at a ⊢
       have hw : W.val 0 0 * W⁻¹.val 0 0 = 1 := by rw [← m1_mul, ← Units.val_mul, mul_inv_cancel]; rfl
@@ -984,7 +983,6 @@ theorem padicPower_add (x y : ℤ_[p]) : padicPower c (x + y) = padicPower c x *
     rw [Nat.cast_add, map_add, map_add, appr_zmod x le_rfl, appr_zmod y le_rfl]
   · have hx := norm_padicPower_sub_pow_le hc x (appr_zmod x (le_refl n))
     have hy := norm_padicPower_sub_pow_le hc y (appr_zmod y (le_refl n))
-    have c1 : ‖c ^ x.appr n‖ = 1 := by rw [norm_pow, nrm_eq (hc.trans_lt norm_p_lt_one₃), one_pow]
     rw [pow_add, show padicPower c x * padicPower c y - c ^ x.appr n * c ^ y.appr n =
       padicPower c x * (padicPower c y - c ^ y.appr n) + (padicPower c x - c ^ x.appr n) * c ^ y.appr n by ring]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)

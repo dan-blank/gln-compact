@@ -65,7 +65,6 @@ theorem sc_iff (g : FiniteAdelicGL2 L) : (∃ z, g = sc z) ↔ g.val 0 1 = 0 ∧
   · rintro ⟨z, rfl⟩; simp [sc_apply]
   · rintro ⟨a, b, c⟩
     have e1 : g.val * (g⁻¹).val = 1 := g.mul_inv
-    have e2 : (g⁻¹).val * g.val = 1 := g.inv_mul
     have h1 : g.val 0 0 * (g⁻¹).val 0 0 = 1 := by
       have := congrFun (congrFun e1 0) 0
       simpa [Matrix.mul_apply, Fin.sum_univ_two, a] using this

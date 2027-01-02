@@ -384,7 +384,6 @@ theorem field_of {K : PadicCoeffField p} [FiniteDimensional ℚ_[p] K] {χ : LRe
     have a1 := ((ρ' g).val 0 0).2.2
     have a2 := ((ρ' g)⁻¹.val 0 0).2.2
     have a3 := norm_nonneg ((ρ' g).val 0 0 : Qp p)
-    have a4 := norm_nonneg ((ρ' g)⁻¹.val 0 0 : Qp p)
     nlinarith
 
 end

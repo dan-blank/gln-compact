@@ -35,10 +35,10 @@ theorem TorusHeightSetup.ent (hB : ArchimedeanWhittakerIntegrals.BlockLowerTrian
       by_cases h2 : l = c
       · subst h2; simp [S.dd]
       · rw [if_neg h2]
-        exact S.zz l.1 c.1 (fun h3 => h2 (Subtype.ext h3)) (by have := c.2; omega)
+        exact S.zz l.1 c.1 (fun h3 => h2 (Subtype.ext h3)) (by omega)
   have h1 := hG 𝕜 n X y o τ m e S.uy S.uo S.eq
   rw [hM, ← Matrix.cramer_apply, Matrix.cramer_eq_adjugate_mulVec, Matrix.adjugate_diagonal, Matrix.mulVec_diagonal, norm_mul, norm_prod] at h1
-  have hmn : m < n := by have := a0.isLt; omega
+  have hmn : m < n := by omega
   have h2 := S.prod_norm_torus_tail_le hB hc ⟨m, hmn⟩
   rw [S.xm] at h2
   have h3 : ∏ l ∈ Finset.univ.filter ((⟨m, hmn⟩ : Fin n) ≤ ·), ‖(τ l).val‖ = ∏ l : {a : Fin n // m ≤ a.val}, ‖(τ l.1).val‖ := by

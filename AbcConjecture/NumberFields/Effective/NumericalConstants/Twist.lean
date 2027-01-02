@@ -15,10 +15,8 @@ namespace TwistBound
 private theorem sum_le_of_choice {β B a ϱ ε t : ℝ} (hβ : 1 ≤ β) (hB : β ^ 4 = B ^ 3) (ha : 0 < a)
     (hϱ : 0 < ϱ) (hε : 0 ≤ ε) {Λ : ℝ} (hΛ : Λ = 2 * β * a / ϱ) (ht : t ^ 2 ≤ B * (2 * a / Λ + 8 * √(ε / Λ)) ^ 2) :
     Λ / 2 * ϱ ^ 2 + ε + B * a * t ≤ 3 * β * a * ϱ + 9 * β ^ 2 * ε := by
-  have β0 : 0 < β := one_pos.trans_le hβ
   have Λ0 : 0 < Λ := by rw [hΛ]; positivity
   have hs : √(ε / Λ) ^ 2 = ε / Λ := Real.sq_sqrt (by positivity)
-  have s0 := Real.sqrt_nonneg (ε / Λ)
   set s := √(ε / Λ)
   have gain : B * a * t ≤ β ^ 2 * a * (2 * a / Λ + 8 * s) := by
     refine (abs_le_of_sq_le_sq' ?_ (by positivity)).2

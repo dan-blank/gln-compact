@@ -48,7 +48,6 @@ theorem conj_U0_lowerLeft_eq_neg (i c : Fin n) (hi : r ≤ i.val) (hij : i.val <
 theorem U0_apply_TYd_of_add_le (hrj : r < j) (hjr : j + r ≤ n) (d : TYd n r j) :
     U0 Q n r j X yd yk ⟨r + d.1.1.val, by have := d.1.1.isLt; omega⟩ ⟨r + d.1.2.val, by have := d.1.2.isLt; omega⟩ =
       Q.δv * Q.e.f (yd d) := by
-  have h1 : d.1.1.val < d.1.2.val := d.2.1
   have h2 := d.2.2
   simp only [U0, QL.uJ, Matrix.of_apply]
   rw [if_neg (by simp only [ne_eq, Fin.ext_iff]; omega), dif_pos ⟨by omega, by omega, by omega⟩,
@@ -58,8 +57,6 @@ theorem U0_apply_TYd_of_add_le (hrj : r < j) (hjr : j + r ≤ n) (d : TYd n r j)
 theorem U0_apply_TYk_of_add_le (hrj : r < j) (hjr : j + r ≤ n) (e : TYk n r j) :
     U0 Q n r j X yd yk ⟨r + e.1.1.val, by have := e.1.1.isLt; omega⟩ ⟨r + e.1.2.val, by have := e.1.2.isLt; omega⟩ =
       yk e := by
-  have h1 : e.1.1.val < e.1.2.val := e.2.1
-  have h2 := e.2.2
   simp only [U0, QL.uJ, Matrix.of_apply]
   rw [if_neg (by simp only [ne_eq, Fin.ext_iff]; omega), dif_pos ⟨by omega, by omega, by omega⟩,
     dif_pos (by omega)]
@@ -81,8 +78,7 @@ theorem U_det (hrj : r < j) : (U0 Q n r j X yd yk).det = 1 := by
     by_cases hic : i = c
     · subst hic; exact absurd hlt (lt_irrefl _)
     simp only [U0, QL.uJ, Matrix.of_apply, if_neg hic]
-    have := i.isLt; have := c.isLt
-    split_ifs at hlt ⊢ <;> first | rfl | omega
+    have := i.isLt; split_ifs at hlt ⊢ <;> first | rfl | omega
   rw [hb.det]
   refine Finset.prod_eq_one fun a _ => ?_
   have hsq : (U0 Q n r j X yd yk).toSquareBlock b a = 1 := by

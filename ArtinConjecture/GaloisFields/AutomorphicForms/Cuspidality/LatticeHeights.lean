@@ -153,7 +153,6 @@ theorem ht_lip (hG : AutomorphicCohomology.GraysonHeightProperties) (h1 : Degree
       have := Submodule.finrank_le U
       rw [Module.finrank_fin_fun] at this
       exact_mod_cast this
-    have r0 : (0 : ℝ) ≤ finrank E U := by positivity
     rw [abs_le]; constructor <;> nlinarith
   obtain ⟨w0, w1⟩ := AutomorphicCohomology.HeightDegreeRational.std_ne (K := E) (N := n + 1) (k := j.val + 1) (by omega) (by omega)
   unfold ht

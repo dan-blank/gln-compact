@@ -37,7 +37,6 @@ theorem J_ne [IsAlgClosed Ω] (X' : ModelInDiscsAtInfinity M' τ' S'.C) {t : Fin
     show _ ≤ dh _
     rw [map_add, map_nsmul, hD0, nsmul_eq_mul]
     have h1 : (g : ℤ) - dh Δ ≤ n := Int.self_le_toNat _
-    have h2 : (0 : ℤ) ≤ n := by positivity
     nlinarith
   obtain ⟨s, E, hE, hpos⟩ := hg _ hdeg
   have hS := ((hD s E hE).1 n).2 (by rw [add_assoc]; exact hpos)

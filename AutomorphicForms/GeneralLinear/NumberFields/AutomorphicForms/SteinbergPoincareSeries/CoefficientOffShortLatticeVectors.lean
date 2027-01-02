@@ -35,7 +35,7 @@ theorem memScalarMulPartialMirabolic_of_lastRow {γ : GL (Fin m) k} (hm : 0 < m)
     have := congrFun (congrFun γ.val_inv i) i
     rwa [mul_apply, Finset.sum_eq_single i (fun b _ e => by rw [z b e, zero_mul]) (by simp), one_apply_eq] at this
   refine ⟨(Units.mk0 _ (left_ne_zero_of_mul_eq_one e))⁻¹, fun a b ha _ => ?_⟩
-  obtain rfl : a = i := Fin.ext (by have := a.2; omega)
+  obtain rfl : a = i := Fin.ext (by omega)
   split_ifs with c
   · subst c; simp [Base.scalarMatrix_val₃, left_ne_zero_of_mul_eq_one e]
   · simp [Base.scalarMatrix_val₃, z b (Ne.symm c)]

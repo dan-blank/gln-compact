@@ -84,7 +84,6 @@ theorem ps_eq_of_le {V V' : Place k F} (h : ∀ y : F, y ∈ V.1 → y ∈ V'.1)
     rw [mem_iff_ord, ord_div V hz hp, ord_pow]
     have := Int.natCast_natAbs (ord V z)
     have h3 := neg_abs_le (ord V z)
-    have h4 := abs_nonneg (ord V z)
     rw [this]; nlinarith
   rw [← div_mul_cancel₀ z hp]
   exact V'.1.mul_mem _ _ (h _ h1) (pow_mem hy _)

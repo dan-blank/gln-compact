@@ -65,7 +65,7 @@ theorem exists_agreement [NumberField E] (j : E →+* Qbar) (w) (embeds : ∀ᵐ
   obtain ⟨S, m, same⟩ := exists_same
   refine ⟨_, inter_mem m (embeds.and ae_periods), fun v ⟨a, φ, top, _⟩ v' ⟨b, φ', top', _⟩ o o' s s' t => ?_⟩
   replace top : periods v = ⊤ := top none o; replace top' : periods v' = ⊤ := top' none o'
-  obtain ⟨φ, p⟩ := φ o; obtain ⟨φ', p'⟩ := φ' o'
+  obtain ⟨φ', p'⟩ := φ' o'
   suffices ∃ z, modulus z = 1 ∧ Agree v v' (act z) ∧ ∀ x, φ' (gal z (j x)) = φ' (j x) by
     obtain ⟨z, one, h, e⟩ := this; obtain ⟨c, mod, fix, k⟩ := exists_time j top' t
     exact ⟨c * z, by rw [_root_.map_mul, one, mod, mul_one], agree_mul h fix, fun x => by simp [φ'.injective (e x), k]⟩

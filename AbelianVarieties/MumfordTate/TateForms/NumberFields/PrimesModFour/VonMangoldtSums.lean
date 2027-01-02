@@ -136,7 +136,7 @@ lemma vonMangoldt_chiFour_sum_lower_bound (X : ℕ) (hX : 3 ≤ X) :
     Real.log_le_log (by positivity) (by have : (M : ℝ) ≤ 2 * X := (by exact_mod_cast hM'); linarith)
   have u1 := abs_chiFourLogSum_le (2 * X); have u2 := abs_chiFourLogSum_le (2 * X / 3); have u3 := abs_chiFourLogSum_le X
   have u4 := abs_chiFourLogSum_le (2 * X / 3 / 2)
-  have l1 := hL (2 * X) le_rfl; have l2 := hL (2 * X / 3) (by omega); have l3 := hL X (by omega)
+  have l2 := hL (2 * X / 3) (by omega); have l3 := hL X (by omega)
   have l4 := hL (2 * X / 3 / 2) (by omega)
   have l5 : Real.log (2 * X) ≤ Real.log (2 * X + 3) := Real.log_le_log (by positivity) (by linarith)
   have l6 : Real.log (((2 * X / 3 : ℕ) : ℝ) + 1) ≤ Real.log (2 * X + 3) :=

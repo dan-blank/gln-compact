@@ -72,7 +72,6 @@ theorem columnSubgroup_conj_superdiagonalSum {l c : Fin n} (hc : (c : ℕ) = l +
         · rw [z a k2, zero_mul]
         · have : b < c := by
             have : (a : ℕ) ≠ l := fun x => k (Fin.ext x)
-            have : (a : ℕ) < c := not_le.1 k2
             show (b : ℕ) < c; omega
           rw [hg.inv_row b this.le, one_apply_ne this.ne', mul_zero]
       · rfl

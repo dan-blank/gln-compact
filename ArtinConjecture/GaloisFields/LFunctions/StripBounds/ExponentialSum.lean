@@ -24,7 +24,6 @@ theorem norm_exp_tsum_le {ι : Type*} {f : ι → ℂ} {b : ι → ℝ} (hb : Su
     ‖Complex.exp (∑' p, f p)‖ ≤ Real.exp (∑' p, b p) := by
   rw [Complex.norm_exp]
   apply Real.exp_le_exp.2
-  have hf : Summable f := Summable.of_norm_bounded hb hfb
   calc (∑' p, f p).re ≤ ‖∑' p, f p‖ := Complex.re_le_norm _
     _ ≤ ∑' p, ‖f p‖ := norm_tsum_le_tsum_norm (Summable.of_norm_bounded hb fun p => by simpa using hfb p)
     _ ≤ ∑' p, b p := Summable.tsum_le_tsum hfb (Summable.of_norm_bounded hb fun p => by simpa using hfb p) hb

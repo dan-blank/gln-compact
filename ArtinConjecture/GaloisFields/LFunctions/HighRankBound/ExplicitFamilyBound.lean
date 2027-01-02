@@ -56,9 +56,7 @@ theorem fam_final (hAx : W.Ax c) (hyp309 : MeanValueTheory.BasicEstimatesConjunc
   have hι := he.hi
   have hιy := he.hy
   have hT1 : 1 ≤ W.T i := by linarith [he.hT]
-  have hT0 : 0 < W.T i := by linarith
   have hX1 : 1 ≤ W.X i := one_le_pow₀ hT1
-  have hX0 : 0 < W.X i := by linarith
   have hr2 := hL.1
   have hKν1 : 1 ≤ KM0 * W.T i ^ C' + 1 := by have : 0 ≤ KM0 * W.T i ^ C' := by positivity
                                              linarith

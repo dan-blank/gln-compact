@@ -20,10 +20,6 @@ theorem character_mul_theta_mem_degreeOneSections (hS0a : S0a) (hS0b : S0b) (hS0
     (hfa : ∀ X, f (X + t) = (a : Ω) * ((Additive.toMul (η X) : Ωˣ) : Ω) * f X)
     (hpt : ∀ F : Finset T.M, ∃ Y, T.IsFixedOverSubfield L Y ∧ ∀ X ∈ F, f (X + Y) ≠ 0) :
     (fun X => ((Additive.toMul (η X) : Ωˣ) : Ω) * T.ϑ X) ∈ T.LevelOneThetaSections L (n • t) := by
-  set u : T.M → Ω := fun X => ((Additive.toMul (η X) : Ωˣ) : Ω) with hu
-  have hu0 : ∀ X, u X ≠ 0 := fun X => Units.ne_zero _
-  have hua : ∀ X Y, u (X + Y) = u X * u Y := by
-    intro X Y; simp only [hu, map_add, toMul_add, Units.val_mul]
   have hfx : ∀ {X Y : T.M}, T.IsFixedOverSubfield L X → T.IsFixedOverSubfield L Y → T.IsFixedOverSubfield L (X + Y) :=
     fun hX hY σ hσ => by rw [smul_add, hX σ hσ, hY σ hσ]
   have hfs : ∀ {X : T.M}, T.IsFixedOverSubfield L X → ∀ m : ℕ, T.IsFixedOverSubfield L (m • X) :=

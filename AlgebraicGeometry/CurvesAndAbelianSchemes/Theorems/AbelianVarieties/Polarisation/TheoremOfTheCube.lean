@@ -516,7 +516,6 @@ theorem exists_retraction_succ {R : Type u} [CommRing R] {M : Scheme.{u}} (ϖ : 
   let q : ∀ k : ℕ, ↑A →+* ↑A ⧸ maximalIdeal ↑A ^ k := fun k => Ideal.Quotient.mk _
   let p : ↑A ⧸ maximalIdeal ↑A ^ (n + 1 + 1) →+* ↑A ⧸ maximalIdeal ↑A ^ (n + 1) :=
     Ideal.Quotient.factor (Ideal.pow_le_pow_right (Nat.le_succ (n + 1)) : maximalIdeal ↑A ^ (n + 1 + 1) ≤ maximalIdeal ↑A ^ (n + 1))
-  have hpq : p.comp (q (n + 1 + 1)) = q (n + 1) := Ideal.Quotient.factor_comp_mk _
   have : IsLocalHom p := IsLocalHom.of_surjective p (factor_surjective (↑A) n)
 
   let ι : CommRingCat.of R ⟶ A := StructureSheaf.toStalk R (ϖ.base x)
@@ -1199,7 +1198,6 @@ theorem solution
     have hc₁ : g₁ ≫ f = f₁ ≫ σ := pullback.condition
     have hc₀ : g ≫ f₁ = f₀ ≫ π := pullback.condition
     have hc₀₀ : pullback.fst f₀ f₀ ≫ f₀ = pullback.snd f₀ f₀ ≫ f₀ := pullback.condition
-    have hπ : π = Spec.map (CommRingCat.ofHom p) := rfl
     have he₁₁ : e.hom ≫ pullback.fst _ _ ≫ pullback.fst f f = pullback.fst f₁ f₁ ≫ g₁ := by
       rw [← Category.assoc, he₁, pullback.lift_fst]
     have he₁₂ : e.hom ≫ pullback.fst _ _ ≫ pullback.snd f f = pullback.snd f₁ f₁ ≫ g₁ := by

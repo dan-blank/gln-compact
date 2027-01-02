@@ -264,15 +264,12 @@ theorem Datum.cont (D : Datum Ω χ J Θ) {b : ℕ → Matrix ι ι ℤ} (coh : 
           (fun i => by rw [← sub_mul]; exact (hr i).mul_right _) (fun i => by
             have h1 := ih (by omega) i
             have h2 := hr' i
-            have h3 := abs_nonneg (r i)
             rw [abs_mul, Nat.abs_cast, Nat.cast_succ s]
             rcases s.eq_zero_or_pos with rfl | h
             · simpa using h2
-            · have : (1 : ℤ) ≤ s := by exact_mod_cast h
-              nlinarith) i
+            · nlinarith) i
         rwa [abs_mul, Nat.abs_cast] at this
     have h1 := this N le_rfl i
-    have h0 : (0 : ℤ) < N := by exact_mod_cast hN
     have h2 : |r i| ≤ K := by
       push_cast at h1
       by_contra! h

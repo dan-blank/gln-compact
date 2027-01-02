@@ -11,7 +11,7 @@ namespace ArchimedeanWhittakerTheory.GodementGaugeCalculus
 def ph (N : ℕ) (t : ℝ) : ℝ := ((1 + Real.exp t) ^ N)⁻¹
 
 lemma gaugeFactor_pos (N : ℕ) (t : ℝ) : 0 < ph N t := by
-  unfold ph; have := Real.exp_pos t; positivity
+  unfold ph; positivity
 
 lemma gauge_ph_le_one (N : ℕ) (t : ℝ) : ph N t ≤ 1 := by
   unfold ph
@@ -25,7 +25,7 @@ lemma gaugeFactor_add (N K : ℕ) (t : ℝ) : ph (N + K) t = ph N t * ph K t := 
 lemma continuous_gauge_ph (N : ℕ) : Continuous (ph N) := by
   unfold ph
   apply Continuous.inv₀ (by fun_prop)
-  intro t; have := Real.exp_pos t; positivity
+  intro t; positivity
 
 theorem interlace {n : ℕ} (β ν : ℝ) (hν : |ν| ≤ β) (x : Fin n → ℝ) (y : Fin (n + 1) → ℝ) :
     β * ∑ i, |x i| - ν * ∑ i, x i + ν * ∑ j, y j ≤ β * ∑ j, |y j| +
@@ -153,8 +153,8 @@ lemma ph_sub_mul_ph_sub_le (K : ℕ) (u v t : ℝ) :
   have h2 := Real.exp_pos (t - v)
   have h3 : Real.exp (u - v) = Real.exp (u - t) * Real.exp (t - v) := by
     rw [← Real.exp_add]; congr 1; ring
-  apply inv_anti₀ (by have := Real.exp_pos (u - v); positivity)
-  apply pow_le_pow_left₀ (by have := Real.exp_pos (u - v); positivity)
+  apply inv_anti₀ (by positivity)
+  apply pow_le_pow_left₀ (by positivity)
   rw [h3]; nlinarith
 
 theorem integral_gaugeFactor_mul_le (N : ℕ) (u v : ℝ) : Integrable (fun t => ph (N + 1) (u - t) * ph (N + 1) (t - v)) ∧
@@ -166,8 +166,6 @@ theorem integral_gaugeFactor_mul_le (N : ℕ) (u v : ℝ) : Integrable (fun t =>
     have h2 := ph_one_mul_ph_one_le_mj u v t
     have p1 := gaugeFactor_pos 1 (u - t)
     have p2 := gaugeFactor_pos 1 (t - v)
-    have p3 := gaugeFactor_pos N (u - t)
-    have p4 := gaugeFactor_pos N (t - v)
     calc _ = (ph N (u - t) * ph N (t - v)) * (ph 1 (u - t) * ph 1 (t - v)) := by ring
       _ ≤ ph N (u - v) * mj (min u v) (max u v) t := by
         apply mul_le_mul h1 h2 (by positivity) (gaugeFactor_pos _ _).le
@@ -317,7 +315,6 @@ lemma ph_eq_ph_one_pow (M : ℕ) (t : ℝ) : ph M t = ph 1 t ^ M := by
 
 lemma two_add_abs_le {ε : ℝ} (hε : 0 < ε) (L : ℝ) : 2 + |L| ≤ (2 + 1 / ε) * Real.exp (ε * |L|) := by
   have h1 := Real.add_one_le_exp (ε * |L|)
-  have h2 := abs_nonneg L
   have h3 : 0 < 1 / ε := by positivity
   calc 2 + |L| ≤ (2 + 1 / ε) * (ε * |L| + 1) := by
         have : (2 + 1 / ε) * (ε * |L| + 1) = 2 + |L| + (2 * ε * |L| + 1 / ε) := by
@@ -362,14 +359,12 @@ lemma pair_le (y : Fin (n + 1) → ℝ) {a b : Fin (n + 1)} (h : a < b) :
     have := Real.exp_pos (Y k - Y (k + 1)); linarith
   rw [Finset.prod_congr rfl fun k _ => e2 k, Fin.prod_univ_eq_prod_range
     (fun k : ℕ => 1 + Real.exp (Y k - Y (k + 1))) n]
-  have hab : a.val < b.val := h
   obtain ⟨m, hm⟩ : ∃ m, b.val = a.val + m + 1 := ⟨b.val - a.val - 1, by omega⟩
   have h1 := nat_root Y a.val m
   rw [← hm, e1, e1] at h1
   refine h1.trans ?_
   have hsub : Finset.Ico a.val b.val ⊆ Finset.range n := by
     intro k hk
-    have := b.isLt
     simp only [Finset.mem_Ico, Finset.mem_range] at hk ⊢
     omega
   rw [← Finset.prod_sdiff hsub]
@@ -387,7 +382,7 @@ lemma prod_ph_one_consecutive_le (y : Fin (n + 1) → ℝ) {a b : Fin (n + 1)} (
   unfold ph
   simp only [pow_one]
   rw [Finset.prod_inv_distrib]
-  exact inv_anti₀ (by have := Real.exp_pos (y a - y b); positivity) h1
+  exact inv_anti₀ (by positivity) h1
 
 theorem roots {ι : Type} [Fintype ι] (f : ι → Fin (n + 1) × Fin (n + 1)) (hf : ∀ p, (f p).1 < (f p).2)
     (M : ℕ) (y : Fin (n + 1) → ℝ) :
@@ -444,7 +439,6 @@ theorem gauge (β ν ε : ℝ) (hν : |ν| ≤ β) (hε : 0 < ε) (M : ℕ) {ι 
           have h7 := mul_le_mul_of_nonneg_left (sum_abs_simple y) hε2.le
           apply mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity)
           linarith
-  have h3 : 0 ≤ ∏ i : Fin n, ph N' (y i.castSucc - y i.succ) := Finset.prod_nonneg fun _ _ => (gaugeFactor_pos _ _).le
   have h4 : 0 ≤ ∏ i : Fin n, (2 + |y i.castSucc - y i.succ|) := Finset.prod_nonneg fun _ _ => by positivity
   have h5 : 0 ≤ ∏ p, ph M (y (f p).1 - y (f p).2) := Finset.prod_nonneg fun _ _ => (gaugeFactor_pos _ _).le
   have h6 := mul_le_mul h1 h2 h4 h5
@@ -697,7 +691,6 @@ theorem root_le (M : ℕ) (t : Fin n → ℝ) {L : ℝ} (hL : 0 ≤ L) (h : ∀ 
     · exact pow_le_pow_left₀ (by positivity) hEP _
     · exact Finset.prod_nonneg fun a _ => by have := r1 a; positivity
   have rp : 0 < ∏ a, r a ^ M := Finset.prod_pos fun a _ => pow_pos (by linarith [r1 a]) _
-  have Pp : 0 < P ^ ((m + 1) * M) := by positivity
   have Ap : 0 < ∏ a, (1 + exp (t a)) ^ M := Finset.prod_pos fun a _ => pow_pos (by positivity) _
   rw [Finset.prod_inv_distrib (f := fun a => (1 + exp (t a)) ^ M)]
   calc _ ≤ (∏ a, r a ^ M)⁻¹ * (P ^ ((m + 1) * M))⁻¹ := by
@@ -868,8 +861,6 @@ lemma slice_bd {V L : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAd
       C * R ^ m * R ^ (N + D) * ((1 + r) ^ N)⁻¹ * ((1 + ‖y‖) ^ D)⁻¹ := by
   set w := x + B y
   set X := ‖iteratedFDeriv ℝ m Φ w‖
-  have hX : 0 ≤ X := norm_nonneg _
-  have hw : 0 ≤ ‖w‖ := norm_nonneg _
   have hy0 : 0 ≤ ‖y‖ := norm_nonneg _
   set c := R * (1 + ‖w‖)
   have h1 : 1 + r ≤ c := by simp only [c]; nlinarith
@@ -885,10 +876,6 @@ lemma slice_bd {V L : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAd
   have h5 : X ≤ C * R ^ (N + D) * ((1 + r) ^ N)⁻¹ * ((1 + ‖y‖) ^ D)⁻¹ := by
     rw [mul_assoc, ← mul_inv, ← div_eq_mul_inv, le_div_iff₀ (by positivity)]
     exact h4
-  have hR0 : 0 ≤ R := by linarith
-  have hC0 : 0 ≤ C := by
-    have := hC 0
-    exact le_trans (by positivity) this
   calc _ ≤ X * ‖B‖ ^ m := D_g Φ B x m y
     _ ≤ X * R ^ m := by gcongr
     _ ≤ (C * R ^ (N + D) * ((1 + r) ^ N)⁻¹ * ((1 + ‖y‖) ^ D)⁻¹) * R ^ m := by gcongr
@@ -903,14 +890,12 @@ theorem ud : ArchimedeanWhittakerTheory.GaugeTorusIntegral.UniformFourierSliceDe
   choose Cc hCc0 hCc using hdec
   have hh := one_add_pow_inv_integrable (L := L) μ
   set H := ∫ y : L, ((1 + ‖y‖) ^ D)⁻¹ ∂μ
-  have hH : 0 ≤ H := integral_nonneg fun y => by positivity
   set bm : ℕ → ℝ := fun m => Cc m * R' ^ m * R' ^ (N + D) * H
   have hbm : ∀ m, 0 ≤ bm m := fun m => by have := hCc0 m; positivity
   set T0 := ∑ m ∈ Finset.range (N + 1), bm m
   have hT0 : 0 ≤ T0 := Finset.sum_nonneg fun m _ => hbm m
   refine ⟨2 ^ N * (T0 + 2 ^ N * ((N + 1) * T0)), fun B x r ℓ hr hB hy => ?_⟩
   set a := ((1 + r) ^ N)⁻¹
-  have ha : 0 < a := by positivity
   set g : L → ℂ := fun y => Φ (x + B y)
   have hg : ContDiff ℝ ∞ g := g_smooth Φ B x
   have hp : ∀ m y, ‖iteratedFDeriv ℝ m g y‖ ≤ Cc m * R' ^ m * R' ^ (N + D) * a * ((1 + ‖y‖) ^ D)⁻¹ := fun m y =>
@@ -933,7 +918,6 @@ theorem ud : ArchimedeanWhittakerTheory.GaugeTorusIntegral.UniformFourierSliceDe
   have f1 := fd μ g N (hg.of_le (mod_cast le_top)) (T0 * a) hTa (fun m _ => hI m)
     (fun m hm => hT m hm) ℓ
   set F := ‖∫ y, g y * Complex.exp (2 * Real.pi * Complex.I * (ℓ y : ℝ)) ∂μ‖
-  have hF : 0 ≤ F := norm_nonneg _
   simp only [pow_zero, one_mul, Nat.cast_zero, zero_add] at f0
   have hb := one_add_pow_le ‖ℓ‖ (norm_nonneg _) N
   have hl : (0 : ℝ) < (1 + ‖ℓ‖) ^ N := by positivity
@@ -1063,7 +1047,7 @@ theorem ps_norm (b : Bool) (x : 𝕜) : ‖ps b x‖ = 1 := by
       ((2 * Real.pi * (sg b * dk 𝕜 * RCLike.re x) : ℝ) : ℂ) * Complex.I := by push_cast; ring
   rw [ps_eq, this]; exact Complex.norm_exp_ofReal_mul_I _
 theorem ps_cont (b : Bool) : Continuous (ps b : 𝕜 → ℂ) := by
-  unfold ps; have := RCLike.continuous_re (K := 𝕜); fun_prop
+  unfold ps; fun_prop
 theorem ps_add (b : Bool) (x y : 𝕜) : ps b (x + y) = ps b x * ps b y := by
   simp only [ps_eq, ← Complex.exp_add]; congr 1; simp only [map_add]; push_cast; ring
 theorem ps_neg (b : Bool) (x : 𝕜) : ps b (-x) = ps (!b) x := by
@@ -1403,7 +1387,7 @@ theorem integral_comp_mulLeftRight {A : Matrix (Fin n) (Fin n) 𝕜} {B : Matrix
   have : (volume : Measure (Fin m → 𝕜)).IsAddHaarMeasure := inferInstance
   have : (volume : Measure (Fin n → Fin m → 𝕜)).IsAddHaarMeasure := Measure.pi.isAddHaarMeasure _
   have p : 0 < ‖A.det‖ ^ (dk 𝕜 * m) * ‖B.det‖ ^ (dk 𝕜 * n) := by
-    have := norm_pos_iff.2 hA; have := norm_pos_iff.2 hB; positivity
+    positivity
   have d0 : LinearMap.det ((ml A B).restrictScalars ℝ) ≠ 0 := by
     rw [← abs_ne_zero, abs_det_restrictScalars_ml]; exact p.ne'
   let E := ((ml A B).restrictScalars ℝ).equivOfDetNeZero d0
@@ -1727,7 +1711,6 @@ theorem core (hF : SchwartzFourierProperties) (hw : IwasawaMeasureFormula) (hB :
     ← integral_mul_left_eq_self _ (-1 : G 𝕜 n), ← integral_const_mul, ← integral_const_mul]
   refine integral_congr_ae (.of_forall fun x => ?_)
   have n1 : ((-1 : 𝕜) ^ n) ≠ 0 := by simp
-  have n2 : ‖(-1 : 𝕜) ^ n‖ = 1 := by simp
   have n3 : ∀ c, ab ((-1 : 𝕜) ^ n) c = 1 := fun c => by simp [ab]
   have n4 : C.ch i 0 ((-1) ^ n) ≠ 0 := fun h => by simpa [h] using C.nm i _ n1
   have n5 : dt (-x) = (-1) ^ n * dt x := by simp [dt, det_neg]

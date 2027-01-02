@@ -148,7 +148,6 @@ theorem r2_last (hPr : Proj_Cut p) (hTP : ConstantIndependentOfOpenSubgroup p) :
     refine (hlA _ _ hF2).trans (mul_le_mul_of_nonneg_left ?_ (by linarith))
     rw [e2]
     exact hz.trans hz2
-  have hμ0 : 0 ≤ μ := le_max_of_le_right (by positivity)
   have h3 : s ≤ Q * A * μ := by
     rw [Real.rpow_add hp0, Real.rpow_natCast, mul_assoc] at hT
     have := le_of_mul_le_mul_left (norms_le_uniformBound.trans hT) (by positivity)

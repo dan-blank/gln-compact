@@ -56,7 +56,6 @@ theorem cC_mul (g h : F.G) : cC z.pt j (g * h) = cC z.pt j g * cR z.pt j h + cC 
   field_simp; ring
 
 theorem cE_mul_eq_add (g h : F.G) : cE z.pt j (g * h) = cE z.pt j g + cE z.pt j h + cC z.pt j g * cB z.pt j h := by
-  have := χ_ne h0 j.succ g; have := χ_ne h0 j.succ h
   have := minor_ne (j := j) h0 g; have := minor_ne (j := j) h0 h
   have key : ∀ y : Mat n z.k, minor 0 j y = y j.succ j.succ * ∏ i : Fin (n + 1) with j.1 + 1 < i.1, y i i := fun y => by
     rw [minor_zero, ← Finset.prod_insert (f := fun i => y i i) (by simp)]

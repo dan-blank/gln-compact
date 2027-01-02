@@ -364,10 +364,7 @@ theorem sum_sum_ite_add_eq_one {R : Type} [AddCommMonoid R] (A B : ℕ) (hA : 0 
   obtain ⟨A, rfl⟩ : ∃ A', A = A' + 1 := ⟨A - 1, by omega⟩
   obtain ⟨B, rfl⟩ : ∃ B', B = B' + 1 := ⟨B - 1, by omega⟩
   simp only [Finset.sum_range_succ']
-  have h1 : ∀ i j : ℕ, i + 1 + 1 + j ≠ 1 := fun i j => by omega
-  have h2 : ∀ j : ℕ, 1 + (j + 1) ≠ 1 := fun j => by omega
-  have h3 : ∀ j : ℕ, 0 + (j + 1 + 1) ≠ 1 := fun j => by omega
-  simp [h2, h3, add_comm]
+  simp [ add_comm]
   rw [Finset.sum_eq_zero fun x _ => Finset.sum_eq_zero fun y _ => if_neg (by omega)]
   simp
 

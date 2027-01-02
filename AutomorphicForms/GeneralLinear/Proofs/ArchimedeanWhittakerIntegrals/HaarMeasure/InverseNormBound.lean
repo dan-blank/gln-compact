@@ -9,7 +9,6 @@ open GeneralLinearForms.ArchimedeanWhittaker GeneralLinearForms.GodementJacquet 
 
 theorem pow_mul_one_add_inv_pow_mul_div_le {m P K : ℝ} (hm : 0 < m) (hP : 1 ≤ P) (hK : 1 ≤ K) (a N q n : ℕ) (h : m ≤ K * P ^ a) :
     (P ^ N * (1 + m⁻¹)) ^ q * m ^ (n + q) / m ^ n ≤ (2 * K) ^ q * P ^ ((N + a) * q) := by
-  have hP0 : 0 < P := by linarith
   have e : (P ^ N * (1 + m⁻¹)) ^ q * m ^ (n + q) / m ^ n = (P ^ N * (1 + m)) ^ q := by
     have e1 : 1 + m⁻¹ = (1 + m) / m := by field_simp; ring
     rw [e1, pow_add, mul_pow, mul_pow, div_pow]; field_simp

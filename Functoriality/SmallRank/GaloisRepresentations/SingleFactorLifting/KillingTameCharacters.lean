@@ -100,13 +100,7 @@ theorem kill_field (x : WeilDeligneTheory.Pt) {e : ℕ} [Fact e.Prime] (he : e �
     rw [(fk g (IW a)).1 b] at h1
     obtain ⟨c, rfl⟩ := (oτ ▸ orderOf_dvd_iff_zpow_eq_one.2 h1 : (e : ℤ) ∣ i)
     rw [← h2, zpow_mul, zpow_natCast, ht.2.2.1 τ hτ.1, one_zpow]
-  · have hSy : ∀ (a : x.Kˣ) (g g' : x.D), localArtinMap₂ x a = toAb g → localArtinMap₂ x a = toAb g' → (g : G) ∈ S → (g' : G) ∈ S := by
-      intro a g g' e1 e2 m
-      have : ((g⁻¹ * g' : x.D) : G) ∈ y.D := (key 1 _ (by
-        rw [map_one, WeilDeligneTheory.F.toAb_mul, WeilDeligneTheory.F.toAb_inv, ← e1, ← e2, inv_mul_cancel])).2 (map_one _)
-      have := mul_mem m (h1 this)
-      simpa using this
-    let A : Subgroup x.Kˣ :=
+  · let A : Subgroup x.Kˣ :=
       { carrier := {a | ∃ g : x.D, (g : G) ∈ S ∧ localArtinMap₂ x a = toAb g}
         one_mem' := ⟨1, one_mem _, by rw [map_one]; rfl⟩
         mul_mem' := fun {a b} ⟨g, m, e⟩ ⟨g', m', e'⟩ => ⟨g * g', mul_mem m m', by rw [map_mul, e, e']; rfl⟩

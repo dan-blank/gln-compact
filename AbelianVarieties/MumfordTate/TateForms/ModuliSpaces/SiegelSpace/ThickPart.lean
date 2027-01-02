@@ -35,7 +35,6 @@ theorem pow_mul_gaussian_lt_exp_neg (Cd c A : ℝ) (m a : ℕ) (hC : 1 ≤ Cd) (
   have h2 : Cd * (A * x ^ a) ^ m * Real.exp (-c * (K * t) ^ 2)
       ≤ Real.exp (L + (m : ℝ) * a * t + -c * (K * t) ^ 2) := by
     rw [Real.exp_add, Real.exp_add, hexpL]
-    have hC0 : 0 ≤ Cd := by linarith
     calc Cd * (A * x ^ a) ^ m * Real.exp (-c * (K * t) ^ 2)
         ≤ Cd * (A ^ m * Real.exp ((m : ℝ) * a * t)) * Real.exp (-c * (K * t) ^ 2) := by
           gcongr
@@ -122,7 +121,6 @@ theorem exists_thick (hF : Facts g) (hg : 0 < g) {k₀ : Mat ℝ (g + g)} (hk : 
         (fun x => hvb k x hk) (by linarith) hl hlt.le (by rw [Matrix.det_one]; exact isCoprime_one_left)
       simp only [one_mulVec] at hd
       have har := pow_mul_gaussian_lt_exp_neg Cd c A0 (g + g) a0 hCd hc hA0 t (nm k) ht (matrixNorm_nonneg₅ k) hkt
-      have hΦ' : Real.exp (-t) ≤ ‖∏ a, thetaConstantWithChar (per (cx k)) (rr 12 (th a (β a)))‖ := hΦ
       rw [← hK] at har
       linarith
     obtain ⟨b, hb, hbn⟩ := hCr k (K * t) hk hy2 hshort

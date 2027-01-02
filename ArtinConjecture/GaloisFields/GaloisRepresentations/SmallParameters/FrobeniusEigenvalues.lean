@@ -69,7 +69,6 @@ theorem exists_comm (V : WD x m) (Φ : x.W) (hΦ : deg Φ = -1) :
   let H := {A | ∃ w : x.W, deg w = 0 ∧ V.ρ w = A}
   have := Fintype.ofFinite H
   have inv1 : V.ρ Φ⁻¹ * V.ρ Φ = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
-  have inv2 : V.ρ Φ * V.ρ Φ⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
   let f : H → H := fun A => ⟨V.ρ Φ * A.1 * V.ρ Φ⁻¹, by
     obtain ⟨w, hw, e⟩ := A.2
     refine ⟨Φ * w * Φ⁻¹, by rw [deg_mul, deg_mul, deg_inv, hw]; ring, ?_⟩

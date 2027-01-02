@@ -72,7 +72,6 @@ theorem hasCompactSupport_fE (D : LocalCorrespondence.Ms x) {φ : Fn x n} {R : �
   rw [mem_closedBall_zero_iff]
   have h1 : PsiUnipotentIntegral D φ (dg t * C.val) ≠ 0 := fun h => hne (by unfold fE; rw [h, zero_div])
   obtain ⟨v, hv⟩ := F_ne h1
-  have i0 : Fin n := ⟨0, by omega⟩
   have e : unip v * (dg t * C.val) * (C⁻¹).val = unip v * dg t := by
     rw [Matrix.mul_assoc, Matrix.mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.mul_one]
   have hb := SymplecticTransfer.norm_mul_entry_le_nonarchimedean hR0 (norm_nonneg _) (hR _ hv) hB (⟨0, by omega⟩ : Fin n) ⟨0, by omega⟩

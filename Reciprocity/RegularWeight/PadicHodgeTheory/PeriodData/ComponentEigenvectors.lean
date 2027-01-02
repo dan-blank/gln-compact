@@ -1365,7 +1365,6 @@ def shB (i j c : ℕ) : Matrix (Fin (i + 1)) (Fin (j + 1)) ℂ := Matrix.of fun 
 
 theorem shift_mul_jordanBlock {i j c : ℕ} (hc : j < i + c + 1) : shB i j c * JordanBlock₄ (j + 1) ℂ = JordanBlock₄ (i + 1) ℂ * shB i j c := by
   ext p q
-  have hp := p.2
   have hq := q.2
   rw [Matrix.mul_apply, Matrix.mul_apply]
   simp only [shB, JordanBlock₄, Matrix.of_apply]

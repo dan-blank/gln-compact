@@ -1110,7 +1110,6 @@ lemma sum_A : ∑ k ∈ (range n).image (fun i => (u : ZMod N) ^ i), k = 0 := by
   rw [sum_image hinj]
   have h1 := mul_neg_geom_sum (u : ZMod N) n
   rw [parameter_pow_rank_eq_one h, sub_self] at h1
-  have hn1 : 1 < n := h.np.one_lt
   exact h.unit1.mul_right_eq_zero.1 (by simpa using h1)
 
 lemma sum_all : ∑ k : ZMod N, k = 0 := by

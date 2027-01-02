@@ -98,7 +98,6 @@ theorem Imports.C8_4 (I : Imports W fr z u T₀) (I' : Imports W fr' z u' T₀')
   have f2 := f0'.pow he hA'
   refine nz _ _ isZ S (am.chain h1 kT) (E.vanish hS k (pt_mono h₀ k) fin (isZ.form S hS k) (branch_mono br k) (fun i s =>
     ⟨fun _ n => ⟨0, by simpa using zη i s n⟩, fun n => (n ((fr.place_mem I.good I.le i).imp fun _ h => ⟨trivial, h.2⟩)).elim⟩) ?_)
-  have a0 := a.ne_zero
   have b0 := b.ne_zero
   have dist : ∀ᶠ χ in general K S W, Function.Injective ![A χ, e / A χ, A' (e / χ), e / A' (e / χ)] := by
     filter_upwards [f1.distinct W hS (f1.dag he) he hγ (by simp [CharZero.eq_neg_self_iff]), f2.distinct W hS (f2.dag he) he hγ (by simp [CharZero.neg_eq_self_iff]),

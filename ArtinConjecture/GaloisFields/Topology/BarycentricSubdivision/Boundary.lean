@@ -20,8 +20,6 @@ theorem coneChain_eq_lmapDomain_cons {k : ℕ} (b : V) (c : (Fin (k + 1) → V) 
 
 theorem boundarySimplex_cons_edge (b : V) (s : Fin 1 → V) :
     bdS (Fin.cons b s : Fin 2 → V) = Finsupp.single s 1 - Finsupp.single (fun _ => b) 1 := by
-  have h0 : (Fin.cons b s : Fin 2 → V) ∘ (0 : Fin 2).succAbove = s := by
-    ext i; simp
   have h1 : (Fin.cons b s : Fin 2 → V) ∘ (1 : Fin 2).succAbove = fun _ => b := by
     ext i; fin_cases i; simp
   simp [bdS, Fin.sum_univ_two, h1, sub_eq_add_neg]

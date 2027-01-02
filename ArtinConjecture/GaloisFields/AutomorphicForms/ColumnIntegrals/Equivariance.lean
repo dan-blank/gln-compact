@@ -132,7 +132,7 @@ theorem split_col {m : ℕ} {j : Fin n} (hj : j.val + m + 1 = n) {u : GL (Fin n)
     ∃ (u' : GL (Fin n) R) (c : {i : Fin n // i < j} → R), u = u' * columnUnipotent j c ∧ IsUpperUnitriangular₂ u' ∧
       (∀ a b : Fin n, b.val + m < n → u'.val a b = if a = b then 1 else 0) ∧
       u.val = u'.val + strictUpperColumn j c := by
-  have low : Low j u.val := fun a b hb => hid a b (by have := Fin.lt_def.1 hb; omega)
+  have low : Low j u.val := fun a b hb => hid a b (by omega)
   let c : {i : Fin n // i < j} → R := fun i => u.val i.1 j
   have hv : (u * columnUnipotent j (-c)).val = u.val - strictUpperColumn j c := by
     have hn : strictUpperColumn j (-c) = - strictUpperColumn j c := by
@@ -167,7 +167,7 @@ theorem conj_col {m : ℕ} {j : Fin n} (hj : j.val + m + 1 = n) {u : GL (Fin n) 
     (x : {i : Fin n // i < j} → R) :
     ∃ u'' : GL (Fin n) R, columnUnipotent j x * u = u'' * columnUnipotent j x ∧ IsUpperUnitriangular₂ u'' ∧
       (∀ a b : Fin n, b.val + m < n → u''.val a b = if a = b then 1 else 0) ∧ superdiagonalSum₄ u'' = superdiagonalSum₄ u := by
-  have low : Low j u.val := fun a b hb => hid a b (by have := Fin.lt_def.1 hb; omega)
+  have low : Low j u.val := fun a b hb => hid a b (by omega)
   let D : Matrix (Fin n) (Fin n) R := strictUpperColumn j x * (u.val - 1)
   have hv : (columnUnipotent j x * u * (columnUnipotent j x)⁻¹).val = u.val + D := by
     have hi : ((columnUnipotent j x)⁻¹ : GL (Fin n) R).val = 1 - strictUpperColumn j x := rfl
@@ -178,7 +178,7 @@ theorem conj_col {m : ℕ} {j : Fin n} (hj : j.val + m + 1 = n) {u : GL (Fin n) 
     simp only [D, colX_mul_apply]
     by_cases ha : a < j
     · have hb : b ≤ j := hab.resolve_left (not_le.2 ha)
-      rw [dif_pos ha, Matrix.sub_apply, hid j b (by have := Fin.le_def.1 hb; omega), Matrix.one_apply, sub_self, mul_zero]
+      rw [dif_pos ha, Matrix.sub_apply, hid j b (by omega), Matrix.one_apply, sub_self, mul_zero]
     · rw [dif_neg ha]
   refine ⟨columnUnipotent j x * u * (columnUnipotent j x)⁻¹, by rw [inv_mul_cancel_right], ⟨?_, ?_⟩, ?_, ?_⟩
   · intro a b hab

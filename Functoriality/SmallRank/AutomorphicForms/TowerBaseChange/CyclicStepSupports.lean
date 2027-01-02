@@ -131,7 +131,6 @@ theorem splitPlace_supportLift (I : In) (F : Fl) (bt : BaseChangeAlongTowers) {k
     have e₁ : und h₁ w₁ = v := (BaseChangeAndInduction.placeUnder_trans₂ h₁ C.le w).symm.trans hvw
     obtain ⟨B, sB, hB⟩ := exists_isobaricSupport_eq_bind I F C hd hk₁ hu (rfl : und C.le w = w₁)
     have cusA₁ := BaseChangeAndInduction.LocalBaseChange₃.allCuspidal_isobaricSupport_of_global I.glob A₁ w₁
-    have cusQ₁ := BaseChangeAndInduction.LocalBaseChange₃.allCuspidal_isobaricSupport_of_global I.glob Q₁ w₁
     have hA₂ := hB A₁ A₂ uA₁ uA₂ lA
     have hQ₂ := hB Q₁ Q₂ uQ₁ uQ₂ lQ
     have hle : mu (isobaricSupport A₂ w) ≤ mu (isobaricSupport A₁ w₁) := hA₂ ▸ sB.mu_bind_le cusA₁

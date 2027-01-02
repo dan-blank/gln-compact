@@ -81,7 +81,6 @@ theorem casimir_zero {f : G2R → ℂ} (hf : SmoothG f)
     have b := ex2 (-1 / 2) x
     simp only [Pi.neg_apply]
     linear_combination a - b
-  have sPP : SmoothG (P (P f)) := smoothG_LD sP _
   have e2 : LieDerivativeGL HalfCartanMatrixElement f = P f := by
     rw [ldA hf, ← hP, ← hQ, e1]; ext x; simp; ring
   have z0 : (single 1 1 (1 : ℝ) : M2) * (single 0 0 (1 : ℝ) : M2) - (single 0 0 (1 : ℝ) : M2) * (single 1 1 (1 : ℝ) : M2) = 0 := by

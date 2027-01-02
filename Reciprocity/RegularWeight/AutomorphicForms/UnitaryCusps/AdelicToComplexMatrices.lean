@@ -178,7 +178,6 @@ theorem uni_inv {g : GL BlockIndex₅ F} (hg : IsUni g) : IsUni g⁻¹ := by
   have hM := row_place hg w
   have h1 : Mi * M = 1 := by
     rw [← Matrix.map_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.map_one _ (map_zero _) (map_one _)]
-  have h2 : M * Mi = 1 := mul_eq_one_comm.1 h1
   have e : Mi * Sfm ℂ * Miᴴ = Mi * (M * Sfm ℂ * Mᴴ) * Miᴴ := by rw [hM]
   rw [e]
   calc Mi * (M * Sfm ℂ * Mᴴ) * Miᴴ = (Mi * M) * Sfm ℂ * (Mi * M)ᴴ := by
@@ -255,7 +254,6 @@ theorem siegel_property_of_reductions (hD : CompactBoundedDenominators F) (hFin 
         have := i.2; simp only [UnitaryWhittaker.unitaryDatumH, SymplecticTransfer.wtB, Sum.elim_inl, Sum.elim_inr]; omega)
       simp only [s]; linarith
     · intro i j hij
-      have hij' : (i : ℕ) < j := hij
       have h1 := hcone (Sum.inl i) (Sum.inl j) (by simp only [UnitaryWhittaker.unitaryDatumH, SymplecticTransfer.wtB, Sum.elim_inl]; omega)
       have h2 := hcone (Sum.inr j) (Sum.inr i) (by simp only [UnitaryWhittaker.unitaryDatumH, SymplecticTransfer.wtB, Sum.elim_inr]; omega)
       simp only [s]; linarith

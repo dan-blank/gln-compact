@@ -28,7 +28,6 @@ theorem main : ArtinGalois.ConeSegmentHomotopy.KernelWedgeLeibnizPointwise := by
       F.2.2.2.2.1 F.2.2.2.2.2.1 F.2.2.2.2.2.2 (fun w σ a' b' => hduy w σ a' b' x') b
   have hWm0 : 0 ≤ ∑ k', ‖AppendedPairVectors X v k'‖ := Finset.sum_nonneg fun _ _ => norm_nonneg _
   have hc2 : 0 < c / 2 := half_pos hc
-  have hD0 : 0 ≤ ‖(detContinuousAlternating : (X.ι → ℂ) [⋀^Fin (Fintype.card X.ι)]→L[ℝ] ℂ)‖ := norm_nonneg _
   have hw : ∀ x' ∈ X.cone, 0 ≤ X.detProduct₂ x' ^ s.re * Real.exp (-c * ∑ σ, ∑ i, x' σ i i) := fun x' hx' =>
     mul_nonneg (Real.rpow_nonneg (coneDeterminant_pos X hx').le _) (Real.exp_pos _).le
   have hS : ∀ x', 0 ≤ X.sz x' := fun x' => zero_le_one.trans (one_le_sz' X x')

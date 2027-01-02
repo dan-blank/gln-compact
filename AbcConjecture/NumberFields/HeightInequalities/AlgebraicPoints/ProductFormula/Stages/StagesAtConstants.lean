@@ -47,7 +47,6 @@ theorem last_stage_le {c a' Γ s L J r₀ ε W g ι : ℝ} (hJ : 0 < J) (hs : s 
   have e3 : Γ * (r₀ / 2) = c + a' * (W + 1) + 1 := by rw [hΓ]; linear_combination (c + a' * (W + 1) + 1) * hr₀
   have e4 : a' * s ≤ a' * (W + 1) := mul_le_mul_of_nonneg_left (by linarith) ha'
   have e5 := mul_le_mul_of_nonneg_left e2 hΓ0
-  have e6 : (a' + Γ) * s = a' * s + Γ * s := by ring
   rw [e1, mul_add]
   linarith
 

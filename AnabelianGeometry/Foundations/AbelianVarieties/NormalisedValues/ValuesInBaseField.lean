@@ -55,11 +55,6 @@ theorem chi_mem {p h : ℕ} (hp : p.Prime) (hU : IsUniversalDomain p K k Ω) (T 
   have hu : T.χv y' A ≠ 0 := by simp [ThetaVarietyData.χv]
   have huc : T.χv y' c ≠ 0 := by simp [ThetaVarietyData.χv]
   have hcy : ((T.c y' : Ωˣ) : Ω) ≠ 0 := Units.ne_zero _
-  have hAy : T.ϑ (A + y) ≠ 0 := by
-    have : T.ϑ (A + ↑y') = ((T.c y' : Ωˣ) : Ω) * T.χv y' A * T.ϑ A := e1
-    simp only [y'] at this
-    rw [this]
-    exact mul_ne_zero (mul_ne_zero hcy hu) hA0
   have key : T.χx y c = T.ϑ (c + A + y) * T.ϑ A / (T.ϑ (c + A) * T.ϑ (A + y)) := by
     have h1 : T.ϑ (A + y) = ((T.c y' : Ωˣ) : Ω) * T.χv y' A * T.ϑ A := e1
     have h2 : T.ϑ (c + A + y) = ((T.c y' : Ωˣ) : Ω) * T.χv y' (c + A) * T.ϑ (c + A) := e2

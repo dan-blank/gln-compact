@@ -202,7 +202,6 @@ theorem exists_finset_roots_near (d : ℕ) (c0 : Fin d → ℂ) : ∃ R : Finset
       _ = _ := by simp [Finset.sum_const, Finset.card_univ]; ring
   have hlt : d * min 1 (ε ^ d / Cst) * (1 + K) ^ d < ε ^ d := by
     have hm : min 1 (ε ^ d / Cst) ≤ ε ^ d / Cst := min_le_right _ _
-    have hεd : 0 < ε ^ d := by positivity
     calc d * min 1 (ε ^ d / Cst) * (1 + K) ^ d ≤ d * (ε ^ d / Cst) * (1 + K) ^ d := by gcongr
       _ = ε ^ d * (d * (1 + K) ^ d / Cst) := by ring
       _ < ε ^ d * 1 := by

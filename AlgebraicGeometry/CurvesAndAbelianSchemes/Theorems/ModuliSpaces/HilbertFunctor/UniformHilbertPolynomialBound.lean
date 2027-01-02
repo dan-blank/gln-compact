@@ -147,7 +147,6 @@ theorem solution
       obtain ⟨j, hj, s, hs, hGjs⟩ := Submodule.mem_sup.mp hG
       obtain ⟨h, rfl⟩ := Ideal.mem_span_singleton'.mp hs
 
-      have hGhom : (G : MvPolynomial (Fin (n + 1)) K).IsHomogeneous (d + 1) := (MvPolynomial.mem_homogeneousSubmodule _ _).mp G.2
       have hGeq : MvPolynomial.homogeneousComponent (d + 1) (G : MvPolynomial (Fin (n + 1)) K) = G := by
         rw [MvPolynomial.homogeneousComponent_of_mem G.2, ite_eq_left rfl]
       have hdec : (G : MvPolynomial (Fin (n + 1)) K) =
@@ -177,8 +176,6 @@ theorem solution
       le_sup_left).trans (Submodule.quotEquivOfEq _ _ hJl.symm)).finrank_eq
   rw [hker] at h1
   have h2' : Module.finrank K (piece J d) + Module.finrank K ↥(Jd J d) = Module.finrank K ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) K d) := h2
-  have h3' : Module.finrank K (piece J (d + 1) ⧸ LinearMap.range φ) + Module.finrank K ↥(LinearMap.range φ) =
-      Module.finrank K (piece J (d + 1)) := h3
   omega
 
 end

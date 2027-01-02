@@ -605,13 +605,10 @@ theorem attachedConjugateForm_of (hB : W0.CuspFormBasicLaws) (hUp : W0.LUp) (LA 
       rw [dif_pos hP]; rfl
     have hq : (RamanujanSelberg.q (RegularAlgebraicPatching.placeUnderMaximalIdeal K P hP) : ℝ) = (DworkFamily.St.qN K P : ℝ) := by
       rw [RegularAlgebraicPatching.q_eq, SymplecticTransfer.qv]; exact_mod_cast TensorDualLaws.absNorm_place_eq_qN P hP
-    have hq2 : (SymplecticTransfer.qv (ptP K inferInstance P hP).v : ℝ) = (DworkFamily.St.qN K P : ℝ) := by
-      rw [SymplecticTransfer.qv]; exact_mod_cast TensorDualLaws.absNorm_place_eq_qN P hP
     rw [hid, Polynomial.map_id, St.heckePoly, AutomorphyLifting.E.hp, hs, (hT K n U _ (x : ℂ) hn s0).2, Multiset.map_map, hq]
     congr 1
     refine Multiset.map_congr rfl fun β _ => ?_
     simp only [Function.comp_apply]
-    have e4 : ((SymplecticTransfer.qv (ptP K inferInstance P hP).v : ℝ) : ℂ) = ((DworkFamily.St.qN K P : ℕ) : ℂ) := by exact_mod_cast hq2
     have fn : (f.n : ℤ) = n := rfl
     simp only [hw, fn]
     have := pow_match (DworkFamily.St.qN K P) (prime_norm_pos K P hP) e m β

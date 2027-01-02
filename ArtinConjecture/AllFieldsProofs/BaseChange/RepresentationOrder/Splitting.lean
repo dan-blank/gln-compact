@@ -31,7 +31,7 @@ theorem split_corner {K : Type} [Field K] {N : ℕ} (q p : Fin N) (hqp : q < p) 
   have hP := prod_diag 0 ((List.ofFn f).take q.1) fun z hz => by
     obtain ⟨m, hm, rfl⟩ := List.mem_take_iff_getElem.1 hz
     have hm1 : m < q.1 := by omega
-    have hmN : m < N := by have := q.2; omega
+    have hmN : m < N := by omega
     have hne : (⟨m, hmN⟩ : Fin N) ≠ q := Fin.ne_of_val_ne (by simp; omega)
     have hnp : p ≠ (⟨m, hmN⟩ : Fin N) := Fin.ne_of_val_ne (by simp; omega)
     simp [hf, hne, sub_ne_zero, hx.ne hnp]

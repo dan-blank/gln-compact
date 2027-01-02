@@ -43,7 +43,6 @@ theorem polar_one {f : ℝ → ℝ≥0∞} (hf : Measurable f) :
   simp only [lintegral_const, Measure.restrict_apply MeasurableSet.univ, univ_inter, Real.volume_Ioo]
   rw [← lintegral_const_mul' _ _ (by simp)]
   refine setLIntegral_congr_fun measurableSet_Ioi fun r hr => ?_
-  have hr' : (0 : ℝ) < r := hr
   rw [show Real.pi - -Real.pi = Real.pi * 2 by ring, ENNReal.ofReal_mul Real.pi_pos.le,
     ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ 2)]
   ring

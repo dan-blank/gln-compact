@@ -168,7 +168,6 @@ theorem ex_mono {z C C' y : ℝ} (h : z ≤ C * Real.exp (C * y)) (hy : 0 ≤ y)
   have := le_abs_self C
   have := abs_nonneg C
   have e := Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (show C ≤ C' by linarith) hy)
-  have p := Real.exp_pos (C * y)
   calc z ≤ C' * Real.exp (C * y) := h.trans (by gcongr; linarith)
     _ ≤ _ := by gcongr; linarith
 theorem continuous_continuation_family (hG : ContinuationParameterContinuity) [LocallyCompactSpace Y] {Z Zd a b E : Y → ℂ → ℂ} (hZ : IsMellinFamily Z) (hZd : IsMellinFamily Zd) (ha : IsExponentialTypeFamily a) (hb : IsExponentialTypeFamily b)

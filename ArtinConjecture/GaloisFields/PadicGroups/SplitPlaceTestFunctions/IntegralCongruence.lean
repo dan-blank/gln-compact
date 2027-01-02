@@ -21,7 +21,6 @@ theorem v_det_le {A : Matrix (Fin N) (Fin N) x.K} (h : EntriesValuationLe 1 A) :
 theorem integral_inv_of_valuation_det_eq_one {A : Matrix (Fin N) (Fin N) x.K} (h : EntriesValuationLe 1 A) (hd : Valued.v A.det = 1) : EntriesValuationLe 1 A⁻¹ := by
   intro i j
   rw [Matrix.inv_def, Matrix.smul_apply, smul_eq_mul, map_mul, Matrix.adjugate_apply]
-  have hd0 : A.det ≠ 0 := fun h0 => by rw [h0, map_zero] at hd; exact zero_ne_one hd
   rw [Ring.inverse_eq_inv', map_inv₀, hd, inv_one, one_mul]
   refine v_det_le fun a b => ?_
   rw [Matrix.updateRow_apply]

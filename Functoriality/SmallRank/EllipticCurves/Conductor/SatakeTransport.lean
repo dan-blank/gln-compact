@@ -172,7 +172,6 @@ theorem assemble {l p : ℕ} [Fact l.Prime] [Fact p.Prime] (hl : 2 < l) (hpl : p
   have eC : ∀ a : I ⧸ J, Rc a = Rc0 a.out := fun a => by
     conv_lhs => rw [← QuotientGroup.out_eq' a]
     rfl
-  have eL : ∀ g : I, Rl (g : I ⧸ J) = Rl0 g := fun _ => rfl
   have eL' : ∀ a : I ⧸ J, Rl a = Rl0 a.out := fun a => by
     conv_lhs => rw [← QuotientGroup.out_eq' a]
     rfl

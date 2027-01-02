@@ -36,10 +36,10 @@ theorem integral_zpow_mul_gC_eq_zero (b a c : ℤ) (hc : 0 ≤ c) (h : |b| < a -
   rw [s1, s2, s3]
   simp only [circ_int]
   have hb := abs_lt.1 (lt_of_le_of_lt (le_refl |b|) h)
-  have h1 : b + a - c ≠ 0 := by have := le_abs_self b; have := neg_abs_le b; omega
-  have h2 : b + a + c ≠ 0 := by have := le_abs_self b; have := neg_abs_le b; omega
-  have h3 : b - a - c ≠ 0 := by have := le_abs_self b; have := neg_abs_le b; omega
-  have h4 : b - a + c ≠ 0 := by have := le_abs_self b; have := neg_abs_le b; omega
+  have h1 : b + a - c ≠ 0 := by omega
+  have h2 : b + a + c ≠ 0 := by omega
+  have h3 : b - a - c ≠ 0 := by omega
+  have h4 : b - a + c ≠ 0 := by omega
   simp [h1, h2, h3, h4]
 
 theorem integral_monomial_mul_symplecticCharacter_eq_zero {n : ℕ} (b : Fin n → ℤ) (μ : UnitaryLift.Dom n) (h : ∑ j, |b j| < ∑ i, μ.1 i) :

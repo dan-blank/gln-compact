@@ -44,8 +44,6 @@ theorem dual [FiniteCoverTheory.Linear Z] {S : Spectrum Z} {κ : Measure Z} (E :
   obtain ⟨σ, -, rfl⟩ := id h
   set H : Z → ℝ := fun z => (σ.char 1 - σ.char z).re
   have H0 (z) : 0 ≤ H z := by have := two_mul_sub σ z; exact nonneg_of_mul_nonneg_right (this ▸ by positivity) two_pos
-  have cH : Continuous H := continuous_re.comp (continuous_const.sub σ.continuous_char)
-  have cp : Continuous Z.pos := Z.continuous_pos
   have mD : Measurable fun z => ENNReal.ofReal (Real.exp (-Z.pos z / 2) * H z) := by fun_prop
   have m0 := Z.measurable_pos (measurableSet_singleton 0)
   refine ⟨2 * ∫ g : Z.ker, H g ∂haar Z, (κ.withDensity fun z => .ofReal (Real.exp (-Z.pos z / 2) * H z)).map Z.pos, fun η d c => ?_, ?_⟩

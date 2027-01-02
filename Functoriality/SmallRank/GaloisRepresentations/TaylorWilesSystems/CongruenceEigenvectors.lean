@@ -73,7 +73,6 @@ theorem exists_iwahori_hecke_eigenvector (hFm : TameTaylorWilesSystems.T.FormsFi
     rwa [hb] at this
   let n : Fin (a + 1) → Fin a → ℤ := fun j i => if i ∈ firstS a j then 1 else 0
   have hn : ∀ j, Antitone (n j) := fun j i i' h => by
-    have := Fin.le_def.1 h
     simp only [n, firstS, Finset.mem_filter, Finset.mem_univ, true_and]
     split_ifs <;> omega
   let Uop : Fin (a + 1) → Module.End (Ql l) (Γ → ι → Ql l) := fun j =>

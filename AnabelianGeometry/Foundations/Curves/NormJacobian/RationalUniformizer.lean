@@ -23,8 +23,6 @@ theorem valuation_sub_lt_one_of_restrict_place_eq {t : F} [Algebra.IsIntegral (I
     Q.1.valuation (t - algebraMap k F a) < 1 := by
   set L := IntermediateField.adjoin k ({t} : Set F)
   set X' : L := ⟨t - algebraMap k F a, sub_algebraMap_mem_adjoin t a⟩
-  have hX0 : t - algebraMap k F a ≠ 0 := by
-    intro h0; exact (ne_of_gt (valuation_sub_algebraMap_pos Q ht (a := a))) (by rw [h0, map_zero])
   have hm : algebraMap L F X'⁻¹ ∈ Q.1 ↔ algebraMap L F X'⁻¹ ∈ Q'.1 := by
     rw [← LNormA_mem_res (F' := L) Q, ← LNormA_mem_res (F' := L) Q', h]
   have e : algebraMap L F X'⁻¹ = (t - algebraMap k F a)⁻¹ := by

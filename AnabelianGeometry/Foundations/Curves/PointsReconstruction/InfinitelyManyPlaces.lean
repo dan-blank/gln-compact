@@ -8,10 +8,6 @@ open B
 theorem exists_place_valuation_sub_constant_lt_one {k F : Type} [Field k] [IsAlgClosed k] [Field F] [Algebra k F] {x : F}
     (hx : Transcendental k x) (c : k) :
     ∃ V : HPlace k F, V.1.valuation (x - algebraMap k F c) < 1 := by
-  have hne : x - algebraMap k F c ≠ 0 := by
-    intro h
-    rw [sub_eq_zero] at h
-    exact hx (h ▸ isAlgebraic_algebraMap c)
   have hh : (x - algebraMap k F c)⁻¹ ∉ Set.range (algebraMap k F) := by
     rintro ⟨a, ha⟩
     apply hx

@@ -26,7 +26,6 @@ theorem norm_continuous_addHom_le_of_mem_lat (F : padicRationalSpace p S.h →+ 
       _ = 1 := by rw [inv_pow, inv_mul_cancel₀ (pow_ne_zero _ hp0.ne')]
   rw [map_nsmul, nsmul_eq_mul, norm_mul, Nat.cast_pow, norm_pow, S.norm_p] at h
   simp only [CharP.cast_eq_zero, neg_zero, zpow_zero, one_mul] at h
-  have hq : (0 : ℝ) < ((p : ℝ)⁻¹) ^ n0 := by positivity
   calc ‖F t‖ = (p : ℝ) ^ n0 * (((p : ℝ)⁻¹) ^ n0 * ‖F t‖) := by
         rw [← mul_assoc, inv_pow, mul_inv_cancel₀ (pow_ne_zero _ hp0.ne'), one_mul]
     _ ≤ (p : ℝ) ^ n0 * ∑ i, ‖F (Pi.single i 1)‖ :=

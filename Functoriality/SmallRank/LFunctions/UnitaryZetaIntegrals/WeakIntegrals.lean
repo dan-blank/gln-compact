@@ -844,7 +844,6 @@ theorem unitriangular_toGL_of_mem_parabolicRadical {j : ℕ} (hj : j ≤ n) {u :
   intro p q hqp
   refine h p q ?_
   simp only [Function.comp, wG_wtQ_apply j hj, Equiv.apply_symm_apply]
-  have : (q : ℕ) ≤ p := hqp
   split_ifs <;> omega
 theorem dG_eq_zero_of_mem_UQ {j : ℕ} (hj : j ≤ n) {u : LocalOddUnitary n v} (hu : u ∈ UQ n j (SemilocalCompletion v)) : dG w u = 0 :=
   detValuation_eq_of_norm_det₂ (by rw [(unitriangular_toGL_of_mem_parabolicRadical hj hu).det]; simp)

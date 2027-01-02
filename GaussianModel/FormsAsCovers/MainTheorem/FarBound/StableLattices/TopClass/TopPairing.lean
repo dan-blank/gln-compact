@@ -67,8 +67,7 @@ theorem exists_le : ∃ m : ℕ, x.g.1 ≤ ⌈a⌉₊ • b.z + m • (T.core σ
   obtain ⟨m, l⟩ := x.le
   simp only [fun i => (x.pencil i).poles] at l
   refine ⟨⌈(m + N * (Fintype.card ι * t) : ℝ)⌉₊, ?_⟩
-  have := le_sup_right.trans b.eq.le; have := negPart_nonneg (T.core σ.ord (W.depth n))
-  grw [l, T.walls_le f x.pos.1 x.m (W.depth n), ← Nat.cast_smul_eq_nsmul ℝ ⌈a⌉₊, ← Nat.cast_smul_eq_nsmul ℝ ⌈(_ + _ : ℝ)⌉₊, ← Nat.le_ceil, ← Nat.le_ceil]
+  have := le_sup_right.trans b.eq.le; grw [l, T.walls_le f x.pos.1 x.m (W.depth n), ← Nat.cast_smul_eq_nsmul ℝ ⌈a⌉₊, ← Nat.cast_smul_eq_nsmul ℝ ⌈(_ + _ : ℝ)⌉₊, ← Nat.le_ceil, ← Nat.le_ceil]
   exact le_of_eq (by module)
 
 include h cuts in

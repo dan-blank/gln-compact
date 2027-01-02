@@ -87,7 +87,6 @@ theorem adY_commutator (B : PB sg ν κ) {a b c d : ι} (h : sg a = sg b) (h' : 
   have s1 : ∀ j, X * B.Y j - B.Y j * X = ∑ i, adY B a b i j • B.Y i := commutator_single_eq_sum_adY B h
   have s2 : ∀ j, X' * B.Y j - B.Y j * X' = ∑ i, adY B c d i j • B.Y i := commutator_single_eq_sum_adY B h'
   have e : X * X' - X' * X = (if b = c then single a d 1 else 0) - (if d = a then single c b 1 else 0) := by
-    have f' : c = b ↔ b = c := eq_comm
     by_cases f : b = c <;> by_cases g : d = a <;> simp [X, X', f, g, Matrix.single_mul_single_same, Matrix.single_mul_single_of_ne]
   refine ad_uniq B (X := X * X' - X' * X) (fun j => ?_) (fun j => ?_)
   · have t : (X * X' - X' * X) * B.Y j - B.Y j * (X * X' - X' * X) =
@@ -203,7 +202,6 @@ theorem xi_single_commutator (w : Coef δ lam) (a b c d : ι) :
     w.ξ (single a b 1) * w.ξ (single c d 1) - w.ξ (single c d 1) * w.ξ (single a b 1) =
       (if b = c then w.ξ (single a d 1) else 0) - (if d = a then w.ξ (single c b 1) else 0) := by
   rw [← w.br]
-  have f' : c = b ↔ b = c := eq_comm
   by_cases f : b = c <;> by_cases g : d = a <;>
     simp [f, g, Matrix.single_mul_single_same, Matrix.single_mul_single_of_ne]
 theorem exteriorTensorActionMatrix_commutator (B : PB sg ν κ) (w : Coef δ lam) {a b c d : ι} (h : sg a = sg b) (h' : sg c = sg d) :
@@ -563,9 +561,8 @@ theorem wt_step (hE : GlRelations E) {x : ι → ℝ} {u : W} (hu : Wt E x u) {a
     · subst g
       simp [f]
       rw [add_smul, Complex.coe_smul, neg_smul, one_smul, add_comm]
-    · have f' : a ≠ c := fun h => f h.symm
-      have g' : b ≠ c := fun h => g h.symm
-      simp [f, g, f', g']
+    · have g' : b ≠ c := fun h => g h.symm
+      simp [f, g, g']
 theorem weights_finite (E : ι → ι → End ℂ W) : {z : ι → ℝ | ∃ u : W, u ≠ 0 ∧ Wt E z u}.Finite := by
   refine (Set.Finite.pi (t := fun a => {t : ℝ | (E a a).HasEigenvalue (t : ℂ)}) fun a => ?_).subset fun z ⟨u, u0, hu⟩ => ?_
   · exact (Module.End.finite_hasEigenvalue (E a a)).preimage Complex.ofReal_injective.injOn
@@ -796,7 +793,6 @@ theorem rho_gap {T : ι → ℝ} {a b : ι} (h : T b < T a) : 0 < rho T a - rho 
   simp only [rho]
   have c' : (rk T b : ℝ) + 1 ≤ rk T a := by exact_mod_cast c
   have d' : (rk T a : ℝ) ≤ Fintype.card ι := by exact_mod_cast d.le
-  have e' : (0 : ℝ) ≤ rk T b := by positivity
   constructor <;> linarith
 end UnitaryBaseChange.CoefficientHighestWeights
 end
@@ -1092,8 +1088,6 @@ def UnitaryModuleOperator (M : UnitaryGKModule sg V) (a b : ι) : End ℂ V := M
 theorem gl_ME (M : UnitaryGKModule sg V) : GlRelations (UnitaryModuleOperator M) := fun a b c d => by
   simp only [UnitaryModuleOperator]
   rw [← M.br]
-  have f' : d = a ↔ d = a := Iff.rfl
-  have g' : c = b ↔ b = c := eq_comm
   by_cases f : b = c <;> by_cases g : d = a <;>
     simp [f, g, Matrix.single_mul_single_same, Matrix.single_mul_single_of_ne]
 theorem casimir_eigenvalue_le (M : UnitaryGKModule sg V) {v : V} (v0 : v ≠ 0) {r : ι → ℝ} (hr : Function.Injective r) {ν' : ι → ℝ}
@@ -1251,7 +1245,6 @@ theorem core {sg : ι → Bool} {T r x ww z l : ι → ℝ} {S : Finset (ι × �
     (hk : c0 + (Fintype.card ι : ℝ) * Wb ^ 2 + 4 * (Fintype.card ι : ℝ) ^ 2 * Wb + (Fintype.card ι : ℝ) < k) :
     S = Pn sg T := by
   set N := (Fintype.card ι : ℝ) with hN
-  have N0 : 0 ≤ N := by positivity
   have i1 := casimir_inequality_rearranged hT hr hx hC hW0 hW
   have hxw : ∑ a, x a * ww a = ∑ q ∈ S, (x q.1 - x q.2) := by simp only [hw]; exact sum_mul_sum_roots_eq_sum_sub x S
   set g : ι × ι → ℝ := fun q => x q.1 - x q.2 with hg
@@ -1290,7 +1283,6 @@ theorem core {sg : ι → Bool} {T r x ww z l : ι → ℝ} {S : Finset (ι × �
   ·
     subst e
     have lx : ∀ a, l a = y a := hl
-    have sq : Λ = ∑ a, y a ^ 2 := by rw [← hsq]; exact Finset.sum_congr rfl fun a _ => by rw [lx]
     have gk : ∀ a b, T b < T a → k - N ≤ x a - x b := fun a b h => by
       have := hgap a b h
       rw [lx, lx] at this
@@ -1313,7 +1305,6 @@ theorem core {sg : ι → Bool} {T r x ww z l : ι → ℝ} {S : Finset (ι × �
         have := gk _ _ (swp q hq)
         simp only [hg] at *
         linarith
-    simp only [hy] at sq
     nlinarith
   · simp only [hy] at *
     linarith
@@ -1407,7 +1398,6 @@ theorem stV : StV := by
   by_contra hcp
   obtain ⟨a0, e, hlam⟩ := hAP
   set Nr := (Fintype.card ι : ℝ) with hNr
-  have N0 : 0 ≤ Nr := by positivity
   have hkR : Nr ^ 5 + 4 * Nr ^ 4 + Nr ^ 3 + Nr + 1 ≤ (k : ℝ) := by
     have : ((N ^ 5 + 4 * N ^ 4 + N ^ 3 + N + 1 : ℕ) : ℝ) ≤ k := by exact_mod_cast hk
     rw [hNr, hN]; push_cast at this; exact this
@@ -1436,10 +1426,8 @@ theorem stV : StV := by
     obtain ⟨j, hj⟩ := harr b
     have ei : l a = lr i := by rw [lamr] at hi; exact_mod_cast hi
     have ej : l b = lr j := by rw [lamr] at hj; exact_mod_cast hj
-    have pos : 0 < l a - l b := by simp only [hl]; linarith
-    rw [ei, ej] at pos ⊢
-    simp only [hlr] at pos ⊢
-    have p2 : (0 : ℝ) < k * (((e i : ℕ) : ℝ) - ((e j : ℕ) : ℝ)) := by linarith
+    rw [ei, ej]
+    simp only [hlr]
     have p3 : (0 : ℝ) < ((e i : ℕ) : ℝ) - ((e j : ℕ) : ℝ) := by
       by_contra c
       have := mul_nonpos_of_nonneg_of_nonpos (show (0 : ℝ) ≤ k by linarith) (not_lt.1 c)
@@ -1457,10 +1445,6 @@ theorem stV : StV := by
       have : (1 : ℝ) ≤ Nr := by rw [hNr]; exact_mod_cast h1
       have : 0 ≤ Nr ^ 2 - 1 := by nlinarith
       positivity
-  have c0u : c0 ≤ Nr ^ 3 := by
-    have : 0 ≤ Nr ^ 3 := by positivity
-    simp only [hc0]
-    nlinarith
   have hC : CasimirOperator₂ (UnitaryModuleOperator M) v = ((∑ i, lr i ^ 2 - c0 : ℝ) : ℂ) • v := by
     have e1 : CasimirOperator₂ (UnitaryModuleOperator M) v = UnitaryWhittaker.pp lam 2 • v := casimir_ME_eq_smul_of_trace_sq M v (hM v 2 (Set.mem_insert_of_mem _ rfl))
     rw [e1, pp_two_eq_sum_sq_sub lamr]

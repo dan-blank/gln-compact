@@ -1018,7 +1018,6 @@ theorem hensel (h : LF F q ϖ) {w : E} (hw : w ∈ IntegralClosureLattice F E) :
   have hO := isLattice_integralClosureLattice (E := E) h
   haveI : ProperSpace F := h.proper
   obtain ⟨n₀, e, k, he, -⟩ := nf h hO hO
-  have h0 := npos h
   let y : ℕ → E := fun n => Nat.rec 0 (fun _ p => ϖ • w - p ^ 2) n
   have hy0 : y 0 = 0 := rfl
   have hys : ∀ n, y (n + 1) = ϖ • w - y n ^ 2 := fun n => rfl
@@ -1309,7 +1308,6 @@ theorem disc_unit (h : LF F q ϖ) (hq : IsUnramifiedQuadratic F a b) : ‖b ^ 2 
         nlinarith [norm_nonneg (2 : F), norm_nonneg y, norm_nonneg (x - y), mul_le_one₀ hy (norm_nonneg _) hxy]
       rw [norm_pow] at this
       by_contra hc
-      have h1 : 1 ≤ ‖x - y‖ := not_lt.1 hc
       nlinarith
     choose! f hfs hfl using fun x : F => hc x
     have hmaps : ∀ x ∈ s, ‖x ^ 2‖ ≤ 1 := fun x hx => by

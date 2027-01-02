@@ -164,7 +164,6 @@ theorem evalRestrictedAtPoint_bser {y : PositiveRootVariables L S → Restricted
     (hy : IsChart L s S ϖ γ c c' y) (p : Pt L s S) (hp : p.1 = c) (e : S) :
     (evalRestrictedAtPoint (ϖ := ϖ) p).mapMatrix (conjugatedSeriesMatrix y γ c c' e) = (algebraMap O B).mapMatrix (integralLowerFactor γ p e) := by
   have hc : (ptAct γ p).1 = c' := (hy p hp).1
-  have hN : IsUni ((L.τ e).mapMatrix c'.rep) := uni_map' (L.τ e) (Cos.rep_uni _)
   have hYu : IsUni (unipotentSeriesMatrix (s := s) y e) := isUni_umat _ _ _
   rw [conjugatedSeriesMatrix, map_mul, map_mul, map_inv_uni _ hYu, ev_unipotentSeries hy p hp, eval_unipotentSeriesMatrix_idc, evalRestrictedAtPoint_map_integralMatrix,
     ← map_inv_uni _ (isUni_umat _ _ _), integralLowerFactor, mCst, hc, hp]
@@ -812,7 +811,6 @@ theorem rootWeight_rev (e : S) {a c : Fin L.m} (hac : a < c) (q : S × Fin L.m) 
 theorem kap_diag (e : S) {a c : Fin L.m} (hac : a < c) (U : S × Fin L.m → Oˣ) :
     ((kapPow (A := B) fun q : S × Fin L.m => rtW L S (e, ⟨(a, c), hac⟩) q.1 q.2.rev) U : B) *
       algebraMap O B (U (e, c)) = algebraMap O B (U (e, a)) := by
-  have hne : (e, a) ≠ (e, c) := fun h => (ne_of_lt hac) (Prod.mk.inj h).2
   have key : (kapPow (A := B) fun q : S × Fin L.m => rtW L S (e, ⟨(a, c), hac⟩) q.1 q.2.rev) U *
       Units.map (algebraMap O B).toMonoidHom (U (e, c)) = Units.map (algebraMap O B).toMonoidHom (U (e, a)) := by
     simp only [kapPow, MonoidHom.coe_mk, OneHom.coe_mk, rootWeight_rev e hac]

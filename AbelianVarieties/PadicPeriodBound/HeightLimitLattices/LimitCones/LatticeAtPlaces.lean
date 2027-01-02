@@ -39,7 +39,6 @@ theorem nonempty_limitLatticeAtPlaces (h : Head) (X : LimitLatticeCrossStatement
     (Scale.HasNegligibleMargin.mu S.adm C₀) (.of_forall fun j => ⟨W.dense j, fun x hx => ⟨hx, by
       have e := (FL (T.L j)).even _ (S.σ j) (W.e j x) _ (S.places j) (S.s.r_pos j).le hx (stable W j x)
       have e' : S.s.r j * S.s.w j * val x = S.s.r j * (2 * card (S.P j) / card (B (T.L j))) * lg (W.e j x) := by
-        obtain ⟨a, b⟩ := Wb.card_pos T j
         rw [W.val_e, S.w_eq]
         simp only [card_prod, card_bool]
         push_cast

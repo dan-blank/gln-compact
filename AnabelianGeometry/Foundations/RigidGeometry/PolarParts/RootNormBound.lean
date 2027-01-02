@@ -84,7 +84,6 @@ theorem norm_pow_le_of_reciprocal_root {S : Type} [NormedField S] [IsUltrametric
     rw [show y ^ M = y ^ (M - (k + 1)) * y ^ (k + 1) by rw [← pow_add]; congr 1; omega]
     have hw : y⁻¹ ^ (k + 1) * y ^ (k + 1) = 1 := by rw [← mul_pow, inv_mul_cancel₀ hy, one_pow]
     linear_combination (-(a k * y ^ (M - (k + 1)))) * hw
-  have hyp : 0 < ‖y‖ := norm_pos_iff.2 hy
   have hlt : ∀ k ∈ Finset.range M, ‖a k * y ^ (M - (k + 1))‖ < ‖y ^ M‖ := by
     intro k hk
     rw [norm_mul, norm_pow, norm_pow]

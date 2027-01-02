@@ -333,7 +333,6 @@ theorem exists_weakBaseChange_tower (hL : UnitaryTraceFormula.PlaceSplittingProp
     (A : AtWeak ι π r) (dis : LinearlyDisjointFromGalois K K₁ X) (hX : ∀ x ∈ Gal K, x ∈ Gal X → (gen r x).val.trace ≠ 0) :
     ∃ (_ : NumberField K₁) (_ : IsCMField K₁) (h : K ≤ K₁) (π₁ : Cusp K₁ (Fin n)), π₁.Unitary ∧
       AutomorphicTensorProduct.WBC h {AutomorphicTensorProduct.cf π hn} {AutomorphicTensorProduct.cf π₁ hn} ∧ AtWeak ι π₁ r := by
-  have lK1 := (ke.fieldTower_isUnramifiedCMField_and_le t hK).2
   have key : ∀ c, FieldTower₃ K c → Gal K₁ ≤ Gal c → ∃ (_ : NumberField c) (_ : IsCMField c) (h : K ≤ c)
       (π₂ : Cusp c (Fin n)), π₂.Unitary ∧ AutomorphicTensorProduct.WBC h {AutomorphicTensorProduct.cf π hn} {AutomorphicTensorProduct.cf π₂ hn} ∧ AtWeak ι π₂ r := by
     intro c tc

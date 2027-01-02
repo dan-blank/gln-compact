@@ -108,8 +108,6 @@ theorem schwarzPick_halfPlane {f : ℂ → ℂ} {c : ℝ} (hf : DifferentiableOn
     simp [G, this, hpe]
   have hsq := sqDiff c u w
   have hpos : 0 < 4 * (u.im - c) * (w.im - c) := by
-    have := sub_pos.2 hu
-    have := sub_pos.2 hw
     positivity
   have hlt : ‖u - w‖ < ‖u - reflectHorizontal c w‖ := by
     apply lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _)
@@ -148,8 +146,6 @@ theorem schwarzPick_halfPlane_bound {f : ℂ → ℂ} {c : ℝ} (hf : Differenti
   have hS := schwarzPick_halfPlane hf hp hw hu
   obtain ⟨y, hy⟩ : ∃ y, y = u.im - c := ⟨_, rfl⟩
   obtain ⟨y₀, hy₀⟩ : ∃ y₀, y₀ = w.im - c := ⟨_, rfl⟩
-  have hy1 : 1 ≤ y₀ := by linarith
-  have hyy : y₀ ≤ y := by linarith
   have hR := hp u hu
   have hP := hp w hw
   obtain ⟨F, hF⟩ : ∃ F, F = f u := ⟨_, rfl⟩
@@ -201,7 +197,6 @@ theorem schwarzPick_halfPlane_bound {f : ℂ → ℂ} {c : ℝ} (hf : Differenti
         _ ≤ ‖F + (starRingEnd ℂ) p‖ + ‖(starRingEnd ℂ) p‖ := norm_sub_le _ _
         _ = B + ‖p‖ := by rw [hBd, Complex.norm_conj]
     have h8 := Complex.re_le_norm p
-    have hy1' : 1 ≤ y := by linarith
     nlinarith [norm_nonneg p]
 end UniformisedCompactification.SchwarzPickHalfPlane
 end
@@ -399,7 +394,6 @@ theorem majorant_norm_two_sided_bound (ζ : ComplexMatrixTwo₂) (L : ℝ) (hL :
   obtain ⟨b, hb⟩ : ∃ b, b = v ∘ Sum.inr := ⟨_, rfl⟩
   rw [← ha] at hp hm
   rw [← hb] at hp hm hs
-  have hL0 : 0 < L := by linarith
   have hav : ‖a‖ ≤ ‖v‖ := (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun i => by
     rw [ha]; exact norm_le_pi_norm v _
   have hbv : ‖b‖ ≤ ‖v‖ := (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun i => by
@@ -449,9 +443,6 @@ theorem majorant_norm_two_sided_bound (ζ : ComplexMatrixTwo₂) (L : ℝ) (hL :
     have hb1 := hq (b + p)
     rw [← hq₁] at hb1
     rw [← hq₂] at hp1
-    have hq1n : 0 ≤ q₁ := (mul_nonneg_iff_of_pos_left hL0).1 ((sq_nonneg _).trans hb1)
-    have hq2n : 0 ≤ q₂ := (mul_nonneg_iff_of_pos_left hL0).1 ((sq_nonneg _).trans hp1)
-    have hM0 : 0 ≤ M := by linarith
     have hbb : ‖b‖ ≤ ‖b + p‖ + ‖p‖ := by
       have e : b = (b + p) - p := by abel
       calc ‖b‖ = ‖(b + p) - p‖ := by rw [← e]
@@ -477,7 +468,6 @@ theorem majorant_norm_two_sided_bound (ζ : ComplexMatrixTwo₂) (L : ℝ) (hL :
       have : L ≤ L ^ 3 := le_self_pow₀ hL (by norm_num)
       nlinarith
     have ha3 : ‖a‖ ^ 2 ≤ 76 * L ^ 3 * M := by
-      have : 0 ≤ L ^ 3 * M := by positivity
       nlinarith
     have hv : ‖v‖ ≤ max ‖a‖ ‖b‖ := by
       refine (pi_norm_le_iff_of_nonneg (by positivity)).2 ?_
@@ -779,7 +769,6 @@ theorem placeCmp {Z : ℂ → Matrix RankFourIndex (Fin 2) ℂ} {c : ℝ}
   · exact one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le hD1 hD1) hy₃
   obtain ⟨y, hy⟩ : ∃ y, y = u.im - c := ⟨_, rfl⟩
   have hy1 : 1 ≤ y := by linarith
-  have hy3 : 1 ≤ y ^ 3 := one_le_pow₀ hy1
   obtain ⟨a1, a2⟩ := hD u h2 h3 v
   obtain ⟨b1, b2⟩ := hD w le_rfl (by simp) v
   rw [← hy] at a1 a2 ⊢
@@ -825,7 +814,6 @@ theorem majorant_polynomial_along_disc (F : Type) [Field F] [NumberField F] [IsC
   refine ⟨∏ pl, E pl, hC, fun u h2 h3 v => ?_⟩
   obtain ⟨y, hy⟩ : ∃ y, y = u.im - c := ⟨_, rfl⟩
   have hy1 : 1 ≤ y := by linarith
-  have hy0 : 0 < y := by linarith
   have key : ∀ m m₀ : InfinitePlace F → ℝ, (∀ pl, 0 ≤ m pl) →
       (∀ pl, m pl ≤ E pl * y ^ 3 * m₀ pl) →
       ∏ pl, m pl ≤ (∏ pl, E pl) * y ^ (3 * Fintype.card (InfinitePlace F)) * ∏ pl, m₀ pl := by

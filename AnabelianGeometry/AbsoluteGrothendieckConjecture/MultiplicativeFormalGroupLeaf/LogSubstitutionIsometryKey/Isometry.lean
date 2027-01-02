@@ -187,7 +187,6 @@ theorem gaussNorm_scaledLog_substSum_eq_iSup {p : ℕ} (hp : p.Prime) (hp3 : 3 �
       (gauss_lead hp hpK n).le (f i) hM0 (hfM i) (Finsupp.single 0 m)
     rw [Finsupp.single_eq_same] at h1
     exact h1.trans (mul_le_mul_of_nonneg_left (gauss_err hp hp3 hpK n) hM0)
-  have hDbdd := hasGauss_of_term hNorm_shift_J_mul_le
   have hnDterm : ∀ m, ‖coeff (Finsupp.single (0 : Fin 1) m) (-D)‖ * levelRadius p n ^ m ≤
       M * contractionBound p := by
     intro m; rw [map_neg, norm_neg]; exact hNorm_shift_J_mul_le m

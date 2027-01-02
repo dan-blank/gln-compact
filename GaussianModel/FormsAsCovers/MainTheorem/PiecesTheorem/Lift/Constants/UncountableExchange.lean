@@ -130,7 +130,7 @@ theorem oddRelocation_mul_eq_mul_od {x w : K} (l : Lies (range odd ∪ even '' S
     rintro _ (⟨t, rfl⟩ | ⟨t, m, rfl⟩); simp [-map_mul, -map_inv]
     obtain ⟨t, rfl⟩ := g.surjective t
     by_cases r : t ∈ R
-    · have := keep t r; have := (mem_image_of_mem h (sub r)); simp_all [-map_mul, -map_inv, oddSiteEmbedding_even]
+    · have := (mem_image_of_mem h (sub r)); simp_all [-map_mul, -map_inv, oddSiteEmbedding_even]
     have n : t ∉ S := fun n => (fix t ⟨n, r⟩ ▸ m : t ∈ R ∪ T).elim r (Set.disjoint_left.1 d n)
     simp [-map_mul, -map_inv, oddSiteEmbedding_even, r, n]
   rw [same] at this

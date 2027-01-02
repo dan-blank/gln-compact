@@ -276,7 +276,6 @@ theorem removalDataOf_holds : RemovalDataOf := by
     rw [← hg_def, ← hX_def, hΛ_def]
     nlinarith [mul_le_mul_of_nonneg_right hn6 hgX, mul_nonneg (Nat.cast_nonneg n) hgX]
   have hH2 : 2 * Λ ≤ liftSize F n K := by
-    have : 0 ≤ Λ := by positivity
     nlinarith
   have hT : ((2 * g + 3 : ℕ) : ℝ) ≤ flagLoss F n := by
     unfold flagLoss

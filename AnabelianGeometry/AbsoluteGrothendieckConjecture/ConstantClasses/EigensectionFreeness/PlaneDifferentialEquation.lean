@@ -83,8 +83,6 @@ theorem norm_mul_lt_expConvergenceRadius_of_converges (hpK : ‖(p : K)‖ = (p 
   have h1 := hT.comp hinj.tendsto_cofinite
   rw [Nat.cofinite_eq_atTop] at h1
   apply fr_exp_div hpK hr.le
-  have hcj : 0 < ‖PowerSeries.coeff j c‖ := norm_pos_iff.2 hj
-  have hρj : 0 < ρ ^ j := pow_pos hρ j
   have h2 := h1.div_const (‖PowerSeries.coeff j c‖ * r * ρ ^ j)
   rw [zero_div] at h2
   refine h2.congr (fun i => ?_)

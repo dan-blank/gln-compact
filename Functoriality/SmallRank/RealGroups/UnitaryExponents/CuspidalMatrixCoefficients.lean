@@ -139,7 +139,6 @@ theorem l2_eq {μ μ₁ : Measure (G1 K (Fin n))} {D D₁} (a : μ.IsHaarMeasure
     ∃ c : ℂ, ∀ φ ∈ π.1, ∀ φ' ∈ π.1, ∫ y in D, φ y.1 * conj (φ' y.1) ∂μ = c * ∫ y in D₁, φ y.1 * conj (φ' y.1) ∂μ₁ := by
   have e := Measure.isMulLeftInvariant_eq_smul μ μ₁
   generalize Measure.haarScalarFactor μ μ₁ = c at e
-  have c0 : c ≠ 0 := by rintro rfl; exact NeZero.ne μ (by simpa using e)
   refine ⟨(c : ℝ), fun φ p φ' q => ?_⟩
   have h2 : IsFundamentalDomain (Γ1 K (Fin n)) D₁ μ := h1.mono (e ▸ Measure.smul_absolutelyContinuous)
   rw [hD.setIntegral_eq h2 fun γ x => by

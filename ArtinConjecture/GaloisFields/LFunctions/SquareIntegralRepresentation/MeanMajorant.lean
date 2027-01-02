@@ -53,10 +53,8 @@ theorem b1_decay (hn : ∀ p : B.P, 2 ≤ nm p) (hι : 0 ≤ W.ι i) (hϑ : 0 �
   have h3 := rpow_le_one' hn p (x := -(y' + W.ι i)) (by linarith)
   have h4 : (nm p : ℝ) ^ (-c.ϑ) ≤ (nm p : ℝ) ^ (-c.ϑ / 2) :=
     Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast le_trans one_le_two (hn p)) (by linarith)
-  have h5 : 0 ≤ (nm p : ℝ) ^ (-(y' + W.ι i)) := by positivity
   have h6 := majorant_nonneg₅ W ψ p
   have h7 := majorant_nonneg₅ W ψ (bar p)
-  have h8 : 0 ≤ (nm p : ℝ) ^ (-c.ϑ) := by positivity
   have : (PlaceDataMajorant W ψ p + PlaceDataMajorant W ψ (bar p)) * (nm p : ℝ) ^ (-(y' + W.ι i)) ≤ 2 * K * (nm p : ℝ) ^ (-c.ϑ / 2) := by
     calc (PlaceDataMajorant W ψ p + PlaceDataMajorant W ψ (bar p)) * (nm p : ℝ) ^ (-(y' + W.ι i)) ≤ (PlaceDataMajorant W ψ p + PlaceDataMajorant W ψ (bar p)) * 1 :=
           mul_le_mul_of_nonneg_left h3 (by linarith)

@@ -82,7 +82,7 @@ theorem map_pairs {K : Lin} {μ : Type} [Finite μ] (X : K.Sub κ) (Y : K.Sub μ
     (X.prod Y ⊓ ker (f.comp .fst - g.comp .snd)).map (f.comp .fst) = X.map f ⊓ Y.map g := by
   ext z; constructor
   · rintro ⟨x, ⟨a, b⟩, rfl⟩
-    exact ⟨⟨_, (mem_prod.1 a).1, by simp⟩, ⟨_, (mem_prod.1 a).2, by have := mem_comap.1 b; simp_all [sub_eq_zero]⟩⟩
+    exact ⟨⟨_, (mem_prod.1 a).1, by simp⟩, ⟨_, (mem_prod.1 a).2, by simp_all [sub_eq_zero]⟩⟩
   · rintro ⟨⟨x, a, rfl⟩, y, b, e⟩
     exact mem_map.2 ⟨Sum.elim x y, mem_inf.2 ⟨mem_prod.2 ⟨a, b⟩, by simp [e]⟩, by simp⟩
 

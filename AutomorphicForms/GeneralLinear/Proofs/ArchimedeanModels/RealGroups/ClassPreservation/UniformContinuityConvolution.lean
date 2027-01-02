@@ -46,7 +46,6 @@ theorem U1 (i : ι) : IsUniformlyContinuousAlongPlace A i (cJ μ A i b w) := by
 theorem U2 {i j : ι} (hij : i ≠ j) (h : IsUniformlyContinuousAlongPlace A i w) : IsUniformlyContinuousAlongPlace A i (cJ μ A j b w) := by
   intro ε hε
   have hI : Integrable b ν := hb.integrable_of_hasCompactSupport hs
-  have c0 : 0 ≤ ∫ h, ‖b h‖ ∂ν := integral_nonneg fun _ => norm_nonneg _
   filter_upwards [h (ε / ((∫ h, ‖b h‖ ∂ν) + 1)) (by positivity)] with y hy g
   rw [cJn hν, cJn hν, ← integral_sub (int_par ν hI (K := fun h => w (g * jA A i y * jA A j h)) (hw.comp (continuous_const.mul (continuous_place_embedding A j))) fun _ => hC _)
     (int_par ν hI (K := fun h => w (g * jA A j h)) (hw.comp (continuous_const.mul (continuous_place_embedding A j))) fun _ => hC _)]

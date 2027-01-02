@@ -48,8 +48,7 @@ theorem sup_inf (x : P₁.Has X) : (X ⊔ P₂.bot) ⊓ P.top = X ⊓ P₂.top �
   order
 
 theorem induced_eq (x : P₁.Has X) : X ⊓ P.top ⊔ P.bot = X ⊓ P₂.top ⊔ P.bot := by
-  have := p.sup_inf x; have := p.top_eq (ι := ι); have := x.3
-  exact le_antisymm (sup_le (le_trans (inf_le_inf_right _ le_sup_left) (p.sup_inf x).le) le_sup_right) (by order)
+  have := p.sup_inf x; exact le_antisymm (sup_le (le_trans (inf_le_inf_right _ le_sup_left) (p.sup_inf x).le) le_sup_right) (by order)
 
 theorem induced_inf (x : P₁.Has X) (y : P₂.Has X') : (X ⊓ P.top ⊔ P.bot) ⊓ (X' ⊓ P.top ⊔ P.bot) = X ⊓ X' ⊔ P.bot := by
   have b := p.le_bot (ι := ι) le_rfl le_rfl

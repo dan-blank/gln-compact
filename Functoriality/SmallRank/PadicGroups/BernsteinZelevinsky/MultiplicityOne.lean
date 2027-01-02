@@ -323,7 +323,6 @@ end
 variable {x : WeilDeligneTheory.Pt} {n : ℕ}
 def two (c : Fin n) (h : 1 ≤ (c : ℕ)) : Blocks n :=
   ⟨2, fun a => if (a : ℕ) < c then 0 else 1, fun a b l => by
-    have : (a : ℕ) ≤ b := l
     simp only; split_ifs <;> first | rfl | omega | simp, fun i => by
     fin_cases i
     exacts [⟨⟨0, c.pos⟩, if_pos h⟩, ⟨c, if_neg (lt_irrefl _)⟩]⟩

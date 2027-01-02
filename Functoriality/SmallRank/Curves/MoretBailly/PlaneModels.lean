@@ -245,7 +245,6 @@ theorem lt_move {a a' : Fb} (p : PlaceOverPoint₂ a) (p' : PlaceOverPoint₂ a'
   by_cases h0 : w = 0
   · rw [h0, map_zero, map_zero]; exact zero_lt_one
   have hgw : g w ∈ p'.O := (h w).2 hw
-  have hg0 : g w ≠ 0 := by simpa using h0
   by_contra hc
   have h1 : p'.O.valuation (g w) = 1 :=
     le_antisymm ((ValuationSubring.valuation_le_one_iff _ _).2 hgw) (not_lt.1 hc)

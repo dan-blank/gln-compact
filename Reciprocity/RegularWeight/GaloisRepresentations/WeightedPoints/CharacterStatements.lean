@@ -786,7 +786,6 @@ theorem residuallySeparatedRoots_holds : ResiduallySeparatedRoots := by
   have hk : D.cx * (V.Q.φ i)⁻¹⁻¹ * D.cx ∈ Gal L := A.conj.2 _ (inv_mem hh)
   have hom := D.rep.1
   have hsep := (V.sep i).2.1
-  have hθ₁ := CharpolyEvaluationScaling.norm_unit (D.θ (V.Q.φ i)⁻¹)
   have hθ₂ := CharpolyEvaluationScaling.norm_unit (D.θ (D.cx * (V.Q.φ i)⁻¹ * D.cx))
   have hθ₁0 := ResidualRootSeparation.unit_ne (D.θ (V.Q.φ i)⁻¹)
   have hθ₂0 := ResidualRootSeparation.unit_ne (D.θ (D.cx * (V.Q.φ i)⁻¹ * D.cx))

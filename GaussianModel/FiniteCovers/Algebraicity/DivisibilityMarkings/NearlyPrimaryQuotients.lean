@@ -54,7 +54,6 @@ theorem Theory.primary_of_leg (T : Theory I X) {D : Div I X} {Q w w' u u' ξ δ 
   have l := I.large_logU.mono hL
   have q : Q.Large := let ⟨p, k⟩ := D.s.exists_mem; (h.large p k).mono (h.below p k)
   have w₀ := (pow_pos q.pos _).trans_le hw
-  have μ₀ := (T.corank_nonneg ..).trans hμ
   refine ⟨μ, le_rfl, (eventually_gt_atTop w).mono fun W hW => ?_⟩
   have W₀ := w₀.trans hW
   have r : 0 < (W - w) / (w / 2) := div_pos (sub_pos.2 hW) (half_pos w₀)

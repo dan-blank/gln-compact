@@ -41,8 +41,6 @@ theorem exists_admissibleNormRadius_ge {t : ℝ} (ht : t < 1) : ∃ r ∈ admiss
   have hlt : ∀ m : ℕ, ∃ a : ℂ_[p], ‖a‖ ^ (m + 1) = (p : ℝ)⁻¹ := fun m => by
     obtain ⟨a, ha⟩ := IsAlgClosed.exists_pow_nat_eq (p : ℂ_[p]) (Nat.succ_pos m)
     exact ⟨a, by rw [← norm_pow, ha, hn]⟩
-  have hq : Tendsto (fun u : ℝ => (p : ℝ) ^ u) (𝓝 0) (𝓝 1) := by
-    simpa using (Real.continuousAt_const_rpow (a := (p : ℝ)) (b := 0) (by positivity)).tendsto
   obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one (show (0 : ℝ) < (p : ℝ)⁻¹ by positivity) h1
   obtain ⟨a, ha⟩ := hlt m
   have h2 : t' ^ (m + 1) < ‖a‖ ^ (m + 1) := by

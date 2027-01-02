@@ -91,7 +91,6 @@ theorem tw_inj {n} (hn : 0 < n) (π : Cusp k (Fin n)) {t t' : ℝ} (h : π.twAbs
   rw [twAbs_add, show (t * I + ((t' - t : ℝ) : ℂ) * I) = t' * I by push_cast; ring, ← h] at h2
   have := (π.twAbs (t * I)).cen_unique hs h2
   have d := (dK_pos (K := k)).ne'
-  have hn' : (n : ℂ) ≠ 0 := by exact_mod_cast hn.ne'
   have hd : t' - t = 0 := by
     simpa [d, hn.ne', sub_eq_zero] using this
   linarith

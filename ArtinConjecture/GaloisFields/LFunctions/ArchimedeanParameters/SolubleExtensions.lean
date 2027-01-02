@@ -145,8 +145,6 @@ theorem same_sol (hM : ArtinGalois.LocalGlobalCompatibilityInputs.Main) (hsmo : 
   have hid : ∀ x : F, algebraMap F F x = x := fun _ => rfl
   rw [ArtinGaloisProofs.BaseChangeFibres.res_self hid] at hAE
   intro φ X hφ hX w hw hv
-  have e' : w.comap (algebraMap F F) = w := by
-    rw [show algebraMap F F = RingHom.id F from RingHom.ext hid]; exact InfinitePlace.comap_id w
   rw [same_ae hM hsmo hL hA'.2 hA.2 hAE hX hφ]
   congr 2
 

@@ -57,10 +57,8 @@ theorem Hq_eq_zero_of_W_le {K : Cx.{u} S} {U V : K.Sub} {m : ℕ} (h : U.W m ≤
 abbrev AntidiagonalIndex (m : ℕ) := {c : ℕ × ℕ // c.1 + c.2 = m}
 
 instance (m : ℕ) : Finite (AntidiagonalIndex m) :=
-  Finite.of_injective (fun c => (⟨c.1.1, by have := c.2; omega⟩ : Fin (m + 1))) fun c c' h => by
+  Finite.of_injective (fun c => (⟨c.1.1, by omega⟩ : Fin (m + 1))) fun c c' h => by
     have h1 : c.1.1 = c'.1.1 := congrArg Fin.val h
-    have := c.2
-    have := c'.2
     exact Subtype.ext (Prod.ext h1 (by omega))
 
 variable {k : ℕ} (D : DoubleComplexDecalage.{u} S k)
@@ -165,7 +163,7 @@ theorem bd_iff (s : ℕ) (x : (T D m).X) : x ∈ DecalageFiltration D (s + 1) m 
     · intro H
       have : ∀ c : AntidiagonalIndex m, ∃ y ∈ (D.W c.1.1 (s - c.1.1)).W c.1.2, (co D c.1.1 (c.1.2 + 1) (by have := c.2; omega)).f x -
           ((D.K c.1.1).d c.1.2).f y ∈ (D.W c.1.1 (s + 1 - c.1.1)).W (c.1.2 + 1) := fun c => by
-        obtain ⟨v, hv, _, ⟨y, hy, rfl⟩, e⟩ := Submodule.mem_sup.1 (H c.1.1 (c.1.2 + 1) (by have := c.2; omega))
+        obtain ⟨v, hv, _, ⟨y, hy, rfl⟩, e⟩ := Submodule.mem_sup.1 (H c.1.1 (c.1.2 + 1) (by omega))
         exact ⟨y, hy, by rw [← e, add_sub_cancel_right]; exact hv⟩
       choose y hy hy' using this
       have h1 : (y : (T D m).X) ∈ DecalageFiltration D s m := (mem_decalageFiltration D).2 fun a q h => hy ⟨(a, q), h⟩

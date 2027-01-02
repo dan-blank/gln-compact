@@ -69,7 +69,6 @@ theorem semisimple_iff_module : Semisimple r ↔ IsSemisimpleModule (alg r) (Fin
     V.smul_mem ⟨toRep r g, Algebra.subset_adjoin ⟨g, rfl⟩⟩ hx
   let lift (V : Submodule k (Fin n → k)) (hV : Stable r V) : Submodule (alg r) (Fin n → k) :=
     { V.toAddSubmonoid with smul_mem' := fun a x hx => stable_alg r hV a.2 hx }
-  have hl (V hV) : (lift V hV).restrictScalars k = V := rfl
   constructor
   · intro h
     refine (isSemisimpleModule_iff _ _).2 ⟨fun V => ?_⟩

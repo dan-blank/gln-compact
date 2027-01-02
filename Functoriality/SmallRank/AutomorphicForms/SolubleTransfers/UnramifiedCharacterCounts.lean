@@ -96,7 +96,6 @@ theorem fill {x : Pt} (S : Multiset (Cl x)) (Y : Multiset ℂ) (hp : ∀ a ∈ S
   obtain ⟨R, eR⟩ := Multiset.le_iff_exists_add.1 le
   have r1 : rk (Y.map fun z => ch (nu x z)) = Multiset.card Y := Ai.rk_chars Y _ fun z => nu_cont z
   have r6 : rk S = rk (Y.map fun z => ch (nu x z)) + rk R := by rw [eR]; simp [rk]
-  have r7 : rk R = 0 := by omega
   have r8 : R = 0 := Multiset.eq_zero_of_forall_notMem fun c m => by
     have h1 : 0 < dm c := hp c (eR ▸ Multiset.mem_add.2 (Or.inr m))
     have h2 : dm c ≤ rk R := Multiset.single_le_sum (fun _ _ => Nat.zero_le _) _ (Multiset.mem_map_of_mem dm m)

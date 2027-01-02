@@ -26,7 +26,6 @@ theorem eq_zero_of_small_over (h : IsSmallAlgebraicInteger H x) (hH : 1 ≤ H) (
         exact k γ)
     simpa using this
   have hHe : 0 ≤ (H ^ (minpoly K x).natDegree) ^ (Module.finrank ℚ K - 1) := by
-    have : 0 ≤ H := by linarith
     positivity
   have h2 := h1.trans (mul_le_mul_of_nonneg_right hy hHe)
   have h3 : ε ^ (minpoly K x).natDegree * (H ^ (minpoly K x).natDegree) ^ (Module.finrank ℚ K - 1)
@@ -44,7 +43,6 @@ theorem eq_zero_of_orbit (h : IsSmallAlgebraicInteger H x) (hH : 1 ≤ H) (S : F
   obtain ⟨hxK, h1⟩ := one_le_norm_minpoly_coeff_zero_mul_pow (K := K) h hH hx0
   obtain ⟨hc, hr, hxR, hyR⟩ := minpoly_roots_coeff_zero_eq_prod hxK
   have hS := (orbit_deg (F := K) S k).2
-  have he : 0 < (minpoly K x).natDegree := minpoly.natDegree_pos hxK
   have hd : 0 < Module.finrank ℚ K := Module.finrank_pos
   have hH0 : 0 ≤ H := by linarith
   have hy : ‖algebraMap K ℂ ((minpoly K x).coeff 0)‖ ≤

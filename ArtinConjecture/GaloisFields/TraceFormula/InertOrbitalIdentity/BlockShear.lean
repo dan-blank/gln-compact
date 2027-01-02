@@ -24,15 +24,14 @@ def idx {n r : ℕ} (h : r < n) :
         Fin.mk_lt_mk.2 (Fin.lt_def.1 q.2)⟩
   invFun p :=
     if h1 : n - r ≤ p.1.1.val then Sum.inl ⟨(⟨p.1.1.val - (n - r), by omega⟩, ⟨p.1.2.val - (n - r), by omega⟩),
-      Fin.mk_lt_mk.2 (by have := Fin.lt_def.1 p.2; omega)⟩
+      Fin.mk_lt_mk.2 (by omega)⟩
     else if h2 : p.1.2.val < n - r then Sum.inr (Sum.inr (Sum.inr ⟨(⟨p.1.1.val, by omega⟩, ⟨p.1.2.val, h2⟩),
       Fin.mk_lt_mk.2 (Fin.lt_def.1 p.2)⟩))
     else if h3 : p.1.1.val = n - r - 1 then Sum.inr (Sum.inl ⟨p.1.2.val - (n - r), by omega⟩)
     else Sum.inr (Sum.inr (Sum.inl (⟨p.1.1.val, by omega⟩, ⟨p.1.2.val - (n - r), by omega⟩)))
   left_inv q := by
     rcases q with q | c | ic | q
-    · have := Fin.lt_def.1 q.2
-      simp only [Fin.val_mk]
+    · simp only [Fin.val_mk]
       rw [dif_pos (by omega)]
       congr 1; apply Subtype.ext; apply Prod.ext <;> apply Fin.ext <;> simp
     · simp only [Fin.val_mk]
@@ -41,11 +40,9 @@ def idx {n r : ℕ} (h : r < n) :
     · simp only [Fin.val_mk]
       rw [dif_neg (by omega), dif_neg (by omega), dif_neg (by omega)]
       simp only [Nat.add_sub_cancel, Fin.eta]
-    · have := Fin.lt_def.1 q.2
-      simp only [Fin.val_mk]
+    · simp only [Fin.val_mk]
       rw [dif_neg (by omega), dif_pos (by omega)]
   right_inv p := by
-    have hp := Fin.lt_def.1 p.2
     dsimp only
     split_ifs with h1 h2 h3 <;> apply Subtype.ext <;> apply Prod.ext <;> apply Fin.ext <;> simp <;> omega
 

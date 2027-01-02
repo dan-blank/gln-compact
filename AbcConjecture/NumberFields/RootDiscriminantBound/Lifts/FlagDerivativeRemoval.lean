@@ -132,11 +132,9 @@ theorem liftStripOf : LiftStripOf := by
     rintro (⟨⟩ | B) (⟨⟩ | B') h
     · rfl
     · have h' := congrArg (fun I => I.1.card) h
-      have := B'.2.1
       simp only [rows, Sum.elim_inl, Sum.elim_inr, Finset.card_empty] at h'
       omega
     · have h' := congrArg (fun I => I.1.card) h
-      have := B.2.1
       simp only [rows, Sum.elim_inl, Sum.elim_inr, Finset.card_empty] at h'
       omega
     · have h' : B.1 = B'.1 :=
@@ -310,7 +308,6 @@ theorem liftStripOf : LiftStripOf := by
   have hq4 : (c₀ + 1) * (G.r + 1) ^ n ≤ n * ((c₀ + 1) * (G.r + 1) ^ n) :=
     Nat.le_mul_of_pos_left _ hn
   have hcnt2 : c₁ + 8 * S₀ + 10 ≤ L.U := by
-    have h2 : 1 ≤ (c₀ + 1) * (G.r + 1) ^ n := Nat.one_le_iff_ne_zero.2 (by positivity)
     have h5 : 100 * (n * (n * ((c₀ + 1) * (G.r + 1) ^ n))) ≤ L.U := by
       refine le_trans (le_of_eq ?_) hcnt; ring
     have h6 : n * ((c₀ + 1) * (G.r + 1) ^ n) ≤ n * (n * ((c₀ + 1) * (G.r + 1) ^ n)) :=

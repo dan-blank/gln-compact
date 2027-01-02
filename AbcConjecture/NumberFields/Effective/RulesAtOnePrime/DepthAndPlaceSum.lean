@@ -9,7 +9,6 @@ theorem scale_parameter_pos : ScaleParameterPos := by
   have h0 : J = 0 := le_antisymm (not_lt.mp hne) hJ
   have h2 : (2:ℝ) ≤ q := by exact_mod_cast hq.two_le
   rw [h0] at hle
-  have h3 : (2:ℝ) * (0:ℝ) ^ 10 = 0 := by norm_num
   linarith
 
 theorem place_sum_bound : PlaceSumBound := by

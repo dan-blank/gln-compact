@@ -818,8 +818,6 @@ theorem smooth_pairingIntegral_translate {a a' : G × Gf → ℂ} (ia : IsLattic
   have cw : ∀ τ, Continuous (w τ) := fun τ => (Complex.continuous_ofReal.comp ψ.continuous).mul
     (((continuous_of_discreteTopology (f := fun t : Gf ⧸ J => if t = τ then (1 : ℂ) else 0)).comp cq).mul
       (Complex.continuous_conj.comp (ca'.comp ce)))
-  have sw : ∀ τ, HasCompactSupport (w τ) := fun τ => HasCompactSupport.intro ψ2 fun x hx => by
-    simp [w, image_eq_zero_of_notMem_tsupport hx]
   let Bm : Gf ⧸ J → g.H → ℂ →L[ℝ] ℂ := fun τ x => ContinuousLinearMap.mul ℝ ℂ (w τ x)
   have cB : ∀ τ, Continuous (Bm τ) := fun τ => (ContinuousLinearMap.mul ℝ ℂ).continuous.comp (cw τ)
   have sB : ∀ τ, HasCompactSupport (Bm τ) := fun τ => HasCompactSupport.intro ψ2 fun x hx => by

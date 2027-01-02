@@ -710,10 +710,6 @@ variable {F : Type} [Field F] [NumberField F] {v : Pl F} {D : Type} [Ring D] [Al
 include um cpt in
 theorem psi_norm {ψ : AddChar D ℂ} (hψ : Continuous ψ) (y : D) : ‖ψ y‖ = 1 := by
   obtain ⟨C, hC⟩ := (cpt (nm v y)).exists_bound_of_continuousOn (f := fun z => ψ z) hψ.continuousOn
-  have mem : ∀ k : ℕ, nm v ((k : ℕ) • y) ≤ nm v y := by
-    intro k; induction k with
-    | zero => simp [nm_zero]; exact divisionNorm_nonneg _
-    | succ k ih => rw [succ_nsmul]; exact (um _ _).trans (max_le ih le_rfl)
   have pow_le : ∀ z : D, nm v z ≤ nm v y → ∀ k : ℕ, ‖ψ z‖ ^ k ≤ C := fun z hz k => by
     rw [← norm_pow, ← AddChar.map_nsmul_eq_pow]
     refine hC _ ?_
@@ -799,7 +795,6 @@ theorem auxiliaryItem₄ (hD : DivisionAlgebraUnitsProperties) : LocalGaussShell
   obtain ⟨tg, lc, t2, sc', -, wc, -, wu, -⟩ := hD F v n D hn hdiv hc hd
   obtain ⟨um, cont, cpt, nhd⟩ := DivisionAlgebraNormShell.facts v hn hdiv hc hd
   have q1 := SymplecticTransfer.one_lt_residueCard₇ v
-  have q0 := SymplecticTransfer.residueCard_pos₃ v
   have nt : Nontrivial D := Module.nontrivial_of_finrank_pos (R := Fv F v) (by rw [hd]; positivity)
   have tr : IsTopologicalRing D := IsModuleTopology.isTopologicalRing (Fv F v) D
   have lcD : LocallyCompactSpace D := (cpt 1).locallyCompactSpace_of_mem_nhds_of_addGroup (x := 0)
@@ -894,7 +889,6 @@ theorem nhdsBasis_units {F : Type} [Field F] [NumberField F] (v : Pl F) {n : ℕ
   have nt : Nontrivial D := Module.nontrivial_of_finrank_pos (R := Fv F v) (by rw [hd]; positivity)
   have tr : IsTopologicalRing D := IsModuleTopology.isTopologicalRing (Fv F v) D
   have q1 := SymplecticTransfer.one_lt_residueCard₇ v
-  have q0 := SymplecticTransfer.residueCard_pos₃ v
   rw [Units.isEmbedding_embedProduct.isInducing.nhds_eq_comap, mem_comap] at hU
   obtain ⟨t, ht, s⟩ := hU
   rw [map_one, Prod.one_eq_mk, mem_nhds_prod_iff] at ht

@@ -45,7 +45,6 @@ theorem exists_cuspForm (h : Nice k F) (p : 0 < k) (Γ : Subgroup (GL (Fin 2) �
   obtain ⟨C, b⟩ := (h.turn (g := toReal γ) (by simp)).2
   refine squeeze_zero_norm (a := fun z : ℍ => C / √z.im ^ k) (fun z => ?_)
     (((tendsto_zpow_atTop_atTop p).comp (Real.tendsto_sqrt_atTop.comp tendsto_comap)).const_div_atTop C)
-  have := z.im_pos
   exact (le_div_iff₀ (by positivity)).2 (turn_slash γ z ▸ b z z.2 :)
 
 end Nice

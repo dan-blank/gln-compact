@@ -34,7 +34,6 @@ theorem phi_lifting_of_inputs (hP : ChangeOfWeight.T.LiftingWithWeightChange) (h
     pure fZ lohi radp hH
   obtain ⟨n', rfl⟩ : ∃ n', n = n' * 1 := ⟨n, (mul_one n).symm⟩
   have : FiniteDimensional ℚ K := fK.1.fd
-  have irrK : Irr (Gal K) (gen R') := FramedDeformation.IrreducibleOfSpan.irr_of_span (S := DeRhamReciprocity.RegularElements K R') (fun x hx => hx.1.1) span.2
   obtain ⟨repR', BA, hBA⟩ := aut.att
   obtain ⟨Cμ, hCμ⟩ := NormFunctor.HodgeTateWeightBound.mu_bdd rep pcr
   obtain ⟨Cμ', hCμ'⟩ := NormFunctor.HodgeTateWeightBound.mu_bdd repR' potCrystallineCharacter

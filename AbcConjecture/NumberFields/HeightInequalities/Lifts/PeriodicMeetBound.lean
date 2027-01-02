@@ -57,7 +57,6 @@ theorem fano_le {n j : ℕ} {l θ R : ℝ≥0} {t J : ℝ} (hN : Numbers p n l �
   have root := Real.sqrt_le_sqrt (add_le_add mono inner)
   have := hN.fano
   have l0 : (0 : ℝ) ≤ l := l.2
-  have s0 := Real.sqrt_nonneg (Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J)
   exact ⟨by linarith, by nlinarith [mul_le_mul_of_nonneg_left root l0]⟩
 
 end MeetLeFree

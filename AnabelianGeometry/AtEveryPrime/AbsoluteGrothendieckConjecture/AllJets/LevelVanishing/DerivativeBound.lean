@@ -21,7 +21,6 @@ theorem norm_form_le_mul_pow_of_bound_on_level_atEveryPrime (hC : CtxAtEveryPrim
   have := InnerNilpotentPart.DerivativeBasics.finiteDimensional_homsKillingCuspsSubmodule_atEveryPrime hC hV.1 hV.2.1
   obtain ⟨c, hc⟩ := exists_form_eq_sum_eval hl.1 (InnerNilpotentPart.DerivativeBasics.homsKillingCuspsSubmodule p V)
   obtain ⟨a, ha⟩ := exists_vandermonde_coeffs_linear_term ℂ_[p] j
-  have hp : ((p : ℂ_[p]) ^ 1) ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
   refine ⟨∑ w ∈ c.support, ∑ i, ‖c w * a i‖, by positivity, fun k h hh m hm C' hb => ?_⟩
   have hpk : ((p : ℂ_[p]) ^ k) ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
   let κ : (F → ℂ_[p]) →ₗ[ℂ_[p]] ℂ_[p] := ∑ w ∈ c.support, ∑ i : Fin j,

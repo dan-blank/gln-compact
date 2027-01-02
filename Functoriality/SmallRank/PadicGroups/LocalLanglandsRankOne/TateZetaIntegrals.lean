@@ -54,7 +54,6 @@ theorem quot_all (h : Continuous ω) (hΦ : Φ ∈ SchwartzBruhatSpace 1 x.v) : 
   obtain ⟨r, r0, hr⟩ := Metric.eventually_nhds_iff.1 ((IsLocallyConstant.iff_eventually_eq _).1 hΦ.1 0)
   obtain ⟨M, hM⟩ := pow_unbounded_of_one_lt R (q1 x)
   obtain ⟨N, hN⟩ := pow_unbounded_of_one_lt r⁻¹ (q1 x)
-  have q := residueCard_pos₃ x.v
   have h0 : ∀ μ < -(M : ℤ), co ω Φ μ = 0 := fun μ l => co_const fun a e => by
     rw [image_eq_zero_of_notMem_tsupport (f := Φ) fun m => ?_, mul_zero]
     have := mem_closedBall_zero_iff.1 (hR m)

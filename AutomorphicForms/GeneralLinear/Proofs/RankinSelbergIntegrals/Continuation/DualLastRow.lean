@@ -50,11 +50,9 @@ theorem prod_gauge_row_le_pow_mul_gauge (hb : AdeleComponentProperties k) {ι : 
       refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
       rw [mul_comm C]
       exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left (ho' i).1 (norm_nonneg _))
-    have hs : 0 ≤ ∑ i, ‖pinf (a * o i)‖ := Finset.sum_nonneg fun i _ => norm_nonneg _
     have hp : 1 + ‖pinf a‖ ≤ C * ∏ i, (1 + ‖pinf (a * o i)‖) := by
       have := one_add_sum_le Finset.univ (fun i => ‖pinf (a * o i)‖) fun i => norm_nonneg _
       nlinarith [mul_le_mul_of_nonneg_left this hC0]
-    have hpos : 0 < ∏ i, (1 + ‖pinf (a * o i)‖) := Finset.prod_pos fun i _ => by positivity
     simp only [gz, if_pos (h _), if_pos hM]
     rw [Finset.prod_inv_distrib, Finset.prod_pow, ← div_eq_mul_inv, le_div_iff₀ (by positivity), inv_mul_le_iff₀ (by positivity),
       mul_comm, ← mul_pow]

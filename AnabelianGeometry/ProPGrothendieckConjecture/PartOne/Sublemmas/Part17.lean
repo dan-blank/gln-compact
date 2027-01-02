@@ -109,7 +109,6 @@ end
 section
 variable {L F : Type} [Field L] [Field F]
 theorem isIntegral_map_subring_iff (f : L →+* F) (A : Subring L) (a : L) : IsIntegral (A.map f) (f a) ↔ IsIntegral A a := by
-  have e : ∀ y : A, ((A.equivMapOfInjective f f.injective y : A.map f) : F) = f y := fun y => rfl
   constructor
   · rintro ⟨Q, mQ, hQ⟩
     refine ⟨Q.map (A.equivMapOfInjective f f.injective).symm.toRingHom, mQ.map _, f.injective ?_⟩

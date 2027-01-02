@@ -223,7 +223,6 @@ private theorem lambda_summand_C2RowForm (hu0 : u ≠ 0) (hv0 : v ≠ 0) {d j : 
       - (u ^ (j - 1))⁻¹ * (v ^ (d - j) + (v ^ (d - j))⁻¹)
       - u ^ (d - j) * (v ^ (j - 1) + (v ^ (j - 1))⁻¹) := by
   have hu' : u ^ (j - 1) ≠ 0 := pow_ne_zero _ hu0
-  have hu'' : u ^ (d - j) ≠ 0 := pow_ne_zero _ hu0
   have hv' : v ^ (j - 1) ≠ 0 := pow_ne_zero _ hv0
   have hv'' : v ^ (d - j) ≠ 0 := pow_ne_zero _ hv0
   have hud : u ^ d = u ^ (j - 1) * u ^ (d - j) * u := by
@@ -979,11 +978,9 @@ private theorem crossFam_pair_two_C2RowCollapse (hu0 : u ≠ 0) (hv0 : v ≠ 0) 
   have hua : u ^ a ≠ 0 := pow_ne_zero _ hu0
   have huc : u ^ c ≠ 0 := pow_ne_zero _ hu0
   have hup : u ^ (i + i' + 1) ≠ 0 := pow_ne_zero _ hu0
-  have hum : u ^ ((a - 1 - i) + (c - 1 - i') + 1) ≠ 0 := pow_ne_zero _ hu0
   have hva : v ^ a ≠ 0 := pow_ne_zero _ hv0
   have hvc : v ^ c ≠ 0 := pow_ne_zero _ hv0
   have hvp : v ^ (i + i' + 1) ≠ 0 := pow_ne_zero _ hv0
-  have hvm : v ^ ((a - 1 - i) + (c - 1 - i') + 1) ≠ 0 := pow_ne_zero _ hv0
 
   have hFu : Fz u ((i : ℤ) + i' + 1 - c) + 2
       = u ^ (i + i' + 1) * (u ^ c)⁻¹ + u ^ c * (u ^ (i + i' + 1))⁻¹ := by

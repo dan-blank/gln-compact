@@ -375,12 +375,6 @@ theorem solution
     rw [restrictFun_app_eq e _ hVV hVj, restrictFun_app_frameUnit ι B ι' e hcomp j (s.1 0).down hVj inf_le_right,
       restrictFun_app_eq e _ hVV hW, ← hfU1 i s (c s), restrictFun_app_eq e _ hW hVU]
 
-  let V' : ∀ (W : Z'.Opens), ProjSpace.twistObj (ι' ≫ ProjSpace.π B n) ι' d W →+ (∀ j : Fin (n + 1), Γ(Z', W ⊓ ProjSpace.pullbackChart ι' j)) := fun W =>
-    { toFun := ProjSpace.twistObj.val, map_zero' := ProjSpace.twistObj.zero_val, map_add' := ProjSpace.twistObj.add_val }
-  have hV' : ∀ W (g : ProjSpace.twistObj (ι' ≫ ProjSpace.π B n) ι' d W), V' W g = g.val := fun _ _ => rfl
-  let V : ∀ (W : Z.Opens), ProjSpace.twistObj (ι ≫ ProjSpace.π A n) ι d W →+ (∀ j : Fin (n + 1), Γ(Z, W ⊓ ProjSpace.pullbackChart ι j)) := fun W =>
-    { toFun := ProjSpace.twistObj.val, map_zero' := ProjSpace.twistObj.zero_val, map_add' := ProjSpace.twistObj.add_val }
-  have hV : ∀ W (g : ProjSpace.twistObj (ι ≫ ProjSpace.π A n) ι d W), V W g = g.val := fun _ _ => rfl
   refine ⟨ε, ?_, hval⟩
   intro i
 

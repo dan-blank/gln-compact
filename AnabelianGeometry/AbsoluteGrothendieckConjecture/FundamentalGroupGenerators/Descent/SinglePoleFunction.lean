@@ -44,7 +44,6 @@ theorem exists_transcendental_single_pole (P : Place k M) : ∃ u : M, Transcend
   obtain ⟨hfin, -, hrr, -⟩ := (rr : RiemannRochTheorem k M) D
   have hdeg : deg D = (gen k M : ℤ) + 1 := by rw [hD]; unfold deg; rw [Finsupp.sum_single_index rfl]
   have hdm : 2 ≤ dm k (LL D) := by
-    have : (0 : ℤ) ≤ dm k (WW D) := by positivity
     omega
   by_contra hne
   push Not at hne

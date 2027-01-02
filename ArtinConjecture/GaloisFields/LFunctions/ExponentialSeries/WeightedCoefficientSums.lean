@@ -170,7 +170,6 @@ theorem triv (hM : ArtinGalois.MeanValueSeriesProperties.Mono) : ArtinGalois.Mea
       _ ≤ _ := by
           rw [Finset.sum_add_distrib, ← Finset.mul_sum]; gcongr
           exacts [h1 t, h2 t]
-  have hY0 : 0 < Y := by linarith
   have key : ∀ μ ∈ s, ‖mono a μ‖ ≤ Y ^ z * w μ := fun μ hμ => by
     have hl1 : (1 : ℝ) ≤ len μ := by exact_mod_cast (hlen μ μ).2.1
     have hp : (0 : ℝ) < len μ := by linarith

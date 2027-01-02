@@ -68,7 +68,6 @@ include hJ hl hx h
 theorem near {E E' : NameSampleSpace → Γ} (hE : Unif E) (hE' : Unif E') (hpr : pr (fun ω => E ω ≠ E' ω) ≤ s.J⁻¹ ^ 3) :
     dist (x E) (x E') ≤ 2 * δ + 4 * ϱ * kap s := by
   refine (mod_near hx h hE hE' hpr (share_le_half hJ)).trans ?_
-  have : 0 < s.J := by linarith
   unfold kap
   gcongr
 theorem dist_self_proj_le_of_mostly_funOf {E f : NameSampleSpace → Γ} {V : NameSampleSpace → Δ} (hE : Unif E) (hV : Loc V) (hf : FunOf f V) {τ : ℝ}

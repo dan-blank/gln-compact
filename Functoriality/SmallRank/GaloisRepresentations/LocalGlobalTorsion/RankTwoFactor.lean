@@ -705,7 +705,6 @@ theorem core_hyp (H : Hyp) : Core := by
   obtain ⟨a₀, b₀, Z, hS, hdis, hZ, -⟩ := base H hP Av
   obtain ⟨ρ, lift, trρ, lρ, ha1⟩ := splStep H hP hS hZ
   have hcm : PolarisedDeformation.CM (PolarisedDeformation.kp F) F := hP.res.bs.2.2
-  have hl : 60 < l := hP.big
   refine ⟨ρ, Z, ⟨lift, ?_, ?_, ?_⟩, hdis⟩
   · obtain ⟨s, hs, hs'⟩ := H.exs F
     obtain ⟨e, he, hm⟩ := exE (F := F) H hP.pc.fin

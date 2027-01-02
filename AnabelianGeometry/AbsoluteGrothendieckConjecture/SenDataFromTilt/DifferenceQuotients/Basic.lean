@@ -155,7 +155,6 @@ theorem map_padic_mul_of_bounded_additive (R : ℂ_[p] →+ ℂ_[p]) (C : ℝ) (
         ε * (max (C * ‖x‖) ‖R x‖) := by
     intro ε hε
     obtain ⟨q, hq⟩ := Padic.rat_dense p a hε
-    have hqc : ((q : ℚ_[p]) : ℂ_[p]) = algebraMap ℚ_[p] ℂ_[p] (q : ℚ_[p]) := rfl
     have hqc' : algebraMap ℚ_[p] ℂ_[p] (q : ℚ_[p]) = (q : ℂ_[p]) := map_ratCast _ q
     have e : R (algebraMap ℚ_[p] ℂ_[p] a * x) - algebraMap ℚ_[p] ℂ_[p] a * R x =
         R (algebraMap ℚ_[p] ℂ_[p] (a - q) * x) - algebraMap ℚ_[p] ℂ_[p] (a - q) * R x := by

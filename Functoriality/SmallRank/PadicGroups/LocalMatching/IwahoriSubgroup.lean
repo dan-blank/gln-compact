@@ -48,7 +48,7 @@ theorem setup_iwahori (hI : ContractionIwahori) {w : Pl E} (hw : AutomorphyLifti
     h6 a b (by rw [Fin.le_def]; exact_mod_cast h)
   have ho : ∀ a b : OddUnitaryIndex n, ((ixE n b : ℕ) : ℤ) < ((ixE n a : ℕ) : ℤ) →
       ((ixE n ((s0 n).σ a) : ℕ) : ℤ) < ((ixE n ((s0 n).σ b) : ℕ) : ℤ) := fun a b h => by
-    rw [ixE_sigma, ixE_sigma]; have := (ixE n a).2; have := (ixE n b).2; omega
+    rw [ixE_sigma, ixE_sigma]; omega
   have hs1 : ∀ a b : OddUnitaryIndex n, ν a = 0 → ν b = 0 → a = b := fun a b ha hb => hinj a b (ha.trans hb.symm)
   have low : ∀ (Z : Matrix (I0 ν) (I0 ν) (Fv E w)) (a b : OddUnitaryIndex n),
       ((ixE n b : ℕ) : ℤ) < ((ixE n a : ℕ) : ℤ) → ‖ext ν Z a b‖ ≤ (qv w)⁻¹ := fun Z a b h => by

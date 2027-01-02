@@ -88,7 +88,6 @@ theorem exists_smoothing : ∃ c > 0, ∀ m, ∀ᶠ N in divisible, ∃ σ : Mea
   refine ⟨4 * c, by omega, fun m => ?_⟩
   filter_upwards [(tendsto_pow_divisible four_ne_zero).eventually (smooth m), eventually_ge_nat 3, eventually_ge C]
   rintro N ⟨σ, _, supp, osc⟩ three big
-  have pos : 0 < N := by omega
   let φ (p : G K n × G K n) := archPart (p.1 * p.2⁻¹)
   have meas : Measurable φ := ((map_continuous (productEquiv K n)).comp (((map_continuous (productEquiv K n).symm).comp
     (continuous_fst.mul continuous_snd.inv)).fst.prodMk continuous_const)).measurable

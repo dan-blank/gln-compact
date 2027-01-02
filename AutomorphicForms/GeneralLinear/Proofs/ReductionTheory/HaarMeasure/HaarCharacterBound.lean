@@ -47,7 +47,6 @@ theorem haarCharacter_diagonal (hL : AdelicAnalysis.IdeleLogNormProperties k) (h
     rw [(hM (Ad k) n).dg.2.1 t, ideleLogNorm_prod₂ hL]
   rw [hl]
   rw [Finset.sum_neg_distrib, Real.exp_neg] at h3
-  have he := Real.exp_pos (∑ i, ln (t i))
   field_simp at h3
   linarith
 

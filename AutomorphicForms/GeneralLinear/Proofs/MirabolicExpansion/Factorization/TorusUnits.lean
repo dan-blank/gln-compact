@@ -58,7 +58,7 @@ theorem conj_sup (s : Fin n → Aˣ) (u : GL (Fin n) A) (x d : A) (hs : ∀ i : 
   unfold sup; simp only [Finset.mul_sum]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
   split_ifs with h
-  · have hb : a.val + 1 < n := by have := b.2; omega
+  · have hb : a.val + 1 < n := by omega
     have e : b = ⟨a.val + 1, hb⟩ := Fin.ext h.2.symm
     have := hs a hb
     simp only [rt, hb, dite_true, ← e, Units.val_mul] at this

@@ -510,7 +510,6 @@ theorem core_i (hFl : K.Fl) (hBc : K.BaseChangeSupercuspidalSplit) (hAt : K.At) 
     ∃ (L : Fld) (_ : NumberField L) (A' : Cusp L (Fin m)), FieldTower₃ F L ∧ (∀ P ∈ D, loc F P ≤ Gal L) ∧ BXa πa A' ∧
       (∀ P ∈ D, ∃ g ∈ Gal (kp F), IsSupercuspidalAt₂ A' (g • P) ∧ ∃ Y, IsPotentiallyPrincipalSeries A' (g • P) Y) ∧
       ∀ P : Ideal Zb, P.IsMaximal → P ∉ D → Sph A' P := by
-  have lp : l.Prime := Fact.out
   obtain ⟨dv, two, hq⟩ := id dg
   obtain ⟨fdF, leF, loF⟩ := id ov
   obtain ⟨m', pm⟩ := exists_primeRankParameters pk

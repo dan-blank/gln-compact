@@ -55,7 +55,6 @@ theorem t0_bd {F : Type} [Field F] {O : Subring F} [IsLocalRing O] (L : LocalDat
       Ideal.span {algebraMap A B ϖA ^ x.ht} := by
     intro c e α x
     have h1 : ((x.1.1 : ℕ)) < x.1.2 := x.2
-    have h2 := x.1.2.isLt
     have h := hM c e α x (L.ϖp ^ x.ht) (by
       show L.ϖp ^ (L.m - 1 - (x.1.2 : ℕ)) * L.ϖp ^ x.ht = L.ϖp ^ (L.m - 1 - (x.1.1 : ℕ))
       rw [← pow_add]; congr 1; unfold UnipotentCoordinates.PositiveRoot.ht; omega)
@@ -132,7 +131,6 @@ theorem t0_full {F : Type} [Field F] {O : Subring F} [IsLocalRing O] (L : LocalD
       Ideal.span {algebraMap A B ϖA ^ x.ht} := by
     intro c e α x
     have h1 : ((x.1.1 : ℕ)) < x.1.2 := x.2
-    have h2 := x.1.2.isLt
     have h := hM c e α x (L.ϖp ^ x.ht) (by
       show L.ϖp ^ (L.m - 1 - (x.1.2 : ℕ)) * L.ϖp ^ x.ht = L.ϖp ^ (L.m - 1 - (x.1.1 : ℕ))
       rw [← pow_add]; congr 1; unfold UnipotentCoordinates.PositiveRoot.ht; omega)

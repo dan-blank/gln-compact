@@ -60,7 +60,6 @@ theorem tameLog : TameLog := by
       rwa [map_one] at this
     rw [ell_eq _ hx1]
     have : TameLogarithmResidue.res1 v x = 1 := by
-      have h0 : Valued.v (x - 1) ≤ 1 := hx.le
       let r : v.adicCompletionIntegers K := ⟨x, (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).2 hx1.le⟩
       have hr : residue _ (r - 1) = 0 := by
         rw [AutomorphyLiftingStatement.nonunit_iff]; exact hx

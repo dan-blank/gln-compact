@@ -71,7 +71,6 @@ theorem exists_Tri_of_norm_inv_gram_le_atEveryPrime (hF : D.Frame n D.F CE e g) 
       rw [hGe', matrix_map_mul_toLevelFractionField_atEveryPrime hG (Vᵀ * planeGramMatrix₂AtEveryPrime g) (V.map io2) (fun i k => levelRing_of_convergent_atEveryPrime (m1 i k)) (fun i k => levelRing_of_convergent_atEveryPrime (OP_io2₂_atEveryPrime (hV i k))),
         matrix_map_mul_toLevelFractionField_atEveryPrime hG Vᵀ (planeGramMatrix₂AtEveryPrime g) (fun i k => hVA k i) (fun i k => levelRing_of_convergent_atEveryPrime (OP_gramMatrix_entry_atEveryPrime hF i k)), a1, transpose_map, hVW,
         transpose_smul, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
-    have hc0 : c ≠ 0 := mul_ne_zero hq1 ((map_ne_zero _).2 hq1)
     have hcn : ‖c‖ = D.ga n q ^ 2 := by rw [hc, norm_mul, fractionFieldInvolution_norm_atEveryPrime, norm_toLevelFractionField_of_convergent_atEveryPrime hG hq, sq]
     have hGd : IsUnit Gr.det := by
       have : (W.map (fractionFieldInvolutionAtEveryPrime hG)).det = fractionFieldInvolutionAtEveryPrime hG W.det := ((fractionFieldInvolutionAtEveryPrime hG).map_det W).symm

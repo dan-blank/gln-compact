@@ -113,8 +113,7 @@ theorem M7 (c : Fin a → Q.x.K) :
   rw [add_assoc]; congr 1
   by_cases hi : i.val < r
   · by_cases hma : m.val = a
-    · have hmj : ¬ m.val = j := by omega
-      simp only [hma, hmj, if_true, if_false, dif_pos hi, zero_add]
+    · simp only [hma, if_true, if_false, dif_pos hi, zero_add]
       by_cases hia : i.val < a
       · have haj : ¬ a = j := by omega
         have hdv : Q.dv ≠ 0 := right_ne_zero_of_mul hd

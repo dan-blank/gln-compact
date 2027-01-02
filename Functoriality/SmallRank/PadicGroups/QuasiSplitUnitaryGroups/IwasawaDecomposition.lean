@@ -177,7 +177,6 @@ theorem exists_eps (t : ι → SemilocalCompletion v) (h : ∀ i j, ‖star (t i
   classical
   by_cases hs : Split v
   · let w := chosenPlaceAbove₂ v
-    have h1 := (split_iff' w).1 hs
     obtain ⟨i, hi⟩ := h0 w
     have : Nonempty ι := ⟨i⟩
     obtain ⟨j, hj⟩ := Finite.exists_max fun j => ‖evO w (t j)‖

@@ -44,7 +44,7 @@ theorem up (i : Fin m) : ∃ i' : Fin m, (i' = i ∨ (i'.val = i.val + 1 ∧ k i
     · obtain ⟨b, hb1, hb2⟩ := hb i p
       have sb : st k b = i := st_snd hb1.symm p
       have nb : st k b ≠ b := by
-        rw [sb]; intro q; have := congrArg Fin.val q; omega
+        rw [sb]; intro q; omega
       refine ⟨b, .inr ⟨hb1, hb2, p, e⟩, sb.trans e.symm, ?_⟩
       rw [off_snd nb, sb]
       exact re_nat _
@@ -179,7 +179,6 @@ theorem der {ν : Measure (ArchimedeanGL₃ K m)} [ν.IsHaarMeasure] {b : Archim
     (hVb : ∀ y, ‖V y‖ ≤ C * ht y ^ r) (t : ℝ) :
     HasDerivAt (fun t => ∫ y, b (rI ((LL K m).ex Y t * y)) * V y ∂ν)
       (∫ y, (LL K m).dv Y 0 b (rI ((LL K m).ex Y t * y)) * V y ∂ν) t := by
-  set L := glL (RP K) (CP K) m with hL
   have hd := hb.dv Y 0
   obtain ⟨M, hM⟩ := hd.cont.bounded_above_of_compact_support hd.2
   have hCc := ((isCompact_closedBall t 1).image ((LL K m).ex_cont Y)).inv.mul hb.2
@@ -219,7 +218,6 @@ theorem garding_integration_by_parts {ν : Measure (ArchimedeanGL₃ K m)} [ν.I
     (hVb : ∀ y, ‖V y‖ ≤ C * ht y ^ r) (lam : ℝ)
     (hc : ∀ s y, V ((LL K m).ex Y s * y) = Complex.exp (lam * s * Complex.I) * V y) :
     ∫ y, (LL K m).dv Y 0 b (rI y) * V y ∂ν = -(lam * Complex.I) * ∫ y, b (rI y) * V y ∂ν := by
-  set L := glL (RP K) (CP K) m with hL
   set R := ∫ y, b (rI y) * V y ∂ν with hR
   have e : ∀ s : ℝ, ∫ y, b (rI ((LL K m).ex Y s * y)) * V y ∂ν = Complex.exp (-(lam * s * Complex.I)) * R := fun s => by
     have h1 : R = Complex.exp (lam * s * Complex.I) * ∫ y, b (rI ((LL K m).ex Y s * y)) * V y ∂ν := by
@@ -278,12 +276,10 @@ theorem uni_conj (b : GL (Fin m) 𝕜) (hb : b.val.BlockTriangular id) (i j : Fi
     have h1 : p < q := h.lt
     by_contra c
     have h2 : p.val + 1 < q.val := by
-      have : p.val < q.val := h1
       omega
     exact h.2 (c := ⟨p.val + 1, by omega⟩) (by rw [Fin.lt_def]; simp) (by rw [Fin.lt_def]; exact h2)
   have cov' : i ⋖ j := ⟨hlt, fun c h1 h2 => by
     have a1 : i.val < c.val := h1
-    have a2 : c.val < j.val := h2
     omega⟩
   refine ⟨fun p q hqp => ?_, ?_⟩
   · rw [e, Matrix.add_apply, ent]
@@ -316,7 +312,6 @@ theorem uni_conj (b : GL (Fin m) 𝕜) (hb : b.val.BlockTriangular id) (i j : Fi
         by_cases h : p ≤ i
         · have : p < i := lt_of_le_of_ne h hp'
           have a1 := cov p q c
-          have a2 : p.val < i.val := this
           rw [hq q (by rw [Fin.lt_def]; omega)]; simp
         · rw [hp p (not_le.1 h)]; simp
       · rw [if_neg c]
@@ -381,7 +376,6 @@ def IsDecayAdmissible (W : ArchimedeanGL₃ K m → ℂ) : Prop := Measurable W 
 variable {ν : Measure (ArchimedeanGL₃ K m)} [ν.IsHaarMeasure]
 theorem rk_int {b : ArchimedeanMatrixAlgebra₂ K m → ℂ} (hb : (LL K m).Test b) {V : ArchimedeanGL₃ K m → ℂ} (hV : AEStronglyMeasurable V ν) {C : ℝ} {r : ℕ}
     (hVb : ∀ y, ‖V y‖ ≤ C * ht y ^ r) : Integrable (fun y => b (rI y) * V y) ν := by
-  have c0 : 0 ≤ C := ArchimedeanHeightBounds.C_nonneg hVb
   refine ((ArchimedeanHeightBounds.testFunction_measurable_and_integrable_mul_height_pow (ν := ν) hb r).2.const_mul C).mono' ((ArchimedeanHeightBounds.testFunction_measurable_and_integrable_mul_height_pow (ν := ν) hb r).1.mul hV) (.of_forall fun y => ?_)
   rw [norm_mul]
   calc ‖b (rI y)‖ * ‖V y‖ ≤ ‖b (rI y)‖ * (C * ht y ^ r) := mul_le_mul_of_nonneg_left (hVb y) (norm_nonneg _)
@@ -633,7 +627,6 @@ theorem mu_step [ν.IsHaarMeasure] (hW : ∀ i, IsDecayAdmissible (Wf i)) (hΦ :
   set P := Φ i g
   have P0 : 0 ≤ P := hΦ i g
   have h1 : 1 ≤ ht x := one_le_ht x
-  have Hb0 : 0 ≤ Hb := pow_nonneg (ht_pos _).le _
   set R := ‖RightConvolution₃ ν (fun y => b (rI y)) (Wf i) (g * x)‖
   have t1 : R * T g ≤ |C₀| * Hb * P := (h₀ i x hx g).trans (mul_le_mul_of_nonneg_right
     (mul_le_mul (le_abs_self _) (pow_le_pow_right₀ h1 (by omega)) (pow_nonneg (ht_pos _).le _) (abs_nonneg _)) P0)
@@ -1091,7 +1084,6 @@ theorem mem_BCone_of_bp_mem_BCone_zero {k : RP K → Fin m → ℕ} (hk : IsDisc
       rcases st_spec k₁ j with q | q
       · exact Or.inl ⟨by rw [q.1], q.1⟩
       · exact Or.inr q
-    have ijv : i.val < j.val := hij
     rcases st_spec k₁ i with ⟨q1, q2⟩ | ⟨q1, q2⟩
     · by_cases z : k₁ i = 0
       · refine ⟨i, ?_, ?_⟩

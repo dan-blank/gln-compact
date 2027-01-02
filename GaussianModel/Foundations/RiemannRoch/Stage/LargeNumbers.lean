@@ -20,7 +20,6 @@ theorem lower_tail {μ ν : Measure ℝ} [IsFiniteMeasure μ] [IsFiniteMeasure �
     (β1 : β ≤ 1) (pμ : ∀ᵐ x ∂μ, 0 ≤ f x) (pν : ∀ᵐ x ∂ν, 0 ≤ f x) (e : ∀ θ, ∫ x, exp (θ * f x) ∂ν = (∫ x, exp (θ * f x) ∂μ) ^ k)
     (h : ∫ x, max (τ - f x) 0 ∂μ ≤ (τ - m) * μ.real .univ) :
     ∫ x, max (k * (1 - β) * m - f x) 0 ∂ν ≤ τ / β * μ.real .univ ^ k := by
-  have θ : 0 < β / τ := by positivity
   have iμ : Integrable (fun x => max (τ - f x) 0) μ := .of_bound (by fun_prop) τ <| pμ.mono fun x p => by
     rw [norm_of_nonneg (by simp)]; simp [p, hτ.le]
   have iν : Integrable (fun x => exp (-(β / τ) * f x)) ν := .of_bound (by fun_prop) 1 <| pν.mono fun x p => by simp; positivity

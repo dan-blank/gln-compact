@@ -18,7 +18,6 @@ theorem unit_pair {T1 T2 : Type} [Fintype T1] [Fintype T2] {a b d : ℕ}
       ∀ τ, UnitaryTraceComparison.Wt.Alg ((R.comp (MonoidHom.inr _ _)).comp (sg τ)) := by
   let R3 : (T1 → GL (Fin a) ℂ) × (T2 → GL (Fin b) ℂ) →* WeilDeligneTheory.Mat d ℂ :=
     MonoidHom.noncommCoprod R1 R2 hc
-  have e3 : ∀ z, R3 z = R1 z.1 * R2 z.2 := fun z => rfl
   let ρ : (T1 → LocalHarmonicAnalysis.Lr.MaximalCompactGL ℂ a) × (T2 → LocalHarmonicAnalysis.Lr.MaximalCompactGL ℂ b) →* WeilDeligneTheory.Mat d ℂ :=
     { toFun := fun k => R3 (fun τ => (k.1 τ).1, fun τ => (k.2 τ).1)
       map_one' := map_one R3

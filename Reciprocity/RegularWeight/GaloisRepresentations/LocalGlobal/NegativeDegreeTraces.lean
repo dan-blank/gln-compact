@@ -491,9 +491,9 @@ theorem nodup_wt {K : Fld} [NumberField K] {N : ℕ} (a : (K →+* ℂ) → Fin 
   simp [AutomorphicRepresentationsGL.rhoB] at h2
   have h3 : a τ i - (i : ℕ) = a τ j - (j : ℕ) := by exact_mod_cast (by linarith : (a τ i : ℝ) - (i : ℕ) = a τ j - (j : ℕ))
   rcases lt_trichotomy i j with c | c | c
-  · have := ha c.le; have : (i : ℕ) < j := c; omega
+  · have := ha c.le; omega
   · exact c
-  · have := ha c.le; have : (j : ℕ) < i := c; omega
+  · have := ha c.le; omega
 
 theorem off_over {K : Fld} [NumberField K] {B : Finset ℕ} {P : Ideal Zb} (hP : P.IsMaximal) (o : Off B P)
     (v : UnitarySimilitudeShimura.Over K (ptP K inferInstance P hP).v) : Off B v.P := by

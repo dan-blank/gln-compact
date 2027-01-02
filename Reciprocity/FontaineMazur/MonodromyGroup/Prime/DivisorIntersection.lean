@@ -27,7 +27,6 @@ theorem fibreSlope_add_smul (hL : IsSmooth L) (hD : IsSmooth D) (d t v : ℝ) :
 
 theorem eventually_le_fibreSlope (hD : IsSmooth D) (lt : deg D < d) : ∀ᶠ C in atTop, ∀ v, -C ≤ fibreSlope d D v := by
   obtain ⟨K, hK⟩ : ∃ K, ∀ v, |zeroTerm D v| ≤ exp (v / 2) * K := ⟨_, hD.abs_zeroTerm_le_integral⟩
-  have pos := sub_pos.2 lt
   filter_upwards [eventually_ge_atTop (wt D + K ^ 2 / (4 * (d - deg D)))] with C hC v
   have sq : exp v = exp (v / 2) ^ 2 := by rw [← exp_nat_mul]; congr 1; ring
   have : exp (v / 2) * K - (d - deg D) * exp v ≤ K ^ 2 / (4 * (d - deg D)) := by

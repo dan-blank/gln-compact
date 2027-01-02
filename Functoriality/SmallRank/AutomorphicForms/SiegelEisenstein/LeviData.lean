@@ -477,9 +477,6 @@ theorem key_root (hm : Continuous m) {χ : ArchimedeanCompletionProduct E →ₐ
       _ ≤ n * (n * (|R1| * (Real.exp (-s) * |R0|)) * |R1|) := by simp only [Fintype.card_fin]; gcongr
       _ = _ := by rw [hc3]; ring
   let ι : LocalHarmonicAnalysis.FlathNumberField.ComapUnipotentRadical j c0 → AdelicUnitaryNN E n := fun u => iF m x g u.1
-  have ιmul : ∀ u v, ι (u * v) = ι u * ι v := fun u v => iF_mul m x g u.1 v.1
-  have ιval : ∀ u, (ι u).1 = x.1⁻¹ * (mH ((j g)⁻¹ * j u.1 * j g)).1 * x.1 := fun u => iF_val m hmj x g u.1
-  have ιinv : ∀ u, ι u⁻¹ = (ι u)⁻¹ := fun u => iF_inv m x g u.1
   obtain ⟨ε, hε⟩ : ∃ ε : ℝ, ε = cx * c3 * Real.exp (-s) := ⟨_, rfl⟩
   have hY' : ∀ Y : LocalHarmonicAnalysis.FlathNumberField.ComapUnipotentRadical j c0, j Y.1 ∈ T → ι Y ∈ UnitaryCuspidalDecay.ArchimedeanSubgroup (EvenFormMatrix n (AdeleRingProduct E)) ∧ UnitaryCuspidalDecay.dU (ι Y)⁻¹ ≤ ε := by
     intro Y hY

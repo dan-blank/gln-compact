@@ -317,8 +317,6 @@ theorem evalRoot_integralEquationNumerator (b : Fin (card σ)) (I : Fin s → σ
   have hx : evalRoot p t ϑ (borderDet 𝒮 (dirPoly n b) I l) / (Δ * mI) =
       𝒮.logSlope (algebraMap S S' ∘ c) t ϑ (Sum.elim (algebraMap S S' ∘ dirOf u b) y) l := by
     rw [hN, ← hbd, hmIdef, hmm, Slopes.logSlope_elim 𝒮 (algebraMap S S' ∘ c) t ϑ (algebraMap S S' ∘ dirOf u b) y l]
-    have hm' : (Matrix.of fun j i =>
-        𝒮.logSlope (algebraMap S S' ∘ c) t ϑ (Sum.elim 0 (Pi.single j 1)) (I i)).det ≠ 0 := hmin
     field_simp
     simp only [Sheet.minor, ← hΔdef]
     ring

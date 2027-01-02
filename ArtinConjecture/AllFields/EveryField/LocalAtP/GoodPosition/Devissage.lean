@@ -118,7 +118,6 @@ theorem solv_step [Nonempty n] (h : Solv U P) : ∃ (m : Type) (_ : Fintype m) (
       map_one' := by rw [_root_.map_one, submatrix_one _ Subtype.val_injective]
       map_mul' v w := by ext i j; simp [Matrix.mul_apply, Fintype.sum_eq_add_sum_subtype_ne _ a, z]
       continuous_toFun := W.continuous.matrix_submatrix _ _ }
-  have hU (w i j) : U' w i j = W w i j := rfl
   have hY (v) (i : {i // i ≠ a}) : ((1 : Matrix n n C).submatrix Subtype.val id *ᵥ v) i = v i := congrFun (one_mulVec v) i
   refine ⟨_, inferInstance, inferInstance, U', δ, _, _, isShortExactSequence_conj (X := .of fun i _ => if i = a then 1 else 0)
     (Y := (1 : Matrix n n C).submatrix Subtype.val id) ⟨fun w => ?_, fun w => ?_, fun x y h => ?_, fun v => ⟨fun h => ⟨fun _ => v a, ?_⟩, ?_⟩, fun v => ?_⟩ u e,

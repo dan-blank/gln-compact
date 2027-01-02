@@ -53,7 +53,6 @@ theorem mem_limsupGrowthLeSubspace_iff_vec_mem (x la' b : C') (hla : la' ≠ 0) 
     obtain ⟨K, hK⟩ := h (‖la'‖ * s) (mul_lt_mul_of_pos_left hs hla0)
     refine ⟨K, fun k => ?_⟩
     rw [hpow]
-    have h2 : 0 < ‖la'‖ ^ k := pow_pos hla0 k
     calc (‖la'‖⁻¹) ^ k * ‖((shiftedConnectionOperator B hr hrad hd (x + la' * b)) ^ k) w‖
         ≤ (‖la'‖⁻¹) ^ k * (K * (‖la'‖ * s) ^ k) :=
           mul_le_mul_of_nonneg_left (hK k) (by positivity)

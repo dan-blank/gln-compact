@@ -68,7 +68,6 @@ theorem value_at_disc_point_holds : ValueAtDiscPoint := by
     by_contra hy0
     have hs : σ y ≠ 0 := fun h0 => hy0 (hinj (h0.trans (map_zero σ).symm))
     exact DiscSeriesEvaluation.ev_ne_zero hk hz hk1 hz0 hs hy
-  have hVb : ∀ y ∈ M.V (X.w j).1, ∀ n, ‖S.C.co (X.ex y) j n‖ ≤ 1 := fun y hy n => ((X.xp.2.2 y).2.2.2 j).1.1 hy n
   have hVi : ∀ y, (∀ n, ‖S.C.co (X.ex y) j n‖ ≤ 1) → y ∈ M.V (X.w j).1 := fun y hy => ((X.xp.2.2 y).2.2.2 j).1.2 hy
   have reduction_mul₂ : ∀ y ∈ M.V (X.w j).1, ∀ y' ∈ M.V (X.w j).1, M.red (X.w j).1 (y * y') = M.red (X.w j).1 y * M.red (X.w j).1 y' :=
     fun y hy y' hy' => by

@@ -453,9 +453,6 @@ theorem root_le (p : Polynomial ℂ) (hp : p.Monic) (t : ℂ) (ht : p.eval t = 0
   have h2 : (Finset.range p.natDegree).sup (fun i => ‖p.coeff i‖₊)
       ≤ ∑ i ∈ Finset.range p.natDegree, ‖p.coeff i‖₊ :=
     Finset.sup_le fun i hi => Finset.single_le_sum (f := fun i => ‖p.coeff i‖₊) (fun _ _ => zero_le) hi
-  have h3 := h.le.trans (add_le_add_left h2 1)
-  have h4 := NNReal.coe_le_coe.2 h3
-  push_cast at h4
   linarith
 
 theorem HasPolynomialGrowth₄.root {ι : Type} {m : ℕ} (π : ι → Fin m → ℂ) (P : Polynomial (MvPolynomial (Fin m) ℂ))

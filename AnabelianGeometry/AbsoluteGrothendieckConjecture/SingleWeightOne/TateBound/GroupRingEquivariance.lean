@@ -27,7 +27,6 @@ theorem seriesToGroupAlgebraModPow_padicBinomialPow {h ν N : ℕ} (hN : 1 ≤ N
       exact seriesToGroupAlgebraModPow_S (E := E + 1) (by omega) hs
     rw [map_sub, map_one, sub_eq_zero] at h0
     exact h0
-  have hz : (1 : padicIntMvPowerSeries p h) + X j = X j + 1 := add_comm _ _
   have h2 : φ (onePlusXPadicPow p j (n : ℤ_[p])) =
       AddMonoidAlgebra.single (Pi.single j (n : ZMod (p ^ ν)) : LatticeModPrimePow p h ν) 1 := by
     rw [AbsoluteGrothendieck.MultivariableSenOperator.MultiplicativeLeafOperator.padicBinomialPow_natCast, map_pow, map_add, map_one, hφ, seriesToGroupAlgebraModPowHom_apply, seriesToGroupAlgebraModPow_X,

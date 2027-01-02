@@ -99,7 +99,6 @@ theorem gains_mirror {V N} (g : (FarHeightComposite.heights F.lines₂).Gains m 
       (tilt_sysMap ..).trans_le (Count.Sizes.le_tilt _ (mem_heights (F.mem_lines₁ μ i)) X T0.le))
   have w : (m + 1 : ℝ) ≤ K ^ m := by grw [← two]; exact_mod_cast m.lt_two_pow_self
   have z := (FarHeightComposite.heights (F.lines₁ μ)).tilt_nonneg X T0.le
-  have K0 : 0 < K := by linarith
   grw [u, pow_add, mul_assoc, ← w]; gcongr; simp; nlinarith
 
 variable [HasFarUnits (matrices L) n] [NeZero m] {ψ : Fin (m + 1) → Test (Fin n) ℝ}

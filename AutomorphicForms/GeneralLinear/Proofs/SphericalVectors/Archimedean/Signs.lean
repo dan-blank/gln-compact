@@ -66,7 +66,6 @@ theorem par {a b : ℤ} (h : (-1 : ℂ) ^ a * (-1) ^ b = 1) : a % 2 = b % 2 := b
 
 theorem main : JacquetFunctionals.St_k2 → SphericalVectorValueAtOne := by
   intro hk n L f hf hx
-  have hdd : dd ℝ = 1 := by simp [dd]
   constructor
   · intro h0
     funext g

@@ -86,7 +86,6 @@ theorem bd_T {I : Finset ℕ} {C0 : ℝ} (h0 : 0 ≤ C0) (hc : ∀ Z : (Symmetri
       · exact hU'' W h
       · obtain rfl := List.mem_singleton.1 h; exact ⟨hZ, hZu⟩) m hm
     set V := (1 + C0) ^ n * (b * (volume : Measure (Pn N I → ℂ)).real (Metric.closedBall 0 (N * (Real.exp R * Real.exp R))))
-    have V0 : 0 ≤ V := (norm_nonneg _).trans a1
     calc _ ≤ ‖-(c : ℂ) * C.iteratedRightDeriv l' (cT I φ) m‖ + ‖C.iteratedRightDeriv l' (cT I (rightLieDerivative₂ (SymmetricComplexGL N).toLG Z φ)) m‖ := norm_add_le _ _
       _ ≤ C0 * V + V := by
         rw [norm_mul, norm_neg, Complex.norm_real, Real.norm_eq_abs]
@@ -203,7 +202,6 @@ theorem vol_eq (I : Finset ℕ) {ρ : ℝ} (h : 0 ≤ ρ) : (volume : Measure (P
 theorem fin_le {Q q P C1 X B R dd v1 A : ℝ} (hq : q ≤ Q) (hA : A = Q * P * C1 * X * v1) (hR : 1 ≤ R) (hd : 0 ≤ dd) (hA0 : 0 ≤ A)
     (hB : 0 ≤ B) (hv : 0 ≤ v1) (hX : 0 ≤ X) (hP : 0 ≤ P) (hC : 0 ≤ C1) :
     q * (P * (C1 * B) * (X * Real.exp (2 * dd * R) * v1)) ≤ (1 + 2 * dd + A) * Real.exp ((1 + 2 * dd + A) * R) * B := by
-  have X0 : 0 ≤ Real.exp (2 * dd * R) := (Real.exp_pos _).le
   have e3 : Real.exp (2 * dd * R) ≤ Real.exp ((1 + 2 * dd + A) * R) := Real.exp_le_exp.2 (by nlinarith)
   calc _ ≤ Q * (P * (C1 * B) * (X * Real.exp (2 * dd * R) * v1)) := by gcongr
     _ = A * Real.exp (2 * dd * R) * B := by rw [hA]; ring

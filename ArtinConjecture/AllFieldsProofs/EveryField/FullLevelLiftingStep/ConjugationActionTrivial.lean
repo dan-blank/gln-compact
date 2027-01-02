@@ -13,7 +13,6 @@ variable {p : ℕ} [Fact p.Prime] {D : Setting p} {n : ℕ} {M₁ M₂ : Subgrou
 
 theorem Hyp.rep_M₁ [Finite (IsLocalRing.ResidueField R)] (H : Hyp D n M₁ M₂ Z 𝒜 𝔟 𝔠 c x v e) (g : D.k.toSubgroup)
     (hg : (g : 𝔾 p) ∈ M₁) : H.rep g = LinearMap.id := by
-  have hgk : (g : 𝔾 p) ∈ D.k := g.2
   have hT : Tr 𝒜 (x g) := by
     refine H.act_triv x x (fun g hg a ha => (H.nrm_x (Setting.L_le_k D hg)).2 a ha)
       (fun g hg h hh => H.conj_mul (Setting.L_le_k D hg) (Setting.L_le_k D hh)) ?_

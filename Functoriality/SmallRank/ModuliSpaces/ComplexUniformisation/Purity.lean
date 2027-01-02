@@ -623,7 +623,6 @@ theorem exists_separatesTangentVectors (P : Algebra.SubmersivePresentation ℂ T
   set Q := P.toPresentation with hQ
   have hc1 : Fintype.card {i // i ∈ Set.range P.map} = Fintype.card σ' :=
     (Fintype.card_congr (Equiv.ofInjective _ P.map_inj)).symm
-  have hle : Fintype.card σ' ≤ Fintype.card ι := Fintype.card_le_of_injective _ P.map_inj
   have hcard : Fintype.card {i // i ∉ Set.range P.map} = m := by
     rw [Fintype.card_subtype_compl, ← hn, Algebra.Presentation.dimension, hc1]
     simp [Nat.card_eq_fintype_card]

@@ -155,8 +155,7 @@ theorem o2_main : CoeffModCyclotomicShiftBound p := by
   have hp := (Fact.out : p.Prime)
   by_cases hkp : k < p
   · exact o2_small p he hζ hkp i
-  · have hkp' : p ≤ k := not_lt.mp hkp
-    have hk0 : k ≠ 0 := by have := hp.pos; omega
+  · have hk0 : k ≠ 0 := by have := hp.pos; omega
     have hlt := Nat.lt_pow_succ_log_self hp.one_lt k
     have hg1 : 1 ≤ Nat.log p k := by
       rcases Nat.eq_zero_or_pos (Nat.log p k) with h | h

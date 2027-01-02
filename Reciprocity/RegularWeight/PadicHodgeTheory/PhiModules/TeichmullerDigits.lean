@@ -380,7 +380,6 @@ theorem fractionNorm_eq_div {x : Cfl p} {a b : Fl p} (hb : b ≠ 0)
   obtain ⟨hd, hc⟩ := Classical.choose_spec (Classical.choose_spec (exists_frac
     (algebraMap (Fl p) (Cfl p) a / algebraMap (Fl p) (Cfl p) b)))
   rw [vF]
-  set c := Classical.choose (exists_frac (algebraMap (Fl p) (Cfl p) a / algebraMap (Fl p) (Cfl p) b))
   set d := Classical.choose (Classical.choose_spec (exists_frac
     (algebraMap (Fl p) (Cfl p) a / algebraMap (Fl p) (Cfl p) b)))
   rw [div_eq_div_iff (map_ne hd) (map_ne hb), ← map_mul, ← map_mul] at hc
@@ -1010,8 +1009,6 @@ theorem push_vec (X : RootExtensionData A A' m) (c : ℤ) (w : Fin m → A.B1) :
       rw [← uniformizerPow_add₃, ← uniformizerPow_add₃]
       congr 1
       have e := sub_eq_mul_quot_add_cyclicShift hm c i
-      have i1 := i.isLt
-      have i2 := (sg hm c i).isLt
       omega
     rw [h2, map_mul, rootExtension_map_uniformizerPow, cyclicShiftPerm_apply]
     linear_combination (X.β1 (w (sg hm c i))) * h3

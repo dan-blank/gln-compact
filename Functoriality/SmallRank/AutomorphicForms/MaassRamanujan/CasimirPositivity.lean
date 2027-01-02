@@ -42,7 +42,6 @@ theorem avg (gk : IsGK P) (h : u ∈ P) : ∃ u0 ∈ P, LieDerivativeGL Rotation
   · simp only [lieDerivativeAlong, MonoidHom.id_apply, iv]; simp
   · simp only [Pi.sub_apply, iv]
     rw [intervalIntegral.integral_sub ((cu g).intervalIntegrable _ _) intervalIntegrable_const]
-    have := Real.pi_ne_zero
     simp [u0]
     field_simp
     simp

@@ -29,7 +29,6 @@ def pw (h0 : 0 < n) (i : Fin n) : Fin n := if h : i.val + 1 < n then ⟨i.val + 
 theorem blockShiftPermMatrix_one_apply (h0 : 0 < n) (i c : Fin n) :
     (blockShiftPermMatrix n 1 : Matrix (Fin n) (Fin n) x.K) i c = if c = pw h0 i then 1 else 0 := by
   have := i.isLt
-  have := c.isLt
   by_cases h : i.val + 1 < n
   · rw [pw, dif_pos h, blockShiftPermMatrix, Matrix.of_apply, if_neg (by omega)]
     refine if_congr ?_ rfl rfl

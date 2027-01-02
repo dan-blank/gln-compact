@@ -36,7 +36,6 @@ theorem evalRescaledVector_semilinearMatrixAction {h R n : ℕ} (a : padicInerti
     (hv : tendstoZeroCofinite p v) :
     evalRescaledVector p c z (semilinearMatrixAction p (twistedSubstMatrix (rankOneBaseCp p).ι a U c) σ v) =
       fun i => ∑ j, fibreMatrix p U z σ i j * σ • evalRescaledVector p c z v j := by
-  have hcpos : 0 < ‖c‖ := norm_pos_iff.2 hc
   have hzc' : ∀ k, ‖z k / c‖ ≤ 1 := fun k => by
     rw [norm_div]; exact div_le_one_of_le₀ (hzc k) (norm_nonneg c)
   funext i

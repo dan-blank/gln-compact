@@ -37,12 +37,11 @@ theorem hat_deriv {η : ℝ → ℂ} (h1 : ContDiff ℝ 1 η) (hs : HasCompactSu
     hat (deriv η) w = -w * hat η w := by
   have hu : ∀ x : ℝ, HasDerivAt (fun ν : ℝ => exp (w * ν)) (w * exp (w * x)) x := fun x => by
     simpa [mul_comm] using (((hasDerivAt_id (x : ℂ)).const_mul w).cexp.comp_ofReal)
-  have hd : Continuous (deriv η) := h1.continuous_deriv le_rfl
   have key := integral_mul_deriv_eq_deriv_mul_of_integrable (u := fun ν : ℝ => exp (w * ν))
     (u' := fun ν : ℝ => w * exp (w * ν)) (v := η) (v' := deriv η)
     (fun x _ => hu x) (fun x _ => ((h1.differentiable one_ne_zero) x).hasDerivAt)
     (Continuous.integrable_of_hasCompactSupport
-      (by have := h1.continuous; fun_prop) hs.deriv.mul_left)
+      (by fun_prop) hs.deriv.mul_left)
     (Continuous.integrable_of_hasCompactSupport
       (by have := h1.continuous; fun_prop) hs.mul_left)
     (Continuous.integrable_of_hasCompactSupport

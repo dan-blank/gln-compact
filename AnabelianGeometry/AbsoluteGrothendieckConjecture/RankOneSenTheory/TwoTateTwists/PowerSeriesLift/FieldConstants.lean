@@ -21,7 +21,6 @@ theorem levelRadius_lt_one (n : ℕ) : torsionPointRadius p n < 1 := by
   unfold torsionPointRadius
   apply Real.rpow_lt_one_of_one_lt_of_neg hp1
   have : (0 : ℝ) < (p : ℝ) ^ (n + 1) * ((p : ℝ) - 1) := by
-    have : (0 : ℝ) < (p : ℝ) - 1 := by linarith
     positivity
   exact div_neg_of_neg_of_pos (by norm_num) this
 

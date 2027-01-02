@@ -16,7 +16,6 @@ theorem sr_small {χ : v.adicCompletion k → ℂ} {ρ : ℝ} (hχ : Chr χ ρ) 
   obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one (div_pos tp hχ.pos) t1
   refine ⟨‖(t ^ m)⁻¹‖, fun R hR κ hκ a b hab => ?_⟩
   by_contra hc
-  have hc : ‖t‖ < ‖κ.val a b‖ := not_le.1 hc
   have tm : 0 < ‖t‖ ^ m := pow_pos tp m
   have big : ρ < ‖(t ^ m)⁻¹ * κ.val a b‖ := by
     rw [norm_mul, norm_inv, norm_pow]

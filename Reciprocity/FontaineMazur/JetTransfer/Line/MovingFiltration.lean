@@ -137,7 +137,6 @@ theorem exists_isCurve (eq : P.p = ℓ) {ν : ℝ≥0} (pos : 0 < ν) : ∃ Ω, 
     (fun c => ν • (win X ℓ (flat ℓ) ν c ∔ opposite X ℓ)) fun c => ν • win X ℓ (steep ℓ) ν c := by
   subst eq
   obtain ⟨ξ, Test, short, up, down, meets, tests⟩ := exists_meets X P.p pos
-  have hν : (0 : ℝ) < ν := pos
   have p1 : (1 : ℝ) < P.p := Nat.one_lt_cast.2 P.prime.out.one_lt
   have norm (c) : ‖win X P.p (flat P.p) ν c‖ ^ 2 = log P.p := by
     rw [← EuclideanCone.inner_self, inner_window_eq_logInner flat_le_steep, logInner_flat]

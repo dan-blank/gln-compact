@@ -156,8 +156,6 @@ theorem norm_pull_le_norm_flow (p : ParabolicData S) {D : ℝ → Matrix ι ι �
   set B1 : ℝ := (Fintype.card ι).factorial * c0 ^ Fintype.card ι
   set Sa : ℝ := ∑ j, |p.a j|
   have hc0 : 1 ≤ c0 := le_add_of_nonneg_left (by positivity)
-  have hB1 : 0 ≤ B1 := by positivity
-  have hSa : 0 ≤ Sa := Finset.sum_nonneg fun _ _ => abs_nonneg _
   refine ⟨N * B1 * (1 + N * (n * Sa)), fun t ht c x => ?_⟩
   have hk := (compactPart_spec p x.1).2.1
   set O := S.adp (p.kk x.1)
@@ -171,7 +169,6 @@ theorem norm_pull_le_norm_flow (p : ParabolicData S) {D : ℝ → Matrix ι ι �
     simp only [Matrix.map_apply, Complex.norm_real, Real.norm_eq_abs]
     exact lam_entry hc0 hM P Q
   have hX := norm_nonneg (c (p.flow t x))
-  have hN : 0 ≤ N := by positivity
   have hE : 0 ≤ N * (n * Sa) := by positivity
   have hK : 0 ≤ N * B1 := by positivity
   have h1 := mv_norm hL (c (p.flow t x))

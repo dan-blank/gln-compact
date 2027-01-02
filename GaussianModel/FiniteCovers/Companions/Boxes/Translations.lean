@@ -126,7 +126,6 @@ theorem effect_vector (C : ℝ) (p : 0 < ε) : ∀ᶠ n : ℕ in atTop, ∀ z, Z
     ⟨_, fun n => ((Rigid.exists_represent B.E).choose_spec _ (two_le_reach n) (.mk' (fun g => (B.φ g / ℓ ^ k : ℝ)) fun _ _ => by simp [add_div]) 0).choose_spec⟩
   obtain ⟨-, -, -, A, one, entries, -⟩ := B.M.exists_linear
   obtain ⟨R, pR, row⟩ := B.exists_row_le
-  have pl := Rigid.base_pos (ℓ := ℓ)
   have pβ : 0 ≤ B.M.β := by rw [B.β_eq]; positivity
   filter_upwards [eventually_le_reach 1 C, eventually_le_reach (B.M.D * A * ‖B.x‖) (B.M.β * C), eventually_le_reach ((B.M.D * R + 2) / ε) C,
     eventually_reach_le ℓ 1, eventually_reach_le ℓ (K + 2)] with n h₁ h₂ h₃ h₄ h₅ z hz c hc
@@ -200,7 +199,6 @@ theorem relation (C : ℝ) (m : ℕ) (p : 0 < ε) : ∀ᶠ n : ℕ in atTop, ∀
   obtain ⟨η, pη, h⟩ := B.d2_autOfVec_Y_le N k price pe
   obtain ⟨R, pR, row⟩ := B.exists_row_le
   obtain ⟨κ, pκ, tiny⟩ := exists_pos_mul_lt pη (B.M.D * R + 1)
-  have pl := Rigid.base_pos (ℓ := ℓ)
   filter_upwards [h, B.fixes N k price C pe, eventually_le_reach ((m + 1) / κ) C, eventually_reach_le ℓ 1]
     with n h fix l₁ l₂ s z c y b w card bd hb real adic δ d x
   set Y := B.Y price N k n

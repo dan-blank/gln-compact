@@ -993,8 +993,6 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_isAffineOpen_forall
     intro μ hμ hq
     apply Subtype.ext
     simp only [schemeHomOverComp_coe, γq, ← Category.assoc, hq]
-  have comp_P₀ : ∀ (μ : pullback g t₁ ⟶ pullback g t₁) (hμ : μ ≫ (p ≫ g) = p ≫ g),
-      (schemeHomOverComp μ hμ P₀).1 = μ ≫ p := fun _ _ => rfl
   have h1 : lam ≫ lam' = 𝟙 _ := by
     apply pullback.hom_ext
     · rw [Category.assoc, Category.id_comp]

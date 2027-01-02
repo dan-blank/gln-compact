@@ -167,8 +167,7 @@ theorem shape (hc : ∀ i, Fintype.card (β.B i) = (a i).1.dim) (b : Fin β.r) :
         (lt_of_le_of_ne (not_lt.1 lt) ne.symm)
     refine .inr ⟨c, x, i, i', rfl, lt, ?_, mem⟩
     by_contra hne
-    have l1 : i.val < i'.val := lt
-    have hm : i.val + 1 < n := by have := i'.2; omega
+    have hm : i.val + 1 < n := by omega
     have m1 : i < (⟨i.val + 1, hm⟩ : Fin n) := Fin.lt_def.2 (by simp)
     have m2 : (⟨i.val + 1, hm⟩ : Fin n) < i' := Fin.lt_def.2 (by simp; omega)
     have b1 := (mem i).2 (.inl rfl)

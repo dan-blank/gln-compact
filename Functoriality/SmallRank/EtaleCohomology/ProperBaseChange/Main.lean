@@ -1107,7 +1107,6 @@ theorem h1_serre {A W : Type} [CommRing A] [CommRing W] [Algebra A W] {x y t : W
       obtain ⟨c, hc⟩ := c
       rw [Algebra.adjoin_singleton_eq_range_aeval] at hc
       obtain ⟨p, rfl⟩ := hc
-      have hx : x ∈ U := Algebra.subset_adjoin (Or.inl rfl)
       have h2 : aeval x p.divX ∈ U := Algebra.adjoin_mono Set.subset_union_left (aeval_mem_adjoin_singleton A x)
       have h3 : aeval x p = x * aeval x p.divX + algebraMap A W (p.coeff 0) := by
         conv_lhs => rw [← X_mul_divX_add p]

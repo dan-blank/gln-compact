@@ -209,7 +209,6 @@ theorem isSol_reframe {S : F.Lev} {P : Sol F n R} (h : IsSol S P) (σ : WildPrim
 
 theorem reframe_triv (σ : WildPrime F → Fin (n + 1) → Fin (n + 1)) :
     reframe σ (fun _ => 1) (Sol.of fun _ => (0 : R)) = Sol.of (fun _ => (0 : R)) := by
-  have h : ElementCoordinate.of (fun _ => (0 : R)) = (1 : El n R) := El.ext (by ext i j; simp [ElementCoordinate.of]) rfl
   refine Sol.ext ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · rfl
   · rfl

@@ -36,7 +36,6 @@ theorem inv_factorial (k : ℕ) : ‖((k + 1)! : ℂ_[p])‖⁻¹ ≤ √(p : �
   simp [pow_mul]
 
 theorem norm_term (h : ‖y‖ ≤ (p : ℝ)⁻¹) (k : ℕ) : ‖y ^ k / (k + 1)!‖ ≤ (√(p : ℝ))⁻¹ ^ k := by
-  have := one_lt_sqrt p
   rw [inv_eq] at h
   grw [norm_div, div_eq_mul_inv, inv_factorial hp, norm_pow, h, ← mul_pow]
   exact le_of_eq (by congr 1; field_simp)

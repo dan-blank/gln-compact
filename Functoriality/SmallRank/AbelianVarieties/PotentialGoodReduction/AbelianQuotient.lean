@@ -139,7 +139,6 @@ theorem sPp (h1 : EtKer) (h2 : TanLift) (h3 : Cnt) : SPp := by
     affTriv_holds κ N (i ≫ f) LN hNcomm h A fA LA hAc a hAb _ (fun t x y => psi_hom hhom hi hq b t x y)
   obtain ⟨α, hαi, hαh, hα1, hαm, hαa⟩ := exists_lift_action_to_subgroup hhom hone hmulact haddact hi hker htriv
   obtain ⟨β, hβq, hβh, hβ1, hβm, hβa⟩ := exists_descend_action_to_quotient hhom hone hmulact haddact hq hker htriv
-  have hgpos := D.g_pos
   have hrk := D.rk
   have hnt := fun (m : ℕ) (hm : (m : κ) ≠ 0) => no_tors (O := D.O) (i ≫ f) LN hNcomm h α hαh hα1 hαm hαa
     (by omega) m hm

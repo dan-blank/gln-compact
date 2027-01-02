@@ -229,7 +229,6 @@ theorem _root_.AlgebraicGeometry.exists_isIrreducible_topologicalKrullDim_le_add
   have hsurj : Function.Surjective ι := Set.range_eq_univ.mp hrange
   have hemb : IsEmbedding ι := ι.isClosedEmbedding.isEmbedding
   let e : Xr ≃ₜ X := hemb.toHomeomorphOfSurjective hsurj
-  have he : ∀ z, e z = ι z := fun z => rfl
   have : IrreducibleSpace Xr := e.irreducibleSpace_iff.mpr inferInstance
   have : IsIntegral Xr := isIntegral_of_irreducibleSpace_of_isReduced Xr
 

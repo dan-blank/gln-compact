@@ -118,7 +118,6 @@ theorem exists_sections {ε : ℝ} (hε : 0 < ε) (hi : i ∈ I) (pos : ∀ j �
       (∀ᶠ n in atTop, (Z n).red (T.κ n • δ • P p) ≤ (Y n).red (T.κ n • δ • P p)) ∧
       T.cap (δ • P p) Y ≤ (∑ j ∈ I, (d j + ε) + (s + ε)) * (b - a) := by
   have lp := two_thirds_lt_log hp
-  have l0 : 0 < log p := by linarith
   have hs := hs'.trans_lt lt
   have sum0 : 0 ≤ ∑ j ∈ I, (d j + ε) := Finset.sum_nonneg fun j hj => by linarith [pos j hj]
   obtain ⟨F, -, h⟩ := T.exists_le_isShare T.isShare_one (by positivity) room

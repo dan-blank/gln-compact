@@ -86,7 +86,6 @@ theorem gsq_gL_le_sum_norm_sq (hbar : ∀ p : B.P, bar (bar p) = p ∧ 1 ≤ nm 
     rw [show ((nm p : ℕ) : ℂ) = (((nm p : ℕ) : ℝ) : ℂ) by simp, norm_cpow_eq_rpow_re_of_pos hpos]
     simp only [neg_re]
     exact Real.rpow_le_one_of_one_le_of_nonpos (by exact_mod_cast (hbar p).2) (by linarith)
-  have h0 : 0 ≤ ‖((nm p : ℕ) : ℂ) ^ (-σ)‖ := norm_nonneg _
   calc (‖a p‖ * ‖((nm p : ℕ) : ℂ) ^ (-σ)‖) ^ 2 ≤ (‖a p‖ * 1) ^ 2 := by gcongr
     _ = ‖a p‖ ^ 2 := by ring
 

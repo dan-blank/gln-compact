@@ -165,7 +165,6 @@ theorem spreadA_coords {a : F.G →* Rˣ} {e : ℤ} {T' : F.Lev} (dp : (X ⊔ S)
     obtain ⟨h, hl⟩ := huniv (q r / q r₀) (hN r)
     exact ⟨h, fun i => by rw [← hτ, ← hl]; rfl, fun g => by rw [← hl]; exact (mul_div_cancel _ _).symm⟩
   refine ⟨s, τ, ev, fun r i => hd r _, fun z => hevN _ (.inl ⟨z, rfl⟩), hh, fun U hU ⟨r₁, hr₁⟩ => ?_⟩
-  let K : Subgroup 𝒯.G := 𝒯.an.d.ker
   obtain ⟨V, hV, rfl⟩ := isOpen_induced_iff.1 hU
   obtain ⟨V', hV', rfl⟩ := isOpen_induced_iff.1 hV
   let Φ : (Fin s → 𝒯.G) → T'.LevelClassGroup → 𝒯.G := fun y c => r₀.1.φ c * Ψ y (ev (π₂ c))

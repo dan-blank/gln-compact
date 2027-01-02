@@ -237,7 +237,6 @@ lemma hb {N : ℕ} {A : ArtinSatoTate.Pl F → Multiset ℂ} (hA : ∀ v, (A v).
   have h := ArtinSatoTate.EulerProductHolomorphy.bound (A v) (ArtinSatoTate.EulerProductHolomorphy.norm_x_le v hs) (ArtinSatoTate.EulerProductHolomorphy.norm_rpow_le v hc) (hA v).2
   refine h.trans ?_
   have : (3 : ℝ) ^ (A v).card ≤ 3 ^ N := pow_le_pow_right₀ (by norm_num) (hA v).1
-  have h0 : (0 : ℝ) ≤ (Ideal.absNorm v.asIdeal : ℝ) ^ (-c) := by positivity
   gcongr
   linarith
 

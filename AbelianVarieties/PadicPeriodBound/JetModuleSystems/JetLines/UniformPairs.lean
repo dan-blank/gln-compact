@@ -26,7 +26,6 @@ theorem win (T : OneLevelFiltrationLaws W) (F : OnePoint (ZMod p) → W.M.F) (l 
   have kR : (k : ℝ) * R ≤ 4 * (l * u ^ 3) := (mul_le_mul k₂ R₂ (by linarith) (by linarith)).trans_eq (by ring)
   have kk : (k : ℝ) ≤ k * R := le_mul_of_one_le_right k0.le (by linarith)
   have n3 := mul_le_mul_of_nonneg_left (pw 3 12 (by norm_num)) l0.le
-  have n0 : 0 < l * u ^ 3 := by positivity
   have kp : k < p := lt_of_le_of_lt (by exact_mod_cast (show (k : ℝ) ≤ ν by linarith)) νp
   have ip : i < p := lt_of_le_of_lt (by
     exact_mod_cast ((le_mul_of_one_le_right i.cast_nonneg (one_le_pow₀ (by linarith))).trans hi).trans

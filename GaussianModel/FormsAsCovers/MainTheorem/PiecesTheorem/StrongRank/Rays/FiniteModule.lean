@@ -43,7 +43,7 @@ theorem koszul_shadow (f : Shadow V M W) {δ} (l : ∀ a, Function.Surjective (f
   refine (Finset.sum_le_sum fun (p : ℕ) i => have i := Finset.mem_range.1 i; homol_shadow f p ?_ (m p i.le) (by rw [add_assoc, ← succ_nsmul]; exact m _ i) (l _).2
     ((Gauge.eq_zero _ (LinearMap.range_eq_top.2 (l _).1).ge).trans_le zero_le)).trans_eq (by simp [Finset.sum_add_distrib, koszul])
   obtain _ | p := p
-  exacts [.inl ⟨fun U => by have := U.2; omega⟩, .inr (by rw [succ_nsmul, ← add_assoc, add_sub_cancel_right]; exact m p (by omega))]
+  exacts [.inl ⟨fun U => by omega⟩, .inr (by rw [succ_nsmul, ← add_assoc, add_sub_cancel_right]; exact m p (by omega))]
 
 set_option maxHeartbeats 800000 in
 theorem exists_image {X Y : Generic.Part V} {t} (e : Shadow (Y.mod X) M W) (top : t ∈ W) : ∃ J : Generic.Part (Generic.Part.vanishingSubmodule M t).quot,

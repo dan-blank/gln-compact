@@ -45,7 +45,6 @@ theorem pow_mul_exp_le (N : ℕ) {δ : ℝ} (hδ : 0 < δ) : ∃ C : ℝ, ∀ t 
   have h := Real.pow_div_factorial_le_exp (δ * (1 + t)) (by positivity) N
   rw [div_le_iff₀ (by positivity), mul_pow, mul_add, mul_one, Real.exp_add] at h
   rw [le_div_iff₀ (by positivity), Real.exp_neg]
-  have h2 := Real.exp_pos (δ * t)
   calc (1 + t) ^ N * (Real.exp (δ * t))⁻¹ * δ ^ N = δ ^ N * (1 + t) ^ N * (Real.exp (δ * t))⁻¹ := by ring
     _ ≤ Real.exp δ * Real.exp (δ * t) * N.factorial * (Real.exp (δ * t))⁻¹ := by gcongr
     _ = _ := by field_simp

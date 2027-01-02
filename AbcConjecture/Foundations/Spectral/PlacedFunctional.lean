@@ -305,7 +305,6 @@ theorem exp_add_le (S T : (∀ v, X v) → ℚ) (y : V → P) {G : ℝ} (hG : F.
   set β := Real.exp (F.val (at' T y) / G) with hβ
   have hα1 : 1 ≤ α := Real.one_le_exp (by positivity)
   have hβ1 : 1 ≤ β := Real.one_le_exp (by positivity)
-  have hg := F.g_nonneg y
   refine SpectralPoints.le_of_pow (C := 2) 1 (by positivity) fun n => ?_
   obtain ⟨W, hW, hres⟩ := Point.exists_types S T n
   have hpow : 1 ≤ (α + β) ^ n := one_le_pow₀ (by linarith)

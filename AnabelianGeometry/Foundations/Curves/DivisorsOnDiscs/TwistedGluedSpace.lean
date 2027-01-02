@@ -100,7 +100,6 @@ theorem mem_riemannRoch_sub_of_twistedValues_eq_zero
     rw [val_iff_valuation_sub_lt_one, map_zero, sub_zero] at hc
     rw [Finsupp.coe_sub, Pi.sub_apply, hs, if_pos hW]
     have hπ0 : W.1.valuation π ≠ 0 := valuation_ne_zero_of_isUnif₄ hπ
-    have hπ0' : π ≠ 0 := fun h => hπ0 (by rw [h, map_zero])
     have hv := hτ ⟨i, W⟩ π hbad hπ
     set D0 := Db i W with hD0
     have ha : W.1.valuation (f.1 i * π ^ D0) < 1 := by

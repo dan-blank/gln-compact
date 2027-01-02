@@ -61,8 +61,6 @@ theorem central {x y : ℝ} (hx : 1 < x) (hy : y = x⁻¹) {U : Multiset ℂ} (h
   have hyx : (y : ℂ) * (x : ℂ) = 1 := by
     rw [hy]; push_cast; exact inv_mul_cancel₀ hxc
   have hUp := norm_prod U hU
-  have hne : ∀ z ∈ U, z ≠ 0 := fun z hz h0 => by
-    have := hU z hz; rw [h0] at this; simp at this
   set t := sc (x : ℂ) U + {u} + sc (y : ℂ) U with ht
   have hprod : t.prod = U.prod ^ 2 * u := by
     rw [ht, Multiset.prod_add, Multiset.prod_add, prod_sc, prod_sc, hc, Multiset.prod_singleton]
@@ -90,7 +88,6 @@ theorem central {x y : ℝ} (hx : 1 < x) (hy : y = x⁻¹) {U : Multiset ℂ} (h
   have hc0 : c ≠ 0 := fun h0 => by rw [h0, norm_zero] at hc1; norm_num at hc1
   have hf : ∀ z, z ≠ 0 → ‖c * z⁻¹‖ = ‖z‖⁻¹ := fun z _ => by
     rw [norm_mul, hc1, one_mul, norm_inv]
-  have hxy : y * x = 1 := by rw [hy]; exact inv_mul_cancel₀ hx0.ne'
   have f1 : t.filter (fun z => ‖z‖ = x) = sc (x : ℂ) U := by
     rw [ht, Multiset.filter_add, Multiset.filter_add, Multiset.filter_eq_self.2, Multiset.filter_eq_nil.2,
       Multiset.filter_eq_nil.2]
@@ -189,8 +186,7 @@ theorem pt {g g2 u a p : ℂ} {x : ℝ} (hx : 1000 ≤ x) (hu : ‖u‖ = 1) (h 
     rw [e9] at h9
     rw [e8] at h8
     linarith
-  · have hc' : 1 / 30 < G := not_le.1 hc
-    have hb33 : 33 ≤ b := by
+  · have hb33 : 33 ≤ b := by
       rw [hbG]
       have : x * G ≤ (x + x⁻¹) * G := mul_le_mul_of_nonneg_right (by linarith) hG0
       nlinarith
@@ -542,7 +538,6 @@ theorem ser_nonneg {α : P → ℕ → ℝ} {s : ℝ} (hq : ∀ v, 1 ≤ q v) (�
     0 ≤ logEulerSeriesTerm q α s x := by
   have : 0 < q x.1 := by linarith [hq x.1]
   simp only [logEulerSeriesTerm]
-  have := Real.rpow_pos_of_pos this (-(((x.2 : ℝ) + 1) * s))
   have := α0 x.1 (x.2 + 1)
   positivity
 
@@ -722,7 +717,6 @@ theorem tE_le_tG {γ : P → ℕ → ℝ} {N d θ s : ℝ} (q2 : ∀ v, 2 ≤ q 
   · have q0 : 0 < q v := by linarith [q2 v]
     have h := ser_le q1 γ0 N0 hγ hs v (i + 1 + 1)
     have p := Real.rpow_pos_of_pos q0 (-d)
-    have ρ0 : (0 : ℝ) < 2 ^ (-d) := by positivity
     have e3 : q v ^ (-(3 * d)) = (q v ^ (-d)) ^ 3 := by
       rw [← Real.rpow_natCast, ← Real.rpow_mul q0.le]
       congr 1
@@ -862,7 +856,6 @@ theorem finish2 {c : P → ℕ → ℝ} {S : Finset P} {s₀ μ κ θ N : ℝ} (
     have b2 := le_abs_self κ
     have b3 := neg_abs_le κ
     have b4 := le_abs_self M
-    have b5 := neg_abs_le M
     refine abs_le.2 ⟨?_, ?_⟩ <;> linarith [b1.1, b1.2]
   have T := (bd_div hg).add_const μ
   rw [zero_add] at T

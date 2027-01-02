@@ -44,7 +44,6 @@ theorem flat_member (hP : ArtinGalois.MeanValueSeriesProperties.Poly) (hPl : ∀
   have hW := E.hW
   obtain ⟨hR, hN1, hι, hι1, hlog, -, -, -, hT, hX0, -, -, hιR, -⟩ := M.big.facts
   obtain ⟨hj0, hjl, hΛ0, -⟩ := lam_le M.big P.hh' M.hlX P.hj1 P.hj2
-  have hlX0 : 0 ≤ ArtinGalois.A9.lX W i := by linarith
   set q := W₀ * R ^ (h + 2) * W.T i ^ (1 / 20 : ℝ) with hq
   set L := Real.exp (Λ W i h j) with hL
   have hL1 : 1 ≤ L := Real.one_le_exp hΛ0

@@ -88,7 +88,6 @@ theorem hasLows (f : Line.Product ι X₀ X) [f.IsPerfect] (ways : Far.Steady.Ha
   obtain ⟨K₀, twice, broad⟩ := (twice.and ((tendsto_id.const_mul_atTop (Layers.slight_pos d)).eventually_ge_atTop 1)).exists
   obtain ⟨κ, eκ⟩ : ∃ κ : ℝ, Lift.huge d ^ 2 * cost d 1 * (d + 1) = κ := ⟨_, rfl⟩
   have κ0 : 0 < κ := by have := Lift.huge_pos (r := d); have := cost_twist_constant_pos d 1; rw [← eκ]; positivity
-  have C0 := one_pos.trans_le C1
   refine ⟨shift, K₀, size, size0, ?_⟩
   filter_upwards [(cheap (κ * (C₀ * size))⁻¹ (by positivity)).2, eventually_ge_atTop 0] with s cheap s0 ρ pick φ mem _
   have len := (ρ.length_lineTestList pick).trans card

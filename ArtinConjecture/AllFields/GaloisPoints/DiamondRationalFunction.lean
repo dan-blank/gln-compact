@@ -45,8 +45,7 @@ theorem term_map (h : Wild v ∨ IsUnit (P.quot (frob v) - 1).det) (g) : term (P
   simp [term, thetaAt, GPt.row, GPt.rowSplit, GPt.corner, t_map, ← map_unipotentInverse, r, c, s, apply_ite f, f.map_dotProduct]
 
 theorem term_zero (f : Y (n + 1) b S →+* R) {g} (h : (upt (n + 1) b S).x g = 1) : term ((upt _ b S).map f) v g = 0 := by
-  have h' : (upt (n + 1) b S).x g⁻¹ = 1 := (Univ.hom (isLocPt_universalPoint _ b S).1.1).ker.inv_mem h
-  simp [term, thetaAt, GPt.row, GPt.col, GPt.entry, GPt.corner, GPt.lastRow, dotProduct, h, h', (Fin.castSucc_ne_last _).symm]
+  simp [term, thetaAt, GPt.row, GPt.col, GPt.entry, GPt.corner, GPt.lastRow, dotProduct, h, (Fin.castSucc_ne_last _).symm]
 
 theorem term_deep (f : Y (n + 1) b S →+* R) {v : S.primes} (d : Deep v.1) (e : S.proj v a = 1) : term ((upt _ b S).map f) v (locRep S a v) = 0 :=
   term_zero f (deep_one d (Mx.locRep_mem a v) ((Mx.cl_locRep a v).trans e))

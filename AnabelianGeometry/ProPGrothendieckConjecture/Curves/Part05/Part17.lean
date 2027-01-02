@@ -78,7 +78,6 @@ theorem exists_sum_smul_eq_add_regularFunctionAlong {n : ℕ} (hn : n = gen K E 
     · have h1 := hN i V
       have h2 : N i ≤ m := (Finset.single_le_sum (f := N) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)).trans (Nat.le_add_left _ _)
       have h3 : 1 ≤ max 0 (-ord V x) + max 0 (ord V x) := by omega
-      have h4 : (N i : ℤ) ≤ m := by exact_mod_cast h2
       nlinarith
   have l1 : D ≤ D + D' := le_add_of_nonneg_right (Finsupp.le_def.2 fun V => by rw [e2]; exact mul_nonneg m0 (le_max_left _ _))
   have l2 : D' ≤ D + D' := le_add_of_nonneg_left (Finsupp.le_def.2 fun V => by rw [e1]; exact mul_nonneg m0 (le_max_left _ _))

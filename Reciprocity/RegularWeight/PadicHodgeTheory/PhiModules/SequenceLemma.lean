@@ -103,7 +103,6 @@ theorem W_one {r B : ℝ} (hr : 0 < r) (hB : 0 < B) :
   unfold ExpIndexBound
   have h := idx_le (p := p) hB
   have h2 : (1 : ℝ) ≤ p := one_lt_p.le
-  have h3 : 0 < r ^ idx p B := zpow_pos hr _
   gcongr
   linarith
 
@@ -111,8 +110,6 @@ theorem W_two {r B b : ℝ} (hr : 0 < r) (hB : 0 < B) (hb : b ≤ B) :
     Real.exp (b * ((p : ℝ) ^ idx p B * p)) * r ^ idx p B ≤ ExpIndexBound p r B := by
   unfold ExpIndexBound
   have h := idx_le (p := p) hB
-  have h0 : (0 : ℝ) < (p : ℝ) ^ idx p B := zpow_pos p_pos _
-  have h3 : 0 < r ^ idx p B := zpow_pos hr _
   gcongr
   calc b * ((p : ℝ) ^ idx p B * p) ≤ B * ((p : ℝ) ^ idx p B * p) := by
         have := p_pos (p := p); gcongr
@@ -145,7 +142,6 @@ theorem W_lim {r η B1 : ℝ} (hr : 0 < r) (hr1 : r < 1) (hη : 0 < η) (hη1 : 
 
 theorem consts (m : ℕ) (hm : 0 < m) : ∃ θ η : ℝ, 0 < θ ∧ θ < 1 ∧ 0 < η ∧ η < 1 ∧ 1 / 2 ≤ η ∧
     1 ≤ η * θ ^ (m + 1) * ((m : ℝ) + 1 - m / p) := by
-  have hM : (0 : ℝ) < (m : ℝ) + 1 := by positivity
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
   set t : ℝ := 1 / (4 * ((m : ℝ) + 1)) with ht
   have ht0 : 0 < t := by positivity
@@ -173,8 +169,6 @@ theorem consts (m : ℕ) (hm : 0 < m) : ∃ θ η : ℝ, 0 < θ ∧ θ < 1 ∧ 0
   · have : 1 / (Θ * q) * Θ * q = 1 := by field_simp
     calc (1 : ℝ) = 1 / (Θ * q) * Θ * q := this.symm
       _ ≤ max (1 / (Θ * q)) (1 / 2) * Θ * q := by
-        have h0 : 0 < Θ := by linarith [hb]
-        have h1 : 0 < q := by linarith
         gcongr
         exact le_max_left _ _
 
@@ -195,7 +189,6 @@ theorem ineq_c {m e : ℕ} {θ η A0 A1 : ℝ} (hθ : 0 < θ) (hη : 0 < η)
     pow_le_pow_left₀ (by positivity) hA.le _
   rw [mul_pow] at h1
   have hpm : (p : ℝ) ^ m ≤ (p : ℝ) ^ e := pow_le_pow_right₀ one_lt_p.le he
-  have hpm0 : 0 < (p : ℝ) ^ m := pow_pos hp m
   calc amGmConstant m * A0 ^ (m + 1) / (p : ℝ) ^ e ≤ amGmConstant m * A0 ^ (m + 1) / (p : ℝ) ^ m := by gcongr
     _ = 1 * (amGmConstant m * A0 ^ (m + 1)) / (p : ℝ) ^ m := by ring
     _ ≤ (η * θ ^ (m + 1) * ((m : ℝ) + 1 - m / p)) * (amGmConstant m * A0 ^ (m + 1)) / (p : ℝ) ^ m := by
@@ -653,7 +646,6 @@ theorem x_lim {χ0 : ℝ} {χn : ℕ → ℝ} {xn : ℕ → F} (hχ0 : 0 < χ0) 
   rw [Metric.tendsto_atTop]
   intro δ hδ
   set T : ℝ := max 1 (1 - Real.log δ) with hT
-  have hT0 : 0 < T := lt_of_lt_of_le one_pos (le_max_left _ _)
   have h1 : Tendsto (fun n : ℕ => η ^ (n + 1) * T ^ m) atTop (𝓝 (0 * T ^ m)) :=
     ((tendsto_add_atTop_iff_nat 1).2 (tendsto_pow_atTop_nhds_zero_of_lt_one hη.le hη1)).mul_const _
   rw [zero_mul] at h1
@@ -690,7 +682,6 @@ theorem iter (D : Dat A A' m X ω r c k A0 A1 η) {c2 Cc : ℝ} {a : A'.B1}
   have hB1 : 0 < B1 := by rw [hB1d]; positivity
   have hB1b : B1 < b0 := by
     have h1 : c2 / χ0 ^ m < b0 := (div_lt_iff₀ hχm).2 hlt0
-    have h2 : 0 < c2 / χ0 ^ m := by positivity
     rw [hB1d]
     nlinarith
   have hBn : ∀ n : ℕ, 0 < η ^ n * B1 := fun n => mul_pos (pow_pos hη n) hB1
@@ -818,7 +809,6 @@ theorem tKey (_h1 : T.AnnulusIndexTheory p F) (h2 : T.BoundedElementsClosureTheo
         FrobeniusPowerSequence.ineq_c hθ hη hq hqp.le hA0 hA1 hem, hA0⟩
     have hκ : 0 < amGmConstant m := by
       unfold amGmConstant
-      have : (0 : ℝ) < m := by exact_mod_cast hm
       positivity
     have hc2 : 0 < normalisedSecondConstant p m * A1 ^ (m + 1) := by
       unfold normalisedSecondConstant

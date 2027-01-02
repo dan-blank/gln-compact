@@ -23,7 +23,6 @@ theorem body_lemma3 (p : FreeRing α) (hε : 0 < ε) : ∀ᶠ s in late F α b, 
 
 theorem body_lemma6 (p : FreeRing α) (hε : 0 < ε) : ∀ᶠ s in late F α b, ‖coef ι s p‖⁻¹ ≤ exp (ε * s.N) := by
   classical
-  have hd : 0 < Fintype.card (F →+* ℂ) := Fintype.card_pos
   filter_upwards [eventually_all.2 fun φ : F →+* ℂ => body_lemma3 (b := b) φ p (ε := ε / Fintype.card (F →+* ℂ)) (by positivity)] with s hs
   obtain h0 | h0 := eq_or_ne (FreeRing.lift s.const p) 0
   · simp [coef, h0, exp_nonneg]

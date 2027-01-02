@@ -20,7 +20,6 @@ theorem solution
   classical
 
   let x₀ : closedPoints M.C := pointEquivClosedPoint M.toBase pt
-  have hx₀ : x₀.1 = pt.1.base (IsLocalRing.closedPoint K) := rfl
   let ι : M.C.presheaf.stalk (pt.1.base (IsLocalRing.closedPoint K)) →+* L :=
     (M.functionFieldEquiv.symm : M.C.functionField ≃+* L).toRingHom.comp (algebraMap _ M.C.functionField)
   have hιapp : ∀ r, ι r = M.functionFieldEquiv.symm (algebraMap _ M.C.functionField r) := fun r => rfl

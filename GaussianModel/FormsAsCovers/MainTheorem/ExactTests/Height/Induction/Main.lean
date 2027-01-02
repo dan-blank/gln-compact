@@ -112,7 +112,7 @@ theorem Flags.Frozen.chern_eq_zero (h : F.Frozen N y) (two : 2 ≤ k) (d : G ∈
     (on : ∀ n q, 0 < S.Δ n q → S.z q < G q ∧ S.Δ n q ≤ K * S.W q) (le : k ≤ j + 1) :
     PowerSeries.coeff j (chern (S.greens.a 1) (S.cl fun _ => F.x .univ) (S.cl fun _ => y)
       (mixed S.greens.a (.of fun a b => S.co fun _ => F.A .univ a b) (.of fun a b => S.co (N a b)))) = 0 := by
-  have pK := one_pos.trans_le one; have inner n q p := (on n q p).1
+  have inner n q p := (on n q p).1
   have band : ∀ᶠ x in S.filter, 0 < (8 * K)⁻¹ * S.Δ (S.l x.1) x.2 ∧ 8 * ((8 * K)⁻¹ * S.Δ (S.l x.1) x.2) ≤ S.W x.2 :=
     inside.mono fun x p => ⟨by positivity, by grw [(on _ _ p).2]; exact le_of_eq (by field_simp)⟩
   refine vanish (e := (8 * K)⁻¹) h d inner .univ ⟨⟨1, two⟩, by simp⟩ S.Δ grows pos le_rfl ⟨by positivity, inv_le_one_of_one_le₀ (by linarith), le_rfl, band.mono fun _ => And.right, ?_, ?_⟩ j (by simpa)

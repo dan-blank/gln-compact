@@ -58,8 +58,6 @@ theorem hasApproxImageCoeffs_mul (hs : IsApproximateHom s ρ) (hρ0 : 0 < ρ) (h
     exact (e1.and e2).exists
   have hg : ∀ i, ‖C.co u j i * C.co v j (n - i)‖ ≤ 1 := fun i => by
     rw [norm_mul]; exact mul_le_one₀ (b u hu j i) (norm_nonneg _) (b v hv j _)
-  have hSum : ‖∑ i ∈ T, C.co u j i * C.co v j (n - i)‖ ≤ 1 :=
-    IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => hg i
   have t1 : ‖∑ i ∈ T, C'.co u' j i * C'.co v' j (n - i) - ∑ i ∈ T, s (C.co u j i * C.co v j (n - i))‖ ≤ δ := by
     rw [← Finset.sum_sub_distrib]
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (hρ0.le.trans hρδ) fun i _ => ?_

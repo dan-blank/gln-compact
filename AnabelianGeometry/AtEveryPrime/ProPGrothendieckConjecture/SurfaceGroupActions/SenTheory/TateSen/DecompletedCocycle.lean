@@ -57,7 +57,6 @@ private theorem cocycle_eq_exp_smul_mul_exp_smul_atEveryPrime {u : G → E} (co 
     {t g : G} (t1 : κ t = p ^ k) (t2 : χ t = 1) (g1 : κ g = 0) (g2 : (χ g : ℤ_[p]) = 1 + e) (fg : g • u g = u g) {θ Θ : E} (a1 : ‖θ‖ ≤ p ^ k * ((p : ℝ)⁻¹ ^ 2)) (a2 : ‖Θ‖ ≤ p ^ k * ((p : ℝ)⁻¹ ^ 2))
     {m : ℤ_[p]} (m1 : ‖m‖ < (p : ℝ)⁻¹) (m2 : exp (m : ℚ_[p]) = (χ g : ℤ_[p])) (e1 : u t = exp ((κ t : ℚ_[p]) • θ)) (e2 : u g = exp ((m : ℚ_[p]) • Θ))
     (s : G) (l : ℤ_[p]) (l1 : ‖l‖ < (p : ℝ)⁻¹) (l2 : exp (l : ℚ_[p]) = (χ s : ℤ_[p])) : u s = exp ((κ s : ℚ_[p]) • θ) * exp ((l : ℚ_[p]) • Θ) := by
-  have p1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   have p2 : ((p : ℝ)⁻¹ ^ 2) ≤ 1 := inv_prime_pow_two_lt_one.le
   have o : ‖(1 : ℚ_[p])‖ ≤ 1 := by simp
   have lk : ∀ (s : G) (l : ℤ_[p]), ‖l‖ < (p : ℝ)⁻¹ → exp (l : ℚ_[p]) = (χ s : ℤ_[p]) → ‖(l : ℚ_[p]) • Θ‖ ≤ ((p : ℝ)⁻¹ ^ 2) := fun s l l1 l2 => by

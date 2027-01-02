@@ -115,7 +115,7 @@ theorem plain_mem (s) : (R.plain (K.test d) s, fun y => (fdeg n : ℝ)⁻¹ * R.
   have k := (R.hasProfile X J (u := 0) continuous_zero (zero_mem _) (fun _ _ => map_zero _) small).smul zero_le_two
   erw [blend_zero (R.le s).1 (R.le s).2, smul_inv_smul₀ two_ne_zero, e] at k
   refine integrals_congr (Submodule.smul_mem _ (exp (-s)) (h.test_mem (d := d) X J k
-    (e ▸ (R.window_profile continuous_zero small).mul continuous_const fun _ => zero_le_two) (by have := (flow Γ).continuous_pos; fun_prop) (R.div s).1 (R.le s).1 le_rfl)) fun y => ?_
+    (e ▸ (R.window_profile continuous_zero small).mul continuous_const fun _ => zero_le_two) (by fun_prop) (R.div s).1 (R.le s).1 le_rfl)) fun y => ?_
   change _ * R.window _ _ = exp (-s) * (_ * R.window _ _)
   simp only [NestedBandPair.window, add_mul, one_mul, sub_eq_add_neg, exp_add]; ring
 

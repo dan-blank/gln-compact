@@ -85,7 +85,6 @@ theorem exists_unbounded_roots_of_leadingCoeff_tendsto_zero {Ω : Type} [NormedF
     linarith
   have hci : ∀ᶠ N in (𝒰 : Filter ℕ), ε < ‖(G.coeff i).eval (η N)‖ :=
     (tendsto_order.1 ((continuous_norm.tendsto _).comp (hcont _))).1 ε (by
-      have := norm_pos_iff.2 hi
       rw [hε]
       linarith)
   have hlc0 : Tendsto (fun N => ‖G.leadingCoeff.eval (η N)‖) 𝒰 (𝓝 0) := by

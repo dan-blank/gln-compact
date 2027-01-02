@@ -42,8 +42,6 @@ theorem ratio_spec (z : Fl p) (hz : ArtinGalois.FrobeniusAnnulusCircle.IsZeta z)
   have hex : ∃ v : (Fl p)ˣ, ArtinGalois.FrobeniusAnnulusCircle.varpi z = σF g (ArtinGalois.FrobeniusAnnulusCircle.varpi z) * v := by
     have h1 : σF g (ArtinGalois.FrobeniusAnnulusCircle.varpi z) ∣ ArtinGalois.FrobeniusAnnulusCircle.varpi z := (PadicHodge.fl1.dvd _ _).2 (by rw [tiltNorm_galois₅])
     obtain ⟨c, hc⟩ := h1
-    have hne : σF g (ArtinGalois.FrobeniusAnnulusCircle.varpi z) ≠ 0 := fun h => varpi_ne_zero z hz (by
-      rw [hc, h, zero_mul])
     have h2 : c ∣ 1 := by
       refine (PadicHodge.fl1.dvd _ _).2 ?_
       have e := congrArg nF hc

@@ -93,8 +93,6 @@ theorem _root_.Algebra.isSmoothAt_of_isSmoothAt_fiber
   let T : Type u := (p.Fiber S) ⊗[S] Sq
   let M : Submonoid (p.Fiber S) := Algebra.algebraMapSubmonoid (p.Fiber S) q.primeCompl
   have : IsLocalization M T := IsLocalization.tensor Sq q.primeCompl
-  have halg : ∀ s : S, algebraMap S (p.Fiber S) s = (Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S) s :=
-    fun _ => rfl
   have hMQ : Disjoint (M : Set (p.Fiber S)) (Q : Set (p.Fiber S)) := by
     rw [Set.disjoint_left]
     rintro _ ⟨s, hs, rfl⟩ hsQ

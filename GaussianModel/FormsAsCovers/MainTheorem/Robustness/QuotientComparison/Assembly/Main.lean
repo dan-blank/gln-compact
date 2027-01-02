@@ -85,7 +85,7 @@ theorem Eleven.isKeeled (X : Eleven C Θ) {a} (short : IsSound (C.shortWing a)) 
   filter_upwards [bases, fit, eventually_ne C Θ] with j bases fit ne
   have point : Link.IsPoly C.top (C.nearLine 1 ⊔ 0) :=
     let ⟨_, k⟩ := (Summit.Near.Top.shape_segment (Summit.Near.Top.inChart_unit C 0) fun _ : Unit => 1).exists; by simpa only [Nat.cast_one, one_smul] using! poly_of_shape k ()
-  obtain ⟨ι, fin, main⟩ := main (C.onPlace u) J₀ R (q₀ := C.polytope Θ K j ∘ C.place u + (C.nearLine 1 ⊔ 0)) (U₀ := C.polytope Θ K j) (by have := C.T.rank; dsimp only [dim]; omega) large unit
+  obtain ⟨ι, fin, main⟩ := main (C.onPlace u) J₀ R (q₀ := C.polytope Θ K j ∘ C.place u + (C.nearLine 1 ⊔ 0)) (U₀ := C.polytope Θ K j) (by dsimp only [dim]; omega) large unit
     (poly_of_shape (fit.shape.choose_spec u).exists.choose_spec 0) (by rwa [add_sub_cancel_left])
     (let ⟨j⟩ := C.two.line.line.hasPower; let ⟨T, k, _⟩ := Prime.StrongRankDescent.exists_grounded j (Link.copier C.top.self); ⟨_, T, k⟩)
   obtain ⟨ε, ε0, rfl⟩ : ∃ ε > 0, c * (R * K * t * (∑ p, |b p|) * |β|) + ε = α := exists_pos_add_of_lt' (by rw [abs_of_pos β0]; exact lt_of_eq_of_lt (by ring) small)

@@ -24,7 +24,6 @@ theorem grow (B : St_base) (h4 : MirabolicExpansion.CoefficientFourierRelation) 
   obtain ⟨P, hs, hjπ, hAp⟩ := hpcF k v
   obtain ⟨hj, hπ⟩ := hjπ m
   have A := hpc k _ P m
-  have q0 : 0 < q v := by linarith [q_gt v]
   have T := fun j => hten k _ P m Δ b (fj W j) (hAp _ u0) (hAp _ u1) (hAp _ u2) hb
   have Ad' : ∀ j, IsAdapted₂ Δ (P.placeTensor (fj W j) b) := fun j => (T j).1 ((lt_fj_of_lt B W2 j).cont B hl.2.1)
     (fun y g hy => by beta_reduce; rw [wh_fj_of_wh B W1 j y g hy, hs, map_one, one_mul]) (cn_fj_of_wh_of_sp B hi hl.1 W1 W3 j)

@@ -41,7 +41,6 @@ theorem _root_.AbcNumberFields.Lifts.ev_err_step {n : ℕ} (hn : 0 < n) (κ : �
     AbcNumberFields.Lifts.eventually_er_ti_pos_antitone]
     with s ⟨hw, _⟩ hn' ht ⟨pos, anti, _⟩ k r hk hkt hr
   have ht₀ : 0 < s.t := by linarith
-  have hn₀ : 0 < √n := Real.sqrt_pos.2 (by exact_mod_cast hn)
   have hu : s.t⁻¹ ≤ 1 := inv_le_one_of_one_le₀ ht
   have h₅ : k * s.er (κ + 5) ≤ 2 * s.t⁻¹ ^ 5 :=
     calc k * s.er (κ + 5) ≤ 2 * s.t ^ κ * s.er (κ + 5) := by gcongr; exact (pos _).le
@@ -78,7 +77,6 @@ theorem _root_.AbcNumberFields.Lifts.ev_err_end (a : ℕ) : ∀ᶠ s : Sc in Abc
     AbcNumberFields.Lifts.eventually_er_ti_pos_antitone,
     AbcNumberFields.Lifts.eventually_mul_pow_mul_er_le 26 0 (a + 2) (AbcNumberFields.Lifts.T_num (by norm_num))]
     with s ⟨_, hw⟩ ht ⟨pos, anti, _⟩ h26 k r hk hr₀ hr
-  have ht₀ : 0 < s.t := by linarith
   have hu : s.t⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
   have hk' : 1 / k ≤ s.er (a + 3) := by rw [Sc.er, inv_pow, one_div]; gcongr
   have hk₀ : 0 ≤ 1 / k := one_div_nonneg.2 (le_trans (by positivity) hk)

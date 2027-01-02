@@ -91,7 +91,6 @@ theorem slope_short (d : Drawn c p) (S : Seed c Λ π δ A) (o : Λ.Over a (a + 
     gcongr
     linarith [le_abs_self (Real.exp (3 * δ) - 1)]
   have ex : Real.exp (a - δ) ≤ Real.exp ξ := Real.exp_le_exp.2 (by linarith [ha.2])
-  have l0 := logPrime_pos p
   have k : (w - 2 * (h * logPrime p)) * Real.exp (a - δ) * (rk K - rk (kf c p Q w)) ≤
       w * Real.exp ξ * (rk K - rk (kf c p Q w)) := by gcongr; exact sub_le_self _ (by positivity)
   rw [excess_of_ge₂ le]

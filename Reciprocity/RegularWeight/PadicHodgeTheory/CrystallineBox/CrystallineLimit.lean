@@ -271,7 +271,7 @@ theorem step (I : SpectralInputs) (hU : Up) (hDn : Down) (hL : ConjugatePlaceCom
   obtain ⟨L, hLw⟩ := exists_algebraicWeight_of_antitone I (k := k) (n := n + 1) f fa
   obtain ⟨l', hl'⟩ := exists_algebraicWeight_of_antitone I (k := k) (n := n) (fun i => sub (f i) {pos i}ᶜ (n + 1)) fun i => sub_anti (fa i) _
   obtain ⟨l₁, hl₁⟩ := exists_algebraicWeight_of_antitone I (k := k) (n := 0) (fun i => sub (f i) {pos i} 1) fun i a b h =>
-    le_of_eq (congrArg _ (Fin.ext (by have := a.2; have := b.2; omega)))
+    le_of_eq (congrArg _ (Fin.ext (by omega)))
   obtain ⟨DL⟩ := ex_df I L
   obtain ⟨D'⟩ := ex_df I l'
   obtain ⟨D⟩ := ex_df I l
@@ -342,7 +342,7 @@ theorem step (I : SpectralInputs) (hU : Up) (hDn : Down) (hL : ConjugatePlaceCom
     exact char_rep h11 ι t1
   choose cs hcs fcs using ty
   have sep0 : ∀ i j : Fin (n + 1 + 1), (i : ℕ) < j → ∃ g ∈ Gal k, red (cs i) g ≠ red (cs j) g := fun i j hij =>
-    res_sep I hB hq pq κq κ1 hR l₁.cj hij (by have := j.2; omega) (hT i).1 (hT j).1 (hcs i) (hcs j) (fcs i) (fcs j)
+    res_sep I hB hq pq κq κ1 hR l₁.cj hij (by omega) (hT i).1 (hT j).1 (hcs i) (hcs j) (fcs i) (fcs j)
   have sep : ∀ i j : Fin (n + 1 + 1), i ≠ j → ∃ g ∈ Gal k, red (cs i) g ≠ red (cs j) g := fun i j hij => by
     rcases lt_or_gt_of_ne (fun e => hij (Fin.ext e) : (i : ℕ) ≠ j) with c | c
     · exact sep0 i j c

@@ -247,7 +247,6 @@ section
 variable {V Emb : Type} {m : ℕ} (pl : Emb → V) (o : V → Bool) (β : Emb × Bool → Fin m → ℤ) (sh : ℤ) (e : Emb)
 theorem wtU_posW (b : Bool) (i : Fin m) : Classicality.wtU pl o β sh e (Classicality.cellBlockPosition m (o (pl e)) b i) =
     β (e, b) i + if o (pl e) then (if b then -sh else sh) else 0 := by
-  have hi := i.2
   cases h : o (pl e) <;> cases b <;> simp [Classicality.wtU, Classicality.cellBlockPosition, Classicality.posB, h, sub_eq_add_neg]
 end
 theorem wtG_wtU {p : ℕ} [Fact p.Prime] {O E : Type} [CommRing O] [Field E] [Algebra O E] [Algebra ℚ_[p] E] (L : Classicality.LocalDataAtPrime p O E) {m : ℕ}
@@ -459,7 +458,6 @@ variable {R : Type} [CommRing R] {K : ℕ} {x : R → Ql l}
 theorem norm_map_mul_sub_le (hx : ApH K x) (a b : R) : ‖x (a * b) - x a * x b‖ ≤ ‖(l : Ql l)‖ ^ K := ((hx.2.2 a b).2)
 
 theorem norm_map_pow_sub_le (hx : ApH K x) (a : R) (k : ℕ) : ‖x (a ^ k) - x a ^ k‖ ≤ ‖(l : Ql l)‖ ^ K := by
-  have hε1 : ‖(l : Ql l)‖ ^ K ≤ 1 := pow_le_one₀ (norm_nonneg _) (IsUltrametricDist.norm_natCast_le_one (Ql l) l)
   induction k with
   | zero => simpa using hx.2.1
   | succ k ih =>
@@ -486,7 +484,6 @@ theorem norm_map_natCast_sub_le (hx : ApH K x) (k : ℕ) : ‖x (k : R) - (k : Q
 
 theorem norm_map_mul_natCast_mul_pow_sub_le (hx : ApH K x) (a b : R) (k m : ℕ) :
     ‖x (a * (k : R) * b ^ m) - x a * (k : Ql l) * x b ^ m‖ ≤ ‖(l : Ql l)‖ ^ K := by
-  have hε1 : ‖(l : Ql l)‖ ^ K ≤ 1 := pow_le_one₀ (norm_nonneg _) (IsUltrametricDist.norm_natCast_le_one (Ql l) l)
   have hk : ‖(k : Ql l)‖ ≤ 1 := IsUltrametricDist.norm_natCast_le_one (Ql l) k
   have h1 : ‖x (a * (k : R)) - x a * (k : Ql l)‖ ≤ ‖(l : Ql l)‖ ^ K := by
     have e : x (a * (k : R)) - x a * (k : Ql l) = (x (a * (k : R)) - x a * x k) + (x a * x k - x a * k) := by ring

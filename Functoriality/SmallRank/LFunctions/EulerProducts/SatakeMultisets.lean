@@ -153,7 +153,6 @@ theorem lt_le (hq : ∀ v, 1 ≤ q v) {C : ℝ} (hα : ∀ v i, ‖α v i‖ ≤
     show ‖((k : ℂ) + 1)‖ = k + 1 by norm_cast]
   have e1 := norm_powerSum_le₃ (hα v) (k + 1)
   have e2 := norm_powerSum_le₃ (hβ v) (k + 1)
-  have r0 : 0 ≤ q v ^ (-((k + 1 : ℂ) * s)).re := (Real.rpow_pos_of_pos q0 _).le
   have pw : ∀ c : ℝ, (q v ^ c) ^ (k + 1) = q v ^ (c * (k + 1)) := fun c => by
     rw [← Real.rpow_natCast, ← Real.rpow_mul q0.le]; push_cast; ring_nf
   calc ‖tp (α v) (k + 1)‖ * ‖tp (β v) (k + 1)‖ * q v ^ (-((k + 1 : ℂ) * s)).re / (k + 1)

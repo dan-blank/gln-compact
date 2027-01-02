@@ -40,7 +40,6 @@ theorem exists_reg_Ln {m : ℕ} (ϑ σ : ℝ) (hϑ : 0 < ϑ) (hσ : 0 < σ) (t :
   · refine ⟨w.re * σ, h, fun a => ?_, fun a => ?_⟩
     · rw [re_Ln_fst]; simp; positivity
     · rw [re_Ln_snd]
-      have : 0 < ϑ / 8 := by positivity
       linarith
   · push Not at h
     refine ⟨0, le_refl _, fun a => ?_, fun a => ?_⟩

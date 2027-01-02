@@ -196,7 +196,6 @@ theorem lowB_diag_mkPt_zero (hH : LocalBaseHypotheses L ϖ₀) {s : ℕ} {S : Fi
   obtain ⟨B, hB, he⟩ := exists_eq_upperUnitriangularFactor_mul hH.jacP hH.uniformizer_mem_nonZeroDivisors hγ c.rep_uni
   refine ⟨B, hB, fun e i => ?_⟩
   set f := L.τ e with hf
-  have hk := pointMatrix_key hH.jacP hH.uniformizer_mem_nonZeroDivisors hH.tauNe hH.tauNu hγ (mkPt c (fun _ _ => 0)) e
   have hg : embeddedMatrix γ e * PointMatrix (mkPt c (fun _ _ => 0)) e =
       omap O L.m (f.mapMatrix (upperUnitriangularFactor (γ * c.rep))) * omap O L.m (f.mapMatrix B) := by
     show omap O L.m (f.mapMatrix γ) * omap O L.m (f.mapMatrix c.rep * ScaledUnipotentMatrix (f L.ϖp) s 0) = _

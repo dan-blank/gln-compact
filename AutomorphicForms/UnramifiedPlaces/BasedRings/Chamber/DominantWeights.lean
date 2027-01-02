@@ -83,8 +83,7 @@ theorem gl0 : (∀ w : Equiv.Perm (Fin n), (∀ η : WeightLattice n, η ∘ w.s
     intro a b hab
     rcases eq_or_lt_of_le hab with e | hlt
     · rw [e]
-    · have h1 : (a : ℕ) < b := hlt
-      have ha := abs_le.1 (hν a)
+    · have ha := abs_le.1 (hν a)
       have hb := abs_le.1 (hν b)
       simp only [Pi.add_apply]
       omega
@@ -103,7 +102,6 @@ theorem gl0 : (∀ w : Equiv.Perm (Fin n), (∀ η : WeightLattice n, η ∘ w.s
             ext x; simp only [Finset.mem_Iio, Finset.mem_Iic, Fin.lt_def, Fin.le_iff_val_le_val]; omega
           have := abs_le.1 (h (some ⟨(i : ℕ) - 1, by omega⟩)); rw [gl_some, ← k] at this; exact this
       rw [abs_le]; push_cast
-      have : ((n : ℤ) + 2) * a = n * a + 2 * a := by ring
       have : (0 : ℤ) ≤ n * a := by positivity
       constructor <;> linarith [b1.1, b1.2, b2.1, b2.2]
     · have hup : ∀ k, η k ≤ a := fun k => by
@@ -123,7 +121,6 @@ theorem gl0 : (∀ w : Equiv.Perm (Fin n), (∀ η : WeightLattice n, η ∘ w.s
         have := Finset.card_le_univ (Finset.univ.erase i); simp only [Fintype.card_fin] at this; exact_mod_cast this
       have s' : ((Finset.univ.erase i).card : ℤ) * a ≤ n * a := mul_le_mul_of_nonneg_right cn a0
       rw [abs_le]; push_cast
-      have : ((n : ℤ) + 2) * a = n * a + 2 * a := by ring
       have : (0 : ℤ) ≤ n * a := by positivity
       constructor <;> linarith [hup i]
 end UnramifiedPlaces.ChamberAlternants

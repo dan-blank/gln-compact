@@ -134,7 +134,6 @@ theorem Tow.trace (T : Tow σ L) : ∃ θ : ℝ, 0 ≤ θ ∧ θ < 1 ∧ ∀ n, 
     obtain ⟨t, t0, ht⟩ : ∃ t : ℝ, 0 ≤ t ∧ t ^ p ^ n = θ :=
       ⟨_, Real.rpow_nonneg h0 _, Real.rpow_inv_natCast_pow h0 (pow_pos hp.pos n).ne'⟩
     let δ : Module.End ℚ_[p] (Qp p) := σ.toLinearMap - 1
-    have hδ : ∀ w, δ w = σ w - w := fun w => rfl
     have e : ∀ k w, ((δ + 1) ^ k) w = (σ ^ k) w := fun k w => by
       induction k with
       | zero => rfl

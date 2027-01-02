@@ -177,8 +177,7 @@ theorem inv_loc : ∀ (L : ℕ) (a b : Tri r → Q.x.K) (i j : Fin r), j.val - i
       by_cases h1 : t < j
       · rw [dif_pos h1, dif_pos h1]
         rcases lt_trichotomy i t with h2 | h2 | h2
-        · have := Fin.lt_def.1 h1; have := Fin.lt_def.1 h2
-          rw [ih (t.val - i.val) (by omega) a b i t rfl (fun q hq => h q (by omega)),
+        · rw [ih (t.val - i.val) (by omega) a b i t rfl (fun q hq => h q (by omega)),
             h ⟨(t, j), h1⟩ (by simp only [len]; omega)]
         · subst h2
           rw [inv_tri, inv_tri Q b, if_pos rfl, if_pos rfl, h ⟨(i, j), h1⟩ (by simp only [len]; omega)]
@@ -227,8 +226,7 @@ theorem measurePreserving_ui : MeasurePreserving (ui Q (r := r)) (mu Q.Dx (Tri r
     rw [e, e]
     refine Finset.sum_congr rfl fun t _ => ?_
     split_ifs with ht
-    · have := Fin.lt_def.1 ht.1; have := Fin.lt_def.1 ht.2
-      rw [inv_loc Q _ (fun q => -a q) (fun q => -b q) i t rfl fun q hq => by
+    · rw [inv_loc Q _ (fun q => -a q) (fun q => -b q) i t rfl fun q hq => by
         show -a q = -b q
         rw [h q (by simp only [len] at *; omega)], h ⟨(t, j), ht.2⟩ (by simp only [len]; omega)]
     · rfl

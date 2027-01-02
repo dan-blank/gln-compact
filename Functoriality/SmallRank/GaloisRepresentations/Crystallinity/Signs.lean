@@ -586,9 +586,6 @@ theorem core1 (h : SpectralInputs) (hK : Key) (hU : Up) (hD : Down) {k₀ n : �
     choose r hr using rr
     exact ⟨c' i, r, Z, by positivity, by simp [auxiliaryDatum], fun w a b => (Go'.sph i w a (fun e => b (hRS e)) _ (hi w a b)).2.2.1,
       fun w a _ _ => (hr w a).1, fun w a _ _ => (hr w a).2, z0, ze⟩
-  have n0 : n ≠ 0 := by
-    rintro rfl
-    simp at hev
   obtain ⟨i, hi⟩ : ∃ i, G.In W S lam i := by
     by_contra hno
     have G0 : ∀ k, G.part W S lam (τs k) = 0 := fun k => by

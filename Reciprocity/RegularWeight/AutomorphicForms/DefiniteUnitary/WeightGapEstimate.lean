@@ -138,7 +138,6 @@ theorem stage1_step (hF : F.Ok) (s : T → Fin (n + 1) → ℝ) (g : ℕ) (U : F
         have h3 : c0 * (n + 2) ^ (j.rev : ℕ) + c0 ≤ c0 * (n + 2) ^ (i.rev : ℕ) := by nlinarith
         have h4 : g ≤ c0 := by omega
         nlinarith [hD0]
-      have h3 : ((D m * c j : ℕ) : ℤ) + g ≤ ((D m * c i : ℕ) : ℤ) := by exact_mod_cast h2
       simp only; omega
     · have hv : F.val (y m) w = fun j => F.val x w j +
           ((D m * c0 : ℕ) : ℝ) * ((((n + 1) + 1) ^ (j : ℕ) : ℕ) : ℝ) := by
@@ -254,7 +253,6 @@ def topWeightsStepShift (k c0 : ℕ) : Fin (n + 1) → ℕ := fun i => if (i : �
 theorem shiftv_anti (k c0 : ℕ) : Antitone (topWeightsStepShift (n := n) k c0) := by
   intro i j hij
   simp only [topWeightsStepShift]
-  have : (i : ℕ) ≤ j := hij
   split_ifs <;> omega
 
 theorem shiftv_rev (k c0 : ℕ) (j : Fin (n + 1)) :

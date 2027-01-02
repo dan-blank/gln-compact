@@ -16,7 +16,6 @@ theorem superdiagonalSum_map (A : Matrix (Fin n) (Fin n) Q.y.K) :
 theorem Wk_wy_of_mem_whittakerModel {σ : LocalCorrespondence.Irr Q.x n} {ψ : AddChar Q.x.K Circle} {W : Q.x.G n → ℂ} (h : W ∈ σ.Wh ψ) :
     IsSmoothWhittakerOnMatrices (restrictedAddChar Q ψ) (wy Q W) := by
   obtain ⟨Λ, a, hΛ, rfl⟩ := h
-  have hdet : ∀ M : Matrix (Fin n) (Fin n) Q.y.K, (M.map Q.e.f).det = Q.e.f M.det := fun M => (RingHom.map_det _ M).symm
   refine ⟨fun A M hA => ?_, ?_⟩
   · have hu : (A.map Q.e.f).BlockTriangular id := fun i j hij => by
       rw [Matrix.map_apply, hA i j (le_of_lt hij), one_apply_ne (show i ≠ j from (ne_of_gt hij)), map_zero]

@@ -87,7 +87,6 @@ theorem hasCells {G₀ : QGroup} (h : HasCoords G₀) : HasCells G₀ := by
   have n0 : (0 : ℝ) < n := lt_trans (by positivity) hn
   have n1 : (0 : ℤ) < n := mod_cast n0
   set Q : ℝ := n * (C + 1) with hQ
-  have Q0 : 0 < Q := by positivity
   set c' : ℝ := 2 * Q * (C + 1) + (2 * (Q * (B₀ + |B|) + n + 2) + 1) with hc
   have c0 : 0 < c' := by positivity
   have p1 : 0 ≤ 2 * Q * (C + 1) := by positivity

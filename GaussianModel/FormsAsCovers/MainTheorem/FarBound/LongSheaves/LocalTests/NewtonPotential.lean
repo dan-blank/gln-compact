@@ -72,7 +72,6 @@ theorem dist_mem {q : ℝ} (p : 0 ≤ q) (B0 : 0 ≤ B) (e : ‖v‖ ^ 2 + B = q
 
 theorem far_le {q r : ℝ} (l : 6 / 5 ≤ q) (m : r ∈ Set.Icc 0 (9 / 8)) (k : a ∈ Set.Icc ((q - r) ^ 2) ((q + r) ^ 2)) : |a⁻¹ - (q ^ 2)⁻¹| ≤ 1024 / q ^ 3 := by
   obtain ⟨⟨r0, r1⟩, lo, hi⟩ := And.intro m k
-  have q0 : 0 < q := by linarith
   have big : (q / 16) ^ 2 ≤ a := le_trans (by gcongr; linarith) lo
   have a0 : 0 < a := lt_of_lt_of_le (by positivity) big
   grw [inv_sub_inv a0.ne' (by positivity), abs_div, abs_of_pos (a := a * _) (by positivity), show |q ^ 2 - a| ≤ 4 * q from abs_le.2 ⟨by nlinarith, by nlinarith⟩, ← big]

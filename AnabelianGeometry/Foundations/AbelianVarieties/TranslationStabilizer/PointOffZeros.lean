@@ -15,7 +15,6 @@ theorem sectionNonzeroAtFixedTranslate_of (hS0a : S0a) (hS0b : S0b) (hS0c : S0c)
     (hSx0 : PlaceDivisorThirteenthStatement) : SectionNonzeroAtFixedTranslate := by
   intro p K k Ω _ _ _ _ _ _ _ hp hU h T hT L hL n A f hn hA hf hf0 F
   have hC0 := c0_of p K k Ω hp hU
-  have hk0 : IsAlgClosedFiniteTrdeg (k0 K k Ω) := hC0.1
   have hk0L : k0 K k Ω ≤ L := (hC0.2.1 L hL).1
   obtain ⟨L2, hL2, hle, hF2⟩ := ThetaSectionTranslateProduct.exists_closed_extension_forall_isRationalPoint hp hU T hT L hL F
   have hf2 := (hS0b p K k Ω hp hU h T hT L hL n A f hn hA hf).2.1 L2 hL2 hle

@@ -26,7 +26,6 @@ theorem exists_upperTriangular_cholesky_of_posDef {G : Matrix (Fin n) (Fin n) �
     congr 1; funext i
     have := hd i
     have h2 := Real.mul_self_sqrt this.le
-    have h3 := Real.sqrt_pos.2 this
     field_simp; linarith
 
 theorem r_split {R : Type} [Field R] {A : Matrix (Fin n) (Fin n) R} (h : ∀ i j, j < i → A i j = 0)

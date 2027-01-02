@@ -96,7 +96,6 @@ theorem tensorTransferCuspidal_iff (kit : AutomorphicHypotheses) (kd : Admissibl
     TensorTransferCuspidal rec π π' ↔ TransferCuspidality.IsCuspidalFamily (TransferCuspidality.tensorSatake b b') := by
   obtain ⟨π₁, L⟩ := (lc a ε rec hL k K σ n).1 π h.1
   obtain ⟨π₂, L'⟩ := (lc a ε rec hL k K σ n').1 π' h'.1
-  have U := L.uni.1 h.2.1
   have U' := L'.uni.1 h'.2.1
   obtain ⟨φ, hφ⟩ := L.ex
   obtain ⟨φ', hφ'⟩ := L'.ex

@@ -269,8 +269,7 @@ theorem firstIndexInverse_mem (τ : Ixh → Fin 3) (hB : AtB τ i 0 2) (p) (hp :
   simp only [iR, iU, iS, Finset.mem_product, Finset.mem_filter, Finset.mem_univ, true_and] at hp ⊢
   obtain ⟨hN, hM, -⟩ := hp
   refine ⟨fun x hx => ?_, fun x hx => ?_⟩
-  · have ha := x.2.1
-    dsimp only [firstIndexInverse]
+  · dsimp only [firstIndexInverse]
     split_ifs with e1 e2
     · rw [show x.1.2 = mz i hi from Fin.ext e1] at hx
       rw [pa_eq_zero_of_admU hM (by simp only [Function.comp, adjacentTransposition_of_eq hi1 hi (a := mo i hi) rfl, adjacentTransposition_of_ne_of_ne hi1 hi (a := x.1.1) (by omega) (by omega)]; exact hx)]
@@ -282,8 +281,7 @@ theorem firstIndexInverse_mem (τ : Ixh → Fin 3) (hB : AtB τ i 0 2) (p) (hp :
       have e4 : (τ ∘ adjacentTransposition i) (mo i hi) < (τ ∘ adjacentTransposition i) x.1.1 := by
         simp only [Function.comp, adjacentTransposition_of_eq hi1 hi (a := mo i hi) rfl, adjacentTransposition_of_ne_of_ne hi1 hi (a := x.1.1) (by omega) (by omega)]; exact hz
       rw [pa_eq_zero_of_admU hN hx, pa_eq_zero_of_admU hM e3, pa_eq_zero_of_admU hM e4]; simp [mk_val]
-  · have hb := x.2.2
-    dsimp only [firstIndexInverse]
+  · dsimp only [firstIndexInverse]
     split_ifs with e1 e2
     · rw [show x.1.1 = mz i hi from Fin.ext e1, h0] at hx; exact absurd hx (fin_three_not_lt_zero _)
     · rw [show x.1.1 = mo i hi from Fin.ext e2] at hx
@@ -305,7 +303,6 @@ theorem firstIndexInverse_firstIndexMap (ν : Fin l) (q : (PairAcrossCut (i - 1)
     rw [paramMatrix_of_across (thA hl i hi ν q).1 (show (mz i hi).val < i ∧ i ≤ (mo i hi).val by simp [mz, mo]; omega)]
     simp only [thA, mz, mo, if_true, mk_fin]
   · funext x
-    have ha := x.2.1
     dsimp only [firstIndexInverse]
     split_ifs with e1 e2
     · rw [paramMatrix_of_across (thA hl i hi ν q).2 (show x.1.1.val < i ∧ i ≤ (mo i hi).val by simp [mo]; omega)]
@@ -327,7 +324,6 @@ theorem firstIndexInverse_firstIndexMap (ν : Fin l) (q : (PairAcrossCut (i - 1)
         carry1 (pa_lt_of_ne_zero hl _ _ _) (pa_lt_of_ne_zero hl _ _ _) (pa_lt_of_ne_zero hl _ _ _) (pa_lt_of_ne_zero hl _ _ _), paramMatrix_apply_pair]
       exact Fin.ext (by rw [mk_val, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (q.1 x).2])
   · funext x
-    have hb : i + 1 ≤ x.1.2.val := x.2.2
     have hmz : (mz i hi).val = i - 1 := rfl
     have hmo : (mo i hi).val = i := rfl
     dsimp only [firstIndexInverse]
@@ -358,11 +354,9 @@ theorem firstIndexMap_firstIndexInverse (τ : Ixh → Fin 3) (p) (hp : p ∈ iU 
   have hM0 := hp.2.2
   have hmz : (mz i hi).val = i - 1 := rfl
   have hmo : (mo i hi).val = i := rfl
-  have hl0 : 0 < l := Nat.pos_of_ne_zero hl
   have dig : ∀ z : ℕ, z % l + l * (z / l % l) = z % (l * l) := fun z => Nat.mod_mul.symm
   refine Prod.ext (funext fun x => ?_) (funext fun x => ?_)
-  · have hx := x.2
-    dsimp only [thA]
+  · dsimp only [thA]
     split_ifs with e1 e2 e3
     · dsimp only [firstIndexInverse]
       rw [show mz i hi = x.1.1 from Fin.ext e1.symm, show mo i hi = x.1.2 from Fin.ext e2.symm, paramMatrix_apply_pair, mk_fin]
@@ -383,8 +377,7 @@ theorem firstIndexMap_firstIndexInverse (τ : Ixh → Fin 3) (p) (hp : p ∈ iU 
         Nat.mod_mod_of_dvd _ (dvd_refl _)]
       exact Fin.ext (by rw [mk_val, ← sq, (carry2 (pa_lt_of_ne_zero hl _ _ _) (pa_lt_of_ne_zero hl _ _ _) (pa_lt_of_ne_zero hl _ _ _)
         (pa_lt_of_ne_zero hl _ _ _)).1, paramMatrix_apply_pair])
-  · have hx := x.2
-    dsimp only [thA]
+  · dsimp only [thA]
     split_ifs with e1 e2 e3
     · exact Fin.ext (by rw [mk_zero]; exact (hM0 x ⟨by omega, e2⟩).symm)
     · rw [paramMatrix_of_across (firstIndexInverse hl i hi p).2.2 (show (mo i hi).val < i + 1 ∧ i + 1 ≤ x.1.2.val by rw [hmo]; omega)]
@@ -455,8 +448,7 @@ theorem thBi_mem (τ : Ixh → Fin 3) (hB : AtB τ i 0 2) (p) (hp : p ∈ iS τ 
   simp only [iR, iU, iS, Finset.mem_product, Finset.mem_filter, Finset.mem_univ, true_and] at hp ⊢
   obtain ⟨⟨hM, -⟩, hN⟩ := hp
   refine ⟨fun x hx => ?_, fun x hx => ?_⟩
-  · have ha := x.2.1
-    dsimp only [thBi]
+  · dsimp only [thBi]
     split_ifs with e1 e2
     · rw [show x.1.2 = mz i hi from Fin.ext e1] at hx
       rw [pa_eq_zero_of_admU hM (by simp only [Function.comp, adjacentTransposition_of_eq hi1 hi (a := mo i hi) rfl, adjacentTransposition_of_ne_of_ne hi1 hi (a := x.1.1) (by omega) (by omega)]; exact hx)]
@@ -468,8 +460,7 @@ theorem thBi_mem (τ : Ixh → Fin 3) (hB : AtB τ i 0 2) (p) (hp : p ∈ iS τ 
       have e4 : (τ ∘ adjacentTransposition i) x.1.2 < (τ ∘ adjacentTransposition i) (mz i hi) := by
         simp only [Function.comp, adjacentTransposition_of_eq_pred hi1 hi (a := mz i hi) rfl, adjacentTransposition_of_ne_of_ne hi1 hi e1 e2]; exact hz
       rw [pa_eq_zero_of_admU hM e3, pa_eq_zero_of_admU hN hx, pa_eq_zero_of_admU hM e4]; simp [mk_val]
-  · have hb := x.2.2
-    dsimp only [thBi]
+  · dsimp only [thBi]
     split_ifs with e1 e2
     · rw [show x.1.1 = mz i hi from Fin.ext e1] at hx
       rw [pa_eq_zero_of_admU hN hx]; exact mk_zero hl
@@ -490,7 +481,6 @@ theorem thBi_thB (ν : Fin l) (q : (PairAcrossCut (i - 1) → Fin l) × (PairAcr
     rw [paramMatrix_of_across (thB hl i hi ν q).2 (show (mz i hi).val < i ∧ i ≤ (mo i hi).val by simp [mz, mo]; omega)]
     simp only [thB, mz, mo, if_true, mk_fin]
   · funext x
-    have ha := x.2.1
     dsimp only [thBi]
     split_ifs with e1 e2
     · rw [paramMatrix_of_across (thB hl i hi ν q).1 (show x.1.1.val < i ∧ i ≤ (mo i hi).val by simp [mo]; omega)]
@@ -512,7 +502,6 @@ theorem thBi_thB (ν : Fin l) (q : (PairAcrossCut (i - 1) → Fin l) × (PairAcr
         carry1 (pa_lt_of_ne_zero hl _ _ _) (pa_lt_of_ne_zero hl _ _ _) (pa_lt_of_ne_zero hl _ _ _) (pa_lt_of_ne_zero hl _ _ _), paramMatrix_apply_pair]
       exact Fin.ext (by rw [mk_val, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (q.1 x).2])
   · funext x
-    have hb : i + 1 ≤ x.1.2.val := x.2.2
     have hmz : (mz i hi).val = i - 1 := rfl
     have hmo : (mo i hi).val = i := rfl
     dsimp only [thBi]
@@ -542,11 +531,9 @@ theorem thB_thBi_of_mem (τ : Ixh → Fin 3) (p) (hp : p ∈ iS τ i ×ˢ iU τ 
   have hM0 := hp.1.2
   have hmz : (mz i hi).val = i - 1 := rfl
   have hmo : (mo i hi).val = i := rfl
-  have hl0 : 0 < l := Nat.pos_of_ne_zero hl
   have dig : ∀ z : ℕ, z % l + l * (z / l % l) = z % (l * l) := fun z => Nat.mod_mul.symm
   refine Prod.ext (funext fun x => ?_) (funext fun x => ?_)
-  · have hx := x.2
-    dsimp only [thB]
+  · dsimp only [thB]
     split_ifs with e1 e2 e3
     · exact Fin.ext (by rw [mk_zero]; exact (hM0 x ⟨by omega, e2⟩).symm)
     · rw [paramMatrix_of_across (thBi hl i hi p).2.2 (show (mo i hi).val < i + 1 ∧ i + 1 ≤ x.1.2.val by rw [hmo]; omega)]
@@ -566,8 +553,7 @@ theorem thB_thBi_of_mem (τ : Ixh → Fin 3) (p) (hp : p ∈ iS τ i ×ˢ iU τ 
         Nat.mod_mod_of_dvd _ (dvd_refl _)]
       exact Fin.ext (by rw [mk_val, ← sq, (carry2 (pa_lt_of_ne_zero hl _ _ _) (pa_lt_of_ne_zero hl _ _ _) (pa_lt_of_ne_zero hl _ _ _)
         (pa_lt_of_ne_zero hl _ _ _)).1, paramMatrix_apply_pair])
-  · have hx := x.2
-    dsimp only [thB]
+  · dsimp only [thB]
     split_ifs with e1 e2 e3
     · dsimp only [thBi]
       rw [show mz i hi = x.1.1 from Fin.ext e1.symm, show mo i hi = x.1.2 from Fin.ext e2.symm, paramMatrix_apply_pair, mk_fin]

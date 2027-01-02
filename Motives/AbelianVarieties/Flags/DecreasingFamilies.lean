@@ -93,7 +93,6 @@ theorem exists_fine {a b ε : ℝ} (h : a ≤ b) (hε : 0 < ε) : ∃ g : LTSeri
   · exact ⟨.singleton _ a, rfl, rfl, Real.iSup_le (fun i => i.elim0) hε.le⟩
   obtain ⟨n, p⟩ := exists_nat_gt ((b - a) / ε)
   have pos : (0 : ℝ) < n := (div_pos (sub_pos.2 l) hε).trans p
-  have q : 0 < (b - a) / n := div_pos (sub_pos.2 l) pos
   refine ⟨.mk n (fun i => a + i * ((b - a) / n)) fun i j r => ?_, ?_, ?_, Real.iSup_le (fun i => ?_) hε.le⟩
   · have : (i : ℝ) < j := by exact_mod_cast r
     dsimp only

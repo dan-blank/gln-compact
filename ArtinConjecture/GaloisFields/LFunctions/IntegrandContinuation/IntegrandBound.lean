@@ -14,7 +14,6 @@ variable (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (Tw : 
 
 lemma norm_prod_prod_le_pow {m m' : ℕ} (g : Fin m → Fin m' → ℂ) (c : ℝ) (h : ∀ a b, ‖g a b‖ ≤ c) :
     ‖∏ a, ∏ b, g a b‖ ≤ c ^ (m * m') := by
-  have hc : ∀ a b, 0 ≤ ‖g a b‖ := fun _ _ => norm_nonneg _
   rw [Complex.norm_prod]
   calc ∏ a, ‖∏ b, g a b‖ ≤ ∏ _a : Fin m, c ^ m' := by
         apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
@@ -66,7 +65,6 @@ theorem norm_continuedIntegrand_le (R : ℕ) (i : Fam Tw) {m m' : ℕ} (π : Fin
   set Xs : ℝ := ∑ a, ‖x a‖ with hXs
   set P : ℝ := 2 + κ₀ + S with hPdef
   have hS0 : 0 ≤ S := Finset.sum_nonneg fun a _ => abs_nonneg _
-  have hXs0 : 0 ≤ Xs := Finset.sum_nonneg fun a _ => norm_nonneg _
   have hP1 : 1 ≤ P := by linarith
   have hPpos : 0 < P := by linarith
   have him : ∀ a, |(u a).im| ≤ S := fun a =>
@@ -110,7 +108,6 @@ theorem norm_continuedIntegrand_le (R : ℕ) (i : Fam Tw) {m m' : ℕ} (π : Fin
         DEz (W0 T Tw n gc) (π a) (conjugateDualForm (π b)) (u a + u b) else 1‖ ≤
       (1 + 2 * K3 * (2 * cc) ^ e3) ^ (m * m) * P ^ ((1 + e3) * ((m * m : ℕ) : ℝ)) := by
     have hA3 : 0 ≤ 2 * K3 * (2 * cc) ^ e3 := by
-      have : 0 ≤ (2 * cc) ^ e3 := Real.rpow_nonneg (by linarith) _
       positivity
     have hPe : 1 ≤ P ^ (1 + e3) := Real.one_le_rpow hP1 (by linarith)
     have key : ∀ a b, ‖if a < b then (if π a = conjugateDualForm (π b) then 1 else u a + u b) *
@@ -155,7 +152,6 @@ theorem norm_continuedIntegrand_le (R : ℕ) (i : Fam Tw) {m m' : ℕ} (π : Fin
       (1 + K6 * KP * cc6 ^ e6) ^ (m * Mb) * P ^ (e6 * ((m * Mb : ℕ) : ℝ)) *
         (∏ b, (base T).cond (π' b) * (1 + ‖s b‖)) ^ Ew := by
     set A6 : ℝ := 1 + K6 * KP * cc6 ^ e6 with hA6
-    have hc6e : 0 ≤ cc6 ^ e6 := Real.rpow_nonneg (by linarith) _
     have hA6' : 1 ≤ A6 := by have : 0 ≤ K6 * KP * cc6 ^ e6 := by positivity
                              linarith
     have hw1 : ∀ b, 1 ≤ (base T).cond (π' b) * (1 + ‖s b‖) := fun b =>
@@ -235,7 +231,6 @@ theorem norm_continuedIntegrand_le (R : ℕ) (i : Fam Tw) {m m' : ℕ} (π : Fin
     have h := hG S hS0
     set G := Real.exp (-(1 / ((m : ℝ) + 1) * S ^ 2) + Xs * S + (m : ℝ) * (κ₀ + S) ^ (3 / 2 : ℝ)) *
         P ^ ((1 + e3) * ((m * m : ℕ) : ℝ) + ((m * m : ℕ) : ℝ) + e6 * ((m * Mb : ℕ) : ℝ)) with hGd
-    have hG0 : 0 ≤ G := by positivity
     have hp : 0 < (1 + S) ^ (2 * (m : ℝ)) := Real.rpow_pos_of_pos h1S _
     have hKG : 0 ≤ KG := le_trans (by positivity) h
     have e1 : (1 + S) ^ (-2 * (m : ℝ)) = ((1 + S) ^ (2 * (m : ℝ)))⁻¹ := by
@@ -253,8 +248,6 @@ theorem norm_continuedIntegrand_le (R : ℕ) (i : Fam Tw) {m m' : ℕ} (π : Fin
     have : 0 ≤ (2 * cc) ^ e3 := Real.rpow_nonneg (by linarith) _
     have : 0 ≤ cc6 ^ e6 := Real.rpow_nonneg (by linarith) _
     positivity
-  have hXp : 0 ≤ Xv ^ (∑ a, ((base T).rank (π a) : ℝ) * (u a).re) := Real.rpow_nonneg hX.le _
-  have hWp : 0 ≤ (∏ b, (base T).cond (π' b) * (1 + ‖s b‖)) ^ Ew := Real.rpow_nonneg hW0 _
   calc ‖PsiE T Tw n gc R i π x π' s u‖ ≤ _ := by
         simp only [PsiE, norm_mul]
         refine mul_le_mul_seven hn1 hn2 hn3 hn4 hn5 hn6 h7 (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)

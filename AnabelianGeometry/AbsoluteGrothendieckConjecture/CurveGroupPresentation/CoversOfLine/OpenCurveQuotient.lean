@@ -26,7 +26,6 @@ theorem openCurveCuspQuotient_statement : OpenCurveCuspQuotient := by
   have hn : ∀ c : Fin n', b (Fin.natAdd n c) ∉ S := fun c h => by
     obtain ⟨c', hc⟩ := (hb1.2 _).1 h
     have h1 := congrArg Fin.val (hb.1 hc)
-    have h2 := c'.2
     simp only [Fin.val_castAdd, Fin.val_natAdd] at h1
     omega
   have hm : ∀ z : F', z ∈ Cyc z := fun z => Subgroup.le_topologicalClosure _ (Subgroup.mem_zpowers z)

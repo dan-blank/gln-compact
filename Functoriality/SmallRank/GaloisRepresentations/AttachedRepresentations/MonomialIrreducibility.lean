@@ -758,7 +758,7 @@ theorem place_ex (hc : Chebotarev) (k : Fld) (fk : FiniteDimensional ℚ k) {m m
       (∀ P' : Ideal Zb, P'.IsMaximal → (p : Zb) ∈ P' → Dec P' ≤ Gal k ∧ GaloisComparison.qq k P' ≡ 1 [MOD 4 * m ^ 2]) ∧
       TyD m k P ∧ TyD m' k P := by
   have pos : 0 < 4 * m ^ 2 * ((m ^ 2 * (PrimeOrderBound m).factorial) * (m' ^ 2 * (PrimeOrderBound m').factorial)) := by
-    have := hm.pos; have := hm'.pos; have := (PrimeOrderBound m).factorial_pos; have := (PrimeOrderBound m').factorial_pos; positivity
+    have := hm.pos; have := hm'.pos; positivity
   obtain ⟨P, p, hP, pp, pP, pB, h⟩ := split_prime hc k fk pos B hB
   obtain ⟨hd, hq⟩ := h P hP pP
   exact ⟨P, p, hP, pp, pP, pB, fun P' a b => ⟨(h P' a b).1, (h P' a b).2.of_mul_right _⟩,

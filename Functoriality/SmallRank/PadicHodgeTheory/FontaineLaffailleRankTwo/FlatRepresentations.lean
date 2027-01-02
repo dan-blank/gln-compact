@@ -61,7 +61,6 @@ theorem ex_z {π : Qp p} (hπ : π ^ (p ^ 2 - 1) = p) (g : PadicHodge.Γ p) : �
     have := congrArg (algebraMap (Qp p) ℂ_[p]) hπ
     rwa [map_pow, map_natCast] at this
   have π0 : (π : ℂ_[p]) ≠ 0 := fun h => p_ne_zero (p := p) (by rw [← hc, h, zero_pow hm])
-  have π0' : π ≠ 0 := fun h => π0 (by rw [h]; exact map_zero (algebraMap (Qp p) ℂ_[p]))
   have hn : ‖(π : ℂ_[p])‖ ≤ 1 := by
     rw [← pow_le_one_iff_of_nonneg (norm_nonneg _) hm, ← norm_pow, hc]; exact norm_p_lt.le
   obtain ⟨w, hw⟩ := untilt_surj (p := p) ⟨π, (mem_padicComplexInt_iff_norm_le_one₃ _).2 hn⟩

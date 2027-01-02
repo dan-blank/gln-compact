@@ -122,8 +122,7 @@ theorem IsSide.exists_half (h : g.IsSide E ω f s j b m r t δ) (o : g.fibre ω.
         ∃ Z : Ω.Sub Unit, 1 - 6 * δ ≤ rk Z ∧ ∀ x ∈ Z, ∀ u, j (f (coord J.c u x) - ω (coord J.c u ((c * a) • x))) ∈ g.cell α := by
   obtain ⟨j₀, w, n, Δ, pj, ow, mj, un, uΔ, e, e', d⟩ := h.factor
   filter_upwards [d.isSpread (ε := 4 * δ) p uΔ.1 z, tendsto_mass_thin.eventually_le_const (sub_pos.2 l)] with α d le J s' a as ca fa k
-  have := h.nonneg; have := p.nonneg; have := α.mass_nonneg
-  have : δ * g.T.width ≤ g.T.width := mul_le_of_le_one_left (by nlinarith) one
+  have := h.nonneg; have := p.nonneg; have : δ * g.T.width ≤ g.T.width := mul_le_of_le_one_left (by nlinarith) one
   have pG := zero_add r ▸ h.toIsPoly.mul (.of_fibre o)
   obtain ⟨G', aG⟩ := J.exists_acts pG fun _ _ => h.mem _
   obtain ⟨j', aj⟩ := J.exists_acts pj fun _ _ => mj _

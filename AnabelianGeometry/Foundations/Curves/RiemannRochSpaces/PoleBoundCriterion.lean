@@ -61,14 +61,12 @@ theorem mem_A_and_mul_monomial_mem_B_iff (X : ModelInDiscsAtInfinity M τ C) (m 
         rw [hD1]; linarith
       · rw [if_neg hz0, add_zero] at h1
         have := hDnn (X.Q j z)
-        have hm : (0 : ℤ) ≤ m := by positivity
         nlinarith
     · have hx : x ∈ P.1 := by
         by_contra hx; exact hw (hA P hx)
       obtain ⟨t, ht⟩ := SUnitFiniteGeneration.unif_ex M.ff.1 P
       have h1 := (mem_place_iff_order_nonneg ht hdiv).1 hx
       have := hDnn P
-      have hm : (0 : ℤ) ≤ m := by positivity
       nlinarith
   · intro h
     refine ⟨fun P hx => ?_, fun j => (hBj j).2 fun P hP => ?_⟩

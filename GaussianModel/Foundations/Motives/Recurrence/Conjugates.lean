@@ -151,7 +151,6 @@ theorem exists_inclusion (small : 3 * r ≤ rk A) : ∃ (I O I₁ O₁ : L.Sub U
   have b' := b₁.copy k
   rw [k.image_preimage, On.fixed h.on fix] at b'
   have ex := e.fix x (K.perm_mem k (e.mem h.off))
-  have tA : Thin (S ∪ k '' S) A := .of_on (On.compl h.on dR)
   have tB : Thin (S ∪ k '' S) (e A) := e.thin (.id L) h.off (On.compl h.on dR)
   have tX : Thin (S ∪ k '' S) (perm k (e A)) := fun V v => by
     simpa [← (perm k).rk_eq (e A ⊓ _)] using e.thin (.id L) h.off (T := Wᶜ) (by simpa using h.on)

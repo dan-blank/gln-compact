@@ -409,7 +409,6 @@ theorem boundaryTerm_eq_neg_sum [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (d 
   have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
   have hu1' : u - 1 ≠ 0 := sub_ne_zero.mpr hu1
   have hui1 : u⁻¹ ≠ 1 := fun h => hu1 (by rwa [inv_eq_one] at h)
-  have hui1' : u⁻¹ - 1 ≠ 0 := sub_ne_zero.mpr hui1
   have hzd : u ^ d ≠ 0 := pow_ne_zero d hu0
   have h2 : (2 : K) ≠ 0 := by norm_num
   have h12 : (12 : K) ≠ 0 := by norm_num
@@ -733,9 +732,7 @@ theorem tent_eq_sq_add_sum [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (m : ℕ
   have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
   have hu1' : u - 1 ≠ 0 := sub_ne_zero.mpr hu1
   have hui1 : u⁻¹ ≠ 1 := fun h => hu1 (by rwa [inv_eq_one] at h)
-  have hui1' : u⁻¹ - 1 ≠ 0 := sub_ne_zero.mpr hui1
   have hzm : u ^ m ≠ 0 := pow_ne_zero m hu0
-  have h2 : (2 : K) ≠ 0 := by norm_num
   have h12 : (12 : K) ≠ 0 := by norm_num
 
   have hsplit : ∑ j ∈ Finset.range m, ((m - j : ℕ) : K) * Fz u (j : ℤ)

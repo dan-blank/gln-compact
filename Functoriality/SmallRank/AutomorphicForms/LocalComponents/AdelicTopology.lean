@@ -551,7 +551,6 @@ theorem casimir (hf : SmoothG f) {a z : ℂ} (hN : LeftEq f UpperNilpotentMatrix
     ring
   have t := t (fderiv ℝ (fderiv ℝ F) (mv g.val))
   have a1 := fderiv_left_mul_eq_of_leftEq h hA g
-  have z1 := fderiv_left_mul_eq_of_leftEq h hZ g
   have a2 := second_fderiv_left_mul_eq_of_leftEq h hA g HalfCartanMatrixElement
   have n2 := second_fderiv_left_mul_eq_of_leftEq h hN g LowerNilpotentMatrix
   have s := h.symm g (mv (UpperNilpotentMatrix * g.val)) (mv (LowerNilpotentMatrix * g.val))

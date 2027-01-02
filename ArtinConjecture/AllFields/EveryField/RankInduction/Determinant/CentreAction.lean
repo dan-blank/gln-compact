@@ -136,7 +136,7 @@ theorem Has.centre (T : TameCentre 𝔣.y Ω) {h} {e : ℕ} (cl : S.art h = S.to
 theorem Has.centre_wild (sm : Ω ∈ LocusDeterminant.small _ _) {v : WildPrime D.K} {a : Dec v.1} (e : (Mark.tame q 0 0).IsConjugateAtLevel S a) :
     ((-1) ^ (n + 1) * g ((uT _ _ n).rev q (n + 1))) ^ 𝔫.clNo = g (𝔣.ofΛ (Ω (S.loc v.1.place a.1))) ^ 𝔫.clNo := by
   obtain ⟨Ω', T, k⟩ := 𝔣.exists_tameCentre dp sm
-  rw [← k _ fun u => by rw [loc_eq, S.proj_incl_of_ne (by have := u.2; have := v.2; grind)],
+  rw [← k _ fun u => by rw [loc_eq, S.proj_incl_of_ne (by grind)],
     ← H.centre dp (C.congr (MonoidHom.ext fun z => k _ (proj_tame 𝔫 · z))) ht hq T (e := 1), one_mul]
   obtain ⟨x, e⟩ := e
   rw [S.artin_loc (S.mem_primes.1 (wild_mem S v)) _ a.2]

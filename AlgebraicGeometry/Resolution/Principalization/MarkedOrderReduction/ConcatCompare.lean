@@ -540,8 +540,7 @@ private theorem concatComp_isPullback {X' X : Scheme.{u}} (g : X' ⟶ X) (s : Bl
     · exact concat_map_lt s t hiS
     · rw [concatComp_of_le g s t s' t' D D' i hi.le h0le h0leS h0ts]
       exact comp_eqToHom_congr D (rfl : i = i) h0ts h0ts _ _ _ _ _ _
-  · have ht0 : 0 < t'.length := by omega
-    have hup : ¬ (i + 1 ≤ s'.length) := by omega
+  · have hup : ¬ (i + 1 ≤ s'.length) := by omega
     have ha1 : i + 1 - s'.length = 1 := by omega
     have pfA : i + 1 = s'.length + 1 := by omega
     have pfB : i + 1 = s.length + 1 := by omega

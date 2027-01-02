@@ -153,7 +153,6 @@ theorem thetaAt_of_dvd {e : ℕ → ℕ} {k C : ℕ → ℕ → ℕ} (hC : Gauss
   rw [Nat.cast_add, add_mul]
   push_cast at h h4 ⊢
   rw [hc] at h h4
-  have : (0 : ℝ) ≤ finrank ℚ L := by positivity
   linarith
 
 end ThetaBound

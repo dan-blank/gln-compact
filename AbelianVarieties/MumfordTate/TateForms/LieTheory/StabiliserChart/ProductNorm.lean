@@ -107,7 +107,6 @@ theorem matrixNorm_list_prod_sub_one_le (l : List (Mat ℂ n)) {r : ℝ} (hr0 : 
     have hBn : nm B ≤ nm (1 : Mat ℂ n) + nm (B - 1) := by
       have := nm_add (1 : Mat ℂ n) (B - 1)
       rwa [add_sub_cancel] at this
-    have hA0 := matrixNorm_nonneg₅ (A - 1)
     rw [List.prod_cons, e1, List.length_cons, pow_succ]
     calc nm ((A - 1) * B + (B - 1)) ≤ nm ((A - 1) * B) + nm (B - 1) := nm_add _ _
       _ ≤ nm (A - 1) * nm B + nm (B - 1) := by linarith [matrixNorm_mul_le₄ (A - 1) B]

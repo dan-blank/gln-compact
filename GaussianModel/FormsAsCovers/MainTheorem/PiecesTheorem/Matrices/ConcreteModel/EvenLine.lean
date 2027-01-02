@@ -25,7 +25,6 @@ theorem eq_mul_of_mid {g : ℝ → ℝ} (z : g 0 = 0) (pos : ∀ x ≥ 0, 0 ≤ 
   have u := mono (Nat.cast_nonneg _) a; have v := mono (by positivity) b
   have e := mul ⌊n * x⌋₊ zero_le_one
   rw [_root_.mul_one] at e; rw [add (Nat.cast_nonneg _) zero_le_one] at v; rw [mul n p, e] at u v; rw [nsmul_eq_mul] at l
-  have := pos 1 zero_le_one
   cases abs_cases (g x - x * g 1) <;> nlinarith
 
 variable {F P : Type} [OpField F] [Divisors P] {d : ℕ} {X : Model P d} {Y : X.Over} {H : (convex P).Convex} {a b : Deg H} {u v : ℝ × ℝ} {r : ℝ}

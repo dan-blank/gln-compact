@@ -46,7 +46,6 @@ theorem main : ExistsUnramifiedOutsideSuperset → ExistsFormOfPrincipalSeriesRe
   intro k _ _ _ _ v ϖ₀ t c d W L o o' hLab hW hFul hOx hGs' z hz
   have hq := q_gt v
   have hq0 : (0 : ℝ) < q v := by linarith
-  have hEc : Eigen c := hW.mono fun u ⟨a, _, h, _⟩ => ⟨a, h⟩
   have hEd : Eigen d := hW.mono fun u ⟨_, b, h⟩ => ⟨b, h.2.1⟩
   choose θA fA hθc hθv hTw hGf using fun ξ : CharactersOfLevelTrivialAt v ϖ₀ t => hOx ξ⁻¹
   have hθv' : ∀ (ξ : CharactersOfLevelTrivialAt v ϖ₀ t) x, cu (θA ξ) v x = ((ξ.1 x : ℂˣ) : ℂ) := fun ξ x => by

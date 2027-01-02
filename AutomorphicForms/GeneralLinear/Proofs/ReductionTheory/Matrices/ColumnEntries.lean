@@ -67,7 +67,6 @@ theorem columnUnipotent_col (l : ℕ) (x : Fin l → R) : IsUnipotentTrivialColu
   refine ⟨fun a b hab => ?_, fun a b hb hne => ?_⟩
   · rw [col_apply, dif_neg, add_zero]
     rintro ⟨h1, h2⟩
-    have : b.val ≤ a.val := hab
     omega
   · rw [col_apply, if_neg hne, dif_neg, add_zero]
     rintro ⟨_, h2⟩; omega

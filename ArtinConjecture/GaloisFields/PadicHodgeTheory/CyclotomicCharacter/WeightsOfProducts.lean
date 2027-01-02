@@ -16,7 +16,6 @@ variable {p : ℕ} [Fact p.Prime]
 
 theorem fact_small : Tendsto (fun n : ℕ => ‖((n ! : ℕ) : ℂ_[p])‖) atTop (𝓝 0) := by
   have hp := norm_p_lt (p := p)
-  have h0 := tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg (p : ℂ_[p])) hp
   refine Metric.tendsto_atTop.2 fun ε hε => ?_
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hε hp
   refine ⟨p * N, fun n hn => ?_⟩

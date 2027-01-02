@@ -493,7 +493,6 @@ theorem joint (hϖ : Unif ϖ) (hχ1 : ∀ j y, Valued.v y = 1 → ‖χ w j y - 
     (h0 : v ≠ 0) (hc : IwahoriUOperator D ι w ϖ (χ w) 1 v = c • v) : ∃ f ∈ W 𝒜 Q χ y, f ≠ 0 ∧ ∃ u : ℕ → Ql l,
       u 0 = 1 ∧ u 1 = c ∧ ∀ j ≤ a, u j ≠ 0 ∧ IwahoriUOperator D ι w ϖ (χ w) j f = u j • f := by
   have hn : ∀ j, Antitone fun i : Fin a => if i ∈ firstS a j then (1 : ℤ) else 0 := fun j i i' h => by
-    have := Fin.le_def.1 h
     simp only [firstS, Finset.mem_filter, Finset.mem_univ, true_and]
     split_ifs <;> omega
   have uc := fun j k f (hf : f ∈ W 𝒜 Q χ y) => (uOperators_commute _ w a (Ql l) _ (D.tr w (Ql l) ι) (χ w) ϖ _ _

@@ -48,7 +48,6 @@ theorem spreadA_expand (anti : StrictAnti w) (pt : IsPt p ι) {b : ℤ} (low : �
   have : NormedAlgebra ℚ_[p] C.C := .restrictScalars ℚ_[p] (PadicAlgCl p) C.C
   obtain ⟨s, τ, ev, hd1, hev, hh, hbox⟩ := spreadA_coords dp P r₀
   obtain ⟨e₀, α, z, -, -, -, hcont⟩ := c
-  have hκ : γ'.κ = γ.κ := congrArg Dir.κ dir
   let D : 𝒯.G → C.C := fun g => algebraMap ℂ_[p] C.C (ArtinSoluble.P.padicLogarithm (γ'.κ g).1)
   obtain ⟨hDc, hDm⟩ := spreadA_dir_hom (C := C) γ'.toDir
   let d : 𝒯₂.G → C.C := fun g => D (q r₀ g)

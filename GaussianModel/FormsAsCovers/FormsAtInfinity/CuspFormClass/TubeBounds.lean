@@ -133,8 +133,7 @@ theorem eventually_sound (T : Tubes j N d pr W D ε δ t l) (f : Parts n δ) (hY
   obtain ⟨r, cut⟩ := cut.exists
   obtain ⟨q, cutoff, q₀, q₁, q₂, q₃⟩ := (cutoff.and ((convex_divisor_aux_of_bounded (· ^ (j + 2 + s))).and ((convex_divisor_aux_of_bounded fun R => A * (R ^ (j + 2 + s)) ^ e).and ((convex_divisor_aux_of_bounded (· ^ r * (F.R * fee F))).and
     (convex_divisor_aux_of_bounded fun R => B * (R ^ (j + 2 + s) * F.R) ^ (1 + (frank n - 1)) * (R ^ (j + 2 + s) * (1 + fee F))))))).exists
-  have := local_to_sheaf_const_pos F; have := F.one_le
-  refine ⟨q, ⟨fun _ _ => pe _, fun i => ?_, f.rapid⟩, ez ▸ ⟨(hY _).2 (convex_z U), pos, (hY _).2 concavity⟩, div, depth, pD, le, ⟨_, by positivity, tame F hY eH 0⟩,
+  have := local_to_sheaf_const_pos F; refine ⟨q, ⟨fun _ _ => pe _, fun i => ?_, f.rapid⟩, ez ▸ ⟨(hY _).2 (convex_z U), pos, (hY _).2 concavity⟩, div, depth, pD, le, ⟨_, by positivity, tame F hY eH 0⟩,
     fun i _ => (f.gentle i).abs_le _, fun i => ⟨((T.copies f hY s).copy i).div tube.edge.div, fun _ => min_le_left ..⟩, fun i => ⟨one_le_pow₀ (one i), q₀ _ (two i), b i⟩,
     fun l => (cutoff l).imp fun g h => ⟨h.1, h.2, fun i => ?_⟩, fun i => ?_⟩
   · simp only [Copies.patches, ← eq, MvPolynomial.rename_rename]

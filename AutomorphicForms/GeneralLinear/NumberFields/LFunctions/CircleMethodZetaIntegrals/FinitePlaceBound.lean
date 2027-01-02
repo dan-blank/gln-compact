@@ -247,7 +247,6 @@ theorem s_fin {E : Type} [Field E] [NumberField E] (Ht : St_ht E) (H : St_haar E
   · rw [hg _ (norm_pos_iff.1 p0)]
     refine mul_ne_zero (mul_ne_zero hc (zpow_ne_zero _ (norm_pos_iff.1 p0))) fun h => ?_
     rw [h] at low; simp at low; linarith
-  have A0 : 0 ≤ A := (norm_nonneg _).trans (hA x₀)
   have hY : IsLocalZetaExpansion β (truncatedLocalMatrixCharacter v ξ) f (Classical.epsilon (IsLocalZetaExpansion β (truncatedLocalMatrixCharacter v ξ) f)) :=
     Classical.epsilon_spec ((L.poly _ f (isStep_localMatrixCharacter ξ) hf).imp fun _ h => h.1)
   have ey : ∀ X, yl β (truncatedLocalMatrixCharacter v ξ) X f x₀ = ∑ e ∈ (Classical.epsilon (IsLocalZetaExpansion β (truncatedLocalMatrixCharacter v ξ) f)).support,
@@ -275,7 +274,6 @@ theorem s_fin {E : Type} [Field E] [NumberField E] (Ht : St_ht E) (H : St_haar E
       calc _ ≤ Real.exp (β.card * t) * 1 := by simpa using up
         _ ≤ Real.exp (β.card * t) * _ := mul_le_mul_of_nonneg_left low (by positivity)
         _ ≤ _ := by rw [← mul_assoc, ← Real.exp_add]; gcongr; nlinarith
-    have h1 := (Ht.fin r ξ v).1
     refine (mul_le_mul a2 a1 (norm_nonneg _) (by positivity)).trans_eq ?_
     simp only
     rw [add_mul, Real.exp_add, sub_eq_add_neg]; ring

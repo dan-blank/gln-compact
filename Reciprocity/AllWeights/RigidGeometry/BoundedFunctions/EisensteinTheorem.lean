@@ -128,7 +128,6 @@ theorem of_constantCoeff_zero {h : 𝕂⟦X⟧} (h0 : constantCoeff h = 0) {Q : 
     (x : 𝕂) : ∃ m : ℕ, ∀ m' ≥ m, IsBounded (rescale ((p : 𝕂) ^ m') (h + C x)) := by
   obtain ⟨E, B, hE, hx, hB, hQ⟩ := exists_field_bound Q x
   set δ := (Q.coeff 1).coeff 0 with hδ
-  have δpos : 0 < ‖δ‖ := norm_pos_iff.2 simple
   have hp0 : (p : 𝕂) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   have hp1 : ‖(p : 𝕂)‖ < 1 := norm_p_lt_one
   obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (show 0 < ‖δ‖ / (B + 1) by positivity) hp1

@@ -186,7 +186,6 @@ public theorem productCoeffDominance_holds : ProductCoeffDominance := by
   have hg : (0 : ℝ) ≤ g := Nat.cast_nonneg g
   have hκ : 0 < κ := by
     by_contra h
-    have h' := not_lt.mp h
     nlinarith
   have hL : L₀ ≤ c ^ 2 * κ - g := by linarith
   have hr1 : Real.exp (-(Real.pi * (c ^ 2 * κ - g))) < 1 :=

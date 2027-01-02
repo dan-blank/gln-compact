@@ -15,7 +15,6 @@ theorem lpG {n : ℕ} (hm : MatApi K (n + 1)) (L : LF μ d Kp) (F : GL (Fin (n +
     (m : Measure (SL (n + 1) K)) [m.IsHaarMeasure] : MemLp (fun h => F h.1) (ENNReal.ofReal p) m := by
   have : BorelSpace (SL (n + 1) K) := ⟨rfl⟩
   set η := r * p - d with hη
-  have η0 : 0 < η := sub_pos.2 hr
   have mv : Measurable (Subtype.val : SL (n + 1) K → GL (Fin (n + 1)) K) := continuous_subtype_val.measurable
   rw [memLp_iff]
   rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (by simpa using p0) ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal p0.le]

@@ -38,7 +38,6 @@ lemma pow_bd {A : Type} [NormedRing A] [NormedAlgebra ℂ A] (U : A) {B M : ℝ}
     obtain ⟨h1, h2⟩ := hl l (by simp)
     have ih' := ih (fun l' h' => hl l' (by simp [h'])) (V * (U - algebraMap ℂ A l))
       (by simpa [mul_assoc] using h)
-    have hM0 : 0 ≤ M := by linarith
     simp only [List.length_cons]
     set k := L.length
     induction a with

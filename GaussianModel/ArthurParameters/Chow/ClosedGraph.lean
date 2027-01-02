@@ -162,7 +162,7 @@ protected theorem pair (m : IsMap S f) (n : IsMap S f') : IsMap S (pair f f') :=
   exact ⟨_, onGraph_pair (w := v) ((Y.fst X).comp r) (((Y.snd X).comp r).pair q) fun u l c => by simp [pt_pair _ _ c, H u l, e _ (r.pt_mono l)], by simp⟩
 
 theorem pair_eq (m : IsMap S f) (n : IsMap S f') (a : y ∈ S) (c : IsMax y) : pair f f' y = (f y).prod (f' y) := by
-  have := And.intro m (And.intro n a); exact extend_of_isMax _ c
+  exact extend_of_isMax _ c
 
 theorem exists_inverse (m : IsMap S f) (c : IsClosed S) [Nonempty Y.Point] (i : InjOn f {y ∈ S | IsMax y}) (u : IsUpperSet T)
     (s : ∀ x ∈ T, IsMax x → x ∈ f '' S) : ∃ g, IsMap T g ∧ MapsTo g T S ∧ LeftInvOn f g T := by

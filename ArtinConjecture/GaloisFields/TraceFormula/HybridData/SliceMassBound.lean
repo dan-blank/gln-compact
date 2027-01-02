@@ -92,7 +92,6 @@ theorem real_bound (Csl B Cm O' M Q : ℝ) (Lv L' : ℕ) (hLv : 0 < Lv) (hL' : 0
   set o := |O'|
   set c := |Cm|
   set A0 := max 1 |Csl|
-  have ho : 0 ≤ o := abs_nonneg _
   have hc : 0 ≤ c := abs_nonneg _
   have hA0 : 1 ≤ A0 := le_max_left _ _
   have hXO : X ^ O' ≤ X ^ o := Real.rpow_le_rpow_of_exponent_le hX1 (le_abs_self _)

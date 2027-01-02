@@ -152,8 +152,7 @@ theorem IsFibreComponentAtlas.pointwise {A : ι → Norm.Atlas (m + 2) F.toFibre
   obtain ⟨j, x, mem, conv, form, low, up, p, g, inv⟩ := edge U l fin (on.and level)
   obtain ⟨t, b, lt, -⟩ := (h j).beside (fit j) one conv mem level ((h j).y_pos (fit j) conv mem level fin)
   have two : (2 : ℝ) ≤ l + 2 := by simp
-  have pt := b.pos; have := Thom.rho_nonneg x; have := (norm_nonneg _).trans g
-  have pow (k : ℕ) {a : ℝ} (e : a = k * (-l / 2)) : a.exp = Real.exp (-l / 2) ^ k := e ▸ Real.exp_nat_mul ..
+  have pt := b.pos; have := Thom.rho_nonneg x; have pow (k : ℕ) {a : ℝ} (e : a = k * (-l / 2)) : a.exp = Real.exp (-l / 2) ^ k := e ▸ Real.exp_nat_mul ..
   rw [pow 4 (by ring)] at low; rw [pow 2 (by ring)] at up
   replace s₁ : C * Real.exp (-l / 2) ≤ 1 := by grw [← s₁, ← r₁ _ two]
   replace up : Thom.rho x ≤ Real.exp (-l / 2) := by grw [up, sq, ← mul_assoc, s₁, one_mul]

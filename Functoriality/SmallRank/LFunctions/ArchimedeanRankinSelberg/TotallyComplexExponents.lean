@@ -132,7 +132,6 @@ theorem totallyComplex_exponent_statement (hI : IwasawaMeasureFormula) (hP : PGF
   have u0 : (uT τ 0).re = τ := by rw [re_uT_eq]; simp
   have u1 : ∀ j, (uT τ j).re + γ * η < (uT τ (j + 1)).re := fun j => by
     rw [re_uT_eq, re_uT_eq]; push_cast
-    have : τ * ((j : ℝ) + 1 + 1) = τ * ((j : ℝ) + 1) + τ := by ring
     linarith
   have ηp : 0 < η := by linarith
   have u2 : α' + γ * η < (uT τ 0).re := by rw [u0]; linarith

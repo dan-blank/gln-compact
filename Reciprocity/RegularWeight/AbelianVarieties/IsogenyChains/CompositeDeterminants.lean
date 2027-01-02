@@ -807,7 +807,6 @@ theorem mu_ex (K : IwahoriModel.LocalIsogenyCalculus) (rk : IwahoriModel.RkCalc)
   have d3 := (K.dg O W L g κ (L.c w) X Y' (C.y (a + 2)).Y _ hf1).2.2.1 μ _ _ qμ d1 hd
   rw [hμ] at d3
   have e3 := (K.dg O W L g κ (L.c w) X (C.y (a + 2)).Y (C.y (a + 2)).Y _ q2').2.1 _ _ d3 d2
-  have h1 := (C.typ a ha).1
   have h2 := (C.typ (a + 2) ha').1
   have : d = Rank.r - 2 := by omega
   rw [← this]; exact hd

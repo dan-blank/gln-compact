@@ -227,7 +227,6 @@ theorem data_of (hE : T.ElemPath) : OfSt.Data := by
     obtain ⟨X, N, hN, hXN⟩ := (hO P hmax hoff hl).1
     obtain ⟨δ, hδ⟩ := IsAlgClosed.exists_pow_nat_eq X.val.det hP.pos
     have hd : X.val.det ≠ 0 := ((Matrix.isUnit_iff_isUnit_det _).1 X.isUnit).ne_zero
-    have hδ0 : δ ≠ 0 := by rintro rfl; exact hd (by rw [← hδ, zero_pow hP.pos.ne'])
     refine ⟨δ⁻¹ • X.val, N, hN, ?_, fun g hg => ?_⟩
     · rw [Matrix.det_smul, Fintype.card_fin, inv_pow, hδ, inv_mul_cancel₀ hd]
     · rw [Matrix.mul_smul, Matrix.smul_mul, hXN g hg]

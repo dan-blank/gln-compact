@@ -19,7 +19,6 @@ theorem Setup.exists_repeats_at (pos : 0 < (c : ℝ)) (C : NNReal) (k n : ℕ) :
   let X := (σ.wild_zero (P := P)).cube
   have f : X.Fits _ _ c C R := σ.wild_zero.fits b p q
   have here : k + j < k + n := by omega
-  have mem : k + j ∈ s := by simpa [s]
   have sub : (L.levels (Λ := Φ)).arrows (.range' k n) ⊆ .op '' T := fun _ ⟨m, i, a, e⟩ => ⟨_, arr ⟨m, i, a, rfl⟩, e⟩
   have near {j} (l : k + j ≤ k + n) {T} (sub) := (X.whole l rfl).near (X.whole (k.le_add_right n) rfl) (S := L.levels.plain (k + j)) (R := R) (l := []) (r := c ^ j) (T := T)
     (η := E j * (((k + n : ℕ) + 1) * (1 + C + c) * (3 * (1 + C + c) * η))) X.valid_sum X.valid_sum f.tower.arrows (fun _ => rfl) (fun _ _ => rfl) sub

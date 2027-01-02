@@ -14,7 +14,7 @@ theorem transport_multiplicity_eq₂_atEveryPrime (hEx : GenusZeroDataExistAtEve
     (hT : TransportedActionAtEveryPrime p) {X X1 : CtxAtEveryPrime p} {M : ModAtEveryPrime X} {M1 : ModAtEveryPrime X1} {z : PtAtEveryPrime M} {z1 : PtAtEveryPrime M1} (t : TrAtEveryPrime z z1)
     (x : z.G.CC) : z1.m (t.map x) = z.m x := by
   have h3 : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le; have h2 : 2 ≤ p := X.hyp.1.1; omega
+    have h2 : 2 ≤ p := X.hyp.1.1; omega
   obtain ⟨act, c, up, U, hP, hF, hB, hc, -⟩ := (((hEx.2.2.2 X).2.2 M).2.2.2.2 z).2
   obtain ⟨act1, c1, up1, U1, hP1, hF1, hB1, hc1, -⟩ := (((hEx.2.2.2 X1).2.2 M1).2.2.2.2 z1).2
   obtain ⟨-, -, Φ, Φ', U', T', H, i1, i2, -, hdel, hB', hHo, he, hf, hg⟩ :=
@@ -39,7 +39,6 @@ theorem transport_multiplicity_eq₂_atEveryPrime (hEx : GenusZeroDataExistAtEve
     rw [e, norm_zero] at this
     exact norm_le_zero_iff.mp (nonpos_of_mul_nonpos_right this hc0))
   have hn := norm_io_chi_eq_one_atEveryPrime t
-  have hn0 : z1.G.io (chi p t.y.σ) ≠ 0 := fun e => by rw [e, norm_zero] at hn; exact zero_ne_one hn
   have hpsh := onS_pshC (io := z.G.io) (t.γ : z.G.CC →+* z1.G.CC) _ t.y.σ t.y.q t.mapEmbeddingEqSmul (beta_q_eq_chi_mul_gamma_atEveryPrime t) j hj hth1
   let k : padicIntMvPowerSeries p M1.h →+* PowerSeries z1.G.CC := j.comp (MvPowerSeries.map (rankOneBaseCp p).ι)
   have hk : ∀ f, Hol z1.β (k f) := fun f => by

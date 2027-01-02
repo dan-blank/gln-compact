@@ -20,8 +20,7 @@ theorem weyl_mul_self (le : m ≤ n) : partialLongWeylElement R n m * partialLon
   ext i k
   by_cases h : i.val < m
   · rw [mul_apply, Finset.sum_eq_single i] <;> simp +contextual [partialLongWeylElement, h, h.not_ge, one_apply, eq_comm]
-  · have := i.2
-    rw [mul_apply, Finset.sum_eq_single ⟨n + m - 1 - i, by omega⟩]
+  · rw [mul_apply, Finset.sum_eq_single ⟨n + m - 1 - i, by omega⟩]
     · simp only [partialLongWeylElement, of_apply, one_apply, Fin.ext_iff]
       rw [if_pos (by omega), one_mul]; congr 1; apply propext; omega
     · intro b _ hb

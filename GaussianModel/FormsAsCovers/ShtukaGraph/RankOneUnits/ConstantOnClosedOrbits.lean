@@ -126,8 +126,7 @@ theorem Shares.tail_eq (h : Shares c v v' θ) (o : Over c p v) (o' : Over c p v'
   obtain ⟨r, r0, k⟩ := h.exists_ratio o o'
   have both {t : ℝ} (l : 1 < t) : c.ord p v ≤ r * (Z.exp θ * c.ord p v') * t ∧ r * (Z.exp θ * c.ord p v') ≤ c.ord p v * t := by
     obtain ⟨Y, y, β, pos, g⟩ := exists_gauge c p l
-    have a := g 1 v o; have b := g θ v' o'; have := one_pos.trans l
-    simp only [c.tr_one, Flow.exp_one, mul_one] at a
+    have a := g 1 v o; have b := g θ v' o'; simp only [c.tr_one, Flow.exp_one, mul_one] at a
     constructor <;> by_contra! n
     · exact pos.ne' ((a.1 _ ⟨by positivity, by nlinarith⟩).symm.trans ((k _ y _).trans b.2))
     refine pos.ne' ((b.1 (log p * c.ord p v * t / r) ⟨by positivity, (div_lt_iff₀ r0).2 (by nlinarith)⟩).symm.trans ?_)

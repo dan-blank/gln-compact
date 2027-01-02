@@ -166,7 +166,6 @@ lemma qExpansion_of_series_at_nome {F : ℂ → ℂ} {p : ℂ⟦X⟧} (h : ∀ w
     simp [zero_pow this]
   · have h1 : Real.log ‖t‖ < 0 := Real.log_neg (norm_pos_iff.mpr ht0) ht
     have hπ : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-    have hπI : (π : ℂ) * I ≠ 0 := mul_ne_zero hπ I_ne_zero
     have hw : 0 < (Complex.log t / (π * I)).im := by
       rw [Complex.div_im]
       simp [Complex.log_re, Complex.normSq_apply]

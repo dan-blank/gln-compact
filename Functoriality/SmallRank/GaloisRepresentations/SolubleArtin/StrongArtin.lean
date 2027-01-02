@@ -480,8 +480,7 @@ theorem monI : MonomialRepresentationOfCocycle := by
     exact ⟨inc hK g * h, mul_mem (Subgroup.mem_subgroupOf.2 g.2) hh, mul_smul _ _ _⟩
   obtain ⟨n, ρ, e, h0, h1, hF, hC, h3⟩ := rep_on c hK hM hL hk hf S hS
   refine ⟨n, ρ, hF, hC, fun g hg => ?_, fun hR => ?_⟩
-  · have hg' : (g : G) ∈ Gal F := IntermediateField.fixingSubgroup_le hK hg
-    have : WeilDeligneTheory.ch ρ g = (ρ ⟨g, hg⟩).trace := extendByZero_coe₄ (fun g => (ρ g).trace) ⟨g, hg⟩
+  · have : WeilDeligneTheory.ch ρ g = (ρ ⟨g, hg⟩).trace := extendByZero_coe₄ (fun g => (ρ g).trace) ⟨g, hg⟩
     have e0 : subgroupExtendByZero₃ (chO c (RelativeGaloisSubgroup F K) x) g = chO c (RelativeGaloisSubgroup F K) x (inc hK ⟨g, hg⟩) := extendByZero_coe₄ _ (inc hK ⟨g, hg⟩)
     rw [this, h3, e0, chO, finsum_eq_sum_of_fintype, sum_set (fun y => if inc hK ⟨g, hg⟩ • y = y then (c.1 (inc hK ⟨g, hg⟩) y : ℂ) else 0)]
     refine Finset.sum_congr rfl fun y _ => ?_
@@ -1348,9 +1347,6 @@ theorem BrauerQuotientLemmas.brauer_induction_galois (eg : Eig) (mi : MonomialRe
     (χ i).comp ((π.comp (Subgroup.subtype _)).codRestrict _ fun g => (hE i _).1 g.2)
   have pk : ∀ i (g : Gal (E i)), p i g = 1 ↔ (g : G) ∈ Gal L := fun i g =>
     Subtype.ext_iff.trans (k1 ⟨g, Gal_anti (l1 i) g.2⟩)
-  have ps : ∀ i, Function.Surjective (p i) := fun i y => by
-    obtain ⟨g, hg⟩ := hπ y
-    exact ⟨⟨g, (hE i g).2 (hg ▸ y.2)⟩, Subtype.ext hg⟩
   have tr : ∀ i (g : Gal (E i)), (g : G) ∈ Gal L → ((χ i).comp (p i)) g = 1 := fun i g hg => by
     simp [(pk i g).2 hg]
   have hψ : ∀ i (g : Gal F) (h : (g : G) ∈ Gal (E i)), ψ i ⟨g, h⟩ = ((χ i).comp (p i)) ⟨g, h⟩ := fun i g h => rfl

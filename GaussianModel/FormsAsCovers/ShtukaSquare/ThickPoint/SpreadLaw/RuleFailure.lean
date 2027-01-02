@@ -65,7 +65,6 @@ theorem exists_fails (card : m + 1 = frank n) (𝓖 : Setting L n) (lin : γ ∈
   obtain ⟨S₆, c₆, estimate⟩ := estimate θ R (by positivity) ι row N Λ Λ0 one (Powers.Smallness.TinySet.mono le size) kN (fun X a b => by grw [← le, many X a b]) f u vA vN
   refine ⟨f, g, e, vA, vX, vP, fun h h0 r r0 => ?_⟩
   obtain ⟨ρ, eρ⟩ : ∃ ρ : ℝ, ρ = (8192 * m ^ 2 * (1 + 2 * m) * ((D / a + m) * (k * R ^ n))) ^ m := ⟨_, rfl⟩
-  have ρ0 : 0 < ρ := by rw [eρ]; positivity
   replace few : rk N' * ρ < c * δ / (48 * 32) * Λ := by
     grw [eρ, ← mul_assoc _ (D / a + m), mul_pow _ (k * _), mul_left_comm, few, le', ← mul_assoc, mul_div_cancel₀ _ (by positivity)]; gcongr; norm_num
   have tiny : 0 < r * (c * δ / (48 * 64) * Λ) := by positivity

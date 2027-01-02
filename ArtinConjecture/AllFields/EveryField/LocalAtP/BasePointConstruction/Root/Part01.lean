@@ -146,8 +146,6 @@ theorem exists_M_main (s : Seeds D) (a n : ℕ) :
     simp only [hchr, kindOf_lt s hx, hfvX x]
     rw [hAd_sub_mem _ (MvPowerSeries.constantCoeff_X x), ← he x]
   ·
-    have ht1 : 1 ≤ 3 * D.N - a := by omega
-    have htn : 3 * D.N - a ≤ n := by omega
     have hQle : Q ≤ Q * (n + 1) := Nat.le_mul_of_pos_right _ (Nat.succ_pos n)
     let ι : Fin (3 * D.N - a - 1 + 1) → Fin (n + 1) := fun j => ⟨j.1, by have := j.2; omega⟩
     have hιF : ∀ j, a + (ι j).1 < 3 * D.N := fun j => by have := j.2; simp only [ι]; omega
@@ -179,7 +177,7 @@ theorem exists_M_main (s : Seeds D) (a n : ℕ) :
       simp only [Apol, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, map_sum]
       refine Finset.sum_eq_zero fun i _ => ?_
       split_ifs
-      · rw [haC, hG _ (by have := i.2; omega)]
+      · rw [haC, hG _ (by omega)]
       · simp
     have hAdvd : ∀ r, mix (O := O) D a n ^ M ∣ Apol.eval r := by
       intro r; rw [hAeval]; exact Finset.dvd_sum fun i _ => (haM i).mul_right _

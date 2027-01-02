@@ -50,7 +50,6 @@ theorem exists_integer_neg_iff_mem (S : Set (K →+* ℝ)) :
     ∃ x : 𝓞 K, x ≠ 0 ∧ ∀ σ : K →+* ℝ, σ x < 0 ↔ σ ∈ S := by
   obtain ⟨x, hx, h⟩ := exists_neg_iff_mem S.toFinite.toFinset
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := 𝓞 K) x
-  have hb' : algebraMap (𝓞 K) K b ≠ 0 := by simpa using nonZeroDivisors.ne_zero hb
   refine ⟨a * b, mul_ne_zero (fun e => by simp [e] at hx) (nonZeroDivisors.ne_zero hb), fun σ => ?_⟩
   rw [← S.toFinite.mem_toFinset, ← h, map_div₀, div_neg_iff, ← mul_neg_iff, ← map_mul, ← map_mul]
 

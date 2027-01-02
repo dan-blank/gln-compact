@@ -164,7 +164,6 @@ theorem logMass_take_le (compact : a.IsCompactlySupported) {K : ℝ} (one_le : 1
   obtain ⟨n, lo, pos, hi, inside⟩ := compact
   have := Fact.mk (Real.mulHaar_Ioc_lt_top pos hi)
   let m (j) := ∫ μ in Ioc lo hi, (a j μ : ℝ) ∂ Real.mulHaar
-  have m_nonneg (j) : 0 ≤ m j := by positivity
   have m_le (j) : m j ≤ m 0 := integral_mono_of_nonneg (.of_forall fun _ => by positivity)
     (by simpa using (a 0).integrable_mul _ 1) (.of_forall (a.antitone j.zero_le))
   have sum_eq (i) : logMass (a.take i) = ∑ j ∈ .range i, m j := by

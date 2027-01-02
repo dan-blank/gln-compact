@@ -56,7 +56,6 @@ private lemma divisor_aeval_at_simple_pole {x : F} (hx : x ≠ 0) {R : Y} (hxR :
     · obtain ⟨he0, heR⟩ := ih _ (hd ▸ hlt) p.eraseLead he rfl
       have hlt' : V.dv t R < V.dv (Polynomial.aeval x p.eraseLead) R := by
         rw [htR, heR]
-        have := hd ▸ hlt
         omega
       obtain ⟨hs0, hsR⟩ := V.places_divisor_add_of_lt ht0 he0 hlt'
       rw [hsplit, add_comm]

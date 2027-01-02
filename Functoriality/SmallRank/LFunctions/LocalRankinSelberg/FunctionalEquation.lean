@@ -70,10 +70,7 @@ theorem exists_lEpsilonFactorsOfLt_cuspidal {ρ : AutomorphicComparison.Rp (GG n
         simp only [fd, e, map_add, map_smul, lowerUnipotentIntegral_smul_add_smul S.tilde_whittakerData hm.le hj, inverseTranspose_one₃, mul_one, E2.normDetPow_of_mem_integralGL _ (one_mem _)]; ring
       · simp only at e
         simp only [fd, e, Wf, map_add, map_smul, inverseTranspose_one₃, mul_one, E2.normDetPow_of_mem_integralGL _ (one_mem _), smul_eq_mul]; ring
-      · have := p.2
-        have := q.2
-        have h' : p.val < q.val := h
-        simp only [fd]
+      · simp only [fd]
         rw [tρ_app' (ρ := ρ.π) (WhittakerFunctionals.tv _ _), ← pi_mul, weylElement_mul_inverseTranspose_transvection hm.le, pi_mul, lowerUnipotentIntegral_transvection₂ S.tilde_whittakerData hm _
           (by rw [tailReversal_val]; split_ifs <;> omega) (by rw [tailReversal_val]; split_ifs <;> omega)
           (by rw [Fin.lt_def, tailReversal_val, tailReversal_val]; split_ifs <;> omega), GelfandKazhdan.supA_tv_eq_ite_mul, GelfandKazhdan.supA_tv_eq_ite_mul, AddChar.inv_apply,

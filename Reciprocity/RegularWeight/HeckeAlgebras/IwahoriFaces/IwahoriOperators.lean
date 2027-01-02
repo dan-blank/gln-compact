@@ -334,7 +334,6 @@ section conj
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {N : ℕ}
 def mu (k : ℕ) : Fin N → ℤ := fun i => if (i : ℕ) < k then 1 else 0
 theorem mu_anti (k : ℕ) : Antitone (mu (N := N) k) := fun i j hij => by
-  have := Fin.le_def.1 hij
   simp only [mu]; split_ifs <;> omega
 theorem tk_eq_diagonal_uniformiser (k : ℕ) : UnitaryTraceFormula.tk v N k = TameTaylorWilesSystems.uniformiserDiagonal₂ (SymplecticTransfer.unif v) (mu k) := NonPolarizableAndCovers.IwahoriDoubleCosetFactorisation.torusElement_eq_diagonal_uniformiser _
 theorem valued_uniformiser_inv : Valued.v (((SymplecticTransfer.unif v ^ (-1 : ℤ) : (Fv F v)ˣ) : Fv F v)) = WithZero.exp 1 := by

@@ -70,7 +70,6 @@ private lemma norm_complexStructure_add_nil_le (c : ℝ) (hc : 0 < c) :
       calc c ^ 2 * ∑ i, m i ^ 2 = c * (c * ∑ i, m i ^ 2) := by ring
         _ ≤ c * ∑ i, (τ i i).im * m i ^ 2 := mul_le_mul_of_nonneg_left h1 hc.le
         _ ≤ _ := hq m) i j
-    have : (0 : ℝ) ≤ 1 / 2 := by norm_num
     linarith
   have hmat : cx τ + nil (τ.map im) = fromBlocks (τ.map re * (τ.map im)⁻¹)
       (-(τ.map re * (τ.map im)⁻¹ * τ.map re)) (τ.map im)⁻¹ (-((τ.map im)⁻¹ * τ.map re)) := by
@@ -164,7 +163,6 @@ private lemma reduced_shift {c δ η b : ℝ} {τ : Pt g} {S : Matrix (Fin g) (F
       have h2 := mul_le_mul_of_nonneg_left (hI i hij.1) hδ
       have h3 := hoff i j
       have h4 : c * (δ * b) ≤ (τ i i).im := by
-        have : c * δ ≤ 1 := by nlinarith
         have hb : 0 ≤ δ * b := by
           by_cases hb : 0 ≤ b
           · positivity
@@ -428,7 +426,6 @@ theorem A1_holds : A1 := by
   set δ : ℝ := c / (4 * (g + 1)) with hδdef
   have hδ0 : 0 < δ := by positivity
   set K₁ : ℝ := |K₀| + ‖J₀‖ with hK₁
-  have hK₁0 : 0 ≤ K₁ := by positivity
   set R₀ : ℝ := c * K₁ + 1 with hR₀def
   have hR₀ : 0 < R₀ := by positivity
   have hCU' : 0 ≤ 2 * CU / (c * δ) := by positivity
@@ -460,8 +457,7 @@ theorem A1_holds : A1 := by
       _ = g * (τ i₁ i₁).im := by simp
   have norms_le_uniformBound : R₀ * C ^ (g + 1) ≤ (τ i₁ i₁).im := by
     have h1 : (g : ℝ) * (R₀ * C ^ (g + 1)) < g * (τ i₁ i₁).im := by
-      have : (g : ℝ) * R₀ * C ^ (g + 1) = g * (R₀ * C ^ (g + 1)) := by ring
-      linarith only [this, hR, htr]
+      linarith only [ hR, htr]
     exact (lt_of_mul_lt_mul_left h1 hg0).le
   obtain ⟨j, hjg, hgap⟩ := exists_gap (fun i => (τ i i).im) hR₀ hC1
   have ha0 : R₀ ≤ R₀ * C ^ j := le_mul_of_one_le_right hR₀.le (one_le_pow₀ hC1.le)

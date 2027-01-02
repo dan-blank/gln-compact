@@ -133,7 +133,6 @@ theorem period {H : Ideal R} (hI : ∀ x, θ x - 1 ∈ H) {U : Subgroup Fˣ} {ts
     rw [ω_cons, ← sub_eq_zero, ← map_sub, bdry, ← D_pull]
     have hc : ∀ y, ∀ u ∈ U, ∀ s, pull tor (ext ev σ τ (σ (tor 1))) (y * u :: s) = pull tor (τ (σ (tor 1) - σ (tor y))) (y * u :: s) :=
       fun y u hu s => by simp only [pull_apply, ext_apply, List.map_cons, List.headD_cons, h.ev_σ, one_smul, inv y u hu]
-    have hn : pull tor (ext ev σ τ (σ (tor 1))) [] = 0 := by rw [pull_apply, ext_apply]; exact h.nil _
     generalize pull tor (ext ev σ τ (σ (tor 1))) = c at *
     have c0 : ∀ u ∈ U, cone u c = 0 := fun u hu => funext fun s => by simpa [cone_apply] using hc 1 u hu s
     have i0 : pull (Subtype.val : ↥(U : Set Fˣ) → Fˣ) (ι (Additive.ofMul π) c) = 0 := by

@@ -14,7 +14,6 @@ theorem Has.exists_fin {X : W.Family ι} (h : W.Has X) {ε : I → ℝ} (p : ∀
   obtain ⟨Q, pos⟩ := Mixture.exists_positive U
   choose δ hδ small using fun n => exists_pos_mul_lt (p n) ((W n).sum fun _ => 1)
   have one n j : ∃ Y, On W.sites Y ∧ (W n j).Fin Y ∧ dist Y (X n j) ≤ 1 * δ n := by
-    have := hδ n
     obtain ⟨A, a, near⟩ := Vars.exists_fin_near (h.has n j).sh (half_pos (hδ n))
     obtain ⟨A, a, near⟩ : ∃ A, (W n j).Fin A ∧ dist A (X n j) ≤ δ n / 2 := ⟨_, (W n j).fin_induced fun _ => a _, by
       rw [← (h.has n j).induced_eq]; grw [dist_sup_sup, dist_inf_inf]; simpa using near.le⟩

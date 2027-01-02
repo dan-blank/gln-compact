@@ -85,7 +85,6 @@ theorem tendsto_comass : Tendsto comass (peak Z) (𝓝 1) := by simpa [mul_comm 
 
 open scoped Matrix.Norms.Frobenius in
 theorem tendsto_hat (σ : URep Z) (s : ℂ) (a : IsBdd A) : Tendsto (fun β => σ.hat s (conv β A)) (peak Z) (𝓝 (σ.hat s A)) := by
-  have c := σ.continuous
   have := (tendsto_peak (f := fun z => Complex.exp (s * Z.pos z) • σ.hom z) (by fun_prop)).mul_const (σ.hat s A)
   simpa using! this.congr' (eventually_peak.mono fun β h => by simp only [σ.hat_conv _ h.bdd a, σ.hat_eq_integral _ h.bdd] :
     _ =ᶠ[_] fun β => σ.hat s (conv β A))

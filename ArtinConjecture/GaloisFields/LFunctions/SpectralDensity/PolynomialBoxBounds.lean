@@ -36,7 +36,6 @@ theorem PolynomiallyBoundedOnBox.mul {lo hi : Fin m → ℝ} {f g : (Fin m → �
   have h1 := hC σ hσ s
   have h2 := hC' σ hσ s
   have p1 := one_le_prod s N hN
-  have p2 := one_le_prod s N' hN'
   have c0 : 0 ≤ C := by nlinarith [norm_nonneg (f (ln σ s))]
   calc ‖f (ln σ s)‖ * ‖g (ln σ s)‖ ≤ (C * ∏ a, (1 + |s a|) ^ N) * (C' * ∏ a, (1 + |s a|) ^ N') :=
         mul_le_mul h1 h2 (norm_nonneg _) (by positivity)
@@ -132,16 +131,14 @@ theorem poly_gauss (N : ℝ) (hN : 0 ≤ N) : ∃ C : ℝ, 0 ≤ C ∧ ∀ s : �
       _ ≤ 2 ^ (k + 1) * ((1 + (k + 1).factorial) * Real.exp (s ^ 2)) :=
           mul_le_mul_of_nonneg_left f3 (by positivity)
       _ = _ := by ring
-  have hw : w1 s * (1 + s ^ 2) = 1 := by unfold w1; field_simp
   have hE : Real.exp (-s ^ 2) * Real.exp (s ^ 2) = 1 := by rw [← Real.exp_add]; simp
-  have hpos : 0 < 1 + s ^ 2 := by positivity
   have hw0 : 0 < w1 s := by unfold w1; positivity
   have : (1 + |s|) ^ N ≤ 2 ^ k * (1 + s ^ 2) ^ k := le_trans e1 (e2 ▸ e4)
   have hk1 : (1 + s ^ 2) ^ k * (1 + s ^ 2) = (1 + s ^ 2) ^ (k + 1) := by ring
   calc (1 + |s|) ^ N * Real.exp (-s ^ 2) ≤ 2 ^ k * (1 + s ^ 2) ^ k * Real.exp (-s ^ 2) :=
         mul_le_mul_of_nonneg_right this (Real.exp_pos _).le
     _ = 2 ^ k * (1 + s ^ 2) ^ (k + 1) * Real.exp (-s ^ 2) * w1 s := by
-        rw [← hk1]; have := hw; field_simp; unfold w1; field_simp
+        rw [← hk1]; field_simp; unfold w1; field_simp
     _ ≤ 2 ^ k * (2 ^ (k + 1) * (1 + (k + 1).factorial) * Real.exp (s ^ 2)) * Real.exp (-s ^ 2) * w1 s := by
         gcongr
     _ = 2 ^ k * 2 ^ (k + 1) * (1 + (k + 1).factorial) * w1 s * (Real.exp (-s ^ 2) * Real.exp (s ^ 2)) := by ring

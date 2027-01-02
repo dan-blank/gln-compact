@@ -78,7 +78,6 @@ theorem exists_frobenius_degree_two : ∃ g ∈ (K2 p).fixingSubgroup, Deg g 0 2
     have hz' : z ^ (p ^ 2 - 1) = 1 := hz
     have e : z ^ p ^ 2 = z := by
       rw [← Nat.sub_add_cancel q1.le, pow_succ, hz', one_mul]
-    have e' : (g z) ^ p ^ 2 = g z := by rw [← map_pow, e]
     by_contra hne
     have hn := NonPolarizableAndCovers.FiniteFieldPolynomialRoots.norm_root q1 e
     have := hd z hn

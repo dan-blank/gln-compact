@@ -17,7 +17,6 @@ theorem isUnit_banachExp (x : E) : IsUnit (exp x) := ⟨⟨exp x, exp (-x), (ban
 
 theorem exists_bound_norm_banachExp (R : ℝ) : ∃ B : ℝ, 0 ≤ B ∧ ∀ x : E, ‖x‖ ≤ R → ‖exp x‖ ≤ B := by
   set a : ℝ := max 1 ‖(1 : E)‖ with ha
-  have ha0 : 0 ≤ a := le_trans zero_le_one (le_max_left _ _)
   refine ⟨a * Real.exp R, by positivity, fun x hx => ?_⟩
   have h1 : HasSum (fun n : ℕ => ((n.factorial : ℂ)⁻¹) • x ^ n) (exp x) := exp_series_hasSum_exp' (𝕂 := ℂ) x
   have h2 : HasSum (fun n : ℕ => a * (R ^ n / n.factorial)) (a * Real.exp R) := by

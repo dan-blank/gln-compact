@@ -33,7 +33,6 @@ theorem cv_eq_of_conjOf_eq (Sd : Finset (RamanujanSelberg.Pl k)) (v : (places k)
 
 theorem sliceDeterminantExponent_eq (Sd : Finset (RamanujanSelberg.Pl k)) (e n r : ℕ) (t : ValuationSlice k) (v : (places k).V) :
     SliceDeterminantExponent Sd e n r t v = kap v * (yv' Sd e n r t v + (e : ℤ) * r ^ 2 * cv Sd v) := by
-  have hsub : ((2 * n + 1 - r : ℕ) : ℤ) = ((2 * n + 1 - r : ℕ) : ℤ) := rfl
   unfold SliceDeterminantExponent yv' kap dd
   by_cases hs : conjOf v.1 ≠ v.1
   · rw [if_pos hs, cv_eq_of_conjOf_ne Sd v hs]
@@ -54,7 +53,6 @@ theorem fac_bound (Sd : Finset (RamanujanSelberg.Pl k)) (e n r L₀ : ℕ) (t : 
   set ℓ := ‖(L₀ : v.1.adicCompletion k)‖ with hℓ
   set Y := yv' Sd e n r t v + (e : ℤ) * r ^ 2 * cv Sd v with hY
   have hq := q_pos' v.1
-  have hq1 := q_one' v.1
   rw [sliceDeterminantExponent_eq] at hF2 ⊢
   rw [← hY] at hF2 ⊢
   have hl2 : ℓ ^ (4 * r) ≤ ℓ ^ (2 * r) := pow_le_pow_of_le_one hl.le hl1 (by omega)
@@ -69,8 +67,6 @@ theorem fac_bound (Sd : Finset (RamanujanSelberg.Pl k)) (e n r L₀ : ℕ) (t : 
       push Not at hc
       have : RamanujanSelberg.q v.1 ^ (2 * Y) < ℓ ^ (2 * r) * ℓ ^ (2 * r) := by
         rw [hQ]; exact mul_lt_mul'' hc hc (zpow_nonneg hq.le _) (zpow_nonneg hq.le _)
-      have hl22 : ℓ ^ (2 * r) * ℓ ^ (2 * r) ≤ ℓ ^ (2 * r) := by
-        have := pow_le_one₀ hl.le hl1 (n := 2 * r); nlinarith [pow_pos hl (2 * r)]
       linarith
   have hge : 1 ≤ RamanujanSelberg.q v.1 ^ (2 * Y) / ℓ ^ (4 * r) := by
     rw [le_div_iff₀ hl4, one_mul, hQ, h4]

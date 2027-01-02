@@ -144,7 +144,6 @@ theorem exists_summable (S : Spectrum Z) [S.Growth] : ∃ (n : ℕ) (b : S.Zero 
   refine ⟨n + 1, _, sum.mul_left (A * K / q), fun {f c} b π => ?_⟩
   have c0 : 0 ≤ c := by simpa using b.nonneg 1
   have := b.continuous; have := π.rep.root_nonneg; have := π.m_pos
-  have k0 : 0 ≤ K := by positivity
   have g : Below (n + 1) (fun z => f z * √(Z.exp z)) fun z => c * A * Real.exp (-1 * |Z.pos z|) :=
     (a (a := 2⁻¹) (by norm_num) b).congr (fun x => by rw [sqrt_exp]; ring_nf) fun x => le_of_eq (by simp [← sqrt_mul_decay, sqrt_exp]; ring_nf)
   have i := (integrable_exp_abs (Z := Z) one_pos).const_mul (c * A)

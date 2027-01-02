@@ -122,7 +122,6 @@ theorem mem_K_of {g : GLw w N} (h : IsIntegralLocalMatrix₂ g.val) (hd : Valued
   refine CC.mem_integralGL_iff.2 ⟨h, ?_⟩
   intro i j
   rw [Matrix.coe_units_inv, Matrix.inv_def, Matrix.smul_apply, smul_eq_mul, map_mul]
-  have h0 : g.val.det ≠ 0 := fun e => by simp [e] at hd
   rw [Ring.inverse_eq_inv', map_inv₀, hd, inv_one, one_mul]
   exact adj_int h i j
 theorem K_int {g : GLw w N} (h : g ∈ KOs w N) : IsIntegralLocalMatrix₂ g.val := (CC.mem_integralGL_iff.1 h).1

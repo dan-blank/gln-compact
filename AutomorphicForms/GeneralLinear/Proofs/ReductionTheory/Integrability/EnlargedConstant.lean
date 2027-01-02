@@ -26,7 +26,6 @@ theorem reduced_mul_boundedTorusElement (hl : IdeleLogNormProperties k) (C : ℝ
   rw [e2]
   refine box_mul h1 (box_mul (h j).1 (box_mono ?_ (realIdele_mem_box hl _)))
   have hd : (0 : ℝ) < Module.finrank ℚ k := by exact_mod_cast Module.finrank_pos
-  have hlog : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have b1 : ∑ i ∈ s, -ln (c i) ≤ n * (Module.finrank ℚ k * Real.log 2) := by
     calc ∑ i ∈ s, -ln (c i) ≤ ∑ i ∈ s, (Module.finrank ℚ k * Real.log 2 : ℝ) := Finset.sum_le_sum fun i _ => neg_ln_le_finrank_mul_log_two_of_Sml hl c h i
       _ = s.card * (Module.finrank ℚ k * Real.log 2) := by rw [Finset.sum_const, nsmul_eq_mul]

@@ -180,7 +180,6 @@ theorem pt_mem_box_iff (m : ℕ) {e : ℝ} (h0 : 1 / 2 ≤ e) (h1 : e ≤ 1) (k 
     rw [← 𝔈.rad_eq_T, BoundaryWeilPairing.radius 𝔈]
     rcases eq_or_ne k 0 with rfl | k0
     · rw [zero_smul, 𝔈.rad_origin]; exact iff_of_true (Real.rpow_nonneg (norm_nonneg _) _) (by simp)
-    have := norm_pos_iff.2 k0
     rw [𝔈.rad_smul_rpow k0, BoundaryWeilPairing.rad_le_iff]
     refine ⟨fun h => le_of_not_gt fun g => ?_, fun h => (mul_le_of_le_one_left (sq_nonneg _) h1).trans (by gcongr)⟩
     obtain ⟨n, hn⟩ := Q2.exists_norm k0

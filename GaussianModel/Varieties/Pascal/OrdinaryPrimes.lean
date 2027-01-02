@@ -29,7 +29,6 @@ theorem eventually_raises (x : layer n) : ∀ᶠ p : Nat.Primes in cofinite, ∀
   rw [Motives.eventually_primes_iff (Q := fun p => ∀ 𝔭 F, IsFrob p 𝔭 F → Raises (localRing 𝔭) p 1 (F x) x)]
   filter_upwards [eventually_fermat x, eventually_squarefree (layer n)] with p h free prime 𝔭 F frob
   replace h := h prime 𝔭 F frob
-  have ne : (p : layer n) ≠ 0 := mod_cast prime.ne_zero
   have : .exp (-1) ≤ 𝔭.valuation (layer n) p := by
     rw [← map_natCast (algebraMap (𝓞 (layer n)) _), 𝔭.valuation_of_algebraMap]
     refine le_of_not_gt fun l => 𝔭.irreducible.not_isUnit (free prime _ (sq 𝔭.asIdeal ▸ (𝔭.intValuation_le_pow_iff_dvd _ 2).1 ?_))

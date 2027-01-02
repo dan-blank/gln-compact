@@ -226,7 +226,6 @@ theorem main (C : Const p) (𝒦 : ArtinSoluble.L.PField p) [FiniteDimensional �
   obtain ⟨A₀, hA, hcp⟩ := hV.roots
   have hA' : EichlerShimuraIwahori.HasFrobeniusMatrix H V (resDeg 𝒦) A₀ := PeriodModule.WedgeCloseness.frobeniusMatrix_congr₄ (fun g hg => by
     simp only [ArtinAllFieldsProofs.CrystallinePath.toL]
-    have hg' : ∀ x ∈ 𝒦, g x = x := (IntermediateField.mem_fixingSubgroup_iff 𝒦 g).1 hg
     have hd : (V g).val.det ≠ 0 := Matrix.GeneralLinearGroup.det_ne_zero (V g)
     rw [dif_pos hg, dif_pos (isUnit_iff_ne_zero.2 hd)]
     exact Units.ext rfl) hA

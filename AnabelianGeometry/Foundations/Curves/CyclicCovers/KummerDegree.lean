@@ -10,11 +10,6 @@ open B
 theorem dvd_of_valuation_pow_eq_pow {R Γ : Type*} [Field R] [LinearOrderedCommGroupWithZero Γ]
     (v : Valuation R Γ) {t x : R} (ht1 : v t < 1) (htm : ∀ a : R, v a < 1 → v a ≤ v t)
     (ht0 : v t ≠ 0) {n d : ℕ} (hn : 1 ≤ n) (h : v t ^ d = v x ^ n) : n ∣ d := by
-  have hx0 : x ≠ 0 := by
-    rintro rfl
-    rw [Valuation.map_zero, zero_pow (by omega)] at h
-    exact pow_ne_zero d ht0 h
-  have htne : t ≠ 0 := fun h' => ht0 (by rw [h', Valuation.map_zero])
   set q := d / n
   set r := d % n
   have hdr : d = n * q + r := (Nat.div_add_mod d n).symm
@@ -81,7 +76,6 @@ theorem kummerCoverDegree_holds : KummerCoverDegree := by
     rw [hc, ← map_pow, C.pow, Algebra.norm_algebraMap]
   obtain ⟨a, b, hab⟩ := hcop
   set v := V.1.valuation
-  have htne : t ≠ 0 := fun h' => ht0 (by rw [h', Valuation.map_zero])
   have hcv : v c ^ (n : ℤ) = v t ^ (D V * d) := by
     rw [zpow_natCast, ← map_pow, hcn, map_pow, hfv, ← zpow_natCast, ← zpow_mul]
   have key : v t ^ d = v (c ^ a * t ^ (b * d)) ^ n := by

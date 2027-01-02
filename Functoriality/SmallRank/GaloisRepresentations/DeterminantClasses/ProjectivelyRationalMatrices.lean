@@ -90,8 +90,6 @@ theorem detClass_inv (hn : 0 < n) (hdv : n ∣ p ^ f - 1) {M : GL (Fin n) K} {μ
     rw [detClass_eq_det_pow hn hdv (μ := 1) (by simpa using (fix_one : C.Fix (p ^ f) (1 : Matrix (Fin n) (Fin n) K)))]
     simp
   rw [c1] at one
-  have hne : cv p f M ≠ 0 := by
-    rw [detClass_eq_det_pow hn hdv h1]; exact pow_ne_zero _ (det_smul_ne μ)
   exact (eq_inv_of_mul_eq_one_right one.symm)
 
 omit [CharP K p] in
@@ -117,9 +115,6 @@ theorem pSq_of_cv_eq_one [IsAlgClosed K] (hn : 0 < n) (hdv : n ∣ p ^ f - 1) {M
     (h1 : C.Fix (p ^ f) ((μ : K) • M.val)) (h : cv p f M = 1) : PSq (p ^ f) M := by
   obtain ⟨x, hx⟩ := IsAlgClosed.exists_pow_nat_eq (((μ : K) • M.val).det) hn
   refine ⟨μ, h1, x, ?_, hx⟩
-  have hx0 : x ≠ 0 := by
-    rintro rfl
-    exact det_smul_ne (M := M) μ (by rw [← hx, zero_pow hn.ne'])
   have q1 : 1 ≤ p ^ f := Nat.one_le_pow _ _ (Fact.out : p.Prime).pos
   have e : x ^ (p ^ f - 1) = 1 := by
     rw [← Nat.mul_div_cancel' hdv, pow_mul, hx, ← detClass_eq_det_pow hn hdv h1, h]

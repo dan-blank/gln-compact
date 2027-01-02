@@ -48,7 +48,6 @@ theorem meanSquareBound_of_kuznetsov (hEK : ArtinGaloisProofs.TraceWeightEstimat
     have h1 : 0 < 1 / (1 - (2 : ℝ) ^ (-(θ / 4))) := one_div_pos.2 (by linarith)
     have h2 : 0 ≤ KE * (max K3 0) * (2 : ℝ) ^ (3 * θ / 4) := by positivity
     exact mul_pos h1 (by linarith)
-  have hZ0 : 0 ≤ Z := tsum_nonneg fun p => by split_ifs <;> positivity
   set K0 : ℝ := (W.n * (W.N + 1) ^ 2 : ℝ) with hK0d
   have hK0 : 0 ≤ K0 := by positivity
   refine ⟨2 * (Cl * (K0 + 1)) + 2 * ((1 + KE) * ((W.N + 1) ^ 2 * Z)), T₀, by positivity, fun i hT a ha hsupp => ?_⟩

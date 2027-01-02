@@ -31,7 +31,7 @@ theorem grade : ST.l8grade (p := p) := by
     · exact ⟨0, fun e => absurd e hij⟩
   choose hh hhe using split
   let dd : ∀ i j : Fin (2 * C.b + 1), i < j → Fin (2 * C.b) := fun i j hij =>
-    ⟨j.val - i.val - 1, by have := j.isLt; have : i.val < j.val := hij; omega⟩
+    ⟨j.val - i.val - 1, by omega⟩
   let ρA : I → 𝒦.fixingSubgroup → Mat (2 * C.b) A := fun u g => Matrix.of fun i j =>
     if hij : i < j then ι (cX ϖ * lin u g i j) * sv (dd i j hij) +
       ι (cX ϖ ^ ((K - k u) * (j.val - i.val)) * hh u g i j) * vv (dd i j hij)
@@ -47,7 +47,6 @@ theorem grade : ST.l8grade (p := p) := by
   have hφ : ∀ u g i j, φ (ρA u g i j) = w u ^ (j.val - i.val) * PowerSeries.C (ρ u g i j) := fun u g i j => by
     by_cases hij : i < j
     · have hd : (dd i j hij).val + 1 = j.val - i.val := by
-        have : i.val < j.val := hij
         simp only [dd]; omega
       rw [hlt u g i j hij]
       simp only [map_add, map_mul φ, φι, φs, φv, hd]

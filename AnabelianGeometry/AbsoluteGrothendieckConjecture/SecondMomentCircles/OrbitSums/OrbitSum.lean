@@ -48,8 +48,6 @@ theorem stabiliserOrbitSumBound_holds : StabiliserOrbitSumBound p := by
   have hG : ‖((Nat.card G : ℕ) : ℚ_[p])‖ = ‖((Fintype.card (MulAction.orbit G x0) : ℕ) : ℚ_[p])‖ *
       ‖((Fintype.card (MulAction.stabilizer G x0) : ℕ) : ℚ_[p])‖ := by
     rw [← norm_mul, ← Nat.cast_mul, hcard, Nat.card_eq_fintype_card]
-  have hspos : 0 < ‖((Fintype.card (MulAction.stabilizer G x0) : ℕ) : ℚ_[p])‖ :=
-    lt_of_lt_of_le (zpow_pos (by exact_mod_cast hp.out.pos) _) hs
   have ho : ‖((Fintype.card (MulAction.orbit G x0) : ℕ) : ℚ_[p])‖ ≤
       (p : ℝ) ^ e * ‖((Nat.card G : ℕ) : ℚ_[p])‖ := by
     rw [hG]

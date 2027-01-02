@@ -25,7 +25,7 @@ def trivialSquareIntegrableRep (ι : Type) [Fintype ι] [DecidableEq ι] [Unique
   ip := innerₛₗ ℂ
   ip_pos := fun x hx => by
     show 0 < RCLike.re (inner ℂ x x)
-    rw [inner_self_eq_norm_sq]; have := norm_pos_iff.2 hx; positivity
+    rw [inner_self_eq_norm_sq]; positivity
   ip_symm := fun x y => by simp [mul_comm]
   ip_inv := fun g x y => by simp
   sq := fun x y => by

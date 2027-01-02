@@ -1540,11 +1540,9 @@ theorem ex_ge (n : ℤ) (N : ℕ) (h : 2 * N + 1 ≤ n.natAbs) : N * n.natAbs �
     rw [ha]
     rcases abs_cases n with ⟨h2, _⟩ | ⟨h2, _⟩ <;> rw [h2] <;> nlinarith
   have h2 : (2 * N : ℤ) * n.natAbs ≤ (n.natAbs : ℤ) * ((n.natAbs : ℤ) - 1) := by
-    have : (2 * N : ℤ) + 1 ≤ n.natAbs := by exact_mod_cast h
     nlinarith
   have h3 : (N : ℤ) * n.natAbs ≤ n * (n - 1) / 2 := by
     rw [Int.le_ediv_iff_mul_le (by norm_num)]; linarith
-  have h4 : ((N * n.natAbs : ℕ) : ℤ) ≤ n * (n - 1) / 2 := by rw [Nat.cast_mul]; exact h3
   omega
 
 theorem zpow_le_max (t : ℝ) (ht : 0 < t) (n : ℤ) : t ^ n ≤ (max t t⁻¹) ^ n.natAbs := by
@@ -1557,7 +1555,6 @@ theorem zpow_le_max (t : ℝ) (ht : 0 < t) (n : ℤ) : t ^ n ≤ (max t t⁻¹) 
 theorem tendsto_aux (ρ t : ℝ) (h0 : 0 ≤ ρ) (h1 : ρ < 1) (ht : 0 < t) :
     Tendsto (fun n : ℤ => ρ ^ (n * (n - 1) / 2).toNat * t ^ n) cofinite (𝓝 0) := by
   set T := max t t⁻¹ with hT
-  have hT0 : 0 < T := lt_of_lt_of_le ht (le_max_left _ _)
   obtain ⟨N, hN⟩ : ∃ N : ℕ, ρ ^ N * T ≤ 1 / 2 := by
     have : Tendsto (fun N : ℕ => ρ ^ N * T) atTop (𝓝 (0 * T)) :=
       (tendsto_pow_atTop_nhds_zero_of_lt_one h0 h1).mul_const T
@@ -1795,7 +1792,6 @@ theorem hasQuadraticApprox_mul {r0 : ℝ} (hr : r0 ≤ 1) (hr0 : 0 ≤ r0) {F G 
   have hym : ‖y‖ ≤ m := le_max_right _ _
   have hm1 : m ≤ 1 := (max_le hx hy).trans hr
   have hd : 0 ≤ d := norm_nonneg _
-  have hm : 0 ≤ m := (norm_nonneg x).trans hxm
   have lF : ‖F x - F 0‖ ≤ (b + B) * m := by
     have := norm_sub_le_of_quadraticApprox hr hB hF hx h0; rw [sub_zero] at this
     exact this.trans (mul_le_mul_of_nonneg_left hxm (by positivity))
@@ -1955,8 +1951,7 @@ theorem jsl_of_thetaSeriesFirstOrder (h : ThetaSeriesFirstOrder p) : Jsl p := by
   set a : ℝ := ‖((3 / 2 : ℂ_[p]) ^ 1 - (-3 / 2) ^ 1)‖ with ha
   have ha0 : 0 ≤ a := norm_nonneg _
   set L : ℝ := a + B1 + ‖e1‖ + BE + BD + 1 with hL
-  have hL1 : 1 ≤ L := by have := norm_nonneg e1; have := norm_nonneg ((3 / 2 : ℂ_[p]) ^ 1 - (-3 / 2) ^ 1); linarith
-  have hL0 : 0 < L := by linarith
+  have hL1 : 1 ≤ L := by have := norm_nonneg e1; linarith
   set r1 : ℝ := 1 / (4 * L) with hr1
   have hr1L : r1 * L = 1 / 4 := by rw [hr1]; field_simp
   have hr10 : 0 ≤ r1 := by positivity
@@ -1983,7 +1978,6 @@ theorem jsl_of_thetaSeriesFirstOrder (h : ThetaSeriesFirstOrder p) : Jsl p := by
     (fun x hx => (pol_mem K hK hx).2.1) K.one_mem (K.inv_mem hj) hε1 hε2
   have hqr' : ‖q‖ ≤ 1 / 2 := by linarith
   have h00 : ‖(0 : ℂ_[p])‖ ≤ 1 / 2 := by simp
-  have hLr : L * r1 = 1 / 4 := by linarith
   have hsq : ssk 1 q ≠ 0 := by
     apply ne_of_close (a := -1)
     have h1 := norm_sub_le_of_quadraticApprox (by norm_num) hB1 hs hqr' h00

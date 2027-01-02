@@ -201,7 +201,6 @@ theorem maj {b} {W : G K (n + 1) → ℂ} (hW : IsGaugeBounded b W) (hn : 1 ≤ 
       (∀ i, (L : FiniteAdeles₄ K) * rtF t.2 i ∈ IntegralFiniteAdeles₃ K) ∧ ‖W (t * g)‖ * TotallyRealFunctoriality.gau A M t.1 * (∏ i, af (rtF t.2 i)) ^ A ≤ C * UnitaryConverseTheorem.hI g ^ B') :
     ∃ C₁ : ℝ, 0 ≤ C₁ ∧ ∀ h : G K n, ‖W (em n.le_succ h)‖ * ad h ^ s ≤ C₁ * ‖pW (fun g => (fA A M s g : ℂ)) (LocalMajorant n L s) h‖ := by
   obtain ⟨Hb, Hb1, hHb⟩ := hI_bd (K := K) n.le_succ
-  have Hb0 : 0 ≤ Hb := by linarith
   refine ⟨|C| * Hb ^ B', by positivity, fun h => ?_⟩
   obtain ⟨U, a, m, Q, hU1, hU2, ha, hQ1, hQ2, e⟩ := dec h
   have hUj : UniT (jG U) := RankinSelbergTheory.Eu.uniT_jG_iff_mem_UA.2 (RankinSelbergTheory.Eu.mem_UA_iff.2 ⟨hU1, hU2⟩)
@@ -253,7 +252,6 @@ theorem maj {b} {W : G K (n + 1) → ℂ} (hW : IsGaugeBounded b W) (hn : 1 ≤ 
   have hD0 : 0 ≤ abF (adelicDet h).2 := (finiteIdeleNorm_pos₂ _).le
   rw [ad_form, Real.mul_rpow hA0.le hD0, ← ex, eW]
   have hb' := hb.trans hC
-  have a0 : 0 ≤ adI h.1 ^ s := Real.rpow_nonneg hA0.le _
   generalize hAi : ∏ i, af (rtF (em n.le_succ ((a, tA m) : G K n)).2 i) = Ai at hb' ⊢
   generalize hX' : ‖W (em n.le_succ ((a, tA m) : G K n) * em n.le_succ Q)‖ = X at hb' ⊢
   have fe : fA A M s h.1 = adI h.1 ^ s * (gD A M h.1)⁻¹ := rfl

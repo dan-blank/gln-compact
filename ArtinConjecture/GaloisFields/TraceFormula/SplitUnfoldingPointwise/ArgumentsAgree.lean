@@ -10,8 +10,8 @@ open ArtinGalois.EllipticWhittakerLocal ArtinGalois.EllipticWhittakerLocal.QS
 variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k] {G : Glob F k} (Q : QS G)
 
 def middleCoordsOf {n r : ℕ} (bA : QL.TA n r → Q.x.K) : QL.InertMiddleCoordinates n r → Q.x.K := fun q =>
-  bA ⟨(⟨q.1.1.val - r, by have := q.2.2.1; have := q.1.1.isLt; omega⟩, ⟨q.1.2.val - r, by have := q.2.2.2; omega⟩),
-    Fin.mk_lt_mk.2 (by have := Fin.lt_def.1 q.2.1; have := q.2.2.1; omega), by (try simp only); have := q.2.2.2; omega⟩
+  bA ⟨(⟨q.1.1.val - r, by omega⟩, ⟨q.1.2.val - r, by omega⟩),
+    Fin.mk_lt_mk.2 (by omega), by (try simp only); omega⟩
 
 def outerCoordsOf {n r : ℕ} (h : 2 * r < n) (a X : Matrix (Fin r) (Fin r) Q.x.K) (z : Fin r → Q.x.K) (bB : QL.UpperTriangularTailIndex n r → Q.x.K)
     (zz : Fin r × Fin (n - r - 1) → Q.x.K) : QL.OffBlockIndex n r → Q.x.K := fun q =>

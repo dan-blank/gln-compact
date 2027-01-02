@@ -466,7 +466,6 @@ theorem sum_norm_cosetPiece {G : (ι → FiniteAdeles₄ E) → ℂ} {M : ℕ} {
 theorem int_G {G : (ι → FiniteAdeles₄ E) → ℂ} {B L : ℝ} (hL : 1 ≤ L) (hB0 : 0 ≤ B) (hB : ∀ x, ‖G x‖ ≤ B)
     (hden : ∀ x, G x ≠ 0 → ∃ D : ℕ, 0 < D ∧ (D : ℝ) ≤ L ∧ HasFiniteAdelicLevel D x) (hi : Integrable (fun x => ‖G x‖) (μf E ι)) :
     ∫ x, ‖G x‖ ∂μf E ι ≤ B * (L * L ^ (finrank ℚ E * Fintype.card ι)) := by
-  have l0 : 0 ≤ L := zero_le_one.trans hL
   set Y : Set (ι → FiniteAdeles₄ E) := ⋃ D ∈ Finset.Icc 1 ⌊L⌋₊, {x | HasFiniteAdelicLevel D x} with hY
   have hv := vol_Y (E := E) (ι := ι) hL
   have ym : MeasurableSet Y := Finset.measurableSet_biUnion _ fun D hD =>

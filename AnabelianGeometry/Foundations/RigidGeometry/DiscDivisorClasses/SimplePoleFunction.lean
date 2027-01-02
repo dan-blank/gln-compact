@@ -112,7 +112,6 @@ theorem simplePoleFunctionExists_isAwayFromConstantTerms : M1 → M2 → M3 → 
   have hKz : ∀ R ∈ Zs, E1 R ≤ K := by
     intro R hR
     have h1 : (E1 R).toNat ≤ Zs.sup fun R => (E1 R).toNat := Finset.le_sup (f := fun R => (E1 R).toNat) hR
-    have h2 : (Zs.sup fun R => (E1 R).toNat) ≤ K := le_max_left _ _
     omega
   have hKp : ∀ i, i ≠ i0 → (M.V i).valuation ep ^ K ≤ (M.V i).valuation g1 := fun i hi =>
     hKi i hi K ((Finset.le_sup (Finset.mem_univ i)).trans (le_max_right _ _))

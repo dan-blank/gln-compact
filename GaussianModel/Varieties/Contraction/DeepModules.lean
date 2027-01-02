@@ -17,7 +17,7 @@ section
 variable {M M' J : Type} [AddCommGroup M] [Module Λ M] [AddCommGroup M'] [Module Λ M'] [Fintype J] [LinearOrder J]
 
 theorem le_far (N : Submodule Λ M) (f : M →ₗ[Λ] M') (N') [FinLen Λ N] [FinLen Λ (N' : Submodule Λ M')] : rlen Λ N' ≤ rlen Λ N + far N f N' := by
-  have := rlen_eq_rlen_inf_ker_add_rlen_map N f; have := realLength_mono (inf_le_left (a := N) (b := N'.comap f))
+  have := realLength_mono (inf_le_left (a := N) (b := N'.comap f))
   linarith [far_eq N f N', excess_map_right N f N', lengthExcess_nonneg N' (N.map f), (realLength_nonneg : 0 ≤ rlen Λ ↥(N ⊓ f.ker))]
 
 theorem dfc_le_add_sum_far {N : ℤ → Submodule Λ M} {N' : ℤ → Submodule Λ M'} [∀ g, FinLen Λ (N g)] [∀ g, FinLen Λ (N' g)] {x : J → _} {y : J → End Λ M'} (a : Axes N x fun _ => 1)

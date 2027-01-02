@@ -128,8 +128,6 @@ theorem tameMove (L : PField p) [FiniteDimensional ℚ_[p] L] (m : ℕ) (hm : Mo
     rw [zpow_natCast, zpow_mul, ← hk, hynorm, zpow_natCast, ← hcm, ← pow_mul, ← pow_mul, mul_comm]
   have hint : ((O.card : ℕ) : ℤ) = k * (m : ℤ) := zpow_right_injective₀ hpn0 hpn1 heq
   rw [hOcard] at hint
-  have h1 : (0 : ℤ) < ((MulAction.orbit I c).ncard : ℤ) := by exact_mod_cast hpos
-  have h2 : ((MulAction.orbit I c).ncard : ℤ) < (m : ℤ) := by exact_mod_cast lt_of_le_of_lt hcard hm
   rcases le_or_gt k 0 with hk0 | hk0
   · nlinarith
   · nlinarith

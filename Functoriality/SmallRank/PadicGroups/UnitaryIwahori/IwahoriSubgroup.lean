@@ -27,7 +27,7 @@ include hc
 theorem Ph_mem_Iw_iff_mem_iwahori {g : LocalOddUnitary n v} : UnitaryLift.UnitaryCasselmanShalika₂.T.LocalOddUnitaryEquivAtPlace hs hc g ∈ UnitaryLift.UnitaryCasselmanShalika₂.UnitaryIwahori n (chosenPlaceAbove₂ v).1 ↔ g ∈ SphericalIntertwinerFunctionals.UnitaryIwahoriSubgroup₂ n v := by
   rw [mem_unitaryIwahori_iff hs, UnitaryLift.UnitaryCasselmanShalika₂.mem_I, ← UnitaryLift.UnitaryCasselmanShalika₂.T.Ph_mem_KU_iff hs hc, UnitaryLift.UnitaryCasselmanShalika₂.mem_oddUnitaryIntegralSubgroup_iff]
   refine and_congr Iff.rfl ⟨fun h a b l => ?_, fun h i j l => ?_⟩
-  · have := h a b (by rw [UnitaryLift.UnitaryCasselmanShalika₂.Pg.pp_eq_sub_ixE, UnitaryLift.UnitaryCasselmanShalika₂.Pg.pp_eq_sub_ixE]; have := Fin.lt_def.1 l; omega)
+  · have := h a b (by rw [UnitaryLift.UnitaryCasselmanShalika₂.Pg.pp_eq_sub_ixE, UnitaryLift.UnitaryCasselmanShalika₂.Pg.pp_eq_sub_ixE]; omega)
     rw [UnitaryLift.semilocalCompletion_norm_eq_of_not_split hs (chosenPlaceAbove₂ v)]
     exact (SymplecticTransfer.norm_lt_one_iff _).2 this
   · have := h i j (Fin.lt_def.2 (by rw [UnitaryLift.UnitaryCasselmanShalika₂.Pg.pp_eq_sub_ixE, UnitaryLift.UnitaryCasselmanShalika₂.Pg.pp_eq_sub_ixE] at l; omega))
@@ -48,7 +48,7 @@ theorem exists_iwahori_factorization₂ {k : LocalOddUnitary n v} (hk : k ∈ Sp
   obtain ⟨u, u1, u2, l, l1, l2, e⟩ := UnitaryLift.UnitaryCasselmanShalika₂.fact _ ((Ph_mem_Iw_iff_mem_iwahori hs hc).2 hk)
   refine ⟨(UnitaryLift.UnitaryCasselmanShalika₂.T.LocalOddUnitaryEquivAtPlace hs hc).symm u, UnitaryLift.UnitaryCasselmanShalika₂.T.Ph_symm_mem_NG hs hc u1, (Ph_mem_Iw_iff_mem_iwahori hs hc).1 (by simpa using u2),
     (UnitaryLift.UnitaryCasselmanShalika₂.T.LocalOddUnitaryEquivAtPlace hs hc).symm l, (Ph_mem_Iw_iff_mem_iwahori hs hc).1 (by simpa using l1), fun a b h => ?_, ?_⟩
-  · have z := l2 a b (by rw [UnitaryLift.UnitaryCasselmanShalika₂.Pg.pp_eq_sub_ixE, UnitaryLift.UnitaryCasselmanShalika₂.Pg.pp_eq_sub_ixE]; have := Fin.lt_def.1 h; omega)
+  · have z := l2 a b (by rw [UnitaryLift.UnitaryCasselmanShalika₂.Pg.pp_eq_sub_ixE, UnitaryLift.UnitaryCasselmanShalika₂.Pg.pp_eq_sub_ixE]; omega)
     have y : mat (UnitaryLift.UnitaryCasselmanShalika₂.T.LocalOddUnitaryEquivAtPlace hs hc ((UnitaryLift.UnitaryCasselmanShalika₂.T.LocalOddUnitaryEquivAtPlace hs hc).symm l)) a b = 0 := by simpa using z
     rw [UnitaryLift.UnitaryCasselmanShalika₂.T.matrix_nonsplitUnitaryEquiv] at y
     exact UnitaryLift.semilocalEval_injective_of_not_split hs _ (by simpa using y)
@@ -103,8 +103,7 @@ theorem norm_units_inv_of_not_split (hs : ¬ Split v) (x : (SemilocalCompletion 
   rw [← UnitaryLift.norm_mul_of_not_split hs, Units.inv_mul, nm1 hs]
 theorem norm_units_pos_of_not_split (hs : ¬ Split v) (x : (SemilocalCompletion v)ˣ) : 0 < ‖x.val‖ := by
   rcases (norm_nonneg x.val).eq_or_lt with h | h
-  · have := norm_units_inv_of_not_split hs x
-    have e : ‖(x⁻¹).val‖ * ‖x.val‖ = 1 := by rw [← UnitaryLift.norm_mul_of_not_split hs, Units.inv_mul, nm1 hs]
+  · have e : ‖(x⁻¹).val‖ * ‖x.val‖ = 1 := by rw [← UnitaryLift.norm_mul_of_not_split hs, Units.inv_mul, nm1 hs]
     rw [← h, mul_zero] at e; exact absurd e zero_ne_one
   · exact h
 theorem q_gt : 1 < UnitaryLift.residueCardAbove v := SymplecticTransfer.one_lt_residueCard₇ _
@@ -296,7 +295,6 @@ theorem N_I {x : LocalOddUnitary n v} (h1 : x ∈ UnitaryLift.OddUnitaryBorelRad
     · have c := b1 a b
       rw [conj_m hm, norm_inv_mul_mul_units hs] at c
       have p := norm_units_pos_of_not_split hs (σ a); have p' := norm_units_pos_of_not_split hs (σ b)
-      have := hl _ _ e
       have : ‖mat x a b‖ ≤ ‖(σ a).val‖ / ‖(σ b).val‖ := by
         rw [le_div_iff₀ p']
         rw [div_mul_eq_mul_div, div_le_iff₀ p] at c

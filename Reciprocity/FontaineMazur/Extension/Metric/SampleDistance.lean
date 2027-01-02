@@ -63,7 +63,7 @@ theorem val_inf_of_exchangeable (one : val (⊤ : L) = 1) (γ : ℕ → Grading 
     nlinarith [mul_le_mul_of_nonneg_left ((val_mono (le_top (a := V))).trans one.le) (sq_nonneg (n * (v - val V * p))),
       mul_nonneg hn (sq_nonneg (p - 1 / 2))]
   by_contra ne
-  have pos : 0 < (v - val V * p) ^ 2 := by have := sub_ne_zero.2 ne; positivity
+  have pos : 0 < (v - val V * p) ^ 2 := by positivity
   obtain ⟨n, hn⟩ := exists_nat_gt (1 / (v - val V * p) ^ 2)
   have : (0 : ℝ) < n := lt_trans (by positivity) hn
   rw [div_lt_iff₀ pos] at hn

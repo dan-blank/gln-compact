@@ -60,7 +60,6 @@ theorem summable_succ_mul_pow_succ {r : ℝ} (hr0 : 0 ≤ r) (hr : r < 1) :
 theorem matrixLogSeries_norm (T : nullColMatrix ℂ_[p] J) (hT : ‖T‖ ≤ (p : ℝ)⁻¹) :
     ‖matrixLogSeries T‖ ≤ ‖T‖ := by
   have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  have hp0 : (0 : ℝ) < p := by linarith
   unfold matrixLogSeries
   refine IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg (norm_nonneg _) (fun k => ?_)
   refine (norm_mul_le _ _).trans ?_

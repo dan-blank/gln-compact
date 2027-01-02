@@ -91,8 +91,6 @@ theorem CellFrobeniusCount.hasLastUnitCoordAt_smul_single (i : Fin N) {s : Ew k 
 theorem CellFrobeniusCount.cellFrobeniusMatching₂_of (hF : IwahoriLevelFrobenius Z KI v c) (hG : UnitaryCosetCount E₀ T K ψ KI c) : CellFrobeniusMatching₂ Z KI v c D := by
   intro hs hX het b ν Bd Δ U Cl Y mono strict comm card rounding₂ lim ext hU hΔ tw htw g hg hf d hd p hy tq htq
   have hC : LocalComponentSurjective C ψ := hs.1.2.2.2.2
-  have hK : GoodAt E₀ K ψ := hs.1.2.1
-  have hI : IsIwahoriSubgroup K KI ψ := hs.1.2.2.1
   have htm := FrobeniusReducedCount.twist_mem_cell_iff Z KI v c b ν Bd Δ U Cl Y mono strict comm card rounding₂ lim ext tw htw hs g hg d hd p tq htq
   have hcf := FrobeniusReducedCount.cell_frob hC hs.2 D v p d ((FrobeniusReducedCount.mem_cell b D hΔ (lim d hd) p).1 hy)
   obtain ⟨u, ϖ, -, hW, hu, hu1, hlt, hϖ, -⟩ := hcf
@@ -234,7 +232,6 @@ theorem frAll_of (hi : IsogenyReduction) (hw : SpecialisationMapProperties) (la 
     have h2 := congrArg (fun A => Valued.v (Matrix.det A)) (localComponent_mul_inv₃ c.l δ)
     simp only [Matrix.det_mul, map_mul, hF.2.2.2, Matrix.det_one, map_one] at h2
     exact eq_inv_of_mul_eq_one_right h2
-  have hq' : (0 : ℚ) < qw c.w := by exact_mod_cast hq
   have hc : ((qw c.w ^ a : ℕ) : ℚ) * ((qw c.w : ℚ) ^ a)⁻¹ = ((1 : ℕ) : ℚ) ^ 2 * ((1 : ℕ) : ℚ) := by
     push_cast; rw [mul_inv_cancel₀ (by positivity)]; simp
   obtain ⟨φ, P, hφ⟩ := exists_isogenyOfObjectsData hi M M' hr one_pos hΛ hF.2.2.1 (by positivity) one_pos hc hd

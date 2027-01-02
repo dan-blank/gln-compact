@@ -82,7 +82,6 @@ theorem continuous_point_char {p : ℕ} [Fact p.Prime] {G : Type} [CommGroup G] 
   have : IsTopologicalGroup G := IsFiniteZpModule.isTopologicalGroup
   obtain ⟨M, ρ, h0, h1, hb⟩ := hι
   let φ : G →* A := ι.toMonoidHom.comp ((Units.coeHom R).comp a₂)
-  have hφ : ∀ g, φ g = ι (a₂ g) := fun _ => rfl
   suffices h : Continuous φ from h
   refine continuous_of_continuousAt_one φ ?_
   rw [ContinuousAt, Metric.tendsto_nhds]

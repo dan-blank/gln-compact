@@ -59,7 +59,6 @@ theorem e1_grp_atEveryPrime (hC : Cus_Cut_atEveryPrime p) (A : ArithAtEveryPrime
     ∃ V : Subgroup X.F, IsOpen (V : Set X.F) ∧ V.Normal ∧ V ≤ W ∧
       ∀ g, (∀ c t, ∃ v ∈ V, ∃ s ∈ Cyc (X.x c), g * t = v * t * s) → g ∈ V := by
   classical
-  have hp : p.Prime := Fact.out
   obtain ⟨N, c, t, h1, h2⟩ := (hC X A W hW).2
   have hN := h3 N c t h1
   obtain ⟨-, -, h4⟩ := h2 _ fun _ => rfl

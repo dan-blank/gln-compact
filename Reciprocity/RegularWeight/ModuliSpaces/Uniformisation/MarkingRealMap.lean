@@ -1185,7 +1185,6 @@ theorem simMat {G : Matrix (UnitaryLift.EvenUnitaryIndex Rank.r) (UnitaryLift.Ev
     simp only [trS, e0] at this
     rw [sub_mulVec, smul_mulVec, smul_mulVec, dotProduct_sub, dotProduct_smul, dotProduct_smul, mul_sub,
       mul_smul_comm, mul_smul_comm, map_sub, map_smul, map_smul, smul_eq_mul, smul_eq_mul, this, sub_self]
-  have hq' : (q : F) ≠ 0 := by exact_mod_cast hq
   have e1 : q • (Gᴴ * UnitaryLift.EvenFormMatrix Rank.r F * G) = q' • UnitaryLift.EvenFormMatrix Rank.r F := sub_eq_zero.1 key
   calc _ = q⁻¹ • (q • (Gᴴ * UnitaryLift.EvenFormMatrix Rank.r F * G)) := by rw [smul_smul, inv_mul_cancel₀ hq, one_smul]
     _ = _ := by

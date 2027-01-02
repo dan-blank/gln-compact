@@ -16,7 +16,6 @@ theorem geom_bd (z : ℂ) (hz : ‖z‖ ≤ 1) (h1 : z ≠ 1) (N : ℕ) : ‖∑
     calc ‖z ^ N - 1‖ ≤ ‖z ^ N‖ + ‖(1 : ℂ)‖ := norm_sub_le _ _
       _ ≤ 1 + 1 := by rw [norm_pow, norm_one]; gcongr; exact pow_le_one₀ (norm_nonneg _) hz
       _ = 2 := by norm_num
-  have hp : 0 < ‖z - 1‖ := norm_pos_iff.2 hz1
   calc ‖z‖ * (‖z ^ N - 1‖ / ‖z - 1‖) ≤ 1 * (2 / ‖z - 1‖) := by
         gcongr
     _ = 2 / ‖z - 1‖ := one_mul _
@@ -213,7 +212,6 @@ theorem prod_bd (S : Multiset ℂ) (t : ℂ) (R : ℝ) (hR : 0 ≤ R) (hS : ∀ 
   rw [e, norm_div, norm_sub_rev, div_le_iff₀ hp]
   have h6 : (6 : ℝ) ^ Multiset.card S = 3 ^ Multiset.card S * 2 ^ Multiset.card S := by
     rw [← mul_pow]; norm_num
-  have hR0 : 0 ≤ ‖t‖ * R := by positivity
   have h22 : (2 : ℝ) ^ Multiset.card S * (1 / 2) ^ Multiset.card S = 1 := by
     rw [← mul_pow]; norm_num
   calc ‖P - 1‖ ≤ 3 ^ Multiset.card S * (‖t‖ * R) := h1

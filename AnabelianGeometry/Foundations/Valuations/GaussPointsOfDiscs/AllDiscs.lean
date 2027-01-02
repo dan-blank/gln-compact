@@ -61,18 +61,13 @@ theorem caseA2 (k : FinitePadicSubfield l) {f : F} (hf0 : f ≠ 0) {c r : Ω} (h
   refine via_inv k hf0 hci hr' hr0' ?_
   obtain ⟨y, hy⟩ : ∃ y, y = (f - algebraMap Ω F c) / algebraMap Ω F r := ⟨_, rfl⟩
   rw [← hy] at hV
-  have hf : f = algebraMap Ω F c * (1 + algebraMap Ω F (r / c) * y) := by
-    rw [hy, map_div₀]; field_simp; ring
   have hsm : V.valuation (algebraMap Ω F (r / c) * y) < 1 := by
     rw [map_mul, val1 hV, mul_one]; exact small_of_norm hV.1 hrc'
   have hw1 : V.valuation (1 + algebraMap Ω F (r / c) * y) = 1 := by
     rw [Valuation.map_add_eq_of_lt_left _ (by rw [map_one]; exact hsm), map_one]
-  have hw0 : (1 + algebraMap Ω F (r / c) * y) ≠ 0 := by
-    intro h0; rw [h0, map_zero] at hw1; exact zero_ne_one hw1
   refine pert hV ?_
   have hf' : f = algebraMap Ω F c + algebraMap Ω F r * y := by rw [hy]; field_simp; ring
   have hcry : algebraMap Ω F c + algebraMap Ω F r * y ≠ 0 := hf' ▸ hf0
-  have hw0' : 1 + algebraMap Ω F r / algebraMap Ω F c * y ≠ 0 := by rwa [map_div₀] at hw0
   have e : (f⁻¹ - algebraMap Ω F c⁻¹) / algebraMap Ω F (-r / c ^ 2) - y =
       -(algebraMap Ω F (r / c) * y * y) * (1 + algebraMap Ω F (r / c) * y)⁻¹ := by
     rw [hf', map_div₀, map_div₀, map_inv₀, map_neg, map_pow]

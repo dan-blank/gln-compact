@@ -93,7 +93,6 @@ theorem support [FiniteDimensional ℝ E] {t : Set E} (ht : Convex ℝ t) {p : E
     have h2 : g ((1 - τ) • x + τ • a0 - p) = (1 - τ) * g (x - p) + τ * g (a0 - p) := by
       have : (1 - τ) • x + τ • a0 - p = (1 - τ) • (x - p) + τ • (a0 - p) := by module
       rw [this, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
-    have h3 : (1 - τ) * g (x - p) + τ * g (a0 - p) = 0 := by linear_combination -hτd
     linarith
   refine ⟨-g, fun x hx => ?_, a0, ha0t, ?_⟩
   · have := hle x hx; rw [map_sub] at this; simp; linarith

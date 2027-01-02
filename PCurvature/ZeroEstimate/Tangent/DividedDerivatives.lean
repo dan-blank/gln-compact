@@ -59,7 +59,6 @@ theorem exists_red (ord : IsOrder S B O p) (hp : p.Prime) (u : O →+* Λ) (v : 
         (∀ (f : Matrix ι ι _) g, natDegree g ≤ D * p → (∀ a b, natDegree (f a b) ≤ D * p) →
           Exact p (q.map (residue O)) (fun i => (G i).map (map (residue O))) G' f g → g = 0) →
         Moves (S.fund.map (termwise (red O))) ((family S B).fund.map (termwise t')) (D * p) (W * p) := by
-  have inj : Function.Injective O.subtype := Subtype.val_injective
   obtain ⟨o, ho⟩ : ∃ o : Λ →+* O, ∀ x, (v x).constantCoeff = o x :=
     ⟨(MvPolynomial.constantCoeff.comp v).codRestrict O fun x => ord.point _ ((range _).2 ⟨x, rfl⟩), fun _ => rfl⟩
   have hred (x : O) : red O x = residue O x := by simp [red]

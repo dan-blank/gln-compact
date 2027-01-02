@@ -49,7 +49,6 @@ theorem wt_eq_one {n : ℕ} {R : Type} [CommRing R] (t : Fin n → R) {i k : Fin
   refine Finset.prod_eq_one fun j _ => ?_
   rw [if_neg]
   intro hj
-  have : (i : ℕ) ≤ k := h
   omega
 
 theorem toMat_of_upper {n : ℕ} {R : Type} [CommRing R] (t : Fin n → R) (y : Gal.Mat n R)

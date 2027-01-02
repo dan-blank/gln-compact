@@ -482,7 +482,6 @@ theorem csp_of_cusp_comp (hE : RamanujanSelberg.IsAdelicModelComparison e) (h1 :
     ((Γ1 K (Fin n)).subgroupOf _) (Phi_mem c hE h1) ν E hν hF
   refine (a3.setIntegral_preimage_emb (Phi c hE).measurableEmbedding _ E).symm.trans ?_
   have hc : c.val + 1 < n := by
-    have := Fin.lt_def.1 hb
     omega
   refine Eq.trans ?_ (hφ (c.val + 1) (by omega) hc μ _ a2 (e.symm (g.1 * x)))
   refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)

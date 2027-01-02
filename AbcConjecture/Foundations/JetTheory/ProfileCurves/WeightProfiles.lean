@@ -150,11 +150,9 @@ theorem window {ω : ℝ≥0} (h₁ : 2 < 3 * (ω : ℝ)) (h₂ : 3 * (ω : ℝ)
   have card := card_nodesZeroTwoThree hp
   rcases le_total ω 1 with h | h
   · have r := deltaStar_small_weight (NodesZeroTwoThree p) ω (by rw [card]; exact_mod_cast h₁.le) h
-    have h' : (ω : ℝ) ≤ 1 := h
     rw [card, Nat.cast_ofNat] at r
     exact ⟨by rw [r.1, min_eq_left (by linarith)], congrFun (r.2 (by rw [← NNReal.coe_pos, r.1]; linarith)) s⟩
   · have r := deltaStar_small_weight' (NodesZeroTwoThree p) ω card h (by exact_mod_cast h₂.le)
-    have h' : (1 : ℝ) ≤ ω := h
     exact ⟨by rw [r.1, min_eq_right (by linarith)], congrFun (r.2 (by rw [← NNReal.coe_pos, r.1]; linarith)) s⟩
 theorem off_window {ω : ℝ≥0} (lo : 2 < p * (ω : ℝ)) (hi : 2 * (ω : ℝ) ≤ p) (h : ¬ (2 < 3 * (ω : ℝ) ∧ 3 * (ω : ℝ) < 4)) :
     5 * (deltaStar (NodesZeroTwoThree p) ω : ℝ) ≤ 3 * ω := by

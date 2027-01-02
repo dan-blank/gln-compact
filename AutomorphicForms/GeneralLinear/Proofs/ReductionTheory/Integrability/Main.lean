@@ -59,7 +59,6 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.AllIdeleLogNormPropertie
   have hc₀0 : 0 ≤ c₀ := by positivity
   have hnp : (0 : ℝ) ≤ (n : ℝ) - p := by rw [sub_nonneg]; exact_mod_cast hpn
   set w : ℝ := (1 + 2 * c₀) * Real.exp (((n : ℝ) - p) * c₀) with hw
-  have hw0 : 0 ≤ w := by positivity
   refine ⟨b₁ * c₁ * b₂ * w, by positivity, fun K x A hA hG => ?_⟩
   set P : (Fin n → (Ad k)ˣ) → ℝ := fun t => ∏ i ∈ s, gz N M (rt t i).val with hP
   have hP0 : ∀ t, 0 ≤ P t := fun t => Finset.prod_nonneg fun i _ => zero_le_decayWeight _ _ _

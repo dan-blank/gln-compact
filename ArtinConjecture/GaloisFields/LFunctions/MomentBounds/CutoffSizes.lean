@@ -119,7 +119,6 @@ theorem Big.high_cutoff_bound (norms_le_uniformBound : (W.N : ℝ) ≤ δ₁ B *
       2 * Real.exp (W.N + 1) * W.T i ^ (-10 * ε₁ B) := by
   obtain ⟨hR, hN, hι, hι1, hl, hιl, hσl, hlR, hT, hX, hσ, hσ1, -, -⟩ := b.facts
   obtain ⟨ha, hd0, hd, -, -, h200, hA⟩ := consts B
-  have hL : 0 ≤ W.𝓛 i := zero_le_one.trans b.one
   have hle : W.ι i - ArtinGalois.A9.σ W ≤ 0 := by
     by_contra h
     nlinarith [mul_pos (not_le.1 h) (by linarith : 0 < ArtinGalois.A9.lX W i)]

@@ -70,7 +70,6 @@ theorem int_sq (f : X →ᵇ ℂ) : Integrable (fun x => ‖f x‖ ^ 2) μ := by
 theorem l1_le (f : X →ᵇ ℂ) (δ : ℝ) (hδ : 0 < δ) : ∫ x, ‖f x‖ ∂μ ≤ (δ * μ.real Set.univ + SquareNormIntegral μ f / δ) / 2 := by
   have h1 : ∀ x, ‖f x‖ ≤ (δ + ‖f x‖ ^ 2 / δ) / 2 := by
     intro x
-    have h2 : 0 ≤ (δ - ‖f x‖) ^ 2 := sq_nonneg _
     rw [le_div_iff₀ two_pos, ← sub_nonneg]
     have h3 : δ + ‖f x‖ ^ 2 / δ - ‖f x‖ * 2 = (δ - ‖f x‖) ^ 2 / δ := by field_simp; ring
     rw [h3]; positivity

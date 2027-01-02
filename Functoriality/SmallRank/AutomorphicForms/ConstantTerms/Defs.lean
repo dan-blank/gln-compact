@@ -23,7 +23,7 @@ lemma Rows.inv {A : Type} [CommRing A] {n k : ℕ} {M M' : Matrix (Fin n) (Fin n
       M' i j = if j = i then 1 else 0 := by
     intro d
     induction d with
-    | zero => intro i j hi; have := i.2; omega
+    | zero => intro i j hi; omega
     | succ d ih =>
       intro i j hd hi hj
       have h1 := congrFun (congrFun hM i) j
@@ -32,7 +32,7 @@ lemma Rows.inv {A : Type} [CommRing A] {n k : ℕ} {M M' : Matrix (Fin n) (Fin n
       · intro l _ hl
         rcases lt_or_gt_of_ne hl with hl' | hl'
         · rw [h i l hi hl'.le, if_neg hl, zero_mul]
-        · rw [ih l j (by have := Fin.lt_def.mp hl'; omega) (hi.trans hl'.le) (hj.trans hl'.le),
+        · rw [ih l j (by omega) (hi.trans hl'.le) (hj.trans hl'.le),
             if_neg (hj.trans_lt hl').ne, mul_zero]
       · simp
   intro i j hi hj

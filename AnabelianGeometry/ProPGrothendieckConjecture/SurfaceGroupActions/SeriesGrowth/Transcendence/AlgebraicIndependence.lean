@@ -50,7 +50,6 @@ theorem eval_eq_zero_of_forall_eval_jt_eq_zero (hD : DoubleZeroExcludesGoodForm)
   rw [h12, eval_mul_of_isHomogeneous₃ hf, h6, mul_zero]
 theorem exists_pos_norm_sum_mul_le_one {C ι : Type} [NormedField C] [Fintype ι] {s : ℕ} (β : Fin s → ι → C) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ u : Fin s → C, ‖u‖ ≤ ε → ‖(fun i => ∑ l, u l * β l i)‖ ≤ 1 := by
-  have h0 : 0 ≤ ∑ l, ‖β l‖ := by positivity
   refine ⟨(1 + ∑ l, ‖β l‖)⁻¹, by positivity, fun u hu => (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i => ?_⟩
   calc _ ≤ ∑ l, (1 + ∑ l, ‖β l‖)⁻¹ * ‖β l‖ := norm_sum_le_of_le _ fun l _ => by
         rw [norm_mul]

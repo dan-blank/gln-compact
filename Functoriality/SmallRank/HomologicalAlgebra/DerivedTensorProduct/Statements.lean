@@ -751,9 +751,6 @@ theorem exists_T (s s' : Sp Ω ⟶ X) (hs : 𝟙 _ ≫ s = s') (G : Sh Λ X) :
     have h2 : ((gammaStalk_3a Λ Ω).hom.app ((pb Λ s).obj G)) (sec (𝟙 ((pb Λ s).obj G)) (W := top (Sp Ω)) v.left h t) =
       (Scheme.pointSmallEtale (𝟙 _)).toPresheafFiber (top (Sp Ω)) (Over.homMk (𝟙 _) rfl) ((pb Λ s).obj G).obj
         (sec (𝟙 _) (W := top (Sp Ω)) v.left h t) := rfl
-    have h3 : (stalkPullbackIso₂ Λ s (𝟙 _)).hom.app G =
-      ((Scheme.pointSmallEtale (𝟙 (Sp Ω))).sheafFiberComapIso (bcE s) (etaleBaseChange_coverPreserving s) (ModuleCat.{0} Λ)).inv.app G ≫
-        ((comapIso s (𝟙 (Sp Ω))).inv.sheafFiber).app G := rfl
     set c := (Scheme.pointSmallEtale (𝟙 (Sp Ω))).fiber.map (etaleBaseChangeLift s (W := top (Sp Ω)) v.left h) (Over.homMk (𝟙 _) rfl) with hc
     have h4 : (comapIso s (𝟙 (Sp Ω))).inv.hom.app V c = v := by
       apply Over.OverMorphism.ext

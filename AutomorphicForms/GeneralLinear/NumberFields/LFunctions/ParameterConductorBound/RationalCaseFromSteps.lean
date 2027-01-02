@@ -64,7 +64,6 @@ theorem one_of (roots : St_roots) (sig : St_sig) (obeys : St_obeys) (xi : St_xi)
         rw [h3, ← t (fun z hz => (h1 z hz).2) (fun s hs => (fa p s hs).symm.trans (h2 s hs)),
           t (A := β p) (B := 0) (fun z hz => (b2 p z (by simpa using hz)).2) fun s hs => ((fa p s hs).symm.trans (b3 p s hs)).trans (by simp [eulerFactorPolynomial])]
         simp [ps]
-      have := Z.continuous_pos
       let w : C(Z, ℂ) := ⟨fun z => exp (τ * Z.pos z * I), by fun_prop⟩
       refine ⟨w * χ, rfl, ρ.dim, _, by simp [w, χ, ρ.char_one], closed.2.2 _ _ τ ok, by convert st _ _ τ sp using 1 <;> rfl, fun p k => ?_, ?_⟩
       · trans (((p : ℕ) : ℂ) ^ (τ * I)) ^ (k : ℕ) * (X p).E k (χ.comp (j p))

@@ -86,7 +86,6 @@ theorem walk (hg : 0 < g) {W : Submodule ℝ (Ten ℝ J (g + g))} {b : Fin d →
     linarith [mul_lt_mul_of_pos_right h hε₀]
   have hLm0 : 0 ≤ Lm := hCL.trans hCLLm
   obtain ⟨Um, hUme⟩ : ∃ x : ℝ, x = C₀ + C₁ + 1 := ⟨_, rfl⟩
-  have hUm : 1 ≤ Um := by rw [hUme]; linarith
   obtain ⟨L', hL'e⟩ : ∃ x : ℝ, x = 2 * Lm + Um := ⟨_, rfl⟩
   have hL' : 0 ≤ L' := by rw [hL'e]; linarith
   obtain ⟨Cf, hCfe⟩ : ∃ x : ℝ, x = max ((L' + 1) / 2) (|uu b k₀| + c₀ + c₁) := ⟨_, rfl⟩

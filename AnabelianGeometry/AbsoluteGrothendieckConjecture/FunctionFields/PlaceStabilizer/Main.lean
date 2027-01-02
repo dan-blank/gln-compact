@@ -62,7 +62,6 @@ theorem exists_stabiliser_with_prescribed_ratio_values {O : ValuationSubring M} 
       simp only
       rw [zpow_mul, ← hjx, zpow_natCast, hm, zpow_natCast]
       exact hv E
-    have hmpos : (0 : ℤ) ≤ m := by positivity
     have hepos : (0 : ℤ) < ef E := by exact_mod_cast he1 E
     have hj0 : 0 < j := by nlinarith
     set jn := j.toNat

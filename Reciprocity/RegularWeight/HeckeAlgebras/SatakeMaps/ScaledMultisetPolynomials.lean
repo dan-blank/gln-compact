@@ -138,7 +138,6 @@ theorem toC_eval_dlt_eq_ev_add (a b : ℕ) (S : Finset (Pl F)) (hS : UnitaryTrac
       UnitaryTraceFormula.ev x.1.1 (2 * (a + b)) x.2 (l₁ x.1.1 + l₂ x.1.1) := by
   obtain ⟨⟨w, hw⟩, k⟩ := x
   have hwp : w ∉ UnitaryTraceFormula.ovP F p := fun h => hw.1 (hS h)
-  have hk : (k : ℕ) ≤ 2 * (a + b) := Nat.lt_succ_iff.1 k.2
   set Q : ℂ := (SymplecticTransfer.qv w : ℂ) ^ ((((k : ℕ) * (2 * (a + b) - (k : ℕ)) : ℕ) : ℂ) / 2) with hQ
   have key : ∀ i ∈ Finset.range (2 * a + 1), ∀ j ∈ Finset.range (2 * b + 1),
       toC ι (MvPolynomial.eval (Sum.elim b₁ b₂) (if i + j = (k : ℕ) then

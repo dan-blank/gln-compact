@@ -343,8 +343,6 @@ lemma res_prim {N : ℕ} (hN : 0 < N) (hl : ¬ l ∣ N) {ξ : Ol l} (hξ : IsPri
   have hd : orderOf r ∣ N := orderOf_dvd_of_pow_eq_one h1
   obtain ⟨e, he⟩ := hd
   by_contra hne
-  have hd0 : 0 < orderOf r := Nat.pos_of_ne_zero fun h => by
-    rw [h, zero_mul] at he; omega
   have he1 : 1 < e := by
     rcases Nat.lt_or_ge 1 e with h | h
     · exact h

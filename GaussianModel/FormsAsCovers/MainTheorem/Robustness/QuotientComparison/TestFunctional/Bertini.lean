@@ -94,7 +94,7 @@ open Robustness.Hodge in
 theorem socle_le_koszul : 𝔤 (⨅ j, (V.act a (a + 𝔹.h) (𝔹.x j)).hom.ker) ⊥ ≤ koszul 𝔹 V a := by
   refine le_trans ?_ (single_le_sum (f := fun p : ℕ => homol 𝔹 V p (a + p • 𝔹.h)) (fun _ _ => bot_le) (mem_range.2 (r + 1).succ_pos))
   rw [zero_smul, add_zero, Nat.cast_zero]
-  have : IsEmpty (Idx r (0 - 1)) := ⟨fun T => by have := T.2; omega⟩
+  have : IsEmpty (Idx r (0 - 1)) := ⟨fun T => by omega⟩
   let f : V.obj a →ₗ[R] Idx r 0 → V.obj a := .pi fun _ => .id
   refine ((𝔤).map_eq (f := f) (fun _ _ e => congrFun e ⟨∅, rfl⟩) ..).ge.trans ((𝔤).mono ?_ ?_)
   · rintro _ ⟨v, z, rfl⟩

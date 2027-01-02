@@ -18,8 +18,6 @@ theorem linearIndependence_image_of_ker_eq_on_span {l : ℕ} [Fact l.Prime] {H H
     exact ⟨y, hy, hyz.symm⟩
   intro n x hxL hxli
   choose y hy hxy using fun i => hcl (x i) (hxL i)
-  have hsum : ∀ c : Fin n → ℤ, ∑ i, c i • y i ∈ L := fun c =>
-    AddSubgroup.sum_mem _ fun i _ => AddSubgroup.zsmul_mem _ (hy i) _
   have hspan : ∀ c : Fin n → ℚ_[l], ∑ i, c i • y i ∈ Submodule.span ℚ_[l] (L : Set H) := fun c =>
     Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span (hy i))
   have hwZ : LinearIndependent ℤ fun i => g (y i) := by

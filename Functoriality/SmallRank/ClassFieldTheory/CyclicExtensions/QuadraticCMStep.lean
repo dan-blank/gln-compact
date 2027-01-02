@@ -36,7 +36,6 @@ theorem quad (hPl : Places) (hSF : SplitF) : Quad := by
   have := hQ
   let t := placeUnderMaximalIdeal₃ (kp k) Q
   have ht : t ∉ (B ∪ U).image uv := (@hB' Q hQ hQB).1
-  have tsp : SplitAt Q (kp k) k := fun g hg => Gal_anti hkN (hQs hg)
   let S' : Finset (Pl (kp k)) := insert t (Rn.image uv)
   let l := ideleCharOfLocalChars S' id fun w => ut (d := 2) w
   let S : Finset (Pl (kp k)) := insert t ((B ∪ U).image uv)

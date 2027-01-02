@@ -690,7 +690,6 @@ theorem move_cc (B : Basic) {K : Fld} (hK : Nice K) {ρ : Rep p n} (hr : IsRep K
     ∃ X' : GL (Fin n) (Ql p), X'.valᵀ = s • X'.val ∧
       ∀ g ∈ Gal K, (ρ g).valᵀ * X'.val * (ρ (c' * g * c')).val = χ g • X'.val := by
   have cc : c * c = 1 := (B.cm.2.1 c hc).1
-  have cc' : c' * c' = 1 := (B.cm.2.1 c' hc').1
   have hh : c * c' ∈ Gal K := (B.cm.2.2.2.2 K (AlmostEverywhereUntwisting.nice_fin hK)).1.1 hK c c' hc hc'
   set h := c * c' with hdef
   have ri : ρ h⁻¹ = (ρ h)⁻¹ := by rw [AlmostEverywhereUntwisting.rep_inv hr hh, inv_inv]

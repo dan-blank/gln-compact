@@ -82,7 +82,6 @@ theorem unit_two_d {x y : LocalCorrespondence.LF} (e : LocalCorrespondence.Ext y
     obtain ⟨b, hb⟩ := ext_surj e h D.ϖ.val
     have b1 : ‖b‖ < 1 := by
       by_contra hb1
-      have b0 : b ≠ 0 := fun e' => by simp [e'] at hb1
       have := hle b⁻¹ (by rw [norm_inv]; exact inv_le_one_of_one_le₀ (not_lt.1 hb1))
       rw [map_inv₀, hb, norm_inv, npi, inv_inv] at this
       linarith [q1 x]

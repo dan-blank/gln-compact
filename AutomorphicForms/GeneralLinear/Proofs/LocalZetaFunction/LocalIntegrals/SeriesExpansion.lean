@@ -117,7 +117,6 @@ theorem main : AdelicAnalysis.St_bas → GodementJacquet.St_lcF2 → GodementJac
   haveI : IsUltrametricDist (v.adicCompletion k) :=
     IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm fun x y => ((B.nrm v x).2.2 y).2
   have hq1 : 1 < q v := by have := (hq k).1 v; linarith
-  have hq0 : 0 < q v := by linarith
   have hC0 : 0 ≤ C := le_trans (norm_nonneg _) (hC 1)
   obtain ⟨R, hR⟩ := hΨ.2.isCompact.isBounded.subset_closedBall (0 : Mx n (v.adicCompletion k))
   set R' := max R 1 with hR'

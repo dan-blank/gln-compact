@@ -18,7 +18,6 @@ theorem unipotent_blockTriangular_and_diag_eq_one {i : ℕ} (u : RamanujanSelber
     rw [dif_neg]
     · simp
     · rintro ⟨h1, h2⟩
-      have : b.val < a.val := hba
       omega
   · intro a
     simp only [RamanujanSelberg.uni, RamanujanSelberg.blk, Matrix.add_apply, Matrix.of_apply, Matrix.one_apply, if_true]

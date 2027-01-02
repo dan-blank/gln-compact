@@ -35,7 +35,6 @@ variable {ψ : ∀ v : Pl K, AddChar (Fv K v) Circle} {W W' : ∀ v : Pl K, GLv 
 def LastRowEvaluation₂ (Φ : ∀ v : Pl K, (Fin n → Fv K v) → ℂ) (v : Pl K) (g : GLv (Fin n) v) : ℂ := Φ v (SymplecticTransfer.eA n _ ᵥ* g.val)
 theorem EulerProductLocalData.aeS_PE (D : EulerProductLocalData ψ W W' Φ) : AeS (LastRowEvaluation₂ Φ) := by
   filter_upwards [D.aΦ] with v a
-  have hn := D.hn
   refine ⟨?_, fun k hk g => ?_⟩
   · simp only [LastRowEvaluation₂, a, SymplecticTransfer.integralVectorIndicator, Units.val_one, vecMul_one]
     rw [if_pos]
@@ -132,7 +131,6 @@ theorem bd_of {b : (Fin n → FiniteAdeles₄ K) → ℂ} {L : ℕ} {M : ℝ} (h
   refine ⟨?_, fun h => ?_⟩
   · have e1 := ha (inf x)
     have e2 := hb.bd (fin x)
-    have M0 : 0 ≤ M := (norm_nonneg _).trans e2
     have q : 0 < (1 + ‖inf x‖) ^ k := Real.rpow_pos_of_pos p _
     rw [pureTensor₃, norm_mul, Real.rpow_neg p.le, ← div_eq_mul_inv, le_div_iff₀ q]
     calc _ = ‖a (inf x)‖ * (1 + ‖inf x‖) ^ k * ‖b (fin x)‖ := by ring
@@ -285,7 +283,6 @@ theorem Ker.A2 [SFinite μ] (k : Ker U φy a z) (hb : IsBoundedLatticeSupported 
   have inner : ∀ y g, (‖φy y g * a y (inf (lr g))‖ₑ * v y) ^ 2 * wP b σ k₀ g =
       v y ^ 2 * (‖φy y g‖ₑ ^ 2 * ‖Φ₁ (a y) b k₀ (lr g)‖ₑ * ENNReal.ofReal (ad g ^ σ)) := fun y g => by
     have p1 : 0 ≤ (1 + ‖inf (lr g)‖) ^ (k₀ : ℝ) := (Real.rpow_pos_of_pos (rp _) _).le
-    have p2 : 0 ≤ ad g ^ σ := (Real.rpow_pos_of_pos (RankinSelbergTheory.ad_pos g) _).le
     have e : ‖Φ₁ (a y) b k₀ (lr g)‖ₑ = ‖a y (inf (lr g))‖ₑ ^ 2 * ENNReal.ofReal ((1 + ‖inf (lr g)‖) ^ (k₀ : ℝ)) * ENNReal.ofReal ‖b (fin (lr g))‖ := by
       rw [Φ₁, pureTensor₃, enorm_mul, enorm_mul, enorm_pow, enorm_ofReal_of_nonneg₃ _ p1, enorm_ofReal_of_nonneg₃ _ (norm_nonneg _)]
     rw [e, wP, ENNReal.ofReal_mul (mul_nonneg (norm_nonneg _) p1), ENNReal.ofReal_mul (norm_nonneg _), enorm_mul]
@@ -383,7 +380,6 @@ theorem B2 (h : LocalIntegrandEqualRank μ DP U L σ k₀ C) (hb : IsBoundedLatt
       rw [Complex.norm_real, Real.norm_of_nonneg (Real.rpow_pos_of_pos (rp x) _).le, ← Real.rpow_add (rp x)]; simp
   refine ne_top_of_le_ne_top ENNReal.ofReal_ne_top ((le_of_eq (lintegral_congr fun g => ?_)).trans (h.sq s2 f2 hB z2 c2 bd))
   have p : 0 ≤ (1 + ‖inf (lr g)‖) ^ (-(k₀ : ℝ)) := (Real.rpow_pos_of_pos (rp _) _).le
-  have q : 0 ≤ ad g ^ σ := (Real.rpow_pos_of_pos (RankinSelbergTheory.ad_pos g) _).le
   rw [wP, pureTensor₃, enorm_mul, enorm_ofReal_of_nonneg₃ _ p, enorm_ofReal_of_nonneg₃ _ (norm_nonneg _), ENNReal.ofReal_mul (mul_nonneg (norm_nonneg _) p),
     ENNReal.ofReal_mul (norm_nonneg _)]
   ring

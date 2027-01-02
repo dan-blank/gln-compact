@@ -1064,7 +1064,6 @@ theorem coreFactor {κ A B Bb R R' : Type} [Field κ] [CommRing A] [CommRing B] 
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp ht
     rw [map_mul, map_sub, map_one, hμe, sub_self, mul_zero]
   let μb : F →+* R' := Ideal.Quotient.lift J μ hJμ
-  have hμb : μb.comp πF = μ := RingHom.ext fun t => rfl
   let uF : F →+* κ := (r'.comp res').comp μb
   have huF : uF.comp πF = u := RingHom.ext fun t => rfl
   have hint : Algebra.IsIntegral R F := inferInstance
@@ -1090,8 +1089,6 @@ theorem coreFactor {κ A B Bb R R' : Type} [Field κ] [CommRing A] [CommRing B] 
   let βF : B →+* F := πF.comp iB
   have hμiB : μ.comp iB = β := by
     ext y; change tensMu φ β hφ (1 ⊗ₜ y) = β y; rw [tensMu_tmul, map_one, one_mul]
-  have hμiR : μ.comp (algebraMap R (R ⊗[A] B)) = φ := by
-    ext x; change tensMu φ β hφ (x ⊗ₜ 1) = φ x; rw [tensMu_tmul, map_one, mul_one]
   have huβ : uF.comp βF = z.comp (algebraMap B Bb) := by
     refine RingHom.ext fun y => ?_
     have h1 := RingHom.congr_fun hμiB y

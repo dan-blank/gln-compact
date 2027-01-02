@@ -526,7 +526,7 @@ theorem no_period (σ : L ≃ₐ[F] L) {m : ℕ} (hp : (m + 1).Prime) (hd : Modu
     rw [hτ, Pe_pow_eq_iterate]; exact h4.iterate j
   have : NP L u ≤ 1 := Finset.card_le_one.2 fun a ha b hb =>
     (hall a (mem_Tv'.1 ha)).trans (hall b (mem_Tv'.1 hb)).symm
-  rw [hN, hd] at this; have := hp.two_le; omega
+  rw [hN, hd] at this; omega
 theorem indexedPlaceAbove_injective (σ : L ≃ₐ[F] L) {m : ℕ} (hp : (m + 1).Prime) (hd : Module.finrank F L = m + 1)
     (ho : orderOf σ = m + 1) {u : Pl F} (hN : NP L u = Module.finrank F L) {i j : Fin (m + 1)}
     (h : wT' σ m u i = wT' σ m u j) : i = j := by

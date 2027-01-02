@@ -340,12 +340,10 @@ theorem maj (D : Dat k) (hF : UnitaryConverseTheorem.LocFam (WhittakerSpan D.φ)
       (∏ w, ‖D.WC w (SymplecticTransfer.dg ![a.1.2 w, 1] * g.1.2 w)‖) * ‖UnitaryConverseTheorem.productOutside W (dA a.2 * g.2)‖ := by
     simp only [RankTwoWhittakerProduct, norm_mul, norm_prod]; rfl
   rw [e]
-  have n0 : 0 ≤ nS D.S a.2 ^ (-A) := Real.rpow_nonneg (finprod_nonneg fun _ => norm_nonneg _) _
   have mR : 0 ≤ ∏ w, mj A N ‖(a.1.1 w : ℝ)‖ := Finset.prod_nonneg fun _ _ => mj_nonneg_of_nonneg _ _ (norm_nonneg _)
   have mC : 0 ≤ ∏ w, mj A N ‖(a.1.2 w : ℂ)‖ := Finset.prod_nonneg fun _ _ => mj_nonneg_of_nonneg _ _ (norm_nonneg _)
   have c1 : 0 ≤ ∏ w, CR w := Finset.prod_nonneg fun w _ => cR w
   have c2 : 0 ≤ ∏ w, CC w := Finset.prod_nonneg fun w _ => cC w
-  have H1 : 0 ≤ 4 * UnitaryConverseTheorem.hI g := by linarith
   calc _ ≤ ((∏ w, CR w) * (4 * UnitaryConverseTheorem.hI g) ^ (∑ w, BR w) * ∏ w, mj A N ‖(a.1.1 w : ℝ)‖) *
         ((∏ w, CC w) * (4 * UnitaryConverseTheorem.hI g) ^ (∑ w, BC w) * ∏ w, mj A N ‖(a.1.2 w : ℂ)‖) * (CF * nS D.S a.2 ^ (-A)) := by
         gcongr

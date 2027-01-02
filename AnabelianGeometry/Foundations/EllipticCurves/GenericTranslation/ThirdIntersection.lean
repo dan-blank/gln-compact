@@ -31,7 +31,6 @@ theorem norm_chord_line_eval_eq_one {S : Type} [NormedField S] [IsUltrametricDis
     ultrametric_norm_sub_le_of_le₈ (ultrametric_norm_sub_le_of_le₈ (by rwa [norm_neg]) hlX) hν
   have hP : ‖(X - x₁) * (X - x₂) * (X - (l ^ 2 + (1 + la) - x₁ - x₂))‖ = 1 := by
     rw [norm_mul, norm_mul, norm_sub_rev X x₁, norm_sub_rev X x₂, norm_sub_rev X, d1, d2]
-    have : l ^ 2 + (1 + la) - x₁ - x₂ - X = l ^ 2 + (1 + la) - x₁ - x₂ - X := rfl
     rw [d3]; norm_num
   have hprod : (Y - l * X - (y₁ - l * x₁)) * (-Y - l * X - (y₁ - l * x₁)) =
       -((X - x₁) * (X - x₂) * (X - (l ^ 2 + (1 + la) - x₁ - x₂))) +

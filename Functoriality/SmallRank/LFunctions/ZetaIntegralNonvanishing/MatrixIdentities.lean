@@ -40,10 +40,9 @@ theorem exists_unitriangular_conj_elementary {h : GL (Fin n) R} {p q : Fin n} (h
     show ∑ j, h.val i j * trunc p y j = 0
     refine Finset.sum_eq_zero fun j _ => ?_
     by_cases e : j ≤ p
-    · have e' : (j : ℕ) ≤ p := e
-      rw [hh i j (Or.inl (by omega)), Matrix.one_apply_ne (fun e'' => by rw [e''] at hi'; omega), zero_mul]
+    · rw [hh i j (Or.inl (by omega)), Matrix.one_apply_ne (fun e'' => by rw [e''] at hi'; omega), zero_mul]
     · simp [trunc, e]
-  have hqp : ¬ q ≤ p := fun e => by have : (q : ℕ) ≤ p := e; omega
+  have hqp : ¬ q ≤ p := fun e => by omega
   refine ⟨columnElementaryGL (h.val *ᵥ trunc p y) q, columnElementaryGL_unitriangular hc, ?_, Units.ext ?_⟩
   · rw [superdiagonal_columnElementaryGL hq (hc q le_rfl)]
     show ∑ j, h.val p j * trunc p y j = ∑ j, h.val p j * y j
@@ -90,8 +89,7 @@ theorem dec {h : GL (Fin n) R} {p : Fin n} (hh : Blk (p + 1) h.val) (hu : IsUnit
     · subst e; simp [M, Matrix.one_apply, Pi.single_apply, eq_comm]
     simp only [M, of_apply, if_neg e]
     rcases lt_or_gt_of_ne e with l | l
-    · have l' : (i : ℕ) < p := l
-      have hj : (p : ℕ) ≤ j := by omega
+    · have hj : (p : ℕ) ≤ j := by omega
       rcases eq_or_lt_of_le hj with e' | e'
       · obtain rfl : p = j := Fin.ext e'
         simp [c, l, ← ht, mul_assoc, Matrix.one_apply_ne e]

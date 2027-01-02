@@ -423,7 +423,6 @@ theorem Rho.ival (R : Rho ρ Q h) (hQ : 1 < Q) {y b : K} (hy : y ∈ RootsOfUnit
   have hinv : ∀ s ∈ RootsOfUnityFinset₃ K (Q - 1), s ^ (Q - 2) = s⁻¹ := by
     intro s hs
     have h1 := (mem_rootsOfUnityFinset_iff₂ (by omega)).1 hs
-    have h0 := ((mem_rootsOfUnityFinset_pred_iff hQ).1 hs).1
     have : s ^ (Q - 1) = s ^ (Q - 2) * s := by rw [← pow_succ]; congr 1; omega
     rw [this] at h1
     exact eq_inv_of_mul_eq_one_left h1
@@ -677,7 +676,6 @@ theorem sum_firstCoord_eq_rootsOfUnity_sum (R : Rho ρ Q h) (hQ : 1 < Q) (hadd :
   · intro a ha
     obtain ⟨ha1, ha2⟩ := mem_filter.1 ha
     have ha1' := (mem_rootsOfUnityFinset_iff₂ hpos).1 ha1
-    have ha0 := ne_zero_of_mem_rootsOfUnityFinset₂ hpos ha1
     have hz : a * p ∈ RootsOfUnityFinset₃ K (Q - 1) := (mem_rootsOfUnityFinset_iff₂ hQ0).2 ha2
     have hzQ := ((mem_rootsOfUnityFinset_pred_iff hQ).1 hz).2
     have hyF : ∀ k, x k ^ (M + 1) ∈ RootsOfUnityFinset₃ K (Q - 1) := fun k => by

@@ -65,7 +65,7 @@ theorem iwasawaExponent_partialSum_bound {l : Fin n → ℤ} (hl : Antitone l) {
 
 def rho (N : ℕ) (i : Fin N) : ℤ := (N : ℤ) - 1 - i.val
 theorem rho_anti (N : ℕ) : Antitone (rho N) := fun x y h => by
-  simp only [rho]; have : x.val ≤ y.val := h; omega
+  simp only [rho]; omega
 theorem rho_inj (N : ℕ) : Function.Injective (rho N) := fun x y h => by
   simp only [rho] at h; exact Fin.ext (by omega)
 

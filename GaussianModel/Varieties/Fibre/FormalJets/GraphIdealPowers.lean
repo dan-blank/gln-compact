@@ -153,7 +153,6 @@ theorem Wide.models {a b : ℕ} (h : Wide X a) (gen : General A ((P.power m).pro
     (Ord.ideal fun u => Ord.graphIdeal X σ c t (⨅ k, u k)).Models b u (((X.prod X).O.sub (e.graph 1 σ ^ ⌈c * (⨅ k, u k : ℕ)⌉₊)).twist (e.two.unit v)) := by
   set n := ⨅ k, u k
   have s := h.nice (t := ⌈c * n⌉₊) σ p (Nat.ceil_le.2 (mul_le_of_le_one_left n.cast_nonneg l)) big
-  set J := e.graph 1 σ ^ ⌈c * n⌉₊
   let x := ∏ k, (e.two.system (.inl k)).val 0 ^ ⌈t k * n⌉₊
   have hx : x ∈ (X.prod X).deg (b • e.two.unit u - e.two.unit v) := by
     convert! SetLike.prod_pow_mem_graded (X.prod X).deg _ _ (fun k => ⌈t k * n⌉₊) fun k (_ : k ∈ univ) => (e.two.system (.inl k)).mem 0 using 2

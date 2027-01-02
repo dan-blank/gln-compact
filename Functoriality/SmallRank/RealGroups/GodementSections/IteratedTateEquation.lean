@@ -48,7 +48,6 @@ theorem norm_ps (b : Bool) (x : 𝕜) : ‖ps b x‖ = 1 := by
 theorem ps_cont (b : Bool) : Continuous (ps b : 𝕜 → ℂ) := by
   have : (ps b : 𝕜 → ℂ) = fun x => Complex.exp (((-2 * π * (sg b * dk 𝕜 * RCLike.re x) : ℝ) : ℂ) * Complex.I) := funext (ps_eq b)
   rw [this]
-  have : Continuous (RCLike.re : 𝕜 → ℝ) := RCLike.continuous_re
   fun_prop
 theorem ps_add (b : Bool) (x y : 𝕜) : ps b (x + y) = ps b x * ps b y := by
   rw [ps_eq, ps_eq, ps_eq, ← Complex.exp_add]
@@ -421,8 +420,6 @@ theorem Fp_dec (Ξ : SchwartzMap (FinCoordinateSpace 𝕜 (N + 1)) ℂ) (M M' : 
   refine ⟨C₁ + C₂, by positivity, fun x y => ?_⟩
   set a := ((1 + ‖x‖) ^ M)⁻¹ with ha
   set b := ((1 + ‖y‖) ^ M')⁻¹ with hb
-  have a0 : 0 ≤ a := by positivity
-  have b0 : 0 ≤ b := by positivity
   have e1 : ((1 + ‖x‖) ^ (2 * M))⁻¹ = a ^ 2 := by rw [ha, inv_pow, ← pow_mul, mul_comm]
   have e2 : ((1 + ‖y‖) ^ (2 * M'))⁻¹ = b ^ 2 := by rw [hb, inv_pow, ← pow_mul, mul_comm]
   have g1 := h1 x y

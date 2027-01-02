@@ -13,7 +13,6 @@ variable {k : Type} [Field k] [CharZero k] [IsAlgClosed k] {M : Type} [Field M] 
 theorem unramified_cover_values_of_isCuspGeneratorFamily (h : DivisibilityStatement p) (hπ : Grp p S π) (hε : Eps p ε) (hx : IsCuspGeneratorFamily p ε S π b x) : CuspValuesSumZeroOnKernel p x := by
   classical
   intro κ U hκ hκ0 hU hκx a ha
-  have hp : p.Prime := Fact.out
   choose O γ h1 h2 using cusp_eq_image_canonical_generator p hπ hx
   obtain ⟨t0, ht0, htκ⟩ := exists_monoidHom_of_isLocallyConstantCharacter hκ
   let φ := t0.comp π

@@ -34,11 +34,8 @@ theorem cone {r : ℕ} (X : List CharacterEntry) (hX : X.length = r) (z : ℂ) (
   have b1 := abs_re_le_sum_abs_re X X[i] (List.getElem_mem hi')
   have b2 := abs_re_le_sum_abs_re X X[j] (List.getElem_mem hj')
   have hS : 0 ≤ (X.map fun x => |x.2.re|).sum := le_trans (abs_nonneg _) b1
-  have hir : i < r := hX ▸ hi'
-  have hjr : j < r := hX ▸ hj'
   simp only [auxiliaryItem₄, List.getElem_ofFn, List.getD_eq_getElem _ _ hi', List.getD_eq_getElem _ _ hj', Pi.smul_apply, smul_eq_mul, add_re, mul_re, neg_re, natCast_re, neg_im, natCast_im, neg_zero, mul_zero, sub_zero]
   have hij' : (i : ℝ) + 1 ≤ j := by exact_mod_cast hij
-  have hz0 : 0 < z.re := by linarith
   have := abs_le.mp b1; have := abs_le.mp b2
   nlinarith
 

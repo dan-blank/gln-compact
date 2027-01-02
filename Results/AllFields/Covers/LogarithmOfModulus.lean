@@ -42,7 +42,6 @@ theorem s_pos : St_pos := by
   refine ⟨pos, add, cont, fun k _ p x c y σ h => ?_, frob, fun x y g => ?_, fun k _ n ρ ss => ?_, fun k _ n s d x r e => ?_⟩
   · have W := weil.phi (PolarisedDeformation.pt k _ (B.weil.max p x).1)
     have q : GaloisComparison.qq k (D.prime p x) = Ideal.absNorm (PolarisedDeformation.pt k _ (B.weil.max p x).1).v.asIdeal := W.2.2.2
-    have q1 : 1 < GaloisComparison.qq k (D.prime p x) := W.2.2.1
     have q' : RamanujanSelberg.q (F := k) (PolarisedDeformation.pt k _ (B.weil.max p x).1).v = GaloisComparison.qq k (D.prime p x) := congrArg Nat.cast q.symm
     rw [frob k _ p x σ c _ (Transfer.Global.weilAt B h), q', nrm, cpow_def_of_ne_zero (Nat.cast_ne_zero.2 (by omega)), ofReal_mul, natCast_log, ofReal_intCast]
     congr 1

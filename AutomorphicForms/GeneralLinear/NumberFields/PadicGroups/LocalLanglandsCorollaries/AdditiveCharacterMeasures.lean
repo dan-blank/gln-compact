@@ -61,8 +61,6 @@ theorem measure_eq {c : Fˣ} (H : WeightedShifting.IsSelfDual μ ψ δ) (H' : We
   refine ⟨_, ?_, e⟩
   have b := H'.ball 1
   rw [e, measureReal_nnreal_smul_apply, H.ball, d, Real.sqrt_mul c0.le] at b
-  have := Real.sqrt_pos.2 d0
-  have := Real.sqrt_pos.2 c0
   simp only [Units.val_one, norm_one] at b
   field_simp at b
   exact b

@@ -10,7 +10,6 @@ theorem lt_main_atEveryPrime (p : ℕ) [Fact p.Prime] : Lft_Cut_atEveryPrime p :
   classical
   intro hJ X M z _ hfull
   have hp3 : 2 ≤ p := by
-    have h2 := (Fact.out : p.Prime).two_le
     have h3 : 2 ≤ p := X.hyp.1.1
     omega
   obtain ⟨hVo, -, act, c, up, U, ⟨hG0, -, hab, honto, -⟩, ⟨hD1, hD2, -, hD4, hD5⟩, hB⟩ := M.ex

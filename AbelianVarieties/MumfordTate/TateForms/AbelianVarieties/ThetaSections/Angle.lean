@@ -23,7 +23,6 @@ theorem exists_tw (hF : Facts g) (U : Mat ℤ (g + g)) (h : Fin (g + g) → ℤ)
     have hb : ∀ i, (m i % 4).toNat < 4 := by
       intro i
       have h0 : 0 ≤ m i % 4 := Int.emod_nonneg _ (by norm_num)
-      have h1 : m i % 4 < 4 := Int.emod_lt_of_pos _ (by norm_num)
       omega
     let b2 : CharacteristicVector₂ (g + g) := fun i => ⟨(m i % 4).toNat, hb i⟩
     let q : Fin (g + g) → ℤ := fun i => m i / 4

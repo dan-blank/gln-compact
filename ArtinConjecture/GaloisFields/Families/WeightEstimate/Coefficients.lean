@@ -84,8 +84,6 @@ theorem coef_norm (Δv : ℂ) (Q : ℝ) (hQ : 1 ≤ Q) (m : ℕ) (hm : 0 < m) (u
   have hs : ‖(Real.sqrt m : ℂ)‖ = Real.sqrt m := by
     rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
   simp only [norm_div, norm_mul, norm_star, Complex.norm_natCast, e1, e2, hs]
-  have hp1 : 0 < Q ^ ((m : ℝ) * (1 / 2 - β)) := Real.rpow_pos_of_pos hQ0 _
-  have hp2 : 0 < Q ^ ((m : ℝ) * (1 - 8 * β)) := Real.rpow_pos_of_pos hQ0 _
   have hsq : Real.sqrt m ^ 2 = m := Real.sq_sqrt hm0.le
   have hQm : (Q ^ m) ^ θ = Q ^ ((m : ℝ) * θ) := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hQ0.le]
@@ -96,7 +94,6 @@ theorem coef_norm (Δv : ℂ) (Q : ℝ) (hQ : 1 ≤ Q) (m : ℕ) (hm : 0 < m) (u
   have key : Q ^ ((m : ℝ) * θ) * Q ^ ((m : ℝ) * (1 - 8 * β)) ≤ Q ^ ((m : ℝ) * (1 - 2 * β)) := by
     rw [← Real.rpow_add hQ0]
     exact Real.rpow_le_rpow_of_exponent_le hQ (by nlinarith)
-  have hΔ : 0 ≤ ‖Δv‖ := norm_nonneg _
   rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by positivity)]
   have : ‖Δv‖ ^ 2 * m * Q ^ ((m : ℝ) * θ) * ((m : ℝ) * Q ^ ((m : ℝ) * (1 - 8 * β))) ≤
       ‖Δv‖ * ‖Δv‖ * ((m : ℝ) ^ 2 * Q ^ ((m : ℝ) * (1 - 2 * β))) := by

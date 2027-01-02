@@ -76,7 +76,6 @@ theorem mid_sub_cell (n : Fin (2 * m * h)) :
   have hg : 0 < 2 * m * h := n.pos
   have hh : 0 < h := Nat.pos_of_mul_pos_left hg
   have hm : (0 : ℝ) < m := by exact_mod_cast (show 0 < m by nlinarith [Nat.pos_of_mul_pos_right hg])
-  have hh' : (0 : ℝ) < h := by exact_mod_cast hh
   have hn : (n : ℝ) = h * (n.divNat : ℕ) + (n % h : ℕ) := by exact_mod_cast (Nat.div_add_mod n h).symm
   have hk : ((n % h : ℕ) : ℝ) + 1 ≤ h := by exact_mod_cast Nat.mod_lt n hh
   have e : mid (2 * m * h) n - ((n.divNat : ℕ) / m - 1) = (2 * (n % h : ℕ) + 1) / (2 * m * h) := by

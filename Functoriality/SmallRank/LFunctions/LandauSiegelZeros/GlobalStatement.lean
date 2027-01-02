@@ -193,7 +193,7 @@ theorem pB0 (fe : PartialFunctionalEquation) (ar : ArR) (fi : FiR) : LeftRightLi
   have cs : Continuous fun s : ℂ => F (s + 2 * R) := c0.comp (by fun_prop)
   refine line_le ev (L := fun s => ‖F s‖)
     (U := fun s => sz S lv μ ^ (A₁ + A₂ + 1) * (1 + |s.im|) ^ ((A₁ + A₂ + 1) * Module.finrank ℚ k) * ‖F (s + 2 * R)‖)
-    c0.norm (by have := cs.norm; fun_prop) ?_
+    c0.norm (by fun_prop) ?_
   rintro t ht ⟨c1, c2, c3, c4⟩
   have R7' : (7 : ℝ) ≤ R := by exact_mod_cast R7
   have hc1 : 1 - conj t = t + 2 * R := by

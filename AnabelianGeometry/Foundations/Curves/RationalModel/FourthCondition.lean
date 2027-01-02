@@ -35,10 +35,7 @@ theorem localRingIsLocalizationOfSpan_holds : LocalRingIsLocalizationOfSpan := b
       ((2 * C.g * ((2 * C.g + B.HDiv.deg (PoleDivisor₂ C D)).toNat + 1) : ℕ) : ℤ) -
       PoleDivisor₂ C D) := by
     rw [PadicSections.G.RiemannRochInterpolation.deg_sub, Cv.nInf, deg_zsmul_single_one hF]
-    have : (((2 * C.g + B.HDiv.deg (PoleDivisor₂ C D)).toNat + 1 : ℕ) : ℤ) ≤
-        ((2 * C.g * ((2 * C.g + B.HDiv.deg (PoleDivisor₂ C D)).toNat + 1) : ℕ) : ℤ) := by
-      exact_mod_cast hkN
-    push_cast at this ⊢
+    push_cast
     linarith
   generalize hNdef : 2 * C.g * ((2 * C.g + B.HDiv.deg (PoleDivisor₂ C D)).toNat + 1) = N at hdeg
   have hXle : B.LSp (C.nInf N - PoleDivisor₂ C D) ≤ B.LSp (C.nInf N) :=

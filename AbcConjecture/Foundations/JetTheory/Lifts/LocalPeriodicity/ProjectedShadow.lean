@@ -61,7 +61,6 @@ theorem per_carry {Δ : Type} {X : NameSampleSpace → ZMod q} {A : NameSampleSp
     have h₂ : (iv E ω : ℝ) ≤ (p : ℝ) ^ n := by exact_mod_cast intValue_le_modulus E ω
     have h₃ : (p : ℝ) ^ n ≤ (p : ℝ) ^ (n + 1) :=
       pow_le_pow_right₀ (by exact_mod_cast (Fact.out : p.Prime).one_le) n.le_succ
-    have h₄ : (0 : ℝ) ≤ (p : ℝ) ^ n := by positivity
     rw [Int.cast_sub, abs_le]
     constructor <;> linarith [(size ω).1, (size ω).2]
 

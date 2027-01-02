@@ -95,7 +95,6 @@ theorem norm_one_of_shell {k : Type} [Field k] [NumberField k] {w : IsDedekindDo
     have := (zpow_le_zpow_iff_right₀ hq).1 (h2.trans_eq (zpow_zero _).symm)
     exact this
   have a2 : -(N : ℤ) < m * (N : ℤ) := (zpow_lt_zpow_iff_right₀ hq).1 h1
-  have hN' : (0 : ℤ) < N := by exact_mod_cast hN
   have hm0 : m = 0 := by nlinarith
   rw [hm0, zpow_zero]
 

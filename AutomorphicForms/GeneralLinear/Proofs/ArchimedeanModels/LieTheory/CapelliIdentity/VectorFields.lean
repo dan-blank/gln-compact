@@ -60,7 +60,6 @@ theorem main : FunctionalCoefficientsSmooth → CapelliOperatorOnVectors := by
     have : ((Module.finrank ℝ 𝕜 : ℕ) : ℂ) = (dd 𝕜 : ℂ) := rfl
     rw [this]
     have hcd : conj (dd 𝕜 : ℂ) = (dd 𝕜 : ℂ) := map_natCast _ _
-    have hcd0 : conj (dd 𝕜 : ℂ) ≠ 0 := by rw [hcd]; exact hd0
     split_ifs <;> simp only [map_add, map_mul, map_sub, map_inv₀, map_neg, map_one, conj_I, hcd, map_zero] <;> field_simp <;> ring
   have hf1 : ∀ (σ : Equiv.Perm (Fin n)) (l : List (Fin n)),
       l.foldr (fun b F x => elementaryLieDerivative (MonoidHom.id _) (σ b) b F x + if σ b = b then (u + ((n : ℂ) - 1) / 2 - b.val) * F x else 0) (TwistedWhittakerCoefficient R ℓ z v) =

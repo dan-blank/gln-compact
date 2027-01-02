@@ -44,7 +44,6 @@ def Blocks.cut (β : Blocks n) {i} (c : β.B i) (hb : ∃ b, c < b) : Blocks n w
     split_ifs <;> omega⟩
   mono := fun a b h => by
     have h1 : (β.blk a : ℕ) ≤ β.blk b := β.mono h
-    have h2 : c.1 < a → c.1 < b := fun e => e.trans_le h
     simp only [Fin.mk_le_mk]
     split_ifs <;> first | omega | tauto
   surj := fun j => by
@@ -53,7 +52,6 @@ def Blocks.cut (β : Blocks n) {i} (c : β.B i) (hb : ∃ b, c < b) : Blocks n w
     have hc := congrArg Fin.val c.2
     have hb2 := congrArg Fin.val b.2
     have hj := j.2
-    have hi := i.2
     rcases lt_trichotomy (j : ℕ) i with h | h | h
     · obtain ⟨a, ha⟩ := β.surj ⟨j, by omega⟩
       have : a < c.1 := β.lt_of (by rw [ha, c.2]; exact h)
@@ -72,13 +70,9 @@ theorem cut_finer : (β.cut c hb).Finer β := ⟨Nat.lt_succ_self _, fun a b h =
   rw [cut_val, cut_val] at h1
   rcases lt_trichotomy (β.blk a) (β.blk b) with e | e | e
   · have h2 := β.lt_of e
-    have : c.1 < a → c.1 < b := fun e => e.trans h2
-    have : (β.blk a : ℕ) < β.blk b := e
     split_ifs at h1 <;> first | omega | tauto
   · exact e
   · have h2 := β.lt_of e
-    have : c.1 < b → c.1 < a := fun e => e.trans h2
-    have : (β.blk b : ℕ) < β.blk a := e
     split_ifs at h1 <;> first | omega | tauto⟩
 theorem cut_wt (a : β.B i) : (β.cut c hb).wt a.1 = weightAux c a - 1 - i := by
   have h' : c.1 < a.1 ↔ ¬ a ≤ c := not_le.symm

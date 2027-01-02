@@ -14,8 +14,7 @@ theorem borelWeight_bounds (a : SymplecticIndex₂ n) : -(n : ℤ) ≤ wtB n a �
 theorem eq_iff_borelWeight_eq {a b : SymplecticIndex₂ n} : a = b ↔ wtB n a = wtB n b := by
   rw [← position_isotropic_eq_weight, ← position_isotropic_eq_weight, ← eq_iff_position_eq]; exact ⟨congrArg _, fun e => Sum.inl_injective e⟩
 theorem IsSimpleAffineRoot₂.ne (r : IsSimpleAffineRoot₂ a b m) : a ≠ b := fun e => by
-  subst e; have := borelWeight_swap_eq_neg a; have := borelWeight_bounds a
-  rcases r with ⟨-, r⟩ | ⟨-, r, -⟩ | ⟨-, r, -⟩
+  subst e; rcases r with ⟨-, r⟩ | ⟨-, r, -⟩ | ⟨-, r, -⟩
   · omega
   · exact swap_ne a r.symm
   · exact swap_ne a r.symm
@@ -142,7 +141,6 @@ theorem τb (h : a ≠ b) : τ h b = a := by
 theorem τ_off (h : a ≠ b) {c : SymplecticIndex₂ n} (h1 : c ≠ a) (h2 : c ≠ b) (h3 : c ≠ b.swap) (h4 : c ≠ a.swap) : τ h c = c := by
   simp [τ_apply, τf, h1, h2, h3, h4]
 theorem mon_sA (h : a ≠ b) (e : b ≠ a.swap) : Mon (sA h e : OddUnitaryAtPlace n v) (τG h) (fun _ => 0) := by
-  have H := ns h e
   refine mon_Φ (quadrupleIndex_injective h e) (indexSwap_quadrupleIndex a b) reflectionMatrixFour_preserves_form (σ0 := ![1, 0, 3, 2]) (d0 := fun _ => 0) (fun p q => ?_) (fun p => ?_)
     (fun i hi => ?_) (fun _ => rfl) (fun _ _ => rfl) (indexTransposition_swap h) (fun _ => by simp)
   · fin_cases p <;> fin_cases q <;> simp [SAm]

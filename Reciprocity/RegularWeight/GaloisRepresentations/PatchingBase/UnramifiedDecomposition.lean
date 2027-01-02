@@ -560,9 +560,7 @@ theorem exBox_of : ExBox := by
   refine ⟨fun A => if A = I.A₀ then I.D.J else JB A, if_pos rfl, fun A => ?_⟩
   by_cases hA : A = I.A₀
   · subst hA
-    have e1 : (if I.A₀ = I.A₀ then I.D.J else JB I.A₀) = I.D.J := if_pos rfl
-    have e2 : (if I.A₀ = I.A₀ then I.𝒞.up2 else (I.𝒞A I.A₀).up2) = I.𝒞.up2 := if_pos rfl
-    simp only [e1, e2]
+    simp only []
     exact ⟨hok, hok.inv, I.top.mem_zeroLocus_iff₂⟩
   · have e1 : (if A = I.A₀ then I.D.J else JB A) = JB A := if_neg hA
     have e2 : (if A = I.A₀ then I.𝒞.up2 else (I.𝒞A A).up2) = (I.𝒞A A).up2 := if_neg hA

@@ -278,8 +278,7 @@ lemma ev_chartArgs_congr {K : Type} [CommRing K] (m w : ℕ) {ι μ S : Type} [F
 
 lemma deform_coeff_zero (m : ℕ) {μ S : Type} [Fintype μ] [CommRing S] (a : WittVector p S)
     (c : μ → S) : (deform m a c).coeff 0 = C (a.coeff 0) + linZero m c := by
-  have h := congrArg (fun z => WittVector.constantCoeff z) (rfl : deform m a c = deform m a c)
-  simp only [deform, ← WittVector.constantCoeff_apply, map_add, map_sum, map_mul] at h ⊢
+  simp only [deform, ← WittVector.constantCoeff_apply, map_add, map_sum, map_mul]
   simp [WittVector.constantCoeff_apply, WittVector.map_coeff, uni, linZero]
 
 end Witt

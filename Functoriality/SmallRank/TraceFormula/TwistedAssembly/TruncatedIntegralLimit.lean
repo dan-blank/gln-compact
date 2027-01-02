@@ -60,7 +60,6 @@ theorem absAsm : AbsAsm := by
   set T : ℝ := A * ((m : ℝ) + 1) with hTdef
   have hT : β * ((m : ℝ) + 1) ≤ T := mul_le_mul_of_nonneg_right hAβ (by linarith)
   have hT0 : 0 ≤ T := mul_nonneg hA0 (by linarith)
-  have hηm : 0 ≤ η ^ m := by positivity
   set E : ℝ := Real.exp (α * m) * Real.exp (-T) with hE
   have hE0 : 0 ≤ E := by positivity
   have hE1 : E ≤ η ^ m := by
@@ -79,7 +78,6 @@ theorem absAsm : AbsAsm := by
       rw [← mul_pow, div_mul_cancel₀ _ hη.ne']
     have h3 : (1 + T) ^ k ≤ (1 + A) ^ k * ((m : ℝ) + 1) ^ k := by
       rw [← mul_pow]; exact pow_le_pow_left₀ (by linarith) h1 k
-    have hr : 0 ≤ (η' / η) ^ m := pow_nonneg (div_nonneg h0 hη.le) m
     calc F ≤ ((1 + A) ^ k * ((m : ℝ) + 1) ^ k) * η' ^ m := by
           rw [hF]; exact mul_le_mul_of_nonneg_right h3 (pow_nonneg h0 m)
       _ = (1 + A) ^ k * (((m : ℝ) + 1) ^ k * (η' / η) ^ m) * η ^ m := by rw [h2]; ring

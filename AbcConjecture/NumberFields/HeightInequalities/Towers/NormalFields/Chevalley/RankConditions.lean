@@ -254,7 +254,6 @@ theorem cofactors_coeff [DecidableEq ι] {K : Type} [CommSemiring K] {N : ℕ} (
       have hd := (Finsupp.le_degree l s).trans ((le_totalDegree (mem_support_iff.mpr (Ne.symm hne))).trans (hH i))
       omega
     · rintro rfl
-      have := (α l).isLt
       rw [expMonomial_apply] at hl
       omega
 

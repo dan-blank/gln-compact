@@ -35,8 +35,6 @@ theorem exists_stabilises_map_root_eq (hO : O.comap (algebraMap F Ω) = V.1) (ht
     simp only
     rw [zpow_mul, ← hjx, zpow_natCast, ← map_pow, hw, zpow_natCast]
     exact hv
-  have hNpos : (0 : ℤ) ≤ N := by positivity
-  have hepos : (0 : ℤ) < e := by exact_mod_cast he
   have hj0 : 0 < j := by nlinarith
   obtain ⟨jn, rfl⟩ := Int.eq_ofNat_of_zero_le hj0.le
   have hjn : 0 < jn := by exact_mod_cast hj0

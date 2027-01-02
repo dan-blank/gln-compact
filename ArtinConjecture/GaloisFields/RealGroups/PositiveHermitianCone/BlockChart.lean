@@ -134,7 +134,6 @@ theorem chart_mkQ {A : Msq n} (U : ColumnBlock n) (t : ℝ) (hA : A.PosDef) :
 
 theorem mkQ_chart {Q : Msq (n + 1)} (hQ : Q.PosDef) : mkMat (chartA Q) (chartU Q) (chartT Q) = Q := by
   have hB := posDef_upperLeftBlock hQ
-  have hu : IsUnit (blkOf Q).toBlocks₁₁.det := isUnit_iff_ne_zero.2 (det_ne hB)
   have hR := blk_eq (blk_posDef hQ).isHermitian (det_ne hB)
   set s := ((blkOf Q).toBlocks₂₂ - (blkOf Q).toBlocks₂₁ * (blkOf Q).toBlocks₁₁⁻¹ * (blkOf Q).toBlocks₁₂) 0 0 with hs
   have hdet : Q.det = (blkOf Q).toBlocks₁₁.det * s := by

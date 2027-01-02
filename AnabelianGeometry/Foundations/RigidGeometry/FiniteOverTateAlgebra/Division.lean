@@ -47,7 +47,6 @@ theorem tsum_tateSeriesEval (h1 : ‖(1 : K)‖ ≤ 1) {z : K} (hz : ‖z‖ ≤
   have hcol : ∀ n, Summable fun i => H i n := fun n => by
     refine NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero ?_
     refine squeeze_zero_norm (fun i => hH i n) hw
-  have hwn : ∀ i, 0 ≤ w i := fun i => (norm_nonneg _).trans (hH i 0)
   refine ⟨hF.prod, ?_, ?_⟩
   · rw [Metric.tendsto_atTop]
     intro ε hε

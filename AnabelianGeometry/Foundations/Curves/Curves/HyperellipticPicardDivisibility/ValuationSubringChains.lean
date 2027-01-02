@@ -59,11 +59,6 @@ theorem res_inv (O : ValuationSubring L) {x : L} (hx : x ∈ O)
   have hu : IsUnit (⟨x, hx⟩ : O) := by
     by_contra hn
     exact h0 ((IsLocalRing.residue_eq_zero_iff _).2 hn)
-  have hx0 : x ≠ 0 := by
-    intro h
-    apply h0
-    have : (⟨x, hx⟩ : O) = 0 := Subtype.ext h
-    rw [this, map_zero]
   obtain ⟨u, hu'⟩ := hu
   have hinv : ((u⁻¹ : Oˣ) : L) = x⁻¹ := by
     have h1 : ((u⁻¹ : Oˣ) : O) * (u : O) = 1 := by simp

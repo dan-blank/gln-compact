@@ -226,7 +226,6 @@ theorem jac' (hF : T.FinIdx) : T.Jac := by
   simp only [pow_add] at e3
   have u0 := (hu i.val hi.le).1
   have q1 : q ^ ((i.val + 1) * (a - (i.val + 1))) ≠ 0 := pow_ne_zero _ hq0
-  have q2 : q ^ (i.val * (a - i.val)) ≠ 0 := pow_ne_zero _ hq0
   simp only [τ]
   field_simp
   linear_combination (u (i.val + 1)) * e3

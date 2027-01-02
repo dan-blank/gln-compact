@@ -14,9 +14,7 @@ theorem tail (C X δ : ℝ) (hδ : 0 < δ) : ∃ T : ℝ, 1 ≤ T ∧ ∀ t : �
   have hL0 : 0 ≤ L := by positivity
   refine ⟨2 * |C| + 2 + 2 * L, by have := abs_nonneg C; linarith, fun t ht => ?_⟩
   have hC0 := abs_nonneg C
-  have ht2 : 2 ≤ t := by linarith
   have hCt : |C| * t ≤ t ^ 2 / 2 := by
-    have h1 : |C| ≤ t / 2 := by linarith
     nlinarith
   have hLt : L ≤ t ^ 2 / 2 := by nlinarith
   have he : |C| * t + (X ^ 2 - t ^ 2) ≤ Real.log η := by

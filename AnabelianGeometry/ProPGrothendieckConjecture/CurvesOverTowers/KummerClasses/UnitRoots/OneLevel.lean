@@ -69,8 +69,6 @@ theorem valuation_prod_sub_const_zpow₂ (w : IsPlaceTrivialOnConstants ℚ_[p] 
     rw [map_zpow₀, (valuation_eq_one_iff_mem_and_ev_ne_zero w).2 ⟨sub_mem m (c_mem_valuationSubring w _), by rw [place_ev_sub w m (c_mem_valuationSubring w _), placeValue_const w]; exact sub_ne_zero.2 ne.symm⟩, one_zpow]) (by simp [k0]), map_zpow₀]
 theorem multiplier_eq_pow_of_ev_eq_one {y τ : X.Ω} {N k : ℕ} (N0 : N ≠ 0) (ht : t ≠ 0) (v : IsPlaceTrivialOnConstants ℚ_[p] V) (e : y ^ N = t ^ k * f) (e' : τ ^ N = t) (m : f ∈ V) (o : X.ev V f = 1) {s : X.Au} (c : s ∈ X.PointwiseFixingSubgroup X.ConstantField₃) (q : s • V = V)
     {μ ν : Qb p} (a : s y = X.c ν * y) (a' : s τ = X.c μ * τ) : ν = μ ^ k := by
-  have τ0 : τ ≠ 0 := fun z => ht (by rw [← e', z, zero_pow N0])
-  have μ0 : μ ≠ 0 := fun z => τ0 (by simpa [z] using a')
   have w : (y / τ ^ k) ^ N = f := by rw [div_pow, pow_right_comm, e, e', mul_div_cancel_left₀ _ (pow_ne_zero _ ht)]
   have wm : y / τ ^ k ∈ V := mem_place_of_pow_mem N0 (w ▸ m)
   have := ev_smul_apply_of_fixes_c v (mem_Fx_Cs_iff.1 c) wm

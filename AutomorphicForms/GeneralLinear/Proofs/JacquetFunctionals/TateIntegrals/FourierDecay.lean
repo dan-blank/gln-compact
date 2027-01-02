@@ -74,7 +74,6 @@ lemma dec (μ : Measure 𝕜) [μ.IsAddHaarMeasure] (n : ℕ) (ψ : 𝕜 → ℂ
     refine (Finset.sum_le_card_nsmul _ _ _ this).trans (le_of_eq ?_)
     simp
   have hd : (1 : ℝ) ≤ dd 𝕜 := by exact_mod_cast (dpos (𝕜 := 𝕜))
-  have hX : 0 ≤ X := norm_nonneg _
   have H2 : ‖w‖ ^ n * (‖w‖ ^ n * X) ≤ ‖w‖ ^ n * ((2 ^ n * (n + 1) * μ.real (Metric.closedBall 0 2)) * B) := by
     calc ‖w‖ ^ n * (‖w‖ ^ n * X) = (1 * ‖w‖ ^ 2) ^ n * X := by ring
       _ ≤ (dd 𝕜 * ‖w‖ ^ 2) ^ n * X := by gcongr

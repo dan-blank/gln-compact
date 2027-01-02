@@ -144,7 +144,6 @@ theorem rk_map_le (h : M.Values S X) (n : Neutral S) (b : Bdl X) (o : M.Off X) (
   have key := rk_image_le c b (bundle_step q (-k)) (indep_K o ..) (indep_K (on_step q (by simp) (by in_class) _) ..) r m.le s n f (step_le q _) (sub_nonneg.2 l)
   have st := h0_step q (-k)
   simp only [sub_sub_cancel, neg_neg, ht_bot, rk_bot] at key st
-  have := sub_nonneg.2 l
   refine le_of_mul_le_mul_left ?_ m
   rw [st]; linear_combination key + (Nat.card ι : ℝ) * j + (k - u) * v + β.mass * t + β.mass * e.le + 2 * β.mass * Nat.card ι * m'
 

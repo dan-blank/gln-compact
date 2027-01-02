@@ -256,7 +256,6 @@ lemma ord_i {e q i : ℕ} {H : Subgroup G} {ϑ : G → ℂˣ} (ho : orderOf (q :
     (hg : ∃ g ∈ H, orderOf (ϑ g) = e) (h : ∀ g ∈ H, ϑ g = ϑ g ^ q ^ i) (hi : i < n) : i = 0 := by
   obtain ⟨g, hg, og⟩ := hg
   have h1 := h g hg
-  have q0 : 0 < q ^ i ∨ q ^ i = 0 := (Nat.eq_zero_or_pos _).symm
   have key : ((q : ZMod e)) ^ i = 1 := by
     have e1 : ϑ g ^ (q ^ i) = ϑ g ^ 1 := by rw [pow_one]; exact h1.symm
     have := (pow_inj_mod.1 e1)
@@ -403,7 +402,6 @@ theorem exists_support_singleton_tower (S : da.Sp) (B2 : BaseChangeAndInduction.
         rw [z] at rk
         simp [BaseChangeAndInduction.rk] at rk
         exact cu.pos.ne rk
-      obtain ⟨b, hb⟩ := Multiset.exists_mem_of_ne_zero bne
       have c1 : Multiset.card (B c) = 1 := by
         have := card_le_inner_self (B c)
         have p := Multiset.card_pos.2 bne

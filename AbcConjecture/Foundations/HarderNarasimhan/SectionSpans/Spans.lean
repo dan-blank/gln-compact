@@ -178,7 +178,6 @@ theorem span_inf_le {a : Fam M} (ha : a.Mul) (sat : SatBy a (rowLinearForm g 1) 
     exact bot_le
   rintro _ ⟨⟨f, hf, rfl⟩, f₁, hf₁, e₁⟩
   have deg := HermiteInterpolation.natDegree_rowLinearForm_pow_le g 1
-  have deg₀ := HermiteInterpolation.natDegree_rowLinearForm_le g 0
   have deg₁ := HermiteInterpolation.natDegree_rowLinearForm_le g 1
   obtain ⟨f₂, -, rfl⟩ : f ∈ ((⊤ : M.Sub _).map (mulLin (g 0 0) (g 0 1) d)).1 := by
     have := comap_pow_range_le (M := M) hg (e := d) (j + 1)

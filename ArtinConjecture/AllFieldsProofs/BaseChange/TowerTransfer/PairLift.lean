@@ -157,7 +157,6 @@ theorem pair_lift (le : F' ≤ F) (h0 : S₀ ≤ S) (hS : S.HasSplitArtinAndInje
   refine sub_eq_zero.1 (eq_zero_of_van hS₀ hθ₀ fun w hw g hg => ?_)
   have hvS : w ∈ S := h0 hw
   let v : S.primes := ⟨F.prime w, S.prime_mem_primes.2 hvS⟩
-  have hv₀ : v.1.place ∈ S₀ := S₀.mem_primes.1 (S₀.prime_mem_primes.2 hw)
   have roots : ∀ u : (S.above le).primes, ∃ x, x ^ p = S.proj v ((S.above le).mapH S le ((S.above le).part {u} a)) := fun u => by
     have hu' := (S.above le).mem_primes.1 u.2
     by_cases hu : F.prime u.1.place = v.1

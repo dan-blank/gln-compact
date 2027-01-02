@@ -106,7 +106,6 @@ theorem isPathConnected_convex_diff_singleton (S : Set ℂ) (c : ℂ) (e : ℝ) 
   obtain ⟨b, hb0, hj⟩ := hsp
   refine ⟨b, hsub hb0, fun y hy => ?_⟩
   have hv : y - c ≠ 0 := sub_ne_zero.2 hy.2
-  have hn : 0 < ‖y - c‖ := norm_pos_iff.2 hv
   have hm : c + (e / ‖y - c‖) • (y - c) ∈ Metric.sphere c e := by
     rw [mem_sphere_iff_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg (by positivity)]
     field_simp

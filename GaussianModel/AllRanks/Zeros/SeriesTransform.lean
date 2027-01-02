@@ -9,10 +9,10 @@ open Grand.Cusp (detNorm detNorm_pos)
 variable {n k o : ℕ} [HasField n] {s : ℂ} {ι B : Type} [NormedAddCommGroup B] [NormedSpace ℂ B] [CompleteSpace B]
 
 def below (j : ℤ) : ℕ × ι ≃ {a : ℤ × ι // a.1 < j} :=
-  ⟨fun a => ⟨(j - 1 - a.1, a.2), by dsimp; omega⟩, fun a => ((j - 1 - a.1.1).toNat, a.1.2), fun _ => by simp, fun a => by have := a.2; ext <;> dsimp; omega⟩
+  ⟨fun a => ⟨(j - 1 - a.1, a.2), by dsimp; omega⟩, fun a => ((j - 1 - a.1.1).toNat, a.1.2), fun _ => by simp, fun a => by ext <;> dsimp; omega⟩
 
 def above (j : ℤ) : ℕ × ι ≃ {a : ℤ × ι // ¬a.1 < j} :=
-  ⟨fun a => ⟨(j + a.1, a.2), by dsimp; omega⟩, fun a => ((a.1.1 - j).toNat, a.1.2), fun _ => by simp, fun a => by have := a.2; ext <;> dsimp; omega⟩
+  ⟨fun a => ⟨(j + a.1, a.2), by dsimp; omega⟩, fun a => ((a.1.1 - j).toNat, a.1.2), fun _ => by simp, fun a => by ext <;> dsimp; omega⟩
 
 def layer (F : ℤ × ι → Test (Fin n × Fin k) B) (j : ℤ) : GA k (Fld n) → B := thetas fun i => (F (j, i)).mat
 

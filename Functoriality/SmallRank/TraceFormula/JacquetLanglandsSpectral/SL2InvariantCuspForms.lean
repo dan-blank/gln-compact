@@ -96,7 +96,7 @@ theorem inj (hA : AdditiveStrongApproximation) (hS : SimpleTraceFormula.AdelicGr
   funext g
   have h0 := hcusp _ hU ν E q g
   obtain ⟨c, ⟨b, hcb⟩, hUe⟩ := hU
-  have c0 : c = 0 := Fin.ext (by have := b.2; have : (c : ℕ) < b := hcb; omega)
+  have c0 : c = 0 := Fin.ext (by omega)
   subst c0
   have key : ∀ u : LocalHarmonicAnalysis.FlathNumberField.ComapUnipotentRadical (LocalHarmonicAnalysis.FlathNumberField.jG (K := F) (ι := Fin 2)) 0, φ (u.1 * g) = φ g := by
     intro u
@@ -896,7 +896,6 @@ theorem orbit_formula (hS : SatakeTransformFacts) (hR : RealGL2BasicProperties) 
   have hs := QuaternionJacquetLanglands.SpectralTestFunctions.sum_log_realPlaces_eq_mul_log_residueCard v α h hA.pos hA.val hA.unit
   refine ⟨c * (∏ w, ζ w) * (SymplecticTransfer.qv v : ℂ) ^ (((μ₀ 0 : ℂ) - μ₀ 1) / 2) * O, μ₀, s₀, r₀, fun m => ?_⟩
   rw [E_eq, ← hE₀]
-  obtain ⟨R, hR'⟩ : ∃ R, R = rationalToAdelicGL₄ F _ (diagonalUnit₄ (α ^ m.1) (α ^ m.2)) := ⟨_, rfl⟩
   have hdia : IsDiagonalGL2 (E₀ * rationalToAdelicGL₄ F _ (diagonalUnit₄ (α ^ m.1) (α ^ m.2))).2 := by
     rw [hE₀, ← E_eq]
     exact (QuaternionJacquetLanglands.DiagonalParts.el_dia_components_diagonal _ _ _).2.2

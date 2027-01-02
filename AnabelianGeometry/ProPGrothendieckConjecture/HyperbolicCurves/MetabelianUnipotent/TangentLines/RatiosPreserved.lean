@@ -25,8 +25,6 @@ theorem finrank_eq_one_of_genus_le_succ {k F F' : Type} [Field k] [CharZero k] [
     rw [ord_algebraMap_eq_ramification_mul h (ht _) s, ord_unif _ hs, mul_one]).2
   have h4 : 0 ≤ ∑ᶠ V' : Place k F', (ord V' (algebraMap F F' (t (π V'))) - 1) := finsum_nonneg fun V' => sub_nonneg.mpr ((h2 (π V') _ (ht _)).2.1 V' (hπ V'))
   have h5 : 0 < Module.finrank F F' := Module.finrank_pos
-  have h6 : (3 : ℤ) ≤ gen k F := by omega
-  have h8 : (gen k F' : ℤ) ≤ gen k F + 1 := by omega
   by_contra hn
   have h7 : (2 : ℤ) ≤ Module.finrank F F' := by omega
   nlinarith

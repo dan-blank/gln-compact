@@ -66,7 +66,7 @@ theorem transposeInv_blockDiagonal (a : GLv v m) (b : GLv v m') : transposeInver
   rw [← map_inv, Prod.inv_mk, bd_val, bd_val, blockMatrix_transpose, transpose_zero, transpose_zero]; rfl)
 def upperRightBlockEquiv : (Blk n m → kv v) ≃ₗ[kv v] Matrix (Fin m) (Fin m') (kv v) where
   toFun z := of fun i j => z ⟨(lo h i, hi h j), i.2, Nat.le_add_right _ _⟩
-  invFun x p := x ⟨p.1.1, p.2.1⟩ ⟨p.1.2 - m, by have := p.1.2.2; have := p.2.2; omega⟩
+  invFun x p := x ⟨p.1.1, p.2.1⟩ ⟨p.1.2 - m, by omega⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   left_inv z := funext fun p => congrArg z (Subtype.ext (Prod.ext rfl (Fin.ext (Nat.add_sub_cancel' p.2.2))))

@@ -129,7 +129,6 @@ theorem main : ArchimedeanWhittaker.St_wf → ArchimedeanWhittakerIntegrals.St_k
     have := hν.1
     have hX0 : X = [] := List.length_eq_zero_iff.mp hX
     subst hX0
-    have hd : ∀ x : GL (Fin 0) 𝕜, x.val.det = 1 := fun x => Matrix.det_isEmpty
     have hEL : ∀ s, GaussianGammaProductLeft 𝕜 (entrySums (β : Multiset CharacterEntry) (([] : List CharacterEntry) : Multiset CharacterEntry)) s = 1 := fun s => by simp [entrySums, GaussianGammaProductLeft]
     have hER : ∀ s, GaussianGammaProductRight 𝕜 (entrySums (β : Multiset CharacterEntry) (([] : List CharacterEntry) : Multiset CharacterEntry)) s = 1 := fun s => by simp [entrySums, GaussianGammaProductRight]
     refine ⟨fun _ => W 1 * Wf μ (-1) [] f 1, 0, ⟨differentiable_const _, fun a b => ⟨‖W 1 * Wf μ (-1) [] f 1‖, fun _ _ _ => le_rfl⟩⟩, fun s _ => ?_⟩

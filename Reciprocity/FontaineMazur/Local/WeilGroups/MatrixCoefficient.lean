@@ -27,7 +27,6 @@ theorem conj_unitaryChar : conj (unitaryChar n z) = unitaryChar (-n) z :=
   (Complex.inv_eq_conj (by simp)).symm.trans (inv_eq_of_mul_eq_one_right (by simp [← unitaryChar_add]))
 
 @[fun_prop] theorem continuous_unitaryChar : Continuous (unitaryChar n) := by
-  have := Units.continuous_val (M := ℂ)
   unfold unitaryChar
   fun_prop (disch := simp)
 

@@ -10,7 +10,7 @@ theorem h_sub (C : Const p) {i j : Fin C.N} (hij : i < j) :
     2 ≤ C.h i - C.h j := by
   have d : 2 ∣ C.κ := (dvd_mul_right 2 _).trans C.dvd_κ
   have k : (2 : ℤ) ≤ C.κ := by exact_mod_cast Nat.le_of_dvd C.κ_pos d
-  have l : (1 : ℤ) ≤ (j.val : ℤ) - i.val := by have := Fin.lt_def.1 hij; omega
+  have l : (1 : ℤ) ≤ (j.val : ℤ) - i.val := by omega
   calc (2 : ℤ) ≤ C.κ * ((j.val : ℤ) - i.val) := by nlinarith
     _ = C.h i - C.h j := by simp only [Const.h]; ring
 
@@ -93,7 +93,6 @@ theorem l8crys : ArtinAllFieldsProofs.CrystallinePath.ST.l8crys (p := p) := by
       rw [← zpow_natCast, ← zpow_add₀ p0.ne'] at h
       have h' := zpow_right_injective₀ p0 p1 h
       have := h_sub C hij
-      have f1 : (1 : ℤ) ≤ f := by exact_mod_cast f0
       nlinarith)
   obtain ⟨Am, hA⟩ := (EichlerShimuraIwahori.laws_holds p).ex _ _ _ _ hf cr
   refine ⟨⟨cr, fun γ => ?_⟩, Am, hA, ?_⟩

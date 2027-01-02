@@ -82,7 +82,6 @@ theorem norm_label_le {W : ResData p} (T : Tower W n lam η) (hj : j < n) (hα :
 theorem height_arith {k l η β Z τ ν ω : ℝ} (hk : 1 ≤ k) (hl : 0 ≤ l) (hτ : 1 ≤ τ) (hν : 1 ≤ ν) (hω : 0 ≤ ω)
     (hη : η ≤ 1 / τ) (hβ₀ : 0 ≤ β) (hβ : β ≤ l * ω / (8 * ν * τ)) (hZ₀ : 0 ≤ Z) (hZ : Z ≤ k * (2 * l * (ν * ω))) :
     k * l * ((1 + η) * l * ω ^ 2) + 2 * β * Z + 2 * β ^ 2 ≤ (1 + 3 / τ) * (k * l ^ 2 * ω ^ 2) := by
-  have hτ0 : 0 < τ := by linarith
   have h₁ : k * l * ((1 + η) * l * ω ^ 2) ≤ (1 + 1 / τ) * (k * l ^ 2 * ω ^ 2) :=
     calc _ = (1 + η) * (k * l ^ 2 * ω ^ 2) := by ring
       _ ≤ _ := by gcongr
@@ -123,7 +122,6 @@ theorem dist_target {h : Wb.M.F} {e : ℝ}
     (hh : dist h (S.inc (hZ p (node k) (fun v => lab S.T j α (ln E₁ E₂ (node k v)) E₂) Q)) ≤ k * lo η lam * e) :
     dist (((k : ℝ≥0) * loNNReal η lam)⁻¹ • h) (S.inc (S.T.TowerInterpolant j (α - 1 / k) (ln E₁ E₂ Q) ⊞₂ S.T.TowerInterpolant j (1 / k) E₂)) ≤
       e + 2 * η * √(wd η) / k := by
-  have hk' : (5 : ℝ) ≤ k := by exact_mod_cast hk
   have hlo : 0 < lo η lam := by linarith [hw.lo_ge]
   have h₁ := (curve_nrm_node hw hj hk hkp hα hα' hE Q S.T).2
   rw [← S.inc_dist, S.inc_smul] at h₁

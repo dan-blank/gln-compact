@@ -12,7 +12,7 @@ variable {𝕜 : Type} [RCLike 𝕜] {n r : ℕ}
 abbrev E2 (𝕜 : Type) (n r : ℕ) : Type := (Tri r → 𝕜) × (Fin r → Fin (n - r - 1) → 𝕜)
 
 def TriangularBlockMatrix (p : E2 𝕜 n r) : Mx n 𝕜 := fun a c =>
-  if ha : a.val < r then (if hb : c.val < r then tri p.1 ⟨c, hb⟩ ⟨a, ha⟩ else if hc : r < c.val then p.2 ⟨a, ha⟩ ⟨c.val - r - 1, by have := c.isLt; omega⟩ else 0)
+  if ha : a.val < r then (if hb : c.val < r then tri p.1 ⟨c, hb⟩ ⟨a, ha⟩ else if hc : r < c.val then p.2 ⟨a, ha⟩ ⟨c.val - r - 1, by omega⟩ else 0)
   else if a = c then 1 else 0
 
 theorem hY_lw_eq_gm_Hm (p : E2 𝕜 n r) (hb : p.1 ∈ NonzeroDiagonalSet r) : (hY (lw p.1) p.2 : GL (Fin n) 𝕜) = gm (TriangularBlockMatrix p) := by
@@ -48,8 +48,7 @@ theorem rv (h : r < n) (a : Fin n) : (((finRotate n) ^ r) a).val = if a.val + r 
   rw [finRotate_pow_val_eq_add_mod]
   split_ifs with h1
   · exact Nat.mod_eq_of_lt h1
-  · have := a.isLt
-    rw [Nat.mod_eq_sub_mod (not_lt.1 h1), Nat.mod_eq_of_lt (by omega)]
+  · rw [Nat.mod_eq_sub_mod (not_lt.1 h1), Nat.mod_eq_of_lt (by omega)]
 
 theorem rotation_pow_mul_val_eq_submatrix (s : ℕ) (B : GL (Fin n) 𝕜) : (sg n ^ s * B).val = B.val.submatrix ((finRotate n) ^ s) id := by
   induction s generalizing B with
@@ -64,10 +63,8 @@ def RotatedTriangularBlockMatrix (p : E2 𝕜 n r) : Mx n 𝕜 := fun a c => Tri
 theorem continuous_AR : Continuous (RotatedTriangularBlockMatrix : E2 𝕜 n r → Mx n 𝕜) := continuous_pi fun a => continuous_pi fun c => continuous_Hm_apply _ _
 
 theorem AR_apply_eq_zero_of_lt (h : r < n) (p : E2 𝕜 n r) (a c : Fin n) (hac : a < c) : RotatedTriangularBlockMatrix p a c = 0 := by
-  have h1 : a.val < c.val := hac
   have ha := rv h a
   have hc := rv h c
-  have hcl := c.isLt
   unfold RotatedTriangularBlockMatrix TriangularBlockMatrix
   by_cases h2 : a.val + r < n
   · rw [if_pos h2] at ha

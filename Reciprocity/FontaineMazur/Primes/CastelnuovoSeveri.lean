@@ -22,7 +22,6 @@ theorem exists_prime_castelnuovoSeveri (L : Type) [Field L] [NumberField L] [IsG
     Ladder.exists_le_two_pow_and_log_le (A := 4 * log Q) one_le (by positivity) (w₀ + Q)
   set d := Fintype.card Gal(L/ℚ)
   let C' := 2 * (17 / 16 * (𝔮.p - 1) * log Q + d)
-  have hC' : 0 < C' := by positivity [sub_pos.2 (one_lt_two.trans_le hq)]
   refine ⟨𝔮.p, above, 𝔮.prime.out, Q, mod_cast le_Q, d * (C * (K + 3) + C' * 2), by positivity,
     fun N T h => ?_⟩
   obtain ⟨w, le_w, wide, rate⟩ := below T

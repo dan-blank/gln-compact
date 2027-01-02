@@ -174,7 +174,6 @@ theorem C_val (t : R) (f : (indRep P F a).V) (y : 𝒢) :
 theorem indM_indRep (he : FnId P F a ι K' e) (hs : SecD P ι K' jp sp) (hsm : ∀ (c : A) (v : FX P F a), algebraMap A R c • v = fm F (c • LinearMap.id) v)
     (hK : ∀ g, g ∈ K ↔ g ∈ K' ∧ jp g ∈ P.K) :
     AutomorphicCohomology.IsInducedFunctionModule ι K (kap P a jp K fun k hk => ((hK k).1 hk).2) (indRep P F a) (ev P F a e jp) := by
-  have hK1 : ∀ k ∈ K, jp k ∈ P.K := fun k hk => ((hK k).1 hk).2
   refine ⟨?_, ?_, ?_, ?_⟩
   ·
     intro f f' hff

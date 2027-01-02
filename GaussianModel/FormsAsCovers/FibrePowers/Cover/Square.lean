@@ -136,7 +136,6 @@ theorem lipschitz_leg {a b : SitedFieldEmbedding F.lin F.Sq} (e : ∀ q w, 𝓜.
   · rw [(𝓜.square.cost q w).const ⟨⊤, trivial, by simp⟩]; positivity
   have ne' : a A ≠ ⊤ := by simpa using a.isometry.injective.ne ne
   have c : IsCell _ _ (𝓜.n q w) := 𝓜.isCell q w
-  have n0 := c.pos
   have o (σ : SitedFieldEmbedding F.lin F.Sq) : (sysMap σ (𝓜.E q w)).Over F.sqConsts ⊤ := by
     obtain ⟨K, e, -⟩ := 𝓜.kernel q w
     rw [e, sysMap_sys, Sys.over_sys, Emb.excess_hom_eq]; exact ⟨⟨⊤, trivial, by simp⟩, trivial, by simpa [e] using c.over.pos⟩

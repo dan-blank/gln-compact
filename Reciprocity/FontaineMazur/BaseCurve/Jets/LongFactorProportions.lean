@@ -124,7 +124,6 @@ theorem dim_step_le (h : IsShare T.F F σ) (lt : σ < 1) (pos : 0 < t)
   filter_upwards [hx, T.val_inf_le h lt ε hε] with n hx le
   obtain ⟨mem, norm, inner⟩ := hx
   refine ((div_le_iff₀ (T.val_span_pos n)).2 (le _ 0 (G.filtOn_copySum le_rfl _ _))).trans ?_
-  have := sub_pos.2 lt
   gcongr
   refine (tailShare_step_le (V := (T.F n).card) (S.jointlyGaussian_copySum (fun _ _ => mem)
     fun _ _ => S.isSubcone.smul_mem _ _ (S.thin_mem ..)) ?_ (mul_pos pos (T.κ_pos n)).le ?_).trans_eq

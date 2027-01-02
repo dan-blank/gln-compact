@@ -568,8 +568,6 @@ theorem hermitian_conjTranspose_splitForm : (Sfm ℂ)ᴴ = Sfm ℂ := by
   simp [Sfm, Matrix.fromBlocks_conjTranspose]
 
 theorem hermitian_majorantMatrix_conjTranspose (z : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) ℂ) : (majorantMatrix z)ᴴ = majorantMatrix z := by
-  have hG : (zᴴ * Sfm ℂ * z)ᴴ = zᴴ * Sfm ℂ * z := by
-    simp [Matrix.conjTranspose_mul, hermitian_conjTranspose_splitForm, Matrix.mul_assoc]
   simp [majorantMatrix, Matrix.conjTranspose_sub, Matrix.conjTranspose_smul, Matrix.conjTranspose_mul, hermitian_conjTranspose_splitForm,
     Matrix.conjTranspose_nonsing_inv, Matrix.mul_assoc]
 
@@ -630,8 +628,6 @@ theorem frobeniusForm_twiceOffDiagonalPart (X : Matrix BlockIndex₅ BlockIndex�
     simp only [← Matrix.mul_assoc, hX]
   have rSS : ∀ W : Matrix BlockIndex₅ BlockIndex₅ ℂ, S * (S * W) = W := fun W => by
     rw [← Matrix.mul_assoc, splitForm_complex_mul_self, Matrix.one_mul]
-  have tSP : S * (P * (S * P)) = 1 := by
-    have := sig_sq z hz; simpa only [Matrix.mul_assoc] using this
   have hPh : Pᴴ = P := hermitian_majorantMatrix_conjTranspose z
   have hSh : Sᴴ = S := hermitian_conjTranspose_splitForm
   have hcyc : trace (S * (Xᴴ * (P * (X * (S * P))))) = trace (S * (P * (S * (Xᴴ * (P * X))))) := by

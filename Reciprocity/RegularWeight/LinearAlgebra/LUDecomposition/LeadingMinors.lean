@@ -256,7 +256,6 @@ theorem scaledReverseExponent_sub (s : ℕ) {i j : Fin m} (h : i ≤ j) : scaled
   simp only [scaledReverseExponent]
   rw [← Nat.mul_sub]
   congr 1
-  have := j.isLt; have : (i : ℕ) ≤ j := h
   omega
 
 def InContractedUnipotent (ϖ : R) (s : ℕ) (v : Matrix (Fin m) (Fin m) R) : Prop :=

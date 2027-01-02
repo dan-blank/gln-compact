@@ -465,7 +465,7 @@ theorem mul_S (y : MM n) (a b) : (y * OddFormMatrix n ℂ) a b = y a (sw b) := b
   simp [indexSwap_involutive₂]
 theorem index_indexSwap_eq_rev (a : OddUnitaryIndex n) : ixE n (sw a) = (ixE n a).rev := by
   rcases a with (i | i) | i
-  · apply Fin.ext; have := i.2; simp [ixE, sw, Fin.val_rev] <;> omega
+  · apply Fin.ext; simp [ixE, sw, Fin.val_rev] <;> omega
   · apply Fin.ext; have := i.2; simp [ixE, sw, Fin.val_rev] <;> omega
   · apply Fin.ext; simp [ixE, sw, Fin.val_rev] <;> omega
 def th (x : MM n) : MM n := OddFormMatrix n ℂ * xᴴ * OddFormMatrix n ℂ
@@ -898,8 +898,6 @@ theorem exists_hat_of_apx {v : H → ℂ} (h : IsApproximableBy Γ μ D σ v) : 
   have ta : Tendsto (fun k => eLpNorm (v - (Φ k).1) 2 (μ.restrict D)) atTop (𝓝 0) := by
     have : Tendsto (fun k => ENNReal.ofReal (r k)) atTop (𝓝 0) := by simpa using ENNReal.tendsto_ofReal rt
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds this (fun _ => zero_le) fun k => (e k).le
-  have mv : AEStronglyMeasurable v (μ.restrict D) := h.1.aestronglyMeasurable
-  have mφ : ∀ k, AEStronglyMeasurable (Φ k).1 (μ.restrict D) := fun k => (hσ.1 (m k)).1.aestronglyMeasurable
   have cs : CauchySeq fun k => jH hσ (Φ k) := cauchySeq_of_le_tendsto_0 (fun N => 2 * r N) (fun a b N ha hb => by
     rw [dist_eq_norm, ← map_sub, norm_hilbertEmbedding]
     have l : eLpNorm (Φ a - Φ b : σ).1 2 (μ.restrict D) ≤ ENNReal.ofReal (2 * r N) := by
@@ -913,7 +911,7 @@ theorem exists_hat_of_apx {v : H → ℂ} (h : IsApproximableBy Γ μ D σ v) : 
           linarith))
       rw [two_mul, ENNReal.ofReal_add (r0 N).le (r0 N).le]
       exact add_le_add ((e b).le.trans (q b hb)) ((e a).le.trans (q a ha))
-    exact ENNReal.toReal_le_of_le_ofReal (by have := r0 N; positivity) l) (by simpa using rt.const_mul 2)
+    exact ENNReal.toReal_le_of_le_ofReal (by positivity) l) (by simpa using rt.const_mul 2)
   obtain ⟨w, hw⟩ := cauchySeq_tendsto_of_complete cs
   exact ⟨w, Φ, ta, hw⟩
 include hD in
@@ -1321,7 +1319,6 @@ theorem gen_S (H : Hyp ψ m) (π : UnitaryContinuousRep (AdelicOddUnitary E n)) 
       exact archimedeanMatrix_mul_finite _ _ (d.eX y).2.2
     · conv_lhs => rw [e]
       exact pF_mul_left_of_mem_Ginf _ _ (d.eG _).2
-  have pc := p_cont d.eX d.hp
   have cA : Continuous a := hA.continuous.comp (mc.comp (continuous_subtype_val.comp d.eG.continuous))
   have cB : Continuous b := hB.continuous.comp (fc.comp continuous_subtype_val)
   by_cases z : ∃ y, α y ≠ 0

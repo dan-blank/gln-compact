@@ -102,7 +102,6 @@ lemma sphericalHecke_basis_mem_span (k : c.κ) (A' : Type) [CommRing A'] (φ : O
 
 lemma T0_map (k : c.κ) (j : c.J0) (A' : Type) [CommRing A'] (φ : OE c.E →+* A') :
     (c.T0 k j).map φ = mat (fun i => pf φ (c.b0 k i)) (c.Tw A' j.1.1) := by
-  have hb := (c.b0_spec k (OE c.E) (RingHom.id _)).1
   refine (mat_map φ ⟨⟨pf φ, by ext; simp [pf]⟩, by intros; ext; simp [pf]⟩ (fun _ _ => by ext; simp [pf]) (c.b0 k) (c.b0_spec k A' φ).1
     (c.Tw (OE c.E) j.1.1) (c.Tw A' j.1.1) (fun i => c.sphericalHecke_basis_mem_span k (OE c.E) (RingHom.id _) j.2.1 i) ?_).symm
   intro i

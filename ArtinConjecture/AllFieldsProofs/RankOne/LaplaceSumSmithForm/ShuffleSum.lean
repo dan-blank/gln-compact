@@ -54,8 +54,8 @@ theorem alt_of_adj {n : ℕ} (f : MultilinearMap A (fun _ : Fin n => V) N)
       rw [z] at hs
       exact neg_eq_zero.mp hs.symm
   rcases lt_or_gt_of_ne hij with h | h
-  · exact key ((j : ℕ) - i - 1) v i j (by have := Fin.lt_def.mp h; omega) hv
-  · exact key ((i : ℕ) - j - 1) v j i (by have := Fin.lt_def.mp h; omega) hv.symm
+  · exact key ((j : ℕ) - i - 1) v i j (by omega) hv
+  · exact key ((i : ℕ) - j - 1) v j i (by omega) hv.symm
 
 end Adj
 

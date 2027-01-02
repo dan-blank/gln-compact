@@ -29,7 +29,7 @@ theorem orbitalSectionLowerLeftBlock_apply (X : Fin (j - r) × Fin r → Q.y.K) 
   simp only [OrbitalSectionLowerLeftBlock, toBlocks₂₁, of_apply, submatrix_apply, QL.uJ]
   have e1 : (eN h (.inr a)).val = r + a.val := rfl
   have e2 : (eN h (.inl c)).val = c.val := rfl
-  rw [if_neg (fun hh => by have := congrArg Fin.val hh; rw [e1, e2] at this; omega)]
+  rw [if_neg (fun hh => by omega)]
   rw [dif_neg (fun hh => by rw [e1, e2] at hh; omega)]
   by_cases ha : a.val < j - r
   · rw [dif_pos ⟨by rw [e1]; omega, by rw [e1]; omega, by rw [e2]; exact c.isLt⟩, dif_pos ha]
@@ -50,14 +50,14 @@ theorem orbitalSectionLowerRightBlock_apply (X : Fin (j - r) × Fin r → Q.y.K)
   have hne : eN h (.inr a) ≠ eN h (.inr b) := fun hh => hab0 ((eN h).injective hh |> Sum.inr_injective)
   rw [if_neg hne, if_neg hab0]
   by_cases hab : a < b
-  · have hlt : r + a.val < r + b.val := by have := Fin.lt_def.1 hab; omega
+  · have hlt : r + a.val < r + b.val := by omega
     rw [dif_pos ⟨by rw [e1]; omega, by rw [e2]; omega, by rw [e1, e2]; exact hlt⟩, dif_pos hab]
     by_cases h2 : j - r ≤ a.val ∧ n - 2 * r + (j + r - n) ≤ b.val
     · rw [dif_pos (by rw [e1, e2]; omega), dif_pos h2]
       congr 2 <;> simp [e1, e2]
     · rw [dif_neg (by rw [e1, e2]; omega), dif_neg h2]
       congr 3; simp [e1, e2]
-  · have hle : ¬ (r + a.val < r + b.val) := by have := Fin.lt_def.not.1 hab; omega
+  · have hle : ¬ (r + a.val < r + b.val) := by omega
     rw [dif_neg (fun hh => hle (by rw [e1, e2] at hh; exact hh.2.2)), dif_neg hab]
     rw [dif_neg (fun hh => by rw [e2] at hh; omega), dif_neg (fun hh => by rw [e1] at hh; omega)]
 
@@ -66,7 +66,7 @@ theorem orbitalUnipotentUpperRightBlock_apply (z : Fin r × Fin (n - j - 1) → 
   simp only [OrbitalUnipotentUpperRightBlock, toBlocks₁₂, of_apply, submatrix_apply, QL.nZ]
   have e1 : (eN h (.inl i)).val = i.val := rfl
   have e2 : (eN h (.inr b)).val = r + b.val := rfl
-  rw [if_neg (fun hh => by have := congrArg Fin.val hh; rw [e1, e2] at this; omega)]
+  rw [if_neg (fun hh => by omega)]
   by_cases hb : j + 1 ≤ r + b.val
   · rw [dif_pos ⟨by rw [e1]; exact i.isLt, by rw [e2]; exact hb⟩, dif_pos hb]
     congr 2 <;> simp [e1, e2]
@@ -89,7 +89,7 @@ theorem sub_A0 (X : Fin (j - r) × Fin r → Q.y.K) (yd : TYd n r j → Q.y.K) (
     simp only [toBlocks₁₂, of_apply, submatrix_apply, QL.uJ, Matrix.zero_apply]
     have e1 : (eN h (.inl i)).val = i.val := rfl
     have e2 : (eN h (.inr b)).val = r + b.val := rfl
-    rw [if_neg (fun hh => by have := congrArg Fin.val hh; rw [e1, e2] at this; omega)]
+    rw [if_neg (fun hh => by omega)]
     rw [dif_neg (fun hh => by rw [e1] at hh; omega), dif_neg (fun hh => by rw [e1] at hh; omega)]
     split_ifs <;> rfl
 
@@ -99,7 +99,6 @@ theorem submatrix_nZ_eq_fromBlocks (hrj : r ≤ j) (z : Fin r × Fin (n - j - 1)
   congr 1
   · ext i c
     simp only [toBlocks₁₁, of_apply, submatrix_apply, QL.nZ, one_apply]
-    have e1 : (eN h (.inl i)).val = i.val := rfl
     have e2 : (eN h (.inl c)).val = c.val := rfl
     by_cases hic : i = c
     · subst hic; simp
@@ -109,7 +108,7 @@ theorem submatrix_nZ_eq_fromBlocks (hrj : r ≤ j) (z : Fin r × Fin (n - j - 1)
     simp only [toBlocks₂₁, of_apply, submatrix_apply, QL.nZ, Matrix.zero_apply]
     have e1 : (eN h (.inr a)).val = r + a.val := rfl
     have e2 : (eN h (.inl c)).val = c.val := rfl
-    rw [if_neg (fun hh => by have := congrArg Fin.val hh; rw [e1, e2] at this; omega)]
+    rw [if_neg (fun hh => by omega)]
     rw [dif_neg (fun hh => by rw [e1] at hh; omega)]
   · ext a b
     simp only [toBlocks₂₂, of_apply, submatrix_apply, QL.nZ, one_apply]

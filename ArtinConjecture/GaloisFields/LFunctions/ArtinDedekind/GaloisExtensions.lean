@@ -36,7 +36,6 @@ theorem l_up (h : ArtinSatoTate.IsArtinLFunction ρ Λ) :
 theorem irred_down {G H : Type} [Group G] [Group H] (r : G →* H) (hr : Function.Surjective r) {V : Type}
     [AddCommGroup V] [Module ℂ V] (σ : Representation ℂ H V) (τ : Representation ℂ G V) (h : ∀ g, τ g = σ (r g))
     (hI : τ.IsIrreducible) : σ.IsIrreducible := by
-  have up : Subrepresentation σ → Subrepresentation τ := fun U => ⟨U.toSubmodule, fun g v hv => h g ▸ U.apply_mem_toSubmodule (r g) hv⟩
   refine { exists_pair_ne := ⟨⊥, ⊤, fun e => ?_⟩, eq_bot_or_eq_top := fun U => ?_ }
   · have e' : (⊥ : Subrepresentation τ) = ⊤ :=
       Subrepresentation.toSubmodule_injective (congrArg Subrepresentation.toSubmodule e :)

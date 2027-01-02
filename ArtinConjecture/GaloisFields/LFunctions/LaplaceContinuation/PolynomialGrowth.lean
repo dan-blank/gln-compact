@@ -8,7 +8,6 @@ open ArtinGalois.AW ArtinGalois.AW.Places ArtinGalois.AsaiFamilyMasses ArtinGalo
 
 theorem rpow_three_halves_le_sq_div_eight_add {t : ℝ} (ht : 0 ≤ t) : t ^ (3 / 2 : ℝ) ≤ t ^ 2 / 8 + 54 := by
   set s := Real.sqrt t
-  have hs : 0 ≤ s := Real.sqrt_nonneg t
   have ht' : t = s ^ 2 := (Real.sq_sqrt ht).symm
   have e : t ^ (3 / 2 : ℝ) = s ^ 3 := by
     rw [show s = t ^ (1 / 2 : ℝ) from Real.sqrt_eq_rpow t, ← Real.rpow_natCast, ← Real.rpow_mul ht]
@@ -63,7 +62,6 @@ theorem asaiContinuationGrowth_holds : ArtinGalois.AutomorphicHeckeAnalysis.Asai
   refine ⟨|Ag| + 1, |Kg| * |Kap| * (5 / 2) ^ |Ag| * (3 / 2), fun π hπ => ?_⟩
   obtain ⟨hgd, hgb, -⟩ := hG π hπ
   have hr' : (base T).rank (conjugateDualForm π) ≤ R := by rw [(hplacePrimeCompat π).2.1]; exact hπ
-  have hrr : (base T).rank (conjugateDualForm π) = (base T).rank π := (hplacePrimeCompat π).2.1
   obtain ⟨hex, Cas, hCas⟩ := hA.as k k' L K hS T gc hb Tw n 1 (conjugateDualForm π)
   set F := AsC (W0 T Tw n gc) 1 (conjugateDualForm π)
   have hF : IsAs (W0 T Tw n gc) 1 (conjugateDualForm π) F := by
@@ -74,7 +72,6 @@ theorem asaiContinuationGrowth_holds : ArtinGalois.AutomorphicHeckeAnalysis.Asai
     unfold th
     apply one_div_le_one_div_of_le (by positivity)
     have : ((base T).rank (conjugateDualForm π) : ℝ) ≤ R := by exact_mod_cast hr'
-    have h0 : (0 : ℝ) ≤ (base T).rank (conjugateDualForm π) := by positivity
     nlinarith
   have hth0 : 0 < th R := by unfold th; positivity
   have hth1 : th R ≤ 1 := by

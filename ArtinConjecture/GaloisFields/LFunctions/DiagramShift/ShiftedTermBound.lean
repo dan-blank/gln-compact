@@ -107,7 +107,6 @@ theorem shiftedTermBound_holds : ArtinGalois.MeanValueTheory.InactivePieceThirdR
   obtain ⟨⟨Ki, T₂, hKi, hline⟩, -⟩ := h2 B W h
   obtain ⟨Kk, hKk, hker⟩ := exists_norm_kc_le₂ hkc
   set J := ∫ t : ℝ, (1 + |t|) ^ (-(2 : ℝ))
-  have hJ : 0 ≤ J := integral_nonneg fun t => by positivity
   have hy := y_pos (c := c); have hty := y_eq (c := c); have hth := theta_le (c := c)
   have hNy : Ctot ≤ (W.N : ℝ) * (c.y / 2) := by
     have : 2 * Ctot / c.y ≤ W.N := (Nat.le_ceil _).trans (by exact_mod_cast le_of_max_le_right hWN)

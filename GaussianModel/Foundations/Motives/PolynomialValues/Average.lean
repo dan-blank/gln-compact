@@ -23,7 +23,6 @@ theorem small : δ ≤ 1 / 2 := by nlinarith [h.probe.small]
 theorem exists_thin (g) : ∃ θ : Nat.Primes → ℝ, (∀ p, 0 ≤ θ p) ∧ ∫ ω, θ ω.1 ∂loads D l ≤ δ ^ 2 * w ∧
     ∀ p z, 0 < l p → α g z * (Real.log p / p) ≤ θ p * l p := by
   have n := (h.avg g).1
-  have W : 0 ≤ ∑ p ∈ l.support, Real.log p / p := Finset.sum_nonneg fun p _ => (weight_pos p).le
   refine ⟨fun p => δ ^ 2 * w / (∑ p ∈ l.support, Real.log p / p) * (Real.log p / p) / l p, fun p => by have := n p; positivity, ?_, fun p z q => ?_⟩
   · rw [integral_loads n le_rfl (integrable_loads.2 fun _ _ => by dsimp only; exact integrable_const _)]
     simp only [integral_const, probReal_univ, one_smul]

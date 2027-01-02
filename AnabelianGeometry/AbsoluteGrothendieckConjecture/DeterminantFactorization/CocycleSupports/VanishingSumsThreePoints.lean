@@ -53,8 +53,6 @@ theorem apply_rootOfUnity_eq_zero_of_sum_eq_zero {n m : ℕ} (hn : 3 ≤ n) (E :
     (c : Fin n) {z : ℂ_[p]} (hz : z ^ p ^ m = 1) : E c z = 0 := by
   obtain ⟨e, hec, -⟩ := exists_fin_ne_ne_of_three_le hn c c
   obtain ⟨f, hfc, hfe⟩ := exists_fin_ne_ne_of_three_le hn c e
-  have hlinv : ∀ {w : ℂ_[p]}, w ^ p ^ m = 1 → w⁻¹ ^ p ^ m = 1 := fun hw => by
-    rw [inv_pow, hw, inv_one]
   have hlmul : ∀ {w w' : ℂ_[p]}, w ^ p ^ m = 1 → w' ^ p ^ m = 1 → (w * w') ^ p ^ m = 1 :=
     fun hw hw' => by rw [mul_pow, hw, hw', one_mul]
   have hec' : ∀ w, w ^ p ^ m = 1 → E e w = E c w := fun w hw => by

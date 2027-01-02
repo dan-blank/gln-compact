@@ -20,7 +20,6 @@ theorem mapDomain_divisor_le_divisor_reduction (H : IsReductionSetting k p C s u
   have hF : B.IsFunField Ω C.F := H.2.2.1.1
   have hΩ : IsAlgClosed Ω := H.2.1.2.2.1
   haveI := hΩ
-  have hdiv := (PadicSections.V.CBaseT_base Ω C.F hF).2.2.1
   intro m
   induction m using Nat.strong_induction_on with
   | _ m ih =>

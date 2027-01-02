@@ -323,7 +323,6 @@ theorem hasDerivAt_comp_line {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ 
 
 theorem InSiegelHalfSpace₂.eq_zero_of_fderiv_thetaVector_eq_smul (h : InSiegelHalfSpace₂ Ω) {z t : n → ℂ} {c : ℂ}
     (k : fderiv ℂ (hvec 2 Ω) z t = c • hvec 2 Ω z) : t = 0 := by
-  obtain ⟨P, hP⟩ := h.exists_equiv
   have an := analyticOnNhd_theta_univ h
   have dθ : Differentiable ℂ (theta Ω) := differentiableOn_univ.1 an.differentiableOn
   have dv : Differentiable ℂ (hvec 2 Ω) := differentiableOn_univ.1

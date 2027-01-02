@@ -217,9 +217,6 @@ theorem restrictedFiniteWeightBound_of (hRef : ArtinGalois.AutomorphicHeckeAnaly
       have hq1 : 0 ≤ OSp * (Cam + 1) := mul_nonneg hOSp0 (by linarith)
       have hq2 : 0 ≤ Op * (1 + OSp * (Cam + 1)) := mul_nonneg hOp0 (by linarith)
       have hu0 : 0 ≤ max (Ca r) 0 * max CS 1 ^ (Cam + 1) * Cy ^ (1 + OSp * (Cam + 1)) := by
-        have := Real.rpow_nonneg (show (0 : ℝ) ≤ max CS 1 by linarith [le_max_right CS 1]) (Cam + 1)
-        have := Real.rpow_nonneg hCy0.le (1 + OSp * (Cam + 1))
-        have := le_max_right (Ca r) 0
         positivity
       have huU : max (Ca r) 0 * max CS 1 ^ (Cam + 1) * Cy ^ (1 + OSp * (Cam + 1)) ≤
           Cam * max CS 1 ^ (Cam + 1) * Cy ^ (1 + OSp * (Cam + 1)) := by

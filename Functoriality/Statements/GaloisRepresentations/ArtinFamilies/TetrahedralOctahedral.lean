@@ -30,7 +30,6 @@ theorem twSym (k : CuspidalityInputs) {α β : Pl F → ℂ} (hc : IsCuspidalFam
     filter_upwards [hz] with v hv
     have h1 : α v ≠ 0 := fun e => hv (by simp [two, e])
     have h2 : β v ≠ 0 := fun e => hv (by simp [two, e])
-    have h3 : α v * β v ≠ 0 := mul_ne_zero h1 h2
     simp only [tw, Multiset.map_map, Function.comp_def, Pi.mul_apply, Pi.inv_apply]
     have : ∀ x : ℂ, α v * β v * ((α v * β v)⁻¹ * x) = x := fun x => by field_simp
     simp only [this, Multiset.map_id']

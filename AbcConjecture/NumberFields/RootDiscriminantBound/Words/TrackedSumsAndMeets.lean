@@ -25,7 +25,6 @@ private theorem markov_count {A : Host} {n : ℕ} {K : Ctx A n} (hK : K.Nums) {c
   have hD := hK.D₀_pos
   have hq := hK.pow_pos' 60
   have h9 := hK.mul_pow_le (i := 9) (j := 20) (by norm_num)
-  have h9' := (hK.pow_pos' 9).le
   have e1 : (K.Q : ℝ) ^ 20 * K.D₀ ≤ K.μ / (K.Q : ℝ) ^ 60 :=
     calc (K.Q : ℝ) ^ 20 * K.D₀ ≤ K.S.η * K.μ := hK.pow_mul_D₀_le
       _ ≤ 1 / (K.Q : ℝ) ^ 60 * K.μ := mul_le_mul_of_nonneg_right hK.tr.2 hK.mu_nonneg

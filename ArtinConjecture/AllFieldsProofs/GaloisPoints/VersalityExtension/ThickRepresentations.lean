@@ -18,7 +18,6 @@ theorem sigma_mem : sigma F k ∈ S.homs k := by
   exact ⟨fun g g' => by simp only [e, h.1, map_add], fun g hg => by rw [e, h.2 g hg, map_zero]⟩
 
 theorem isLocallyConstant_of_mem (h : ξ ∈ S.homs k) : IsLocallyConstant ξ := by
-  have h1 : ξ 1 = 0 := by simpa using h.1 1 1
   let f : F.G →* Multiplicative k := .mk' (fun g => .ofAdd (ξ g)) h.1
   refine (IsLocallyConstant.iff_eventually_eq _).2 fun x => ?_
   have op : IsOpen {y : F.G | S.toCl (x⁻¹ * y) ∈ (powMonoidHom (p ^ 1) : S.LevelClassGroup →* S.LevelClassGroup).range} :=

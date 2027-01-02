@@ -21,14 +21,12 @@ theorem contX {Z Zd aa bb G : ℂ → ℂ} {x T : ℝ}
   have xx : |x| ≤ Xr - 2 := by simp only [hXr]; linarith [le_max_right (max |a| |b|) |x|]
   have X0 : 0 < Xr := by linarith [abs_nonneg a]
   have xlt : x < Xr := by linarith [le_abs_self x]
-  have xlt2 : -Xr < -x := by linarith [le_abs_self x]
   set T1 := max T 0 + 1 with hT1
   set T2 := T1 + 1 with hT2
   have T10 : 0 ≤ T1 := by simp only [hT1]; linarith [le_max_right T 0]
   have T1T : T < T1 := by simp only [hT1]; linarith [le_max_left T 0]
   have ne : ∀ s : ℂ, T < |s.im| → aa s ≠ 0 := fun s hs => nz s hs.le
   set F : ℂ → ℂ := fun s => G s / aa s with hF
-  have oT : IsOpen {s : ℂ | T1 < |s.im|} := isOpen_lt continuous_const Complex.continuous_im.abs
   have dF : DifferentiableOn ℂ F {s : ℂ | T1 < |s.im|} :=
     hG.1.differentiableOn.div as.differentiableOn fun s hs => ne s (T1T.trans hs)
   obtain ⟨B, N, H1⟩ : ∃ (B : ℝ) (N : ℕ), ∀ s : ℂ, |s.re| = Xr → T2 ≤ |s.im| → ‖F s‖ ≤ B * (1 + |s.im|) ^ N := by
@@ -38,7 +36,6 @@ theorem contX {Z Zd aa bb G : ℂ → ℂ} {x T : ℝ}
     refine ⟨|C1| + |C2| * |C3|, N, fun s hs h2 => ?_⟩
     have hT' : T ≤ |s.im| := by simp only [hT2] at h2; linarith
     have n0 := ne s (by simp only [hT2] at h2; linarith)
-    have y0 := abs_nonneg s.im
     have o1 : 1 ≤ (1 + |s.im|) ^ N := one_le_pow₀ (by linarith)
     have o2 : |s.im| ^ N ≤ (1 + |s.im|) ^ N := by gcongr; linarith
     have q0 : 0 ≤ |C2| * |C3| := by positivity
@@ -69,12 +66,10 @@ theorem contX {Z Zd aa bb G : ℂ → ℂ} {x T : ℝ}
     have hb := abs_le.1 hs
     have b5 : ‖(aa s)⁻¹‖ ≤ K2 * Real.exp (K2 * s.im ^ 2) := by
       refine bd_sq (abs_nonneg _) ((c5 s hb.1 hb.2 hT').trans ?_)
-      have y0 := abs_nonneg s.im
       have e1 : Real.exp (C5 * |s.im|) ≤ Real.exp (|C5| * |s.im|) := Real.exp_le_exp.2 (by gcongr; exact le_abs_self C5)
       calc C5 * Real.exp (C5 * |s.im|) ≤ |C5| * Real.exp (C5 * |s.im|) := by gcongr; exact le_abs_self C5
         _ ≤ _ := by gcongr
     have b4 : ‖G s‖ ≤ |C4| * Real.exp (|C4| * s.im ^ 2) := (c4 s hs).trans (by
-      have y2 := sq_nonneg s.im
       have e1 : Real.exp (C4 * s.im ^ 2) ≤ Real.exp (|C4| * s.im ^ 2) := Real.exp_le_exp.2 (by gcongr; exact le_abs_self C4)
       calc C4 * Real.exp (C4 * s.im ^ 2) ≤ |C4| * Real.exp (C4 * s.im ^ 2) := by gcongr; exact le_abs_self C4
         _ ≤ _ := by gcongr)
@@ -82,7 +77,6 @@ theorem contX {Z Zd aa bb G : ℂ → ℂ} {x T : ℝ}
     rw [div_eq_mul_inv, norm_mul]
     exact mul_exp_sq (abs_nonneg _) (by positivity) (norm_nonneg _) (norm_nonneg _) b4 b5
   have im_abs : ∀ s : ℂ, T2 ≤ s.im → |s.im| = s.im := fun s h => abs_of_nonneg (by simp only [hT2] at h; linarith)
-  have T2p : 0 < T2 := by simp only [hT2]; linarith
   obtain ⟨B1, P1⟩ := phragmenLindelof_half_strip_polynomial (F := F) (T := T2) (T' := T1) (C := C) (B := B) (N := N) X0 T10 (by simp only [hT2]; linarith)
     (dF.mono fun s hs => by
       have : T1 < s.im := hs
@@ -108,7 +102,6 @@ theorem contX {Z Zd aa bb G : ℂ → ℂ} {x T : ℝ}
   have hr : |s.re| ≤ Xr := (abs_le_max_abs_abs h1 h2).trans (by
     have : max |a| |b| ≤ Xr - 2 := max_le xa xb
     linarith)
-  have y0 := abs_nonneg s.im
   have h : T2 ≤ |s.im| := by simp only [hT2, hT1]; linarith
   have fin : ∀ B' : ℝ, |B'| ≤ |B1| + |B2| → ‖F s‖ ≤ B' * (1 + Xr + |s.im|) ^ N →
       ‖F s‖ ≤ ((|B1| + |B2|) * (1 + Xr) ^ N) * (1 + |s.im|) ^ N := fun B' hB h => by

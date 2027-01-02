@@ -117,8 +117,6 @@ lemma theta_p (Φ₀ : Mx m 𝕜 → ℂ) (A₁ A₂ : 𝕜 → ℂ) (ρ : (Fin 
     have hev : (fun M : Mx (m + 1) 𝕜 => if (LowerLeftBlock₅ M).det = 0 then 0 else A₁ (ak M) * Φ₀ (LowerLeftBlock₅ M) * A₂ (LowerLeftBlock₅ M).det * ρ (xk M)) =ᶠ[𝓝 p] fun _ => 0 := by
       filter_upwards [(isOpen_lt continuous_const c1).mem_nhds (show δ / 2 < ‖w ⬝ᵥ ck p‖ by rw [← hδ]; linarith),
         (isOpen_lt c2 continuous_const).mem_nhds (show (∑ b, ‖(w ᵥ* LowerLeftBlock₅ p) b‖) * R' < δ / 2 by rw [hw]; simp; exact hδ0)] with q hq1 hq2
-      have hq1' : δ / 2 < ‖w ⬝ᵥ ck q‖ := hq1
-      have hq2' : (∑ b, ‖(w ᵥ* LowerLeftBlock₅ q) b‖) * R' < δ / 2 := hq2
       by_cases hq : (LowerLeftBlock₅ q).det = 0
       · rw [if_pos hq]
       · rw [if_neg hq]

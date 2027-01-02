@@ -151,7 +151,6 @@ theorem exists_fibre (P : Step C 𝔯 n M) (𝔡 : Disc C 𝔯 𝔒) {A : Type} 
           (e j).hom ≫ P.op (g.comp 𝔡.f) (𝒜 j) (fun i => (T i).push (stageAugmentation C 𝔯 i) _)) ∧
       ∀ j l (le : 𝒜 l ≤ 𝒜 j), (ArtinAllFields.OperatorCalculus.tens (g.comp MvPowerSeries.constantCoeff)).cx.map (discFibreRestriction P 𝔡 le) ≫ (e l).hom =
           (e j).hom ≫ P.res (g.comp 𝔡.f) (𝒜 j) (𝒜 l) le := by
-  let Rg : StageIndex₂ → Type := fun i => 𝔯.Grp (ClassGroupModTorsion C.S) i.1
   let δ₀ (i : StageIndex₂) := C.D.stageCharacter₂ (𝔡.w.datum P.y) i
   let good (i : StageIndex₂) : Prop := ∀ k a, C.D.stageCharacter₂ P.y i k a = stageAugmentation C 𝔯 i (δ₀ i k a)
   let δ₁ (i : StageIndex₂) (k : Fin (n + 1)) : (Af C.D.K)ˣ →* (𝔯.R i.1)ˣ :=

@@ -30,8 +30,7 @@ lemma monotone_bQ_and_lt_rank (v : Pl c.L) (h : ∃ i, d.w i = v) : Monotone (d.
   split_ifs with e
   · exact ⟨fun _ _ _ => le_rfl, fun i => by have := i.2; simp; omega⟩
   · refine ⟨fun i j hij => ?_, fun i => ?_⟩
-    · have := Fin.le_def.1 hij
-      simp only [b2]; split_ifs <;> omega
+    · simp only [b2]; split_ifs <;> omega
     · have := i.2
       simp only [b2]; split_ifs <;> omega
 lemma ℓ_spec (v : Pl c.L) (h : ∃ i, d.w i = v) :

@@ -779,7 +779,6 @@ theorem qf_unitary_mul (k x : GC N) (hk : k.valᴴ * k.val = 1) : qf (k * x) = q
   have e : (k⁻¹).val = k.valᴴ := by
     have := congrArg (· * (k⁻¹).val) hk
     simpa [Matrix.mul_assoc, val_inv] using this.symm
-  have h2 : k.val * k.valᴴ = 1 := by rw [← e, val_inv]
   have a : ((k * x).val * (k * x).valᴴ).trace = (x.val * x.valᴴ).trace := by
     rw [Units.val_mul, conjTranspose_mul, Matrix.mul_assoc, Matrix.trace_mul_comm, Matrix.mul_assoc, Matrix.mul_assoc, hk, Matrix.mul_one]
   have b : (((k * x)⁻¹).valᴴ * ((k * x)⁻¹).val).trace = ((x⁻¹).valᴴ * (x⁻¹).val).trace := by
@@ -889,7 +888,6 @@ theorem abs_qfSecondLeftDeriv_le (Y : M N) (x : GC N) : |qfSecondLeftDeriv Y x| 
   have a := tr_le ((Y + Y) * Y + Y * (Y + Y)) (x.val * x.valᴴ)
   have b := tr_le ((Y + Y) * Y + Y * (Y + Y)) (wv x * (wv x)ᴴ)
   have c := abs_add_le (((Y + Y) * Y + Y * (Y + Y)) * (x.val * x.valᴴ)).trace.re (((Y + Y) * Y + Y * (Y + Y)) * (wv x * (wv x)ᴴ)).trace.re
-  have n0 := fn_nn ((Y + Y) * Y + Y * (Y + Y))
   have n1 := fn_nn (x.val * x.valᴴ)
   have n2 := fn_nn (wv x * (wv x)ᴴ)
   calc _ ≤ _ := c
@@ -982,7 +980,6 @@ theorem cover (N : ℕ) : ∃ (t : Finset (M N)) (s₁ : ℝ), 0 < s₁ ∧ s₁
     ∀ y, qf y ≤ s ^ 2 → ∃ Z ∈ t, qf ((g Z)⁻¹ * y) ≤ (s / 2) ^ 2 := by
   set B : ℝ := 2 * N + 1 with hBd
   have hB : 1 ≤ B := by have : (0 : ℝ) ≤ N := Nat.cast_nonneg N; linarith
-  have hB0 : 0 < B := by linarith
   have hB3 : 1 ≤ B ^ 3 := one_le_pow₀ hB
   obtain ⟨t, ht, hcov⟩ := net (n := N) B (1 / (8 * B)) (by positivity)
   refine ⟨t, 1 / (2 * B ^ 3), by positivity, ?_, fun s hs hs1 => ?_⟩
@@ -990,7 +987,6 @@ theorem cover (N : ℕ) : ∃ (t : Finset (M N)) (s₁ : ℝ), 0 < s₁ ∧ s₁
   have hsB : s * B ^ 3 ≤ 1 / 2 := by
     rw [le_div_iff₀ (by positivity)] at hs1
     linarith
-  have hs1' : s ≤ 1 := by nlinarith
   have hsB1 : s * B ≤ 1 / 2 := by
     have : B ≤ B ^ 3 := by nlinarith [sq_nonneg B, mul_nonneg (sub_nonneg.2 hB) (sub_nonneg.2 hB)]
     exact (mul_le_mul_of_nonneg_left this hs.le).trans hsB
@@ -1442,8 +1438,6 @@ theorem laplacianBumpL1Bound_holds : ∀ N, LaplacianBumpL1Bound N := by
   obtain ⟨B, B0, hB⟩ := QuadraticBumpIntegrability.bdAll w
   set n : ℝ := (Fintype.card (ιP N) : ℝ) with hn
   set c : ℝ := (Fintype.card (CochainIndex N δ) : ℝ) with hc
-  have n0 : 0 ≤ n := Nat.cast_nonneg _
-  have c0 : 0 ≤ c := Nat.cast_nonneg _
   refine ⟨c * c * (B * (1 + 2 * n * C)) + 1, by positivity, fun s φ hs hs1 bk pos one sup d1 d2 => ?_⟩
   have e := fun P Q => QuadraticBumpIntegrability.integral_norm_kernelLaplacian_entry_le w μ B0 hB hs hs1 bk pos one sup d1 d2 P Q
   have h2 : 0 < s ^ 2 := by positivity
@@ -1467,7 +1461,6 @@ theorem laplacianBumpL1Bound_holds : ∀ N, LaplacianBumpL1Bound N := by
   have f : (c * c * (B * (1 + 2 * n * C)) + 1) / s ^ 2 = c * c * B * ((1 + 2 * n * C) * (1 / s ^ 2)) + 1 / s ^ 2 := by ring
   have g : c * c * (B * (1 + n * (C / s ^ 2) + n * (C / s))) = c * c * B * (1 + n * (C / s ^ 2) + n * (C / s)) := by ring
   rw [f, g]
-  have : 0 < 1 / s ^ 2 := by positivity
   linarith
 end TwistedTraceFormula.ChainKernelAnalysis
 end

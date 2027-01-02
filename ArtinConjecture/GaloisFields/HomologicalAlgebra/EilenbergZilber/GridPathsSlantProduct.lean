@@ -164,7 +164,6 @@ theorem nf_eq : ∀ (n i j : ℕ) (P : Fin (n + 1) → Fin (i + 1) × Fin (j + 1
         rw [numFstSteps_consFstStep, ih i j Q (by omega) ((isGridPath_consFstStep Q).1 hP)]
     · rcases j with _ | j
       · have := (first_step hP).2 hf 0
-        have := (P (Fin.succ 0)).2.isLt
         omega
       · obtain ⟨Q, rfl⟩ := exists_consSndStep_eq hP hf
         have hQ := (isGridPath_consSndStep Q).1 hP
@@ -251,7 +250,6 @@ theorem gridSlant_eq : ∀ (n i j : ℕ) (c : List (V × V') → A) (τ : Fin (i
         · intro P hP
           simp [gridPaths] at hP
           have := (first_step hP.1).2 hP.2 0
-          have := (P (Fin.succ 0)).2.isLt
           omega
       · rw [sum_second (by omega), ih i j _ _ _ (by omega)]
         rfl

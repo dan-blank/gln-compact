@@ -102,8 +102,7 @@ theorem adds_layer (h : IsSubbundlePair X' X) (h' : IsSubbundlePair Q' Q) (i : I
     Adds X' X Q' Q (Q'.pow ι ⊔ X' ⊓ Q.pow ι) (Q'.pow ι ⊔ X ⊓ Q.pow ι) := by
   obtain ⟨S, o, o'⟩ := i
   have o1 := (On S).map (f := .fst) o; have o2 := (On S).map (f := .snd) o
-  have o3 := (On Sᶜ).map (f := .fst) o'; have o4 := (On Sᶜ).map (f := .snd) o'
-  simp only [map_fst_prod, map_snd_prod] at o1 o2 o3 o4
+  simp only [map_fst_prod, map_snd_prod] at o1 o2
   have p := adds_pow h h' ⟨S, o, o'⟩
   have p1 := adds_pow (isSubbundlePair_top h.1) h' ⟨S, by in_class, o'⟩
   have p2 := adds_pow (isSubbundlePair_top h.2) h' ⟨S, by in_class, o'⟩

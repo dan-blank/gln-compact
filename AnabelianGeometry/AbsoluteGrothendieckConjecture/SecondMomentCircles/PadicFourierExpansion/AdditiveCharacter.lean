@@ -158,7 +158,6 @@ theorem d_e_neg (he : IsAddCharWithIntegerKernel p e) (x : ℚ_[p]) : e (-x) = (
   (inv_eq_of_mul_eq_one_right (d_e_mul_neg he x)).symm
 
 theorem d_e_norm (he : IsAddCharWithIntegerKernel p e) (x : ℚ_[p]) : ‖e x‖ = 1 := by
-  have hp : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   obtain ⟨k, hk⟩ : ∃ k : ℕ, ‖((p ^ k : ℕ) : ℚ_[p]) * x‖ ≤ 1 := by
     by_cases hx : x = 0
     · exact ⟨0, by simp [hx]⟩

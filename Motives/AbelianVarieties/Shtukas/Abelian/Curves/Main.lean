@@ -127,7 +127,6 @@ theorem HasCurves.toTheta (h : X.HasCurves) (B : X.Basic) (A : X.Arithmetic) (hg
     refine ⟨⟨y, hy⟩, small.trans le, ⟨prime l, by omega, fun i => (c i).2.1⟩, ⟨prime l, by omega, fun i => (c i).1⟩, fun i => ?_⟩
     refine ((v.abs.map_sub _ _).trans_le (c i).2.2).trans ?_
     rw [Real.rpow_def_of_pos (by exact_mod_cast (prime l).pos), mul_comm, neg_mul]
-    have := Real.log_natCast_nonneg v.p
     gcongr
 
 end Family

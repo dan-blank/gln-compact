@@ -107,7 +107,6 @@ theorem mean (d : IsPowerInCellRange (c := c) (n₁ * c.μ')) {C₁ : ℕ} {s : 
     have := Real.log_le_log (Nat.cast_pos.2 (by omega)) (Nat.cast_le.2 m.2)
     rw [Nat.cast_pow, Real.log_pow, Nat.cast_mul (c.sc 4 j), Real.log_mul (by positivity) (by positivity), Nat.cast_pow, Real.log_pow, Nat.cast_mul, Nat.cast_two] at this
     rw [v.1, ← mul_div_assoc, ← add_div, ← mul_div_assoc, mul_div_assoc (card c.σU : ℝ)]
-    have := Real.log_natCast_nonneg (c.Q j)
     unfold Rc.lg; gcongr
   have sv : ∀ a, Sm c (ResidueVector₄ c n₁ a) := fun a => ⟨card c.σU * (2 * k * s) + 1, by
     filter_upwards [va (n₁ := n₁) p a, b a, lim.eventually (gt_mem_nhds (lt_add_one _)), (Ca.ut c.toRc).pos] with j v b o o'

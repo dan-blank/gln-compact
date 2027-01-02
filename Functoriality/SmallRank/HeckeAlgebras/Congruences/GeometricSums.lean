@@ -88,7 +88,6 @@ theorem shortSum : ShortSum := by
   rw [card_erase_of_mem hj₀, nsmul_eq_mul, Nat.cast_sub hpos] at hs
   have l1 : (s.card : ℤ) < t₁ := by exact_mod_cast lt_of_lt_of_le hlt (min_le_left _ _)
   have l2 : (s.card : ℤ) < t₂ := by exact_mod_cast lt_of_lt_of_le hlt (min_le_right _ _)
-  have l0 : (0 : ℤ) < s.card := by exact_mod_cast hpos
   rcases max_choice (t₁ : ℤ) t₂ with h | h <;> rw [h] at hM <;> push_cast at hs <;> nlinarith
 
 end CellEstimates.HeckeCongruences

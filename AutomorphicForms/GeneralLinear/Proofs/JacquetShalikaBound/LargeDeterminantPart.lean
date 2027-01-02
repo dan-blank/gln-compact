@@ -40,7 +40,6 @@ theorem ga [AdeleTopologyProperties k] (hb : AdeleComponentProperties k) (hn : 0
   obtain ⟨R₀, hR₀⟩ := hF.cpt.isCompact.exists_bound_of_continuousOn (f := fun x => x) continuousOn_id
   have hFm0 : 0 ≤ Fm := (norm_nonneg _).trans (hFm 0)
   set R := max R₀ 0 with hR
-  have hR0 : 0 ≤ R := le_max_right _ _
   have hP : 0 ≤ (1 + n * (R * C)) ^ N := by positivity
   refine ⟨K₀ * (Fm * (1 + n * (R * C)) ^ N), fun y t o hy ho => ?_⟩
   rw [prod_split hn]

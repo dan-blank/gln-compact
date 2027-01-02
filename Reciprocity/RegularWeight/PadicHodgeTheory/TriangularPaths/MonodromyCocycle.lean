@@ -416,7 +416,6 @@ theorem sum_range_ite_sub_telescope (R : ℕ → ℚ) (d N : ℕ) :
 theorem exists_jordan_block_sizes_rank_formula (n : ℕ) (J : Matrix (Fin n) (Fin n) ℤ) (hJ : J ^ n = 0) :
     ∃ ty : Fin (2 * n) → ℕ, (∀ i, 1 ≤ ty i) ∧
       ∀ d : ℕ, (2 * rkJ J d : ℚ) = ∑ i, ((ty i - d : ℕ) : ℚ) / ty i := by
-  set f := (J.map (Int.castRingHom ℚ)).mulVecLin with hf
   have r0 : rkJ J 0 = n := by simp [rkJ, Matrix.rank_one]
   have rz : ∀ d, n ≤ d → rkJ J d = 0 := by
     intro d hd

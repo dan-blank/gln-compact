@@ -832,7 +832,6 @@ theorem pglDescent_of_levelDescent (hAct : ArithmeticGroupCohomology.ActMk) (hLG
   · have := (hF l F S (MvPolynomial I S) (iwahoriLevel hc) aZ Λ j hl hLrg (isLevel_prodSubgroupPGL_iwahoriLevelOn hSm.1 hJw) hfinΛ
       ⟨r, fun y => by rw [nsmul_eq_mul]; push_cast; rw [hr, zero_mul]⟩).2 hj
     exact Subsingleton.elim _ _
-  have hj' : j ≤ 3 * Fintype.card (AutomorphicRepresentationsGL.CP F) := not_lt.1 hj
   obtain ⟨aJ, aw, eJ, hw, hchain⟩ := chain (ϖ := ϖ) hAct hLD hLI hc' hl hr' hle hle₁ hSm hSm₁ hI₁ hJJ (rationalToAdelicPGL F)
   obtain ⟨β, hβ, hβt⟩ := compare hSM (rationalToAdelicPGL F) aZ aw hopZ hw p hp j
   let v : I → Λ' := fun w => rr S Λ Λ' (a w)

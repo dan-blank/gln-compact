@@ -89,7 +89,6 @@ theorem main : GodementJacquet.AdicCompletionProperMeasure → WhittakerRays.St_
   have hPaS : Par c S a := fun u hu => hPa u fun h => hu (hTS h)
   have hPb : ∀ i, Par (W.f i) S fun u => b u i := fun i u hu => (hb u fun h => hu (hTS h)).1 i
   choose Hi ui hdi hEi using fun i => hpair k c (W.f i) S a (fun u => b u i) hPaS (hPb i)
-  have hopen : IsOpen {s : ℂ | 0 < s.re} := isOpen_lt continuous_const Complex.continuous_re
   refine ⟨S, hS₁, fun s => if 0 < s.re then ∏ i, Hi i s else 0, ∏ i, (Polynomial.X - Polynomial.C (1 + ui i * I)), hTS, ?_, ?_, ?_⟩
   · refine (DifferentiableOn.finset_prod (u := Finset.univ) (f := fun i s => Hi i s) fun i _ => hdi i).congr fun s hs => ?_
     have hs' : 0 < s.re := hs

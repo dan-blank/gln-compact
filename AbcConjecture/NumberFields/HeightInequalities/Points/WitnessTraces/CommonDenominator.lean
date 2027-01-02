@@ -59,7 +59,6 @@ theorem norm_le_of_root {n : ℕ} (z : ℂ) (c : Fin n → ℂ) {M : ℝ} (hM : 
         · simp
       rw [hsplit]
       have hrM : 2 * M ≤ r := hlt.le
-      have hr0 : 0 ≤ r := norm_nonneg _
       have hMm : 0 ≤ M ^ m := pow_nonneg hM.le _
       have hrm : M ^ m ≤ r ^ m := pow_le_pow_left₀ hM.le (by linarith) m
       calc M * (∑ k ∈ Finset.range m, M ^ (m - k) * r ^ k + r ^ m) ≤ M * (r ^ m - M ^ m + r ^ m) :=

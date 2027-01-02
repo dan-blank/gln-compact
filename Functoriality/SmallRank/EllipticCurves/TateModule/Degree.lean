@@ -122,7 +122,6 @@ theorem deg (hP : T.PointMapAdditive) (hL : T.LocalParallelogramLaw) (hR : T.Red
   · intro φ hφ
     refine ⟨(posLog_valuation_xCoord_support_finite D φ).subset fun i hi h => ?_, fun i => ⟨?_, fun h => ?_⟩⟩
     · have := two_le_posLog_valuation_xCoord D hΔ i ((ev_zero_iff D hR hΔ i hφ).1 hi)
-      have h' : lg D φ i = 0 := h
       omega
     · exact (ev_zero_iff D hR hΔ i hφ).trans (two_le_lg_iff_one_lt_valuation_xc D hΔ i φ).symm
     · exact max_eq_left (not_lt.1 (mt (ev_zero_iff D hR hΔ i hφ).2 h))

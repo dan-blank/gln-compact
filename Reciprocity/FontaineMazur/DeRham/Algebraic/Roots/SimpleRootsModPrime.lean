@@ -91,7 +91,6 @@ theorem exists_residues {t : Finset ℤ[X]} (large : 10 ^ 5 ≤ H) (pos : 0 < D)
   obtain ⟨i, lower, upper, self⟩ : ∃ i, H ≤ 2 ^ i ∧ 2 ^ i ≤ H ^ 2 ∧ i ≤ H :=
     ⟨Nat.log 2 H + 1, (Nat.lt_pow_succ_log_self one_lt_two H).le,
       by have := Nat.pow_log_le_self 2 (x := H) (by omega); rw [pow_succ]; nlinarith, Nat.log_lt_self 2 (by omega)⟩
-  have one : 1 ≤ H := by omega
   have room {k} (hk : k ≤ 6) : 10 ^ 5 * H ^ k ≤ 2 ^ (7 * i) := by
     rw [pow_mul']; grw [large, hk, ← lower, ← pow_succ']
   let other (f g : ℤ[X]) := if f = g then derivative f else g
@@ -106,7 +105,6 @@ theorem exists_residues {t : Finset ℤ[X]} (large : 10 ^ 5 ≤ H) (pos : 0 < D)
     · exact mt (distinct f hf g hg) eq
     · exact polyBox_mono (derivative_mem_polyBox box) (by omega)
     · exact polyBox_mono (h g hg).2.2 (by omega)
-  have sq : H ≤ H ^ 2 := Nat.le_self_pow two_ne_zero _
   obtain ⟨l, hl, prime, good, many⟩ := exists_common_prime (j := 7 * i)
     (by have := (Nat.pow_le_pow_iff_right one_lt_two (n := 15) (m := i)).1 (by omega); omega) pos
     (le_trans (b := 2 * H ^ 2 * (3 * H ^ 2)) (by gcongr; nlinarith) (by linarith [room (k := 4) (by omega), (H ^ 4).zero_le]))

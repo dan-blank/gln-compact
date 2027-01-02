@@ -43,7 +43,6 @@ def term (hJ : IsCompactOpenSubgroupAt T J) (sub : J' ≤ J) (W : Rep.{0} A J) (
     (g : GA K M) (q : J ⧸ J'.subgroupOf J) : W :=
   Quotient.liftOn' q (fun j => W.ρ j (f.1 (g * (j : GA K M)))) fun a b hab => by
     rw [QuotientGroup.leftRel_apply, Subgroup.mem_subgroupOf] at hab
-    have e : ∀ v, W.ρ (Subgroup.inclusion sub ⟨_, hab⟩) v = W.ρ (a⁻¹ * b) v := fun _ => rfl
     have h := f.2.1 ⟨((a⁻¹ * b : J) : GA K M), ⟨_, hab⟩, 1⟩ ⟨hJ.at_ _ (a⁻¹ * b).2, rfl⟩ (g * (a : GA K M))
     simp only [one_smul] at h
     change W.ρ (a⁻¹ * b) (f.1 _) = f.1 _ at h

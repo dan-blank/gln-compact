@@ -443,7 +443,6 @@ theorem exists_unitary_mul_upperTriangular_iwasawa (g : GL (Fin n) 𝕜) :
     obtain ⟨a, b⟩ := RCLike.pos_iff.1 (hd i)
     have e : LDL.diagEntries hG i = (RCLike.re (LDL.diagEntries hG i) : ℝ) := RCLike.ext (by simp) (by rw [b, RCLike.ofReal_im])
     have h2 := Real.mul_self_sqrt a.le
-    have h3 := Real.sqrt_pos.2 a
     rw [Pi.star_apply, RCLike.star_def, RCLike.conj_ofReal]
     conv_lhs => enter [2, 1]; rw [e]
     rw [← RCLike.ofReal_mul, ← RCLike.ofReal_mul, ← RCLike.ofReal_one]

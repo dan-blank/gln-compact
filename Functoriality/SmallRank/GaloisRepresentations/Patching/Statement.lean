@@ -272,7 +272,6 @@ theorem galoisRepExistenceOverGoodFields_of_quadraticStep (hP : QuadraticPatchin
   have hf : 0 < Module.finrank ℚ k := Module.finrank_pos
   refine exists_rep_attached_outside_nonspherical hP hQ hB hL hD (hc (2 * N + 8)) ι E₀ N P hN hG ?_ hRA hS
   have h1 : 2 * N + 8 < 2 ^ (2 * N + 8) := Nat.lt_two_pow_self
-  have h2 : 2 ^ (2 * N + 8) ≤ 2 ^ (2 * N + 8 + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
   calc 2 * N + 8 ≤ 2 ^ (2 * N + 8 + 1) * 1 := by omega
     _ ≤ _ := Nat.mul_le_mul_left _ hf
 theorem galW (hP : QuadraticPatching) (hQ : QuadraticStepExistence) (hB : RamifiedCuspidalBaseChange) (hL : PlaceSplittingProperties) (hD : ConjugateSelfDualPolarisation) (hGG : GaloisRepExistenceOverGoodFields) : WeakGaloisRepresentationsOfCuspForms := by

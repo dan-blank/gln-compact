@@ -234,13 +234,11 @@ theorem Tw.twisted_orbit_proper_of_norm_eq {γ : G} (hγ : R γ) {δ : G'} (h1 :
 theorem Tw.tp : TwistedCentraliserProperties j θ 2 R := by
   refine ⟨W.ce, fun γ hγ δ h1 h2 => ?_⟩
   rw [nrm2] at h2
-  have mem := fun {a : G'} (h : Commute a (j γ)) => (Subgroup.mem_centralizer_singleton_iff.2 h.eq : a ∈ ElementCentralizer (j γ))
   refine ⟨W.twisted_orbit_proper_of_norm_eq hγ h1 h2, fun t ht => ?_, fun δ' h1' h2' => ?_⟩
   · have : Commute (j t) (j γ) := (Subgroup.mem_centralizer_singleton_iff.1 ht : t * γ = γ * t) |> fun e =>
       (show Commute t γ from e).map j
     exact W.cm' γ hγ _ _ h1 this
   · rw [nrm2] at h2'
-    have cd := W.cm' γ hγ _ _ h1 h1'
     have c1 := W.θT h1
     have c2 := W.θT h1'
     have s1 : Commute (δ⁻¹ * δ') (j γ) := (h1.inv_left).mul_left h1'
@@ -735,7 +733,6 @@ theorem pow_bd {p q a : A} (h1 : p * q = 1) (h2 : q * p = 1) {ε : ℝ} (ha : �
       calc _ = p * a ^ k * (q * p) * a * q := by simp only [mul_assoc]
         _ = _ := by rw [h2, mul_one]; simp only [mul_assoc]
   rw [e]
-  have e0 : 0 ≤ ε := (norm_nonneg _).trans ha
   calc _ ≤ ‖p‖ * ‖a ^ k‖ * ‖q‖ := (norm_mul_le _ _).trans (by gcongr; exact norm_mul_le _ _)
     _ ≤ ‖p‖ * ((1 + ‖(1 : A)‖) * ε ^ k) * ‖q‖ := by
       gcongr

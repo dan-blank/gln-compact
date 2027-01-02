@@ -58,7 +58,6 @@ theorem _root_.LocalLiftingRing.funFam (a : Alg) : T.FunFam := by
       · exact (mul_le_of_le_one_left (norm_nonneg _) (i1 _ _)).trans (ht.2 x)
       · exact (mul_le_of_le_one_right (norm_nonneg _) (i1 _ _)).trans (hs.2 x)
   let d := max (max b 0) (c x₀)
-  have d0 : 0 ≤ d := (le_max_right _ _).trans (le_max_left _ _)
   have d1 : d < 1 := max_lt (max_lt b1 one_pos) (c1 _)
   have m1 : ∀ x, ∀ s ∈ maximalIdeal R.R, ‖pt x s‖ ≤ d := fun x s hs => by
     refine le_of_pow (a := max (c x) 0) (max_lt (c1 x) one_pos) (le_max_right _ _) fun N => ?_

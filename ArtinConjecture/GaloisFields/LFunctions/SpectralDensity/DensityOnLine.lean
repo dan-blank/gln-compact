@@ -41,7 +41,6 @@ theorem g_gam (ρ : B.Form) (γ : ℂ → ℂ) (θ M' : ℝ) (hθ : 0 < θ) (hθ
     have ho : IsOpen {u : ℂ | -2 < u.re ∧ u.re < -1 / 2} := (isOpen_lt continuous_const Complex.continuous_re).inter
       (isOpen_lt Complex.continuous_re continuous_const)
     refine Filter.eventuallyEq_of_mem (ho.mem_nhds (by norm_num)) fun u hu => ?_
-    have hu0 : u ≠ 0 := fun h0 => by have := hu.2; rw [h0] at this; norm_num at this
     have hA := hAs.2 (-u) (by simp; linarith [hu.2])
     simp only [h]
     rw [hg u hu.1 hu.2, hA]

@@ -714,8 +714,6 @@ theorem reps (hL : IsLev Jl) (hL' : IsLev Jl') (hJ : ∀ w, Jl' w ≤ Jl w) (hl 
   have := glob_fin hL hL' hJ hl
   obtain ⟨S, hS⟩ := RightCosetRepresentatives.isRep_ex (levelAwayFromPrime l Jl) (levelAwayFromPrime l Jl') (levelAwayFromPrime_le hJ)
   set T := (t_fin hL hL' hJ).toFinset with hT
-  have hTo : ∀ w ∈ T, w ∉ UnitaryTraceFormula.ovP L l := fun w hw ho => by
-    rw [Set.Finite.mem_toFinset] at hw; exact hw (hl w ho)
   let φ : GLa L m → GLa L m := fun g => (T.toList.map fun w => localToAdelicGL w (localComponentGL w g)).prod
   have hφ : ∀ g u, localComponentGL u (φ g) = if u ∈ T then localComponentGL u g else 1 := fun g u => by
     rw [cmp_prod (fun w => localComponentGL w g) u _ T.nodup_toList]; exact if_congr Finset.mem_toList rfl rfl

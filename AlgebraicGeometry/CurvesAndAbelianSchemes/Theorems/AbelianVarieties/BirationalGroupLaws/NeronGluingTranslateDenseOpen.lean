@@ -106,8 +106,6 @@ theorem exists_sup_extension {B Z S : Scheme.{u}} [IsReduced B] (p : B ⟶ S) (s
       B.homOfLE (le_sup_right : D₂ ≤ D₁ ⊔ D₂) ≫ M = M₂ ∧ M ≫ s = (D₁ ⊔ D₂).ι ≫ p := by
   set E : B.Opens := D₁ ⊔ D₂ with hE
   let V : Bool → (E : Scheme.{u}).Opens := fun b => bif b then E.ι ⁻¹ᵁ D₁ else E.ι ⁻¹ᵁ D₂
-  have hVt : V true = E.ι ⁻¹ᵁ D₁ := rfl
-  have hVf : V false = E.ι ⁻¹ᵁ D₂ := rfl
   have hV : IsOpenCover V := by
     rw [IsOpenCover, eq_top_iff]
     rintro ⟨x, hx⟩ -

@@ -83,7 +83,6 @@ lemma abs_bd {T I J' : Type} [Fintype T] [Fintype I] [Fintype J'] (c : ℂ) (s d
     refine Finset.sum_le_sum fun j _ => ?_
     rw [norm_mul, norm_mul, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul]
     exact mul_le_mul_of_nonneg_right (mul_le_mul (hA τ i) (hB τ j) (norm_nonneg _) h1) (norm_nonneg _)
-  have hG0 : 0 ≤ ∑ i, ∑ j, ‖G τ i j‖ := by positivity
   calc ‖s τ‖ * ‖dl τ‖ * ‖∑ i, ∑ j, A τ i * B τ j * ((-1) ^ e * G τ i j)‖
       ≤ 1 * BL * (Bα * Bβ * ∑ i, ∑ j, ‖G τ i j‖) :=
         mul_le_mul (mul_le_mul (hs τ) (hdl τ) (norm_nonneg _) zero_le_one) hsum (norm_nonneg _)

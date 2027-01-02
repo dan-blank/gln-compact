@@ -74,8 +74,6 @@ theorem core_apart {S : D.K.Lev} {𝔶 : Ideal (𝒰 O D.K (2 * D.b))} (U : IsUn
   have c₀ := s₀.isCompleteNoetherianLocal_quotient₄
   let f := Ideal.Quotient.mkₐ O ((FlaggedLoci.𝔡 D.K).loc O (2 * D.b))
   have lf : IsLocalHom f := FlaggedLoci.local_mk _
-  have le : (FlaggedLoci.triv (DistinguishedWildPrimes D) (uL O D.K (2 * D.b)).toPar).map f ≤ maximalIdeal _ :=
-    Ideal.map_le_iff_le_comap.2 fun r m => map_mem_maximalIdeal_of_isLocalHom f (a := r) (FlaggedLoci.triv_le (O := O) _ m)
   obtain ⟨φ, k₁, k₂, near, φδ⟩ := exists_retract' f (fun _ => Ideal.Quotient.eq_zero_iff_mem.2) (I := (FlaggedLoci.triv (DistinguishedWildPrimes D) (uL O D.K (2 * D.b)).toPar).map f) fun r h => Ideal.mem_map_of_mem _ h
   have hφ : (FlaggedLoci.𝔡 D.K).loc O (2 * D.b) ⊔ FlaggedLoci.triv (DistinguishedWildPrimes D) (uL O D.K (2 * D.b)).toPar ≤ RingHom.ker φ := sup_le k₁ k₂
   obtain ⟨g, hg⟩ := dv.avoids (O := O) D.f1 v ne

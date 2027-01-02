@@ -686,9 +686,6 @@ theorem cof_ex (c : UnitaryPELSetting F) (J : ∀ w : Pl F, Subgroup (GL (Fin (2
     have : 1 ≤ a * a * m₀ * P := Nat.succ_le_of_lt (by positivity)
     nlinarith
   have hn0 : 0 < a * a * (3 * m₀ * P) := by omega
-  have hle : ∀ (m : Pl F → ℕ), (∀ w, m' w ≤ m w) → ∀ u ∈ IwahoriModel.VH.unitaryProductLevel₂ (fun w => SymplecticTransfer.PrincipalCongruenceSubgroupGL w (Fin (2 * Rank.r)) (m w)),
-      u ∈ IwahoriModel.VH.unitaryProductLevel₂ (fun w => SymplecticTransfer.PrincipalCongruenceSubgroupGL w (Fin (2 * Rank.r)) (m' w)) := fun m h u hu =>
-    mem_prod.2 fun w => SymplecticTransfer.principalCongruenceSubgroupGL_anti (h w) (mem_prod.1 hu w)
   have hcom : ∀ u : IwahoriModel.VH.UUa F, u ∈ (principalLevel c (a * a * (3 * m₀ * P))).comap epsMap ↔
       StabilisesLattice c u.1.val ∧ IsOneModOnLattice c (a * a * (3 * m₀ * P)) u.1.val := fun u => by
     have := mem_principalLevel_iff c (a * a * (3 * m₀ * P)) (epsMap u)

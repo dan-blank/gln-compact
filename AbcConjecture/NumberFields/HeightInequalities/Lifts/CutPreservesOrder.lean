@@ -124,7 +124,6 @@ theorem cutOrder : CutOrder := by
   replace hA : Unif (pair A₁ A₂) := hA
   replace hi : Indep (pair A₁ A₂) (pair E₁ E₂) := hi
   have hx := hd.isNormalPoint₂.1
-  have hx' := WindowStep.isNormalPoint_up (Nat.le_succ j) hd.isNormalPoint₂.2.1
   have hq := hd.isNormalPoint₂.2.2
   have uA₂ := (unif_pair_iff.1 hA).2.1
   have uE₂ := (unif_pair_iff.1 hE).2.1

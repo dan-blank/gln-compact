@@ -70,7 +70,6 @@ theorem word (hA : HeightLaws d C) (h₀ : 10 ≤ C₀) (c : ℕ) [AbcNumberFiel
   have lab : ∀ g : Ren, dist (A.reduceFiltration p.1 (g • z)) ((𝒮 p).inc (g • zo p)) = dist (A.reduceFiltration p.1 z) ((𝒮 p).inc (zo p)) :=
     fun g => by rw [reduction_smul, Site.inc_act, _root_.dist_smul]
   simp only [lab, Fin.sum_univ_three] at h₁
-  have h₂ := h₂.trans (add_le_add_left h₁ _)
   rw [reduction_smul, smul_inv_smul]
   exact ⟨by linarith, by linarith [pos (c + 3)]⟩
 end Word
@@ -212,7 +211,6 @@ theorem liftCut_of (hPrimeNumbers : PrimeNumbers) (hScaleNumbers : ScaleNumbers)
     have := szs i
     have : (1 : ℝ) ≤ s.J ^ 45 := one_le_pow₀ hJ1
     nlinarith [(s.sz n 10 i).cast_nonneg (α := ℝ)]
-  have hlog0 : 0 ≤ Real.log (size n s 0) := Real.log_nonneg (by exact_mod_cast (Sc.two_le_sz s n 10 _).trans' one_le_two)
   have ent : Real.log (s.sz n 10 k) + Real.log (s.sz n 10 1) ≤ AbcNumberFields.LiftsT.tt s ^ 2 := by
     have l₁ := Real.log_le_log (by show (0 : ℝ) < s.sz n 10 k; exact_mod_cast (show 0 < s.sz n 10 k by omega)) (mono (show k ≤ 3 * n + 51 - 0 by omega))
     have l₂ := Real.log_le_log (by show (0 : ℝ) < s.sz n 10 1; exact_mod_cast (show 0 < s.sz n 10 1 by omega)) (mono (show 1 ≤ 3 * n + 51 - 0 by omega))
@@ -245,7 +243,6 @@ theorem liftCut_of (hPrimeNumbers : PrimeNumbers) (hScaleNumbers : ScaleNumbers)
     rw [Site.inc_box]
     linarith [dist_triangle (A.reduceFiltration p.1 z) (A.reduceFiltration p.1 v ⊞₂ A.reduceFiltration p.1 v') ((𝒮 p).inc (a p) ⊞₂ (𝒮 p).inc (a' p)),
       dist_box (A.reduceFiltration p.1 v) (A.reduceFiltration p.1 v') ((𝒮 p).inc (a p)) ((𝒮 p).inc (a' p)), na p hx, na' p hy]
-  have hy4 := (hcut p)
   have ba : ∀ E, Hat s E (iv B.X) → dist (a p) ((y p).up n E) ≤ 2 * e := fun E hE => by
     rw [← Site.inc_dist (𝒮 p)]
     linarith [dist_triangle_left ((𝒮 p).inc (a p)) ((𝒮 p).inc ((y p).up n E)) (A.reduceFiltration p.1 v), hx E hE, na p hx,

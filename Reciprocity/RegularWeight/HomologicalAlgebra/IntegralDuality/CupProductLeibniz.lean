@@ -105,7 +105,7 @@ theorem leib (p : ℕ) : ∀ (q r : ℕ) (h : p + q = r) (h₁ : p + 1 + q = r +
       unfold consFixFirst
       congr 1
       funext i
-      have : i = 0 := Fin.ext (by have := i.isLt; simp)
+      have : i = 0 := Fin.ext (by simp)
       simp [this]
     rw [altS_succ_cons r (tupleCupProduct₂ B h f c) a y, hc, altS_comp_addMonoidHom r (B (f fun _ => a)) (consFixFirst a c), cup_zero_left B h₁ _ c a y rfl,
       cup_zero_cons B h₂, altS_succ_cons r c a y, altS_succ_cons 0 f a _, hd]

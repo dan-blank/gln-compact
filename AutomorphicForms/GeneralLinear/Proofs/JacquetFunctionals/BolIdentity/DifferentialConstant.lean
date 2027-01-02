@@ -18,7 +18,7 @@ theorem main : St_k1 → ChainRuleAlongCurve → ElementaryMatricesGenerateUnipo
   let i0 : IncreasingIndexPair n := ⟨(Fin.rev q, Fin.rev p), hlt⟩
   have hadj : i0.1.1.val + 1 = i0.1.2.val := by
     show (Fin.rev q).val + 1 = (Fin.rev p).val
-    rw [Fin.val_rev, Fin.val_rev]; have := q.2; omega
+    rw [Fin.val_rev, Fin.val_rev]; omega
   obtain ⟨f, hf, hfv⟩ := big1 ℂ n L _ (bump_prod_comp_shearInverse i0 (fun _ => β) (fun _ => hβ))
   have hN := (nh ℂ μ hμ.1 n).1
   obtain ⟨ctk, hDf⟩ := (sD n p q k).2 ℓ hD

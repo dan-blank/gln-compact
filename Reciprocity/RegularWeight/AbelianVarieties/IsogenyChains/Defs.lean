@@ -1146,7 +1146,6 @@ theorem inv_der {G : PointSubfunctor Y} (hG : G.IsGrp) (u : Y.P B)
   let E : DualNumber B →ₐ[κ] DualNumber κ := lift ((inlAlgHom κ κ κ).comp e)
     ((inrHom κ κ).restrictScalars κ ∘ₗ e.toLinearMap) (fun x y => inr_mul_inr κ _ _)
     (fun r x => by ext <;> simp [mul_comm]) (fun r x => by ext <;> simp [mul_comm])
-  have hu : G B u := (hrep B u).1.2 ⟨AlgHom.id κ B, points_map_id u⟩
   have hw : G _ (P.map Y (inlAlgHom κ B B) u) := (hrep _ _).1.2 ⟨_, rfl⟩
   have hv : G _ (P.map Y (inc.comp t) u) := (hrep _ _).1.2 ⟨_, rfl⟩
   have hs : G _ (P.map Y (inlAlgHom κ B B) u + P.map Y (inc.comp t) u) := by

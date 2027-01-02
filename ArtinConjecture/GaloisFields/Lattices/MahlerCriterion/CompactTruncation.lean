@@ -27,7 +27,6 @@ theorem comp_cpt (X : Setup K N) (c : ℝ) (hc : 0 < c) (g : FiniteAdelicGeneral
   set hi : ℝ := (Real.exp 1 / a) ^ p with hhi'
   have hlo : 0 < lo := Real.rpow_pos_of_pos (by positivity) _
   set E : ℝ := Real.exp 1 ^ p with hE'
-  have hE : 0 < E := Real.rpow_pos_of_pos (Real.exp_pos _) _
   obtain ⟨C₀, hC₀, hC₀s, hM⟩ := ArtinGalois.HadamardMahlerCover.mahlerX_holds K N (c * lo / ((n : ℝ) ^ 2 * E)) (by positivity)
   obtain ⟨A, hA⟩ := orbit_fin X.U X.opn g
   refine ⟨frH X '' (C₀ ×ˢ Set.Icc lo hi), A, (hC₀.prod isCompact_Icc).image (continuous_fromPlaceTuple X), ?_, ?_⟩

@@ -67,12 +67,6 @@ theorem ηP_deriv_bdd (r : ℕ) : ∃ C : ℝ, 1 ≤ C ∧ ∀ (i : W.Fam) (x : 
   rcases Nat.eq_zero_or_pos k with h0 | hpos
   · subst h0
     simp only [iteratedDeriv_zero]
-    have a1 := hC 0 (Nat.zero_le _) (ν + (ρ + 1))
-    have a2 := hC 0 (Nat.zero_le _) ((1 + x * ArtinGalois.A9.lX W i - ρ) - ν)
-    simp only [iteratedDeriv_zero] at a1 a2
-    have hb1 : ‖sC (ν + (ρ + 1))‖ ≤ 1 := by
-      simp only [sC, norm_real, Real.norm_eq_abs]
-      rw [abs_of_nonneg (Real.smoothTransition.nonneg _)]; exact Real.smoothTransition.le_one _
     have hb2 : ‖sC ((1 + x * ArtinGalois.A9.lX W i - ρ) - ν)‖ ≤ 1 := by
       simp only [sC, norm_real, Real.norm_eq_abs]
       rw [abs_of_nonneg (Real.smoothTransition.nonneg _)]; exact Real.smoothTransition.le_one _

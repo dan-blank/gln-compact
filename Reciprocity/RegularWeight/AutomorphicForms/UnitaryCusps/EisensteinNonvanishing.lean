@@ -518,7 +518,7 @@ theorem uniqueLargestTerm_of_klingen (hT : TermLim F) (h5 : SeriesTermInvariance
   intro Γ Λ n hA g hg ζ δ hζ
   rcases Nat.lt_or_ge (δ.1.val + 1) IwahoriModel.Rank.r with hc | hc
   · exact hK Γ Λ n hA g hg ζ δ hc hζ
-  · exact siegel hT h5 hA hg (le_antisymm (by have := δ.1.2; omega) hc) hζ
+  · exact siegel hT h5 hA hg (le_antisymm (by omega) hc) hζ
 
 end UnitaryCusps.SeriesNonvanishing
 
@@ -885,7 +885,6 @@ lemma peterssonFactor_line_le_pow (hb : ∀ w, 0 < b w) (hδ : InBoundaryDomain 
       (-(lineTowardsBoundary b δ ((y : ℂ) * Complex.I) w + (lineTowardsBoundary b δ ((y : ℂ) * Complex.I) w)ᴴ)).det.re ≤
         (B w).det.re * (1 + y) ^ IwahoriModel.Rank.r := by
     intro y hy w
-    have hbw := hb w
     have hd := boundaryLine_mem_domain hb hδ (u := (y : ℂ) * Complex.I) (by simp; linarith) w
     refine ⟨(Complex.lt_def.1 hd.det_pos).1.le, ?_⟩
     have ha : (aL (b w) ((y : ℂ) * Complex.I)).re = -(1 + b w) - b w * y := by rw [line_coefficient_re]; simp
@@ -986,8 +985,6 @@ theorem exists_not_tendsto_zero_at_boundary (hA : Arith Γ Λ n) {M K : ℕ} {f 
     exact pow_le_pow_left₀ (ArcDecayEstimates.peterssonFactor_pos (FrameStability.std_neg (boundaryLine_mem_domain hp hδ him))).le h1 K
   have a4 := mul_le_mul a2 a3 (pow_nonneg (ArcDecayEstimates.peterssonFactor_pos (hneg _ him)).le K) (by positivity)
   have a5 := ht i
-  have a6 : Mi i ^ 2 * Real.exp (-t) * (C ^ K * t ^ (d * K)) =
-      Mi i ^ 2 * C ^ K * (t ^ (d * K) * Real.exp (-t)) := by ring
   unfold szF at hi
   linarith
 
@@ -1052,7 +1049,6 @@ theorem exists_family_products_of_series (F : Type) [Field F] [NumberField F] [I
   have hz : ‖poincareEisensteinSeries Γ (idx i).1.1 (idx i).1.2 Z ^ (K / (idx i).1.2)‖ = 0 := norm_eq_zero.2 h0
   have hi' : (min c 1) ^ K ≤ ‖poincareEisensteinSeries Γ (idx i).1.1 (idx i).1.2 Z ^ (K / (idx i).1.2)‖ ^ 2 * petF Z ^ K := hi
   rw [hz] at hi'
-  have : (0 : ℝ) ^ 2 * petF Z ^ K = 0 := by simp
   linarith
 
 end UnitaryCusps

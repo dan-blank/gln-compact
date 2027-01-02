@@ -37,7 +37,6 @@ theorem lint_fin (hρ : Continuous ρ) {Q Y : Set H} (hQ : IsCompact Q) (hY : Is
   have hB : IsCompact (univ.pi fun _ : ι => Icc (0 : ℝ) 1) := isCompact_univ_pi fun _ => isCompact_Icc
   set B := univ.pi fun _ : ι => Icc (0 : ℝ) 1
   have ent : ∀ f u c d, ρ (A f * u * (A f)⁻¹) c d = ρ (A f) c c * ρ u c d * ρ (A f)⁻¹ d d := fun f u c d => by
-    have i1 : ρ (A f) * ρ (A f)⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
     have i2 : (ρ (A f)⁻¹).IsDiag := by
       have : A (-f) = (A f)⁻¹ := by
         have z : A 0 = 1 := by simpa using A2 0 0
@@ -60,9 +59,7 @@ theorem lint_fin (hρ : Continuous ρ) {Q Y : Set H} (hQ : IsCompact Q) (hY : Is
         ← (y v hv).diagonal_diag, diagonal_transpose, diagonal_mul_diagonal, diagonal_mul_diagonal]
       exact isDiag_diagonal _) hx x1 x2
   set E := (|R| * |C| + 1) * Real.exp (k * Fintype.card ι)
-  have E0 : 0 < E := by positivity
   set M' := (|M| + 1) * Real.exp (k / 2 * Fintype.card ι)
-  have M0 : 0 < M' := by positivity
   let T : (ι → ℤ) → Set H := fun z => {u ∈ (fun p : (ι → ℝ) × H => A p.1 * p.2 * (A p.1)⁻¹) '' (B ×ˢ Q) |
     |ρ u a b| ≤ E * Real.exp (-k * ∑ i, |(z i : ℝ)|)} * (A '' B * Y)
   have Tc : ∀ z, IsCompact (T z) := fun z =>

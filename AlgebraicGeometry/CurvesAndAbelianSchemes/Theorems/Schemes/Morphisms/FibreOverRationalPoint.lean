@@ -45,11 +45,6 @@ theorem solution
       map_sub, AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply, sub_self]
   have hχ'mk : χ'.comp (Ideal.Quotient.mk 𝔪) = χ.toRingHom :=
     RingHom.ext fun b => Ideal.Quotient.lift_mk 𝔪 χ.toRingHom (fun b hb => (hχ b).mp hb)
-  have hχ'alg : χ'.comp (algebraMap k (B ⧸ 𝔪)) = RingHom.id k := by
-    ext x
-    change χ' (algebraMap k (B ⧸ 𝔪) x) = x
-    rw [IsScalarTower.algebraMap_apply k B (B ⧸ 𝔪), Ideal.Quotient.algebraMap_eq, Ideal.Quotient.lift_mk]
-    exact χ.commutes x
   have halgχ' : (algebraMap k (B ⧸ 𝔪)).comp χ' = RingHom.id (B ⧸ 𝔪) := by
     apply Ideal.Quotient.ringHom_ext
     rw [RingHom.comp_assoc, hχ'mk, key, RingHom.id_comp]

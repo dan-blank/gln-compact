@@ -244,7 +244,6 @@ theorem dvd_of_roots {p d : E[X]} (hm : p.Monic) (hs : p.Separable) (h : ∀ z �
   rw [← Polynomial.map_dvd_map' (algebraMap E K), sp.eq_prod_roots_of_monic (hm.map _),
     Multiset.prod_X_sub_C_dvd_iff_le_roots hd', Multiset.le_iff_subset (nodup_roots (hs.map))]
   intro z hz
-  have hp0 : p.map (algebraMap E K) ≠ 0 := (hm.map _).ne_zero
   have : z ∈ p.rootSet K := by
     rw [rootSet, Finset.mem_coe, Multiset.mem_toFinset, aroots]; exact hz
   have e := h z this

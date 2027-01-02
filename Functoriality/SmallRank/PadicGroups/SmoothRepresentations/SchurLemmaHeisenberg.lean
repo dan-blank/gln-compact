@@ -149,7 +149,6 @@ theorem inBruhat : InBruhat := by
   let G : H → ℝ := fun x => ∑' k, c k * F k x
   have gc : Continuous g := continuous_tsum (fun k => by fun_prop) sg bf
   have Gc : Continuous G := continuous_tsum (fun k => continuous_const.mul (Fc k)) sg bF
-  have g0 : ∀ x, 0 ≤ g x := fun x => tsum_nonneg fun k => mul_nonneg (cp k).le (f01 k x).1
   have sF : ∀ x, Summable fun k => c k * F k x := fun x => .of_norm_bounded sg (bF · x)
   have Gp : ∀ x, 0 < G x := fun x => by
     obtain ⟨k, hk⟩ := exists_mem_compactCovering x

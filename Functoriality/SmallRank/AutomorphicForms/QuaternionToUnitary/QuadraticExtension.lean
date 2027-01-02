@@ -175,8 +175,6 @@ theorem disc (h2 : Module.finrank F L = 2) (A : Set (U2 C)) (hAc : IsCompact A) 
   rintro δ ⟨hδA, hδ⟩
   obtain ⟨d, a, e⟩ := (hΔ δ).1 hδ
   obtain ⟨s, t, ea⟩ := sp a.val
-  have hB : ∀ x : Q.D, ((Q.ι x).map (UnitaryTraceComparison.CMClassFieldTheory.FiniteAdeleInclusion₃ F L)).map C.c = (Q.ι x).map (UnitaryTraceComparison.CMClassFieldTheory.FiniteAdeleInclusion₃ F L) := fun x =>
-    Matrix.ext fun i j => conj_finiteAdeleMap hfix _
   have e1 : δ.1.val = algebraMap L (FiniteAdeles₄ L) a.val • (Q.ι d.val).map (UnitaryTraceComparison.CMClassFieldTheory.FiniteAdeleInclusion₃ F L) := by
     rw [e]; exact val_baseChange_unit_mul_scalar Q d a
   have e2 : δ.1.val.map C.c = algebraMap L (FiniteAdeles₄ L) (star a.val) • (Q.ι d.val).map (UnitaryTraceComparison.CMClassFieldTheory.FiniteAdeleInclusion₃ F L) := by

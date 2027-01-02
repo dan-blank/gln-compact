@@ -85,7 +85,6 @@ theorem tI_act_eq_act_nuT (ho : OmApi k n) (u : ℝ) (ν : G k n →₀ ℂ) (F 
   have : exp (u * ((lnd g + lnd h : ℝ) : ℂ) * I) = exp (u * lnd g * I) * exp (u * lnd h * I) := by
     rw [← Complex.exp_add]; congr 1; push_cast; ring
   rw [this, Complex.exp_neg]
-  have e0 : exp (u * lnd h * I) ≠ 0 := Complex.exp_ne_zero _
   field_simp
 
 theorem in_act [AdeleTopologyProperties k] (C : AdelicGLComponentProperties k n) (havg : AdelicAnalysis.St_avg) (cos : SymmetricFunctions.St_cos) {η : (Ad k)ˣ →* ℂ} {S' : Set (Pl k)} {S : Finset (Pl k)} (hS : ∀ v ∉ S', v ∉ S) {a : Sys k} {w : AdelicBoundedContinuous k n} (hw : In η S' a w)

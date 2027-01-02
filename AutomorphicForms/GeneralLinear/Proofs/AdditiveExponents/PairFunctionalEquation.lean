@@ -44,7 +44,6 @@ theorem main : NumberFieldPlaces.St_q1 → ConverseTheoremPreliminaries.St_base 
   intro h1 hB ok hT hcl hlj hmd htw hrs hpad k _ _ _ _ A S M hA dq un f g a b N fg pf pg ex hM1 pt
   obtain ⟨m, m0, φ, hφ⟩ := g
   simp only at fg pt ⊢
-  have f0 := f.pos
   have lt := lt1 hB.dif dq
   obtain ⟨L, β, Φ, isL, ag, hβ⟩ := hpad k A S M hA dq un f a (m + 1 - f.n) pf
   obtain ⟨M₁, md₁, lv₁⟩ := ag.1.lev

@@ -34,7 +34,6 @@ theorem ax_num {n c C R N W b : ℕ} (hN : 0 < N) (hW : 0 < W)
 
 theorem end_num {a X s b h : ℝ} (ha : 1 ≤ a) (hX : 1 ≤ X) (hb : 0 ≤ b) (e : a * X * s ≤ b + a * h) :
     s ≤ h / X + b := by
-  have X0 : 0 < X := by linarith
   have h1 : 1 ≤ a * X := one_le_mul_of_one_le_of_one_le ha hX
   have h2 : a * X * (h / X + b) = a * h + a * X * b := by field_simp
   refine le_of_mul_le_mul_left ?_ (by linarith : 0 < a * X)

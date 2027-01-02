@@ -37,8 +37,6 @@ theorem prod_eq_of_trace_eq {a : ArtinMapFamily} {ε : EpsilonFactorFunction} (h
     (T2 V Φ s * ∏ i, T2 (W i) Φ s = ∏ i, T2 (U i) Φ s) := by
   let d'' : Fin (l + 1) → ℕ := Fin.cons n d'
   let Z : ∀ i, WD x (d'' i) := Fin.cons (α := fun i => WD x (d'' i)) V W
-  have z0 : Z 0 = V := rfl
-  have zs : ∀ i : Fin l, Z i.succ = W i := fun i => rfl
   have e' : ∑ i, (Z i).tr = ∑ i, (U i).tr := by rw [Fin.sum_univ_succ, ← e]; rfl
   have hM := M_sum Z U e' hΦ
   rw [Fin.sum_univ_succ] at hM

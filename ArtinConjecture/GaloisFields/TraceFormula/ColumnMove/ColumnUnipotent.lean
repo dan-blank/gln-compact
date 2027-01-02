@@ -30,7 +30,7 @@ def nv (n r j : ℕ) (v : Fin r → Q.x.K) : Matrix (Fin n) (Fin n) Q.x.K := of 
 def sectionRowEntry (n r j : ℕ) (yk : QL.TYk n r j → Q.x.K) (b : Fin (n - r)) : Q.x.K :=
   if b.val = j - r then 1 else
   if h : j - r < b.val ∧ r ≤ j ∧ 2 * r ≤ n ∧ n ≤ j + r then
-    yk ⟨(⟨j - r, by have := b.2; omega⟩, b), by simp only [Fin.lt_def]; omega, by simp only; omega, by simp only; omega⟩
+    yk ⟨(⟨j - r, by omega⟩, b), by simp only [Fin.lt_def]; omega, by simp only; omega, by simp only; omega⟩
   else 0
 
 def sectionRowTail (n r j : ℕ) (yk : QL.TYk n r j → Q.x.K) (t : Fin (n - (j - 1) - 1)) : Q.x.K :=

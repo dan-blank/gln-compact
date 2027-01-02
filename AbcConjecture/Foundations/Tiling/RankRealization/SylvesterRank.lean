@@ -187,9 +187,8 @@ theorem len_block (τ : ι → Pres C R) (τ' : ι' → Pres C R) (t : Matrix κ
     (w : Matrix κ ι' ℚ) : len r (Sum.elim τ τ') (fromBlocks t 0 0 t') = len r τ t + len r τ' t' ∧
       len r τ t + len r τ' t' ≤ len r (Sum.elim τ τ') (fromBlocks t w 0 t') := by
   obtain ⟨h₁, h₂⟩ := full_block r τ τ' t t' w
-  have h₃ := NNReal.coe_le_coe.2 h₂
   rw [← NNReal.coe_inj, ← NNReal.coe_le_coe]
-  simp only [NNReal.coe_add, coe_len, base_sum, h₁] at h₃ ⊢
+  simp only [NNReal.coe_add, coe_len, base_sum, h₁]
   constructor <;> linarith
 
 def presentationSylvesterRank : Sylvester ℚ (Pres C R) where

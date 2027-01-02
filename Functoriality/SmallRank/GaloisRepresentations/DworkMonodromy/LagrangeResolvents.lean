@@ -231,7 +231,6 @@ theorem half_map (O O' : ValuationSubring Ω) (hA : ∀ a : A, algebraMap A Ω a
   have hint : ∀ {x : Ω}, IsIntegral A x → IsIntegral A (g x) := fun hx =>
     hx.map ((g : Ω →ₐ[F] Ω).restrictScalars A)
   have h1 : g c ∉ O'.nonunits := fun h' => hc' (hg' c hc h')
-  have h2 : g c ∈ O' := integral_mem O' hA' (hint hc)
   have h3 : g b ∈ O' := integral_mem O' hA' (hint hb)
   have h4 : (g c)⁻¹ ∈ O' := by
     by_contra h5
@@ -488,7 +487,6 @@ theorem residue_k [IsAlgClosed k] (s : Ω) (ht : Transcendental k s) [Algebra.Is
   obtain ⟨b₀, hb₀⟩ := int_res O hk ht hs hb
   obtain ⟨c₀, hc₀⟩ := int_res O hk ht hs hc
   have hc0 : c₀ ≠ 0 := fun h0 => hc' (by simpa [h0] using hc₀)
-  have hcO : c ∈ O := integral_mem O hA hc
   have hci : c⁻¹ ∈ O := by
     by_contra h5
     exact hc' (O.mem_nonunits_iff_or.2 (Or.inr h5))

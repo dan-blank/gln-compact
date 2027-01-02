@@ -168,7 +168,6 @@ theorem map (h : Tracks H X Z) (f : Mat ι κ) : Tracks H (X.map f) fun v a => (
     (dist_triangle ..).trans (add_le_add (dist_map_le ..) (by rw [dist_of_le (Lax.map_le ..), Spec.rk_eq]))⟩
 
 theorem comap (h : Tracks H X Z) (f : Mat κ ι) : Tracks H (X.comap f) fun v a => (Z v a).comap f := by
-  have n : Neutral (Lin.Sub.map f ⊤ : L.Sub ι) := by in_class
   have e := height_comap f (Sheaf.sheaf X); have x := h.1
   rw [← sheaf_comap f x, height_sheaf (Bdl.comap x), height_sheaf x] at e
   refine ⟨Bdl.comap x, (h.2.add (cost_lengthBound_sat_sub_imAt (.map f ⊤ ⊔ Sheaf.sheaf X))).mono (by linarith [ht_nonneg (isBundle_sat (.map f ⊤ ⊔ Sheaf.sheaf X))])

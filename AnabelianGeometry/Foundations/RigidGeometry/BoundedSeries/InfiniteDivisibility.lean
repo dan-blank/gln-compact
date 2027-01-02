@@ -77,9 +77,6 @@ theorem eq_zero_of_forall_linear_pow_dvd (z : B) (hz : ‖z‖ < 1) {f : PowerSe
   ext d
   simp only [map_zero]
   have hz0 : 0 ≤ ‖z‖ := norm_nonneg _
-  have hC00 : 0 ≤ C0 := by
-    obtain ⟨g, C, hC, hf⟩ := h 0
-    exact le_trans (norm_nonneg _) (hC0 0 g C hC hf 0)
   have hle : ∀ n, ‖PowerSeries.coeff d f‖ ≤ C0 * ‖z‖ ^ (n - d) := by
     intro n
     obtain ⟨g, C, hC, hf⟩ := h n

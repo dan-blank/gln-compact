@@ -171,7 +171,6 @@ theorem eventually_rounds (d : ℕ) [NeZero d] (K : ℝ) {z : Fin (d + 1) → �
   let I := near d ×ˢ range (d + 1)
   filter_upwards [eventually_ge_atTop (cutCostErrorConstant d C), eventually_ge_atTop (tiny d C)⁻¹,
     eventually_ge_atTop ((∑ i ∈ I, |(u i.1).coeff i.2|) * coneLimitCostConstant d (2 * partCostConstant d m C * cost d (26 * k + 1 + d)))] with c c₁ c₂ c₃ P _ X Y H h σ big f
-  have c0 := (inv_pos.2 κ0).trans_le c₂
   have small {D} (s : AreSmall Y D (c⁻¹ • h)) : AreSmall Y D (tiny d C • h) := fun Z m => (s Z m).imp_right (.imp fun _ => .imp_right (·.of_le f.ample.nef (inv_le_of_inv_le₀ κ0 c₂)))
   have nef := (f.ample.smul κ0).nef
   obtain ⟨σ', f'⟩ : ∃ σ' : Stability (Y.Cx H), IsSharp (Y.all.rich H) ((m : ℝ) • h) C z σ' := all ⟨Y.all.rich H, ⟨Y.Cᵐᵒᵖ⟩⟩ _ (f.ample.smul (one_pos.trans_le m1))

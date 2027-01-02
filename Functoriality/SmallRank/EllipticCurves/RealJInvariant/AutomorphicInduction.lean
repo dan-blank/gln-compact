@@ -58,12 +58,10 @@ theorem GammaC_ratio_mul_shift (t : ℂ) (k : ℕ) (h : sin (π * t) ≠ 0) : Ga
   have e1 := GammaC_mul_GammaC_one_sub t
   have e2 := GammaC_mul_GammaC_one_sub (t - k)
   rw [s2] at e2
-  have q : ((-1 : ℂ) ^ k) * (-1) ^ k = 1 := by rw [← mul_pow]; simp
   have q0 : ((-1 : ℂ) ^ k) ≠ 0 := by simp
   have r1 : Gammaℂ t * Gammaℂ (1 - t) ≠ 0 := by rw [e1]; exact div_ne_zero two_ne_zero h
   have r2 : Gammaℂ (t - k) * Gammaℂ (1 - (t - k)) ≠ 0 := by rw [e2]; exact div_ne_zero two_ne_zero (mul_ne_zero q0 h)
   have a0 := left_ne_zero_of_mul r1
-  have a1 := right_ne_zero_of_mul r1
   have b0 := left_ne_zero_of_mul r2
   have b1 := right_ne_zero_of_mul r2
   have key : Gammaℂ t * Gammaℂ (1 - t) = (-1) ^ k * (Gammaℂ (t - k) * Gammaℂ (1 - (t - k))) := by
@@ -78,7 +76,6 @@ theorem Gf_discrete_series_block (k : ℕ) (V : ℂ) : MeromorphicEq (fun s => G
     fun s => (-1) ^ k * (GammaComplexQuotient k V s * GammaComplexQuotient (-(k : ℤ)) V s) := by
   have M : IsMeromorphicNowhereLocallyZero fun s => sin (π * (s + V + (k : ℂ) / 2)) := by
     refine isMeromorphicNowhereLocallyZero_of_entire (z := 1 / 2 - V - (k : ℂ) / 2) (by fun_prop) ?_
-    have p' : (π : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
     show sin (π * (1 / 2 - V - (k : ℂ) / 2 + V + (k : ℂ) / 2)) ≠ 0
     rw [show (π : ℂ) * (1 / 2 - V - (k : ℂ) / 2 + V + (k : ℂ) / 2) = π / 2 by ring, sin_pi_div_two]
     exact one_ne_zero
@@ -428,8 +425,7 @@ theorem ex_cyc {K L : Fld} [NumberField K] [NumberField L] (hQ : IsQuadraticExte
   have n2 : (Multiplicative.ofAdd (1 : ZMod 2)) * Multiplicative.ofAdd 1 = 1 := by decide
   refine ⟨s, AutomorphicRepresentationsGL.cycOf ClassFieldsTheory.classFieldTheory_of_reciprocity K L 2 (fun g => if g ∈ Gal L then 1 else Multiplicative.ofAdd 1) s Nat.prime_two hQ.le
     (fun a ha b hb => ?_) (fun g _ => ?_) sK (by simp [sL])⟩
-  · have le := gal_le hQ.le
-    by_cases h1 : a ∈ Gal L <;> by_cases h2 : b ∈ Gal L
+  · by_cases h1 : a ∈ Gal L <;> by_cases h2 : b ∈ Gal L
     · simp [h1, h2, mul_mem h1 h2]
     · have : a * b ∉ Gal L := fun c => h2 (by simpa using mul_mem (inv_mem h1) c)
       simp [h1, h2, this]

@@ -186,7 +186,6 @@ theorem validNumerator : ValidNumerator := by
   have h1 : 1 ≤ x := by omega
   have hx2 : x * x ≤ x * x * x := Nat.le_mul_of_pos_right _ h1
   have hx1 : x ≤ x * x * x := by nlinarith
-  have hx0 : 1 ≤ x * x * x := by nlinarith
   have hcube : x ^ 3 = x * x * x := by ring
   refine ⟨Fin r ⊕ Fin s, inferInstance, fun _ => renameCoeffs (guard 𝒮),
     Sum.elim (fun i => renameCoeffs (cleared 𝒮 (ρ i) g)) (fun j => renameCoeffs (coordEq 𝒮 e j)), fun j => ⟨?_, ?_⟩, ?_⟩

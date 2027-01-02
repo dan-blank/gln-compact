@@ -34,7 +34,7 @@ theorem sup (a : Thin W T 𝒢 q D h ε Z) (b : Thin W T' 𝒢 q' D' h' ε' Z') 
     Thin W (T ∪ T') 𝒢 (q * q') (D + D') (h + h') (ε + ε') fun x => Z x ⊔ Z' x := by
   have ⟨q0, D0, h0, e0⟩ := a.nonneg; have ⟨q1, D1, h1, e1⟩ := b.nonneg
   have indep {K : Lin} [Sited K] {X Y : K.Sub Unit} (x : On T X) (y : On T' Y) : Indep X Y := by
-    have := On.mono y apart.subset_compl_left; sites
+    sites
   have mul {K : Lin} [Tensor K] {X Y : K.Sub Unit} (x : On T X) (y : On T' Y) : 1 - rk (X ⊔ Y) = (1 - rk X) * (1 - rk Y) := by
     simpa [Gauss.corank₃, mul_comm] using corank_sup_pow (indep x y)
   have pos {K : Lin} [Ranked K] (X : K.Sub Unit) : 0 ≤ 1 - rk X := by simpa [Gauss.corank₃] using Gauss.corank_nonneg₃ X

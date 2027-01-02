@@ -25,7 +25,6 @@ theorem ringAut_pow_factorial_finrank_apply_eq (σ : ℂ ≃+* ℂ) (F : Interme
     have h2 : σ ^ (b : ℕ) = σ ^ (a : ℕ) * σ ^ ((b : ℕ) - a) := by
       rw [← pow_add]
       congr 1
-      have : (a : ℕ) < b := hab
       omega
     rw [h2, complex_ringAut_mul_apply] at h1
     exact ((σ ^ (a : ℕ)).injective h1).symm

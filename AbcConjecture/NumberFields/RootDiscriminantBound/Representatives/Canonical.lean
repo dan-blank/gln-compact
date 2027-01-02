@@ -144,7 +144,6 @@ theorem hasKOf : HasKOf := by
           mul_le_mul_of_nonneg_right (hNQR.trans (hN.pow_le_pow (by norm_num)))
             (div_nonneg hJ.le (hN.pow_pos' 60).le)
       _ = K.J := mul_div_cancel₀ _ (hN.pow_pos' 60).ne'
-  have hs0 : 0 ≤ ∑ i, (a i : ℝ) := Finset.sum_nonneg fun i _ => (a i).2
   have hE62 : (∑ i, (a i : ℝ)) * (K.er 90 * K.lam * K.J) ≤ K.er 62 * K.lam * K.J := by
     calc (∑ i, (a i : ℝ)) * (K.er 90 * K.lam * K.J)
         ≤ (K.Q : ℝ) ^ 28 * (K.er 90 * K.lam * K.J) :=

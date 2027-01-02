@@ -125,7 +125,6 @@ theorem below {m : ℝ} (inf4 : d.ratVolume (towerSub (E.z 0) R₀) (towerRow (c
   obtain ⟨m₁, m₁'⟩ := abs_le.1 (abs_mean_le (h.int 1))
   simp only [Fin.castSucc_one] at m₁ m₁'
   have Υ : 0 ≤ Real.log c := Real.log_natCast_nonneg c
-  have two : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
   have W : (R₀ - (E.z 1).mean) * (R₁ - (E.z 3).mean) - colengthMoment (E.z 3) R₁ ≤ 2 * R₀ * (2 * R₁) := by
     have := mul_le_mul (show R₀ - (E.z 1).mean ≤ 2 * R₀ by linarith) (show R₁ - (E.z 3).mean ≤ 2 * R₁ by linarith)
       (by linarith) (by positivity)

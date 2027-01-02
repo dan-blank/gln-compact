@@ -81,7 +81,6 @@ theorem derivation_powerUnit_eq_zero (o : LocalLiftingRing.OE E) (d : A.R →ₐ
 omit [FiniteDimensional ℚ_[p] E] in
 theorem root_one (hp2 : p ≠ 2) {r : Qp p} (hr : r ^ p = 1) (hd : ‖r - 1‖ ≤ ‖(p : Qp p)‖) : r = 1 := by
   by_contra hne
-  have hP : (Fact.out : p.Prime) = (Fact.out : p.Prime) := rfl
   have prim : IsPrimitiveRoot r p :=
     IsPrimitiveRoot.iff_orderOf.2 (orderOf_eq_prime hr hne)
   obtain ⟨n, hn⟩ : ∃ n, p = n + 1 := ⟨p - 1, (Nat.sub_add_cancel (Fact.out : p.Prime).one_le).symm⟩
@@ -114,7 +113,6 @@ theorem powerUnit_at_point_eq_zpow (hp2 : p ≠ 2) {o : LocalLiftingRing.OE E} (
   have e := IntegralExponentialPower.point_fractionalPow_eq_zpow h A (a := 0) (q * σ') (p2_dvd ho) x hx n (by rw [hσ, pow_zero, one_mul])
   rw [← powerUnit_pow_prime h A hq σ', Units.val_pow_eq_pow_val, map_pow, SubmonoidClass.coe_pow, SubmonoidClass.coe_pow] at e
   set v := ((x ((xU h A hq σ' o : A.Rˣ) : A.R) : PadicHodge.OE E') : Qp p) with hv
-  have ole : ‖(o : Qp p)‖ ≤ 1 := (AutomorphyLiftingStatement.mem_padicClosureIntegers_iff_norm_le_one₂.1 o.2.2)
   have pn1 : ‖(p : Qp p)‖ < 1 := DefiniteUnitaryGroup.norm_prime_lt_one₇
   have o1 : ‖(o : Qp p) - 1‖ ≤ ‖(p : Qp p)‖ := by
     obtain ⟨w, hw⟩ := ho

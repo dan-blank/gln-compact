@@ -820,7 +820,6 @@ theorem lands (μ : ModelModification Λ A) {j : J} {r : ℚ} (hc : μ.Cut Δ j 
     rw [← hw, hvt, hvu] at h1
     exact ValuationDegreeEvaluation.unit_of_v ν hw0 (by linarith)
   set V' := q ⁻¹ᵁ V
-  have hV'a : V' ≤ (q ≫ μ.a) ⁻¹ᵁ Δ.U aj := fun x hx => h hx
   have e1 : q.appLE V V' le_rfl (μ.a.appLE (Δ.U aj) V h (Δ.δ aj j)) =
       FlatTorsionFree.oV (q ≫ μ.B.f) V' u * T.presheaf.map (homOfLE le_top).op X := by
     rw [ValuationDegreeEvaluation.appLE_apply_comp, ← ValuationDegreeEvaluation.res_appLE (q ≫ μ.a) hq (le_top : V' ≤ ⊤), hX]

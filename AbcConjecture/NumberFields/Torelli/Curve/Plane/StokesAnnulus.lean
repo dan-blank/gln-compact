@@ -137,7 +137,6 @@ theorem integral_dzBar_annulus {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
   have e3 : ∀ s : ℝ, (∫ θ in (-π)..π, Q2 (s, θ)) = ∮ z in C(c, s), f z := fun s => (Plane_circle_sym s f).symm
   rw [e3, e3] at hdt
   rw [← hdt]
-  have : (2 * I : ℂ) ≠ 0 := by simp [I_ne_zero]
   field_simp
 
 end AbcNumberFields.Torelli

@@ -53,10 +53,9 @@ theorem P_mul_right {p l : ℕ} (hpl : p ≤ l) {E : Matrix (Fin n) (Fin n) R} {
   by_cases hd : d ≤ c ∨ d.val < l
   · rw [hE c d hd, zero_mul]
   · push Not at hd
-    have h1 : c.val < d.val := Fin.lt_def.1 hd.1
     have hbd : b.val < d.val := by
       rcases hb with hb | hb
-      · have := Fin.le_def.1 hb; omega
+      · omega
       · omega
     have hne : d ≠ b := fun e => by rw [e] at hbd; omega
     rw [hg d b (by omega) (Fin.le_def.2 hbd.le), if_neg hne, mul_zero]
@@ -69,7 +68,6 @@ theorem P_mul_left {p l : ℕ} (hpl : p ≤ l) {E : Matrix (Fin n) (Fin n) R} {g
   by_cases hbl : b.val < l
   · rw [hE c b (Or.inr hbl), mul_zero]
   · have hba : b ≤ a := hb.resolve_right hbl
-    have hba' := Fin.le_def.1 hba
     by_cases hc : c.val < a.val
     · have hne : a ≠ c := fun e => by rw [e] at hc; omega
       rw [hg a c (by omega) (Fin.le_def.2 hc.le), if_neg hne, zero_mul]

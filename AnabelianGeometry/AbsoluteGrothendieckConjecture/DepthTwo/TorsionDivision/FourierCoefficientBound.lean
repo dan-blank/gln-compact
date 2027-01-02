@@ -16,7 +16,6 @@ theorem norm_fourierCoeff_quotientTermAtPoint_le {h k : ℕ} (i : Fin h) {f : Mv
       (p : ℝ) ^ (h + 1) * polyradiusGaussNorm (fun _ => torsionPointRadius p k) f := by
   classical
   have hρ := rho_radius_pos p k
-  have hp0 : (0 : ℝ) ≤ p := by positivity
   set Q := (monomialDivQuotRem p (p ^ k) (M i)).1
   set L : ℕ → (Fin h →₀ ℕ) := fun l => Finsupp.update M i l
   have hL : ∀ l, ∀ m, m ≠ i → (L l) m = M m := fun l m hm => by

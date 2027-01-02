@@ -118,7 +118,6 @@ theorem K0_int (α β : ℝ) (hα : 0 < α) (hβ : 0 < β) : Integrable (K0 α �
     have h1 : c ≤ α * β := min_le_left _ _
     have h2 : c ≤ 1 := min_le_right _ _
     nlinarith [sq_nonneg u]
-  have hp : 0 < 1 + u ^ 2 := by positivity
   rw [e, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
   have e2 : (α + β) / c * (1 + u ^ 2)⁻¹ = (α + β) / (c * (1 + u ^ 2)) := by field_simp
   rw [e2]
@@ -425,7 +424,6 @@ theorem strip_cauchy (g : ℂ → ℂ) (hg : Differentiable ℂ g) {a M : ℝ}
     have b2 := hb (-T) (by rwa [e2])
     rw [e1] at b1
     rw [e2] at b2
-    have hp : 0 < T - |s.im| := by linarith
     calc ‖Hz T - Hz (-T)‖ ≤ ‖Hz T‖ + ‖Hz (-T)‖ := norm_sub_le _ _
       _ ≤ Bd / (T - |s.im|) * (2 * a) + Bd / (T - |s.im|) * (2 * a) := add_le_add b1 b2
       _ = _ := by rw [← sub_eq_add_neg]; ring
@@ -671,8 +669,6 @@ theorem core {Ω V : Set ℂ} {x : ℝ} {A B : ℂ → ℂ → ℂ} (hΩ : IsOpe
       rw [gA s hx]
       refine (hC' s c2 (abs_le.1 hs).2).1.trans ?_
       exact cb _ (by linarith) (by linarith)
-    have c1' : -(|x| + 1 / 2) < s.re := not_le.1 c1
-    have c2' : s.re < |x| + 1 / 2 := not_le.1 c2
     have hsa : |s.re| < a := abs_lt.2 ⟨by linarith, by linarith⟩
     have gP : Gf s = Phi a A B s z := by simp only [hGf, if_pos hsa]
     rw [gP]
@@ -690,7 +686,6 @@ theorem core {Ω V : Set ℂ} {x : ℝ} {A B : ℂ → ℂ → ℂ} (hΩ : IsOpe
     have hpi1 : (1 : ℝ) ≤ 2 * Real.pi := by linarith [Real.pi_gt_three]
     have hexp1 : Real.exp (s.im ^ 2) ≤ Real.exp (K * s.im ^ 2) := by
       refine Real.exp_le_exp.2 ?_
-      have : 1 ≤ K := by linarith
       nlinarith [sq_nonneg s.im]
     simp only [Phi]
     rw [norm_mul, norm_div, hpi]
@@ -698,7 +693,6 @@ theorem core {Ω V : Set ℂ} {x : ℝ} {A B : ℂ → ℂ → ℂ} (hΩ : IsOpe
     have hI : ‖(∫ t, GaussianDampedLineValue a A z t / (ln a t - s)) - ∫ t, GaussianDampedLineValue (-a) B z t / (ln (-a) t - s)‖ ≤ K := by
       norm_num at k1 k2
       linarith
-    have hK0 : 0 ≤ K := by linarith
     calc ‖exp (-s ^ 2)‖ / (2 * Real.pi) * _ ≤ Real.exp (K * s.im ^ 2) * K := by
           refine mul_le_mul ?_ hI (norm_nonneg _) (Real.exp_pos _).le
           exact (div_le_self (norm_nonneg _) hpi1).trans (hex.trans hexp1)

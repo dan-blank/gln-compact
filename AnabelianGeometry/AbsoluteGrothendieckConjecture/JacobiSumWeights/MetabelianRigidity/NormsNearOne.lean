@@ -35,7 +35,6 @@ theorem norm_sub_one_pow_le_inv_p_of_root_of_unity {ξ : ℂ_[p]} {m : ℕ} (h :
     rw [← hM, hq, Nat.cast_mul, norm_mul, norm_mul, norm_pow, norm_prime_padicComplex₅]
     have h1 : ‖t‖ ^ (k + 1) ≤ 1 := pow_le_one₀ (norm_nonneg _) ht1
     have h2 : ‖((q : ℕ) : ℂ_[p])‖ ≤ 1 := IsUltrametricDist.norm_natCast_le_one ℂ_[p] q
-    have h3 : (0 : ℝ) ≤ (p : ℝ)⁻¹ := by positivity
     calc ‖t‖ ^ (k + 1) * ((p : ℝ)⁻¹ * ‖((q : ℕ) : ℂ_[p])‖) ≤ 1 * ((p : ℝ)⁻¹ * 1) := by
           gcongr
       _ = (p : ℝ)⁻¹ := by ring

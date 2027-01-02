@@ -66,8 +66,6 @@ theorem split_pow (a b s sF sI : ℝ) (ha : 1 ≤ a) (hb : 1 ≤ b) (hs : 0 ≤ 
     rw [mul_comm, Real.rpow_mul (by linarith)]; norm_num
   have e2 : b ^ (2 * s) = (b ^ s) ^ 2 := by
     rw [mul_comm, Real.rpow_mul (by linarith)]; norm_num
-  have p1 : 0 ≤ a ^ s := Real.rpow_nonneg (by linarith) _
-  have p2 : 0 ≤ b ^ s := Real.rpow_nonneg (by linarith) _
   nlinarith [sq_nonneg (a ^ s - b ^ s)]
 
 theorem WX_le_WXw_add_WXw {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K} (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS)
@@ -103,8 +101,6 @@ theorem bd_mono (K K' C C' O O' M Tv X Q D E : ℝ) (hK' : 0 ≤ K') (hK : K ≤
   have p1 : 0 ≤ Tv ^ (C * M) := Real.rpow_nonneg (by linarith) _
   have p2 : 0 ≤ X ^ O := Real.rpow_nonneg (by linarith) _
   have p3 : 0 ≤ max 1 Q ^ O := Real.rpow_nonneg (by linarith [le_max_left 1 Q]) _
-  have p1' : 0 ≤ Tv ^ (C' * M) := Real.rpow_nonneg (by linarith) _
-  have p2' : 0 ≤ X ^ O' := Real.rpow_nonneg (by linarith) _
   have step : K * Tv ^ (C * M) * X ^ O * max 1 Q ^ O ≤ K' * Tv ^ (C' * M) * X ^ O' * max 1 Q ^ O' := by
     rcases le_total K 0 with hK0 | hK0
     · have : K * Tv ^ (C * M) * X ^ O * max 1 Q ^ O ≤ 0 :=

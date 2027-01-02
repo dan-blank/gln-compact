@@ -57,7 +57,6 @@ theorem conj (t : IsTuple p x) (h : β * α * p = p) :
   have e' {z} y (l : p * z = z) : β * (α * (z * y)) = z * y := e (by rw [← mul_assoc, l])
   have l {z} y (l : p * z = z) : p * (z * y) = z * y := by rw [← mul_assoc, l]
   have a : ‖p‖ ≤ ‖α * p * β‖ := by simpa only [mul_assoc, e t.idem, t.idem] using rank_mul_le_mid β (α * p * β) (α * p)
-  have b := rank_mul_le_mid α p β
   refine ⟨⟨α * p, by simp only [mul_assoc, t.idem, e t.idem], ?_⟩, p * β, by simp only [mul_assoc, e' _ t.idem, l _ t.idem], ?_⟩
   · rw [sum_eq_zero fun i _ => by simp [mul_assoc, e t.idem, t.left, t.right]]; linarith [rank_mul_le_left (α * p) β]
   · rw [sum_eq_zero fun i _ => by rw [← mul_assoc (x i), t.right]; simp [mul_assoc, e' _ (t.left i), l _ (t.left i)]]

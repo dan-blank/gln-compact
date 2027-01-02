@@ -489,10 +489,6 @@ theorem log_param (w : ℂ) (hw : w ≠ 0) (hw1 : ‖w‖ ≤ Real.exp (-(2 * Re
   · show -Real.log ‖w‖ / (2 * Real.pi) ≤ 1 / ‖w‖
     have h1 : -Real.log ‖w‖ = Real.log (1 / ‖w‖) := by rw [one_div, Real.log_inv]
     have h2 := Real.log_le_sub_one_of_pos (by positivity : 0 < 1 / ‖w‖)
-    have h3 : 0 ≤ -Real.log ‖w‖ := by
-      have := Real.log_le_log hn hw1
-      rw [Real.log_exp] at this
-      linarith
     rw [div_le_iff₀ (by positivity)]
     have h4 : 1 / ‖w‖ ≤ 1 / ‖w‖ * (2 * Real.pi) := le_mul_of_one_le_right (by positivity) (by linarith [Real.pi_gt_three])
     linarith

@@ -47,7 +47,6 @@ theorem gen_ex [IsAlgClosed K] {a : K} (ha : IsLegendreParameter a) :
     apply eq_top_iff.mpr
     rintro z -
     set S := IntermediateField.adjoin K {x, y}
-    have hxS : x ∈ S := IntermediateField.subset_adjoin _ _ (Set.mem_insert _ _)
     have hyS : y ∈ S := IntermediateField.subset_adjoin _ _ (Set.mem_insert_of_mem _ rfl)
     have hR : ∀ c : RatFunc K, algebraMap (RatFunc K) L c ∈ S := by
       intro c

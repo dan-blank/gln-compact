@@ -87,7 +87,6 @@ theorem blockCountGoal : ArtinAllFieldsProofs.LocalBlockLemma.BlockCountGoal := 
     have h := (fco (.c v g (.y i k))).trans (show _ = P.co (.c v g (.y i k)) by rw [eraseLoc_co_y, if_neg hA, coT])
     change f (((Pc.c v g).y - 1) i k) = ((P.c v g).y - 1) i k at h
     simpa [Matrix.one_apply, apply_ite f] using h
-  have inK (x : 𝕃 O D.K n) (hx : x ∈ (locs O D.K n ⊔ ArtinAllFieldsProofs.LocalBlockTriangular.blockTriangularLocalIdeal O D n b Zt)) (hx' : x ∈ ArtinAllFieldsProofs.LocalBlockTriangular.K0 O D n b Zt) : gc x = 0 := kc hx'
   have base : BlockCandidateLiftData D n b f Pc P :=
     { surj := fsu
       small := small

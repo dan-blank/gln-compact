@@ -35,8 +35,6 @@ lemma DD_ne_zero_on_contours (g : Gd W c i Q) (ax : W.Ax c) (hM : Choice W c i M
     rw [← hu, h0, norm_zero] at this
     have c1 := (ax.a4.rank π).2
     have c2 := (ax.a4.rank π₁).2
-    have c1' : (1 : ℝ) ≤ B.cond π := by exact_mod_cast c1
-    have c2' : (1 : ℝ) ≤ B.cond π₁ := by exact_mod_cast c2
     have : 0 < K * (B.cond π * B.cond π₁ * (1 + |u.im|) : ℝ) ^ (-c.C) := by positivity
     linarith
   · refine not_both_mem_choice_of_zero g hM p p₁ (u := u) ⟨by linarith [g.big], ?_, h0⟩ h
@@ -55,8 +53,6 @@ lemma inv_cont (g : Gd W c i Q) (ax : W.Ax c) (hs : ArtinGaloisProofs.LoneResidu
     refine ArtinGaloisProofs.LoneResidue.small_pow hs _ ?_
     norm_num
   have := hs.ι0
-  have := hs.ι1
-  have th := ArtinGaloisProofs.LoneResidue.th_pos c
   have th1 := ArtinGaloisProofs.LoneResidue.th_le c
   have hd : ContinuousOn (fun x => (W.DD π π₁ (u x))⁻¹) D := by
     refine ((ax.a4.hol π π₁ p.1 p₁.1).continuousOn.comp hu.continuousOn fun x hx => ?_).inv₀ fun x hx =>
@@ -129,7 +125,6 @@ lemma den_bdd (g : Gd W c i Q) (ax : W.Ax c) (hs : ArtinGaloisProofs.LoneResidue
       · exact Or.inr fun t ht => ⟨hk, t, ht, by simp [q, pt, he]⟩
       · simp at he'
   have := g.e0
-  have := g.eb
   have := g.bq
   have := g.H1
   suffices H : (∃ ρ, (κ = .inl ρ ∧ ρ ∈ M ∧ e = 0) ∨ (κ₁ = .inl ρ ∧ ρ ∈ M ∧ e₁ = 0)) →

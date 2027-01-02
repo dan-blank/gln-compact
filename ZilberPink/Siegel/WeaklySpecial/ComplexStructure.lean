@@ -26,8 +26,6 @@ private lemma complexStructure_mul_self₂ {τ : Pt g} (h : τ ∈ siegel g) : c
   have h2 : (imagPart τ)⁻¹ * imagPart τ = 1 := nonsing_inv_mul _ hu
   have h1' (M : Matrix (Fin g) (Fin g) ℝ) : imagPart τ * ((imagPart τ)⁻¹ * M) = M := by
     rw [← Matrix.mul_assoc, h1, Matrix.one_mul]
-  have h2' (M : Matrix (Fin g) (Fin g) ℝ) : (imagPart τ)⁻¹ * (imagPart τ * M) = M := by
-    rw [← Matrix.mul_assoc, h2, Matrix.one_mul]
   rw [complexStructure_eq_fromBlocks, fromBlocks_multiply, ← fromBlocks_one, fromBlocks_neg, neg_zero]
   congr 1
   · simp only [Matrix.add_mul, Matrix.neg_mul, Matrix.mul_assoc, h1]

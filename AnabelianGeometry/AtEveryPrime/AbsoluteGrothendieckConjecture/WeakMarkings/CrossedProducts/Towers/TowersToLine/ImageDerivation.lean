@@ -257,7 +257,6 @@ theorem image_derivation_cocycle_atEveryPrime (h : InAtEveryPrime p) (X : CtxAtE
     rw [mul_inv_cancel_left] at h5
     exact h5.symm
   have hp : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le
     have h2 : 2 ≤ p := X.hyp.1.1
     omega
   obtain ⟨a, ha⟩ := h.h1 p H 1 _ hp hH one_ne_zero hcont fun u a u' b => by rw [zpow_one]; exact hcoc u a u' b
@@ -299,7 +298,6 @@ theorem mem_subgroup_of_forms_coboundary_atEveryPrime (h : InAtEveryPrime p) (ht
       form (z.c j) (M.ab c1) = chi p ((σ : padicInertiaSubgroup p) : padicAbsGaloisGroup p) * ((σ : padicInertiaSubgroup p) : padicAbsGaloisGroup p) • a1 j - a1 j) :
     γ ∈ W := by
   have hp : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le
     have h2 : 2 ≤ p := Y.hyp.1.1
     omega
   have hle0 : M.V ≤ M0.V := fun v hv => ((hW v).mp (hle hv)).1

@@ -480,7 +480,6 @@ theorem binomM (h : Hy M c₀ a₀) {A : Matrix (Fin n) (Fin n) Λ} (hA : Entrie
 
 theorem entriesNormLe_primePowerSubOne (h : Hy M c₀ a₀) (r : ℕ) : EntriesNormLe₃ (((p : ℝ)⁻¹) ^ r * a₀) (PrimePowerSubOne (p := p) M r) := by
   have hq := q_pos (p := p)
-  have ha1 : a₀ ≤ 1 := h.a1.trans q_lt.le
   induction r with
   | zero => simpa [PrimePowerSubOne] using h.sm
   | succ r ih =>
@@ -551,7 +550,6 @@ theorem key_step (h : Hy M c₀ a₀) (r j : ℕ) :
   rw [e4]
   have s1 := entriesNormLe_mul₃ (mul_nonneg ha0 ha0) zero_le_one (entriesNormLe_mul₃ ha0 ha0 hA hA) hE
   have s2 := entriesNormLe_smul₃ (bb c₀ r * ε) hA
-  have hqr : 0 ≤ ((p : ℝ)⁻¹) ^ r := by positivity
   refine entriesNormLe_sub₃ (entriesNormLe_mono₃ ?_ s1) (entriesNormLe_mono₃ ?_ s2)
   · have : 0 ≤ ‖c₀ - 1‖ * a₀ := mul_nonneg hβ.le h.a0
     have h2 : 0 ≤ ((p : ℝ)⁻¹) ^ r * ((p : ℝ)⁻¹) ^ r := by positivity
@@ -629,7 +627,6 @@ theorem entriesNormLe_pow_sub_one_sub_smul (h : Hy M c₀ a₀) {Θ : Matrix (Fi
   have hβ := beta_pos h
   have hK := quadraticErrorConstant_nonneg h
   have hK' := kc_nonneg_of_hy (p := p) h
-  have hqr : 0 ≤ ((p : ℝ)⁻¹) ^ r := by positivity
   have e : M ^ (p ^ r * j) - 1 - (padicIntToComplexPadic₂ c₀ ^ (p ^ r * j) - 1) • Θ =
       (M ^ (p ^ r * j) - 1 - (padicIntToComplexPadic₂ c₀ ^ (p ^ r * j) - 1) • Th M c₀ r) +
         (padicIntToComplexPadic₂ c₀ ^ (p ^ r * j) - 1) • (Th M c₀ r - Θ) := by
@@ -778,7 +775,6 @@ theorem entriesNormLe_sub_one_sub_cyclotomic_smul {U U₁ : Subgroup (Γ p)} {V 
     (hD : ‖chi g - 1‖ * (QuadraticErrorConstant (chi γ) ((p : ℝ)⁻¹) / ‖chi γ - 1‖ + CauchyEstimateConstant p (chi γ) ((p : ℝ)⁻¹)) ≤
       ε * ‖chi γ - 1‖) :
     EntriesNormLe₃ (ε * ‖chC g - 1‖) (V g - 1 - (chC g - 1) • Θ) := by
-  have hq := q_pos (p := p)
   have hD0 : 0 < ‖chi g - 1‖ := norm_pos_iff.2 (sub_ne_zero.2 hχ)
   have hβ := beta_pos hy
   have hnorm : ‖chC g - 1‖ = ‖chi g - 1‖ := by

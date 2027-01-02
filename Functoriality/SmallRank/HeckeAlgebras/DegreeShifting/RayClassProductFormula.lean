@@ -1029,7 +1029,6 @@ theorem lam_eq (hU : U.Ok) (hf : FintzenShinPair U.w₀ l m (D.J U.w₀) lam) (h
   have one0 : ∀ a b : Fin 4, a ≠ b → k.1.val a b = (k.1.val - 1) a b := fun a b h => by
     rw [Matrix.sub_apply, Matrix.one_apply_ne h, sub_zero]
   have hlv : Valued.v (l : Fv U.w₀) = WithZero.exp (-1 : ℤ) := hd.2.2
-  have hl0 : (l : Fv U.w₀) ≠ 0 := fun e => by rw [e, map_zero] at hlv; exact WithZero.exp_ne_zero hlv.symm
   have hpow : Valued.v ((l : Fv U.w₀) ^ m) = WithZero.exp (-(m : ℤ)) := by
     rw [map_pow, hlv, ← WithZero.exp_nsmul]
     simp

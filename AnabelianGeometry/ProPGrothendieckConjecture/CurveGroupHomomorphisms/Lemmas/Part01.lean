@@ -142,9 +142,7 @@ end
 
 theorem two_le_genus_of_riemannHurwitz_of_two_le {g n m s d : ℕ} (hm : m ≠ 0) (h : 2 * (g : ℤ) - 2 + s = m * (2 * (n : ℤ) - 2 + d)) (h4 : s * (0 + 1) ≤ d * m)
     (hn : 2 ≤ n) : 2 ≤ g := by
-  have h1 : (s : ℤ) ≤ d * m := by exact_mod_cast (by simpa using h4 : s ≤ d * m)
   have h2 : (1 : ℤ) ≤ m := by omega
-  have h3 : (2 : ℤ) ≤ n := by omega
   have : (2 : ℤ) ≤ g := by nlinarith
   omega
 
@@ -155,9 +153,6 @@ theorem two_le_genus_of_riemannHurwitz_of_three_le {g n m s d : ℕ} (hm : m ≠
     by_contra hc
     have := Nat.mul_le_mul_right (d + 1) (not_lt.1 hc)
     nlinarith
-  have h1 : (s : ℤ) < m := by omega
-  have h2 : (0 : ℤ) < m := by omega
-  have h3 : (1 : ℤ) ≤ 2 * n - 2 + d := by omega
   have : (2 : ℤ) < 2 * g := by nlinarith
   omega
 

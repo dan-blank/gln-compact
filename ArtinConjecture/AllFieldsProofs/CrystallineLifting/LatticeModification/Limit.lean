@@ -102,7 +102,6 @@ theorem limit {Binf : Matrix (Fin 2) (Fin 2) (BdR p)} (hB : ∀ i l, Binf i l �
   obtain ⟨b', hb'⟩ := LeadingMatrix.exists hB'
   have hbb : b' * b = 1 := mul_eq_one_comm.1 ((hb.mul hb').unique (e ▸ LeadingMatrix.one))
   let Z := ‖b'‖ * ‖b‖
-  have hZ : 0 ≤ Z := by positivity
   refine ⟨min (1 / 4) (ε / (24 * Z + 1)), by positivity, fun D g W Winf R Rinf hW hWi hWW hD hΩ h hi i l => ?_⟩
   set δ := min (1 / 4) (ε / (24 * Z + 1))
   have hδ0 : 0 < δ := by positivity

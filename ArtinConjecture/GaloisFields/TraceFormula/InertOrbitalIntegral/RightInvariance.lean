@@ -10,7 +10,7 @@ variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algeb
   {G : Glob F k} (Q : QL G)
 
 def T (n r : ℕ) (s : Matrix (Fin n) (Fin n) Q.x.K) : Matrix (Fin n) (Fin n) Q.x.K :=
-  Matrix.of fun i j => if h : i.val < r then Q.σ.symm (s ⟨i.val + (n - r), by have := i.isLt; omega⟩ j) else 0
+  Matrix.of fun i j => if h : i.val < r then Q.σ.symm (s ⟨i.val + (n - r), by omega⟩ j) else 0
 
 theorem M_row {n r : ℕ} (h2 : 2 * r ≤ n) (a : Matrix (Fin r) (Fin r) Q.x.K) (bM : InertMiddleCoordinates n r → Q.y.K)
     (bF : OffBlockIndex n r → Q.x.K) (i : Fin n) (hi : n - r ≤ i.val) (j : Fin n) :

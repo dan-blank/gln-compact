@@ -18,7 +18,6 @@ theorem anti_step {N : ℕ} (f : Fin N → ℤ) (hf : StrictAnti f) :
     subst e; simp
   | succ d ih =>
     intro i j h
-    have hj := j.isLt
     set j' : Fin N := ⟨i.val + d, by omega⟩
     have h1 := ih i j' rfl
     have h2 : f j < f j' := hf (Fin.lt_def.mpr (by simp only [j']; omega))

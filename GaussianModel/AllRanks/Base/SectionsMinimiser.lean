@@ -20,7 +20,6 @@ theorem Sharp.mono (h : Sharp v w m ε A) (l : ε ≤ η) : Sharp v w m η A := 
 
 theorem HasBoundedHeightMinimisers.mono (h : HasBoundedHeightMinimisers H μ m κ ε A) (k : 0 ≤ κ) (l : ε ≤ η) : HasBoundedHeightMinimisers H μ m κ η A := h.imp fun S h => ⟨h.1, h.2.1, fun B f o Λ p => by
   obtain ⟨Λ', i, K, c, a, b⟩ := h.2.2 B f o Λ p
-  have := zero_le_one.trans p
   exact ⟨Λ', i, K, c, by linear_combination a + 4 * Λ * l, by linear_combination b + κ * l⟩⟩
 
 variable [IsRich Ω]

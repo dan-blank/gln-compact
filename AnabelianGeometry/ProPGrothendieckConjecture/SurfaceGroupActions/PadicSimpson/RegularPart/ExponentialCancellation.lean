@@ -182,7 +182,6 @@ theorem lp_b2 : W0 → FieldOnChart → NormOffFiniteFibres → RestrictionSmall
         rw [mul_smul, smul_sub]; ring
       simp only [this]
       ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply], fun δ hδ => by
-      have hn : 0 < ‖ε‖ + ‖g‖ + 1 := by positivity
       obtain ⟨S, s1, s2, s3⟩ := cc (δ / (‖ε‖ + ‖g‖ + 1)) (by positivity)
       refine ⟨S, s1, s2, fun s h i j => ?_⟩
       have q := s3 s h 0 2

@@ -71,7 +71,6 @@ theorem family_spectral_side_sub_integral_estimate (hB : (places k).HasBoundedNo
   obtain ⟨Kw, hKw0, hKw⟩ := wt_bound T Tw n gc hB π x Bv hBv Kd hKd hd
   obtain ⟨hyp282, hyp283, K3, hK3⟩ := step_S3 T Tw n gc hB π x Bv hBv Kd hKd hd' θ hθ hgd Cg Ng hgb
   set Gm : ℝ := ∫ t : Fin m → ℝ, ∏ a, Real.exp (-(t a) ^ 2 / 2)
-  have hGm : 0 ≤ Gm := integral_nonneg fun t => Finset.prod_nonneg fun _ _ => (Real.exp_pos _).le
   set κ' : ℝ := Bv - 1 - 1 / 2 - w
   refine ⟨‖cm‖ * max K3 0 * (K * (1 / 2 : ℝ) ^ (-κ')) * Gm, ‖cm‖ * Kw * K * Gm, by positivity, by positivity, ?_⟩
   intro i mw A Ke Y hA hKe0 hY hprob hLen hmeas hmono hx hΨ heps hne hKe hG hmo

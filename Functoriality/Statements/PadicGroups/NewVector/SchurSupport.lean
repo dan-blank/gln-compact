@@ -48,7 +48,6 @@ theorem prod_pow_mul_monomial_mem_otherCharactersSpan (p : MvPolynomial (Fin m) 
 def rr (μ : Fin m → ℤ) : Fin m → ℤ := fun i => μ i + (m - 1 - i)
 theorem strictAnti_rhoShift {μ : Fin m → ℤ} (h : Antitone μ) : StrictAnti (rr μ) := fun i j l => by
   have := h l.le
-  have : i.val < j.val := l
   simp only [rr]; omega
 theorem alt_fun (e : Fin m → ℤ) : (fun y : Fin m → Circle => WhittakerFunctionals.alt e (fun i => (y i : ℂ))) =
     ∑ σ : Equiv.Perm (Fin m), ((Equiv.Perm.sign σ : ℤ) : ℂ) • ((mon (e ∘ σ) : (Fin m → Circle) →* ℂ) : (Fin m → Circle) → ℂ) := by

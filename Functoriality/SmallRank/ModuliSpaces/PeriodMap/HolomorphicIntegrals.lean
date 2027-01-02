@@ -1124,7 +1124,6 @@ theorem nonempty_normalChartRadii (R : RC c X x₀) (hx : x₀ = (Dz 0).ex 0)
     Nonempty (NormalChartRadii d b R) := by
   obtain ⟨r₁, hr₁, hra, hpt, hoz, hCl, hun⟩ := frame Dz R hx hsep
   have hCi := Ci_diff R hCl hun
-  have hm0 : (0 : Fin n → ℂ) ∈ ball (0 : Fin n → ℂ) r₁ := mem_ball_self hr₁
   have hU0 : ChartUnitSection c X 0 = x₀ := by rw [hx, Dz_ex_zero_eq_Uz Dz]
   have ho0 : oz R 0 = 0 := by
     ext k; simp [oz, hU0]

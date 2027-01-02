@@ -34,7 +34,7 @@ theorem leviEmbedding_mem_unipotent_of_unitriangular {A : Type} [CommRing A] [St
   rcases i with (i | i) | i <;> rcases j with (j | j) | j <;> simp at h ⊢
   · have := hu i j (Fin.le_def.2 h)
     rw [this, one_apply]
-  · have h' : i ≤ j := by have := i.2; have := j.2; exact Fin.le_def.2 (by omega)
+  · have h' : i ≤ j := by have := i.2; exact Fin.le_def.2 (by omega)
     have := hu.inv j i h'
     rw [← coe_units_inv, this, one_apply]
     by_cases e : i = j

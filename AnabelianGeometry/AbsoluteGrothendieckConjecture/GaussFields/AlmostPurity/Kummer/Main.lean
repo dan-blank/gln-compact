@@ -101,7 +101,6 @@ theorem radicalExt_exists_integral_generator {N : Type*} [Field N] (p : ℕ) [hp
       exact IntermediateField.mul_mem _ (IntermediateField.mem_adjoin_simple_self K Y)
         (IntermediateField.algebraMap_mem _ (⟨s⁻¹, K.inv_mem hsK⟩ : K))
   refine ⟨⟨x, c1, hc1C, hc1v, hx0, hadj.trans hadjYy, hcoef, Y ^ (p - 1), hu, hder⟩, ?_⟩
-  have hyp445 : 0 < m0 := by linarith
   set θ1 := m0 - κ with hθ1
   have hθ1le : θ1 ≤ 1 := by linarith
   have hθ1pos : 0 < θ1 := by linarith
@@ -109,7 +108,6 @@ theorem radicalExt_exists_integral_generator {N : Type*} [Field N] (p : ℕ) [hp
   set R : Subring N := E.toSubfield.toSubring with hR
   set S := pthPowerModValSubring v p hvp R θ1 hθ1le with hS
   obtain ⟨c', hc'C, hc'p⟩ := hC.1 c1 hc1C p hp0
-  have hc'0 : c' ≠ 0 := fun h => hc10 (by rw [← hc'p, h, zero_pow hp0.ne'])
   have hc'K : c' ∈ K := hCK hc'C
   have hKE : ∀ b ∈ K, b ∈ E := fun b hb => IntermediateField.algebraMap_mem E (⟨b, hb⟩ : K)
   have hc'E : c' ∈ E := hKE c' hc'K
@@ -143,7 +141,6 @@ theorem radicalExt_exists_integral_generator {N : Type*} [Field N] (p : ℕ) [hp
     have hMv := coe_sub_le_addValuation_div v hM hlp
     have hMm : (m0 : WithTop ℝ) ≤ v (M / l ^ p) := by
       refine le_trans (withTop_coe_real_le_coe ?_) hMv
-      have h1 : ρ ≤ 1 / ((p : ℝ) - 1) := by linarith
       have h2 : ((p : ℝ) - 1) * (1 / ((p : ℝ) - 1)) = 1 := by field_simp
       nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ (p : ℝ) - 2) (by linarith : (0 : ℝ) ≤ 1 / ((p : ℝ) - 1) - ρ)]
     have hxneg : 0 ≤ v (-x) := by rwa [v.map_neg]

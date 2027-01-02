@@ -61,16 +61,6 @@ theorem decomp {m : ℕ} (hm : 0 < m) (hmu : IsUnit ((m : ℕ) : R))
     intro k; simp only [hs]; rw [geom_sum_mul, hηm, sub_self]
   have hηs : ∀ k, η k * s k = s k := by
     intro k; have := hs_mul k; rw [mul_sub, mul_one, sub_eq_zero] at this; rw [mul_comm]; exact this
-  have hηis : ∀ k i, η k ^ i * s k = s k := by
-    intro k i; induction i with
-    | zero => simp
-    | succ n ih => rw [pow_succ, mul_assoc, hηs, ih]
-  have hs_sq : ∀ k, s k * s k = (m : R) * s k := by
-    intro k
-    calc s k * s k = (∑ i ∈ range m, η k ^ i) * s k := rfl
-      _ = ∑ i ∈ range m, η k ^ i * s k := Finset.sum_mul _ _ _
-      _ = ∑ i ∈ range m, s k := Finset.sum_congr rfl fun i _ => hηis k i
-      _ = (m : R) * s k := by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
   have hζk : ∀ k, ζ ^ ((m - 1) * k) * ζ ^ k = 1 := by
     intro k
     rw [← pow_add, show (m - 1) * k + k = m * k by rw [Nat.sub_one_mul, Nat.sub_add_cancel (Nat.le_mul_of_pos_left k hm)],

@@ -27,7 +27,6 @@ theorem exists_uniformizer_of_pow_mem_cyclic (v : Valuation F Γ) {π : F} (hπ0
   have hex : ∃ r : ℕ, ∃ a : F, a ≠ 0 ∧ v a < 1 ∧ v a ^ N = v π ^ r := ⟨N, π, hπ0, hπ1, rfl⟩
   obtain ⟨t, ht0, ht1, htr⟩ := Nat.find_spec hex
   set r₀ := Nat.find hex
-  have hvt : 0 < v t := zero_lt_iff.2 ((Valuation.ne_zero_iff v).2 ht0)
   have hr₀ : 0 < r₀ := by
     rcases Nat.eq_zero_or_pos r₀ with h | h
     · have hlt : v t ^ N < 1 := pow_lt_one₀ zero_le ht1 hN

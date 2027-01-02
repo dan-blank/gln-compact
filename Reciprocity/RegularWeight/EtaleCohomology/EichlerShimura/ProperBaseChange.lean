@@ -157,7 +157,6 @@ theorem tGen_of (psp : PSp Λ l) (t1 : T1 Λ l) (pc : PieceCalculus Λ) (md : Mo
   let Φ : EtaleHypercohomology (done Λ S.X.G) b ≃ₗ[Λ] HS Λ S.X (TruncationPiece.cut (spP S.X)) b :=
     (GenericFibreEquivariance.genericCohomologyEquivPiece pc S.X hB hP b).trans
       (LinearEquiv.ofBijective (dgo Λ S.X (TruncationPiece.all _) (TruncationPiece.cut (spP S.X)) b) (psp O K hl hL S.X hp b))
-  have hΦ : ∀ z, Φ z = dgo Λ S.X (TruncationPiece.all _) (TruncationPiece.cut (spP S.X)) b (GenericFibreEquivariance.genericCohomologyEquivPiece pc S.X hB hP b z) := fun z => rfl
   obtain ⟨-, -, -, c4, -⟩ := h1 O K hl hL S.X
   have hrep : (ModelModification.refl Λ S.X).Reps (TruncationPiece.cut (spP S.X)) (AbstractPiece.cut Set.univ ∅) := by
     have hc : ((⊤ : (ModelModification.refl Λ S.X).B.M.Opens) : Set (ModelModification.refl Λ S.X).B.M)ᶜ = ∅ := by simp

@@ -72,7 +72,6 @@ theorem polynomialSubring_uniform_polynomial_growth (h : Std Φ K l) {f : BaseFu
     have hX : 2 ≤ X := by simp only [X]; linarith [norm_nonneg (fun i => φ ⟨_, hy' i⟩)]
     have e1 := (hM S hS hy' φ).trans (pow_le_pow_right₀ (by linarith) (le_max_left M M'))
     have e2 := (hM' S hS hy' φ).trans (pow_le_pow_right₀ (by linarith) (le_max_right M M'))
-    have e3 : 0 ≤ X ^ max M M' := by positivity
     rw [show (⟨x + y, hS (add_mem hx hy)⟩ : S) = ⟨x, hS hx⟩ + ⟨y, hS hy⟩ from rfl, map_add, pow_succ]
     calc _ ≤ ‖φ ⟨x, hS hx⟩‖ + ‖φ ⟨y, hS hy⟩‖ := norm_add_le _ _
       _ ≤ X ^ max M M' * 2 := by linarith

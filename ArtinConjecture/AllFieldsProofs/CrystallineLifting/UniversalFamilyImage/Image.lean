@@ -55,7 +55,6 @@ theorem l8image : ST.l8image (p := p) := by
   obtain ⟨fdE, -, -, hlt, -, hdvd⟩ := hϖ
   have := A.fd
   have := A.fin
-  have hϖu : ¬ IsUnit ϖ := IntegerSubring₂.not_isUnit.2 hlt
   have hϖ0 : algebraMap (IntegerSubring₂ E) A ϖ ≠ 0 := fun h => by
     obtain ⟨c, hc⟩ := hdvd
     refine NeZero.ne (p : A) ?_

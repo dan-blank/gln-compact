@@ -38,7 +38,6 @@ theorem labelHadamard_of (h : HadamardShortLatticeVectorsSubspace) : LabelHadama
     have h1 := hsm ⟨0, hd⟩ i (w i)
     have h2 := hshort i
     have h3 : c * 2 < 1 := by
-      have : c < 1 / (2 * N) := hcN
       have h4 : 1 / (2 * (N : ℝ)) ≤ 1 / 2 := by
         apply one_div_le_one_div_of_le (by norm_num)
         linarith

@@ -63,11 +63,9 @@ theorem o4_main : ∀ e k : ℕ, k < p ^ e →
     have hS : ValuationPowerSum p k = (p - 1) * m + p * ValuationPowerSum p m + r := by rw [hk', Sn_prime_mul_add p hr, Sn_prime_mul]
     rw [hS, hk']
     obtain ⟨P, hP⟩ : ∃ P, p = P + 1 := ⟨p - 1, (Nat.sub_add_cancel hp.one_le).symm⟩
-    have hrP : r ≤ P := by omega
     rw [hP] at IH ⊢
     simp only [Nat.add_sub_cancel]
     push_cast at IH ⊢
-    have hrP' : (r : ℤ) ≤ P := by exact_mod_cast hrP
     have he : (0 : ℤ) ≤ e := by positivity
     have hP0 : (0 : ℤ) ≤ P := by positivity
     have hmul := mul_le_mul_of_nonneg_left IH (show (0 : ℤ) ≤ (P : ℤ) + 1 by positivity)

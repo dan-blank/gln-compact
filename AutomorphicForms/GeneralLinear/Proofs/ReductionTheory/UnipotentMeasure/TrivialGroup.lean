@@ -34,7 +34,7 @@ theorem main : St_mat → DiracMeasureTrivialSubgroup := by
     simp
   · rw [e1 _ (by fun_prop) (by simp)]
     have : (∑ a : Fin n, ∑ b : Fin n, if a < b ∧ l ≤ b.val then ln (t a) - ln (t b) else 0) = 0 :=
-      Finset.sum_eq_zero fun a _ => Finset.sum_eq_zero fun b _ => if_neg fun h => by have := b.2; omega
+      Finset.sum_eq_zero fun a _ => Finset.sum_eq_zero fun b _ => if_neg fun h => by omega
     rw [this]
     simp
   · simp

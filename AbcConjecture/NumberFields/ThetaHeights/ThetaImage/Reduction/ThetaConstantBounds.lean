@@ -125,7 +125,6 @@ private lemma quarter_shift_sq {M : ℕ} (hM : 0 < M) (a : Fin M) (hq : M ∣ 4 
   have hne : 4 * k + (q : ℤ) ≠ 0 := by omega
   have h1 : (1 : ℤ) ≤ (4 * k + q) ^ 2 := by nlinarith [Int.one_le_abs hne, sq_abs (4 * k + (q : ℤ))]
   have h1' : (1 : ℝ) ≤ ((4 * k + q : ℤ) : ℝ) ^ 2 := by exact_mod_cast h1
-  have hMr : (0 : ℝ) < M := by exact_mod_cast hM
   have hqr : (4 * (a : ℕ) : ℝ) = M * q := by exact_mod_cast hq
   have e : (k : ℝ) + ((a : ℕ) : ℝ) / M = ((4 * k + q : ℤ) : ℝ) / 4 := by
     field_simp
@@ -285,7 +284,6 @@ theorem chiDecayReduced_holds : ChiDecayReduced := by
         nlinarith
       have hyd : y = Real.pi * c ^ 2 / 4 * M ^ 2 := rfl
       nlinarith [mul_le_mul_of_nonneg_left h2 hpc.le]
-    have hy0 : 0 < y := by positivity
     have he : Real.exp (-y) * (y + 1) ≤ 1 := by
       calc Real.exp (-y) * (y + 1) ≤ Real.exp (-y) * Real.exp y :=
             mul_le_mul_of_nonneg_left (by linarith [Real.add_one_le_exp y]) (Real.exp_pos _).le

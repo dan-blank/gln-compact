@@ -115,9 +115,6 @@ theorem vanish {𝔒 : Type} [CommRing 𝔒] [IsDomain 𝔒] [IsDiscreteValuatio
   have πd (i j) (x : C.X i) : (C0.d i j).hom (π i x) = π j ((C.d i j).hom x) := by
     simp only [π, C0, ArtinAllFields.OperatorCalculus.tens, Functor.mapHomologicalComplex_obj_d, TensorProduct.mk_apply]
     erw [ModuleCat.hom_ofHom, LinearMap.baseChange_tmul]
-  have πmap (f : End C) (i) (x : C.X i) : (((ArtinAllFields.OperatorCalculus.tens φ).cx.map f).f i).hom (π i x) = π i ((f.f i).hom x) := by
-    simp only [π, ArtinAllFields.OperatorCalculus.tens, Functor.mapHomologicalComplex_map_f, TensorProduct.mk_apply]
-    erw [ModuleCat.hom_ofHom, LinearMap.baseChange_tmul]
   have πsmul (i) (a : DiscRing₂ 𝔒) (x : C.X i) : π i (a • x) = φ a • π i x := by
     simp only [π, TensorProduct.mk_apply, TensorProduct.tmul_smul]
     rw [TensorProduct.smul_tmul', TensorProduct.smul_tmul']

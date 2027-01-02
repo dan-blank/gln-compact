@@ -1241,21 +1241,17 @@ theorem cos_surj (K : Subgroup (UUa E)) (σ : ArithmeticGroupCohomology.Top.Cos 
 def rightOrthogonal₂ (B : Set (UnitaryLift.EvenUnitaryIndex Rank.r → E)) : Submodule E (UnitaryLift.EvenUnitaryIndex Rank.r → E) where
   carrier := {w | ∀ v ∈ B, standardHermitianForm v w = 0}
   add_mem' {a b} ha hb v hv := by
-    have := ha v hv; have := hb v hv
     simp_all [standardHermitianForm, mulVec_add, dotProduct_add]
   zero_mem' v _ := by simp [standardHermitianForm]
   smul_mem' c a ha v hv := by
-    have := ha v hv
     simp_all [standardHermitianForm, mulVec_smul, dotProduct_smul]
 
 def orthL (B : Set (UnitaryLift.EvenUnitaryIndex Rank.r → E)) : Submodule E (UnitaryLift.EvenUnitaryIndex Rank.r → E) where
   carrier := {v | ∀ w ∈ B, standardHermitianForm v w = 0}
   add_mem' {a b} ha hb w hw := by
-    have := ha w hw; have := hb w hw
     simp_all [standardHermitianForm, star_add, add_dotProduct]
   zero_mem' w _ := by simp [standardHermitianForm]
   smul_mem' c a ha w hw := by
-    have := ha w hw
     simp_all [standardHermitianForm, star_smul, smul_dotProduct]
 
 

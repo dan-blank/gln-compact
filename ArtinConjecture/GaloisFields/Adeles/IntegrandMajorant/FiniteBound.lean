@@ -133,7 +133,6 @@ theorem kFin_holds₂ : ArtinGalois.AutomorphicHeckeAnalysis.KernelIntegralBound
   have hLX : (Lv : ℝ) ≤ Lv * max 1 t.Q := le_mul_of_one_le_right (by positivity) (le_max_left _ _)
   have hQX : max 1 t.Q ≤ Lv * max 1 t.Q := le_mul_of_one_le_left (by positivity) hLv1
   set X : ℝ := Lv * max 1 t.Q with hXd
-  have hX0 : 0 ≤ X := zero_le_one.trans hX
   have hrd : r * d ≤ n * d := Nat.mul_le_mul_right _ h2
   have hEX : (E : ℝ) ≤ X ^ Ke := by
     have hN1 : t.Q * e.Q ≤ X * X ^ (2 * r * d) :=

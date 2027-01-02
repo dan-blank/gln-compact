@@ -24,7 +24,6 @@ theorem exists_val (P : Th.ComplexesTheorems) (hC : Th.Carries S n) (h : IsChain
         (∀ a, ρ a = ((v.map g).snd.chr (T.toCl a) : R) • Q.mat a) →
         Ideal.span {g c} = ρ.selmerDetIdeal A T.set (T.set \ E.P) := by
   classical
-  have hdeep := h.large
   have : CA.IsCNL (Iwasawa O (S.Tor (n + 1) × T.LevelClassGroup)) := {}
   obtain ⟨X, _, _, _, x, hx, hxc, hb⟩ := exists_base P h
   obtain ⟨Y, _, _, _, Q₀, mt, fl⟩ := exists_hat P hC h x hx hxc

@@ -226,7 +226,6 @@ theorem desc (hDe : PolarisedDeformation.K.DescentAlongOneStep) (hUp : Polarised
     ∃ π'' : Cusp K (Fin n), Rg π'' ∧ IsAttachedIntegerExponent π'' ι (hf n) ρ ∧ ∀ P ∈ D, IsSupercuspidalAt₂ π'' P := by
   have irL := TensorProductLifting.irr_gen ir
   have e2 : 2 * ((n - 1) / 2) = n - 1 := by obtain ⟨t, rfl⟩ := x.on; omega
-  have kL := x.kL
   have key : ∀ a, FieldTower₃ a L → FieldTower₃ K a → ∃ (_ : NumberField a) (p : Cusp a (Fin n)), Rg p ∧ IsAttachedIntegerExponent p ι (hf n) ρ ∧ (∀ P ∈ D, IsSupercuspidalAt₂ p P) ∧
       ∀ P : Ideal Zb, P.IsMaximal → Spl K P ∨ Sph p P := by
     intro a t
@@ -548,7 +547,6 @@ theorem stage1 (hF : H.Fill) (hS : PolarisedDeformation.K.Sim) (hFl : PolarisedD
       GreenbergWilesCohomology.Reps (kp K) T ∧ w ∈ T ∧ (∀ P ∈ T, P ∈ Sw l K D w) ∧ (∀ P ∈ Sw l K D w, ∃ Q ∈ T, ∃ g ∈ Gal (kp K), P = g • Q) ∧
       IsSplitPlaceSetAwayFromEll l L (Zs K w) ∧ (∀ P ∈ Zs K w, Ine P ⊓ Gal K ≤ Gal L ∧ loc L P ≤ Gal Mt ∧ ∀ x ∈ loc L P, red W x = 1) ∧
       ∀ s ∈ Gal K, ∀ x ∈ loc L (s • w), red r x = 1 ∧ x ∈ Gal (cyc l) := by
-  have lp : l.Prime := Fact.out
   obtain ⟨dv, two, hq⟩ := dg
   have rg := fm.rg
   have on := rg.odd
@@ -711,7 +709,6 @@ theorem reps_K {K L : Fld} (fK : Fd K) (fL : Fd L) (KL : K ≤ L) {T₀ T : Fins
 lemma pow_pow_injective_and_pow_eq_one {ι : Ql l ≃+* ℂ} {x : ℂˣ} {q : ℕ} (hx : orderOf x = l) (ho : orderOf (q : ZMod l) = n) :
     Function.Injective (fun j : Fin n => ι.symm ((x ^ q ^ j.val : ℂˣ) : ℂ)) ∧
       ∀ j : Fin n, (ι.symm ((x ^ q ^ j.val : ℂˣ) : ℂ)) ^ l = 1 := by
-  have lp : l.Prime := Fact.out
   refine ⟨fun a b e => ?_, fun j => ?_⟩
   · have e1 : ((x ^ q ^ a.val : ℂˣ) : ℂ) = ((x ^ q ^ b.val : ℂˣ) : ℂ) := ι.symm.injective e
     have e2 := Units.ext e1
@@ -1103,10 +1100,6 @@ lemma W_diag {h : G} (hh : h ∈ Gal Mt) {i j : Fin c} (hij : i ≠ j) : (W h).v
     rcases x.har.two with ⟨e, -⟩ | ⟨s, -⟩
     · exact e ▸ (x.har.mem j).1
     · exact Gal_anti s.2.2.2.1 (x.har.mem j).1
-  have gi : σ i ∈ Gal L := by
-    rcases x.har.two with ⟨e, -⟩ | ⟨s, -⟩
-    · exact e ▸ (x.har.mem i).1
-    · exact Gal_anti s.2.2.2.1 (x.har.mem i).1
   have gK : σ j ∈ Gal (kp L) := Gal_anti inf_le_left gj
   have y := x.har.nor _ (inv_mem gK) h hh
   have yM : (σ j)⁻¹ * h * σ j ∈ Gal M := by

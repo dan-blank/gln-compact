@@ -144,7 +144,6 @@ theorem eq_one {x : UnitaryGroupProduct₂ n} (h : q x ≤ 0) : x = 1 := funext 
 theorem near (G : Subgroup (UnitaryGroupProduct₂ n)) [CompactSpace G] {C : Set G} (o : IsOpen C) (m : 1 ∈ C) : ∃ ε > (0 : ℝ), ∀ x : G, (∀ i, ∀ z ∈ spec x.1 i, ‖z - 1‖ < ε) → x ∈ C := by
   obtain ⟨δ, p, h⟩ := o.isClosed_compl.isCompact.exists_forall_le' (f := fun x : G => q x.1) (a := 0) (q_cont.comp continuous_subtype_val).continuousOn
     fun x k => lt_of_not_ge fun e => k ((Subtype.ext (eq_one e) : x = 1) ▸ m)
-  have s : (0 : ℝ) ≤ ∑ i, n i := by positivity
   refine ⟨δ / (∑ i, n i + 1), by positivity, fun x k => by_contra fun c => ((h x c).trans (q_le fun i z m => (k i z m).le)).not_gt ?_⟩
   rw [← mul_div_assoc, div_lt_iff₀ (by positivity)]; push_cast at *; nlinarith
 

@@ -50,7 +50,6 @@ theorem rescaledCoeffClass_zero {C' : Type*} [NontriviallyNormedField C'] [IsUlt
 
 theorem liftedSeriesReductionPolynomial_thm : liftedSeriesReductionPolynomial := by
   intro C' _ _ g r hr a ha ε _ hε0 t ht ht1
-  have hrh : ∀ i : Fin (g + 1), 0 < (fun _ : Fin (g + 1) => r) i := fun _ => hr
   have hrh' : ∀ i : Fin g, 0 < (fun _ : Fin g => r) i := fun _ => hr
   have hres : MvPowerSeries.IsRestricted (fun _ : Fin g => r) t := by
     have h1 : MvPowerSeries.IsRestricted (fun _ : Fin (g + 1) => r) (seriesAddFirstVar t) := ht

@@ -73,7 +73,6 @@ variable {L : Lin} [World L] [Sheaves L] [Places L] {c : Curve L Z} [MovingDivis
 
 theorem Good.len (g : Good c v) (lim : c.IsLimit v κ) (b : Zeros.Within U B) (q : Zeros.Within (tsupport B)ᶜ C) :
     c.crossLen B C v = ∫ z, corr B C z ∂κ := by
-  have sw {B} (b : Zeros.Within (tsupport C)ᶜ B) := q.mono (subset_compl_comm.1 b.4)
   have comm {B} (b : Zeros.Within (tsupport C)ᶜ B) := crossLen_comm (c := c) (v := v) b.profile q.profile
   have co := q.1
   refine sub_eq_zero.1 (eq_zero_of_local (f := fun B => c.crossLen B C v - ∫ z, corr B C z ∂κ) (fun A B a b => ?_) (fun σ m ε p => ?_)
@@ -88,7 +87,7 @@ theorem Good.len (g : Good c v) (lim : c.IsLimit v κ) (b : Zeros.Within U B) (q
   have f : Zeros.Within {1}ᶜ F := ⟨by fun_prop, (q.profile.pullback σ).3, (q.profile.pullback σ).1,
     tsupport_mul_subset_right.trans (by simpa [ts] using m)⟩
   obtain ⟨Q, w, one⟩ := exists_larger f
-  have nQ := integral_nonneg (μ := κ) w.3; have nF := integral_nonneg (μ := κ) f.3
+  have nF := integral_nonneg (μ := κ) f.3
   obtain ⟨η, p, small⟩ := exists_pos_mul_lt p ((∫ z, Q z ∂κ) + (∫ z, F z ∂κ) + 2)
   have sub : tsupport (fun z => max (F z - η) 0) ⊆ {z | η ≤ F z} := closure_minimal (fun z m => by simp at m; exact m.le) (isClosed_le (by fun_prop) f.1)
   have sub' := sub.trans fun z m => subset_tsupport F (p.trans_le m).ne'

@@ -816,7 +816,6 @@ variable {l : ℕ} [Fact l.Prime] {E : LocalLiftingRing.Cf l}
 theorem discr_ne {t : Fin m → LocalLiftingRing.OE E} (hm : 0 < m) (ht : Function.Injective t) :
     (∏ i, (X - C (t i))).discr ≠ 0 := by
   set f : (LocalLiftingRing.OE E)[X] := ∏ i, (X - C (t i)) with hf
-  have hmon : f.Monic := monic_prod_of_monic _ _ fun i _ => monic_X_sub_C _
   have hdeg : f.natDegree = m := by
     rw [hf, natDegree_prod_of_monic _ _ fun i _ => monic_X_sub_C _]; simp
   have hpos : 0 < f.degree := by rw [← natDegree_pos_iff_degree_pos, hdeg]; exact hm
@@ -1228,7 +1227,6 @@ theorem spans_lift {E' : Cf l} {K : ℕ} {ι : Type} [Fintype ι] (hc : Fintype.
     Spans ρ g (mkT E' K (Matrix.of fun i j => (P i * P j).trace).det) := by
   intro X
   set φ : OE E' →+* Ql l := (OE E').subtype
-  have hφ : Function.Injective φ := Subtype.val_injective
   let Xl : Matrix (Fin m) (Fin m) (OE E') := Matrix.of fun a b => (Ideal.Quotient.mk_surjective (X a b)).choose
   have hXl : Xl.map (mkT E' K) = X := by
     ext a b; exact (Ideal.Quotient.mk_surjective (X a b)).choose_spec

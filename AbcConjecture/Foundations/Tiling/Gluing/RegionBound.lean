@@ -82,7 +82,6 @@ theorem le_Phi_region [Nonempty V] {s : ℝ}
       s + (∑ b, HalfPerimeter (body node pos b)) * Real.log (Fintype.card W) ≤
         F.val (at' (T.copied node) (Sum.elim y pos))) : s ≤ Phi F T y fun _ => region y := by
   obtain ⟨K, hK, hE, hθ⟩ := exists_minimal_bodies F h0 hy
-  have hZ := Real.log_natCast_nonneg (Fintype.card Z)
   suffices main : ∀ ε > 0, s ≤ Phi F T y K + ε * (2 + (1 + Fintype.card B) * Real.log (Fintype.card Z)) by
     refine hE ▸ le_of_forall_pos_le_add fun η hη => ?_
     have hc : 0 < 2 + (1 + Fintype.card B) * Real.log (Fintype.card Z) := by positivity

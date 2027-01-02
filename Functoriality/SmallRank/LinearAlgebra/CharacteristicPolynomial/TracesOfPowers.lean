@@ -737,8 +737,6 @@ theorem split2 (F : Matrix (Fin 2) (Fin 2) R) (b0 b1 : R) (hδ : IsUnit (b0 - b1
       rw [hW, mul_sub, sub_mul, hY]; simp
     rw [Matrix.mul_smul, Matrix.smul_mul, this]
   · intro Y x0 x1 hY h1 h2
-    have c : Y * W = W * Y := by
-      rw [hW, mul_sub, sub_mul, hY]; simp
     have c' : Y * V = V * Y := by
       rw [hV, mul_sub, sub_mul, hY]; simp
     have YW : Y * W = x0 • W := by

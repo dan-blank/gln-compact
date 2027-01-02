@@ -248,7 +248,6 @@ def mvS (a : (k →+* ℂ) → Fin (n + 1) → ℤ) (τ : Fin n → (k →+* ℂ
 
 theorem weightStep_antitone (τ : Fin n → (k →+* ℂ)) (j : Fin n) (τ' : k →+* ℂ) : Antitone (mvT τ j τ') := by
   intro i i' h
-  have h' : (i : ℕ) ≤ i' := h
   have hr : (i'.rev : ℕ) ≤ i.rev := by simp only [Fin.val_rev]; omega
   have a1 : (if τ' = τ j ∧ (i' : ℕ) < n - j then (1 : ℤ) else 0) ≤ (if τ' = τ j ∧ (i : ℕ) < n - j then 1 else 0) := by
     by_cases hτ : τ' = τ j
@@ -422,7 +421,6 @@ theorem stage_succ (hG : NonPolarizableAndCovers.GaloisWeightInterpolation) {l :
         Finset.sum_congr rfl fun i hi => Function.update_of_ne (ne_of_lt (Finset.mem_filter.1 hi).2) _ _
       rw [e2]
       have hq : 1 ≤ D0 * ((Ideal.absNorm w.asIdeal - 1) * p ^ M) := by
-        have h1 : 1 ≤ D0 := hD0
         have h2 : 1 ≤ Ideal.absNorm w.asIdeal - 1 := by
           have := NumberField.HeightOneSpectrum.one_lt_absNorm w; omega
         have h3 : 1 ≤ p ^ M := Nat.one_le_pow _ _ (Fact.out : p.Prime).pos
@@ -503,8 +501,7 @@ theorem sum_lt (n m : ℕ) (hm : m ≤ n + 1) (s : ℤ) :
 theorem sum_bd (n C : ℕ) (la : Fin (n + 1) → ℤ) (hC : ∀ x, -(C : ℤ) ≤ la x ∧ la x ≤ C) :
     -((n + 1 : ℕ) : ℤ) * C ≤ ∑ x, NonPolarizableAndCovers.exW la x ∧ ∑ x, NonPolarizableAndCovers.exW la x ≤ ((n + 1 : ℕ) : ℤ) * (C + n) := by
   have h1 : ∑ _x : Fin (n + 1), (-(C : ℤ)) ≤ ∑ x, NonPolarizableAndCovers.exW la x :=
-    Finset.sum_le_sum fun x _ => by unfold NonPolarizableAndCovers.exW; have := (hC x).1; have : (0 : ℤ) ≤ ((n - x.val : ℕ) : ℤ) := by positivity
-                                    linarith
+    Finset.sum_le_sum fun x _ => by unfold NonPolarizableAndCovers.exW; have := (hC x).1; linarith
   have h2 : ∑ x, NonPolarizableAndCovers.exW la x ≤ ∑ _x : Fin (n + 1), ((C : ℤ) + n) :=
     Finset.sum_le_sum fun x _ => by
       unfold NonPolarizableAndCovers.exW
@@ -553,13 +550,10 @@ theorem core1 (n C : ℕ) (la : Fin (n + 1) → ℤ) (hC : ∀ x, -(C : ℤ) ≤
   rw [c1, c2] at h1
   rw [c3]
   have h0 : la 0 ≤ C := (hC 0).2
-  have hn : (0 : ℤ) ≤ n + 1 - i := by have : (i : ℤ) ≤ n + 1 := by exact_mod_cast hi
-                                      linarith
+  have hn : (0 : ℤ) ≤ n + 1 - i := by linarith
   have p1 : ((n : ℤ) + 1 - i) * (la 0 + n) ≤ (n + 1 - i) * (C + n) := mul_le_mul_of_nonneg_left (by linarith) hn
   have p2 : ((n : ℤ) + 1 - i) * (C + n) ≤ (n + 1) * (C + n) :=
-    mul_le_mul_of_nonneg_right (by have : (0 : ℤ) ≤ i := by positivity
-                                   linarith) (by positivity)
-  have p3 : ((n + 1 : ℕ) : ℤ) * C ≤ (n + 1) * (C + n) := by push_cast; nlinarith
+    mul_le_mul_of_nonneg_right (by linarith) (by positivity)
   push_cast at hb ⊢
   nlinarith
 

@@ -155,7 +155,6 @@ theorem periodBlocks_blockTriangularFrame (A D X : Mat ℝ g) :
 
 theorem period_blockTriangularFrame {A D X : Mat ℝ g} (h : Aᵀ * D = 1) :
     per (cx (blockTriangularFrame A D X)) = cx X + I • cx (Aᵀ * A) := by
-  have hDA : D * Aᵀ = 1 := mul_eq_one_comm.mp h
   have hinv : (cx D)⁻¹ = cx Aᵀ := by
     apply inv_eq_left_inv
     rw [← complexify_mul₂, h, complexify_one]

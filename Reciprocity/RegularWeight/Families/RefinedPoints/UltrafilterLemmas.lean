@@ -197,8 +197,6 @@ theorem sc_integralGLSubgroup {L : Fld} [NumberField L] {m : ℕ} {w : Pl L} (u 
   have hinv : (u⁻¹).val = Matrix.scalar _ x⁻¹ := by
     have h1 : u.val * (u⁻¹).val = 1 := u.mul_inv
     rw [hux] at h1
-    have h2 : Matrix.scalar (Fin m) x * Matrix.scalar (Fin m) x⁻¹ = 1 := by
-      rw [← map_mul, mul_inv_cancel₀ hx0, map_one]
     have h3 : Matrix.scalar (Fin m) x⁻¹ * (Matrix.scalar (Fin m) x * (u⁻¹).val) = Matrix.scalar (Fin m) x⁻¹ * 1 := by rw [h1]
     rwa [← mul_assoc, ← map_mul, inv_mul_cancel₀ hx0, map_one, one_mul, mul_one] at h3
   refine Subgroup.subset_closure ⟨fun a b => ?_, fun a b => ?_⟩

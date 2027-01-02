@@ -63,7 +63,6 @@ theorem exists_isAlgebraic_norm_sub_lt₅ [FiniteDimensional ℚ_[p] k] {x : ℂ
     rw [h1, Real.pow_rpow_inv_natCast (by positivity) hd]
     field_simp
   have hclose : ‖x₀ - y₀‖ < η' := by
-    have := hy₀.trans_eq hbound
     linarith
   have hy₀g : Polynomial.aeval y₀ (g.map (algebraMap ℚ ℚ_[p])) = 0 := (Polynomial.mem_aroots.mp hy₀r).2
   have hy₀i : IsIntegral ℚ_[p] y₀ := (Algebra.IsAlgebraic.isAlgebraic y₀).isIntegral

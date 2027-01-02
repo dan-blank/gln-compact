@@ -32,7 +32,6 @@ def eR (m : ℕ) : ArtinGalois.EllipticWhittakerLocal.QL.Tri (m + 1) ≃ ArtinGa
       Fin.lt_def.2 (by have := Fin.lt_def.1 p.2; simp; omega)⟩)
     (fun i => ⟨(⟨0, by omega⟩, ⟨i.val + 1, by omega⟩), Fin.lt_def.2 (by simp)⟩) q
   left_inv p := by
-    have hl := Fin.lt_def.1 p.2
     by_cases h : p.1.1.val = 0
     · simp only [h, dif_pos, Sum.elim_inr]
       exact Subtype.ext (Prod.ext (Fin.ext h.symm) (Fin.ext (by simp; omega)))

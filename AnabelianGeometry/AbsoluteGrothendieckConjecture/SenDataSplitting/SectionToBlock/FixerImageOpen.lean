@@ -22,8 +22,7 @@ theorem exists_integral_primitive_element_of_finset {g : ℕ} (G : GaussField₂
   refine ⟨(p : G.CC) ^ N * (α : G.CC), ?_, ?_, fun t ht => ?_⟩
   · have hi : IsIntegral K (algebraMap E G.CC ⟨_, hxE⟩) := (IsIntegral.of_finite K _).algebraMap
     exact gh_alg_of K _ hi.isAlgebraic
-  · have ha0 : 0 ≤ ‖(α : G.CC)‖ := norm_nonneg _
-    rw [norm_mul, norm_pow, G.norm_p]
+  · rw [norm_mul, norm_pow, G.norm_p]
     rw [lt_div_iff₀ (by positivity)] at hN
     nlinarith [pow_nonneg (inv_nonneg.2 (Nat.cast_nonneg p : (0 : ℝ) ≤ p)) N]
   · have h1 : t ∈ E := IntermediateField.subset_adjoin K _ ht

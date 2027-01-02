@@ -124,7 +124,6 @@ theorem exists_kernels_eval_zero_eq_sum_integral (k : ℕ) {ε : ℝ} (hε : 0 <
       fun i _ => Continuous.integrable_of_hasCompactSupport (by
         have := (contDiff_iteratedDeriv_of_smooth hχ (k + 2 - i)).continuous
         have := (contDiff_iteratedDeriv_of_smooth hg i).continuous
-        have := Complex.continuous_ofReal.comp cc
         fun_prop) (((D_cs sχ (k + 2 - i)).mul_left).mul_left.mul_right)
     rw [← integral_finsetSum _ hi]
     have : ∀ t, ∑ i ∈ Finset.range (k + 3), (-1) ^ k * ((pp k t : ℂ) * ((k + 2).choose i : ℂ) * iteratedDeriv (k + 2 - i) χ t) * iteratedDeriv i g t =

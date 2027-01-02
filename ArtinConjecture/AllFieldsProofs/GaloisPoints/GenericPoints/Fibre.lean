@@ -157,7 +157,6 @@ theorem entry_mem {i l : Fin (n + 1)} (ne : i ≠ l) (hs : ∀ w ∈ S.primes, D
   · show - d ((upt n b S).k v i l) = 0
     by_cases w : Wild v
     · have o : Out (!up v) i l := by
-        have sd : up v ≠ decide (l < i) := fun e => hv ⟨w, e⟩
         unfold Out
         by_cases c : l < i <;> cases hu : up v <;> simp_all <;> omega
       rw [(U.uni v).1 i l o, d_zero' hd, neg_zero]

@@ -59,7 +59,6 @@ theorem HasPencil.exists_poly_pair_iSup_range_eq_top (h : T.HasPencil v) (p : 0 
 theorem HasPencils.of_taut (h : T.HasPencils) (big : X.IsBig H) (taut : IsTaut M) (liftingCondition : IsFed M) (L : Flat fun _ => M)
     (p : 0 < v.1) (q : 0 < v.2) (k : Limit.IsConvex (a - T.deg v).1) : T.Generates L a := by
   have conv {w} (l : 0 ≤ v + w) : Limit.IsConvex (a + T.deg w).1 := by rw [← sub_add_add_cancel a _ (T.deg v), ← map_add, add_comm w]; exact k.add (T.isConvex l)
-  have c : Limit.IsConvex a.1 := by simpa using conv (w := 0) (by rw [add_zero]; exact ⟨p.le, q.le⟩)
   obtain ⟨δ, z, l⟩ := exists_pos_rat_lt (lt_min p q)
   rw [lt_min_iff] at l
   refine ⟨big, taut.steady a, fun ε p => ?_, δ, z, fun s t pos lt le => ?_⟩

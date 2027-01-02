@@ -46,7 +46,7 @@ theorem right (h : Small S α) : ∃ C, ∀ χ s, 6 ≤ s.re → ‖T.L χ s‖ 
     constructor <;> gcongr with i
     exacts [(k i).1, (k i).2]
   have one {z : ℂ} {x} (l : ‖z‖ ≤ x) (u : x ≤ 1 / 8) : ‖(1 - z)⁻¹‖ ∈ Set.Icc (Real.exp (-(2 * x))) (Real.exp (2 * x)) := by
-    have a := norm_sub_le 1 z; have b := norm_sub_norm_le 1 z; have := norm_nonneg z; have := Real.add_one_le_exp (2 * x)
+    have a := norm_sub_le 1 z; have b := norm_sub_norm_le 1 z; have := Real.add_one_le_exp (2 * x)
     rw [norm_one] at a b
     have p : 0 < ‖1 - z‖ := by linarith
     rw [norm_inv, Real.exp_neg]

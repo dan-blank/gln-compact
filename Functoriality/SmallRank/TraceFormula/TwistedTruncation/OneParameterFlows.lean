@@ -482,7 +482,6 @@ theorem Kf_lip {f : GC N → ℂ} (hs : IsSmoothAlongLevi (N := N) ∅ f) (hf : 
   obtain ⟨L1, hL1, hl⟩ := flow_lip hs Y cL
   have cM : IsCompact (Cr ∩ (AdelicLevi₂ E (N := N) I : Set (AdelicGeneralLinear E N))) := hr.cpt.inter_right isClosed_adelicLevi
   obtain ⟨Br, hBr⟩ := cM.exists_bound_of_continuousOn (hr.cont.mono Set.inter_subset_right)
-  have Br0 : ∀ y ∈ Cr ∩ (AdelicLevi₂ E (N := N) I : Set (AdelicGeneralLinear E N)), 0 ≤ Br := fun y hy => (norm_nonneg _).trans (hBr y hy)
   refine ⟨S.card * (L1 * max Br 0), by positivity, fun m hmC hm s hs' => ?_⟩
   have hs1 := abs_le.1 hs'
   have e1 := Kf_flow hr hI h1 hN hf Y.1 hM hm (s := s) (hS _ ⟨(m, s), ⟨hmC, hs1⟩, rfl⟩)
@@ -1083,7 +1082,6 @@ theorem flow_int : Integrable (fun m : AdelicLeviType E N I => (α m : ℂ) * Df
   have c2 : IsCompact C2 := (cm'.prod isCompact_Icc).image (continuous_fst.mul (caM.comp continuous_snd))
   have null : ∀ (γ : LeviLatticeSubgroup E N I) (ε : {q : ℚ // 0 < q}), μ (((fun m => γ.1 * m) ⁻¹' Cm') ∩
       {m | m ∈ S ∧ ∀ q : ℚ, 0 < |q| → |q| < ε.1 → m * aq q ∉ S}) = 0 := fun γ ε => by
-    have γ' : (γ.1 : AdelicLeviType E N I) = γ.1 := rfl
     refine iso_null aq ha (fun q => hu q) mS ((measurable_const_mul _) cm'.measurableSet)
       (C' := (fun m => γ.1 * m) ⁻¹' C2) ((((Homeomorph.mulLeft γ.1).isCompact_preimage).2 c2).measure_lt_top.ne) ?_ ε.1 ε.2
     intro s s0 s1 m hm

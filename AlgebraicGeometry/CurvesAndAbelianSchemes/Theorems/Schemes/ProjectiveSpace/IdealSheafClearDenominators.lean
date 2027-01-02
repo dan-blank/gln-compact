@@ -195,7 +195,6 @@ theorem solution
           Proj.isAffineOpen_basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (X j) (ProjSpace.X_mem_one A n j) one_pos⟩ := by
   classical
 
-  have hXi : (X i : MvPolynomial (Fin (n + 1)) A) ∈ MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A 1 := ProjSpace.X_mem_one A n i
 
   have claim : ∀ j : Fin (n + 1), ∃ M : ℕ,
       (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (X j)) (elt i j a H hH M) ∈

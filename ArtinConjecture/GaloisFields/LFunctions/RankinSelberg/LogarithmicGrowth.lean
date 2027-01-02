@@ -76,7 +76,6 @@ theorem exp_Z {n m : ℕ} {π : AutomorphicRepresentationsGL.Cusp F (Fin n)} {π
         congr 1
         push_cast
         ring
-      have ek : ((k : ℂ) + 1) ≠ 0 := Nat.cast_add_one_ne_zero k
       simp only [term]
       rw [(e v hv (k + 1)).1, (e v hv (k + 1)).2, div_mul_eq_div_div, div_eq_mul_inv _ (((RamanujanSelberg.q v : ℝ) : ℂ) ^ _), eq,
         Finset.sum_mul_sum, Finset.sum_div, Finset.sum_mul]

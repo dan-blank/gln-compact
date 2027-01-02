@@ -53,7 +53,6 @@ def RankOrbitPoint {r : ℕ} (a : GL (Fin r) k) (y : Matrix (Fin N) (Fin N) k) :
 theorem Mm_stabiliser_mul {r : ℕ} (a : GL (Fin r) k) {w y : Matrix (Fin N) (Fin N) k} (hw : IsInUnipotentStabiliser₂ (cmComplexConjugation k) N r w) (hy : IsRankSectionMatrix N r y) :
     RankOrbitPoint a (w * y) = RankOrbitPoint a y := by
   have hwd := inv_mul_of_isRankSectionMatrix hw.1
-  have hwd' := mul_inv_of_isRankSectionMatrix hw.1
   have hc := st_comm (cmComplexConjugation k) hw a.val
   have key : w⁻¹ * sCirc (cmComplexConjugation k) N r a.val * conjMatrix₂ w = sCirc (cmComplexConjugation k) N r a.val := by
     calc w⁻¹ * sCirc (cmComplexConjugation k) N r a.val * conjMatrix₂ w = w⁻¹ * (sCirc (cmComplexConjugation k) N r a.val * bar (cmComplexConjugation k) w) := by

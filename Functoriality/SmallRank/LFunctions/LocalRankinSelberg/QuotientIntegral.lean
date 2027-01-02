@@ -360,7 +360,6 @@ theorem isLaurentInNegPow_eval_and_ne_zero (Q0 : Q ≠ 0) (c : ℂ) : La v (fun 
   have e : ∀ s, nt (unif v) (c - s) = (qv v : ℂ) ^ (-c) * (qv v : ℂ) ^ s := fun s => by
     rw [nt_eq_zpow_of_norm_eq (k := -1) (by rw [norm_unif, _root_.zpow_neg_one]), _root_.zpow_neg_one, ← Complex.cpow_neg,
       ← Complex.cpow_add _ _ qc0]; congr 1; ring
-  have q : (qv v : ℂ) ^ (-c) ≠ 0 := residueCardNegPow_ne_zero c
   refine ⟨?_, fun z => ?_⟩
   · obtain ⟨p, N, h⟩ := (isLaurentPolynomialIn_eval (x := fun s => (qv v : ℂ) ^ s) (Q.comp (C ((qv v : ℂ) ^ (-c)) * Polynomial.X))).symm residueCard_cpow_mul_negPow
     exact ⟨p, N, fun s => by rw [← h]; beta_reduce; rw [e, eval_comp, eval_mul, eval_C, eval_X]⟩
@@ -1186,7 +1185,6 @@ theorem tailReversal_val (hm : m ≤ n) (a : Fin n) : (sg hm a).val = if a.val <
 theorem weylElement_eq_inv_tailReversal (hm : m ≤ n) : partialLongWeylElement₂ n m v = (permGL _ (sg hm))⁻¹ := toGL_eq (Matrix.ext fun a b => by
   have := permGL_inv_mul (sg hm) (1 : GG n v) a b
   have := a.2
-  have := b.2
   simp only [mul_one, Units.val_one, one_apply, Fin.ext_iff, tailReversal_val, of_apply] at *
   rw [‹((permGL _ _)⁻¹).val a b = _›]
   split_ifs <;> first | rfl | omega)
@@ -1225,7 +1223,6 @@ theorem lowerUnipotentIntegral_transvection₂ (S : WhittakerFunctionalData ρ �
     rw [WhittakerFunctionals.transvectionGL_val_apply, lowerUnipotent_val₃, Matrix.add_apply, lowerBlockMatrix_apply]
     simp only [of_apply, Pi.single_apply, Fin.ext_iff, ite_apply, Pi.zero_apply]
     congr 1; split_ifs <;> first | rfl | omega
-  have l' : p.val < q.val := l
   have e1 : ((LeadingInclusionMatrix (Fv F v) n m)ᵀ * (WhittakerFunctionals.tv h t).val : Matrix (Fin m) (Fin n) (Fv F v)) = (LeadingInclusionMatrix (Fv F v) n m)ᵀ := Matrix.ext fun a b => by
     have := a.2
     rw [leadingInclusionMatrix_transpose_mul_apply hm.le, WhittakerFunctionals.transvectionGL_val_apply, if_neg (by simp [Fin.ext_iff]; omega), add_zero]; simp [LeadingInclusionMatrix, one_apply, Fin.ext_iff, eq_comm]
@@ -1352,10 +1349,7 @@ theorem le_lt {ρ : AutomorphicComparison.Rp (GG n v)} {ρ' : AutomorphicCompari
         simp only [fd, e, map_add, map_smul, lowerUnipotentIntegral_smul_add_smul S.tilde_whittakerData hm.le hj, inverseTranspose_one₃, mul_one, E2.normDetPow_of_mem_integralGL _ (one_mem _)]; ring
       · simp only at e
         simp only [fd, e, Wf, map_add, map_smul, inverseTranspose_one₃, mul_one, E2.normDetPow_of_mem_integralGL _ (one_mem _), smul_eq_mul]; ring
-      · have := p.2
-        have := q.2
-        have h' : p.val < q.val := h
-        simp only [fd]
+      · simp only [fd]
         rw [tρ_app' (ρ := ρ.π) (WhittakerFunctionals.tv _ _), ← pi_mul, weylElement_mul_inverseTranspose_transvection hm.le, pi_mul, lowerUnipotentIntegral_transvection₂ S.tilde_whittakerData hm _
           (by rw [tailReversal_val]; split_ifs <;> omega) (by rw [tailReversal_val]; split_ifs <;> omega)
           (by rw [Fin.lt_def, tailReversal_val, tailReversal_val]; split_ifs <;> omega), GelfandKazhdan.supA_tv_eq_ite_mul, GelfandKazhdan.supA_tv_eq_ite_mul, AddChar.inv_apply,
@@ -1459,7 +1453,6 @@ theorem blockUnipotent_zero₃ : uu n o o' (0 : Matrix (Fin j) (Fin k) A) = 1 :=
 theorem blockUnipotent_inv₂ (X : Matrix (Fin j) (Fin k) A) : (uu n o o' X)⁻¹ = uu n o o' (-X) :=
   inv_eq_of_mul_eq_one_right (by rw [← blockUnipotent_add₂, add_neg_cancel, blockUnipotent_zero₃])
 theorem blockUnipotent_unitriangular (h : o + j ≤ o') (X : Matrix (Fin j) (Fin k) A) : UniT (uu n o o' X) := fun a b l => by
-  have : b.val ≤ a.val := l
   rw [blockUnipotent_val₂ (.inl h), Matrix.add_apply, ← bm, placedBlock_apply, dif_neg (by omega), add_zero]
 theorem superdiagonalSum_blockUnipotent (h : o + j ≤ o') (X : Matrix (Fin j) (Fin k) A) : supA (uu n o o' X).val =
     if e : (0 < j ∧ 0 < k) ∧ o + j = o' ∧ o' < n then X ⟨j - 1, by omega⟩ ⟨0, e.1.2⟩ else 0 := by
@@ -1516,7 +1509,6 @@ theorem eb_uu_eq_uu_add (h : o + k ≤ n) {a b} (h1 : a + j ≤ k) (h2 : b + l �
   rw [blockEmbed_val h, blockUnipotent_val₂ h3, blockUnipotent_val₂ (by omega), add_sub_cancel_left, ← QQc h1, ← QQc h2, transpose_mul]
   simp only [Matrix.mul_assoc])
 theorem uniT_eb (h : o + k ≤ n) {g : GL (Fin k) A} (hg : UniT g) : UniT (eb n o g) := fun a b l => by
-  have : b.val ≤ a.val := l
   rw [blockEmbed_apply h]; split_ifs with e
   · rw [hg _ _ (by simp [Fin.le_def]; omega)]; simp only [one_apply, Fin.ext_iff]; exact if_congr (by omega) rfl rfl
   · rfl
@@ -1634,7 +1626,7 @@ theorem continuous_blockUnipotent₂ : Continuous (uu n o o' : Matrix (Fin j) (F
 theorem continuous_eb : Continuous (eb n o : GL (Fin k) A → _) := by
   by_cases h : o + k ≤ n
   · have c : Continuous fun g : GL (Fin k) A => (eb n o g).val := by
-      simp only [blockEmbed_val h]; have := Units.continuous_val (M := Matrix (Fin k) (Fin k) A); fun_prop
+      simp only [blockEmbed_val h]; fun_prop
     exact Units.continuous_iff.2 ⟨c, by simp only [← map_inv]; exact c.comp continuous_inv⟩
   · rw [eb, dif_neg h]; exact continuous_const
 end LocalHarmonicAnalysis.RankinSelbergGammaFactors

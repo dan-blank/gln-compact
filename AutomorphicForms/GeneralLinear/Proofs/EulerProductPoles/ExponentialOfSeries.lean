@@ -69,7 +69,6 @@ theorem at_point (hq : ∀ v : Pl k, 2 ≤ q v) (hsum : ∀ s : ℝ, 1 < s → S
   have hder := hasSum_deriv_of_summable_norm (U_summable hq hsum n hσ0) hdiff hV hbd hs0V
   have heq : L =ᶠ[𝓝 s0] fun w => Complex.exp (G w) := by
     filter_upwards [hV.mem_nhds hs0V] with w hw
-    have hw' : σ0 < w.re := hw
     exact L_eq hq hsum hγ hL (by linarith)
   have hGda : DifferentiableAt ℂ G s0 := hGd.differentiableAt (hV.mem_nhds hs0V)
   have hL0 : L s0 = Complex.exp (G s0) := heq.eq_of_nhds

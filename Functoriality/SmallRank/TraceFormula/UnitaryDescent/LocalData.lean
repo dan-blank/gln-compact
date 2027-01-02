@@ -784,9 +784,6 @@ theorem pt : PT := by
       rw [Ψ_apply] at hy
       have := hinj (fun i => (y i : M.Y)) (fun i => (y i).2) hy
       funext i; exact Subtype.ext (congrFun this i)
-    have hPm : ∀ y : Fin m → ↥N, Ψ y ∈ ⨆ i, N.map (e i) := fun y => by
-      rw [Ψ_apply]
-      exact Submodule.sum_mem _ fun j _ => (le_iSup (fun i => N.map (e i)) j) ⟨_, (y j).2, rfl⟩
     have hP : (⨆ i, N.map (e i)) ≤ LinearMap.range Ψ := iSup_le fun i => by
       rintro _ ⟨y, hy, rfl⟩
       refine ⟨Pi.single i ⟨y, hy⟩, ?_⟩

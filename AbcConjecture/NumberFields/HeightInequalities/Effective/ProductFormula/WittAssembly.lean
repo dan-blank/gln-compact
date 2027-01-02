@@ -86,9 +86,6 @@ theorem ht_evalRoot_le {G : ℕ → ℕ} (hQ : QuotHeight G) {γ ι : Type} [Fin
     have h2 := ht_pow_le ϑ i
     have h3 := ht_evalAt_le hQ (hP.2 i) c t hc ht'
     have h4 : (i : ℝ) * ht ϑ ≤ g * L := by
-      have h0 : (0 : ℝ) ≤ ht ϑ := by
-        unfold AbcVojtaHyperbolicity.ht
-        exact div_nonneg (zero_le_logHeight₁ _) (Nat.cast_nonneg _)
       nlinarith [Nat.cast_nonneg (α := ℝ) i]
     rw [hB]
     linarith

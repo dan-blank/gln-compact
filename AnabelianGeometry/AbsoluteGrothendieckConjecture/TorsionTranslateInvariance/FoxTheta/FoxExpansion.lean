@@ -69,7 +69,6 @@ theorem th_exp (hB : Bas p V W b q) (hab' : ∀ i, IsHom p V fun y => ab' y i) (
     obtain ⟨u, hu, rfl⟩ : ∃ u ∈ V, y = u * q k := ⟨_, hk, by rw [inv_mul_cancel_right]⟩
     have h3 : ∀ l, Fin.castAdd m l ≠ Fin.natAdd R k := fun l e => by
       have h4 := congrArg Fin.val e
-      have h5 := l.2
       simp only [Fin.val_natAdd, Fin.val_castAdd] at h4
       omega
     rw [foxDerivation_mul_coset_rep _ hB hu, hE u (hB.1 hu) _ (hB.2.2.1 k).1, ← pushforward_groupLike_eq M hπ hu]

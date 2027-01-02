@@ -88,7 +88,6 @@ theorem one_ind (hP : ArtinGalois.DeligneLocalConstants.Loc) (hL : IsLocalLangla
   have k2 := hε.ind x y e D D' _ _ _ V _ U hD' (ind_tw e V U s hU) hU
   simp only [LocalFieldBasicFacts.tr_tw] at k1 k2
   rw [hT, mul_assoc, show nrm z * nrm s = nrm (z + s) (x := y) from funext fun w => ArtinGaloisProofs.e_e22.nrm_add z s w] at k1
-  have hne := hε.ne y D' m V
   have h0 := hf 0
   have e0 : ∀ t : y.W → ℂ, t * nrm 0 = t := fun t => funext fun w => by simp [WeilDeligneDictionary.WeilDeligneTempered.nrm_zero]
   simp only [mul_zero, neg_zero, Complex.cpow_zero, mul_one, e0] at h0

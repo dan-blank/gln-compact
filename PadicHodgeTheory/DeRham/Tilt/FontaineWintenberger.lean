@@ -112,8 +112,6 @@ theorem nrm_ev_X_pos (N : ℕ) : 0 < nrm (ev (p := p) N X) := by
 theorem nrm_ev_X_lt (N : ℕ) : nrm (ev (p := p) N X) < 1 := by
   rw [ev_X, tiltNorm_root_eps_sub_one]
   have : (1 : ℝ) < p := Nat.one_lt_cast.2 (Fact.out : p.Prime).one_lt
-  have h1 : (0 : ℝ) < p - 1 := by linarith
-  have h2 : (0 : ℝ) < p := by linarith
   exact Real.rpow_lt_one q_pos.le q_lt_one (by positivity)
 
 theorem eventually_mem_range {y : Flat p} (h : y ∈ Subring.closure (Set.range fun n => rt n (epsF p))) :

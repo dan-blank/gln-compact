@@ -279,7 +279,6 @@ theorem solution
   obtain ⟨F, hF⟩ := hX
   obtain ⟨gA, hg, hmul, hP, ⟨ιpol⟩, hproj⟩ := h
 
-  set pr := pullback.fst X.f (𝟙 (Spec (CommRingCat.of S))) with hpr
   set pr' := pullback.fst X'.f (𝟙 (Spec (CommRingCat.of S'))) with hpr'
   have hcond : (pr' ≫ gA) ≫ X.f =
       (pullback.snd X'.f (𝟙 _) ≫ Spec.map (CommRingCat.ofHom φ)) ≫ 𝟙 (Spec (CommRingCat.of S)) := by

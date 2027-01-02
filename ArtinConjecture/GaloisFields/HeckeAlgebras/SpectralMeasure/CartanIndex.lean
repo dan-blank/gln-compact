@@ -77,8 +77,6 @@ open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmoni
 variable {k : Type} [Field k] [NumberField k] {r : ℕ} (Z : Fix k r) (Sg : Finset (RamanujanSelberg.Pl k)) [Z.μ.IsMulRightInvariant]
 
 theorem isReps_topHeckeGenerator_inv_singleton (v : RamanujanSelberg.Pl k) : DefiniteUnitaryGroup.IsReps (RamanujanSelberg.KO v r) (gi v r r)⁻¹ {(gi v r r)⁻¹} := by
-  have hz : ∀ y, (gi v r r)⁻¹ * y = y * (gi v r r)⁻¹ := fun y => by
-    rw [inv_mul_eq_iff_eq_mul, ← mul_assoc, topHeckeGenerator_mul_comm v y, mul_assoc, mul_inv_cancel, mul_one]
   refine ⟨fun j hj => ⟨1, one_mem _, 1, one_mem _, by rw [Finset.mem_singleton.1 hj]; group⟩, fun u hu w hw => ?_⟩
   have e : ((gi v r r)⁻¹)⁻¹ * (u * (gi v r r)⁻¹ * w) = u * w := by
     rw [inv_inv, ← mul_assoc, ← mul_assoc, topHeckeGenerator_mul_comm v u]; group

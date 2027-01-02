@@ -130,7 +130,6 @@ theorem one_sub_two_mul_exponent_le (I : In) (u : AutomorphicTensorProduct.Unit 
         congr 1; push_cast; ring
       rw [this]
       exact Real.rpow_lt_one_of_one_lt_of_neg q1 (by linarith)
-    have p0 := Real.rpow_pos_of_pos (qp v.1) (-s)
     calc _ ≤ (SymplecticTransfer.qv v.1 ^ δ) ^ 2 * (SymplecticTransfer.qv v.1 ^ δ) ^ 2 * SymplecticTransfer.qv v.1 ^ (-s) := by
           rw [pow_two ‖a‖]; gcongr
       _ < 1 := p4
@@ -141,7 +140,6 @@ theorem one_sub_two_mul_exponent_le (I : In) (u : AutomorphicTensorProduct.Unit 
     rw [← Real.rpow_natCast, ← Real.rpow_mul (qp v.1).le]
     refine Real.rpow_le_rpow_of_exponent_le (one_lt_q v.1).le ?_
     push_cast
-    have : (0 : ℝ) ≤ (m : ℝ) + 1 := by positivity
     nlinarith
   have m0 : (0 : ℝ) < (m : ℝ) + 1 := by positivity
   rw [e1, pw_tens_conj_eq_norm_sq, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
@@ -187,7 +185,6 @@ theorem st_c (I : In) (C : CycExt k k' 2 s σ η) {X Y : Isob k} {δ : ℝ} {S :
   have tb : ∀ (v : P) j, ‖pw (satI X v.1) j‖ ≤ N * (q v ^ δ) ^ j := fun v j => norm_trPow_satake_le I (hS v.1 v.2) j
   have cb : ∀ v j, c v j ≤ N ^ 4 * (q v ^ (4 * δ)) ^ j := fun v j => by
     have r1 : 1 ≤ q v ^ δ := Real.one_le_rpow (q1 v) d0.le
-    have r0 : 0 ≤ (q v ^ δ) ^ j := by positivity
     rw [p4, ← pow_mul, mul_comm 4 j, pow_mul]
     simp only [c, CMBaseChange.cc]
     split_ifs

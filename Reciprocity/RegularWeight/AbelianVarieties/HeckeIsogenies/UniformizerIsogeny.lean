@@ -485,8 +485,6 @@ theorem isogPi_of (ar : ArithPi) (hm : HomPi) : IsogPi := by
   rw [eq_div_iff g2] at fa
   have E := congrArg (ν v) fa
   rw [hν.mul v _ _ g4 g2, hν.mul v _ _ g3 g1] at E
-  have key' : ν v (isogenyFactor (frameAt L e ω en hLv l ob om a p t1) (frameAt L e ω en hLv l ob om a' (T.act p δ) t2)
-    (c.b.eG.symm δ)) = (c.D.N : ℝ) * n := key
   linarith
 end NonPolarizableAndCovers.IsogenyValuation
 end

@@ -13,7 +13,6 @@ lemma w1_int : Integrable w1 := integrable_inv_one_add_sq
 
 lemma hat_le {f : ℝ → ℂ} {a b M E : ℝ} {z : ℂ} (hab : a ≤ b) (hs : tsupport f ⊆ Icc a b) (hM : ∀ ν, ‖f ν‖ ≤ M)
     (hE : ∀ ν ∈ Icc a b, Real.exp (z.re * ν) ≤ E) : ‖hat f z‖ ≤ M * E * (b - a) := by
-  have hE0 : 0 ≤ E := le_trans (Real.exp_pos _).le (hE a ⟨le_rfl, hab⟩)
   have hM0 : 0 ≤ M := le_trans (norm_nonneg _) (hM a)
   unfold hat
   rw [← setIntegral_eq_integral_of_forall_compl_eq_zero (s := Icc a b) fun ν hν => by
@@ -66,7 +65,6 @@ lemma hat_decay {f : ℝ → ℂ} {a b M E : ℝ} (hab : a ≤ b) (hf : ContDiff
 
 lemma hat_differentiable {f : ℝ → ℂ} (hf : Continuous f) (hc : HasCompactSupport f) : Differentiable ℂ (hat f) := by
   intro z₀
-  obtain ⟨R, hR⟩ := (hc.isCompact).isBounded.subset_closedBall 0
   have key := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume) (F := fun z (ν : ℝ) => f ν * exp (z * ν))
     (F' := fun z (ν : ℝ) => f ν * (exp (z * ν) * ν)) (x₀ := z₀)
     (bound := fun ν => ‖f ν‖ * (Real.exp ((‖z₀‖ + 1) * |ν|) * |ν|)) (Metric.ball_mem_nhds z₀ one_pos)

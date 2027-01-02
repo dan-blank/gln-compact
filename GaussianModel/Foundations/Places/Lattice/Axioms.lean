@@ -109,8 +109,6 @@ theorem col_sup_sub : |((x - z) ⊔ (y - z)).col - (x ⊔ y - z).col| ≤ (z - z
     have e : sat (X * Y' * P) = sat (X * Y' * R) := by rw [sat_mul a, sat_mul b, s]
     rw [← len_mul_right a b s.le, inf_comm C, inf_comm C]
     linarith [len_inf_right e.le C, len_swap (X * Y' * P ⊓ C) (X * Y' * R ⊓ C), len_nonneg (F := X * Y' * R ⊓ C) (G := X * Y' * P ⊓ C) (by simp [e])]
-  have a := t (k.sat_swap k') (by off_sites) (by off_sites) (Y * A * (X' * B'))
-  have b := t (k.sat_swap k').symm (by off_sites) (by off_sites) (Y * A * (X' * B'))
   have e := len_mul_left (I := X * X' * B) (I' := (Y * X' ⊓ X * Y') * A ⊓ X * X' * B) (J := B') (by off_sites) (by off_sites) ((h.max h').diff k).sat_eq.ge
   rw [len_of_ge ((h.max h').diff k).le, len_of_ge (((h.max h').diff k).mul k'.lo).le] at e
   replace a := t (k.sat_swap k') (by off_sites) (by off_sites) (Y * A * (X' * B') ⊓ X * B * (X' * B'))

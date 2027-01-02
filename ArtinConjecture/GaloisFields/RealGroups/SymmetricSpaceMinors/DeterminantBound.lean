@@ -83,8 +83,7 @@ theorem zpow_factor_le (x : ℂ) (e : ℤ) (K : ℝ) (hK : 1 ≤ K) (hx : ‖x�
   · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le h
     simp only [zpow_natCast, Int.natAbs_natCast]
     exact pow_le_pow_left₀ (norm_nonneg _) hx m
-  · have hx0 : 0 < ‖x‖ := lt_of_lt_of_le (inv_pos.2 (by linarith)) h
-    rcases le_or_gt 0 e with he | he
+  · rcases le_or_gt 0 e with he | he
     · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le he
       simp only [zpow_natCast, Int.natAbs_natCast]
       exact pow_le_pow_left₀ (norm_nonneg _) hx m

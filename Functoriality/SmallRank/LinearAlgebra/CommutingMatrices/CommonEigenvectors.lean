@@ -13,7 +13,6 @@ theorem eigenvector (O B : Type) [CommRing O] [IsDomain O] [IsPrincipalIdealRing
     (τ : O →+* ℂ) (hτ : Function.Injective τ) (θ : B →+* ℂ) (hθ : ∀ o, θ (algebraMap O B o) = τ o) :
     ∃ w : Fin r → ℂ, w ≠ 0 ∧ ∀ b, (M b).map τ *ᵥ w = θ b • w := by
   let _ : Algebra O ℂ := τ.toAlgebra
-  have hal : ∀ o, algebraMap O ℂ o = τ o := fun _ => rfl
   have : FaithfulSMul O ℂ := (faithfulSMul_iff_algebraMap_injective O ℂ).2 hτ
   have : Module.IsTorsionFree O ℂ := inferInstance
   have : Module.Flat O ℂ := inferInstance

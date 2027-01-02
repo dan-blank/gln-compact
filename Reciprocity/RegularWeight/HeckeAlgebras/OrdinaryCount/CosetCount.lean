@@ -564,7 +564,7 @@ theorem one_mem_identity_nhd : (1 : LocalGL₃ u) ∈ opV u l hl :=
 
 theorem mem_parahoric_of_mem_identity_nhd (hd : DegOne u l) (S : Set ℕ) {k : LocalGL₃ u} (hk : k ∈ opV u l hl) : k ∈ ParahoricSubgroup u l hl S := by
   refine (mem_parahoricSubgroup₃ hd S k).2 ⟨hk.1, fun b _ x y hy hx => ?_⟩
-  have hb : b ∈ Finset.range (2 * Rank.r + 1) := Finset.mem_range.2 (by have := x.2; omega)
+  have hb : b ∈ Finset.range (2 * Rank.r + 1) := Finset.mem_range.2 (by omega)
   exact (intM_dlt_conj_iff hd hk.1 b).1 (UnitarySimilitudeShimura.CC.mem_integralGL_iff.1 (hk.2 b hb)).1 x y hy hx
 
 theorem orbit_fin (hd : DegOne u l) (S S' : Set ℕ) (g : LocalGL₃ u) :
@@ -1034,7 +1034,7 @@ theorem par_low (h : LevelDoubleCosetDecomposition) (hd : DegOne u l) (S : Set �
   refine ⟨(UnitarySimilitudeShimura.CC.mem_integralGL_iff.1 hk'.1).1, fun a c hc ha => ?_⟩
   rcases hb with rfl | rfl | ⟨hbS, -⟩
   · omega
-  · have := a.2; omega
+  · omega
   · exact hk'.2 b hbS a c hc ha
 
 theorem jump_mvW_iff_of_mem_parahoric (h : LevelDoubleCosetDecomposition) (hd : DegOne u l) (W : Subs u) (S : Set ℕ) (b : Ixh) (hb : IsLevelVertex S b.val)
@@ -1141,8 +1141,7 @@ theorem jump_mvW_rotG_iff (hd : DegOne u l) (W : Subs u) (b : Ixh) : Jmp (mvW (c
         have : (chainRotation u l hl).val *ᵥ (fun a => (l : DefiniteUnitaryGroup.Ew E u) * z (halfRotation a) / ddR l a) = (l : DefiniteUnitaryGroup.Ew E u) • z := by
           funext a; rw [chainRotation_mulVec_apply, rot_rot, Pi.smul_apply, smul_eq_mul]; field_simp [rotationScalar_ne_zero hd]
         rw [this]; exact W.smul_mem _ hzW
-      · have ha := rot_val a
-        show Valued.v ((l : DefiniteUnitaryGroup.Ew E u) * z (halfRotation a) / ddR l a) ≤ 1
+      · show Valued.v ((l : DefiniteUnitaryGroup.Ew E u) * z (halfRotation a) / ddR l a) ≤ 1
         by_cases har : a.val < Rank.r
         · rw [rotationScalar_of_lt har, mul_div_cancel_left₀ _ (l_ne' hd)]; exact hint _
         · rw [rotationScalar_of_not_lt har, div_one]; exact (small_mul hd (hint _)).le
@@ -1204,10 +1203,7 @@ theorem tr_tr (hd : DegOne u l) (M : Matrix Ixh Ixh (DefiniteUnitaryGroup.Ew E u
   simp only [TrR, Matrix.of_apply, rot_rot]
   have h1 := rotationScalar_halfRotation_mul (u := u) (l := l) a
   have h2 := rotationScalar_halfRotation_mul (u := u) (l := l) b
-  have := rotationScalar_ne_zero (u := u) hd a; have := rotationScalar_ne_zero (u := u) hd b
-  have := rotationScalar_ne_zero (u := u) hd (halfRotation a); have := rotationScalar_ne_zero (u := u) hd (halfRotation b)
-  have hl' := l_ne' hd
-  field_simp
+  have := rotationScalar_ne_zero (u := u) hd a; have := rotationScalar_ne_zero (u := u) hd (halfRotation a); field_simp
   linear_combination (M a b) * h2 - (M a b) * h1
 
 theorem iwahoriShape_tr (hd : DegOne u l) (M : Matrix Ixh Ixh (DefiniteUnitaryGroup.Ew E u)) (hM : AwI M) : AwI (TrR l M) := by

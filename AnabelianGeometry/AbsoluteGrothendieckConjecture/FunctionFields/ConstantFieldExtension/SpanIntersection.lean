@@ -98,7 +98,6 @@ theorem ex_inter (hι : IsConstExt k k' ι) (D E : Dv k F) {z : F'}
   have hE : ((Submodule.span k (LL E) : Submodule k F) : Set F) = LL E := (primitivePartOrderPPoint_holds.2.2 E).1
   rw [← hE] at hzE
   obtain ⟨m, c, f, hc, hfP, rfl⟩ := exists_linearIndependent_repr_of_mem_span_image hι _ hzE
-  have hfE : ∀ j, f j ∈ LL E := fun j => hE ▸ hfP j
   have hall : ∀ j, f j ∈ LL D := by
     by_contra hno
     push Not at hno

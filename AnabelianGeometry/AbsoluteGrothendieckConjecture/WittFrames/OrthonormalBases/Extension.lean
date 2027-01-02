@@ -41,7 +41,6 @@ theorem on_ext {N : (Fin h → K) → ℝ} {l : ℕ} {e : Fin l → Fin h → K}
           one_smul, smul_smul t ρ⁻¹, add_comm]
       rw [hrw, hN.smul, norm_mul, norm_inv]
       have h2 := hmin (y - (ρ / t) • Y')
-      have hρ' : 0 < ‖ρ‖ := norm_pos_iff.2 hρ
       calc ‖t‖ = ‖t‖ * ‖ρ‖⁻¹ * ‖ρ‖ := by field_simp
         _ ≤ ‖t‖ * ‖ρ‖⁻¹ * N (w - ∑ a, (y - (ρ / t) • Y') a • e a) := by gcongr
   apply le_antisymm hS1

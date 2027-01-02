@@ -160,7 +160,6 @@ theorem solution
     rw [← hres]; congr 1; exact Subtype.ext hb.symm
 
   set PA : (↥A)[X] := ∏ b ∈ F, (X - C b) with hPA
-  have hPAmonic : PA.Monic := monic_prod_of_monic _ _ fun b _ => monic_X_sub_C b
   have hPAres : PA.map (IsLocalRing.residue ↥A) = (X - C (IsLocalRing.residue ↥A a)) ^ F.card := by
     rw [hPA, Polynomial.map_prod]
     simp only [Polynomial.map_sub, map_X, map_C]

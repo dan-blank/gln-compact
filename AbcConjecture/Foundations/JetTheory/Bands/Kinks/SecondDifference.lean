@@ -57,10 +57,6 @@ theorem abs_diff₂_le (l : ℝ≥0) {g C ε : ℝ≥0} (hg : g ≤ C) (hε : 0 
   have hC : ε * g ≤ C := (mul_le_of_le_one_left zero_le hε₁).trans hg
   have key : ∀ t : ℝ≥0, t ≤ l + ε * g → l ≤ t + ε * g →
       |gapAt p t μ ^ 2 - gapAt p l μ ^ 2| ≤ ((p + 1) / 2) ^ 2 * ((2 * l + C) * C) * ε := fun t h₁ h₂ => by
-    have h₁' : (t : ℝ) ≤ l + ε * g := by exact_mod_cast h₁
-    have h₂' : (l : ℝ) ≤ t + ε * g := by exact_mod_cast h₂
-    have h₃ : (ε : ℝ) * g ≤ ε * C := by exact_mod_cast hεC
-    have h₄ : (ε : ℝ) * g ≤ C := by exact_mod_cast hC
     refine (abs_gapAt_sq_sub_le l.coe_nonneg t.coe_nonneg hμ).trans ?_
     rw [mul_assoc, mul_assoc]
     refine mul_le_mul_of_nonneg_left (mul_le_mul (by linarith) (abs_le.2 ⟨by linarith, by linarith⟩) (abs_nonneg _)

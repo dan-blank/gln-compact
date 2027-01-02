@@ -142,10 +142,8 @@ theorem minor_bd (M : GL (Fin m) (AdeleRingProduct K)) {j : ℕ} (hj : j ≤ m) 
           (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _) (Finset.mem_univ a))
     exact this.trans (le_add_of_nonneg_left zero_le_one)
   set A : ℝ := (m.factorial : ℝ) * ht M ^ m with hA
-  have m1 : (1 : ℝ) ≤ m.factorial := by exact_mod_cast Nat.factorial_pos m
   have jf : (j.factorial : ℝ) ≤ m.factorial := by exact_mod_cast Nat.factorial_le hj
   have hp : RR M.val ^ j ≤ ht M ^ m := (pow_le_pow_left₀ (by linarith) RH j).trans (pow_le_pow_right₀ h1 hj)
-  have A1 : 1 ≤ A := one_le_mul_of_one_le_of_one_le m1 (one_le_pow₀ h1)
   have hR : ∀ w, |(y.1.1 w : ℝ)| ≤ A := fun w => by
     have e1 : (y.1.1 w : ℝ) = (P.map (eR w)).det := by
       rw [← RingHom.mapMatrix_apply, ← RingHom.map_det, ← hy]; rfl
@@ -389,12 +387,9 @@ theorem abel_term_le_sum_suffix_sums (E : ℝ) (hE : 0 ≤ E) (n : ℕ) (l : ℕ
   · have s := st 0 (by omega)
     rw [e0] at s
     have x0 := Xn 0 (Nat.zero_le _)
-    have : X 0 = ∑ x ∈ Finset.range (n - 0), l (0 + 1 + x) + E := rfl
     linarith
   · have s := st (i + 1) (by omega)
     rw [show n + 1 - (i + 1) = n - i by omega] at s
-    have a1 : X i = ∑ x ∈ Finset.range (n - i), l (i + 1 + x) + E := rfl
-    have a2 : X (i + 1) = ∑ x ∈ Finset.range (n - (i + 1)), l (i + 1 + 1 + x) + E := rfl
     have a3 := Xn (i + 1) hi
     have a4 : X i ≤ ∑ p ∈ Finset.range n, X p :=
       Finset.single_le_sum (f := X) (fun p hp => X0 p (Finset.mem_range.1 hp)) (Finset.mem_range.2 (by omega))
@@ -697,7 +692,6 @@ theorem termB (hm : 0 < m) : ∃ (C₃ : ℝ) (e₃ : ℕ), 0 ≤ C₃ ∧ ∀ (
   have g1 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht g⁻¹
   have hh : ht (GeneralLinearGroup.map (φK K) (δ₀⁻¹ * γ)) ≤ Cω * CS * Ck * (n + 2) * Real.exp T * ht g⁻¹ := by
     rw [hrep]
-    have o1 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht u
     have o2 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht (aT τ : GL (Fin (n + 1)) (AdeleRingProduct K))
     have o3 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht y
     have o4 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht k
@@ -708,7 +702,7 @@ theorem termB (hm : 0 < m) : ∃ (C₃ : ℝ) (e₃ : ℕ), 0 ≤ C₃ ∧ ∀ (
     have c1' : ht (u * aT τ) ≤ Cω * ((n + 2) * Real.exp T) :=
       b4.trans (mul_le_mul (hω u hu) ((ht_aT τ).trans hs) (by linarith) (by linarith))
     have c2' : ht (u * aT τ * y) ≤ Cω * ((n + 2) * Real.exp T) * CS :=
-      b3.trans (mul_le_mul c1' (hS y hy) (by linarith) (by have := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht (u * aT τ); positivity))
+      b3.trans (mul_le_mul c1' (hS y hy) (by linarith) (by positivity))
     have c3' : ht (u * aT τ * y * k) ≤ Cω * ((n + 2) * Real.exp T) * CS * Ck :=
       b2.trans (mul_le_mul c2' (hk' k hk) (by linarith) (by positivity))
     refine b1.trans ((mul_le_mul_of_nonneg_right c3' (by linarith)).trans_eq ?_)
@@ -724,7 +718,6 @@ theorem termB (hm : 0 < m) : ∃ (C₃ : ℝ) (e₃ : ℕ), 0 ≤ C₃ ∧ ∀ (
   have p2 : 0 ≤ (e₂ : ℝ) * Lh := by positivity
   have hPΛ : |P| ≤ Λ := by rw [hΛ, Lc]; linarith
   have hEΛ : E ≤ Λ := by rw [hΛ, Lc, hE]; linarith
-  have hZ : C₆ + |P| + E + |B'| + Lh ≤ Λ := by rw [hΛ, Lc, hE]; linarith
   have t1 : a' 0 * P ≤ A * |P| := (le_abs_self _).trans (by rw [abs_mul]; exact mul_le_mul_of_nonneg_right (aA 0) (abs_nonneg _))
   have t2 : (a' 0 - a' n) * E ≤ 2 * A * E := mul_le_mul_of_nonneg_right (by
     linarith [(abs_le.1 (aA 0)).2, (abs_le.1 (aA n)).1]) E0
@@ -732,7 +725,6 @@ theorem termB (hm : 0 < m) : ∃ (C₃ : ℝ) (e₃ : ℕ), 0 ≤ C₃ ∧ ∀ (
   have t3 : A * |P| ≤ A * Λ := mul_le_mul_of_nonneg_left hPΛ A0
   have t4 : 2 * A * E ≤ 2 * A * Λ := mul_le_mul_of_nonneg_left hEΛ (by positivity)
   have t5 : σ * (Y - Λ) ≤ σ * Q := mul_le_mul_of_nonneg_left (by rw [hT] at hYb; linarith) σ0
-  have t5' : σ * Y - σ * Λ ≤ σ * Q := by rw [← mul_sub]; exact t5
   have e9 : (3 * A + σ) * Λ = A * Λ + 2 * A * Λ + σ * Λ := by ring
   rw [e9]
   linarith
@@ -758,7 +750,6 @@ theorem ht_sum : ∃ κ₀ : ℝ, 0 ≤ κ₀ ∧ ∀ κ, κ₀ ≤ κ → Summa
   have r0 : 0 ≤ r' := le_max_right _ _
   have C0 : 0 ≤ C' := le_max_right _ _
   refine ⟨r' + 1, by positivity, fun κ hκ => ?_⟩
-  have κ0 : 0 ≤ κ := by linarith
   have fin : ∀ n : ℕ, {γ : GL (Fin m) K | hR γ ≤ 2 ^ n}.Finite := fun n => (hc (2 ^ n) (one_le_pow₀ one_le_two)).1
   have cnt : ∀ n : ℕ, ((fin n).toFinset.card : ℝ) ≤ C' * (2 ^ n : ℝ) ^ r' := fun n => by
     have h1 := (hc (2 ^ n) (one_le_pow₀ one_le_two)).2
@@ -774,7 +765,6 @@ theorem ht_sum : ∃ κ₀ : ℝ, 0 ≤ κ₀ ∧ ∀ κ, κ₀ ≤ κ → Summa
   have f0 : ∀ γ, 0 ≤ f γ := fun γ => by
     have := one_le_rationalHeight γ
     positivity
-  have f1 : ∀ γ, f γ ≤ 1 := fun γ => Real.rpow_le_one_of_one_le_of_nonpos (one_le_rationalHeight γ) (by linarith)
   set a : ℕ → ℝ := fun n => ∑ γ ∈ (fin n).toFinset, f γ with ha
   set D := C' * 2 ^ r' with hD
   have D0 : 0 ≤ D := by positivity
@@ -813,13 +803,11 @@ theorem ht_sum : ∃ κ₀ : ℝ, 0 ≤ κ₀ ∧ ∀ κ, κ₀ ≤ κ → Summa
       | zero => simp
       | succ n ih =>
         have := step n
-        have p : (0:ℝ) ≤ D * (1 / 2) ^ n := by positivity
         have e : D * (2 - 2 * (1 / 2) ^ (n + 1)) = D * (2 - 2 * (1 / 2) ^ n) + D * (1 / 2) ^ n := by
           rw [pow_succ]; ring
         rw [e]; linarith
     have p : (0:ℝ) ≤ D * (2 * (1 / 2) ^ n) := by positivity
     have := this n
-    have e : D * (2 - 2 * (1 / 2) ^ n) = 2 * D - D * (2 * (1 / 2) ^ n) := by ring
     linarith
   refine summable_of_sum_le f0 (c := a 0 + 2 * D) fun s => ?_
   obtain ⟨n, hn⟩ : ∃ n : ℕ, ∀ γ ∈ s, hR γ ≤ 2 ^ n := by
@@ -881,9 +869,7 @@ theorem sec_bd (hm : 0 < m) : ∃ c : ℝ, 0 ≤ c ∧ (Summable fun γ : GL (Fi
   obtain ⟨M, hM⟩ := cK.exists_bound_of_continuousOn hΦ.1.continuousOn
   set σ := κ₀ + 1 with hσ
   set A := ∑ i, |ax s i| with hA
-  have A0 : 0 ≤ A := Finset.sum_nonneg fun _ _ => abs_nonneg _
   set w := 3 * A + σ with hw
-  have w0 : 0 ≤ w := by positivity
   have hax : ∀ i (h : i + 1 < m), ax s ⟨i + 1, h⟩ - ax s ⟨i, by omega⟩ ≤ -σ := fun i h => by
     have := hc ⟨i, by omega⟩ ⟨i + 1, h⟩ (Fin.lt_def.2 (by simp))
     simp only [ax, Complex.add_re, rhoB]
@@ -1298,7 +1284,6 @@ theorem ctW {R : Type} [Countable R] {r : R → GL (Fin m) K} (hR : ∀ γ, ∃!
   set F := ColumnRadicalFundamentalDomain m K 1 with hF
   have ms : ∀ i : R, AEMeasurable (fun u => ‖T (r i) u‖ₑ) (ν.restrict F) := fun i =>
     (cT _).measurable.enorm.aemeasurable
-  have hfin' := hfin
   rw [lintegral_tsum ms] at hfin
   rw [integral_tsum (fun i : R => (cT _).aestronglyMeasurable) hfin]
   set a : R → ℂ := fun i => ∫ u in F, T (r i) u ∂ν with ha
@@ -1598,7 +1583,6 @@ theorem ht3 {u y : GL (Fin m) (AdeleRingProduct K)} {Cu Cy : ℝ} (hu : ht u ≤
     (ht' : ∀ i, t i ≤ T) : ht (u * aT t * y) ≤ Cu * ((m + 1) * Real.exp T) * Cy := by
   have o1 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht u
   have o2 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht y
-  have o3 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht (u * aT t)
   have o4 := UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht (aT t : GL (Fin m) (AdeleRingProduct K))
   have e1 : (1 : ℝ) ≤ Real.exp T := Real.one_le_exp T0
   have e2 : 1 + ∑ i, Real.exp (t i) ≤ (m + 1) * Real.exp T := by
@@ -1627,7 +1611,6 @@ theorem mg (hm : 0 < m) {c C : ℝ} {r : ℕ} (h : IsBorelSectionBound c C r Φ)
   set A₁ := max A 1 with hA₁
   have a1 : 1 ≤ A₁ := le_max_right _ _
   set C₃ := Cu * Cy * Cu' * Cy' * (m + 1) ^ 2 * Real.exp |ρ| * A₁ ^ (m + 1) with hC₃
-  have C30 : 0 ≤ C₃ := by positivity
   set q := ⌈|z.re|⌉₊ with hq
   refine ⟨(m + 1) * r + q, B₀ * C₃ ^ r, fun h' => ?_⟩
   set M := max (max 1 (max (dd h')⁻¹ (dd' h')⁻¹)) (max (ad h') (ad h')⁻¹) with hM
@@ -1715,7 +1698,6 @@ theorem mg (hm : 0 < m) {c C : ℝ} {r : ℕ} (h : IsBorelSectionBound c C r Φ)
     rw [abs_mul, abs_of_pos (by linarith)] at u3
     exact (le_mul_of_one_le_left (abs_nonneg _) nd1).trans u3
   have ex : ‖Complex.exp (z * τ)‖ ≤ M ^ q := by
-    have LM : 0 ≤ Real.log M := Real.log_nonneg M1
     rw [Complex.norm_exp, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
     have e1 : M ^ q = Real.exp (q * Real.log M) := by
       rw [← Real.log_pow, Real.exp_log (by positivity)]

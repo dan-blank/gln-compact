@@ -36,8 +36,6 @@ theorem T3a_Pbd (hG1 : G1) (M : ℕ) (z : ℂ_[l]) (hz : IsPrimitiveRoot z (l ^ 
     0 < ‖z - 1‖ ∧ ‖z - 1‖ < 1 := by
   rw [T3a_P hG1 M z hz]
   have hl := T3a_l1 (l := l)
-  have hpos : 0 < (l : ℝ) ^ M * (l - 1) := by
-    apply mul_pos (pow_pos (by linarith) _); linarith
   refine ⟨Real.rpow_pos_of_pos (by linarith) _, ?_⟩
   apply Real.rpow_lt_one_of_one_lt_of_neg hl
   have : 0 < 1 / ((l : ℝ) ^ M * (l - 1)) := by positivity
@@ -70,7 +68,6 @@ theorem norm_primitiveRoot_sub_one_pow (hG1 : G1) (M : ℕ) (z : ℂ_[l]) (hz : 
     rw [Nat.cast_mul, Nat.cast_pow, Nat.cast_sub (Fact.out : l.Prime).one_lt.le, Nat.cast_one]
   rw [h1]
   have : (0 : ℝ) < l - 1 := by linarith
-  have : (0 : ℝ) < (l : ℝ) ^ M := by positivity
   field_simp
 
 theorem exists_norm_algebraMap_eq_zpow (hG1 : G1) (M : ℕ) (z : ℂ_[l]) (hz : IsPrimitiveRoot z (l ^ (M + 1)))

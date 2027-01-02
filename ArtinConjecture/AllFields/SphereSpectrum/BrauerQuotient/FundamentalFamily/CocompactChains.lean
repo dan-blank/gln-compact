@@ -80,7 +80,7 @@ theorem cocompact_boundary_boundary (h : z ∈ cocompactChains p N K n) : dl p N
 
 variable [NumberField K]
 
-theorem symmetricSpace_dim_pos [NeZero N] : 0 < dimX K N := by have := NeZero.pos N; unfold dimX; have := Fintype.card_pos (α := NumberField.InfinitePlace K); positivity
+theorem symmetricSpace_dim_pos [NeZero N] : 0 < dimX K N := by have := NeZero.pos N; unfold dimX; positivity
 
 open Ch.PD.ArithmeticLattices in
 theorem mv_mem (h : z ∈ cocompactChains p N K n) (γ : GeneralLinearOver K N) : (fun t => z (γ • t)) ∈ cocompactChains p N K n := by

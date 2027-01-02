@@ -192,7 +192,6 @@ theorem split_scalar {R : Type} [CommRing R] [IsLocalRing R] (S : F.Lev) (P : So
     calc P.x 1 = (P.x 1)⁻¹ * (P.x 1 * P.x 1) := by rw [← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hu, Matrix.one_mul]
       _ = 1 := by rw [← h11, Matrix.nonsing_inv_mul _ hu]
   have xr : ∀ g, P.x g * P.x g⁻¹ = 1 := fun g => by rw [← mulX, mul_inv_cancel, x1]
-  have xl : ∀ g, P.x g⁻¹ * P.x g = 1 := fun g => by rw [← mulX, inv_mul_cancel, x1]
   have xinv : ∀ g, (P.x g)⁻¹ = P.x g⁻¹ := fun g => Matrix.inv_eq_right_inv (xr g)
   have xdet : ∀ g, IsUnit (P.x g).det := fun g => Matrix.isUnit_det_of_right_inverse (xr g)
   have jdet : ∀ v : WildPrime F, IsUnit (P.j v).det := fun v => res1_det_unit (hP.j_res v)

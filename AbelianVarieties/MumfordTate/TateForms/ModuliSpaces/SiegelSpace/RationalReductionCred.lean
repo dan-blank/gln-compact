@@ -20,7 +20,6 @@ theorem exists_reduced (g : ℕ) : ∃ C : ℕ, ∀ (k : Mat ℝ (g + g)) (y : �
   obtain ⟨C1', hC1'⟩ : ∃ C1' : ℝ, C1' = max C1 1 := ⟨_, rfl⟩
   have hC1'1 : 1 ≤ C1' := hC1' ▸ le_max_right _ _
   obtain ⟨M, hM⟩ : ∃ M : ℝ, M = D * C1' ^ 2 + 2 := ⟨_, rfl⟩
-  have hM1 : 1 ≤ M := by rw [hM]; nlinarith [sq_nonneg C1']
   obtain ⟨a, ha⟩ := pow_unbounded_of_one_lt (C1' * M ^ C2) (by norm_num : (1 : ℝ) < 2)
   refine ⟨a + (g + g) * (1 + 2 * C2), ?_⟩
   intro k y hk hy hl
@@ -104,15 +103,11 @@ theorem exists_rational_near (g p : ℕ) (hp : p ≠ 0) {ε : ℝ} (hε : 0 < ε
   obtain ⟨M1, hM1⟩ : ∃ M1 : ℝ, M1 = q * (L + 2) + 1 := ⟨_, rfl⟩
   obtain ⟨M2, hM2⟩ : ∃ M2 : ℝ, M2 = 2 * M1 * C0 + q := ⟨_, rfl⟩
   have hM10 : 0 ≤ M1 := by rw [hM1]; positivity
-  have hM20 : 0 ≤ M2 := by
-    have : 0 ≤ C0 := by linarith
-    rw [hM2]; positivity
   obtain ⟨a, ha⟩ := pow_unbounded_of_one_lt (M1 ^ 2 * ((g.factorial : ℝ) * M2 ^ g))
     (by norm_num : (1 : ℝ) < 2)
   refine ⟨a + (16 + 12 * g), ?_⟩
   intro s H hs hH hsH
   have hH1 : (1 : ℝ) ≤ H := by linarith
-  have hH0 : (0 : ℝ) ≤ H := by linarith
   have hns0 : 0 ≤ nm s := matrixNorm_nonneg₅ _
   have hsieg : Sieg (per (cx s)) := InU.sieg ⟨s, hs, Sim.refl _⟩
   obtain ⟨hΩn, hreg⟩ := hper s hs
@@ -181,7 +176,6 @@ theorem exists_rational_near (g p : ℕ) (hp : p ≠ 0) {ε : ℝ} (hε : 0 < ε
       have h5 : (q : ℝ) ≤ q * H ^ 12 := le_mul_of_one_le_right hq0.le (one_le_pow₀ hH1)
       calc |(B' i j : ℝ)| ≤ q + M1 * H ^ 8 * (2 * C0 * H ^ 4) := h4
         _ ≤ q * H ^ 12 + 2 * M1 * C0 * H ^ 12 := by
-            have : M1 * H ^ 8 * (2 * C0 * H ^ 4) = 2 * M1 * C0 * H ^ 12 := by ring
             linarith
         _ = M2 * H ^ 12 := by rw [hM2]; ring
     have hdet := Matrix.det_le (abv := AbsoluteValue.abs) hent

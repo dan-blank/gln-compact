@@ -70,7 +70,6 @@ lemma enc_injective (h : c + m < 2 ^ d) : (enc (i := i) (m := m) d c).Injective 
   refine Prod.ext (funext fun j => Fin.ext ?_) (Fin.ext ?_)
   · simpa [num] using k j.castSucc
   · have h1 := k (Fin.last i)
-    have := p.2.2
     have := q.2.2
     simp only [num, Fin.snoc_last] at h1
     omega

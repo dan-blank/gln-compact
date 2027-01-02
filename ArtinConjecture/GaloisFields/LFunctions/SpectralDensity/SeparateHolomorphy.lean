@@ -32,7 +32,6 @@ theorem PolynomiallyBoundedOnBox.pair {lo hi : Fin m → ℝ} (a b : Fin m) (h :
   have hb := one_add_norm_verticalLine_le hσ s b
   have pa := prod_one_add_le s a
   have pb := prod_one_add_le s b
-  have hP : 1 ≤ ∏ c, (1 + |s c|) := one_le_prod_of_forall_mem_one_le _ _ fun c _ => by linarith [abs_nonneg (s c)]
   have e1 : (1 + ‖ln σ s a‖) * (1 + ‖ln σ s b‖) ≤ (1 + bx lo hi) ^ 2 * (∏ c, (1 + |s c|)) ^ 2 := by
     have q1 : 1 + ‖ln σ s a‖ ≤ (1 + bx lo hi) * ∏ c, (1 + |s c|) :=
       le_trans ha (mul_le_mul_of_nonneg_left pa (by linarith))

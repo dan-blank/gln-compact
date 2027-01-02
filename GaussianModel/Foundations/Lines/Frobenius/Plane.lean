@@ -14,7 +14,6 @@ theorem le_of_disjoint (S : Set Λ) (d : Disjoint C X) (c : Y ≤ C ⊔ V) (x : 
 theorem disjoint_strip (G : Graded L i) (H : Graded L j) (h : i ≠ j) (d : ∀ a b, b - a ≤ δ → Disjoint (H.deg b ⊓ H.x a) K)
     (hK : Lies {i}ᶜ K := by legs) : Disjoint (G.strip H s (s + δ)) K := by
   set V : ℕ → Set (ℝ × ℝ) := fun n => {p | s ≤ p.1 + p.2 ∧ p.1 + p.2 + 1 / (n + 1) < s + δ}
-  have mV (n) : MeasurableSet (V n) := by unfold V; borel
   have cover : G.strip H s (s + δ) ≤ ⨆ n, G.plane H h (V n) := by
     rw [← G.plane_strip H h, ← Grading.iUnion]
     refine Grading.mono _ fun p m => ?_

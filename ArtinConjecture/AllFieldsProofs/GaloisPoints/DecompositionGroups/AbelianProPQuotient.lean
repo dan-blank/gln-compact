@@ -234,7 +234,6 @@ theorem exists_basis (hF : F.F1) (hv : Wild v) :
   obtain ⟨c, hc, -, hcσ, hcε, -⟩ := F.exists_cyc
   have cadd := (hc (wildLev F)).1
   have cclK := (hc (wildLev F)).2
-  have c0 : c 1 = 0 := by simpa using cadd 1 1
   have ccont : Continuous fun g : Dec v => c g := by
     have : IsFiniteZpModule p (Cl F.G (wildLev F).set) := inferInstanceAs (IsFiniteZpModule p (wildLev F).LevelClassGroup)
     let cf : Cl F.G (wildLev F).set →* Multiplicative ℤ_[p] :=

@@ -160,10 +160,6 @@ theorem sqrt_unit [CompleteSpace K] (iso : ∀ x : K, ‖star x‖ = ‖x‖) {�
     have e1 : (u (n + 1))ᴴ = (u n)ᴴ + star τ • r n := by
       rw [hsucc, Matrix.conjTranspose_add, Matrix.conjTranspose_smul, rH]
     have e2 : r (n + 1) = S - (u (n + 1))ᴴ * u (n + 1) := rfl
-    have e3 : r n + -(τ • r n) - star τ • r n = 0 := by
-      have : r n = (τ + star τ) • r n := by rw [ht', one_smul]
-      calc r n + -(τ • r n) - star τ • r n = (τ + star τ) • r n - τ • r n - star τ • r n := by rw [← this]; abel
-        _ = 0 := by rw [add_smul]; abel
     have e4 : S = r n + (u n)ᴴ * u n := by simp only [hrd]; abel
     rw [e2, e1, hsucc, Matrix.add_mul, Matrix.mul_add, Matrix.mul_add, e4]
     simp only [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, Matrix.mul_smul, Matrix.smul_mul, Matrix.sub_mul, Matrix.mul_sub,
@@ -268,7 +264,6 @@ lemma exists_tau {q : ℕ} {ϖ : K} (h : IsUnramifiedQuadratic₂ K q ϖ) : ∃ 
       field_simp
   · have hlt : ‖ω + star ω‖ < 1 := lt_of_le_of_ne ((oK K).add_mem w1 hw') hs
     have e1 : ‖(2 : K) * ω‖ = 1 := by
-      have e2 : (2 : K) * ω = (ω - star ω) + (ω + star ω) := by ring
       have := norm_one_of (a := ω - star ω) (b := (2 : K) * ω) w2 (by
         rw [show ω - star ω - 2 * ω = -(ω + star ω) by ring, norm_neg]; exact hlt)
       exact this
@@ -563,7 +558,6 @@ theorem res_norm [Finite (kK K)] {ω : K} (hw : ‖ω‖ ≤ 1) (hd : ‖ω - st
     rw [e1]
     simp only [← map_mul, ← map_sub, ← map_add]
     congr 1
-    have : (κ - star κ) ^ 2 ≠ 0 := pow_ne_zero 2 hκ0
     field_simp
     ring
   have hσ : IsUnit σ := by
@@ -909,7 +903,6 @@ lemma conj_of_T {M M' T u : Matrix (Fin N) (Fin N) K} (hM : Mᴴ * M = 1) (hM' :
   have hu0 : u.det ≠ 0 := by intro e; simp [e] at hud
   set Ui := u⁻¹ with hUi
   have m1 : u * Ui = 1 := Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.2 hu0)
-  have m2 : Ui * u = 1 := Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 hu0)
   have m4 : Uiᴴ * uᴴ = 1 := by rw [← Matrix.conjTranspose_mul, m1, Matrix.conjTranspose_one]
   set k := T * Ui with hk
   have kI : IsIntegralMatrix₁₁ k := hT.mul (hu.inv hud)

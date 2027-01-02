@@ -137,7 +137,6 @@ theorem tay_bil_le (hr : 0 < r) {z : Fin g → ℂ_[p]} (hz : ∀ i, ‖z i‖ �
     ‖taylorCoeffAt z (a * c) K - cauchyProductCoeff (taylorCoeffAt z a) (taylorCoeffAt z c) K‖ ≤
       polyradiusGaussNorm (fun _ => r) a * polyradiusGaussNorm (fun _ => r) c * cauchyBilinearBoundConst r K := by
   have ga := polyradiusGaussNorm_const_radius_nonneg r a
-  have gc := polyradiusGaussNorm_const_radius_nonneg r c
   refine (norm_sub_le _ _).trans ?_
   unfold cauchyBilinearBoundConst
   rw [mul_add]

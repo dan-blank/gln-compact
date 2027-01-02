@@ -16,7 +16,6 @@ private theorem div_le_inv_pow (hJ : 0 < J) (hQ : m * J ^ 5 ≤ Q) : m / Q ≤ J
 private theorem two_inv_pow_five (hJ : 16 ≤ J) : J⁻¹ ^ 5 + J⁻¹ ^ 5 ≤ J⁻¹ ^ 4 / 2 := by
   have h0 : 0 ≤ J⁻¹ := inv_nonneg.2 (by linarith)
   have h1 : J⁻¹ ≤ 1 / 16 := by rw [one_div]; exact inv_anti₀ (by norm_num) hJ
-  have : J⁻¹ ^ 5 = J⁻¹ ^ 4 * J⁻¹ := pow_succ _ _
   nlinarith [pow_nonneg h0 4]
 
 omit [Fact p.Prime] in
@@ -153,14 +152,12 @@ private theorem lo_of (hExistsFresh : ExistsFresh) [W.IsDense] {l θ R ρ : ℝ�
     nlinarith [pow_le_pow_left₀ h0 h1 3]
   have hlog : Real.log (Fintype.card (ZMod (p ^ j))) ≤ J := by
     rw [ZMod.card, Nat.cast_pow, Real.log_pow]
-    have hp : 0 ≤ Real.log p := Real.log_natCast_nonneg p
     obtain ⟨hent, -, hJt⟩ := hN.ent
     calc (j : ℝ) * Real.log p ≤ n * Real.log p := by gcongr
       _ ≤ J := hent.trans hJt
   have hfano : Fano (ZMod (p ^ j)) (2 * J⁻¹ ^ 3)
       (4 * √(Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J)) := by
     refine ⟨hτ, ?_⟩
-    have : 0 ≤ 2 * J⁻¹ ^ 3 := by positivity
     gcongr
   have hagree : pr (fun ω => E ω + (((id (X ω)).val : ZMod (p ^ j))) ≠ E ω + D ω) ≤ 2 * J⁻¹ ^ 3 := by
     have pt : ∀ ω, E ω + (((id (X ω)).val : ZMod (p ^ j))) ≠ E ω + D ω → E₀ ω ≠ rs _ (iv X) ω := by
@@ -170,8 +167,7 @@ private theorem lo_of (hExistsFresh : ExistsFresh) [W.IsDense] {l θ R ρ : ℝ�
       push_cast
       rfl
     refine (LocalPeriod.prob_mono₃ pt).trans (hE₀pr.trans ?_)
-    · have h1 : J⁻¹ ≤ 1 / 16 := by rw [one_div]; exact inv_anti₀ (by norm_num) hJ
-      have h0 : 0 ≤ J⁻¹ := inv_nonneg.2 (by linarith)
+    · have h0 : 0 ≤ J⁻¹ := inv_nonneg.2 (by linarith)
       have : J⁻¹ ^ 5 = J⁻¹ ^ 3 * (J⁻¹ * J⁻¹) := by ring
       nlinarith [pow_nonneg h0 3, mul_nonneg h0 h0]
   have hF := hfano.near₀ hr hrF hsX.1 hsD.1 hagree

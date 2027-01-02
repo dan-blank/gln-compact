@@ -30,7 +30,6 @@ theorem tt_holds_atEveryPrime : TTAtEveryPrime := by
     exact q.elim (he (mem_ball_iff_norm.2 s)) fun q => ne (Units.ext q)
   · have : FiniteDimensional ℚ_[p] (IntermediateField.adjoin ℚ_[p] {a}) := IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral a)
     obtain ⟨M, hM⟩ := tb_holds₃_atEveryPrime p hp (U ⊓ ⟨(IntermediateField.adjoin ℚ_[p] {a}).fixingSubgroup, IntermediateField.fixingSubgroup_isOpen _⟩)
-    have p1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
     obtain ⟨g, m, ne, s, -, sl⟩ := hM ((p : ℝ)⁻¹ ^ 2) (by positivity)
     obtain ⟨x, x1, x2⟩ := (ex_holds₂_atEveryPrime p ℚ_[p] hp norm_one.le).2 (padicCyclotomicChar g : ℤ_[p]) s.le
     replace x1 := x1.trans_lt inv_prime_pow_two_lt_inv_prime

@@ -23,7 +23,6 @@ theorem foxCalculusReduction_of_sublattice_atEveryPrime (p : ℕ) [Fact p.Prime]
   intro hTh hSp hEx hFun hOnS hCL1 hEqv X M M' z k π hV hπ β0 hβ0
   subst hβ0
   have hp : 2 ≤ p := by
-    have h2 := (Fact.out : p.Prime).two_le
     have hne : 2 ≤ p := X.hyp.1.1
     omega
   have hle : M'.V ≤ M.V := fun v hv => ((hV v).1 hv).1

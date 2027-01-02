@@ -449,7 +449,6 @@ theorem effectiveTopologicalBound_of_parts : AxSchanuelOnArc.J2 → AxSchanuelOn
     (fun w => (hO w).imp fun _ hT => ⟨hT.1.trans hXY, hT.2⟩) (c2b _ _ e _ S Γ hS hcon.nonempty _ hb)
     (zl _ _ e _ D S Γ _ o hS hH hcon.isPreconnected hD ho)
   have hY3 : X ^ (c₁ + 1) ≤ (X ^ (c₁ + 1)) ^ 3 := le_self_pow₀ (by linarith) three_ne_zero
-  have hC3 : 0 ≤ (C : ℝ) * (X ^ (c₁ + 1)) ^ 3 := by positivity
   have hx0 : 0 ≤ X ^ c₁ := by positivity
   have hVk : (k : ℝ) + 2 ≤ (C + 3) * (X ^ (c₁ + 1)) ^ 3 := by linarith
   have hVX : 2 * X + 2 ≤ (C + 3) * (X ^ (c₁ + 1)) ^ 3 := by linarith

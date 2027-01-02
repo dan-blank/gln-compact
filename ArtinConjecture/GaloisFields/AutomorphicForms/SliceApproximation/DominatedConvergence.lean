@@ -81,7 +81,6 @@ theorem dct (Z : Fix k r) (h : RamanujanSelberg.G k r → ℂ) (hc : Continuous 
       simpa [Function.comp_def] using h3)
   rw [lintegral_zero] at H
   have hpos : (0 : ℝ≥0∞) < ENNReal.ofReal e ^ 2 := by
-    have : 0 < ENNReal.ofReal e := ENNReal.ofReal_pos.2 he
     positivity
   obtain ⟨n, hn'⟩ := ((tendsto_order.1 H).2 _ hpos).exists
   refine ⟨n, ?_⟩

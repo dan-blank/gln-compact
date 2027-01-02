@@ -217,7 +217,6 @@ theorem g4b_entry (hp2 : p ≠ 2) {h : ℕ} (hR : 0 < h) {H : Subgroup (padicIne
     rw [firstJetMap_apply, he, ← hb, Pi.single_eq_same, one_mul]
   rw [hL, hRt] at hpin
   have hcb : c ^ b.2.degree ≠ 0 := pow_ne_zero _ hc
-  have hcx : c ^ (jetBasisIndex (R := h) x).2.degree ≠ 0 := pow_ne_zero _ hc
   calc Θ x y = Θ x y * (c ^ b.2.degree)⁻¹ * c ^ b.2.degree := (inv_mul_cancel_right₀ hcb _).symm
     _ = Th (jetBasisIndex x) b * (c ^ (jetBasisIndex (R := h) x).2.degree)⁻¹ * c ^ b.2.degree := by
       rw [← hpin]

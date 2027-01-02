@@ -92,7 +92,6 @@ theorem exists_meter (two : 1 ≤ o) (a b N₀ : ℕ) (C₁ : ℝ) : ∀ᶠ N : 
   obtain ⟨K, l₁, big, weights⟩ := ((eventually_ge_atTop C₁).and ((eventually_ge_atTop (10 ^ 12)).and (eventually_ge_atTop (∑ n, |(z n).re|)))).exists
   have large (x : ℝ) := tendsto_natCast_atTop_atTop.eventually_ge_atTop x
   obtain ⟨n, n₁, n₂⟩ := ((eventually_ge_atTop (N₀ + (o + d))).and (large (2 * K ^ 3 * (K + 2) + 5050 * K ^ 2))).exists
-  have K0 : 0 < K := big.trans_lt' (by simp)
   filter_upwards [eventually_ge_atTop n, large (c * n), large (2 * K), large (tiny d C)⁻¹, large (c * Ranks.Family.rankExtensionConstantCost d (N₀ + (o + d)) K)]
     with N l₂ l₃ l₄ l₅ l₆ P ι _ X 𝒰 Y H t D h σ f w small deep
   have add {i} {A B E : (Y i).Cx (H i)} (e : IsExt A B E) := additive_value (t i) (e.map (tw _ _ (-(k • h i))))

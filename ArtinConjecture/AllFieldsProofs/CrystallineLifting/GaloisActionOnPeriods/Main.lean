@@ -28,9 +28,6 @@ theorem nActionH : NAction p := by
   have hTnzd : ι (PadicHodge.tB p (PadicHodge.OE E)) ∈ nonZeroDivisors (PadicHodge.BdRPlusWithCoefficients p (PadicHodge.OE E)) := mem_nonZeroDivisors_of_mul_eq_zero_imp fun z hz =>
     eq_zero_of_mem_nonZeroDivisors_of_mul_eq_zero hD.nzd (by rw [← hut]; linear_combination (ut : PadicHodge.BdRPlusWithCoefficients p (PadicHodge.OE E)) * hz)
   have htnzd := hMx.t_nzd
-  have hMTb : ∀ (M : Matrix (Fin (n + 1)) (Fin (n + 1)) (PadicHodge.BmaxPlusWithCoefficients p (PadicHodge.OE E))) (N : Matrix (Fin (n + 1)) (Fin (n + 1)) _),
-      (M * N).map ι = M.map ι * N.map ι := fun M N => Matrix.map_mul
-  have hP'P := hPP'
   have hPP'c : P * P' = PadicHodge.tB p (PadicHodge.OE E) ^ mTop h w • 1 := comm_of_mul (pow_mem htnzd _) hPP'
   have hlat' : P.map ι * Xm⁻¹.val.map ι =
       W.val * IdempotentDiagonalPowerMatrix (PadicHodge.coeffAinfToBdRPlus p _ e₀) (PadicHodge.coeffAinfToBdRPlus p _ e₁) (PadicHodge.xiD p (PadicHodge.OE E)) (shiftedWeightDifference h w) (shiftedWeightGap h w) := by

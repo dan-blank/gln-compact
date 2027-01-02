@@ -194,7 +194,7 @@ theorem IsUnitriangular₃.adj {X Y : MM n A} (h : IsUnitriangular₃ X) (h' : I
   · simp [add_comm]
   · by_cases k : c ≤ a
     · rw [h a c k, one_apply_ne hc.1.symm, zero_mul]
-    · rw [h' c b (by have := mt Fin.ext hc.2; simp only [Fin.le_def] at *; omega), one_apply_ne hc.2, mul_zero]
+    · rw [h' c b (by simp only [Fin.le_def] at *; omega), one_apply_ne hc.2, mul_zero]
 theorem ell_congr {X Y : MM n A} (h : ∀ a b : FlagIndex n, (b : ℕ) = a + 1 → X a b = Y a b) : ell X = ell Y :=
   Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by
     split_ifs with e

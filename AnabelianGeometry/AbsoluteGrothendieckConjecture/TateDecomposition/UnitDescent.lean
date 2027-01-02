@@ -20,7 +20,6 @@ theorem norm_unit_inv_le_one_of_eq_one_add {V : M} (u : Mˣ) (hu : (u : M) = 1 +
     rw [add_mul, one_mul] at this
     rw [← this]; abel
   by_contra hlt'
-  have hlt : 1 < ‖w‖ := not_le.mp hlt'
   have h1 : ‖w‖ ≤ max ‖(1 : M)‖ ‖V * w‖ := by
     calc ‖w‖ = ‖1 - V * w‖ := by rw [← e]
       _ ≤ _ := norm_sub_le_max_norm _ _

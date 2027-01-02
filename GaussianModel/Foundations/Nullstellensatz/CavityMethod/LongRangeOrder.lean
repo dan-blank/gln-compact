@@ -135,7 +135,6 @@ theorem eventually_ordered (gap : (price M + 1) * α ^ 2 < α) :
     ∀ᶠ β in atTop, ∀ᶠ i in 𝒰, ∀ n ≥ 4 * l * N + 2 * l, Ordered β (α ^ 2) N (Z i) (α * β) (range n) := by
   have l2 := c.two; have r0 := c.r_pos; have α0 := c.pos
   have a0 : A.Nonempty := (c.net 1).imp fun _ h => h.1
-  have g0 := sub_pos.2 gap
   have g1 : 0 < α - α ^ 2 := by linarith [show 0 ≤ price M * α ^ 2 by unfold price; positivity]
   let X i := ((range (4 * l * N + 2 * l)).offDiag ×ˢ Ico 1 N).inf fun j => Z i j.1.1 j.1.2 j.2
   have s v w k : Families.supported K (Z · v w k) := ⟨_, by simp, fun i => (z i).on v w k⟩

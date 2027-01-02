@@ -45,7 +45,6 @@ theorem map_transposeInv_haar (ν : Measure (GL (Fin n) 𝕜)) [ν.IsHaarMeasure
   have h5 : ((c * c : ℝ≥0) : ℝ≥0∞) = 1 := (ENNReal.mul_eq_right k0 k1).1 h4.symm
   have h6 : c * c = 1 := by exact_mod_cast h5
   have h7 : c = 1 := by
-    have : (c : ℝ) * c = 1 := by exact_mod_cast h6
     have h8 : (c : ℝ) = 1 := by nlinarith [c.coe_nonneg]
     exact_mod_cast h8
   rw [h2, h7, one_smul]
@@ -97,7 +96,6 @@ lemma bn_mul_left_le_const_mul (c : GL (Fin n) 𝕜) : ∃ M : ℝ, 0 ≤ M ∧ 
     rw [← _root_.mul_inv_rev] at this
     exact ⟨this.2, this.1⟩
   have h4 := bn_le_of_Bn₂ h3
-  have : (n : ℝ) * (n * (2 * M)) ≥ 0 := by positivity
   nlinarith
 
 end GeneralLinearForms.Proofs₂.WhittakerCutoffKernel

@@ -481,11 +481,7 @@ theorem good_val {K : Type} [Field K] [IsAlgClosed K] (A : ValuationSubring K)
   · have e' : spm A.subtype ≫ x.1 = spm A.subtype ≫ x'.1 := congrArg Subtype.val e
     have h0 : (spm A.subtype ≫ x.1) ≫ v.X.f = spm A.subtype ≫ 𝟙 _ := by rw [Category.assoc, x.2]
     exact Subtype.ext ((ReductionValuativeLifting.existsUnique_valuative_lift A v.X.f _ (𝟙 _) h0).unique ⟨x.2, rfl⟩ ⟨x'.2, e'.symm⟩)
-  · have hz0 : z ≠ 0 := by
-      rintro rfl
-      rw [zero_pow hn.ne'] at hz
-      exact zero_ne_one hz
-    have hzA : z ∈ A := by
+  · have hzA : z ∈ A := by
       rcases A.mem_or_inv_mem z with h | h
       · exact h
       · have e : z = (z⁻¹) ^ (n - 1) := by

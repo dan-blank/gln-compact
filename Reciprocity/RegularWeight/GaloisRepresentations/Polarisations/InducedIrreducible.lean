@@ -834,7 +834,6 @@ theorem eta_mem (B : Basic) (L : W.Laws) (K : W.Calc) (hk : Nice k) {q : ℕ} {E
   rw [hAIeq, multiplicityInner_comm T, ip_cons_eq_count_add, ip_cons_eq_count_add] at hip2
   have h0 : ip (0 : W.I k) T = 0 := by simp [ip]
   rw [h0] at hip2
-  have hπT : 1 ≤ T.count π := by omega
   have hadj := ((K.a k hk).2.1 {χ} {π} T {π} hT).2.2 Bd T' hd hT'
   rw [multiplicityInner_comm, innerProduct_singleton_eq_count₃, innerProduct_singleton_eq_count₃] at hadj
   exact Multiset.count_pos.1 (by omega)

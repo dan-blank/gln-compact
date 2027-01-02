@@ -26,7 +26,6 @@ theorem bc0 (hC : ConverseTheoremClassForm) (hSS : SimpleTraceFormula.SimpleSupe
     rcases hp.eq_one_or_self_of_dvd 2 h2 with h3 | h3 <;> omega
   have hpm : 2 * (p / 2) + 1 = p := by omega
   have hn : a.rk ≤ p / 2 := by
-    have h := hp1
     rw [Nat.le_div_iff_mul_le (by norm_num)]
     linarith
   have hpr : (2 * (p / 2) + 1).Prime := by rw [hpm]; exact hp

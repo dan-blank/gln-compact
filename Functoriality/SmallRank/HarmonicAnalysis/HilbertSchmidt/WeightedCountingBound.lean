@@ -79,7 +79,6 @@ theorem weighted_count_lintegral_ne_top {U : Set (AutomorphicRepresentationsGL.G
   have hN0 := conjCount_Nc_nonneg Γ U
   let Fj : ℕ → AutomorphicRepresentationsGL.GA E (Fin (n + 1)) → ℝ := fun j x => FT deg2 smoothCutoffProfile ((2 : ℝ) ^ j) x
   have hFp := fun j => TwistedTraceFormula.C.truncationInvariantCompactSupport_holds E n deg2 smoothCutoffProfile hχ ((2 : ℝ) ^ j) (by positivity)
-  have hF0 : ∀ j x, 0 ≤ Fj j x := fun j x => ((hFp j).2.2.1 x).1
   have hFm : ∀ j, Measurable (Fj j) := fun j => (hFp j).2.1
   have hI : ∀ j, ∫⁻ x in d.D, ENNReal.ofReal (Fj j x * ConjugateCount Γ U x) ∂d.μ ≤ ENNReal.ofReal (C * (1 + 2 ^ j) ^ k) := by
     intro j
@@ -103,7 +102,6 @@ theorem weighted_count_lintegral_ne_top {U : Set (AutomorphicRepresentationsGL.G
     have e1 : Fj (m + 1) x = 1 := FT_eq_one_of_htG_le d hχ x hm2.le
     rw [e1, one_mul]
     refine mul_le_mul_of_nonneg_right ?_ (hN0 x)
-    have h2m : (0 : ℝ) < 2 ^ (2 * M) := by positivity
     have e2 : c (m + 1) = (((2 : ℝ) ^ (2 * M))⁻¹) ^ m := by
       simp only [hc, pow_succ]
       field_simp
@@ -126,7 +124,6 @@ theorem weighted_count_lintegral_ne_top {U : Set (AutomorphicRepresentationsGL.G
     _ = ENNReal.ofReal (c j * (C * (1 + 2 ^ j) ^ k)) := (ENNReal.ofReal_mul (hc0 _)).symm
     _ ≤ _ := ENNReal.ofReal_le_ofReal ?_
   have g := geo_bd M k j (by omega)
-  have hp : (0 : ℝ) ≤ (1 + 2 ^ j) ^ k := by positivity
   calc c j * (C * (1 + 2 ^ j) ^ k) ≤ c j * (|C| * (1 + 2 ^ j) ^ k) := by
         gcongr; exact le_abs_self C
     _ = 2 ^ (2 * M) * (|C| * ((((2 : ℝ) ^ (2 * M))⁻¹) ^ j * (1 + 2 ^ j) ^ k)) := by simp only [hc]; ring
@@ -404,7 +401,6 @@ theorem wM_mul_left_invariant (M : ℕ) {γ : d.g.H} (hγ : γ ∈ d.g.Γ) (a : 
 theorem exists_wM_le_mul_wM_mul_right (M : ℕ) (h : d.g.H) : ∃ c : ℝ, 0 ≤ c ∧ ∀ y, inverseHeightPowerWeight d M y ≤ c * inverseHeightPowerWeight d M (y * h) ∧
     inverseHeightPowerWeight d M (y * h) ≤ c * inverseHeightPowerWeight d M y := by
   obtain ⟨c, h1, hc⟩ := ht_ratio d (isCompact_singleton (x := h))
-  have c0 : 0 ≤ c := by linarith
   refine ⟨c ^ M, by positivity, fun y => ?_⟩
   obtain ⟨a, b⟩ := hc h rfl y
   have ya := ht_pos d y

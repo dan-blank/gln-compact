@@ -245,7 +245,7 @@ theorem kill_step (hβ : ∀ γ i j, (β i = β j → W γ i j = V γ i j) ∧ (
   · intro x
     funext i
     show (if h : β i.1 < t then x ⟨i.1, h⟩ else 0) = 0
-    exact dif_neg (by have h := i.2; omega)
+    exact dif_neg (by omega)
   · intro x
     funext i
     show (if h : β i.1 < t then x ⟨i.1, h⟩ else 0) = x i
@@ -259,13 +259,13 @@ theorem kill_step (hβ : ∀ γ i j, (β i = β j → W γ i j = V γ i j) ∧ (
     show (if h : β i.1 < t then x ⟨i.1, hD _ h⟩ else 0) + (if h : β i.1 = t then x ⟨i.1, hE _ h⟩ else 0) = x i
     by_cases h1 : β i.1 < t
     · rw [dif_pos h1, dif_neg (by omega), add_zero]
-    · rw [dif_neg h1, dif_pos (by have h := i.2; omega), zero_add]
+    · rw [dif_neg h1, dif_pos (by omega), zero_add]
 
 theorem card_step (t : ℕ) :
     Fintype.card {i // β i < t} + Fintype.card {i // β i = t} ≤ Fintype.card {i // β i < t + 1} := by
   rw [← Fintype.card_sum]
-  refine Fintype.card_le_of_injective (Sum.elim (fun i => (⟨i.1, by have h := i.2; omega⟩ : {i // β i < t + 1}))
-    (fun i => ⟨i.1, by have h := i.2; omega⟩)) ?_
+  refine Fintype.card_le_of_injective (Sum.elim (fun i => (⟨i.1, by omega⟩ : {i // β i < t + 1}))
+    (fun i => ⟨i.1, by omega⟩)) ?_
   rintro (⟨x, hx⟩ | ⟨x, hx⟩) (⟨y, hy⟩ | ⟨y, hy⟩) h <;>
     simp only [Sum.elim_inl, Sum.elim_inr, Subtype.mk.injEq] at h
   · subst h; rfl

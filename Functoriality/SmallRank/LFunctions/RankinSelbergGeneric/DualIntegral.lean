@@ -408,7 +408,6 @@ theorem uniformDualIntegralEqualRank_of_unfolding_of_gauge (hU : KernelUnfolding
   obtain ⟨r, B', hg⟩ := hA.mg
   set ρ : ℝ := z.re / nd K (Fin n) with hρ
   set Z : ℂ := z₁ + (z - (nd K (Fin n) : ℂ) * ρ) with hZ
-  have e3 : (nd K (Fin n) : ℂ) ≠ 0 := by exact_mod_cast p.ne'
   have Z0 : Z.re = 0 := by
     simp only [hZ, Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, z1, hρ]
     field_simp; ring

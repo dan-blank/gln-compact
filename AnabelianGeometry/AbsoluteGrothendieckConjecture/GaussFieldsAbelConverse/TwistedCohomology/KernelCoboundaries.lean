@@ -113,7 +113,6 @@ theorem cocycle_eq_coboundary_on_cyclotomicCharKer (hT1C : tateSenTraceCp p) (V 
   have hq1 : q < 1 := inv_lt_one_of_one_lt₀ hs1
   obtain ⟨B0, hB0⟩ := (V.isClosed_of_isOpen hV).isCompact.exists_bound_of_continuousOn hc
   set B : ℝ := max B0 1 with hB
-  have hBp : 0 < B := lt_max_of_lt_right one_pos
   set f : ℂ_[p] → padicInertiaSubgroup p → ℂ_[p] := fun Y σ => c σ - (Y - σ • Y) with hfd
   have hcoc : ∀ Y, ∀ σ ∈ V ⊓ cyclotomicCharKer p, ∀ τ ∈ V ⊓ cyclotomicCharKer p,
       f Y (σ * τ) = f Y σ + σ • f Y τ := by

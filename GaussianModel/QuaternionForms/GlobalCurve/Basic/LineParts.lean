@@ -147,7 +147,6 @@ theorem Line.nonempty_parts (T : Line L) : Nonempty T.Parts := by
   · simpa [m, ev] using h V m 0 (by simp) 0 T.fibre (by simp [IsLevel, ev])
   · split_ifs with m; swap; simp
     refine PowerSeries.ext fun j => ext_levels T.act (z V, g • z V) fun t τ a y => ?_
-    have q : g⁻¹ • T.act = T.act := inv_smul_eq_iff.2 o.symm
     have := h V m (g⁻¹ • t) (by simpa using (apart_prod.1 a).2.smul g⁻¹) j (g⁻¹ • τ) ⟨by simp [← smul_pow', y.1], fun b c d => by
       rw [Act.smul_apply, inv_inv, y.2 _ (by simpa [o] using c.smul g) (by simpa using d.smul g), smul_ev, Act.smul_eq_iff.1 o, inv_smul_smul]⟩
     rw [h V m t (by apart!) _ τ y]

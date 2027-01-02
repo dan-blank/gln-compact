@@ -210,7 +210,7 @@ theorem expFnQ_of (hC : ExpCoreQ) : ExpFnQ := by
     have hQr : (1 : ℝ) < Ideal.absNorm x.v.asIdeal := by exact_mod_cast qGtOne
     have hpos : (0 : ℝ) < Ideal.absNorm x.v.asIdeal := lt_trans zero_lt_one hQr
     have hle : (z ⟨i.val - IwahoriModel.Rank.r, by omega⟩).re ≤ (z ⟨j.val - IwahoriModel.Rank.r, by omega⟩).re :=
-      hmo (Fin.mk_le_mk.2 (by have := Fin.lt_def.1 hij; omega))
+      hmo (Fin.mk_le_mk.2 (by omega))
     set A := (z ⟨i.val - IwahoriModel.Rank.r, by omega⟩).re
     set B := (z ⟨j.val - IwahoriModel.Rank.r, by omega⟩).re
     have key : (Ideal.absNorm x.v.asIdeal : ℝ) ^ (-A) = (Ideal.absNorm x.v.asIdeal : ℝ) ^ (-B + -(1 : ℂ).re) := by

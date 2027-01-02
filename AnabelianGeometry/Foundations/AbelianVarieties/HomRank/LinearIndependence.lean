@@ -13,10 +13,6 @@ variable {l : ℕ} [Fact l.Prime] {A : Type} [AddCommGroup A] {n n' : Type} [Fin
 
 theorem mat_nsmul (mat : A → Matrix n' n ℚ_[l]) (hmadd : ∀ u w, mat (u + w) = mat u + mat w)
     (m : ℕ) (x : A) : mat (m • x) = (m : ℚ_[l]) • mat x := by
-  have hm0 : mat 0 = 0 := by
-    have h := hmadd 0 0
-    rw [add_zero] at h
-    exact add_left_cancel (h.symm.trans (add_zero _).symm)
   let f : A →+ Matrix n' n ℚ_[l] := AddMonoidHom.mk' mat hmadd
   have := map_nsmul f m x
   rw [Nat.cast_smul_eq_nsmul]

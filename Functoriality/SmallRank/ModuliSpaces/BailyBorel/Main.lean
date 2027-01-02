@@ -1385,7 +1385,6 @@ theorem pdS : PdS F := by
     refine ⟨hγ, fun w i j => ?_⟩
     have e1 := entry_bound (hc w) _ _ _ (hrel w) (fun x => (m₂.2 w x).1) (fun x => (m₁.2 w x).2) i j
     have e2 := hsum w
-    have e3 := norm_nonneg (γ.val.map w.embedding i j)
     rw [hBd]
     nlinarith [sq_nonneg (‖γ.val.map w.embedding i j‖ - 1)]
   exact hsub (Set.mk_mem_prod m₁.1 m₂.1) γ hmem hrel

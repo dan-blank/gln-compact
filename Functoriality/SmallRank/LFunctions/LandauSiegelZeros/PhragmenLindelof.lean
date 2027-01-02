@@ -10,7 +10,6 @@ theorem pL : PhragmenLindelofBound₂ := by
   intro R hR
   refine ⟨R + 10, fun g K D hg hP hK hD hb s hs => ?_⟩
   have hR7 : (7 : ℝ) ≤ R := by exact_mod_cast hR
-  have hK1 : (1 : ℝ) ≤ K := by linarith
   have hs' : ‖s - 2‖ ≤ 5 := by simpa [dist_eq_norm] using hs
   have hre : |s.re - 2| ≤ 5 := by
     have := (Complex.abs_re_le_norm (s - 2)).trans hs'
@@ -95,11 +94,6 @@ theorem core (j : Jen) (p : PhragmenLindelofBound₂) : Core := by
   obtain ⟨x, hxdef⟩ : ∃ x : ℝ, x = 1 + y - β := ⟨_, rfl⟩
   rw [← hxdef] at hjen
   have hx : 0 < x := by rw [hxdef]; linarith
-  have hxy : x < 9 / 8 * y := by rw [hxdef]; linarith
-  have hj2 : 4 / x ≤ 3 / y + B * L := by
-    have : (((4 : ℕ) : ℝ)) / x = 4 / x := by norm_num
-    rw [this] at hjen
-    linarith
   have hBy : B * L < 1 / 2 / y := by
     rw [lt_div_iff₀ hy]
     have : B * L * y = B * δ := by rw [← hyL]; ring
@@ -240,8 +234,6 @@ theorem norm_pw_lev_sq_le_of_norm_le {T : Multiset ℂ} {R b : ℝ} (hR : 0 < R)
     rw [← h6, h5]
     exact (norm_sub_le _ _).trans (by linarith)
   have h7 : 0 ≤ R ^ j * ‖pw (lev T R) j‖ := by positivity
-  have h8 : (0 : ℝ) ≤ ‖pw T j‖ := norm_nonneg _
-  have h9 : (0 : ℝ) ≤ (T.card : ℝ) * b ^ j := by positivity
   have h10 := mul_self_le_mul_self h7 h4
   nlinarith [sq_nonneg (‖pw T j‖ - (T.card : ℝ) * b ^ j)]
 theorem rpow_exponent_eq_of_one_lt {Q x y : ℝ} (hQ : 1 < Q) (h : Q ^ x = Q ^ y) : x = y :=

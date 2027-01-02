@@ -34,7 +34,6 @@ theorem transcendental_of_isUnif₂ (hF : IsFunField κ F) (w : HPlace κ F) {t 
   obtain ⟨c, hc⟩ := hF.2.2 t halg
   have h0 := Voc_unif_ne_zero w ht
   set v := w.1.valuation
-  have htne : t ≠ 0 := fun h => h0 (by rw [h, map_zero])
   have hinv : v t⁻¹ ≤ 1 := by
     rw [ValuationSubring.valuation_le_one_iff, ← hc, ← map_inv₀]
     exact w.2.1 _

@@ -25,7 +25,6 @@ theorem transferOf : TransferOf := by
   have hη := S.η_pos
   obtain ⟨hcol, hdist, hip⟩ := S.laws.box.box y y' S.Rm S.one_le fy fy' ly ly'
   have D0 := A.D_nonneg fy
-  have D0' := A.D_nonneg fy'
   have Dbox := A.D_nonneg (fy.box fy')
   have hlog : Real.log (2 * S.Rm) ≤ 2 * S.Rm :=
     (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
@@ -54,12 +53,10 @@ theorem transferOf : TransferOf := by
   · have htr : S.tr ^ 2 = 8 * (S.Rm : ℝ) * S.η := Real.sq_sqrt h8.le
     have htr0 : 0 ≤ S.tr := Real.sqrt_nonneg _
     have d₀ := dist_nonneg (x := A.reduceFiltration₂ P y) (y := A.reduceFiltration₂ P y')
-    have d₁ := dist_nonneg (x := y) (y := y')
     have c₃' := c₃
     simp only [HCone.ip, Host.norm_reduceFiltration] at c₃'
     refine ⟨c₁, ?_, ?_, by linarith⟩
     · exact (le_abs_self _).trans (Real.abs_le_sqrt c₂)
-    · have hsq : dist y y' ^ 2 ≤ dist (A.reduceFiltration₂ P y) (A.reduceFiltration₂ P y') ^ 2 + S.tr ^ 2 := by linarith
-      nlinarith [mul_nonneg d₀ htr0]
+    · nlinarith [mul_nonneg d₀ htr0]
 
 end AbcNumberFields.DegreeFree.Layer

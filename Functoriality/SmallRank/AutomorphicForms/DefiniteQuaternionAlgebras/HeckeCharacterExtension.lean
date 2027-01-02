@@ -1318,7 +1318,6 @@ theorem norm_triv (hU : UnitarySimilitudeShimura.Unr L) (hco : ∀ a : F, ((alge
   rw [Ph_apply_place hg o, ad_mul, show (C.u z).val u = C.c z.val u from rfl, c_apply C f] at e1
   have e2 := congrArg Valued.v e1
   rw [e_one hU hco hd o f hg, map_mul, valuation_localConj, ← sq] at e2
-  have z0 : Valued.v (z.val u) ≠ 0 := (Valuation.ne_zero_iff _).2 ((FiniteAdeleRing.isUnit_iff.1 z.isUnit).1 u)
   have ev : Even (od (WeilDeligneTheory.evI v ((1, t) : WeilDeligneTheory.IdeleGroup₄ F))) := by
     change Even (-WithZero.log (Valued.v (t.val v)))
     rw [e2, WithZero.log_pow]
@@ -1868,7 +1867,6 @@ theorem c5 (C : AdConj L) : ∀ V ∈ 𝓝 (1 : (FiniteAdeles₄ L)ˣ), ∃ V' �
   have hm : ∀ p ∈ T, m ≤ p.2 := fun p hp => by
     have a := Finset.single_le_sum (f := fun p : Pl L × ℤ => |p.2|) (fun _ _ => abs_nonneg _) hp
     have b := neg_abs_le p.2
-    have c : (0 : ℤ) ≤ ∑ p ∈ T, |p.2| := Finset.sum_nonneg fun _ _ => abs_nonneg _
     linarith
   have m1 : m ≤ -1 := by
     have c : (0 : ℤ) ≤ ∑ p ∈ T, |p.2| := Finset.sum_nonneg fun _ _ => abs_nonneg _

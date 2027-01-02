@@ -112,7 +112,7 @@ theorem reduce (M : Matrix (Fin r) (Fin r) (RamanujanSelberg.Ad k)) (hM : IsUnip
           have := hR (x i)
           convert this using 1
           simp only [hx]; ring
-    · exact ⟨L, hL, fun i j hij hj => hLD i j hij (by have := j.2; omega)⟩
+    · exact ⟨L, hL, fun i j hij hj => hLD i j hij (by omega)⟩
 
 theorem UT_map_algebraMap {L : Matrix (Fin r) (Fin r) k} (hL : IsUnipotentUpperTriangular L) : IsUnipotentUpperTriangular (L.map (algebraMap k (RamanujanSelberg.Ad k))) :=
   ⟨fun i j h => by rw [Matrix.map_apply, hL.1 i j h, map_zero], fun i => by rw [Matrix.map_apply, hL.2 i, map_one]⟩

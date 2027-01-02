@@ -89,7 +89,7 @@ theorem exists_eventual_term_values (level N₀ L₁ : ℕ) [NeZero level] : ∃
   refine (lifts x Z same nums large thin).mp ((eventually_all.2 fun k => growth k (x.neutral k) 𝒮.late.pos.2).mono ?_)
   rintro _ growth lifts w rows shared count apart i₁ i₂ l t fixed pos aim _ _ W₁ C₁ l₁ ε₁ _ ours C fits z ξ L₃ t₁ t₂ τ j B₂ q s E' η η₁ A₁ A₂ A₃ D B ω twisted v u g₁ g₂ g₃ ⟨rfl, rfl, rfl, rfl⟩
     low am ne wall gauged terms round dom plus spare finite full sixPartsOrZero turned room ⟨above, sign, bound⟩ errors all gaps wide worths υ _ 𝒰 π map cell
-  have q0 := l0.trans_le above; have m1 := t.mass_mem.1.1; have mass := t.mass_mem.1.2.trans plan.2; have μ0 := fine.1; have μ1 := finer.1.1; have B0 := sixPartsOrZero.second.1
+  have q0 := l0.trans_le above; have m1 := t.mass_mem.1.1; have mass := t.mass_mem.1.2.trans plan.2; have μ1 := finer.1.1; have B0 := sixPartsOrZero.second.1
   have ticks := Z.f.ticks t.n
   rw [show Interior.term t.n (I.k • Z.f.ν) = Z.place.e t.n from congrFun Z.same.2.1.symm t.n] at ticks
   rw [mul_smul, ticks.1] at gauged

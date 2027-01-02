@@ -57,7 +57,6 @@ theorem criticalUnitClass_artinSchreierLift (B : Base p K ρ e ζ) (t : K) : cri
 
 theorem exists_artinSchreierLift_eq_of_criticalUnitClass_eq_zero (B : Base p K ρ e ζ) {y : K} (hy : ‖y‖ ≤ 1) (h : criticalUnitClass p ζ y = 0) :
     ∃ t : K, ‖t‖ ≤ 1 ∧ artinSchreierLift p ζ t = y := by
-  have hp1 : 1 < p := hp.out.one_lt
   have hW := one_add_ne_zero_of_norm_lt_one (norm_sub_one_pow_mul_lt_one B hy)
   obtain ⟨s, hs⟩ := (SteinbergSymbolBasics.cl_eq_zero_iff hW).1 h
   have hpr := pow_sub_one_eq_prod_sub_primitiveRoot_pow B.prim s

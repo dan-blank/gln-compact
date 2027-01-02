@@ -308,8 +308,6 @@ theorem bin_add (r : IntegerSubring₂ E) (t u : ℤ_[p]) : bin r (t + u) = bin 
   simp [bin, PowerSeries.binomialSeries_add]
 
 theorem bin_zero (r : IntegerSubring₂ E) : bin r 0 = 1 := by
-  have := PowerSeries.binomialSeries_nat (R := ℤ_[p]) (A := ℤ_[p]) 0
-  simp at this
   simp [bin]
 
 theorem bin_one (r : IntegerSubring₂ E) : bin r 1 = 1 + cX r * xX := by

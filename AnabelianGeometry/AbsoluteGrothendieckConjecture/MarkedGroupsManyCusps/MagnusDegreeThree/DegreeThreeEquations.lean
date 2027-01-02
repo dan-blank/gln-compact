@@ -31,7 +31,7 @@ theorem blk3 (hμ : isMagnusSeries p gen μ) (hA : isMagnusCoordAction p ρ μ 2
     have e2 : ∀ j k, A3 σ (wordLengthTwoToThree w) (pairWordLeThree j k) = A σ w (wordOfPair j k) :=
       action_lengthThree_eq_on_pair hμ hA hA3 ⟨σ, hσ⟩ w
     have z3 : ∀ a b c, A3 σ (wordLengthTwoToThree w) (wordThreeLengthThree a b c) = 0 := fun a b c =>
-      hA3.2.1 σ _ _ (by show w.1.length < 3; have := w.2.2; omega)
+      hA3.2.1 σ _ _ (by show w.1.length < 3; omega)
     simp only [semilinearMatrixAction, tsum_fintype, repMatrixComplexPadic]
     rw [sum_nonemptyWordLe_three, sum_nonemptyWordLe_two]
     simp only [e1, e2, z3, map_zero, zero_mul, Finset.sum_const_zero, add_zero]

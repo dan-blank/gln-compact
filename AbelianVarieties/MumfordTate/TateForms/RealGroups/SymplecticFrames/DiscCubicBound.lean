@@ -62,7 +62,6 @@ theorem norm_sub_quadratic_le_cubic {n : ℕ} (c t : ℝ) (hc : 1 ≤ c) (ht : 0
   have halg := disc_expansion_algebraic_identity u K P A Z hu hA hZ
   have hs0 : 0 ≤ c * t := mul_nonneg (by linarith) ht
   have ht1 : t ≤ 1 := by nlinarith
-  have hm0 : 0 ≤ nm (1 : Mat ℝ n) := matrixNorm_nonneg₅ _
   have habs : |(1 / 2 : ℝ)| = 1 / 2 := by norm_num
   have habs2 : |(2 : ℝ)| = 2 := by norm_num
   have hA1 : nm A ≤ 1 := by

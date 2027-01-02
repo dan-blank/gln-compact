@@ -69,7 +69,6 @@ theorem exists_pad (b) (x0 : 0 < x) {p : Pad Ω → Prop} (h : ∀ᶠ P in (S.cu
 theorem tilt_le (b) (x0 : 0 < x) (g : 0 < γ) (g1 : γ < 1) {Y : F.Sq.Sub Unit} (l : rk Y < 1) (small : tiltHt x (sight F b Y) ≤ γ ^ 2 * x * (1 - rk Y)) :
     (S.curve b).frames.tilt x x (S.σ Y) ≤ 28 * γ * x * (1 - rk Y) := by
   let C := (self F).curve b
-  have ρ := sub_pos.2 l
   have low : C.k ≤ (leg F !b).range := sup_le (F.sqConst.range_le.2 fun _ _ C => ⟨F.const C, trivial, leg_const _ C⟩) le_rfl
   refine (C.tilt_map_le (S.curve b) S.σ (low.trans ((SitedFieldEmbedding.range_le _).2 fun _ _ A => SubField.sup_right ((S.σ.comp _).range_self A)))
     (fun _ => rfl) x0.le x0 Y).trans ?_

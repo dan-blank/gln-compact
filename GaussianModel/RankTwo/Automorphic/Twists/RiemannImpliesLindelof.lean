@@ -21,7 +21,6 @@ theorem three_circles (a : 2 ≤ r₁) (b : r₁ < r) (p : 0 < η) : ∀ᶠ M in
   have ρ₀ : 0 < ρ := by linarith
   have l : 0 < ρ.log := Real.log_pos (by linarith)
   have t : r₁.log / ρ.log < 1 := (div_lt_one l).2 (by gcongr)
-  have := sub_pos.2 v
   obtain ⟨B, B₀, e⟩ : ∃ B > 0, B = 2 * ρ / (r - ρ) := ⟨_, by positivity, rfl⟩
   filter_upwards [eventually_gt_atTop 0, (tendsto_id.const_mul_atTop B₀).eventually ((eventually_ge_atTop 1).and
     ((tendsto_rpow_neg_atTop (sub_pos.2 t)).eventually_le_const (show 0 < η / (4 * B) by positivity)))] with M M₀ ⟨M₁, M₂⟩ g d o far near z m

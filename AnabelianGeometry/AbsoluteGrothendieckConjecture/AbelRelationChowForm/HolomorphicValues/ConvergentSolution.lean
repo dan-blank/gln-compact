@@ -93,7 +93,6 @@ theorem exists_conv_derivative_add_mul_eq {r R : ℝ} (h0 : 0 < r) (hr : r < R) 
     (hg : Conv R g) : ∃ f, Conv r f ∧ derivative (R := CC) f + C y * f = g := by
   have hR : 0 < R := h0.trans hr
   have hy0 : y ≠ 0 := by rintro rfl; simp at hy; linarith
-  have hyn : 0 < ‖y‖ := norm_pos_iff.2 hy0
   obtain ⟨M, hM⟩ := exists_bound_coeff_of_conv hg
   set q : ℝ := (R * ‖y‖)⁻¹ with hq
   have hq0 : 0 ≤ q := by positivity
@@ -111,7 +110,6 @@ theorem exists_conv_derivative_add_mul_eq {r R : ℝ} (h0 : 0 < r) (hr : r < R) 
   refine ⟨PowerSeries.mk fun k => y⁻¹ * ∑' n, t k n, conv_of_bd (M := ‖y⁻¹‖ * (M * (1 - q)⁻¹)) h0 hr fun k => ?_, ?_⟩
   · have h1 := tsum_of_norm_bounded (hs k).hasSum (ht k)
     rw [tsum_mul_left, tsum_geometric_of_lt_one hq0 hq1] at h1
-    have h2 : 0 ≤ (1 - q)⁻¹ := inv_nonneg.2 (by linarith)
     rw [coeff_mk, norm_mul]
     calc ‖y⁻¹‖ * ‖∑' n, t k n‖ * R ^ k ≤ ‖y⁻¹‖ * (M / R ^ k * (1 - q)⁻¹) * R ^ k := by gcongr
       _ = ‖y⁻¹‖ * (M * (1 - q)⁻¹) * 1 := by field_simp

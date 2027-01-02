@@ -40,7 +40,6 @@ theorem growth_op [CompleteSpace C'] [IsAlgClosed C'] (B : polydiscConnectionBun
     have h1 : ‖(T ^ k) w‖ ≤ |K| * a ^ k :=
       (hK k).trans (mul_le_mul_of_nonneg_right (le_abs_self K) (pow_nonneg ha0.le k))
     have h2 : a ^ k ≤ ‖c‖ ^ k := pow_le_pow_left₀ ha0.le hc1.le k
-    have h3 : 0 < ‖c‖ ^ k := pow_pos hc0 k
     calc (‖c‖⁻¹) ^ k * ‖(T ^ k) w‖ ≤ (‖c‖⁻¹) ^ k * (|K| * ‖c‖ ^ k) :=
           mul_le_mul_of_nonneg_left (h1.trans (mul_le_mul_of_nonneg_left h2 (abs_nonneg K)))
             (by positivity)

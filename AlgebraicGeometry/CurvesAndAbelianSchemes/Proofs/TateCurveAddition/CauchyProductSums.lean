@@ -534,7 +534,6 @@ private theorem bounds_of_mem_xColIdx_Collapse4 {M : ℕ} {q : Σ _ : (Σ _ : �
   have h3 := Finset.mem_Ico.mp h2.1
   have h4 : q.1.2 ∣ q.1.1 := (Nat.mem_divisors.mp h2.2).1
   have h5 : q.2 ∣ M - q.1.1 := (Nat.mem_divisors.mp h1.2).1
-  have h6 : M - q.1.1 ≠ 0 := (Nat.mem_divisors.mp h1.2).2
   exact ⟨h3.1, h3.2, Nat.le_of_dvd (by omega) h4, Nat.le_of_dvd (by omega) h5⟩
 
 private theorem bounds_of_mem_xColIdx4_Collapse4 {M : ℕ}
@@ -858,7 +857,6 @@ private theorem bounds_of_mem_divisor_pair_sigma {M : ℕ} {q : Σ _ : (Σ _ : �
   have h3 := Finset.mem_Ico.mp h2.1
   have h4 : q.1.2 ∣ q.1.1 := (Nat.mem_divisors.mp h2.2).1
   have h5 : q.2 ∣ M - q.1.1 := (Nat.mem_divisors.mp h1.2).1
-  have h6 : M - q.1.1 ≠ 0 := (Nat.mem_divisors.mp h1.2).2
   exact ⟨h3.1, h3.2, Nat.le_of_dvd (by omega) h4, Nat.le_of_dvd (by omega) h5⟩
 
 private theorem bounds_of_mem_divisor_pair_sigma_Ico {M : ℕ}

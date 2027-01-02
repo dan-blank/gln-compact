@@ -122,7 +122,6 @@ theorem hasSum_moment (k a : ℕ) (hk : a + k + 1 = q) : HasSum (fun j => coeff 
     simp only [moment, Nat.factorial_succ, pow_succ]; push_cast; field_simp
   have s (a : ℕ) : Summable fun j => coeff (q * j + a) θ * moment π (j + 1) := by
     obtain ⟨r, r1, hr⟩ := hθ
-    have r0 := hr.nonneg
     have hr' := hr.mono (le_max_left r 2⁻¹)
     have r1' : max r 2⁻¹ < 1 := max_lt r1 two_inv_lt_one
     refine .of_norm_bounded (((summable_nat_add_iff 1).2 (summable_moment hπ hr'.nonneg r1')).mul_left 2) fun j => ?_

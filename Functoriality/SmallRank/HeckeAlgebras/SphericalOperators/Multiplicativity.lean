@@ -165,7 +165,6 @@ theorem FT.iter_bound {L : (G → ℂ) → G → ℂ} (hL : FT H L) {φ : G → 
   obtain ⟨C, hC, h⟩ := hL.bound
   refine ⟨max 1 (max C M), le_max_left _ _, fun m => ?_⟩
   set B := max 1 (max C M)
-  have h1 : 1 ≤ B := le_max_left _ _
   have hCB : C ≤ B := (le_max_left _ _).trans (le_max_right _ _)
   have hMB : M ≤ B := (le_max_right _ _).trans (le_max_right _ _)
   induction m with

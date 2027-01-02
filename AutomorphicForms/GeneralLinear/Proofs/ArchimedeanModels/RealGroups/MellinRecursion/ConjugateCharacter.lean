@@ -35,7 +35,6 @@ theorem character_basicParameter_eq (t : 𝕜ˣ) : ch (e1 𝕜) t = cc t.val := 
   field_simp
 
 theorem ch_e1b_eq_conj_cc (t : 𝕜ˣ) : ch (e1b 𝕜) t = conj (cc t.val) := by
-  have hp : (‖t.val‖ : ℂ) ≠ 0 := ofReal_ne_zero.2 (norm_pos_iff.2 t.ne_zero).ne'
   have h := cc_conj t.val
   have hc := cc_ne t
   simp only [ch, e1b, zpow_neg, zpow_one, exp_d]

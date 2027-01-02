@@ -153,7 +153,6 @@ theorem trace_rep_eq_of_hasTraceOnFiniteSpace [LG (FiniteAdelicGL2 F)] (mf : Mea
   have inB : ∀ y, ev hA (T y) ∈ B := fun y =>
     (hB _).2 ⟨ev_mem hA _, fun k hk => by rw [← ev_π, e2 y k hk]⟩
   let incl : B →ₗ[ℂ] (rep i A hA).Y := Submodule.inclusion hBA
-  have ev_incl : ∀ φ : B, ev hA (incl φ) = φ.1 := fun _ => rfl
   let al : B →ₗ[ℂ] LinearMap.range T := T.rangeRestrict ∘ₗ incl
   let be : LinearMap.range T →ₗ[ℂ] B := LinearMap.codRestrict B (ev hA ∘ₗ (LinearMap.range T).subtype) (by
     rintro ⟨_, y, rfl⟩

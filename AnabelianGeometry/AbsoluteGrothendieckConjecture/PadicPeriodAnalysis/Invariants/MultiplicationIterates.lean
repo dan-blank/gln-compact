@@ -197,8 +197,6 @@ theorem iterate_mul_p_weighted_coeff_bound {S : W4Base p Cp G} (D : LeafData S) 
         _ ≤ (p : ℝ) ^ ((J.degree : ℤ) - ((m + 1 : ℕ) : ℤ)) := by
             rw [one_mul]
             apply zpow_le_zpow_right₀ hp1
-            have : (2 : ℤ) ≤ d.degree := by exact_mod_cast hd2
-            have hm' : (1 : ℤ) ≤ m := by exact_mod_cast hm
             push_cast
             nlinarith
 

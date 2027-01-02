@@ -546,7 +546,6 @@ theorem int_of_int {q : ℚ} {y : 𝓞 k} (h : (y : k) = q) : ∃ m : ℤ, q = m
   exact ⟨m, by simpa using hm.symm⟩
 
 theorem exists_int_of_squarefree_mul_sq {a : ℕ} (hsq : Squarefree a) {u : ℚ} {T : ℤ} (h : (a : ℚ) * u ^ 2 = T) : ∃ B : ℤ, u = B := by
-  have hd0 : (u.den : ℚ) ≠ 0 := by exact_mod_cast u.den_nz
   have e : (a : ℤ) * u.num ^ 2 = T * (u.den : ℤ) ^ 2 := by
     have : (a : ℚ) * (u.num : ℚ) ^ 2 = T * (u.den : ℚ) ^ 2 := by
       rw [← h]

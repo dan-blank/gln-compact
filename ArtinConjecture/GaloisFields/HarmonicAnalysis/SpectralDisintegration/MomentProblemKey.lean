@@ -52,7 +52,6 @@ theorem kjMom : MomentsDetermineMeasure := by
       intro g hg hb
       refine Integrable.of_bound ((hg.smul (hφ.comp hG₀))).aestronglyMeasurable C (Eventually.of_forall fun x => ?_)
       rw [norm_smul, Real.norm_eq_abs]
-      have h0 : 0 ≤ C := (norm_nonneg _).trans (hC 0)
       calc |g x| * ‖φ (G₀ x)‖ ≤ 1 * C := mul_le_mul (hb x) (hC _) (norm_nonneg _) zero_le_one
         _ = C := one_mul _
     rw [integral_dm ρ m1 p1 hG₀ hφ.stronglyMeasurable, integral_dm ρ m2 p2 hG₀ hφ.stronglyMeasurable,

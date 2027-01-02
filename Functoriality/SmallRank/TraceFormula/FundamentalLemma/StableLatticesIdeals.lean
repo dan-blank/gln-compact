@@ -253,7 +253,7 @@ theorem stab {X : A} {Λ : Submodule (oF F) A} (hX : ∀ y ∈ Λ, X * y ∈ Λ)
     ∀ e, ∀ y ∈ Λ, φX F X e * y ∈ Λ := by
   intro e
   induction e using Polynomial.induction_on with
-  | C r => intro y hy; obtain ⟨e, he⟩ := hOX (F := F) X r; rw [φX_C]
+  | C r => intro y hy; rw [φX_C]
            have := Λ.smul_mem r hy; rwa [Algebra.smul_def] at this
   | add p q hp hq => intro y hy; rw [map_add, add_mul]; exact Λ.add_mem (hp y hy) (hq y hy)
   | monomial n r ih =>

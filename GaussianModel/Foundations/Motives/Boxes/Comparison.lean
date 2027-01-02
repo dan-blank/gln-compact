@@ -65,8 +65,8 @@ theorem low_add_mix : B.low j n + mix B n • R.q (-ones (block (S.rank B.N) tru
   let γ := (coefs S B.N false n).add _ (off_other B.N false)
   let η := (coefs S B.N true n).add _ ((off_other B.N true).comp (-·))
   have o b := off_other (S := S) (n := n) B.N b
-  have o' := o true; replace o := o false
-  simp only [Bool.not_true, Bool.not_false] at o o'
+  replace o := o false
+  simp only [Bool.not_true, Bool.not_false] at o
   have fix {k} (l : k ≤ n) : R.gate η⁻¹ • R.q (-ones (block (S.rank B.N) true 0 k)) = R.q (-ones (block (S.rank B.N) true 0 k)) := by
     rw [map_inv, inv_smul_eq_iff, gate_smul_neg_ones fun x y => ?_]
     have out : EqOn (η.1 x) (η.1 y) (↑(block (S.rank B.N) true 0 n))ᶜ ↔ EqOn x y (↑(block (S.rank B.N) true 0 n))ᶜ :=

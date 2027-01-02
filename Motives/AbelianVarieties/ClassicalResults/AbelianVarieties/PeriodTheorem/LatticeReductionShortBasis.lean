@@ -110,7 +110,6 @@ theorem Data.step (h : Data Λ B b Z) {k : ℕ} (hk : 2 * k < Fintype.card n) {e
     ∃ x y, B x y = 1 ∧ (∀ i, B x (e i) = 0 ∧ B x (f i) = 0 ∧ B y (e i) = 0 ∧ B y (f i) = 0) ∧
       ‖Λ x‖ ≤ Z ^ 20 ∧ ‖Λ y‖ ≤ Z ^ 20 := by
   have z : 1 ≤ Z := by linarith [h.two]
-  have z0 : 0 ≤ Z := by linarith
   obtain ⟨P, hP⟩ : ∃ P : (n → ℤ) →ₗ[ℤ] (n → ℤ), ∀ v, P v = v - ∑ i, B v (f i) • e i + ∑ i, B v (e i) • f i :=
     ⟨LinearMap.id - ∑ i, (B.flip (f i)).smulRight (e i) + ∑ i, (B.flip (e i)).smulRight (f i), fun v => by
       simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.sum_apply, LinearMap.smulRight_apply,

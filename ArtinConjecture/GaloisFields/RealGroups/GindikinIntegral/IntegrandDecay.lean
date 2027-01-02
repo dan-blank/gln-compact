@@ -116,7 +116,7 @@ theorem growth_R {N : ℕ} (P : MvPolynomial (Fin N × Fin N) ℂ) : ∃ (C : �
   refine ⟨C * 2 ^ M, M, mul_nonneg hC (pow_nonneg (by norm_num) _), fun y => ?_⟩
   have hR : 1 ≤ 2 * (1 + ‖y‖) := by have := norm_nonneg y; linarith
   have := h (2 * (1 + ‖y‖)) hR (fun x => hm y x.1 x.2) (fun x => by
-    have := norm_hm_entry_le_two_mul_norm y x.1 x.2; have := norm_nonneg y; linarith)
+    have := norm_hm_entry_le_two_mul_norm y x.1 x.2; linarith)
   rw [mul_pow] at this
   linarith
 

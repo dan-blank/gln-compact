@@ -75,7 +75,6 @@ theorem genusInvariantUnderConstantExtension_main : GenusInvariantUnderConstantE
     have h1 := le_abs_self (2 * (g' : ℤ)); have h2 := abs_nonneg (2 * g); linarith
   have key : ∀ m : ℕ, M ≤ m → (m : ℤ) * dL + 1 - g = (m : ℤ) * dF + 1 - g' := by
     intro m hm
-    have hmz : (M : ℤ) ≤ m := by exact_mod_cast hm
     have e1 := finrank_LSp_eq_deg_add_one_sub_genus hL hg ((m : ℤ) • PoleDivisorPart DL) (by
       rw [divisor_deg_natCast_smul]; nlinarith)
     have e2 := finrank_LSp_eq_deg_add_one_sub_genus hfunF hg' ((m : ℤ) • PoleDivisorPart DF) (by

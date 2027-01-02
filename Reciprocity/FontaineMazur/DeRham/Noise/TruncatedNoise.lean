@@ -43,7 +43,6 @@ theorem exists_dist_truncate_cut_le : ∃ T > (0 : ℝ), ∀ {Λ : DepthSpace} {
     dist (Point.filt (cut G.points f y)) ((Point.filt (cut G.points f y)).truncate R) ≤ T * t ^ 2 / R := by
   obtain ⟨T, pos, hT⟩ := Boxes.exists_isBounded_near_point
   refine ⟨6 * (1 + 2 * T), by positivity, fun {Λ G _ V Z _ _ _ _} f y t R ht hR near le => ?_⟩
-  have hR' : (0 : ℝ) < R := hR
   obtain ⟨r, hr, eq⟩ : ∃ r > (0 : ℝ), R = (1 + 2 * T) * r * t := ⟨R / ((1 + 2 * T) * t), by positivity, by field_simp⟩
   have blocks (c : ℝ) (le : ‖block G Z c‖ ≤ t) : Within (block G Z c).filt 0 (T * r * t) (t / r) := by
     have : Within (block G Z c).filt 0 (T * ‖block G Z c‖ ^ 2 / (t / r)) (t / r) := hT _ (by positivity)

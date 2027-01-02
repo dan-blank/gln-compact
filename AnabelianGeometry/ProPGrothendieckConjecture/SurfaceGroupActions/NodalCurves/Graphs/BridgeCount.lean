@@ -44,8 +44,7 @@ theorem vertex_condition_iff_nonneg_of_flowExistence (hF : FlowExistence) (Y : G
   unfold GenusWeightedGraph.GraphVertexCondition GenusWeightedGraph.dp
   constructor
   · rintro (hg | ⟨η, hη, hb⟩)
-    · have : 1 ≤ Y.g v := hg
-      omega
+    · omega
     · have : 0 < ({η | Y.s η = v ∧ ¬ Y.Br η} : Set Y.H).ncard := (Set.ncard_pos hfin).2 ⟨η, hη, hb⟩
       omega
   · intro h

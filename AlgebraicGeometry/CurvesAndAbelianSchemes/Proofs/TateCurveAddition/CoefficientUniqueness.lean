@@ -43,7 +43,6 @@ private lemma coeff_sub_eq_zero_of_forall_lt {A Bc : ℕ → K} {ε : ℝ} {q₀
     (N : ℕ) (hlow : ∀ j, j < N → A j - Bc j = 0) :
     A N - Bc N = 0 := by
   have hB₀0 : 0 ≤ B₀ := le_trans (norm_nonneg _) (hB₀le 0)
-  have hq₀norm : (0 : ℝ) < ‖q₀‖ := norm_pos_iff.mpr hq₀0
 
   have hkey : ∀ s : ℕ, ‖A N - Bc N‖ ≤ B₀ * ‖q₀‖ ^ s := by
     intro s
@@ -234,7 +233,6 @@ lemma expansionRegion_of_spectator {q' w v : K} (hq'0 : q' ≠ 0)
     by_cases hge : 1 ≤ ‖q'‖
     · exfalso
       have h2 : ‖w‖ ≤ ‖q'‖ * ‖w‖ := le_mul_of_one_le_left (le_of_lt hwpos) hge
-      have h3 : ‖w‖ < 1 := lt_of_le_of_lt h2 hhi
       linarith
     · exact not_le.mp hge
   have hmul_norm : ‖w * v‖ = ‖w‖ := by rw [norm_mul, hv, mul_one]
@@ -528,11 +526,9 @@ theorem nodal_symDiff (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv1 : v �
   have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
   have h1v : (1 : K) - v ≠ 0 := sub_ne_zero.mpr (Ne.symm hv1)
   have h1uv : (1 : K) - u * v ≠ 0 := sub_ne_zero.mpr (Ne.symm huv)
-  have h1uv' : (1 : K) - u * v⁻¹ ≠ 0 := sub_ne_zero.mpr (Ne.symm huv')
   have hne : u ≠ v := by
     intro h
     exact huv' (by rw [h, mul_inv_cancel₀ hv0])
-  have hsub : u - v ≠ 0 := sub_ne_zero.mpr hne
   have hsub' : v - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hne)
   unfold tateXTerm yfun
   field_simp

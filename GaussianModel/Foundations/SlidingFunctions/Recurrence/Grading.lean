@@ -44,7 +44,6 @@ variable [CompleteSpace α] {y z w w' : Flag α}
 omit h in
 theorem add_cancel (o : w + w' = 0) (a : 0 ≤ pair y w + pair y w') (b : 0 ≤ pair z w + pair z w') : y + (z + w) + w' = y + z := by
   have n := norm_opposite o
-  have p := pair_opposite o
   have up (x : Flag α) := pair_add_pair_nonpos o x
   have one : z + w + w' = z := d2_eq_zero.1 <| pow_eq_zero_iff two_ne_zero |>.1 <| le_antisymm (by
     have := le_pair_add_left (z + w) w' z

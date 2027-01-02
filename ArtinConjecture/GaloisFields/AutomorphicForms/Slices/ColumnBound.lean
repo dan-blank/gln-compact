@@ -165,7 +165,6 @@ theorem col_bound (g : GlobalChoices k) (hinv : ∀ x, g.c (g.c x) = x)
   rw [_root_.zpow_neg] at hv
   set Q := RamanujanSelberg.q (pi u).1 ^ t (pi u) with hQd
   set X := ‖(SliceUnipotent g.c b (Fin.castLE hrN' m) ⟨r, by omega⟩).2 u‖ with hXd
-  have hX0 : 0 ≤ X := norm_nonneg _
   have hLu := hL0 u
   have hLu1 : ‖(Lv : u.adicCompletion k)‖ ≤ 1 := norm_level_le_one Lv u
   have hcase : localAbsDet a u * localAbsDet a (conjOf u) = Q⁻¹ ∨ (conjOf u = u ∧ localAbsDet a u = Q⁻¹) := by

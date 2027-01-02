@@ -347,7 +347,6 @@ theorem normal_stage (y1 y2 : Q) (h2 : φ y2 ≠ 0) (p : Q[X]) (hp : p.Monic)
   obtain ⟨q, hq1, hqi, hker, hinv⟩ := stage_data hK φ
   let E := Q ⊗[R0] FractionRing R0
   let g := algebraMap Q E
-  have hg : ∀ y : Q, g y = y ⊗ₜ[R0] (1 : FractionRing R0) := fun y => rfl
   set e : E := q ⊗ₜ[R0] (1 : FractionRing R0) with he
   set Φ := tensorFractionRingExtension hK φ
   have hΦ : ∀ y : Q, Φ (g y) = φ y := fun y => ext_tmul hK φ y

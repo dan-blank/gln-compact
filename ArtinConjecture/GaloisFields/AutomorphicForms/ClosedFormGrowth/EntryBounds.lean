@@ -96,8 +96,6 @@ theorem rep_bd {C : Set X.H} (hC : IsCompact C) (hCc : C ⊆ X.cone) (A : Finset
   have hνgi := nu_upper X g⁻¹ hγ0 hγ
   have hνgi0 : 0 ≤ nu g⁻¹ := by unfold nu; positivity
   have hm1 := nu_mul_inv g
-  have hνpos : 0 < nu g := by
-    rw [nu]; exact Rat.cast_pos.2 (abs_pos.2 (Algebra.norm_ne_zero_iff.2 (ArtinGaloisProofs.z6quo.det_ne g)))
   have had := adet_eq_nu_inv_mul X g hu ha
   have ha0 := ArtinGaloisProofs.z6quo.adelicDet_pos₃ a₀
   have hνE : nu g⁻¹ ≤ E := by

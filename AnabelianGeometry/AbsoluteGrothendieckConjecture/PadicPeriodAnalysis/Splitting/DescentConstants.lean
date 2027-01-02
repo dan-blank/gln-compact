@@ -12,7 +12,6 @@ theorem descent_ratio_pos_and_lt_one {p m : ℕ} {ε' : K} (hp : 1 ≤ p) (hm : 
     0 < ‖ε'‖ ^ ((1 : ℝ) / (2 * m)) ∧ ‖ε'‖ ^ ((1 : ℝ) / (2 * m)) < 1 := by
   have hp0 : (0 : ℝ) < p := by exact_mod_cast hp
   have hε0 : 0 < ‖ε'‖ := lt_of_lt_of_le (Real.rpow_pos_of_pos hp0 _) hε1
-  have hm0 : (0 : ℝ) < m := by exact_mod_cast hm
   exact ⟨Real.rpow_pos_of_pos hε0 _, Real.rpow_lt_one hε0.le hε2 (by positivity)⟩
 
 theorem normRootRadius_eq_rpow_mul_rpow {m : ℕ} (hm : 0 < m) (ε' : K) :
@@ -60,7 +59,6 @@ theorem descent_radius_pos_and_le {p m : ℕ} {ε' la' : K} {L : ℝ} (hp : 1 �
       ‖la'‖ * AbsoluteGrothendieck.normRootRadius ε' m ≤ ‖ε'‖ ^ ((1 : ℝ) / (2 * m)) * L := by
   obtain ⟨hq0, -⟩ := descent_ratio_pos_and_lt_one hp hm hε1 hε2
   set q := ‖ε'‖ ^ ((1 : ℝ) / (2 * m)) with hq
-  have hl0 : 0 < ‖la'‖ := norm_pos_iff.mpr hla0
   rw [normRootRadius_eq_rpow_mul_rpow hm ε', ← hq]
   refine ⟨by positivity, ?_⟩
   have h1 : ‖la'‖ * q < L := by rwa [lt_div_iff₀ hq0] at hla

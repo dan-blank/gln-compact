@@ -99,7 +99,6 @@ theorem exists_summable_bound_norm_dt {ϑ : ℝ} (hϑ : 0 < ϑ) {a a' b b' : Dat
   obtain ⟨Cb', hCb0', hCb'⟩ := bd_nonneg hb'
   have hS := Sd_finite h h'
   set K : ℝ := Cb * Cb' + Ca * Ca' with hK
-  have hK0 : 0 ≤ K := by positivity
   refine ⟨fun p => if p.1 ∈ DifferingPlaces a a' b b' then K * ((RamanujanSelberg.q p.1 : ℝ) ^ (-ϑ)) ^ (p.2 + 1) else 0, ?_, ?_⟩
   · have hnn : 0 ≤ fun p : RamanujanSelberg.Pl F × ℕ =>
         if p.1 ∈ DifferingPlaces a a' b b' then K * ((RamanujanSelberg.q p.1 : ℝ) ^ (-ϑ)) ^ (p.2 + 1) else 0 := by

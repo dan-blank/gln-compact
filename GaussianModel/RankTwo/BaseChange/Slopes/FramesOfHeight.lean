@@ -58,7 +58,6 @@ theorem exists_knife (D0 : 2 ≤ D) [(good h D).NeBot] (w0 : 0 < w) (e : 0 < ε)
   have z1 := rk_le_one M
   have r1 : V.r ≤ 1 := sub_le_self _ (rk_nonneg _)
   have zη : 1 - η ≤ rk M := by
-    have := sub_nonneg.2 z1
     linear_combination (eq + ev + 2 * p₀ + hi + η * (z1 + r1) + (1 - rk M) * D0) / 2
   obtain ⟨m, m0, hm⟩ : ∃ m, 0 < m ∧ ht M = m * rk M := ⟨ht M / rk M, by positivity, by field_simp⟩
   have mη : m ≤ η := le_of_mul_le_mul_right (hm ▸ hi) z0
@@ -94,7 +93,6 @@ theorem exists_knife (D0 : 2 ≤ D) [(good h D).NeBot] (w0 : 0 < w) (e : 0 < ε)
   rw [h.emb.rk_eq mem] at rK
   refine ⟨K, ht N, mem, by linarith, abs_le.2 ⟨by linear_combination rk N * j₁ + w * big - hN + e.le,
     by linear_combination hN + j * m * n1 + j₂ + mη + η₃ + 8 * w / D * w0.le + e.le / 2⟩, N, bN, near.trans err, by simpa using e.le, q₁.trans err, ?_⟩
-  have := sub_nonneg.2 η₅
   have q : h0 ⊥ N w ≤ 2 / (4 / ε) := q₀.trans (div_le_div_of_nonneg_right (le_trans (Real.exp_le_exp.2
     (by linear_combination 4 / ε * (1 - 4 / ε * η) * (w * zη + rk M * j₁ - j * hm))) η₆) (by positivity))
   have eq := h0_sub_h1 ⊥ N w

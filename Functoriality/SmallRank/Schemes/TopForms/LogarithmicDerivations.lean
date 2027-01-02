@@ -534,7 +534,6 @@ theorem trace_top_form_from_face (x : Fin (d + 1) → L) (hx : ∀ a, x a ≠ 0)
   have hD (a b) : D a (u b) = if b = a then 1 else 0 := by
     have := hx i
     have := hx (i.succAbove a)
-    have := hx (i.succAbove b)
     simp only [D, u, Derivation.smul_apply, Derivation.leibniz_div, hE', smul_eq_mul,
       if_neg (Fin.succAbove_ne i a).symm, Fin.succAbove_right_inj]
     by_cases h : b = a

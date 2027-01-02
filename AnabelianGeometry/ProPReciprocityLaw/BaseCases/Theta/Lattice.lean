@@ -148,7 +148,6 @@ theorem isFormOver_scale (hF : FormFacts R) {D : ℕ} (hD : D ≠ 0) (hDR : (D :
   rw [zero_add] at this
   convert this using 1
   funext τ
-  have det : (toReal χ).det.val = 1 := by simp
   have point : ((toReal χ • τ : ℍ) : ℂ) = D ^ 2 * τ := by
     rw [UpperHalfPlane.coe_smul_of_det_pos (by simp)]
     simp [UpperHalfPlane.num, UpperHalfPlane.denom, hχ]

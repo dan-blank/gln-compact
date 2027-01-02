@@ -378,7 +378,6 @@ theorem chart (b : ℂ → L →+* ℂ) {Ω : Set ℂ} (hΩ : IsOpen Ω) (hb : �
   obtain ⟨hf0, hg0⟩ := over_root Pr φ₀
   rw [h₀] at hf0 hg0
   obtain ⟨z, hz0, hzf, hzd, hzu⟩ := root_move b hΩ hb Pr.f hv hf0 (deriv_ne Pr _ _ hf0 hg0)
-  have hzc : ContinuousAt z v₀ := hzd.self_of_nhds.continuousAt
   have hgc : ContinuousAt (fun v => (Pr.g.map (b v)).eval (z v)) v₀ :=
     (ev_diff b hΩ hb Pr.g hv hzd.self_of_nhds).continuousAt
   have hg1 : ∀ᶠ v in 𝓝 v₀, (Pr.g.map (b v)).eval (z v) ≠ 0 :=

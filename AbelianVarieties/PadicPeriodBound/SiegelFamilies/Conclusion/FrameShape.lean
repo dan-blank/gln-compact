@@ -102,7 +102,6 @@ theorem shapeRow_of (hK : Stk) : ShapeRow := by
     rw [h5] at h4
     have h6 := congrFun (congrFun h4 j) (Fin.castAdd g i)
     simp [mul_apply, NormalizedPeriodMatrix, bot, O₀, blk, one_apply, -Fin.natAdd_eq_addNat] at h6
-    have := two_mul_pi_mul_I_ne_zero₂
     show _ * _ = _
     rw [h6]
     field_simp

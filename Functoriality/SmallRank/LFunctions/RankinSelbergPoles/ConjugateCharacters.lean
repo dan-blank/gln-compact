@@ -171,8 +171,6 @@ theorem dec : Dec := fun K _ _ _ n h π w W0 v F B hF C hC N => by
   have y0 : 0 < 1 + ‖t.val‖ := by positivity
   have y1 : (1 + ‖inf (lr (jC v (sc t) : G K 1))‖) ^ (-(N : ℝ)) ≤ (1 + ‖t.val‖) ^ (-(N : ℝ)) :=
     Real.rpow_le_rpow_of_nonpos y0 (by linarith [norm_le_norm_lastRow_complexPlace_scalar v t]) (by simp)
-  have y2 : 0 ≤ (1 + ‖inf (lr (jC v (sc t) : G K 1))‖) ^ (-(N : ℝ)) := by positivity
-  have b1 : 0 ≤ B₀ * (max 1 |D|) ^ k := by positivity
   calc c * (B₀ * (max 1 |D|) ^ k) * s ^ N * (1 + ‖inf (lr (jC v (sc t) : G K 1))‖) ^ (-(N : ℝ))
       ≤ |c| * (B₀ * (max 1 |D|) ^ k) * 1 * (1 + ‖t.val‖) ^ (-(N : ℝ)) := by
         gcongr

@@ -51,7 +51,6 @@ theorem inner_comb_eq_sum {F : NameSampleSpace → ZMod (p ^ w)} (f : JetTheory.
     ∑ α, ip (𝒥.comb (fun _ : Unit => F) fun x => a (α, x.2)) (𝒥.comb (fun _ : Unit => F) fun x => a' (α, x.2)) := by
   simp only [𝒥.gram E _ _ u, 𝒥.gram (fun _ : Unit => F) _ _ (unif_unit f), univ_unique, sum_singleton]
 theorem norm_comb_sq_le (h : Wt ϱ a) : nrm (𝒥.comb E a) ^ 2 ≤ card σ * ϱ ^ 2 * w * Real.log p := by
-  have L := log_r.1
   rw [← coneInner_self, 𝒥.gram E _ _ u, show wd (1 / 8) = Real.log (34 / 31) by unfold JetTheory.wd; norm_num]
   refine (sum_le_card_nsmul _ _ _ fun α _ => sum_le_card_nsmul _ _ (ϱ ^ 2 * (w * Real.log (34 / 31))) fun l _ => ?_).trans ?_
   · refine le_trans (b := ∑ j, ∑ j', (a (α, l, j) * a (α, l, j') : ℝ) * (w * Real.log (34 / 31))) (sum_le_sum fun j _ => sum_le_sum fun j' _ => ?_) (le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_right

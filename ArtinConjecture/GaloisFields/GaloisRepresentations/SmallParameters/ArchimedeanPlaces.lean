@@ -158,7 +158,6 @@ theorem complex_eq_of_analyticOrder_eq (P Q : ArtinGalois.Par.ComplexParameter�
     simp only [add_re, add_im, neg_re, neg_im, ofReal_re, ofReal_im, mul_re, mul_im, I_re, I_im,
       div_ofNat_re, div_ofNat_im, natCast_re, natCast_im] at hre him
     have hx' := abs_lt.1 (small x hx)
-    have hc' := abs_lt.1 (small c hc)
     have hk : (x.1 + -c.1).natAbs = 0 := by
       by_contra hne
       have h1 : (1 : ℝ) ≤ ((x.1 + -c.1).natAbs : ℝ) := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hne

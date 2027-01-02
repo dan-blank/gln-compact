@@ -33,7 +33,6 @@ theorem whittaker_eq_zero_of_not_antitone (ψ : AddChar (v.adicCompletion k) ℂ
     intro a b hab
     rw [huv, Matrix.single_apply, if_neg, add_zero, Matrix.one_apply]
     rintro ⟨rfl, rfl⟩
-    have : i'.val ≤ i.val := hab
     omega
   have e0 : (ϖ ^ l i * (ϖ ^ l i')⁻¹ * ϖ ^ (l i' - l i - 1) : (v.adicCompletion k)ˣ) = ϖ⁻¹ := by
     rw [← _root_.zpow_neg, ← _root_.zpow_add, ← _root_.zpow_add, ← _root_.zpow_neg_one]

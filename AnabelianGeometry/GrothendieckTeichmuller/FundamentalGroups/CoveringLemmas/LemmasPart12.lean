@@ -121,7 +121,6 @@ private theorem eps [Finite I] (A : Set I) : ∃ ε : W A → ℝ, Continuous ε
     rw [inv_le_iff_one_le_mul₀ c] at b
     generalize ‖fun k => (w.1.1 (some k) - w.1.1 none)⁻¹‖ = N at *
     generalize ‖w.1.1 (some k) - w.1.1 none‖ = x at *
-    have : 1 ≤ (1 + N) * x := by nlinarith
     rw [mul_assoc]
     nlinarith
 

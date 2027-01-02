@@ -116,8 +116,6 @@ theorem latticePathOfFinset_firstStepSet (q q' : ℕ) (P : Fin (q + q' + 1) → 
     latticePathOfFinset q q' (firstStepSet P) = P := by
   funext k
   obtain ⟨h1, h2⟩ := count_firstStepSet q q' P hP k
-  have := (P k).1.isLt
-  have := (P k).2.isLt
   refine Prod.ext (Fin.ext ?_) (Fin.ext ?_) <;> simp only [latticePathOfFinset] <;> omega
 
 theorem card_inversions_latticePathOfFinset (q q' : ℕ) (A : Finset ℕ) (hA : A ∈ Finset.powersetCard q (Finset.range (q + q'))) :

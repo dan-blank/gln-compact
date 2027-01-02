@@ -394,7 +394,6 @@ theorem surjective_appTop_snd {B C₁ : Type u} [CommRing B] [CommRing C₁] [Al
     (hP : IsPullback fst snd f (Spec.map (CommRingCat.ofHom (algebraMap B C₁)))) :
     Function.Surjective (snd.appTop).hom := by
   classical
-  set L := Localization.Away t with hL
   let φ : C₁ ≃ₐ[B] Localization.Away t := IsLocalization.algEquiv (Submonoid.powers t) C₁ (Localization.Away t)
   let iC : CommRingCat.of C₁ ≅ CommRingCat.of (Localization.Away t) := φ.toRingEquiv.toCommRingCatIso
 
@@ -447,7 +446,6 @@ theorem solution
   · exact surjective_appTop_snd t₀ f (hΓ.2 t₀) g f' hsq
   · intro r'
 
-    set L' := Localization.Away r' with hL'
     obtain ⟨b, hb⟩ : ∃ b : B, Associated (algebraMap B C b) r' :=
       ⟨(IsLocalization.Away.sec t₀ r').1, IsLocalization.Away.associated_sec_fst t₀ r'⟩
     have : IsLocalization.Away (t₀ * b) (Localization.Away r') := IsLocalization.Away.mul_of_associated t₀ b r' hb
@@ -746,12 +744,6 @@ theorem solution
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
     exact RingHom.ext fun s => (ρ₁ i j).commutes s
-  have hρ₂S : ∀ i j, Spec.map (CommRingCat.ofHom (ρ₂ i j).toRingHom) ≫ Spec.map (CommRingCat.ofHom (algebraMap S (B j))) =
-      Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away (r i * r j)))) := by
-    intro i j
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    congr 2
-    exact RingHom.ext fun s => (ρ₂ i j).commutes s
 
   have heP4 : ∀ i j, eP i j ≫ Limits.pullback.snd (ι i) (ι j) = Spec.map (CommRingCat.ofHom (ρ₂ i j).toRingHom) ≫ e j := by
     intro i j

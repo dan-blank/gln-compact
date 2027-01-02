@@ -71,7 +71,6 @@ theorem le_norm_LL_sq_of_ne {m : ℕ} (x : Fin m → ℤ) (i0 j0 : Fin m) (h : x
     simp only [sum_add_distrib, sum_ite_irrel, sum_const_zero, sum_ite_mem, univ_inter, sum_const,
       nsmul_eq_mul, mul_one]
   have h3 : (2 * ((m : ℤ) - 1)) ≤ ∑ i, ∑ j, (x i - x j) ^ 2 := by
-    have e : (m : ℤ) = S.card + Sᶜ.card := by exact_mod_cast hs3.symm
     have a1 : (1 : ℤ) ≤ S.card := by exact_mod_cast hs1
     have a2 : (1 : ℤ) ≤ Sᶜ.card := by exact_mod_cast hs2
     nlinarith [mul_nonneg (sub_nonneg.2 a1) (sub_nonneg.2 a2)]
@@ -111,7 +110,6 @@ theorem star : RootCongruenceForcesZero := by
     set B := ‖LL m (root c d)‖
     set X := ‖LL m x‖
     have hA : 0 ≤ A := norm_nonneg _
-    have hB : 0 ≤ B := norm_nonneg _
     have hX : 0 ≤ X := norm_nonneg _
     have hA2 : A ≤ 7 / 4 * X := by
       apply le_of_sq_le_sq _ (by positivity); nlinarith
@@ -137,7 +135,6 @@ theorem star : RootCongruenceForcesZero := by
   have e2 := hc a e
   have e3 := hc b e
   simp only [root, Pi.sub_apply, Pi.single_apply, hab, hab.symm, hea, heb, if_true, if_false] at e1 e2 e3
-  have hp1 : (1 : ℤ) ≤ p := by exact_mod_cast hp
   split_ifs at e1 e2 e3 <;> omega
 
 end ResidualImage
@@ -463,7 +460,6 @@ theorem one_entry_mem (F : Subfield k) (a b : Fin m) : (1 : Mat m k) a b ∈ F :
 theorem rootSL : RootData (H0 false m (iterateFrobenius k ℓ f)) (FrobeniusFixedSubfield₂ k ℓ f) (fun a b x => single a b x) where
   add a b x y := single_add _ _ _ _
   r1 a b hab x hx := by
-    have hab' : (a : ℕ) < b := hab
     obtain ⟨u, hu, hd⟩ := exists_unit (A := 1 + single a b x)
       (by simpa using M_mono (single_mem_M a b x) (by omega))
     refine ⟨u, mem_specialLinear_iff.2 ⟨hd, fun i j => ?_⟩, single_mem_M a b x, by simp [hu]⟩
@@ -676,7 +672,6 @@ theorem rootSU (S : Setting ℓ f m k) : RootData (H0 true m (iterateFrobenius k
     (SkewElementaryMatrix (iterateFrobenius k ℓ f)) where
   add a b x y := by simp only [XU_eq_single_sub_single, map_add, single_add]; abel
   r1 a b hab x hx := by
-    have hab' : (a : ℕ) < b := hab
     obtain ⟨ε, hε, hε'⟩ := S.exists_eps
     have hY : SkewElementaryMatrix (iterateFrobenius k ℓ f) a b x ∈ M m k (b - a) := sk_mem _ (single_mem_M a b x)
     have h1 := adjoint_skewElementaryMatrix (iterateFrobenius k ℓ f) a b (mem_F2.1 hx)
@@ -723,7 +718,6 @@ theorem rootSU (S : Setting ℓ f m k) : RootData (H0 true m (iterateFrobenius k
     convert add_mem h2 (Submodule.smul_mem _ (1 - ε) h3) using 1
     rw [map_sub, h4]; module
   r3 a c b hc hcb x hx := by
-    have hcb' : (c : ℕ) < b := hcb
     have hba : b ≠ a := by rintro rfl; omega
     obtain ⟨z, hz, hz'⟩ := S.exists_z
     have hw := sub_mem hz (frob_mem (f := f) hz)
@@ -774,7 +768,7 @@ theorem rootSubgroup_data_specialUnitary (S : Setting ℓ f m k) : R5 (H0 true m
     have h3 : ∀ i : Fin (2 * f), co i ≠ 0 → (i : ℕ) < f → (i : ℕ) = 0 ∧ c = a ∧ d = b :=
       fun i hi hi' => S.weights true hi' hne (h2' i hi)
     have h4 : ∀ i : Fin (2 * f), co i ≠ 0 → f ≤ i → (i : ℕ) - f = 0 ∧ c = b.rev ∧ d = a.rev :=
-      fun i hi hi' => S.weights true (by have := i.2; omega)
+      fun i hi hi' => S.weights true (by omega)
         (fun h => hne (Fin.rev_injective h).symm) fun t ht => by
           rw [← iterateFrobenius_torus_div ht, iterateFrobenius_def, ← pow_mul, ← pow_add, Nat.add_sub_cancel' hi']
           exact h2' i hi t ht
@@ -832,7 +826,7 @@ theorem rootSubgroup_data_specialUnitary (S : Setting ℓ f m k) : R5 (H0 true m
       by_contra h; obtain ⟨rfl, rfl⟩ := h' h; exact e hab
     have h2 : l' = 0 := by
       by_contra h; obtain ⟨rfl, rfl⟩ := h'' h
-      apply e; simp only [Fin.val_rev]; have := b.2; omega
+      apply e; simp only [Fin.val_rev]; omega
     simp only [hl' x hx, h1, h2, if_neg e, zero_mul, add_zero]
 
 end ResidualImage
@@ -867,8 +861,6 @@ theorem Setting.exists_P (S : Setting ℓ f m k) : ∃ P : Mat m k,
   obtain ⟨z, hz, hz'⟩ := S.exists_z
   rw [mem_F2] at ha hz
   generalize iterateFrobenius k ℓ f = φ at *
-  have hz0 : z ≠ 0 := by rintro rfl; simp at hz'
-  have hz1 : φ z ≠ 0 := (map_ne_zero φ).2 hz0
   have hz2 : φ z - z ≠ 0 := fun h => hz' (by linear_combination -h)
   let p : Fin m → k := fun j => if j.rev < j then φ z / (z - φ z) * a else 1
   let r : Fin m → k := fun j => if j.rev < j then z / (z - φ z) else if j = j.rev then 0 else a

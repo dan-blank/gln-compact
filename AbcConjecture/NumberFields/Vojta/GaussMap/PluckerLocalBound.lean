@@ -136,9 +136,7 @@ theorem exists_frame_infinitePlace {F : Type} [Field F] [NumberField F] {x : S.�
           Finset.prod_le_prod₀ (fun t _ => w.1.nonneg _) (fun t _ => hu3 t)
       _ = 3 ^ Fintype.card (S.Free lead) := by simp
       _ ≤ 3 ^ Fintype.card S.σ := pow_le_pow_right₀ (by norm_num) (Fintype.card_subtype_le _)
-  have hP : 0 ≤ ∏ s, w.1 (x (bl (S.β (.inl s)))) := Finset.prod_nonneg fun s _ => w.1.nonneg _
   have hb2 := hbound J
-  have hκ0 : (0 : ℝ) ≤ ((Fintype.card S.σ : ℝ) + 1) ^ Fintype.card S.σ := by positivity
   calc w (S.plucker v J) = w.1 (S.plucker v J) := rfl
     _ ≤ _ := hb2
     _ ≤ ((Fintype.card S.σ : ℝ) + 1) ^ Fintype.card S.σ *

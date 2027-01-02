@@ -73,8 +73,7 @@ theorem exists_mix (H : Setup m K o R) {w : L2 r E} (hw : w ∈ prodsQ (ContDiff
   have hre : ∀ t : ℝ, (-((2 * Real.pi * t : ℝ) * Complex.I) : ℂ).re = 0 := fun t => by simp
   refine ⟨|A| + 1, by positivity, fun t g => power (-((2 * Real.pi * t : ℝ) * Complex.I)) g * f g, 𝓕 η, ⟨?_, fun t => ⟨fun g => ?_, _,
     hf_mul H hf (u := fun x => Complex.exp (-(-((2 * Real.pi * t : ℝ) * Complex.I)) * x)) (CuspClassStability.twist (hre t) hf.1)⟩⟩, hi, hw.congr fun g => ?_⟩
-  · have := continuous_detPos (n := r) (E := E)
-    unfold Function.uncurry power
+  · unfold Function.uncurry power
     fun_prop
   · rw [norm_mul, power, Complex.norm_exp]
     simp only [neg_neg, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, zero_mul, sub_zero,

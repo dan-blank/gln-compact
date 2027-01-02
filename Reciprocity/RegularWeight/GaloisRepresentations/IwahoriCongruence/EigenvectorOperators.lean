@@ -526,7 +526,6 @@ theorem iwahoriEigenvalue_polynomial_eq_prod {k : Fld} [NumberField k] [IsCMFiel
 theorem isIntegral_residueCard_pow_div_uEigenvalue {k : Fld} [NumberField k] [IsCMField k] {N : ℕ} (w : Pl k) (α : Fin N → ℂ) (z : ℂ) {m' : ℕ}
     (hm' : 0 < m') (hz : z ^ m' = 1) (m : ℕ) (c : ℕ) (h : IsIntegral ℤ ((qw w : ℂ) ^ c / NonPolarizableAndCovers.refinementEigenvalue w α (IwahoriDominantCocharacters.tailNegOneExponents N m)))
     (b : Bool) : IsIntegral ℤ ((qw w : ℂ) ^ c / uI w α z m b) := by
-  have hz0 : z ≠ 0 := by rintro rfl; simp [zero_pow hm'.ne'] at hz
   have hzi : IsIntegral ℤ z⁻¹ := IsIntegral.of_pow hm' (by rw [inv_pow, hz, inv_one]; exact isIntegral_one)
   have hc : IsIntegral ℤ (conj ((qw w : ℂ) ^ c / NonPolarizableAndCovers.refinementEigenvalue w α (IwahoriDominantCocharacters.tailNegOneExponents N m))) :=
     h.map (starRingEnd ℂ).toIntAlgHom

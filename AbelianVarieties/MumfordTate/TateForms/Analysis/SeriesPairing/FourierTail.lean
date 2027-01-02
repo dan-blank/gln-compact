@@ -71,7 +71,6 @@ theorem four_tail {s : ℕ} (c : (Fin s → ℤ) → ℂ) {a b : ℝ} (hb : 1 �
       have hre := Complex.re_le_norm (2 * Real.pi * I * (zc l ⬝ᵥ y))
       rw [norm_mul, hnI] at hre
       have hpi := Real.pi_lt_d2
-      have hpi0 := Real.pi_pos
       nlinarith [mul_le_mul_of_nonneg_left hdot (by positivity : (0:ℝ) ≤ 2 * Real.pi)]
     have hx : ∀ i, 15 * |((l i : ℤ) : ℝ)| - ((l i : ℤ) : ℝ) ^ 2 / (2 * b) ≤ 113 * b := by
       intro i

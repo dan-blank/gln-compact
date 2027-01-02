@@ -59,9 +59,7 @@ theorem col_dep (b b' : UnipotentCoordinateIndex N r → RamanujanSelberg.Ad k) 
   · rw [yM_CE_apply_of_isP b _ _ hp, yM_CE_apply_of_isP b' _ _ hp]
     refine h _ ?_
     rw [rk_idx]
-    have h1 : (pos s).1.val < l.val := hl
     simp only [rk]
-    have := (pos s).2.isLt
     omega
   · rw [yM_eq_zero_of_not_isP _ _ _ (ne_of_lt hlj) hp, yM_eq_zero_of_not_isP _ _ _ (ne_of_lt hlj) hp]
 

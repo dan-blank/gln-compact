@@ -79,8 +79,6 @@ theorem exists_finiteIndex_inert_lift [CompleteSpace CC] [CharZero CC] [IsAlgClo
     let τ : isometricAutFixing A.H0 := (s v)⁻¹ * s u
     have hτin : τ ∈ inertSubgroup A.H0 := mul_mem (inv_mem (hs v)) (hs u)
     have hsym : ∀ b, (s v)⁻¹.1 b = (σ v).symm b := fun b => rfl
-    have hvfix : ∀ a, σ v a = a → (σ v).symm a = a := fun a ha =>
-      (RingEquiv.symm_apply_eq _).2 ha.symm
     have hτfix : ∀ a ∈ A.H, τ.1 a = a := by
       intro a ha
       rw [A.H_eq] at ha

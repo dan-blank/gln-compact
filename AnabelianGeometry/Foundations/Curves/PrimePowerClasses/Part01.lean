@@ -24,7 +24,6 @@ theorem primePowerClasses_lemma1 : GenusNonneg := by
   obtain ⟨⟨n, hn⟩, -⟩ := PadicSections.V.CBaseT_base K F hF
   obtain ⟨D, hD⟩ := hg.2
   obtain ⟨D', hD'⟩ := hn.2
-  have h1 := (hn.1 D).2
   have h2 := (hg.1 D').2
   omega
 theorem LtL_Kc2_KaH_holds : PicZeroTorsionRepresentatives₂ := by

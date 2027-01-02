@@ -36,8 +36,6 @@ theorem ineq (B A T K : ℝ) (hA : 1 ≤ A) (hT : 1 ≤ T) (hK : 0 ≤ K) (R : �
     B * A ^ R * (K * T) ≤ |B| * K * (A * T) ^ (R + 1) := by
   have h1 : A ^ R ≤ A ^ (R + 1) := pow_le_pow_right₀ hA (Nat.le_succ R)
   have h2 : T ≤ T ^ (R + 1) := le_self_pow₀ hT (Nat.succ_ne_zero R)
-  have h3 : 0 ≤ A ^ R := by positivity
-  have h4 : 0 ≤ T := by linarith
   calc B * A ^ R * (K * T) ≤ |B| * A ^ R * (K * T) := by
         gcongr; exact le_abs_self B
     _ ≤ |B| * A ^ (R + 1) * (K * T ^ (R + 1)) := by gcongr

@@ -19,9 +19,6 @@ theorem coordinatesIntegralInBasis_thm : coordinatesIntegralInBasis := by
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => ?_
     ring
-  have hE' : IsUnit (E.map (algebraMap R K)).det := by
-    rw [show (E.map (algebraMap R K)).det = algebraMap R K E.det from (RingHom.map_det _ E).symm]
-    exact hE.map _
   refine ⟨E⁻¹ * c, ?_⟩
   have hinv : (E⁻¹).map (algebraMap R K) * E.map (algebraMap R K) = 1 := by
     rw [← Matrix.map_mul, Matrix.nonsing_inv_mul E hE]

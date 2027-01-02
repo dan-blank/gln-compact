@@ -505,9 +505,6 @@ theorem solution
   have toG_mkP : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t f) (z : SchemeHomOver t (j ≫ fQ))
       (hxz : NeronModelInfra.schemeHomOverComp x q = NeronModelInfra.schemeHomOverComp z (⟨j, rfl⟩ : SchemeHomOver (j ≫ fQ) fQ)),
       toG (mkP x z hxz) = x := fun x z hxz => Subtype.ext (pullback.lift_fst _ _ _)
-  have toM_mkP : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t f) (z : SchemeHomOver t (j ≫ fQ))
-      (hxz : NeronModelInfra.schemeHomOverComp x q = NeronModelInfra.schemeHomOverComp z (⟨j, rfl⟩ : SchemeHomOver (j ≫ fQ) fQ)),
-      toM (mkP x z hxz) = z := fun x z hxz => Subtype.ext (pullback.lift_snd _ _ _)
   have toG_inj : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (a b : SchemeHomOver t (ι ≫ f)),
       toG a = toG b → a = b := fun a b hab =>
     Subtype.ext ((cancel_mono ι).mp (congrArg Subtype.val hab))

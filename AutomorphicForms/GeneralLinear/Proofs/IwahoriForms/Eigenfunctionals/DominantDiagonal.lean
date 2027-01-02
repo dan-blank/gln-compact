@@ -76,7 +76,6 @@ theorem rtH_ta_le_one_and_eq_norm {ϖ : (v.adicCompletion k)ˣ} (h1 : ‖ϖ.val�
 def be (n : ℕ) (ϖ : (v.adicCompletion k)ˣ) : Fin n → (v.adicCompletion k)ˣ := ∏ i ∈ Finset.Ioo 0 n, ta ϖ i
 
 theorem rootNormHom_dominant_le_norm {ϖ : (v.adicCompletion k)ˣ} (h1 : ‖ϖ.val‖ ≤ 1) {a b : Fin n} (hab : b < a) : rtH a b (be n ϖ) ≤ ‖ϖ.val‖ := by
-  have hab' : b.val < a.val := hab
   have hm : a.val ∈ Finset.Ioo 0 n := Finset.mem_Ioo.2 ⟨by omega, a.2⟩
   rw [be, map_prod, ← Finset.mul_prod_erase _ _ hm, (rtH_ta_le_one_and_eq_norm h1 a.val hab).2 rfl]
   refine mul_le_of_le_one_right (norm_nonneg _) (Finset.prod_le_one₀ (fun i _ => ?_) fun i _ => (rtH_ta_le_one_and_eq_norm h1 i hab).1)

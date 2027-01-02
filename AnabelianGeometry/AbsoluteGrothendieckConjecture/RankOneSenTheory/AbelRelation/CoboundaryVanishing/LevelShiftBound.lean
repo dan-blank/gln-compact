@@ -41,7 +41,6 @@ theorem norm_smul_sub_le_rpow_of_levelDisplacementBound {m : ℕ} {t : ℝ} (hB 
     {y : ℂ_[p]} (hy : isIntegralOverBase y) (hfy : isFixedAtHomLevel H g (m + 2) y) :
     ‖(γ ^ p ^ m) • y - y‖ ≤ t ^ ((p : ℝ)⁻¹) * ‖y‖ := by
   classical
-  have huH : γ ^ p ^ m ∈ H := H.pow_mem hγ _
   by_cases hy0 : y = 0
   · rw [hy0, inertia_smul_zero_padicComplex, sub_zero, norm_zero, mul_zero]
   set K := homLevelSubgroup hadd (m + 1) with hK
@@ -63,7 +62,6 @@ theorem norm_smul_sub_le_rpow_of_levelDisplacementBound {m : ℕ} {t : ℝ} (hB 
           exact Finset.mem_image.2 ⟨j, Finset.mem_range.2 hj, rfl⟩
       _ ≤ (Finset.range p).card := Finset.card_image_le
       _ = p := Finset.card_range p
-  have hyS : y ∈ S := (hS y).2 ⟨1, K.one_mem, inertia_one_smul_padicComplex y⟩
   have hnorm : ∀ z ∈ S, ‖z‖ = ‖y‖ := by
     intro z hz
     obtain ⟨τ, -, rfl⟩ := (hS z).1 hz

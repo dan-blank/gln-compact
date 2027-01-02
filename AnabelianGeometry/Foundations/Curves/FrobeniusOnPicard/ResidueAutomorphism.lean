@@ -70,8 +70,6 @@ theorem reductionMap_push_galois (hRa : M.IsRationalAction k τ) (σ : Au l) (h�
     (hφ : ∀ Q Q' i W W' h, M.Gd ⟨i, W⟩ → M.Gd ⟨i, W'⟩ → M.PlaceReducesTo₂ Q ⟨i, W⟩ → M.PlaceReducesTo₂ Q' ⟨i, W'⟩ → φ ⟨df Q Q', h⟩ = Pi.single i (df W W'))
     (x : Pic Ω F) (hx : x ∈ M.SameComponentClasses) :
     φ ⟨Pic.push (τ σ) x, push_galois_mem_reducibleClasses M hRa σ hσ x hx⟩ = fun i => Pic.push (InducedResidueAutomorphism M hRa σ hσ i) (φ ⟨x, hx⟩ i) := by
-  have hok := preservesIntegralConstants_of_ra M hRa σ hσ
-  have hV := mem_part_iff_symm_mem_part M hRa σ hσ
   induction hx using AddSubgroup.closure_induction with
   | mem x hx =>
     obtain ⟨Q, Q', ⟨i, W⟩, ⟨i', W'⟩, hw, hw', hQ, hQ', hii, rfl⟩ := hx

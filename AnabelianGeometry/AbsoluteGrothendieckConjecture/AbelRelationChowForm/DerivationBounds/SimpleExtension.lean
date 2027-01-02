@@ -50,7 +50,6 @@ theorem norm_derivation_le_simple_extension {CC : Type} [NontriviallyNormedField
     rw [norm_mul, norm_inv, inv_mul_le_iff₀ hcn]; exact hK a ha
   obtain ⟨hde0, hb⟩ := norm_derivative_cube_mul_derivation_le_one hp K L x F hKc hGO E hEL hEadd hEmul hEK hEb
   set de := F.derivative.eval x with hdedef
-  have hden : 0 < ‖de‖ := norm_pos_iff.mpr hde0
   intro z hz
   have hDz : D z = c * E z := by simp only [hE]; field_simp
   by_cases hz0 : z = 0

@@ -44,7 +44,6 @@ theorem finite_field_reduction_of_parts (hZK : ZarhinThetaJacobians.ZarhinJacobi
   haveI := hac
   haveI := hch
   haveI : Fact l.Prime := ⟨hl⟩
-  have hp : p.Prime := Fact.out
   have hBase : PadicSections.V.CurveBasicProperties.{0} := PadicSections.V.CBaseT_base
   have hOk : IsLegendreParameter a := hSs.1
   set κ0 : ℤ := ((ε : ℤ) * l) ^ f with hκ0

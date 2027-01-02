@@ -77,15 +77,15 @@ theorem shear_eq_of_eq_on_lower_rank : ∀ q y y', (∀ q', rk n r q' < rk n r q
     field_simp
     linear_combination this
   · have hm : mY n r y = mY n r y' := funext fun q => hy _ (by
-      have := q.1.2.isLt; have := p.1.1.isLt; simp only [rk]; omega)
+      simp only [rk]; omega)
     simp only [fc]
     rw [hm]
-    exact outer_dep Q n r _ _ _ p (fun q hq => hy _ (by have := q.1.1.isLt; simp only [rk]; omega))
+    exact outer_dep Q n r _ _ _ p (fun q hq => hy _ (by simp only [rk]; omega))
   · have hm : mY n r y = mY n r y' := funext fun q => hy _ (by
-      have := q.1.2.isLt; have := p.1.1.isLt; simp only [rk]; omega)
+      simp only [rk]; omega)
     simp only [fc]
     rw [hm]
-    exact outer_dep Q n r _ _ _ p (fun q hq => hy _ (by have := q.1.1.isLt; simp only [rk]; omega))
+    exact outer_dep Q n r _ _ _ p (fun q hq => hy _ (by simp only [rk]; omega))
 
 theorem y_cont {X : Type} [TopologicalSpace X] (a : X → QL.InertMiddleCoordinates n r → Q.x.K) (b : X → QL.OffBlockIndex n r → Q.x.K)
     (ha : Continuous a) (hb : Continuous b) : Continuous fun x => Q.splitLocalYElement n r (a x) (b x) := by
@@ -124,16 +124,16 @@ def scF (z : SplitUnipotentCoordinates₂ Q n r) : SplitUnipotentCoordinates₂ 
 theorem coordinateChange_eq_scaling_shear (y : SplitCoordinateIndex n r → Q.x.K) :
     Tm Q n r (eF Q n r y) = scF Q n r (eF Q n r (ArtinGaloisProofs.CayleyHaarScaling.sh (rk n r) (fc Q n r) (3 * n) y)) := by
   refine Prod.ext (Prod.ext (funext fun p => ?_) (funext fun p => ?_)) (funext fun p => ?_)
-  · have : p.1.2.val - p.1.1.val < 3 * n := by have := p.1.2.isLt; omega
+  · have : p.1.2.val - p.1.1.val < 3 * n := by omega
     simp only [Tm, eF, scF, mY, firstShearCoordinates, ArtinGaloisProofs.CayleyHaarScaling.sh, rk, fc, if_pos this, add_sub_cancel]
     refine (middleUnipotentInverse_mul_apply_middle Q n r _ _ _ _ _ p.2.2.1 p.2.2.2).trans ?_
     simp only [Pinv_mul_yU1_eq_cm]
     have h2 : (2 : Q.x.K) ≠ 0 := two_ne_zero
     field_simp
-  · have : n + (n - p.1.1.val) < 3 * n := by have := p.1.1.isLt; omega
+  · have : n + (n - p.1.1.val) < 3 * n := by omega
     simp only [Tm, eF, scF, mY, firstShearCoordinates, ArtinGaloisProofs.CayleyHaarScaling.sh, rk, fc, if_pos this, add_sub_cancel]
     exact middleUnipotentInverse_mul_apply_outer Q n r _ _ _ _ _ p.2.2.2.2
-  · have : n + (n - p.1.1.val) < 3 * n := by have := p.1.1.isLt; omega
+  · have : n + (n - p.1.1.val) < 3 * n := by omega
     simp only [Tm, eF, scF, mY, secondShearCoordinates, ArtinGaloisProofs.CayleyHaarScaling.sh, rk, fc, if_pos this, add_sub_cancel]
     exact middleUnipotentInverse_mul_apply_outer Q n r _ _ _ _ _ p.2.2.2.2
 

@@ -56,7 +56,6 @@ theorem inertia_le_stabilizer (x : F.rootSet Qbar) : inertia p ≤ stabilizer Ga
 theorem card_roots_le (f : IsFrobMod p σ) : Nat.card {z : ZMod p // F.aeval z = 0} ≤ Nat.card {x : F.rootSet Qbar // σ • x = x} := by
   obtain ⟨τ, ⟨𝔭, _, m, frob⟩, i⟩ := f
   have := Fact.mk hp
-  have n : F ≠ 0 := fun e => good (by simp [disc, e])
   have split := IsAlgClosed.splits (F.map (algebraMap ℤ Qbar))
   have (z : {z : ZMod p // F.aeval z = 0}) : ∃ (a : ℤ) (x : F.rootSet Qbar), a = z.1 ∧ (F.leadingCoeff * a : ℤ) - whole x ∈ 𝔭 := by
     obtain ⟨a, e⟩ := ZMod.intCast_surjective z.1

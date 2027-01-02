@@ -18,7 +18,6 @@ theorem main : SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_
   have hC := hc k f.n
   obtain ⟨C, hCb⟩ := hcf.bdd
   let Φ : AdelicBoundedContinuous k f.n := BoundedContinuousFunction.ofNormedAddCommGroup φ₀ hcf.cont C hCb
-  have hΦ : (Φ : G k f.n → ℂ) = φ₀ := rfl
   obtain ⟨η, hη, descentField1, hηS⟩ := (hchar k).1 ⟨f.n, f.pos, φ₀, hcf⟩
   have hSat : ∀ u ∉ S, Sat u φ₀ (a u) := fun u hu => by
     have h1 : ∃ a', Sat u f.φ a' ∧ Sat u φ₀ a' := by

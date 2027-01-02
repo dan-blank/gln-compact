@@ -18,8 +18,6 @@ theorem exists_ne_zero_int_vec_abs_le {α β : Type*} [Fintype α] [Fintype β] 
   · have : IsEmpty β := Fintype.card_eq_zero_iff.mp hm0
     obtain ⟨a₀⟩ := Fintype.card_pos_iff.mp hα
     refine ⟨fun _ => 1, Function.ne_iff.mpr ⟨a₀, one_ne_zero⟩, Subsingleton.elim _ _, fun a => ?_⟩
-    have h1 : (1 : ℤ) ≤ n := by exact_mod_cast hα
-    have h2 : (1 : ℤ) ≤ H + 1 := by linarith [(H.cast_nonneg : (0 : ℤ) ≤ H)]
     rw [abs_one]
     nlinarith
   · have hmn : m < n := by omega

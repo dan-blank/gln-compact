@@ -38,7 +38,6 @@ theorem int_big {a : 𝓞 K} (ha : a ≠ 0) : 1 ≤ ‖(φK K (a : K)).1‖ := b
     rw [← Int.cast_abs]
     exact_mod_cast Int.one_le_abs this
   have lt : ∏ w : InfinitePlace K, w (a : K) ^ w.mult < 1 := by
-    obtain ⟨w0⟩ : Nonempty (InfinitePlace K) := inferInstance
     calc _ < ∏ w : InfinitePlace K, (1 : ℝ) := Finset.prod_lt_prod_of_nonempty₀ (fun w _ => by
             have : (a : K) ≠ 0 := by exact_mod_cast ha
             exact pow_pos (w.pos_iff.2 this) _) (fun w _ => pow_lt_one₀ (apply_nonneg _ _) ((le w).trans_lt hlt)
@@ -210,7 +209,6 @@ theorem cpt_bd (hc : Continuous (Hgt : G K n → ℝ)) {S : Set (G K n)} (hS : I
 def epsSh (j : ℕ) (σ : ℝ) : Fin n → ℝ := fun a => if a.val < j then 0 else σ
 
 theorem eps_mono {j : ℕ} {σ : ℝ} (hσ : 0 ≤ σ) : Monotone (epsSh (n := n) j σ) := fun a b h => by
-  have h' := Fin.le_iff_val_le_val.1 h
   unfold epsSh
   split_ifs with h1 h2 h2
   · exact le_rfl
@@ -246,7 +244,6 @@ theorem mu_bd {j : ℕ} (hj : 0 < j) (hjn : j < n) (τ : Fin n → ℝ) (c σ : 
       -((epsSh j σ i + τ i) - (epsSh j σ l + τ l)) ≤ c)
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at a
     linarith
-  have p1 : 0 ≤ 1 + ∑ i, Real.exp ((epsSh j σ i + τ i) - (epsSh j σ l + τ l)) := by positivity
   calc _ ≤ (1 + n) * Real.exp (c + (τ z - τ l - σ)) * (1 + n * Real.exp c) :=
         mul_le_mul s1 s2 (by positivity) (by positivity)
     _ = _ := by
@@ -306,15 +303,12 @@ theorem weightBoundOnSiegelSet_holds : WeightBoundOnSiegelSet := by
   have hq' := hBQ q hq
   have hk' := hBC k hk
   set A0 := (1 + (n : ℝ)) * Real.exp c * (1 + n * Real.exp c) with hA0
-  have A00 : 0 ≤ A0 := by positivity
   have es := Real.exp_pos (-σ)
   have st1 : Hgt (splitTorusElement μ : G K n) ≤ A0 * Real.exp (-σ) * (omg (u * splitTorusElement τ * k) * BC) :=
     hA.trans (mul_le_mul_of_nonneg_left hL (by positivity))
   have st2 : Hgt q * Hgt w * Hgt (splitTorusElement μ) * Hgt k ≤ BQ * BΩ * (A0 * Real.exp (-σ) * (omg (u * splitTorusElement τ * k) * BC)) * BC :=
     mul_le_mul (mul_le_mul (mul_le_mul hq' hwb (H0 _) (by linarith)) st1 (H0 _) (by positivity)) hk' (H0 _)
       (by positivity)
-  have st3 : BQ * BΩ * (A0 * Real.exp (-σ) * (omg (u * splitTorusElement τ * k) * BC)) * BC =
-      (BQ * BΩ * A0 * BC * BC) * Real.exp (-σ) * omg (u * splitTorusElement τ * k) := by ring
   have st4 : (BQ * BΩ * A0 * BC * BC) * Real.exp (-σ) * omg (u * splitTorusElement τ * k) ≤
       max 1 (BQ * BΩ * A0 * BC * BC) * Real.exp (-σ) * omg (u * splitTorusElement τ * k) :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_right _ _) es.le) (by linarith)

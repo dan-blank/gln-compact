@@ -215,7 +215,6 @@ def e2 (E : Fld) (g : G) : Multiplicative (ZMod 2) := if g ∈ Gal E then 1 else
 
 lemma e2_hom {F E : Fld} (FE : F ≤ E) (two : ∀ g ∈ Gal F, ∀ h ∈ Gal F, g ∉ Gal E → h ∉ Gal E → g * h ∈ Gal E)
     {H : Subgroup G} (hH : H ≤ Gal F) : IsHom H (e2 E) := fun a ha b hb => by
-  have lf := Gal_anti FE
   by_cases ea : a ∈ Gal E <;> by_cases eb : b ∈ Gal E
   · simp [e2, ea, eb, mul_mem ea eb]
   · have : a * b ∉ Gal E := fun m => eb (by simpa using mul_mem (inv_mem ea) m)
@@ -583,7 +582,6 @@ theorem pre_of {F Y E : Fld} {e b d : ℕ} {δ₁ δ₂ δ₃ : Prop} {χ₁ : G
   have g₂ : Gal N₂ ≤ Gal N₁ := Gal_anti l₂
   obtain ⟨N, fN, l₃, m₃⟩ := exists_field_cut_out_by_character f₂ fA₃ (fun x hx y hy => c₃.hom x (g₁ (g₂ hx)) y (g₁ (g₂ hy)))
     (fun g hg => hA₃ g (g₁ (g₂ hg)))
-  have g₃ : Gal N ≤ Gal N₂ := Gal_anti l₃
   have mN : ∀ g, g ∈ Gal N ↔ g ∈ Gal E ∧ χ₁ g = 1 ∧ χ₂ g = 1 ∧ χ₃ g = 1 := fun g => by
     rw [m₃, m₂, m₁]; tauto
   have EN : E ≤ N := l₁.trans (l₂.trans l₃)
@@ -849,8 +847,6 @@ lemma reps_E {F E : Fld} {τ : G} (FE : F ≤ E) (hτ : τ ∈ Gal F) (nτ : τ 
     GreenbergWilesCohomology.Reps E (T ∪ T.image (τ • ·)) ∧ ∀ Q ∈ T, τ • Q ∉ T := by
   have gF : Gal E ≤ Gal F := Gal_anti FE
   have sF : ∀ {P P'}, Same E P P' → Same F P P' := fun ⟨g, hg, e⟩ => ⟨g, gF hg, e⟩
-  have st : ∀ {P P' : Ideal Zb}, Same F P P' → Same F P' P := fun {P P'} ⟨g, hg, e⟩ =>
-    ⟨g⁻¹, inv_mem hg, by rw [e, inv_smul_smul]⟩
   have no : ∀ Q ∈ T, ∀ h ∈ Gal E, τ • Q ≠ h • Q := fun Q hQ h hh e => nτ (by
     have m0 : h⁻¹ * τ ∈ Gal F := mul_mem (inv_mem (gF hh)) hτ
     have m : h⁻¹ * τ ∈ loc F Q := ⟨MulAction.mem_stabilizer_iff.2 (by rw [mul_smul, e, inv_smul_smul]), m0⟩

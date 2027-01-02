@@ -37,7 +37,6 @@ theorem Hyp.exists_solution_eq_one_add_of_mem [Finite (IsLocalRing.ResidueField 
   have hu : IsUnit (1 + (p : ℤ_[p]) ^ D.a) :=
     isUnit_one_add_of_mem_maximalIdeal (Ideal.pow_mem_of_mem _ (PComplete.mem_maximalIdeal p ℤ_[p]) _ ha)
   obtain ⟨g₀, hg₀L, hg₀e⟩ := D.eps_onto hu.unit
-  have hg₀K : g₀ ∈ D.K.K := D.mem_K g₀ hg₀L (by rw [hg₀e, IsUnit.unit_spec, add_sub_cancel_left])
   have hg₀k : g₀ ∈ D.k := mem_baseSubgroup_of_mem_levelZero D hg₀L
   have hy1 : x g₀ - 1 ∈ IsLocalRing.maximalIdeal R • (⊤ : Submodule R (Mat n R)) :=
     residually_one_iff_sub_one_mem.1 (H.hx.res g₀ hg₀k)

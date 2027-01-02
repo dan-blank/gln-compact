@@ -111,8 +111,6 @@ theorem smallness_propagates_along_step {ε r₀ C r ρ c : ℝ}
       simp only [mul_sub, sub_mul, mul_one, mul_assoc, symplectic_inv_mul_cancel_left hK', symplectic_mul_inv hK]
     rw [e]
     have h1 := matrixNorm_nonneg₅ (cx k * (cx k')⁻¹ - 1)
-    have h2 := matrixNorm_nonneg₅ (cx k' * T' * (cx k')⁻¹ - 1)
-    have h3 := matrixNorm_nonneg₅ (cx k' * (cx k)⁻¹ - 1)
     have hPY : nm (cx k * (cx k')⁻¹ * (cx k' * T' * (cx k')⁻¹ - 1)) ≤ 2 * ρ :=
       (matrixNorm_mul_le_one_add_mul _ _).trans (by nlinarith)
     have h4 := matrixNorm_nonneg₅ (cx k * (cx k')⁻¹ * (cx k' * T' * (cx k')⁻¹ - 1))

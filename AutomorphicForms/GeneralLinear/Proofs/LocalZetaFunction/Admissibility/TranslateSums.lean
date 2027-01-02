@@ -24,8 +24,6 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → GodementJacqu
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun x _ => ?_)
     rw [norm_mul, mul_assoc]
     refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
-    have h1 : 1 ≤ hh g := ((hht k n).one g).1
-    have h2 : 1 ≤ hh (finitePlaceEmbedding v x : G k n) := ((hht k n).one _).1
     have h3 : 1 ≤ hh (g * finitePlaceEmbedding v x) := ((hht k n).one _).1
     have h4 := ((hht k n).one g).2.2.2 (finitePlaceEmbedding v x)
     exact (hC _).trans (mul_pow_le_abs_mul_pow_mul_pow C r _ _ _ h3 h4)

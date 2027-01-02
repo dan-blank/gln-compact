@@ -92,8 +92,7 @@ theorem exists_enlarge : ∃ δ > (0 : ℝ), ∃ J ≥ (1 : ℝ), ∃ A > (0 : �
   obtain ⟨K, K3, A, A0, C, C0, rough⟩ := exists_rough d
   obtain ⟨W, plain⟩ := (exists_plain X (K := K) (by linarith)).exists
   obtain ⟨J, one, B, B0, unit⟩ := exists_unit X W
-  have := cost_twist_constant_pos d K; have K0 : 0 < K := by linarith
-  refine ⟨K⁻¹, by positivity, J, one, B * (A * cost d K), by positivity, fun {I l _ H t D p e a b} good a0 deep => ?_⟩
+  have := cost_twist_constant_pos d K; refine ⟨K⁻¹, by positivity, J, one, B * (A * cost d K), by positivity, fun {I l _ H t D p e a b} good a0 deep => ?_⟩
   rw [mul_assoc]
   refine unit (good.mono fun _ k => ⟨k.1, k.2.1.ample, (k.2.2.1 · · |>.1)⟩) (by positivity) fun ω lim ε ε0 => ?_
   obtain ⟨η, η0, cheap⟩ := (Short.eventually_mul_le (C * (a + b + 1)) ε0).exists_gt

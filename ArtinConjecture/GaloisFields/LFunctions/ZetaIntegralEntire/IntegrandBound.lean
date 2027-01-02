@@ -52,8 +52,6 @@ lemma F_bound (h1 : T1a) (h2 : ThetaDecayAtZero) (hP : PullbackHasSum)
   obtain ⟨a1, a2, ha1, ha⟩ := exists_adet_bounds₂ X A
   obtain ⟨c2, hc2⟩ := hC.exists_bound_of_continuousOn continuous_norm.continuousOn
   have hda : 0 < d1 * a1 := mul_pos hd1 ha1
-  have hW0 : 0 ≤ (d1 * a1) ^ t + (max (d2 * a2) (d1 * a1)) ^ t :=
-    add_nonneg (Real.rpow_nonneg hda.le _) (Real.rpow_nonneg (hda.le.trans (le_max_right _ _)) _)
   refine ⟨((d1 * a1) ^ t + (max (d2 * a2) (d1 * a1)) ^ t) * Real.exp |t| * Cst *
     (1 + max c2 0) ^ ((Module.finrank ℝ X.H : ℝ) + 1), ?_⟩
   rintro ⟨x, q1⟩ ⟨hx, hq1⟩ hm1 hm2 ⟨x', q2⟩ ⟨hx', hq2⟩
@@ -85,7 +83,6 @@ lemma F_bound (h1 : T1a) (h2 : ThetaDecayAtZero) (hP : PullbackHasSum)
     rw [norm_norm] at this
     exact this.trans (le_max_left _ _)
   have hkey := key_ineq hr (norm_nonneg (r • y)) (le_max_right c2 0) hnorm hR0 (Fintype.card X.ι) M hM
-  have hmin : 0 ≤ min r r⁻¹ := le_min hr.le (inv_nonneg.2 hr.le)
   have hrk : 0 ≤ r ^ (((N * X.Φ.card : ℕ) : ℝ) * t) := Real.rpow_nonneg hr.le _
   rw [e1]
   calc r ^ (((N * X.Φ.card : ℕ) : ℝ) * t) * (X.detProduct₂ y * Setup.adet q2.out) ^ t * X.m (x, q1) ^ (-t) *

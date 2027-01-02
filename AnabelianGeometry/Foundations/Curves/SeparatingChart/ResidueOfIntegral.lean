@@ -30,10 +30,6 @@ theorem valuation_root_le_of_monic_coeff_le (U : ValuationSubring F) {s : F} (p 
   have h1 : 1 < U.valuation s := lt_of_le_of_lt hB h
   have hs0 : U.valuation s ≠ 0 := ne_of_gt (lt_of_le_of_lt zero_le h1)
   set d := p.natDegree with hd
-  have hd0 : d ≠ 0 := by
-    intro h0
-    have : p = 1 := Polynomial.eq_one_of_monic_natDegree_zero hp h0
-    rw [this] at hs; simp at hs
   rw [Polynomial.eval_eq_sum_range, Finset.sum_range_succ, ← hd, hp.coeff_natDegree, one_mul] at hs
   have he : s ^ d = -∑ j ∈ Finset.range d, p.coeff j * s ^ j := by rw [eq_neg_iff_add_eq_zero, add_comm]; exact hs
   have hlt : U.valuation (∑ j ∈ Finset.range d, p.coeff j * s ^ j) < U.valuation s ^ d := by

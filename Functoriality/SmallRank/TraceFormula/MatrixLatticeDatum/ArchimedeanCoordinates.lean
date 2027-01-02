@@ -345,8 +345,7 @@ theorem ad_gam (i : A.I) (Y : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) ℂ) :
     have e : Matrix.single a c z = z • ((Matrix.single c a (1 : E)).map (A.φ i))ᴴ := Matrix.ext fun u v => by
       by_cases h : a = u ∧ c = v
       · obtain ⟨rfl, rfl⟩ := h; simp
-      · have h' : ¬ (c = v ∧ a = u) := fun k => h k.symm
-        simp [Matrix.single_apply, h, h']
+      · simp [Matrix.single_apply, h]
     rw [e]
     simp only [Matrix.mul_smul, Matrix.smul_mul, key]
 end st

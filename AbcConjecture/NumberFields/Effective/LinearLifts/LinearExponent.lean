@@ -57,7 +57,6 @@ theorem liftsAt_of_jets (sizes : AllSizes) {A : Arith} (d : Degree A) (h : d.Hei
   have all := eventually_adm.1 ((AbcNumberFields.LiftsT.ev_Del n (C₀ := 10) (by omega)).and (AbcNumberFields.LiftsT.ev_pos.and
     (AbcNumberFields.LiftsT.ev_J 2 1 (T_num (by norm_num)) (AbcNumberFields.LiftsT.lv (by intro _ _; omega)))))
   have seven : (7 : ℝ) ≤ t := (T_num (by norm_num)).trans hT
-  have ht : (3 : ℝ) ≤ t := by linarith
   have hJ7 : (7 : ℝ) ≤ J :=
     seven.trans ((le_self_pow₀ (by linarith) (Nat.mul_ne_zero (by omega) (by omega))).trans hJ)
   have hlog : Real.log J ≤ t := by

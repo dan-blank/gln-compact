@@ -328,7 +328,6 @@ theorem Appr.add {K : Set ℂ} {h₁ h₂ : ℂ → ℂ} (a₁ : Appr K h₁) (a
 
 theorem Appr.const_mul {K : Set ℂ} {h : ℂ → ℂ} (a : ℂ) (b : Appr K h) : Appr K (fun z => a * h z) := by
   intro ε hε
-  have hp : 0 < ‖a‖ + 1 := by positivity
   obtain ⟨ι, i, w, c, m, e⟩ := b (ε / (‖a‖ + 1)) (by positivity)
   refine ⟨ι, i, w, fun k => a * c k, m, fun z hz => ?_⟩
   have t : a * h z - ∑ k, (w k - z)⁻¹ * (a * c k) = a * (h z - ∑ k, (w k - z)⁻¹ * c k) := by
@@ -883,7 +882,6 @@ theorem exists_continuousHolomorphicOn_limit {S : Set ℂ} {u : ℕ → ℂ → 
 
 theorem det_ne_zero_near {N : ℕ} {A : Matrix (Fin N) (Fin N) ℂ}
     (hA : ∀ i j, ‖A i j - (1 : Matrix (Fin N) (Fin N) ℂ) i j‖ ≤ 1 / (4 * (N + 1 : ℝ))) : A.det ≠ 0 := by
-  have hM : (0 : ℝ) < N + 1 := by positivity
   have hs : (N : ℝ) * (1 / (4 * (N + 1 : ℝ))) ≤ 1 / 4 := by
     rw [mul_one_div, div_le_iff₀ (by positivity)]; nlinarith
   have hq : 1 / (4 * (N + 1 : ℝ)) ≤ 1 / 4 := by
@@ -1121,8 +1119,6 @@ end CartanNeumannIteration
 
 theorem stNeu : CartanOfBoundedSplittingNeumann := by
   intro N K K₁ K₂ P Q C hK hS
-  have hc : 0 < max C 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
-  have hM : (0 : ℝ) < N + 1 := by positivity
   have hε : 0 < 1 / (8 * max C 1 * (N + 1 : ℝ) ^ 2) := by positivity
   refine ⟨_, hε, fun h hh hb => ?_⟩
   exact CartanNeumannIteration.NeumannIterationData.core (K := K) (K₁ := K₁) (K₂ := K₂) (P := P) (Q := Q) (C := C) (h := h)

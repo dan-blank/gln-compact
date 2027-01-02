@@ -136,8 +136,6 @@ theorem C2_of : A1 → A3 → B5 → C1 → C2a → C2b → C2c → C2 := by
   have hNeven : Even N := ⟨2 ^ n * M * N', by rw [hNdef]; ring⟩
   have hNR : (N : ℝ) = 2 ^ (n + 1) * M * N' := by rw [hNdef]; push_cast; ring
   have hmR : (m : ℝ) = 2 ^ (n + 1) * N' := by rw [hmdef]; push_cast; ring
-  have hMR : (0 : ℝ) < M := by exact_mod_cast hM
-  have hN'R : (0 : ℝ) < N' := by exact_mod_cast hN'
   set V : Set ℂ := Set.range (fun ab : (ι → ZMod (2 * N ^ 2)) × (ι → ZMod (2 * N ^ 2)) =>
     Phi E θ N ab.1 ab.2) ∪ {ee (1 / (2 * N ^ 2))} with hV
   have hVfin : V.Finite := (Set.finite_range _).union (Set.finite_singleton _)

@@ -222,9 +222,7 @@ def arc : Arc (E := E) (TwistedInvolutionMatrixAlgebra d) (n + 1) where
   sg := s
   adj i b := by
     ext p q
-    have a0 := fun j => (show (r i j : ℂ) ≠ 0 by exact_mod_cast (hr i j).ne')
     have sp := sgn_c (s i p)
-    have sq' := sgn_c (s i q)
     have s0 : ((s i p : ℤ) : ℂ) ≠ 0 := left_ne_zero_of_mul_eq_one sp
     rw [psi_ap, star_ap]
     simp only [Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.conjTranspose_apply, psi_ap, map_mul, map_inv₀, hs, complexEmbedding_star₂]
@@ -290,8 +288,6 @@ def DiagonalFormUnit : GL (Fin (n + 1)) E := ⟨DiagonalFormMatrix d, DiagonalFo
 theorem eX_star (X : SimpleTraceFormula.GF E (n + 1)) (hX : X.valᴴ * X.val = (DiagonalFormMatrix d).map (algebraMap E (AutomorphicRepresentationsGL.FiniteAdeles₄ E))) (x : FiniteAdelicUnits₃ E (TwistedInvolutionMatrixAlgebra d)) :
     eX d X (star x) = star (eX d X x) := by
   refine Units.ext ?_
-  have h1 : (DiagonalFormMatrix d).map (algebraMap E (AutomorphicRepresentationsGL.FiniteAdeles₄ E)) * (DiagonalFormInverse d).map (algebraMap E (AutomorphicRepresentationsGL.FiniteAdeles₄ E)) = 1 := by
-    rw [← Matrix.map_mul, Dg_mul_Di_eq_one, Matrix.map_one _ (map_zero _) (map_one _)]
   set Y := (X⁻¹).val with hY
   have xy : X.val * Y = 1 := by rw [hY, ← Units.val_mul, mul_inv_cancel, Units.val_one]
   have yx : Y * X.val = 1 := by rw [hY, ← Units.val_mul, inv_mul_cancel, Units.val_one]

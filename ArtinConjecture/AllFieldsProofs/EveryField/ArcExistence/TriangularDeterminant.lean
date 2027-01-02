@@ -24,7 +24,7 @@ theorem j_clause {C : Type} [CommRing C] {J G : Type} [Group G] [Fintype J] {n :
 theorem wt_zero_of_lt {n : ℕ} {R : Type} [CommRing R] {i k : Fin (n + 1)} (h : k < i) :
     Gal.wt (0 : Fin n → R) i k = 0 := by
   unfold Gal.wt
-  have hk : (k : ℕ) < n := by have := i.isLt; have : (k : ℕ) < i := h; omega
+  have hk : (k : ℕ) < n := by omega
   refine Finset.prod_eq_zero (Finset.mem_univ ⟨k, hk⟩) ?_
   rw [if_pos (by simp only; exact ⟨le_rfl, h⟩)]
   rfl

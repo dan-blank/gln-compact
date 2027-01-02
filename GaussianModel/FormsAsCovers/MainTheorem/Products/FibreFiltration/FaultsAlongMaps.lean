@@ -203,11 +203,9 @@ theorem isIrregularityMeasure_torsion (S : Finset (E.Scalar e)) : IsIrregularity
   exact {t u} sharp g V := by
     have eq : S.inf (·.endo.pull (u.pull V)) = u.pull (S.inf (·.endo.pull V)) := eq_of_forall_le_iff fun N => by
       simp only [← (Endo.gc_push _).le_iff_le, Finset.le_inf_iff, Scalar.push_comm]
-    have a := excess_inf_right₂ (g + t) ↓(u.push ⊤) ↓(S.inf (·.endo.pull V)) ↓V
     have b := excess_inf_right₂ g ↓⊤ ↓(S.inf (·.endo.pull (u.pull V))) ↓(u.pull V)
     have le V : ↓V ≤ ↓(S.inf (·.endo.pull V)) := down_mono (Finset.le_inf fun z _ => le_pull z V)
-    rw [inf_of_le_right (le _)] at a b; rw [inf_of_le_right (down_mono le_top)] at b
-    rw [sharp.exc, sharp.exc, ← eq] at a
+    rw [inf_of_le_right (le _)] at b; rw [inf_of_le_right (down_mono le_top)] at b
     have c := excess_mono₂ (down_mono (inf_mono_fun fun z (_ : z ∈ S) => z.endo.gc_push.monotone_u (le_sup_right (a := u.push ⊤) (b := V)))) (le_refl ↓(u.push ⊤ ⊔ V)) (g + t)
     have k := excess_sup_left₂ (g + t) ↓(u.push ⊤) ↓(S.inf (·.endo.pull V)) ↓V
     rw [sup_comm, excess_sup_left₂, sup_of_le_left (le _), sharp.exc, sharp.exc, ← eq, ← principal_sup] at k

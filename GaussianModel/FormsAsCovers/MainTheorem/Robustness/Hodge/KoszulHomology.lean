@@ -53,7 +53,7 @@ theorem of_kos (e : a + 𝔸.h = b) (v T) : Tot.of M b (kos 𝔸 M a b v T) = Ko
 theorem delta_part (i : p + 1 = q) (e : a + 𝔸.h = b) (v) : delta 𝔸 M p q a b (part M p a v) = part M q b (kos 𝔸 M a b v) := funext fun U => Tot.of_injective M b <| by
   rw [LinearMap.funLeft_apply, of_kos e, Koszul.d_eq_sum, delta_apply, map_sum]
   refine Fintype.sum_of_injective _ Subtype.val_injective _ _ (fun T n => ?_) fun T => Tot.of_act M (by simpa [← e] using coef_mem ..) _
-  rw [Koszul.coef_eq_zero _ fun k => n ⟨⟨T, by have := U.2; omega⟩, rfl⟩, zero_smul]
+  rw [Koszul.coef_eq_zero _ fun k => n ⟨⟨T, by omega⟩, rfl⟩, zero_smul]
 
 theorem delta_delta (i : o + 1 = p) (j : p + 1 = q) (e : a + 𝔸.h = b) (f : b + 𝔸.h = c) (v) : delta 𝔸 M p q b c (delta 𝔸 M o p a b v) = 0 := by
   obtain ⟨v, rfl⟩ := part_surjective _ _ v

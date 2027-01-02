@@ -271,8 +271,6 @@ theorem goodK_cosetKernelConvolution (hD : IwahoriHeckeAction.IwahoriDoubleCoset
   have hp : QuotientGroup.mk (pick L m s₂ (QuotientGroup.mk (b * c * s₂)) * s₂) =
       (QuotientGroup.mk (b * c * s₂) : GL (Fin m) K ⧸ iwahoriSubgroup L m) := by
     unfold pick; rw [dif_pos hq]; exact hq.choose_spec
-  have hpI : pick L m s₂ (QuotientGroup.mk (b * c * s₂)) ∈ iwahoriSubgroup L m := by
-    unfold pick; rw [dif_pos hq]; exact hq.choose.2
   have hh := QuotientGroup.eq.1 hp
   refine ⟨s₁ * pick L m s₂ (QuotientGroup.mk (b * c * s₂)) * s₂, ?_, a, ha,
     (pick L m s₂ (QuotientGroup.mk (b * c * s₂)) * s₂)⁻¹ * (b * c * s₂) * d, (iwahoriSubgroup L m).mul_mem hh hd, ?_⟩

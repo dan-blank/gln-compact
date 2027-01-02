@@ -115,7 +115,6 @@ variable [Fintype ι]
 theorem gain_eq (ξ Y) : T.gain M ξ Y = T.gain M.rest ξ Y +
     D * (s.family.mean fun q => (∑ γ, T.fit (M.mark none γ) q γ (ξ + D.log - s.logCard) Y) / Fintype.card X.G) -
       (1 - a) * D * T.rk.dim Y := by
-  have := X.card_pos I
   rw [T.gain_eq, Fintype.sum_option, T.gain_eq, Family.mean_div _ _, Family.mean_finset_sum _ _, add_sub_assoc, add_comm]
   congr 1
   simp only [Pretheory.term, h.add, h.primes]

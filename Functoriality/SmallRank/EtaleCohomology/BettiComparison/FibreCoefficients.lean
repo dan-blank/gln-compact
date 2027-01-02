@@ -856,7 +856,6 @@ theorem one_M {P₁ : EtaleCohomologyTheory.D Λ (PreimageEtaleScheme A).left} {
     (hEq hH hP hO hφ iW hiW)
   have g1 : (r2 φ m ≫ (cE (m := m) (A := A)).left) ≫ eh (PreimageEtaleScheme A) = eh (BaseChangedEtaleCover φ m) ≫ spc φ := by
     rw [Category.assoc, e_w, baseChangedEtaleCover_comm]
-  have g2 : (cW hφ).left ≫ eh (PreimageEtaleScheme A') ≫ spc φ = eh (BaseChangedEtaleCover φ m) ≫ spc φ := by rw [← Category.assoc, e_w]
   apply tr_cancel g1 (add_zero 0) (DerivedArrowOver.cart_isCartesianOfDegree (eh (PreimageEtaleScheme A)) (LocalHomeoSheafComplex Λ (PushedLocalHomeomorph hH hP hO hφ)))
   rw [DerivedArrowOver.comp_assoc iW _ (DerivedArrowOver.cartesianArrow (eh (PreimageEtaleScheme A)) _) rfl (e_w cE) g1 (add_zero 0) (add_zero 0) (add_zero 0),
     DerivedArrowOver.tr_comp_cart_eq_cart, hiW,

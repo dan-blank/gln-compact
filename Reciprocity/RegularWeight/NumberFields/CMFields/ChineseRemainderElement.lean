@@ -685,7 +685,6 @@ theorem nrm_sub1 (v : Pl F) {x : F} (hx : v.valuation F x ≤ 1) : ‖toV v x - 
 theorem idem_int {K : ℕ} {w : Pl F} {e : F} (he : WeightedShifting.SiegelBlockStatements.IsChineseRemainderElement p K w e) (v : Pl F) :
     v.valuation F (((p : F) ^ K)⁻¹ * (e * e - e)) ≤ 1 := by
   have hn : ∀ u : Pl F, ‖toV u e‖ ≤ 1 := fun u => (WeightedShifting.SkewBlockLattice.norm_iff u e).2 (he.1 u)
-  have hpos : ∀ u : Pl F, 0 ≤ ‖(p : Fv F u)‖ ^ K := fun u => by positivity
   refine int_div _ (fun u => ?_) ?_ K w ?_ ?_ v
   · exact val_sub_le u (by rw [map_mul]; exact mul_le_one' (he.1 u) (he.1 u)) (he.1 u)
   · rw [star_sub, star_mul', he.2.1]
@@ -901,7 +900,6 @@ theorem rank_eq (hy : WeightedShifting.SiegelIwahoriStatements.SiegelIwahoriHypo
     exact this
   have hb := bigPow p K (N + t₀) (Fact.out : p.Prime).two_le (by omega)
   have hb' : 2 * ((N : ℤ) + (t₀ : ℤ)) < (p : ℤ) ^ K := by exact_mod_cast hb
-  have htK' : (tK : ℤ) ≤ N := by exact_mod_cast htKN
   have h0 := Int.eq_zero_of_abs_lt_dvd d3 (by rw [abs_lt]; constructor <;> omega)
   have : t = t₀ := by omega
   rw [← this]; exact hc

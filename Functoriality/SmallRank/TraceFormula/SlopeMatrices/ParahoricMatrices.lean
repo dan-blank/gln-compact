@@ -288,7 +288,6 @@ theorem eig_zero (hq : q ≠ 0) (hτ : ta N t N ≠ 0) {u : Fin N → ℂ} (hu :
       rw [this]; exact h4
   · intro b _ hb
     have : b.val + 1 < N := by
-      have := b.2
       by_contra c
       exact hb (Fin.ext (by simp; omega))
     rw [h2 _ this]; simp
@@ -331,7 +330,6 @@ theorem SlopeParameterHypotheses.t0 : t 0 = 1 := by
     · simp
     · intro j hj hn
       have := Finset.mem_range.1 hj
-      have hN := NeZero.pos N
       rw [if_neg (by omega)]
     · simp
   have hm : (∏ i, (X - Polynomial.C (α i))).Monic := monic_prod_of_monic _ _ fun i _ => monic_X_sub_C _
@@ -536,7 +534,6 @@ theorem G_prod : AlternatingPartialPolynomial N Q t N = ∏ i, (X - Polynomial.C
   rw [← r2, inv_pow]
   field_simp
 theorem charpoly_eq_prod_pow_div : (Mx N Q t).charpoly = ∏ i, (X - Polynomial.C ((Q : ℂ) ^ (N - 1) / α i)) := by
-  have hq := d.q0
   set cm := charmatrix (Mx N Q t) with hcm
   set p : Fin N → ℂ[X] := fun a => pv N Q t a.val with hp
   have hN1 : 1 ≤ N := Nat.one_le_iff_ne_zero.2 (NeZero.ne N)

@@ -120,7 +120,7 @@ theorem flat {C : CF ℝ} (E : ℕ ≃+ C.I) {a k : Fin m → ℕ} (c : Fin m �
     obtain ⟨h, e⟩ := blk_p (c := c) hk hj hp
     rw [if_pos (decide_eq_true hs), e]
     simp only [lay, RealBlock₂.blockCharacterList]
-    have hjm : i.val + 1 < m := by have := j.2; omega
+    have hjm : i.val + 1 < m := by omega
     have oi : oth k i = j := by rw [oth, dif_pos ⟨hk, hjm⟩]; exact Fin.ext hj.symm
     obtain ⟨j', hj', hk'⟩ := hL i hk
     have ej : j' = j := Fin.ext (by omega)
@@ -128,7 +128,6 @@ theorem flat {C : CF ℝ} (E : ℕ ≃+ C.I) {a k : Fin m → ℕ} (c : Fin m �
     have sj : ArchimedeanWhittakerTheory.R.st k j = i := by
       have ex : ∃ j'' : Fin m, j''.val + 1 = j.val ∧ 0 < k j'' := ⟨i, hj.symm, hk⟩
       rw [ArchimedeanWhittakerTheory.R.st, dif_pos ex]
-      have := ex.choose_spec.1
       exact Fin.ext (by omega)
     have oj : oth k j = i := by rw [oth, dif_neg (by omega), sj]
     have ne : ¬ (i = j) := fun q => by rw [q] at hj; omega

@@ -243,7 +243,6 @@ theorem mod_of {f : GLAdeles K n → ℂ} (hf : HasLocallyUniformModerateGrowth 
   have am := fun x hx => (hm x hx).trans (le_abs_self m)
   set N : ℝ := (Fintype.card (Fin n) : ℝ)
   set b := N * (N * |m| * |m|)
-  have b0 : 0 ≤ b := by positivity
   refine ⟨|C| * (1 + 2 * b) ^ |p|, |p|, by positivity, abs_nonneg _, fun x hx k hk t h ht => ?_⟩
   have a1 := mat3 x t k (am _ (.inl (.inl hx))) ht.2.2.1 (am _ (.inr (.inl hk)))
   have a2 := mat3 k⁻¹ t⁻¹ x⁻¹ (am _ (.inr (.inr (inv_mem_inv.2 hk)))) ht.2.2.2 (am _ (.inl (.inr (inv_mem_inv.2 hx))))

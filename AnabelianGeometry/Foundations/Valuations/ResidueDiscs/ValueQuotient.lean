@@ -27,7 +27,6 @@ theorem value_on_sub_eq_div {Om F : Type} [Field Om] [Field F] [Algebra Om F] {e
       Finsupp.single_eq_of_ne hne.symm]; norm_num
   have h1 : cc eta = a := value_at_place_unique₂ eta (hc eta hme).1 ha
   have h2 : cc P = b := value_at_place_unique₂ P (hc P hmP).1 hb
-  have hb0 : b ≠ 0 := h2 ▸ (hc P hmP).2
   rw [hD, Finsupp.prod_add_index, Finsupp.prod_single_index, Finsupp.prod_single_index, h1, h2]
   · simp [div_eq_mul_inv]
   · simp

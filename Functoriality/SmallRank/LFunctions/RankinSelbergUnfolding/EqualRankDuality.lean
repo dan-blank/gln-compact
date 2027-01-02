@@ -128,7 +128,6 @@ theorem exists_sem_bound_comp_linear {T : ArchimedeanMatrixAlgebra₂ K n → Ar
   refine this.trans ?_
   have f1 : (i.factorial : ℝ) ≤ k.factorial := by exact_mod_cast Nat.factorial_le hi
   have f2 : D ^ i ≤ D ^ k := pow_le_pow_right₀ D1 hi
-  have : 0 ≤ D ^ i := by positivity
   calc (i.factorial : ℝ) * B * D ^ i ≤ k.factorial * B * D ^ k := by gcongr
     _ = _ := by ring
 theorem exists_sem_bound_ti (k : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (φ : G K n → ℂ) B, Sm φ → RightDerivativesBounded₂ k B φ → RightDerivativesBounded₂ k (C * B) (ti φ) := by
@@ -288,7 +287,6 @@ theorem dualEq (hKE : KirillovKernelEqualRank) (hF : FacEx) (hD : Decay) (hC : C
   obtain ⟨z₂, z2, hz₂⟩ := id u₁'
   set t : ℝ := -(z₁ + z₂).im / nd K (Fin n) with ht
   have ez : z₁ + z₂ = -(t * Complex.I * nd K (Fin n)) := by
-    have e3 : (nd K (Fin n) : ℂ) ≠ 0 := by exact_mod_cast p.ne'
     apply Complex.ext
     · simp [z1, z2]
     · simp only [ht, Complex.add_im, Complex.neg_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
@@ -330,7 +328,6 @@ theorem dualEq (hKE : KirillovKernelEqualRank) (hF : FacEx) (hD : Decay) (hC : C
   obtain ⟨Lb', Mb', Lb0', hb'⟩ := exists_tenB_of_finiteSchwartzBruhat finiteSchwartzBruhat_prod₂.ft
   obtain ⟨Lt, Lt0, hten⟩ := D.pureTensor_bound_of_seminorms finiteSchwartzBruhat_prod₂
   have hL : 0 < Lt * Lb * Lb' := by positivity
-  have hbL : IsBoundedLatticeSupported (PhF Φ) (Lt * Lb * Lb') Mb := tenB_of_dvd hb ⟨Lt * Lb', by ring⟩
   have hbL' : IsBoundedLatticeSupported (Ff (PhF Φ)) (Lt * Lb * Lb') Mb' := tenB_of_dvd hb' ⟨Lt * Lb, by ring⟩
   obtain ⟨Uψ, Uoψ, Ufψ⟩ := sψ.lev
   obtain ⟨Uψ', Uoψ', hUψ'⟩ := exists_open_subgroup_fix_inverseTranspose Uoψ
@@ -519,9 +516,6 @@ theorem small_mul_moderateGrowth {φ φ' : G K n → ℂ} {M B' r₁ : ℝ} {N r
   have e : ‖φ g * φ' g‖ ≤ M * B' * (min 1 (min (dd g) (dd' g))) ^ (N - r) := by
     rw [norm_mul]
     have q := norm_le_of_MG_of_ad_eq_one h' hg
-    have B0 : 0 ≤ B' := by
-      have := (norm_nonneg _).trans q
-      exact nonneg_of_mul_nonneg_left this (pow_pos (inv_pos.2 m0) r)
     calc ‖φ g‖ * ‖φ' g‖ ≤ (M * (min 1 (min (dd g) (dd' g))) ^ N) * (B' * (min 1 (min (dd g) (dd' g)))⁻¹ ^ r) :=
           mul_le_mul (h g) q (norm_nonneg _) (by positivity)
       _ = M * B' * ((min 1 (min (dd g) (dd' g))) ^ N * (min 1 (min (dd g) (dd' g)))⁻¹ ^ r) := by ring
@@ -684,8 +678,6 @@ theorem small_normSq_mul_weight [NeZero n] {φ : G K n → ℂ} {X : G K n → �
     IsSmallAgainstPowers (fun g => ((‖φ g‖ ^ 2 * X g : ℝ) : ℂ)) r (Mφ ^ 2 * KX) := fun g hg => by
   have m0 : 0 < min 1 (min (dd g) (dd' g)) := lt_min one_pos (lt_min (normalizedMinimalVector_pos g) (dd'_pos g))
   set m := min 1 (min (dd g) (dd' g)) with hm
-  have Mφ0 : 0 ≤ Mφ := nonneg_of_mul_nonneg_left ((norm_nonneg _).trans (h g)) (pow_pos m0 N)
-  have KX0 : 0 ≤ KX := nonneg_of_mul_nonneg_left ((X0 g).trans (hX g hg)) (pow_pos (inv_pos.2 m0) M)
   have e : ‖((‖φ g‖ ^ 2 * X g : ℝ) : ℂ)‖ ≤ Mφ ^ 2 * KX * m ^ (2 * N - M) := by
     rw [Complex.norm_real, Real.norm_of_nonneg (mul_nonneg (sq_nonneg _) (X0 g))]
     have q1 : ‖φ g‖ ^ 2 ≤ (Mφ * m ^ N) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) (h g) 2
@@ -715,14 +707,13 @@ theorem jlW [NeZero n] (hd : Decay) {μ : Measure (G K n)} [μ.IsHaarMeasure] {D
   obtain ⟨hD, hc⟩ := hc D₁ (hD₁ μ₁)
   have fin := (LocalHarmonicAnalysis.reductionTheoryStatement_numberField K n μ₁ D₁ inferInstance (hD₁ μ₁)).1
   have n0 := archimedeanDimension_pos (K := K) (ι := Fin n)
-  have pε : 0 < nd K (Fin n) * (p - 1) / 2 := by have := sub_pos.2 hp; positivity
+  have pε : 0 < nd K (Fin n) * (p - 1) / 2 := by positivity
   set ε := nd K (Fin n) * (p - 1) / 2 with hε
   obtain ⟨k0, hk0⟩ := exists_nat_ge (nd K (Fin n) * |p| + ε + (nd K (Fin n) + ε))
   obtain ⟨kd, Cd, hCd⟩ := hd K n U (k0 + M) hn hU
   set T := cT K (Fin n) (nd K (Fin n) + ε) * L ^ (nd K (Fin n) + ε) + cT K (Fin n) k0 * L ^ (k0 : ℝ) with hT
   refine ⟨max k0 kd, c * μ₁.real D₁ * (|T| * Cd ^ 2 * ∫ τ : ℝ, Real.exp (-ε * |τ|)),
     fun φ B X KX Ψ A z hφ hf hB hz ha Xm X0 Xi Xa KX0 hX b1 => ?_⟩
-  have B0 : 0 ≤ B := (norm_nonneg _).trans (norm_le_of_seminormBound hB 1)
   have A0 := b1.nonneg
   have ap := abs_nonneg p; have ap1 := le_abs_self p
   have b1 := b1.mono' (Nat.cast_le.2 (le_max_left k0 kd))
@@ -816,8 +807,7 @@ theorem exists_strip_bound_of_moderateGrowth (hq : Differentiable ℂ Q) (h1 : D
       (((h1.const_mul _).sub (h0.const_mul _)).const_mul _), fun s hs => ?_, fun s hs => ?_, fun s a b => ?_⟩
     · rw [(Es s).1 hs |>.2]; exact (e s (.inl hs)).symm
     · rw [(Es s).2 hs]; exact (e s (.inr hs)).symm
-    · have hA0 : 0 ≤ A := (norm_nonneg _).trans (bd0 hA)
-      have b1 := Eb s a b
+    · have b1 := Eb s a b
       have b2 : ‖(c * pr : ℂ)‖ ≤ C * B * B' := Rb
       have b3 := bd0 hA
       have b4 := bd0 hA'

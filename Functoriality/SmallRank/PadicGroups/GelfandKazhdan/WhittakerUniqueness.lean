@@ -92,7 +92,6 @@ def cons (a b : SymplecticIndex₂ n) : Prop := (ρ n b : ℕ) = ρ n a + 1
 instance (a b : SymplecticIndex₂ n) : Decidable (cons a b) := inferInstanceAs (Decidable (_ = _))
 theorem cons_iff {a b : SymplecticIndex₂ n} : cons a b ↔ ρ n a < ρ n b ∧ ∀ c, ρ n a < ρ n c → ¬ ρ n c < ρ n b :=
   ⟨fun h => ⟨by rw [Fin.lt_def, h]; omega, fun c x y => by rw [Fin.lt_def] at x y; rw [h] at y; omega⟩, fun h => by
-    have l : (ρ n a : ℕ) < ρ n b := h.1
     have := h.2 ((ρ n).symm ⟨ρ n a + 1, by omega⟩)
     simp only [Equiv.apply_symm_apply, Fin.lt_def] at this
     unfold cons; omega⟩

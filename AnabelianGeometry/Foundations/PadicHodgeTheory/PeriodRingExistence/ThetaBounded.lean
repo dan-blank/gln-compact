@@ -56,7 +56,6 @@ theorem fin (hS : IsStrictRingLocalization sh ϖ q al A pr te θ) (hU : IsUnifor
   have h1 : ‖((ϖ ^ m * c : k.1) : ℂ_[l])‖ = ‖(ϖ : ℂ_[l])‖ ^ m * ‖(c : ℂ_[l])‖ := by
     simp [norm_mul, norm_pow]
   rw [h1]
-  have h2 : ‖(c : ℂ_[l])‖ < ‖(c : ℂ_[l])‖ + 1 := by linarith
   calc ‖(ϖ : ℂ_[l])‖ ^ m * ‖(c : ℂ_[l])‖ ≤ (‖(c : ℂ_[l])‖ + 1)⁻¹ * ‖(c : ℂ_[l])‖ :=
         mul_le_mul_of_nonneg_right hm.le (norm_nonneg _)
     _ ≤ 1 := by rw [inv_mul_le_iff₀ (by positivity)]; linarith

@@ -83,7 +83,6 @@ lemma prodInt {X : Type} [MeasurableSpace X] (m : Measure X) [SFinite m] [Measur
     rw [h2] at h1
     have p1 : 0 ≤ md (D x) ^ τ := Real.rpow_nonneg (modulus_nonneg₆ _) _
     have p2 : 0 ≤ md t ^ (-τ) := Real.rpow_nonneg (modulus_nonneg₆ _) _
-    have p3 : 0 ≤ md a ^ τ := Real.rpow_nonneg (modulus_nonneg₆ _) _
     have hC : ‖((C * md a ^ τ : ℝ) : ℂ)‖ ≥ C * md a ^ τ := by rw [Complex.norm_real]; exact le_abs_self _
     simp only [norm_mul] at hC ⊢
     rw [Complex.norm_real, Complex.norm_real (md (D x) ^ τ), Complex.norm_real (md t ^ (-τ)), Real.norm_of_nonneg p1, Real.norm_of_nonneg p2]

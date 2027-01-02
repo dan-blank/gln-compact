@@ -112,8 +112,6 @@ theorem weilDifferential_rank_one (h3 : WeilDifferentialDimension.{u}) (h4 : Wei
   have : FiniteDimensional k (LSp D) := (hg.1 D).1
   have hle := LinearMap.finrank_le_finrank_of_injective hinj
   rw [Module.finrank_prod] at hle
-  have hle' : (2 * Module.finrank k (LSp Bd) : ℤ) ≤ Module.finrank k (WeilDifferentialsOfDivisor E) := by
-    have := (Nat.cast_le (α := ℤ)).2 hle; push_cast at this; omega
   have hB1 := (hg.1 Bd).2
   have h3E := (h3 k F hB g hg E).2
   have hdE : HDiv.deg E = HDiv.deg D - n := divisor_deg_sub_single D V n hV

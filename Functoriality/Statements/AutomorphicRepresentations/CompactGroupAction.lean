@@ -73,7 +73,6 @@ theorem kern (j : Kc →* G) (hj : Continuous j) (φ : G → ℂ) (hφ : Continu
   have rtm : ∀ a b (f : G → ℂ), rt a (rt b f) = rt (a * b) f := fun a b f => funext fun g => by
     simp [rt, mul_assoc]
   let L : Kc → (G → ℂ) →ₗ[ℂ] (G → ℂ) := fun k => LinearMap.funLeft ℂ ℂ (· * j k)
-  have Lap : ∀ k f g, L k f g = f (g * j k) := fun k f g => rfl
   have Lrt : ∀ k f, L k f = rt (j k) f := fun k f => rfl
   have stab : ∀ k0, ∀ w ∈ W, L k0 w ∈ W := fun k0 => by
     have : W ≤ W.comap (L k0) := Submodule.span_le.2 (by

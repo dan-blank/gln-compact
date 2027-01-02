@@ -43,7 +43,6 @@ theorem derivative_expPoly (n : ℕ) (L : K[X]) :
   simp only [pow_zero, mul_one, derivative_C, add_zero]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [derivative_C_mul, derivative_pow, Nat.add_sub_cancel]
-  have hk : ((k + 1).factorial : K) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero _
   have hk' : (k.factorial : K) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero _
   have : ((k + 1).factorial : K)⁻¹ * ((k + 1 : ℕ) : K) = (k.factorial : K)⁻¹ := by
     rw [Nat.factorial_succ]; push_cast

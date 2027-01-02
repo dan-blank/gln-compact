@@ -54,11 +54,9 @@ theorem cf {β β' l : ℕ} (h : 2 ≤ β) (h' : 2 ≤ β') {I₀ : Finset Name}
 variable {𝒬 : Finset Nat.Primes} {k : Type} [Fintype k] [Nonempty k] {f : Nat.Primes → k → ℝ} {c : ℝ} (n : (0 : ℝ) < 𝒬.card)
 include n
 theorem ex_all (h : ∀ a, ∑ q ∈ 𝒬, f q a ≤ c * 𝒬.card) : MeanOverPrimesAndTests 𝒬 f ≤ c := by
-  have k0 : (0 : ℝ) < card k := Nat.cast_pos.2 card_pos
   rw [MeanOverPrimesAndTests, Finset.sum_comm, div_le_iff₀ (by positivity)]
   exact (Finset.sum_le_sum fun a _ => h a).trans_eq (by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring)
 theorem ex_one (k2 : card k ≤ 2) (c0 : 0 ≤ c) (h : MeanOverPrimesAndTests 𝒬 (fun q a => f q a ^ 2) ≤ c) (a) : ∑ q ∈ 𝒬, f q a ^ 2 ≤ 2 * c * 𝒬.card := by
-  have k0 : (0 : ℝ) < card k := Nat.cast_pos.2 card_pos
   have k2 : (card k : ℝ) ≤ 2 := by exact_mod_cast k2
   rw [MeanOverPrimesAndTests, div_le_iff₀ (by positivity)] at h
   refine (Finset.sum_le_sum fun q _ => Finset.single_le_sum (f := fun a => f q a ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ a)).trans (h.trans ?_)

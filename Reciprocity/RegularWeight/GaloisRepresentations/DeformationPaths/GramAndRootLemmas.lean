@@ -278,7 +278,6 @@ theorem ChangeOfWeight.rigUHolds : ChangeOfWeight.T.UniformRigidity := by
   intro l _ m δ₀ hm hδ
   have hc0 : 0 < ‖(l : Ql l)‖ := norm_pos_iff.2 LocalLiftingRing.l_ne
   have hc1 : ‖(l : Ql l)‖ < 1 := LocalLiftingRing.norm_l
-  have hmin0 : 0 < min δ₀ 1 := lt_min hδ one_pos
   have hc3 : ‖(l : Ql l)‖ ^ 3 < 1 := pow_lt_one₀ hc0.le hc1 (by norm_num)
   refine ⟨min δ₀ 1 * ‖(l : Ql l)‖ ^ 3 / 2, by positivity, ?_, ?_⟩
   · have : min δ₀ 1 * ‖(l : Ql l)‖ ^ 3 ≤ ‖(l : Ql l)‖ ^ 3 :=
@@ -339,7 +338,6 @@ theorem ChangeOfWeight.deepOf_of (hRU : ChangeOfWeight.T.UniformRigidity) : Chan
   have hd0 : 0 < d := lt_min hδ one_pos
   have hd1 : d ≤ 1 := min_le_right _ _
   have hdδ : d ≤ δ₀ := min_le_left _ _
-  have hp0 : 0 < d ^ (2 * m) := pow_pos hd0 _
   have hp1 : d ^ (2 * m) ≤ d ^ (2 * (m - 1)) := pow_le_pow_of_le_one hd0.le hd1 (by omega)
   have hp2 : d ^ (2 * m) ≤ d ^ (m - 1) := pow_le_pow_of_le_one hd0.le hd1 (by omega)
   have hp3 : d ^ (2 * m) ≤ δ₀ :=

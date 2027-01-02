@@ -220,7 +220,6 @@ theorem unitary_and_integral_of_mem_integralUnitaryGroup (hU : IsUnramifiedQuadr
   | inv x _ hx =>
     have hinv : (x⁻¹).val = x.valᴴ := by
       have h1 : x.valᴴ * x.val = 1 := hx.1
-      have h2 : (x⁻¹).val * x.val = 1 := by simp
       have h3 : x.val * (x⁻¹).val = 1 := by simp
       calc (x⁻¹).val = (x.valᴴ * x.val) * (x⁻¹).val := by rw [h1, Matrix.one_mul]
         _ = x.valᴴ := by rw [Matrix.mul_assoc, h3, Matrix.mul_one]
@@ -563,7 +562,6 @@ theorem corr (hEx : CEx) (hD : FrameLatticeSelfDual) (hB : SelfDualLatticeHasFra
     obtain ⟨t, ht, hLt⟩ := cmp hc (hF0 x₁) (hF0 x₂) (hL0 x₁) (hL0 x₂) hk e
     have hcl : x₁.1 = x₂.1 := by
       rw [← QuotientGroup.out_eq' x₁.1, ← QuotientGroup.out_eq' x₂.1, QuotientGroup.eq]
-      have hu : IsUnit (QuadraticAlgebra.norm (t : QuadraticBaseChange₂ a b A)) := (t.isUnit.map QuadraticAlgebra.norm)
       refine ⟨t, Units.ext ?_⟩
       simp only [Units.coe_map, Units.val_mul]
       rw [ht, ← mul_assoc, Units.inv_mul, one_mul]

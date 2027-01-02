@@ -26,7 +26,6 @@ theorem large (N : ℕ) : ∀ᶠ v : Pl K in cofinite, N < v.asIdeal.absNorm :=
 
 theorem not_dvd {p : ℕ} {a : ℤ} (hp : 4 < p) (h : a ^ 2 ≤ 4 * p) (ha : a ≠ 0) : ¬ (p : ℤ) ∣ a := fun d => by
   have h1 := Int.le_of_dvd (abs_pos.2 ha) ((dvd_abs _ _).2 d)
-  have h2 : (4 : ℤ) < p := by exact_mod_cast hp
   nlinarith [sq_abs a]
 
 variable {E : WeierstrassCurve K} {r : LAdicRep K ℓ 2}

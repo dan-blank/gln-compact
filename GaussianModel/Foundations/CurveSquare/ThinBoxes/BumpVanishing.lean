@@ -101,7 +101,6 @@ theorem Λ_eq_zero {φ : Z → ℝ} (p : IsProfile φ) (ht : c.S.t₁ < t) (h1 :
   filter_upwards [c.fine, eventually_countable_forall.2 fun m => (P m).excessMod_sections_le (bP m)] with y F sat
   have r' := F.regular p
   have r := F.regular (c.S.isProfile_bump ht')
-  have d' := deg_nonneg r'
   refine le_antisymm ?_ (Real.iSup_nonneg fun _ => excMod_nonneg ..)
   simp only [Curve.Point.Λ, F.apply_K (c.S.isProfile_bump ht')]
   have W := (cut F ht' hj).lenMod

@@ -38,7 +38,6 @@ theorem exists_defect {l} (k : Kills l) : ∃ T : (Fin 7 → ℂ) →L[ℂ] Fin 
   have : ∑ i, l i * (f i * conj (f' i)) = ∑ i, l i * (T f i * conj (f' i)) + ∑ i, l i * ((f - T f) i * conj (T f' i)) := by
     rw [← sub_eq_zero, ← zero, ← sum_add_distrib, ← sum_sub_distrib]
     exact sum_congr rfl fun i _ => by simp only [t, Pi.sub_apply, map_sub]; ring
-  have b := (norm_nonneg _).trans h.1
   have e := (norm_nonneg _).trans h.2
   grw [this, norm_add_le, le, le, h.2, h'.2, h'.1, norm_sub_le, T.le_opNorm, h.1]
   exact le_of_eq (by ring)

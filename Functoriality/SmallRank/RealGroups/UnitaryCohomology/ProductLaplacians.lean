@@ -128,10 +128,8 @@ theorem ent_lap (hcl : ∀ x ∈ SmoothInvariantCochains π (wp S s hs hS w), dd
   have n1 : 0 ≤ ∑ p, ‖ds (πi π i) (w i) (slS x i e0) p‖ ^ 2 := Finset.sum_nonneg fun _ _ => by positivity
   have n2 : 0 ≤ ∑ p, ‖dd (πi π i) (w i) (slS x i e0) p‖ ^ 2 := Finset.sum_nonneg fun _ _ => by positivity
   have z1 : ∑ p, ‖ds (πi π i) (w i) (slS x i e0) p‖ ^ 2 = 0 := by
-    have : N i e0 = _ := rfl
     linarith
   have z2 : ∑ p, ‖dd (πi π i) (w i) (slS x i e0) p‖ ^ 2 = 0 := by
-    have : N i e0 = _ := rfl
     linarith
   exact ⟨eq_zero_of_ip_self_eq_zero (by rw [ip_self_eq_sum_norm_sq, z1]; simp), eq_zero_of_ip_self_eq_zero (by rw [ip_self_eq_sum_norm_sq, z2]; simp)⟩
 theorem casimir_factor_entry_eq_smul (hcl : ∀ x ∈ SmoothInvariantCochains π (wp S s hs hS w), dd π (wp S s hs hS w) x = 0) {x} (hx : x ∈ SmoothInvariantCochains π (wp S s hs hS w)) (i : I) (p) :

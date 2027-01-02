@@ -25,7 +25,6 @@ theorem place {A : Arith} {dg : Degree A} {T : Tower} {S : T.Sight} (Λ : Lim dg
       Tendsto (fun j => (∑ p, jt (c j) (2 * n j) (x j p) (y j p)) / (card (S.P j) * card (T.G j))) T.U
         (𝓝 (val (g.f (Λ.cls fun j => Obj.plain (fam (x j))) ⊔ g.f (Λ.cls fun j => Obj.plain (fam (y j)))))) := by
   obtain ⟨Ta, ⟨C, H, Fl⟩, hL⟩ := head.2.2.2 A dg
-  have LL := (hL S.s).2
   have M := morLaws formLaws A
   have M' := mapLaws formLaws A
   obtain ⟨_, Ln⟩ := lenLaws formLaws Ta H M M'

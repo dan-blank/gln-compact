@@ -16,9 +16,6 @@ theorem verticalLine_contour_shift : Shift_Cut := by
   intro E _ _ _ s x x' t C f hsx hxx' hx't hf hb
   have hsub : ∀ u : ℂ, x ≤ u.re → u.re ≤ x' → u ∈ OpenVerticalStrip s t :=
     fun u h1 h2 => ⟨by linarith, by linarith⟩
-  have hC : 0 ≤ C := by
-    have h := (norm_nonneg _).trans (hb (x : ℂ) (by simp) (by simp [hxx']))
-    simpa using h
   have hfc : ContinuousOn f (OpenVerticalStrip s t) := hf.continuousOn
   have hint : ∀ a : ℝ, x ≤ a → a ≤ x' → Integrable (fun y : ℝ => f (a + y * I)) := by
     intro a h1 h2

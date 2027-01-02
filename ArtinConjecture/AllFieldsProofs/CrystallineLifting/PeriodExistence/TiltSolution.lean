@@ -126,7 +126,6 @@ theorem mul_cm {T : Type} [CommRing T] {n : ℕ} (G : Matrix (Fin (n + 1)) (Fin 
     rw [Finset.sum_eq_single 0]
     · simp [cm, hj]
     · intro b _ hb
-      have : b.val ≠ 0 := fun e => hb (Fin.ext e)
       have h2 : b.val ≠ j.val + 1 := by omega
       simp [cm, h2, hb]
     · simp

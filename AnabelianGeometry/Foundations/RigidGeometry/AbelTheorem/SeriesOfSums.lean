@@ -63,7 +63,6 @@ theorem exists_isDiscSeriesOf_red (hM2 : M2) (U : TiltedModelCover X Y) {a : F} 
         simp only [fp]; push_cast; rw [map_mul, norm_mul, hcc, hdd]
         exact mul_le_of_le_one_right (norm_nonneg _) ((S.D.ec p).2.2.2 j n)
       have hlt : ¬ (-((p.2 : ℤ) + 1) < -(NN p.1 : ℤ)) := fun h => hp (lt_of_le_of_lt hle (hNN _ _ h))
-      have h3 : p.2 < NN p.1 := by omega
       have h4 : NN p.1 ≤ ∑ j', NN j' := Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ _)
       simp only [Finset.coe_product, Finset.coe_univ, Set.mem_prod, Set.mem_univ, Finset.coe_range, Set.mem_Iio, true_and]
       omega

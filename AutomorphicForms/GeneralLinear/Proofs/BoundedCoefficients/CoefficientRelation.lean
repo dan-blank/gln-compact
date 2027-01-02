@@ -120,7 +120,6 @@ theorem local_functional_equation_scaled_radius (hq1 : NumberFieldPlaces.St_q1) 
     intro h; rw [h, norm_zero] at hn; exact zero_ne_one hn
   obtain ⟨-, -, n3⟩ := he1 k v _ _ e ζ _ _ _ _ E₁ E₂ E₃ op j j' σ Pg Qg A B Zf cc bb σ' hE hJ hQg hζ0 hPD.zr.1 hPD.zr.2
   have dE3 := hE.2.2.1
-  have hK0 : V * w 1 * w' 1 ≠ 0 := mul_ne_zero (mul_ne_zero hCut.1 hPD.w1.1) hPD.w1.2
   have H := fun (s : ℂ) (hs : max σ σ' < s.re) => (hJ.2.2.2 s (lt_of_le_of_lt (le_max_right _ _) hs)).elim fun L h => h.elim fun L' h =>
     hE' s (lt_of_le_of_lt (le_max_left _ _) hs) L L' h.1 h.2.1
   obtain ⟨N, hN⟩ := exists_abs_sum_le_of_cn hb hmat v (hϖ v) hCN

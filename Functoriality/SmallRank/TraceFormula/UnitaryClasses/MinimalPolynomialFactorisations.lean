@@ -425,8 +425,6 @@ theorem coreP (hN : 0 < N) (hU : UnitaryLift.Unr E) (hr : IsRegularSemisimpleUni
   obtain ⟨β, ε, V, τ, e0, hφ, hd, hinj, hsig⟩ := sigF A T hN hr s0 f0
   obtain ⟨m, k1, k2, k3, k4⟩ := coreF A T hN hU hr s0 f0 s1 f1 ε e0
   let aOf : 𝔅ˣ → (∀ j, T.K j)ˣ := fun u => Function.invFun (fun a => h₀ * tu T a) u
-  have haOf : ∀ u ∈ Sh γ h, h₀ * tu T (aOf u) = u := fun u hu =>
-    Function.invFun_eq (f := fun a => h₀ * tu T a) (let ⟨a, e⟩ := k2 u hu; ⟨a, e.symm⟩)
   have aOf_eq : ∀ a, aOf (h₀ * tu T a) = a := fun a =>
     tu_injective T (mul_left_cancel (Function.invFun_eq (f := fun a => h₀ * tu T a) ⟨a, rfl⟩))
   let PatA : (∀ j, T.K j)ˣ → Finset (A.I × Fin N) := fun a => univ.filter fun p => (β p).2 ∈ PositiveSignPlaces (ε (β p).1) (cmp T (β p).1 a)

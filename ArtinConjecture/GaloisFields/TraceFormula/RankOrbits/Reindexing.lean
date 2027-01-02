@@ -30,7 +30,6 @@ theorem Psi_surj (g : GlobalChoices k) {r : ℕ} (hN : 2 * r < N) (s : g.Rationa
   obtain ⟨y, w, a', hy, hwy, ha', hM⟩ := act_surj (cmComplexConjugation k) hN hu hvu hz (rationalMatrix_mem_symmetricSpace_complexConj g s) h
   have hw : w = y⁻¹ := (inv_eq_left_inv hwy).symm
   set A : GL (Fin r) k := ((Matrix.isUnit_iff_isUnit_det a').mpr ha').unit with hA
-  have hAv : A.val = a' := rfl
   refine ⟨(A, Quot.mk _ ⟨y, hy⟩), ?_⟩
   rw [← Quot.out_eq s]
   apply Quot.sound

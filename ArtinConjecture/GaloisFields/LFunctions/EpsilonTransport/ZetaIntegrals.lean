@@ -37,7 +37,6 @@ theorem hat_comp (h : Good e) (D : LocalCorrespondence.Ms x) {n : ℕ} (φ : (Fi
   rw [int_pi h D]
   congr 1
   funext v
-  have h1 : (fun i => e ((fun i => e.symm (v i)) i)) = v := funext fun i => e.apply_symm_apply _
   have h2 : e ((fun i => e.symm (v i)) ⬝ᵥ b) = v ⬝ᵥ (fun i => e (b i)) := by
     simp [dotProduct, map_sum, map_mul]
   beta_reduce

@@ -41,7 +41,6 @@ theorem cfg_of (hT : ArtinGalois.MeanValueTheory.BasicEstimatesConjunction) (hFR
   set Ee := Real.exp (8 * (aa B + 1) * W.N) with hEe
   set Ec := Real.exp (1 + W.N / 20) with hEc
   set Kc := KDs * KJ * Ee * (K₀ * A' * Ec / (3 * y₀)) ^ 2 with hKc
-  have hKc0 : 0 ≤ Kc := by positivity
   refine ⟨(2 * c.A + 1) ^ 2 * Kc + 1, max (max TF TJ) (Real.exp 3), by positivity, fun i hTi => ?_⟩
   intro vdm ψ η j hadm u u' g hu hu' hui hui' hg hgn cf hcf0 hlen hcf
   have hT3 : Real.exp 3 ≤ W.T i := le_trans (le_max_right _ _) hTi

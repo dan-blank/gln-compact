@@ -685,7 +685,6 @@ theorem split (f : Fin c → L) (j : ℕ) (hx : ‖∑ i, ι (f i) * y ^ (i : �
   · exfalso; apply hne; apply Fin.ext
     have h1 : ((j : ℤ)) % c = i := by
       rw [he, add_comm, Int.add_mul_emod_self_left, Int.emod_eq_of_lt (by omega) (by exact_mod_cast i.2)]
-    have h2 : ((j % c : ℕ) : ℤ) = (j : ℤ) % c := by push_cast; rfl
     simp only [i₀]; omega
 
 end BaseChangeAndInduction.LocalFieldAuxiliary

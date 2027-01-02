@@ -81,7 +81,6 @@ theorem index (e : C.k' = 0) : 0 < n ∧ (sh (n := n) C.c' (0 : Fin 1)).1 = C.c'
   have := DirectSums.spec C
   have v : (sh (n := n) C.c' (0 : Fin 1)).1 = C.c' := Summands₂.sh_val (k := 0) (by omega) 0
   refine ⟨by omega, v, Fin.ext (.trans ?_ v.symm)⟩
-  have := C.sum
   unfold Cut.c'; cases C.first <;> simp; omega
 
 end OpenConditions

@@ -73,7 +73,6 @@ theorem exists_poles (z : Qbar) : ∃ (d : ℕ) (C : ℝ), d ≠ 0 ∧ ∀ᶠ ζ
   filter_upwards [eventually_conj a] with ζ ⟨o, p, k, _⟩
   rw [← map_natCast e, ← map_natCast e, ← map_sub, W.size_eq, W.size_eq, smul_infty W e, smul_infty W e, ← map_zero (W.wide e).divisor, ← divisor_sup, ← map_add]
   have ⟨k, k'⟩ := abs_le.1 k
-  have r : (0 : ℝ) ≤ finrank ℚ K := by positivity
   constructor <;> apply Wide.divisor_mono <;> rintro (_ | 𝔭) <;> simp [-logs_apply, -Finsupp.single_mul, p]
   · simp [Spot.abs]; nlinarith
   · have := (log_le_iff_le_exp (abs_pos _ (Nat.cast_ne_zero.2 n))).2 (h 𝔭)

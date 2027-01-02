@@ -73,7 +73,6 @@ lemma zs_and_superdiagonal_blockUnipotent {p : ℕ} (y : Blk n p → R) : IsUnip
   refine ⟨⟨fun a b hab => ?_, fun a b hb hab => ?_⟩, ?_⟩
   · rw [hv, dif_neg, add_zero]
     rintro ⟨h1, h2⟩
-    have : b.val ≤ a.val := hab
     omega
   · rw [hv, dif_neg (by omega), if_neg hab, add_zero]
   · unfold sup

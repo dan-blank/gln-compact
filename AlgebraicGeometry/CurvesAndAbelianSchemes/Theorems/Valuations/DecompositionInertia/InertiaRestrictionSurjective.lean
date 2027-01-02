@@ -165,7 +165,6 @@ theorem center_isMaximal {V : ValuationSubring L} (h : LiesOverVal V A₀) : (ce
         exact le_antisymm hle (not_lt.mp hnot)
       obtain ⟨m, hm, hmc⟩ := c.2
       have hc0 : (c : L) ≠ 0 := fun h0 => by rw [h0, map_zero] at hc1; exact zero_ne_one hc1
-      have hm0 : m ≠ 0 := fun h0 => hc0 (by rw [← hmc, h0, map_zero])
       have hminv : m⁻¹ ∈ A₀ := by
         rw [← h.mem_iff, map_inv₀, hmc, ← V.valuation_le_one_iff, map_inv₀, hc1, inv_one]
       have hcinv : (c : L)⁻¹ ∈ baseRing (L := L) A₀ := ⟨m⁻¹, hminv, by rw [map_inv₀, hmc]⟩
@@ -181,7 +180,6 @@ theorem resMap_surjective [Algebra.IsAlgebraic M L] {V : ValuationSubring L} (h 
   intro y
   obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective y
   obtain ⟨b, s, hb, hs, hs1, hab⟩ := exists_intCl_mul_eq h (a : L) a.2
-  have hs0 : s ≠ 0 := fun h0 => by rw [h0, map_zero] at hs1; exact zero_ne_one hs1
 
   have hsres : resMap h ⟨s, hs⟩ ≠ 0 := by
     rw [Ne, resMap_eq_zero_iff]
@@ -287,7 +285,6 @@ theorem exists_stabilizer_residue_eq [IsGalois M L] {V : ValuationSubring L} (h 
   refine ⟨(g : L ≃ₐ[M] L), hgV, fun a ha hga => ?_⟩
 
   obtain ⟨b, s, hb, hs, hs1, hab⟩ := exists_intCl_mul_eq h a ha
-  have hs0 : s ≠ 0 := fun h0 => by rw [h0, map_zero] at hs1; exact zero_ne_one hs1
   have hsV : s ∈ V := h.intCl_le hs
   have hbV : b ∈ V := h.intCl_le hb
   have hgsV : (g : L ≃ₐ[M] L) s ∈ V := h.intCl_le (smul_mem_intCl A₀ hs _)
@@ -398,7 +395,6 @@ theorem _root_.ValuationSubring.exists_mem_inertiaSubgroupIn_restrictNormal_eq
     intro a
     show d₀ • IsLocalRing.residue A a = _
     rw [IsLocalRing.ResidueField.residue_smul]
-  have hd₀a : ∀ a : A, ((d₀ • a : A) : L) = σ₀ (a : L) := fun a => rfl
 
   have : IsGalois M L := IsGalois.tower_top_of_isGalois K M L
   have hφM : ∀ (m : M) (hm : algebraMap M L m ∈ A),
@@ -432,7 +428,6 @@ theorem _root_.ValuationSubring.exists_mem_inertiaSubgroupIn_restrictNormal_eq
     rw [this]
 
   let g' : L ≃ₐ[K] L := g.restrictScalars K
-  have hg'apply : ∀ x, g' x = g x := fun _ => rfl
   refine ⟨σ₀ * g'⁻¹, ?_, ?_⟩
   ·
     rw [ValuationSubring.inertiaSubgroupIn, ValuationSubring.mem_inertiaSubgroup_map_subtype_iff]

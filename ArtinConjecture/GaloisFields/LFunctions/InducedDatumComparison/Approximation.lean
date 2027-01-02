@@ -89,7 +89,6 @@ theorem approx_in (dat : Option (Fin r) → Dat k) (Δ : Dat k)
   set N := Tw.N
   set Z := Z2 Tw
   have hY0 : 0 ≤ Y := Real.rpow_nonneg (by linarith) _
-  have hZ := Z2_nn Tw
   refine hAX (fun u => G none u * ∏ i, Gp (some i) u) (fun u => Gp none u * ∏ i, G (some i) u)
     (hd Tw Δ Y t t') ?_ ?_ (differentiable_hd Δ hY0 t t') ?_ ?_ ?_ ?_
   · exact (hGd none).mul (Differentiable.fun_finset_prod fun i _ => hGpd (some i))
@@ -97,7 +96,6 @@ theorem approx_in (dat : Option (Fin r) → Dat k) (Δ : Dat k)
   · intro u hu
     have hX0 : (0 : ℝ) ≤ X := by linarith
     have hKn : ∀ ι, 0 ≤ |(c ι).CM 1| * (6 : ℝ) ^ (N * (c ι).C₀) := fun ι => by positivity
-    have hsum : ((∑ ι, (c ι).C₀ : ℕ) : ℝ) = ((∑ ι, (c ι).C₀ : ℕ) : ℝ) := rfl
     have hXp : 0 ≤ X ^ ((∑ ι, (c ι).C₀ : ℕ) : ℝ) := Real.rpow_nonneg hX0 _
     constructor
     · have := prod_bd (fun ι => Option.elim ι (G none) (fun i => Gp (some i)))

@@ -111,7 +111,6 @@ theorem IsMonotoneAdditiveFunctionalOfPrice.quad_le_log_bound {p : Stock (Fin 4)
     (hl : 0 ≤ ℓ) (hu : 0 ≤ u) (hv : 0 ≤ v) (eu : p (bitWire 0 3) = ℓ + u) (ev : p (bitWire 1 2) = ℓ + v)
     (hs : p (bitWire 0 1) + u + v ≤ ℓ * ρ) (hs' : p (bitWire 3 2) ≤ ℓ * ρ') :
     p (quad r hr).st ≤ ℓ * (x / log 2) + u * lg A + v * lg B := by
-  have l2 : 0 < log 2 := log_pos one_lt_two
   refine le_of_forall_pos_le_add fun ε hε => ?_
   obtain ⟨δ, hδ, hδε⟩ := exists_pos_mul_lt (half_pos hε) ℓ
   obtain ⟨c, h⟩ := h
@@ -174,7 +173,6 @@ theorem isBuiltFromBoundedLadders_of_builds {T : Arr A B D C ℤ} {ρ x : ℝ} (
     (hr : ∃ i j, r i j) {m l : ℕ} (hm : 0 < m) (h : Builds (cyc l l 0 0 * (quad r hr).st ^ m)
       {R | ∃ a b s s' : ℕ, R = cyc a b s s' ∧ a + b + ρ * s + ρ * s' ≤ m * x + 2 * l}) :
     IsBuiltFromBoundedLadders ρ ρ (x * log 2) T := by
-  have l2 : 0 < log 2 := log_pos one_lt_two
   obtain ⟨F, h1, h2, b, hb, h⟩ := h
   choose! a₁ a₂ a₃ a₄ e₁ e₂ using h1
   obtain ⟨d, hd⟩ := (h2.image fun R => a₁ (a := R) + a₂ (a := R) + a₃ (a := R) + a₄ (a := R)).bddAbove

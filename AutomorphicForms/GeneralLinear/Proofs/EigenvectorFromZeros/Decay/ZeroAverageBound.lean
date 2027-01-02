@@ -40,18 +40,15 @@ theorem core [IsTotallyReal k] [AdeleTopologyProperties k] (hc : St_cmp) (hb : S
   obtain ⟨Cd, hCd⟩ := hd k m F r N M hF.1 hS hL
   obtain ⟨Cm, hCm⟩ := hF.2
   set K₀ : ℝ := (m + 1 : ℕ) * (Q * max R 0) with hK
-  have K0 : 0 ≤ K₀ := by positivity
   refine ⟨(|Cd| + |Cm| * 2 ^ N) * K₀ ^ N, by positivity, ?_⟩
   intro ι _ p g₁ w B t s e hw hv hi ht e0 he hav
   have hh0 : 0 ≤ hh g₁ ^ r := pow_nonneg (zero_le_one.trans ((hh1 k (m + 1)).one g₁).1) r
   set b : ℝ := ‖B.inv‖ * e * ‖B.val‖ with hbdef
-  have b0 : 0 ≤ b := by positivity
   set ε : ℝ := ‖B.inv‖ * ((m + 1 : ℕ) * (e * (Q * max R 0))) * ‖B.val‖ with hε
   have hεb : ε = K₀ * b := by rw [hε, hK, hbdef]; ring
   have goal : (|Cd| + |Cm| * 2 ^ N) * K₀ ^ N * b ^ N * hh g₁ ^ r = (|Cd| + |Cm| * 2 ^ N) * ε ^ N * hh g₁ ^ r := by
     rw [hεb, mul_pow]; ring
   rw [goal]
-  have ε0 : 0 ≤ ε := by rw [hεb]; positivity
   by_cases hle : ε ≤ 1 / 2
   · have key := hCd ι (fun x => V p (fun i => (Q : Ad k) * x i)) g₁ ε ?_ ?_ ?_ hle ?_
     · refine key.trans ?_

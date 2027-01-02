@@ -62,7 +62,6 @@ theorem card_halfEdges_le_genus_add_vertices {X : NodalCurve C} {B : Finset C} {
   have h4 : (Fintype.card X.G.H : ℤ) = ∑ v, (({η | X.G.s η = v} : Set X.G.H).ncard : ℤ) := by
     rw [← sum_ncard_fibre_eq_card X.G.s, Nat.cast_sum]
   show Fintype.card X.G.H ≤ 2 * h + 2 * n
-  have h5 : (Fintype.card X.G.V : ℤ) ≤ n := by exact_mod_cast hV'
   omega
 
 end

@@ -625,7 +625,6 @@ theorem _root_.AlgebraicGeometry.Scheme.exists_specializes_isLocalization_atPrim
       apply hz
       rw [IsLocalization.mk'_eq_mul_mk'_one]
       exact Ideal.mul_mem_right _ _ ha
-    have hs : (s : Γ(X, U)) ∉ p₀.asIdeal := fun hs => s.2 (hp₀q hs)
 
     have hspec := IsLocalization.mk'_spec (X.presheaf.stalk y) a s
     have himg : algebraMap (X.presheaf.stalk y) (X.presheaf.stalk x) (IsLocalization.mk' (X.presheaf.stalk y) a s) *
@@ -1228,11 +1227,6 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_basicOpen_le_mem_nonempty
     rw [← CommRingCat.comp_apply, ← Functor.map_comp]; rfl
   have resirr : ∀ {O₁ O₂ : X.Opens} (h h' : O₂ ≤ O₁) (x : Γ(X, O₁)),
       X.presheaf.map (homOfLE h).op x = X.presheaf.map (homOfLE h').op x := fun _ _ _ => rfl
-  have resresL' : ∀ {O₁ O₂ O₃ : X.Opens} (h₁₂ : O₂ ≤ O₁) (h₂₃ : O₃ ≤ O₂) (x : Γ(L', O₁)),
-      L'.presheaf.map (homOfLE h₂₃).op (L'.presheaf.map (homOfLE h₁₂).op x) =
-        L'.presheaf.map (homOfLE (h₂₃.trans h₁₂)).op x := by
-    intro O₁ O₂ O₃ h₁₂ h₂₃ x
-    rw [← ConcreteCategory.comp_apply, ← Functor.map_comp]; rfl
 
   have htU : IsUnit (X.presheaf.map (homOfLE (X.basicOpen_le t)).op t) := RingedSpace.isUnit_res_basicOpen _ t
   let tU : Γ(X, U)ˣ := htU.unit

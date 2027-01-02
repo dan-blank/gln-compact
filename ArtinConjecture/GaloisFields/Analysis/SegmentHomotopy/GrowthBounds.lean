@@ -88,7 +88,6 @@ lemma norm_iteratedFDeriv_one_homotopy_integrand_le {A : X.H → X.H [⋀^Fin (m
   have hs : 0 ≤ X.sz ((1 - t) • x' + t • y) := by
     have := sz_ge X ((1 - t) • x' + t • y); linarith [norm_nonneg ((1 - t) • x' + t • y)]
   have hS1 : 1 ≤ X.sz x' := by have := sz_ge X x'; linarith [norm_nonneg x']
-  have hS : 0 ≤ X.sz x' := by linarith
   have hT : 1 ≤ 1 + ‖x'‖ := by linarith [norm_nonneg x']
   have h := (ig_iteratedFDeriv_bound X hA ht).2 (y, x') hz 1
   rw [Lt_apply] at h
@@ -111,10 +110,6 @@ lemma norm_iteratedFDeriv_one_homotopy_integrand_le {A : X.H → X.H [⋀^Fin (m
     have h2 : ‖y‖ ≤ R := (hR0 y hy).trans (hRd ▸ le_max_left _ _)
     nlinarith [norm_nonneg x']
   refine h.trans ?_
-  have P1 : 0 ≤ Ca * (C2 ^ (M0 + 1) * X.sz x' ^ (M0 + 1)) :=
-    mul_nonneg hCa (mul_nonneg (pow_nonneg hC2 _) (pow_nonneg hS _))
-  have P0 : 0 ≤ Cb * (C2 ^ M0 * X.sz x' ^ (M0 + 1)) :=
-    mul_nonneg hCb (mul_nonneg (pow_nonneg hC2 _) (pow_nonneg hS _))
   have e1 : ‖iteratedFDeriv ℝ 1 A ((1 - t) • x' + t • y)‖ * ‖SegmentInterpolationMap X t‖ * ‖y - x'‖ ≤
       Ca * (C2 ^ (M0 + 1) * X.sz x' ^ (M0 + 1)) * 1 * ((R + 1) * (1 + ‖x'‖)) := by
     gcongr

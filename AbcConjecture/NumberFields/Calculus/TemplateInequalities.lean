@@ -30,7 +30,6 @@ theorem bound_gM (k s : ℕ) (hk : 1 ≤ k) :
 
 theorem bound_nu (k s : ℕ) (hk : 1 ≤ k) (hs : s ≤ k) : nuC k s 0 < 1 := by
   have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
-  have hk0 : (0 : ℝ) < k := by linarith
   have hq : 0 < qC k := by unfold qC; positivity
   have hre : eC k / (k : ℝ) ^ 2 = 1 / (12 * (k : ℝ) ^ 4) := by unfold eC; field_simp
   have hr0 : 0 ≤ eC k / (k : ℝ) ^ 2 := by rw [hre]; positivity

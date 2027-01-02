@@ -222,7 +222,6 @@ theorem log_even {L : Type} [Field L] (v : Valuation L (WithZero (Multiplicative
   · by_cases hx : 1 < v x
     · have h2 := sq_eq_cube v W hI x y h.1 hx
       have hv : LocalNaiveHeight v (.some x y h : Pt W) = v x := max_eq_right hx.le
-      have x0 : v x ≠ 0 := (zero_lt_one.trans hx).ne'
       have h3 := congrArg WithZero.log h2
       rw [WithZero.log_pow, WithZero.log_pow] at h3
       rw [hv, Int.even_iff]
@@ -435,9 +434,6 @@ theorem n3 (hP : T.PointMapAdditive) (hR : T.ReductionIsHom) (hC : T.FunctionFie
   have e5 := RationalEndomorphismKernelCount.count D _ hfin hpt
   have e6 := hQ m
   rw [hb, hc] at e6
-  have e7 : (({P | f P = m • P} : Set (Pt W)).ncard : ℤ) ≤
-      B.ncard + ({i | D.ev i (m • D.g - φ) = 0}.ncard : ℤ) := by
-    exact_mod_cast e2.trans (e3.trans (Nat.add_le_add_left e4 _))
   rw [e1]
   nlinarith
 

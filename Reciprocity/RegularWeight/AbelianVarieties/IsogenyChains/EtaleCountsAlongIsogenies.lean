@@ -338,7 +338,6 @@ theorem core (K : IwahoriModel.LocalIsogenyCalculus) (rk : IwahoriModel.RkCalc) 
     if hb : b < C.h then ptG hG hl (Φ.w v) (D b) (G₀ _ (D b) (C.F b)).d (hR b hb _) else ⊥
   have hS : ∀ b (hb : b < C.h) y, y ∈ S b ↔ L.KernelAtPlace (Φ.w v) (D b).τ₀.V κ y := fun b hb y => by
     simp only [S, dif_pos hb]; rfl
-  have hS0 : ∀ b, ¬ b < C.h → S b = ⊥ := fun b hb => by simp only [S, dif_neg hb]
   have hx0 : ∀ b, ∃ f : S b →+ (Fin Rank.r → M), b < C.h → ∀ y : S b, IsVerschiebungTangentCoord (D b) (C.F b) (Φ.w v) y.1 (f y) := fun b => by
     by_cases hb : b < C.h
     · obtain ⟨f, hf⟩ := exists_addMonoidHom_tangentCoord hP hl Φ.E (Φ.w v) (D b) (C.F b) (S b) fun y hy => (hS b hb y).1 hy

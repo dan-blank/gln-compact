@@ -101,7 +101,6 @@ theorem kummer_norm_unramified (le : F' ≤ F) (hT : S.HasSplitArtinAndInjective
     rw [h2, cl_coe]; rfl
   have hv : v.1.place = F.mover w • w := (F.mover_smul w).symm
   have hmG := F.mover_mem w
-  have hvS : v.1.place ∈ S := S.mem_primes.1 v.2
   have hvp : v.1.place ∉ pPlaces p := by rw [hv]; exact fun h => hp (Place.smul_mem_pPlaces.1 h)
   have hadd : ∀ (L : Fld E) (lL : L ≤ F) (w : Place p) (x y : L.G), (x : 𝔾 p) ∈ w.D → (y : 𝔾 p) ∈ w.D →
       (χ (S.loc w ((x * y : L.G) : 𝔾 p))).toAdd = (χ (S.loc w x)).toAdd + (χ (S.loc w y)).toAdd := fun L lL w x y hx hy => by

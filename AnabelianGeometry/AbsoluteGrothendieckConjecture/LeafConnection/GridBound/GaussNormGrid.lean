@@ -98,7 +98,6 @@ theorem r2_prod_sub {ι : Type} (s : Finset ι) (x y : ι → Φ) (r : ι → �
     (hx : ∀ i, ‖x i‖ = r i) (hy : ∀ i, ‖y i‖ = r i) (hxy : ∀ i, ‖x i - y i‖ ≤ η * r i) :
     ‖∏ i ∈ s, x i ^ n i - ∏ i ∈ s, y i ^ n i‖ ≤ η * ∏ i ∈ s, r i ^ n i := by
   classical
-  have hr : ∀ i, 0 ≤ r i := fun i => hx i ▸ norm_nonneg _
   have two : ∀ (a b a' b' : Φ) (s t : ℝ), ‖a‖ = s → ‖b'‖ = t → ‖a - a'‖ ≤ η * s → ‖b - b'‖ ≤ η * t →
       ‖a * b - a' * b'‖ ≤ η * (s * t) := by
     intro a b a' b' s t ha hb h1 h2

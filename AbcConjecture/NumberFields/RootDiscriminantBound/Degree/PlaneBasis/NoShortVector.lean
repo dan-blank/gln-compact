@@ -24,7 +24,6 @@ theorem one_le_mul_norm_shear {x : mixedSpace F} {ε : ℝ} {I : FractionalIdeal
   obtain ⟨w, hw⟩ := h a ha b hb hab
   set M := max (ε * w a) (mixedEmbedding.normAtPlace w (mixedEmbedding F b + x * mixedEmbedding F a) / ε)
   have hM : M ≤ ‖shear F x ε (a, b)‖ := max_le_norm_shear x hε a b w
-  have hM0 : 0 ≤ M := le_max_of_le_left (mul_nonneg hε.le (apply_nonneg _ _))
   have hd : finrank ℚ F ≠ 0 := Module.finrank_pos.ne'
   have hroot : s ^ (finrank ℚ F : ℝ)⁻¹ ≤ 6 * M := by
     calc s ^ (finrank ℚ F : ℝ)⁻¹ ≤ ((6 * M) ^ finrank ℚ F) ^ (finrank ℚ F : ℝ)⁻¹ :=

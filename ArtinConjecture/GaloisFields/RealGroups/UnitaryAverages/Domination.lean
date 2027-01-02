@@ -17,9 +17,6 @@ theorem dom (hN : 0 < N) {κ : ℕ} (hκ : N * N < κ) {Φ : Matrix (Fin N) (Fin
   have hone : (1 : Matrix (Fin N) (Fin N) ℂ).map conj = 1 := Matrix.map_one _ (map_zero _) (map_one _)
   have hcc : ∀ A : Matrix (Fin N) (Fin N) ℂ, (A.map conj).map conj = A := fun A => by ext i j; simp
   let K : ℝ := ((N : ℝ) * N) * ((N : ℝ) * N)
-  have hKpos : 0 < K := by
-    have : (0 : ℝ) < N := by exact_mod_cast hN
-    positivity
   let C₀ := max C 0 * (2 * K) ^ (κ : ℝ)
   refine ⟨fun b => C₀ * (1 + ‖ArtinGaloisProofs.a5_l2i.shearedCoordinates (N := N) b‖) ^ (-(κ : ℝ)), ?_, fun k b => ?_⟩
   · refine Integrable.const_mul ?_ _

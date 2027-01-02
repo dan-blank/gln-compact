@@ -184,7 +184,6 @@ theorem lag {y : Fin (n + 1) → ℂ} (h : Function.Injective y) (h0 : ∀ i, y 
   set F := ∏ j, (1 - -1 * y j) with hF
   have P0 : P ≠ 0 := prod_ne_zero_iff.2 fun i _ => h0 i
   have F0 : F ≠ 0 := prod_ne_zero_iff.2 fun i _ => fun e => n1 i (by linear_combination e)
-  have s2 : ((-1 : ℂ) ^ n) * (-1) ^ n = 1 := by rw [← mul_pow]; simp
   have s0 : ((-1 : ℂ) ^ n) ≠ 0 := by simp
   set S := ∑ k : Fin (n + 1), (∏ j, (1 - y k * y j)) / (y k * (y k + 1) * PP y k) with hS
   have term : ∀ k, (-1) ^ n * (∏ l, y (k.succAbove l)) / PP y k * ((1 - y k) * ∏ l, (1 - y k * y (k.succAbove l))) =

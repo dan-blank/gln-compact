@@ -140,7 +140,6 @@ theorem zc (r m : ℕ) (hm : 1 ≤ m) (ζ ζ' ℓ A A' P ν : ℝ) (hζ : ζ * �
   · calc ζ * (ℓ ^ (2 * r + m + 2 * r) * ν) ≤ 1 * 1 := mul_le_mul h hc1 hc0 zero_le_one
       _ = 1 := one_mul 1
   · have hζm : ζ ≤ ζ ^ m := le_self_pow₀ h.le (by omega)
-    have hP0 : 0 ≤ P := hν0.trans hνP
     calc ζ * (ℓ ^ (2 * r + m + 2 * r) * ν) ≤ ζ ^ m * (ℓ ^ (2 * r + m + 2 * r) * P) :=
           mul_le_mul hζm (mul_le_mul_of_nonneg_left hνP (by positivity)) hc0 (by positivity)
       _ = ℓ ^ (2 * r + m + 2 * r) * ζ ^ m * P := by ring

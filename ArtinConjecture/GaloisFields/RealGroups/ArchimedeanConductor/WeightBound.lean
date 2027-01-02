@@ -52,7 +52,6 @@ theorem part1 (hT : Tree) (k : Fld) [NumberField k] [IsCMField k] (r : ℕ) : �
     exact this
   have hA1 : 1 ≤ isobaricArchimedeanConductor S := one_le_fprod _ (fun i => Aof (S.f i)) (fun i => one_le_Aof (S.f i))
   set B : ℝ := ((2 : ℝ) ^ (r * Kn)) ^ s * isobaricArchimedeanConductor S ^ ((Kn : ℝ) * s) with hBdef
-  have hB0 : 0 ≤ B := by positivity
   have term : ∀ p : (Σ c : Cf (base T) r, LiftSummationSet Sg c.2.1 x),
       (Nat.card {e : Equiv.Perm (Fin p.1.1) // p.1.2.1 ∘ e = p.1.2.1 ∧ p.2.1 ∘ e = p.2.1} : ENNReal) *
         ENNReal.ofReal (CcI p.1.2.1 p.2.1 ^ s) ≤ ENNReal.ofReal (r.factorial * B) := by

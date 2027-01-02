@@ -78,7 +78,6 @@ theorem sharpRoot_tsum_congr_mod_p (TD : CyclotomicTiltData p Cb) : sharpRootTsu
     NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero (sharpRoot_tendsto TD N ha0)
   set S := ∑' k, a k
   set T := ∑' k, sharpRoot p TD N (a k)
-  have hS1 : ‖S‖ ≤ 1 := IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg zero_le_one ha1
   have hε : (0 : ℝ) < (p : ℝ) ^ (-((p : ℝ) ^ N)) := by positivity
   have h1 := Metric.tendsto_nhds.mp hsa.hasSum _ hε
   have h2 := Metric.tendsto_nhds.mp hsb.hasSum _ (inv_pos.mpr hp0)

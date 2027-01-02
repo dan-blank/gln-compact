@@ -1498,7 +1498,6 @@ theorem dense_pt {p : ℕ} [Fact p.Prime] {G : Type} [Group G] {ρ : ℕ} {Y : G
   have hδ1 : δ ≤ 1 := by rw [hδdef, ← PadicInt.norm_p_pow]; exact PadicInt.norm_le_one _
   have hδ : 0 < δ := zpow_pos (by exact_mod_cast (Fact.out : p.Prime).pos) _
   set C : ℝ := ∑ i, ∑ l, ‖B i l‖ with hCdef
-  have hC : 0 ≤ C := Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun l _ => norm_nonneg _
   have hε : 0 < δ / (C + 1) := by positivity
   choose x hx using fun l => Padic.rat_dense p (w l) hε
   set xq : Fin ρ → ℚ_[p] := fun l => ((x l : ℚ) : ℚ_[p]) with hxq

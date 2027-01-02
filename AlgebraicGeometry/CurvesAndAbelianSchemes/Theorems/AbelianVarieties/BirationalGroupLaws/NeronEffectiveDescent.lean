@@ -801,10 +801,6 @@ theorem isIso_map_of_forall_mem_range (jY : SchemeHomOver (X'.ι ≫ f) g) [IsOp
     refine ⟨(pullback.snd g ι).base q, ?_⟩
     rw [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply]
 
-  have hrange : Set.range (hP.isoPullback.hom ≫ pullback.fst (pullback.fst g ι) jY.1).base =
-      Set.range (pullback.map (X'.ι ≫ f) ι g ι jY.1 (𝟙 _) (𝟙 _) (by rw [jY.2, Category.comp_id])
-        (by rw [Category.comp_id, Category.id_comp])).base := by
-    rw [hP.isoPullback_hom_fst]
   have hq' : q ∈ Set.range (pullback.fst (pullback.fst g ι) jY.1).base := by
     rw [Scheme.Pullback.range_fst]
     exact hq

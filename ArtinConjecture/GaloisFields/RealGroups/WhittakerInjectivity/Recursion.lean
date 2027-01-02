@@ -9,11 +9,11 @@ attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
 variable {N : ℕ}
 
 instance isEmpty_Hi (N : ℕ) : IsEmpty (UpperColumnIndex N N) :=
-  ⟨fun t => by have h1 := t.2; have h2 := t.1.1.2.isLt; omega⟩
+  ⟨fun t => by omega⟩
 
 theorem UH_top_eq_one (y : UpperColumnIndex N N → ℝ) : UpperColumnUnipotent N y = 1 := by
   ext a c; rw [UH_apply_eq_ite, Matrix.one_apply]
-  split_ifs with h h' <;> first | rfl | (exfalso; have := c.isLt; omega)
+  split_ifs with h h' <;> first | rfl | (exfalso; omega)
 
 theorem columnUnipotent_zero₂ (d : Fin 0 → ℝ) : uc (N := N) 0 d = 1 := by rw [uc, Ec_of_empty_column, add_zero]
 

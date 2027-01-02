@@ -36,8 +36,6 @@ theorem shape {x : LF} (X Y : ℂ → ℂ) (c : ℕ) (b : ℂ) (hXY : ∀ s, X s
   intro s
   have h1 := hXY s
   rw [hY] at h1
-  have hb : b * (x.q : ℂ) ^ (-((c : ℂ) * (1 - s))) ≠ 0 := by
-    intro h0; rw [h0, mul_zero] at h1; exact zero_ne_one h1
   have hX : X s = (b * (x.q : ℂ) ^ (-((c : ℂ) * (1 - s))))⁻¹ := eq_inv_of_mul_eq_one_left h1
   rw [hX, mul_inv, ← Complex.cpow_neg, neg_neg, mul_assoc, ← Complex.cpow_add _ _ (q_ne x)]
   congr 2

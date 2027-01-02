@@ -71,7 +71,6 @@ theorem characterTypeDim_add {T T' : Γ → C} (h : isSumOfIrreducibleCharacters
 omit [CharZero C] in
 theorem dimOfCharacterType_le_and_eq_case {ρ : ι → MatrixRepresentation Γ C} {σ : ι → MatrixRepresentation Γ A} {F F'} (d : ∀ j, (ρ j).d = (σ j).d) (h : ∀ j, F (ρ j).ch → F' (σ j).ch) : dimOfCharacterType F ρ ≤ dimOfCharacterType F' σ ∧ (dimOfCharacterType F' σ ≤ dimOfCharacterType F ρ → ∀ j, (ρ j).d ≠ 0 → F' (σ j).ch → F (ρ j).ch) := by
   have l : ∀ j ∈ Finset.univ, (if F (ρ j).ch then (ρ j).d else 0) ≤ if F' (σ j).ch then (σ j).d else 0 := fun j _ => by
-    have := h j
     split_ifs <;> simp_all
   refine ⟨Finset.sum_le_sum l, fun o j n r => by_contra fun q => n ?_⟩
   simpa [q, r, ← d, eq_comm] using (Finset.sum_eq_sum_iff_of_le l).1 ((Finset.sum_le_sum l).antisymm o) j (Finset.mem_univ j)

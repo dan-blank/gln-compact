@@ -107,7 +107,6 @@ theorem type_false (hAO : AutomorphyLifting.E.T.AutOf0) (hF : TameTaylorWilesSys
       (S1.ec Q (fun w g => (ηk β χ E false w g : Ql l)) b' χ') ≠ ⊥) {σ : Rep a (Ol l)}
     (hI : Irr (Gal K) (red (𝒟.r y)))
     (hi : AutomorphyLiftingStatement.Iso (Gal K) (gen σ) (gen (𝒟.r y))) : TameTaylorWilesSystems.JordanTypeEquations (Y.n P₀) (Y.c P₀) (gen σ (Y.τ P₀)).val := by
-  have ha : 0 < a := lt_trans zero_lt_one h.hk.one
   obtain ⟨ϖ, f, u, hϖ, hfI, hf0, hu, hpar, hps⟩ := h.eig hAO hF hFm hH1 hBlk hfE hρE hidx hm h₀ hw₀ hov y hB hy
   obtain ⟨c, X, hX, -⟩ := hps hI
   obtain ⟨hr, hsz, -⟩ := h.blk w₀ P₀ h₀ hov

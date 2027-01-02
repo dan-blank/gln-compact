@@ -66,7 +66,6 @@ theorem local_chart (hΦ : Loc Φ τ) {m E : ℕ} {e : Fin n → ℕ} {i0 : Fin 
     rcases Nat.eq_zero_or_pos j with rfl | hj0
     · simpa [hu0] using Φ.one
     · refine hm ?_ (huI j hj)
-      have h1 : (1 : ℤ) ≤ j := by exact_mod_cast hj0
       have h2 : (0 : ℤ) ≤ (p : ℤ) ^ j := by positivity
       nlinarith
   have hpm : 1 ≤ p ^ m := Nat.one_le_pow _ _ hp.pos

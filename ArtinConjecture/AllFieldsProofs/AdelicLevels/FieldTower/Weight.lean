@@ -88,9 +88,6 @@ theorem weight_conjugate (τ : k →+* ℂ) (j : Fin (2 * b + 1)) :
 
 theorem wt_gap (hκ : 0 < κ) (τ : k →+* ℂ) {i j : Fin (2 * b + 1)} (h : i < j) :
     wt b κ w δ τ j + ((κ : ℤ) - 1) ≤ wt b κ w δ τ i := by
-  have hij : i.val < j.val := h
-  have hi := i.isLt
-  have hj := j.isLt
   have h0 : ¬ (j.val = 0 ∧ δ (ComplexEmbedding.conjugate τ)) := fun h => by omega
   have h2 : ¬ (i.val = 2 * b ∧ δ τ) := fun h => by omega
   have hm : ((κ : ℤ) - 1) * 1 ≤ ((κ : ℤ) - 1) * ((j.val : ℤ) - i.val) :=
@@ -141,11 +138,9 @@ theorem injective_neg_weight_add_shift (hκ : 0 < κ) (τ : k →+* ℂ) :
   simp only [neg_inj] at hij
   rcases lt_trichotomy i j with h | h | h
   · have h1 := wt_gap b κ w δ hκ τ h
-    have h2 : (i.val : ℤ) < j.val := by exact_mod_cast h
     omega
   · exact h
   · have h1 := wt_gap b κ w δ hκ τ h
-    have h2 : (j.val : ℤ) < i.val := by exact_mod_cast h
     omega
 
 theorem shiftedWeights_nodup (hκ : 0 < κ) (τ : k →+* ℂ) : (towerWeight₂ b (wt b κ w δ) τ).Nodup :=

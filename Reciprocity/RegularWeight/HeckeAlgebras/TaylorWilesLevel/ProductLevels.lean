@@ -526,9 +526,6 @@ theorem off_of_frob {l : ℕ} [Fact l.Prime] {B : Finset ℕ} {w w' : Pl L} {P P
     rwa [Ideal.absNorm_span_singleton, ← map_natCast (algebraMap ℤ (𝓞 L)), Algebra.norm_algebraMap,
       Int.natAbs_pow, Int.natAbs_natCast] at this
   obtain ⟨i, -, hi⟩ := (Nat.dvd_prime_pow hp).1 hd
-  have hi0 : i ≠ 0 := by
-    rintro rfl
-    exact w'.isPrime.ne_top (Ideal.absNorm_eq_one_iff.1 (by simpa using hi))
   apply hw
   refine ⟨p, hpB, ?_, hp.ne_zero⟩
   have := Ideal.absNorm_mem w.asIdeal

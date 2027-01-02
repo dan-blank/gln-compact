@@ -76,8 +76,7 @@ theorem antitone_mexp_dia {ϖ : (w.adicCompletion k)ˣ} (hϖ : RamanujanSelberg.
       ∑ i, minusculeExponent w ϖ (RamanujanSelberg.blockScalarDiagonal (n := N) r ϖ) i = r := by
   rw [mexp_dia_of_uniformizer w hϖ]
   refine ⟨fun i j hij => ?_, fun i => ?_, ?_, ?_⟩
-  · have : i.val ≤ j.val := hij
-    simp only; split_ifs <;> omega
+  · simp only; split_ifs <;> omega
   · simp only; split_ifs <;> norm_num
   · unfold ArtinGalois.AutomorphicAnalyticInputs.dpow
     show (diagonal fun a : Fin N => if a.val < r then (ϖ : w.adicCompletion k) else 1) = _

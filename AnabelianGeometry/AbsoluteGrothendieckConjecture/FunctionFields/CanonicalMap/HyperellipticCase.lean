@@ -23,7 +23,6 @@ theorem neg_mul_pole_order_le_ord_pow {u : F} {n j : ℕ} (hj : j ≤ n) (V : Pl
   rcases le_or_gt 0 (ord V u) with ho | ho
   · rw [max_eq_left (by omega)]; nlinarith
   · rw [max_eq_right (by omega)]
-    have : (j : ℤ) ≤ n := by exact_mod_cast hj
     nlinarith
 
 theorem canonical_subfield_ne_top_of_hyperelliptic (hg : 2 ≤ gen k F) (hH : IsHyperelliptic₂ k F) : can k F ≠ ⊤ := by
@@ -69,8 +68,6 @@ theorem canonical_subfield_ne_top_of_hyperelliptic (hg : 2 ≤ gen k F) (hH : Is
       have h2 := hω0D V
       rw [hD] at h2
       have hjn : (j : ℕ) ≤ n := by have := j.2; omega
-      have hjn' : ((j : ℕ) : ℤ) ≤ (n : ℤ) := by exact_mod_cast hjn
-      have hj0 : (0 : ℤ) ≤ ((j : ℕ) : ℤ) := by positivity
       rcases le_or_gt 0 (ord V u) with ho | ho
       · rw [max_eq_left (by omega)] at h2; nlinarith
       · rw [max_eq_right (by omega)] at h2; nlinarith)

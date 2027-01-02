@@ -1003,7 +1003,7 @@ theorem lower (d : ℕ) : ∀ a b : Fin m, a.val = b.val + d + 1 → (fun h => c
   induction d using Nat.strong_induction_on with
   | _ d IH =>
   intro B A hBA
-  have hi : A.val + 1 ≤ m := by have := B.2; omega
+  have hi : A.val + 1 ≤ m := by omega
   set I₀ := top (A.val + 1) hi
   have hA : A ∈ I₀.1 := (mem_top _ hi A).2 (Nat.lt_succ_self _)
   have hB : B ∉ I₀.1 := fun h => by have := (mem_top _ hi B).1 h; omega
@@ -1024,7 +1024,6 @@ theorem lower (d : ℕ) : ∀ a b : Fin m, a.val = b.val + d + 1 → (fun h => c
       rcases Finset.mem_insert.1 hm with e | e
       · exact hab e.symm
       · exact (Finset.notMem_erase b I.1) e
-    have hgt' := Fin.lt_def.1 hgt
     by_cases haB : a = B
     · subst haB
       by_cases hbA : b = A
@@ -1065,8 +1064,7 @@ theorem core (a b : Fin m) : (fun h => c h a b) ∈ Cob act U := by
   rcases lt_trichotomy a b with hlt | rfl | hgt
   · exact hup a b hlt
   · exact diag c α u hα hα0 hu hup hP a
-  · have := Fin.lt_def.1 hgt
-    exact lower c α u hα hα0 hu hup hP (a.val - b.val - 1) a b (by omega)
+  · exact lower c α u hα hα0 hu hup hP (a.val - b.val - 1) a b (by omega)
 
 end core
 end

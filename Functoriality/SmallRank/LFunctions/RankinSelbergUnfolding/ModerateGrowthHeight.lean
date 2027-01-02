@@ -65,7 +65,6 @@ theorem MM_le_mul_Yv_pow (hn : 0 < n) {S : Set (G F n)} (hS : IsCompact S) : ∃
   have Y1 : 1 ≤ Y := one_le_Yv τ
   have Y0 : 0 < Y := by linarith
   have A1 : max (ad g) (ad g)⁻¹ ≤ c' * Y := by
-    have a0 := ad_pos (dA τ)
     have k0 := ad_pos k
     have e : ad g = ad (dA τ) * ad k := by
       rw [hg, ad_mul, ad_N u hu]
@@ -107,8 +106,6 @@ theorem MM_le_mul_Yv_pow (hn : 0 < n) {S : Set (G F n)} (hS : IsCompact S) : ∃
   have Y4 : (Y ^ 2) ^ (n - 1) ≤ Y ^ (2 * n) := by rw [← pow_mul]; exact Yp _ (by omega)
   have t1 : 0 ≤ C * q ^ (n - 1) := by positivity
   set Z := Y ^ (2 * n)
-  have Z0 : 0 < Z := by linarith
-  have fin : ∀ x, x ≤ (1 + q + C * q ^ (n - 1) + c') * Z → x ≤ (1 + q + C * q ^ (n - 1) + c') * Z := fun x h => h
   refine max_le (max_le ?_ (max_le ?_ ?_)) ?_
   · nlinarith
   · refine dd1.trans ?_
@@ -183,7 +180,6 @@ theorem W_bd (hn : 0 < n) (l : n < m) (b : Bool) {φ : G F m → ℂ} (hφ : IsS
   have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
   obtain ⟨i₀, -, hi⟩ := Finset.exists_max_image Finset.univ (fun i => 1 + ‖(ideleToAdele (be τ i)).1‖) Finset.univ_nonempty
   set w := ‖PartialWhittakerCoefficient (χb F b) 1 φ (em l.le (dA τ * c))‖
-  have w0 : 0 ≤ w := norm_nonneg _
   have wB : w ≤ B := A1.RightDerivativesBounded.norm hW _
   set x := ‖(ideleToAdele (be τ i₀)).1‖
   have x0 : 0 ≤ x := norm_nonneg _
@@ -367,7 +363,6 @@ theorem neg_mul_le_of_Cn {l : ℕ} {b : Fin n → ℤ} (h : InLevelCone l b) (i 
   have hi := i.2
   have := main (n - 1 - i.val) i (by omega)
   have le : ((n - 1 - i.val + 1) * l : ℕ) ≤ n * l := Nat.mul_le_mul_right _ (by omega)
-  have : ((((n - 1 - i.val + 1) * l : ℕ) : ℤ)) ≤ ((n * l : ℕ) : ℤ) := by exact_mod_cast le
   omega
 theorem loc_le (v : Pl F) {l : ℕ} {b : Fin n → ℤ} (hb : InLevelCone l b) (R : ℕ) (σ : ℝ) :
     (δnh v b ^ 2)⁻¹ * (∏ i, (qv v ^ |b i|) ^ R) * ∏ i, (qv v ^ (-(b i))) ^ σ ≤
@@ -396,7 +391,6 @@ theorem loc_le (v : Pl F) {l : ℕ} {b : Fin n → ℤ} (hb : InLevelCone l b) (
     have i1 : (i.val : ℝ) + 1 ≤ n := by exact_mod_cast i.2
     have a1 : (b i : ℝ) ≤ ((|b i| : ℤ) : ℝ) := by exact_mod_cast le_abs_self (b i)
     have a2 : -(b i : ℝ) ≤ ((|b i| : ℤ) : ℝ) := by exact_mod_cast neg_le_abs (b i)
-    have a0 : (0 : ℝ) ≤ ((|b i| : ℤ) : ℝ) := by exact_mod_cast abs_nonneg (b i)
     nlinarith
   rw [z (|b i|), z (-(b i)), ← Real.rpow_natCast, ← Real.rpow_mul q0.le, ← Real.rpow_mul q0.le, ← Real.rpow_add q0,
     ← Real.rpow_add q0, ← Real.rpow_intCast, ← Real.rpow_mul q0.le, ← Real.rpow_add q0]
@@ -531,7 +525,6 @@ theorem fin_sum {L : ℕ} (hL : 0 < L) (R : ℕ) {σ : ℝ} (hσ : (R : ℝ) + n
   calc _ ≤ (∏ v ∈ T, (δnh v (a v) ^ 2)⁻¹) * ((∏ v ∈ T, ∏ i, (qv v ^ |a v i|) ^ R) * ∏ v ∈ T, ∏ i, (qv v ^ (-(a v i))) ^ σ) := by
         have h3 : 0 ≤ ∏ v ∈ T, ∏ i, (qv v ^ (-(a v i))) ^ σ := Finset.prod_nonneg fun v _ => Finset.prod_nonneg fun i _ =>
           Real.rpow_nonneg (p0 v _).le _
-        have h4 : 0 ≤ ∏ v ∈ T, (δnh v (a v) ^ 2)⁻¹ := Finset.prod_nonneg fun v _ => by positivity
         gcongr
     _ = ∏ v ∈ T, ((δnh v (a v) ^ 2)⁻¹ * (∏ i, (qv v ^ |a v i|) ^ R) * ∏ i, (qv v ^ (-(a v i))) ^ σ) := by
         simp only [Finset.prod_mul_distrib, mul_assoc]

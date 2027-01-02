@@ -67,7 +67,6 @@ theorem integ_translate {G : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZ
     have hJ1 : ∀ u ∈ U, of O u - 1 ∈ J := fun u hu y => by
       rw [mul_comm, ← hl.integ_conv]
       refine hl.conv_isLetter _ |>.integ_mem _ fun g => ?_
-      have := hl.translate (u : G)
       rw [CyclicPatchedModules.conv, (CyclicPatchedModules.LetterLinearForms.left hl g).integ_linear.map_sub, (CyclicPatchedModules.LetterLinearForms.left hl g).integ_of,
         ← map_one (Iwasawa.of O), (CyclicPatchedModules.LetterLinearForms.left hl g).integ_of, mul_one]
       exact hU g u hu

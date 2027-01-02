@@ -83,7 +83,6 @@ theorem orderFactsOf : OrderFactsOf := by
     · exact_mod_cast h
     · positivity
   · intro B _ top bot hP
-    have hb : ∀ β, o (bot β) ≤ n := fun β => ho _
     refine ⟨fun β l => ?_, ?_⟩
     · simp only [lev_orders o (ho _), hP.2 β]
       refine ⟨?_, ?_, ?_⟩ <;> split_ifs <;> first | omega | simp

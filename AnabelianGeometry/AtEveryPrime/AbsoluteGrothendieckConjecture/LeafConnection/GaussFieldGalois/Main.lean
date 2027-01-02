@@ -52,7 +52,6 @@ theorem constantIndependentOfOpenSubgroup_holds_atEveryPrime (p : ℕ) [Fact p.P
     refine ⟨cT, fun U hU => ?_⟩
     obtain ⟨ν0, h⟩ := h U hU
     refine ⟨ν0, fun ν hν o ε ho => ?_⟩
-    have hp0 : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
     by_cases h0 : o = 0
     · have h1 : 0 ≤ ε := (norm_nonneg _).trans (ho 1 U.one_mem
         (fun v l => by simp) (by

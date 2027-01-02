@@ -66,8 +66,7 @@ theorem eq_zero_of_divide_eq_zero {e : ℕ} {f : Fin (e + 1) → M.W} (h₀ : �
     rcases lt_trichotomy i k with hk | rfl | hk
     · simp [hk.ne, hk.le, Nat.succ_le_of_lt hk]
     · simp
-    · have : (k : ℕ) < i := hk
-      rw [ite_eq_right (by omega), ite_eq_right hk.ne', ite_eq_right (by omega), add_zero]
+    · rw [ite_eq_right (by omega), ite_eq_right hk.ne', ite_eq_right (by omega), add_zero]
   rwa [tail, tail, add_zero, eq_comm] at this
 
 variable (A A' : ℕ → M.Sub Unit) (P : ℤ → M.Sub Unit)

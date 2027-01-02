@@ -79,7 +79,6 @@ theorem decay (P : MvPolynomial (Fin p × Fin q) ℂ) (N : ℕ) : ∃ C, ∀ x, 
     refine Real.exp_le_exp.2 ?_
     have := sq_ge x
     have hp := Real.pi_gt_three
-    have h0 : 0 ≤ sq x := le_trans (by positivity) this
     nlinarith
   have h3 : Real.exp (1 + t) * Real.exp (-(t ^ 2)) ≤ Real.exp 2 := by
     rw [← Real.exp_add]

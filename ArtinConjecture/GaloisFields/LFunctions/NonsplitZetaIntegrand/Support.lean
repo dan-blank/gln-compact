@@ -53,9 +53,6 @@ theorem det_ul_ne_zero (h : r ≤ n) (a : Matrix (Fin r) (Fin r) Q.x.K) (ha : a.
 
 theorem det_lrU (b : Tri (n - r) → Q.y.K) : (Q.lrU n r b).det = 1 := by
   have ht : (Q.lrU n r b).BlockTriangular id := fun i j (h : j < i) => by
-    have hn : ¬ (r ≤ i.val ∧ r ≤ j.val ∧ i.val < j.val) := fun c => by
-      have h' : j.val < i.val := h
-      omega
     simp [QL.lrU, h.ne', h.not_gt]
   rw [det_of_upperTriangular ht]
   exact Finset.prod_eq_one fun i _ => by simp [QL.lrU]
@@ -87,19 +84,17 @@ theorem blk_act (h : r ≤ n) (a : Matrix (Fin r) (Fin r) Q.x.K) (ha : a.det ≠
   generalize Q.act (Q.sX n r X) (Q.lrU n r b * Q.ul n a) = s at e ⊢
   refine Matrix.ext fun i j => ?_
   have hi : (Fin.castLE h i).val < r := i.isLt
-  have hj : (Fin.castLE h j).val < r := j.isLt
-  have hni : ¬ r ≤ (Fin.castLE h i).val := by omega
   have hU : ∀ B : Matrix (Fin n) (Fin n) Q.x.K, ∀ l, (Q.lrU n r b * B) (Fin.castLE h i) l = B (Fin.castLE h i) l := by
     intro B l
     rw [Matrix.mul_apply, Finset.sum_eq_single (Fin.castLE h i)]
     · simp [QL.lrU]
-    · intro c _ hc; simp [QL.lrU, Ne.symm hc, hni]
+    · intro c _ hc; simp [QL.lrU, Ne.symm hc]
     · simp
   have hX : ∀ B : Matrix (Fin n) (Fin n) Q.x.K, ∀ l, (Q.sX n r X * B) (Fin.castLE h i) l = B (Fin.castLE h i) l := by
     intro B l
     rw [Matrix.mul_apply, Finset.sum_eq_single (Fin.castLE h i)]
     · simp [QL.sX]
-    · intro c _ hc; simp [QL.sX, Ne.symm hc, hni]
+    · intro c _ hc; simp [QL.sX, Ne.symm hc]
     · simp
   have e' := congrFun (congrFun e (Fin.castLE h i)) (Fin.castLE h j)
   rw [Matrix.mul_assoc, hU, hX, conjMatrix_apply, hU, ul_mul_apply_of_lt Q h a _ _ _ hi] at e'

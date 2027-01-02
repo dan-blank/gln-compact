@@ -125,7 +125,6 @@ private lemma theta_mp [UptoVanish] [DiscreteTopology Λ] (h : Level Λ 1 s) (hm
     exact hz
   have hex : ∃ j, good j := ⟨_, hg⟩
   have hj : good (Nat.find hex) := Nat.find_spec hex
-  have hjg : Nat.find hex ≤ finrank ℂ W := Nat.find_min' hex hg
   have hj0 : Nat.find hex ≠ 0 := by
     intro h0
     rw [h0] at hj
@@ -133,7 +132,7 @@ private lemma theta_mp [UptoVanish] [DiscreteTopology Λ] (h : Level Λ 1 s) (hm
     simp [hy] at hPQ
   obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hj0
   have hnot : ¬ good k := Nat.find_min hex (by omega)
-  rw [hk] at hj hjg
+  rw [hk] at hj
   obtain ⟨P, Q₀, hPQ⟩ := hj
   obtain ⟨Q, hQi, -, hQ⟩ := avoid (ι := Unit) (fun Q => -c.x Q) {z | s z = 0}
     (fun a => by simpa only [mem_ofPred_eq, ← sub_eq_add_neg] using (Curve.finite_or_all h a).2)

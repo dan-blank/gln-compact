@@ -686,7 +686,6 @@ theorem ptWOf2_holds : PtWOf2 := by
   have hK1K2 : K₁ ≤ K₂ := (le_max_left _ _).trans (le_max_right _ _)
   have hK'K1 : K' ≤ K₁ := Nat.le_add_right _ _
   have hK1K : K₁ ≤ K := hK1K2.trans hK2K
-  have hrp : 0 < r := hradp a δ₀ ε hδ
   have hr3 : r = min (min (rK a δ₀ hδ) (rQ a δ₀ hδ)) (‖(l : Ql l)‖ ^ (M + eG a)) := hrad a δ₀ ε hδ
   have hrK' : r ≤ rK a δ₀ hδ := hr3 ▸ (min_le_left _ _).trans (min_le_left _ _)
   have hrQ' : r ≤ rQ a δ₀ hδ := hr3 ▸ (min_le_left _ _).trans (min_le_right _ _)

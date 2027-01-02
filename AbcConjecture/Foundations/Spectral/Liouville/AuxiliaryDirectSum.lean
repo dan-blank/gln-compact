@@ -47,7 +47,6 @@ theorem log_card_gaugeDirectSum_le {l₀ Γ : ℝ} (hl₀ : 0 < l₀) (hlen : �
     Real.log (Fintype.card (Σ i, (Fin a → A i p) × GaugeLetter E len (ρ i))) ≤
       Fintype.card ι + ((∑ i, (Fintype.card (A i p) : ℝ)) * a + (Real.log #E + Γ / l₀ + 1)) := by
   set c : ℝ := ∑ i, (Fintype.card (A i p) : ℝ)
-  have hc : 0 ≤ c := by positivity
   have hE : 0 ≤ Real.log #E := Real.log_natCast_nonneg _
   have hterm : ∀ i, (Fintype.card ((Fin a → A i p) × GaugeLetter E len (ρ i)) : ℝ) ≤
       Real.exp (c * a + (Real.log #E + Γ / l₀ + 1)) := fun i => by

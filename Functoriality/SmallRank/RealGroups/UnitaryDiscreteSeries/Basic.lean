@@ -341,7 +341,6 @@ theorem exists_cartan_diagonalisation (hS : IsHermitianInvolution S) : ∃ 𝒰 
   refine ⟨ch '' F, fF.image _, by rintro _ ⟨P, -, rfl⟩; exact c1 P, fun Z h1 h2 => ?_⟩
   obtain ⟨U, σ, ε, lam, u1, u2, e1, -, u3⟩ := bas hS h1 h2
   let P : Q := ⟨_, U, u1, rfl⟩
-  have v1 := mul_eq_one_comm.1 (c1 P)
   have u1' := mul_eq_one_comm.1 u1
   have q : ∀ A, (ch P)ᴴ * (ch P * A) = A := fun A => by rw [← Matrix.mul_assoc, c1, Matrix.one_mul]
   refine ⟨mkU hS (U * (ch P)ᴴ) ?_, mem_realUnitaryMaximalCompact.2 ?_, ch P, ⟨P, fun i j => ?_, rfl⟩, fun i => lam i, ?_⟩

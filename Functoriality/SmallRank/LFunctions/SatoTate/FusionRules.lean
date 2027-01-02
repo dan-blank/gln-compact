@@ -102,7 +102,6 @@ lemma tendsto_integral_schwartz_vertical_line (G : ℂ → ℂ) (hG : Continuous
     (hψ : HasCompactSupport (ψ : ℝ → ℂ)) (y : ℝ) :
     Tendsto (fun ε : ℝ => ∫ t : ℝ, ψ t * G ((ε : ℂ) + 2 * Real.pi * t * I) * ph t (-y))
       (𝓝[>] 0) (𝓝 (∫ t : ℝ, ψ t * G (2 * Real.pi * t * I) * ph t (-y))) := by
-  have hre : ∀ ε t : ℝ, ((ε : ℂ) + 2 * Real.pi * t * I).re = ε := fun ε t => by simp
   set S : Set ℂ := (fun p : ℝ × ℝ => (p.1 : ℂ) + 2 * Real.pi * p.2 * I) '' (Icc 0 1 ×ˢ tsupport ψ)
     with hSdef
   have hSc : IsCompact S := (isCompact_Icc.prod hψ).image (by fun_prop)
@@ -441,7 +440,6 @@ theorem orth : Orth := by
     (fun x _ => (Real.hasDerivAt_cos x).const_mul 2 |>.congr_deriv (by ring))
     (by fun_prop) hGc
   simp only [Real.cos_pi, Real.cos_zero, mul_neg, mul_one] at key
-  have e1 : (2 : ℝ) * -1 = -2 := by norm_num
   have hI : ∫ θ in (0 : ℝ)..Real.pi, G (2 * Real.cos θ) * (2 * Real.sin θ) =
       ∫ θ in (0 : ℝ)..Real.pi,
         1 / Real.pi * (Real.cos ((k : ℝ) * θ) - Real.cos (((k + 2 : ℕ) : ℝ) * θ)) := by

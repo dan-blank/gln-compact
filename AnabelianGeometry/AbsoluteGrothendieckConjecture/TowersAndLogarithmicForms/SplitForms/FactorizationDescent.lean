@@ -18,7 +18,6 @@ theorem splitsOnHyperplanes_descend [IsAlgClosed Ω0] (φ : Ω0 →ₐ[ℂ_[p]] 
     rw [hmap]; intro h; apply ht
     exact MvPolynomial.map_injective (φ : Ω0 →+* Ω) hφ (h.trans (map_zero _).symm)
   obtain ⟨c, y, he, hi⟩ := hF.2.2.2 _ hne
-  obtain ⟨hc, hy⟩ := ne_zero_of_linProd_ne_zero₂ (he ▸ hne)
   obtain ⟨b, hb⟩ : ∃ b : Fin n → Ω0, MvPolynomial.eval b (polynomialInSecondVariables p Ch t) ≠ 0 := by
     by_contra hc'; push Not at hc'; exact ht (MvPolynomial.funext fun x => by rw [hc' x, map_zero])
   have hev : ∀ w : Fin n → Ω0,

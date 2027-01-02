@@ -103,7 +103,6 @@ theorem six_denseIn {X W : Type*} [TopologicalSpace X] [TopologicalSpace W]
   set M : Set W := m ⁻¹' X' with hM
   have hAo : IsOpen A := (hX'.preimage hp₁).preimage hι.continuous
   have hBo : IsOpen B := (hX'.preimage hp₂).preimage hι.continuous
-  have hMo : IsOpen M := hX'.preimage hm
   have hUW' : UW = A ∩ B ∩ M := by
     ext w; simp only [hUW, hA, hB, hM, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage, and_assoc]
 

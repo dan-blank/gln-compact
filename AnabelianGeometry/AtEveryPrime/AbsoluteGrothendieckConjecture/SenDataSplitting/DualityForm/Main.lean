@@ -27,7 +27,6 @@ theorem dualityThetaCompatibility_of_jets₂_atEveryPrime (hF : ProPSurfaceGroup
     (hC : ProPSurfaceGroupDuality.CoefficientProperties p) (hJ : ThetaEigenvalueOnJetsAtEveryPrime p) (hFJ : EulerEigenvalueOnFunctionJetsAtEveryPrime p) (hDH : EquivariantMapCommutesThetaAtEveryPrime p) : DualityThetaCompatibilityAtEveryPrime p := by
   intro X M act c up U hP hD hBa t u0 hLog g n α β y s u hM hCu hs hu v v' h h' k k' hh hh' hv hv' hk hk'
   have hp : 2 ≤ p := by
-    have h2 := (Fact.out : p.Prime).two_le
     have h3 : 2 ≤ p := X.hyp.1.1
     omega
   obtain ⟨ψ, hψ, hrel, -, hco, N0, e, Φ, hN0, hΦ⟩ := exists_foxMatrix_section_atEveryPrime hL hF hC M α β y hM

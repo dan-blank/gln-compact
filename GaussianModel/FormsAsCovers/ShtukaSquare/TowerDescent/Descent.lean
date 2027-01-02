@@ -125,7 +125,6 @@ theorem descent [Nonempty σ] (t) (p : Pos e) (z : 0 < ε) : ∃ e₀ : σ → �
   obtain ⟨C, sub, fin, gen⟩ := X.generate pos one u0 lt
   have := fin.fintype
   have := (nonempty_of gen).to_subtype
-  have card : (0 : ℝ) < Fintype.card C := by positivity
   let M := X.im q (e + real 1) ⊔ X.im s (t + e + real 1)
   have bound {x Z} (l : .ofReal x ≤ Rk M Z) : x ≤ h := by
     have k (s t) : Rk (X.im s t) Z ≤ .ofReal (X.len t) := by rw [im, Rk.map_left, ← Rk_Γ]; exact Rk.anti_right bot_le

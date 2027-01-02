@@ -351,8 +351,6 @@ theorem agree (G : Glue M N L) (w g : x.Kb ≃ₐ[x.K] x.Kb)
       have e := nmul u u⁻¹
       rw [mul_inv_cancel₀ u0, one_abs] at e
       by_contra hc
-      have h1' := lt_of_not_ge h1
-      have hc' := lt_of_not_ge hc
       nlinarith [nn u⁻¹, nn u]
     have := small u⁻¹ (inv_mem hu) hinv
     rw [map_inv₀, map_inv₀] at this

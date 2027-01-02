@@ -967,7 +967,6 @@ theorem fieldTower_sup_of_solvableStep {L₀ E : Fld} (h0 : Fd L₀) (hE : ∀ c
   let k : Fld := IntermediateField.fixedField H
   have e : Gal k = H := InfiniteGalois.fixingSubgroup_fixedField ⟨H, H.isClosed_of_isOpen hH⟩
   have l2 : Gal k ≤ Gal F := e ▸ Subgroup.map_subtype_le _
-  have a1 : F ≤ k := fun a ha => mem_of_fixed fun g hg => mem_Gal.1 (l2 hg) a ha
   have a2 : k ≤ E := fun a ha => mem_of_fixed fun g hg => mem_Gal.1 (e ▸ l1 hg) a ha
   have mk : ∀ g : Gal F, x g = 1 ↔ (g : G) ∈ Gal k := fun g => by
     rw [e]; exact ⟨fun h => ⟨g, h, rfl⟩, fun ⟨y, h, e⟩ => Subtype.ext e ▸ h⟩

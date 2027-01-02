@@ -112,10 +112,6 @@ lemma monomialDivision_size_inequalities (G p d e C₀ c₁ nP nV sϖ s r L M : 
     have e : G * (4 * (G * ((s + 1) * (r + L + M + 1)))) = 4 * (G * G * ((s + 1) * (r + L + M + 1))) := by ring
     calc C₀ * (c₁ * (r + 1) + L * (s + 1) + L + 1) ≤ G * (4 * (G * ((s + 1) * (r + L + M + 1)))) := Nat.mul_le_mul hC h5
       _ = 4 * (G * G * ((s + 1) * (r + L + M + 1))) := e
-  have bsHy : s * (C₀ * (c₁ * (r + 1) + L * (s + 1) + L + 1)) ≤ 4 * (G * G * ((s + 1) * (s + 1) * (r + L + M + 1))) := by
-    have e : (s + 1) * (4 * (G * G * ((s + 1) * (r + L + M + 1)))) = 4 * (G * G * ((s + 1) * (s + 1) * (r + L + M + 1))) := by ring
-    calc s * (C₀ * (c₁ * (r + 1) + L * (s + 1) + L + 1)) ≤ (s + 1) * (4 * (G * G * ((s + 1) * (r + L + M + 1)))) := Nat.mul_le_mul hsU bHy
-      _ = 4 * (G * G * ((s + 1) * (s + 1) * (r + L + M + 1))) := e
   have bsK : s * (2 * ((2 * d + 1) * M * nP) + 1) ≤ 7 * (G * G * ((s + 1) * (s + 1) * (r + L + M + 1))) := by
     have h : 2 * ((2 * d + 1) * M * nP) + 1 ≤ 7 * (G * G * (r + L + M + 1)) := by omega
     have e : (s + 1) * (7 * (G * G * (r + L + M + 1))) = 7 * (G * G * ((s + 1) * (r + L + M + 1))) := by ring
@@ -123,7 +119,6 @@ lemma monomialDivision_size_inequalities (G p d e C₀ c₁ nP nV sϖ s r L M : 
       _ = 7 * (G * G * ((s + 1) * (r + L + M + 1))) := e
       _ ≤ 7 * (G * G * ((s + 1) * (s + 1) * (r + L + M + 1))) := by omega
   have bsK2 : s * ((2 * d + 1) * M * nP + C₀ * (c₁ * (r + 1) + L * (s + 1) + L + 1) + 1) ≤ 8 * (G * G * ((s + 1) * (s + 1) * (r + L + M + 1))) := by
-    have g3 : 1 ≤ (G * G * ((s + 1) * (r + L + M + 1))) := le_trans g1 f12
     have h : (2 * d + 1) * M * nP + C₀ * (c₁ * (r + 1) + L * (s + 1) + L + 1) + 1 ≤ 8 * (G * G * ((s + 1) * (r + L + M + 1))) := by omega
     have e : (s + 1) * (8 * (G * G * ((s + 1) * (r + L + M + 1)))) = 8 * (G * G * ((s + 1) * (s + 1) * (r + L + M + 1))) := by ring
     calc s * ((2 * d + 1) * M * nP + C₀ * (c₁ * (r + 1) + L * (s + 1) + L + 1) + 1) ≤ (s + 1) * (8 * (G * G * ((s + 1) * (r + L + M + 1)))) :=

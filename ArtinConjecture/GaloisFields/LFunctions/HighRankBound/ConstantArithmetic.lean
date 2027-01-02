@@ -39,9 +39,7 @@ lemma final_arith (hAx : W.Ax c) (he : ArtinGaloisProofs.IdlePieceBound.Env W c 
   set P₀ := (2 * c.A + 1) * c.R with hP₀
   set n := P₀ ^ 2 + P₀ + 2 * c.A + (nB + 2 * c.A) with hn
   set Kmax := max 1 (max KA KL) with hKmax
-  have hKmax1 : 1 ≤ Kmax := le_max_left _ _
   set Qc := (KM0 + 1) * (Kk / (3 * c.y) + 1) * ((c.R : ℝ) + 2) with hQc
-  have hQc0 : 0 ≤ Qc := by positivity
   obtain ⟨hQ1, hKνQ, hKMQ, hKLQ, hyp268, hRQ, hL30⟩ :=
     Q_facts (τ := τ) (R := c.R) (C' := C') hT1 hKM0 hKk hy he₂
   set Q := Qc * τ ^ q with hQ
@@ -106,11 +104,7 @@ lemma final_arith (hAx : W.Ax c) (he : ArtinGaloisProofs.IdlePieceBound.Env W c 
   have hG' : G ≤ (2 * c.A + 1) * εM * (Bc * τ) * (Qc ^ (2 * c.A + 1) * τ ^ (q * (2 * (c.A : ℝ) + 1))) +
       (Bc * τ) * (Qc ^ (2 * c.A + 2) * τ ^ (q * (2 * (c.A : ℝ) + 2))) * XR := by
     rw [hG, hQ1', hQ2']
-    have hεM0 : 0 ≤ εM := by positivity
-    have hXR0 : 0 ≤ XR := by positivity
     gcongr
-  have hXy0 : 0 ≤ Xy := by positivity
-  have he30 : 0 ≤ e3 := by positivity
   have hS := hsum.trans (mul_le_mul_of_nonneg_left hG' (by positivity))
   rw [hXa]
   calc Xy * e3 * τ * (Kk / (c.y + 3 * W.ι i)) * Real.pi * _ ≤
@@ -136,7 +130,6 @@ lemma final_arith (hAx : W.Ax c) (he : ArtinGaloisProofs.IdlePieceBound.Env W c 
         rw [hεM]; ring
     _ ≤ e3 * (Kk / c.y) * Real.pi * 4 ^ c.A * Bc * ((2 * c.A + 1) * KV * Qc ^ (2 * c.A + 1) * 1 +
         Qc ^ (2 * c.A + 2) * 1) := by
-        have hBc0 : 0 ≤ Bc := by positivity
         apply mul_le_mul_of_nonneg_left _ (by positivity)
         exact add_le_add (mul_le_mul_of_nonneg_left hP1 (by positivity))
           (mul_le_mul_of_nonneg_left hP2 (by positivity))

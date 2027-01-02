@@ -70,7 +70,6 @@ theorem card_correlating_classes_le (h1 : ∀ v, 1 ≤ Q v) (hs : Summable fun v
             · linarith [hFF σ hσ τ hτ e]
         _ = _ := by rw [Finset.sum_add_distrib, Finset.sum_ite_eq, if_pos hσ]; simp [hn]
     simpa only [nsmul_eq_mul] using Finset.sum_le_card_nsmul F _ _ this
-  have l0 : 0 ≤ δ * n / (2 * D) := by positivity
   have a3 : 2 * (δ * n / (2 * D)) * (n * (δ / 2 * L)) ≤ (δ * n / (2 * D)) ^ 2 * (D * L) + n * (D * L + n * (δ ^ 2 / (8 * D) * L)) := by
     have := mul_le_mul_of_nonneg_left a1 (show 0 ≤ 2 * (δ * n / (2 * D)) by positivity)
     have := mul_le_mul_of_nonneg_left hP (sq_nonneg (δ * n / (2 * D)))

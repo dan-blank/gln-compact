@@ -66,8 +66,6 @@ theorem exists_function_separating_places₂ (k L : Type) [Field k] [IsAlgClosed
   have hnle : ¬ LSp D1 ≤ LSp D2 := by
     intro hle
     have := Submodule.finrank_mono hle
-    have : (Module.finrank k (LSp D1) : ℤ) ≤ Module.finrank k (LSp D2) := by exact_mod_cast this
-    rw [hr1, hr2, hD1, hD2] at this
     omega
   obtain ⟨u, hu1, hu2⟩ := SetLike.not_le_iff_exists.1 hnle
   have hI := inL_of_mem_riemannRochSpace₂ D1 u hu1

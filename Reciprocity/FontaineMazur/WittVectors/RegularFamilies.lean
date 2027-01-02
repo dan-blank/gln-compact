@@ -232,7 +232,6 @@ theorem isRegular_coneAdd_neg {T : Sites K Λ} {g : Gauge K} {A : Type} [Finite 
   · exact cont.imp fun _ h x x' hx le => (dist_coneAdd_right_le ..).trans ((h x x' hx (le.trans inv)).trans (by linarith))
   peel 11 congr with u₀ x hx η hη u₁ Y hY B hB fin h
   intro mem
-  have f0 : 0 < x.freq := Real.exp_pos _
   have Y0 : 0 < η * Y.freq := mul_pos hη (Real.exp_pos _)
   have nonneg := smul_nonneg (show 0 ≤ x.freq / M by positivity) (depth_nonneg T hB fin)
   rw [show x.freq / (2 * M) = 2⁻¹ * (x.freq / M) by ring, mul_smul]

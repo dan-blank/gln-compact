@@ -45,31 +45,22 @@ theorem IsSig.riemannTheta₂ (h : IsSig t s P η) (K : IntermediateField ℚ �
   let Sp := fun m n p q : Fin 4 => ∃ μ : Fin 4 → Fin 4 → K, ∀ a c, s m c * s n c * (s p a * s q a) =
     ∑ u, ∑ u', (μ u u' : ℂ) * (s u (a + c) * s u' (a - c))
   have a1 : Sp 0 1 2 3 := ⟨![![0, f, 0, 0], ![-f, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]], fun a c => by
-    have := h.q1 a; have := h.q2 a; have := h.q1 c; have := h.q2 c
     simp [h.add, Fin.sum_univ_four, fiT, sigmaMonomial, fiP, sigmaExponentTable, sigmaCoefficientMatrix, e]; grind⟩
   have b1 : Sp 2 3 2 3 := ⟨![![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, f], ![0, 0, f, 0]], fun a c => by
-    have := h.q1 a; have := h.q2 a; have := h.q1 c; have := h.q2 c
     simp [h.add, Fin.sum_univ_four, fiT, sigmaMonomial, fiP, sigmaExponentTable, sigmaCoefficientMatrix, e]; grind⟩
   have c1 : Sp 3 2 2 3 := ⟨![![0, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, f], ![0, 0, f, 0]], fun a c => by
-    have := h.q1 a; have := h.q2 a; have := h.q1 c; have := h.q2 c
     simp [h.add, Fin.sum_univ_four, fiT, sigmaMonomial, fiP, sigmaExponentTable, sigmaCoefficientMatrix, e]; grind⟩
   have a2 : Sp 0 2 3 1 := ⟨![![0, 0, f, 0], ![0, 0, 0, 0], ![-f, 0, 0, 0], ![0, 0, 0, 0]], fun a c => by
-    have := h.q1 a; have := h.q2 a; have := h.q1 c; have := h.q2 c
     simp [h.add, Fin.sum_univ_four, fiT, sigmaMonomial, fiP, sigmaExponentTable, sigmaCoefficientMatrix, e]; grind⟩
   have b2 : Sp 3 1 3 1 := ⟨![![0, 0, 0, 0], ![0, 0, 0, f], ![0, 0, 0, 0], ![0, f, 0, 0]], fun a c => by
-    have := h.q1 a; have := h.q2 a; have := h.q1 c; have := h.q2 c
     simp [h.add, Fin.sum_univ_four, fiT, sigmaMonomial, fiP, sigmaExponentTable, sigmaCoefficientMatrix, e]; grind⟩
   have c2 : Sp 1 3 3 1 := ⟨![![0, 0, 0, 0], ![0, 0, 0, f], ![0, 0, 0, 0], ![0, f, 0, 0]], fun a c => by
-    have := h.q1 a; have := h.q2 a; have := h.q1 c; have := h.q2 c
     simp [h.add, Fin.sum_univ_four, fiT, sigmaMonomial, fiP, sigmaExponentTable, sigmaCoefficientMatrix, e]; grind⟩
   have a3 : Sp 0 3 1 2 := ⟨![![0, 0, 0, f], ![0, 0, 0, 0], ![0, 0, 0, 0], ![-f, 0, 0, 0]], fun a c => by
-    have := h.q1 a; have := h.q2 a; have := h.q1 c; have := h.q2 c
     simp [h.add, Fin.sum_univ_four, fiT, sigmaMonomial, fiP, sigmaExponentTable, sigmaCoefficientMatrix, e]; grind⟩
   have b3 : Sp 1 2 1 2 := ⟨![![0, 0, 0, 0], ![0, 0, f, 0], ![0, f, 0, 0], ![0, 0, 0, 0]], fun a c => by
-    have := h.q1 a; have := h.q2 a; have := h.q1 c; have := h.q2 c
     simp [h.add, Fin.sum_univ_four, fiT, sigmaMonomial, fiP, sigmaExponentTable, sigmaCoefficientMatrix, e]; grind⟩
   have c3 : Sp 2 1 1 2 := ⟨![![0, 0, 0, 0], ![0, 0, f, 0], ![0, f, 0, 0], ![0, 0, 0, 0]], fun a c => by
-    have := h.q1 a; have := h.q2 a; have := h.q1 c; have := h.q2 c
     simp [h.add, Fin.sum_univ_four, fiT, sigmaMonomial, fiP, sigmaExponentTable, sigmaCoefficientMatrix, e]; grind⟩
   have d0 : Sp 0 0 1 1 := ⟨![![-f, 0, 0, 0], ![0, 0, 0, 0], ![0, 0, -(f * u), 0], ![0, 0, 0, f * u]], fun a c => by
     have := h.q1 a; have := h.q2 a; have := h.q1 c; have := h.q2 c
@@ -78,10 +69,9 @@ theorem IsSig.riemannTheta₂ (h : IsSig t s P η) (K : IntermediateField ℚ �
     have := h.q1 a; have := h.q2 a; have := h.q1 c; have := h.q2 c
     simp [h.add, Fin.sum_univ_four, fiT, sigmaMonomial, fiP, sigmaExponentTable, sigmaCoefficientMatrix, e]; grind⟩
   have d2 : Sp 2 2 1 1 := ⟨![![f, 0, 0, 0], ![0, f, 0, 0], ![0, 0, f, 0], ![0, 0, 0, 0]], fun a c => by
-    have := h.q1 a; have := h.q2 a; have := h.q1 c; have := h.q2 c
-    simp [h.add, Fin.sum_univ_four, fiT, sigmaMonomial, fiP, sigmaExponentTable, sigmaCoefficientMatrix, e]; grind⟩
+    have := h.q1 a; have := h.q1 c; simp [h.add, Fin.sum_univ_four, fiT, sigmaMonomial, fiP, sigmaExponentTable, sigmaCoefficientMatrix, e]; grind⟩
   have d3 : Sp 3 3 1 1 := ⟨![![f * τ, 0, 0, 0], ![0, f, 0, 0], ![0, 0, 0, 0], ![0, 0, 0, f]], fun a c => by
-    have := h.q1 a; have := h.q2 a; have := h.q1 c; have := h.q2 c
+    have := h.q2 a; have := h.q2 c
     simp [h.add, Fin.sum_univ_four, fiT, sigmaMonomial, fiP, sigmaExponentTable, sigmaCoefficientMatrix, e]; grind⟩
   obtain ⟨p, q, hp, hq, ⟨μ, hμ⟩, ν, hν⟩ : ∃ p q, s p 0 = 1 ∧ s q 0 = 1 ∧ Sp (fiP i j).2.2.1 (fiP i j).2.2.2 p q ∧
       Sp (sigmaExponentTable i j).2.2.1 (sigmaExponentTable i j).2.2.2 p q := by

@@ -142,8 +142,6 @@ theorem sd_mul {M M' : Matrix ι ι ℂ} (h : Rad (wt π) M) (h' : Rad (wt π) M
   · rw [mul_apply, Fintype.sum_eq_add i j (fun e => by rw [e] at q; omega), (rad_iff π).1 h i i le_rfl,
       (rad_iff π).1 h' j j le_rfl, one_apply_eq, one_apply_eq, one_mul, mul_one, add_comm]
     rintro l ⟨a, b⟩
-    have a' := mt (ps_inj π).1 a
-    have b' := mt (ps_inj π).1 b
     by_cases c : ps π l ≤ ps π i
     · rw [(rad_iff π).1 h i l c, one_apply_ne (Ne.symm a), zero_mul]
     · rw [(rad_iff π).1 h' l j (by omega), one_apply_ne b, mul_zero]
@@ -237,7 +235,6 @@ theorem sec : ∃ (C : ℝ) (d : ℕ), 0 ≤ C ∧ ∀ M : Matrix ι ι ℂ, Rad
   refine ⟨1 + C, d, by positivity, fun M hM => ?_⟩
   have SS : S * S = 1 := (hJS π).2
   have SH : Sᴴ = S := (hJS π).1
-  have EH : Eᴴ = E := by ext i j; by_cases e : i = j <;> simp [E, UpperHalfDiagonalIdempotent, diagonal_apply, e, Ne.symm, apply_ite]
   have EE : E * E = E := by simp only [E, UpperHalfDiagonalIdempotent, diagonal_mul_diagonal]; congr 1; funext i; split_ifs <;> simp
   have Le : ∀ i j, L M i j = if m < 2 * ps π i + 2 then M i j else (1 : Matrix ι ι ℂ) i j := fun i j => by
     simp only [L, Matrix.add_apply, Matrix.sub_apply, E, EL_mul_apply]
@@ -284,14 +281,12 @@ theorem sec : ∃ (C : ℝ) (d : ℕ), 0 ≤ C ∧ ∀ M : Matrix ι ι ℂ, Rad
   have mem : n M * S * (n M)ᴴ = S := by
     have : n0 M * S * (n0 M)ᴴ = Δ M + S := by simp [Δ]
     have h2 : Δ M * (S * Δ M) = 0 := by rw [← Matrix.mul_assoc, DSD]
-    have h3 : ∀ X : Matrix ι ι ℂ, Δ M * (S * (Δ M * X)) = 0 := fun X => by
-      rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, DSD, Matrix.zero_mul]
     calc _ = (1 + Δ M * S * ((-1 / 2 : ℂ) • 1)) * (n0 M * S * (n0 M)ᴴ) * (1 + Δ M * S * ((-1 / 2 : ℂ) • 1))ᴴ := by
           simp only [n, conjTranspose_mul (_ + _), Matrix.mul_assoc]
       _ = S := by
         rw [this]
         generalize Δ M = D at *
-        simp [Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc, SH, DH, cS, SS, h2, h3]; module
+        simp [Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc, SH, DH, cS, SS, h2]; module
   refine ⟨mkU (hJS π) _ mem, (mem_quasiSplitUnipotent π).2 (Rad.mul ((rad_iff π).2 fun i j l => ?_)
     ((radical_quasiSplit_adjoint π (rL.inv a1)).mul rL)), ?_, ?_⟩
   · have := position_opposite_add_position π j

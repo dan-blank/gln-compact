@@ -118,11 +118,9 @@ theorem summable_gaussian_lattice {l : ℝ} (hl : 0 < l) (α : Fin g → ℝ) :
     summable_pi_prod_of_nonneg (fun j n => Real.exp (-(l / 2 * ((n : ℝ) + α j) ^ 2)))
       (fun _ _ => (Real.exp_pos _).le) fun j => summable_gaussian_int (half_pos hl) (α j)
   refine (hbase.mul_left (1 + 2 / l)).of_nonneg_of_le (fun n => ?_) fun n => ?_
-  · have : 0 ≤ ∑ j, ((n j : ℝ) + α j) ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
-    positivity
+  · positivity
   · rw [← Real.exp_sum]
     set s := ∑ j, ((n j : ℝ) + α j) ^ 2 with hs
-    have hs0 : 0 ≤ s := Finset.sum_nonneg fun _ _ => sq_nonneg _
     have hsum : ∑ j, -(l / 2 * ((n j : ℝ) + α j) ^ 2) = -(l / 2 * s) := by
       rw [hs, Finset.mul_sum, ← Finset.sum_neg_distrib]
     rw [hsum]
@@ -303,7 +301,6 @@ theorem finite_latticeExponent_fibre {M : ℕ} (hM : 0 < M) (c : Characteristic 
   intro j
   have hdiag : latticeValue c n j * latticeValue c n j = B j := by
     simp [B, ← hn, latticeExponent, siegelWeight]
-  have ha0 : (0 : ℤ) ≤ ((c.1 j : ℕ) : ℤ) := by positivity
   have haM : ((c.1 j : ℕ) : ℤ) < M := by exact_mod_cast (c.1 j).isLt
   have hM1 : (1 : ℤ) ≤ M := by exact_mod_cast hM
   have hsq : n j * n j ≤ B j := by
@@ -456,7 +453,6 @@ theorem hasSum_thetaConstantDeriv {M : ℕ} (c : Characteristic g M) (p : Siegel
       refine Real.exp_le_exp.mpr ?_
       have hnorm : ‖t‖ * (2 * |latticeShift c n p.1.1 * latticeShift c n p.1.2|) ≤
           l / 2 * ∑ j, latticeShift c n j ^ 2 := by
-        have := norm_nonneg t
         nlinarith [abs_nonneg (latticeShift c n p.1.1 * latticeShift c n p.1.2)]
       nlinarith [Real.pi_pos]
     refine hexp.trans ?_
@@ -473,8 +469,6 @@ theorem hasSum_thetaConstantDeriv {M : ℕ} (c : Characteristic g M) (p : Siegel
     rw [thetaConstant_eq_tsum]
   rw [htheta] at hsum
   have h2 := hsum.div_const (2 * Real.pi * I)
-  have hpi : (2 * Real.pi * I : ℂ) ≠ 0 := by
-    simp [Real.pi_ne_zero, Complex.I_ne_zero]
   convert h2 using 1
   all_goals first
     | rfl

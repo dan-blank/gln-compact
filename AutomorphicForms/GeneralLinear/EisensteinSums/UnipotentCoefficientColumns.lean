@@ -11,7 +11,7 @@ section
 variable {R : Type} [CommRing R] {i l : ℕ}
 def nuA (a : GL (Fin i) R) : GL (Fin (i + l)) R := (wb i l)⁻¹ * bl a 1 * wb i l
 def eL (l : ℕ) {j : ℕ} (x : Fin j → R) : Fin (l + j) → R := fun r => if h : l ≤ r.val then x ⟨r.val - l, by omega⟩ else 0
-def eU (p : ℕ) (x : Fin p → R) : Blk (i + l) l → R := fun P => if h : P.1.2.val = p then x ⟨P.1.1.val, by have := P.2; omega⟩ else 0
+def eU (p : ℕ) (x : Fin p → R) : Blk (i + l) l → R := fun P => if h : P.1.2.val = p then x ⟨P.1.1.val, by omega⟩ else 0
 def lo (l : ℕ) {p : ℕ} (x : Fin p → R) : Fin p → R := fun r => if l ≤ r.val then x r else 0
 def sh {p : ℕ} (hp : p ≤ i + l) (X : Blk (i + l) l → R) (x : Fin p → R) : Fin p → R := fun r => ∑ s : Fin p, blk X (Fin.castLE hp r) (Fin.castLE hp s) * x s
 end

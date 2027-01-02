@@ -92,8 +92,6 @@ private theorem numbers_le {t l ε n k : ℝ} (ht : 100 ≤ t) (hε : 0 < ε) (h
     rw [e, div_le_iff₀ (by positivity)]
     have : n * (2 * k + 2) ≤ t * l := mul_le_mul hn hkl' (by linarith) ht0.le
     have ht1 : t ≤ t ^ 6 := le_self_pow₀ (by linarith) (by norm_num)
-    have hl1' : 1 ≤ l := by nlinarith
-    have htl : t ≤ ε * l := by linarith
     have hll : l ≤ l ^ 2 := by nlinarith
     nlinarith [mul_le_mul_of_nonneg_left hll (by positivity : (0 : ℝ) ≤ ε * l)]
   · have e : 2 * k * l⁻¹ ^ 3 = 2 * k / l ^ 3 := by field_simp

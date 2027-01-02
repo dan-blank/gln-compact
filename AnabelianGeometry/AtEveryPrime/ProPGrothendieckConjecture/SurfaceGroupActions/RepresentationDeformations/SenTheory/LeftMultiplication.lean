@@ -67,7 +67,6 @@ theorem lo_of_se_of_ti_of_lc_atEveryPrime (se : SenTheoryOnInertiaAtEveryPrime) 
   obtain ⟨Ξ, s', w⟩ := h _ _ (N * n) (fun v => finProdFinEquiv (m v.2, l v.1)) c3 fun t ⟨a, i⟩ ⟨a', j⟩ => ⟨norm_mul_mul_apply_le₂ zero_le_one (norm_kronecker_one_apply_le_one fun _ _ => (q _ _).2) (b _) (norm_kronecker_one_apply_le_one fun _ _ => (q _ _).1) _ _, fun g => by
     simp only [finProdFinEquiv, Equiv.coe_fn_mk, Fin.mk_lt_mk, not_lt] at g
     have g1 : ¬ m i < m j := fun g1 => by
-      have := (l a).2
       have : n * (m i + 1) ≤ n * m j := Nat.mul_le_mul_left _ g1
       rw [mul_add] at this
       omega

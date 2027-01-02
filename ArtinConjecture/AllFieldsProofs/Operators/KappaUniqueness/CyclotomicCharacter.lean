@@ -9,7 +9,6 @@ open ArtinAllFields.EF.Op ArtinSoluble.L
 variable {p : ℕ} [hp : Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K]
 
 theorem norm_quot {y : ℚ_[p]} (hy : y ≠ 0) : ‖y / (p : ℚ_[p]) ^ y.valuation‖ = 1 := by
-  have h0 : ((p : ℚ_[p]) ^ y.valuation) ≠ 0 := zpow_ne_zero _ (by exact_mod_cast hp.1.ne_zero)
   rw [norm_div, Padic.norm_eq_zpow_neg_valuation hy, norm_zpow, Padic.norm_p, inv_zpow', div_self]
   exact zpow_ne_zero _ (by have := hp.1.pos; positivity)
 

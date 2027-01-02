@@ -827,8 +827,6 @@ theorem gBnd_of_gCore_of_gPer (p : ℕ) [Fact p.Prime] (hc : GeneralCocycleCount
       _ ≤ _ := core
   have h2 := Nat.le_of_mul_le_mul_left h1 epos
   rw [Nat.mul_add, mul_one]
-  have h3 : Fintype.card κ ≤ Module.finrank E B1 + s := hκ ▸ hle
-  have h4 : Fintype.card ι * H.index = H.index * Fintype.card ι := mul_comm _ _
   linarith
 
 end PhiModuleTheory.X

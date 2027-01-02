@@ -76,7 +76,6 @@ lemma ηlo_bd : ∃ K : ℝ, 0 ≤ K ∧ ∀ (B : Base) (W : TowerWithFamilies B
     simp only [ηlo, ComplexSmoothTransition, η₀, ← Complex.ofReal_mul, ha, hb]
     ring_nf
   have ha0 : 0 ≤ a := by rw [ha, hlX]; positivity
-  have hb0 : 0 ≤ b := by rw [hb, hlX]; positivity
   have hab : a + b ≤ (2 * aa B + 4) * (W.N * W.𝓛 i) + 2 := by rw [ha, hb, hlX]; nlinarith
   have hs : tsupport (ηlo W i) ⊆ Icc (-a) b := by
     refine closure_minimal (fun ν hν => ?_) isClosed_Icc

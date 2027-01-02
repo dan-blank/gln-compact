@@ -39,7 +39,6 @@ lemma exists_sized {V : ℕ} (hP : P.Fits b r n) (hV : P.Size h w V) (hW : Whole
     ∃ P' : CountedTileSet, P'.Fits b (r + 4) n ∧ Whole P' ∧ (∀ t, P'.count t 2 = -1) ∧ P'.start 2 = V ∧
       ∀ x, P'.value h w x = P.value h w x := by
   have h1 : (1 : ℤ) ≤ 2 ^ r := one_le_pow₀ one_le_two
-  have h2 : (V : ℤ) ≤ 2 ^ r := by exact_mod_cast hr
   refine ⟨⟨P.toBox, fun t => push 0 0 (-1) 0 (P.count t), push 0 0 V 0 P.start⟩,
     ⟨(fits_mono hP (Nat.le_add_right r 4) le_rfl).good, hP.tight, hP.deg, hP.card, fun t => ?_, ?_,
       fun t => push_eq_zero (hP.count_zero t), push_eq_zero hP.start_zero⟩,

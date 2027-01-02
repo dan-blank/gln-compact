@@ -132,7 +132,6 @@ theorem a_tors {a : F.G →* Rˣ} {T : F.Lev} (has : T.Has a) (small : ∀ g, (a
 
 theorem tors_kill (h : Good X (X ⊔ S) x) (deep : S.IsDeep) (l1 : S.L1) (f1 : F.F1) {a : F.G →* Rˣ} (has : S.Has a) (small : ∀ g, (a g).1 - 1 ∈ maximalIdeal R) {e : ℤ}
     (loc : ∀ (v : B.PrimesAboveP F.K) g, a (B.loc F.K v.emb g) = padicIntHom p R ↑(fixingCyclotomicCharacter g ^ if v = u then e else 0)) {T : F.Lev} (dp : (X ⊔ S).DeepLE T) (c : T.LevelClassGroup) (o : IsOfFinOrder c) : T.desc a c = 1 := by
-  have hXS : ∀ w ∈ X, w ∈ S → w ∈ pPlaces p := fun w hx hs => (deep w hs).resolve_right fun d => d.1 (h.fixed w hx)
   let T₀ : F.Lev := ⟨T.set \ (X.set \ S.set), ⟨⟨fun g hg w hw => ⟨T.isLevel.stable g hg w hw.1, fun hx => hw.2
       ⟨inv_smul_smul g w ▸ X.isLevel.stable g⁻¹ (inv_mem hg) _ hx.1, fun hs => hx.2 (S.isLevel.stable g hg w hs)⟩⟩,
     T.isLevel.finite.subset (Set.image_mono Set.sdiff_subset)⟩,

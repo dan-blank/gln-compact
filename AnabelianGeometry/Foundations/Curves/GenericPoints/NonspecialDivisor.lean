@@ -75,9 +75,6 @@ theorem exists_points_finrank_sections_eq_one (hF : B.IsFunField ka K) {g : ℕ}
     rw [Fin.sum_univ_succ]
     show Module.finrank ka (B.LSp (Finsupp.single x 1 + D)) = 1
     push_cast at r1 r2
-    have h3 : (Module.finrank ka (B.LSp (KK - (Finsupp.single x 1 + D))) : ℤ) <
-        Module.finrank ka (B.LSp (KK - D)) := by exact_mod_cast hlt
-    have h4 : (1 : ℤ) ≤ Module.finrank ka (B.LSp (Finsupp.single x 1 + D)) := by exact_mod_cast hge
     have h5 : (Module.finrank ka (B.LSp (Finsupp.single x 1 + D)) : ℤ) = 1 := by linarith
     exact_mod_cast h5
 

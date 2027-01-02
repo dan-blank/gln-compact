@@ -30,10 +30,10 @@ theorem C0_zero (t : x.K) (M : Matrix (Fin (m + 1)) (Fin (m + 1)) x.K) (j : Fin 
 theorem mul_C0_cs (t : x.K) (M : Matrix (Fin (m + 1)) (Fin (m + 1)) x.K) (i : Fin (m + 1)) (j : Fin m) :
     (M * C0 (n := m + 1) t) i j.castSucc = M i j.succ := by
   rw [mul_apply, Finset.sum_eq_single j.succ]
-  · simp [C0, cm]; intro h; have := j.isLt; omega
+  · simp [C0, cm]; intro h; omega
   · intro k _ hk
     have h2 : k.val ≠ j.val + 1 := fun h => hk (Fin.ext (by simp; omega))
-    simp [C0, cm, h2]; intro h; have := j.isLt; omega
+    simp [C0, cm, h2]; intro h; omega
   · simp
 
 theorem mul_C0_last (t : x.K) (M : Matrix (Fin (m + 1)) (Fin (m + 1)) x.K) (i : Fin (m + 1)) :
@@ -47,7 +47,7 @@ theorem mul_C0_last (t : x.K) (M : Matrix (Fin (m + 1)) (Fin (m + 1)) x.K) (i : 
 def sh (v : UnipotentIndex (m + 1) → x.K) : UnipotentIndex (m + 1) → x.K := fun p =>
   if h : 0 < p.1.1.val then
     v ⟨(⟨p.1.1.val - 1, by omega⟩, ⟨p.1.2.val - 1, by omega⟩), by
-      have := Fin.lt_def.1 p.2; rw [Fin.lt_def]; simp only; omega⟩
+      rw [Fin.lt_def]; simp only; omega⟩
   else 0
 
 theorem C0_conj (t : x.K) (v : UnipotentIndex (m + 1) → x.K) (hv : ∀ p : UnipotentIndex (m + 1), p.1.2.val + 1 = m + 1 → v p = 0) :
@@ -90,7 +90,7 @@ theorem sum_sup (v : UnipotentIndex n → x.K) (i : Fin n) :
     · simp
   · rw [dif_neg h]
     refine Finset.sum_eq_zero fun j _ => ?_
-    rw [if_neg]; intro e; have := j.isLt; omega
+    rw [if_neg]; intro e; omega
 
 theorem unipotentCharacter_shift (D : Ms x) (v : UnipotentIndex (m + 1) → x.K) (hv : ∀ p : UnipotentIndex (m + 1), p.1.2.val + 1 = m + 1 → v p = 0) :
     psiN D (sh v) = psiN D v := by

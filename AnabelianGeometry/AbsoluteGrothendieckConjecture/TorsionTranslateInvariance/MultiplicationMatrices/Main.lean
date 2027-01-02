@@ -11,7 +11,6 @@ theorem mult_main (p : ℕ) [Fact p.Prime] : MultiplicationMatrixReduction p := 
   have hp := norm_natCast_prime_of_isometry hio
   have hom := generation_expConvergenceRadius_pos p
   have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  have hp0 : (0 : ℝ) < p := by linarith
   choose c hc using hS.1
   obtain ⟨π, hπ⟩ : ∃ π : Fin h → Fin n → Fin n, ∀ i b, π i b = c (Pi.single i 1 + ξ b) :=
     ⟨_, fun _ _ => rfl⟩
@@ -20,7 +19,6 @@ theorem mult_main (p : ℕ) [Fact p.Prime] : MultiplicationMatrixReduction p := 
   set K : ℝ := ∑ i, ‖β0 (Pi.single i 1)‖ with hKdef
   have hK : ∀ i, ‖β0 (Pi.single i 1)‖ ≤ K := fun i =>
     Finset.single_le_sum (f := fun j => ‖β0 (Pi.single j 1)‖) (fun j _ => norm_nonneg _) (Finset.mem_univ i)
-  have hK0 : 0 ≤ K := Finset.sum_nonneg fun j _ => norm_nonneg _
   obtain ⟨l, hl⟩ := exists_pow_lt_of_lt_one (show 0 < expConvergenceRadius p / p / (r * (K + 1)) by positivity)
     (inv_lt_one_of_one_lt₀ hp1)
   have hl' : ((p : ℝ)⁻¹) ^ l * (r * (K + 1)) ≤ expConvergenceRadius p / p :=

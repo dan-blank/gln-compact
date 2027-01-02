@@ -89,9 +89,7 @@ theorem kjMom_real {X : Type} [MeasurableSpace X] (P : Measure ℂ) [IsFiniteMea
     exact (hp _ (hIcc _ ((Complex.abs_re_le_norm z).trans hz))).le
   have e2 : ‖∫ x, ((p.eval (G₀ x) : ℝ) : ℂ) * d x ∂ρ - b‖ ≤ ε / M * ρ.real Set.univ := by
     have hi1 : Integrable (fun x => ((p.eval (G₀ x) : ℝ) : ℂ) * d x) ρ := by
-      have := hpoly p
       by_contra hn
-      rw [integral_undef hn] at this
       exact hn (Integrable.of_bound ((Complex.measurable_ofReal.comp ((Polynomial.continuous p).measurable.comp hG₀)).mul
         hd).aestronglyMeasurable (((isCompact_Icc (a := -R) (b := R)).exists_bound_of_continuousOn
           (Polynomial.continuous p).continuousOn).choose) (Eventually.of_forall fun x => by

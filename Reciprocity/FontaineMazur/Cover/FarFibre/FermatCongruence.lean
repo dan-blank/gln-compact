@@ -45,7 +45,6 @@ theorem IsPrecurve.induction_admissible (h : IsPrecurve V d S) {p : E.Sub → Pr
       refine inf _ _ _ ?_ (ih (b - r) (by rw [succ_nsmul] at hk; linarith)) (short (b - r) b (by simp))
       rw [← h.map_sup (div ..) (div ..)]
       refine h.anti (div ..) ((div ..).sup (div ..)) fun x => ?_
-      have := n.cast_nonneg (α := ℝ)
       simp only [cut, Pi.inf_apply, Pi.sup_apply, base_apply, indicator_apply, mem_Icc]
       grind
   refine closed.mem_of_tendsto (h.tendsto (l := atTop) (.of_forall fun n : ℕ => div n (-n) n) hD ?_) (.of_forall fun _ => all ..)

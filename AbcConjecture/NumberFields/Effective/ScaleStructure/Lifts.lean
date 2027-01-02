@@ -88,7 +88,6 @@ theorem liftHeight_le_sq {t J κ z c₀ x : ℝ} {b C : ℕ} (ht : 20 ≤ t) (hb
   have k2 := mul_le_mul_of_nonneg_right (sixteen_mul_pow_le ht hpb (b + 2) (by omega)) hJ0
   have k3 := sixteen_mul_pow_le ht hpb (2 * b + 14) (by omega)
   have hJJ : 4 * J ≤ J ^ 2 := by nlinarith
-  have hsq : J ^ 2 = J * J := sq J
   linarith
 
 theorem le_two_mul_pow_four_of_mul_le {c J : ℝ} (hJ : 0 < J) (h : c * (J⁻¹ ^ 2 * (1 / 2)) ≤ J ^ 2) : c ≤ 2 * J ^ 4 := by
@@ -132,7 +131,6 @@ theorem two_mul_pow_div_exp_le {J z : ℝ} {n p : ℕ} (hJ : 20 ≤ J) (ht : 11 
 theorem liftReduction_le {t J e : ℝ} {b : ℕ} (ht : 20 ≤ t) (hb : 20 ≤ b) (hpb : t ^ (10 * (b + 30)) ≤ J)
     (he0 : 0 ≤ e) (he : e ≤ J⁻¹ ^ 2) :
     2 * t ^ 2 * (2 + t ^ b * (2 * t⁻¹ ^ 5) + √(8 * t ^ (b + 5) * e)) ≤ 2 * t ^ 2 * (3 + 2 * t ^ (b - 5)) := by
-  have ht0 : 0 < t := by linarith
   have hb5 : t ^ b * (2 * t⁻¹ ^ 5) = 2 * t ^ (b - 5) := by
     have : t ^ b = t ^ (b - 5) * t ^ 5 := by rw [← pow_add, Nat.sub_add_cancel (by omega)]
     rw [this]

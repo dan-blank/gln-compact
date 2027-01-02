@@ -15,7 +15,6 @@ theorem exists_odd_denominator {N A B : Set F} (n : N.Finite) (a : A.Finite) (b 
   obtain ⟨σ, mem, big, g, w, small, -, k⟩ := exists_denominator (n.image ev) (a.image od) (b.image od)
     (by rintro _ ⟨s, -, rfl⟩ _ (⟨t, -, rfl⟩ | ⟨t, -, rfl⟩) <;> exact evenEmbedding_apart_oddEmbedding ..) l h p
   have := n.to_subtype
-  obtain ⟨γ, e⟩ := exists_move_on TestsBoundedBy.even n.countable
   obtain ⟨δ, eσ : od σ = _⟩ := exists_move_eq TestsBoundedBy.odd σ
   obtain ⟨j, x, y⟩ := (pi_apart.2 fun s : N => (k _ ⟨s, s.2, rfl⟩).1).exists_glue (g := g⁻¹) (h := δ) (pi_apart.2 fun s => by simpa [← eσ] using evenEmbedding_apart_oddEmbedding s.1 σ)
   refine ⟨σ, mem, by rwa [← excess_image_oddEmbedding a Set.finite_empty, Set.image_empty], j, j • w, by simpa, fun s i => ?_⟩

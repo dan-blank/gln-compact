@@ -43,10 +43,9 @@ theorem mapEnd_Val_le (h₁ : ∀ i, G.lt i ≤ Lo i) (h₂ : ∀ i, Lo i ≤ G.
     · exact .inl (elements_le_elements ((T.x₀.anti (by exact_mod_cast hi)).trans (hge H hH)) (hf i).1)
     rcases le_or_gt (T.R - i + d : ℤ) ((p ^ q : ℕ) * H + W) with hi' | hi'
     · refine .inr (.inl (elements_le_elements ((T.x'.anti ?_).trans (hLo H hH)) (hf i).2))
-      have : (1 - ((p ^ q : ℕ) * H + W) : ℤ) ≤ T.R - (2 * T.R + d - 1 - i : ℕ) := by have := i.2; omega
+      have : (1 - ((p ^ q : ℕ) * H + W) : ℤ) ≤ T.R - (2 * T.R + d - 1 - i : ℕ) := by omega
       exact_mod_cast this
-    · have : (d : ℤ) ≤ W := by exact_mod_cast hd
-      exact .inr (.inr (choose_eq_binomFn p hn (by linarith) (by linarith)))
+    · exact .inr (.inr (choose_eq_binomFn p hn (by linarith) (by linarith)))
   have := add_mem (elements_le_elements (le_sup_left (b := Bad G Lo N)) (hco (p ^ q * n))) (elements_le_elements le_sup_right bad)
   rwa [add_sub_cancel, hy] at this
 end Integer

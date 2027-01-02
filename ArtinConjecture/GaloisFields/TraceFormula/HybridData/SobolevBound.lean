@@ -39,7 +39,6 @@ theorem sig_sig {n r a : ℕ} (h : 2 * r ≤ n) (ha : a < n) : sig n r (sig n r 
 
 theorem blockSwapMatrix_apply₂ {K : Type} [Field K] {n r : ℕ} (h : 2 * r ≤ n) (i j : Fin n) :
     (blockSwapMatrix n r : Matrix (Fin n) (Fin n) K) i j = if j.val = sig n r i.val then 1 else 0 := by
-  have hi := i.isLt; have hj := j.isLt
   unfold blockSwapMatrix sig
   simp only [Matrix.of_apply, Fin.ext_iff]
   split_ifs <;> first | rfl | (exfalso; omega)

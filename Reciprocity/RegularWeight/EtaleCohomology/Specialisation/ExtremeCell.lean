@@ -341,7 +341,6 @@ theorem unit_iff (ν : TraitValuation O) [IsDomain O] (a : O) (ha : a ≠ 0) : I
     have := ν.mul 1 1 one_ne_zero one_ne_zero
     rw [mul_one] at this
     linarith
-  have h0 := (ν.dvd 1 a one_ne_zero ha).1 (one_dvd a)
   rw [isUnit_iff_dvd_one, ν.dvd a 1 ha one_ne_zero]
   constructor <;> intro h <;> linarith
 

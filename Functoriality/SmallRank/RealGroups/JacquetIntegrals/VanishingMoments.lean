@@ -93,12 +93,12 @@ theorem norm_Ek_le_rpow_sub_half {k : ℕ} (hk : 0 < k) (t : ℝ) : ‖ExpTaylor
 
 def wt (k : ℕ) (x : ℝ) : ℝ := ((1 + |x|) ^ (k + 1))⁻¹
 def DecayWeightThreeHalves (x : ℝ) : ℝ := (1 + ‖x‖) ^ (-(3 / 2 : ℝ))
-theorem wt_pos (k : ℕ) (x : ℝ) : 0 < wt k x := by have := abs_nonneg x; unfold wt; positivity
+theorem wt_pos (k : ℕ) (x : ℝ) : 0 < wt k x := by unfold wt; positivity
 theorem wt_le_one (k : ℕ) (x : ℝ) : wt k x ≤ 1 := by
   have := abs_nonneg x
   exact inv_le_one_of_one_le₀ (one_le_pow₀ (by linarith))
 theorem integrable_Vw : Integrable DecayWeightThreeHalves := integrable_one_add_norm (by simp; norm_num)
-theorem zero_lt_Vw (x : ℝ) : 0 < DecayWeightThreeHalves x := by have := norm_nonneg x; unfold DecayWeightThreeHalves; positivity
+theorem zero_lt_Vw (x : ℝ) : 0 < DecayWeightThreeHalves x := by unfold DecayWeightThreeHalves; positivity
 theorem wt_mul_abs_pow_le_decayWeightThreeHalves {k : ℕ} (hk : 0 < k) {j : ℕ} (hj : j < k) (x : ℝ) : wt k x * |x| ^ j ≤ DecayWeightThreeHalves x := by
   have a := abs_nonneg x
   have b : (1 : ℝ) ≤ 1 + |x| := by linarith
@@ -176,7 +176,6 @@ theorem fac_cont (κ : S → ℕ) (s : S → ℝ) (T : Finset S) (p : S) : Conti
   · fun_prop
 theorem fac_le {κ : S → ℕ} (hκ : ∀ p, 0 < κ p) (s : S → ℝ) (T : Finset S) (p : S) (x : ℝ) :
     wt (κ p) x * ‖fac κ s T p x‖ ≤ (if p ∈ T then 4 * |s p| ^ ((κ p : ℝ) - 1 / 2) else 1) * DecayWeightThreeHalves x := by
-  have v := zero_lt_Vw x
   have w := wt_pos (κ p) x
   unfold fac
   split_ifs
@@ -375,7 +374,6 @@ theorem blockStart_nextIndex₂ (h : HasDisjointPairBlocks k) {i : Fin n} (hi : 
   have P : ∃ j : Fin n, j.val + 1 = (nx i).val ∧ 0 < k j := bot_nx_of_pos h hi
   unfold ArchimedeanWhittakerTheory.R.st
   rw [dif_pos P]
-  have := P.choose_spec.1
   have e := nx_val_eq_succ h hi
   exact Fin.ext (by omega)
 theorem st_not {a : Fin n} (ha : ¬ bot k a) : ArchimedeanWhittakerTheory.R.st k a = a := by
@@ -553,8 +551,6 @@ theorem sU_Yv_apply_eq_ite (h : HasDisjointPairBlocks k) {v : Fin n → ℝ} (hv
       have e1 := nx_val_eq_succ h t
       have e2 : ((nx c.rev).rev).val = n - ((nx c.rev).val + 1) := Fin.val_rev _
       have e3 : c.rev.val = n - (c.val + 1) := Fin.val_rev _
-      have a1 := (nx c.rev).2
-      have a2 := c.2
       rw [e]
       omega
     · rfl
@@ -675,7 +671,6 @@ theorem pe_succ_or_pred_or_fixed (h : HasDisjointPairBlocks k) (x : Fin n) : (0 
       rw [e]; nth_rw 2 [← q]; rw [nx_val_eq_succ h p]
     · exact .inr (.inr ⟨t, b, pe_eq_self_of_not_pos_of_not_bot t b⟩)
 theorem pe_lt_pe_or_swapped_of_lt (h : HasDisjointPairBlocks k) {a c : Fin n} (q : c < a) : pe k c < pe k a ∨ ∃ i, 0 < k i ∧ pe k a = i ∧ pe k c = nx i := by
-  have q' := Fin.lt_def.1 q
   have ne : (pe k a).val ≠ (pe k c).val := fun e => q.ne ((pe_involutive h).injective (Fin.ext e)).symm
   by_cases z : (pe k c).val < (pe k a).val
   · exact .inl (Fin.lt_def.2 z)

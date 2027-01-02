@@ -132,7 +132,6 @@ private lemma differentiableAt_tsum_complexWeierstrassSummand (v : V) (hv : ¬ P
   set M := max |v 0 / 2| |(v 1 - 1) / 2| with hM
   have hM0 : 0 ≤ M := le_trans (abs_nonneg _) (le_max_left _ _)
   set ε := δ / (2 * M + 1) with hε
-  have hε0 : 0 < ε := by positivity
   have hε1 : ε ≤ 1 := (div_le_self hδ.le (by linarith)).trans (by linarith)
   set Am := 2 * (M * (‖z0‖ + ρ) + M) with hAm
   have hlb : ∀ z ∈ Metric.ball z0 ρ, ∀ x0 x1 : ℝ,
@@ -222,7 +221,6 @@ private lemma differentiableAt_tsum_complexWeierstrassSummand (v : V) (hv : ¬ P
       have h := hPδ z hz 0
       exact one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ (by positivity) h 2)
     · rw [if_neg hl, add_zero]
-      have hl0 : 0 < ‖l‖ := norm_pos_iff.mpr hl
       have hs0 : 0 < 2 * κ * ε * ‖l‖ := by positivity
       have h := norm_one_div_sq_sub_le _ _ _ hs0 (hPε z hz l) (hQε z hz l)
       refine le_trans h ?_
@@ -242,7 +240,7 @@ private lemma differentiableAt_tsum_complexWeierstrassSummand (v : V) (hv : ¬ P
           funext w; simp [hl]
         rw [e]; exact differentiableAt_const _
       · have hW0 : 2 * (z * (l 0 : ℂ) + l 1) ≠ 0 :=
-          norm_pos_iff.mp (lt_of_lt_of_le (by have := norm_pos_iff.mpr hl; positivity) (hQε z hz l))
+          norm_pos_iff.mp (lt_of_lt_of_le (by positivity) (hQε z hz l))
         exact (differentiableAt_const _).div
           ((by fun_prop : DifferentiableAt ℂ (fun z : ℂ => 2 * (z * (l 0 : ℂ) + l 1)) z).pow 2)
           (pow_ne_zero 2 hW0)

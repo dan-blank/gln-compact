@@ -120,7 +120,6 @@ theorem exists_kappa {A : Arith} {G : Type} [Group G] (π : G →* GG Name) {N :
     rw [abs_le]; constructor <;> omega
   · simp only [Finset.sum_const, Finset.card_univ, card_pi, card_fin, Finset.prod_const, nsmul_eq_mul]
     push_cast
-    have hp : (0 : ℝ) < (2 * R + 1) ^ n := by positivity
     rw [← mul_div_assoc, div_le_iff₀ (by positivity), pow_succ]
     have : 0 ≤ (2 * R + 1 : ℝ) ^ n * (n * δ) := by positivity
     nlinarith

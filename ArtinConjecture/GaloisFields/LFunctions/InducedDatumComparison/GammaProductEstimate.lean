@@ -59,7 +59,6 @@ theorem core {r : ℕ} (Tw : Tower k) (Sig : Finset (RamanujanSelberg.Pl k)) (da
   classical
   set N := Tw.N with hNdef
   set Z := Z2 Tw with hZdef
-  have hZ0 : 0 ≤ Z := Z2_nn Tw
   have hϑB : ∀ ι, 0 < (c ι).ϑB := by
     obtain ⟨e, -, t, t', -, -, -, -, hG, -⟩ := hgood 0
     intro ι
@@ -84,7 +83,6 @@ theorem core {r : ℕ} (Tw : Tower k) (Sig : Finset (RamanujanSelberg.Pl k)) (da
     (2 : ℝ) ^ (-(c ι).ϑB / 2) with hBρ
   have hBρ0 : ∀ ι, 0 ≤ Bρ ι := fun ι => by
     have := rho_lt (hϑB ι)
-    have h0 : 0 < (2 : ℝ) ^ (-(c ι).ϑB / 2) := by positivity
     have : 0 < 1 - (2 : ℝ) ^ (-(c ι).ϑB / 2) := by linarith
     positivity
   set d : ℝ := (Module.finrank ℤ (𝓞 k) : ℝ) with hddef

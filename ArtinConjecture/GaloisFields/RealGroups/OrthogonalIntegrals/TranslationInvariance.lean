@@ -52,7 +52,6 @@ def MM (u : M N → ℝ) : ℝ≥0∞ := ∫⁻ x, ff u (toM x) * ph (toM x) * E
 theorem orthogonal_integral_translate_identity {u : M N → ℝ} (hu : ContinuousOn u InvertibleRealMatrices) (he : Eqv u) (r : M N) (hr : r.det ≠ 0) :
     H (1 : M N) * AA u r = U (1 : M N) * MM u := by
   have hur : IsUnit r.det := isUnit_iff_ne_zero.2 hr
-  have hs : r⁻¹.det ≠ 0 := by simpa [Matrix.det_nonsing_inv] using hr
   have hrN : 0 < |r.det| ^ N := pow_pos (abs_pos.2 hr) _
   let Fn : V N → (P N → ℝ) → ℝ≥0∞ := fun x p =>
     ff u (toT p * toM x) * ph (toT p * toM x * r⁻¹) * ph (toM x) * ENNReal.ofReal (wt (toT p))

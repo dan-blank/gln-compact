@@ -270,7 +270,6 @@ theorem jet_eigenvector_generation {dd ee : ℕ} (act : OpenInertiaAction p (dd 
     refine (AbsoluteGrothendieck.SenDataFromTilt.J.norm_mulVec_le_sum_norm_mul₂ Δm _ _ hb i).trans ?_
     rw [← hK]
     calc K * (C' * δ) ≤ (K + 1) * (C' + 1) * δ := by
-          have h1 : K * C' ≤ (K + 1) * (C' + 1) := by nlinarith
           nlinarith
       _ = ε := by rw [hδ]; field_simp
   refine ⟨κ, inferInstance, a, hli', ?_, hspan'⟩

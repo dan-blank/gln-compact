@@ -143,7 +143,6 @@ theorem ratio {g : x.W} (hg : g ∈ Ine x) {z w : x.Kb} (hz : z ≠ 0) (hw : w �
   have hnu : nK x u = 1 := by rw [hu, closure_norm_div hz, hn, div_self (closure_norm_pos hz).ne']
   have hwz : w = u * z := by rw [hu, div_mul_cancel₀ _ hz]
   have hgz : g.1.1 z ≠ 0 := by simpa using hz
-  have hgu : g.1.1 u ≠ 0 := by simpa using hu0
   have e1 : (g.1.1 w / w) / (g.1.1 z / z) - 1 = (g.1.1 u - u) / u := by
     rw [hwz, map_mul]
     field_simp

@@ -57,7 +57,6 @@ theorem exists_triangular_rootedSubst (K : ℕ) {γ : Matrix (Fin 2) (Fin 2) ℝ
     (gram : γᵀ * γ = !![1, t; t, 1 + t ^ 2]) (len : (2 : ℝ) ^ (h * 2) = 1 + t ^ 2) :
     ∃ R : Matrix (Fin (K + 1)) (Fin (K + 1)) ℝ, rootedSubst K γ * (rootedSubst K γ)ᵀ = R * Rᵀ ∧
       (∀ j k, j < k → R j k = 0) ∧ ∀ k, R k k = 2 ^ (h * (K - 2 * k.1)) * √(K.choose k.1) := by
-  have pos : (0 : ℝ) < 2 ^ h := by positivity
   rw [Real.rpow_mul zero_le_two, Real.rpow_two] at len
   refine ⟨rootedSubst K !![(2 ^ h)⁻¹, 0; t / 2 ^ h, 2 ^ h], rootedSubst_gram ?_,
     fun j k lt => by rw [rootedSubst_lower _ _ _ lt.le, if_neg lt.ne], fun k => ?_⟩

@@ -81,7 +81,6 @@ theorem local_pair (hfm : ArchimedeanWhittakerIntegrals.MatrixSchwartzFourierInv
       rw [mL, (e₀ s h).1, (eI s h).1]; ring
     · have h : σ < (1 - s).re := by
         have := le_abs_self σ
-        have := abs_nonneg σ
         simp only [Complex.sub_re, Complex.one_re]; linarith
       have q₁ := (e₁ _ h).2
       have q := (eI _ h).2

@@ -977,7 +977,6 @@ theorem gc_fin (hp : (m + 1).Prime) (hd : Module.finrank F L = m + 1) (hσ : ord
   rw [hLHS, hRHS, Finset.mul_sum]
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [(hL p).2.2, ← (hF p).2, hvol p]
-  have h1 : ((m : ℝ) + 1) ≠ 0 := by positivity
   push_cast; field_simp
 end UnitaryWhittaker.M.QuadraticAdelicEmbedding
 end

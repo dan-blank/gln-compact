@@ -121,7 +121,6 @@ include X hk hκ in
 theorem integrable_Hq (hv : d.Valid) (hl : d.LoneTrue l) (x : ℝ) (hx : x = -c.y ∨ x = 4 * W.ι i) :
     Integrable (FlippedLineIntegrand e₂ l W c i e₁ M a₀ med lg d κ x) ((volume : Measure ℝ).prod (mu W c i d κ)) := by
   have := X.sm.ι0; have := X.sm.ιy
-  have hy : 0 < c.y := by linarith
   have hx1 : -c.y ≤ x := by rcases hx with e | e <;> linarith
   have hx2 : x ≤ 4 * W.ι i := by rcases hx with e | e <;> linarith
   obtain ⟨C, hC0, hC⟩ := norm_cpow_mul_num_le_and_norm_factor_le e₂ X hk

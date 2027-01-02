@@ -18,7 +18,6 @@ theorem normedFieldExpSeries_sub_one_le {lam : Fin S.g → Cp} {θ : ℝ} (hθ0 
     (hlam : ∀ i, ‖lam i‖ * S.rad i ≤ θ * expConvergenceRadius p) :
     S.gauss (S.expLin lam - 1) ≤ θ := by
   classical
-  have hom := componentDecomposition_lemma1 (p := p)
   refine AbsoluteGrothendieck.PadicPeriodAnalysis.TateGaussNorm.polyradiusGaussNorm_le_of_forall_le hθ0 fun J => ?_
   by_cases hJ : J = 0
   · subst hJ

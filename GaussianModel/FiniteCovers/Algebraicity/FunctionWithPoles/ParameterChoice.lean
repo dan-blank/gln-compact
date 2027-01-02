@@ -75,7 +75,7 @@ theorem Orders.exists_ready (h : Orders L κ x z y) (E : L.Efficient T) (D₀ : 
         ∀ t ∈ Icc 0 (L.P * x ^ 2), ∃ η ≤ (x ^ 15)⁻¹, ∃ φ, D.Rigid T ha t (x ^ 7) η φ := by
   have px := h.large.pos; have pz := h.large_z.pos; have py := h.large_y.pos
   have x₁ := h.large.one_le; have z₁ := h.large_z.one_le; have y₁ := h.large_y.one_le
-  have pℓ := L.ℓ_pos; have pc := D₀.card_pos
+  have pc := D₀.card_pos
   obtain ⟨J, pJ, J₁, J₂⟩ := exists_nat (one_le_pow₀ z₁ : 1 ≤ z ^ 17)
   obtain ⟨D, Z, eQ, ep, le, ready⟩ := Poles.exists_ready T E D₀ (a₀ := x ^ 2) (Δ₀ := z ^ 72 / y ^ 2) (Δ₁ := z ^ 72 / y) (e := z⁻¹ ^ 2)
     (one_le_pow₀ x₁) (by have := h.x_le 200 (n := 4); push_cast at this; linarith [h.P_eq, le_self_pow₀ z₁ (n := 24) (by simp)])
@@ -128,8 +128,7 @@ theorem exists_chosen (seesaw : T.HasSeesaw) (E : L.Efficient T) {S : Set I.P} {
   obtain ⟨x, z, y, h⟩ := exists_orders L κ
   have px := h.large.pos; have pz := h.large_z.pos; have py := h.large_y.pos
   have x₂ := h.large.ofNat_le 2; have z₁ := h.large_z.one_le; have y₁ := h.large_y.one_le
-  have pℓ := L.ℓ_pos; have pn := X.card_pos I
-  obtain ⟨n, pos, n₁, n₂⟩ := exists_nat (a := y ^ 2 / z ^ 58)
+  have pℓ := L.ℓ_pos; obtain ⟨n, pos, n₁, n₂⟩ := exists_nat (a := y ^ 2 / z ^ 58)
     (by have := h.z_le 1 (n := 58); push_cast at this; field_simp; linear_combination this + y * y₁)
   have many := PrimeSet.not_isSparsePrimeSet_window ((div_lt_one L.P_pos).1 L.slight_logU_div.lt_one).le
   obtain ⟨Q, few, rfl, mem⟩ := PrimeSet.exists_subset _ many
@@ -156,7 +155,6 @@ theorem exists_chosen (seesaw : T.HasSeesaw) (E : L.Efficient T) {S : Set I.P} {
             gcongr; exact pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ z₁)
         _ < y ^ 2 / z ^ 58 * (L.P ^ 3 / x ^ 2 / 2) := by rw [h.P_eq]; field_simp; linarith
         _ ≤ _ := mul_le_mul n₁ (by linarith) (by linarith) D.card_pos.le)
-  have x₆ := one_le_pow₀ h.large.one_le (n := 6)
   have step {a} (ha : 0 < a) (k : a ∈ Icc 1 (x ^ 2)) : D.step a ≤ (x ^ 2)⁻¹ :=
     (ready ha k).1.le.trans (inv_anti₀ (by positivity) (by simpa using h.x_le 1 (n := 2)))
   have one : (1 : I.K) ∈ Icc 1 (x ^ 2) := ⟨le_rfl, by nlinarith⟩

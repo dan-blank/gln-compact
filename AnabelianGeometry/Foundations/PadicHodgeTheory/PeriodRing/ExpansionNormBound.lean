@@ -45,17 +45,6 @@ theorem norm_le_uniformizer_pow_of_expansion {te : O →* D.A} {θ : R →+* ℂ
     rw [Finset.sum_eq_sum_Ico_succ_bot hjN] at hFe
     set Rest := ∑ s ∈ Finset.Ico (j + 1) N, D.al ϖ ^ s * P s with hRest
     have hRn : ‖Rest‖ ≤ ‖(ϖ : ℂ_[l])‖ ^ (j + 1) := hsumle (j + 1) P hP
-    have hFn : ‖F‖ ≤ ‖(ϖ : ℂ_[l])‖ ^ j := by
-      rw [hFe]
-      refine (IsUltrametricDist.isNonarchimedean_norm _ _).trans (max_le ?_ (hy.trans (hmono _ _ hjN.le)))
-      refine (IsUltrametricDist.isNonarchimedean_norm _ _).trans (max_le (norm_uniformizer_pow_mul_le D X hXi (hP j) j) ?_)
-      exact hRn.trans (hmono _ _ (Nat.le_succ j))
-    have hXw : ‖X ^ E * w‖ ≤ ‖(ϖ : ℂ_[l])‖ ^ j := by
-      have e : X ^ E * w = F + (-(F - X ^ E * w)) := by ring
-      rw [e]
-      refine (IsUltrametricDist.isNonarchimedean_norm _ _).trans (max_le hFn ?_)
-      show ‖-(F - X ^ E * w)‖ ≤ _
-      rw [norm_neg]; exact hF.trans (hmono _ _ hjN.le)
     have hpj0 : ϖ ^ j ≠ 0 := pow_ne_zero _ hϖ
     set w' := D.al (ϖ ^ j)⁻¹ * w with hw'def
     have hw' : w = D.al ϖ ^ j * w' := by

@@ -173,7 +173,6 @@ theorem nrm_pi_lt (n : ℕ) : nrm (rt n (epsF p) - 1) < 1 := by
   rw [tiltNorm_root_eps_sub_one]
   have := one_lt_p (p := p)
   refine Real.rpow_lt_one q_pos.le q_lt_one ?_
-  have : (0 : ℝ) < p - 1 := by linarith
   positivity
 
 theorem exists_dvd_pow {u : Flat p} (ne : u ≠ 0) : ∃ m, u ∣ (rt 2 (epsF p) - 1) ^ m := by

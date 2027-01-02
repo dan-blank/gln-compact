@@ -83,8 +83,7 @@ theorem tendsto_augmentation_koszul_zero (hr : hasStandardGridForm rh s q π) {n
       (fun J' hJ' => rootsOfUnity_of_forall_isLevelTorsionPoint _ fun z hz => ?_) J hJ).trans (le_of_eq ?_)
     · rw [← Finset.compl_eq_univ_sdiff, ← hv J' (by omega) k z hz]
       exact Finset.sum_congr rfl fun i _ => by rw [hr.2]
-    · have : (p : ℝ) ≠ 0 := by positivity
-      simp only [add_mul, pow_add, inv_pow, one_mul]; field_simp
+    · simp only [add_mul, pow_add, inv_pow, one_mul]; field_simp
   refine squeeze_zero_norm key ?_
   simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) (inv_lt_one_of_one_lt₀ hp)).const_mul B
 

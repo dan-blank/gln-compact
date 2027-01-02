@@ -301,8 +301,7 @@ theorem decayReductionCuspStep_of_deepCuspPrimitive : DeepCuspPrimitive → Deca
       by_cases hz : ζ (γ * v) = 0
       · rw [hz, norm_zero]
         exact ⟨by positivity, fun j' => by positivity⟩
-      · have norms_le_uniformBound := hζs _ hz
-        have hpos : 0 < C.b j₀ (γ * v) := by linarith
+      · have hpos : 0 < C.b j₀ (γ * v) := by linarith
         have h1 : ‖η₀ (γ * v)‖ ≤ |B| := by
           refine (hB (γ * v) hpos).1.trans ((mul_le_mul_of_nonneg_right (le_abs_self B) (Real.exp_pos _).le).trans ?_)
           exact mul_le_of_le_one_right hB' (Real.exp_le_one_iff.2 (by nlinarith))
@@ -364,7 +363,6 @@ theorem decayReductionCuspStep_of_deepCuspPrimitive : DeepCuspPrimitive → Deca
   · rintro j hj x ⟨γ, hγ, hb⟩
     rw [← hFβ₁.1.inv γ hγ x]
     generalize γ * x = y at hb ⊢
-    have hT₂0 : 0 < T₂ := by rw [hT₂]; linarith
     have hb1 : T + Cl < C.b j y := (le_max_left _ _).trans_lt hb
     have hb2 : TE + 1 < C.b j y := ((le_max_left _ _).trans (le_max_right _ _)).trans_lt hb
     have hb3 : T₂ + Cl + 1 < C.b j y := ((le_max_right _ _).trans (le_max_right _ _)).trans_lt hb

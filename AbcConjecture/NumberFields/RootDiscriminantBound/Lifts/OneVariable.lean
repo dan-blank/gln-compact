@@ -23,7 +23,6 @@ private theorem obj_of_le {R : ℕ} {D D' : ℝ} {y : A.M.F} (h : A.Obj R D y) (
 private theorem steps_err_le {q u l c : ℝ} (hq : 1 ≤ q) (hu : q ^ 100 ≤ u) (hl : 0 ≤ l)
     (hc : c ≤ u) : c * (l / u ^ 5) ≤ l / q ^ 90 := by
   have hu1 : 1 ≤ u := (one_le_pow₀ hq).trans hu
-  have hu0 : 0 < u := one_pos.trans_le hu1
   have hqu : q ^ 90 ≤ u ^ 4 :=
     ((pow_le_pow_right₀ hq (by norm_num)).trans hu).trans (le_self_pow₀ hu1 (by norm_num))
   calc c * (l / u ^ 5) ≤ u * (l / u ^ 5) := mul_le_mul_of_nonneg_right hc (by positivity)
@@ -90,7 +89,6 @@ private theorem descent_height_le {q u v l J κ c X a z : ℝ} (hq : 100 ≤ q) 
     (hκ : κ ≤ 2 / 5 * l ^ 2) (ha0 : 0 ≤ a) (ha : a ≤ q) (hX : X * q ^ 95 ≤ 3 * J) :
     κ * (a * (z + X)) + c * (l ^ 2 * (v * J) / u) + c * (l ^ 2 * (v * J) / u ^ 3) ≤
       a * κ * z + l / q ^ 90 * l * J := by
-  have hq0 : 0 < q := by linarith
   have hu0 : 0 < u := by linarith
   have hw : 0 ≤ l ^ 2 * J := by positivity
   have hXb : X ≤ 3 * J / q ^ 95 := by rw [le_div_iff₀ (by positivity)]; exact hX
@@ -119,7 +117,6 @@ private theorem descent_height_le {q u v l J κ c X a z : ℝ} (hq : 100 ≤ q) 
 private theorem one_step_le {q u v l J a : ℝ} (hq : 1 ≤ q) (hu : 1 ≤ u) (hv : v * q ^ 95 ≤ u)
     (hv0 : 0 ≤ v) (hJ : 0 ≤ J) (ha : 0 ≤ a) :
     0 + ((1 : ℕ) : ℝ) * (l ^ 2 * (v * J) / u ^ 3) ≤ a + l / q ^ 90 * l * J := by
-  have hq0 : 0 < q := by linarith
   have hu0 : 0 < u := by linarith
   have hw : 0 ≤ l ^ 2 * J := by positivity
   have h1 : l ^ 2 * (v * J) / u ^ 3 ≤ l ^ 2 * (v * J) / u :=

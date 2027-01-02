@@ -483,14 +483,6 @@ theorem iso_of {Y Y' : Submodule ℂ (Γ → ℂ)} {hY : ∀ g : LevelHeckeFunct
     apply Subtype.ext; apply underlyingFunction_injective K ι
     change c • (x : Γ → ℂ) = un (algebraMap L (RR K L) (ι.symm c) • (to1 x : Big K ι))
     rw [big_alg, RingEquiv.apply_symm_apply]; rfl
-  have sm2 : ∀ (c : ℂ) x, to2 (c • x) = algebraMap L (RR K L) (ι.symm c) • to2 x := fun c x => by
-    apply Subtype.ext; apply underlyingFunction_injective K ι
-    change c • (x : Γ → ℂ) = un (algebraMap L (RR K L) (ι.symm c) • (to2 x : Big K ι))
-    rw [big_alg, RingEquiv.apply_symm_apply]; rfl
-  have fs1 : ∀ (c : ℂ) y, fr1 (algebraMap L (RR K L) (ι.symm c) • y) = c • fr1 y := fun c y => by
-    apply Subtype.ext
-    change un (algebraMap L (RR K L) (ι.symm c) • (y : Big K ι)) = c • un (y : Big K ι)
-    rw [big_alg, RingEquiv.apply_symm_apply]
   have fs2 : ∀ (c : ℂ) y, fr2 (algebraMap L (RR K L) (ι.symm c) • y) = c • fr2 y := fun c y => by
     apply Subtype.ext
     change un (algebraMap L (RR K L) (ι.symm c) • (y : Big K ι)) = c • un (y : Big K ι)

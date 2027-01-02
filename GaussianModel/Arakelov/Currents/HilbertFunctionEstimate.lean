@@ -12,7 +12,6 @@ variable {σ ι A κ : Type} [Fintype σ] [Fintype ι] [Fintype κ] [DecidableEq
 theorem eq_lagrange {f : ℚ → ℝ} {K a : ℕ} (l : K ≤ a) (h : ∀ q : ℕ, ∀ s ∈ Set.Icc (0 : ℚ) a, (fwdDiff (q : ℚ)⁻¹)^[K + 1] f s = 0) {t : ℚ} (m : t ∈ Set.Icc (0 : ℚ) a) :
     f t = ∑ j ∈ range (K + 1), f j * (Lagrange.basis (range (K + 1)) Nat.cast j).eval (t : ℝ) := by
   lift t to ℚ≥0 using m.1
-  have q := t.den_pos
   obtain ⟨P, deg, val⟩ : ∃ P : Polynomial ℝ, P.natDegree ≤ K ∧ ∀ n ∈ range (K + 1), P.eval (n : ℝ) = f (n / t.den) :=
     ⟨_, Polynomial.natDegree_le_of_degree_le ((Lagrange.degree_interpolate_le _ Nat.cast_injective.injOn).trans (by simp)),
       fun _ => Lagrange.eval_interpolate_at_node (fun n : ℕ => f (n / t.den)) Nat.cast_injective.injOn⟩

@@ -36,7 +36,6 @@ theorem exists_adjoin_eq_on_finset (h : IsSimpleUnderOperators V 𝒪) (f : X �
   let V' : Submodule A X :=
     { carrier := V, add_mem' := V.add_mem, zero_mem' := V.zero_mem,
       smul_mem' := fun a x hx => stabAdj hst a.1 a.2 x hx }
-  have hV' : ∀ x, x ∈ V' ↔ x ∈ V := fun x => Iff.rfl
   have hsimple : IsSimpleModule A V' := by
     refine (isSimpleModule_iff A V').2 { exists_pair_ne := ?_, eq_bot_or_eq_top := ?_ }
     · obtain ⟨x, hx, h0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne

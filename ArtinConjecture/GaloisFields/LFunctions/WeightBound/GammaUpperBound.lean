@@ -38,7 +38,6 @@ theorem factor_lower (θ : ℝ) (hθ : 0 < θ) (hθ1 : θ ≤ 1 / 2) (L : ℕ) (
   have hz0 : 0 ≤ ‖gammaNumeratorArgument s x‖ := norm_nonneg _
   have hL : (0 : ℝ) ≤ L := Nat.cast_nonneg L
   have e1 : |(x.2.1 : ℝ)| ≤ (4 * L + 4) * (1 + ‖gammaNumeratorArgument s x‖) - 1 := by
-    have : |2 * (x.1 : ℝ) + x.2.1| ≤ 2 * ‖gammaNumeratorArgument s x‖ := by linarith
     nlinarith
   have e2 : ‖s + x.2.2‖ ≤ (4 * L + 4) * (1 + ‖gammaNumeratorArgument s x‖) - 1 := by nlinarith
   have := max_le e1 e2

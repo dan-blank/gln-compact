@@ -75,7 +75,6 @@ theorem stDim : StDim := by
   obtain ⟨L₀, hL₀⟩ := (hK'.prod hK).bddAbove_image (c1.div c2 fun z hz => (hpos _ (hKB hz.2)).ne')
   obtain ⟨L, hL1, hL⟩ : ∃ L : ℝ, 1 ≤ L ∧ ∀ x ∈ cthickening δ K, ∀ x' ∈ K, ν x / ν x' ≤ L :=
     ⟨max 1 L₀, le_max_left _ _, fun x hx x' hx' => (hL₀ ⟨(x, x'), ⟨hx, hx'⟩, rfl⟩).trans (le_max_right _ _)⟩
-  have hL0 : 0 < L := by linarith
   obtain ⟨t, htK, ht, hcov⟩ := hK.finite_cover_balls (e := δ / (2 * L)) (by positivity)
   have := ht.fintype
   refine ⟨Fintype.card t, fun k ι _ F hF hR hcard => ?_⟩

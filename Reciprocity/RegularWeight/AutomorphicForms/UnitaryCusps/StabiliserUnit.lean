@@ -774,7 +774,6 @@ theorem majorant_two_sided_bound (ζ : RankSquareMatrix) (L : ℝ) (hL : 1 ≤ L
       have h3 : (rr * L) ^ 2 * (8 * ‖p‖ ^ 2 + 2 * ‖b‖ ^ 2)
           ≤ (rr * L) ^ 2 * (8 * (L * M) + 2 * (2 * L * M)) := by
         gcongr
-      have h4 : (rr * L) ^ 2 * (8 * (L * M) + 2 * (2 * L * M)) = 12 * rr ^ 2 * L ^ 3 * M := by ring
       linarith
     have hXM : 0 ≤ X * M := mul_nonneg (hR0.le.trans hXR) hM0
     have hb3 : ‖b‖ ^ 2 ≤ 76 * X * M := by
@@ -1196,7 +1195,6 @@ theorem quad_split {Q : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.
   set t := ∑ j, ‖y j‖
   set n := euclideanNormSq x
   set p := euclideanNormSq y
-  have hn : 0 ≤ n := euclideanNormSq_nonneg x
   have h7 : 2 * (K * s * t) ≤ 2 * K ^ 2 * ρ ^ 2 / μ * n + μ / 2 * p := by
     have a1 : 2 * (K * s * t) ≤ 2 * K ^ 2 * ρ / μ * s ^ 2 + μ / (2 * ρ) * t ^ 2 := by
       have e : 2 * K ^ 2 * ρ / μ * s ^ 2 + μ / (2 * ρ) * t ^ 2 - 2 * (K * s * t) =

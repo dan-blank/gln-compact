@@ -36,7 +36,6 @@ theorem cocycleSplittingOnSubgroupAt_log_natDegree {p : ℕ} [Fact p.Prime] {CC 
   set m0 := Nat.log p S.F.natDegree with hm0
   rw [rpow_sub_logb_norm_de_eq S hde0 m0]
   set P := (p : ℝ) ^ (m0 + 1) * ‖S.de‖⁻¹ with hP
-  have hP0 : 0 ≤ P := by positivity
   obtain ⟨hI0, hIN⟩ := kummerImageIndexBoundAt_thm S ε r κ h
   obtain ⟨s, hs⟩ := (kummerDualGeneratorsOfIndexBoundAt_thm S).2 ε r κ h hI0 hIN
   have hs' : isKummerDualGenerators S κ m0 s := hs

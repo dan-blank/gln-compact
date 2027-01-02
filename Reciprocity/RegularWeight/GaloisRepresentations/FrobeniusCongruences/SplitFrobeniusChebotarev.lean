@@ -22,7 +22,6 @@ theorem exists_prime_mem_asIdeal₂ (w : Pl L) : ∃ p : ℕ, p.Prime ∧ (p : �
     have hN : ((Ideal.absNorm w.asIdeal : ℕ) : ℤ) ∈ w.asIdeal.comap (algebraMap ℤ (𝓞 L)) := by
       rw [Ideal.mem_comap]; simpa using Ideal.absNorm_mem w.asIdeal
     rw [h, Ideal.mem_bot] at hN
-    have h0 : Ideal.absNorm w.asIdeal = 0 := by exact_mod_cast hN
     have := NormFunctor.IrreducibleSpanTraces.one_lt_norm w
     omega
   obtain ⟨p, hp, e⟩ := (Ideal.isPrime_int_iff.1 hm).resolve_left hne

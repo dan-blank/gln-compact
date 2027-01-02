@@ -75,11 +75,10 @@ theorem inertiaInvariantsKerN_eq_map (V : LocalCorrespondence.WD x n) (U : Local
     (h1 : ∀ w' : y.W, deg w' = 0 → ∃ w : x.W, deg w = 0 ∧ U.ρ w' * X.val = X.val * V.ρ w)
     (h2 : ∀ w : x.W, deg w = 0 → ∃ w' : y.W, deg w' = 0 ∧ U.ρ w' * X.val = X.val * V.ρ w) :
     U.inertiaInvariantsKerMonodromy = V.inertiaInvariantsKerMonodromy.map X.val.mulVecLin := by
-  have hX1 : (X⁻¹).val * X.val = 1 := by simp
   have hX2 : X.val * (X⁻¹).val = 1 := by simp
   have inj : ∀ a b : Fin n → ℂ, X.val *ᵥ a = X.val *ᵥ b → a = b := fun a b h => by
     have := congrArg ((X⁻¹).val *ᵥ ·) h
-    simpa [Matrix.mulVec_mulVec, hX1] using this
+    simpa [Matrix.mulVec_mulVec] using this
   have key : ∀ v, v ∈ V.inertiaInvariantsKerMonodromy ↔ X.val *ᵥ v ∈ U.inertiaInvariantsKerMonodromy := fun v => by
     rw [mem_inertiaInvariantsKerN_iff₂, mem_inertiaInvariantsKerN_iff₂]
     constructor

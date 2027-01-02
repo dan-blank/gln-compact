@@ -171,7 +171,6 @@ theorem obj_ex (db : ModelUniquenessDescent) (ob : ModuliObjectBaseChange) (bp :
     rw [← map_nsmul, ← map_nsmul, hq, map_zero, map_zero]
   have hqκ1 : ∀ l, (qκ l).1 ≫ g₃ = spm (residue c.𝒪) ≫ (q l).1 := fun l => by
     rw [← he₃]; simp [qκ]
-  let Uκ := addTorsionSections uκ Lm hLm qκ hqκ
   let ρ := (residue c.𝒪).comp B.inc
   have hκB : IsBC ρ uB.X uκ.X (g₃ ≫ g₁) := IsBC.comp h₁.1 h₃.1
   obtain ⟨b₁, hb₁⟩ := bhm _ _ ρ _ _ M.u.X M.v.X M.gv uB.X uκ.X (g₃ ≫ g₁) M.bcv.1 hκB

@@ -165,7 +165,6 @@ theorem iso_exists (r : Y ⟶ X) (g : Sp R ⟶ X) {W : X.Opens} (hW : IsAffineOp
       (specMapOfRingHom₂ (Algebra.TensorProduct.includeRight.toRingHom : R →+* TensorProduct Γ(X, W) B₀ R))
       (specMapOfRingHom₂ (algebraMap Γ(X, W) B₀)) (specMapOfRingHom₂ (AffineMapRingHom.gR g hg)) :=
     isPullback_SpecMap_of_isPushout _ _ _ _ (CommRingCat.isPushout_tensorProduct Γ(X, W) B₀ R)
-  have e0 := IsOpenImmersion.isoOfRangeEq u (pullback.fst r g ⁻¹ᵁ Vm).ι (by rw [Scheme.Opens.range_ι, hu]; rfl)
   refine ⟨IsOpenImmersion.isoOfRangeEq u (pullback.fst r g ⁻¹ᵁ Vm).ι (by rw [Scheme.Opens.range_ι, hu]; rfl) ≪≫
     T.isoIsPullback _ _ P3, ?_⟩
   rw [Iso.trans_hom, Category.assoc, IsPullback.isoIsPullback_hom_snd, ← Category.assoc,

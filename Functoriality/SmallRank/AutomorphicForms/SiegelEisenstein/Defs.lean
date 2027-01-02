@@ -847,7 +847,6 @@ theorem sub (h : Cl Γ μ D σ v) (hσ : ClosedInv Γ 𝒩 μ D σ) {φ : H → 
 theorem nrm (h : Cl Γ μ D σ v) (hσ : ClosedInv Γ 𝒩 μ D σ) {φ : H → ℂ} (hφ : φ ∈ σ)
     (hb : eLpNorm (v - φ) 2 (μ.restrict D) ≤ 1) :
     (eLpNorm φ 2 (μ.restrict D)).toReal ≤ (eLpNorm v 2 (μ.restrict D)).toReal + 1 := by
-  have c := hσ.1 hφ
   have m := h.memLp hσ
   have e : φ = v - (v - φ) := by simp
   have l : eLpNorm φ 2 (μ.restrict D) ≤ eLpNorm v 2 (μ.restrict D) + 1 := by
@@ -1089,7 +1088,6 @@ theorem W_ne (hF : ρ F = 1) (hK : IsCompact K) (hFK : F ⊆ K) (hFm : NullMeasu
       refine mul_le_mul_of_nonneg_left ?_ (a0 x)
       rw [← dist_eq_norm, dist_comm]
       exact (Metric.mem_ball.1 this).le
-  have p' : 0 < ‖W 1‖ := p
   linarith
 end W
 end UnitaryWhittaker.SmoothedVectors

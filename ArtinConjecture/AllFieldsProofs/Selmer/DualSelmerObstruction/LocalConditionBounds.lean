@@ -104,7 +104,6 @@ theorem tt_triv {S : F.Lev} {P : Sol F n R} (hP : IsSol S P) (hN : IsUnit ((n + 
 theorem obstruction_cochain_cocycle_identity {S : F.Lev} {P : Sol F n R} (hP : IsSol S P) (hN : IsUnit ((n + 1 : ℕ) : R)) {f : F.G → F.G → Mat n R}
     {w : WildPrime F → F.G → Mat n R} {e : TamePrime F → Mat n R} (ho : IsLiftObstruction S (Base.of P) f w e) (a b c : F.G) :
     cc P hN f (a * b) c + cc P hN f a b = traceZeroAdjointRep hP.rep a (cc P hN f b c) + cc P hN f a (b * c) := by
-  have hxi : ∀ g, P.x g * P.x g⁻¹ = 1 := fun g => by rw [← hP.rep.mul, mul_inv_cancel, x_one hP.rep]
   have hm := ho.mul a b c
   simp only [Base.of] at hm
   have key : f (a * b) c * P.x (a * b * c)⁻¹ + f a b * P.x (a * b)⁻¹ =

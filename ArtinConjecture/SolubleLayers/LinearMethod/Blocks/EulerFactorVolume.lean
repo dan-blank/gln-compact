@@ -19,7 +19,6 @@ omit [HasQuad K]
 
 theorem normalizedAbs_eq_one_iff (u : Kˣ) : absK u = 1 ↔ ‖(u : K)‖ = 1 := by
   obtain ⟨w, rfl⟩ := recip_surjective u
-  have p1 : (1 : ℚ) < p := mod_cast (Fact.out : p.Prime).one_lt
   have e : ‖Algebra.norm ℚ_[p] (recip w : K)‖ = ‖(recip w : K)‖ ^ Module.finrank ℚ_[p] K := by
     rw [norm_recip, algNorm_recip]; simp
   rw [← pow_eq_one_iff_of_nonneg (norm_nonneg _) (Module.finrank_pos (R := ℚ_[p]) (M := K)).ne', ← e,

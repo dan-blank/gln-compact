@@ -42,7 +42,6 @@ theorem unr (hU : AutomorphicTensorProduct.IsUnramifiedCMField k) : Unr k := fun
   let C := cA k
   let _ := placeCompletionStarRing C hw
   obtain ⟨π, hs, hp⟩ := unif hU w
-  have hp0 := hp
   rw [← v_alg] at hp
   have hv : ∀ x : Ew k w, Valued.v (star x) = Valued.v x := valuation_localConj C hw
   have hf : Finite (IsLocalRing.ResidueField (w.adicCompletionIntegers k)) :=

@@ -324,7 +324,6 @@ def valuationBall₂ (m : ℕ) : AddSubgroup (Ew k w) where
 theorem valuationBall_mem_nhds (m : ℕ) : (valuationBall₂ (k := k) (w := w) m : Set (Ew k w)) ∈ nhds (0 : Ew k w) := by
   obtain ⟨a, ha⟩ := exV (k := k) (w := w) m
   have hpos : Valued.v a ≠ 0 := by rw [ha]; exact WithZero.exp_ne_zero
-  have ha0 : a ≠ 0 := fun h => hpos (by rw [h, map_zero])
   have hc : Continuous fun y : Ew k w => a⁻¹ * y := continuous_const.mul continuous_id
   have hU := (IwahoriModel.IwahoriModelAssembly.isOpen_valuation_lt_one (E := k) w).preimage hc
   refine Filter.mem_of_superset (hU.mem_nhds (by simp)) ?_
@@ -525,7 +524,6 @@ theorem mem_iwahori_of_mem_principalSubgroup (hs : IsStandardIwahoriSetup E₀ T
   refine (hs.2.2.1 b).2 ⟨mem_of_mem_principalSubgroup hb, fun i j hji => ?_⟩
   have h := hasEntriesValuationLe_of_mem_principalSubgroup hb i j
   rw [Matrix.sub_apply, Matrix.one_apply_ne (ne_of_gt hji), sub_zero] at h
-  have hm' : (1 : ℤ) ≤ m := by exact_mod_cast hm
   calc Valued.v (cw ψ b i j) ≤ WithZero.exp (-(m : ℤ)) := h
     _ < 1 := by rw [← WithZero.exp_zero]; exact WithZero.exp_lt_exp.2 (by omega)
 

@@ -120,7 +120,6 @@ theorem localMeanWithTestPolynomial_of_orthonormalFamily (hF : GradedOrthonormal
       have hu1 : u ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hq1 (by norm_num)
       set r : ℝ := (q:ℝ) ^ (-2 * (1 + (L:ℝ))) with hr
       set y : ℝ := C' * r with hy
-      have hr0 : 0 ≤ r := Real.rpow_nonneg hq0 _
       have hy0 : 0 ≤ y := by positivity
       have hyu : y ≤ u / 2 := by
         have e1 : r = u * ((q:ℝ) ^ (2 * L))⁻¹ := by

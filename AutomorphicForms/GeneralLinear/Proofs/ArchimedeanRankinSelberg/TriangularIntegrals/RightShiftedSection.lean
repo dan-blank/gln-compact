@@ -75,8 +75,7 @@ theorem step1 (hch : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules) 
   have hk : ∀ᵐ p ∂ν.prod (Measure.pi fun _ : Tri r => μ), IsUnitaryGL p.1 := Measure.quasiMeasurePreserving_fst.ae hν.2.1
   filter_upwards [hk] with ⟨o, b⟩ ho
   by_cases hb : ∀ a, b (dgT a) ≠ 0
-  · have hu : ∀ a, 0 < md (b (dgT a)) := fun a => md_pos (hb a)
-    have e : ∀ Y, ‖UnfoldedIntegrandRight hr W X f ((o, b), Y) * ((∏ a, md (b (dgT a)) ^ σ a : ℝ) : ℂ)‖ₑ =
+  · have e : ∀ Y, ‖UnfoldedIntegrandRight hr W X f ((o, b), Y) * ((∏ a, md (b (dgT a)) ^ σ a : ℝ) : ℂ)‖ₑ =
         ‖F (wl r * (ArchimedeanWhittakerIntegrals.lw b * o))‖ₑ * (‖W (sg n ^ r * hY (ArchimedeanWhittakerIntegrals.lw b * o) Y)‖ₑ * ENNReal.ofReal (md (ArchimedeanWhittakerIntegrals.lw b * o).val.det ^ (-((n : ℝ) - r) / 2))) *
           ENNReal.ofReal (∏ a : Fin r, md (b (dgT a)) ^ (-(a.val : ℝ) - 1)) := fun Y => by
       rw [← ofReal_norm, right_shifted_section_pointwise hch hflw hr W X X' f F σ hF hx he o ho (hFo o ho) b hb Y,

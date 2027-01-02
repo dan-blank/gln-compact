@@ -46,8 +46,8 @@ theorem gen_cases (L : ∀ v : WildPrime F, LocBasis v.1) (𝔠 : Cond F) (hv : 
         have hu : Z v = .univ := (hZ v ht).resolve_left fun hs => by
           have := ArtinAllFieldsProofs.ErasingSubstitution.across_singleton.1 (ArtinAllFieldsProofs.ErasingSubstitution.across_mono hs c); omega
         obtain ⟨m, hm⟩ := ho
-        have bi : i.1 - (n / 2 + 1) < n / 2 + 1 := by have := i.2; omega
-        have bk : k.1 - (n / 2 + 1) < n / 2 + 1 := by have := k.2; omega
+        have bi : i.1 - (n / 2 + 1) < n / 2 + 1 := by omega
+        have bk : k.1 - (n / 2 + 1) < n / 2 + 1 := by omega
         let i' : Fin (n / 2 + 1) := ⟨i.1 - (n / 2 + 1), bi⟩
         let k' : Fin (n / 2 + 1) := ⟨k.1 - (n / 2 + 1), bk⟩
         have si : (sh (n / 2 + 1) i' : Fin (n + 1)) = i := Fin.ext (by rw [sh_half_val ⟨m, hm⟩]; simp [i']; omega)

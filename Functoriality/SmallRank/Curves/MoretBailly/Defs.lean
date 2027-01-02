@@ -281,7 +281,7 @@ theorem shell [ProperSpace k] {n : ℕ} (𝒰 : Ultrafilter I) (a : I → Fin n 
   have hge : 1 / ‖c‖ ≤ ‖a₀‖ := ge_of_tendsto ha.norm (h.mono fun i hi => (hs i hi).2)
   intro h0
   rw [h0, norm_zero] at hge
-  have : 0 < 1 / ‖c‖ := by have := one_pos.trans hc; positivity
+  have : 0 < 1 / ‖c‖ := by positivity
   linarith
 end mod
 section fld
@@ -344,8 +344,6 @@ theorem exists_converges_quotient [ProperSpace k] (𝒰 : Ultrafilter I) {s z : 
       have h5 : 1 < ε * ‖p (z i)‖ := by
         rw [div_lt_iff₀' hε] at h3; exact h3
       by_contra hcon
-      have h6 : ε ≤ ‖d i‖ := not_lt.1 hcon
-      have h7 : 0 ≤ ‖p (z i)‖ := norm_nonneg _
       nlinarith
     have hw : ∀ i, d i • z i ∈ V := fun i => V.smul_mem _ (hz i)
     have hcv : Cv k (𝒰 : Filter I) (fun i => d i • z i) (q a) :=
@@ -567,7 +565,6 @@ theorem degree_pos {E : Divisor k L} (h : 0 ≤ E) (v : Place k L) (hv : 0 < E v
     · simpa [Finsupp.single_apply, Ne.symm hw] using this
   have h2 := degree_nonneg h1
   rw [map_sub, Divisor.degree_single] at h2
-  have : (1 : ℤ) ≤ v.deg := by exact_mod_cast hd
   omega
 
 theorem exists_poleDivisor_mem_lSpace_iff [CharZero k] {t : L} (ft : IsFunctionFieldOver k t) : ∃ D₀ : Divisor k L, IsPol t D₀ ∧ 0 < D₀.degree ∧
@@ -842,7 +839,6 @@ theorem sub_ne {τ τ' : k} (h : τ ∈ A.B) (hne : τ' ≠ τ) :
   intro h0
   have hz : algebraMap k L (τ - τ') = -(t - algebraMap k L τ) := by
     rw [e] at h0; exact eq_neg_of_add_eq_zero_left h0
-  have h1 := FermatLemmas.Dup.AlgebraicCurve.Place.mem_of_ord_nonneg (A.P τ) hc (by omega)
   have h2 : (A.P τ).evalAt (t - algebraMap k L τ) = 0 :=
     ((A.P τ).evalAt_eq_zero_iff_one_le_ord (rat A h) (A.ord τ h).1 (sub_mem A h)).mpr
       (by rw [(A.ord τ h).2])
@@ -1172,8 +1168,6 @@ theorem aux (cv : T.LimitCalculus) (gr : T.GrassmannianCompactness) {k L I : Typ
   rw [map_add, hdeg] at eHi
   have hle : d ≤ N := by
     have h1 : (finrank k (LinearMap.range (mu H s₁ s₂)) : ℤ) ≤ ell (H + D i) := by exact_mod_cast hi
-    have h2 : (2 * (ell H : ℤ)) ≤ finrank k (LinearMap.range (mu H s₁ s₂)) + ell (H - D') := by
-      exact_mod_cast rk
     omega
   have := hfin D'
   have hWle : finrank k W ≤ ell D' := Submodule.finrank_mono hWD'
@@ -1639,7 +1633,6 @@ theorem auxiliary_statement_holds₄ (cv : T.LimitCalculus) (gr : T.Grassmannian
     linarith
   have hgood : c ≤ (T₀.filter fun τ => D' (A.P τ) = 0).card := by
     have := Finset.card_filter_add_card_filter_not (s := T₀) (fun τ => D' (A.P τ) = 0)
-    have h2 : (T₀.filter fun τ => ¬ D' (A.P τ) = 0).card ≤ c * n₀ := by exact_mod_cast hbad
     omega
   obtain ⟨R, hR, hRc⟩ := Finset.exists_subset_card_eq hgood
   have hRT : R ⊆ T₀ := hR.trans (Finset.filter_subset _ _)

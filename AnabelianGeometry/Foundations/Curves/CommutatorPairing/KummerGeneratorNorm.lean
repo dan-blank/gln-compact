@@ -22,7 +22,6 @@ theorem zpow_y (τ : F' ≃ₐ[F] F') {ζ : k} (hζ0 : ζ ≠ 0) {y : F'}
     have h1 : (τ ^ (-(m : ℤ) - 1)) (τ y) = (τ ^ (-(m : ℤ))) y := by
       rw [← AlgEquiv.mul_apply, ← zpow_add_one, sub_add_cancel]
     rw [hsi, map_mul, ClPerf_keep (k := k), ih] at h1
-    have hz : algebraMap k F' ζ ≠ 0 := (map_ne_zero _).2 hζ0
     have h2 : (τ ^ (-(m : ℤ) - 1)) y = algebraMap k F' ζ⁻¹ * (algebraMap k F' (ζ ^ (-(m : ℤ))) * y) := by
       rw [← h1, ← mul_assoc, ← map_mul, inv_mul_cancel₀ hζ0, map_one, one_mul]
     rw [h2, ← mul_assoc, ← map_mul, zpow_sub_one₀ hζ0, mul_comm ζ⁻¹]

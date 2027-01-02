@@ -11,7 +11,6 @@ theorem scal (ρ₀ ρ : ℝ) (h0 : 0 ≤ ρ₀) (h1 : ρ₀ < ρ) (b : ℂ) (hb
   have hd : 0 < ρ - ρ₀ := sub_pos.mpr h1
   refine ⟨‖y 0‖ + |K| / (ρ - ρ₀), fun n => ?_⟩
   set K' := ‖y 0‖ + |K| / (ρ - ρ₀) with hK'
-  have hK0 : 0 ≤ K' := by positivity
   have hKK : K ≤ K' * (ρ - ρ₀) := by
     have h3 : |K| / (ρ - ρ₀) * (ρ - ρ₀) = |K| := div_mul_cancel₀ _ hd.ne'
     have h2 : 0 ≤ ‖y 0‖ * (ρ - ρ₀) := by positivity
@@ -21,7 +20,6 @@ theorem scal (ρ₀ ρ : ℝ) (h0 : 0 ≤ ρ₀) (h1 : ρ₀ < ρ) (b : ℂ) (hb
     have : 0 ≤ |K| / (ρ - ρ₀) := by positivity
     simp only [pow_zero, mul_one, hK']; linarith
   | succ n ih =>
-    have hp : 0 < ρ ^ n := pow_pos hρ n
     calc ‖y (n+1)‖ = ‖(y (n+1) - b * y n) + b * y n‖ := by rw [sub_add_cancel]
       _ ≤ ‖y (n+1) - b * y n‖ + ‖b‖ * ‖y n‖ := by
           refine (norm_add_le _ _).trans ?_; rw [norm_mul]

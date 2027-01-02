@@ -34,9 +34,6 @@ theorem coeff_zero_eq_one_and_coeff_one_eq_neg_card (U : Multiset ℂ) : coeff 0
   | empty => simp [AutomorphicRepresentationsGL.ArchimedeanBaseChange.EigenvalueProductSeries, coeff_one]
   | cons a s ih =>
     rw [AutomorphicRepresentationsGL.ArchimedeanBaseChange.EigenvalueProductSeries, Multiset.map_cons, Multiset.prod_cons, ← AutomorphicRepresentationsGL.ArchimedeanBaseChange.EigenvalueProductSeries, Multiset.card_cons]
-    have e1 : coeff 1 (1 - X * PowerSeries.mk (a ^ ·)) = -1 := by
-      rw [map_sub, show (1 : ℕ) = 0 + 1 from rfl, coeff_succ_X_mul]; simp [coeff_one]
-    have e0 : coeff 0 (1 - X * PowerSeries.mk (a ^ ·)) = 1 := by simp
     constructor
     · rw [coeff_mul, Finset.Nat.antidiagonal_zero]; simp [ih.1]
     · rw [coeff_mul, Finset.Nat.antidiagonal_succ]

@@ -67,8 +67,6 @@ theorem key (h0 : ∀ p, 0 ≤ w p) (hl : ∀ p, 0 ≤ lam p)
   have C0 : 0 ≤ C := by simpa using (norm_nonneg _).trans (hf 0 (by simp) (by simp))
   set K0 : ℝ := ∫ y : ℝ, (1 + |y|) ^ N * Real.exp (-(1 / 4) * y ^ 2) with hK0
   set G : ℝ := ∫ t : ℝ, Real.exp (-(1 / 4) * t ^ 2) with hG
-  have G0 : 0 ≤ G := integral_nonneg fun t => (Real.exp_pos _).le
-  have K00 : 0 ≤ K0 := integral_nonneg fun t => by positivity
   set A : ℝ := ∑' p, w p * Real.exp (-c * lam p)
   refine ⟨2 * C * K0 + Real.exp A * Real.exp (c ^ 2 / 4) * G, η / 2, by linarith, by linarith, fun p => ?_⟩
   set L := lam p with hLdef

@@ -182,7 +182,6 @@ theorem dominated {c s} (h : Dom a b c (0 : D → ℝ) s) : ∃ w : (L ⊕ I ⊕
   refine hF.ind (fun m R => ?_) ?_
   · obtain ⟨B, B0, hB⟩ := exists_norm_le_sqrt_qf G
     obtain ⟨_, -, _, -, hC⟩ := bound_const G hk hσ S a b R 0
-    have n : (0 : ℝ) < Fintype.card (L ⊕ I ⊕ I) := Nat.cast_pos.2 Fintype.card_pos
     have p := h.pos
     obtain ⟨x, hx, -⟩ := hC 1 0 (fun _ => s a / B ^ 2 / Fintype.card (L ⊕ I ⊕ I)) ⟨le_rfl, h.box, by positivity, fun _ => le_rfl, fun _ => le_rfl⟩ fun _ => rfl
     refine ⟨_, hx.summable.norm.mul_right (∏ i, ‖pt c 1 s i‖ ^ m i), fun l τ hτ => ?_⟩

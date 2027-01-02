@@ -15,9 +15,6 @@ theorem lifting_the_exponent_norm_pow_prime_pow_sub_one_atEveryPrime (hp2 : 2 �
 
 theorem inv_prime_le_norm_primitiveRoot_sub_one_atEveryPrime (hp2 : 2 ≤ p) {ξ : ℂ_[p]} (hξ : IsPrimitiveRoot ξ p) :
     (p : ℝ)⁻¹ ≤ ‖ξ - 1‖ := by
-  have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.out.one_lt
-  have hq0 : 0 < (p : ℝ)⁻¹ := by positivity
-  have hq1 : (p : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hp1
   have hξ1 : ‖ξ‖ = 1 := norm_rootOfUnity_eq_one hp.out.pos hξ.pow_eq_one
   have hprod : ∏ μ ∈ primitiveRoots p ℂ_[p], (1 - μ) = (p : ℂ_[p]) := by
     have h1 := congrArg (Polynomial.eval 1) (Polynomial.cyclotomic_eq_prod_X_sub_primitiveRoots hξ)

@@ -77,8 +77,6 @@ theorem polarFunctionsGivenPoints_holds (h0 : L0) (h1 : M1) (h2 : M2) (hAx : AxL
   have heq : Module.finrank Ω W = Module.finrank Ω (Option S → Ω) := by
     rw [hrk]
     refine Nat.le_antisymm hle ?_
-    have hc' : ((S.card : ℤ) + Γs.card = ((r : ℤ) + 1) * n) := by exact_mod_cast hcard
-    have hg' : (g : ℤ) ≤ Γs.card := by rw [← hΓn]; exact_mod_cast hgC
     have : ((S.card : ℤ) + 1 ≤ Module.finrank Ω W) := by linarith
     exact_mod_cast this
   have hsurj := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank heq).1 hinj

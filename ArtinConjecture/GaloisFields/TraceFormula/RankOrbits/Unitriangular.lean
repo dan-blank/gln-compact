@@ -61,7 +61,6 @@ theorem sd_one : sd (1 : Matrix (Fin N) (Fin N) R) = 0 := by
   · rfl
 
 theorem isUnitriangularOverRing_of_left_inverse {M M' : Matrix (Fin N) (Fin N) R} (h : IsUnitriangularOverRing M) (h1 : M' * M = 1) : IsUnitriangularOverRing M' := by
-  have hu : IsUnit M.det := by rw [det_eq_one_of_isUnitriangularOverRing h]; exact isUnit_one
   have hM' : M' = M⁻¹ := (inv_eq_left_inv h1).symm
   have : Invertible M := invertibleOfLeftInverse M M' h1
   have hbt : M'.BlockTriangular id := by

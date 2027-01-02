@@ -137,10 +137,8 @@ lemma pt_zeta {R : CompleteNoetherianLocalAlgebra E} {TR : Matrix (Fin n) (Fin n
   have hd0 : d D.i0 = algebraMap (OE E) R.R (F.T0 F.τ') * ζR := by
     simp only [d, D.gr0, inv_one, one_mul, mul_one, av, c2]
   obtain ⟨e1, he1, hT0⟩ := F.T0e
-  have e10 : e1 ≠ 0 := fun h => he1 (h ▸ dvd_zero l)
   set u := z (algebraMap (OE E) R.R (F.T0 F.τ'))
   have hu : u ^ e1 = 1 := by rw [← map_pow, ← map_pow, hT0 _ hτ, map_one, map_one]
-  have u0 : u ≠ 0 := fun h => by rw [h, zero_pow e10] at hu; exact zero_ne_one hu
   rw [hd0, map_mul] at h4
   have hv : (z ζR) ^ (e * e1) = 1 := by
     have a1 : (u * z ζR) ^ (e * e1) = 1 := by rw [pow_mul, h4, one_pow]

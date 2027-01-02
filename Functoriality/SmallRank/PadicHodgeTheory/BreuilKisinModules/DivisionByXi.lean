@@ -892,7 +892,6 @@ theorem desc (hR : T.PeriodRingPropertiesAll p) (hF : T.Fn p) (hS : T.BreuilKisi
     exact mO.1 (sum_mem fun k _ => mul_mem (hK (π.k0 i k).1) (mO.2 (hS.phi.2.2 _ (hc k j))))
   let A' : Matrix (Fin N) (Fin N) (Ainf p) := Matrix.of fun i j => s j i
   have e2 : b.𝒜 * c.map φ = c * A' := Matrix.ext fun i j => congrFun (e j) i
-  have cφ : ∀ a, c0 (φ a) = c0 a ^ p := fun _ => rfl
   have hA : c0 b.𝒜.det ≠ 0 := fun h0 => by
     have := congrArg (fun X => c0 (Matrix.det X)) b.ht
     simp only [Matrix.det_mul, map_mul, h0, zero_mul, Matrix.det_smul, Matrix.det_one, mul_one,

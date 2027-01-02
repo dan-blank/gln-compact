@@ -99,8 +99,7 @@ theorem cheb_size {ϱ τ : ℝ≥0} (lt : 2 * (ϱ : ℝ) < 1) (h : (τ : ℝ) * 
     refine ⟨by simpa [R, cheb, map_ofNat] using size_nat (K := K) _ 2, ?_⟩
     convert (size_nat (K := K) (ϱ * τ) 8).mono ?_ using 1
     · simp [R, cheb, map_ofNat]; ring
-    · have := mul_nonneg τ.coe_nonneg (sub_pos.2 lt).le
-      push_cast; nlinarith [ϱ.coe_nonneg]
+    · push_cast; nlinarith [ϱ.coe_nonneg]
   | succ j ih =>
     have next : SizeLE (ϱ * τ) (R (j + 1)) (2 * τ ^ (j + 1)) := by
       convert (two.mul ih.1).add ih.2 using 1 <;> push_cast <;> ring

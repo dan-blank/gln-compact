@@ -18,8 +18,6 @@ theorem continuous_semilocalExp : Continuous (eR F S0) := Units.continuous_iff.2
 section lift
 variable {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
 theorem dn_pos : (0 : ℝ) < Fintype.card (InfinitePlace F) * Fintype.card ι := by
-  have := Fintype.card_pos (α := InfinitePlace F)
-  have := Fintype.card_pos (α := ι)
   positivity
 theorem abDet_sc (t : ℝ) (l : GL ι (Af F S0)) : abDet (GeneralLinearGroup.scalar ι (eR F S0 t), l) =
     Real.exp (Fintype.card (InfinitePlace F) * Fintype.card ι * t + Real.log (finiteAdelicAbs F S0 l.val.det)) := by

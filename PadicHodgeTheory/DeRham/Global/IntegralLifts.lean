@@ -90,7 +90,6 @@ theorem root_depth_le {K j : ℕ} {u δ t : ℝ} (pos : 0 < δ) (h : exp u / (δ
 theorem exists_depth (r : ℕ) {ε : ℝ} (pos : 0 < ε) : ∃ t : ℝ, 0 < t ∧ 0 < t ^ 2 / ℓ ∧
     ∀ k : ℕ, 2 * t * log (ℓ ^ (r * k) : ℕ) ≤ ε * k := by
   have l : (0 : ℝ) < ℓ := Nat.cast_pos.2 hℓ.out.pos
-  have lg := Real.log_natCast_nonneg ℓ
   have c : (0 : ℝ) < 2 * r * log ℓ + 1 := by positivity
   refine ⟨ε / (2 * r * log ℓ + 1), by positivity, by positivity, fun k => ?_⟩
   have e : ε / (2 * r * log ℓ + 1) * (2 * r * log ℓ + 1) = ε := div_mul_cancel₀ _ c.ne'

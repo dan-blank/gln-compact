@@ -1059,7 +1059,6 @@ variable (p : ℕ) [Fact p.Prime]
 theorem eigenbasis_mem_decompletion : NormalisedTracesExist p → TwistPerturbation p → BdREigenbasisInDecompletion p := by
   rintro ⟨C, hC1, hC⟩ ht n U U' Z γ W e B w he hP hU' hle hZ hCo hEq
   have hp := CyclotomicGenerator.one_lt_p (p := p)
-  have hC0 : 0 < C := by linarith
   obtain ⟨c, hc⟩ : ∃ c : ℝ, c = 1 / (2 * C) := ⟨_, rfl⟩
   have hc0 : 0 < c := by rw [hc]; positivity
   have hcC : c * C < 1 := by

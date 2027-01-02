@@ -34,9 +34,6 @@ theorem exists_pole_order_of_two_mul_genus_le (hK : IsAlgClosed k) (hF : IsFunFi
   have r2 := PadicSections.G.UltralimitFunctionField.riemannRochLargeDegree_holds k Fk hK hF (g : ℤ) hg (((m : ℤ) - 1) • Finsupp.single v (1 : ℤ))
     (by rw [deg_smul_single hK hF]; omega)
   rw [deg_smul_single hK hF] at r1 r2
-  have h2 : (Module.finrank k (LSp ((m : ℤ) • Finsupp.single v (1 : ℤ) : HDiv k Fk)) : ℤ) ≤
-      Module.finrank k (LSp (((m : ℤ) - 1) • Finsupp.single v (1 : ℤ) : HDiv k Fk)) := by
-    exact_mod_cast h1
   omega
 
 theorem resid_step (hK : IsAlgClosed k) (hF : IsFunField k Fk) (hπ : IsUnif v π) {f w : Fk}

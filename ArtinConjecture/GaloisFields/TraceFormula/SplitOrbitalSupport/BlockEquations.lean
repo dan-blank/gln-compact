@@ -12,7 +12,6 @@ variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algeb
 
 theorem nUp_det {c : ℕ} (hc : r ≤ c) (z : Fin r → Q.x.K) : (Q.nUp n r c z).det = 1 := by
   have ht : (Q.nUp n r c z).BlockTriangular id := fun i j (hij : j < i) => by
-    have h' : j.val < i.val := hij
     simp only [QS.nUp, Matrix.of_apply, if_neg (ne_of_gt hij)]
     rw [dif_neg (by omega)]
   rw [det_of_isUpperTriangular ht]

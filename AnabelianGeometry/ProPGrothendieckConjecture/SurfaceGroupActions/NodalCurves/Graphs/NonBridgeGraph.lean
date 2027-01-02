@@ -100,9 +100,6 @@ theorem sum_count (hF : FlowExistence) {Y : GenusWeightedGraph} (hc : Y.IsConnec
   have cH : Fintype.card (sum_Y Y).H = Fintype.card {η : Y.H // ¬ Y.Br η} := Fintype.card_congr (Equiv.refl _)
   have cV : Fintype.card (sum_Y Y).V = Fintype.card {v : Y.V // Y.GraphVertexCondition v} := Fintype.card_congr (Equiv.refl _)
   rw [cH, cV] at h2
-  have h1' := congrArg (Nat.cast : ℕ → ℤ) h1
-  have h2' := congrArg (Nat.cast : ℕ → ℤ) h2
-  push_cast at h1' h2'
   linarith
 
 end ProPGrothendieck.NodalCurveReduction

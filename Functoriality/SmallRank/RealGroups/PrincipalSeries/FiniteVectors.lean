@@ -381,7 +381,6 @@ theorem LF.fd0 (h : LF u d) (α) (g₀ : GL ι 𝕜) :
   let b := Module.finBasis ℝ (ι → ι → 𝕜)
   let r : _ → ((ι → ι → 𝕜) →L[ℝ] ℝ) := fun i => LinearMap.toContinuousLinearMap (b.coord i)
   set Cc : ℝ := ∑ i, ‖r i‖
-  have C0 : 0 ≤ Cc := Finset.sum_nonneg fun i _ => norm_nonneg _
   have e0 : matrixExpGL (Matrix.of (0 : ι → ι → 𝕜)) 1 = 1 := Units.ext (by simp [expG_val])
   refine HasFDerivAt.of_isLittleO (Asymptotics.isLittleO_iff.2 fun η hη => ?_)
   have θ0 : 0 < η / (Cc + 1) := by positivity

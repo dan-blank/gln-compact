@@ -78,7 +78,7 @@ theorem increment_eq_of_eq_on_lower_height (hr : r < j) (hj : j + r ≤ n) : ∀
     simp only [inc]; unfold dX
     split_ifs with hi
     · rw [flatFirstUpperEntry_congr H0 _ _ (by omega)]
-    · have hq : q.1.val + r = j - 1 := by have := q.1.isLt; omega
+    · have hq : q.1.val + r = j - 1 := by omega
       have hh : ht n r j (.inl (.inl q)) = q.2.val + 1 := by simp only [ht]; rw [if_pos hq]
       rw [v2_eq H0, baseCorrectionSum_congr tw H0 p _ fun b' hb' hjb => rowCoefficient_congr tw H0 p b' (by
         by_cases h : b' < n - r
@@ -95,7 +95,6 @@ theorem increment_eq_of_eq_on_lower_height (hr : r < j) (hj : j + r ≤ n) : ∀
         by_cases h : c < n - r
         · exact .inl h
         · exact .inr (FX_congr_of_lower_height hr _ _ (by rw [hh]; omega) H))
-      have hq := q.1.2.isLt
       rw [v1_eq H0, hm _ (by omega), sY_congr_of_mm_eq tw H0 (by omega) p _ fun b' hb' _ => hm b' (by omega)]
     · rfl
   · rfl

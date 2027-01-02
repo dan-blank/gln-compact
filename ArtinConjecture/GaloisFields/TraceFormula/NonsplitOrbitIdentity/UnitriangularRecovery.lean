@@ -90,7 +90,7 @@ theorem recov (σ : K ≃+* K) (a0 off L : ℕ) (hm : m = off + r ∧ 0 < r) (hA
     · intro t _ htk
       by_cases hti : t < i
       · rw [hP.2 i t hti, zero_mul]
-      · rw [hEW t (by have := Fin.not_lt.1 hti; rw [Fin.le_def] at this; omega) k hk, if_neg htk, mul_zero]
+      · rw [hEW t (by omega) k hk, if_neg htk, mul_zero]
     · intro h; exact absurd (Finset.mem_univ k) h
   have S4 : ∀ i k : Fin m, a0 ≤ i.val → InverseCornerFromBlock a0 off hm δ T21 i k = P i k := by
     intro i k hi

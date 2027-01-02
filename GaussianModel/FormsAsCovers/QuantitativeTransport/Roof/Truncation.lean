@@ -95,7 +95,6 @@ theorem exists_kill (X : 𝔸.Large R) : ∃ (Q : _) (q : X ⟶ Q), (∀ g ∈ �
     have z : hrank ((𝔸.Q R).map s) g j = 0 := (hrank_largeLocalisation_map ..).trans <| by
       rw [← Functor.comp_map, sigma_eq_zero (f := (𝔸.ComplexHypercohomology R g j).map s) fun n => by
         rw [← Functor.map_comp, Sigma.ι_comp_desc, Functor.map_comp, zero n g m j l, zero_comp]]; simp
-    obtain ⟨δ, t'⟩ := t.rot
     obtain ⟨C, p, t''⟩ := IsTri.cocone ((𝔸.Q R).map (𝟙 _ - s))
     have h₁ : hrank ((𝔸.Q R).map (mappingCone.inr (𝟙 _ - s))) g j = 0 := by
       have := t.zero

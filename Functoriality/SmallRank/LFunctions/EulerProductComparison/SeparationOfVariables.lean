@@ -229,7 +229,6 @@ theorem IsUnramifiedOfDegree.sub : 0 < f ∧ y.W.relIndex x.W = f ∧ (∀ g ∈
 theorem IsUnramifiedOfDegree.ind (hτ : IsPrimitiveRoot ((SymplecticTransfer.qv x.v : ℂ) ^ (-τ)) f) (ω : Chr x) :
     induceCharacter x.W y.W (chQ y (ω.comp (nmP x y u.le.1))) = ∑ j ∈ Finset.range f, chQ x (ω * nu x (j * τ)) := by
   obtain ⟨f0, r, a, b⟩ := u.sub
-  have W := WeilGroupRankOne.weil
   funext g
   rw [Finset.sum_apply]
   by_cases h : g ∈ x.W

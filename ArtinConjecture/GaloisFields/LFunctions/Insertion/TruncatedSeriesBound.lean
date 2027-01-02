@@ -34,9 +34,7 @@ theorem main (hT : ArtinGalois.MeanValueTheory.BasicEstimatesConjunction) : Arti
     linarith
   have hZ : Summable fun p : B.P => (nm p : ℝ) ^ (-σ₁) := (hM B.toPlaces hP).2.2.1 σ₁ hσ1
   set Zs := ∑' p : B.P, (nm p : ℝ) ^ (-σ₁) with hZs_def
-  have hZs : 0 ≤ Zs := tsum_nonneg fun p => by positivity
   set Ik := ∫ t : ℝ, ‖kk ((σ₁ : ℂ) + t * I)‖ with hIk_def
-  have hIk : 0 ≤ Ik := integral_nonneg fun _ => norm_nonneg _
   set Ka' := max Ka 0 with hKa'_def
   have hKa0 : 0 ≤ Ka' := le_max_right _ _
   set L := Ka' * Zs * ((W.N : ℝ) + 1) with hL_def

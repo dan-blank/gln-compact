@@ -135,7 +135,6 @@ theorem scaledLogSeries_norm_q {K : Type*} [NormedField K] [IsUltrametricDist K]
   rw [hr]
   push_cast
   rw [norm_div, norm_pow, norm_pow, hpK, pow_succ]
-  have : (p : ℝ)⁻¹ ≠ 0 := by positivity
   field_simp
 
 theorem contractionBound_lt_one {p : ℕ} (hp : p.Prime) : contractionBound p < 1 := by

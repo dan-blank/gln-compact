@@ -202,7 +202,6 @@ open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction
 theorem SystemCharacterLevels.gMul0 (I : AutomorphicTensorProduct.In) (Ws : WsA) (Sc : SyA) (Ar : ArtinReciprocityForCharacters) (De : DeepEx) (Iu : InvariantsOfInductionProduct) : GMul := by
   intro n Q c hc fin dg fd S S' B Θ Θ' iS iS' tS flS flS' xB
-  have sS := (Ws _ S S).1
   refine finiteLevel_mk ?_ ?_ fun χ hχ => ?_
   · obtain ⟨P₀, hP₀⟩ := Ideal.exists_maximal Zb
     have r : rank B = rank S * rank S' := by

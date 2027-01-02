@@ -27,7 +27,6 @@ theorem sec_D {l' : ℕ → ℤ} {μ' : ℕ → ℂ} {h : Fn (n + 1)} (hs : IsLo
     intro i j hij
     have hj : j.val < n := by
       have : j.val < i.val := hij
-      have := i.2
       omega
     have e := row w hw ⟨j.val, hj⟩ i
     have e2 : (⟨j.val, hj⟩ : Fin n).castSucc = j := rfl
@@ -702,9 +701,7 @@ theorem gauss_val (k : ℤ) {w : ℂ} (hw : -1 < w.re) :
     ∫ z : ℂ, (ComplexGaussian₂ z : ℂ) * chC k w z = if k = 0 then (2 : ℂ) ^ (-w) * (π / 2 * Gammaℝ (2 * w + 2)) else 0 := by
   have h0 := BaseChangeAndInduction.Pc.tateC' k hw
   have p : 0 < Real.sqrt 2 := by positivity
-  have r0 : ((Real.sqrt 2 : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.2 p.ne'
   have h1 := Measure.integral_comp_smul (volume : Measure ℂ) (fun z : ℂ => cexp (-π * (‖z‖ : ℂ) ^ 2) * chC k w z) (Real.sqrt 2)
-  have c2 : (2 : ℂ) ^ w ≠ 0 := by rw [cpow_def_of_ne_zero two_ne_zero]; exact exp_ne_zero _
   have e (z : ℂ) (hz : z ≠ 0) : cexp (-π * (‖Real.sqrt 2 • z‖ : ℂ) ^ 2) * chC k w (Real.sqrt 2 • z) = (2 : ℂ) ^ w * ((ComplexGaussian₂ z : ℂ) * chC k w z) := by
     have n1 : ‖Real.sqrt 2 • z‖ = Real.sqrt 2 * ‖z‖ := by rw [norm_smul, Real.norm_of_nonneg p.le]
     have n2 : (((Real.sqrt 2 : ℝ) : ℂ)) ^ 2 = 2 := by
@@ -757,7 +754,6 @@ theorem gaussianMoment_eq_complexGammaFactorScaled (L : ℤ) {v : ℂ} (h : 0 < 
       have e2 : -(2 * y) / 2 = -y := by ring
       have e3 : (2 * y) / 2 = y := by ring
       rw [e2, e3]
-      have pp : (π : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero
       have e4 : (2 * π : ℂ) ^ (-y) = (2 : ℂ) ^ (-y) * (π : ℂ) ^ (-y) := by
         have := Complex.mul_cpow_ofReal_nonneg (a := 2) (b := π) (by norm_num) Real.pi_pos.le (-y)
         simpa using this
@@ -1388,7 +1384,6 @@ variable {n : ℕ}
 def d0 (L : Fin n → ℤ) : Sg n →₀ ℕ := Finsupp.equivFunOnFinite.symm fun t =>
   if t.1.1 = t.1.2 then (if t.2 then (L t.1.1).toNat else (-L t.1.1).toNat) else 0
 theorem Cs_one : ComplexGammaFactorScaled 1 ≠ 0 := by
-  have pp : (2 * π : ℂ) ≠ 0 := mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.2 Real.pi_ne_zero)
   have : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 Real.pi_ne_zero
   simp [ComplexGammaFactorScaled, this]
 theorem Rr_d0_ne_zero (L : Fin n → ℤ) (v : Fin n → ℂ) : EntryFactorProduct L v (d0 L) ≠ 0 := by

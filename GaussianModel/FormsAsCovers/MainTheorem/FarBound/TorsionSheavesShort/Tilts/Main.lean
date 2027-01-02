@@ -74,7 +74,7 @@ theorem exists_tiltsAt (two : 2 ≤ d) : ∃ u : Counts ι d d₀, ∀ N, ∀ᶠ
   have lines y (m : y ∈ ρ.lineTestList pick) := (ρ.mem_lineTestList serves pick).1 (List.mem_map_of_mem m)
   have broad := L.isBroad (exp_pos s) lines (above ρ.b.convex.1 U.2 (add_comm ..)) ρ.above.1; have late := L.eventually_bound_of_no_annihilator W.z rfl
   obtain ⟨cls⟩ := Classical.nonempty_pi.2 fun e => fine.classes e (F := X.self.all) (y := fun i k => S.blank.x ((k : ℚ)⁻¹ • r.φ e i)) (δ := (W.N : ℝ)⁻¹) (Transport.Frame.moves X.self H)
-    (fun i k _ => ord_root S _ k ▸ S.blank.monomial ((k : ℚ)⁻¹ • r.φ e i)) L.ample (inv_pos.2 (Nat.cast_pos.2 (by have := W.le; omega)))
+    (fun i k _ => ord_root S _ k ▸ S.blank.monomial ((k : ℚ)⁻¹ • r.φ e i)) L.ample (inv_pos.2 (Nat.cast_pos.2 (by omega)))
   have up := raise_le (cls false)
   have rest (n : ℕ) y (m : y ∈ ρ.lineTestList pick) : IsConvex ((L.pol n).1 - (4 ^ n / exp s) • (y.υ ⊔ 0)) :=
     isConvex_congr (isConvex_add₂ ((broad n).long y m) (Divisors.sup_mem (Divisors.unit_mem y.unit) IsConvex.zero)) (by rw [Real.coe_toNNReal _ (by positivity)]; module)

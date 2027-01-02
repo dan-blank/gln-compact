@@ -94,10 +94,6 @@ theorem _root_.AlgebraicGeometry.Polarisation.nonempty_mumfordBundle_pullback_di
       shuffle 𝓟 P1 𝓟 P2
 
   obtain ⟨eN⟩ := hNi.dual_monoidalV2.2
-  have Q : (Scheme.Modules.pullback (pullback.fst f f)).obj (Scheme.Modules.dual N) ⊗
-      (Scheme.Modules.pullback (pullback.snd f f)).obj (Scheme.Modules.dual N) ≅
-      (Scheme.Modules.pullback (pullback.fst f f)).obj (Scheme.Modules.dual N) ⊗
-      (Scheme.Modules.pullback (pullback.snd f f)).obj (Scheme.Modules.dual N) := Iso.refl _
   have C1 : P1 ⊗ (Scheme.Modules.pullback (pullback.fst f f)).obj (Scheme.Modules.dual N) ≅ 𝟙_ _ :=
     (Scheme.Modules.pullbackTensorObjIso (pullback.fst f f) N (Scheme.Modules.dual N)).symm ≪≫ pullbackIsoUnit _ _ eN
   have C2 : P2 ⊗ (Scheme.Modules.pullback (pullback.snd f f)).obj (Scheme.Modules.dual N) ≅ 𝟙_ _ :=

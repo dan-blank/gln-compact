@@ -49,7 +49,6 @@ theorem e71 (hT : ArtinGalois.MeanValueTheory.BasicEstimatesConjunction) (hJetPr
   obtain ⟨Tb, hTb⟩ := ax.a4.b43 c.C₁ 1 one_pos
   obtain ⟨Kc, hKc, hcut⟩ := norm_cutV_le hM hE hP hTr ax hC
   set K₁ : ℝ := Real.exp W.N + Real.exp (2 * c.A * W.N) with hK₁
-  have hK₁0 : 0 ≤ K₁ := by positivity
   refine ⟨max 3 (Km * (2 * c.R * K₁ * Kc)), max (max Tm Ta) (max Tb (Real.exp (10 / c.ϑ))), by positivity,
     fun i hTi => ?_⟩
   simp only [max_le_iff] at hTi
@@ -90,7 +89,6 @@ theorem e71 (hT : ArtinGalois.MeanValueTheory.BasicEstimatesConjunction) (hJetPr
         _ ≤ 1 / W.𝓛 i / 2 := div_le_div_of_nonneg_left (by positivity) (by norm_num) (by linarith)
     have := (hTb (W.T i) hTb' _ hx).2 π hπ.1 hπ.2
     simpa [TowerWithFamilies.𝓛] using this
-  have hCp : 0 ≤ W.T i ^ (Cm + 1 + 3 * e₂) := by positivity
   set r := u.re
   set bJ : ℝ := K₁ * W.X i ^ (-r / 2) * (c.R * (2 * W.𝓛 i)) with hbJ
   have hX0 : 0 < W.X i := by unfold TowerWithFamilies.X; positivity

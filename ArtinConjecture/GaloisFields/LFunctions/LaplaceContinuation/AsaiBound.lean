@@ -38,7 +38,6 @@ theorem norm_asaiProduct_shift_inv_le_exp {B : Base} (hB : B.toPlaces.HasBounded
   have hes : Summable e := summable_inv_primeNorm_rpow hB (by linarith)
   have hn1 := one_le_primeNorm_of_ax hB
   have he1 : ∀ p, e p ≤ 1 := fun p => inv_le_one_of_one_le₀ (Real.one_le_rpow (hn1 p) (by linarith))
-  have he0 : ∀ p, 0 ≤ e p := fun p => by positivity
   have hsh : ∀ u : ℂ, σ ≤ u.re → ∀ p, ‖sh d u p‖ ≤ |K| * e p := by
     intro u hu p
     have hp0 : (0 : ℝ) < nm p := by linarith [hn1 p]

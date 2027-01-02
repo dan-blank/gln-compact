@@ -16,15 +16,12 @@ private theorem sqrt_two_mul_le_of_le {Q m t c : ℝ} (hQ : 0 < Q) (hm : 1 ≤ m
     √(2 * c) ≤ m * (2 / Q ^ 30 + t / Q ^ 12) := by
   set a : ℝ := 1 / Q ^ 30 with ha
   set b : ℝ := 1 / Q ^ 12 with hb
-  have ha0 : 0 ≤ a := by positivity
-  have hb0 : 0 ≤ b := by positivity
   have e₁ : 2 * m / Q ^ 60 = 2 * m * a ^ 2 := by
     rw [ha, div_pow, one_pow, ← pow_mul]; ring
   have e₂ : m ^ 2 * t ^ 2 / Q ^ 24 = m ^ 2 * t ^ 2 * b ^ 2 := by
     rw [hb, div_pow, one_pow, ← pow_mul]; ring
   have e₃ : m * (2 / Q ^ 30 + t / Q ^ 12) = m * (2 * a + t * b) := by rw [ha, hb]; ring
   rw [e₃]
-  have hm0 : 0 ≤ m := by linarith
   have hnn : 0 ≤ m * (2 * a + t * b) := by positivity
   refine (Real.sqrt_le_sqrt ?_).trans_eq (Real.sqrt_sq hnn)
   rw [e₁, e₂] at hc
@@ -112,7 +109,6 @@ theorem anchorRayOf : AnchorRayOf := by
     simp only [Ctx.L, Ctx.Nums.geomScale_eq_div_pow]; field_simp
   have kJ : K.L * (K.Q : ℝ) ^ 13 = K.J := by rw [mul_comm]; exact hK.pow_mul_L
   have obj65 : K.er 11 ≤ K.er 10 := hK.geomScale_antitone (by norm_num)
-  have e10p := hK.geomScale_pos 10
   have e11p := hK.geomScale_pos 11
   have tri : nrm (R.Θ ω).ctr ≤ (K.Q : ℝ) ^ 13 * nrm x.ctr + 8 / 10 * ((K.Q : ℝ) ^ 2 * K.lam) := by
     have h₁ : nrm (R.Θ ω).ctr ≤ dist (R.Θ ω).ctr (((K.Q ^ 13 : ℕ) : ℝ≥0) • x.ctr) +
@@ -181,8 +177,6 @@ theorem anchorRayOf : AnchorRayOf := by
       have h₂ : nrm (R.Θ ω).ctr / (K.Q : ℝ) ^ 12 ≤
           8 / 10 * ((K.Q : ℝ) ^ 14 * K.lam) / (K.Q : ℝ) ^ 12 := by gcongr
       have h₃ := mul_le_mul_of_nonneg_left h₂ hL0.le
-      have h₄ : K.L * (2 / (K.Q : ℝ) ^ 30 + nrm (R.Θ ω).ctr / (K.Q : ℝ) ^ 12) =
-          K.L * (2 / (K.Q : ℝ) ^ 30) + K.L * (nrm (R.Θ ω).ctr / (K.Q : ℝ) ^ 12) := mul_add _ _ _
       linarith
     have hnv := nrm_nonneg v.ctr
     set cd := A.B.crossDefect q ((m : ℝ≥0) • R.Θ ω) ((m : ℝ≥0) • R.y₀) with hcdef

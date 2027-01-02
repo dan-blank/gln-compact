@@ -68,8 +68,8 @@ theorem ent {R : Type} [CommRing R] {n : ℕ} (y : GL (Fin n) R) (a b : Fin n) :
   · intro h; exact absurd (Finset.mem_univ _) h
 
 def eB (n i : ℕ) (hi : i < n) : Blk n (n - i) ≃ Blk n i where
-  toFun p := ⟨(Fin.rev p.1.2, Fin.rev p.1.1), by have := p.2; have := p.1.1.isLt; have := p.1.2.isLt; simp only [Fin.val_rev]; omega⟩
-  invFun p := ⟨(Fin.rev p.1.2, Fin.rev p.1.1), by have := p.2; have := p.1.1.isLt; have := p.1.2.isLt; simp only [Fin.val_rev]; omega⟩
+  toFun p := ⟨(Fin.rev p.1.2, Fin.rev p.1.1), by simp only [Fin.val_rev]; omega⟩
+  invFun p := ⟨(Fin.rev p.1.2, Fin.rev p.1.1), by simp only [Fin.val_rev]; omega⟩
   left_inv p := by ext <;> simp
   right_inv p := by ext <;> simp
 

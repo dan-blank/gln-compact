@@ -68,8 +68,6 @@ theorem gaussReductionReducedBases_holds : GaussReductionReducedBases := by
   obtain ⟨α, m, hm, hα⟩ := C.exists_eq_algebraMap_mul_reduction_ne_zero hG hK0 hli0 hh hh0
   have hα0 : α ≠ 0 := by rintro rfl; simp at hα; exact hh0 hα
   have hmu : IsUnit m := isUnit_of_map_unit rd m (isUnit_iff_ne_zero.2 hm)
-  have hm0 : (m : C.F) ≠ 0 := by
-    intro h0; apply hm; rw [show m = 0 from Subtype.ext h0, map_zero]
   let μ : C.F →ₗ[Ω] C.F := LinearMap.mulLeft Ω (m : C.F)
   have hy : ∀ j, (m : C.F) * ((e j : U) : C.F) ∈ Submodule.span Ω (C.F₀ : Set C.F) := by
     intro j

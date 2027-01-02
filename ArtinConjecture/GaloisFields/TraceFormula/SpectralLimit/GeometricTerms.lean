@@ -66,7 +66,6 @@ theorem psi_bound {Tw : Tower2 k} {n : ℕ} (G : GeometricSideData Tw n) {O M₀
   have hX1 : 1 ≤ (W0 T Tw n gc).X i := by unfold TowerWithFamilies.X; exact one_le_pow₀ hT1
   have hnb := compactNorm_two_le_of_norm_le (W0 T Tw n gc) f b hb
   have hnb0 : 0 ≤ (W0 T Tw n gc).integralLpNorm 2 f := by unfold TowerWithFamilies.integralLpNorm; exact Real.rpow_nonneg (integral_nonneg fun g => by positivity) _
-  have hb0 : 0 ≤ b := hnb0.trans hnb
   have hl0 : 0 < l := by linarith
   have hWN : ((W0 T Tw n gc).N : ℝ) = 2 * n + 1 := by
     have : (W0 T Tw n gc).n = n := rfl

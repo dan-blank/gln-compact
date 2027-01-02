@@ -185,7 +185,6 @@ theorem ann (c q : O) (C J : ℕ) (hc : ∀ b : O, c * b = b * c) (hqc : ∀ b :
     intro b hb
     by_cases hn : n + 1 ≤ C
     · exact ⟨b, 0, by simp [Nat.sub_eq_zero_of_le hn]⟩
-    have hnC : C ≤ n := by omega
     rcases hinv b with ⟨b₁, b₂, rfl⟩ | ⟨b', b₁, b₂, h⟩
     · have h1 : b₁ • y n = 0 := by
         have e : (c * b₁ + q * b₂) • y (n + 1) = b₁ • y n := by

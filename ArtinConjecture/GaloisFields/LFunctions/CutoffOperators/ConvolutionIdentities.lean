@@ -109,10 +109,6 @@ lemma conv_I (t k : ℤ) :
   have hP := isExponentialSumOnLine_mul (σ W) s id f _ s' id f' _ hF hF'
   have h2 : (2 : ℝ) ≤ aa B := by exact_mod_cast two_le_aa
   have ha : (0 : ℝ) ≤ (aa B - 1) * lX W i := by nlinarith
-  have hA1 : ((A₁ B : ℝ)) * lX W i + (A₁ B : ℝ) * lX W i < π * ng W i := by
-    have : (0 : ℝ) ≤ aa B * lX W i := by positivity
-    have : (0 : ℝ) ≤ A₁ B * lX W i := by positivity
-    linarith
   have hc := conv_P W i hG (aa B - 1) ha hn
     (one_add_mul_lX_lt_pi_mul_ng W i c e₂ z hM hA hG hn hl hfreq Kc Cc hCr _ (by linarith) (by linarith)) _ _ _ _ hP (by
       intro p hp
@@ -124,7 +120,6 @@ lemma conv_I (t k : ℤ) :
 lemma abs_add_add_freq_lt_pi_mul (ν ν' ν'' : ℝ) (h : |ν| ≤ A₁ B * lX W i) (h' : |ν'| ≤ A₁ B * lX W i) (h'' : |ν''| ≤ A₁ B * lX W i) :
     |ν + (ν' + ν'')| < π * ng W i := by
   have : (0 : ℝ) ≤ aa B * lX W i := by positivity
-  have : (0 : ℝ) ≤ A₁ B * lX W i := by positivity
   calc |ν + (ν' + ν'')| ≤ |ν| + (|ν'| + |ν''|) := (abs_add_le _ _).trans (add_le_add le_rfl (abs_add_le _ _))
     _ < π * ng W i := by linarith
 

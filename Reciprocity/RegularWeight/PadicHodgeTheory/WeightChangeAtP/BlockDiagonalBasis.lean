@@ -340,10 +340,6 @@ theorem tupSwp_main {n₀ m : ℕ} : SemistableCompatibility.T.TupleSwapConnecte
     split_ifs with h
     · rw [hNz (o y).1 (o y).2 (o x).2]; exact ⟨fun h' => ⟨h, h'⟩, fun h' => h'.2⟩
     · exact ⟨fun h' => absurd rfl h', fun h' => absurd h'.1 h⟩
-  have hlev : ∀ x y, R x y → lam y = (p : Qp p) ^ ((f : ℤ) * 1) * lam x := fun x y hxy => by
-    obtain ⟨h1, h2, h3⟩ := (hR x y).1 hxy
-    rw [hlamf, hlamf, h2, h3, ← h1, mul_one, zpow_natCast, ← mul_pow]
-    congr 1; rw [pow_succ]; ring
   have hs' : ∀ x y, Relation.TransGen R x y → s.symm x < s.symm y := by
     intro x y hxy
     induction hxy with

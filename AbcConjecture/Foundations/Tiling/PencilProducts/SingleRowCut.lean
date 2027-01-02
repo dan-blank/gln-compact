@@ -27,7 +27,6 @@ theorem ex_attach_near (a : WeightedPlacedTensor) (v₀ : a.V) (c : a.X v₀ →
     · exact hq p.1 p.2
   have h₂ := V1_nonneg fun v : ({v₀} : Finset a.V) => a.y v
   have h₃ := WeightedPlacedTensor.ex_nonneg F G (a.addWt v₀ fun x => (Y (c x)).rv F)
-  have h₄ := Real.log_natCast_nonneg (Fintype.card M)
   refine h.trans ?_
   gcongr
   linarith

@@ -106,7 +106,6 @@ theorem infinityAlong [Footing] [Algebra K E] (GE : Good E) : Cusps2.InfinityAlo
   obtain ⟨l, a⟩ := h K G
   obtain ⟨⟨i, b⟩, -⟩ := a.transfers E GE
   obtain ⟨τ₀⟩ : Nonempty (E →+* ℂ) := inferInstance
-  have k := formProperties_of_good G
   have k' := formProperties_of_good GE
   refine ⟨fun P => ?_, fun P => ?_, fun P Q h τ ζ => ?_, fun c P s Q two ne hs h => ?_⟩
   · obtain ⟨L, h, e⟩ := s_ExactTransfers_St_hlR K E b _ _ (hl G P)

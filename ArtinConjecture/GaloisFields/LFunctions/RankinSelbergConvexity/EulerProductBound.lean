@@ -37,7 +37,6 @@ theorem norm_Linv_exp_bounds {U : WD x n} {Φ : x.W} {θ : ℝ} (hG : Gd Φ θ U
     have hμ := norm_frobenius_eigenvalue_ker_monodromy_le hG (fun e => ha.2 (Subtype.ext e)) hN e2
     rw [norm_div, ← ofReal_natCast, norm_cpow_eq_rpow_re_of_pos hq, div_le_iff₀ (Real.rpow_pos_of_pos hq _),
       ← Real.rpow_add hq, neg_re, ← sub_eq_add_neg] at hμ
-    have h1 : ‖1 - z‖ ≤ y := hμ.trans hy
     have h2 := norm_sub_norm_le (1 : ℂ) z
     have h3 := norm_sub_norm_le z 1
     rw [norm_one, norm_sub_rev] at h3

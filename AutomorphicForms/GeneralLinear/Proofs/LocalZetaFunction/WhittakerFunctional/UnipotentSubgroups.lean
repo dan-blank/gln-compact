@@ -29,7 +29,7 @@ theorem entry_bound_inv (y : GL (Fin n) K) (hy : Uni y) (hyi : Uni y⁻¹) (h : 
   have key : ∀ (d : ℕ) (a b : Fin n), a < b → b.val - a.val ≤ d → ‖y⁻¹.val a b‖ ≤ ρ a b := by
     intro d
     induction d with
-    | zero => intro a b hab hd; exact absurd hd (by have : a.val < b.val := hab; omega)
+    | zero => intro a b hab hd; exact absurd hd (by omega)
     | succ d ih =>
       intro a b hab hd
       have h0 : (y⁻¹ * y).val a b = 0 := by rw [inv_mul_cancel]; simp [hab.ne]
@@ -42,8 +42,6 @@ theorem entry_bound_inv (y : GL (Fin n) K) (hy : Uni y) (hyi : Uni y⁻¹) (h : 
       · rw [hyi c c le_rfl, if_pos rfl, one_mul]; exact h c b hab
       · rcases lt_or_gt_of_ne hcb with hb | hb
         · rw [norm_mul]
-          have hb' : c.val < b.val := hb
-          have hc' : a.val < c.val := hc
           exact le_trans (mul_le_mul (ih a c hc (by omega)) (h c b hb) (norm_nonneg _) (hρ0 a c)) (hρ a c b hc hb)
         · rw [hy c b hb.le, if_neg hb.ne', mul_zero, norm_zero]; exact hρ0 a b
   exact fun a b hab => key _ a b hab le_rfl

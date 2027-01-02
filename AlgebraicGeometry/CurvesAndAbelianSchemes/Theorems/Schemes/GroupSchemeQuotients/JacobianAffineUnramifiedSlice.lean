@@ -592,16 +592,6 @@ theorem mem_maximalIdeal_sq_of_slices {A B : Type*} [CommRing A] [CommRing B]
     simp only [map_add]; ring
   have hsq : ∀ u ∈ maximalIdeal A, ∀ v ∈ maximalIdeal A, u * v ∈ maximalIdeal A ^ 2 :=
     fun u hu v hv ↦ by rw [pow_two]; exact Ideal.mul_mem_mul hu hv
-  have hπsq₁ : ∀ b ∈ maximalIdeal B ^ 2, π₁ b ∈ maximalIdeal A ^ 2 := by
-    intro b hb
-    have : (maximalIdeal B ^ 2).map π₁ ≤ maximalIdeal A ^ 2 := by
-      rw [Ideal.map_pow]; exact Ideal.pow_right_mono hmap₁ 2
-    exact this (Ideal.mem_map_of_mem _ hb)
-  have hπsq₂ : ∀ b ∈ maximalIdeal B ^ 2, π₂ b ∈ maximalIdeal A ^ 2 := by
-    intro b hb
-    have : (maximalIdeal B ^ 2).map π₂ ≤ maximalIdeal A ^ 2 := by
-      rw [Ideal.map_pow]; exact Ideal.pow_right_mono hmap₂ 2
-    exact this (Ideal.mem_map_of_mem _ hb)
 
   have hP_smul : ∀ c a, a ∈ maximalIdeal A → P a → P (c * a) := by
     intro c a ha hPa
@@ -1040,7 +1030,6 @@ theorem solution
     have hz : z = p y := Subsingleton.elim _ _
     rw [hz]; exact e hyV
   subst hUtop
-  set A := Γ(Y, V) with hA
 
   let algA : Algebra k Γ(Y, V) := ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appLE ⊤ V e).hom.toAlgebra
   let algVs : Algebra Γ(Y, V) (Y.presheaf.stalk y) := Y.presheaf.algebra_section_stalk ⟨y, hyV⟩
@@ -1387,8 +1376,6 @@ theorem exists_adapted_coords
   let eC : ↑(Module.Basis.sumExtendIndex hli) ≃ Fin h := Fintype.equivFinOfCardEq hcardC
   let b : Module.Basis (Fin h ⊕ Fin (g - h)) k V :=
     b₀.reindex ((Equiv.sumCongr (Equiv.refl _) eC).trans (Equiv.sumComm _ _))
-  have hbinl : ∀ i, b (Sum.inl i) = b₀ (Sum.inr (eC.symm i)) := fun i ↦ by
-    simp [b, Module.Basis.reindex_apply]
   have hbinr : ∀ j, b (Sum.inr j) = uvec j := fun j ↦ by
     simp [b, Module.Basis.reindex_apply, hb₀inl]
   choose t ht0 ht using fun i ↦ exists_eq_one_tmul_D (b (Sum.inl i))
@@ -2006,7 +1993,6 @@ theorem solution
   set xN : ↑N := eN.base pt with hxN
   set xG : ↑G := (eN ≫ i).base pt with hxG
   have hxG' : xG = eG.base pt := by rw [hxG, heNi]
-  have hxGi : i.base xN = xG := rfl
 
   let algP : Algebra k (G.presheaf.stalk xG) := stalkAlgebra f xG
   let algQ : Algebra k (N.presheaf.stalk xN) := stalkAlgebra (i ≫ f) xN

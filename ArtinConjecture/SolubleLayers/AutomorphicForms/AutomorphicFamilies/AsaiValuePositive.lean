@@ -16,7 +16,6 @@ theorem Pos.eq_of_dat {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] {v 
     obtain rfl | pos := m.eq_zero_or_pos
     · simp [c]
     let p : (places k).P := ⟨(v, false, ⟨m, pos⟩), by simp⟩
-    have a : 0 < deg p := pos
     have b := placeNorm_pos₃ (placeNormCount_holds k) p
     simp only [Multiset.map_map, Function.comp, mul_pow, Multiset.sum_map_mul_left]
     exact (div_left_inj' (Complex.ofReal_ne_zero.2 (by positivity))).1 ((h p rfl rfl).trans (mul_div_assoc' ..))

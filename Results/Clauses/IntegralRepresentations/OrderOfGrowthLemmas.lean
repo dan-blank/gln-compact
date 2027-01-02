@@ -111,7 +111,6 @@ theorem unit_pow (m : ℕ) : GrowthUnit fun s => s ^ m := by
 
 theorem unit_cpow {Q : ℝ} (hQ : 0 < Q) : GrowthUnit fun s => (Q : ℂ) ^ s := by
   simp only [Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.2 hQ.ne')]
-  have h2 := Real.log_pos one_lt_two
   refine unit_exp ⟨‖Complex.log Q‖ / Real.log 2, fun s _ => ?_⟩
   calc _ = ‖Complex.log Q‖ / Real.log 2 * ‖s‖ * Real.log 2 := by rw [norm_mul]; field_simp
     _ ≤ _ := by gcongr <;> linarith [norm_nonneg s]

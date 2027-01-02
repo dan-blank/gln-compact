@@ -104,7 +104,7 @@ theorem tensorInnerProduct_posDef (pd : ∀ i, LocalHarmonicAnalysis.PD (ip i)) 
     exact p0 (by rw [← e1, key]; simp [z])
   rw [e2, Complex.re_sum]
   simp only [Complex.ofReal_re]
-  exact Finset.sum_pos' (fun _ _ => by positivity) ⟨u, Finset.mem_univ _, by have := norm_pos_iff.2 hu; positivity⟩
+  exact Finset.sum_pos' (fun _ _ => by positivity) ⟨u, Finset.mem_univ _, by positivity⟩
 end ten
 section ind
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {β : Blocks n} {π : ∀ i, Rp (GLv (β.B i) v)}

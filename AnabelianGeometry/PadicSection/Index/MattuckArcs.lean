@@ -153,7 +153,6 @@ theorem tangent_mem_span {p : ℕ} [Fact p.Prime] {Y : Cv (PadicAlgCl p)} (M : G
   choose ch w hch hw hwv using hcharts
   let χ (q : M.Γ ⧸ H) : E →* ℂ_[p] :=
     (algebraMap (PadicAlgCl p) ℂ_[p]).comp (q.out.1.toAlgHom.comp E.val).toRingHom
-  have hχ (q x) : χ q x = algebraMap (PadicAlgCl p) ℂ_[p] (q.out.1 x) := rfl
   have hinj : Function.Injective χ := fun q q' h => by
     rw [← QuotientGroup.out_eq' q, ← QuotientGroup.out_eq' q', QuotientGroup.eq]
     exact fun x => q.out.1.symm_apply_eq.2

@@ -103,8 +103,8 @@ theorem sep {χ : Fin 4 → Fv w → Ql l} (hχ : ∀ i, TameTaylorWilesSystems.
       · obtain rfl : i = 0 := Fin.ext (by omega)
         obtain rfl : j = 1 := Fin.ext (by simp at h ⊢; omega)
         exact p01
-    · obtain rfl : i = 2 := Fin.ext (by have := j.2; simp; omega)
-      obtain rfl : j = 3 := Fin.ext (by have := j.2; simp at h ⊢; omega)
+    · obtain rfl : i = 2 := Fin.ext (by simp; omega)
+      obtain rfl : j = 3 := Fin.ext (by simp at h ⊢; omega)
       exact p23
   intro i j hij
   rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hij) with h | h

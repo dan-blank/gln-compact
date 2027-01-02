@@ -35,14 +35,14 @@ theorem sign_sum {μ : Fin n → ℤ} (h : Antitone μ) :
     refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
     rcases lt_trichotomy x y with d | d | d
     · have a := h d.le
-      have b : rg n y < rg n x := by simp only [rg]; have : (x : ℕ) < y := d; omega
+      have b : rg n y < rg n x := by simp only [rg]; omega
       rw [Int.sign_eq_one_of_pos (sub_pos.2 b)]
       rcases a.eq_or_lt with c | c
       · simp [c]
       · rw [Int.sign_eq_one_of_pos (sub_pos.2 c)]
     · simp [d]
     · have a := h d.le
-      have b : rg n x < rg n y := by simp only [rg]; have : (y : ℕ) < x := d; omega
+      have b : rg n x < rg n y := by simp only [rg]; omega
       rw [Int.sign_eq_neg_one_of_neg (sub_neg.2 b)]
       rcases a.eq_or_lt with c | c
       · simp [c]

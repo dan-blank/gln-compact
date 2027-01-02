@@ -117,7 +117,7 @@ theorem hs_scale (e : ℕ → ℂ) (c : ℂ) (m : ℕ) (j : ℕ) : hs (fun i => 
       split_ifs
       · rw [ih (n - i.val) (by omega)]
         have : c ^ (n + 1) = c ^ (i.val + 1) * c ^ (n - i.val) := by
-          rw [← pow_add]; congr 1; have := i.2; omega
+          rw [← pow_add]; congr 1; omega
         rw [this]; ring
       · simp
 

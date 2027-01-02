@@ -116,7 +116,6 @@ theorem core (hE : ArtinGalois.DeligneLocalConstants.Loc) (hM : Main) (hEx : Ops
   obtain ⟨⟨η, hη⟩, -⟩ := (hEx a ε r hL k k).1 A B
   have hdA := hasDat hM hL hEx hf hfo
   have hdB := hasDat hM hL hEx hg hgo
-  have hn1 : A.n = N := hA1.1
   have htr : ∀ (v : RamanujanSelberg.Pl k) (i : Qb →+* (LocalCorrespondence.lf v).Kb), RegularReciprocity.St.Over v i → ∀ w g, RegularReciprocity.St.IsWeilGroupImage i w g →
       (A.fin v).tr w = (rq ρ g).val.trace ∧ (B.fin v).tr w = 1 := fun v i hi w g hg => by
     refine ⟨(hA1.2.1 v i hi).2 w g hg, ?_⟩

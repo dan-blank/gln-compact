@@ -433,7 +433,6 @@ theorem core (tools : DeRhamReciprocity.SharedTransferHypotheses) (iwP : Automor
     (deg : ∀ L' : Fld, K ≤ L' → FiniteDimensional ℚ L' → ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P →
       2 * n ≤ PerfectRingCohomology.deg p L' P) :
     ∃ (L : Fld) (_ : NumberField L) (π : Cusp L (Fin n)), DeRhamReciprocity.Ext K L Y ∧ DeRhamReciprocity.IsAttachedToUnitaryCuspForm False L ι (AutomorphyLifting.E.hf n) μ R π := by
-  have irrK : Irr (Gal K) (gen R') := FramedDeformation.IrreducibleOfSpan.irr_of_span (S := DeRhamReciprocity.RegularElements K R') (fun x hx => hx.1.1) span.2
   obtain ⟨A, hA⟩ := NormFunctor.C.autWtM g p n ι μ n1
   obtain ⟨lo, hi, lohi, hDS⟩ := hD n A
   obtain ⟨BR, hBR⟩ := unr

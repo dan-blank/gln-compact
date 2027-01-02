@@ -237,7 +237,6 @@ theorem p_unit (C : Type) [CommRing C] [Algebra ℤ_[p] C] : IsUnit (p : BmaxPlu
 
 omit [FiniteDimensional ℚ_[p] E] in
 theorem a_unit {a : OE E} (ha : a ≠ 0) : IsUnit (rB p _ (aR p _ a)) := by
-  have hx : (⟨a, a.2.1⟩ : E) ≠ 0 := fun h => ha (Subtype.ext (congrArg (Subtype.val : E → Qp p) h))
   obtain ⟨k, b, e⟩ := G.exists_OE_coe_eq_pow_mul (⟨a, a.2.1⟩ : E)⁻¹
   have e2 : b * a = (p : OE E) ^ k := Subtype.ext (by
     have hx' : (a : Qp p) ≠ 0 := fun h => ha (Subtype.ext h)
@@ -326,7 +325,6 @@ theorem fin_step (hm : 0 < m) (hϖ : ϖ ^ m = (p : OE E)) (σ : Sg E)
       (Finset.mem_univ i)
     omega
   have hmN : (N : ℤ) ≤ m * N := by
-    have : (1 : ℤ) ≤ m := by exact_mod_cast hm
     nlinarith
   have hd : ∀ j, 0 < (m : ℤ) * N + -k j := fun j => by have := hN j; omega
   have hd' : ∀ i, 0 < (m : ℤ) * N + (k i + m * h) := fun i => by

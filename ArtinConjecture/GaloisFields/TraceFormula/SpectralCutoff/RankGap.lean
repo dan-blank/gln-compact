@@ -71,7 +71,6 @@ theorem rank_gap_exponent_bound (t : ℝ) (ht : 1 ≤ t) (N A r : ℕ) (O M : �
     rw [← Real.rpow_natCast, ← Real.rpow_mul t0.le]
   rw [e1, e2, e3, ← Real.rpow_mul t0.le, ← Real.rpow_mul t0.le, ← Real.rpow_add t0]
   apply Real.rpow_le_rpow_of_exponent_le ht
-  have hx : (N : ℝ) * A - r * (N - r) ≤ -1 := by linarith
   have hM0 : 0 ≤ M := by nlinarith [abs_nonneg O, (by positivity : (0 : ℝ) ≤ (N + N * A))]
   have h1 : ((N : ℝ) * A - r * (N - r)) * M ≤ -M := by nlinarith
   have h2 : ((N : ℝ) + N * A) * O ≤ (N + N * A) * |O| :=
@@ -145,7 +144,6 @@ theorem kuznetsov_of_cut_shift (pC : PCut) (pS : PShift) : PartsDef23 := by
       ∑ r ∈ Finset.Icc 1 (2 * A + 1), G.E i r (fun g => f ((), g)) + ∑ r ∈ Finset.Icc (2 * A + 2) n, G.E i r (fun g => f ((), g)) := by
     rw [hdec, Finset.sum_union hdis]
   have hnr := twoNorm_nonneg_weightMass T Tw n gc (Dom T Tw n gc m) (fun g => f ((), g))
-  have hXn : 0 ≤ (ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).X i ^ (-(A : ℝ)) := Real.rpow_nonneg (by linarith) _
   have norms_le_uniformBound : ‖∑ r ∈ Finset.Icc (2 * A + 2) n, G.E i r (fun g => f ((), g))‖ ≤ n * |Cs| * ((ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).X i ^ (-(A : ℝ)) * (ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).integralLpNorm 2 (fun g => f ((), g))) := by
     calc _ ≤ ∑ r ∈ Finset.Icc (2 * A + 2) n, ‖G.E i r (fun g => f ((), g))‖ := norm_sum_le _ _
       _ ≤ ∑ r ∈ Finset.Icc (2 * A + 2) n, |Cs| * ((ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).X i ^ (-(A : ℝ)) * (ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).integralLpNorm 2 (fun g => f ((), g))) := by
@@ -159,9 +157,6 @@ theorem kuznetsov_of_cut_shift (pC : PCut) (pS : PShift) : PartsDef23 := by
         rw [← hWN] at hg hMb
         have hb : ((ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).X i * (ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).X i ^ A) ^ O * ((ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).X i ^ A * (ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).T i ^ (-(r * ((ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).N - r) : ℝ))) ^ (3 * M₀ / 2) ≤
             (ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).X i ^ (-(A : ℝ)) := rank_gap_exponent_bound ((ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).T i) hT1 (ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).N A r O (3 * M₀ / 2) hg (by linarith)
-        have hP : 0 ≤ ((ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).X i * (ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).X i ^ A) ^ O * ((ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).X i ^ A * (ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).T i ^ (-(r * ((ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).N - r) : ℝ))) ^ (3 * M₀ / 2) :=
-          mul_nonneg (Real.rpow_nonneg (by positivity) _)
-            (Real.rpow_nonneg (mul_nonneg (by positivity) (Real.rpow_nonneg (by linarith) _)) _)
         calc ‖G.E i r (fun g => f ((), g))‖ ≤ Cs * (((ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).X i * (ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).X i ^ A) ^ O *
               ((ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).X i ^ A * (ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).T i ^ (-(r * ((ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).N - r) : ℝ))) ^ (3 * M₀ / 2)) * (ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).integralLpNorm 2 (fun g => f ((), g)) := by
               simpa only [mul_assoc] using h

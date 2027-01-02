@@ -92,7 +92,6 @@ theorem halvedFibreOf : HalvedFibreOf := by
     have tri := dist_triangle (A.reduceFiltration p.1 h) ((𝒮 p).inc Z) ((𝒮 p).inc ((total (tt s) * loNNReal (eta s) s.lam) • b))
     rw [inv_mul_le_iff₀ (by linarith)]
     have h14 : 14 = lo (eta s) s.lam * (14 / lo (eta s) s.lam) := by field_simp
-    have hParameterPos : (0 : ℝ) < total (tt s) := by linarith
     have hsum : dist (A.reduceFiltration p.1 h) ((𝒮 p).inc Z) + total (tt s) * (3 * lo (eta s) s.lam * (unitErr (tt s) + (tt s)⁻¹ ^ 8)) ≤
         (total (tt s) : ℝ) * lo (eta s) s.lam * (ε₁ + ε₂ + 7 / 2 * unitErr (tt s)) := by
       have hp' : dist (A.reduceFiltration p.1 h) ((𝒮 p).inc Z) ≤ total (tt s) * (lo (eta s) s.lam * (ε₁ + ε₂) + 14) := hp

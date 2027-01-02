@@ -44,7 +44,6 @@ theorem nearPhase_of_prob_le {B : ℕ} [NeZero B] {x : A → ℝ} {η : ℝ} (p 
     obtain ⟨lo, hi⟩ := k a
     have v : ((⌊B * x a⌋ : ZMod B).val : ℝ) = ⌊B * x a⌋ - B * (⌊B * x a⌋ / B : ℤ) := mod_cast (ZMod.val_intCast _).trans (Int.emod_def ..)
     have v1 : ((⌊B * x a⌋ : ZMod B).val : ℝ) + 1 ≤ B := mod_cast ZMod.val_lt _
-    have v0 : (0 : ℝ) ≤ (⌊B * x a⌋ : ZMod B).val := by positivity
     rw [sub_le_comm, ← mul_div_assoc, le_div_iff₀ B0] at lo
     rw [← mul_div_assoc, le_div_iff₀ B0] at hi
     rw [show (e' a).val = (e a : ℕ) from rfl, ← mul_le_mul_iff_right₀ B0, mul_add, mul_inv_cancel₀ B0.ne', ← abs_of_pos B0, ← abs_mul, abs_of_pos B0, abs_le]

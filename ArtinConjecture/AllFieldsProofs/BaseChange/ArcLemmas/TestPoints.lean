@@ -71,7 +71,6 @@ theorem isAdapted (hp : (p : κ) = 0) (P : HasBoundedZetaOrder T φ) (x : Pt O (
     exact ⟨fun h => (ho i j).1 ((key i _).2 h), fun k hk => by rw [coeff_arc_taylor T P.hom]; exact (key i _).1 ((ho i j).2 k hk)⟩
   refine ⟨?_, fun μ hμ => ?_⟩
   · show T.int (∏ i, a i) (bin φ (∑ i, o i j)) ≠ 0
-    have := hord
     rw [← coeff_arc T P.hom]
     refine (order_eq_nat.1 ?_).1
     rw [map_prod, order_prod', Nat.cast_sum]

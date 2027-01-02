@@ -312,8 +312,6 @@ theorem pick {w : κ ⊕ κ → ℤ} (hw : Function.Injective w) (hi : HasInterv
   simp only at h
   refine ⟨(i, j), mem_filter.2 ⟨mem_univ _, by simp only; omega⟩, h, ?_⟩
   ext ⟨c, d⟩
-  have n1 : w (inr c) ≠ w (inl j) := fun x => by simpa using hw x
-  have n2 : w (inr i) ≠ w (inl d) := fun x => by simpa using hw x
   have n3 : c ≠ i → w (inr c) ≠ w (inr i) := fun y x => y (by simpa using hw x)
   have n4 : d ≠ j → w (inl d) ≠ w (inl j) := fun y x => y (by simpa using hw x)
   by_cases x : c = i <;> by_cases y : d = j <;> simp [Sw, Equiv.swap_apply_def, x, y] <;>

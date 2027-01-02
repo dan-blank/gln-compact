@@ -73,7 +73,6 @@ theorem eventually_reduces (p : 0 < η) : ∃ m ρ : ℝ, m ∈ Icc (0 : ℝ) w 
   rcases le_or_gt S.top η with l | l
   · exact ⟨0, 0, by simp, by simpa, .of_forall fun _ _ _ => .of_forall fun _ => .zero (by simp)⟩
   obtain ⟨e, e0, le⟩ := exists_pos_mul_lt p (S.bound + ∑ i, mass (S.ψ i))
-  have M : 0 < ∑ i, mass (S.ψ i) := pos_of_mul_pos_right (p.trans l) hB.le
   obtain ⟨f, pf, c, m, κ, q, k⟩ := S.profiles.exists_inner e0
   unfold top at *
   refine ⟨(∑ i, mass (S.ψ i) - e) * (2 * S.bound), (S.bound - e) / (2 * S.bound), ⟨by nlinarith, by nlinarith [S.wide]⟩, by
@@ -129,7 +128,6 @@ theorem rk_free_of_finite (o : IsOpenProfile φ) (o' : IsOpenProfile φ') (e : C
   obtain ⟨α, -, P, -⟩ := C.exists_points hε
   have α0 : 0 < mass α := by simpa using P.1.mass_pos
   set c := 1 * comass ψ + 1 ^ 2 * (C.energy ψ).toReal / w
-  have c0 : 0 ≤ c := by have := Rules.comass_nonneg o₁.profile; positivity
   have T := (((Real.tendsto_exp_atTop.comp (tendsto_atTop_add_const_left _ (-ε / 2) tendsto_id)).const_mul_atTop hw).atTop_mul_const
     (div_pos α0 hw)).const_mul_atTop (pow_pos δ0 2)
   obtain ⟨t, ⟨E0, E1, E2⟩, T1, T2, T3⟩ := (((E0 α P).and ((E1 α P).and (E2 α P))).and ((T.eventually_ge_atTop c).and

@@ -51,7 +51,6 @@ theorem epsilonGamma_conj_symmetry : ArtinGaloisProofs.a12_wt.EpsilonGammaConjSy
         conj (ArtinGalois.AsaiFamilyMasses.eps Tw i π u * ArtinGalois.AsaiFamilyMasses.gam Tw π u) * conj (g' (-u)) := by
       rw [← f2, f1, map_mul]
     rw [mul_right_cancel₀ hc key, conj_conj]
-  have hth : 0 < th R := by unfold th; positivity
   have hU : IsOpen {u : ℂ | u.re < th R} := isOpen_lt continuous_re continuous_const
   obtain ⟨-, A, K₁, J, hG⟩ := heg k k' L K hS T gc hk R Tw hR 0
   obtain ⟨K2, -, hK2⟩ := hE 0

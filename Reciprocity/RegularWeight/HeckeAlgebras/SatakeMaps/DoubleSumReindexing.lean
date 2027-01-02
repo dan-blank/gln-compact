@@ -128,9 +128,7 @@ theorem sep {s s' : Multiset ℂ} {a b : ℝ} (ℓ : ℕ) (hℓ : 1 < ℓ) (ha :
   intro x hx y hy hxy
   have hn : (ℓ : ℝ) * ‖x‖ = ‖y‖ := by rw [← hxy, norm_mul, Complex.norm_natCast]
   have hℓ' : (1 : ℝ) < ℓ := by exact_mod_cast hℓ
-  have hc0 : 0 < ‖c‖ := by linarith
   obtain ⟨k1, k2⟩ := real_key (ℓ := (ℓ : ℝ)) ha hb hR h1 h2
-  have pa : 0 < a * ‖c‖ := by positivity
   have pb : 0 < b⁻¹ * ‖c‖⁻¹ := by positivity
   rcases mem_norm hs hs' c hx with ex | ex <;> rcases mem_norm hs hs' c hy with ey | ey <;> rw [ex, ey] at hn
   · nlinarith
@@ -141,7 +139,6 @@ theorem sep {s s' : Multiset ℂ} {a b : ℝ} (ℓ : ℕ) (hℓ : 1 < ℓ) (ha :
 theorem ev_big (q : ℝ) (hq : 1 < q) (n : ℕ) (K : ℝ) : ∀ᶠ j : ℤ in atTop, K < q ^ ((n : ℝ) / 2 + (j : ℝ)) := by
   have hL : 0 < Real.log q := Real.log_pos hq
   refine eventually_atTop.2 ⟨max 0 ⌈K / Real.log q⌉, fun j hj => ?_⟩
-  have hj0 : (0 : ℤ) ≤ j := le_trans (le_max_left _ _) hj
   have hj1 : K / Real.log q ≤ (j : ℝ) := (Int.le_ceil _).trans (by exact_mod_cast le_trans (le_max_right _ _) hj)
   have hx : K / Real.log q ≤ (n : ℝ) / 2 + (j : ℝ) := by
     have : (0 : ℝ) ≤ (n : ℝ) / 2 := by positivity

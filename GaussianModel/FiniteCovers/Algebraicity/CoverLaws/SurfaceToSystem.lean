@@ -253,7 +253,6 @@ def rules (sc : Q.Scaling) (see : Q.Seesaw) (fans : Fan.HasFans M) : Rules M whe
   depth := by
     obtain ⟨k, dp⟩ := sc.depth
     obtain ⟨n, hn⟩ : ∃ n : ℝ, n = 2 + 2 * Nat.card G := ⟨_, rfl⟩
-    have n1 : 1 ≤ n := by linarith [(Nat.card G).cast_nonneg (α := ℝ)]
     refine ⟨max 2 (max k (k * n)), @fun Ω _ _ A C y v γ c η T s σ h ch cy good out T1 s0 hc near => ?_⟩
     rcases eq_or_ne y 0 with rfl | y0
     · simp
@@ -278,7 +277,6 @@ def rules (sc : Q.Scaling) (see : Q.Seesaw) (fans : Fan.HasFans M) : Rules M whe
     have q := J_quad (v.1, v.2 * σ) (translateAverage C s σ) (M.move γ (translateAverage C s σ)) ((s : ℝ) • y : GaussianFoundations.Flag _) ((s : ℝ) • clip y (-(T * ‖(y : GaussianFoundations.Flag _)‖)) (T * ‖(y : GaussianFoundations.Flag _)‖) : GaussianFoundations.Flag _)
     have t := (le_mul_of_one_le_left dist_nonneg T1).trans (cy.mul_dist_clip_le_exp T0.le)
     grw [dist_dil_all, max_eq_left s0.le, t, show -T ^ 2 / 4 ≤ -T ^ 2 / 8 by linarith [sq_nonneg T]] at q
-    have p0 := log_natCast_nonneg v.1
     calc _ ≤ k * (s * ‖(y : GaussianFoundations.Flag _)‖ * (T * η)) + k * n * (s * ‖(y : GaussianFoundations.Flag _)‖ * (T ^ 2 * ‖(y : GaussianFoundations.Flag _)‖ * c / log v.1)) +
           2 * (s * ‖(y : GaussianFoundations.Flag _)‖ * (dist (translateAverage C s σ) (M.move γ (translateAverage C s σ)) * exp (-T ^ 2 / 8))) := by
           refine le_trans (le_trans (le_of_eq (congrArg _ (by ring))) (abs_add_le ..)) ((add_le_add main q).trans_eq (by ring))

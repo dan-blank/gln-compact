@@ -59,7 +59,6 @@ private theorem ci_in (p k : ℕ) [Fact p.Prime] (L : Type) [Field L] [CharZero 
 
 theorem places_lemma_two_of_lemmas : FiniteSubextensionProperty → LocalGaloisLemmaAtPrime := by
   intro hIS p _ K Ω _ _ _ _ _ w hw hpw
-  have hp : p.Prime := Fact.out
   have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap K Ω).injective
   have : IsAlgClosed Ω := IsAlgClosure.isAlgClosed K
   have : Algebra.IsAlgebraic K Ω := IsAlgClosure.isAlgebraic

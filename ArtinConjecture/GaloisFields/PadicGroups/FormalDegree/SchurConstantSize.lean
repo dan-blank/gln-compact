@@ -172,11 +172,9 @@ theorem main (hW2 : ExplicitWhittakerVector) (hU : WhittakerFunctionalUnique) (h
     hP _ (m + 1) e ϖ ψ₀ β L σ₁ σ₂ T B (by omega) he hu hψ₀ hβ hL hT hrT hpT hB0 hinv
   let N : DualInducedModel σ₂ L := ⟨T₂, hT₂, hr₂, hp₂⟩
   obtain ⟨hB1, hB2⟩ := pair_vec N M (M.P Λ t) B hpair t
-  set v₁ := σ₁.π t (M.iota a) with hv₁
   set v₂ := N.vec t (M.P Λ t) with hv₂
   set Λ₂ := N.lam Q.D.ψ t a with hΛ₂
   have hW2' : IsWhittakerFunctional Q.D.ψ⁻¹ σ₂ Λ₂ := N.isWhittakerFunctional_of_eigenvector hEig
-  have hΛ1 : Λ v₁ = 1 := hPa
   have hΛ21 : Λ₂ v₂ = 1 := by
     show ContragredientCosetSum Q.D.ψ L t a (N.T _) = 1
     rw [N.T_vec, Ls_F2_eq_apply hEig, hPa]
@@ -197,7 +195,6 @@ theorem main (hW2 : ExplicitWhittakerVector) (hU : WhittakerFunctionalUnique) (h
     rw [phi_eq, map_one, Module.End.one_apply] at h
     exact h
   obtain ⟨hk1, hk2, p, hrg⟩ := schur_constant_eq_of_kirillov M N B hW ht hs hPa hca hEig hinv hB1 hB2 hper κ0 hr hκ hκ'
-  have pne : p ≠ 0 := fun h => mul_ne_zero r0 (inv_ne_zero hc0) (by rw [← hγ, hrg, h, Complex.ofReal_zero])
   obtain ⟨a1, rfl⟩ := exists_vector_of_mem_whittakerModel hU Q.D.cont Q.D.ne hW h0 hW₁
   obtain ⟨w1, rfl⟩ := exists_vector_of_mem_whittakerModel hU Q.D.cont Q.D.ne hW h0 hWb₁
   obtain ⟨b1, rfl⟩ := exists_vector_of_mem_whittakerModel hU hc' hne' hW2' h20 hW₂

@@ -76,7 +76,6 @@ theorem exists_isBridge (hδ : 0 < δ) (hδ' : 0 < δ') (hω : 0 < ω) (hR : ω 
   refine ⟨_, _, isBounded_translate low.isBounded R, fun W T le => ?_⟩
   obtain ⟨T', eq⟩ := assoc_surjective (G.tensor.left (E n) ⊔ G.tensor.right T)
   have κ0 := sub_nonneg.2 (val_le_one W)
-  have k0 := sub_pos.2 lt
   refine ⟨T', ?_, fun w ρ hw => ?_⟩
   · rw [← relVal_eq_zero_iff, ← (assoc G).relVal_sub, relVal_eq_zero_iff, eq, map_sup, assoc_left_left, assoc_right]
     exact sup_le_sup_left (OrderHomClass.mono _ le) _

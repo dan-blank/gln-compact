@@ -29,7 +29,6 @@ theorem pair_ratio (A C : ℝ) (hC0 : 0 < C)
   have hre : (1 / 2 + s + -star u + (m : ℂ) / 2).re = z.re + 2 * σ := by
     rw [hw, conj_re, add_re, ofReal_re]
   have hst := hC z (2 * σ) hd h1 h2
-  have hp : 0 < (1 + ‖z‖) ^ (2 * σ) := Real.rpow_pos_of_pos (by positivity) _
   have hΓz : ‖Complex.Gamma z‖ ≤ C * (1 + ‖z‖) ^ (-(2 * σ)) * ‖Complex.Gamma (z + ((2 * σ : ℝ) : ℂ))‖ := by
     rw [Real.rpow_neg (by positivity)]
     have := hst
@@ -45,7 +44,6 @@ theorem pair_ratio (A C : ℝ) (hC0 : 0 < C)
   have e2 : (2 * Real.pi) ^ (-z.re) = (2 * Real.pi) ^ (2 * σ) * (2 * Real.pi) ^ (-(z.re + 2 * σ)) := by
     rw [← Real.rpow_add (by positivity)]; ring_nf
   rw [e2]
-  have hq : 0 ≤ (2 * Real.pi) ^ (2 * σ) * (2 * Real.pi) ^ (-(z.re + 2 * σ)) := by positivity
   calc 2 * ((2 * Real.pi) ^ (2 * σ) * (2 * Real.pi) ^ (-(z.re + 2 * σ))) * ‖Complex.Gamma z‖
       ≤ 2 * ((2 * Real.pi) ^ (2 * σ) * (2 * Real.pi) ^ (-(z.re + 2 * σ))) *
           (C * (1 + ‖z‖) ^ (-(2 * σ)) * ‖Complex.Gamma (z + ((2 * σ : ℝ) : ℂ))‖) :=

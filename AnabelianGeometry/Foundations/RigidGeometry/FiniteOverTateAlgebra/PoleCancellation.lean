@@ -41,7 +41,6 @@ theorem exists_pow_mul_mem_place [IsAlgClosed k] (hF : IsFunField k L) {f g : L}
       induction n with
       | zero =>
         intro W t ht
-        have h0 : W.1.valuation t ≠ 0 := Voc_unif_ne_zero W ht
         simp
       | succ n ih =>
         rw [pow_succ, succ_nsmul]; exact isDivOf_mul_add₉ ih hE'

@@ -68,8 +68,6 @@ theorem canonicalSubfield_eq_top_or_finrank_eq_two (h : 2 ≤ gen k F) :
   obtain ⟨hfin, -, h2, h3⟩ := degs r f (can k F) hr hf hE
   have h4 := sysDeg_le_two_genus_sub_two f h0 hW
   have h5 : (0 : ℤ) < Module.finrank (can k F) F := by exact_mod_cast Module.finrank_pos
-  have hrg' : (r : ℤ) + 1 = gen k F := by exact_mod_cast hrg
-  have hr' : (1 : ℤ) ≤ r := by exact_mod_cast hr
   have h6 : (Module.finrank (can k F) F : ℤ) ≤ 2 := by nlinarith
   rcases (show (Module.finrank (can k F) F : ℤ) = 1 ∨ (Module.finrank (can k F) F : ℤ) = 2 by omega)
     with h7 | h7

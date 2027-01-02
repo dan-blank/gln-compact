@@ -140,7 +140,6 @@ theorem Witness.exists_close {s} (W : Witness G E s) (r : ℕ) : ∃ 𝒮 ∈ th
   obtain ⟨fl, legs, dS, df, dj⟩ := mem V₀
   obtain ⟨⟨g', eg⟩, ⟨f', ef⟩, j', ej⟩ := And.intro (K.mem_div.1 (fl.2.2.nsmul W.C).1) (And.intro (K.mem_div.1 df) (K.mem_div.1 dj))
   have j0 i p : 0 ≤ junk i p := le_max_right ..
-  have C0 : (0 : ℝ) ≤ W.C := by positivity
   let C : Certificate W.κ 𝐒 K D := ⟨u, z, w, g', f', j', W.C * r, W.ε, W.pos, by rw [eg, ef]; constructor <;> exact fun _ => nsmul_nonneg (le_max_right ..) _,
     funext fun p => by
       rw [ej, Pi.inf_apply, Finset.sum_apply]

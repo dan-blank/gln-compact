@@ -24,7 +24,6 @@ theorem fiberHeightError_le {C l : ℝ} (hC : 0 ≤ C) (hl : 1 ≤ l) {k R : ℕ
 theorem off_rat {k : ℕ} (E : Arith.IntegerNodeData A k) (hg : ∀ v, E.gz v = !![1, ((v : ℕ) : ℤ); 0, 1]) {Q : ℕ} (hQ : 1 ≤ Q) :
     E.Off (qq (Q, 1)) :=
   off_of_ne E.toData (fun v => by rw [E.cast, hg]) fun v => by
-    have : (0 : ℚ) < Q := by exact_mod_cast hQ
     push_cast
     positivity
 

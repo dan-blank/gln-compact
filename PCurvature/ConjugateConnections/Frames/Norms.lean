@@ -122,7 +122,6 @@ theorem l1_le_mahler (hd : f.natDegree ≤ d) : l1 f ≤ 2 ^ d * f.mahlerMeasure
   exact mul_le_mul_of_nonneg_right (mod_cast Nat.pow_le_pow_right two_pos hd) (mahlerMeasure_nonneg _)
 
 theorem exists_upTo_inv_le (q : ℂ[X]) : ∃ C ≥ (1 : ℝ), ∀ W, upTo W (q : ℂ⟦X⟧)⁻¹ ≤ C ^ W := by
-  have := l1.nonneg q
   refine ⟨1 + ‖(q.coeff 0)⁻¹‖ * (l1 q + 1), le_add_of_nonneg_right (by positivity), fun W => ?_⟩
   induction W with
   | zero => simp [upTo_apply]

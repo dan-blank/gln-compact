@@ -22,8 +22,6 @@ theorem e0w_of_traceMean (hT : ArtinGaloisProofs.TraceWeightEstimate.TrMean) : A
       rw [hFd, Set.Finite.coe_toFinset]; intro h0; apply hp; simp [h0])
   simp only [hg]
   rw [hS]
-  have hxc : ∀ p, Continuous (fun g : W.K => W.x i p g) := fun p =>
-    (continuous_xf W i p).comp (continuous_apply (pl p))
   have hxb : ∀ p g, ‖W.x i p g‖ ≤ W.N + 1 := fun p g => ((hP.2 i).2.2.1 p g).2
   have hxm : ∀ p, Measurable (fun g : W.K => W.x i p g) := fun p =>
     (continuous_xf W i p).measurable.comp (measurable_pi_apply (pl p))
@@ -50,9 +48,6 @@ theorem e0w_of_traceMean (hT : ArtinGaloisProofs.TraceWeightEstimate.TrMean) : A
       Finset.sum_mul_sum]
     refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => ?_
     rw [map_mul]; ring
-  have hcint : Integrable (fun g => ((‖∑ p ∈ F, a p * W.x i p g‖ ^ 2 : ℝ) : ℂ)) W.μK := by
-    simp only [hexp]
-    exact integrable_finsetSum _ fun p _ => integrable_finsetSum _ fun q _ => (hint p q).const_mul _
   have hre : ∫ g, ‖∑ p ∈ F, a p * W.x i p g‖ ^ 2 ∂W.μK =
       (∑ p ∈ F, ∑ q ∈ F, (a p * conj (a q)) * G p q).re := by
     have e1 : ∫ g, ((‖∑ p ∈ F, a p * W.x i p g‖ ^ 2 : ℝ) : ℂ) ∂W.μK =

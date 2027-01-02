@@ -104,8 +104,6 @@ theorem blk_dec (h : HasDisjointPairBlocks k) {i : Fin n} (hi : 0 < k i) (x : �
   set j := nx i with hj
   set c := Real.cos (Real.arctan x) with hc
   set s := Real.sin (Real.arctan x) with hs
-  have c0 : 0 < c := Real.cos_arctan_pos x
-  have sq : 0 < √(1 + x ^ 2) := Real.sqrt_pos.2 (by positivity)
   have e1 : c = 1 / √(1 + x ^ 2) := Real.cos_arctan x
   have e2 : s = x * c := by rw [hs, Real.sin_arctan, e1]; ring
   have e3 : c⁻¹ - c = x * s := by
@@ -279,7 +277,6 @@ theorem moment (h : HasDisjointPairBlocks k) {i : Fin m} (hi : 0 < k i) (hk : μ
     simp only [Φ, neg_neg]
     rw [sec_blk h hi hk hS x (hr _) g, ← ha]
     set c := Real.cos (Real.arctan x) with hc
-    have c0 : 0 < c := Real.cos_arctan_pos x
     have q : √(1 + x ^ 2) * √(1 + x ^ 2) = 1 + x ^ 2 := Real.mul_self_sqrt (by positivity)
     have e1 : c = 1 / √(1 + x ^ 2) := Real.cos_arctan x
     have e2 : Real.sin (Real.arctan x) = x * c := by rw [Real.sin_arctan, e1]; ring

@@ -266,11 +266,10 @@ variable (ι N) in
 def pZ : Vsp ι N := fun _ => ((cardMulExponent ι N : ℝ))⁻¹ • hermitianOne N
 
 theorem realTraceSum_basePoint_eq_one [Nonempty ι] (hN : 0 < N) : trL ι N (pZ ι N) = 1 := by
-  have hm : ((cardMulExponent ι N : ℕ) : ℝ) ≠ 0 := by exact_mod_cast (cardMulExponent_pos (ι := ι) hN).ne'
   rw [realTraceSum_apply]
   simp only [pZ, hermitianOne, Submodule.coe_smul, Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin,
     Finset.sum_const, Finset.card_univ]
-  simp only [cardMulExponent, Nat.cast_mul] at hm ⊢
+  simp only [cardMulExponent, Nat.cast_mul]
   simp
   field_simp
 
@@ -1112,7 +1111,6 @@ theorem t_box {t : UnitaryLift.EvenUnitaryIndex Rank.r → ℝ} {c T0 : ℝ} (h0
       · rw [hj]; linarith [abs_nonneg c]
       · have := hc _ _ (wt_top (E := E) _ hj); linarith [le_abs_self c]
     have b1 := le_abs_self T0
-    have b2 := neg_abs_le T0
     have b3 := le_abs_self c
     have b4 := neg_abs_le c
     exact abs_le.2 ⟨by linarith, by linarith⟩
@@ -1133,7 +1131,6 @@ theorem t_bound {ε P F B Hf t : ℝ} {n : ℕ} (hε : 0 < ε) (hn : 0 < n) (hP0
     rw [show -2 * t = -(2 * t) by ring, Real.exp_neg, one_div]
     exact inv_anti₀ ht this
   have hB0 : 0 ≤ B := hP0.trans hPB
-  have hH0 : 0 ≤ Hf := hF0.trans hFH
   have e3 : P * Real.exp (-2 * t) ^ n * F ≤ B * (1 / t) * Hf :=
     mul_le_mul (mul_le_mul hPB (e1.trans e2) (pow_nonneg (Real.exp_pos _).le _) hB0) hFH hF0
       (mul_nonneg hB0 (by positivity))

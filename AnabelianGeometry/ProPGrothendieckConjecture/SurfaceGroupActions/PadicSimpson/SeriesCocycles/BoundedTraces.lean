@@ -166,7 +166,6 @@ theorem lp_KF' : KoszulCocycleTraces := by
   let F : Q → (Ix h → SeriesGrowthTranscendence.Ab) → ℂ_[p]⟦X⟧ := fun a ζ => if h : a ∈ O then c ζ ⟨a, h⟩ else 0
   have hF : ∀ a : O, F a = fun ζ => c ζ a := fun a => funext fun ζ => dif_pos a.2
   refine ⟨F, fun n => ?_⟩
-  have q0 := pow_pos hp.out.pos (n + 2)
   have ev : ∀ᶠ a : O in 𝓝 1, ‖l a‖ * p ^ (n + 2) < 1 ∧ ∀ ζ ∈ PrimePowerTorsionTuples p (n + 2), χ ζ a = 1 := by
     refine (ContinuousAt.eventually_lt (lc.norm.mul continuous_const).continuousAt continuousAt_const (by rw [Pi.mul_apply, l0]; simp)).and ((eventually_all_finite (torsion_tuples_finite hp.out _)).2 fun ζ hζ => ?_)
     obtain ⟨a1, -, a3, a4, a5⟩ := E ζ _ hζ

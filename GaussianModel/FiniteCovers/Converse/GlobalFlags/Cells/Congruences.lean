@@ -20,7 +20,6 @@ theorem crossing_pow (a : ℕ) : ∀ᶠ j : ℕ in atTop, ∀ {Y : Flow} {q : On
     with j one two f f' big Y q C m fine t h mem d ξ far hyp p good k
   have j₁ : (1 : ℝ) ≤ j := by linarith
   have ph : 0 < h := lt_of_lt_of_le (by positivity) mem.1
-  have := log_prime_pos p
   obtain ⟨A, M, eb, small, far, g, c⟩ : ∃ A, Modelled T m t ((j : ℝ) ^ (a + 1))⁻¹ ∅ q A ∧ A.b = j ^ b ∧
       A.ε ≤ (((j : ℝ) ^ (b + a + 1)) ^ 3)⁻¹ ∧ A.R ^ 20 ≤ exp ξ ∧ p ∈ A.C.good ∧
       (A.R ^ 6 ≤ log p ∨ log p * A.ε ≤ (((j : ℝ) ^ (b + a + 1)) ^ 3)⁻¹ ∧ 2 * h * log p + 4 * A.b ≤ A.w) := by

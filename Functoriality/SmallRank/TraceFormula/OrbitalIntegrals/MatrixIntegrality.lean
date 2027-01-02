@@ -31,7 +31,6 @@ theorem norm_of_integral {x : K} (h : IsIntegral (oK K) x) : ‖x‖ ≤ 1 := by
   rw [Polynomial.eval₂_eq_sum_range, Finset.sum_range_succ] at e
   simp only [hQ.coeff_natDegree, map_one, one_mul] at e
   have h1 : ‖∑ i ∈ Finset.range Q.natDegree, (algebraMap (oK K) K) (Q.coeff i) * x ^ i‖ < ‖x‖ ^ Q.natDegree := by
-    have hp : 0 < ‖x‖ ^ Q.natDegree := by positivity
     refine lt_of_le_of_lt (IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg
       (C := ‖x‖ ^ (Q.natDegree - 1)) (by positivity) fun i hi => ?_) ?_
     · rw [norm_mul, norm_pow]
@@ -54,7 +53,6 @@ theorem coeff_of_integral {t : Matrix (Fin n) (Fin n) K} (h : IsIntegral (oK K) 
     have hn : Nonempty (Fin n) := by
       by_contra hn
       have : IsEmpty (Fin n) := not_nonempty_iff.1 hn
-      have h1 : tL.charpoly = 1 := by rw [Matrix.charpoly]; exact Matrix.det_isEmpty
       simp at ha
     refine ⟨Q, hQ, ?_⟩
     have hs : a ∈ spectrum L tL := Matrix.mem_spectrum_iff_isRoot_charpoly.2 ((mem_roots'.1 ha).2)
@@ -431,7 +429,6 @@ theorem exists_supNorm_le_of_mem_compactTorusSet (hs : γ.val.charpoly.Separable
     calc _ ≤ 1 * ‖c‖ ^ i := mul_le_mul (ht.2.1 i) h4 (norm_nonneg _) zero_le_one
       _ ≤ ‖c‖ ^ (n - 1) := by rw [one_mul]; exact pow_le_pow_right₀ h1.le (by omega)
   have h5 : δ * ‖c‖ ≤ 1 := by
-    have hcp : 0 < ‖c‖ := by linarith
     have e1 : ‖c‖ ^ n = ‖c‖ ^ (n - 1) * ‖c‖ := by rw [← pow_succ]; congr 1; omega
     have h6 : δ ≤ (‖c‖⁻¹) ^ n * ‖c‖ ^ (n - 1) := h2.trans (mul_le_mul_of_nonneg_left h3 (by positivity))
     have h7 : δ * ‖c‖ ^ n ≤ ‖c‖ ^ (n - 1) := by

@@ -24,7 +24,6 @@ private theorem fieldError_nonneg' (F : Type) [Field F] [NumberField F] : 0 ≤ 
   have hd : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hD : (1 : ℤ) ≤ |discr F| := Int.one_le_abs (discr_ne_zero F)
   have hD' : (1 : ℝ) ≤ |(discr F : ℝ)| := by rw [← Int.cast_abs]; exact_mod_cast hD
-  have h1 : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
   have h2 : 0 ≤ logRootDisc F := div_nonneg (Real.log_nonneg hD') (by positivity)
   unfold fieldError
   positivity
@@ -67,7 +66,6 @@ private theorem bound_of_mem_pow {E : Type} [Field E] [NumberField E] [Decidable
 private theorem height_numeric (N : ℕ) {h e : ℝ} (h1 : 1 ≤ h) (he : 0 ≤ e) :
     (N : ℝ) * ((N + 1) * (denomBound N h e + h) + 1) ≤ (N + 2) ^ 6 * (h + e) := by
   set n : ℝ := (N : ℝ)
-  have hn : 0 ≤ n := Nat.cast_nonneg _
   have hA : n * (n + 1) * (n ^ 3 + 1) + (n * (n + 1) * n ^ 3 + n) ≤ (n + 2) ^ 6 := by
     have : (n + 2) ^ 6 - (n * (n + 1) * (n ^ 3 + 1) + (n * (n + 1) * n ^ 3 + n)) =
         n ^ 6 + 10 * n ^ 5 + 58 * n ^ 4 + 160 * n ^ 3 + 239 * n ^ 2 + 190 * n + 64 := by ring

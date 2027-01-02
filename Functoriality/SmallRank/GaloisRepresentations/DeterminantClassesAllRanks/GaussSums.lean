@@ -384,7 +384,6 @@ theorem det_c (F : Fam N n u p j J) (par : IsDworkParameterAnyRank N n u) {L : F
   obtain ⟨X, hX⟩ := F.v0c L c γ fL hK hc hγ hc0
   have hgK : g ∈ Gal (K0 N n u) := Gal_anti hK hg
   have gc : g c = c := mem_Gal.1 hg c hc
-  have hγ0 : γ ≠ 0 := fun h => hc0 (by rw [← hγ, h, zero_pow hN.ne'])
   set z := γ / g γ with hz
   have zN : z ^ N = 1 := by
     rw [hz, div_pow, ← map_pow, hγ, gc, div_self hc0]
@@ -655,7 +654,6 @@ theorem cl_phi (F : Fam N n u p j J) (par : IsDworkParameterAnyRank N n u) (hpN 
     rcases Nat.even_or_odd n with he | ho
     · exact nth_Fp hf z0 zp (dvd_trans ⟨4 * n, by ring⟩ (hev he))
     · exact ⟨1, one_pow _, by rw [z1 ho, map_one, one_pow]⟩
-  have w0 : w ≠ 0 := fun h => z0 (by rw [← wn, h, zero_pow par.np.ne_zero])
   refine ⟨ρ Num / (ρ Den * w), by rw [div_pow, mul_pow, dq, nq, wq], ?_⟩
   rw [div_pow, mul_pow, wn, ← hres]
   have d1 := pow_ne_zero n d0

@@ -43,7 +43,6 @@ theorem conj_e (hrel : GeneralLinearForms.SpinorGroup.Rel K n) (g : SpinorGL K n
       rw [Finset.sum_eq_single (ix n ∅), hco.1] at e
       · exact (mul_eq_zero.1 e).resolve_left h0
       · intro B _ hB
-        have hc := card_ne_zero hB
         by_cases hc1 : ((ix n).symm B).card = 1
         · obtain ⟨m, hm⟩ := Finset.card_eq_one.1 hc1
           have : B = ix n {m} := by rw [← hm, Equiv.apply_symm_apply]

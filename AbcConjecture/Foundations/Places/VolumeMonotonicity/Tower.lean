@@ -123,7 +123,6 @@ theorem margin_le (R : ℕ) : (2 * R : ℕ) * (4 * mg (2 * (2 * R) + 1)) ≤ 160
     have : (R : ℝ) ≤ R ^ 4 := le_self_pow₀ h (by norm_num)
     calc Real.log (2 * (4 * R + 1)) ≤ Real.log ((2 * R) ^ 4) := Real.log_le_log (by positivity) (by linarith)
       _ = 4 * Real.log (2 * R) := by rw [Real.log_pow]; norm_num
-  have h₂ : 0 ≤ Real.log (2 * R) := Real.log_nonneg (by linarith)
   have h₃ : mg (2 * (2 * R) + 1) ≤ 5 * R * (4 * Real.log (2 * R)) := by
     have : ((2 * (2 * R) + 1 : ℕ) : ℝ) = 4 * R + 1 := by push_cast; ring
     rw [mg, this]

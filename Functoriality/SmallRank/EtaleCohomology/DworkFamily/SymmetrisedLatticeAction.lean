@@ -230,7 +230,6 @@ theorem mem_k0 {σ : G} (h : σ ∈ Gal (DworkFamily.K0 (M + 1) n u)) {c τ : Qb
     refine sup_le (fun y hy => ?_) (IntermediateField.adjoin_le_iff.2 ?_)
     · rintro ⟨f, hf⟩
       obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.1 hf
-      have e : σ y = y := mem_Gal.1 h y hy
       have : ∀ k : ℤ, (σ ^ k) y = y := fun k => by
         have : (σ ^ k) ∈ Gal (DworkFamily.K0 (M + 1) n u) := zpow_mem h k
         exact mem_Gal.1 this y hy
@@ -523,7 +522,6 @@ theorem residualMonodromy_specialisation (t0 : Qb) (p : MoretBaillyTheory.PlaceO
   refine ⟨DworkFamily.rd X, fun g σ hg hdc => ?_⟩
   obtain ⟨a', z, D⟩ := g0_of p hdc hg
   have hσ := dec_t p hdc D.gt
-  have hz0 := z_ne D.zz
   have hσc : σ c = c := by
     rw [hcdef, map_inv₀, map_pow, hσ, mul_pow, D.zz, one_mul]
   have hgal : σ ∈ Gal (k0 (M := M) n u c 1) := mem_k0 (mem_gal_of_actsOnRootsOfUnityByPow hp D.ia D.om) hσc (map_one σ)
@@ -552,7 +550,6 @@ theorem spec0G (p : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) :
   refine ⟨DworkFamily.rd X, fun g σ z hg hdc hgz => ?_⟩
   obtain ⟨a', z', D⟩ := g0_of p hdc hg
   obtain rfl : z' = z := kcH_injective (mul_right_cancel₀ tt_ne (D.gt.symm.trans hgz))
-  have hz0 := z_ne D.zz
   have hgal : σ ∈ Gal (k0 (M := M) n u 1 0) := mem_k0 (mem_gal_of_actsOnRootsOfUnityByPow hp D.ia D.om) (map_one σ) (map_zero σ)
   have Eg := (fibre_galoisAction_statement l hM n u 1 0 hp).1 σ hgal
   have sd : IsSub (iq hM n u 1 0) (up z'⁻¹) 1 ((fA hM n u 1 0).d z'⁻¹) :=

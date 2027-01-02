@@ -261,9 +261,6 @@ theorem sum_char_fin {M : ℕ} (hM : 0 < M) (d : ℤ) :
       apply hd
       refine ⟨e, ?_⟩
       have h2 : (d : ℂ) = M * e := by
-        have hpi : (2 * Real.pi * I : ℂ) ≠ 0 := by
-          refine mul_ne_zero (mul_ne_zero two_ne_zero ?_) I_ne_zero
-          exact_mod_cast Real.pi_ne_zero
         field_simp at he
         linear_combination he
       exact_mod_cast h2

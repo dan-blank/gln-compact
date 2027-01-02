@@ -19,7 +19,6 @@ theorem gal_conj (hc : CycExt e F E) {g h : G} (hg : g ∈ Gal F) (hh : h ∈ Ga
     exact g.apply_symm_apply x
 
 theorem relIndex_cyc [NumberField F] [NumberField E] (hc : CycExt e F E) : (Gal E).relIndex (Gal F) = e := by
-  have h1 := IntermediateField.relfinrank_mul_finrank_top (F := ℚ) (A := F) (B := E) hc.1
   have h2 := hc.2.2.1
   have h3 : F.relfinrank E = (Gal E).relIndex (Gal F) := TotallyRealFunctoriality.QuadraticStepLifting.rf hc.1
   have h4 : 0 < Module.finrank ℚ F := Module.finrank_pos

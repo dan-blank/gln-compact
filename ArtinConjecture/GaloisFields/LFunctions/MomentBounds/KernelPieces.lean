@@ -116,7 +116,6 @@ theorem eta_line {h : ℕ} {η : ℝ → ℂ} (hη : TwiceDiffBoundedCut 1 (-(h 
   refine (mul_le_mul_of_nonneg_right h2 (Real.exp_pos _).le).trans ?_
   have e : Real.exp (2 * ι * -(h : ℝ)) ≤ Real.exp (2 * ι * h) :=
     Real.exp_le_exp.2 (by nlinarith [(Nat.cast_nonneg h : (0 : ℝ) ≤ h)])
-  have := Real.pi_pos
   rw [mul_add (2 * ι), Real.exp_add]
   calc _ ≤ 2 * Real.pi * 1 * ((h : ℝ) - -(h : ℝ)) * (Real.exp (2 * ι * h) + Real.exp (2 * ι * h)) *
         Real.exp (2 * ι * k) := by

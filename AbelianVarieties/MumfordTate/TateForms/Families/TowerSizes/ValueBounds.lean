@@ -113,16 +113,10 @@ theorem ScaledAbsoluteValue.ofNorm (F : Type) [NormedField F] (W : ℝ) (hW : 2 
     show ‖a + b‖₊ ≤ W' * max ‖a‖₊ ‖b‖₊
     rcases le_total ‖a‖₊ ‖b‖₊ with h | h
     · rw [max_eq_right h]
-      have h' : ‖a‖ ≤ ‖b‖ := by
-        have := NNReal.coe_le_coe.2 h
-        rwa [coe_nnnorm, coe_nnnorm] at this
       have h2 := mul_le_mul_of_nonneg_right hW (norm_nonneg b)
       exact NNReal.coe_le_coe.1 (show ((‖a + b‖₊ : NNReal) : ℝ) ≤ ((W' * ‖b‖₊ : NNReal) : ℝ) by
         rw [NNReal.coe_mul, hW', coe_nnnorm, coe_nnnorm]; linarith [norm_add_le a b])
     · rw [max_eq_left h]
-      have h' : ‖b‖ ≤ ‖a‖ := by
-        have := NNReal.coe_le_coe.2 h
-        rwa [coe_nnnorm, coe_nnnorm] at this
       have h2 := mul_le_mul_of_nonneg_right hW (norm_nonneg a)
       exact NNReal.coe_le_coe.1 (show ((‖a + b‖₊ : NNReal) : ℝ) ≤ ((W' * ‖a‖₊ : NNReal) : ℝ) by
         rw [NNReal.coe_mul, hW', coe_nnnorm, coe_nnnorm]; linarith [norm_add_le a b])

@@ -49,7 +49,6 @@ theorem dual (hq : 1 < Q₀) (ζ : ℂ) (hζ : ‖ζ‖ = 1) (Γ Γ' E₁ E₃ :
     have e := (an d1).eq_of_eventuallyEq (an d2) (z₀ := ((-M : ℝ) : ℂ)) (by
       have ho : IsOpen {u : ℂ | u.re < 1 - M} := isOpen_lt Complex.continuous_re continuous_const
       filter_upwards [ho.mem_nhds (show (((-M : ℝ) : ℂ)).re < 1 - M by simp)] with u hu
-      have hu' : u.re < 1 - M := hu
       have h1 : σ < (1 - u).re := by
         have := le_max_left σ (1 / 2 - Real.logb Q₀ ρ'); simp only [sub_re, one_re]; linarith
       have h2 : 1 / 2 - Real.logb Q₀ ρ' < (1 - u).re := by

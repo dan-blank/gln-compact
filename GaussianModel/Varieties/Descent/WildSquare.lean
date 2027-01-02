@@ -51,7 +51,6 @@ theorem keeps_head [Fintype κ] {c : κ → ℝ} {s t} {D : Trials F' c s t} {sp
   obtain ⟨b, ba⟩ := exists_frame a
   obtain ⟨m, d⟩ := exists_frame (a, b)
   obtain ⟨ma, mb⟩ := apart_prod.1 d
-  have ab := State.piece_apart (k := 0) ba.symm
   have ma' := (State.piece_apart (k := 0) ma.symm).symm
   suffices γ'.emb (B a) ∈ keeping (M.ends i (piece 0 a) b m 0).head by
     obtain ⟨g, fix, rfl⟩ := Frame.exists_perm₁ (State.piece_apart (k := 0) ma) la

@@ -68,9 +68,7 @@ theorem exists_section_not_vanishing_at_nonconstant_place (hF : IsConstantCompos
     have := Submodule.finrank_mono hle
     omega
   have hpos : 0 < Module.finrank k (B.LSp (K1 - D1)) := by
-    have h2 : (1 : ℤ) ≤ Module.finrank k (B.LSp D1) := by exact_mod_cast hge
     have h3 : (0 : ℤ) < Module.finrank k (B.LSp (K1 - D1)) := by
-      have : (i : ℤ) < g := by exact_mod_cast hi
       linarith
     exact_mod_cast h3
   haveI := (hgL.1 (K1 - D1)).1

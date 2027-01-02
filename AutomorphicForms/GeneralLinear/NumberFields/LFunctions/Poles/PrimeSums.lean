@@ -40,7 +40,6 @@ theorem abel (c : ℕ → ℂ) (m : ℂ) (u : ℝ) (h : (fun x : ℝ => ∑ k �
     · obtain ⟨k, t1⟩ := ha t ht.1.le
       have t0 : 0 < t := by linarith
       have l := Real.log_nonneg t1
-      have s := Real.sqrt_pos.2 t0
       rw [Real.norm_of_nonneg (by positivity)] at k
       have e : ‖u * I / t * f t‖ = |u| / (√t * √t) := by simp [hf, norm_expImaginary, Real.mul_self_sqrt t0.le, abs_of_pos t0]
       rw [norm_mul, e]

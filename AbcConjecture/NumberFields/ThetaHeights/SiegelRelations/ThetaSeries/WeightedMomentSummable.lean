@@ -47,7 +47,6 @@ private lemma exists_pos_mul_sum_sq_le {g : ℕ} {S : Matrix (Fin g) (Fin g) ℝ
     have h2 : (‖v‖⁻¹ • v) ⬝ᵥ S *ᵥ (‖v‖⁻¹ • v) = ‖v‖⁻¹ ^ 2 * (v ⬝ᵥ S *ᵥ v) := by
       simp only [mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul]
       ring
-    have hn : 0 < ‖v‖ := norm_pos_iff.2 hv
     rw [h2] at h1
     have h3 : (w ⬝ᵥ S *ᵥ w) * ‖v‖ ^ 2 ≤ v ⬝ᵥ S *ᵥ v := by
       have h4 := mul_le_mul_of_nonneg_right h1 (sq_nonneg ‖v‖)

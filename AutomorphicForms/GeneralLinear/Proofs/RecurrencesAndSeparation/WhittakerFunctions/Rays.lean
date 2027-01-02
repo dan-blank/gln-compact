@@ -20,7 +20,6 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysi
   intro _ hc _ _ _ _ _ hmat co1 _ coc clX k _ _ _ _ v c f α c0
   have C := hc k f.n
   have A1 := co1 k f.n 1
-  have Ac := co1 k f.n c
   obtain ⟨d, hd⟩ : ∃ d : G k f.n, d = rat (dc f.n (Units.mk0 c c0)) := ⟨_, rfl⟩
   obtain ⟨x, hx⟩ : ∃ x : G k f.n, x = finitePlaceEmbedding v (gv v d) := ⟨_, rfl⟩
   have gx : gv v x = gv v d := by rw [hx]; exact (C.jF v _).2.1

@@ -600,7 +600,6 @@ theorem sph_tw (I : In) {A : Isob k} {η : Hecke k} {v : Pl k} (e : lch η v = 1
   intro π m
   obtain ⟨ρ, hρ, rfl⟩ := Multiset.mem_map.1 m
   obtain ⟨g, -, -, -, -, -, -, ht, -⟩ := I.glob k ρ.rk ρ.f v ρ.2
-  have ρ' : 0 < ρ.rk := ρ.2
   obtain ⟨g', -⟩ := I.glob k ρ.rk (ρ.f.tw η) v ρ.2
   have h : localComponentClass (ρ.f.tw η) v = localComponentClass ρ.f v := by rw [(ht η).1, e, tw_one]
   exact Red.sph_iso (LocalHarmonicAnalysis.LinkedSegments.iso_of_class_eq₂ (x := ptV k v) g g' h.symm) (s ρ hρ)

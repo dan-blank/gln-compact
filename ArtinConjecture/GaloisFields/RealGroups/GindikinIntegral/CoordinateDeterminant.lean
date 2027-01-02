@@ -57,8 +57,7 @@ theorem Am_eq (N : ℕ) : HermitianCoordinateMatrix N = LowerCoordinateFactor N 
       simp only [LowerCoordinateFactor, of_apply, if_neg hm, hl, false_and, if_false, zero_mul])]
     simp only [LowerCoordinateFactor, HermitianCoordinateUpperFactor, of_apply, if_true, one_mul, hl, if_false]
     by_cases hu : p.1 < p.2
-    · have hne : p ≠ p.swap := swap_ne (ne_of_lt hu)
-      simp only [hu, ne_of_lt hu, if_false, if_true, true_and]
+    · simp only [hu, ne_of_lt hu, if_false, if_true, true_and]
     · have hd : p.1 = p.2 := le_antisymm (not_lt.1 hl) (not_lt.1 hu)
       simp only [hd, if_true]
       by_cases h1 : q = p

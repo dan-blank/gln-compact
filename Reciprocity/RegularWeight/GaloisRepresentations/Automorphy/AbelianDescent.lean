@@ -1218,7 +1218,6 @@ theorem baseChange_t (W : World) (B : Basic) {k K' N : Fld} (hk : Nice k) (hK : 
   have hin := ((hFk.1 P hP).2.2.2.2.1 K' hKf hkK).2 f f' hf hf'
   set d := resDeg K' P / resDeg k P with hd
   have hfk : f ∈ Gal k := hf.1
-  have hf'k : f' ∈ Gal k := gal_anti B hkK hf'.1
   have hgN : f'⁻¹ * f ^ d ∈ Gal N := h4 hin
   have hgk : f'⁻¹ * f ^ d ∈ Gal k := gal_anti B hkN hgN
   have hab : (η f'⁻¹ : ℂ) = (η f⁻¹ : ℂ) ^ d := by

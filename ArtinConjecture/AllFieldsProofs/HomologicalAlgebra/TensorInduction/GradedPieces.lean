@@ -101,7 +101,6 @@ theorem differential_inc_zero (x : TuplesOfTotalDegree C k 0 →₀ ℤ) : dk C 
     rw [← Finsupp.support_eq_empty]
     refine Finset.eq_empty_of_forall_notMem fun g hg => ?_
     have := tensorDegree_add_one_of_mem_support_differential hg
-    have := a.2
     omega
   exact LinearMap.congr_fun h x
 

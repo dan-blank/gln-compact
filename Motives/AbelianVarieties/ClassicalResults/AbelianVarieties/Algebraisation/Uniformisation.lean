@@ -44,8 +44,6 @@ theorem card_two_torsion {g : ℕ} {P : Type} (mul : P → P → P) (Ω : Period
         rw [Int.cast_add, Int.cast_mul, Int.cast_ofNat]
         linarith
       have h2 := Int.cast_injective h1
-      have h3 := (a i).2
-      have h4 := (b i).2
       exact Fin.ext (by omega)
     · rintro ⟨x, hx⟩
       obtain ⟨v, rfl⟩ := hs x

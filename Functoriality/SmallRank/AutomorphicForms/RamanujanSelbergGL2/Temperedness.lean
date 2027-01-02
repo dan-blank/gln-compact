@@ -53,7 +53,6 @@ theorem allRankTwoTempered_of_TRCM : LocF → PrincipalSeriesAtkinOperator → S
   have hq1 : (1 : ℝ) ≤ Fintype.card ι := by
     obtain ⟨i, -⟩ := (hb.2 0 (by simp))
     exact_mod_cast Fintype.card_pos_iff.2 ⟨i⟩
-  have hs : 1 ≤ √(Fintype.card ι : ℝ) := Real.one_le_sqrt.2 hq1
   have hst := str hL k v (π.loc v) ι b ϖ a (uni k π v _ hu lf.1) (nof k π v _ lf.1) hb hϖ u
   have hn : ‖(ϖ : Fv k v)‖ = (Fintype.card ι : ℝ)⁻¹ := by
     rw [((hL k v).2.1 ϖ).1.1 hϖ, SymplecticTransfer.qv, (hL k v).1 ι b hb]

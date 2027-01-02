@@ -120,7 +120,6 @@ theorem bessel (st : ∀ p g, conj (S.x p g) = S.x (S.bar p) g) (ha : ∑ p ∈ 
     (hN : n ≤ N) (ad : S.Adapted μ e s) (ht : ‖t‖ ≤ 1) (J : Finset I) :
     ∑ k ∈ J, ‖t ^ s k * mean μ (e k * S.V N a)‖ ^ 2 ≤
       (1 + 2 * (2 * Real.exp (A * (C + A / 2)) / r ^ (m + 1))) ^ 2 * Real.exp (∑ p ∈ S.T N, ‖S.zs a t p‖ ^ 2) := by
-  have r0 : 0 < r := by linarith
   have A0 : 0 ≤ A / 2 := le_trans (by positivity) ha
   obtain ⟨L, eL⟩ : ∃ L : ℂ → C(G, ℂ) →L[ℂ] EuclideanSpace ℂ J, ∀ t f k, L t f k = t ^ s k * mean μ (e k * f) :=
     ⟨fun t => (EuclideanSpace.equiv J ℂ).symm.toContinuousLinearMap ∘L .pi fun k => t ^ s k • mean μ ∘L ContinuousLinearMap.mul ℂ _ (e k), fun _ _ _ => rfl⟩

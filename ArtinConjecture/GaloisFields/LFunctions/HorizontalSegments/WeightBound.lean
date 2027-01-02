@@ -83,8 +83,7 @@ lemma norm_groupPairFactor_other_le_pow_sixteen (g : Gd W c i Q) (heps : ∀ π 
   have Q0 := g.Q0
   have e0 := g.e0
   have eb := g.eb
-  have ba := g.ba
-  rw [← dl_eq_bb] at eb ba
+  rw [← dl_eq_bb] at eb
   have mo : ∀ (e t' : ℝ), 0 ≤ e → e ≤ dl W i → |t'| ≤ 3 * W.H c i →
       W.ι i ≤ (shiftedLinePoint W i e t').re ∧ (shiftedLinePoint W i e t').re ≤ W.ι i + dl W i ∧ |(shiftedLinePoint W i e t').im| ≤ 3 * W.H c i := by
     intro e t' h1 h2 h3; simp only [shiftedLinePoint]; simp; exact ⟨h1, h2, h3⟩

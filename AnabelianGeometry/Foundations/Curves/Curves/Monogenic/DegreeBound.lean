@@ -89,7 +89,6 @@ theorem card_le_sum_zeros_of_linearIndependent (hB : CurveBasicProperties.{0}) (
     exact hV ((hZ V).2 ((valuation_lt_one_iff_exponent_pos ht (hDx V t ht)).2 (by omega)))
   set E : ℤ := ∑ V ∈ Z, Dx V with hEdef
   have hE0 : 0 ≤ E := Finset.sum_nonneg fun V hV => (hDxpos V hV).le
-  have hx0 : x ≠ 0 := by rintro rfl; exact hxt (isAlgebraic_zero)
   set l : ℕ := (HDiv.deg A).toNat + 1 with hl
   set X : HDiv k F := ∑ V ∈ Z, Finsupp.single V ((l : ℤ) * Dx V) with hX
   have hXV : ∀ V, X V = if V ∈ Z then (l : ℤ) * Dx V else 0 := fun V =>
@@ -139,14 +138,12 @@ theorem card_le_sum_zeros_of_linearIndependent (hB : CurveBasicProperties.{0}) (
   have hfr := finrank_span_eq_card hw
   have hle := Submodule.finrank_mono hspan
   rw [hfr, Fintype.card_prod, Fintype.card_fin] at hle
-  have hle' : ((l + 1 : ℕ) : ℤ) * Fintype.card ι ≤ HDiv.deg A + l * E + 1 - g := by
-    rw [← hdegDl, ← hlDl]; exact_mod_cast hle
   by_contra hcon
   push Not at hcon
   have h1 : ((l + 1 : ℕ) : ℤ) * (E + 1) ≤ ((l + 1 : ℕ) : ℤ) * Fintype.card ι :=
     mul_le_mul_of_nonneg_left (by omega) (by positivity)
   have h2 : HDiv.deg A < l := by rw [hl]; push_cast; omega
-  push_cast at h1 hle'
+  push_cast at h1
   nlinarith
 
 theorem finiteDimensional_and_finrank_le_sum_zeros (hB : CurveBasicProperties.{0}) (hE : LaurentExpansionExists) (hF : IsFunField k F) (x : F)

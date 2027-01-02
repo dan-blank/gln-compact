@@ -17,12 +17,10 @@ theorem tate_bound_at_level_atEveryPrime (i : ℕ) : ∃ C : ℝ, 0 < C ∧ ∀ 
   have hom := expConvergenceRadius_pos₂ p
   obtain ⟨cT, hT⟩ := D.tf (i + 1) (by omega)
   obtain ⟨Q, hQ, hact⟩ := exists_norm_beta_act_sub_le_atEveryPrime D
-  have hcT : 0 < (p : ℝ) ^ cT := Real.rpow_pos_of_pos hp0 _
   refine ⟨(p : ℝ) ^ cT * (p * (Q + 1) / expConvergenceRadius p), by positivity, fun n a ha u hu e he hσ => ?_⟩
   have hr := D.r_pos n
   have hri := pow_pos hr (i + 1)
   have hX : expConvergenceRadius p ≤ D.r n * ‖D.β a‖ := not_lt.1 ha
-  have hX0 := hom.trans_le hX
   obtain ⟨ν, h1, h2⟩ := exists_nat_pow_near (x := (Q + 1) * (D.r n * ‖D.β a‖) / expConvergenceRadius p)
     (by rw [le_div_iff₀ hom]; nlinarith) hp1
   have hb := hT (ν + 1) u hu (e / D.r n ^ (i + 1)) fun σ hs _ => by
@@ -53,7 +51,6 @@ theorem one_le_mul_of_almost_invariant_atEveryPrime : ∃ A : ℝ, 0 ≤ A ∧ �
   obtain ⟨N, -, hN⟩ := exp_big (L := D.K) D.norm_p hX0
   have hS : 0 ≤ ∑ j ∈ Finset.range N, C j := Finset.sum_nonneg fun j _ => (hC j).le
   generalize hLb : 1 / expConvergenceRadius p = Lb at hL1
-  have hL0 : 0 < Lb := by linarith
   have hK : 0 ≤ (∑ j ∈ Finset.range N, C j) * Lb ^ N * Lb ^ N := by positivity
   have hC0 := hC 0
   refine ⟨C 0 + (∑ j ∈ Finset.range N, C j) * Lb ^ N * Lb ^ N, by positivity,

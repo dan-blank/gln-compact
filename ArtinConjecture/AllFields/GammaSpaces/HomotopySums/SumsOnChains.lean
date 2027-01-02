@@ -27,7 +27,6 @@ theorem chMap_delta {X N : I ⥤ GSp} {η : X ⟶ N} {e : 𝟙_ (I ⥤ GSp) ⟶ 
     (hr : δ ≫ (toHo p I).map (coprod.desc (toUnit X ≫ e) η) = (toHo p I).map η) :
     chMap δ = (chD _ I).map coprod.inl + (chD _ I).map coprod.inr := by
   have := isIso_derivedChains_map hη
-  have hc := chainBinaryCofanIsColimit (p := p) X X
   have h1 := chMap_cancel hl
   have h2 := chMap_cancel hr
   let q1 := (chD (ZMod p) I).map (coprod.desc η (toUnit X ≫ e)) ≫ inv ((chD (ZMod p) I).map η)

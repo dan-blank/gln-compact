@@ -348,7 +348,6 @@ theorem regularTypePointsOnContainedPrimes : RegularTypePointsOnContainedPrimes�
       have := RingHom.mem_ker.1 h
       rwa [map_natCast] at this
     have h3 : (l : OE E) = 0 := SL_inj ν (h2.trans (map_zero _).symm)
-    have h4 := norm_natCast_coefficientRing_lt_one (E := E)
     have h5 : ((l : OE E) : Ql l) = (l : Ql l) := by simp
     exact l_ne (by rw [← h5, h3]; rfl)
   have hle : P ≤ (H ν hS.la hS.hq hU fd).comap (phi hU) := fun p hp =>

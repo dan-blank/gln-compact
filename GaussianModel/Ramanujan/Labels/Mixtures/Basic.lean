@@ -129,7 +129,7 @@ theorem integrates : Integrates (fun s => peak f (exp s) - if s ≤ 0 then f ⊤
     ((a.measurable.comp measurable_exp).sub (.ite measurableSet_Iic measurable_const measurable_const)).aestronglyMeasurable (.of_forall fun s => ?_), rfl⟩
   by_cases l : s ≤ B
   · have := h.le_peak (exp s) ⊤; have := h.peak_le (exp_pos s).le; have := h.peak_nonneg (exp s); have := exp_pos s
-    have := rk_nonneg (⊤ : L.Sub ι); have := add_one_le_exp s
+    have := add_one_le_exp s
     rw [norm_eq_abs, abs_le]; split_ifs <;> constructor <;> nlinarith
   · simp [l, peak, (e s (not_le.1 l).le).2, (e s (not_le.1 l).le).1.not_ge, h.bot]
 

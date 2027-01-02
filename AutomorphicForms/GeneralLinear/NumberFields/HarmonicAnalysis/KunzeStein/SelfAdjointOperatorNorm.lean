@@ -58,7 +58,6 @@ theorem gauge (A : H →L[ℂ] H) {c : ℝ≥0} (hc : 1 ≤ c) {S : Set H} (hS :
     (h : ∀ ξ ∈ S, ∃ N : H → ℝ≥0∞, ∃ M < ∞, N ξ < ∞ ∧ (∀ η, N (A η) ≤ c * N η) ∧ (∀ η, N (adjoint A η) ≤ c * N η) ∧ ∀ η, ‖⟪adjoint A η, ξ⟫_ℂ‖ₑ ≤ M * N η)
     (ξ : H) : ‖A ξ‖ ≤ c * ‖ξ‖ := by
   have hT : IsSelfAdjoint (adjoint A * A) := IsSelfAdjoint.star_mul_self A
-  have hc0 : (0 : ℝ) < c := lt_of_lt_of_le one_pos hc
   have h1 := all_vec hT (Λ := (c : ℝ) ^ 2) (by positivity) hS (fun ξ hξ => by
     obtain ⟨N, M, hM, hN, hA, hA', hi⟩ := h ξ hξ
     have h2 : ∀ k, N (((adjoint A * A) ^ k) ξ) ≤ (c ^ 2) ^ k * N ξ := by

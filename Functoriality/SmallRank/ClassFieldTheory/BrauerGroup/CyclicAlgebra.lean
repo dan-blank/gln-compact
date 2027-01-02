@@ -219,7 +219,6 @@ theorem alg_data (hn : 0 < n) (ψ : (AlgebraicClosure K) ⊗[K] A ≃ₐ[(Algebr
     refine (Submodule.isCompl_iff_disjoint _ _ ?_).2 dj
     have := LinearMap.finrank_range_add_finrank_ker (ad K g)
     rw [ek] at this
-    have h2 := LinearMap.finrank_range_of_inj hj
     omega
   refine ⟨LinearMap.linearProjOfIsCompl _ j.toLinearMap hj hc, ⟨?_, fun l x => ?_, fun z => ?_, fun x hx => ?_⟩, fun x l => ?_⟩
   · simpa using LinearMap.linearProjOfIsCompl_apply_left (LinearMap.range (ad K g)) j.toLinearMap hj hc 1
@@ -1034,8 +1033,7 @@ theorem iso_norm {K C : Type} [Field K] [Algebra E K] [Ring C] [Nontrivial C] [A
   have hJa : ∀ k, J (algebraMap K _ k) = algebraMap K C k := fun k => (lt j hj).commutes k
   refine iso_of hn hσ ha h hK hC j hj (U := J y * U) (fun x => ?_) ?_
   · rw [mul_assoc, hU, ← mul_assoc, ← mul_assoc, ← hJ1 (σ x), ← map_mul, ← map_mul, mul_comm y]
-  · have hs : ((T K σ : K ⊗[E] L →ₐ[K] _) : K ⊗[E] L →+* K ⊗[E] L) = _ := rfl
-    rw [mul_generator_pow_eq_prod_iterate_mul_pow (s := ((T K σ : K ⊗[E] L →ₐ[K] _) : K ⊗[E] L →+* K ⊗[E] L)) J hJ y n]
+  · rw [mul_generator_pow_eq_prod_iterate_mul_pow (s := ((T K σ : K ⊗[E] L →ₐ[K] _) : K ⊗[E] L →+* K ⊗[E] L)) J hJ y n]
     have e1 : ∏ i ∈ Finset.range n, (((T K σ : K ⊗[E] L →ₐ[K] _) : K ⊗[E] L →+* K ⊗[E] L))^[i] y =
         algebraMap K _ (Algebra.norm K y) := (norm_eq' K hn hσ y).symm
     rw [e1, hJa, hκ, hj, hy, map_mul, Algebra.commutes]

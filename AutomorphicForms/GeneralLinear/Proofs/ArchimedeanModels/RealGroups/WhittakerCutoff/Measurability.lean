@@ -48,11 +48,6 @@ lemma mp_bd (z : ℂ) : ∃ (A : ℝ) (M : ℕ), 0 ≤ A ∧ ∀ x : GL (Fin n) 
   set b := ArchimedeanParameters.bn x
   have hb := groupNorm_ge_one x
   set y : ℝ := n ! * b ^ n with hy
-  have hy1 : 1 ≤ y := by
-    have h1 : (1 : ℝ) ≤ n ! := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (Nat.factorial_ne_zero n)
-    have h2 : (1 : ℝ) ≤ b ^ n := one_le_pow₀ hb
-    calc (1 : ℝ) = 1 * 1 := by ring
-      _ ≤ _ := mul_le_mul h1 h2 (by norm_num) (by positivity)
   have d1 : ‖x.val.det‖ ≤ y := GeneralLinearForms.Proofs₂.HaarGroupIntegrability.det_bd _ _ fun i j => (Bn_bn_self x i j).1
   have d2 : ‖x.val.det‖⁻¹ ≤ y := by
     have e : x.val.det * x.inv.det = 1 := by rw [← det_mul, x.val_inv, det_one]
@@ -61,7 +56,6 @@ lemma mp_bd (z : ℂ) : ∃ (A : ℝ) (M : ℕ), 0 ≤ A ∧ ∀ x : GL (Fin n) 
     rw [this]
     exact GeneralLinearForms.Proofs₂.HaarGroupIntegrability.det_bd _ _ fun i j => (Bn_bn_self x i j).2
   have hn : 0 < ‖x.val.det‖ := norm_pos_iff.2 (det_ne x)
-  have l0 : 0 ≤ Real.log y := Real.log_nonneg hy1
   have l1 : |Real.log ‖x.val.det‖| ≤ Real.log y := by
     rw [abs_le]
     constructor

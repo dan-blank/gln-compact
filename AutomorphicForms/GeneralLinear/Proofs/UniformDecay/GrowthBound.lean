@@ -32,7 +32,6 @@ theorem bd2 (hb : AdeleComponentProperties k) (hl : IdeleLogNormProperties k) (h
   set uu := pinf ∘ (g.inv *ᵥ ra ξ) with huu
   set lam : ℝ := N₀ * (1 + ‖uu‖) with hlam
   set y : ℝ := (Module.finrank ℚ k : ℝ) * Real.log lam with hy
-  have N1 : (0 : ℝ) < N₀ := by exact_mod_cast Nat.pos_of_ne_zero hN
   have lam0 : 0 < lam := by positivity
   have pt : ∀ x, ‖L (v x) g‖ ≤ max C2 0 * Real.exp (N * lnd g) ^ 2 * lam ^ (2 * N * m * Module.finrank ℚ k) := by
     intro x

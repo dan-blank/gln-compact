@@ -89,7 +89,7 @@ theorem wt_uniq {a b : Fin n → ℤ} (ha : Antitone a) (hb : Antitone b)
       simp only [rhoB, Function.comp]; push_cast; ring
   have inj : Function.Injective fun j : ℤ => (j : ℂ) + ((n : ℂ) - 1) / 2 := fun i j h => by simpa using h
   have sm : ∀ {a : Fin n → ℤ}, Antitone a → StrictMono fun i : Fin n => (i : ℤ) - a i - (n - 1) :=
-    fun h i j ij => by have := h ij.le; have : (i : ℕ) < j := ij; simp only; omega
+    fun h i j ij => by have := h ij.le; simp only; omega
   have e := Multiset.map_injective inj (((wt _).symm.trans h).trans (wt _))
   have := ((sm ha).range_inj (sm hb)).1 (Set.ext fun x => by
     simpa using iff_of_eq (congrArg (x ∈ ·) e))

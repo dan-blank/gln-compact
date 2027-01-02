@@ -230,7 +230,6 @@ theorem localDelBarSolutionLemmas_holds : LocalDelBarSolutionLemmasOf := by
         rw [indicator_of_mem (mem_image_of_mem ψ hz), hd, hxψ z hz]
         simp only [hf_def, hz, ite_true, Surf.pull, Pi.one_apply, mul_one, map_inv₀, zpow_one,
           inv_zpow']
-        have hJp : S.jac ψ z ^ p ≠ 0 := zpow_ne_zero _ hJ
         have hJc : conj (S.jac ψ z) ≠ 0 := (map_ne_zero _).2 hJ
         field_simp
         rw [mul_assoc, ← zpow_add₀ hJ]

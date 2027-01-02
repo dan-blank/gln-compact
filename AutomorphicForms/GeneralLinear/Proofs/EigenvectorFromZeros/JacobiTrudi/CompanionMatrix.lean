@@ -55,7 +55,7 @@ theorem det_L (K : ℕ) (x : S) : (1 + x • (LowerShiftMatrix₂ K : Matrix _ _
   · intro i j hij
     have h0 : i < j := hij
     have h1 : i ≠ j := ne_of_lt h0
-    have h2 : i.val ≠ j.val + 1 := by have := Fin.lt_def.mp h0; omega
+    have h2 : i.val ≠ j.val + 1 := by omega
     simp [LowerShiftMatrix₂, h1, h2]
 
 theorem yL (K : ℕ) (x : S) : yy K x ᵥ* (1 + x • (LowerShiftMatrix₂ K : Matrix _ _ S)) = ee K := by
@@ -70,7 +70,7 @@ theorem yL (K : ℕ) (x : S) : yy K x ᵥ* (1 + x • (LowerShiftMatrix₂ K : M
     have h3 : K - c.val = (K - (c.val + 1)) + 1 := by omega
     simp only [yy, ee, hc, if_false]
     rw [h3, pow_succ]; ring
-  · have hc : c = Fin.last K := Fin.ext (by have := c.isLt; simp; omega)
+  · have hc : c = Fin.last K := Fin.ext (by simp; omega)
     simp [yy, ee, hc]
 
 theorem comp_det (K : ℕ) (x : S) (t : ℕ → S) (ht : t 0 = 1) :
@@ -110,7 +110,7 @@ theorem shift_eq (K : ℕ) (t : ℕ → S) (h : ℤ → S) (n : Fin (K + 1) → 
   split_ifs with hc
   · have hc' : c ≠ Fin.last K := fun e => by rw [e] at hc; simp at hc
     simp [ee, hc', add_assoc]
-  · have hc' : c = Fin.last K := Fin.ext (by have := c.isLt; simp; omega)
+  · have hc' : c = Fin.last K := Fin.ext (by simp; omega)
     have e2 : ∀ r : Fin (K + 1), h (n a + (r.val : ℤ)) * vv K t r
         = (fun i : ℕ => -((-1) ^ (i + 1) * t (i + 1) * h (n a + K + 1 - ((i + 1 : ℕ) : ℤ)))) (K - r.val) := by
       intro r

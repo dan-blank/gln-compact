@@ -186,7 +186,7 @@ variable (p : ℕ) [Fact p.Prime]
 theorem transportedActionReduction_holds₂_atEveryPrime : TransportedActionReductionAtEveryPrime p := by
   intro _ hEqvG X X1 M M1 y act c up U act1 c1 up1 U1 hD hD1
   have h3 : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le; have h2 : 2 ≤ p := X.hyp.1.1; omega
+    have h2 : 2 ≤ p := X.hyp.1.1; omega
   refine ⟨dZ_foxDerivative_eq_th_sub_one₃_atEveryPrime M act c up U hD, fun Ψ Ψ' hΨ => matrix_eq_of_mulVec_foxDerivative_eq_atEveryPrime M M1 y Ψ Ψ' hΨ (foxDerivative_basis_atEveryPrime M act c up U hD), ?_⟩
   obtain ⟨D', U'', hF', hG''⟩ := exists_isFoxDerivationMatrix_transportedBasis_atEveryPrime y act act1 hD.1 hD1.1
   have hGal : ClosedSurfaceClasses.GalQ p act (twistDomainSubgroupAtEveryPrime y act act1) (transportedMatrices₂AtEveryPrime y U'') True :=

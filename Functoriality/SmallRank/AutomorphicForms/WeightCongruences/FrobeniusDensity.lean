@@ -27,7 +27,6 @@ lemma dense_set (hc : Chebotarev) {k : Fld} [NumberField k] (B : Finset ℕ) :
   simp only [Set.mem_preimage, inv_mul_cancel_right] at q
   have kM : k ≤ M := le_sup_left.trans c2
   have hφ : φ ∈ Gal k := by
-    have := mul_mem (Gal_anti kM p4) hg
     have := inv_mem ((mul_mem_cancel_right (inv_mem hg)).1 (Gal_anti kM p4))
     simpa using this
   have hD : Dec P ≤ Gal k := fun g' hg' => by

@@ -147,7 +147,6 @@ theorem exists_graph (x : X ⟶ X') (ψ : b.D.Near X'.e E.F.1 γ)
       ⟨pullback.lift _ _ (comm i), by rw [pullback.lift_fst_assoc]; apply biprod.hom_ext <;> simpa using arrow_comm (E.near.hom le_rfl) i⟩).trans (rank_comp_le_left ..)
   have short := le_of_abs_le ((abs_len_sub_le ((E.near.hom le_rfl).app .one)).trans (E.near.snd_le _))
   have K0 : 0 < (b.D.rule R).K := mul_pos (by norm_num) C_pos
-  have K1 : 0 < (b.K.rule R).K := K0
   obtain ⟨t₁, t₂, t₃⟩ := le_rule_const_mul (R := R) b.D E.near.nonneg
   refine ⟨⟨_, n⟩, ObjectProperty.homMk (Q.i ≫ biprod.fst), ObjectProperty.homMk (Q.i ≫ biprod.snd),
     parallelFamily fun i => pullback.lift _ _ (comm i),

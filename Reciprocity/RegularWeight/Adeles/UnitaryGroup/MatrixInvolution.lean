@@ -101,7 +101,6 @@ theorem sigDiag : diagonal (fun a : Fin (2 * Rank.r) => (((splitSignatureSign a 
   · have h : ((IwahoriModel.VH.ix4 (Sum.inr k) : Fin (2 * Rank.r)) : ℕ) = Rank.r + (Rank.r - (k + 1)) := by
       simp [IwahoriModel.VH.ix4, Fin.rev]
       omega
-    have hk := k.2
     have h2 : ¬ ((IwahoriModel.VH.ix4 (Sum.inr k) : Fin (2 * Rank.r)) : ℕ) < Rank.r := by omega
     simp [splitSignatureSign, signatureSigns, h2]
 theorem reindexAlgEquiv_conjTranspose (M : Matrix (UnitaryLift.EvenUnitaryIndex Rank.r) (UnitaryLift.EvenUnitaryIndex Rank.r) ℂ) :

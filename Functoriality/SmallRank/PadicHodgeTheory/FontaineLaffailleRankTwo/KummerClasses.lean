@@ -53,7 +53,6 @@ theorem isUnitKummerClass_mul_add_coboundary {c c' : PadicHodge.Γ p → ZMod p}
 theorem fix_norm {x : Qp p} (x0 : x ≠ 0) (hx : ∀ g : PadicHodge.Γ p, Deg g 0 0 → g x = x) : ∃ m : ℤ, ‖x‖ = ‖(p : Qp p)‖ ^ m := by
   have q0 : 0 < ‖(p : Qp p)‖ := h.np0
   have q1 : ‖(p : Qp p)‖ < 1 := h.np1
-  have p0 : (p : Qp p) ≠ 0 := norm_pos_iff.1 q0
   obtain ⟨n, a, b⟩ := exists_mem_Ioc_zpow (norm_pos_iff.2 x0) (one_lt_inv₀ q0 |>.2 q1)
   set q := ‖(p : Qp p)‖ with hq
   have nz : ‖x * (p : Qp p) ^ (n + 1)‖ = ‖x‖ * q ^ (n + 1) := by rw [norm_mul, norm_zpow]
@@ -191,7 +190,6 @@ theorem isPeuRamifieeOnInertia_of_unitKummerClass (hP : P.IsMaximal) (hj : Ind j
     rw [map_div₀, ← res_spec, hy _ m, map_mul, embedding_zmodPow_eq_rootOfUnityPow eζ, ky γ d, bk]
     field_simp [h.rootOfUnityPow_ne_zero]
   obtain ⟨m, hm⟩ := fix_norm (div_ne_zero jy y'0) fx
-  have l0 : (l : Qb) ≠ 0 := by exact_mod_cast hl.out.ne_zero
   have ny : ‖j (y₁ / (l : Qb) ^ m)‖ = 1 := by
     rw [norm_div, y1, div_one] at hm
     rw [map_div₀, map_zpow₀, map_natCast, norm_div, norm_zpow, hm, div_self (zpow_pos h.np0 m).ne']

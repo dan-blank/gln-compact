@@ -34,7 +34,6 @@ theorem cover {ι : Type} (W : Finset ι) (q : ι → Finset Name → Prop)
 theorem norm_step {X r D δ : ℝ} (hX0 : 0 ≤ X) (hr : 0 ≤ r) (hδ : 0 ≤ δ) (hD0 : 0 ≤ D)
     (hX2 : X ^ 2 = 4 * r ^ 2 - D ^ 2) (hD : Real.sqrt 2 * r - δ ≤ D) : X ≤ Real.sqrt 2 * r + δ := by
   have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-  have hs0 : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg _
   have hs1 : (1 : ℝ) ≤ Real.sqrt 2 := by
     rw [show (1 : ℝ) = Real.sqrt 1 by simp]; exact Real.sqrt_le_sqrt (by norm_num)
   have hsr : (Real.sqrt 2 * r) ^ 2 = 2 * r ^ 2 := by rw [mul_pow, hs]
@@ -42,7 +41,7 @@ theorem norm_step {X r D δ : ℝ} (hX0 : 0 ≤ X) (hr : 0 ≤ r) (hδ : 0 ≤ �
   have hsq : X ^ 2 ≤ (Real.sqrt 2 * r + δ) ^ 2 := by
     rcases le_total δ (Real.sqrt 2 * r) with hc | hc
     · have h2 : (Real.sqrt 2 * r - δ) ^ 2 ≤ D ^ 2 := pow_le_pow_left₀ (by linarith) hD 2
-      nlinarith [sq_nonneg δ, mul_nonneg (mul_nonneg hs0 hr) hδ]
+      nlinarith [sq_nonneg δ]
     · have h2r : 2 * r ≤ Real.sqrt 2 * r + δ := by nlinarith [mul_nonneg (sub_nonneg.2 hs1) hr]
       have h4 : (2 * r) ^ 2 ≤ (Real.sqrt 2 * r + δ) ^ 2 := pow_le_pow_left₀ (by positivity) h2r 2
       nlinarith [sq_nonneg D]

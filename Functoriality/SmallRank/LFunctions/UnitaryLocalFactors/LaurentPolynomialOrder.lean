@@ -473,8 +473,6 @@ theorem rightTranslate_sum_cosets_eq_self {L : Type} [Group L] (J : Subgroup L) 
       conv_lhs => rw [← QuotientGroup.out_eq' c]
       rfl
     have hu := QuotientGroup.eq.1 e1
-    have e2 : j = ((j' • c).out).1 * (((j' • c).out)⁻¹ * (j' * c.out)).1 * ((c.out).1)⁻¹ := by
-      simp [j']
     have e3 : j * (c.out).1 = ((j' • c).out).1 * (((j' • c).out)⁻¹ * (j' * c.out)).1 := by
       simp [j']
     rw [e3, rightTranslate_mul₂, hG _ hu]

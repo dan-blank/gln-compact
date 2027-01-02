@@ -1057,7 +1057,6 @@ theorem gridSumEnumeration_bounds (hμ : DworkFamily.IsRegularHodgeTate n μ) (r
   rw [Multiset.mem_range] at hk
   have h1 := (abs_weight_le_bound d r0).1 a ha
   have h2 : ((k * Gn : ℕ) : ℤ) ≤ (((gridLength d - 1) * Gn : ℕ) : ℤ) := by exact_mod_cast Nat.mul_le_mul_right _ (by omega)
-  have h3 : (0 : ℤ) ≤ ((k * Gn : ℕ) : ℤ) := by positivity
   rw [e1]; constructor <;> linarith [le_abs_self a, neg_abs_le a]
 
 
@@ -1080,12 +1079,10 @@ theorem shiftedGridEnumeration_bounds (r0 : Qb →+* Ql p) (q : Fin (halfCosetCo
   obtain ⟨k, hk, rfl⟩ := Multiset.mem_map.1 hc
   rw [Multiset.mem_range] at hk
   have h2 : ((k * Gn : ℕ) : ℤ) ≤ (((gridLength d - 1) * Gn : ℕ) : ℤ) := by exact_mod_cast Nat.mul_le_mul_right _ (by omega)
-  have h3 : (0 : ℤ) ≤ ((k * Gn : ℕ) : ℤ) := by positivity
   obtain ⟨i, -, hi⟩ := Multiset.mem_sum.1 ha
   obtain ⟨z, hz, rfl⟩ := Multiset.mem_map.1 hi
   have h4 := (abs_weight_le_bound d _).2 z hz
   have h5 := psi_bound d ((d.σM i)⁻¹ • idealOfEmbedding r0)
-  have h6 := two_mul_abs_bndW_le_shiftedWeightBound d
   have hw : shiftedWeightBound d = 2 * |weightMultisetBound d| + |thetaSecondWeight d - e| + shiftSpacing d * (2 * n) := rfl
   rw [e1]; constructor <;> linarith [le_abs_self z, neg_abs_le z, le_abs_self (weightShiftUnderPlace d ((d.σM i)⁻¹ • idealOfEmbedding r0)),
     neg_abs_le (weightShiftUnderPlace d ((d.σM i)⁻¹ • idealOfEmbedding r0)), abs_nonneg (weightMultisetBound d)]
@@ -1615,14 +1612,10 @@ theorem existsGridWeights_holds : SemistableCompatibility.T.ExistsGridWeights :=
   obtain ⟨N, hN, hdv⟩ := exists_common_multiple_of_invariant d dv hpos hinv
   set m := 2 * (G₀ (shiftAtPlace d) + (2 * shiftedWeightBound d).toNat + 1) with hm
   set Gn := N * m with hGn
-  have hw0 : 0 ≤ shiftedWeightBound d := by
-    have := two_mul_abs_bndW_le_shiftedWeightBound d; have := abs_nonneg (weightMultisetBound d); linarith
   have hG : 2 * shiftedWeightBound d < Gn := by
     have h1 : 2 * shiftedWeightBound d ≤ ((2 * shiftedWeightBound d).toNat : ℤ) := Int.self_le_toNat _
     have h2 : (m : ℤ) ≤ (Gn : ℤ) := by
-      rw [hGn]; push_cast; have : (1 : ℤ) ≤ N := by exact_mod_cast hN
-      nlinarith [show (0 : ℤ) ≤ m by positivity]
-    have h3 : ((2 * shiftedWeightBound d).toNat : ℤ) + 1 ≤ (m : ℤ) := by rw [hm]; push_cast; linarith [show (0 : ℤ) ≤ G₀ (shiftAtPlace d) by positivity]
+      rw [hGn]; push_cast; nlinarith [show (0 : ℤ) ≤ m by positivity]
     linarith
   refine ⟨⟨Gn, thetaSecondWeight d, thetaSecondWeights d Gn, thetaPrimeWeights d Gn, inducedThetaPrimeWeights d Gn, shiftAtPlace d,
       ⟨N * (G₀ (shiftAtPlace d) + (2 * shiftedWeightBound d).toNat + 1), by rw [hGn, hm]; ring⟩,

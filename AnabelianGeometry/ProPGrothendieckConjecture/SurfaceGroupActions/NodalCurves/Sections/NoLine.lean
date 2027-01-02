@@ -69,7 +69,6 @@ theorem nodalLimitStatement_of_lagrangian_pencil : LagrangianStatement → Penci
     simp only [GenusWeightedGraph.GraphVertexCondition, not_or, not_exists] at hn
     have e : {η | X.G.s η = v ∧ ¬ X.G.Br η} = ∅ := Set.eq_empty_of_forall_notMem hn.2
     rw [GenusWeightedGraph.dp, e, Set.ncard_empty] at hv
-    have := hn.1
     omega
   have cnt := ncard_points_on_vertex_eq_dp gf lv
   obtain ⟨j0, rfl⟩ : {j | (z j).1 = v}.Nonempty := Set.nonempty_of_ncard_ne_zero (by omega)

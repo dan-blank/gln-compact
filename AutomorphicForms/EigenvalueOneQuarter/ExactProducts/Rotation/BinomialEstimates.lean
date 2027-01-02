@@ -28,7 +28,6 @@ noncomputable def binomWt (N : ℕ) (x : ℝ) (j : ℕ) : ℝ :=
 
 theorem binomWt_nonneg (N : ℕ) {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) (j : ℕ) :
     0 ≤ binomWt N x j := by
-  have : 0 ≤ 1 - x := by linarith
   unfold binomWt
   positivity
 
@@ -48,7 +47,6 @@ theorem choose_mul_pow_div {q : ℝ} (hq : 0 ≤ q) {n j : ℕ} (hj : j ≤ n + 
     ((n + 1).choose j : ℝ) * (q ^ j / (1 + q) ^ n) =
       (1 + q) * binomWt (n + 1) (q / (1 + q)) j := by
   obtain ⟨m, hm⟩ := Nat.exists_eq_add_of_le hj
-  have hpos : 0 < 1 + q := by linarith
   have h1 : 1 - q / (1 + q) = 1 / (1 + q) := by field_simp; ring
   have h2 : n + 1 - j = m := by omega
   have e : (1 + q) ^ n = (1 + q) ^ j * (1 + q) ^ m / (1 + q) := by
@@ -61,7 +59,6 @@ theorem binomialCoeff_cast {n j : ℕ} (hj : j ≤ n + 1) :
   have h : ((n.choose j * (n + 1) : ℕ) : ℝ) = (((n + 1).choose j * (n + 1 - j) : ℕ) : ℝ) := by
     rw [Nat.choose_mul_succ_eq]
   rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_sub hj] at h
-  have hpos : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by positivity
   rw [binomialCoeff]
   field_simp
   linarith

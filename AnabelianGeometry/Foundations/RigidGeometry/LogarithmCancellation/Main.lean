@@ -22,7 +22,6 @@ theorem logCoeffCancelsUnderNegation_holds (hN3 : N3) (hL3 : L3) : LogCoeffCance
   intro l f r r' _ k ρ R Ω κ _ _ _ P b a ε E S S' T W α w α' w' hA hA' γ
   haveI := S.C.um.1
   haveI := W.C.um.1
-  have hρ0 := heightTwoPeriodRing_radius_nonneg P
   have hρ1 : ρ < 1 := P.ul.2.2.2.1
   have hQl := doubleSeries_splitting_padic_condition hL3 W
   have hLS := hL3 r (IntegerSubring₃ k) ℂ_[l] S.K S.D S.C

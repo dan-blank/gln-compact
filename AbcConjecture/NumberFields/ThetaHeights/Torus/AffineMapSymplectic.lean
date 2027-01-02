@@ -294,8 +294,6 @@ private lemma linear_part (hq : ThetaQuasiPeriodic) (hnz : ThetaVectorNonzeroEve
     simpa using hW (Pi.single j 1)
   rw [hlam, mulVec_smul] at hW0
   rw [smul_mulVec]
-  have hpi : (2 * Real.pi * I : ℂ) ≠ 0 := by
-    simp [Real.pi_ne_zero, I_ne_zero]
   funext j
   have h := congrFun hW0 j
   simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at h ⊢

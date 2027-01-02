@@ -63,7 +63,6 @@ theorem allClassesExpand_of_sheet (hp : p ≠ 2) (h : A.IsDiscSheet₂ t V ρ b)
   have np (m : ℕ) (x : ℂ_[p]) : ‖(p ^ m : ℕ) • x‖ = (p : ℝ)⁻¹ ^ m * ‖x‖ := by rw [nsmul_eq_mul, norm_mul, Nat.cast_pow, norm_pow, padicComplex_norm_prime₄]
   have st m W (k : W ∈ PadicSimpsonCocycles.SheetPlacesOverDisc X t V (p * ρ) b) : ‖ℓ (m + 1) W - ℓ m W‖ ≤ (p : ℝ)⁻¹ ^ (m + 1) := by
     obtain ⟨d, hd⟩ := PadicInt.dvd_appr_sub_appr c m _ m.le_succ
-    have y0 : y m ≠ 0 := fun z => by simpa [z, t0, NeZero.ne, show f m ≠ 0 from fun z => by simpa [z] using f1 m V sh.2.1] using (E m).symm
     have w : (y (m + 1) ^ p / y m / t ^ d) ^ p ^ m = f (m + 1) / f m := by
       rw [div_pow, div_pow, ← pow_mul, ← pow_succ', E, E, Nat.eq_add_of_sub_eq (PadicInt.appr_mono c m.le_succ) hd]; field_simp; ring
     have w1 W (k : W ∈ PadicSimpsonCocycles.SheetPlacesOverDisc X t V ρ b) : W.valuation ((y (m + 1) ^ p / y m / t ^ d) ^ p ^ m) = 1 := by rw [w, map_div₀, f1 _ W k, f1 _ W k, div_one]

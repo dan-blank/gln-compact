@@ -86,7 +86,6 @@ theorem char_p_curve_lemma_two_of_lemmas (rc : ReductionBasicStatement) (rf : Re
   have hx1 : v x = 1 := le_antisymm hGd.1.1.2.1 (by
     have := hGd.1.1.2.2 0 L.zero_mem
     rwa [zero_pow hp0, sub_zero] at this)
-  have hx0 : x ≠ 0 := fun h => by rw [h, map_zero] at hx1; exact zero_ne_one hx1
   obtain ⟨y, hy, hyW, hyL, vy, hDy⟩ : ∃ y, (y = x ∨ y = x⁻¹) ∧ y ∈ W ∧ y ∈ L' ∧ v y = 1 ∧ (D y ∈ L' ∧ v (D y) = 1) := by
     rcases W.mem_or_inv_mem x with h | h
     · exact ⟨x, Or.inl rfl, h, hxL', hx1, by rw [hDx]; exact ⟨L'.one_mem, map_one v⟩⟩

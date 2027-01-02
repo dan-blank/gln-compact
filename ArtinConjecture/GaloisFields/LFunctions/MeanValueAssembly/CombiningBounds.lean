@@ -105,7 +105,6 @@ theorem core7 : ArtinGalois.MeanValueTheory.LabelledConfigurationReduction := by
   obtain ⟨K₀, T₃, -, hM⟩ := (hK B c W hW).1
   choose KC hKC using hComb
   let S : ℝ := ∑ x ∈ (Finset.range (c.R + 1)) ×ˢ (Finset.range (2 * c.A + 1) ×ˢ Finset.range (nB + 1)), |KC x.1 x.2.1 x.2.2|
-  have hS : 0 ≤ S := Finset.sum_nonneg fun _ _ => abs_nonneg _
   refine ⟨K₁ + (c.R + 1) * S * (K₁ + K₂) + 1, max T₁ (max T₂ T₃), by positivity, fun i hi a₀ med r lg hl => ?_⟩
   simp only [max_le_iff] at hi
   obtain ⟨M, hM⟩ := hM i hi.2.2
@@ -217,7 +216,6 @@ theorem l92 : ArtinGalois.MeanValueTheory.GridMeanEstimateReduction := by
     have h0 : (J.card : ℝ) * J.card ≤ 6 * W.T i * (6 * W.T i) := mul_le_mul hc hc (by positivity) (by linarith)
     rw [← mul_assoc, ← mul_div_assoc, div_le_iff₀ (by linarith)]
     nlinarith
-  have h0 : 0 ≤ W.T i ^ (8 / 5 : ℝ) := by positivity
   have : 36 * K₂ * W.T i ≤ 36 * K₂ * W.T i ^ ε * W.T i ^ (8 / 5 : ℝ) := by
     calc 36 * K₂ * W.T i = 36 * K₂ * 1 * W.T i := by ring
       _ ≤ _ := by gcongr

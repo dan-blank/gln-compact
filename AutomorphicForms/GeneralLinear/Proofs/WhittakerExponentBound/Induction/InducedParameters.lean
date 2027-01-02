@@ -12,7 +12,6 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunct
 theorem ht_pow {k : Type} [Field k] [NumberField k] {p : ℕ} {V : Finset (Pl k)} {fd : Pl k → ℕ} (h : OvP p V fd) (u : Pl k) (hu : u ∈ V) (z : ℂ) :
     ht u (z ^ fd u) = Real.log ‖z‖ / Real.log p := by
   obtain ⟨hf, hn⟩ := h.2.2 u hu
-  have hp : 0 < Real.log p := Real.log_pos (by exact_mod_cast h.1.one_lt)
   have hf' : (fd u : ℝ) ≠ 0 := by exact_mod_cast hf.ne'
   unfold ht q
   rw [hn, norm_pow, Real.log_pow, Nat.cast_pow, Real.log_pow, mul_div_mul_left _ _ hf']

@@ -24,8 +24,7 @@ theorem LtL_N3_U_key (t : ℤ) (v : K) : ‖v‖ ≤ ‖(1 + (l : K) * t) * v‖
   rw [← e] at h2
   rcases le_max_iff.1 h2 with h | h
   · exact h
-  · have h3 : ‖v‖ ≤ ‖v‖ / l := h.trans h1
-    have hv : ‖v‖ ≤ 0 := by
+  · have hv : ‖v‖ ≤ 0 := by
       by_contra hc; push Not at hc
       have := div_lt_self hc hl0; linarith
     exact hv.trans (norm_nonneg _)

@@ -63,7 +63,6 @@ theorem hat (m : ℕ) [NeZero m] (hm : m ≤ Q ^ κ) : ∃ E : NameSampleSpace �
     exact n₁ i ▸ le_mul_of_le_of_one_le (by nlinarith) (Nat.one_le_pow _ _ (by positivity))) fun y => (n₂ y).ge
   obtain ⟨E, a, -, b⟩ := hats m u (Vars.indep_const u.1) fun α => hm.trans ((Nat.pow_le_pow_right (by omega) (by omega)).trans (l α))
   refine ⟨fun ω α => E α ω, a, (Vars.prob_mono₄ fun ω => Function.ne_iff.1).trans ((parts_lemma120 _).trans ?_)⟩
-  have : (4 : ℝ) ≤ Q := by exact_mod_cast Q4
   refine (Finset.sum_le_card_nsmul _ _ ((Q ^ κ : ℕ) / ((Q ^ (κ + 10) : ℕ) : ℝ)) fun α _ => (b α).trans (by gcongr; exact l α)).trans ?_
   calc _ ≤ (Q ^ 2 : ℕ) * ((Q ^ κ : ℕ) / ((Q ^ (κ + 10) : ℕ) : ℝ)) := by rw [nsmul_eq_mul]; gcongr; exact card_le Q4 dQ NQ
     _ = _ := by push_cast; rw [pow_add]; field_simp

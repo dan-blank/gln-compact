@@ -55,7 +55,7 @@ include near mem room
 
 theorem upper (x : a ∈ 𝒩) (l : n ≤ K) (i : t ∈ Set.Icc 0 (θ / 2)) : 𝔤 (Λ ((n + c + t) • a)) ⊥ ≤ 𝔤 (Λ ((n + c + θ) • h)) ⊥ := by
   obtain ⟨⟨_, _, _⟩, _, _⟩ := And.intro room i
-  have := near.1; have := n.cast_nonneg (α := ℝ); have : (n : ℝ) ≤ K := mod_cast l
+  have := n.cast_nonneg (α := ℝ); have : (n : ℝ) ≤ K := mod_cast l
   exact near.len_le mem x (by linarith) (by nlinarith)
 
 include k
@@ -67,7 +67,7 @@ theorem close (x : a ∈ 𝒩) (y : b ∈ 𝒩) (l : n ≤ K) (i : t ∈ Set.Icc
   have up := upper (w := w) (Z := Z) near mem room (near.sup x y) l i
   have fin := ne_top_of_le_ne_top (by finiteness) (k.le near mem room y l)
   obtain ⟨⟨_, _, _⟩, _, _⟩ := And.intro room i
-  have := near.1; have := n.cast_nonneg (α := ℝ); have : (n : ℝ) ≤ K := mod_cast l
+  have := n.cast_nonneg (α := ℝ); have : (n : ℝ) ≤ K := mod_cast l
   refine ((𝔤).mono_left (spanned_mono (smul_le_smul_of_nonneg_left (le_sup_left (b := b)) (by linarith)))).trans (ENNReal.le_of_add_le_add_right fin ?_)
   rw [(𝔤).add_of_le (spanned_mono (smul_le_smul (by linarith) le_sup_right (by linarith) (near.nef (near.sup x y)).2)) bot_le]
   exact up.trans (((𝔤).triangle ..).trans (add_le_add (k.2 l) (near.len_le y mem (by linarith) (by nlinarith))))

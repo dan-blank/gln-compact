@@ -96,7 +96,6 @@ theorem step4 (hSp0 : RingHomExtendsToSpecialization) (hp : p.Prime) (hU : IsUni
   obtain ⟨-, -, hjoin, -⟩ := c0_of p K k Ω hp hU
   obtain ⟨L, hL, hle, -⟩ := hjoin L₀ L₂ hL₀.2 hL₂.2
   have hYL : T.IsFixedOverSubfield L Y := PadicSections.G.ThetaMultiplierRationality.isRationalPoint_mono (le_trans le_sup_right hle) hYL₂
-  have hL₀L : L₀ ≤ L := le_trans le_sup_left hle
   have hk : k0 K k Ω ≤ L := PadicSections.G.ThetaMultiplierRationality.k0_le hU L hL
   obtain ⟨X, hX⟩ := hT.o6c L hL
   obtain ⟨D, hD⟩ := QuotientAddGroup.mk_surjective (u (cl T (X + Y)) - u (cl T X) - u (cl T Y))

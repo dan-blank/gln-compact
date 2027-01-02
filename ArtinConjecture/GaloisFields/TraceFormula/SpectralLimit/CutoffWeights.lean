@@ -132,7 +132,7 @@ theorem compactMean_one_eq_integral (hB : B.toPlaces.HasBoundedNormMultiplicity)
       exact Real.rpow_le_one_of_one_le_of_nonpos this (by linarith)
     have hnp : 0 < (nm p : ℝ) ^ (-s) := Real.rpow_pos_of_pos (by exact_mod_cast primeNorm_pos_of_ax hB p) _
     have hM : 0 ≤ M := by
-      by_contra h; have h' := not_le.mp h; have := hbd p; nlinarith
+      by_contra h; have := hbd p; nlinarith
     rw [norm_mul]
     refine mul_le_mul ((hc p).trans (ha p)) ?_ (norm_nonneg _) (hbd p)
     have := (hc (bar p)).trans (ha (bar p)); rw [primeNorm_conjugate_of_ax hB] at this

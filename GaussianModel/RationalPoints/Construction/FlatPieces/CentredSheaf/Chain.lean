@@ -95,7 +95,6 @@ theorem signs_le (σ) (t : I → ℤˣ) : ∑ b, entry σ (fun i => ((t i : ℤ)
 
 theorem size_le (σ) : ∑ b, (dirs e I).mix (basis e I σ r) (M.size b) ^ 2 ≤ E := by
   have n := h.ne
-  have p : (0 : ℝ) < Fintype.card (I → ℤˣ) := by positivity
   have := sum_le_sum (s := univ) fun b _ => sq_sum_le_card_mul_sum_sq (s := univ)
     (f := fun t : I → ℤˣ => entry σ (fun i => ((t i : ℤ) : ℝ)) (fun i => ((t i : ℤ) : ℝ)) (M.size b))
   rw [← mul_sum, sum_comm] at this

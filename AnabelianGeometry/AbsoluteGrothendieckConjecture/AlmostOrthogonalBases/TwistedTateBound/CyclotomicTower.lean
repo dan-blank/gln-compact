@@ -218,7 +218,6 @@ theorem norm_le_cyclotomic_tower_step (hp2 : p ≠ 2) (hζ : ∀ j, IsPrimitiveR
             rw [mul_comm]; exact mul_le_mul_of_nonneg_right hlow.le ha_nn
         _ ≤ (p : ℝ) * ‖z‖ := hbk
         _ ≤ (p : ℝ) * ‖scaledGaloisPow a γ 1 x - x‖ := by gcongr
-    have hp0 : (0 : ℝ) < p := by positivity
     calc ‖b0 k‖ = (‖b0 k‖ * (p : ℝ)⁻¹) * p := by field_simp
       _ ≤ ((p : ℝ) * ‖scaledGaloisPow a γ 1 x - x‖) * p := by gcongr
       _ = (p : ℝ) ^ 2 * ‖scaledGaloisPow a γ 1 x - x‖ := by ring
@@ -270,7 +269,6 @@ theorem norm_le_twisted_coboundary_cyclotomic (hp2 : p ≠ 2) (hζ : ∀ j, IsPr
     rw [hRQ n hn hnm, scaledGaloisPow_one, hfix, ← sub_one_mul, norm_mul, padicIntToCp_sub_norm] at hQn
     have hpn : (p : ℝ) ^ (n + k) * (p : ℝ) ^ (-((n + k : ℕ) : ℤ)) = 1 := by
       rw [zpow_neg, zpow_natCast, mul_inv_cancel₀ (pow_ne_zero _ hp0.ne')]
-    have hRn0 := norm_nonneg (R n)
     calc ‖R n‖ = (p : ℝ) ^ (n + k) * ((p : ℝ) ^ (-((n + k : ℕ) : ℤ)) * ‖R n‖) := by
           rw [← mul_assoc, hpn, one_mul]
       _ ≤ (p : ℝ) ^ (n + k) * (‖a - 1‖ * ‖R n‖) := by gcongr
@@ -306,7 +304,6 @@ theorem norm_le_twisted_coboundary_cyclotomic (hp2 : p ≠ 2) (hζ : ∀ j, IsPr
   simp only [Nat.add_sub_cancel' hnm, add_zero, hRm] at htele
   have ht' : t = R n + ∑ j ∈ range (m - n), (R (n + (j + 1)) - R (n + j)) := by
     rw [htele]; ring
-  have hs0 := norm_nonneg s
   have h3 : (p : ℝ) ^ 3 ≤ (p : ℝ) ^ (n + k + 3) := pow_le_pow_right₀ hp1.le (by omega)
   have h1 : (p : ℝ) ^ (n + k + 1) ≤ (p : ℝ) ^ (n + k + 3) := pow_le_pow_right₀ hp1.le (by omega)
   rw [ht']

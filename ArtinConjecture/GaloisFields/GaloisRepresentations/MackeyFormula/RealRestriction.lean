@@ -114,8 +114,7 @@ theorem ind_R (φ' : Fam K) (φ : Fam F) (h : Ind φ' φ) (v : InfinitePlace F) 
     have hm : (mk u.embedding).IsReal := by rw [InfinitePlace.mk_embedding]; exact hur
     rw [if_pos he, if_neg (fun h => h.1 hcu), add_zero, dif_pos hur, R2, dif_pos hm,
       re_congr φ' (InfinitePlace.mk_embedding u) hm hur]
-  · have huc := InfinitePlace.not_isReal_iff_isComplex.1 hur
-    have hcu : conjugate u.embedding ≠ u.embedding := by
+  · have hcu : conjugate u.embedding ≠ u.embedding := by
       intro e; exact hur (InfinitePlace.isReal_iff.2 (ComplexEmbedding.isReal_iff.2 e))
     have hm : ¬ (mk u.embedding).IsReal := by rw [InfinitePlace.mk_embedding]; exact hur
     rw [if_pos he, if_pos ⟨hcu, hce⟩, dif_neg hur, R2_conj, ← two_nsmul, R2, dif_neg hm,

@@ -147,7 +147,6 @@ lemma ind_sq_le (a : ArtinGalois.Pair.Dat K) (v : RamanujanSelberg.Pl F) (n : �
       rw [hnr]
       have hfr : (0:ℝ) < f w := by exact_mod_cast hf0
       have hjr : (0:ℝ) < j := by exact_mod_cast hj0
-      have hQr : (0:ℝ) < (Q:ℝ) ^ n := by positivity
       field_simp
     · rw [if_neg hd]
       have : y w = 0 := by rw [hy]; dsimp only; rw [if_neg hd]

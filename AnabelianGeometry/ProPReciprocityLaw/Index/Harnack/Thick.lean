@@ -32,7 +32,6 @@ theorem norm_add_radial (hz : z ≠ 0) (hr : 0 < r) (ht : t ∈ Icc (0 : ℝ) 1)
     ‖z + t • (r / ‖z‖ - 1) • z‖ = (1 - t) * ‖z‖ + t * r := by
   have h₀ := ht.1
   have h₁ := sub_nonneg.2 ht.2
-  have hn := norm_pos_iff.2 hz
   rw [show z + t • (r / ‖z‖ - 1) • z = (1 - t + t * (r / ‖z‖)) • z by module, norm_smul,
     Real.norm_of_nonneg (by positivity)]
   field_simp

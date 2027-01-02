@@ -222,7 +222,6 @@ theorem integral_dzBar_mul_log_sub {c z w : ℂ} {s ρ₁ ρ₂ r : ℝ} {χ : �
       have hd := hasDerivAt_div_sub hζz hζw
       rw [wirtingerDz_congr hq, dz_eq_deriv_of_holomorphic hd.differentiableAt, hd.deriv, hq.eq_of_nhds,
         (d1 ζ hζ).1.eq_of_nhds, (e1 ζ hζ).eq_of_nhds]
-      have : (ζ - w) / (ζ - z) ≠ 0 := div_ne_zero (sub_ne_zero.mpr hζw) (sub_ne_zero.mpr hζz)
       field_simp
       simp
     · have hχd : DifferentiableAt ℝ χc ζ := (hχ2 ζ).differentiableAt (by simp)

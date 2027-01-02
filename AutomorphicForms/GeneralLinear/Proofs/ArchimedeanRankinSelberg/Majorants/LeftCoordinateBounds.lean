@@ -33,7 +33,6 @@ theorem coord (c₁ K₀ Nt N₁ d : ℕ) (hd : 1 ≤ d) (u e : ℝ) (hu : 0 < u
       refine Real.rpow_le_rpow_of_exponent_le h ?_
       nlinarith
     have e2 : u ^ c₁ ≤ (1 + u) ^ c₁ := pow_le_pow_left₀ hu.le (by linarith) _
-    have hq : (0 : ℝ) < u ^ (c₁ + K₀ + Nt) := by positivity
     calc u ^ c₁ * (1 + u) ^ K₀ * u ^ ((d : ℝ) * e) * (1 + u) ^ Nt
         ≤ (1 + u) ^ c₁ * (1 + u) ^ K₀ * (u ^ (c₁ + K₀ + Nt))⁻¹ * (1 + u) ^ Nt := by gcongr
       _ = ((1 + u) / u) ^ (c₁ + K₀ + Nt) := by rw [div_pow, pow_add, pow_add, div_eq_mul_inv]; ring
@@ -89,7 +88,6 @@ theorem chain (r : ℕ) (u ρ : Fin r → ℝ) (hu : ∀ i, 0 < u i)
 
 theorem inv_pow_le_prod_min_one_pow (r N₁ : ℕ) (u : Fin r → ℝ) (A : ℝ) (hA : 1 ≤ A) (hu : ∀ i, 0 < u i) (h : ∀ j, (u j)⁻¹ ≤ A) :
     (A ^ (r * N₁))⁻¹ ≤ ∏ j, (min 1 (u j)) ^ N₁ := by
-  have hA0 : 0 < A := by linarith
   have : (A ^ (r * N₁))⁻¹ = ∏ _j : Fin r, (A⁻¹) ^ N₁ := by
     rw [prod_const, card_univ, Fintype.card_fin, ← pow_mul, inv_pow, mul_comm]
   rw [this]

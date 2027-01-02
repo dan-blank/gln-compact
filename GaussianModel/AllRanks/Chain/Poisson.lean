@@ -104,8 +104,7 @@ theorem integral_transform (d : IsDual b.toBallForms b'.toBallForms) (e : b'.gf�
   replace R := (R.mul_left _).congr_fun H
   rw [← L.tsum_eq, tsum_mul_left, (poisson_of_decay (f := f) (C := C * N ^ (n + 1)) (.mul (by fun_prop) ((continuous_kernel _ _).comp (by fun_prop))) (fun x => ?_)
     R.summable).unique R]
-  · have : (N : ℂ) ≠ 0 := mod_cast z
-    field_simp
+  · field_simp
   rw [norm_mul, GaussianFoundations.HeckeCharacters₂.norm_additiveCharacter₂, one_mul]; grw [D]
   rw [mul_assoc, ← inv_pow, ← inv_pow, ← mul_pow, norm_smul, norm_inv, Real.norm_natCast]
   gcongr; field_simp; gcongr; exact_mod_cast Nat.pos_of_ne_zero z

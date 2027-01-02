@@ -62,8 +62,6 @@ theorem positiveComplementExists_isAwayFromConstantTerms : N1 → W1 → Positiv
   obtain ⟨vy, hvy1, hvy, -, hvyB⟩ := (hN K C.toCe).1 y hy1
   refine ⟨n', vx, vy, hvxA hxA, hvyB hyB, lt_of_le_of_lt ?_ hx1, lt_of_le_of_lt ?_ hy1, ?_⟩
   ·
-    have h := OneUnitCoefficients.isOneUnit_inv C.toCe (OneUnitPointFactor.u1unit C.toCe _ hx1).unit (by rw [IsUnit.unit_spec]; exact hx1)
-    rw [Units.inv_eq_of_mul_eq_one_right (by rw [IsUnit.unit_spec]; exact hvx)] at h
     exact hvx1
   · exact hvy1
   · rw [Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _), hn', ← hprod]

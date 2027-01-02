@@ -371,7 +371,6 @@ theorem dvd_of_pow {N f : ℕ} (hN : 0 < N) (h : (p ^ N - 1 : ℤ) ∣ (p ^ f - 
     have : (p : ℤ) ^ r < p ^ N := pow_lt_pow_right₀ (by exact_mod_cast (by omega : 1 < p)) hr
     linarith
   have z := Int.eq_zero_of_dvd_of_nonneg_of_lt pos lt d2
-  have : (p : ℤ) ^ r = 1 := by linarith
   have r0 : r = 0 := by
     by_contra hr0
     have : (p : ℤ) ^ 1 ≤ p ^ r := pow_le_pow_right₀ (by exact_mod_cast (by omega : 1 ≤ p)) (by omega)
@@ -421,10 +420,9 @@ theorem deg_ext {H : Subgroup (Γ p)} (hH : IsOpen (H : Set (Γ p))) {N : ℕ} (
       exact mul_right_cancel₀ z0 e2
     have d := hζ.dvd_of_pow_eq_one _ e1
     refine dvd_of_pow (p := p) hN ?_
-    have h1 : 1 ≤ p ^ f' := Nat.one_le_pow _ _ (by omega)
     have := Int.natCast_dvd_natCast.2 d
     rw [hMdef] at this
-    push_cast [Nat.cast_sub (Nat.one_le_pow _ _ (by omega : 0 < p)), Nat.cast_sub h1] at this
+    push_cast [Nat.cast_sub (Nat.one_le_pow _ _ (by omega : 0 < p))] at this
     exact this
 
 end

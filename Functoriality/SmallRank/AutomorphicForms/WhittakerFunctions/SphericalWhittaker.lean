@@ -278,9 +278,6 @@ theorem IsHermiteNormalForm.uniq (H : IsHermiteNormalForm μ h) (H' : IsHermiteN
   refine ⟨rfl, ?_⟩
   generalize hkk : h⁻¹ * h' = k at hk
   obtain rfl : h' = h * k := by rw [← hkk]; simp
-  have t : k.val.BlockTriangular id := by
-    rw [← hkk]; refine BlockTriangular.mul ?_ H'.1
-    rw [coe_units_inv]; exact blockTriangular_inv_of_blockTriangular H.1
   suffices k = 1 by simp [this]
   refine Units.ext (Matrix.ext fun a j => ?_)
   induction a using WellFoundedGT.induction with

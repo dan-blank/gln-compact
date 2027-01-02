@@ -57,7 +57,6 @@ theorem contDiff_mul_affinePlaceMap (A : UniformInfinitePlaces k 𝕜 ι) (i : �
 
 theorem good_extendedOrbitMap (A : UniformInfinitePlaces k 𝕜 ι) (i : ι) {v : AdelicBoundedContinuous k n} (hv : IsSmoothVector₃ v) : Good (ExtendedOrbitMap A i v) (OO 𝕜 n) := by
   have h := ContDiffOn.comp (contDiffOn_ob_of_Sm hv) (contDiff_mul_affinePlaceMap A i).contDiffOn (s := InvertibleMatricesProd k n (OO 𝕜 n)) (fun z hz => by
-    obtain ⟨u, hu⟩ := hz.1
     obtain ⟨h, hh⟩ := hz.2
     have e2 : z.2 = vl h := by show z.2 = uv h.val; rw [hh]; rfl
     show IsUnit (Matrix.of z.1 * Matrix.of (P A i z.2))

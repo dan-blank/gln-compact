@@ -87,7 +87,6 @@ theorem descentStepOf : DescentStepOf := by
     obtain ⟨𝓛', c', A', hS', hAt', hs', hh', hρ'⟩ :=
       hNL F σ r (G (G g)) 𝓛 c₀ x V A _ hcard (size_mono hSize ((hle g).trans (hle _))) hAt hR
     refine Or.inr ⟨𝓛', c', A', hS', hAt', hs', hρ', hh'.trans ?_⟩
-    have : 0 ≤ H / ((Q : ℝ) + 1) := by positivity
     gcongr
     · exact le_rfl
     · exact le_max_right _ _

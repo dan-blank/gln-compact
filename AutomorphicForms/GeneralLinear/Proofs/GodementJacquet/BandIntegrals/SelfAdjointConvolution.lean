@@ -22,8 +22,6 @@ theorem main : ConverseTheoremPreliminaries.St_base → St_ht → St_ht2 → Ban
     exact ae_restrict_mem hS
   have : (Measure.haar : Measure (G k m)).IsMulRightInvariant := (hb.unimodular₂ k m).1
   have : (Measure.haar : Measure (G k m)).IsInvInvariant := GeneralLinearForms.Proofs₂.ConvolutionSelfAdjoint.inv_of_right _
-  have hαi : Integrable (fun y => (α y : ℂ)) (Measure.haar : Measure (G k m)) :=
-    (continuous_ofReal.comp hK.cont).integrable_of_hasCompactSupport (hK.cpt.comp_left Complex.ofReal_zero)
   have hαr : Integrable α (Measure.haar : Measure (G k m)) :=
     hK.cont.integrable_of_hasCompactSupport hK.cpt
   have hKc : IsCompact (tsupport α) := hK.cpt

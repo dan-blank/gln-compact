@@ -55,7 +55,6 @@ theorem pairwise_exists_delta_sub_notMem_Ld (hV : 𝔠.Valid n) (f1 : F.F1) (v :
     have tie (j : Fin (n + 1)) : (uL O F n).δ v (B.g 0) j - (uL O F n).δ v (B.g 0) (rep 𝔠 v j) ∈ DiagonalPartIdeal O n 𝔠 := by
       by_cases c : v ∈ 𝔠.tie ∧ n / 2 < j.1
       · obtain ⟨⟨q, hq⟩, -, -⟩ := hV.tie v c.1
-        have := j.2
         let x : Fin (n / 2 + 1) := ⟨j.1 - (n / 2 + 1), by omega⟩
         have hj : (sh (n / 2 + 1) x : Fin (n + 1)) = j := Fin.ext (by
           simp only [sh, x, Fin.val_ofNat]; rw [Nat.mod_eq_of_lt] <;> omega)

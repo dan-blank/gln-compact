@@ -9,9 +9,6 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunct
 
 theorem alg {w p T L A B S C0 C1 K2 : ℝ} {M N : ℕ} (hw : 0 ≤ w) (hp : 0 ≤ p) (hT : 0 ≤ T) (hL : 1 ≤ L) (hA : 1 ≤ A) (hB : 1 ≤ B) (hS : 0 < S)
     (h0 : w * L ^ N ≤ C0 * (A * S * B) ^ M) (h1 : p * (B ^ M * A ^ (M + N)) ≤ C1) (h2 : T * S ^ M ≤ K2) : w * T * p * (L * A) ^ N ≤ C0 * C1 * K2 := by
-  have pA : 0 < A := by linarith
-  have pB : 0 < B := by linarith
-  have pL : 0 < L := by linarith
   have q1 : 0 < (A * S * B) ^ M := by positivity
   have c0 : 0 ≤ C0 := by
     by_contra h
@@ -33,8 +30,6 @@ theorem alg {w p T L A B S C0 C1 K2 : ℝ} {M N : ℕ} (hw : 0 ≤ w) (hp : 0 �
 
 theorem kb {κ d e Ca Cb : ℝ} {M : ℕ} (hκ : 0 ≤ κ) (hd : 0 < d) (ha : κ ≤ Ca * d ^ (-e - (M : ℝ))) (hb : κ ≤ Cb * d ^ (-e + (M : ℝ))) :
     κ * d ^ e * (d + d⁻¹) ^ M ≤ 2 ^ M * (Ca + Cb) := by
-  have pE : 0 < d ^ e := Real.rpow_pos_of_pos hd e
-  have pM : 0 < d ^ M := pow_pos hd M
   have e1 : d ^ (-e - (M : ℝ)) = (d ^ e)⁻¹ * (d ^ M)⁻¹ := by
     rw [Real.rpow_sub hd, Real.rpow_neg hd.le, Real.rpow_natCast]; rfl
   have e2 : d ^ (-e + (M : ℝ)) = (d ^ e)⁻¹ * d ^ M := by

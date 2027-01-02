@@ -134,7 +134,6 @@ theorem bdFin_of (hcl : ArtinGaloisProofs.a12_wt.CondLow) : ArtinGaloisProofs.a1
     rcases le_total (Tw.T i.1 ^ (base T).rank π) Cf with h | h
     · rw [max_eq_right h]; nlinarith
     · rw [max_eq_left h]; nlinarith
-  have hZ0 : 0 < Z := by linarith
   have hex : 1 / 2 - (1 / 2 + s).re = -s.re := by simp
   rw [hex]
   have h1 : Mx ^ Tw.N / QE ≤ Z := by rw [div_le_iff₀ (by linarith)]; exact hMN

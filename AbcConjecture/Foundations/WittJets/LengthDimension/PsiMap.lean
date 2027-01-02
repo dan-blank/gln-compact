@@ -61,7 +61,6 @@ theorem total (dep : ι → ℕ) (C₀ : ℝ) : HoldsUniformly dep fun S C => �
   set V := volume.real (Spx (WittPolynomials.Var dep) S.P.N)
   have hV : 0 ≤ V := measureReal_nonneg
   set E := S.P.ε * (S.P.r * V) with hE
-  have hE0 : 0 ≤ E := by positivity
   have lower : S.P.r * V - C₀ * E ≤ V * (S.BlockPowerProduct * lg (S.cell t)) := by
     nlinarith [mul_le_mul_of_nonneg_left m₁ hV]
   have upper : (1 + C * S.P.ε) * (V * (S.BlockPowerProduct * lg (S.cell t))) ≤ S.P.r * V + (C + (1 + C) * C₀) * E := by
@@ -121,7 +120,6 @@ theorem abs_length_circ_sub_le (dep : ι → ℕ) (C₀ : ℝ) : HoldsUniformly 
   rw [S.m.lift_top, top_inf_eq] at u₁ u₂
   rw [inf_eq_left.2 hM] at z₁ z₂
   rw [length_pow₃] at exch
-  have pos : 0 ≤ C₂ * S.P.ε * S.X.l0 S.P := mul_nonneg (mul_nonneg hC₂ S.ok.ε_pos.le) S.l0_pos.le
   rw [BlockActionData.circ, abs_le]
   constructor <;> linarith [S.l0_sub]
 

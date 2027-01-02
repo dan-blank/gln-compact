@@ -497,7 +497,6 @@ theorem mem_range_ι (U : X.Opens) (z : U.toScheme) : U.ι.base z ∈ (U : Set X
 
 theorem piece_vanOn_diff (hP : PieceCalculus Λ) (s : TruncationPiece X) {K : D Λ X} (hK : Bdd K) :
     VanOn (s.ob K) ((s.Y : Set X) \ s.L) := by
-  have hJ : Bdd (LocalisedObject s.t K) := PieceSupportVanishing.piece_bounded s.t hK
   have hvi : VanOn (s.inn K) (s.Y.ι.base ⁻¹' (s.t.T \ s.t.T')ᶜ) :=
     VanOn.pull (DerivedArrowOver.cart_isCartesianOfDegree _ _) (PieceSupportVanishing.piece_vanishesOn_compl s.t K)
   intro x hx
@@ -939,7 +938,6 @@ theorem NQVRsa.wtInv (hFr : FrNat Λ l) : InverseCoverWeights.WtInv Λ l := by
     have htg : (default : κ.LiftableFibrePoints x g' p').tg = β x := Subtype.ext (show a ≫ PieceClosureFiniteness.ιs s' = (β x).1 from ha)
     rw [htg, Finsupp.single_eq_same, Int.cast_one, one_smul]
     set b : κ.LiftableFibrePoints x g' p' := default with hb
-    have hb1 : b.1 = a := rfl
     rw [DerivedArrowOver.act_act _ _ _ b.up_spec.1 (zero_add 0) (zero_add 0) (add_zero 0)]
     suffices key : (κ.frB ψ b).comp φ' (𝟙 _) 0 b.up_spec.1 = τ' by rw [key]
     apply (hbc.c₂.bij (𝟙 _) x.1 (Category.id_comp _) 0 0 (add_zero 0) (done Λ _)).1

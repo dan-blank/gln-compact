@@ -49,7 +49,6 @@ theorem haarSmall : HaarSmall := by
     set c : ℝ := ((2 ^ n * n.factorial : ℕ) : ℝ) with hc
     have hc0 : 0 < c := by positivity
     set ε := η / (2 * (K ^ 2 / c)) with hε
-    have hKc : 0 < K ^ 2 / c := by positivity
     have hε0 : 0 < ε := by positivity
     set δ₀ : ℝ := (η / (12 * (K ^ 2 / c))) ^ 2 with hδ₀
     have hδ₀0 : 0 < δ₀ := by positivity

@@ -243,7 +243,6 @@ theorem exists_res_unitri (hres : ∀ x ∈ E, ‖x‖ ≤ 1 → ‖x ^ p ^ 2 - 
   have hσ1 : σ 1 = 1 := by simp [σ, hρ1]
   let O := IntegerSubring₂ E
   let ι : O →+* PadicAlgCl p := (IntegerSubring₂ E).subtype
-  have hι : Function.Injective ι := Subtype.val_injective
   let Cm : H₁ → Matrix (Fin N) (Fin N) O := fun g => Matrix.of fun i j => ⟨(σ g.1).val i j, hX₀ g.1 g.2 i j⟩
   have hCm : ∀ g, ι.mapMatrix (Cm g) = (σ g.1).val := fun g => by ext i j; rfl
   have hCinj : Function.Injective (ι.mapMatrix : Matrix (Fin N) (Fin N) O → Matrix (Fin N) (Fin N) (PadicAlgCl p)) :=

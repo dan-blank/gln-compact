@@ -191,7 +191,6 @@ theorem frozen {i} (o : e ≤ i) (l : i < d) : Below e (R.ruling i) 0 := of_line
 
 theorem mix (y : R.Tame Y) (x : R.h.Mix p K Y) : Below e (∑ j, p j • R.cls (K j)) (R.cls Y) := by
   refine of_line (.sum fun j => (Nef.cls _).smul (x.nonneg j)) (.cls Y) fun t q => .level ?_
-  have n : Nef (∑ j, p j • R.cls (K j)) := .sum fun j => (Nef.cls _).smul (x.nonneg j)
   refine (small_line (t • ∑ j, p j • R.cls (K j)) (l := 𝓝[>] 0) nhdsWithin_le_nhds).fine_le ?_
   filter_upwards [Ioo_mem_nhdsGT one_pos] with θ ⟨t0, t1⟩
   refine .trans (.of_eq (congrArg _ (by module))) ((line_add_le (θ • t • ∑ j, p j • R.cls (K j)) ((1 - θ) • t • ∑ j, p j • R.cls (K j))).trans (.mul_left ?_ _))

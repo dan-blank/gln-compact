@@ -82,9 +82,8 @@ theorem kills_chr {O A R : Type} [CommRing O] [PComplete p O] [CommRing A] [IsCN
     rw [hD, hδ v w g m i, map_zero]
   · refine (mem' (S.emb i (S.loc v.place (tau v)))).2 ?_
     rw [hch.chart v m d i]
-    have e (c) : (P.map f).η v c = f (P.η v c) := rfl
     have hr := fr v m d i
     generalize (((Pt.ofChr (j.comp ι) δ).map g).chr (S.emb i (S.loc v.place (frob v)))).1 = r at hr ⊢
-    simp [map_sum, Derivation.leibniz, Derivation.leibniz_pow, hr, hD, hη, e]
+    simp [map_sum, Derivation.leibniz, Derivation.leibniz_pow, hr, hD, hη]
 
 end ArtinAllFieldsProofs.DerivationDualNumbers

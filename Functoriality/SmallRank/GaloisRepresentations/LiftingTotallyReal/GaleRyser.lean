@@ -97,7 +97,6 @@ lemma gr_anti {ρ : Type} [Fintype ρ] {s : ℕ} (l : ρ → ℕ) (b : Fin s →
     have : a ≤ k := by have := (mem_filter.1 ha).2; exact Fin.le_def.2 (by omega)
     rcases this.lt_or_eq with q | rfl
     exacts [hn a q, hk.le]
-  have ik' : i.val < k.val := ik
   obtain ⟨M', n1, n2⟩ := move_one M (hk.trans_le ((an ik.le).trans hi.le))
   have key := mx M' ⟨fun j => (n1 j).trans (m1 j), fun t => ?_⟩
   · have := sum_congr rfl fun a (_ : a ∈ univ) => congrArg (a.val * ·) (n2 a)

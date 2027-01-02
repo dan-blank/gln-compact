@@ -83,7 +83,6 @@ theorem exists_translates (K : ℕ) : ∃ C : ℕ, K ≤ C ∧ ∀ {P : Type} [D
           Common _ w (fun D => Λ (D + c • h.1)) 𝒩 K (C * η) F f ∧ |PartialClassEmbedding.value (T.t.mapDomain (k.old h).deg) F - a| ≤ C * η ∧
             Fits T K δ m (C * η) (moved g w) (fun D => Λ ((D.1 + c • h.1) ∘ ρ)) (fun n => (𝔤 (Λ ((n + c) • h.1)) ⊥).toNNReal) (PartialClassEmbedding.value (T.t.mapDomain (k.new h).deg) F) := by
   obtain ⟨B, C₀, common⟩ := exists_common d (K + width d)
-  have pos := cost_filtration_const_pos (r := d)
   obtain ⟨C, wide, range, next, cost, big⟩ := ((eventually_ge_atTop K).and ((eventually_ge_atTop B).and ((eventually_ge_atTop ((d + 2) * width d)).and
     ((tendsto_natCast_atTop_atTop.eventually_ge_atTop (C₀ * (2 ^ (d + 1) * (3 * d + 5)) + 1)).and (tendsto_natCast_atTop_atTop.eventually_ge_atTop
       ((sumCost d + 1) * (C₀ * (2 ^ (d + 1) * (3 * d + 5)) + 1))))))).exists

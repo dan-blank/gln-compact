@@ -67,7 +67,7 @@ theorem eventually_halfBallBeyondDepth (smooth : ContDiff ℝ 1 ψ) {Λ : ℝ} (
     have := (abs_le.1 (lip.2.trans (mul_le_mul_of_nonneg_left wide K.2))).1
     dsimp only at this; rw [len] at this
     linarith [mul_le_mul_of_nonneg_left this E0, mul_le_mul_of_nonneg_left area (show 0 ≤ K * Λ by positivity)]
-  have c0 := s0.trans_le low; have r0 := t0.trans_le t; have : 0 < ‖x.1 0 0‖ := by linarith
+  have r0 := t0.trans_le t; have : 0 < ‖x.1 0 0‖ := by linarith
   have pos : 0 ≤ ψ (-log (‖x.1 0 0‖ ^ 2)) := (pos_of_mul_pos_right (by linarith [log_pos (show 1 < 2 * Λ by linarith)]) E0).le
   grw [t, wide, ← show ‖c‖ / s / (2 * Λ) ≤ ‖x.1 0 0‖ / (Λ * s) by field_simp; linarith, log_div (by positivity) (by positivity)]
   linarith [mul_le_of_le_one_right κ0 (one (-log (‖x.1 0 0‖ ^ 2)))]

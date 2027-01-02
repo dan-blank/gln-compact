@@ -69,7 +69,6 @@ theorem hasSum_band_series [AdeleTopologyProperties k] (K : AdelicBasicFacts) (h
     have h2 : A0 * (1 / (A0 + 1)) < 1 := by rw [mul_one_div, div_lt_one (by positivity)]; linarith
     linarith
   obtain ⟨C, hC, hb⟩ := F_bd hD hg.2 ν b
-  have hCφ : 0 ≤ Cφ := (norm_nonneg _).trans (hφb 1)
   have hlt : ∀ h : G k m, lnd (h * finitePlaceEmbedding X.v (blockScalarDiagonal m X.ϖ)) = lnd h - m * w := fun h => by
     rw [logDet_mul_eq_add₂ K.ln, logDet_diagonal_uniformiser K X.v X.ϖ hB.unif]; ring
   have hbd : ∀ (j : ℕ) h, lnd h ∈ Set.Icc a b →

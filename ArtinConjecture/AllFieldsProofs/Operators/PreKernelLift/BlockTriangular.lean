@@ -41,6 +41,6 @@ theorem tri_zero_single (c : Fin a) (r : Fin b) (t : R) :
   obtain ⟨j', rfl⟩ := finSumFinEquiv.surjective j
   rcases i' with i' | i' <;> rcases j' with j' | j' <;> simp [Matrix.single_apply] <;>
     (intro h1 h2; exfalso; simp only [Fin.ext_iff, Fin.val_castAdd, Fin.val_natAdd] at h1 h2
-     first | (have := i'.isLt; have := j'.isLt; have := c.isLt; have := r.isLt; omega))
+     first | (omega))
 
 end ArtinAllFieldsProofs.BoxDecompositionLift

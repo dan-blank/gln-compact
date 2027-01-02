@@ -252,8 +252,6 @@ theorem dist_avg_scale (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonemp
   obtain ⟨t, rfl⟩ : ∃ t, s' = t * s := ⟨s' / s, by field_simp⟩
   have one : 1 ≤ t := by nlinarith
   have ht : 0 < t := by linarith
-  have b := size_avg_le W hs' h k
-  have hB := (GaussianFoundations.Flag.norm_nonneg _).trans b
   have d (y : W.Flag Ω) (l : ‖y‖ ≤ B) : dist ((t⁻¹ : ℝ) • y) y ≤ Real.log t * B := by
     rw [dist_to_dil (inv_pos.2 ht).le, abs_of_nonpos (sub_nonpos.2 (inv_le_one_of_one_le₀ one)), neg_sub]
     exact mul_le_mul (Real.one_sub_inv_le_log_of_pos ht) l (GaussianFoundations.Flag.norm_nonneg _) (Real.log_nonneg one)

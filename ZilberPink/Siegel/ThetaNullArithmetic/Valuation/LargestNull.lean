@@ -21,7 +21,7 @@ lemma v_root {ω : F} {n : ℕ} (hn : n ≠ 0) (e : ω ^ n = 1) : v ω = 1 := by
 lemma zpow_one (S : Sys h ζ u) (n : ℤ) : ζ n ^ (8 * h.natAbs ^ 2) = 1 := by
   rw [← zeta_nat_mul S, ← zper S n]; congr 1; push_cast; rw [sq_abs]
 lemma v_zeta (S : Sys h ζ u) (h0 : h ≠ 0) (n : ℤ) : v (ζ n) = 1 :=
-  v_root v (by have := Int.natAbs_pos.2 h0; positivity) (zpow_one S n)
+  v_root v (by positivity) (zpow_one S n)
 lemma root_one {ω : F} {n : ℕ} (hn : v (n : F) = 1) (e : ω ^ n = 1) (h1 : v (ω - 1) < 1) : ω = 1 := by
   by_contra hne
   have n0 : n ≠ 0 := by rintro rfl; simp at hn
@@ -179,7 +179,7 @@ end val
 lemma arch {h : ℤ} {ζ : ℤ → ℂ} {u : SymplecticIntVec g → ℂ} (S : Sys h ζ u) (h0 : h ≠ 0) {B : ℝ}
     (hB : ∀ m, ‖u (h • m)‖ ≤ B) (a : SymplecticIntVec g) : ‖u a‖ ≤ 2 ^ g * B := by
   have nz : ∀ n, ‖ζ n‖ = 1 := fun n =>
-    Complex.norm_eq_one_of_pow_eq_one (zpow_one S n) (by have := Int.natAbs_pos.2 h0; positivity)
+    Complex.norm_eq_one_of_pow_eq_one (zpow_one S n) (by positivity)
   obtain ⟨b, hb⟩ := ex_max (fun a => ‖u a‖) (N := 2 * h) (by omega) fun a n => by rw [S.per, norm_mul, nz, one_mul]
   refine (hb a).trans ?_
   have B0 : 0 ≤ B := (norm_nonneg _).trans (hB 0)

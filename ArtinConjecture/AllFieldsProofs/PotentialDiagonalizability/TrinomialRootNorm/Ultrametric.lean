@@ -34,7 +34,6 @@ theorem norm_root_le_one {p q : ℕ} (hp1 : ‖(p : K)‖ < 1) {a z : K} (ha : �
     calc _ ≤ max ‖(p : K) * z‖ ‖a‖ := IsUltrametricDist.norm_add_le_max _ _
       _ ≤ max (‖(p : K)‖ * ‖z‖) 1 := by rw [norm_mul]; exact max_le_max le_rfl ha
   have h2 : ‖z‖ ≤ ‖z‖ ^ (q + 1) := le_self_pow₀ h.le (by omega)
-  have h3 : 1 < ‖z‖ ^ (q + 1) := one_lt_pow₀ h (by omega)
   have h4 : ‖(p : K)‖ * ‖z‖ < ‖z‖ := by nlinarith [norm_nonneg (p : K)]
   rcases le_max_iff.mp h1 with h5 | h5 <;> linarith
 

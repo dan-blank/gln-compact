@@ -41,7 +41,6 @@ theorem point (L : LF τ d Kp) (hr : St_root τ d n) (hh : HerzMajorant τ d n) 
         .ofReal (Real.exp (-((q - 2) / (8 * (n + 1))) * ∑ i, |ell τ d n μ i x - ell τ d n ν i x|)) ∂X τ n := by
   obtain ⟨C, hC, hf⟩ := hf (2 / 3) ⟨by norm_num, by norm_num⟩
   have q0 : 0 < q := by linarith
-  have q2 : 0 < q - 2 := by linarith
   have hb : 0 ≤ (q - 2) / (2 * q) := by positivity
   refine ⟨(C ^ ((q - 2) / (2 * q)) * (2 * (n + 1)) ^ ((q - 2) / (2 * q))) ^ (q / 2), by finiteness, fun μ ν h h' => ?_⟩
   have m1 := measurable_DD h.1.1

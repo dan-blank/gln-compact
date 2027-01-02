@@ -5,7 +5,6 @@ open Polynomial
 theorem monic_root_degree_bound : HilbertianFields.MonicRootDegreeBound := by
   intro S _ _ h ξ D hm hD hr
   by_contra hc
-  have hc' : D < ξ.natDegree := not_le.1 hc
   have e : h.eval ξ = 0 := hr
   rw [eval_eq_sum_range, Finset.sum_range_succ, hm.coeff_natDegree, one_mul] at e
   generalize h.natDegree = n at e

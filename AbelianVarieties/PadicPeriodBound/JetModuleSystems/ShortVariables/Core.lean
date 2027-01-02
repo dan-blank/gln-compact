@@ -77,7 +77,6 @@ theorem shortVariables_core_estimate (hT : BasicLawsStatement) (hK : OneLevelLaw
   have y1 : dist (A.reduceFiltration p P) Y ≤ 4 * (η * B) := by
     have : dist (A.reduceFiltration p (JetTheory.boxSum x (J + 1))) Y ≤ 3 * (η * B) := (abs_le_of_sq_le_sq' (S2.trans (by linarith only [sq_nonneg (η * B)])) (by positivity)).2
     linarith only [this, P2, Ri, ηB, εB, dist_triangle (A.reduceFiltration p P) (A.reduceFiltration p (JetTheory.boxSum x (J + 1))) Y, red_lip p P (JetTheory.boxSum x (J + 1))]
-  have u0 := nrm_nonneg u
   have y2 := m3 (A.reduceFiltration p u) (ip u P - (3 * C₂ + 37) * (η * B ^ 2)) fun i l => by
     have a1 := product_sub_product_le (A.reduceFiltration p u) (A.reduceFiltration p P) Y
     have a2 := product_sub_product_le ((c.B i).g p.1 • Y) ((c.B i).g p.1 • A.reduceFiltration p u) (A.reduceFiltration p u)

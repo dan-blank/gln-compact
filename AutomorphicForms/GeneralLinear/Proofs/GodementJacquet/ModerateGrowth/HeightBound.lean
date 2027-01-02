@@ -30,7 +30,6 @@ theorem tb (H : AdelicHeightRules k n) (c : ℕ)
   have g1 : 1 ≤ hh g := (H.one g).1
   have k1 : 1 ≤ hh κ := (H.one κ).1
   have B1 : 1 ≤ B := k1.trans kB
-  have B0 : 0 ≤ B := zero_le_one.trans B1
   have k0B : hh κ₀⁻¹ ≤ B := by rw [(H.one κ₀).2.1]; exact k0
   have w1 : 1 ≤ hh (rat γ⁻¹ * a) := (H.one _).1
   have wg : hh (rat γ⁻¹ * a) ≤ hh g * B := by
@@ -47,7 +46,6 @@ theorem tb (H : AdelicHeightRules k n) (c : ℕ)
     refine h3.trans ?_
     rw [Real.exp_nat_mul, Real.exp_log (zero_lt_one.trans_le w1)]
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (zero_le_one.trans w1) wg c) (by norm_num)
-  have hg0 : 0 ≤ hh g := zero_le_one.trans g1
   calc hh (a * κ * κ₀⁻¹) ≤ hh (a * κ) * hh κ₀⁻¹ := (H.one _).2.2.2 _
     _ ≤ (hh a * hh κ) * hh κ₀⁻¹ := mul_le_mul_of_nonneg_right ((H.one _).2.2.2 _) (zero_le_one.trans (H.one _).1)
     _ ≤ (3 * (hh g * B) ^ c * B) * B :=

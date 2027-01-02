@@ -36,7 +36,6 @@ theorem eq_char (hwa : AdelicAnalysis.CharacterWeakApproximation) {η η' : (Ad 
       by_contra hc
       exact hv (hfin.mem_toFinset.2 hc)
     obtain ⟨c, hc, a1, a2⟩ := hv'
-    have hc0 : c ≠ 0 := fun h0 => by rw [h0, norm_zero] at hc; exact zero_ne_one hc
     have e : η' (GeneralLinearGroup.det (finitePlaceEmbedding v (blockScalarDiagonal 1 t) : G k 1))⁻¹ * c ^ j = 1 := by
       rw [← a2 t j ht, ← map_mul, inv_mul_cancel, map_one]
     rw [quo_apply, a1 t j ht, _root_.one_zpow, mul_comm]

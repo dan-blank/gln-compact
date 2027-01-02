@@ -106,7 +106,6 @@ variable {v d} {Q : v.Value Λ} {N : Submodule Λ Q}
 
 theorem mem_mark_fixed (w : Q.Stable N) (m : S.Mark) {s} (h : s ∈ Q.part .one _ fun _ => (Z.deg (d • e.unit 1) : Set Z.A)) :
     s ∈ (Layout.fixed v.toLocal S).mark Z Q N m ↔ ∀ k ∈ annihilatingForms₃ Z m d, ∑ p, Q.scalar (k p) (Q.eval ((v.based Z d).cov₁ p) s) ∈ N := by
-  obtain ⟨i₀⟩ := Filter.nonempty_of_neBot v.filter.1
   rw [Layout.mark, mem_mark, show m.turn (Layout.fixed v.toLocal S).conj = m from funext fun _ => by simp [Blocks.Mark.turn, MvPolynomial.map_id]]
   refine ⟨fun H k ⟨φ, z, q⟩ => H _ k _ fun i _ x n => .trans ?_ (z _ (proj_mem_mark Z m 1 (d • e.unit 1) n)), fun H n ω l z => ?_⟩
   · clear n

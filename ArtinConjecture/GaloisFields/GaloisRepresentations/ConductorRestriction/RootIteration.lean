@@ -90,7 +90,6 @@ theorem rootIteration_norm_bounds {d : ℕ} (hd : 0 < d) (hdK : (d : K) ≠ 0) {
           _ = _ := by ring
       · have a1 : ε / D ^ 2 ≤ q := div_le_of_le_mul₀ (by positivity) hq0 hε
         have a2 : (q ^ k) ^ 2 ≤ q ^ k := by nlinarith [pow_nonneg hq0 k]
-        have a3 : 0 ≤ ε / D ^ 2 := by positivity
         calc ‖h‖ ^ 2 ≤ (q ^ k * ε / D) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hh 2
           _ = (q ^ k) ^ 2 * (ε / D ^ 2) * ε := by field_simp
           _ ≤ q ^ k * (ε / D ^ 2) * ε := by gcongr

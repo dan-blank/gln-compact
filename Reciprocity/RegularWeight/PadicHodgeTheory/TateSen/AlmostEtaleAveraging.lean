@@ -231,8 +231,7 @@ theorem exists_coboundary_near_one_of_pos (h1 : AlmostEtaleDescent p) (hA : IsIs
   · simpa using entriesNormLe_mul₂ zero_le_one hb (entriesNormLe_one_of_sub_one hn1 hr1 (sU h hh)) (entriesNormLe_map_of_norm_eq _ (hA.iso h) hk)
   · have := entriesNormLe_mul₂ zero_le_one (by positivity) (entriesNormLe_one_of_sub_one hn1 hpr.le b3) (b2 h hh)
     refine entriesNormLe_mono₂ this ?_
-    have := hq0 k
-    nlinarith [mul_pos this hr]
+    nlinarith
 
 end
 end AlmostEtaleAveraging
@@ -401,7 +400,6 @@ theorem exists_conjugationStage_succ (hA : IsIsometricSemilinearAction σ) (hT :
   have hle := Hinf_le_Hmm_level H m
   have hγ := Hmm_le H m hT.mem
   have hCd : C * d ≤ 1 / 2 := by nlinarith [mul_nonneg hC0 hd0]
-  have hdle : d ≤ C * d := by nlinarith
   obtain ⟨x, hxd⟩ : ∃ x, x = d * (1 / 2) ^ k := ⟨_, rfl⟩
   have hq : (1 / 2 : ℝ) ^ k ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
   have hx0 : 0 ≤ x := hxd ▸ by positivity
@@ -416,7 +414,6 @@ theorem exists_conjugationStage_succ (hA : IsIsometricSemilinearAction σ) (hT :
   obtain ⟨X, hX⟩ : ∃ X, X = G - W := ⟨_, rfl⟩
   rw [← hX] at a6
   have hG : G = W + X := by rw [hX]; abel
-  have fX : Mfx σ (CyclotomicKernelSubgroup₃ H) X := hX ▸ matrixFixed_sub a2 fW'
   have rX : (W - G).map R = 0 := by rw [map_normalisedTrace_sub hT fW' a2, map_normalisedTrace_eq_self hT fW, ← hW, sub_self]
   have sX' : EntriesNormLe₃ x (W - G) := by
     have : W - G = -X := by rw [hX]; abel
@@ -630,7 +627,6 @@ open SmallSequenceLimit FixedMatricesTower NormalizedTraceTwist AlmostEtaleAvera
 theorem decompletion_of_almostEtaleDescent (p : ℕ) [Fact p.Prime] : AlmostEtaleDescent p → DecompletionOverLambda p := by
   intro h1 C hC
   have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast (Fact.out : p.Prime).one_lt.le
-  have hC3 : 1 ≤ C ^ 3 := one_le_pow₀ hC
   obtain ⟨c, hcd⟩ : ∃ c : ℝ, c = 1 / (8 * p * C ^ 3) := ⟨_, rfl⟩
   have hc0 : 0 < c := hcd ▸ by positivity
   have hm : c * p * C ^ 3 = 1 / 8 := by rw [hcd]; field_simp

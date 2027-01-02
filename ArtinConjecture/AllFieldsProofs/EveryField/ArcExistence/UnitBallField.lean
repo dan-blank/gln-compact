@@ -85,7 +85,6 @@ theorem num_cont {T : Type} [TopologicalSpace T] {u : T → N.Λ} : IsCont N.Λ 
 theorem ball_exists_field : ∃ F : Subfield (C : Type), CompleteSpace F ∧ (∀ x : N.Λ, (x : C) ∈ F) ∧ ∀ x ∈ F, ‖x‖ ≤ 1 → x ∈ N.Λ := by
   obtain ⟨π, ne, lt, hm, hπ⟩ := exists_unif h1 h2 N
   haveI := num_isDiscreteValuationRing N
-  have hπ0 : π ≠ 0 := fun h => ne (by simp [h])
   have frac : ∀ x ∈ Subfield.closure (N.Λ : Set (C : Type)), ∃ k : ℕ, x * (π : C) ^ k ∈ N.Λ := by
     intro x hx
     obtain ⟨a, ha, b, hb, rfl⟩ := Subfield.mem_closure_iff.1 hx

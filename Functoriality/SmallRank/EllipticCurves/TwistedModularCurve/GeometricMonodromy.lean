@@ -818,7 +818,6 @@ theorem interp {S : Type} [Finite S] (e : S → ℕ) (he : Function.Injective e)
     apply Function.Injective.sumElim Fin.val_injective he
     intro i v h
     have := h3 v
-    have := i.isLt
     omega
   let ν : Fin 3 ⊕ S → F := fun i => ((ν' i ^ 2 : ℕ) : F)
   have hν : Function.Injective ν := by

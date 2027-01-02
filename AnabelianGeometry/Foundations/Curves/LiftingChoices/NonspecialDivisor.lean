@@ -39,7 +39,6 @@ theorem exists_succ_places_finrank_riemannRochSpace_eq_one [IsAlgClosed k] (hK :
     omega
   obtain ⟨ω, hω, hω0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hpos
   obtain ⟨Y, hY⟩ := hdiv ω hω0
-  have hE := (mem_riemannRochSpace_iff_add_nonneg hunif hY).1 hω
   let T : Finset (HPlace k F) := ((K0 - D) + Y).support ∪ Finset.univ.image W
   obtain ⟨P, hP⟩ := Infinite.exists_notMem_finset T
   have hPs : ((K0 - D) + Y) P = 0 := by

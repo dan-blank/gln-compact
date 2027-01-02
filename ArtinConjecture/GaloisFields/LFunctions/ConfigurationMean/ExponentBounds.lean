@@ -52,9 +52,7 @@ theorem I_bound {B : Base} (W : TowerWithFamilies B) (i : W.Fam) (h : ℕ) (y₀
   have hT1 : 1 < W.T i := lt_of_lt_of_le (by have := Real.add_one_le_exp 1; linarith) hT
   have hT0 : 0 < W.T i := by linarith
   have hL1 : 1 ≤ Real.log (W.T i) := by rw [Real.le_log_iff_exp_le hT0]; exact hT
-  have hLpos : 0 < Real.log (W.T i) := by linarith
   have hι0 : 0 < W.ι i := by simp only [TowerWithFamilies.ι, TowerWithFamilies.𝓛]; positivity
-  have hι1 : W.ι i ≤ 1 := by simp only [TowerWithFamilies.ι, TowerWithFamilies.𝓛]; rw [div_le_one hLpos]; exact hL1
   have hX : 0 < W.X i := by simp only [TowerWithFamilies.X]; exact pow_pos hT0 _
   have hlX : ArtinGalois.A9.lX W i = W.N * Real.log (W.T i) := log_X_eq_mul_log_T W i
   have hιlX : W.ι i * ArtinGalois.A9.lX W i = W.N := by
@@ -81,13 +79,9 @@ theorem I_bound {B : Base} (W : TowerWithFamilies B) (i : W.Fam) (h : ℕ) (y₀
     apply Real.exp_le_exp.mpr
     have : x * (1 + ArtinGalois.A9.lX W i / 20) ≤ (y₀ + W.ι i) * (1 + ArtinGalois.A9.lX W i / 20) :=
       mul_le_mul_of_nonneg_right hx (by positivity)
-    have : (y₀ + W.ι i) * (1 + ArtinGalois.A9.lX W i / 20) = y₀ + W.ι i + y₀ * ArtinGalois.A9.lX W i / 20 + W.ι i * ArtinGalois.A9.lX W i / 20 := by
-      ring
-    rw [hιlX] at this
     simp only [ArtinGalois.A9.lX] at *
     nlinarith
   have c5 : 1 / (3 * y₀ + W.ι i) ≤ 1 / (3 * y₀) := one_div_le_one_div_of_le (by positivity) (by linarith)
-  have p1 : 0 ≤ (1 + ArtinGalois.A9.lX W i / 20 + ((2 * aa B + 3) * ArtinGalois.A9.lX W i + 1)) := by positivity
   rw [div_eq_mul_one_div, div_eq_mul_one_div (W.T i ^ (e₄ * (3 * y₀ + 1)) * _ * _ * _)]
   have q1 : ‖((2 * Real.pi : ℂ) ^ (h + 2))⁻¹‖ * (W.T i ^ e₄) ^ (3 * y₀ + W.ι i) ≤ W.T i ^ (e₄ * (3 * y₀ + 1)) := by
     calc _ ≤ 1 * W.T i ^ (e₄ * (3 * y₀ + 1)) := by gcongr

@@ -23,7 +23,7 @@ theorem exists_jet_smul {h : Point n → ℂ} (s : ContDiff ℝ ∞ h) (x) : ∃
     h x • w.2.2.2 + by₁ (der false · h x) w.2.2.1 + (by₂ (hessianMatrix h x) w.1 - by₁ (der true · h x) w.2.1))) fun v w => ?_, ?_, fun u t => ?_⟩
   · simp only [by₂, Prod.fst_add, Prod.snd_add, map_add, smul_add, sum_add_distrib, Prod.mk_add_mk, Prod.mk.injEq, true_and]
     exact ⟨by abel, by abel, by abel⟩
-  · have := c (der false · h x); have := c (der true · h x)
+  · have := c (der true · h x)
     simp only [AddMonoidHom.mk', AddMonoidHom.coe_mk, ZeroHom.coe_mk, by₂]; fun_prop
   simp only [jet, Norm.D₁_eq, Norm.D₂_eq, Norm.Dif_Dif_smul s t, Norm.Dif_smul s t, AddMonoidHom.mk'_apply]
 

@@ -56,7 +56,6 @@ lemma norm_tint_shifted_le (e₁ : ℝ) (nB : ℕ) (a₀ : B.P → ℂ) (med : F
     intro b
     refine In_mono (In_shift (hIn (ξ b) (hOn b)) _) ?_
     split_ifs <;> simp [abs_of_nonneg hx0]
-  have hite0 : ∀ b, 0 ≤ (if b ∈ A then x else 0) := fun b => by split_ifs <;> linarith
   have hite1 : ∀ b, (if b ∈ A then x else 0) ≤ x := fun b => by split_ifs <;> linarith
   have hBdd : ∀ b, Bdd W c i (shiftPointsOn A ξ (x : ℂ) b) := fun b =>
     In_mono (hInS b) (by linarith [hite1 b])

@@ -158,7 +158,6 @@ theorem jetNormOf_holds : JetNormOf := by
   set Dt := pull δ ^ (E * p ^ m) with hDt
   have hDtd : Dt ∈ weightedDegreeLE p _ _ 1 ((E : ℝ) * g) := by
     refine mem_dLe_mono (le_of_eq ?_) (dLe_pow (hpd hδd) (E * p ^ m))
-    have hp0 : (p : ℝ) ≠ 0 := by positivity
     rw [hw]
     field_simp
     push_cast

@@ -89,12 +89,6 @@ theorem differentiable_weightedMean (hm : Measurable β) (h0 : ∀ x, 0 ≤ β x
   intro z0
   obtain ⟨B, hB⟩ := bd (|z0.re| + 1)
   have hU : IsOpen {z : ℂ | |z.re| < |z0.re| + 1} := isOpen_lt (continuous_abs.comp Complex.continuous_re) continuous_const
-  have B0 : 0 ≤ B ∨ ∀ t, β t = 0 := by
-    by_cases h : ∀ t, β t = 0
-    · exact Or.inr h
-    · push Not at h
-      obtain ⟨t, ht⟩ := h
-      exact Or.inl ((norm_nonneg _).trans (hB z0 t (by linarith) ht))
   have := HolomorphicFourierStep.hol_int μ _ hU (fun z => {t | β t ≠ 0}.indicator (Wf z)) (max B 0) (fun z _ => aestronglyMeasurable_indicator_support hm μ (cont z))
     (ae_of_all _ fun t z hz => ?_) (fun t => ?_)
   · rw [e]

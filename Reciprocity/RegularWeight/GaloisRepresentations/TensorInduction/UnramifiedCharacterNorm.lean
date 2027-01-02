@@ -321,7 +321,7 @@ theorem symmetricProductWeights_oddLabel_nodup {p : ℕ} [Fact p.Prime] {n s : �
       ∑ t : Fin (n - 1), (y t : ℕ) * oddBase n ^ (t : ℕ) := by
     exact_mod_cast h1
   have hb : ∀ (z : ∀ t : Fin (n - 1), Fin (t.val + 1 + 1)) t, (z t : ℕ) < oddBase n := fun z t => by
-    have := (z t).isLt; have := t.isLt; unfold oddBase; omega
+    have := (z t).isLt; unfold oddBase; omega
   have := digits_inj (oddBase n) (n - 1) (fun t => (x t : ℕ)) (fun t => (y t : ℕ)) (hb x) (hb y) h2
   funext t
   exact Fin.ext (congrFun this t)
@@ -345,9 +345,6 @@ theorem oddLabel_add_one_sub_and_wOk {p : ℕ} [Fact p.Prime] {n s : ℕ} (hs : 
   refine ⟨fun h => ?_, fun _ => by ring, fun τ => ⟨fun _ _ => rfl, fun _ _ _ => ?_⟩⟩
   · obtain ⟨j⟩ : Nonempty (Qb →+* Ql p) := ⟨(IsAlgClosed.lift (R := ℚ) (S := Qb) (M := Ql p)).toRingHom⟩
     have e := congrFun h j
-    have := two_mul_oddLabel_eq (n := n) hs t
-    have hb : (0 : ℤ) < (oddBase n : ℤ) := by unfold oddBase; push_cast; omega
-    have : (0 : ℤ) < (s : ℤ) * (oddBase n : ℤ) ^ t := mul_pos (by have := hs.pos; omega) (pow_pos hb t)
     omega
   · simp only [Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton, sub_sub_cancel]
     exact Multiset.cons_swap _ _ _

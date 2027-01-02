@@ -56,10 +56,6 @@ theorem root {k k' : Type} [Field k] [NumberField k] [Field k'] [NumberField k']
   have hb0 : (b : 𝓞 k) ≠ 0 := nonZeroDivisors.ne_zero hb
   have hbk : algebraMap (𝓞 k) k b ≠ 0 := by
     simpa using hb0
-  have hc0 : c ≠ 0 := by
-    rintro rfl
-    rw [map_zero] at hc
-    exact he0 ((pow_eq_zero_iff (two_ne_zero)).1 hc.symm)
   have hdk : ((a * b : 𝓞 k) : k) = (algebraMap (𝓞 k) k b) ^ 2 * c := by
     rw [← hab]
     have : ((a * b : 𝓞 k) : k) = algebraMap (𝓞 k) k a * algebraMap (𝓞 k) k b := map_mul _ _ _

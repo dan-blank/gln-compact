@@ -38,7 +38,6 @@ theorem Action.eq_zero_of_axes (n : ∀ i, Nice (E i)) (c : ∀ i, g i ∈ e.con
     (z : ∀ j, mul Λ E (fun i => (e.axes (v i)).val j) s = 0) : s = 0 := by
   let δ (i) := totalD (E i) (e.axes (v i))
   let f (i) : E i →ₗ[A] total (E i) (e.axes (v i)) := .single A (fun _ => E i) ∅
-  have nice (i) : Nice (total (E i) (e.axes (v i))) := nice_pi fun _ => (n i).twist (e.smul_mem_cone ..)
   have val (i x t) : δ i (f i x) t = ∑ j ∈ t, if t.erase j = ∅ then Koszul.sign j t • (e.axes (v i)).val j • x else 0 :=
     sum_congr rfl fun j _ => show _ • _ • (Pi.single ∅ x : _ → E i) _ = _ by simp [Pi.single_apply]
   have k := θ.push_mem (f := f) (E' := fun i => (total (E i) (e.axes (v i))).deg (g i)) (fun i x m => (Mod.piIncl _ ∅).map_mem ((E i).mem_of_eq m (by simp))) m

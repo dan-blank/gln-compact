@@ -34,7 +34,6 @@ theorem cos_gap (u u' : ℝ) (hu : u ∈ Set.Icc 0 π) (hu' : u' ∈ Set.Icc 0 �
   have hsum0 : 0 ≤ sin ((u + u') / 2) := sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)
   rw [cos_sub_cos, abs_mul, abs_mul, hsd, abs_of_nonneg hsum0]
   norm_num
-  have hπ : 0 < π := pi_pos
   have h1 : (2 / π * d) ^ 2 ≤ sin d ^ 2 := pow_le_pow_left₀ (by positivity) hJ 2
   have h2 : (u - u') ^ 2 = 4 * d ^ 2 := by rw [hd, div_pow, sq_abs]; ring
   rw [h2]

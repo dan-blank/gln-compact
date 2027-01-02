@@ -137,7 +137,6 @@ theorem sel (K : IntermediateField ℚ_[p] (PadicAlgCl p)) (fdK : FiniteDimensio
     by_contra hne
     have hE : ∀ n i, c n i ∈ E := fun n i => hKE (hK n i)
     obtain ⟨P, hP⟩ := exists_powerSeries_of_mem_Aset E fd hE hc hf
-    have hfE : f (some m) ∈ E := hP (some m) ▸ (LocalLiftingRing.mem_coefficientRing_iff.1 (evalAt E fd hE hc (some m) P).2).1
     obtain ⟨φ, hφ⟩ : ∃ φ : PadicAlgCl p →ₗ[K] K, φ (f (some m)) ≠ 0 := by
       by_contra h
       exact hne ((Module.forall_dual_apply_eq_zero_iff K _).1 fun φ => not_not.1 fun h' => h ⟨φ, h'⟩)
@@ -163,7 +162,6 @@ theorem sel (K : IntermediateField ℚ_[p] (PadicAlgCl p)) (fdK : FiniteDimensio
         change _ * φ' (ι' (x + y)) = _ * φ' (ι' x) + _ * φ' (ι' y)
         rw [← mul_add, ← map_add]
         rfl)
-    have hψc : Continuous ψ := ((continuous_const.mul (hφc.comp hι))).subtype_mk _
     let P' : MvPowerSeries ι (LocalLiftingRing.OE K) := fun d => ψ (MvPowerSeries.coeff d P)
     have hP' : ∀ n, (evalAt K fdK hK hc n P' : PadicAlgCl p) =
         (p : PadicAlgCl p) ^ k * (φ (f n) : PadicAlgCl p) := by

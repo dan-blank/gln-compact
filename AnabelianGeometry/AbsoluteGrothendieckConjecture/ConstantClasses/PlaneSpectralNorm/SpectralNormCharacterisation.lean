@@ -26,7 +26,6 @@ theorem spectralNorm_eq_of_multiplicative_bounds {n : ℕ} {S : Subring (Iterate
     refine ⟨0, ?_⟩
     rintro _ ⟨k, rfl⟩
     exact Real.rpow_nonneg (D.componentNorm_nonneg_and_spectralNorm_nonneg n _).1 _
-  have hk : ∀ k : ℕ, (0 : ℝ) < (k : ℝ) + 1 := fun k => by positivity
   apply le_antisymm
   ·
     have hle : ∀ k : ℕ, D.sp n f ≤ C ^ (1 / ((k : ℝ) + 1)) * nu f := by

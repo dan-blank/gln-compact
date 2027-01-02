@@ -154,10 +154,6 @@ theorem hasGammaExponent_trivial_character (g1 : GammaFactorDependsOnSupports) (
   by_cases h : q * X = 1
   · simp [h]
   · have a2 : 1 - q * X ≠ 0 := sub_ne_zero.2 (Ne.symm h)
-    have a1 : 1 - (q * X)⁻¹ ≠ 0 := fun e => h (by
-      have := sub_eq_zero.1 e
-      exact (inv_eq_one.1 this.symm))
-    have hq : q * X ≠ 0 := mul_ne_zero q0 X0
     have e4 : 1 - (q * X)⁻¹ = -(1 - q * X) * (q * X)⁻¹ := by field_simp; ring
     rw [e4]
     obtain ⟨D, hD⟩ : ∃ D, D = 1 - q * X := ⟨_, rfl⟩
@@ -444,7 +440,6 @@ theorem gammaExponent_le_level_of_dim_succ (g : GamF) (ob : GammaExponentBasicPr
   have b3 : C0 * (l + 1 + c' + 1) + Cp * (m * (2 + c') + c' + 1) + c' + 1 ≤ (2 * C0 + Cp * (2 * m + 1) + 1) * L := by
     have p := Nat.mul_le_mul_left C0 b1
     have q := Nat.mul_le_mul_left Cp b2
-    have r : c' + 1 ≤ L := by omega
     calc _ ≤ C0 * (2 * L) + Cp * ((2 * m + 1) * L) + L := by omega
       _ = _ := by ring
   have b4 := Nat.mul_le_mul_left Cl b3

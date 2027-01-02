@@ -20,7 +20,7 @@ variable {n : ℕ} {R : Type} [CommRing R]
 
 theorem wt_zero {i k : Fin (n + 1)} (l : k < i) : Gal.wt (0 : Fin n → R) i k = 0 := by
   unfold Gal.wt
-  refine Finset.prod_eq_zero (Finset.mem_univ ⟨k.1, by have := Fin.lt_def.1 l; have := i.isLt; omega⟩) ?_
+  refine Finset.prod_eq_zero (Finset.mem_univ ⟨k.1, by omega⟩) ?_
   rw [if_pos ⟨le_rfl, Fin.lt_def.1 l⟩]; rfl
 
 theorem toMat_tri (y : Gal.Mat n R) : (toMat (0 : Fin n → R) y).BlockTriangular id := fun i k l => by

@@ -69,7 +69,6 @@ theorem fderiv_bd {h : E → ℂ} {z : E} {R M : ℝ} (hR : 0 < R) (hM : 0 ≤ M
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun x => ?_
   rcases eq_or_ne x 0 with rfl | hx
   · simp
-  have hn : 0 < ‖x‖ := norm_pos_iff.2 hx
   have h0 : (0 : ℂ) ∈ ball (0 : ℂ) (R / ‖x‖) := mem_ball_self (by positivity)
   have := slope_bd hR hx hd hb h0
   rw [dslope_same, line_deriv hR hd] at this
@@ -132,7 +131,6 @@ theorem hol_lim [FiniteDimensional ℂ E] (f : ℕ → E → ℂ) (v : E → ℂ
     rw [hasFDerivAt_iff_isLittleO_nhds_zero, Asymptotics.isLittleO_iff]
     intro c hc
     set K := 4 * M / R ^ 2 with hKd
-    have hK0 : 0 ≤ K := by positivity
     have hpos : 0 < min R (c / (K + 1)) := lt_min hR (by positivity)
     filter_upwards [ball_mem_nhds (0 : E) hpos] with x hx
     have hx' : ‖x‖ < min R (c / (K + 1)) := by simpa using hx
@@ -714,7 +712,6 @@ theorem pdS : PdS F := by
     refine ⟨hγ, fun w i j => ?_⟩
     have e1 := entry_bound (hc w) _ _ _ (hrel w) (fun x => (m₂.2 w x).1) (fun x => (m₁.2 w x).2) i j
     have e2 := hsum w
-    have e3 := norm_nonneg (γ.val.map w.embedding i j)
     rw [hBd]
     nlinarith [sq_nonneg (‖γ.val.map w.embedding i j‖ - 1)]
   exact hsub (Set.mk_mem_prod m₁.1 m₂.1) γ hmem hrel
@@ -1196,7 +1193,6 @@ theorem majorantNormSq_smul (z : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) 
 theorem nrm_scale (d : F) (hd : d ≠ 0) : ∃ D : ℝ, 0 < D ∧ ∀ (Z : InfiniteFrame F) (v : BlockIndex₅ → F), nrmF Z (d • v) = D * nrmF Z v := by
   refine ⟨∏ w : InfinitePlace F, ‖w.embedding d‖ ^ 2, Finset.prod_pos fun w _ => ?_, fun Z v => ?_⟩
   · have : w.embedding d ≠ 0 := by simpa using hd
-    have := norm_pos_iff.mpr this
     positivity
   · unfold nrmF
     rw [← Finset.prod_mul_distrib]
@@ -1399,12 +1395,8 @@ theorem decay_bound {a b C c' c₂ : ℝ} (hκ : 0 < a - 2 * b) (hc : 0 < c₂) 
   refine ⟨A, max Y₀ 1, Real.sqrt_nonneg _, le_max_right _ _, fun y hy R S hR hS h => ?_⟩
   have hy1 : 1 ≤ y := (le_max_right _ _).trans hy
   have hb := hY₀ y ((le_max_left _ _).trans hy)
-  have hy0 : 0 < y := by linarith
-  have hr : 0 ≤ y ^ c' := Real.rpow_nonneg hy0.le _
   have e1 : Real.exp (-a * y) = Real.exp (-(a - 2 * b) * y) * Real.exp (-b * y) ^ 2 := by
     rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; push_cast; ring
-  have hE := Real.exp_pos (-b * y)
-  have hE2 := Real.exp_pos (-(a - 2 * b) * y)
   have h1 : C * y ^ c' * Real.exp (-a * y) ≤ max C 0 * Real.exp (-b * y) ^ 2 := by
     rw [e1]
     have h2 : y ^ c' * Real.exp (-(a - 2 * b) * y) ≤ 1 := hb
@@ -1515,7 +1507,6 @@ theorem arc_of_monodromy_of_boundaryValues_of_eisenstein (F : Type) [Field F] [N
   have hxp : ∀ i, Zf (x i / p) = Z (x i) := fun i => by
     simp only [hZf]; rw [mul_div_cancel₀ _ hpC]
   have him : ∀ y : ℂ, (y / p).im = y.im / p := fun y => by simp
-  have hre : ∀ y : ℂ, (y / p).re = y.re / p := fun y => by simp
   have hT0 := hMo Γ Λ n hA Zf 0 ⟨γ, hγ⟩ harc
   have hxneg : ∀ i, IsNeg (Z (x i)) := fun i => hneg _ (hx i).1
   by_cases h1 : (⟨γ, hγ⟩ : Γ) = 1
@@ -1535,7 +1526,6 @@ theorem arc_of_monodromy_of_boundaryValues_of_eisenstein (F : Type) [Field F] [N
     simp [actF]
   obtain ⟨hIM, hb⟩ := hT0.2 h1
   have hM : IsUnitaryMonodromy (γ.val - 1) := isUnitaryMonodromy_of_unitary hIM (hA.uni γ hγ) (by simp)
-  obtain ⟨wt⟩ := exists_place (F := F)
   set d := Fintype.card (InfinitePlace F) with hdd
   have hd0 : d ≠ 0 := Fintype.card_ne_zero
   have hop : ∀ᶠ i in atTop, ∀ v, nrmF (Z (x i)) ((γ.val - 1) *ᵥ v) ≤

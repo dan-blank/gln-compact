@@ -145,8 +145,6 @@ theorem balanceEstimateReduction_holds : BalanceEstimateReduction := by
   have hkc0 : 0 < kc := Real.sqrt_pos.2 (lt_of_lt_of_le one_pos (le_max_right _ _))
   set ks := max Ks 0
   set kl := max Kl 0
-  have hks0 : 0 ≤ ks := le_max_right _ _
-  have hkl0 : 0 ≤ kl := le_max_right _ _
   refine ⟨kl * (4 * K₀ ^ ς * K₀ + kc) + 1, max 2 (2 * K₀ ^ 2 * kc * ks), by positivity, ?_⟩
   intro i hT I _ Dn w hI1 hI2 hDn hw
   have hT2 : 2 ≤ W.T i := hW.T1 i

@@ -72,9 +72,9 @@ theorem continuous_Pinv (hr : 2 * r < N) : Continuous (SemidirectCoordinates₂ 
     (continuous_subtype_val.comp (b1_cont hr)).inv (continuous_subtype_val.comp (b3_cont hr)).inv))
 
 def eYf (N r : ℕ) : QL.InertMiddleCoordinates N r ⊕ QL.OffBlockIndex N r → UnipotentPosition N r := Sum.elim
-    (fun q => ⟨q.1, q.2.1, by have h1 : q.1.1.val < q.1.2.val := q.2.1; have := q.2.2.1; omega,
-      by have h1 : q.1.1.val < q.1.2.val := q.2.1; have := q.2.2.2; omega⟩)
-    (fun q => ⟨q.1, q.2.1, by have := q.2.2.1; omega, by have := q.2.2.2.1; omega⟩)
+    (fun q => ⟨q.1, q.2.1, by omega,
+      by omega⟩)
+    (fun q => ⟨q.1, q.2.1, by omega, by omega⟩)
 
 theorem eYf_bij (N r : ℕ) : Function.Bijective (eYf N r) := by
   constructor
@@ -145,7 +145,7 @@ theorem measurePreserving_blockDiagonal_conj (μ' : Measure (RamanujanSelberg.Ad
       have : p.1.1.val + (N - p.1.2.val) < q.1.1.val + (N - q.1.2.val) := by
         rcases a1 with u | u <;> rcases a2 with v | v
         · exact absurd (Subtype.ext (Prod.ext u v)) e
-        all_goals (first | (have := congrArg Fin.val u; omega) | (have := congrArg Fin.val v; omega) | omega)
+        all_goals (first | (omega) | (omega) | omega)
       exact h0 (by rw [h q this, sub_self, mul_zero])
   have : ∑ q : QL.OffBlockIndex N r, dgM N r x₁⁻¹ x₃⁻¹ p.1.1 q.1.1 *
       dgM N r x₁ x₃ q.1.2 p.1.2 * (b q - b' q) = b p - b' p := by

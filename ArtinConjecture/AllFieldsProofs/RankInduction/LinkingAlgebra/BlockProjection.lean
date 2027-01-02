@@ -122,8 +122,7 @@ theorem blk_mul (a b : MatrixVectorAlgebra n R) : blk P e (a * b) = blk P e a * 
       · have hml : ¬ (P m ↔ P l) := fun h => hil (him.trans h)
         rw [if_neg hml, mul_zero]
       · rw [if_neg him, mul_zero, zero_mul]
-  · have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ (i := j)).ne
-    simp only [blk, MatrixVectorAlgebra.mk_y, MatrixVectorAlgebra.mk_u, Matrix.of_apply, MatrixVectorAlgebra.mul_u, MatrixVectorAlgebra.mul_y]
+  · simp only [blk, MatrixVectorAlgebra.mk_y, MatrixVectorAlgebra.mk_u, Matrix.of_apply, MatrixVectorAlgebra.mul_u, MatrixVectorAlgebra.mul_y]
     by_cases hj : j.1 = e
     · have h' := (hedge j).1 hj
       have h'' : ¬ (P j.succ ↔ P j.castSucc) := fun h => h' h.symm

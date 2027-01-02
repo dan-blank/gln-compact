@@ -33,7 +33,6 @@ theorem continuation_gauss : CPGauss := by
         Real.sqrt_eq_rpow]
     rw [e]
     have hsq := Real.sq_sqrt hy
-    have hs0 := Real.sqrt_nonneg (c + S)
     have key : Real.sqrt (c + S) ≤ l * (c + S) + 1 / (4 * l) := by
       have : 0 ≤ (2 * l * Real.sqrt (c + S) - 1) ^ 2 := sq_nonneg _
       rw [← sub_nonneg]
@@ -50,7 +49,6 @@ theorem continuation_gauss : CPGauss := by
       _ ≤ _ := mul_le_mul_of_nonneg_left h32 (abs_nonneg D)
   have hlD : |D| * (2 * l) ≤ α / 2 := by
     rw [hl]
-    have h4 : 0 < 4 * (|D| + 1) := by positivity
     rw [show |D| * (2 * (α / (4 * (|D| + 1)))) = α / 2 * (|D| / (|D| + 1)) by field_simp <;> ring]
     have : |D| / (|D| + 1) ≤ 1 := by rw [div_le_one (by positivity)]; linarith
     nlinarith
@@ -122,7 +120,7 @@ theorem continuation_epsilon : EpsilonFactorInverseBound := by
   obtain ⟨h1, -⟩ := hb u hu
   rw [hXeq] at h1
   have hp : 0 < K₁⁻¹ * (W0 T Tw n gc).X i ^ (-((base T).rank π * u.re)) := by
-    have := Real.rpow_pos_of_pos hX (-((base T).rank π * u.re)); positivity
+    positivity
   have hne : 0 < ‖eps Tw i π u‖ := lt_of_lt_of_le hp h1
   refine ⟨norm_pos_iff.1 hne, ?_⟩
   rw [norm_inv]

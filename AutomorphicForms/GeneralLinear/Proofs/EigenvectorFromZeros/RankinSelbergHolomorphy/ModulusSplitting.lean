@@ -74,7 +74,7 @@ theorem diagonal_zpow_eq_blockEmbed_mul_scalar (hm : St_mat) {R : Type} [CommRin
       show _ = (diagonal fun i : Fin J => ((ϖ ^ (lam i.castSucc - lam (Fin.last J)) : Rˣ) : R)) ⟨a, ha⟩ ⟨a, ha⟩ * _
       rw [Matrix.diagonal_apply_eq, ← Units.val_mul, ← _root_.zpow_add, sub_add_cancel]
       rfl
-    · have hal : a = Fin.last J := Fin.ext (by have := a.isLt; simp; omega)
+    · have hal : a = Fin.last J := Fin.ext (by simp; omega)
       rw [dif_neg (fun e => ha e.1), if_pos rfl, one_mul, hal]
   · rw [Matrix.diagonal_apply_ne _ hab]
     split_ifs with e

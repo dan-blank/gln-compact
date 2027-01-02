@@ -73,7 +73,6 @@ theorem res_pi {ϖ : (AdelicSymplecticBasics.Fv k w)ˣ} (h : RamanujanSelberg.Un
   simp only [MulMemClass.coe_mul, norm_mul, coe_toIntegers_of_norm_le_one (norm_pi_le h), OneMemClass.coe_one, norm_one] at e
   have h1 := norm_coe_le u
   rw [norm_pi h] at e
-  have h2 := SymplecticTransfer.one_lt_residueCard₇ w
   have h3 : (SymplecticTransfer.qv w)⁻¹ * ‖(u : AdelicSymplecticBasics.Fv k w)‖ ≤ (SymplecticTransfer.qv w)⁻¹ := mul_le_of_le_one_right (SymplecticTransfer.inv_residueCard_pos₂ w).le h1
   linarith [SymplecticTransfer.inv_residueCard_lt_one₂ w]
 
@@ -100,7 +99,6 @@ theorem theta_mul {ϖ : (AdelicSymplecticBasics.Fv k w)ˣ} (hϖ : RamanujanSelbe
   obtain ⟨Y, hY⟩ := (mem_principalCongruenceSubgroup_iff hϖ hm h).1 hh
   have hc : ((toO (ϖ : AdelicSymplecticBasics.Fv k w) ^ m : CompletedIntegers w) : AdelicSymplecticBasics.Fv k w) = (ϖ : AdelicSymplecticBasics.Fv k w) ^ m := by
     rw [SubmonoidClass.coe_pow, coe_toIntegers_of_norm_le_one (norm_pi_le hϖ)]
-  let f : CompletedIntegers w →+* AdelicSymplecticBasics.Fv k w := (CompletedIntegers w).subtype
   let Z : Matrix (Fin N) (Fin N) (CompletedIntegers w) := X + Y + (toO (ϖ : AdelicSymplecticBasics.Fv k w) ^ m) • (X * Y)
   have e1 : Z.map (fun y => (y : AdelicSymplecticBasics.Fv k w)) = X.map (fun y => (y : AdelicSymplecticBasics.Fv k w)) +
       Y.map (fun y => (y : AdelicSymplecticBasics.Fv k w)) +

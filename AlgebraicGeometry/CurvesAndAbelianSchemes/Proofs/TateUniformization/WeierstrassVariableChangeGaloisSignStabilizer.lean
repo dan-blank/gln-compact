@@ -65,7 +65,6 @@ theorem solution
     exact mul_right_cancel₀ (mul_ne_zero hEΔne hE'Δne) key
 
   have hjnorm : 1 < ‖E.j‖₊ := by
-    have hΔpos : (0:ℝ≥0) < ‖E.Δ‖₊ := nnnorm_pos.mpr hEΔne
     have hprod : ‖E.j‖₊ * ‖E.Δ‖₊ = 1 := by
       rw [← nnnorm_mul, hjE, nnnorm_pow, hnc₄, one_pow]
     by_contra hle

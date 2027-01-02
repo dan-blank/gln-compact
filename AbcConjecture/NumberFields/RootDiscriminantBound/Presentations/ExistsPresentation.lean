@@ -95,7 +95,6 @@ private lemma add_offShift_ne {F : Type} [Field F] [NumberField F] (K : ℕ) (x 
 private lemma abs_offShift_le {F : Type} [Field F] [NumberField F] (K : ℕ) (x : 𝓞 F) :
     |(offShift K x : ℝ)| ≤ house (x : F) + K + 2 := by
   have h0 : 0 ≤ house (x : F) := house_nonneg _
-  have hc0 : (0 : ℝ) ≤ ⌈house (x : F)⌉ := by exact_mod_cast Int.ceil_nonneg h0
   have hc1 : (⌈house (x : F)⌉ : ℝ) < house (x : F) + 1 := Int.ceil_lt_add_one _
   unfold offShift
   push_cast
@@ -184,7 +183,6 @@ private lemma frame_threshold_le (F : Type) [Field F] [NumberField F] :
           Real.exp (differentSize F) := by
         gcongr
         unfold coverRadius
-        have := logRootDisc_nonneg F
         positivity
     _ = Real.exp (7 + digits F * differentSize F + differentSize F + differentSize F) := by
         simp only [Real.exp_add]
@@ -204,8 +202,6 @@ private lemma scale_bounds {d D L : ℝ} (hd : 2 ≤ d) (hD : 1 ≤ D) (hDL : D 
   have h5 : d ≤ d ^ 2 := by nlinarith
   have h6 : d ^ 2 ≤ d ^ 2 * L := le_mul_of_one_le_right (by positivity) (by linarith)
   have h7 : d ^ 2 * D ≤ d ^ 2 * L := mul_le_mul_of_nonneg_left hDL (by positivity)
-  have h8 : d ≤ d * L := le_mul_of_one_le_right (by linarith) (by linarith)
-  have h9 : d ^ 2 * L = d * (d * L) := by ring
   have h10 : d * L ≤ d * (d * L) := le_mul_of_one_le_left (by linarith) (by linarith)
   have h11 : L ≤ d * L := le_mul_of_one_le_left (by linarith) (by linarith)
   have h12 : D ≤ d * D := le_mul_of_one_le_left (by linarith) (by linarith)
@@ -222,7 +218,6 @@ theorem existsPresentationOf : ExistsPresentationOf := by
   have hK1 : (1 : ℝ) ≤ (K : ℝ) + 1 := by linarith [(Nat.cast_nonneg K : (0 : ℝ) ≤ K)]
   have hK : 0 ≤ Real.log ((K : ℝ) + 1) := Real.log_nonneg hK1
   set L : ℝ := differentSize F + Real.log ((K : ℝ) + 1) with hL
-  have hL1 : 1 ≤ L := by linarith
   obtain ⟨sb1, sb2, sb3, sb4, sb5, sb6, sb7, sb8⟩ :=
     scale_bounds (d := (digits F : ℝ)) (D := differentSize F) (L := L) hd hD (by linarith)
   set A : ℝ := 300 * digits F * L with hA
@@ -304,7 +299,6 @@ theorem existsPresentationOf : ExistsPresentationOf := by
     have : r₀ + (digits F + 1) + 1 ≤ 9 * digits F := by omega
     exact_mod_cast this
   have hℓr : ℓ * ((r₀ + (digits F + 1) + 1 : ℕ) : ℝ) ≤ Λ₁ := by
-    have h0 : (0 : ℝ) ≤ ((r₀ + (digits F + 1) + 1 : ℕ) : ℝ) := Nat.cast_nonneg _
     calc ℓ * ((r₀ + (digits F + 1) + 1 : ℕ) : ℝ) ≤ (A + 2) * (9 * digits F) := by
           gcongr
       _ ≤ Λ₁ := by rw [hA, hΛ₁]; exact sb5

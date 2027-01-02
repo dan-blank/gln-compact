@@ -47,7 +47,6 @@ theorem shifts [AdeleTopologyProperties ℚ] (api : LocalRootRules ℚ) (lc : Lo
   have dL := (gamma_factors_entire_gaussian_decay ℝ (∑ i, (L i : Multiset CharacterEntry))).1
   have dl := G.loc_diff S (lr (LanglandsGroupStatements.FunctorialLifts₂.sat f)) ν
   have dP := G.pol_diff (Multiset.replicate m u)
-  have x0 : 0 < r / (ρ' * N' ^ (1 / 2 : ℝ)) := by positivity
   exact And.left <| elim (S := S) (ε' := (r / (ρ' * N' ^ (1 / 2 : ℝ)) : ℝ) * (I ^ k * w)) cn h dH (pf.2.2 3 (by norm_num))
     (fun s hs => by convert eu s hs using 4 with v; beta_reduce; rw [(api.sat _ _ (has hEig)).2 v (LanglandsGroupStatements.FunctorialLifts₂.sat f v) ⟨fun _ => _, fun _ => hPar v v.2, by simp⟩]) hν0 N0
     (entire_mul_right_cancel ((dH.mul (st_diff dl)).mul (st_diff dP)) ((((((differentiable_id.const_sub _).const_cpow (.inl (ofReal_ne_zero.2 N0.ne'))).const_mul _).mul (st_diff dH)).mul dl).mul dP) (dQ.mul dL)

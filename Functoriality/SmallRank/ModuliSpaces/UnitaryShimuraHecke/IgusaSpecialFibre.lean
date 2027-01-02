@@ -263,7 +263,7 @@ theorem exists_cl (δ : c.D.G) {m : ℕ} (hm : 0 < m) : ∃ (e : ℚ) (c₁ c₂
     (c₁ : ℚ) * e = m ^ 2 * c₂ := by
   obtain ⟨e, u, he, hs⟩ := c.D.G_sim δ
   have hn : 0 < e.num := Rat.num_pos.2 he
-  refine ⟨e, m ^ 2 * e.den, e.num.toNat, ⟨u, hs⟩, he, by have := e.den_pos; positivity, by omega, ?_⟩
+  refine ⟨e, m ^ 2 * e.den, e.num.toNat, ⟨u, hs⟩, he, by positivity, by omega, ?_⟩
   have h1 : ((e.num.toNat : ℕ) : ℚ) = e.num := by
     have : ((e.num.toNat : ℕ) : ℤ) = e.num := Int.toNat_of_nonneg hn.le
     exact_mod_cast this
@@ -389,7 +389,6 @@ theorem igusa_frobenius_match (hi : IsogenyReduction) (hw : SpecialisationMapPro
     have h2 := congrArg (fun A => Valued.v (Matrix.det A)) (localComponent_mul_inv₃ c.l δ)
     simp only [Matrix.det_mul, map_mul, hF.2.2.2, Matrix.det_one, map_one] at h2
     exact eq_inv_of_mul_eq_one_right h2
-  have hq' : (0 : ℚ) < qw c.w := by exact_mod_cast hq
   have hc : ((qw c.w ^ a : ℕ) : ℚ) * ((qw c.w : ℚ) ^ a)⁻¹ = ((1 : ℕ) : ℚ) ^ 2 * ((1 : ℕ) : ℚ) := by
     push_cast; rw [mul_inv_cancel₀ (by positivity)]; simp
   obtain ⟨φ, P, hφ⟩ := exists_isogenyOfObjectsData hi M M' hr one_pos hΛ hF.2.2.1 (by positivity) one_pos hc hd

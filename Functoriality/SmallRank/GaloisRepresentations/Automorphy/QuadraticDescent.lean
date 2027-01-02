@@ -286,7 +286,6 @@ theorem irr_iso {l : ℕ} [Fact l.Prime] {H : Subgroup G} {R R' : Rep n (Ql l)} 
     Irr H R' := by
   obtain ⟨X, hX⟩ := i
   intro V hV
-  let e : (Fin n → Ql l) ≃ₗ[Ql l] (Fin n → Ql l) := Matrix.toLin'OfInv X.inv_mul X.mul_inv
   have := h (V.comap X.val.mulVecLin) fun g hg v hv => by
     have := hV g hg _ hv
     rw [hX g hg] at this

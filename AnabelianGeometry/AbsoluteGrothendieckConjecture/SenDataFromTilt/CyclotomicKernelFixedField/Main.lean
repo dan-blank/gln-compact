@@ -63,8 +63,6 @@ theorem smul_eps_of_mem_cyclotomicCharKer (σ : baseGaloisGroup p) (hσ : σ ∈
 theorem exists_fixed_norm_sub_sharp_le_inv (y : ℂ_[p]) (hy : isFixedBySubgroup p (cyclotomicCharKer p) y) (hy1 : ‖y‖ ≤ 1) :
     ∃ z ∈ Subfield.closure (Set.range TP.eps ∪ primeToPRootsOfUnity p), isFixedBySubgroup p (cyclotomicCharKer p) z ∧
       ‖z‖ ≤ 1 ∧ ‖y - TP.sharp z‖ ≤ (p : ℝ)⁻¹ := by
-  have hpi : (p : ℝ)⁻¹ ≤ 1 :=
-    inv_le_one_of_one_le₀ (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
   obtain ⟨m, hm, c, hcT, hc⟩ := exists_teichmuller_cyclotomic_approx_mod_prime (fun m => TP.sharp (TP.eps m))
     (fun m hm => isPrimitiveRoot_sharp_eps TP m hm) y hy hy1
   have hroot : ∀ i, c i = 0 ∨ ∃ N : ℕ, 0 < N ∧ ¬ p ∣ N ∧ c i ^ N = 1 := fun i => by
@@ -110,7 +108,6 @@ theorem exists_fixed_norm_sub_sharp_le_inv (y : ℂ_[p]) (hy : isFixedBySubgroup
       rw [← Finset.sum_sub_distrib]
       refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity) fun i _ => ?_
       rw [map_mul, map_pow]
-      have hwi : ‖TP.sharp (w i)‖ ≤ 1 := by rw [TP.sharp_norm]; exact hw1 i
       refine (norm_mul_sub_mul_le_max (teichmullerSetCp_norm (hcT i)) (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hse1)).trans
         (max_le ?_ ?_)
       · rw [norm_sub_rev]; exact hsw i

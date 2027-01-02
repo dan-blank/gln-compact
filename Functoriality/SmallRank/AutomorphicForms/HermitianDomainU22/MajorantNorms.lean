@@ -61,7 +61,6 @@ theorem tendsto_majorantNormSq_upper_line_zero {ζ : ℕ → PlacewiseMatrixTwo 
     have hr := r_bound hC m w
     have hr0 := norm_nonneg (Q m 0 1)
     have hr2 : ‖Q m 0 1‖ ^ 2 ≤ 4 * C ^ 2 := by
-      have : ‖Q m 0 1‖ ≤ 2 * C := hr
       nlinarith
     have hKq : 4 * C ^ 2 ≤ 4 * C ^ 2 / μ * (Q m 1 1).re := by
       rw [div_mul_eq_mul_div, le_div_iff₀ hμ]
@@ -116,7 +115,6 @@ theorem majorantNormSq_lower_bounds_klingen {ζ : ℕ → PlacewiseMatrixTwo F} 
     rw [quad_herm hP.1]
     set Q := -(ζ m w + (ζ m w)ᴴ) with hQd
     have hr : ‖Q 0 1‖ ≤ 2 * C := r_bound hC m w
-    have hr0 := norm_nonneg (Q 0 1)
     have hT : |(star (b 0) * Q 0 1 * b 1).re| ≤ ‖b 0‖ * (2 * C) * ‖b 1‖ := by
       refine (Complex.abs_re_le_norm _).trans ?_
       rw [norm_mul, norm_mul, norm_star]
@@ -124,8 +122,6 @@ theorem majorantNormSq_lower_bounds_klingen {ζ : ℕ → PlacewiseMatrixTwo F} 
     set T := (star (b 0) * Q 0 1 * b 1).re
     set x := ‖b 0‖ with hx
     set y := ‖b 1‖ with hy
-    have hx0 : 0 ≤ x := norm_nonneg _
-    have hy0 : 0 ≤ y := norm_nonneg _
     have hT' := (abs_le.1 hT).1
     have h4 : 2 * (x * (2 * C) * y) ≤ K * x ^ 2 + κ₀ * y ^ 2 := by
       have e : κ₀ * (K * x ^ 2 + κ₀ * y ^ 2 - 2 * (x * (2 * C) * y)) = ((2 * C) * x - κ₀ * y) ^ 2 := by
@@ -139,7 +135,6 @@ theorem majorantNormSq_lower_bounds_klingen {ζ : ℕ → PlacewiseMatrixTwo F} 
       unfold euclideanNormSqTwo
       have e1 : (K + κ₀) * x ^ 2 ≤ (Q 0 0).re * x ^ 2 := by gcongr
       have e2 : μ * y ^ 2 ≤ (Q 1 1).re * y ^ 2 := by gcongr
-      have e3 : μ = 2 * κ₀ := by rw [hκd]; ring
       nlinarith
     calc min (κ₀ / 2) (2 / (3 * μ)) * euclideanNormSqTwo b ≤ κ₀ / 2 * euclideanNormSqTwo b := by gcongr
       _ ≤ _ := by linarith
@@ -468,8 +463,6 @@ theorem entry_bound (A B : Matrix (Fin 2) (Fin 2) ℂ) : ∃ K : ℝ, 0 ≤ K �
     (∀ i j, ‖X i j‖ ≤ C) → ∀ i j, ‖(A * X * B) i j‖ ≤ K * C := by
   set a := ∑ i, ∑ k, ‖A i k‖ with ha
   set b := ∑ i, ∑ k, ‖B i k‖ with hb
-  have ha0 : 0 ≤ a := by positivity
-  have hb0 : 0 ≤ b := by positivity
   have hA : ∀ i k, ‖A i k‖ ≤ a := fun i k =>
     (Finset.single_le_sum (f := fun k => ‖A i k‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ k)).trans
       (Finset.single_le_sum (f := fun i => ∑ k, ‖A i k‖) (fun _ _ => by positivity) (Finset.mem_univ i))
@@ -662,7 +655,6 @@ theorem scale_two {ζ : ℕ → PlacewiseMatrixTwo F} (hs : IsSiegelStandardSeq 
       rw [conjTranspose_smul]; simp [smul_sub]
     rw [e, Matrix.smul_apply, smul_eq_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
     have := hC m w i j
-    have hC0 : 0 ≤ C := (norm_nonneg _).trans this
     have h2 : t m ^ 2 ≤ b ^ 2 := pow_le_pow_left₀ (hpos m).le (ht m).2 2
     gcongr
   · intro w R

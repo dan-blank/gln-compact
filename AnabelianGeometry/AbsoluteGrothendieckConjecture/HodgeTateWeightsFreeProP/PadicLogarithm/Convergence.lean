@@ -89,7 +89,6 @@ theorem norm_tsum_logOneAddCoeff_eq (x : ℂ_[p]) (hx4 : ‖x‖ ≤ 1 / 4) :
     have h3 := add_two_mul_quarter_pow_le_half k
     have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
     have hxn : 0 ≤ ‖x‖ := norm_nonneg x
-    have hp1 : 0 ≤ ‖x‖ ^ (k + 1) := by positivity
     rw [pow_succ]
     calc ‖logOneAddCoeff p (k + 1 + 1)‖ * (‖x‖ ^ (k + 1) * ‖x‖)
         ≤ ((k : ℝ) + 2) * (‖x‖ ^ (k + 1) * ‖x‖) :=

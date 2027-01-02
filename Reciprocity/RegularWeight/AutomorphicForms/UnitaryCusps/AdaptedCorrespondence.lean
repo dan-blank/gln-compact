@@ -396,9 +396,7 @@ theorem stripNegative_of_monodromy (hMon : DiscMonodromyDichotomy F) : ∃ κ > 
       rw [← Matrix.map_mul, hIM.2.1, Matrix.map_zero _ (map_zero _)]
     have hk : κ' * C₀ ≤ 1 / 8 := by
       rw [le_div_iff₀ (by positivity)] at hle
-      have : κ' * (8 * C₀) ≤ 1 := by simpa using hle
       linarith
-    have hs1 : -σ.im ≤ κ' * (u.im - c) := by linarith
     have h0 : 0 ≤ -σ.im * (C₀ / (u.im - c)) := mul_nonneg (by linarith) (div_nonneg hC₀.le hy.le)
     have h1 : -σ.im * (C₀ / (u.im - c)) ≤ 1 / 8 := by
       rw [mul_div_assoc', div_le_iff₀ hy]
@@ -569,7 +567,6 @@ theorem posSemidef_frame_monodromy_form (Z : Matrix BlockIndex₅ (Fin IwahoriMo
     (Zᴴ * ((-Complex.I) • (Sfm ℂ * E)) * Z).PosSemidef := by
   have hSh : (Sfm ℂ)ᴴ = Sfm ℂ := MonodromySchwarzBound.hermitian_conjTranspose_splitForm
   have h3 : Eᴴ * Sfm ℂ = -(Sfm ℂ * E) := by
-    have := form_id Z E hU hsq 0
     have h1 : Eᴴ * Sfm ℂ + Sfm ℂ * E + Eᴴ * Sfm ℂ * E = 0 := by
       rw [Matrix.conjTranspose_add, Matrix.conjTranspose_one] at hU
       have e : Eᴴ * Sfm ℂ + Sfm ℂ * E + Eᴴ * Sfm ℂ * E = (1 + Eᴴ) * Sfm ℂ * (1 + E) - Sfm ℂ := by noncomm_ring
@@ -612,8 +609,6 @@ theorem posSemidef_frame_monodromy_form (Z : Matrix BlockIndex₅ (Fin IwahoriMo
   simp only [Complex.ofReal_re, Complex.ofReal_im, Complex.mul_im, Complex.I_re, Complex.I_im] at hpos
   have hz2 : -2 * z ≠ 0 := by intro h; linarith
   have hr : p / (-2 * z) * (-2 * z) = p := div_mul_cancel₀ p hz2
-  have e2 : 2 * y * z = -p + 2 * z := by
-    simp only [y]; linear_combination (-1 : ℝ) * hr
   nlinarith
 
 end ArcDecayEstimates
@@ -939,7 +934,6 @@ theorem majorantNormSq_div_four_le_perturb (z : Matrix BlockIndex₅ (Fin Iwahor
     simp only [Complex.neg_re] at h
     have : matrixRealQuadForm₂ (Sfm ℂ) c = (star (z *ᵥ p) ⬝ᵥ (Sfm ℂ *ᵥ (z *ᵥ p))).re := rfl
     linarith [h.1]
-  have hxm : majorantNormSq z x ≤ majorantNormSq z v₀ := by linarith
   have hvv : majorantNormSq z v ≤ 3 * majorantNormSq z v₀ := by
     have e : v = v₀ + s • (E *ᵥ v₀) := by rw [hEv₀, hv₀]; abel
     have q := MajorantFreeAction.matrixRealQuadForm_parallelogram₂ (majorantMatrix z) v₀ (s • (E *ᵥ v₀))
@@ -1186,10 +1180,8 @@ theorem small_bound {Λ : Submodule (𝓞 F) (BlockIndex₅ → F)} (hfg : Λ.FG
   set D : ℝ := 4 ^ Fintype.card (InfinitePlace F) with hD
   have hD1 : 1 ≤ D := one_le_pow₀ (by norm_num)
   set D₂ : ℝ := (2 ^ IwahoriModel.Rank.r) ^ Fintype.card (InfinitePlace F) with hD₂
-  have hD₂0 : 0 < D₂ := by positivity
   refine ⟨D₂ ^ k * Cm * (D * K) ^ n, N * n, by positivity, fun u hc h1 hre E ε s hS => ?_⟩
   set y := u.im with hy
-  have hy0 : 0 < y := by linarith
   set X := actF a (complexFrameAction (placewiseUnipotent E s) (Zf u)) with hX
   have hXn : IsNeg X := Ctx.neg_act ha hS.neg_unip
   have hyN : 1 ≤ y ^ N := one_le_pow₀ h1

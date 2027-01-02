@@ -129,17 +129,6 @@ theorem exists_lagrangian :
     have hu0 : u ≠ 0 := by
       intro h0; rw [h0, addOrderOf_zero] at hbu; omega
 
-    have hamul : ∀ x, B b x ∈ zmultiples u := by
-      obtain ⟨b', hb'mul, hb'u⟩ := exists_partner B hnd b
-      have hmem : -u ∈ zmultiples (B b b') := by
-        rw [hu, hskew a b, neg_neg]; exact hb'mul a
-      have hcard : Nat.card (zmultiples (B b b')) ≤ Nat.card (zmultiples (-u)) := by
-        rw [Nat.card_zmultiples, Nat.card_zmultiples, hb'u, hbN, addOrderOf_neg, hbu]
-      have heq : zmultiples (-u) = zmultiples (B b b') :=
-        eq_of_le_of_card_ge (zmultiples_le.mpr hmem) hcard
-      intro x
-      have := hb'mul x
-      rwa [← heq, zmultiples_neg] at this
 
     let τ : ZMod N →+ ZMod d := ZMod.lift N ⟨zmultiplesHom (ZMod d) u, by
       show (N : ℤ) • u = 0
@@ -182,8 +171,6 @@ theorem exists_lagrangian :
       rw [zsmul_left, map_zsmul, halt, smul_zero, smul_zero]
     have hB_ab : ∀ k k' : ℤ, B (k • a) (k' • b) = (k * k') • u := fun k k' => by
       rw [zsmul_left, map_zsmul, ← hu, smul_smul]
-    have hB_ba : ∀ k k' : ℤ, B (k • b) (k' • a) = -((k' * k) • u) := fun k k' => by
-      rw [hskew, hB_ab]
 
     let Q : AddSubgroup K := (B a).ker ⊓ (B b).ker
     have hQ : ∀ x, x ∈ Q ↔ B a x = 0 ∧ B b x = 0 := fun x => by
@@ -455,9 +442,8 @@ theorem tors_zmod (n : ℕ) [NeZero n] (N : ℕ) : tors (ZMod n) N = Nat.gcd N n
   have hdiv : n / n.gcd N * n.gcd N = n := Nat.div_mul_cancel (Nat.gcd_dvd_left n N)
   have hq : 0 < n / n.gcd N := Nat.div_pos (Nat.le_of_dvd (NeZero.pos n) (Nat.gcd_dvd_left n N)) hg
   rw [Nat.gcd_comm]
-  have := h1
 
-  nlinarith [this, hdiv]
+  nlinarith [ hdiv]
 
 theorem tors_pi_zmod {ι : Type} [Fintype ι] (n : ι → ℕ) [∀ i, NeZero (n i)] (N : ℕ) :
     tors (∀ i, ZMod (n i)) N = ∏ i, Nat.gcd N (n i) := by

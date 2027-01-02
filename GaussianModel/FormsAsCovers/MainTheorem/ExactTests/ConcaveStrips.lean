@@ -50,7 +50,6 @@ theorem exists_inverse : ∃ C > 0, ∀ β : ℂ, ‖β‖ ∈ Icc 4⁻¹ 4 → 
     simp at this ⊢; linarith [Real.log_pos one_lt_two])
   refine ⟨b, big, fun d ne t ht near => (exists_fourth d b).imp fun c => .imp_right fun le => ?_⟩
   have back : Ψ (sect (d, t), t) = d ^ 4 := by
-    have pd := norm_pos_iff.2 ne
     have p : 0 < (‖d‖ ^ 2 * (1 + t ^ 2)) ^ 5 := by positivity
     have : -(5 / 3) * Real.log ‖sect (d, t)‖ - 10 / 3 * Real.log (1 + t ^ 2) = Real.log ((‖d‖ ^ 2 * (1 + t ^ 2)) ^ 5) := by
       rw [sect, norm_div, Complex.norm_of_nonneg p.le, norm_pow, Real.log_div (by positivity) p.ne']

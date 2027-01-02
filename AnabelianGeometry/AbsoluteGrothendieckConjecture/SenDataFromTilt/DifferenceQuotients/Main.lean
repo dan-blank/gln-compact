@@ -90,8 +90,6 @@ theorem diff_quotient_limit_zero_of_tate_sen (hp3 : 3 ≤ p) (hT1C : tateSenTrac
   have hchi1 : ∀ σ ∈ cyclotomicCharKer p, inertiaCyclotomicCharVal p σ = 1 := fun σ hσ => by
     have : inertiaCyclotomicChar p σ = 1 := hσ
     simp only [inertiaCyclotomicCharVal, this, Units.val_one]
-  have hHH0 : ∀ σ : padicInertiaSubgroup p, inertiaCyclotomicCharVal p σ = 1 → σ ∈ cyclotomicCharKer p := fun σ hσ =>
-    show inertiaCyclotomicChar p σ = 1 from Units.ext hσ
   let O : Finset ℂ_[p] := Q.image (fun q : padicInertiaSubgroup p => q • c)
   have hcO : c ∈ O := by
     obtain ⟨q, ⟨hqQ, hq1⟩, -⟩ := hQ1 1 ⟨trivial, (cyclotomicCharKer p).one_mem⟩

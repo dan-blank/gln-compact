@@ -38,8 +38,6 @@ theorem dictionaryConst_le (b : ℕ) (hb : 1 ≤ b) : dictionaryConst b ≤ 10 ^
     mul_le_mul_of_nonneg_right hB2 (by linarith)
   have f0 : (b : ℝ) ^ 2 * 2 ≤ (b : ℝ) ^ 2 * (2 * (b : ℝ)) ^ b :=
     mul_le_mul_of_nonneg_left hX (by positivity)
-  have f2 : 2 * (b : ℝ) ≤ (b : ℝ) ^ 2 * (2 * (b : ℝ)) ^ b := by linarith
-  have f3 : (2 : ℝ) ≤ (b : ℝ) ^ 2 * (2 * (b : ℝ)) ^ b := by linarith
   have hT : cTot b (c0 b) ≤ 1600 * (b : ℝ) ^ 2 * (2 * (b : ℝ)) ^ b := by
     simp only [cTot, cA, cV, hc0]; nlinarith
   have hCi : cCirc b (c0 b) ≤ 1600 * (b : ℝ) ^ 2 * (2 * (b : ℝ)) ^ b := by

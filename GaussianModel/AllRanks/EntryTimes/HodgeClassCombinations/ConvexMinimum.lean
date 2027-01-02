@@ -17,7 +17,6 @@ theorem exists_stoppingTime : ∃ C : ℕ, 1 ≤ C ∧ ∀ (N : Window) {X : ℝ
     (eventually_le_pow fun X => (K + 1) * (1 + X) + (K + 2 + 4 * X))).exists
   refine ⟨C, C1, fun N X hX NX => ⟨_, isConvex_neg_least one_ne_zero (exp (-X)) (isCompact_shell (N := .of 6 N.mod) (4⁻¹ * X⁻¹)), fun p A => ?_⟩⟩
   have X0 : 0 < X := by linarith
-  have i0 := inv_pos.2 X0
   have i1 : X⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
   have hδ := exp_pos (-X)
   have hh := majorant_pos p

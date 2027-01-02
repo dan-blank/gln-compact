@@ -193,7 +193,6 @@ theorem LiesOverVal.intCl_le {V : ValuationSubring L} (h : LiesOverVal V A₀) {
     simp only [Polynomial.coeff_natDegree, hpm.leadingCoeff, map_one, one_mul] at this
     rw [add_comm] at this; exact this
   have key : (1 : L) = - ∑ i ∈ Finset.range n, algebraMap _ L (p.coeff i) * r⁻¹ ^ (n - i) := by
-    have hrn : r ^ n ≠ 0 := pow_ne_zero _ hr0
     have h2 : ∑ i ∈ Finset.range n, algebraMap _ L (p.coeff i) * r⁻¹ ^ (n - i)
         = (∑ i ∈ Finset.range n, algebraMap _ L (p.coeff i) * r ^ i) * r⁻¹ ^ n := by
       rw [Finset.sum_mul]

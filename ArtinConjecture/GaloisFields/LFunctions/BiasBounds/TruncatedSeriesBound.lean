@@ -237,8 +237,7 @@ theorem norm_cutV_le (hM : ArtinGalois.MeanValueSeriesProperties.Mono) (hE : Art
   · have := (hx p z.2).2
     have : 0 ≤ (c.R : ℝ) * (2 * max Kb 0) := by positivity
     linarith
-  · have h2 : (0 : ℝ) ≤ nm p := by positivity
-    have hl' : (cf.length : ℝ) ≤ c.R := by exact_mod_cast hl
+  · have hl' : (cf.length : ℝ) ≤ c.R := by exact_mod_cast hl
     rw [Real.rpow_one]
     calc ‖W.J cf p‖ ≤ (cf.length : ℝ) * (2 * max Kb 0 * nm p) := hJ p
       _ ≤ (c.R : ℝ) * (2 * max Kb 0 * nm p) := by gcongr

@@ -41,7 +41,6 @@ theorem refl_refl (hn : 0 < n) (i : ZMod (n + 1)) : Function.Involutive (refl i)
 
 private theorem refl_comm (hn : 0 < n) (h : i ≠ j) (h₁ : j ≠ i + 1) (h₂ : i ≠ j + 1) (k : ℤ) :
     refl i (refl j k) = refl j (refl i k) := by
-  have := one_ne hn
   simp only [refl]
   split_ifs <;> push_cast at * <;> grind
 

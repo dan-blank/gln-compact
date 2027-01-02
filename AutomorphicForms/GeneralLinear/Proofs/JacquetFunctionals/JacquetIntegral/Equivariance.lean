@@ -46,7 +46,7 @@ theorem main : LieDerivativeRules → InducedSpaceStability → WhittakerTypeLie
     have hab'' : a' < b' := Fin.succ_lt_succ_iff.mp hab'
     have hTL := (htypL 𝕜 n c M l hC).1 hT
     have h2 := hp0 (fun x => x a') b' z (Or.inl ⟨a', hab''.ne, rfl⟩)
-    have hb0 : b'.val ≠ 0 := by have : a'.val < b'.val := hab''; omega
+    have hb0 : b'.val ≠ 0 := by omega
     rw [if_neg hb0] at h2
     set κ : ℂ := (if a'.val + 1 = b'.val then 2 * Real.pi * I * dd 𝕜 * (RCLike.re (c * z) : ℝ) else 0) with hκ
     have hpt : ∀ x : Fin n → 𝕜, l (JacquetFunctionals.res (li (rwM (Pi.single b' (x a' * z))) F) x) * ek (-(c * sup 0 (ur x))) =

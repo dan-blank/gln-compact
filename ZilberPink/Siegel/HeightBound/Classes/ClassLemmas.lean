@@ -35,8 +35,6 @@ theorem exists_quarter_transversal {g M : ℕ} (M0 : 0 < M) (W : LevelCharacteri
       convert this using 1 <;> ring
     have d := Int.dvd_of_mul_dvd_mul_left (Nat.cast_ne_zero.2 M0.ne') c
     unfold hf at d
-    have := (m i).2
-    have := (m' i).2
     apply Fin.ext
     omega
   refine ⟨Finset.univ.image fun m : SymplecticIndex g → Fin 2 => f (hf m), ⟨?_, fun a => ?_⟩, fun c hc => ?_⟩

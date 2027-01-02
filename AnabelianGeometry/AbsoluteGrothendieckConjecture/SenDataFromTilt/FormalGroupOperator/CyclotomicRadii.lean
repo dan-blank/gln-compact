@@ -92,7 +92,6 @@ theorem norm_sharpRadiusElement_eps_eq_rho {Cb : Type} [NontriviallyNormedField 
   unfold torsionPointRadius
   congr 1
   have hp1 : (p : ℝ) - 1 ≠ 0 := by linarith
-  have hpn : (p : ℝ) ≠ 0 := hp0.ne'
   push_cast
   field_simp
   ring

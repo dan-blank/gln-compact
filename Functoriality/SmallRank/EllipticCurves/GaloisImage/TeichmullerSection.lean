@@ -249,7 +249,6 @@ theorem induced_det_eq_cyclotomic_and_monomial {θ : G → ℤ_[l]ˣ} (hQ : IsQu
     (hθ : IsCMTypeCharacter F M θ) : IsOpenKernelHom (Gal F) (ind M s fun g => um l (θ g)) ∧
       (∀ g ∈ Gal F, (ind M s (fun g => um l (θ g)) g).val.det = um l (ez l g)) ∧
       Mon F M (fun g => um l (θ g)) (ind M s fun g => um l (θ g)) := by
-  have hi : s⁻¹ = s := inv_eq_of_mul_eq_one_left sq
   have thom : IsHom (Gal M) fun g => um l (θ g) := fun a ha b hb => by
     beta_reduce; rw [hθ.cz.1 a ha b hb, map_mul]
   refine ⟨⟨ind_hom hQ hs hn sq thom, ?_⟩, fun g hg => ?_, 1, s, hs, hn, fun g hg => ⟨fun a => ?_, fun a => ?_⟩⟩
@@ -380,8 +379,8 @@ theorem la {K : Type} [Field K] (h2 : (2 : K) ≠ 0) (A : Matrix (Fin 2) (Fin 2)
   have r0 : A 1 0 = 0 := by
     have := E 1 0; simp [Matrix.mul_apply, Fin.sum_univ_two] at this
     exact (mul_eq_zero.1 (show (2 : K) * A 1 0 = 0 by linear_combination -this)).resolve_left h2
-  have f00 := F 0 0; have f11 := F 1 1; have f01 := F 0 1
-  simp [Matrix.mul_apply, Fin.sum_univ_two, r0] at f00 f11 f01
+  have f00 := F 0 0; have f01 := F 0 1
+  simp [Matrix.mul_apply, Fin.sum_univ_two, r0] at f00 f01
   have hpt : A 0 0 - A 1 1 ≠ 0 := fun e => by
     have p0 : A 0 0 ≠ 0 := fun z => by rw [z] at f00; norm_num at f00
     have q0 : A 0 1 = 0 := by
@@ -428,14 +427,13 @@ theorem diag_mod (hA : T.TA) {A : Type} [AddCommGroup A] {e : ℕ → Fin 2 → 
     simp only [φ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.smul_apply] at this
     rw [Matrix.sub_apply, map_sub, this]
     fin_cases i <;> fin_cases j <;> simp)
-  have hxi : Xb.val * Xb⁻¹.val = 1 := by rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
   have hix : Xb⁻¹.val * Xb.val = 1 := by rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
   have hxb : ∀ N, φ (X.val * N * X⁻¹.val) = Xb.val * φ N * Xb⁻¹.val := fun N => by
     simp only [map_mul]; rfl
   have kr : ∀ g, (Xb * md ρ g * Xb⁻¹).val = Xb.val * φ (ρ g).val * Xb⁻¹.val := fun g => by
     rw [key, Units.val_mul, Units.val_mul, hxb]
   obtain ⟨y, hy⟩ := la h2 (Xb.val * φ M * Xb⁻¹.val) (by
-      simp only [mul_assoc]; rw [← mul_assoc Xb⁻¹.val, hix, one_mul, ← mul_assoc (φ M), c2]; simp [hxi])
+      simp only [mul_assoc]; rw [← mul_assoc Xb⁻¹.val, hix, one_mul, ← mul_assoc (φ M), c2]; simp)
     (fun c e => c3 c (by
       have : Xb⁻¹.val * (Xb.val * φ M * Xb⁻¹.val) * Xb.val = φ M := by
         simp only [mul_assoc]; rw [hix, mul_one, ← mul_assoc, hix, one_mul]

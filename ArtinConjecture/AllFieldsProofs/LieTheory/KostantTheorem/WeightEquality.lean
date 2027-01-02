@@ -160,8 +160,6 @@ theorem ArtinAllFieldsProofs.P3_11.kosFin_holds : ArtinAllFieldsProofs.P3_11.Kos
   have hanti : StrictAnti (rs lam) := by
     intro i j h
     have h1 := hlam h.le
-    have h2 : (i : ℕ) < (j : ℕ) := h
-    have h3 := j.isLt
     simp only [rs]
     omega
   have hinj : Function.Injective (rs μ) := by
@@ -172,9 +170,7 @@ theorem ArtinAllFieldsProofs.P3_11.kosFin_holds : ArtinAllFieldsProofs.P3_11.Kos
   refine ⟨?_, ?_⟩
   · conv_lhs => rw [← Multiset.map_univ_val_equiv σ, Multiset.map_map]
     exact Multiset.map_congr rfl fun k _ => heq k
-  · have hRsq : ∑ k, rs μ (σ k) * rs lam k = ∑ k, rs lam k ^ 2 :=
-      Finset.sum_congr rfl fun k _ => by rw [heq, sq]
-    have hge := le_antisymm hAP (by linarith)
+  · have hge := le_antisymm hAP (by linarith)
     have hall : ∀ (x : Fin a) (y : Fin b),
         (if (x, y) ∈ A then rs μ (Fin.natAdd a y) - rs μ (Fin.castAdd b x) else 0) =
           max 0 (rs μ (Fin.natAdd a y) - rs μ (Fin.castAdd b x)) := fun x y =>

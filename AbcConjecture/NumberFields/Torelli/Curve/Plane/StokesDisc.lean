@@ -22,7 +22,7 @@ theorem Plane_tendsto_small_ball {g : ℂ → ℂ} {b : ℝ} (hb : 0 < b) (hi : 
     closedBall_subset_closedBall (div_le_div_of_nonneg_left hb.le (by positivity) (by exact_mod_cast (by omega : m + 2 ≤ n + 2)))
   have := tendsto_setIntegral_of_antitone (μ := volume) (f := g) (fun n => measurableSet_closedBall) hanti
     ⟨0, hi.mono_set (closedBall_subset_closedBall (by
-      have := Plane_rad_lt hb 0; linarith))⟩
+      linarith))⟩
   have hnull : volume (⋂ n : ℕ, closedBall c (b / ((n : ℝ) + 2))) = 0 := by
     refine measure_mono_null (fun u hu => ?_) (measure_singleton c)
     rw [mem_iInter] at hu

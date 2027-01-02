@@ -92,7 +92,6 @@ theorem tiltMap_read_on_points_mem_eb (hN1 : N1) (hW1 : W1) (hE2 : E2) (hG1 : G1
   obtain ⟨hyE, hyE'⟩ := coverComparison_flat_sharp_elliptic U CB hCι hcaθ (hρρ₂.trans hρθ) hθ1
   refine ⟨θ, hθ1, fun z n s hs hzs => ?_⟩
   have hρ1le : ρ ≤ 1 := hρ1.le
-  have hρθ' : ρ ≤ θ := hρρ₂.trans hρθ
   set TBt : Fin (r + 1) × ℂ_[l] → Pt (algebraMap κ B a) := fun q =>
     if (X.w q.1).1 = i then TiltDiscPoint U x y q.1 (Y.fl q.2) - TiltDiscPoint U x y q.1 0 else 0 with hTBt
   set Dt : Fin (r + 1) × ℂ_[l] → Pt E.la.1 := fun q => p q.1 q.2 - p q.1 0 with hDt

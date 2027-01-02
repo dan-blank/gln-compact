@@ -48,7 +48,6 @@ theorem exists_growth : ∃ A > (0 : ℝ), ∀ {K : Type} [Field K] [NumberField
   have sum : Summable fun k : ℕ => (((k : ℝ) + 1) ^ 2)⁻¹ := by simpa using (summable_nat_add_iff 1).2 (summable_nat_pow_inv.2 one_lt_two)
   have := sum.tsum_pos (fun _ => by positivity) 0 (by simp)
   refine ⟨(∑' k : ℕ, (((k : ℝ) + 1) ^ 2)⁻¹) * (80 * 100 ^ n + 3), by positivity, fun {K _ _ C X} S s => ?_⟩
-  have c := S.const_nonneg
   have x := S.pos
   choose D p d l using fun k : ℕ => S.exists_cube (R := k + 1) (zero_mem _) (by simp) one_ne_zero
   have q (v k) : 0 ≤ D k v / (k + 1) ^ (n + 3) := div_nonneg (p k v) (by positivity)

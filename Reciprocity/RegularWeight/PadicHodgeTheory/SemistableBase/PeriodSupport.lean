@@ -240,9 +240,6 @@ theorem iter_M (hG : SemistableCompatibility.GenericSemistableDatum lam δ N F �
     have hd : Matrix.diagonal (fun l => ∏ k ∈ Finset.range (n + 1), α ((k : ZMod F) + 1) l) =
         Matrix.diagonal (α ((n : ZMod F) + 1)) * Matrix.diagonal (fun l => ∏ k ∈ Finset.range n, α ((k : ZMod F) + 1) l) := by
       rw [Matrix.diagonal_mul_diagonal]; congr 1; funext l; rw [Finset.prod_range_succ, mul_comm]
-    have hd' : Matrix.diagonal (fun l => ∏ k ∈ Finset.range (n + 1), α ((k : ZMod F) + 1) l) =
-        Matrix.diagonal (fun l => ∏ k ∈ Finset.range n, α ((k : ZMod F) + 1) l) * Matrix.diagonal (α ((n : ZMod F) + 1)) := by
-      rw [Matrix.diagonal_mul_diagonal]; congr 1; funext l; rw [Finset.prod_range_succ]
     have hr := hrel ((n : ZMod F) + 1)
     rw [add_sub_cancel_right] at hr
     calc _ = Matrix.diagonal (α ((n : ZMod F) + 1)) *
@@ -421,7 +418,6 @@ theorem g2_datum (hE : SemistableCompatibility.T.NilpotentExpLaws p) (hI : Semis
   have hY0 : Y = 0 := by rw [hYb]; exact Matrix.ext fun a b => by simp [hbb0]
   apply hx0
   have ht2 := WedgePeriodExistence.t_pow_mem_nonZeroDivisors₃ E (δ.c + δ.c + 1)
-  have hqp := FrobeniusEigenvalueNonzero.mul_comm_eq_smul_one_of_nonZeroDivisor _ _ _ (WedgePeriodExistence.t_pow_mem_nonZeroDivisors₃ E δ.c) δ.PQ
   have e : δ.P * Y * δ.Q = (tB p (OE E) ^ (δ.c + δ.c + 1)) • AdjointKroneckerProduct.mat x := by
     rw [hY]; unfold AdjointTwistedInvariance.yA
     rw [show δ.P * (δ.Q * AdjointKroneckerProduct.mat (fun s => tB p (OE E) * x s) * δ.P) * δ.Q =

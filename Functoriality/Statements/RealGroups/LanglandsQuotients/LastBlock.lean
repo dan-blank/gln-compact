@@ -19,7 +19,7 @@ theorem ex_cut : ∃ j, j ≤ m ∧ ∀ x : Fin (m + 1), x.val < j ↔ f x ≠ F
     ⟨Fin.last m, by simp [f_last f hf sf]⟩
   set b := (Finset.univ.filter fun x => f x = Fin.last r).min' ne with hb
   have b1 : f b = Fin.last r := (Finset.mem_filter.1 (Finset.min'_mem _ ne)).2
-  refine ⟨b.val, by have := b.isLt; omega, fun x => ⟨fun l e => ?_, fun e => ?_⟩⟩
+  refine ⟨b.val, by omega, fun x => ⟨fun l e => ?_, fun e => ?_⟩⟩
   · have : b ≤ x := Finset.min'_le _ x (by simp [e])
     rw [Fin.le_def] at this
     omega

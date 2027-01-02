@@ -154,9 +154,7 @@ private theorem AlgebraicCurve.Place.exists_of_valuationSubring {K F : Type*} [F
   by_cases hx : Transcendental K x
   · rcases A.mem_or_inv_mem x with hxA | hxiA
     · exact exists_place_of_mem x A hAK hA hx hxA
-    · have hx0 : x ≠ 0 := by
-        rintro rfl; exact hx (isAlgebraic_zero (R := K))
-      have hxinv : Transcendental K x⁻¹ := by
+    · have hxinv : Transcendental K x⁻¹ := by
         rw [Transcendental, IsAlgebraic.inv_iff]; exact hx
       have hadj : IntermediateField.adjoin K ({x⁻¹} : Set F) =
           IntermediateField.adjoin K ({x} : Set F) := by

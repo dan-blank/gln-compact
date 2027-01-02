@@ -1433,7 +1433,6 @@ theorem tors_finite (hμ : Function.Injective (μ • LinearMap.id : N →ₗ[S]
 theorem finite_cohomology_quotientBySmul (hμ : Function.Injective (μ • LinearMap.id : N →ₗ[S] N)) (j : ℕ) (s : Set (coh a N ι j))
     (hs : s.Finite) (hA : ∀ x, ∃ x' ∈ s, ∃ x'', x = x' + μ • x'')
     (hC : Set.Finite {x : coh a N ι (j + 1) | μ • x = 0}) : Finite (coh a (QuotientBySmul S N μ) ι j) := by
-  have E := coefficientQuotientShortExact a ι hμ
   refine fin_mid μ ((coefficientQuotientShortExact a ι hμ).p.coh j).toAddMonoidHom ((coefficientQuotientShortExact a ι hμ).dl j).toAddMonoidHom ?_ ?_ ?_ s hs hA hC
   · intro x
     rw [← mul_coh]

@@ -94,7 +94,6 @@ theorem scale (ν : Measure (AdelicSiegelUnipotent F S0 n)) [ν.IsHaarMeasure] :
   have hf : Continuous f := by fun_prop
   let r : AdelicSiegelUnipotent F S0 n → _ := fun u => rU u.1
   have hr : Continuous r := continuous_realUnipotentCoordinate.comp continuous_subtype_val
-  have hW : MeasurableSet (f ⁻¹' K) := (hK.isClosed.preimage hf).measurableSet
   let lam := (ν.restrict (f ⁻¹' K)).map r
   have hl : ∀ B, MeasurableSet B → lam B = ν (r ⁻¹' B ∩ f ⁻¹' K) := fun B hB => by
     rw [Measure.map_apply hr.measurable hB, Measure.restrict_apply (hr.measurable hB)]
@@ -314,7 +313,6 @@ theorem psi_sum (l : LeviMeasureData F S0 n) (h1 : l.m.μ.IsMulRightInvariant) (
   obtain ⟨K, r, K0, hK⟩ := PoincareSeriesBound.count (tCount F S0 n) hΩ
   have x1 : 1 ≤ x := le_trans (le_add_of_nonneg_left (Nat.cast_nonneg n)) hx.le
   have w0 : 0 < μ.real Ω := ENNReal.toReal_pos (Measure.measure_pos_of_mem_nhds μ hΩ1).ne' hΩ.measure_lt_top.ne
-  have cx : 0 < c ^ x := Real.rpow_pos_of_pos c0 x
   refine ⟨(c ^ x * μ.real Ω)⁻¹ * (C.toReal * K), r, by positivity, fun g s => ?_⟩
   have hg : 0 < (1 + htA g) ^ r := Real.rpow_pos_of_pos (add_pos one_pos (htA_pos g)) r
   let f : GA F S0 n → ℝ≥0∞ := {y | g⁻¹ * y ∈ Ω}.indicator fun _ => 1

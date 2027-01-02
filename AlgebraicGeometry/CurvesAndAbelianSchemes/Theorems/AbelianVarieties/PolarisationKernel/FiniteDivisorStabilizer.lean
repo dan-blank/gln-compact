@@ -579,7 +579,6 @@ theorem solution
   have hxV : x ∈ (V : X.Opens) := hx ▸ (⟨x, hxU, rfl⟩ : σ.hom.base x ∈ (V : X.Opens))
   have ht := map_eqToHom_stalkIdeal I V hx.symm hxV
 
-  have hproof : (hx.symm ▸ hxV : σ.hom.base x ∈ (V : X.Opens)) = ⟨x, hxU, rfl⟩ := rfl
   rw [← ht, Ideal.map_map, ← CommRingCat.hom_comp, stalkIdeal_eq I V U x hxV hxU]
 
   set φ : X.presheaf.stalk x ⟶ X.presheaf.stalk x :=
@@ -933,14 +932,6 @@ theorem solution
     (Scheme.Modules.zeroSchemeIdeal s).comap σ.hom = Scheme.Modules.zeroSchemeIdeal s := by
   set I := Scheme.Modules.zeroSchemeIdeal s with hI
 
-  have hσD : ∀ y : X, y ∈ (I.support : Set X) → σ.hom.base y ∈ (I.support : Set X) := by
-    intro y hy
-    obtain ⟨C, hyC, hC⟩ := exists_maximal_isIrreducible_subset (isIrreducible_singleton (x := y)).closure
-      (closure_minimal (Set.singleton_subset_iff.mpr hy) I.support.isClosed)
-    have h1 := hσ C (hI ▸ hC)
-    have : σ.hom.base y ∈ σ.hom.base '' C := ⟨y, hyC (subset_closure (Set.mem_singleton y)), rfl⟩
-    rw [h1] at this
-    exact hC.1.2 this
   have hσD' : ∀ y : X, y ∈ (I.support : Set X) → σ.inv.base y ∈ (I.support : Set X) := by
     intro y hy
     obtain ⟨C, hyC, hC⟩ := exists_maximal_isIrreducible_subset (isIrreducible_singleton (x := y)).closure
@@ -1167,8 +1158,6 @@ theorem left_rightTranslation_eq_translate (L : RelativeGroupLaw k f) (x : Over.
     (CartesianMonoidalCategory.toUnit (Over.mk f) ≫ x))
   have hw : (CartesianMonoidalCategory.toUnit (Over.mk f)).left = f := by
     simp
-  have hx : x.left ≫ f = 𝟙 _ := by
-    simpa using Over.w x
   have e1 : overHomEquivSchemeHomOver (Over.mk f) f (𝟙 (Over.mk f)) =
       (⟨𝟙 A, by simp⟩ : SchemeHomOver f f) := Subtype.ext rfl
   have e2 : overHomEquivSchemeHomOver (Over.mk f) f (CartesianMonoidalCategory.toUnit (Over.mk f) ≫ x) =

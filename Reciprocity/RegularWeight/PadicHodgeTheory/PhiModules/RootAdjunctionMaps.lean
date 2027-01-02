@@ -261,7 +261,6 @@ theorem norm_digit_le_of_norm_le (t : ℕ) : ∀ C : ℝ, 0 ≤ C → (∀ j, k 
     · simp only [inp, Sum.elim_inr, wt]
       split_ifs with hk
       · refine ih u u.2 C hC (fun j hj => h j (hj.trans ?_)) _
-        have := u.2
         omega
       · simpa using hC
 
@@ -270,8 +269,6 @@ theorem wt_bound (t u : ℕ) (C : ℝ) (hC : 0 ≤ C)
   unfold wt
   split_ifs with hk
   · refine norm_digit_le_of_norm_le A c s k m u C hC (fun j hj => h j ?_) _
-    have := hk.1
-    have h2 : ((u : ℤ) + A.e) ≤ t := by exact_mod_cast this
     omega
   · simpa using hC
 
@@ -308,7 +305,6 @@ theorem norm_term_add_le (hp : 0 < p) (m : ℤ) (c : F) (t : ℕ) :
   have rp : 0 < A.ρ ^ p := pow_pos r0 p
   have hle : A.ρ ^ p ≤ A.ρ := pow_le_of_le_one r0.le r1.le hp.ne'
   have hK1 : 0 < (A.ρ ^ p) ^ m := zpow_pos rp m
-  have hK2 : 0 < A.ρ ^ m := zpow_pos r0 m
   unfold AnnulusRings.trm
   rw [A.nm, A.term1, A.term2, zpow_add₀ rp.ne', zpow_add₀ r0.ne', zpow_natCast, zpow_natCast]
   have hc := norm_nonneg c

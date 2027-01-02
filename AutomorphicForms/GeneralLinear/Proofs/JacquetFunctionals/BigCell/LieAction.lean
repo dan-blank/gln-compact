@@ -57,7 +57,6 @@ theorem main : St_k1 → LieDerivativeRules → InducedSpaceStability → Restri
     congr 1
     · have := lieDeriv_smul_add hφ.1 smooth_zero_function₂ (β x) (single a b z)
       have h0 : li (single a b z) (0 : GL (Fin n) 𝕜 → ℂ) = 0 := by
-        have := wordDeriv_zero₂ (𝕜 := 𝕜) (n := n) []
         funext g
         simp [lieDeriv_eq_deriv]
       rw [add_zero, h0, add_zero] at this

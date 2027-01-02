@@ -344,14 +344,12 @@ theorem entry_bound {R : M2} {c : ℝ} (hc : 0 < c)
     · simp only [Fin.zero_eta]; nlinarith [sq_nonneg ‖R 1 j‖]
     · simp only [Fin.mk_one]; nlinarith [sq_nonneg ‖R 0 j‖]
   have hre : (R j j).re ≤ ‖R j j‖ := Complex.re_le_norm _
-  have hp0 := norm_nonneg (R j j)
   have h2c : 0 < 2 / c := by positivity
   have hcc : c * (2 / c) = 2 := by field_simp
   have hp : ‖R j j‖ ≤ 2 / c := by
     by_contra hcon
     push Not at hcon
     have h1 : c * ‖R j j‖ ^ 2 ≤ 2 * ‖R j j‖ := by nlinarith [hN j]
-    have h3 : 2 < c * ‖R j j‖ := by nlinarith
     nlinarith
   have hfin : ‖R i j‖ ^ 2 ≤ (2 / c) ^ 2 := by
     have h1 : c * (‖R 0 j‖ ^ 2 + ‖R 1 j‖ ^ 2) ≤ c * (2 / c * (2 / c)) := by
@@ -462,7 +460,6 @@ def comparisonConstant₂ (c C : ℝ) : ℝ :=
   (1 + 4 * (|C| / 2 + 1 + c / 2) / c) ^ 2 + (4 * (|C| / 2 + 1 + c / 2) / c) ^ 2
 
 theorem comparisonConstant_pos (c C : ℝ) (hc : 0 < c) : 0 < comparisonConstant₂ c C := by
-  have : 0 < 4 * (|C| / 2 + 1 + c / 2) / c := by positivity
   unfold comparisonConstant₂
   positivity
 
@@ -710,7 +707,6 @@ theorem fderiv_bound {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : 
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
   rcases eq_or_ne v 0 with rfl | hv
   · simp
-  have hnv : 0 < ‖v‖ := norm_pos_iff.2 hv
   set R : ℝ := r / (4 * ‖v‖) with hR
   have hR0 : 0 < R := by positivity
   have hin : ∀ t : ℂ, ‖t‖ ≤ R → x + t • v ∈ ball z r := by

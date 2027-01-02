@@ -67,7 +67,6 @@ theorem eventually_exists_section : ∀ᶠ L : ℕ in atTop, ∀ F, IsLong L F �
   have ι_lt : width L < ((L : ℝ) ^ 12)⁻¹ := inv_strictAnti₀ (by positivity) (pow_lt_pow_right₀ (by linarith) (by norm_num))
   have ε_le : ((L : ℝ) ^ 12)⁻¹ ≤ ((2 : ℝ) ^ 12)⁻¹ := by gcongr
   generalize ((L : ℝ) ^ 12)⁻¹ = ε at *
-  have ε_pos := ι_pos.trans ι_lt
   have l₁ := log_two_gt_d9
   have l₂ := log_two_lt_d9
   have n₁ : 1 ≤ 1 / log 2 := (fits_small le_rfl le_rfl).le

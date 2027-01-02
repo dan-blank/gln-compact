@@ -71,7 +71,6 @@ theorem cover_hypersurface {e n B : ℕ} {f : MvPolynomial (Fin (e + 1)) ℤ} (h
   have up_proj (x) : up (proj ξ x) (x 0) = x := by ext k; induction k using Fin.cases <;> simp [up, proj, ξ, r]
   have rt (x) (hx : x ∈ zs {f}) : (spec (proj ξ x) P).eval (x 0) = 0 := by rw [ev, up_proj, hx f rfl]
   set b := (f.coeff μ).natAbs * N * (B * 2 ^ N)
-  have b0 : b ≠ 0 := by positivity
   have N1 : (1 : ℝ) ≤ N := by exact_mod_cast N0
   refine ⟨ξ, 2 * b ^ N, ?_, by positivity, by positivity, fun z => ?_, fun v x k hx => ?_,
     fun {v Δ x z} hv nd hΔ hx sm cl => ?_⟩

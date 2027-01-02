@@ -53,7 +53,6 @@ def spectralAbsoluteValue (hG : spectralNormMultiplicative D n) : AbsoluteValue 
     · intro h0
       by_contra hne
       have h1 := hG.2 f ((mem_levelSubring_iff D n).1 f.2) (fun h2 => hne (Subtype.ext h2))
-      have h3 : D.sp n (f : IteratedPowerSeries D.K) = 0 := h0
       linarith
     · intro h0
       rw [h0]

@@ -138,7 +138,6 @@ theorem CE_trivial_twist_of_card_eq_one {ι : Type} [Fintype ι] [DecidableEq ι
   ⟨(‖(tG x.v fun _ : ι => m).val.det‖ : ℂ) ^ z, LinearMap.ext fun y => by simp [Rp.tw, AutomorphicRepresentationsGL.triv]; rfl, by
     rw [norm_norm_det_torus_cpow]; simp [h]⟩
 theorem fundamentalCoweight_antitone₄ (c : ℕ) (a b : Fin N) (h : a ≤ b) : om N c b ≤ om N c a := by
-  have : (a : ℕ) ≤ b := h
   unfold om; split_ifs <;> first | omega | simp
 theorem exists_jacquetEigenvalue_principalSeries {ρ : Rp (GLv (Fin N) x.v)} {z : Fin N → ℂ} (g : ρ.Good) (E : Lc.Emb (SimpleTraceFormula.Iw.PS x.v z) ρ) (c : ℕ) :
     ∃ w, HasInvariantEigenfunctional ρ.π (unipotentRadicalGL (om N c) _) (tG x.v (om N c)) w ∧
@@ -792,9 +791,6 @@ theorem tg (v : V) (hd : finrank ℂ V = N.factorial) (hc : ∀ u, ∃ Q : Pn N,
     calc k * φ (X i) = (φ (thE ε (X i)) * φ (X i.rev)) * k * φ (X i) := by rw [hth, one_mul]
       _ = φ (thE ε (X i)) * (φ (X i.rev) * k * φ (X i)) := by simp only [mul_assoc]
       _ = _ := by rw [a]
-  have cm : ∀ i j, Commute (φ (X i)) (φ (X j)) := fun i j => by
-    show _ * _ = _ * _
-    rw [← map_mul, ← map_mul, mul_comm]
   have pw : ∀ i (m : ℕ), (φ (X i) - α i • (1 : End ℂ V)) ^ m * k =
       ((-α i) ^ m) • (φ (X i) ^ m * k * (φ (X i.rev) - α i.rev • (1 : End ℂ V)) ^ m) := fun i m => by
     set x := φ (X i)
@@ -1197,13 +1193,11 @@ theorem T_op {ρ : Rp (GLv (Fin n) v)} {hs : Smooth ρ.π} [FiniteDimensional �
   rw [sq, mul_inv, ← mul_assoc, mul_inv_cancel₀ (qr_ne a), one_mul]
 def aS (n : ℕ) (S : Finset (Fin n)) (i : Fin n) : ℤ := (if i ∈ S then 1 else 0) + mu n i
 theorem mu_anti : Antitone (mu n) := fun i j h => by
-  have : (i : ℕ) ≤ j := h
   simp only [mu]; omega
 theorem aS_anti (S : Finset (Fin n)) : Antitone (aS n S) := fun i j h => by
   rcases h.eq_or_lt with rfl | l
   · exact le_rfl
-  · have : (i : ℕ) < j := l
-    simp only [aS, mu]
+  · simp only [aS, mu]
     split_ifs <;> omega
 def Psi (v : Pl F) (a : Fin n → ℤ) (y : Fin n → ℂ) (g : GLv (Fin n) v) : ℂ :=
   (qr v a)⁻¹ * ∑ r ∈ IwahoriCosetRepresentatives₂ v a, iwasawaSphericalFunction y (g * (r * tG v a))
@@ -1409,10 +1403,8 @@ theorem Ge_of [FiniteDimensional ℂ V] {α : Fin N → ℂ} (h0 : ∀ i, α i �
   refine (mem_Ge φ α).2 fun i => ?_
   let a0 : Fin N → ℤ := fun p => -2 * (p : ℕ)
   have s0 : StrictAnti a0 := fun p q h => by
-    have : (p : ℕ) < q := h
     simp only [a0]; omega
   have s1 : StrictAnti (a0 + Pi.single i 1) := fun p q h => by
-    have : (p : ℕ) < q := h
     have e : ∀ r : Fin N, (Pi.single i 1 : Fin N → ℤ) r = if r = i then 1 else 0 := fun r => by simp [Pi.single_apply]
     simp only [Pi.add_apply, e, a0]
     split_ifs <;> omega
@@ -1431,10 +1423,8 @@ theorem hkp (k : End ℂ V) (hkT : ∀ a, StrictAnti a → k * T (.ofAdd a) = T 
     T (gi i) * k * T (gi i.rev) = k := by
   let a0 : Fin N → ℤ := fun p => -2 * (p : ℕ)
   have s0 : StrictAnti a0 := fun p q h => by
-    have : (p : ℕ) < q := h
     simp only [a0]; omega
   have s1 : StrictAnti (a0 + Pi.single i.rev 1) := fun p q h => by
-    have : (p : ℕ) < q := h
     have e : ∀ r : Fin N, (Pi.single i.rev 1 : Fin N → ℤ) r = if r = i.rev then 1 else 0 := fun r => by simp [Pi.single_apply]
     simp only [Pi.add_apply, e, a0]
     split_ifs <;> omega

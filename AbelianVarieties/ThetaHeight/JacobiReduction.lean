@@ -222,7 +222,6 @@ theorem jacobiAt_succ (g : ℕ) (ih : JacobiAt g) : JacobiAt (g + 1) := by
   have hcan : y • (y⁻¹ • r) = r := smul_inv_smul₀ hy.ne' r
   have hBlock : (cm 1 (-(y⁻¹ • r)) 0 1)ᵀ * Y1 * cm 1 (-(y⁻¹ • r)) 0 1 = cm y 0 0 S := by
     rw [hY1cm, cm_transpose, cm_mul, cm_mul]
-    have hz : y • -(y⁻¹ • r) + r = 0 := by rw [smul_neg, hcan, neg_add_cancel]
     congr 1
     · simp
     · simp [smul_neg, hcan]

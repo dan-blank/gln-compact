@@ -51,7 +51,6 @@ theorem sign_mul : sign (v * w) = sign v * sign w := map_mul LinearMap.det v.wt.
   · simp
 
 theorem reg_pos : 0 < C.reg i := by
-  have sum := congrFun (Equiv.sum_comp (.mulLeft (C.s i)) fun w => w.co C.reg)
   have zero : ∑ w : C.Weyl, w.co C.reg = 0 := C.dual.vecMul_injective (funext fun i => by
     have e := Equiv.sum_comp (.mulLeft (C.s i)) fun w => w.co C.reg
     simp only [Equiv.coe_mulLeft, Weyl.mul_co, ← map_sum] at e

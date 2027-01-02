@@ -337,7 +337,6 @@ theorem main : KhareWintenbergerLifts.T.KhareWintenbergerImplication := by
   obtain ⟨y, hy⟩ := PolarisedDeformation.C.ptEx l E R (van R Zs) _ a₂ hR.fd ha₂ hkd' hfin
   obtain ⟨yC, hyC⟩ := PolarisedDeformation.df4.fac_ex π hπ y fun j hj => hy (hkI hj)
   refine pt_out hR.fd hGL hCls yC fun P z hz => ?_
-  have := hπf P
   rw [← hπf P, AlgHom.comp_apply, hyC]
   exact (RingHom.mem_ker).1 (hy (Ideal.mem_sup_left (hD P z hz)))
 end TotallyRealModularity.Kw

@@ -154,7 +154,6 @@ lemma shift_one (hV : A6.VShift) {g : ℂ → ℂ} (hg : Kern g) (Y a σ : ℝ) 
         · exact le_max_of_le_left (Real.exp_le_exp.2 (mul_le_mul_of_nonpos_left h1 h))
       have hg' := hgb z (abs_le_max_abs_abs h1 h2)
       have hH' : ‖H z‖ ≤ max K₀ 0 * (1 + ‖z‖) ^ P := (hb z h1 h2 hR).trans (by gcongr; exact le_max_left _ _)
-      have hd : 0 < 1 + z.im ^ 2 := by positivity
       calc ‖F z‖ = ‖RealComplexPower Y z‖ * (‖g z‖ * ‖H z‖) := by simp [hF, norm_mul, mul_assoc]
         _ ≤ E * (‖g z‖ * (max K₀ 0 * (1 + ‖z‖) ^ P)) := by gcongr
         _ = E * (max K₀ 0 * (‖g z‖ * (1 + ‖z‖) ^ P)) := by ring

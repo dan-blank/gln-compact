@@ -1442,11 +1442,6 @@ theorem _root_.HopfAlgebra.faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker
   have hJ : J K' = RingHom.ker π := by rw [hker]; rfl
   let e : Q K' ≃ₐ[k] Hb :=
     (Ideal.quotientEquivAlgOfEq k hJ).trans (Ideal.quotientKerAlgEquivOfSurjective hπ)
-  have he : ∀ x : H, e (HopfSubalgebraTorsor.π K' x) = π x := by
-    intro x
-    show (Ideal.quotientKerAlgEquivOfSurjective hπ) ((Ideal.quotientEquivAlgOfEq k hJ) (Ideal.Quotient.mkₐ k (J K') x)) = π x
-    rw [Ideal.Quotient.mkₐ_eq_mk, Ideal.quotientEquivAlgOfEq_mk]
-    try exact Ideal.quotientKerAlgEquivOfSurjective_apply hπ x
   have hmap : (Kbar K' K).map e.toAlgHom = K.map π := by
     rw [Kbar, Subalgebra.map_map]
     congr 1

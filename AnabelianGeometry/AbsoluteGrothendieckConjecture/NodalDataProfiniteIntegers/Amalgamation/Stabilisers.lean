@@ -58,7 +58,6 @@ theorem am_quot [T2Space E] [TopologicalSpace B] [IsTopologicalGroup B] [Compact
     (h2 : ∀ d : pr.ker, J d = (κ d : π.ker)) {x : Fin (G.nv v) → pr.ker} (hx : ∀ j, κ (x j) = ProfiniteNodalTheorem.yG G v j) {g : ℕ}
     (h : IsQuotE p pr.ker.subtype pr x g True) : IsQuotE p (inc G v) (ProfiniteNodalTheorem.prV G v) (ProfiniteNodalTheorem.yG G v) g True := by
   let Θ : B ≃* VertexStabiliser₂ G v := (MonoidHom.ofInjective hj).trans (MulEquiv.subgroupCongr hr)
-  have hΘ : ∀ γ : B, (Θ γ : E) = J γ := fun _ => rfl
   have hc : Continuous Θ.symm :=
     (show Continuous Θ.toEquiv from hJ.subtype_mk _).continuous_symm_of_equiv_compact_to_t2
   refine ProfiniteNodalTheorem.EdgelessGraphOfGroups.auxiliary_structure_property (Γ' := (prj π (VertexStabiliser₂ G v)).range) (fun _ ⟨a, ha⟩ => ha ▸ (π a).2) κ hκ hb Θ.symm.toMonoidHom hc

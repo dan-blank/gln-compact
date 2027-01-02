@@ -871,7 +871,6 @@ theorem main (p : Ideal A) [hp : p.IsPrime] (hp0 : p ≠ ⊥) :
 
   let T : Finset K := s.image fun a => algebraMap A K a / α₁
   let B : Subalgebra A K := Algebra.adjoin A (T : Set K)
-  have hAB : ∀ a : A, algebraMap A K a ∈ B := fun a => B.algebraMap_mem a
   have hTV : (T : Set K) ⊆ V := by
     intro x hx
     rw [Finset.mem_coe, Finset.mem_image] at hx
@@ -1174,8 +1173,6 @@ theorem _root_.AlgebraicGeometry.exists_isProper_notMem_ringKrullDim_stalk_eq_on
       𝔭.asIdeal h𝔭
 
   let φ : A →+* O := (algebraMap A P.functionField).codRestrict O hAO
-  have hφ : (algebraMap O P.functionField).comp φ = algebraMap A P.functionField := by
-    ext a; rfl
   let ℓ₀ : Spec (CommRingCat.of O) ⟶ P := Spec.map (CommRingCat.ofHom φ) ≫ hUa.fromSpec
   have hℓ₀ : Spec.map (CommRingCat.ofHom (algebraMap O P.functionField)) ≫ ℓ₀ =
       P.fromSpecStalk (genericPoint P) := by

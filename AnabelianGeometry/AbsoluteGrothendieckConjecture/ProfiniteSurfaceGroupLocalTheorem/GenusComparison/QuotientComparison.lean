@@ -47,10 +47,6 @@ theorem quotient_comparison_of_genus_bound (hFa : FaithfulActionStatement p) (hS
     constructor
     · intro h; exact (o03 P P').1 (by rw [← hr0, ← hr0, h])
     · intro h; exact Subtype.ext (by rw [hr0, hr0]; exact (o03 P P').2 h)
-  have hr1eq : ∀ P P', r1 P = r1 P' ↔ ∃ f, MapsPlaceTo af f P P' := fun P P' => by
-    constructor
-    · intro h; exact (o13 P P').1 (by rw [← hr1, ← hr1, h])
-    · intro h; exact Subtype.ext (by rw [hr1, hr1]; exact (o13 P P').2 h)
   have hram : ∀ (P : Place (Qb p) KK) (u : U), MapsPlaceTo ac (u : F) P P → (u : F) ∈ QuotientKernel q := fun P u hu => by
     rcases hP1.2 P with ⟨c, -⟩ | h
     · exact c.elim0

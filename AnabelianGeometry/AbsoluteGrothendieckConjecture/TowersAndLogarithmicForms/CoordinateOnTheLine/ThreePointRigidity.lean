@@ -86,11 +86,7 @@ theorem ringEquiv_apply_eq_self_of_preserves_three_places {τ : F} (hτ : k⟮τ
     have hW0 : W ≠ P0 := by
       intro h; apply hV0
       exact place_eq_of_map_mem_iff ψ hψ0 (fun z => by rw [← hWm, h])
-    have hW1 : W ≠ P1 := by
-      intro h; apply hV1
-      exact place_eq_of_map_mem_iff ψ hψ1 (fun z => by rw [← hWm, h])
     have hτW : τ ∈ W.1 := hV W hW0
-    have hτW' : τ⁻¹ ∈ W.1 := inv_mem_valuationSubring_of_not_valuation_lt_one W.1 hτW fun h => hW1 (hZ W h).1
     have hτV' : τ⁻¹ ∈ V.1 := inv_mem_valuationSubring_of_not_valuation_lt_one V.1 (hV V hV0) fun h => hV1 (hZ V h).1
     rw [div_eq_mul_inv]
     exact mul_mem ((hWm τ).1 hτW) hτV'

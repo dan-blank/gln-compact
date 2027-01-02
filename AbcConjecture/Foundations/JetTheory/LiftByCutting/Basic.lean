@@ -61,7 +61,6 @@ theorem finsetBox_box {𝒦 : Set X} (h : FlatCone 𝒦) {s : Finset σ} {u v : 
       ← ih hu' hv', FlatCone.shuffle h (hu a (by simp)) (cone.finsetBoxSum₂ hu') (hv a (by simp)) (cone.finsetBoxSum₂ hv')]
 
 theorem inner_box_self (ξ x : X) : ip ξ (x ⊞₂ ξ) = ip ξ x + nrm ξ ^ 2 := by
-  have h₁ := dist_box_self x ξ
   have h₂ := dist_box_self ξ x
   rw [box_comm ξ x] at h₂
   rw [ip, h₂, nrm_box_sq, coneInner_comm x]
@@ -76,7 +75,6 @@ theorem perp_box {n n' x y : X} (h : n ⊞₂ n' = 0) (hx : ip x n = 0 ∧ ip x 
   constructor <;> linarith
 
 theorem nrm_bar_le (u : ℕ → X) (N : ℕ) : (N + 1) * nrm (bar u N) ≤ nrm (boxSum u (N + 1)) := by
-  have pos : (0 : ℝ) < N + 1 := by positivity
   have h₁ := (ip_barycenter_variance₂ (Finset.range (N + 1)) (fun _ => 1 / (N + 1 : ℝ)) u (fun _ _ => by positivity)
     (by simp; field_simp)).2
   rw [← Finset.mul_sum] at h₁

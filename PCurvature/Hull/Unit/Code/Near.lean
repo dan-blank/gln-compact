@@ -71,8 +71,6 @@ theorem count_le (n : X.pts.Nonempty) (n' : X'.pts.Nonempty) (p : 0 ≤ δ) (e :
     have : α * #X.pts ≤ α * #X'.pts + m * #E := by grw [h.card_le, mul_add, ← (mem_range.1 a).le]
     have : l * k * #X'.readers ≤ l * k * #X.readers + m * #E := by grw [h.symm.readers_le, mul_add, ← b]
     omega)
-  have n := n.card_pos
-  have n' := n'.card_pos
   have c : (#X'.pts : ℝ) ≤ #X.pts + #E := mod_cast h.symm.card_le
   obtain ⟨r, r0, r1, q⟩ : ∃ r : ℝ, 0 ≤ r ∧ r ≤ 1 ∧ rk (X'.sections m (α * #X'.pts - l * k * #X'.readers)) = r * (m * #X'.pts) :=
     ⟨_, div_nonneg (rk_nonneg _) (by positivity), div_le_one_of_le₀ (X'.rk_sections_le a _) (by positivity), (div_mul_cancel₀ _ (by positivity)).symm⟩

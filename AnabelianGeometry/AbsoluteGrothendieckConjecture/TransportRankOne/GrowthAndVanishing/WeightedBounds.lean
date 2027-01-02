@@ -106,7 +106,6 @@ theorem norm_eval_le_of_hasWeightedCoeffBound {r c : ℝ} (hr : 0 < r) {f : padi
 
 theorem Hd_of_weightedBound_one {c : ℝ} {f : padicComplexPowerSeries p h} (hf : hasWeightedCoeffBound₂ 1 c f) : ConvergesOnOpenPolydisc₂ p f := by
   intro r hr
-  have hc := hasWeightedCoeffBound_nonneg one_pos hf
   rw [hasWeightedCoeffBound_radius_one_iff] at hf
   show MvPowerSeries.IsRestricted _ _
   have ht := AbsoluteGrothendieck.PadicPeriodAnalysis.TateGaussNorm.radPow_tendsto (g := h) (rh := fun _ => r) (fun _ => ⟨rs_pos hr, hr.2.1⟩)

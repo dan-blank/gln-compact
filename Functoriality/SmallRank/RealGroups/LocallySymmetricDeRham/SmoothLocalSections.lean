@@ -969,8 +969,7 @@ theorem step_of_eta (hE : CuspPrimitiveProperties) : DecStep := by
       by_cases hz : ζ (γ * w) = 0
       · rw [hz, norm_zero]
         exact ⟨by positivity, fun j' => by positivity⟩
-      · have norms_le_uniformBound := hζs _ hz
-        have hpos : 0 < C.b j₀ (γ * w) := by linarith
+      · have hpos : 0 < C.b j₀ (γ * w) := by linarith
         have h1 : ‖η₀ (γ * w)‖ ≤ B := (hB (γ * w)).1.trans
           (mul_le_of_le_one_right hB0 (Real.exp_le_one_iff.2 (by nlinarith)))
         refine ⟨(hζb _).trans (mul_le_mul_of_nonneg_left h1 hMχ0), fun j' => ?_⟩
@@ -1020,7 +1019,6 @@ theorem step_of_eta (hE : CuspPrimitiveProperties) : DecStep := by
   · rintro x ⟨j, hj, γ, hγ, hb⟩
     rw [← hFβ₁.1.inv γ hγ x]
     generalize γ * x = y at hb ⊢
-    have hT₂0 : 0 < T₂ := by rw [hT₂]; linarith
     have hb1 : T + Cl ≤ C.b j y := (le_max_left _ _).trans hb
     have hb2 : TE + 1 ≤ C.b j y := ((le_max_left _ _).trans (le_max_right _ _)).trans hb
     have hb3 : T₂ + Cl + 1 ≤ C.b j y := ((le_max_right _ _).trans (le_max_right _ _)).trans hb
@@ -1448,8 +1446,6 @@ theorem absPrim (h0 : ∀ Z, w.dW Z = 0) (hcomp : ∀ (a : G → ℂ) (h : Integ
   have xmC : ∀ m, xm m ∈ w.RelativeLieCochains (σ.sub (hZ m)) := fun m => lift_P w (hZ m) hx
   let X : ∀ m, Finset ι × δ → SmoothVectors₄ S (σ.sub (hZ m)) := fun m p => ⟨xm m p, (hspec m).1 _ (xmC m) p⟩
   have XC : ∀ m, X m ∈ SmoothInvariantCochains (σ.sub (hZ m)) w := xmC
-  have Xc : ∀ m p, (((X m p).1 : Z m) : σ.E) = (Z m).starProjection (x p) := fun m p => rfl
-  have Xn : ∀ m p, ‖X m p‖ = ‖(Z m).starProjection (x p)‖ := fun m p => rfl
   have ddX : ∀ m, dd (σ.sub (hZ m)) w (X m) = 0 := fun m => funext fun p => Subtype.ext (by
     refine op_zero (S := S) μ fun a ha hac => ?_
     rw [← weakSmoothedDifferential_eq_opE w μ h0 ha hac (X m) p]

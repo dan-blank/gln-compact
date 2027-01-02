@@ -657,10 +657,6 @@ theorem torus_norm (hm : 0 < m) {f : ℕ} {F' : GL (Fin m) (kl l) →* GL (Fin m
     calc F' y * x' * z = F' y * (x' * z) := by group
       _ = x' * z * F' y := e
       _ = _ := by rw [mul_assoc, ← c, ← mul_assoc]
-  have Fi : ∀ i y, Cm y → Cm (F'^[i] y) := fun i => by
-    induction i with
-    | zero => exact fun y h => h
-    | succ i ih => exact fun y h => by rw [Function.iterate_succ_apply']; exact Fp _ (ih y h)
   obtain ⟨⟨N, N0, hN⟩, -⟩ := LarsenPink.TameInertiaTriangularForm.periodic GaloisComparison.fin_order_kl
     (fun p : (Fin m × Fin m) ⊕ (Fin m × Fin m) => Sum.elim (fun ij => B.val ij.1 ij.2)
       (fun ij => B⁻¹.val ij.1 ij.2) p)

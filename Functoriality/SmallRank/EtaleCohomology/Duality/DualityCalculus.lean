@@ -1368,7 +1368,6 @@ theorem stGlob4 {Λ} [Field Λ] (T : DerivedTensorData Λ) (h1 : DualityFormalPr
   obtain ⟨c, hc⟩ := Finite.exists_le bi
   obtain ⟨K₁, K, R, h₁, h₃, h₁g, -⟩ := exists_trunc E c
   have := h₁g _ hEg
-  have cK : IsConstructibleComplex K₁ := isConstructibleComplex_of_triangle_isLE hCD hB R c (w₀ - b₀) fun i _ => hall' i
   have vK : VanOn K {x | ¬ IsClosed ({x} : Set X)} := van_cov G.P G.g G.cov K fun i => by
     obtain ⟨R₁, -⟩ := Tri.exists_pull R (G.g i) (DerivedArrowOver.cartesianArrow (G.g i) K₁) (DerivedArrowOver.cartesianArrow (G.g i) E) (DerivedArrowOver.cartesianArrow (G.g i) K) (DerivedArrowOver.cart_isCartesianOfDegree _ _)
       (DerivedArrowOver.cart_isCartesianOfDegree _ _) (DerivedArrowOver.cart_isCartesianOfDegree _ _)

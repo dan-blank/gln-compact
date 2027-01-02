@@ -484,7 +484,7 @@ theorem fibre_points_U_operator (hp : UnitaryVanishing.PointHypotheses₃) (p : 
       rw [IsIso.comp_inv_eq]; exact t.2.symm
     · rw [hd, t.2]; exact (congrArg Subtype.val (hpt _)).symm
   · have hj1 : 1 ≤ g.2.val := by omega
-    have hjle : g.2.val ≤ 2 * Rank.r := by have := g.2.2; omega
+    have hjle : g.2.val ≤ 2 * Rank.r := by omega
     obtain ⟨bb, P2, P1⟩ := W.hγ g hj1
     obtain ⟨e1, he1⟩ := fib_equiv W (W.G.U g) P2 (ptGen h hm W p g₀).1 hfx
     have hrel : ∀ k, Rel ((c.lw g.1).inc k) (qAct h p (g₀ * Pi.mulSingle g.1 1))

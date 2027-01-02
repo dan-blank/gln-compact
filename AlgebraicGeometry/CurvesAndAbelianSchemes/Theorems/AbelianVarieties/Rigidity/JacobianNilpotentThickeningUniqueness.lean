@@ -230,7 +230,6 @@ theorem solution
   let eA : Spec (CommRingCat.of R) ⟶ A := (L.one (𝟙 _)).1
   let e' : Spec (CommRingCat.of R) ⟶ A' := (L'.one (𝟙 _)).1
   have heA : eA ≫ f = 𝟙 _ := (L.one (𝟙 _)).2
-  have he' : e' ≫ f' = 𝟙 _ := (L'.one (𝟙 _)).2
 
   have hone_f : (L'.one f).1 = f ≫ e' := by
     have := congrArg Subtype.val (L'.one_natural (𝟙 _) f f (Category.comp_id f))

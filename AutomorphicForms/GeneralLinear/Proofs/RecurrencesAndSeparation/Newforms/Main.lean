@@ -117,12 +117,6 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysi
     simp only [← coL k (n + 1) c 0 μ₁ Φ cΦ, gj]
     by_cases P : 0 ≤ l ∧ ∀ i, i.val ≠ 0 → l i = 0
     · rw [if_pos P]
-      have hl : l = le0 n (l ⟨0, hn⟩) := by
-        funext i
-        unfold le0
-        by_cases h : i.val = 0
-        · rw [if_pos h]; congr 1; exact Fin.ext h
-        · rw [if_neg h]; exact P.2 i h
       have e0 : 0 ≤ l ⟨0, hn⟩ := P.1 _
       have qa : IsUnipotentFromRow 1 (up n.le_succ (finitePlaceEmbedding v (dg fun i => ϖ ^ l i) : G k n)) := fun a b ha hab => by
         rw [blockEmbedding_localEmbedding hmat Cn C, localEmbedding_entry₂, up_dg_zpow_eq_dg_lp MK, Matrix.sub_apply]

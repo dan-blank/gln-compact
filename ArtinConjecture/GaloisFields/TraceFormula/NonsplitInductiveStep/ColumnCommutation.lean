@@ -161,8 +161,7 @@ theorem conj_z (hLr : L < r) (hrj : r < j) (hjn : j < n) (cc : Fin L → Q.y.K) 
   · subst hab
     simp only [QL.nZ, ColumnMatrixAtLevel, of_apply, Matrix.smul_apply, smul_eq_mul, if_true]
     split_ifs <;> first | (exfalso; simp only [Fin.ext_iff] at *; omega) | simp
-  · have hab' : a.val ≠ b.val := fun h => hab (Fin.ext h)
-    have hLb : ¬ (⟨L, by omega⟩ : Fin n) = b ∨ b.val = L := by
+  · have hLb : ¬ (⟨L, by omega⟩ : Fin n) = b ∨ b.val = L := by
       by_cases h : b.val = L
       · exact Or.inr h
       · exact Or.inl fun e => h (by rw [← e])
@@ -177,7 +176,6 @@ theorem stabiliserQuotientSection_superdiagonal (hrj : r < j) (X : Fin (j - r) �
   rw [Matrix.mul_apply, Finset.sum_eq_single b]
   · simp [QL.nZ]
   · intro t _ htb
-    have : t.val ≠ b.val := fun h => htb (Fin.ext h)
     simp only [QL.nZ, QL.uJ, of_apply]
     split_ifs <;> first | (exfalso; omega) | simp | (exfalso; simp_all) | (simp_all; omega)
   · simp

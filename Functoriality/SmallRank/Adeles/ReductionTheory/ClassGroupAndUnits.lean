@@ -17,7 +17,6 @@ theorem approx (t : (v : Pl F) → Fv F v) (h0 : ∀ v, t v ≠ 0) (h1 : ∀ᶠ 
     ∃ z : F, (∀ v, ‖toV v z * t v‖ ≤ 1) ∧ ‖toV v0 z * t v0‖ = 1 := by
   classical
   let T : Finset (Pl F) := insert v0 (Filter.eventually_cofinite.1 h1).toFinset
-  have s0 : 0 ≤ ∑ v ∈ T, ‖t v‖ := Finset.sum_nonneg fun _ _ => norm_nonneg _
   obtain ⟨z, z1, z2⟩ := IteratedFiniteDifferences.strong_approx (fun v => (t v)⁻¹) (h1.mono fun v e => by simp [e]) T
     (ε := (1 + ∑ v ∈ T, ‖t v‖)⁻¹) (by positivity)
   have k : ∀ v ∈ T, ‖toV v z * t v‖ = 1 := fun v hv => by

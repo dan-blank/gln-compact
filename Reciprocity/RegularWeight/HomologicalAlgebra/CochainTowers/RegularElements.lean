@@ -201,7 +201,6 @@ theorem exists_polyRel_lift (hG : IsRingClosedRelation G) (hs : ∀ n r', ∃ r,
     by_cases h : r' = 0
     · simp only [L, if_pos h]; rw [h]; exact hG.zero n
     · simp only [L, if_neg h]; exact Classical.choose_spec (hs n r')
-  have hL0 : ∀ n, L n 0 = 0 := fun n => by simp [L]
   refine ⟨fun n => ∑ d ∈ (b' n).support, monomial d (L n (coeff d (b' n))), fun n m => ?_⟩
   simp only [coeff_sum, coeff_monomial]
   rw [Finset.sum_ite_eq']

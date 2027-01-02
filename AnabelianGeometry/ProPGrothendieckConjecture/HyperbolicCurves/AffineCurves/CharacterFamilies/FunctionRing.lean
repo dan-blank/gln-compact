@@ -25,7 +25,6 @@ theorem rowsStatement_of (hP : ProPGrothendieck.HyperbolicCurves.CharactersCocyc
   have co := hP.2.2.2.2.2.2.2.1 p X hp _ _ _ Q _ A.mp
   have cr' := corner_entry_of_base_of_fieldNaturality padicSimpson_w0 fieldNaturality_holds
   have p1 := rw_p1 (p := p)
-  have p0 := zero_lt_one.trans p1
   have mπ := A.mp
   let U : OpenSubgroup Q := ⟨O, fr.1⟩
   have e1 : ∀ (ψ : CharacterSpace₂ p O) j, ∀ u ∈ O, ‖ec O x ψ.1 (Pi.single j 1) u‖ ≤ 1 := fun ψ j u hu => ((ec' ψ.1 _ ψ.2.1).2.2.1 u hu).trans (by simp [Pi.norm_single])

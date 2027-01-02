@@ -40,7 +40,6 @@ theorem exists_isRankStep_at_specialPoint (H : Pa.Imports) (a : At Pa σ 𝔤 c)
     ∃ (ν : Iwasawa a.R S.LevelClassGroup) (u : a.Rˣ), (i = j → ν = μ) ∧ (∀ f, S.IsFn f → S.int ν f - u * S.int μ f ∈
         a.T e (i + 1) ⊔ (eisFrom S (i + 1) O (j + 1)).map ((σ.δ.map a.f).pull (EisensteinContinuation₃.head S (i + 1) _))) ∧
       ∀ b, IsRankStep S (fun x => a.f (σ.δ.chr (S.emb i.succ x))) b (S.int ν) (a.T e (i + 1)) (a.T (Function.update e (i + 1) b) (i + 2)) := by
-  have le' : j.1 ≤ i.1 := le
   have hd := (a.good e).head H (i := i + 2) (by omega) (by omega)
   change Pa.IsGoodPt a.z e (EisensteinContinuation₃.head S (i + 2) _) a.pt at hd
   have st : IsStalk p (base a.pt) (residue a.R) := by rw [base_pt]; exact ⟨inferInstance, residue_surjective, PEtale.comp a.stalk.etale σ.stalk.etale, σ.stalk.flat.comp a.stalk.flat⟩

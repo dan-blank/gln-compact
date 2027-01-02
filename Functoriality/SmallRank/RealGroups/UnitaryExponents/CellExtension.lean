@@ -77,10 +77,10 @@ def eA {a'' : Fin (j + l) → ℤ × ℂ} (an : Antitone fun i => (a i).2.re) (a
     {p : OppositeRadicalPosition a // pA a p} ≃ {p : OppositeRadicalPosition a'' // pA a'' p} where
   toFun p := ⟨⟨p.1.1, by
     have h1 : p.1.1.2 < p.1.1.1 := lt_of_not_ge fun h => absurd (an h) (not_le.2 p.1.2)
-    rw [ag _ p.2, ag _ (by have := Fin.lt_def.1 h1; have := p.2; simp [pA] at *; omega)]; exact p.1.2⟩, p.2⟩
+    rw [ag _ p.2, ag _ (by simp [pA] at *; omega)]; exact p.1.2⟩, p.2⟩
   invFun p := ⟨⟨p.1.1, by
     have h1 : p.1.1.2 < p.1.1.1 := lt_of_not_ge fun h => absurd (an'' h) (not_le.2 p.1.2)
-    rw [← ag _ p.2, ← ag _ (by have := Fin.lt_def.1 h1; have := p.2; simp [pA] at *; omega)]; exact p.1.2⟩, p.2⟩
+    rw [← ag _ p.2, ← ag _ (by simp [pA] at *; omega)]; exact p.1.2⟩, p.2⟩
   left_inv p := rfl
   right_inv p := rfl
 end idx

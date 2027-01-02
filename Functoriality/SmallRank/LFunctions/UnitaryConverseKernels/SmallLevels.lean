@@ -182,7 +182,6 @@ theorem exLev (hI : UnitaryLift.IwasawaPropertiesAll) (hO : UnitaryLift.Unramifi
   classical
   choose δ hδpos hδ using fun v => small_at v (d.hol v).1 (d.hol v).2
   obtain ⟨ε0, hε0, hε0le⟩ := ex_pos d.T' δ hδpos
-  have hM : (0 : ℝ) < max 1 R := lt_of_lt_of_le one_pos (le_max_left _ _)
   set ε : ℝ := min (min ε0 1) ((2 * max 1 R)⁻¹) with hεd
   have hε : 0 < ε := lt_min (lt_min hε0 one_pos) (by positivity)
   let Wp : Finset (Pl E) := d.T'.biUnion (fun v => v.1.1) ∪ pk.v2.1.1

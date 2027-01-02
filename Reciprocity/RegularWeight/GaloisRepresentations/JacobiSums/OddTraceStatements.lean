@@ -426,7 +426,6 @@ theorem bd_holds : Bd := by
   refine Finset.sum_congr rfl (fun x _ => ?_)
   by_cases hall : ∀ i, x i ≠ 0
   · have hx0 : x ≠ 0 := fun h => hall ⟨0, hN⟩ (by rw [h]; rfl)
-    have hex : ¬ ∃ i, x i = 0 := fun ⟨i, hi⟩ => hall i hi
     simp [hall, hx0]
   · have hex : ∃ i, x i = 0 := by
       by_contra hne

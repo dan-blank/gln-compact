@@ -103,13 +103,9 @@ theorem glue {W : X.Opens} (hW : IsAffineOpen W) {ι : Type u} [Finite ι] (t : 
 
   let κ : ∀ g : Γ(X, W), Ω[Γ(X, W)⁄A] →ₗ[Γ(X, W)] Ω[Γ(X, X.basicOpen g)⁄A] :=
     fun g => KaehlerDifferential.map A A Γ(X, W) Γ(X, X.basicOpen g)
-  have hκ : ∀ (g : Γ(X, W)) (w : (f.kaehlerPresheaf.obj (op W) : Type u)),
-      pmap f (X.basicOpen_le g) w = κ g (show Ω[Γ(X, W)⁄A] from w) := fun g w => rfl
   have hκloc : ∀ g : Γ(X, W), IsLocalizedModule (Submonoid.powers g) (κ g) := fun g =>
     KaehlerDifferential.isLocalizedModule_map A Γ(X, W) Γ(X, X.basicOpen g) (Submonoid.powers g)
 
-  have smul_def : ∀ (g : Γ(X, W)) (r : Γ(X, W)) (n : Ω[Γ(X, X.basicOpen g)⁄A]),
-      r • n = (X.presheaf.map (homOfLE (X.basicOpen_le g)).op).hom r • n := fun g r n => rfl
   have pmap_smul : ∀ {a b : Γ(X, W)} (hab : X.basicOpen b ≤ X.basicOpen a) (r : Γ(X, W))
       (n : (f.kaehlerPresheaf.obj (op (X.basicOpen a)) : Type u)),
       pmap f hab ((show Ω[Γ(X, X.basicOpen a)⁄A] → (f.kaehlerPresheaf.obj (op (X.basicOpen a)) : Type u) from id)

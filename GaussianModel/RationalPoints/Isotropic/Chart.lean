@@ -158,7 +158,6 @@ include x l l'
 theorem abs_rk_le : |rk (τ.pull X) - W.exc X W.bot| ≤ Nat.card ι * (2 * ε + |W.size - 1|) := by
   have a := excess_triangle₄ ⊤ (τ.pull W.top) (τ.pull X)
   rw [excess_of_ge₂ (le_top (a := τ.pull X)), rk_top] at a
-  have c : (0 : ℝ) ≤ Nat.card ι := by simp
   refine abs_le.2 ⟨?_, ?_⟩
   · nlinarith [h.exc_top_pull_le (ι := ι), h.exc_pull_le₂ x h.off_top l, W.excess_add₂ l l', W.excess_top_bot (ι := ι), le_abs_self (W.size - 1)]
   · nlinarith [rk_le_rk_add_excess (τ.pull X) (τ.pull W.bot), h.rk_bot (ι := ι), h.exc_pull_le₂ h.off_bot x le_rfl, abs_nonneg (W.size - 1)]

@@ -118,7 +118,6 @@ theorem smooth_rightDerivativesBounded_comp {T : ArchimedeanMatrixAlgebra₂ K n
   refine this.trans ?_
   have f1 : (i.factorial : ℝ) ≤ k.factorial := by exact_mod_cast Nat.factorial_le hi
   have f2 : D ^ i ≤ D ^ k := pow_le_pow_right₀ D1 hi
-  have : 0 ≤ D ^ i := by positivity
   gcongr
 theorem smooth_rightDerivativesBounded_rightTranslate (x : ArchimedeanGL₃ K n) (a : GF K n) {φ : G K n → ℂ} (hφ : Sm φ) (hb : ∀ k, ∃ B, RightDerivativesBounded₂ k B φ) :
     Sm (SymplecticTransfer.rt (x, a) φ) ∧ ∀ k, ∃ B, RightDerivativesBounded₂ k B (SymplecticTransfer.rt (x, a) φ) := by
@@ -179,8 +178,6 @@ theorem e1_avg {U U' : Subgroup (GG K n)} [LocallyCompactSpace U] [LocallyCompac
 theorem rad_e1 {b : Fin n} (hb : ∃ c, b < c) : ∃ b' : Fin n, (∃ c, b' < c) ∧ ∀ u : GG K n,
     u ∈ adelicUnipotentRadicalGL₂ n K (LocalHarmonicAnalysis.CuspFormDecay.wc b) ↔ e1 u ∈ adelicUnipotentRadicalGL₂ n K (LocalHarmonicAnalysis.CuspFormDecay.wc b') := by
   obtain ⟨c, hc⟩ := hb
-  have hc' : (b : ℕ) < c := hc
-  have := c.2
   let b' : Fin n := ⟨n - 2 - b, by omega⟩
   have k : ∀ c c' : Fin n, (c : ℕ) + c' + 2 = n → ∀ u : GG K n,
       u ∈ adelicUnipotentRadicalGL₂ n K (LocalHarmonicAnalysis.CuspFormDecay.wc c) → e1 u ∈ adelicUnipotentRadicalGL₂ n K (LocalHarmonicAnalysis.CuspFormDecay.wc c') := fun c c' e u hu => by
@@ -220,8 +217,7 @@ theorem mem_unipotent_iff_unitriangular₂ {u : GG K n} : u ∈ AdelicColumnRadi
     have : j ≤ i := by
       rcases hij with a | a
       · exact a
-      · have : (j : ℕ) = 0 := by omega
-        exact Fin.le_def.2 (by omega)
+      · exact Fin.le_def.2 (by omega)
     exact (h i j this).trans (by simp [one_apply, eq_comm])
 theorem mem_subgroup_iff_inverseTranspose_mem (u : GG K n) : u ∈ AdelicColumnRadical n K 1 ↔ e1 u ∈ AdelicColumnRadical n K 1 := by
   have h : ∀ u : GG K n, u ∈ AdelicColumnRadical n K 1 → e1 u ∈ AdelicColumnRadical n K 1 := fun u hu => by

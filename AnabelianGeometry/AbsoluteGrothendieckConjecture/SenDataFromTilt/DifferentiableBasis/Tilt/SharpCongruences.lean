@@ -118,7 +118,6 @@ theorem sharp_close1 (TD : CyclotomicTiltData p Cb) {x y : Cb} (hy : ‖y‖ ≤
 theorem norm_sharp_sub_le_of_close (TD : CyclotomicTiltData p Cb) : SharpCongruenceModPowP p TD := by
   intro j x y hx hy hxy
   have hp0 := cast_prime_pos_real p
-  have hp1 := p_one_lt p
   set xj := (iterateFrobeniusEquiv Cb p j).symm x
   set yj := (iterateFrobeniusEquiv Cb p j).symm y
   have hxj : ‖xj‖ ≤ 1 := by

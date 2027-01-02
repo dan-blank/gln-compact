@@ -401,9 +401,6 @@ theorem solution
       (G.res (inf_le_left : U ⊓ W₀ ≤ U)).comp (LinearMap.fst R _ _) -
         (ψ₀ (U ⊓ W₀) (inf_le_right.trans hW₀U₀)).comp
           ((Or.res (inf_le_left : U ⊓ W₀ ≤ U)).comp (LinearMap.snd R _ _))
-    have hδapp_apply : ∀ (U : V.Opens) (xm : (G.prod Or).obj U),
-        δapp U xm = G.res inf_le_left xm.1
-          - ψ₀ (U ⊓ W₀) (inf_le_right.trans hW₀U₀) (Or.res inf_le_left xm.2) := fun U xm => rfl
     let δ : OModulePresheaf.Hom (G.prod Or)
         (G.restrOpen W₀) :=
       { app := δapp

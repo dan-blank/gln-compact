@@ -153,7 +153,6 @@ theorem place {A : Arith} {dg : Degree A} {T : Tower} {S : T.Sight} (Λ : Lim dg
       (∀ᶠ j in (S.s.U : Filter ℕ), ∃ u, IsShortWithPartialInverse (S.s.r j) (a j) u) → (∀ X, Adm X → val (Λ.cls fun j => (X j).map (a j)) = val (Λ.cls X)) → ∀ X Y, Adm X → Adm Y →
       val (g.f (Λ.cls fun j => (X j).map (a j)) ⊔ g.f (Λ.cls fun j => (Y j).map (a j))) = val (g.f (Λ.cls X) ⊔ g.f (Λ.cls Y))) := by
   obtain ⟨Ta, ⟨C, H, Fl⟩, hL⟩ := head.2.2.2 A dg
-  have LL := (hL S.s).2
   have M := morLaws formLaws A
   have M' := mapLaws formLaws A
   obtain ⟨_, Ln⟩ := lenLaws formLaws Ta H M M'

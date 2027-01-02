@@ -87,7 +87,6 @@ theorem local_orbital_integral_comparison (hQM : QuotientIntegralExistence) (hdi
   have hl : j l = Units.map (algebraMap (Fv E w) D).toMonoidHom ϖ := Units.ext (by
     rw [hjv l (C (ϖ : Fv E w)) (by simp [l, GeneralLinearGroup.scalar, Matrix.algebraMap_eq_diagonal])]
     simp)
-  have e1 := minpoly_eq g.val hg (Matrix.charpoly_monic _) (Matrix.aeval_self_charpoly _)
   have e2 := minpoly_eq g'.val hg (Matrix.charpoly_monic _) hg'
   have hmt : Match g g' := (hMi g g').2 ⟨by
     show (minpoly _ _).natDegree = n

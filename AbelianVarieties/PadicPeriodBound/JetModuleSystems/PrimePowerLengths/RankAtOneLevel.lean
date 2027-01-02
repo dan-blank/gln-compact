@@ -90,7 +90,6 @@ theorem ex_wd (dg : Degree A) (mo : StableSubobjectModule A.toLeveledPartitionPa
     rw [hr, hr]; exact sup_le_sup_right ((A.bar _).monotone (OrderHomClass.mono (mo.ε ι) l)) _)
   have rl : ∀ ι (_ : Fintype ι) x, lg (M := M) (r ι ‹_› x) = lg x := fun ι _ x => by
     have := df_bar (v := v) (d := d) dg (stable_embedding mo x)
-    have g : (0 : ℝ) < card (B L) := Nat.cast_pos.2 card_pos
     have := lp v; have := lq v
     rw [df, bot_sup_eq, mo.length_eq_card_mul_length] at *
     rw [lM, hr, T.rel_sup_left, ‹ENNReal.toReal _ = _›, cw]; field_simp
@@ -182,7 +181,6 @@ theorem OneLevelWindow.rk (θ : Matrix κ ι O) : lg ((⊤ : w.M.Sub ι).map θ 
   simp only [zero_mul, Set.range_const, Nat.card_unique, one_mul] at o
   haveI : Finite O := Nat.finite_of_card_ne_zero (o ▸ pow_ne_zero _ q')
   refine length_map_eq_log_card_range_div (exists_eq_unit_mul_uniformizer_pow s kr) (fun n l => ?_) θ
-  have p' : (0 : ℝ) < d := Nat.cast_pos.2 p
   have t := (w.low kr dg p (x := ⊤) (by rw [TopHomClass.map_top]; exact Word.top _) l).2
   have y := congrArg (fun m : ℕ => Real.log m) ((k n l).trans o.symm)
   rw [w.top, length_top_eq, w.mass] at t

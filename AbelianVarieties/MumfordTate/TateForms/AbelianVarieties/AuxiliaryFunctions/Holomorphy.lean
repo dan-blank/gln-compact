@@ -42,9 +42,7 @@ theorem Sys.auxiliaryFunction_bound₂ (g p : ℕ) [Fact p.Prime] : ∃ C : ℝ,
       IsSmallAlgebraicInteger (Real.exp (C * Q ^ 3 * L)) (S.fe j ψ₀ e X ψ)) := by
   have hp1 : 1 ≤ p := (Fact.out : p.Prime).one_lt.le
   refine ⟨1 + 4 * g ^ 2 * Real.log p + 10 * g * (2 * g * Real.log 4 + 2), ?_, ?_⟩
-  · have := Real.log_nonneg (show (1 : ℝ) ≤ p by exact_mod_cast hp1)
-    have := Real.log_nonneg (show (1 : ℝ) ≤ 4 by norm_num)
-    positivity
+  · positivity
   intro ν r j S ψ₀ ψ e X Q L hS hQ hL he
   obtain ⟨-, -, hν, hD, ha, hr⟩ := hS
   have hcardM : (Fintype.card (Mat (ZMod (p ^ ν)) (g + g)) : ℝ) =

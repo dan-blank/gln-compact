@@ -77,7 +77,7 @@ def stab : Subgroup (LeviBlockGroup n (Af K)) where
   mul_mem' a b γ x := by rw [map_mul, ← mul_assoc, b, a]
   inv_mem' a γ x := by rw [← a, map_inv, inv_mul_cancel_right]
 
-@[fun_prop] theorem continuous_cell : Continuous fun z : _ × LeviBlockGroup n (Af K) => X.cell false z.1 z.2 := by have := continuous_nat (N := n + 1) X; unfold Side.cell; fun_prop
+@[fun_prop] theorem continuous_cell : Continuous fun z : _ × LeviBlockGroup n (Af K) => X.cell false z.1 z.2 := by unfold Side.cell; fun_prop
 
 variable {M : ℕ} {B : Sh.Blk (n + 1) M K} {ζ : K} (co : Sh.Meta.IsCocycle X S B ζ k) (lev : IsLev p S) (hB : ∀ v, ¬ B.Has v n)
 include co lev hB

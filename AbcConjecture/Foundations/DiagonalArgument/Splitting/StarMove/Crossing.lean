@@ -124,7 +124,7 @@ variable {A : CrossingTable 𝓦.W} {ψ : Bool ⊕ Bool → (Fin 4 → Fin 4 →
 lemma activeBlock_operations_eq_split_sides (hc : 8 * c ≤ z) (θ : Pass row c st → 𝓦.W) (j : {j : Fin z // j < c}) :
     ∏ v, crossingBlockOp A row c cl v j (st j) (fun i => rk (xS row c st) (j, i)) (Sum.elim (x v) (fill cl x θ v)) =
       ∏ side, A row (st j) side (Sum.elim (fun p => blockWords cl j x (crossingCorner row side p.1) p.2) fun i => θ ⟨j, i⟩) := by
-  have lt : ∀ r : Fin 4, (r : ℕ) + 4 * j.1 < c * 4 := fun r => by have := r.2; have := j.2; omega
+  have lt : ∀ r : Fin 4, (r : ℕ) + 4 * j.1 < c * 4 := fun r => by have := r.2; omega
   have copy : ∀ r v : Fin 4, (if (Fin.ofNat z (r + 4 * j.1) : ℕ) < c * 4 then
       x v (cl v (Fin.ofNat z (r + 4 * j.1))) else 0) = x v (cl v (r + 4 * j.1)) := fun r v => by
     simp only [Fin.val_ofNat, Nat.mod_eq_of_lt ((lt r).trans_le (by omega : c * 4 ≤ z)), lt, ite_true]

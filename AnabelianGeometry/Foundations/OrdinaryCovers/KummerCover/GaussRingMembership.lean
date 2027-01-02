@@ -38,8 +38,6 @@ theorem valuation_kummer_sum_eq {F F' Fb : Type*} [Field F] [Field F'] [Field Fb
     (hmax : ∀ t < N, B.valuation (algebraMap F F' (a t)) ≤ B.valuation (algebraMap F F' (a s))) :
     B.valuation (∑ t ∈ Finset.range N, algebraMap F F' (a t) * y ^ t) =
       B.valuation (algebraMap F F' (a s)) := by
-  have hc : algebraMap F F' (a s) ≠ 0 := by simpa using has
-  have hcv : B.valuation (algebraMap F F' (a s)) ≠ 0 := by simpa using hc
   have hbA : ∀ t < N, a t / a s ∈ A := fun t ht => by
     rw [← hB, ← B.valuation_le_one_iff, map_div₀, map_div₀]
     exact div_le_one_of_le₀ (hmax t ht) zero_le

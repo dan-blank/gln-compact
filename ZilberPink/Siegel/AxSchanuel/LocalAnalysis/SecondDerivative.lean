@@ -185,7 +185,6 @@ theorem K2a_holds : K2a := by
           ring) hanI
       rw [this]
       beta_reduce
-      have hN0 : ‖u - a‖ ^ 2 ≠ 0 := hpos.ne'
       have key : 4 * ‖u - a‖ ^ 2 * (2 * ((‖u - a‖ ^ 2) ^ 3)⁻¹) + 4 * -((‖u - a‖ ^ 2) ^ 2)⁻¹ =
           4 * ((‖u - a‖ ^ 2) ^ 2)⁻¹ := by
         field_simp
@@ -199,7 +198,6 @@ theorem cayley_im_pos (z : ℂ) (hz : ‖z‖ < 1) : 0 < (I * (1 + z) / (1 - z))
   have hz2 : z.re * z.re + z.im * z.im < 1 := by
     have h : ‖z‖ ^ 2 < 1 := by nlinarith [norm_nonneg z]
     rwa [Complex.sq_norm, Complex.normSq_apply] at h
-  have hre : z.re < 1 := by nlinarith [mul_self_nonneg z.im, mul_self_nonneg (z.re - 1)]
   have hN : 0 < Complex.normSq (1 - z) := by
     rw [Complex.normSq_apply]
     simp

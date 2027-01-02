@@ -308,10 +308,8 @@ theorem dwork_goursat_class_smallPrime {N n u p l f : ℕ} [Fact p.Prime] [Fact 
     ∀ (Ap : PolarisedRepWithAdjoint S L n (kl p)) (Al : PolarisedRepWithAdjoint S L n (kl l)),
       (∀ h, Ap.ρ h = Y⁻¹ * Fp.rhob (Θ.g h) * Y) → (∀ h, Al.ρ h = 1⁻¹ * Fl.rhob (Θ.g h) * 1) → GoursatRationalStructure (p ^ f) Ap Al := by
   have : CharP (kl p) p := AutomorphicRepresentationsGL.LB.char_kl
-  have pp : p.Prime := Fact.out
   have n0 : 0 < n := hP.np.pos
   have n2 : 2 ≤ n := hP.np.one_lt
-  have q1 : 1 ≤ p ^ f := Nat.one_le_pow _ _ pp.pos
   intro Ap Al hAp hAl
   have rat : ∀ h, S.σ h ∈ Gal L → IsProjRational (p ^ f) (Ap.ρ h) := by
     intro h hh

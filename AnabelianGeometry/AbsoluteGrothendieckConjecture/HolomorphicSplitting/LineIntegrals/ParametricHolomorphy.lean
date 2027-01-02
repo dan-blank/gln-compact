@@ -10,7 +10,7 @@ theorem holomorphic_parametric_integral : Par_Cut := by
   obtain ⟨δ, hδ, hδU⟩ := Metric.isOpen_iff.1 hU z0 hz0
   have hU0 : U ∈ 𝓝 z0 := hU.mem_nhds hz0
   set ρ : ℝ := min δ r / 2 with hρ
-  have hρ0 : 0 < ρ := by have := lt_min hδ hr; positivity
+  have hρ0 : 0 < ρ := by positivity
   have hsub : ∀ z ∈ ball z0 ρ, closedBall z ρ ⊆ ball z0 (min δ r) := by
     intro z hz w hw
     rw [mem_ball] at hz ⊢

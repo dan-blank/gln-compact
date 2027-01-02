@@ -100,12 +100,10 @@ theorem det_mono (A B : Matrix (Fin n) (Fin n) ℂ) (hA : A.PosDef) (hB : B.PosD
   have hdC : (F * A * Fᴴ).det = ((∏ i, hCh.eigenvalues i : ℝ) : ℂ) := by
     rw [hCh.det_eq_prod_eigenvalues]; push_cast; rfl
   have hle : (∏ i, hCh.eigenvalues i) ≤ 1 := Finset.prod_le_one₀ (fun i _ => (hev i).1) fun i _ => (hev i).2
-  have hnn : 0 ≤ (∏ i, hCh.eigenvalues i) := Finset.prod_nonneg fun i _ => (hev i).1
   have hB0 := hB.det_pos
   have hBre : B.det = (B.det.re : ℂ) := by
     apply Complex.ext <;> simp [((Complex.pos_iff.1 hB0).2).symm]
   have hAC : A.det = (F * A * Fᴴ).det * B.det := by
-    have hB1 : B.det * B.det⁻¹ = 1 := mul_inv_cancel₀ hB0.ne'
     rw [det_mul, det_mul, det_conjTranspose]
     have : F.det * star F.det = B.det⁻¹ := by
       rw [← hFd]

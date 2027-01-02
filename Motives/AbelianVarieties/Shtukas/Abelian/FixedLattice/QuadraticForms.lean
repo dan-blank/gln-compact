@@ -82,7 +82,6 @@ theorem exists_neg (s : Gᵀ = G) (d : G.det ≠ 0) (n : ¬ Nonneg G) :
     exact this.trans (mul_le_mul_of_nonneg_left (abs_form_le _ le) (by linarith))
   have p (G : Matrix κ κ ℤ) : 0 ≤ l1 G := by unfold l1; positivity
   have pp := mul_nonneg (p G.adjugate) (p G)
-  have pn : (0 : ℝ) ≤ Fintype.card κ := by positivity
   obtain ⟨K, hK⟩ : ∃ K, K = l1 G.adjugate * l1 G + 2 * Fintype.card κ + 1 := ⟨_, rfl⟩
   obtain ⟨c, r, hc, hr⟩ : ∃ (c : κ → ℤ) (r : κ → ℝ), (fun j => (c j : ℝ)) = K • y + r ∧ ∀ j, |r j| ≤ 1 :=
     ⟨fun j => round (K * y j), fun j => round (K * y j) - K * y j, by ext; simp,

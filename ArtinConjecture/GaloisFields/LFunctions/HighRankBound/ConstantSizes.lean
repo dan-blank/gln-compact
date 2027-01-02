@@ -22,7 +22,6 @@ lemma Q_facts {τ KM0 C' Kk y e₂ : ℝ} {R : ℕ} (hτ : 1 ≤ τ) (hKM0 : 0 �
   have hu1' : 1 ≤ u1 := Real.one_le_rpow hτ (le_max_right _ _)
   have hu2' : 1 ≤ u2 := Real.one_le_rpow hτ (by positivity)
   have hC : τ ^ C' ≤ u1 := Real.rpow_le_rpow_of_exponent_le hτ (le_max_left _ _)
-  have hC0 : 0 ≤ τ ^ C' := by positivity
   have hQ : Q = Qc * (u1 * u2) := by
     show Qc * τ ^ (max C' 0 + 3 * e₂ * y) = _
     rw [Real.rpow_add hτ0]

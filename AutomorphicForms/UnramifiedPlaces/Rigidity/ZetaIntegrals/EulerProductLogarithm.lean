@@ -43,8 +43,6 @@ theorem slit (h0 : e 0 = 1) (he : ∀ j, ‖e j‖ ≤ C ^ j) (hX : C * ‖X‖ 
 
 theorem log_near (h0 : e 0 = 1) (he : ∀ j, ‖e j‖ ≤ C ^ j) (hX : C * ‖X‖ ≤ 1 / 4) :
     ‖log (∑' j, X ^ j * e j) - X * e 1‖ ≤ 3 * (C * ‖X‖) ^ 2 := by
-  have hC : 0 ≤ C := by simpa using (norm_nonneg _).trans (he 1)
-  have u0 : 0 ≤ C * ‖X‖ := by positivity
   have h1 := tail h0 he hX
   have h2 := near h0 he hX
   set z := ∑' j, X ^ j * e j - 1 with hz
@@ -124,7 +122,6 @@ theorem prod {P ι : Type} (Q : P → ℝ) (hQ : ∀ v, 1 ≤ Q v) (hs : ∀ s :
       (summable_of_ne_finset_zero (s := T) fun v hv => if_neg hv).add (((hs 2 one_lt_two).mul_left _).mul_left _)
     have hb : ∀ v, ‖(l σ v s).re - t σ v * Q v ^ (-s)‖ ≤ (if v ∈ T then M v else 0) + 3 * (C ^ 2 * Q v ^ (-(2 : ℝ))) := fun v => by
       have q0 : 0 < Q v := by linarith [hQ v]
-      have : 0 ≤ Q v ^ (-(2 : ℝ)) := Real.rpow_nonneg q0.le _
       simp only [l]
       split_ifs with hv
       · rw [zero_re, zero_sub, norm_neg, norm_mul, Real.norm_eq_abs, Real.norm_of_nonneg (Real.rpow_nonneg q0.le _)]

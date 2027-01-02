@@ -33,7 +33,6 @@ theorem ht_inj (F : FormLaws) (T : TauLaws dg) (H : HtLaws₀ dg C) (u : Matrix 
   have m1 : mu (card ι) ≤ mu (card ι + card κ) := mu_mono (by omega)
   have := length_le_mu S
   have := mul_le_mul_of_nonneg_right H.one_le (mu_nonneg (card ι + card κ))
-  have := length_nonneg₂ S
   rw [abs_le]; constructor <;> nlinarith
 
 section Pair

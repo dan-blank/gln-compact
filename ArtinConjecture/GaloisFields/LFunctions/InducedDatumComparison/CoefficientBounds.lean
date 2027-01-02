@@ -115,7 +115,6 @@ theorem co_bd (Tw : Tower k) (Δ : Dat k) (t t' : Tw.Dat) {N : ℕ} {Cb : ℝ} (
   rw [norm_div, norm_mul, norm_mul, Complex.norm_natCast, Complex.norm_real,
     Real.norm_of_nonneg (by positivity)]
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
-  have hQ : 0 < RamanujanSelberg.q w.1 ^ ((m : ℝ) / 2) := by positivity
   rw [div_le_iff₀ (by positivity)]
   calc ‖Δ w.1 m‖ * ‖ps (t w) m - ps (t' w) m‖ ≤ Cb * RamanujanSelberg.q w.1 ^ ((m : ℝ) / 2) * (2 * N) :=
         mul_le_mul (hΔ w.1 m hm) hps (norm_nonneg _) (by positivity)

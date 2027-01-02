@@ -70,8 +70,6 @@ theorem exists_bump : ∃ d : ℕ, ∀ x ≥ (2 : ℝ), ∀ z₀ : Z, ∃ χ : Z
     convert Cells.lowerSemicontinuous_indicator₂ (α := fun z => χ z * h) (U := Z.pos ⁻¹' Ioo ξ (ξ + ℓ)) (Continuous.lowerSemicontinuous (by fun_prop))
       (fun z => mul_nonneg (mem z).1 p.le) (isOpen_Ioo.preimage (by fun_prop)) using 1
     ext z; simp [constIndicatorProfile, indicator]
-  have m : MeasurableSet {z | Z.pos z ∈ Ioo ξ (ξ + ℓ) ∧ dist (Z.phase z) (Z.phase z₀) < (x ^ 2)⁻¹} :=
-    ((isOpen_Ioo.preimage (by fun_prop)).and (isOpen_lt (by fun_prop) continuous_const)).measurableSet
   have v := vol z₀ (x ^ 2)⁻¹ (by positivity) (by gcongr; nlinarith) (Ioo ξ (ξ + ℓ)) measurableSet_Ioo
   have k := mul_meas_ge_le_integral_of_nonneg (.of_forall o.nonneg) o.profile.integrable (h / 2)
   replace v := ENNReal.toReal_mono (o.profile.integrable.measure_ge_lt_top (half_pos p)).ne (v.trans (measure_mono fun z ⟨a, b⟩ => by

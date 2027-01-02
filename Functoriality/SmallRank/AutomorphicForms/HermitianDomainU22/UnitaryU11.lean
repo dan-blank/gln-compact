@@ -490,7 +490,6 @@ theorem int_of_stable {K : Type} [Field K] [CharZero K] {Λ : Submodule (𝓞 F)
   have : Module.Finite (𝓞 F) Λ := Module.Finite.iff_fg.2 hfg
   have : Module.Finite ℤ Λ := Module.Finite.trans (𝓞 F) Λ
   have : IsNoetherian ℤ Λ := isNoetherian_of_isNoetherianRing_of_finite ℤ Λ
-  have hsub : Λ.subtype.restrictScalars ℤ = (Λ.restrictScalars ℤ).subtype := rfl
   have hPfg : P.FG := by
     have h1 : (P.comap (Λ.subtype.restrictScalars ℤ)).FG := IsNoetherian.noetherian _
     have h2 := h1.map (Λ.subtype.restrictScalars ℤ)
@@ -617,9 +616,7 @@ theorem u_norm {Γ : Subgroup (GL RankFourIndex F)} {Λ : Submodule (𝓞 F) (Ra
     refine Finset.prod_eq_one fun w _ => ?_
     rw [← norm_mul, ← map_mul, hm]; simp
   have p0 : 0 ≤ p := Finset.prod_nonneg fun _ _ => norm_nonneg _
-  have p0' : 0 ≤ p' := Finset.prod_nonneg fun _ _ => norm_nonneg _
   have b1 : 1 ≤ p := by nlinarith
-  have b2 : 1 ≤ p' := by nlinarith
   nlinarith
 
 theorem int_eig {Γ : Subgroup (GL RankFourIndex F)} {Λ : Submodule (𝓞 F) (RankFourIndex → F)} {n : ℕ} (hA : Arith Γ Λ n)
@@ -677,9 +674,6 @@ theorem free_blk {Γ : Subgroup (GL RankFourIndex F)} {Λ : Submodule (𝓞 F) (
   obtain ⟨-, hU⟩ := block_F (hA.uni δ hδ) hc
   have hn10 : (10 : ℝ) ≤ n := by exact_mod_cast hA.ten
   have hn : (n : ℂ) ≠ 0 := by
-    have : n ≠ 0 := by have := hA.ten; omega
-    exact_mod_cast this
-  have hnF : (n : F) ≠ 0 := by
     have : n ≠ 0 := by have := hA.ten; omega
     exact_mod_cast this
   choose l m hl hm e1 e2 e3 e4 using fun w => eig (hU w) (hz w) (h0 w)
@@ -901,16 +895,12 @@ theorem key {Γ : Subgroup (GL RankFourIndex F)} {Λ : Submodule (𝓞 F) (RankF
     rw [e5]
     have h2 := (Complex.re_le_norm _).trans (ht w)
     have h3 : 0 < (rr (z w)).re := by rw [e4.1]; linarith [hz w]
-    have : ε ≤ 1 / 8 := by linarith
     exact mul_pos h3 (by linarith)
   by_cases hm : ∃ w, gw δ z w ≠ 0
   · right
     obtain ⟨-, hU⟩ := block_F (hA.uni δ hδ) hcol
     obtain ⟨w₀, hw₀⟩ := hη δ hδ hcol hm
-    set cw : InfinitePlace F → ℂ := fun w => w.embedding c with hcw
-    have he8 : ε ≤ 1 / 8 := by linarith
     have hlow := y_low (ε := ε) (hU w₀) (hz w₀) (ht w₀) (by linarith)
-    have hκ := norm_nonneg (gw δ z w₀)
     have hY : η / 2 ≤ ‖gz (z w₀) (w₀.embedding (δ.val i1 i1) * w₀.embedding c + w₀.embedding (δ.val i1 i3) * 1)
         (w₀.embedding (δ.val i3 i1) * w₀.embedding c + w₀.embedding (δ.val i3 i3) * 1) / rr (z w₀)‖ := by
       refine le_trans ?_ hlow

@@ -84,7 +84,6 @@ theorem fibreReduction : FibreReduction := by
   · refine (CurveReduction.logSum_torsion CurveA.gamLowerLaw C.E t).trans ?_
     have hz : ∀ v, C.E.z v = z v := C.lab
     simp only [hz, C.H_eq, rr, curveMargin]
-    have kr : (0 : ℝ) ≤ k * R := by positivity
     have L : 0 ≤ Real.log (2 * H * (k * R)) := by exact_mod_cast Real.log_natCast_nonneg (2 * H * (k * R))
     have : 90 * (k * R : ℝ) ^ 2 * Real.log (2 * H * (k * R)) ≤ 2000 * (k * R : ℝ) ^ 2 * Real.log (2 * H * (k * R)) :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by norm_num) (sq_nonneg _)) L

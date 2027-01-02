@@ -230,8 +230,7 @@ theorem span_integral_fixed_translates_eq_top (TD : CyclotomicTiltData p Cb) (H 
     have key : ∀ y : S, a.1 • (y : Cb) = b.1 • (y : Cb) := fun y => DFunLike.congr_fun hab y
     by_cases hx1 : ‖x‖ ≤ 1
     · exact hab2 (key ⟨x, hx, hx1⟩)
-    · have hx0 : x ≠ 0 := by rintro rfl; simp at hx1
-      have hxi : x⁻¹ ∈ S := ⟨fun σ hσ => by rw [smul_inv'', hx σ hσ], by
+    · have hxi : x⁻¹ ∈ S := ⟨fun σ hσ => by rw [smul_inv'', hx σ hσ], by
         rw [norm_inv]; exact inv_le_one_of_one_le₀ (le_of_lt (not_le.1 hx1))⟩
       have := key ⟨x⁻¹, hxi⟩
       simp only [smul_inv''] at this
@@ -340,8 +339,6 @@ theorem le_norm_det_traceGramMatrix_frobenius_root (Q : Finset (baseGaloisGroup 
   refine ⟨N, fun i => ⟨fun σ hσ => by rw [smul_iterateFrobeniusEquiv_symm₂, (he i).1 σ hσ], ?_⟩, ?_⟩
   · by_contra h
     push_neg at h
-    have h2 := pow_le_pow_left₀ zero_le_one h.le (p ^ N)
-    rw [one_pow, norm_iterateFrobeniusEquiv_symm_pow] at h2
     have := (he i).2
     have hpn : 0 < p ^ N := pow_pos (Fact.out : p.Prime).pos N
     have h3 : (1 : ℝ) < ‖ψ (e i)‖ ^ (p ^ N) := one_lt_pow₀ h hpn.ne'

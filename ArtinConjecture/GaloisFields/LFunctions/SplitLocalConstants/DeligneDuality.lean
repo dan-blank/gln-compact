@@ -70,9 +70,6 @@ theorem isEps_eD₂ (hD : DeligneEpsilonExistsUnique₂) (hR : T.Rec) (hT : T.Tr
     field_simp
     ring
   ind x y ψ ψ' dx dy n θ θ' hl g hψ m m' h h' := by
-    have gy : GoodPsi y ψ' := by
-      obtain ⟨ψ'', k1, k2⟩ := hT x y hl ψ g
-      rwa [show ψ' = ψ'' from DFunLike.ext _ _ fun b => (hψ b).trans (k2 b).symm]
     have hψi : ∀ b, ψ'⁻¹ b = ψ⁻¹ (x.tr y b) := fun b => by
       rw [AddChar.inv_apply', AddChar.inv_apply', hψ]
     have com : ∀ {θ : G → ℂ}, IsCh y.k y.P n θ → induceCharacter x.W y.W (dn y θ) = dn x (induceCharacter x.W y.W θ) := by

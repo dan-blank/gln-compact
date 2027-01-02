@@ -125,7 +125,6 @@ theorem ArtinGalois.PW.secondPartOfFirstPart_holds : ArtinGalois.PW.SecondPartOf
       rw [hP', hQdef]
       have hc1 : (base T).cond π ≤ T' ^ E' := hρ1.2.trans hEE2
       have hc2 : (base T).cond π' ≤ T' ^ E' := hρ2.2.trans hEE2
-      have h0 := cond_nonneg T π
       have h0' := cond_nonneg T π'
       apply mul_le_mul (mul_le_mul hc1 hc2 h0' (by linarith)) hnw (by positivity) (by positivity)
     have hQy : Q ^ y ≤ (T' ^ P) ^ y := Real.rpow_le_rpow hQ0 hQ hy0

@@ -325,7 +325,6 @@ lemma char_mul_conj_eq_cyclotomic_pow {s : G} (hs : s ∈ Gal (kp (Lp ⊔ L))) (
 lemma surj (i : Fin n) : ∃ g ∈ Gal (Lp ⊔ L), ActsOnRootsOfUnityByPow N g ((u : ZMod N) ^ i.val) := by
   have sw := b.sw
   have par := sw.par
-  have hN := one_lt par
   have lL : Gal (Lp ⊔ L) ≤ Gal L := Gal_anti le_sup_right
   have fdL : FiniteDimensional ℚ L := inferInstance
   obtain ⟨P₀, h₀, -⟩ := sw.two0

@@ -53,7 +53,6 @@ include e in
 private theorem le_of (p q : PuncturedLine a) (h : lx q.1 ≤ lx p.1) :
     (rk e' (lineToConf a q) none).1 ≤ (rk e' (lineToConf a p) none).1 := by
   by_contra H
-  have h0 := (rk e' (lineToConf a q) none).2
   have h1 := lt_iff hRk e e' a p ((rk e a).symm ⟨(rk e' (lineToConf a p) none).1, by omega⟩)
   have h2 := lt_iff hRk e e' a q ((rk e a).symm ⟨(rk e' (lineToConf a p) none).1, by omega⟩)
   rw [Equiv.apply_symm_apply] at h1 h2

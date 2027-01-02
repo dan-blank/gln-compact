@@ -77,7 +77,6 @@ theorem galoisRepAtSplitPlaces_of_conjSelfDualOfFrobeniusPoly (hSoft : StSoft) (
   obtain ⟨s₀, hs₀⟩ := hd.ne
   obtain ⟨p₀, hp₀, hp₀s⟩ := ex_prime s₀
   set Rp := (finite_over (k := k) p₀ hp₀).toFinset
-  have hRp : ∀ w, w ∉ Rp → (p₀ : 𝓞 k) ∉ w.asIdeal := fun w hw h => hw (by simpa [Rp] using h)
   have step : ∀ w (ψ : Spl B N w) H, SplitE E₀ w → HasHeckePolynomialAt C (tr1 _) π ψ H →
       ∃ (K : Subgroup (UnitarySimilitudeGroupType B C)) (P : Submodule ℂ (UnitarySimilitudeGroupType B C → ℂ)) (r : Rep N (Ol l)), T.sm K ∧ GoodAt E₀ K ψ ∧
         Nonempty (Model T E₀ K ψ) ∧ ConstU P ∧ IsExt π P ∧ P ⊓ subgroupFixedVectors K (rt _) ≠ ⊥ ∧ TwistedRepLocalProperties T E₀ ι K P r := by
@@ -114,7 +113,6 @@ theorem galoisRepAtSplitPlaces_of_conjSelfDualOfFrobeniusPoly (hSoft : StSoft) (
   refine hCsd k E₀ N l ι r hb gr₀.1 gr₀.2.1 ⟨Rs ∪ Rp, fun w hw hs => ?_⟩
   simp only [Finset.mem_union, not_or] at hw
   obtain ⟨ψ, H, hH⟩ := hRs w hw.1 hs
-  have hp := hRp w hw.2
   obtain ⟨ψ', hH'⟩ := hDual k E₀ B N C S π hy hc hmo hgen w ψ H hs hH
   exact ⟨H, fun v hl => (main w v ψ H hs hH).1 hl,
     fun v hl => (main _ v ψ' _ (splitE_c hb.iq hs) hH').1 hl⟩

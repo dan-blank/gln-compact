@@ -40,7 +40,6 @@ theorem main : NumberFieldPlaces.St_q1 → TwistsAndConjugates.UniformiserAndDet
       simp only [Equiv.apply_symm_apply, h0, norm_zero] at h2
       have h3 : 0 < ‖g.val (oo n) B‖ ^ 2 * q v ^ (-θ * (((ix n).symm B).card : ℤ)) :=
         mul_pos (pow_pos (norm_pos_iff.2 hB) 2) (zpow_pos hQ _)
-      have h4 : (0 : ℝ) ^ 2 * q v ^ (-θ * (I.card : ℤ)) = 0 := by simp
       linarith
     have h5 : (g.val * (g⁻¹).val) (oo n) (oo n) = 1 := by rw [Units.mul_inv]; simp
     rw [Matrix.mul_apply] at h5
@@ -87,7 +86,6 @@ theorem main : NumberFieldPlaces.St_q1 → TwistsAndConjugates.UniformiserAndDet
     have hz : ‖a.2.1.val‖ = ‖g.val (oo n) (ix n I)‖ := by rw [← e0, h00]
     have h2 := hrow {α.1.1, α.1.2}
     rw [e1, norm_mul, hz] at h2
-    have hpos : 0 < ‖g.val (oo n) (ix n I)‖ := norm_pos_iff.2 hne
     have h3 : ‖x α‖ ^ 2 = ‖g.val (oo n) (ix n (({α.1.1, α.1.2} : Finset (Fin n)) ∆ I))‖ ^ 2 *
         (q v ^ (θ * (((({α.1.1, α.1.2} : Finset (Fin n)) ∩ I).card : ℤ)))) ^ 2 / ‖g.val (oo n) (ix n I)‖ ^ 2 := by
       rw [eq_div_iff (by positivity), ← mul_pow, ← mul_pow, mul_comm, h2]

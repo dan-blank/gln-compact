@@ -24,8 +24,6 @@ lemma rad (σ : ℝ) (N : ℕ) (h0 : 0 < σ) (hN : σ < N) :
     have := integrableOn_Ioi_rpow_of_lt (a := σ - 1 - N) (by linarith) (zero_lt_one)
     refine this.mono' hm.aestronglyMeasurable ((ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall fun r hr => ?_))
     have hr0 : 0 < r := lt_trans zero_lt_one hr
-    have hp : 0 ≤ r ^ (σ - 1) := Real.rpow_nonneg hr0.le _
-    have hq : 0 < r ^ N := pow_pos hr0 N
     rw [key r hr0, Real.norm_of_nonneg (by positivity), Real.rpow_sub hr0 (σ - 1), Real.rpow_natCast]
     gcongr; linarith
   have h3 : IntegrableOn (fun r : ℝ => r ^ σ / (1 + r ^ N) / r) (Ioi 0) := by

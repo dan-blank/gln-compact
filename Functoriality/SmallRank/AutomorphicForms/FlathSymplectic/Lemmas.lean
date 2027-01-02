@@ -75,7 +75,6 @@ theorem hom_co {A : URep G} {E : URep H} {ι : G →* H} (h : BoundedIntertwiner
   obtain ⟨T, hT, T0⟩ := (Submodule.ne_bot_iff _).1 h
   obtain ⟨c, -, hc⟩ := hom_inner hT hT
   obtain ⟨u, hu⟩ := DFunLike.ne_iff.1 T0
-  have u0 : u ≠ 0 := fun e => hu (by simp [e])
   have e := hc u u
   rw [inner_self_eq_norm_sq_to_K, inner_self_eq_norm_sq_to_K] at e
   have p : (‖T u‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.2 hu

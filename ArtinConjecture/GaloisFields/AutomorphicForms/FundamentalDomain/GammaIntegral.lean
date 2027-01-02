@@ -12,7 +12,6 @@ theorem gam_pt (M : ℕ) {t c : ℝ} (ht : (M : ℝ) < t) (hc : 0 < c) : ∃ K�
   set k := Fintype.card X.Φ
   set n₀ := ⌈t - M⌉₊
   set b₀ : ℝ := N.factorial * 2 ^ N
-  have hb₀ : 0 ≤ b₀ := by positivity
   refine ⟨((1 + k * N * N) * b₀ ^ (k + 1)) ^ M * (b₀ ^ k) ^ n₀ * Real.exp (c / 2), by positivity,
     M * (1 + N * (k + 1)) + N * k * n₀, fun x hx => ?_⟩
   have hD := ArtinGaloisProofs.z6quo.coneDeterminant_pos_of_mem X hx

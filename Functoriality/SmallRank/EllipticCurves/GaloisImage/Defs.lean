@@ -1095,10 +1095,6 @@ theorem auxiliaryChoices_nondihedral (hY : T.TwistedModularCurvePoint) (hX : T.T
         subst h
         show Cl l F W (if (l' : Zb) ∈ P then E₁ else W) r₁ P
         rw [if_neg hl'₂]; exact c₂)
-  have hdec : ∀ p ∈ insert l' (insert l B₀), p.Prime → SplC p E₀ := fun p hp pp => by
-    rcases Finset.mem_insert.1 hp with h | h
-    · rw [h]; exact sE'
-    · exact (hB₁ p h pp).2.2.1
   refine pre hX hB h2 (by omega) (by omega) (by omega) hk ok hTR t real ⟨d, δ, f.d7, e1, e2⟩ fE f.qd
     (fun c hc h => f.cx c hc (Gal_anti le_sup_right h)) c m hFF hF' oA hY' i1 i2 ?_ ?_ ⟨B, ?_⟩
     (fun P a b => ?_) (fun P a b => ?_) slF slE sF' sE' sM' (P₂ := P₂) (by simp)
@@ -1297,7 +1293,6 @@ theorem monomial_base_change : ∀ (l : ℕ) [Fact l.Prime] (F M F' : Fld) (θ :
   intro l _ F M F' θ hQ hF hd ⟨s, hsF, hsM⟩
   have gF : Gal F' ≤ Gal F := Gal_anti hF
   have hle : Gal (F' ⊔ M) ≤ Gal M := Gal_anti le_sup_right
-  have hle' : Gal (F' ⊔ M) ≤ Gal F' := Gal_anti le_sup_left
   have nm : ∀ {g}, g ∈ Gal F' → g ∉ Gal (F' ⊔ M) → g ∉ Gal M := fun hg hn hm => hn (mem_Gal_sup.2 ⟨hg, hm⟩)
   have := hQ.fd
   have sM : s ∉ Gal (F' ⊔ M) := fun h => hsM (hle h)

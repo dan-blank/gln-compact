@@ -62,7 +62,6 @@ lemma core (y : ι → X) (w : α → ι → ℝ) (l : Filter α)
     filter_upwards [hc1.norm.eventually_lt_const (lt_add_one _)] with σ h
     rw [L_one, Complex.norm_real] at h
     exact lt_of_le_of_lt (Real.le_norm_self _) h
-  have hC : 0 < ‖c1‖ + 1 := by positivity
   apply cauchy_map_iff_exists_tendsto.mp
   rw [Metric.cauchy_iff]
   refine ⟨inferInstance, fun ε hε => ?_⟩

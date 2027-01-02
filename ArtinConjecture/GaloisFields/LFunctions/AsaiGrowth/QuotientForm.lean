@@ -29,7 +29,6 @@ theorem exists_quotient_growth_bounds {π : Cusp L (Fin (n + 1))} (zc : Cen π.1
           ∀ s : ℂ, ‖M s‖ ≤ C' * Real.exp (C' * ‖s‖) := by
   have hG := globPg
   have hC : Cmp := CMBaseChange.cmp
-  have hJ : Conj := CMBaseChange.conj
   have hL : AsaiUnramifiedLocalIntegral := CMBaseChange.locU CMBaseChange.lit
   have hB : AsaiLocalIntegralAnyPlace := CMBaseChange.asaiLocalIntegralAnyPlace_holds CMBaseChange.cmp
   have hA := archimedeanMellinExpBound_of_cmp CMBaseChange.cmp
@@ -162,7 +161,6 @@ theorem exists_quotient_growth_bounds {π : Cusp L (Fin (n + 1))} (zc : Cen π.1
         _ ≤ C1 * (1 + ‖s‖) := mul_le_mul_of_nonneg_right (le_trans (le_max_left _ _) (le_max_left _ _)) (by linarith)
         _ ≤ C1 * (1 + ‖s‖) ^ C1 := mul_le_mul_of_nonneg_left (Real.self_le_rpow_of_one_le h1s hC1) (by linarith)
     · have hI := hCA s
-      have hK0 : 0 ≤ K₀ := by positivity
       have hEs : Real.exp ‖s‖ ≤ Real.exp (C1 * ‖s‖) :=
         Real.exp_le_exp.2 (le_mul_of_one_le_left (norm_nonneg _) hC1)
       have hK1 : K₀ * max CA' 0 ≤ C1 := le_trans (by linarith) (le_max_right _ _)

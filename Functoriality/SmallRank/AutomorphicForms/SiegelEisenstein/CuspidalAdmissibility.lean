@@ -132,8 +132,6 @@ theorem near_inj (V : Submodule ℂ (X → ℂ)) [FiniteDimensional ℂ V] : ∃
   have : FiniteDimensional ℂ (Submodule.span ℂ (Set.range fun F : V => F.1)) := by rw [e]; infer_instance
   obtain ⟨m, t, c, h⟩ := E4.exists_lagrange_dual_expansion (fun F : V => F.1)
   let L : Fin m → (X → ℂ) → ℂ := fun j f => (c j).sum fun x a => a * f x
-  have Lsub : ∀ j f f', L j (f - f') = L j f - L j f' := fun j f f' => by
-    simp only [L, Finsupp.sum, Pi.sub_apply, mul_sub, Finset.sum_sub_distrib]
   have Lsum : ∀ i (s : Finset (Fin m)) (a : Fin m → ℂ) (f : Fin m → X → ℂ), L i (∑ j ∈ s, a j • f j) = ∑ j ∈ s, a j * L i (f j) := fun i s a f => by
     simp only [L, Finsupp.sum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
     rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun j _ => by ring

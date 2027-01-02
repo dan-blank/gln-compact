@@ -49,7 +49,7 @@ theorem IsSection.comap (h : IsSection S g a) (f : Map Y X) [f.Linear] : IsSecti
 theorem Ratio.mono (h : Ratio x a r p) (l : x ≤ y) : Ratio y a r p := fun v m => h v (l.trans m)
 
 theorem Ratio.mem_iff (h : Ratio x a r p) (n : p ∉ x.ideal) : r ∈ x.ideal ↔ ∀ v : X.Coords k, x ≤ v.pt → v.eval p ≠ 0 → a v = 0 :=
-  mem_iff_eval.trans (forall₂_congr fun v l => by have := n; rw [← h v l, mul_eq_zero, or_iff_not_imp_right])
+  mem_iff_eval.trans (forall₂_congr fun v l => by rw [← h v l, mul_eq_zero, or_iff_not_imp_right])
 
 theorem Ratio.proj (e : Ratio x a r p) (hom : Homogeneous (Ici x) g a) (h) : Ratio x a (X.O.proj (h + g) r) (X.O.proj h p) := fun v l => by
   obtain ⟨_, _⟩ := exists_linearOrder X.G

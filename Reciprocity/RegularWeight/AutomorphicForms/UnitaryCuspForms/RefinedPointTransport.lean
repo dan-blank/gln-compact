@@ -119,7 +119,6 @@ theorem weights_eventually_regular (hS : T.SidonMultisetUnique) {N : ℕ} (s : F
   have h0 : (0 : ℤ) ≤ M' := by positivity
   have a1 := neg_abs_le (κ j)
   have a2 := le_abs_self (κ i)
-  have hs0 : (0 : ℤ) ≤ ∑ t, |κ t| := Finset.sum_nonneg fun t _ => abs_nonneg _
   have hm := mul_le_mul_of_nonneg_left hsij h0
   show κ i + (M' : ℤ) * s i < κ j + M' * s j
   linarith
@@ -282,7 +281,6 @@ theorem mem_hecke_of_central (hIK : I ≤ K) {z : MonoidAlgebra ℚ G} (hz : z �
   refine hecke_of fun k hk => ?_
   set n : ℚ := (Fintype.card (K ⧸ I.subgroupOf K) : ℚ)
   have hn : n ≠ 0 := by
-    have : 0 < Fintype.card (K ⧸ I.subgroupOf K) := Fintype.card_pos
     simp only [n]; positivity
   have e : n • (gk k * z) = gk k * (z * eAvg I K - eAvg I K * z) + (gk k * eAvg I K) * z -
       gk k * (z * eAvg I K - n • z) := by

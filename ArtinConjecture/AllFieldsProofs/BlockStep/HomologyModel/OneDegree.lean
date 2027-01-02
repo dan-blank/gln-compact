@@ -56,10 +56,6 @@ theorem refine_degree (d0 : Y0 →ₗ[R] Y1) (d1 : Y1 →ₗ[R] Y2) (hdd : ∀ v
   have rdQ' : ∀ w, d1 (Q w) = t'' (s'' (d1 w)) + EC w := fun w => by simpa using congrArg (fun g => g w) rdQ
   have rdP' : ∀ w, d1 (P w) = h' • d1 w := fun w => by simpa using congrArg (fun g => g w) rdP
   have rQd' : ∀ w, Q (d0 w) = h'' • d0 w := fun w => by simpa using congrArg (fun g => g w) rQd
-  have hEBd : ∀ w, d1 (EB w) = 0 := by
-    intro w; rw [hEB]; simp only [LinearMap.sub_apply, LinearMap.comp_apply, map_sub, rdP', hdd, smul_zero, sub_zero]
-  have hECd : ∀ w, EC (d0 w) = 0 := by
-    intro w; rw [hEC]; simp only [LinearMap.sub_apply, LinearMap.comp_apply, rQd', map_smul, hdd, smul_zero, map_zero, sub_zero]
   clear_value P Q
   set G := s ∘ₗ d0 ∘ₗ t' with hG
   set H := s'' ∘ₗ d1 ∘ₗ t with hH

@@ -33,7 +33,6 @@ theorem meanCutExchange : MeanValueTheory.MeanIntegralExchangeReduction := by
     refine (((hK i).2 l hl f hf).2 x hx 1 zero_le_one hs1).trans ?_
     rw [Real.rpow_one]
     have hn : 0 ≤ W.integralLpNorm 2 f := compactNorm_nonneg W 2 f
-    have hl0 : 0 ≤ l := by linarith
     refine mul_le_mul ?_ ?_ (Real.exp_pos _).le (by positivity)
     · gcongr; exact le_abs_self K
     · refine Real.exp_le_exp.2 (div_le_div_of_nonneg_right ?_ (by norm_num))

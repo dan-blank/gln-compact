@@ -14,7 +14,6 @@ variable {G : Given} {C : Choices G} {P : Type} [Divisors P] {d : ℕ} [NeZero d
 set_option maxHeartbeats 800000 in
 theorem thick_on_majorant_of_soft {Y : X.Over} {R : Type} [Ring R] [Algebra ℚ R] [RamanujanBound.BigLength R] {H} {h : Deg H} {E : (Y.all.axes H).Mod R} (am : IsAmple (Y.all.rich H) h) (le : majorant ≤ h.1)
     (soft : Spare.IsSoft h E) : Scales.IsThickOnMajorant E := by
-  have pos : 0 ≤ h.1 := fun p => (Grand.Limit.majorant_pos p).le.trans (le p)
   obtain ⟨c, top, -⟩ := (Exact.direction H).2
   obtain ⟨⟨A, a⟩, B, b⟩ := And.intro (IsConvex.exists_size top) (IsConvex.exists_size H.2)
   have := a.nonneg; have := b.nonneg; have := cost_twist_constant_pos d 1

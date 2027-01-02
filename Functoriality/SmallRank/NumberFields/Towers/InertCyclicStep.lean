@@ -296,7 +296,6 @@ theorem tch (ι : Ql l ≃+* ℂ) [NumberField K] (st : Step m K M) {ϑ : G → 
   obtain ⟨φ₁, hφ₁⟩ := WeilDeligneTheory.ex_frob M P
   obtain ⟨Ξ, hΞ, hk⟩ := st_xi st
   have φK : φ ∈ Gal K := (WeilDeligneTheory.frob_loc hφ).2
-  have φD : φ ∈ Dec P := (WeilDeligneTheory.frob_loc hφ).1
   have A := fun {g : G} (hg : g ∈ Dec P) => act hP st hD sP hτ hφ hu hg
   have iK : ∀ {g}, g ∈ Ine P → g ∈ Gal M := fun h => hu (Subgroup.mem_inf.2 ⟨h, hD (Ine_le_Dec _ h)⟩)
   have phN : φ ∉ Gal M := fun c => by
@@ -831,7 +830,6 @@ theorem hi.seedIn : hi.SeedIn := by
       intro g hg
       rw [hs.th2 cm pol hx hxM r0 g hg]
       congr 1
-      have : 1 ≤ m := hm.one_lt.le
       omega
   let wv : (Qb →+* Ql l) → ℤ := fun j => if h : ∃ Q : Ideal Zb, PadicHodge.Ind j Q then (a h.choose : ℤ) else 0
   have wv_eq : ∀ j Q, PadicHodge.Ind j Q → wv j = a Q := fun j Q h => by

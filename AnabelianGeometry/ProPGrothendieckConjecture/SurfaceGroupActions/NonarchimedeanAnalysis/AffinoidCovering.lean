@@ -79,7 +79,6 @@ private lemma cov_main {G : Set C → Prop} (hG : GluesAlongCircles G) (T R : Fi
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   intro a c hc hn hCY
-  have hc' : 0 < ‖c‖ := norm_pos_iff.2 hc
   obtain ⟨t0, ht0⟩ := hne a c hc
   have hCi : G (DiscLessResidueDiscs a c T) := by
     obtain ⟨W, hWs, hWG, hWt⟩ := hW t0 (hCY ht0)

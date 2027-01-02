@@ -21,7 +21,6 @@ theorem edgeDivisor_summands (C : Cut n) (h : b + 2 * D.b ≤ C.k) : ∀ᶠ S in
     z.comap (C.constituentSubMap O _) = (blk D b).locus (𝔜.pt (a + C.c) C.k) S ∧ z.comap (C.other O _) = Cond.locus {} (𝔜.pt (a + C.c') C.k') S := by
   have l : C.c + C.k ≤ n := by have := C.sum; unfold Cut.c; cases C.first <;> simp <;> omega
   have l' : C.c' + C.k' ≤ n := by have := C.sum; unfold Cut.c'; cases C.first <;> simp <;> omega
-  have hN : D.N = 2 * D.b + 1 := rfl
   filter_upwards [(𝔜.base a n).eventually_isUnobstructed, (𝔜.base a n).summand_locus l, (𝔜.base a n).summand_locus l',
     (𝔜.akin a n C.c C.k l).locus_eq ((𝔜.base a n).summand l) (𝔜.base (a + C.c) C.k),
     (𝔜.akin a n C.c' C.k' l').locus_eq ((𝔜.base a n).summand l') (𝔜.base (a + C.c') C.k')] with S U s₁ s₂ e₁ e₂
@@ -52,7 +51,6 @@ theorem edgeDivisor_summands (C : Cut n) (h : b + 2 * D.b ≤ C.k) : ∀ᶠ S in
     · refine ArtinAllFieldsProofs.DualNumberChain.locus_congr S _ (fun v i hi => ?_) (fun j hj => ?_) rfl rfl Iff.rfl
       · obtain ⟨k₁, k₂, first, sum⟩ := C
         simp only [Cond.shift, edgeDivisor, RankInduction₂.blk]
-        have hN : D.N = 2 * D.b + 1 := rfl
         cases first <;> simp [Cut.c, Cut.c'] at hi h ⊢ <;>
           exact if_neg fun m => by have := m.2; (first | (simp_all; done) | measurability | linarith | (push_cast; ring1) | (field_simp; done) | (field_simp; ring1) | (simp; ring1) | (norm_cast; done) | (congr 2; done) | (congr!; done) | (ext; rfl) | (funext; simp; done) | (dsimp only; rfl) | cat_disch | tauto | grind | aesop | with_unfolding_all rfl)
       · obtain ⟨k₁, k₂, first, sum⟩ := C

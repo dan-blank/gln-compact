@@ -40,8 +40,6 @@ theorem adelicOuterInvolution_mem_unipotentRadical_iff (c : Fin n) (hc : ∃ b, 
     (u ∈ (adelicUnipotentRadical K _ fun a => if a ≤ c then 1 else 0) ↔ adelicOuterInvolution u ∈ adelicUnipotentRadical K _ fun a => if a ≤ c' then 1 else 0) ∧
     (u ∈ (adelicUnipotentRadical K _ fun a => if a ≤ c' then 1 else 0) ↔ adelicOuterInvolution u ∈ adelicUnipotentRadical K _ fun a => if a ≤ c then 1 else 0) := by
   obtain ⟨b, hb⟩ := hc
-  have hb' : (c : ℕ) < b := hb
-  have := b.2
   let c' : Fin n := ⟨n - 2 - c, by omega⟩
   have k : ∀ c c' : Fin n, (c : ℕ) + c' + 2 = n → ∀ u : GA K (Fin n),
       u ∈ adelicUnipotentRadical K _ (fun a => if a ≤ c then 1 else 0) →

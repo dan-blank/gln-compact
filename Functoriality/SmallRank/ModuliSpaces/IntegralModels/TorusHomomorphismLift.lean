@@ -723,10 +723,9 @@ theorem frame_eq (D D' : PhiDat c ε o a y Z x) (θ : Hom D.p.X D'.p.X) (Dθ : D
   have htan' : _root_.UnitaryShimuraModels.IsTangentBaseChange D.χ (o.d a) D'.e₁ D'.g (o.f a) D'.bs := by rw [hχ]; exact D'.htan
   have h1 := congrArg Subtype.val (D.hD (DualNumber ℂ) _root_.UnitaryShimuraModels.dualNumberIdeal _root_.UnitaryShimuraModels.dualNumberIdeal_mul_self epA (D.bs' r))
   have h2 := congrArg Subtype.val (hD (DualNumber ℂ) _root_.UnitaryShimuraModels.dualNumberIdeal _root_.UnitaryShimuraModels.dualNumberIdeal_mul_self epA (D.bs' r))
-  have h3 := congrArg Subtype.val (D'.hD (DualNumber ℂ) _root_.UnitaryShimuraModels.dualNumberIdeal _root_.UnitaryShimuraModels.dualNumberIdeal_mul_self epA (Dθ (D.bs' r)))
   have h4 := congrArg Subtype.val (D'.hD (DualNumber ℂ) _root_.UnitaryShimuraModels.dualNumberIdeal _root_.UnitaryShimuraModels.dualNumberIdeal_mul_self epA (D'.bs' r))
   rw [_root_.UnitaryShimuraModels.AbS.Hom.app_val, D.hb] at h1
-  rw [_root_.UnitaryShimuraModels.AbS.Hom.app_val] at h2 h3
+  rw [_root_.UnitaryShimuraModels.AbS.Hom.app_val] at h2
   rw [_root_.UnitaryShimuraModels.AbS.Hom.app_val, D'.hb] at h4
   have t1 := D.htan (DualNumber ℂ) _root_.UnitaryShimuraModels.dualNumberIdeal _root_.UnitaryShimuraModels.dualNumberIdeal_mul_self epA r
   have t2 := htan' (DualNumber ℂ) _root_.UnitaryShimuraModels.dualNumberIdeal _root_.UnitaryShimuraModels.dualNumberIdeal_mul_self epA r
@@ -1473,8 +1472,6 @@ theorem same_gam (ui : UnIff) (us : UniformisationSurjective₄) (rc : MiddleDeg
   have hm : (c.eG (δ * δ₀⁻¹)).1 = (c.eG δ).1 * ((c.eG δ₀).1)⁻¹ := by simp [map_mul, map_inv]
   have key : x.1 = rationalToAdelicGL₆ (γ₀⁻¹ * γ) * x.1 * (c.eG (δ * δ₀⁻¹)).1 := by
     rw [hg, hm]
-    have a1 : rationalToAdelicGL₆ γ * x.1 = x.1 * ((c.eG δ).1)⁻¹ := by
-      rw [eq_mul_inv_iff_mul_eq]; exact hx.symm
     have a2 : (rationalToAdelicGL₆ γ₀)⁻¹ * x.1 = x.1 * (c.eG δ₀).1 := by
       rw [inv_mul_eq_iff_eq_mul, ← mul_assoc]; exact hx₀
     calc x.1 = (rationalToAdelicGL₆ γ₀)⁻¹ * x.1 * (c.eG δ₀).1⁻¹ := by rw [a2, mul_assoc, mul_inv_cancel, mul_one]

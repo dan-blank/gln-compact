@@ -181,7 +181,7 @@ theorem norm_lt_one_of_nilpotent_on_cohomology (hD : T.TwDep) {R : ℕ → Type}
   have hle := eig_le l _ _ (‖(ϖ : Ql l)‖ ^ K) (by positivity) (fun k m => by
     rw [Matrix.of_apply, norm_mul, norm_pow]; exact mul_le_of_le_one_left (by positivity) (norm_le_one _)) hdet0
   rw [norm_mul, norm_pow, norm_pow, hnl, hK, pow_succ, pow_mul] at hle
-  have hpos : 0 < (‖(ϖ : Ql l)‖ ^ v) ^ c := by have := norm_pos_iff.2 hϖ0; positivity
+  have hpos : 0 < (‖(ϖ : Ql l)‖ ^ v) ^ c := by positivity
   have h2 : ‖ζ b‖ ^ e ≤ ‖(ϖ : Ql l)‖ := le_of_mul_le_mul_left hle hpos
   by_contra h3
   rw [not_lt] at h3
@@ -218,7 +218,6 @@ theorem exists_invariant_esymm₂ {A : Type} [CommRing A] (J : Ideal A) (n : ℕ
 omit [Rank] in
 theorem exG_anti {V : Type} {m : ℕ} (v : V × Bool) : StrictAnti (exG (Sum.inl () : IxG V m) v) := by
   intro a b hab
-  have : a.val < b.val := hab
   simp only [exG]
   split_ifs <;> omega
 

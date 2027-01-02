@@ -71,7 +71,6 @@ theorem dist_le (hM : M.mass = 1) (hκ : κ ≠ 0) (hθ : |θ| ≤ 1) {ϱ : ℝ�
   have h₃ : dist ((κ • n).clip R) (κ • n) = κ * dist n (n.clip ϱ) := by
     rw [hR, Fil.smul_clip hκ, HCone.dist_smul, dist_comm]
   have h₄ := dist_triangle4 c.z (((κ • n).addConst θ).clip R) ((κ • n).clip R) (κ • n)
-  have hκ' : (0 : ℝ) < κ := by positivity
   calc dist (κ⁻¹ • c.z) n = dist (κ⁻¹ • c.z) (κ⁻¹ • κ • n) := by rw [← mul_smul, inv_mul_cancel₀ hκ, one_smul]
     _ = dist c.z (κ • n) / κ := by rw [HCone.dist_smul, NNReal.coe_inv, inv_mul_eq_div]
     _ ≤ (κ * dist n (n.clip ϱ) + 2) / κ := by gcongr; linarith

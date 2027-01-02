@@ -697,7 +697,6 @@ theorem bound {a : ℕ} (L : Fld) [FiniteDimensional ℚ L] (μ : HodgeTateWeigh
     simp only [← absSum] at e
     have hz := (z t).isLt
     have h0 : (0 : ℤ) ≤ (kY t : ℤ) - (z t : ℕ) := by omega
-    have h0' : ((z t : ℕ) : ℤ) ≤ kY t := by omega
     calc _ ≤ |((kY t : ℤ) - (z t : ℕ)) * an t (j₁.comp (g₁ : Qb →+* Qb))| +
           |((z t : ℕ) : ℤ) * bn t (j₁.comp (g₁ : Qb →+* Qb))| := abs_add_le _ _
       _ = ((kY t : ℤ) - (z t : ℕ)) * |an t (j₁.comp (g₁ : Qb →+* Qb))| +
@@ -747,7 +746,7 @@ theorem oddWeightedPartialSum_nonneg (S : ℕ → Set ℕ) (hS : ∀ n, (S n).In
 
 theorem oddWeightedPartialSum_monotone (S : ℕ → Set ℕ) (hS : ∀ n, (S n).Infinite) (k : ℕ → ℕ) (R : ℤ) :
     Monotone (oddWeightedPartialSum S hS k R) :=
-  monotone_nat_of_le_succ fun n => by rw [oddWeightedPartialSum_succ]; have := oddWeightedPartialSum_nonneg S hS k R n; nlinarith
+  monotone_nat_of_le_succ fun n => by rw [oddWeightedPartialSum_succ]; nlinarith
 
 theorem select {s : ℕ} (S : Fin s → Set ℕ) (hS : ∀ t, (S t).Infinite) (ks : Fin s → ℕ) (hk : ∀ t, 1 ≤ ks t)
     (R : ℤ) (hR : 0 ≤ R) :

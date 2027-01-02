@@ -65,7 +65,6 @@ theorem norm_pow_totient_le_of_mem_cyclotomicLayer (m : ℕ) (hm : 1 ≤ m) (ζ 
     (z : ℂ_[p]) (hz : z ∈ AbsoluteGrothendieck.PadicGaloisTowers.CyclotomicTower₂.cyclotomicLayer p ζ) (hz1 : ‖z‖ < 1) :
     ‖z‖ ^ Nat.totient (p ^ m) ≤ (p : ℝ)⁻¹ := by
   have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  have hp0 : (0 : ℝ) < p := by linarith
   have htot : 0 < Nat.totient (p ^ m) := Nat.totient_pos.2 (pow_pos (Fact.out : p.Prime).pos _)
   by_cases hz0 : z = 0
   · rw [hz0, norm_zero, zero_pow htot.ne']; positivity

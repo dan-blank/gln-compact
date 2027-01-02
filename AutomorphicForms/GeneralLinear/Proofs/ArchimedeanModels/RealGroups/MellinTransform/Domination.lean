@@ -30,7 +30,6 @@ theorem dom (x : ℝ) (hx : 0 < x) (d : ℕ) (hd : d = 1 ∨ d = 2) (w K K' σ :
     have e2 : (x ^ d) ^ ((r : ℝ) + 1) = (x ^ d) ^ r * x ^ d := by rw [Real.rpow_add_one hy.ne', Real.rpow_natCast]
     have e3 : (x ^ d) ^ r ≤ x ^ r := pow_le_pow_left₀ hy.le hyx r
     have e4 : x⁻¹ ^ r * x ^ r = 1 := by rw [← mul_pow, inv_mul_cancel₀ hx.ne', one_pow]
-    have hxr : 0 < x⁻¹ ^ r := by positivity
     calc w * (x ^ d) ^ σ ≤ (K * x⁻¹ ^ r) * (x ^ r * x ^ d) := by
           refine mul_le_mul h1 ?_ (Real.rpow_nonneg hy.le _) (by positivity)
           rw [e2] at e1

@@ -138,8 +138,7 @@ theorem ht_N (p : 0 ≤ h) (l : h ≤ A.R) (z) : Bdl (N A h z) ∧ ht (N A h z) 
 
 theorem near_N (o : A.At ω) (m : h ∈ Icc A.R⁻¹ A.R) (k : s ∈ Icc 0 h) (z) :
     dist (A.red (A.R ^ 2)⁻¹ z ω (N A s (z * A.C.frob ω))) (A.red _ z ω (N A s z)) ≤ 8 * A.ε * (h * A.μ * (A.R⁻¹ * A.μ)) := by
-  have := A.μ_pos; have := A.R_pos; have := A.ε_pos
-  have a := near_cell o m k z; have b := near_cell o ⟨le_rfl, thin.2⟩ ⟨thin.1, le_rfl⟩ z
+  have := A.μ_pos; have := A.R_pos; have a := near_cell o m k z; have b := near_cell o ⟨le_rfl, thin.2⟩ ⟨thin.1, le_rfl⟩ z
   rw [← (perm (exists_copy A).choose).isometry.dist_eq, perm_redAt, perm_redAt] at b
   simp only [Stage.red, N, redAt_sup_indep (indep ..)] at a ⊢
   refine (dist_triangle _ (redAt _ _ (A.K s z) ⊔ redAt _ _ (second A (A.K A.R⁻¹ (z * A.C.frob ω)))) _).trans ?_
@@ -176,8 +175,7 @@ theorem remove (f : A.R ^ 7 ≤ exp ξ) (E : Term _) :
   grw [abs_rk_sub_le, E.dist_le, k.sum_le]; field_simp; rfl
 
 theorem light (z i) : Light (A.R ^ 4 * exp (-A.t) + 2 * A.R ^ 3 * exp (Z.pos z - A.t)) (N A B.h z) (B.leaves z i) := by
-  have := A.R_pos; have := A.μ_pos
-  obtain ⟨b, t⟩ := ht_N B.pos.le B.thick.2 z
+  have := A.R_pos; obtain ⟨b, t⟩ := ht_N B.pos.le B.thick.2 z
   obtain ⟨_ | _ | _ | _, k⟩ := i
   · have x := (B.level k).trimmed
     refine .of_trimmed ⟨by simpa [leaves, second] using x.1, fun {Y} y l => ?_⟩ (by positivity) b t

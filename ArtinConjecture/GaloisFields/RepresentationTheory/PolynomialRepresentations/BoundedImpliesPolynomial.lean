@@ -58,7 +58,6 @@ theorem dvd_of_bound (p q : ℂ[X]) (hp : p ≠ 0) (k : ℕ)
   intro t0
   rw [Polynomial.roots_pow, Multiset.count_nsmul, count_roots, count_roots]
   by_contra hlt0
-  have hlt := not_le.1 hlt0
   obtain ⟨u, hu, hu'⟩ := exists_eq_pow_rootMultiplicity_mul_and_not_dvd p hp t0
   obtain ⟨w, hw, hw'⟩ := exists_eq_pow_rootMultiplicity_mul_and_not_dvd q hq t0
   set e := rootMultiplicity t0 p
@@ -149,7 +148,6 @@ theorem entry_bd (A : Matrix (Fin N) (Fin N) ℂ) (t0 t : ℂ) (ht : ‖t - t0�
         (Finset.mem_univ i))
   have h2 : ‖t‖ ≤ ‖t0‖ + 1 := by
     have := norm_le_insert' t t0
-    have := norm_sub_rev t t0
     linarith [norm_le_norm_add_norm_sub' t t0]
   rw [Matrix.add_apply, Matrix.scalar_apply, Matrix.diagonal_apply]
   split_ifs

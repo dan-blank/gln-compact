@@ -65,7 +65,6 @@ theorem fixedGaussFieldBound_of (hT : latticeTateCondition S) (hEv : specializat
     calc S.gauss g ≤ ε * S.gauss k := norms_le_uniformBound
       _ = 1 * ε * S.gauss k := by ring
       _ ≤ (p : ℝ) ^ cR * ε * S.gauss k := by
-        have := mul_nonneg hε0 hkpos.le
         nlinarith
   push Not at norms_le_uniformBound
   set ε' := ε * S.gauss k / S.gauss g with hε'
@@ -79,7 +78,6 @@ theorem fixedGaussFieldBound_of (hT : latticeTateCondition S) (hEv : specializat
   have hprod : unitGaussNormOneVar (specializeSeries S u0 g) * unitGaussNormOneVar (specializeSeries S u0 k) = S.gauss g * S.gauss k := by
     rw [← gauss_mul_of_mem_OP₂ S hg hk, ← hu, (hmul g hg k hk).1]
     exact (polyradiusGaussNorm_mul (fun _ => one_pos) hg0T hk0T).symm
-  have hn1 : 0 ≤ unitGaussNormOneVar (specializeSeries S u0 g) := polyradiusGaussNorm_nonneg _ _
   have hn2 : 0 ≤ unitGaussNormOneVar (specializeSeries S u0 k) := polyradiusGaussNorm_nonneg _ _
   have hgg : unitGaussNormOneVar (specializeSeries S u0 g) = S.gauss g := by
     by_contra hne

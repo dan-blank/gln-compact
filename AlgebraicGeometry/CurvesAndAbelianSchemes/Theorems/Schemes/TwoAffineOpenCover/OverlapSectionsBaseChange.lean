@@ -180,7 +180,6 @@ theorem exists_baseChange_equiv (M : X.Modules)
         rw [Scheme.Modules.map_smul]
         change _ = (algebraMap Γ(X, U) Γ(X, V) a) • (M.presheaf.map (homOfLE hVU).op m : Γ(M, V))
         rw [halg] }
-  have res_apply : ∀ m, res m = M.presheaf.map (homOfLE hVU).op m := fun _ => rfl
   let Φ : Γ(X, V) ⊗[Γ(X, U)] Γ(M, U) →ₗ[Γ(X, V)] Γ(M, V) := res.liftBaseChange Γ(X, V)
   have Φ_tmul : ∀ (b : Γ(X, V)) (m : Γ(M, U)), Φ (b ⊗ₜ m) = b • M.presheaf.map (homOfLE hVU).op m :=
     fun b m => LinearMap.liftBaseChange_tmul _ _ _ _

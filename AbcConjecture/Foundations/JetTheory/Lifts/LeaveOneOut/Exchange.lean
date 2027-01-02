@@ -93,7 +93,6 @@ theorem inner_update_node_le (v : Fin (2 * r)) (i : ι) (U : M.Sub Unit) (s : K)
   have b₁ := (abs_le.1 ((abs_inner_ind_le hm U _).trans (nrm_loFib_le hM (ν := ν) (ϑ := ϑ) (z := z) σ s))).1
   have b₂ := (abs_le.1 ((abs_inner_ind_le hm U _).trans
     (nrm_loFib_le hM (ν := ν) (ϑ := ϑ) (z := z) (Function.update σ v i) s))).2
-  have h₀ : (0 : ℝ) ≤ ϑ := ϑ.2
   have h₁ : (0 : ℝ) ≤ r * ϑ := by positivity
   by_cases h : Function.Injective (ν ∘ σ) <;> by_cases h' : Function.Injective (ν ∘ Function.update σ v i) <;>
     simp only [bad, h, h', ite_true, ite_false, mul_zero, mul_one, add_zero]

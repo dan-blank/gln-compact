@@ -44,7 +44,6 @@ theorem exU_strictAnti {V : Type} {m : ℕ} (v₀ : V) (u : Unit) (v : V) :
     StrictAnti (Classicality.exU (m := m) v₀ (Sum.inl u) v) := by
   intro i j hij
   show 2 * (m : ℤ) - 1 - j.val < 2 * (m : ℤ) - 1 - i.val
-  have : i.val < j.val := hij
   omega
 
 section loc

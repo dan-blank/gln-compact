@@ -30,7 +30,7 @@ theorem low_bound {B : Base} {c : Consts} {W : TowerWithFamilies B} (hW : W.Ax c
   set gj : ℕ → W.K → ℂ := fun j g => ∑ p ∈ Fj j, a p * W.x i p g with hgj
   set WS := 1 / (1 - (2 : ℝ) ^ (-(θ / 4))) with hWS
   have hr1 : (2 : ℝ) ^ (-(θ / 4)) < 1 := Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)
-  have hweightSumNonneg : 0 ≤ WS := by rw [hWS]; have := hr1; exact le_of_lt (one_div_pos.2 (by linarith))
+  have hweightSumNonneg : 0 ≤ WS := by rw [hWS]; exact le_of_lt (one_div_pos.2 (by linarith))
   have hsplit : ∀ g, ∑ p ∈ F, a p * W.x i p g = ∑ j ∈ Finset.range J, gj j g := fun g =>
     (Finset.sum_fiberwise_of_maps_to hmaps _).symm
   have hmass : ∀ τ, 0 ≤ W.mass i τ := fun τ => hW.a5.pos i τ

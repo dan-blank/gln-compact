@@ -57,7 +57,6 @@ theorem covers_pow (r : k.Rich) (x : X.Over k ⊤) (t : T.Over k ⊤) (z : 0 ≤
     have b := Sys.hull_le_mul r (x.mul v).source (t.pow m) l
     rw [← mul_assoc, show W * (C * T ^ m) = T ^ m * W * C by ac_rfl, show T * W * (C * T ^ m) = T ^ (m + 1) * W * C by rw [pow_succ]; ac_rfl] at a
     have : 0 ≤ c * (m * ε * Λ) := by positivity
-    have o := sub_nonneg.2 o
     push_cast; linear_combination a + c * b + (1 - c) * ih + this
 
 variable [Products Ω] [Exact k] {S N M : Finset (Op Ω)}
@@ -127,7 +126,6 @@ theorem mono (l : ε ≤ ε') : Ratio k ε X Y → Ratio k ε' X Y | ⟨N, M, g,
 theorem «over» : Ratio k ε X Y → X.Over k ⊤ ∧ Y.Over k ⊤ ∧ 0 ≤ ε | ⟨_, _, _, x, _, y, _, _, f⟩ => ⟨x.over, y.over, f.nonneg⟩
 
 theorem one : Ratio k 0 1 1 :=
-  have e : (1 : 𝔖) • (1 : Finset (Op Ω)) = 1 := one_smul ..
   ⟨1, 1, 1, .of_rep .one (by simp), by simp, .of_rep .one (by simp), by simp, by simp [Volume.Sep], by simpa using Frac.one⟩
 
 theorem mul : Ratio k ε X Y → Ratio k ε' X' Y' → Ratio k (ε + ε') (X * X') (Y * Y') := by
@@ -237,7 +235,6 @@ theorem quotient {κ θ : ℝ} (h : Ratio k ε X Y) (t : T.Over k ⊤) (pos : 0 
   rw [tail_one_mul one'] at e₁ e₂ e₃
   simp only [share, smul_mul_set, tail_one one, tail_one one', tail_one both, one_mul] at e₁ e₂ e₃ e₄
   have h₀ := Sys.hull_nonneg (X := T' * C) (k := k) l.le
-  have z₀ := norm_nonneg z
   refine ⟨?_, by nlinarith [mul_le_mul_of_nonneg_left (tail_smul_le («K» := K) (Λ := Λ) (q * σ) (S * R)) l.le], ?_⟩
   · obtain ⟨c, n, unit⟩ := exists_isUnit_add K (q * σ)
     have := tail_add_smul_le («K» := K) (Λ := Λ) (q * σ) (ι c) (S * R)

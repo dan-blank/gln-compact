@@ -34,7 +34,6 @@ theorem Cst_mono {B : Base} (hB : B.toPlaces.HasBoundedNormMultiplicity) (m m' R
     have := hMo.2.2.1 (1 + ϑ / 2) (by linarith)
     refine this.congr fun p => ?_
     congr 1; ring
-  have hI0 : 0 ≤ ∫ t : ℝ, (1 + t ^ 2)⁻¹ := integral_nonneg fun t => by positivity
   have hKG := (norm_kernelEntireNumerator_le (B₀ + 2)).1
   have hS0 : 0 ≤ ∑' p : B.P, (nm p : ℝ) ^ (-1 - ϑ / 2) :=
     tsum_nonneg fun p => Real.rpow_nonneg (Nat.cast_nonneg _) _
@@ -152,7 +151,6 @@ theorem pointwise_tail_bound_holds : TA := by
   obtain ⟨hmono, hpos⟩ := Cst_mono hPl cc.1 m' R hm' Kp K₄ (th R) σ θ B hKp hK₄0 (th_pos' R) hδ
   have hYa : Y ^ (-(B - σ - θ - 1 + th R / 2)) ≤ Y ^ (σ + θ + 1 - B) :=
     Real.rpow_le_rpow_of_exponent_le hY (by linarith [th_pos' R])
-  have hYn : 0 ≤ Y ^ (-(B - σ - θ - 1 + th R / 2)) := Real.rpow_nonneg hY0.le _
   calc _ ≤ Cst (B := base T) cc.1 m' Kp K₄ (th R) σ θ B * Y ^ (-(B - σ - θ - 1 + th R / 2)) := hcore.2
     _ ≤ Cst (B := base T) cc.1 R Kp K₄ (th R) σ θ B * Y ^ (-(B - σ - θ - 1 + th R / 2)) := by gcongr
     _ ≤ Cst (B := base T) cc.1 R Kp K₄ (th R) σ θ B * Y ^ (σ + θ + 1 - B) := by gcongr

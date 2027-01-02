@@ -44,7 +44,6 @@ theorem Resolution.cone {l : List X.A} {s : X.A} {Z Z' : Set X.Point} {η : P �
     simp [pair, a, b]; abel
   clear_value pair
   have dd n t : Tot.map (K.d (n + 1) (n + 1 + 1)) (Tot.map (K.d n _) t) = 0 := by rw [Tot.map_map, K.d_comp_d]; simp
-  have mem {n} (t : Tot (P.X n)) : s • t ∈ Ideal.ofList (s :: l) • (⊤ : Submodule X.A _) := mem_cons_smul.2 ⟨t, by simp⟩
   refine ⟨by simp [h.retract], fun n t => ?_, fun x hx n t m z => ?_⟩
   · obtain ⟨y, z, rfl⟩ := onto n t
     exact mem_cons_smul.2 ⟨Tot.map (ρ _) y, by convert h.comm n z using 1; simp [d, snd]; abel⟩

@@ -897,7 +897,7 @@ theorem redR {o} (ho : m ≤ o) (hm : m ≤ n) (y) : ∃ z, ∀ ℓ ∈ UpperBlo
   have c : Continuous fun x : LocalRectangularArray v j m => uu n 0 (o + 1) (of x)ᵀ := continuous_blockUnipotent₂.comp (eT v j m).continuous
   obtain ⟨R, h⟩ := (eventually_mem_box_of_functional_ne_zero (cont_inv hc) (inv_ne_one.2 h1) hs c (fun _ _ => blockUnipotent_add₂ _ _) (fun r => additiveActionData_row hs (o + r) 0)
     (ord := fun r => j - r) (fun a b e => Fin.ext (by have := a.2; have := b.2; dsimp only at e; omega))
-    (fun ℓ h r x w y hx => UpperBlockEquivariantFunctionals.eq h ho hm r x w y fun a e => hx a (by have := r.2; rw [Fin.lt_def] at e; omega)) (j + 1) y).exists
+    (fun ℓ h r x w y hx => UpperBlockEquivariantFunctionals.eq h ho hm r x w y fun a e => hx a (by rw [Fin.lt_def] at e; omega)) (j + 1) y).exists
   obtain ⟨z, hz⟩ := exists_integral_functional_eq hs c fun ℓ a x => h ℓ a x fun a e => absurd e (by omega)
   exact ⟨z, fun ℓ a => ⟨(int_T _).2 (hz ℓ a).1, (int_T _).1.trans (hz ℓ a).2⟩⟩
 end LocalHarmonicAnalysis.RankinSelbergGammaFactors
@@ -1182,7 +1182,6 @@ theorem cpt_supp (L : ℕ) (M k : ℤ) : ∃ C, IsCompact C ∧ ∀ g : GG n v, 
   rw [valuationDet_mul, valuationDet_mul, vd_eq_zero_of_uniT hu, valuationDet_eq_zero_of_integral hκ, vd_torus_eq_sum, zero_add, add_zero] at e
   refine ⟨u, hu, _, Set.mem_biUnion (x := μ) ?_ ⟨κ, hκ, rfl⟩, (mul_assoc _ _ _).symm⟩
   have l := le_abs_self M
-  have l0 := abs_nonneg M
   have k1 := le_abs_self k
   have k2 := neg_abs_le k
   have key : ∀ (ν : Fin n → ℤ) (B : ℤ), 0 ≤ B → (∀ a, -B ≤ ν a) → ∀ a, -(n * B) ≤ ν a ∧ ν a ≤ ∑ i, ν i + n * B := fun ν B b h a => by
@@ -1264,7 +1263,7 @@ theorem eventually_mem_box_of_unipotent_ne_zero {o} (ho : m ≤ o) (hm : m ≤ n
   have c : Continuous fun x : LocalRectangularArray v j m => uu n 0 (o + 1) (of x)ᵀ := continuous_blockUnipotent₂.comp (eT v j m).continuous
   refine (eventually_mem_box_of_functional_ne_zero (cont_inv hc) (inv_ne_one.2 h1) hs c (fun _ _ => blockUnipotent_add₂ _ _) (fun r => additiveActionData_row hs (o + r) 0)
     (ord := fun r => j - r) (fun a b e => Fin.ext (by have := a.2; have := b.2; dsimp only at e; omega))
-    (fun ℓ h r x w y hx => UpperBlockEquivariantFunctionals.eq h ho hm r x w y fun a e => hx a (by have := r.2; rw [Fin.lt_def] at e; omega)) (j + 1) y).mono
+    (fun ℓ h r x w y hx => UpperBlockEquivariantFunctionals.eq h ho hm r x w y fun a e => hx a (by rw [Fin.lt_def] at e; omega)) (j + 1) y).mono
     fun R h ℓ a x z s t => h ℓ a (fun a b => x b a) (fun a e => absurd e (by omega)) z t s
 theorem mid_int (w : IsWhittakerFunctionalGL π ψ Λ) (hn : p + q < n) (hp : 0 < p) (hq : 0 < q) (z) {s : GG p v × GG q v → ℂ} (cs : Continuous s)
     (is : ∀ a b u u', UniT u → UniT u' → ‖s (u * a, u' * b)‖ = ‖s (a, b)‖) (k : ℤ × ℤ) :
@@ -1347,7 +1346,6 @@ theorem core {ρ : AutomorphicComparison.Rp (GG n v)} (hs : Smooth ρ.π) {Λ} (
     fun a b u u' hu hu' => by
       simp only [t, norm_mul, is a b u u' hu hu', normDetPow_mul, nd_eq_of_det_eq (h := (1 : GG 0 v)) ((WhittakerFunctionals.IsUpperUnitriangular₄.det hu).trans (by simp)),
         nd_eq_of_det_eq (h := (1 : GG 0 v)) ((WhittakerFunctionals.IsUpperUnitriangular₄.det hu').trans (by simp)), normDetPow_of_mem_integralGL _ (one_mem _), norm_one, one_mul]
-  have pn : (n : ℂ) = p + q + 1 + e := by exact_mod_cast hn.symm
   apply smul_right_injective _ (Ja.selfDualVolume_pow_ne_zero hc h1 (q * p))
   simp only [← map_smul]
   refine two_step (c1 := fun k => ∫ x, g1 k x ∂(mN p v).prod (mN q v)) (fun j => ?_) fun i => ?_

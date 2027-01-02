@@ -33,7 +33,6 @@ theorem truncate_eq (h : x.IsBounded a) (le : a ≤ R) : x.truncate R = x := by
   exacts [(h.top s p).symm, rfl, (h.bot s (not_le.1 q)).symm]
 
 theorem truncate_truncate (x : RealFiltration L) (le : R ≤ R') : (x.truncate R').truncate R = x.truncate R := by
-  have : (R : ℝ) ≤ R' := le
   ext s; simp only [step_truncate]; split_ifs <;> first | rfl | (exfalso; linarith)
 
 theorem dist_truncate_truncate (x y : RealFiltration L) (R : ℝ≥0) : dist (x.truncate R) (y.truncate R) ≤ dist x y := by
@@ -71,8 +70,6 @@ theorem mul_gap_le (x : RealFiltration L) (R θ : ℝ≥0) :
   rw [dist_truncate_sq_eq_integral, dist_truncate_sq_eq_integral, gap_eq, ← integral_const_mul, ← mul_add,
     ← integral_add int' (int _)]
   refine mul_le_mul_of_nonneg_left (integral_mono (int'.add (int _)) (int _) fun s => ?_) zero_le_two
-  have hR := R.coe_nonneg
-  have hθ := θ.coe_nonneg
   have far (le : R + θ ≤ |s|) (t : ℝ) : θ * t + (|s| - (R + θ))⁺ * t ≤ (|s| - R)⁺ * t := by
     rw [posPart_of_nonneg (by linarith), posPart_of_nonneg (by linarith)]; linarith
   dsimp only

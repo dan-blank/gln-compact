@@ -74,7 +74,6 @@ theorem sum_exponent_over_cusp_eq_index_mul (hC : Cus_Cut p) (hD : HomomorphismF
     (hB : Reps (placesConjugateUnder T V) (fun O => gn T V O ≠ 1) B) : ∃ la : ℤ_[p],
       (∀ c t, ∑ O ∈ B.filter (IsBranchPlaceOverCusp T V c t), hh T V O = (V.relIndex (Cyc (t * X.x c * t⁻¹)) : ℤ_[p]) * la) ∧
       ∀ c, ∑ O ∈ B.filter (fun O => cu T O = c), hh T V O = (V.index : ℤ_[p]) * la := by
-  have hp : p.Prime := Fact.out
   haveI : Finite (X.F ⧸ V) := V.quotient_finite_of_isOpen hV
   haveI : V.FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
   obtain ⟨N, c, t, h1, h2⟩ := (hC X A V hV).2

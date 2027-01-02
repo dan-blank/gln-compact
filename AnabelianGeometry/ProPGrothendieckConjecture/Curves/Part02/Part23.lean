@@ -34,7 +34,6 @@ theorem lt_sq_of_sub_one_le_mul {q d m : ℕ} (h : q - 1 ≤ d * m) (h' : m ^ 2 
   obtain ⟨r, rfl⟩ : ∃ r, q = r + 1 := ⟨q - 1, by omega⟩
   have : r ^ 2 ≤ (d * m) ^ 2 := Nat.pow_le_pow_left (by omega) 2
   have : (d * m) ^ 2 ≤ (r + 1) * m ^ 2 := by rw [mul_pow]; exact Nat.mul_le_mul_right _ c
-  have : m ^ 2 + 1 ≤ r := by omega
   nlinarith
 
 theorem co_re {m E q n : ℝ} (a : 2 * m < E) (b : 4 * m + 2 ≤ q) (c : n * m ≤ E) (d : 0 < m) : m / E * q / (q - 1) < 1 ∧ n * (m / E / q) ≤ 1 := by

@@ -95,7 +95,7 @@ theorem exists_region (n : ℕ) [NeZero n] : ∃ C : ℕ, ∀ ρ ≥ 1, ∀ᶠ X
   · linarith [norm_le_insert' x.2.2.1 y.2.2.1, c.dir, show ‖x.2.2.1 - y.2.2.1‖ ≤ _ from (norm_parts (x - y)).2.2.1.trans (near m)]
   · obtain ⟨δ, hδ⟩ : ∃ δ, δ = (n * ‖v‖ + ‖η‖) * R⁻¹ := ⟨_, rfl⟩
     have δ0 : 0 ≤ δ := hδ ▸ by positivity
-    have v0 := norm_nonneg v; have η0 := norm_nonneg η; have ν0 := norm_nonneg (outer l x v η)
+    have v0 := norm_nonneg v; have ν0 := norm_nonneg (outer l x v η)
     have s : ‖side y v η‖ ≤ ρ + δ := by grw [norm_le_insert (side x v η), b, side_sub, norm_side_le, near m, hδ]
     have s₁ : ‖η‖ ≤ ρ + δ := le_of_eq_of_le (by simp [side, c.zero, c.one]) ((norm_le_pi_norm _ a.1).trans s)
     have s₂ : ‖side y v 0‖ / (16 * ρ) ≤ (1 + δ) / 8 := by

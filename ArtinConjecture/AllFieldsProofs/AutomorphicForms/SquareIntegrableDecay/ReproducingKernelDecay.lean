@@ -145,7 +145,6 @@ theorem decay (hc : ∀ p, Continuous fun a => G a p) (linv : ∀ γ ∈ d.g.Γ,
   have h0 : 0 < h := Real.exp_pos _
   set A : Set d.g.H := (fun b => σ⁻¹ * b) ⁻¹' O
   have sub : (fun b => (σ * x)⁻¹ * b) ⁻¹' Ωc ⊆ A := fun b hb => ⟨x, hx, _, hb, by group⟩
-  have mA : MeasurableSet A := measurable_const_mul _ hO.isClosed.measurableSet
   have I1 : ∫⁻ b in A, W b ∂d.g.μ ≤ ENNReal.ofReal (e ^ 2 * h ^ 2) := by
     have := mul_le_mul' (le_refl (ENNReal.ofReal (h ^ 2))) (hm₀ m hm')
     have e1 : h ^ 2 * Real.exp (-dl E (n + 1) a m) = 1 := by

@@ -27,7 +27,6 @@ theorem ArtinGalois.PW.brumleyBoundOfUniformComparison_holds : ArtinGalois.PW.Br
   have hDDe : W.DD π π' (t * I) = ArtinGalois.PW.DDc (ArtinGalois.PW.base T) (ArtinGalois.PW.PlacesOfRealSubfield Tw) π π' (t * I) := rfl
   have hDD := ArtinGaloisProofs.EdgeLowerBound.continuationOnEdge_eq_ite (ArtinGalois.PW.base T) (ArtinGalois.PW.PlacesOfRealSubfield Tw) π π' g hgd (fun z hz => hgD z hz) hr1 (t * I)
     (by simp)
-  have ht1 : 0 < 1 + |t| := by linarith [abs_nonneg t]
   have hlow : ‖g (t * I)‖ / (1 + |t|) ≤ ‖W.DD π π' (t * I)‖ := by
     rw [hDDe, hDD]
     split_ifs

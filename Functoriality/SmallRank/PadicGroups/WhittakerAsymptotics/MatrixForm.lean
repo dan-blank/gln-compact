@@ -233,7 +233,6 @@ theorem iwahori_factorization_generalLinear {m : ℕ} (hm : 0 < m) {w : Fin n �
     filter_upwards [cong_ev (mem_unipotentRadicalGL.1 hu) m] with l hl
     rwa [← tμ_nsmul, mem_principalCongruenceSubgroupGL_pos hm, t_conj]
 theorem fundamentalCoweight_antitone₃ (i : ℕ) : Antitone (om n i) := fun a b h => by
-  have : (a : ℕ) ≤ b := h
   simp only [om]; split_ifs <;> omega
 theorem fundamentalCoweight_le_add_one (i : ℕ) (a b) : om n i a ≤ om n i b + 1 := by simp only [om]; split_ifs <;> omega
 end SymplecticTransfer.LB

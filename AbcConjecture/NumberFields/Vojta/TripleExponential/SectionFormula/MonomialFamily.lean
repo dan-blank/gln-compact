@@ -375,8 +375,6 @@ theorem monomialFamilyOf_holds : MonomialFamilyOf := by
     have := hStep.2 g
     omega
   intro b p _ hp c hc hGS
-  have hx0 : g ≤ G^[0] (g + b) := by simp
-  have hb0 : b ≤ G^[0] (g + b) := by simp
   have hg₁ : b * g + 2 * g ≤ G^[1] (g + b) := by
     have := add_add_mul_le_of_polyDominating hG (le_refl (g + b)) (le_refl (g + b))
     simp only [Function.iterate_one]

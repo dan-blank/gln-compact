@@ -69,17 +69,13 @@ theorem main_bound (hAx : W.Ax c) (hnu : ArtinGalois.MeanValueSeriesProperties.C
   have hθn : θ * (Fintype.card (OtherUnmatchedIndex q) : ℝ) < 1 := by linarith
   have b0 : 0 ≤ b := b_nonneg hΦ
   have Q1 := g.Q1
-  have Q0 := g.Q0
   have H1 := g.H1
   have e0 := g.e0
   have eb := g.eb
-  have ba := g.ba
   have a1 := g.a1
-  rw [← dl_eq_bb] at eb ba
-  have hd0 : 0 ≤ dl W i := by linarith
+  rw [← dl_eq_bb] at eb
   have hle : W.ι i ≤ W.ι i + dl W i := by linarith
   set E := 8 * W.H c i * Real.exp (-(W.H c i) ^ 2 / 4) with hE
-  have E0 : 0 ≤ E := by positivity
   have Ω0 : 0 ≤ Ω := (norm_nonneg _).trans (hΩ _ pβ ((W.ι i : ℝ) : ℂ) (by simp) (by simp; linarith)
     (by simp; linarith))
   have hχ : ∀ x hh : ℝ, W.ι i ≤ x → x ≤ W.ι i + dl W i → |hh| = 3 * W.H c i →
@@ -112,10 +108,6 @@ theorem main_bound (hAx : W.Ax c) (hnu : ArtinGalois.MeanValueSeriesProperties.C
         (((x : ℂ) + (hh : ℂ) * I) - xs W i S mt (ArtinGalois.ContourResidueClaims.ext q t) a) :=
       Finset.prod_nonneg fun a _ => by unfold MovedPairFactorBound; split_ifs <;> positivity
     refine G.trans ?_
-    have hPA : 0 ≤ ∏ j : OtherUnmatchedIndex q, (1 + |x - (rr W i S j + z.re)| ^ (-θ) + |x - (rr W i S j - z.re)| ^ (-θ)) :=
-      Finset.prod_nonneg fun j _ => by positivity
-    have hPB : 0 ≤ ∏ j : OtherUnmatchedIndex q, (1 + |t j - (hh + z.im)| ^ (-(1 - θ))) :=
-      Finset.prod_nonneg fun j _ => by positivity
     calc b * ‖wt W c i (.inl (π q.1), (x : ℂ) + (hh : ℂ) * I)‖ * (Q ^ 9) ^ N *
           ((Q ^ 16) ^ (N * N) * ∏ a ∈ Finset.univ.erase q, MovedPairFactorBound Q β' z (kindOf W c i π mt a)
             (((x : ℂ) + (hh : ℂ) * I) - xs W i S mt (ArtinGalois.ContourResidueClaims.ext q t) a))
@@ -180,7 +172,6 @@ theorem main_bound (hAx : W.Ax c) (hnu : ArtinGalois.MeanValueSeriesProperties.C
     calc C = b * (Ω * E) * ((Q ^ 9) ^ N * ((Q ^ 16) ^ (N * N) * (2 * Q ^ 12) ^ n)) := by rw [hC]; ring
       _ ≤ b * (Ω * E) * (Q ^ (9 * c.R) * (Q ^ (16 * (c.R * c.R)) * (2 * Q ^ 12) ^ c.R)) := by gcongr
       _ = _ := by ring
-  have X0 : 0 ≤ ((6 + 52 / θ) * W.H c i) ^ c.R := by positivity
   calc C * (∫ x in (W.ι i)..(W.ι i + dl W i), SingularPowerMajorant n θ (Finset.univ : Finset (OtherUnmatchedIndex q))
         (fun j => rr W i S j + z.re) (fun j => rr W i S j - z.re) x) *
         ((∏ j : OtherUnmatchedIndex q, ∫ τ in rng W c i (kindOf W c i π mt j.1), (1 + |τ - (-(3 * W.H c i) + z.im)| ^ (-(1 - θ)))) +

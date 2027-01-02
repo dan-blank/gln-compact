@@ -10,7 +10,6 @@ theorem position_lt_iff_indexEquiv_lt {i j : OddUnitaryIndex n} : pp i < pp j �
   rw [Pg.pp_eq_sub_ixE, Pg.pp_eq_sub_ixE, Fin.lt_def]; omega
 theorem indexEquiv_swap (i : OddUnitaryIndex n) : ixE n (sw i) = (ixE n i).rev := by
   have a := pp_sw i; rw [Pg.pp_eq_sub_ixE, Pg.pp_eq_sub_ixE] at a
-  have := (ixE n (sw i)).2; have := (ixE n i).2
   ext; rw [Fin.val_rev]; omega
 theorem pp_ixE_symm (x : Fin (2 * n + 1)) : pp ((ixE n).symm x) = n - (x : ℕ) := by rw [Pg.pp_eq_sub_ixE]; simp
 theorem mem_unitaryIwahori_iff_norm_entries {k : OddUnitaryAtPlace n v} : k ∈ UnitaryIwahori n v ↔ (∀ a b, ‖Wh.M k a b‖ ≤ 1) ∧ ∀ a b, b < a → ‖Wh.M k a b‖ ≤ (qv v)⁻¹ := by

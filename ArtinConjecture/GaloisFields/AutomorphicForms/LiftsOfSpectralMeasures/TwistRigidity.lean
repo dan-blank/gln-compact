@@ -55,7 +55,6 @@ theorem log_rigid (c0 : ℝ) (H : ∀ᶠ v : RamanujanSelberg.Pl k in cofinite, 
   rw [e1] at hz1; rw [e2] at hz2
   have hl1 : 0 < Real.log N := Real.log_pos hq1
   have hl2 : 0 < Real.log M := Real.log_pos hq2
-  have hz1' : z1 ≠ 0 := by intro h0; rw [h0, Int.cast_zero] at hz1; exact (mul_ne_zero hc hl1.ne') hz1
   have hz2' : z2 ≠ 0 := by intro h0; rw [h0, Int.cast_zero] at hz2; exact (mul_ne_zero hc hl2.ne') hz2
   have key : (z2 : ℝ) * Real.log N = z1 * Real.log M := by rw [← hz1, ← hz2]; ring
   have key2 : (z2.natAbs : ℝ) * Real.log N = z1.natAbs * Real.log M := by
@@ -83,7 +82,6 @@ theorem tw_rigid (f : RamanujanSelberg.Form k) (hf : Sph f.φ) (t t' : ℝ)
   have hn : (0 : ℝ) < f.n := by exact_mod_cast f.pos
   suffices h : (t - t') * f.n / (2 * Real.pi) = 0 by
     have : (t - t') * f.n = 0 := by
-      have hpi : (2 * Real.pi) ≠ 0 := by positivity
       field_simp at h; linarith [h]
     rcases mul_eq_zero.1 this with h1 | h1
     · linarith
@@ -133,7 +131,6 @@ theorem tw_rigid (f : RamanujanSelberg.Form k) (hf : Sph f.φ) (t t' : ℝ)
   rw [hlog] at hz
   have him := congrArg Complex.im hz
   simp at him
-  have hpi : (2 * Real.pi) ≠ 0 := by positivity
   field_simp
   linarith [him]
 

@@ -43,7 +43,6 @@ theorem main : ArchimedeanWhittakerIntegrals.St_sc → St_beta := by
     show (1 : ℝ) / 2 * ((dd 𝕜 : ℕ) : ℝ) = _
     ring
   rw [hRd] at h1
-  have hp : 0 < A ^ ((dd 𝕜 : ℝ) / 2) := Real.rpow_pos_of_pos hA _
   rw [Real.rpow_add hA]
   field_simp at h1
   linarith

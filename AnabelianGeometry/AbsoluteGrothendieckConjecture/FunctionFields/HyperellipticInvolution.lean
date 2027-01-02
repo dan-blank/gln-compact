@@ -65,7 +65,6 @@ theorem invo : AutomorphismActionOnRegularForms k F := by
     rw [map_div₀, div_eq_div_iff hσb hb0] at h
     rw [hc, div_mul_eq_mul_div, eq_div_iff hb0]
     linear_combination J * h
-  have hσc : σ c = c := hr c ⟨_, hT b hf, b, hf, rfl⟩
   have hJJ : σ J * J = 1 := by rw [← h2, algEquiv_involutive_of_fixes_ratios σ hg hσ hr, hdx]
   have hcc : c * c = 1 := by
     have h4 := hca _ (hT b hf)

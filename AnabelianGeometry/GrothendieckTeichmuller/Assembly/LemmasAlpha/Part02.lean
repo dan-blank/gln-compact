@@ -88,7 +88,6 @@ section
 variable {K : Type} [Field K] {d : ℕ} {f : K[X]} {D : ClosedPlaneData K d f} {ι : K →+* ℂ} {y : K × K} (a : SurfaceSideData D ι y)
 theorem continuous_fv_tuple (g : I → SurfaceForm₂ K) : Continuous fun (z : FormSurface ι D.SurfaceFormSet) i => fv ι (g i) z.1 := by
   refine continuous_pi fun i => ?_
-  have := (g i).2.2.continuous_eval₂ ι
   unfold fv; fun_prop
 theorem sd0 : ∃ F : C(FormSurface ι D.SurfaceFormSet, PlaneConfiguration (Option D.S)), a.f0 = mk.comp F ∧
     ∀ z, (F z).1 none = z.1.1 ∧ ∀ x, (F z).1 (some x) = ι x.1 := by

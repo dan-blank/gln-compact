@@ -153,11 +153,6 @@ theorem genusZeroFullTowerDegreeBound_of_sections (h : In p) (h3 : HyperplanePoi
   have hi : 0 < M.V.index := Nat.pos_of_ne_zero fun h0 => by rw [h0, zero_mul] at hrank; omega
   rw [hrank, ← hcard, Nat.cast_mul, mul_comm (M.V.index : ℤ), mul_assoc] at hmono
   have h5 := le_of_mul_le_mul_left hmono (by exact_mod_cast hpos)
-  have h6 : ((HyperplanePointSet (Qb p) g0 z.G.θ).ncard : ℤ) + 2 * M.V.index ≤ M.V.index * X.n := by
-    have : (HyperplanePointSet (Qb p) g0 z.G.θ).ncard + 2 * M.V.index ≤ M.V.index * X.n := by
-      simp only [mul_zero, zero_add] at hR
-      omega
-    exact_mod_cast this
   refine le_of_mul_le_mul_left (a := (M.V.index : ℤ)) ?_ (by exact_mod_cast hi)
   rw [mul_add]
   linarith

@@ -45,7 +45,6 @@ theorem s1_core (C : dsC v D L y) (nv : NormalizedValueCondition p w) (wy : w y 
     have wq := hA q (mem_dsB_of_mem_integralPolynomialRing yL (mem_integralPolynomialRing_of_isNormOneDenominator hq)) (C.vD hq)
     have h1 := hA _ hqa (by rw [map_mul, C.vD hq, e1, one_mul])
     rw [map_mul, wq, one_mul, Algebra.smul_def, map_mul, nv.2, norm_inv] at h1
-    have cp : 0 < ‖c‖ := norm_pos_iff.2 c0
     rw [e]
     field_simp at h1
     linarith

@@ -108,7 +108,6 @@ theorem cong_of (d : Idem (n := n) I I' 𝔫 η θ) (hJ : I' ≤ J) {a b u : Mat
     rw [sub_mul]
     exact sub_mem (hJ (d.θI _ (hu i k))) (J.mul_mem_right _ hn)
   · have hz : (1 - θ) • (a - b) * ↑B⁻¹ * b = (1 - θ) • (a - b) := by
-      have h0 : (1 - θ) * (1 - θ) = 1 - θ := by linear_combination d.θθ
       calc (1 - θ) • (a - b) * ↑B⁻¹ * b = ((a - b) * ↑B⁻¹) * ((1 - θ) • b) := by rw [smul_mul_assoc, smul_mul_assoc, mul_smul_comm]
         _ = (1 - θ) • (a - b) := by rw [← eB, mul_smul_comm, mul_assoc, Units.inv_mul, mul_one]
     have hν' : (θ - η) • a = (θ - η) • b + (θ - η) • (u * b) := by rw [hν, add_mul, one_mul, smul_add]

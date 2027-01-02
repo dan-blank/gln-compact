@@ -22,7 +22,6 @@ lemma inv_norm_le {θ : ℝ} (h0 : 0 < θ) (h1 : θ < 1) (y : ℂ) (hr : y.re �
 
 lemma inv_min_le {θ : ℝ} (h0 : 0 < θ) (h1 : θ < 1) (y : ℂ) (hr : y.re ≠ 0) (hi : y.im ≠ 0) :
     (min 1 ‖y‖)⁻¹ ≤ 1 + |y.re| ^ (-θ) * |y.im| ^ (-(1 - θ)) := by
-  have hn : 0 < ‖y‖ := lt_of_lt_of_le (abs_pos.2 hr) (Complex.abs_re_le_norm y)
   have hq : 0 ≤ |y.re| ^ (-θ) * |y.im| ^ (-(1 - θ)) := by positivity
   rcases le_total 1 ‖y‖ with h | h
   · rw [min_eq_left h, inv_one]; linarith

@@ -686,8 +686,6 @@ theorem norm_HH_le {L : ℕ} {r M A : ℝ} (fin : μ₁ D₁ < ∞) (hL : 0 < L)
   have nb : ∀ (f : G1 K (Fin n) → ℂ) (b : ℝ), (∀ g, ‖f g‖ ≤ b) → ‖(c : ℂ) * ∫ g in D₁, f g ∂μ₁‖ ≤ c * μ₁.real D₁ * b := fun f b h => by
     rw [norm_mul, mul_assoc, mul_comm _ b, Complex.norm_real, Real.norm_of_nonneg c.coe_nonneg]
     exact mul_le_mul_of_nonneg_left (norm_setIntegral_le_of_norm_le_const fin fun g _ => h g) c.coe_nonneg
-  have m0 : 0 ≤ (c : ℝ) * μ₁.real D₁ := by positivity
-  have A0 := h.nonneg
   have p1 : ‖(c : ℂ) * ∫ g in D₁, PP F Φ z s g ∂μ₁‖ ≤ c * μ₁.real D₁ * (2 * cT K (Fin n) r * L ^ r * M * A) :=
     nb _ _ (gb hL hr h h' b (by simpa [hz] using h1) (by simpa [hz] using h2))
   have p2 : ‖(c : ℂ) * ∫ g in D₁, F g.1 ∂μ₁‖ ≤ c * μ₁.real D₁ * M := nb _ _ fun g => Fn g.1

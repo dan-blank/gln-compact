@@ -41,7 +41,6 @@ theorem sub_mem_smallMultiples {P P' : IntegerVarPolynomial F} {q : 𝓞 F} {η 
   refine Submodule.subset_span ⟨short.sub hY short', q, by rwa [map_sub], ?_⟩
   calc house (q : F) = house ((value P - η) / a - (value P' - η) / a) := by simp [← sub_div, eq, ha]
     _ ≤ Y ^ (k + 1) := by
-        have := short.pow_nonneg
         grw [house_sub_le, near, near', ← mul_two, pow_succ, hY]
 
 end IntegerVarPolynomial

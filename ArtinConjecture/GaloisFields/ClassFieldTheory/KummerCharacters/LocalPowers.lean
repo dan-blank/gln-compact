@@ -92,7 +92,6 @@ theorem fin_local {F : Fld} {P : Ideal Zb} (hP : P.IsMaximal) (hO : EllipticTate
     (hab : O.valuation (a - b) < O.valuation b * O.valuation (l : Qb) ^ l) :
     ∃ y : Qb, y ≠ 0 ∧ (∀ g ∈ DecompositionGroupAt P ⊓ Gal F, g y = y) ∧ a = b * y ^ l := by
   set u := a / b with hu
-  have vb : O.valuation b ≠ 0 := by simpa using b0
   have hu1 : O.valuation (u - 1) < O.valuation (l : Qb) ^ l := by
     have e : (u - 1) * b = a - b := by rw [hu]; field_simp
     have : O.valuation (u - 1) * O.valuation b < O.valuation (l : Qb) ^ l * O.valuation b := by

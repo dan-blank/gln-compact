@@ -124,7 +124,6 @@ theorem bag_nice (I : In) (f0 : F0) (nb : SystemGammaFactors) (nbc : NBc) (locG 
     obtain ⟨τK, c, -⟩ := hl τ t E h₁ hE
     exact ⟨{cf τK hN0}, unitary_singleton_cusp c.1 hN0, c.2⟩⟩
   have sys1 := twistSystem_one I k L
-  have uk1 := bag_u1 k
   have uK1 := bag_u1 K
   have w1 : WBC h (oneI k) (oneI K) := PolarisedDeformation.kd2.weakBaseChange_one₂ I.glob h
   have nb' := nb k hB L g hU K h

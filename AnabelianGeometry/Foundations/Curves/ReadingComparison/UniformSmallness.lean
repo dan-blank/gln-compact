@@ -38,8 +38,6 @@ theorem exists_uniform_coeff_bound_lt_one (X' : ModelInDiscsAtInfinity N τ C) (
     simpa using this
   have hca : algebraMap Ω F c * a ∈ N.V i₀ := by
     rw [← ValuationSubring.valuation_le_one_iff, hc]
-  have hca0 : algebraMap Ω F c * a ≠ 0 := by
-    intro h; rw [h, map_zero] at hc; exact zero_ne_one hc
   have hdv : (N.V i₀).valuation (algebraMap Ω F c⁻¹) < 1 := by
     have e : algebraMap Ω F c⁻¹ = a * (algebraMap Ω F c * a)⁻¹ := by
       rw [map_inv₀]; field_simp

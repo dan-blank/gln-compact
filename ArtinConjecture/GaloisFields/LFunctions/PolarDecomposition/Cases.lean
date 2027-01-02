@@ -90,7 +90,6 @@ theorem polarDecomposition_of_vanishing_factor (H : Hyp DD Ω St Zr Fs β ρ l m
     (hz : DD b'.1 b.1 (b.2 - b'.2) = 0)
     (hsm : ‖DD a.1 b'.1 (-(a.2 + b.2) + a.2 + b'.2)‖ ≤ 2 * β * ρ) : Concl DD Ω l m β ρ := by
   have hβ := H.β1
-  have hρ := H.ρ0
   have hD : AnalyticOnNhd ℂ (fun w => DD a.1 a.1 (w + (a.2 + b.2))) Ω := by
     simpa only [add_assoc] using H.hol a ha b hb a.1 (H.fl a ha) a.1 (H.fl a ha)
   have hD' : AnalyticOnNhd ℂ (fun w => DD a'.1 a'.1 (w + (a'.2 + b'.2))) Ω := by
@@ -139,7 +138,6 @@ theorem polarDecomposition_of_vanishing_factor (H : Hyp DD Ω St Zr Fs β ρ l m
   have hd1 : ‖DD a'.1 a'.1 (-(a.2 + b.2) + (a'.2 + b'.2))‖ ≤ β := by
     rw [show -(a.2 + b.2) + (a'.2 + b'.2) = (a'.2 - a.2) + (b'.2 - b.2) by ring]
     exact H.L0 _ (H.fl a' ha') _ (H.fl a' ha') _ (H.st a ha a' ha' b hb b' hb')
-  have hsm' : ‖(fun w => DD a.1 b'.1 (w + a.2 + b'.2)) (-(a.2 + b.2))‖ ≤ 2 * β * ρ := hsm
   rw [show -(a.2 + b.2) + (a'.2 + b'.2) + 1 = -(a.2 + b.2) - -(a'.2 + b'.2) + 1 by ring]
   set s := (-(a.2 + b.2) - -(a'.2 + b'.2) + 1) * dslope (fun w => DD a'.1 b.1 (w + a'.2 + b.2))
     (-(a'.2 + b'.2)) (-(a.2 + b.2)) with hs_def
@@ -149,8 +147,6 @@ theorem polarDecomposition_of_vanishing_factor (H : Hyp DD Ω St Zr Fs β ρ l m
       DD a'.1 a'.1 (-(a.2 + b.2) + (a'.2 + b'.2)) * s * (fun w => DD a.1 b'.1 (w + a.2 + b'.2)) (-(a.2 + b.2)) by
     rw [hs_def]; ring]
   simp only [norm_mul]
-  have hs : ‖s‖ ≤ 2 * β := hds
-  have h4 : 0 ≤ β ^ 4 * ρ := by positivity
   calc ‖DD a.1 a.1 0‖ * (‖DD a'.1 a'.1 (-(a.2 + b.2) + (a'.2 + b'.2))‖ * ‖s‖ *
         ‖(fun w => DD a.1 b'.1 (w + a.2 + b'.2)) (-(a.2 + b.2))‖) ≤ β * (β * (2 * β) * (2 * β * ρ)) := by
         gcongr

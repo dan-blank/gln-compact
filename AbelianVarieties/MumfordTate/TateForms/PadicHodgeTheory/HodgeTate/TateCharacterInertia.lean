@@ -165,7 +165,7 @@ theorem char_inert_eq_one {h : Gp p →* (ℂ_[p] ≃+* ℂ_[p])} (hh : IsHat h)
       have h7 := ((hmemG _ _).1 h6).2
       rw [hψg] at h7
       have hk := padic_norm_one_add_pow_sub_one_of_lt_prime (ψ γ ^ p ^ j - 1) (a + j) (by omega) (hlev j) ((i' : ℕ) - i)
-        (by omega) (by have := i'.isLt; omega)
+        (by omega) (by omega)
       have e1 : (1 : ℚ_[p]) + (ψ γ ^ p ^ j - 1) = ψ γ ^ p ^ j := by ring
       rw [e1] at hk
       rw [hk] at h7
@@ -339,7 +339,6 @@ theorem char_inert_eq_one {h : Gp p →* (ℂ_[p] ≃+* ℂ_[p])} (hh : IsHat h)
     (fun i => (hiso _ _).trans_le hyn) (p ^ m)
   rw [hP] at hE2
   have hρ : ((p : ℝ) ^ (-(1 / (2 * eI : ℝ)))) ^ m < ((p : ℝ) ^ 2)⁻¹ := by
-    have he0 : (0 : ℝ) < eI := by exact_mod_cast Nat.pos_of_ne_zero heI0
     rw [← Real.rpow_natCast ((p : ℝ) ^ (-(1 / (2 * eI : ℝ)))) m, ← Real.rpow_mul hp0.le,
       ← Real.rpow_natCast (p : ℝ) 2, ← Real.rpow_neg hp0.le]
     apply Real.rpow_lt_rpow_of_exponent_lt hp1

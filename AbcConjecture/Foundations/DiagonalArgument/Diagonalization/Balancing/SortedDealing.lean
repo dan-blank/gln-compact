@@ -26,7 +26,6 @@ lemma deal_even (A C : Type) [Fintype A] [Fintype C] : ∃ f : A × C → ℕ, f
   rw [← e.symm.sum_comp, ← e.symm.sum_comp fun a => v (a, c')]
   have b := fun i j (h : i < j) => b (e.symm i, c) (e.symm j, c') (by
     have := Nat.mul_le_mul_left (card C) h
-    have := (Fintype.equivFin C c).2
     simp [Nat.mul_succ] at *; omega)
   cases n with
   | zero => simp

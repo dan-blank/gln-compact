@@ -33,7 +33,6 @@ theorem dlt_mul_permMatrix_eq_rotG : dlt u l hl Rank.r * localPermutationMatrix�
     have e : a = halfRotation b := by rw [← h]; simp
     have hv := JumpRotation.rot_val b
     rw [← e] at hv
-    have := a.2
     have := b.2
     split_ifs at hv ⊢ <;> first | rfl | (exfalso; omega)
   · rw [if_neg h, mul_zero, zero_mul]
@@ -701,7 +700,6 @@ theorem genericHecke_polynomial_identity_single {ι : Type} [Fintype ι] [Decida
           (∏ a, ((l : MvPolynomial (ι × ℕ) ℤ) - 1) ^ (2 * Rank.r) * resultantFactor l fun j => .X (a, j)) *
           (∏ a, _root_.UnitaryVanishing.genericHeckeElement₂ l fun j => .X (a, j)) ^ (N - 1)) =
           MvPolynomial.aeval x ((∏ g, .X g) ^ m * clearedRootDifferenceProduct ι l ^ N) * MvPolynomial.aeval (Sum.elim x y) Φ := by
-  have hr := (Rank.pos : 0 < Rank.r)
   choose eb Cb Db vb Qb hb using fun b : Fin (2 * Rank.r + 1) => UOperatorInverseAtPlace.polynomial_mul_uOperator_eq_pow_mul_pow l b
   let Ψ : ι → Fin (2 * Rank.r + 1) → Rut ι := fun a b => (l : Rut ι) ^ vb b * ∑ k ∈ range (Db b),
       MvPolynomial.aeval (fun i : Ixh => (l : Rut ι) ^ ((i.val + 1) * (i.val + 1 - 1) / 2) *

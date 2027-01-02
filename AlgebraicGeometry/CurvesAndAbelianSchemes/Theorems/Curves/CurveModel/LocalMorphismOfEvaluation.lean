@@ -213,7 +213,6 @@ theorem evalAt_add (v : Place ℂ F) (hv : v.IsRational) {f g : F}
 
 theorem evalAt_eq_of_sub_algebraMap_mem_nonunits (v : Place ℂ F) {x : F} (hx : x ∈ v.toValuationSubring) (c : ℂ)
     (h : x - algebraMap ℂ F c ∈ v.toValuationSubring.nonunits) : v.evalAt x = c := by
-  have hc : algebraMap ℂ F c ∈ v.toValuationSubring := v.algebraMap_mem' c
   have hsub : (⟨x, hx⟩ : v.toValuationSubring) - algebraMap ℂ v.toValuationSubring c ∈
       IsLocalRing.maximalIdeal v.toValuationSubring := by
     rw [← ValuationSubring.coe_mem_nonunits_iff]

@@ -61,7 +61,7 @@ theorem main : St_dec := by
     simp
   have hq : IsUnipotentFromRow m p := by
     intro a b ha hb
-    have ea : a = Fin.last m := Fin.ext (by have := a.2; simp; omega)
+    have ea : a = Fin.last m := Fin.ext (by simp; omega)
     subst ea
     rw [pv]
     induction b using Fin.lastCases with

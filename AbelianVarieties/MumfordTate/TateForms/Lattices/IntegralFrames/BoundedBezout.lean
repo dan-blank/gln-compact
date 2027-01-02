@@ -246,7 +246,6 @@ theorem exists_bounded_bezout_coefficients {ι : Type} [Fintype ι] [DecidableEq
       obtain ⟨hR1, hR2⟩ := abs_le.mp hR
       have h3 : |1 - ∑ i ∈ Finset.univ.erase j0, c' i * a i| ≤ 1 + |a j0| * ∑ j, |a j| :=
         abs_le.mpr ⟨by linarith, by linarith⟩
-      have h4 : 0 ≤ ∑ j, |a j| := Finset.sum_nonneg fun j _ => abs_nonneg _
       nlinarith
     exact le_of_mul_le_mul_right h2 (by omega)
   · have := hsmall i (Finset.mem_erase.mpr ⟨hi, Finset.mem_univ i⟩)

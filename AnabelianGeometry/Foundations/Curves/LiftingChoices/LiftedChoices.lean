@@ -35,8 +35,7 @@ theorem lifts_of_residueField_choices : LiftingChoicesFromResidueData := by
   have hphex : ∀ r, ∃ f ∈ LSp (N • ∑ j, Finsupp.single (P' j) (1 : ℤ) - B), f ∈ G.A ∧
       G.red f = fb r := fun r =>
     exists_mem_lSp_red_eq hset hall G hnd h γ hγ _
-      (by rw [hdegG0]; have : (2 : ℤ) ≤ l := by exact_mod_cast hl2
-          nlinarith) (fb r) (by rw [hG0r]; exact hfbL r)
+      (by rw [hdegG0]; nlinarith) (fb r) (by rw [hG0r]; exact hfbL r)
   choose ph hphL hphA hphr using hphex
   have hnotW : ∀ j, G.red t ∉ (W' j).1 := fun j => by
     rw [mem_place_iff_div_nonneg hunifB htb, not_le, Finsupp.sub_apply, hZW,

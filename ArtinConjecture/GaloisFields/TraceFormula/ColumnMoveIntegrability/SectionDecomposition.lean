@@ -21,7 +21,7 @@ def SectionStrictUpperPart (n r j : ℕ) (yd : QL.TYd n r j → Q.x.K) (yk : QL.
   else 0
 
 def SectionUpperRightBlock (n r j : ℕ) (z : Fin r × Fin (n - (j - 1) - 1) → Q.x.K) : Matrix (Fin n) (Fin n) Q.x.K := of fun i c =>
-  if h : i.val < r ∧ j - 1 + 1 ≤ c.val then z (⟨i.val, h.1⟩, ⟨c.val - (j - 1) - 1, by have := c.isLt; omega⟩) else 0
+  if h : i.val < r ∧ j - 1 + 1 ≤ c.val then z (⟨i.val, h.1⟩, ⟨c.val - (j - 1) - 1, by omega⟩) else 0
 
 theorem u_eq {n r j : ℕ} (X : Fin (j - r) × Fin r → Q.x.K) (yd : QL.TYd n r j → Q.x.K) (yk : QL.TYk n r j → Q.x.K) :
     Q.splitBlockSectionMatrix n r j X yd yk (fun _ => 0) = 1 + SectionLowerLeftBlock Q n r j X + SectionStrictUpperPart Q n r j yd yk := by

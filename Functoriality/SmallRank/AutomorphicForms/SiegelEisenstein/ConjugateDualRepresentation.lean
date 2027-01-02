@@ -100,8 +100,6 @@ theorem star_cusp {μ : Measure (L1 E n)} [μ.IsHaarMeasure] {D : Set (L1 E n)} 
     CuspRep (AutomorphicRepresentationsGL.Γ1 E (Fin n)) (AutomorphicRepresentationsGL.𝒩 E (Fin n)) μ D (E6.pull conjugateDualInvolution ρ) := by
   refine E6.cusp_θ hD conjugateDualInvolution_involutive (fun x hx => conjugateDualInvolution_mem_rational hx) ?_ hρ
   rintro _ ⟨c, ⟨b, hb⟩, rfl⟩
-  have hb' : (c : ℕ) < b := hb
-  have := b.2
   let c' : Fin n := ⟨n - 2 - c, by omega⟩
   have k : ∀ c c' : Fin n, (c : ℕ) + c' + 2 = n → ∀ u : LA E n,
       u ∈ AutomorphicRepresentationsGL.adelicUnipotentRadical E (Fin n) (fun a => if a ≤ c then 1 else 0) →
@@ -822,7 +820,6 @@ theorem lintegral_enorm_cP_le_height_pow (S : Setup π) {φ : AdelicUnitaryNN E 
       refine (nrmH_le_ht _).trans ?_
       have a1 := AdelicUnitaryHeight.ht_mul u.1.1 (mA g.1 * x).1
       have a2 := AdelicUnitaryHeight.ht_mul (mA g.1).1 x.1
-      have a3 := AdelicUnitaryHeight.one_le_ht u.1.1
       rw [hc1, hT]
       calc ht (u.1 * (mA g.1 * x)).1 ≤ ht u.1.1 * ht (mA g.1 * x).1 := a1
         _ ≤ max 1 |M| * (ht (mA g.1).1 * ht x.1) := mul_le_mul u1 a2 (by linarith [AdelicUnitaryHeight.one_le_ht (mA g.1 * x).1]) (by positivity)
@@ -872,8 +869,6 @@ theorem constantTerm_convolution_mem_leviSpace (hHt : StHt E (EvenUnitaryIndex n
     rw [e]; exact this
   have cuz : Cuspidal (AutomorphicRepresentationsGL.Γ1 E (Fin n)) (AutomorphicRepresentationsGL.𝒩 E (Fin n)) (restrictToSiegelLevi (siegelConstantTerm S ψ) x) := by
     rintro _ ⟨c, ⟨b, hb⟩, rfl⟩ ν' F' q' g
-    have hb' : (c : ℕ) < b := hb
-    have := b.2
     have hj : (c : ℕ) + 1 ≤ n := by omega
     have hne : (⟨c + 1, by omega, hj⟩ : PositiveIndexUpTo n) ≠ (S.data f).p := fun e => by
       have : (c : ℕ) + 1 = n := congrArg Subtype.val e

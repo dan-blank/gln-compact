@@ -23,7 +23,6 @@ theorem lm_root_bound {U : Ultrafilter ℕ} {Qt : ℕ → Polynomial Ω} {Q : Po
   set L := ‖Q.coeff (d + 1)‖ with hL
   have hL0 : 0 < L := norm_pos_iff.mpr hlead
   set A := ∑ k ∈ Finset.range (d + 1), (‖Q.coeff k‖ + 1) with hA
-  have hA0 : 0 ≤ A := Finset.sum_nonneg fun k _ => by positivity
   refine ⟨max 1 (2 * A / L + 1), le_max_left _ _, ?_⟩
   have h1 : ∀ᶠ t in (U : Filter ℕ), L / 2 ≤ ‖(Qt t).coeff (d + 1)‖ := by
     have := ((hco (d + 1)).norm).eventually (lt_mem_nhds (show L / 2 < L by linarith))
@@ -56,7 +55,6 @@ theorem lm_root_bound {U : Ultrafilter ℕ} {Qt : ℕ → Polynomial Ω} {Q : Po
       _ = _ := htop
       _ ≤ _ := hlow
   have h5 : L / 2 * ‖r t‖ ≤ A := by
-    have := this; rw [← mul_assoc, mul_comm (L / 2 * _) _] at this
     nlinarith
   have h6 : 2 * A / L * (L / 2) = A := by field_simp
   nlinarith

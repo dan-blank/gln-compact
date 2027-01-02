@@ -16,9 +16,7 @@ theorem kapNum : KapNum := by
   have hB := W.hBig
   have t20 : (20 : ℝ) ≤ Real.log W.J := by
     have h := hB.t_ge.2.1
-    have : (0 : ℝ) ≤ 11 * (n : ℝ) := by positivity
     linarith
-  have tpos : 0 < Real.log W.J := by linarith
   have b1 : 1 ≤ W.b := by have := hB.b_ge; omega
   have hη : eta W.J = (Real.log W.J ^ 2)⁻¹ := by
     show (Real.log W.J)⁻¹ ^ 2 = _
@@ -72,7 +70,6 @@ theorem kapNum : KapNum := by
     have a := mul_le_mul_of_nonneg_left Kup (sq_nonneg (1 + η))
     have b := mul_le_mul_of_nonneg_right (one_add_sq_mul_le_two_fifths ηpos.le η400) (sq_nonneg L)
     have c : L ^ 2 ≤ lam ^ 2 := by rw [sq, sq]; exact mul_le_mul hlam₁ hlam₁ Lpos.le lam0
-    have a' : (1 + η) ^ 2 * ((3 / 8 + 3 * η) * L ^ 2) = (1 + η) ^ 2 * (3 / 8 + 3 * η) * L ^ 2 := by ring
     linarith [hX.2]
   exact ⟨one, hX.1, three, four⟩
 

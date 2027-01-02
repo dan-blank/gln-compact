@@ -111,7 +111,6 @@ theorem siegelDominanceOf_holds : SiegelDominanceOf := by
   have hSP : 0 ≤ ∑ m ∈ P.support, ‖P.coeff m‖ := Finset.sum_nonneg fun _ _ => norm_nonneg _
   have hM : ∀ k : Fin g → ℤ, 0 ≤ ((1 + max R 0) * N * (1 + ∑ i, |(k i : ℝ)|)) ^ d *
       exp (-(π * c ^ 2 * N ^ 2 / 2) * ∑ i, (k i : ℝ) ^ 2) := fun k => by
-    have hS : 0 ≤ ∑ i, |(k i : ℝ)| := Finset.sum_nonneg fun i _ => abs_nonneg _
     positivity
   have hnonneg : ∀ k : Fin g → ℤ, 0 ≤
       ‖MvPolynomial.eval (fun i => (latticeShift w N k i : ℂ)) P‖ *

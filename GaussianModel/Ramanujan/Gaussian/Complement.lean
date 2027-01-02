@@ -61,7 +61,6 @@ theorem exists_place (h : P ≤ Q) : ∃ R : Var Ω, P ⊔ R = Q ∧ R.H ≤ Q.H
 theorem exists_complements (h : P ≤ Q) : ∃ R : ∀ M, Var (Fin M → Ω), (∀ M, P.pow M ⊔ R M = Q.pow M) ∧
     Tendsto (fun M => (R M).H / M) atTop (𝓝 (Q.H - P.H)) := by
   choose R e l using fun M => exists_place (P := P.pow M) (Q := Q.pow M) (by rw [← sup_eq_right, ← pow_sup, sup_eq_right.2 h])
-  have c := log_natCast_nonneg (Fintype.card Ω)
   have t := ((((isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp tendsto_natCast_atTop_atTop).add
     (tendsto_const_div_atTop_nhds_zero_nat (log (1 + log (Fintype.card Ω)))))).div_const (log 2)).const_add (Q.H - P.H)
   simp only [add_zero, zero_div, Function.comp_apply, id] at t

@@ -62,7 +62,6 @@ theorem preBoundsOf : PreBoundsOf := by
     have hf := Nat.lt_floor_add_one (c ^ 5)
     rw [← hpow 5 (1 / 4) (by norm_num), ← h.num.Rm, ← hRm, hpow 5 (1 / 4) (by norm_num)] at hf
     have h4 : 1 ≤ c ^ 4 := one_le_pow₀ (by linarith)
-    have e : c ^ 5 = c ^ 4 * c := pow_succ c 4
     nlinarith
   have hmg : S.mg ≤ c ^ 12 := by
     have hsq : (S.Rm : ℝ) ^ 2 ≤ (c ^ 5) ^ 2 := pow_le_pow_left₀ (by positivity) hRmle 2
@@ -144,7 +143,6 @@ theorem preBoundsOf : PreBoundsOf := by
       · nlinarith
       · linarith
     have hJ8 : J ≤ J ^ 8 := le_self_pow₀ (by linarith) (by norm_num)
-    have e : J ^ 9 = J ^ 8 * J := pow_succ J 8
     nlinarith [mul_le_mul_of_nonneg_left hJ20 (by positivity : (0 : ℝ) ≤ J ^ 8)]
   ·
     rw [hpow 4 (1 / 5) (by norm_num)]

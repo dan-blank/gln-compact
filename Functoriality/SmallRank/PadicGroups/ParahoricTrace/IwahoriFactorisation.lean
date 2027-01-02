@@ -512,8 +512,6 @@ theorem conj_mem_integralUpperUnipotent_of_hasWeakSlope {m : GLw w N} (hm : HasW
     rwa [upperUnipotent_apply, if_neg (Ne.symm hj), if_pos ⟨rfl, hj⟩, zero_add] at this
   rw [levi_conj_upperUnipotent hm.1]
   refine upperUnipotent_mem_integralUpperUnipotent fun j hj => ?_
-  have h0 := entry_zero_zero_ne_zero_of_mem_localLevi hm.1
-  have hv : Valued.v (m.val 0 0) ≠ 0 := by simpa using h0
   have hs : Valued.v (∑ l, (if l = 0 then 0 else x l) * m.val l j) ≤ Valued.v (m.val 0 0) := by
     refine Valuation.map_sum_le _ fun l _ => ?_
     by_cases hl : l = 0
@@ -931,8 +929,6 @@ theorem t0_00 : (t0 w N).val 0 0 = (pw w)⁻¹ := by rw [t0, firstDiagonal_val];
 theorem t0_slope : SlopeW w N (t0 w N) := by
   refine ⟨fun i hi => by rw [t0, firstDiagonal_val]; simp [hi], fun i j hi hj => ?_⟩
   rw [t0_00, map_inv₀, valuation_uniformizer₂, t0, firstDiagonal_val]
-  have : (1 : WithZero (Multiplicative ℤ)) < (WithZero.exp (-1 : ℤ))⁻¹ := by
-    rw [← WithZero.exp_neg, neg_neg, ← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
   split_ifs <;> simp_all
 
 theorem t0_isDiagFirstEntryValuation : IsDiagFirstEntryValuation w N 1 (t0 w N) := by

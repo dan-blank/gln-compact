@@ -73,7 +73,6 @@ theorem exists_cut {S : H →L[ℂ] H} (sa : IsSelfAdjoint S) {δ : ℝ} (δ0 : 
   let R (t : ℝ) := t / max (t ^ 2) (δ ^ 2)
   let F (t : ℝ) := t - max (-δ) (min t δ)
   have cR : Continuous R := continuous_id.div (by fun_prop) fun t => by positivity
-  have cF : Continuous F := by fun_prop
   refine ⟨cfc R S, cfc F S, ?_, ?_, fun T c => c.cfc_real R⟩
   · nth_rw 1 [← cfc_id' ℝ S]
     rw [← cfc_mul (fun t => t) R S, ← cfc_mul (fun t => t * R t) F S]

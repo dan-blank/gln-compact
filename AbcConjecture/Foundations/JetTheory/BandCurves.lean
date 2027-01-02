@@ -99,7 +99,6 @@ theorem Par.int_psi {η l : ℝ} (h : Par p η l) {ρ : ℝ} (hρ : 1 ≤ ρ) :
     ∫ μ in win η l, (max (l - ρ * psi η l μ) 0) ^ 2 ∂logMeasure₂ p ≤ l ^ 2 / ρ := by
   have hl : 0 < l := by linarith [h.l2]
   have hlo : 0 < lo η l := by linarith [h.lo_ge]
-  have hρ' : 0 < ρ := zero_lt_one.trans_le hρ
   let E₁ : ℝ → ℝ := fun μ => Real.exp (-2 * (ρ * (hi η l - μ)) / l)
   let E₂ : ℝ → ℝ := fun μ => Real.exp (-2 * (ρ * (2 * μ - 2 * lo η l)) / l)
   have deriv : ∀ μ, HasDerivAt (fun μ => l / (2 * ρ) * E₁ μ - l / (4 * ρ) * E₂ μ) (E₁ μ + E₂ μ) μ := fun μ => by
@@ -206,8 +205,6 @@ private theorem Par.weights {η l : ℝ} (h : Par p η l) {μ : ℝ} (hμ : μ �
   have eg : (g₆ + g₂ : ℝ) = μ * deltaStar (NodesZeroTwoThree p) ω := by
     rw [h₆, h₂, ProfileCurves.coe_hom pos.le, ProfileCurves.coe_hom pos.le, ← mul_add, ← NNReal.coe_add, (ProfileCurves.gap_six h.p7 ω).1]
   have hlo := h.lo_ge
-  have hhi := h.hi_le
-  have nn : 0 ≤ μ * deltaStar (NodesZeroTwoThree p) ω := by positivity
   rw [← NNReal.coe_le_coe, ← NNReal.coe_inj, psi, Real.coe_toNNReal', NNReal.coe_sub_def, NNReal.coe_add,
     NNReal.coe_add]
   refine and_assoc.1 ⟨?_, by linarith⟩

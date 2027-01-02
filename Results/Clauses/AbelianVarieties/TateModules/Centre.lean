@@ -210,7 +210,6 @@ theorem centre_field (hdiv : St_division) (hlat : St_lattice) (hfree : St_end_fr
       ⟨fun x y h => hinj (congrArg Subtype.val h), fun a => by
         obtain ⟨x, hx⟩ := hS a.2
         exact ⟨x, Subtype.ext hx⟩⟩
-    have hu : ∀ x, (u x : ℂ) = f x := fun _ => rfl
     let z : P.E →ₐ[ℚ] Matrix (Fin (2 * Λ.g)) (Fin (2 * Λ.g)) ℚ := ((Z Λ).val.toRingHom.comp u.symm.toRingHom).toRatAlgHom
     have hz : ∀ a, z a = (u.symm a).1 := fun _ => rfl
     have hzinj : Function.Injective z := fun a b h => u.symm.injective (Subtype.ext h)

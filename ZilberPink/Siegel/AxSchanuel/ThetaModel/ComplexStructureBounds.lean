@@ -117,7 +117,6 @@ private lemma norm_le_and_dotProduct_le_of_abs_siegelComplexStructure_le {g : �
   obtain ⟨hsymm, hY⟩ := hτ
   set Y := τ.map im with hYdef
   set R := τ.map re with hRdef
-  have hX0 : 0 ≤ X := zero_le_one.trans hX
   have hg : (0 : ℝ) ≤ g := Nat.cast_nonneg g
   have hdet : IsUnit Y.det := (isUnit_iff_isUnit_det Y).mp hY.isUnit
   have hAY : Y⁻¹ * Y = 1 := nonsing_inv_mul Y hdet
@@ -149,7 +148,6 @@ private lemma norm_le_and_dotProduct_le_of_abs_siegelComplexStructure_le {g : �
     simp only [star_trivial, mulVec_single_one, single_dotProduct, one_mul, col_apply] at hcs
     have hi := hdiag i
     have hj := hdiag j
-    have hi0 : 0 < Y i i := hY.diag_pos
     have hj0 : 0 < Y j j := hY.diag_pos
     rw [abs_le]
     constructor <;> nlinarith

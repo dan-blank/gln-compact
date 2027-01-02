@@ -145,7 +145,6 @@ theorem lift (r : ∀ n, (Fin (n + 1) → Y) → Γ) (hr : ∀ n (δ : Γ) y, r 
     by_cases hx : x = 0
     · subst hx; rw [hs0, map_zero]
     · simp only [s, if_neg hx]; exact Function.surjInv_eq hu x
-  have key : ∀ y : Fin (n + 1) → Y, (r n y)⁻¹ • y = (r n y)⁻¹ • y := fun _ => rfl
   refine ⟨⟨fun y => M'.ρ (r n y) (s (d.1 ((r n y)⁻¹ • y))), fun δ y => ?_, fun y hy => ?_⟩, fun y => ?_⟩
   · show M'.ρ (r n (δ • y)) (s (d.1 ((r n (δ • y))⁻¹ • δ • y))) = M'.ρ δ (M'.ρ (r n y) (s (d.1 ((r n y)⁻¹ • y))))
     rw [hr, mul_inv_rev, mul_smul, inv_smul_smul, map_mul, Module.End.mul_apply]

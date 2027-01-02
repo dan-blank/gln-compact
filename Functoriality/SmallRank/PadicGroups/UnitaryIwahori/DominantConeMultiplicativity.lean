@@ -11,7 +11,6 @@ theorem conj_I (hν : D ν) {w : OddUnitaryAtPlace n v} (hI : w ∈ UnitaryIwaho
     (tU ν)⁻¹ * w * tU ν ∈ UnitaryIwahori n v := by
   have R := mem_unipotentRadicalGL.1 (Subgroup.mem_subgroupOf.1 hr)
   have hw := mem_I.1 hI
-  have c := residueCard_pos₃ v
   have key : ∀ i j, pp i < pp j → ‖mat ((tU ν)⁻¹ * w * tU ν) i j‖ ≤ ‖mat w i j‖ := fun i j l => by
     rw [conj_val, norm_mul, norm_mul, norm_e, norm_e, W_neg, neg_neg]
     calc qv v ^ W ν i * ‖mat w i j‖ * qv v ^ (-W ν j) = qv v ^ (W ν i - W ν j) * ‖mat w i j‖ := by

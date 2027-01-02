@@ -265,7 +265,6 @@ theorem exists_mem_inter_sub_lt [Fintype ι] {R : ι → ValuationSubring K}
   obtain ⟨t, htB, htaB, htu⟩ := exists_mul_mem_forall R a
   have hti : (R i).valuation t = 1 := htu i ha
   let tB : inter R := ⟨t, mem_inter.mpr htB⟩
-  let taB : inter R := ⟨t * a, mem_inter.mpr htaB⟩
   set J : Ideal (inter R) := centre R i ⊔ Ideal.span {tB} with hJ
   by_cases hJtop : J = ⊤
   · have h1 : (1 : inter R) ∈ J := hJtop ▸ Submodule.mem_top

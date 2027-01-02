@@ -126,7 +126,6 @@ theorem plane : (p ^ 2 + p + 1) * (X.theta - p * nrm (X.f 0) ^ 2) ≤
         (p : ℝ≥0) • δ • c.z') ^ 2 := JetTheory.plane j c (planeLabel X) OnePoint.infty
   have hη := h.nonneg
   have hS := nrm_nonneg X.lineStar
-  have hf := nrm_nonneg (X.f 0)
   have hp : (0 : ℝ) ≤ p := by positivity
   have star (i) : nrm X.lineStar ^ 2 - 2 * η * nrm X.lineStar ≤ nrm (cAll (starAt X (δ • c.z) i)) ^ 2 := by
     have h₁ := h.le_sR_starAt i

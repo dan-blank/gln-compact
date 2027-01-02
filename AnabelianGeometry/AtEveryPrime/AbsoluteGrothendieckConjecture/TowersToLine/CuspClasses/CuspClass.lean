@@ -17,7 +17,6 @@ theorem cuspClassMultiplicityOne_of_perfectness_atEveryPrime (h : InAtEveryPrime
   classical
   intro X A c0 c t N hat hI hN
   have hp : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le
     have h2 : 2 ≤ p := X.hyp.1.1
     omega
   obtain ⟨N0, hN0, hcap⟩ := h.cap X A c0 c t hat hI

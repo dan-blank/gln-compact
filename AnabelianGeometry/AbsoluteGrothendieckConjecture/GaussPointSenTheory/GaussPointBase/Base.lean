@@ -351,10 +351,8 @@ theorem norm_sum_mul_gaussPoint_eq_iSup (a : Fin (d + 1) → P.Cl.F.Cp) (ha : �
     · refine le_trans (le_of_eq ?_) (le_ciSup (bddAbove_range_norm_coeff L) 0)
       simp [L, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X]
     · refine le_trans (le_of_eq ?_) (le_ciSup (bddAbove_range_norm_coeff L) (Finsupp.single i 1))
-      have hs : ∀ k : Fin d, (Finsupp.single k 1 = Finsupp.single i 1) ↔ k = i :=
-        fun k => Finsupp.single_left_inj one_ne_zero
       simp [L, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X,
-        MvPolynomial.coeff_C, hs]
+        MvPolynomial.coeff_C]
       rw [if_neg (Finsupp.single_ne_zero.2 one_ne_zero).symm, zero_add]
 
 end Lem6

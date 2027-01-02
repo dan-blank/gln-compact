@@ -109,7 +109,6 @@ lemma kappa_bound (hSh : ArtinGalois.FactorConvergenceClaims.Shear) (hT : ArtinG
   set A := Finset.univ.filter (· ∈ d.piece a) with hAdef
   set bx := Set.univ.pi (fun b => Icc (loK W c i (κ b)) (hiK W c i (κ b))) with hbx
   set P0 := ((1 + Ka + Ksm + K63) ^ m) ^ m * (Kg + K63) ^ m * Kg ^ r * (Kg * W.X i ^ (c.y / 2)) ^ n with hP0
-  have hP0n : 0 ≤ P0 := by positivity
   have hy : 0 < c.y := by linarith
   have hwt : ∀ t ∈ bx, ∀ x : ℝ, 0 ≤ x → x ≤ c.y → ∀ b,
       ‖wt W c i (shiftPointsOn A (fun b => pt W i M (κ b) (t b)) (x : ℂ) b)‖ ≤ Kw ∧
@@ -148,7 +147,6 @@ lemma kappa_bound (hSh : ArtinGalois.FactorConvergenceClaims.Shear) (hT : ArtinG
   rw [rng_pi, e0, e1]
   refine key.trans ?_
   have hw := prod_width_le W c i M κ hκ hH
-  have : 0 ≤ 2 * c.y * (P0 * (Kw ^ m * E) * Kb) := by positivity
   calc _ = 2 * c.y * (P0 * (Kw ^ m * E) * Kb) * ∏ b, (1 + 2 * |hiK W c i (κ b) - loK W c i (κ b)|) ^ 2 := by ring
     _ ≤ _ := by gcongr
 end kb

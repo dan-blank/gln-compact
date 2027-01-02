@@ -15,8 +15,7 @@ theorem tiltSharp_surjective (y : K) : ∃ x : tiltFractionField₂ p K, tiltSha
   rcases le_or_gt ‖y‖ 1 with h | h
   · obtain ⟨a, ha⟩ := exists_untiltToField_eq_of_norm_le_one (p := p) y h
     exact ⟨preTiltInclusion p K a, by rw [tiltSharp_preTiltInclusion, ha]⟩
-  · have hy : y ≠ 0 := by rintro rfl; rw [norm_zero] at h; linarith
-    have hi : ‖y⁻¹‖ ≤ 1 := by rw [norm_inv]; exact inv_le_one_of_one_le₀ h.le
+  · have hi : ‖y⁻¹‖ ≤ 1 := by rw [norm_inv]; exact inv_le_one_of_one_le₀ h.le
     obtain ⟨a, ha⟩ := exists_untiltToField_eq_of_norm_le_one (p := p) y⁻¹ hi
     exact ⟨(preTiltInclusion p K a)⁻¹, by rw [tiltSharp_inv, tiltSharp_preTiltInclusion, ha, inv_inv]⟩
 

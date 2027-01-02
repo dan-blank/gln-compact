@@ -59,7 +59,6 @@ theorem W_big {l : Fin (m + 1) → ℤ} (ha : Antitone l) {j : ℕ} {I : Finset 
   have h3 := h2 p hp0
   rw [if_pos hp] at h3
   have h4 := ha (Fin.zero_le p)
-  have h5 : ((j : ℤ) + 2) ≤ (I.card : ℤ) := by exact_mod_cast hI
   split_ifs at h1 <;> omega
 
 theorem antitone_of_eq_zero_of_ne_zero {a : ℕ} {l : Fin (m + 1) → ℤ} (h : l 0 = a ∧ ∀ i, i ≠ 0 → l i = 0) : Antitone l := by

@@ -569,8 +569,6 @@ private lemma lattice_div_unique (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u 
   obtain ⟨j, hj⟩ := h2
   have hcn := nnnorm_one_add_pow (q := q) hq hn
   have hcm := nnnorm_one_add_pow (q := q) hq hm
-  have hcn0 := one_add_pow_ne_zero (q := q) hq hn
-  have hcm0 := one_add_pow_ne_zero (q := q) hq hm
   have hq_pos : (0 : ℝ≥0) < ‖q‖₊ := by
     simpa [pos_iff_ne_zero, nnnorm_eq_zero] using hq0
   have hu_ne : ‖u‖₊ ≠ 0 := by simpa [nnnorm_eq_zero] using hu0

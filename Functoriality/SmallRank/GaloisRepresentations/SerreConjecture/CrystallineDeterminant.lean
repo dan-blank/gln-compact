@@ -76,7 +76,6 @@ theorem mono {a b a' b' : kl l} (hab : a ≠ b) {m : GL (Fin 2) (kl l)}
   · left
     refine ⟨c, ?_⟩
     rw [c, zero_mul, sub_zero] at d
-    have n0 := left_ne_zero_of_mul d
     have n1 := right_ne_zero_of_mul d
     have e1 : b' = b := by
       have : m.val 1 1 * (b - b') = 0 := by linear_combination h11

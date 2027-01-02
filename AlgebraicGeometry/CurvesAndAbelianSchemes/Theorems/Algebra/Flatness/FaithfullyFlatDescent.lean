@@ -62,7 +62,6 @@ theorem dualBC_bijective_of_projective [Module.Projective R M] [Module.Finite R 
   obtain ⟨s, hs⟩ := Module.projective_lifting_property p LinearMap.id hp
 
   have hF := dualBC_bijective_of_free (R := R) S (Fin n → R)
-  have hps : ∀ m, p (s m) = m := fun m => LinearMap.congr_fun hs m
   constructor
   · intro x y hxy
 

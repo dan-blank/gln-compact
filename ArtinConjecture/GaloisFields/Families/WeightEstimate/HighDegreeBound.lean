@@ -40,7 +40,6 @@ theorem high_bound {B : Base} {c : Consts} {W : TowerWithFamilies B} (hW : W.Ax 
       _ ≤ _ := mul_le_mul_of_nonneg_left hcs (by positivity)
   have hSZ : 0 ≤ (W.N + 1 : ℝ) ^ 2 * ((∑ p ∈ F, ‖a p‖ ^ 2 * ((nm p : ℕ) : ℝ) ^ θ) * Z) := by
     have : 0 ≤ Z := le_trans (Finset.sum_nonneg fun p _ => by positivity) hZ
-    have : 0 ≤ ∑ p ∈ F, ‖a p‖ ^ 2 * ((nm p : ℕ) : ℝ) ^ θ := Finset.sum_nonneg fun p _ => by positivity
     positivity
   calc ∑ τ, W.mass i τ * ‖∑ p ∈ F, a p * W.x i p (W.ev i τ).2‖ ^ 2
       ≤ ∑ τ, W.mass i τ * ((W.N + 1) ^ 2 * ((∑ p ∈ F, ‖a p‖ ^ 2 * ((nm p : ℕ) : ℝ) ^ θ) * Z)) :=

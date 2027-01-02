@@ -173,7 +173,6 @@ theorem Gen.bd_iff (x : Gen H χ n σ) (f : Fix H a) : IsContinuousCoboundary2 a
     obtain ⟨i, s, e, hm, hi⟩ := x.index
     obtain ⟨u, hu, eu⟩ := (coh_carry f x.pos s e hm).bd hb
     have i0 : ∀ g ∈ x.ker, i g = 0 := fun g hg => by simpa using hi g hg.1 0 (by simpa using hg.2)
-    have i1 : ∀ g ∈ H, i g / n = 0 := fun g hg => by rw [hi g hg _ (e g hg).symm]; simp
     replace eu : ∀ g ∈ H, ∀ h ∈ H, u (g * h) = g • u h + u g - ((i g + i h) / n) • a := fun g hg h hh => by
       simp only [eu g hg h hh, d1, act_apply]; abel
     obtain ⟨v, v0, ev⟩ : ∃ v : GQ → Gm, (∀ g ∈ x.ker, v g = 0) ∧

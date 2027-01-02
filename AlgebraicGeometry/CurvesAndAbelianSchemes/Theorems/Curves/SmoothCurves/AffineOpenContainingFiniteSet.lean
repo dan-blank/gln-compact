@@ -409,9 +409,6 @@ theorem solution
     have hle' : Module.finrank K (LSpace D) ≤ Module.finrank K (LSpace (0 : Divisor K F)) :=
       LinearMap.finrank_le_finrank_of_injective (f := Submodule.inclusion hle)
         (Submodule.inclusion_injective hle)
-    have : (ell D : ℤ) ≤ (ell (0 : Divisor K F) : ℤ) := by exact_mod_cast hle'
-    rw [hell0] at this
-    push_cast at this
     linarith
   obtain ⟨f, hfD, hf0⟩ := Set.not_subset.mp hnot
   have hfD' : f ∈ LSpace D := hfD

@@ -35,7 +35,6 @@ private theorem summable_sigmaTerm (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) :
   intro ε hε
   rw [Filter.eventually_cofinite]
   have hq' : ‖q‖ < 1 := hq
-  have hq0' : (0 : ℝ) < ‖q‖ := norm_pos_iff.mpr hq0
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hε hq'
   apply Set.Finite.subset ((Set.finite_Iio N).prod (Set.finite_Iio N))
   rintro ⟨n, m⟩ hp

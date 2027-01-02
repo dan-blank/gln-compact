@@ -25,7 +25,6 @@ theorem gr_link (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC] 
     rw [map_sum, Finset.sum_mul, Finset.sum_mul]
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => ?_)
     have hj : ‖B'⁻¹.mulVec w j‖ ≤ d * ‖w‖ := (norm_le_pi_norm _ j).trans (h2 w)
-    have hn : 0 ≤ K * b * ‖v j‖ := (norm_nonneg _).trans (hK P b (v j) hP)
     rw [y'.gr_aeval_smul P _ (Nat.lt_succ_self _)]
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonempty Finset.nonempty_range_add_one
       fun k _ => ?_

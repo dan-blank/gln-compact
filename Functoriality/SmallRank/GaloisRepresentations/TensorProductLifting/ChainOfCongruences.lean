@@ -314,7 +314,7 @@ theorem exists_step_place (ok : Ok hy m m' k K D c) (st : ThreeTypedFormsState c
       (∃ x, (red rC φ).val.charpoly = X ^ m' - Polynomial.C x) := by
   have big := ok.big; have := st.bZ
   have hm := ok.pm
-  have m3 := hm.pm.two_le; have m2 := hm.m2; have mlt := hm.lt
+  have m3 := hm.pm.two_le; have mlt := hm.lt
   have hbt' : b < t' := by omega
   have mf : max m m' < c.Z := by
     have := Nat.self_le_factorial m'
@@ -644,7 +644,7 @@ theorem step (ok : Ok hy m m' k K D c) (st : ThreeTypedFormsState c k D A B C W 
       (PT B C → PT B' C') ∧ (PT A' C' → PT A C) := by
   have big := ok.big; have bZ := st.bZ
   have hm := ok.pm
-  have m3 := hm.pm.two_le; have m2 := hm.m2; have mlt := hm.lt
+  have m3 := hm.pm.two_le; have mlt := hm.lt
   have m0 := hm.pm.pos; have m0' := hm.pm'.pos; have k0 := hm.pk.pos
   obtain ⟨t, ht, hs, Pt, hPt, htP⟩ := exists_lt_splitsCompletelyPrime ok.fN ok.gN (b ^ (m * m * m' * k) + b)
   obtain ⟨t', ht', hs', Pt', hPt', htP'⟩ := exists_lt_splitsCompletelyPrime ok.fN ok.gN (t + b ^ (m * m * m' * k) + b)
@@ -812,7 +812,6 @@ theorem three (ok : Ok hy m m' k K D c) {πa πb : Cusp K (Fin m)} {π' : Cusp K
     A₂t, B₂t, C₂t, kA₂, kB₂, kC₂, F₂, G₂⟩ := step ok s₁
   obtain ⟨A₃, B₃, C₃, w₃, q₃, t₃, u₃, θ₃, η₃, s₃, b₃, c₃, d₃, e₃, f₃, wm₃, qp₃, tp₃, up₃, qw₃, dw₃, o₃, p₃, g₃,
     A₃t, B₃t, C₃t, kA₃, kB₃, kC₃, F₃, G₃⟩ := step ok s₂
-  have bZ := st.bZ
   have m1 : w₁ ∈ ∅ ∪ Orb K w₁ := .inr (mem_orb K w₁)
   have m1' : w₁ ∈ ∅ ∪ Orb K w₁ ∪ Orb K w₂ := .inl m1
   have m2 : w₂ ∈ ∅ ∪ Orb K w₁ ∪ Orb K w₂ := .inr (mem_orb K w₂)
@@ -979,7 +978,7 @@ theorem ix3_eq_of_mem {q : Fin 3 → ℕ} (hq : ∀ i, (q i).Prime) (inj : ∀ i
   fin_cases i
   · change (q 0 : Zb) ∈ P at h; simp [ix3, h]
   · change (q 1 : Zb) ∈ P at h; have := ne 0 (by decide); simp [ix3, h, this]
-  · have := ne 0 (by decide); have := ne 1 (by decide); simp_all [ix3]
+  · simp_all [ix3]
 
 def conjugatingElement (K : Fld) (w : Fin 3 → Ideal Zb) (q : Fin 3 → ℕ) (P : Ideal Zb) : G :=
   if h : Same (kp K) (w (ix3 q P)) P then Classical.choose h else 1
@@ -1007,7 +1006,7 @@ variable {hy : Hy} {m m' k : ℕ} {K : Fld} [NumberField K] {D : Set (Ideal Zb)}
 
 theorem Three.inj (th : Three c k D A B C w q t t' θ θ' b) : ∀ i j, q i = q j → i = j := by
   have z := th.zt; have o := th.ord
-  have a0 := z 0; have a1 := z 1; have a2 := z 2
+  have a1 := z 1; have a2 := z 2
   intro i j h; fin_cases i <;> fin_cases j <;> simp at h ⊢ <;> omega
 
 theorem Three.orb (th : Three c k D A B C w q t t' θ θ' b) {P : Ideal Zb}

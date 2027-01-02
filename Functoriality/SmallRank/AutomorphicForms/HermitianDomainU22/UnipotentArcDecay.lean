@@ -44,8 +44,6 @@ theorem decay_arc (hD : TDecay) {Γ : Subgroup (GL RankFourIndex F)} {K : ℕ} {
     rw [act_split, add_smul]; abel
   have hneg : ∀ w : ℂ, -1 ≤ w.im → IsNeg (Φ w) := fun w hw =>
     hE.2.2 _ (by simp; linarith) Z hZ
-  have hneg' : ∀ w : ℂ, -2 ≤ w.im → IsNeg (Φ w) := fun w hw =>
-    hE.2.2 _ (by simp; linarith) Z hZ
   let ψ : ℂ → ℂ := fun w => if -1 ≤ w.im then f (Φ w) else 0
   have hψ : ∀ w, -1 ≤ w.im → ψ w = f (Φ w) := fun w h => if_pos h
   have hcomp : ContinuousOn (fun w => f (Φ w)) {w : ℂ | -1 ≤ w.im} :=
@@ -156,7 +154,6 @@ theorem det_gram_add_smul_le_pow_four (z q : Matrix RankFourIndex (Fin 2) ℂ) :
           (fun b _ => nn a b) (Finset.mem_univ j)
       _ ≤ c := Finset.single_le_sum (f := fun a => ∑ j, (‖z a j‖ + ‖q a j‖))
           (fun a _ => Finset.sum_nonneg fun b _ => nn a b) (Finset.mem_univ a)
-  have hc0 : 0 ≤ c := (nn (Sum.inl 0) 0).trans (hcz _ _)
   refine ⟨2 * (4 * c ^ 2) ^ 2, by positivity, fun y s hy hs => ?_⟩
   have hent : ∀ a j, ‖(z + s • q) a j‖ ≤ y * c := fun a j => by
     have h1 : ‖(z + s • q) a j‖ ≤ ‖z a j‖ + ‖s‖ * ‖q a j‖ := by
@@ -210,7 +207,6 @@ theorem vanish_along_unipotent_of_cuspidal (hD : TDecay) (wit : WittIsotropicSub
   obtain ⟨A, hA, hAb⟩ := peterssonFactor_unipotent_ray_le_pow E Z hn
   set d := Fintype.card (InfinitePlace F) with hd
   set Cn : ℝ := M ^ 2 * A ^ K * Real.exp (4 * Real.pi) with hCn
-  have hCn0 : 0 ≤ Cn := by positivity
   have hT := (Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero (4 * d * K)).const_mul Cn
   rw [mul_zero] at hT
   refine squeeze_zero' ?_ ?_ hT
@@ -231,7 +227,6 @@ theorem vanish_along_unipotent_of_cuspidal (hD : TDecay) (wit : WittIsotropicSub
             rw [← Real.exp_nat_mul, ← Real.exp_add]; ring_nf
           rw [mul_pow, e2, mul_pow, ← pow_mul, hCn]; ring
       _ ≤ _ := by
-          have : 0 ≤ y ^ (4 * d * K) := by positivity
           gcongr
 
 end SemidefiniteMonodromy
@@ -325,8 +320,6 @@ theorem place_bdd {ζ : ℕ → PlacewiseMatrixTwo F} {z} (hs : IsKlingenStandar
     have a1 := norm_sub_le (ζ m w 1 1) (star (ζ m w 1 1))
     rw [norm_star] at a0 a1
     have a2 := norm_nonneg (z w)
-    have a3 := hb.1
-    have a4 := hb.2.1
     fin_cases i
     · show 1 / 2 * ‖ζ m w 0 1 - star (ζ m w 1 0)‖ ≤ _
       linarith
@@ -521,7 +514,6 @@ theorem series_ratio {Γ Γ' : Subgroup (GL RankFourIndex F)} (hle : Γ' ≤ Γ)
   have b2 := (hs j).hom G h hG hh
   rw [← a2, ← a1, norm_mul, norm_pow]
   rw [← b2, ← b1, norm_mul, norm_pow]
-  have hD := norm_nonneg (detProd h)
   have h1 : ‖s j Z‖ ^ m ≤ familySup s Z ^ m := pow_le_pow_left₀ (norm_nonneg _) (norm_le_familySup s Z j) m
   calc ε * (‖detProd h‖ ^ k * ‖s j Z‖) ^ m = ‖detProd h‖ ^ (k * m) * (ε * ‖s j Z‖ ^ m) := by
         rw [mul_pow, ← pow_mul]; ring
@@ -617,7 +609,6 @@ theorem majorantNormSq_smul₃ (z : Matrix RankFourIndex (Fin 2) ℂ) (c : ℂ) 
 theorem nrm_scale (d : F) (hd : d ≠ 0) : ∃ D : ℝ, 0 < D ∧ ∀ (Z : Frame₃ F) (v : RankFourIndex → F), nrmF Z (d • v) = D * nrmF Z v := by
   refine ⟨∏ w : InfinitePlace F, ‖w.embedding d‖ ^ 2, Finset.prod_pos fun w _ => ?_, fun Z v => ?_⟩
   · have : w.embedding d ≠ 0 := by simpa using hd
-    have := norm_pos_iff.mpr this
     positivity
   · unfold nrmF
     rw [← Finset.prod_mul_distrib]
@@ -819,12 +810,8 @@ theorem decay_bound {a b C c' c₂ : ℝ} (hκ : 0 < a - 2 * b) (hc : 0 < c₂) 
   refine ⟨A, max Y₀ 1, Real.sqrt_nonneg _, le_max_right _ _, fun y hy R S hR hS h => ?_⟩
   have hy1 : 1 ≤ y := (le_max_right _ _).trans hy
   have hb := hY₀ y ((le_max_left _ _).trans hy)
-  have hy0 : 0 < y := by linarith
-  have hr : 0 ≤ y ^ c' := Real.rpow_nonneg hy0.le _
   have e1 : Real.exp (-a * y) = Real.exp (-(a - 2 * b) * y) * Real.exp (-b * y) ^ 2 := by
     rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; push_cast; ring
-  have hE := Real.exp_pos (-b * y)
-  have hE2 := Real.exp_pos (-(a - 2 * b) * y)
   have h1 : C * y ^ c' * Real.exp (-a * y) ≤ max C 0 * Real.exp (-b * y) ^ 2 := by
     rw [e1]
     have h2 : y ^ c' * Real.exp (-(a - 2 * b) * y) ≤ 1 := hb
@@ -934,7 +921,6 @@ theorem arc_estimate_of_decay_monodromy_eisenstein (F : Type) [Field F] [NumberF
   have hxp : ∀ i, Zf (x i / p) = Z (x i) := fun i => by
     simp only [hZf]; rw [mul_div_cancel₀ _ hpC]
   have him : ∀ y : ℂ, (y / p).im = y.im / p := fun y => by simp
-  have hre : ∀ y : ℂ, (y / p).re = y.re / p := fun y => by simp
   have hT0 := hMo Γ Λ n hA Zf 0 ⟨γ, hγ⟩ harc
   have hxneg : ∀ i, IsNeg (Z (x i)) := fun i => hneg _ (hx i).1
   by_cases h1 : (⟨γ, hγ⟩ : Γ) = 1
@@ -954,7 +940,6 @@ theorem arc_estimate_of_decay_monodromy_eisenstein (F : Type) [Field F] [NumberF
     simp [actF]
   obtain ⟨hIM, hb⟩ := hT0.2 h1
   have hM : IsUnitaryMonodromy₂ (γ.val - 1) := isUnitaryMonodromy_of_unitary₂ hIM (hA.uni γ hγ) (by simp)
-  obtain ⟨wt⟩ := exists_place (F := F)
   set d := Fintype.card (InfinitePlace F) with hdd
   have hd0 : d ≠ 0 := Fintype.card_ne_zero
   have hop : ∀ᶠ i in atTop, ∀ v, nrmF (Z (x i)) ((γ.val - 1) *ᵥ v) ≤
@@ -1151,7 +1136,6 @@ theorem peterssonFactor_le_of_no_short_vector₂ {Λ : Submodule (𝓞 F) (RankF
   obtain ⟨D, hD, hDn⟩ := SemidefiniteMonodromy.nrm_scale _ hδ
   set r := Fintype.card (InfinitePlace F) with hr
   set K : ℝ := D * (4 * R ^ 2) ^ r with hK
-  have hK0 : 0 < K := by positivity
   refine ⟨K ^ 2, by positivity, fun ζ hζ H hH hv => ?_⟩
   choose B hB1 hB2 using fun w => place_fact _ (hζ w)
   have hdet : ∀ w, (B w).det ≠ 0 := by

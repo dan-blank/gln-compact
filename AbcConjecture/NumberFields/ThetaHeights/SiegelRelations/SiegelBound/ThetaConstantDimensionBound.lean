@@ -102,7 +102,6 @@ private theorem bound_even_level (hF : FourierExpansion) (hC : PosSemidefExponen
           rw [abs_mul, abs_of_nonneg hX0, abs_one]
       _ = (|C| * max ρ 0) * k + 1 := by rw [hXdef]; ring
       _ ≤ (|C| * max ρ 0 + 1) * k := by
-          have : 0 ≤ |C| * max ρ 0 := by positivity
           nlinarith
   calc (Fintype.card ι : ℝ) ≤ I.card := by exact_mod_cast hcard
     _ ≤ R * (C * X + 1) ^ n := hIcard

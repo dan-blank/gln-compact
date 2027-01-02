@@ -18,7 +18,6 @@ theorem induced_of_rational (kit : CuspidalityInputs) (gal : IsGalois ℚ F) (c1
     {b : Fam E} (hb : IsCuspidalFamily b) (r : R E b) : R F (automorphicInductionSatake F b) := by
   have D := kit.dec F
   have L := kit.l0 F
-  have B := kit.l1 ℚ F
   have G := kit.l2 ℚ F
   have autβ := BaseChangeInductionAdjunction.automorphic_induction_of_cuspidal kit c1 b hb
   have rδ : R F (bc F (automorphicInductionSatake ℚ b)) := P.restrict F _ (P.induce E b r)

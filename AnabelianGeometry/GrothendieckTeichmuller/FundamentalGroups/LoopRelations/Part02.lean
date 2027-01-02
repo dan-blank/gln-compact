@@ -24,7 +24,6 @@ theorem finite_Fo : D.SurfaceFormSet.Finite := ((finite_range _).union (finite_r
 theorem continuous_polynomial_eval2_complex (p : K[X]) : Continuous fun t : ℂ => p.eval₂ ι t := by
   simpa only [eval_map] using (p.map ι).continuous
 theorem continuous_fv₂ (g : SurfaceForm₂ K) : Continuous (fv ι g) := by
-  have := continuous_polynomial_eval2_complex ι g.2.2
   unfold fv; fun_prop
 theorem finite_setOf_bad : {z | Bad D ι z}.Finite := by
   have h : ∀ l ∈ (D.Pl : Set (K × K[X])), {z : ℂ | (z - ι l.1) * z ^ d = l.2.eval₂ ι z}.Finite := by

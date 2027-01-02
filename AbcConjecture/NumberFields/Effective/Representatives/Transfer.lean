@@ -30,7 +30,6 @@ theorem transfer : Transfer := by
     have my := mesh_iff_intLab.2 ly
     have my' := mesh_iff_intLab.2 ly'
     obtain ⟨h1, h2⟩ := d.red_box one_pos fy fy' my my' P
-    have c0 := Arith.col_nonneg P y y'
     have hR0 : (0 : ℝ) ≤ S.Rm := Nat.cast_nonneg _
     have hRη : 0 ≤ 8 * (S.Rm : ℝ) * S.η := by positivity
     have htr : S.tr ^ 2 = 8 * (S.Rm : ℝ) * S.η := Real.sq_sqrt hRη
@@ -39,14 +38,12 @@ theorem transfer : Transfer := by
     have h2' := h2
     simp only [HCone.ip, Arith.norm_reduceFil] at h2'
     have d0 := dist_nonneg (x := A.reduceFiltration P y) (y := A.reduceFiltration P y')
-    have d1 := dist_nonneg (x := y) (y := y')
     refine ⟨hc, ?_, ?_, ?_⟩
     · calc dist (A.reduceFiltration P (y ⊞₂ y')) (A.reduceFiltration P y ⊞₂ A.reduceFiltration P y')
           = √(dist (A.reduceFiltration P (y ⊞₂ y')) (A.reduceFiltration P y ⊞₂ A.reduceFiltration P y') ^ 2) := (Real.sqrt_sq dist_nonneg).symm
         _ ≤ √(8 * (S.Rm : ℝ) * S.η) := Real.sqrt_le_sqrt (h1.trans key)
         _ = S.tr := rfl
-    · have hsq : dist y y' ^ 2 ≤ dist (A.reduceFiltration P y) (A.reduceFiltration P y') ^ 2 + S.tr ^ 2 := by nlinarith
-      nlinarith [mul_nonneg d0 htr0]
+    · nlinarith [mul_nonneg d0 htr0]
     · nlinarith
 
 theorem transfer_of : Transfer_of := fun _ _ => transfer

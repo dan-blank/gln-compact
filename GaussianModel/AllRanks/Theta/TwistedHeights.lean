@@ -18,7 +18,7 @@ theorem deg_le_fst (E E' : L.Div) (b : Bdl R) :
     deg (Sum.elim (fun _ => E) fun _ => E') R ≤ rk (R.map .fst) * ddeg E + (rk R - rk (R.map .fst)) * ddeg E' := by
   have k : Bdl (R ⊓ ker .fst) := by in_class
   have i : ∀ x ∈ R ⊓ ker .fst, Mat.snd.app x = 0 → x = 0 := fun x m e => by
-    have := m.2; simp_all [funext_iff]
+    simp_all [funext_iff]
   have h₁ := deg_exact (Mat.Integral.fst (D := fun _ : ι => E) (E := fun _ : κ => E')) b
   have h₂ := deg_le_map (Mat.Integral.snd (D := fun _ : ι => E) (E := fun _ : κ => E')) k i
   rw [deg_const] at h₁ h₂

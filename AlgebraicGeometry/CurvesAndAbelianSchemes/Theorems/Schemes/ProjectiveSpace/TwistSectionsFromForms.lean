@@ -1498,8 +1498,8 @@ theorem _root_.AlgebraicGeometry.ProjSpace.exists_forall_mem_grade_exists_isHomo
       exact h0.symm
   obtain ⟨d₁, hd₁⟩ := absorb ι K σ ψ e he hK
   refine ⟨(max dS d₁).toNat, fun d hd x hx => ?_⟩
-  have hdS' : dS ≤ (d : ℤ) := by have := le_max_left dS d₁; omega
-  have hd₁' : d₁ ≤ (d : ℤ) := by have := le_max_right dS d₁; omega
+  have hdS' : dS ≤ (d : ℤ) := by omega
+  have hd₁' : d₁ ≤ (d : ℤ) := by omega
 
   have hx0 : x ∈ ((ProjSpace.twistGradedModule ι (ι ≫ ProjSpace.π A n)).shift (d : ℤ)).grade
       (∑ j : Fin (n + 1), (((0 : Fin (n + 1) → ℕ) j : ℕ) : ℤ)) := by

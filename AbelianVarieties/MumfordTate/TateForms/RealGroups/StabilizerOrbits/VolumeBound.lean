@@ -25,7 +25,6 @@ theorem matrixNorm_sum_le_sum {N : ℕ} {ι : Type} (s : Finset ι) (f : ι → 
 
 theorem nm_sum_smul_le_mul_norm {N : ℕ} (b : Fin d → Mat ℝ N) (y : Fin d → ℝ) :
     nm (∑ i, y i • b i) ≤ (∑ i, nm (b i) + 1) * ‖y‖ := by
-  have h0 : 0 ≤ ∑ i, nm (b i) := Finset.sum_nonneg fun i _ => matrixNorm_nonneg₅ (b i)
   calc nm (∑ i, y i • b i) ≤ ∑ i, nm (y i • b i) := matrixNorm_sum_le_sum _ _
     _ ≤ ∑ i, ‖y‖ * nm (b i) := by
         refine Finset.sum_le_sum fun i _ => ?_
@@ -46,7 +45,6 @@ theorem exists_norm_le_mul_nm_sum_smul {N : ℕ} {b : Fin d → Mat ℝ N} (hb :
       (by simpa [f, Fintype.linearCombination_apply] using hy) i
   obtain ⟨G, hG⟩ := LinearMap.exists_leftInverse_of_injective f hf
   set M : ℝ := ∑ i : Fin N, ∑ j : Fin N, ‖G (Matrix.single i j (1 : ℝ))‖ with hM
-  have hM0 : 0 ≤ M := by positivity
   have hMle : ∀ i j, ‖G (Matrix.single i j (1 : ℝ))‖ ≤ M := fun i j =>
     (Finset.single_le_sum (f := fun j => ‖G (Matrix.single i j (1 : ℝ))‖)
         (fun _ _ => norm_nonneg _) (Finset.mem_univ j)).trans
@@ -115,8 +113,6 @@ theorem lipschitz_nm_sub_le_of_exp_eq_exp_mul_inv {N : ℕ} {X X' Y₀ Z Z' : Ma
       ≤ nm (NormedSpace.exp Z - NormedSpace.exp Z') * nm (NormedSpace.exp Y₀) := by
     rw [hdiff]; exact matrixNorm_mul_le₄ _ _
   have n0 := matrixNorm_nonneg₅ (Z - Z')
-  have n1 := matrixNorm_nonneg₅ (1 : Mat ℝ N)
-  have n2 := matrixNorm_nonneg₅ (NormedSpace.exp Z - NormedSpace.exp Z')
   have a5 : nm (NormedSpace.exp X - NormedSpace.exp X')
       ≤ (3 / 2 * nm (Z - Z')) * (1 / 4 + nm (1 : Mat ℝ N)) :=
     a4.trans (mul_le_mul (by linarith) (by linarith) (matrixNorm_nonneg₅ _) (by linarith))

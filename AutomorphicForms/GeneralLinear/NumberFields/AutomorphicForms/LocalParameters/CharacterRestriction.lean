@@ -89,7 +89,6 @@ theorem loc : M.LocRules K p := by
     ⟨_, (ex M K p t).choose_spec, fun φ g => dite_eq_left (ex M K p t)⟩
   have := Automorphic.Curve.finite_cosets (M.isOpen K)
   have := Subgroup.finiteIndex_of_finite_quotient (H := M.H K)
-  have cj := (M.j p).continuous
   let J (x : M.Z) : LG p →* M.Z := ⟨⟨fun g => x⁻¹ * M.j p g * x, by simp⟩, fun _ _ => by simp [mul_assoc]⟩
   refine ⟨all M p, ex M K p, fun _ _ g h => mem h g, fun _ _ _ g h c => eq h c g, fun t => ?_, fun t φ g m => ?_, fun t φ => ?_, fun t => ?_, fun t φ h g c => ?_, fun φ g c => ?_⟩
   · obtain ⟨x, h, e⟩ := e t

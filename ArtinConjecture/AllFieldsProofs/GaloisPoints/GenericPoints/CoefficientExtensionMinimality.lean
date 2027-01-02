@@ -89,10 +89,6 @@ theorem minimal_seed_of_torus [IsCoef p O] (ok : Ok n b S) (hφ : φ.Flat) (hm :
   have nA : Nontrivial (A ⧸ I) := Ideal.Quotient.nontrivial_iff.2 (ne_top_of_le_ne_top (RingHom.ker_ne_top f) hf.ge)
   have : IsCNL (A ⧸ I) := isCNL_of_surjective_of_nontrivial (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
   have hpO : (p : O) ∈ maximalIdeal O := IsCoef.maximalIdeal_eq.ge (Ideal.mem_span_singleton_self _)
-  have hpA : (p : A) ∈ maximalIdeal A := ((isLocPt_universalPoint n b S).map φ).p_mem
-  have hιA : ∀ o ∈ maximalIdeal O, ι o ∈ maximalIdeal A := fun o ho => by
-    obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton.1 (IsCoef.maximalIdeal_eq.le ho)
-    rw [map_mul, map_natCast]; exact Ideal.mul_mem_right _ _ hpA
   have hιA' : ∀ o, ι o ∈ maximalIdeal A → o ∈ maximalIdeal O := fun o h => by_contra fun u =>
     (mem_maximalIdeal _).1 h ((notMem_maximalIdeal.1 u).map ι)
   have hmeq : (maximalIdeal B).map ι0 = maximalIdeal BO := by

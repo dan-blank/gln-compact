@@ -139,7 +139,6 @@ theorem exists_fit_of_path_bound {V : ℝ} (int : Integrates (fun s => layer u (
   have u0 := hu.1
   have θ0 := sub_pos.2 hu.2
   have η0 := P.mesh.pos
-  have σ0 := P.σ_nonneg
   have k : 0 < u * (1 - u) * w := by positivity
   refine h.exists_fit_of_integral_bound hu (Z := fun y => Z (u * (1 - u) * w * y)) (C := (u * (1 - u) * w)⁻¹ * C) (fun _ _ _ => anti (by gcongr))
     (Integrates.congr ⟨int.1.comp_mul_left' k.ne', Measure.integral_comp_mul_left (fun s => layer u (P.α w) (P.β w) s (Z s)) _⟩ (fun y => ?_)

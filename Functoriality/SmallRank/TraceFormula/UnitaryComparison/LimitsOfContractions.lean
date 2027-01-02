@@ -190,7 +190,6 @@ theorem fin_abs {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [Fin
   have Pk : ∀ v i, t i (P v) = ξ i • P v := fun v i => sub_eq_zero.1 (apply_kernelProjection (S := S) v i)
   have Pf : ∀ v, (∀ i, t i v = ξ i • v) → P v = v := fun v h => kernelProjection_eq_self (S := S) fun i => sub_eq_zero.2 (h i)
   have PeP : P * (e * P) = e * P := LinearMap.ext fun v => Pf _ (he _ (Pk v))
-  have PP : P * P = P := LinearMap.ext fun v => Pf _ (Pk v)
   have id : IsIdempotentElem (e * P) := by
     rw [IsIdempotentElem, mul_assoc, PeP, ← mul_assoc, ee]
   have t0 : trace ℂ V (P * N • e) = 0 ↔ e * P = 0 := by

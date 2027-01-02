@@ -73,7 +73,6 @@ theorem match_ofUnitaryCuspForm (hE : BaseChangeMemberGaloisRep.ExUnit) (hI : Ba
       have := SymplecticTransfer.residueCard_pos₃ (WeilDeligneTheory.ptP π.k inferInstance P' hP').v
       rwa [NormFunctor.SemisimpleLiftConjugate.residueCard_eq_natCast] at this
     have hq : (GaloisComparison.qq π.k P' : ℂ) = ((DworkFamily.St.qN π.k P' : ℝ) : ℂ) := by
-      have := NormFunctor.SemisimpleLiftConjugate.residueCard_eq_natCast (L := π.k) P' hP'
       push_cast; rfl
     have he : (((AutomorphyLifting.E.hf m - m' : ℤ)) : ℤ) = (m : ℤ) - 1 - m' := by
       rw [AutomorphyLifting.E.hf]; omega

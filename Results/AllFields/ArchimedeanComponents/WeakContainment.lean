@@ -79,7 +79,6 @@ theorem norm_le [m.IsInvInvariant] (hU : ∀ ξ, Continuous fun s => U s ξ) (hV
   obtain ⟨ψ, M, N, hM, hN, h⟩ := h ζ hζ _ hr _ hρ
   generalize 2 * Λ / (Λ + ‖W‖) = r at h hr hr'
   generalize Λ / (L + 1) = ρ at h hρ hρ'
-  have hr0 : 0 < r := one_pos.trans hr
   have h3 : ∀ k, 0 < k → ‖⟪((adjoint A * A) ^ k) ζ, ζ⟫_ℂ‖ ≤ (N + M * ‖ψ‖) * Λ ^ k := fun k hk => by
     obtain ⟨φ, h1, h2⟩ := h k
     have h4 := st _ _ _ _ h2 k 1
@@ -121,7 +120,6 @@ theorem split {c : Γ → ℂ} (hm : Measurable c) (hc : ∀ q > (2 : ℝ), MemL
   let g : Γ → ℂ := fun x => if ρ ^ k < ‖c x‖ then conj (c x) else 0
   have hg : Measurable g := Measurable.ite (measurableSet_lt measurable_const hm.norm) (Complex.continuous_conj.measurable.comp hm) measurable_const
   have hb : ∀ x, ‖g x‖ ≤ r ^ k * ‖‖c x‖ ^ (1 - e)‖ := fun x => by
-    have hr0 : 0 < r := one_pos.trans hr
     simp only [g]
     split_ifs with h
     · have h0 := hδ.trans h

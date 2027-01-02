@@ -94,7 +94,6 @@ theorem three_cases (F : Flat) {ι : Type} (l : ι → Placed E2) (hl : ∀ i v,
     have a := hle (at' z.T (π ∘ z.y)) M hn fun u => (hπ _ (hz u)).2
     have b := G.move_nats (x := at' z.T (pos ∘ π ∘ z.y)) hn z.y hκ.le fun u => by
       rw [G.eucl, dist_comm]; exact (hπ _ (hz u)).1
-    have c : G.val z ≤ f.val (at' z.T (π ∘ z.y)) + κ * M + κ * M := b.trans (add_le_add_left a _)
     linarith
   have hGl : ∀ i, G.val (l i) ≤ F.val (l i) + δ := fun i => by
     have a : F.val (at' (l i).T (pos ∘ π ∘ (l i).y)) ≤ F.val (l i) + κ * (l i).nats :=

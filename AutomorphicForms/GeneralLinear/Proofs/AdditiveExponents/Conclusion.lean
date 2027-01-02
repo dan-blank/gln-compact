@@ -98,7 +98,6 @@ theorem main : NumberFieldPlaces.St_q1 → ConverseTheoremPreliminaries.St_base 
     let o : Form F := ⟨1, one_pos, _, hc⟩
     have ho : IsArchimedeanParameterList volume A o fun _ => [((0 : ℤ), (0 : ℂ))] := hil1 F ℝ (F →+* ℂ) A volume o (fun _ => (0, 0)) hsd rfl (fun i t g => by simp [o, ArchimedeanWhittaker.ch])
     have hso : ∀ v, Sat v o.φ {1} := fun v => hs v 1 fun t j _ => by simp
-    have eo : Eigen o := Eventually.of_forall fun v => ⟨_, hso v⟩
     have ef : Eigen f := h.mono fun v hv => ⟨_, hv⟩
     obtain ⟨L, hL⟩ := E f ef
     rw [hp f L ef hL]

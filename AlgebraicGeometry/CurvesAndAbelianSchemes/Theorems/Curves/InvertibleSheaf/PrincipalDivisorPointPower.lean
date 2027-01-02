@@ -943,8 +943,6 @@ theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span'
     have hQp : Q.IsPrime := (hU.primeIdealOf ⟨pt, hyU⟩).isPrime
     let algSt : Algebra Γ(X, U) (X.presheaf.stalk pt) := (X.presheaf.germ U pt hyU).hom.toAlgebra
     have : IsLocalization.AtPrime (X.presheaf.stalk pt) Q := hU.isLocalization_stalk ⟨pt, hyU⟩
-    have halgSt : ∀ a : Γ(X, U), algebraMap Γ(X, U) (X.presheaf.stalk pt) a = X.presheaf.germ U pt hyU a :=
-      fun a => rfl
 
     have hQmem : ∀ a : Γ(X, U), a ∈ Q ↔ ¬ IsUnit (X.presheaf.germ U pt hyU a) := by
       intro a
@@ -1213,8 +1211,6 @@ theorem AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_single_of_presentation_
     simp only [Finsupp.coe_sub, Pi.sub_apply]
     rw [hc, hDw w, Place.ord_mul _ hg₁ (inv_ne_zero hf), Place.ord_inv]
     have : Nonempty (X.affineBasicOpen r : X.Opens) := ⟨⟨y, hyr⟩⟩
-    have hp' : D₀ w + w.ord (φ₀ ⊤ ((P.ker ^ n).invModuleSection.app ⊤ (toUnitSection ⊤ 1))) =
-        w.ord (algebraMap Γ(X, X.affineBasicOpen r) X.functionField g) := hp
     change D₀ w + w.ord g₁ - _ = _
     omega
   ·
@@ -1244,7 +1240,6 @@ theorem AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_single_of_presentation_
     rw [hc, hDw w, Place.ord_mul _ hg₂ (inv_ne_zero hc0), Place.ord_inv]
     have : Nonempty (X.affineBasicOpen r : X.Opens) := ⟨⟨y, hyr⟩⟩
     change D₀ w + w.ord g₂ + _ = _
-    have hp' : D₀ w + w.ord c + w.ord (algebraMap Γ(X, X.affineBasicOpen r) X.functionField g) = 0 := hp
     omega
 
 open _root_.AlgebraicGeometry _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isPrincipal_sub_single_of_presentation_ker_pow.AlgebraicGeometry _root_.CategoryTheory.MonoidalCategory in

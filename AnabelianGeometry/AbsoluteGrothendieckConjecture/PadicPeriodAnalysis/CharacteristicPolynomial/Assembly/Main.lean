@@ -110,7 +110,6 @@ theorem norm_coeff_le_of_gaussNorm_le {C' : Type*} [NontriviallyNormedField C'] 
     obtain ⟨r, hrS, -⟩ := hS1 0 one_pos
     have hwp : 0 < r ^ (Finsupp.degree I) := pow_pos (hS r hrS).1 _
     have h1 := (norm_coeff_mul_pow_le_polyradiusGaussNorm (hf r hrS).1 I).trans (hf r hrS).2
-    have : ‖coeff I f‖ * r ^ (Finsupp.degree I) ≤ 0 := h1
     have h2 : ‖coeff I f‖ ≤ 0 := by
       by_contra hc; push_neg at hc; nlinarith
     linarith
@@ -164,7 +163,6 @@ theorem charPolyBoundTheorem_of_equivariance_of_decay (hCD : charpolyApproxCompa
     hDec p C' g G (fun σ f => act σ f) d B x la' hp0 hla r hr (hgr r hr)
   let X : ∀ r (hr : r ∈ S), gaussPointOperatorData (C' := C') (uniformPolyradius g r) B.n B.m := fun r hr =>
     bundleOperatorData B hr (hder r hr) hp0 x la' hla (n0 r hr) (hdec r hr)
-  have hXε : ∀ r hr, (X r hr).ε0 = ε0 := fun r hr => rfl
   have hc0 : ∃ c0 : C', ‖c0‖ = ε0 := by
     obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq (p : C') two_pos
     refine ⟨(s * la')⁻¹, ?_⟩

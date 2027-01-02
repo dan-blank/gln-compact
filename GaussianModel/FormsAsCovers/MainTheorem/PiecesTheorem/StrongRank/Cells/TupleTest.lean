@@ -61,7 +61,6 @@ theorem eventually_loose (d K : ℕ) [NeZero d] (wide : Generic.reach d ≤ K + 
     ∃ (O : ∀ c, CellChoice f c) (ρ : ∀ c, (S.weak (O c)).FiniteModuleReading (K + 2 * d + 2)) (T : S.tuple.Loose 1 ε),
       (∀ c, (O c).IsUsual) ∧ ∀ c X Y, T.t c X Y = -τ (O c).𝕋 (-1) ((ρ c).mod (S.sub (O c) Y) (S.sub (O c) X)) / E := by
   filter_upwards [eventually_agree d K wide C0, Generic.eventually_nonempty_reading d (K + 2 * d + 2)] with N ⟨top, C', agree⟩ reads
-  have loss : 0 ≤ CellChoice.loss d K := zero_le_one.trans CellChoice.one_le_loss
   obtain ⟨D, D0, D₁, D₂, D₃, D₄⟩ := ((eventually_ge_atTop (0 : ℝ)).and <| (eventually_ge_atTop (C * (CellChoice.loss d K * (N * (d + 2))))).and <| (eventually_ge_atTop C).and <|
     (eventually_ge_atTop (|C'| * (d + 2))).and (eventually_ge_atTop (2 * (K + 2 * d + 2 : ℕ) ^ 2 * N * (d + 2) : ℝ))).exists
   filter_upwards [eventually_ge_atTop (N + (K + 2 * d + 2) + top)] with W large

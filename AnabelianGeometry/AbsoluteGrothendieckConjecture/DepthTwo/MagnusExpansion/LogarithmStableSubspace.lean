@@ -120,7 +120,6 @@ theorem h2c_nat (k : ℕ) : k + 2 ≤ 2 * 3 ^ k := by
   induction k with
   | zero => norm_num
   | succ k ih =>
-    have : 1 ≤ 3 ^ k := Nat.one_le_pow _ _ (by norm_num)
     rw [pow_succ]
     omega
 

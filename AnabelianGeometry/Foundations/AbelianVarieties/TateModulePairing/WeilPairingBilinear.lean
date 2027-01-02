@@ -42,7 +42,6 @@ theorem weilPairing_congr (hB : Bil T n) {A A' B B' : T.M} (hA : A ∈ T.Torsion
     (hA' : A' - A ∈ T.Λ) (hB' : B' - B ∈ T.Λ) : T.ee n A' B' = T.ee n A B := by
   have e1 : A' = A + (A' - A) := by abel
   have e2 : B' = B + (B' - B) := by abel
-  have hA2 : A + (A' - A) ∈ T.TorsionPreimageSubgroup n := (T.TorsionPreimageSubgroup n).add_mem hA (lam_le hA')
   rw [e1, e2, (hB.add _ _ _ hA (lam_le hA') ((T.TorsionPreimageSubgroup n).add_mem hBm (lam_le hB'))).1,
     (hB.lam _ _ ((T.TorsionPreimageSubgroup n).add_mem hBm (lam_le hB')) hA').2, mul_one,
     (hB.add _ _ _ hBm (lam_le hB') hA).2, (hB.lam _ _ hA hB').1, mul_one]

@@ -67,7 +67,6 @@ lemma coordinate_eq_localCoordinate (i : W.Fam) (p : B.P) (g : W.K) : W.x i p g 
   simp
 
 lemma xl_mem_PS (i : W.Fam) (p : B.P) : xl W i p ∈ PS W.n (B.split (pl p)) (deg p) := by
-  have hd : 1 ≤ deg p := p.1.2.2.pos
   have hc : (fun _ : grp W.n (B.split (pl p)) => mu p) ∈ PS W.n (B.split (pl p)) (deg p) := by
     convert Submodule.smul_mem _ (mu p) (one_mem_polynomialSpace (n := W.n) (sp := B.split (pl p)) (deg p)) using 1
     funext z; simp

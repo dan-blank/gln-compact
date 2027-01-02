@@ -402,7 +402,6 @@ theorem ee_rot_mul_mul_rot (a b : ℝ) (g : RealGL2) :
       rw [← Complex.exp_add]; congr 1; push_cast; ring
     have e2 : cexp (b * I) * cexp (-(b * I)) = 1 := by rw [← Complex.exp_add]; simp
     rw [e1]
-    have e3 : cexp (a * I) * cexp (-(a * I)) = 1 := by rw [← Complex.exp_add]; simp
     linear_combination (-(qq g * conj (pp g) / (g.val.det : ℂ)) * PartialDerivSnd G (ls g, uu g) *
       cexp (-(a * I)) * cexp (-(a * I))) * e2
   · simp

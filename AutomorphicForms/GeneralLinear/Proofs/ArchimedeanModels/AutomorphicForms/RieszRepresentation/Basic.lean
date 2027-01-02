@@ -49,7 +49,6 @@ theorem main : GeneralLinearForms.ArchimedeanModels.RieszRepresentationWithSmoot
     have hc := hbt.cauchySeq
     rw [Metric.cauchySeq_iff] at hc ⊢
     intro ε hε
-    have hpos : 0 < C * √Vol + 1 := by positivity
     obtain ⟨N, hN⟩ := hc (ε / (C * √Vol + 1)) (by positivity)
     refine ⟨N, fun m hm l hl => ?_⟩
     have h1 := hN m hm l hl

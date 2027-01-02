@@ -15,7 +15,7 @@ theorem unip_add_superdiagonal_single (v : UnipotentIndex n → x.K) (i : Fin n)
   simp only [unip, of_apply, Matrix.add_apply, ev1, Pi.add_apply]
   by_cases hab : a = b
   · subst hab
-    have : ¬ (a.val + 1 = i.val ∧ a = i) := fun h => by have := congrArg Fin.val h.2; omega
+    have : ¬ (a.val + 1 = i.val ∧ a = i) := fun h => by omega
     simp [this]
   · by_cases hlt : a < b
     · simp [hab, hlt]

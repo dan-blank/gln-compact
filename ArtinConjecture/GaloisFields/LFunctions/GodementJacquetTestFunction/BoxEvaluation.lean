@@ -119,8 +119,6 @@ theorem box_eval (D : Ms x) {n : ℕ} (σ : Irr x n) (Λ : σ.V →ₗ[ℂ] ℂ)
   have hr : r = (SymplecticTransfer.qv x.v)⁻¹ := norm_ϖ D
   have hq : 1 < SymplecticTransfer.qv x.v := SymplecticTransfer.one_lt_residueCard₇ x.v
   have hr0 : 0 < r := by rw [hr]; positivity
-  have hr1 : r ≤ 1 := by rw [hr]; exact (inv_lt_one_of_one_lt₀ hq).le
-  have mono : ∀ a b : ℤ, a ≤ b → r ^ b ≤ r ^ a := fun a b h => zpow_le_zpow_right_of_le_one₀ hr0 hr1 h
   have hdet0 : g.val.det ≠ 0 := ((Matrix.isUnit_iff_isUnit_det _).1 g.isUnit).ne_zero
   refine ⟨?_, fun k hk => ?_⟩
   · obtain ⟨k, hk⟩ := SymplecticTransfer.exists_norm_zpow hdet0

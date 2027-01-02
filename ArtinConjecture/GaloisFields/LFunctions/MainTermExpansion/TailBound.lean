@@ -36,8 +36,6 @@ theorem tail_bound (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K 
   have hA0 : 0 ≤ |K₁| * (∏ b, (base T).cond (c'.2.1 b) * (1 + ‖s b‖)) ^ (C₂ * (M + 1 - κ')) *
       (W0 T Tw n gc).T i ^ C₃ := by
     have := Real.rpow_nonneg hbase0 (C₂ * (M + 1 - κ')); have := Real.rpow_nonneg hParameterPos.le C₃; positivity
-  have hM0 : 0 ≤ M := by linarith
-  have hη'M : 0 ≤ η' * M := by positivity
   have hTc1 : 1 ≤ (W0 T Tw n gc).T i ^ C₃ + 1 := by have := Real.rpow_nonneg hParameterPos.le C₃; linarith
   have hCc1 : 1 ≤ Cc c'.2.1 t :=
     Finset.one_le_prod₀ fun b _ => one_le_mul_of_one_le_of_one_le (ArtinGaloisProofs.a4c.cond_ge_one _) (by linarith [abs_nonneg (t b)])

@@ -110,7 +110,6 @@ theorem Sys.lam (hc : ∀ u ∈ P, ContinuousOn (fun w => Φ u (sec w)) UpperHal
   have cY : ∀ u ∈ P, ContinuousOn (Y u) UpperHalfPlaneSet₄ := fun u h =>
     ((hc _ (S.ld h _)).neg.add (ContinuousOn.mul (by fun_prop) (hc _ (S.ld h _)))).div (by fun_prop) i
   refine eig_uniq (c := fun w => star (G u w)) (hc u h).star hw (by simpa using hn) fun η t => ?_
-  have r1 := t.congr hcu
   rw [← weak' (μ := star μ) (c1 := fun w => star (-G (LieDerivativeGL UpperNilpotentMatrix u) w)) (c11 := fun w => star (- -G (LieDerivativeGL UpperNilpotentMatrix (LieDerivativeGL UpperNilpotentMatrix u)) w))
     (c2 := fun w => star (Y u w)) (c22 := fun w => star ((-Y (LieDerivativeGL HalfCartanMatrixElement u) w + w.re * Y (LieDerivativeGL UpperNilpotentMatrix u) w - Y u w) / w.im))
     (hc u h).star (hc _ n).neg.star (hc _ (S.ld n _)).neg.neg.star (cY u h).star

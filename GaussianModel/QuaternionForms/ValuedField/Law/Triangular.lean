@@ -57,8 +57,6 @@ theorem len_triangular (i : e * e = e) (h : 0 ≤ v e) (t : (1 - e) * a * e = 0)
   replace t : e * a * e = a * e := by linear_combination (norm := noncomm_ring) -t
   have t' x : x * e * a * e = x * a * e := by simpa only [mul_assoc] using congrArg (x * ·) t
   have u {x} (p : e * x * e = x * e) : e * x * a * e = x * a * e := by rw [← t', p, t']
-  have u' := u (x := a * a) (by rw [← mul_assoc, u t])
-  rw [← mul_assoc] at u'
   have m := v_mul_nonneg (v_mul_nonneg h k) o
   have w : Within 0 0 (1 + e * a * (1 - e)) := within_of_mul_eq_one (b := 1 - e * a * (1 - e))
     (by simp only [mul_add, add_mul, mul_sub, sub_mul, one_mul, mul_one, ← mul_assoc, i', t, t', u t]; abel) (le_v_add v_one.ge m)
@@ -67,7 +65,7 @@ theorem len_triangular (i : e * e = e) (h : 0 ≤ v e) (t : (1 - e) * a * e = 0)
   have := len_mul (v_mul_nonneg p w.le) (le_v_add (v_mul_nonneg k h) o)
   rw [len_mul p w.le, len_eq_zero_iff.2 (w.rks_eq_one le_rfl), add_zero, add_comm (len _)] at this
   convert this
-  simp only [mul_add, add_mul, mul_sub, sub_mul, one_mul, mul_one, ← mul_assoc, i, i', t, t', u t, u']
+  simp only [mul_add, add_mul, mul_sub, sub_mul, one_mul, mul_one, ← mul_assoc, i, i', t, t', u t]
   abel
 
 end QuaternionForms

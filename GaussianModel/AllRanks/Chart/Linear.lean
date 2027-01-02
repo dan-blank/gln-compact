@@ -79,8 +79,7 @@ theorem hodge_eq_zero {φ : Euc (Fin n) → ℝ} (h : ∀ u, φ u = 0) (χ : Ato
   simp [hodge, AtomicBall.zeroMass, h, Chain.total]
 
 theorem mass_mirror_mirror (c : Chain n) (M : ℕ) [NeZero M] (t) (φ : Test (Fin n) ℝ) : c.mass M t φ.mirror.mirror = c.mass M t φ := by
-  have e (ξ) : φ.mirror.mirror.mirror ξ = φ.mirror ξ := by rw [Test.mirror_mirror, Test.mirror_neg, add_self_div_two]
-  apply le_antisymm <;> rw [← sub_nonneg, ← map_sub] <;> exact c.mass_nonneg_of_mirror M t (by simp [e])
+  apply le_antisymm <;> rw [← sub_nonneg, ← map_sub] <;> exact c.mass_nonneg_of_mirror M t (by simp)
 
 theorem half_mirror_mirror {M : ℕ} [NeZero M] (l : φ.level ∣ M) (χ : AtomicBall n (.sym M) → ℝ) (c) : half χ φ.mirror.mirror c = half χ φ c := by
   have l' := (Test.level_mirror_dvd _).trans ((Test.level_mirror_dvd _).trans l)

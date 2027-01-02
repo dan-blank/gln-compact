@@ -360,7 +360,6 @@ theorem frobeniusUnipotentNormalForm_holds : SymPowerMonodromyPurity.FrobeniusUn
       rw [← mul_assoc, ← hFP, mul_assoc, ← h1, ← mul_assoc, hΦN, smul_mul_assoc, mul_assoc, hFP,
         ← mul_assoc, h1, mul_smul_comm, mul_assoc]
     exact (Units.mul_right_inj P1).1 h
-  have hq0 : (q : Ql p) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
   have g00 := congrFun (congrFun hFE 0) 0
   have g01 := congrFun (congrFun hFE 0) 1
   rw [Matrix.smul_apply, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_two, smul_eq_mul] at g00 g01
@@ -719,7 +718,7 @@ theorem diagonalModelMonodromyPure₂ : DiagonalModelMonodromyPure := by
     simp only at heq
     funext i
     by_cases hi : 2 * i.val = k + m
-    · have him : m ≤ i.val := by have := i.isLt; omega
+    · have him : m ≤ i.val := by omega
       have key : ∀ w : Fin (k + 1) → Ql p,
           (lgM p k ^ m *ᵥ w) ⟨i.val - m, by omega⟩ = ((i.val.descFactorial m : ℕ) : Ql p) * w i := fun w => by
         rw [lgM_pow_mulVec]

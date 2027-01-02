@@ -61,7 +61,6 @@ theorem main_part (u) (β : CharacteristicVector₂ ((n + 1) + (n + 1))) : ∑' 
     have : 4 * l i + ((fs β i).val : ℤ) = 0 := by
       have : (4 : ℝ) * l i + ((fs β i).val : ℝ) = 0 := by rw [e] at c; linarith
       exact_mod_cast this
-    have := (fs β i).2
     exact Fin.ext (by simp only [Fin.val_zero]; omega)
 
 theorem red_reg {g C} {u : Mat ℂ g} (h : AH.Red C u) : Reg (C ^ 2 + 1) u := reg_mono_of_le (sq_nonneg C) (by linarith) h.reg

@@ -24,8 +24,7 @@ theorem uni_val {i : ℕ} (x : Blk n i → R) (a b : Fin n) : (uni x).val a b = 
   rw [Matrix.add_apply, one_apply, blk, of_apply]
 theorem unipotent_block_condition {i : ℕ} (x : Blk n i → R) : IsUnipotentTrivialColumns₂ i (uni x) := by
   refine ⟨fun a b h => ?_, fun a b h h' => ?_⟩
-  · have : b.val ≤ a.val := h
-    rw [uni_val, dif_neg (by omega), add_zero]
+  · rw [uni_val, dif_neg (by omega), add_zero]
   · rw [uni_val, if_neg h', dif_neg (by omega), add_zero]
 end
 

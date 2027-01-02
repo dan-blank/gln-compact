@@ -15,7 +15,6 @@ variable {Ω F : Type} [Field Ω] [Field F] [Algebra Ω F]
 theorem one_mem_riemannRochSpace_of_effective {D : B.HDiv Ω F} (hD : 0 ≤ D) : B.InL D (1 : F) := by
   intro V t ht
   rw [map_one]
-  have h0 : 0 < V.1.valuation t := valuation_pos_of_isUnif₈ ht
   have h1 : V.1.valuation t ^ (0 : ℤ) ≤ V.1.valuation t ^ (-(D V)) :=
     (valuation_zpow_le_zpow_iff_of_isUnif₃ ht).2 (by have := hD V; simp at this ⊢; omega)
   simpa using h1

@@ -90,13 +90,6 @@ theorem t3g_coef {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
     rfl
   let ρE : MvRationalFunctionField K d →+* E := IsFractionRing.lift (K := MvRationalFunctionField K d) hinj
   let ρ : MvRationalFunctionField K d →+* Ω := (algebraMap HH Ω).comp (ratFuncToExtension K d HH)
-  have hρE : ∀ r, (ρE r : Ω) = ρ r := by
-    have e : E.val.toRingHom.comp ρE = ρ := by
-      apply IsLocalization.ringHom_ext (nonZeroDivisors (MvPolynomial (Fin (d + 1)) K))
-      refine RingHom.ext fun p => ?_
-      show ((ρE (algebraMap _ _ p) : E) : Ω) = algebraMap HH Ω (ratFuncToExtension K d HH (algebraMap _ _ p))
-      rw [IsFractionRing.lift_algebraMap, hP0, t3g_key]
-    exact fun r => RingHom.congr_fun e r
   obtain ⟨A, B, hAB⟩ := exists_uniform_ratFunc_multiplier hK h
   let g : E := eval₂ ρE uE A / eval₂ ρE uE B *
     (∑ j, algebraMap k0 E (c (w j)) * uE j) * uE a

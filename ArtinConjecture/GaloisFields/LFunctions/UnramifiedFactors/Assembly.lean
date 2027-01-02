@@ -24,8 +24,6 @@ theorem core_alg {ι : Type} (s : Finset ι) (asS asC : ℂ) (resS res : ℝ) (w
 
 theorem prod_bd {ι : Type} (s : Finset ι) (C : ℝ) (hC : 0 < C) (ρ : ι → ℝ) (h : ∀ v ∈ s, C⁻¹ ≤ ρ v ∧ ρ v ≤ C) :
     (max C 1 ^ s.card)⁻¹ ≤ ∏ v ∈ s, ρ v ∧ ∏ v ∈ s, ρ v ≤ max C 1 ^ s.card := by
-  have hM : 1 ≤ max C 1 := le_max_right _ _
-  have hM0 : 0 < max C 1 := by linarith
   refine ⟨?_, ?_⟩
   · rw [← inv_pow, ← Finset.prod_const]
     apply Finset.prod_le_prod₀

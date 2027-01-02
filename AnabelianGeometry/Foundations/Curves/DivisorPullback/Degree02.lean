@@ -37,8 +37,6 @@ theorem single_deg [IsAlgClosed k] (hF : IsFunField k F) (hK : IsFunField k K₁
   push_cast at e1
   rw [hF1.2, hK1.2] at e1
   have hm : m ≠ 0 := by
-    have := hF1.2
-    push_cast at this
     omega
   have e2 : m * (VDegTow.idx z : ℤ) =
       m * HDiv.deg (PullbackExistsPrincipal.pull hF hK z (Finsupp.single V 1)) := by

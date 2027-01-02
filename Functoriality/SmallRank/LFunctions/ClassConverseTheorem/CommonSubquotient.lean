@@ -203,7 +203,6 @@ theorem exists_common_subquotient_of_nonzero_map {n : ℕ} (f : SymplecticTransf
     { toFun := fun ξ => T (wm Λ ξ)
       map_add' := fun a b => (congrArg T ((wm Λ).map_add a b)).trans (T.map_add _ _)
       map_smul' := fun c a => (congrArg T ((wm Λ).map_smul c a)).trans (T.map_smul _ _) }
-  have eI : ParabolicInducedSpace β' (fun i => (π' i).tw (zz i)) 0 = ParabolicInducedSpace β' π' zz := AutomorphicRepresentationsGL.Lc.induced_twist_zero_eq _ _
   refine common_sq dat d' S (fun ξ hξ => ?_) (fun g ξ hξ => ?_) ⟨ξ0, ?_, ne⟩
   · exact mem_tw.2 (hT.1 _ (mem ξ hξ))
   · exact (congrArg T (wm_comm_right_translate Λ g ξ)).trans (hT.2.1 g _ (mem ξ hξ))

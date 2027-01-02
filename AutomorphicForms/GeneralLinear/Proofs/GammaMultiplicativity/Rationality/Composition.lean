@@ -71,8 +71,6 @@ theorem main : St_rat → SeriesRationalityNearZero := by
       rw [← Real.rpow_add hq0, ← hρq]
       exact Real.rpow_le_rpow_of_exponent_le hq.le (by linarith)
     have h2 : Q₀ ^ (-(1 / 2) : ℝ) ≤ Q₀ ^ ((1 / 2) : ℝ) := Real.rpow_le_rpow_of_exponent_le hq.le (by norm_num)
-    have p1 : (0 : ℝ) < Q₀ ^ ((1 / 2) : ℝ) := Real.rpow_pos_of_pos hq0 _
-    have p2 : (0 : ℝ) < Q₀ ^ (-(1 / 2) : ℝ) := Real.rpow_pos_of_pos hq0 _
     constructor
     · rw [norm_mul, nlam]
       calc Q₀ ^ (-(1 / 2) : ℝ) * ‖y‖ ≤ Q₀ ^ ((1 / 2) : ℝ) * ‖y‖ := by gcongr

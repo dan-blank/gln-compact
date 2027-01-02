@@ -502,7 +502,6 @@ theorem sq3 {c₁ c₂ c₃ : R} {f₁ : N₁ →ₗ[R] N₂} {f₂ : N₁ →�
       _ = 0 := by rw [← hy₀, ← map_smul, mul_comm, ← smul_smul, a3, map_zero]
   · obtain ⟨w, hw⟩ := h₄.2 z
     obtain ⟨y, hy⟩ := h₂.2 w
-    obtain ⟨y₁, hy₁⟩ := h₁.2 (f₁ y)
     refine ⟨c₁ • f₁ y, ?_⟩
     rw [map_smul, e, hy, map_smul, hw, smul_smul, smul_smul]; ring_nf
 

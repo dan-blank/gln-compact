@@ -235,8 +235,6 @@ private theorem _root_.AlgebraicCurve.PoleDivisorPackage.ell_nsmul_poleDivisor_g
   have hcard := hg.fintype_card_le_finrank
   rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin] at hcard
   have hZ : ((m - P.c + 1) * P.n : ℤ) ≤ (ell (m • P.B) : ℤ) := by exact_mod_cast hcard
-  have heq : (((m - P.c + 1 : ℕ) : ℤ) * P.n : ℤ) = (P.n : ℤ) * ((m : ℤ) - P.c + 1) := by
-    rw [Nat.cast_add, Nat.cast_sub hm, Nat.cast_one]; ring
   linarith
 
 p2m_export "AlgebraicCurve.PoleDivisorPackage" "ell_nsmul_poleDivisor_ge"

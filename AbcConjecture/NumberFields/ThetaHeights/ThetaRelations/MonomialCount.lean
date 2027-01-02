@@ -57,8 +57,6 @@ theorem two_mul_rows_le (n r k C Q : ℕ) (hr : n + 2 ≤ r) (hk : 1 ≤ k) (hC 
   rw [← hS]
   have hXpos : 0 < X := by
     rw [hX]
-    have hC' : 0 < C := hC
-    have hk' : 0 < k := hk
     have hr' : 0 < r := by omega
     positivity
   have hSpos : 0 < S := by

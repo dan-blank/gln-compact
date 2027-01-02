@@ -44,8 +44,7 @@ theorem card_filter_simplex_tail (n k : ℕ) (P : (Fin n → ℕ) → Prop) [Dec
   refine card_nbij' (fun d => ⟨d 0, Fin.tail d⟩) (fun z => Fin.cons z.1 z.2) (fun d hd => ?_) (fun z hz => ?_)
     (fun d _ => Fin.cons_self_tail d) (fun z _ => by simp)
   · simp only [coe_filter, mem_simplex_iff_sum_le, Set.mem_setOf_eq, Fin.sum_univ_succ] at hd
-    refine mem_coe.2 (mem_sigma.2 ⟨mem_range.2 (by have := hd.1; dsimp only; omega), mem_filter.2 ⟨mem_simplex_iff_sum_le.2 ?_, hd.2⟩⟩)
-    have := hd.1
+    refine mem_coe.2 (mem_sigma.2 ⟨mem_range.2 (by dsimp only; omega), mem_filter.2 ⟨mem_simplex_iff_sum_le.2 ?_, hd.2⟩⟩)
     change ∑ i : Fin n, d i.succ ≤ k - d 0
     omega
   · obtain ⟨h1, h2⟩ := mem_sigma.1 (mem_coe.1 hz)

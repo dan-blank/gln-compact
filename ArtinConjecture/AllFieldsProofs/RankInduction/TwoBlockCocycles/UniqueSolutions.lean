@@ -41,7 +41,6 @@ theorem eq_zero_of_lower_homogeneous_eq (h : Γ) (m : ℕ) (hd : ∀ i l, i ≠ 
     Q = 0 := by
   set D := Lo (X (γ ^ m)) with hD
   set D' := Lo (X (γ ^ m)⁻¹) with hD'
-  have hDD' : D * D' = 1 := Lo_mul_inv X _
   have hE : Q = D' * (Lo (X h⁻¹) * Q * Lo (X h)) * D := by
     refine eq_of_lowerOffBlockVec_eq hQ ?_ ?_
     · intro i l hil

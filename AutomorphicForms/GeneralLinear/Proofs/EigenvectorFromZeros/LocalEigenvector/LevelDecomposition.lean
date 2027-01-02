@@ -108,7 +108,7 @@ theorem k1_dec (K : AdelicBasicFactsHold) {v : Pl k} {M : (Ad k)ˣ} (hM : ‖pv 
   have hL : L ∈ KO v (m + 1) := (C.ko v L).2 fun i j => ⟨lr1 ρ hρ1 i j, lr1 τ hτ1 i j⟩
   have hP : IsUnipotentFromRow m (κ * L⁻¹) := by
     intro a' b' ha _
-    have ea : a' = Fin.last m := Fin.ext (by have := a'.2; simp only [Fin.val_last]; omega)
+    have ea : a' = Fin.last m := Fin.ext (by simp only [Fin.val_last]; omega)
     subst ea
     show (κ.val * LastRowMatrix₅ τ) (Fin.last m) b' = _
     rw [Matrix.mul_apply]

@@ -35,8 +35,6 @@ section
 variable {ψ : F →ₐ[k] F'} {τ : Place k F'} {V : Place k F} (h : ∀ a, ψ a ∈ τ.1 ↔ a ∈ V.1) {t : F} (ht : IsUnif V t)
 include h ht
 theorem one_le_ord_map_uniformizer : 1 ≤ ord τ (ψ t) := by
-  have h1 : 0 ≤ ord τ (ψ t) := by
-    rw [← mem_iff_ord, h, mem_iff_ord, ord_unif V ht]; norm_num
   have h2 : ¬ 0 ≤ ord τ (ψ t)⁻¹ := by
     rw [← map_inv₀, ← mem_iff_ord, h, mem_iff_ord, ord_inv, ord_unif V ht]; norm_num
   rw [ord_inv] at h2

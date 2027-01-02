@@ -103,7 +103,6 @@ theorem r0_b : ∃ f : Fin (gen k M + gen k M) → M, Ind l f ∧ ∀ j, Divisor
     rw [ord_div W (pow_ne_zero _ y0) u0, ord_pow, (og W).2]
     exact sub_nonneg.2 (mul_le_mul_of_nonneg_left (y1.resolve_left y0 W) (Nat.cast_nonneg _))
   obtain ⟨b, rfl⟩ := IsAlgClosed.exists_pow_nat_eq c hl.1.pos
-  have := div_ne_zero (pow_ne_zero l y0) u0
   exact ⟨y / algebraMap _ _ b, by rw [div_pow, ← map_pow, ← hc]; field_simp⟩
 end
 end ProPGrothendieck.AffinoidCountableDescent

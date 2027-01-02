@@ -15,7 +15,6 @@ variable {E : Type} [Field E] [NumberField E] {r : ℕ} {v : Place E} {α : Plac
 theorem g_le (L : IsLocal v α β g) {X X' : ℂ} {u : ℝ} (hu : 2 ≤ u) (hX : ‖X‖ = (pnorm v : ℝ) ^ u) (hX' : ‖X'‖ = (pnorm v : ℝ) ^ u) :
     ‖g X‖ ≤ Real.exp (3 * r) * ‖g X'‖ := by
   have q := two_le v
-  have q0 := pnorm_pos v
   have p0 : 0 < ‖X‖ := by rw [hX]; positivity
   have p1 : 0 < ‖X'‖ := by rw [hX']; positivity
   obtain ⟨c, δ, hc, hg⟩ := L.shape
@@ -23,7 +22,6 @@ theorem g_le (L : IsLocal v α β g) {X X' : ℂ} {u : ℝ} (hu : 2 ≤ u) (hX :
   have low := le_pol _ _ _ le_rfl fun z hz => (small L.roots.2 hu hX' z hz).trans t1
   have up := pol_le _ _ _ fun z hz => (small L.roots.2 hu hX z hz).trans t1
   have cd : (β.card : ℝ) ≤ r := by exact_mod_cast L.roots.1
-  have c0 : (0 : ℝ) ≤ β.card := by positivity
   rw [Multiset.card_map] at low up
   rw [hg _ (norm_pos_iff.1 p0), hg _ (norm_pos_iff.1 p1), norm_mul, norm_mul, norm_mul, norm_mul, norm_zpow, norm_zpow, hX, hX', mul_left_comm (Real.exp _)]
   refine mul_le_mul_of_nonneg_left ?_ (by positivity)
@@ -139,7 +137,6 @@ theorem low [GeneralLinearForms.RankinSelbergDefinitions.AdeleTopologyProperties
   let X₀ : ℂ := ((pnorm v : ℝ) ^ (-(u + 1)) : ℝ)
   have n0 : ‖X₀‖ = (pnorm v : ℝ) ^ (-(u + 1)) := by rw [Complex.norm_real, Real.norm_of_nonneg (by positivity)]
   let C : ℝ := ∫ x, ‖dk (ft Ψ) X₀ x‖ ∂muAt r v
-  have C0 : 0 ≤ C := integral_nonneg fun _ => norm_nonneg _
   refine ⟨(muAt r v).real U / (Real.exp r * Real.exp (3 * r) * (C + 1)), by positivity, fun α β g X f L hf f0 fx hX => ?_⟩
   obtain ⟨A', hA'⟩ := hf.1.choose_spec.bounded
   have bd : BddAbove (Set.range fun x => ‖f x‖) := ⟨A', Set.forall_mem_range.2 hA'⟩

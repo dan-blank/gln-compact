@@ -485,10 +485,9 @@ theorem fin_tors {cT : (S ⧸ U) →+ (Fin r → ℤ)} (hf : Finite {t // cT t =
   have h4 : D.e ⟨_, h2⟩ = 0 := by
     have h5 : (((p ^ m : ℕ) : ℤ_[p])) • D.e ⟨_, h2⟩ = 0 := by
       rw [Nat.cast_smul_eq_nsmul, ← map_nsmul, h3, map_zero]
-    have h6 : ((p ^ m : ℕ) : ℤ_[p]) ≠ 0 := Nat.cast_ne_zero.mpr hm
     funext i
     have := congrFun h5 i
-    simpa [h6, hp.ne_zero] using this
+    simpa [ hp.ne_zero] using this
   have h7 : (⟨_, h2⟩ : U) = 0 := by simpa using h4
   have h8 : b.1 - a.1 = 0 := congrArg Subtype.val h7
   exact Subtype.ext (sub_eq_zero.mp h8).symm

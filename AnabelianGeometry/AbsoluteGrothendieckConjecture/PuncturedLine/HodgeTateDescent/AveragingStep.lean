@@ -23,9 +23,6 @@ theorem exists_near_vector_displacement_le_half (I : Subgroup K) (hI : I.Normal)
   have hr : ∀ x, (r x)⁻¹ * x ∈ N' := quotient_out_inv_mul_mem N'
   have hrout : ∀ q : K ⧸ N', r q.out = q.out := fun q => by
     simp only [r, QuotientGroup.out_eq']
-  have hgr : ∀ x, A.g x e = A.g (r x) e := fun x => by
-    conv_lhs => rw [show x = r x * ((r x)⁻¹ * x) by group]
-    rw [A.g_mul, heN _ (hr x)]
   have hclose : ∀ x, ‖A.a x φ - A.a (r x) φ‖ ≤ δ / 2 := fun x => by
     have hx : A.a x φ = A.a (r x) (A.a ((r x)⁻¹ * x) φ) := by rw [← A.a_mul, mul_inv_cancel_left]
     rw [hx, ← semilinearIsometricAction_map_sub, A.a_norm]

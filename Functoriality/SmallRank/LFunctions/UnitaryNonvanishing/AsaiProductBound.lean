@@ -111,8 +111,6 @@ theorem as_lb (hU : UnitaryLift.Unr k) (hB : IsUnramifiedWithValuesOutside ξ z 
   have hinj : Function.Injective (Subtype.val : RealSubfieldPlacesOutside S → V k) := Subtype.val_injective
   set F := T'.preimage (fun a : {a // a ∉ T} => Subtype.val a.1) (fun _ _ _ _ h => Subtype.ext (hinj h)) with hF
   set K : ℝ := (2 : ℝ) ^ (n * n + n) with hK
-  have K0 : 0 < K := by positivity
-  have c0 : 0 < (K⁻¹) ^ F.card := by positivity
   have fr := hA T' (2 * δ * (K⁻¹) ^ F.card) (by positivity)
   refine tend_half.frequently (fr.mp (eventually_mem_nhdsWithin.mono fun s' hs' h => ?_))
   have hs1 : 1 < s' := hs'
@@ -146,7 +144,6 @@ theorem as_lb (hU : UnitaryLift.Unr k) (hB : IsUnramifiedWithValuesOutside ξ z 
   have lb : (K⁻¹) ^ F.card ≤ ∏ a ∈ F, ‖f s a.1‖ := by
     rw [← Finset.prod_const]
     exact Finset.prod_le_prod₀ (fun _ _ => by positivity) fun a _ => as_fac hU hφ hu (hx a.1 a.2).2 hs0
-  have h2 : 1 + 2 * s - 1 ≤ 2 * δ * (K⁻¹) ^ F.card * ‖∏' v : {v // v ∉ T'}, g (1 + 2 * s) v.1‖ := h
   show s ≤ δ * ‖∏' a : {a // a ∉ T}, f s a.1‖
   rw [key, norm_mul, norm_prod]
   have hP := norm_nonneg (∏' v : {v // v ∉ T'}, g (1 + 2 * s) v.1)

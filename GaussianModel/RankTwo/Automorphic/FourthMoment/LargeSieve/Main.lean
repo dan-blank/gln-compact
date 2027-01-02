@@ -144,7 +144,7 @@ theorem frequency_le (ψ : Hecke F) : 1 ≤ archSize ψ 0 ∧ ∀ j, |frequency 
   have one (v) : 1 ≤ f v := by unfold f; grind
   have le (v) : f v ≤ archSize ψ 0 := (le_self_pow₀ (one v) v.mult_ne_zero).trans <| by
     rw [archSize, ← mul_prod_erase _ _ (mem_univ v)]
-    exact le_mul_of_one_le_right (by have := one v; positivity) (one_le_prod₀ fun v _ => one_le_pow₀ (one v))
+    exact le_mul_of_one_le_right (by positivity) (one_le_prod₀ fun v _ => one_le_pow₀ (one v))
   refine ⟨(one Units.dirichletUnitTheorem.w₀).trans (le _), ?_⟩
   rintro (v | v) <;> refine le_trans ?_ (le v) <;> simp only [frequency, f, Sum.elim_inl, Sum.elim_inr]
   · grind

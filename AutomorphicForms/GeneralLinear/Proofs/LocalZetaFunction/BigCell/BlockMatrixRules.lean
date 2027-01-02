@@ -74,7 +74,6 @@ theorem uni_io_of_uni {y : GL (Fin i) R} (h : Uni y) : Uni (io y) := by
 theorem uni_uni {j : ℕ} (x : Blk n j → R) : Uni (uni x : GL (Fin n) R) := by
   intro a b hab
   rw [uni_apply, blk_apply, dif_neg, add_zero]
-  have : b.val ≤ a.val := hab
   omega
 
 theorem superdiagonalSum_lowerEmbedding (y : GL (Fin i) R) : SymmetricFunctions.sup 0 (io y) = SymmetricFunctions.sup 0 y := by

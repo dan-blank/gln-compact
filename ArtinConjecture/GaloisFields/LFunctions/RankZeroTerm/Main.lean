@@ -60,7 +60,6 @@ theorem rankZero_of_meanTest_continuation (hMT : MeanTest) (hCP : ContPsi2) : Te
     intro i
     have hX1 := X_one T Tw n gc i
     have hT1 := T_one T Tw n gc i
-    have hX0 : 0 < (W0 T Tw n gc).X i := by linarith
     have hY1 : 1 ≤ Ytr T Tw n gc r i := Real.one_le_rpow hX1 (by positivity)
     have h1 := hK₀ i (Ytr T Tw n gc r i) hY1 0 π' (by simp) t'
     have hmc : ContinuedMean (W0 T Tw n gc) (th R) i (testPolynomial T Tw n gc i c.2.1 x (Ytr T Tw n gc r i)) π' (line 1 t') =

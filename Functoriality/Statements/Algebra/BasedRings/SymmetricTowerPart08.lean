@@ -68,7 +68,6 @@ theorem charω (T : B.Tow π ω S) : B.Char ω := ⟨T.2.1, T.2.2.2.1⟩
 
 theorem rkS (W : B.SymmetricTowerIdentities ω S) {k : ℕ} (h : 0 < k) : 1 < B.rk (S k) := by
   rw [W.rank k]
-  have : (0 : ℤ) < k := by exact_mod_cast h
   omega
 
 theorem shareNo (W : B.SymmetricTowerIdentities ω S) {a b : ℕ} (ha : S a ∈ B.C) (hb : S b ∈ B.C) (hab : a ≠ b) :

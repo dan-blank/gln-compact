@@ -60,7 +60,6 @@ theorem exists_lengths {K ρ κ κ₀ η} (sharp : (𝕊).IsSharp K (𝓒.set �
 
 theorem exists_traded {w t : ℚ} (pw : 0 < w) (le : w ≤ 1 / 4) (big : 1 ≤ w * t) : ∃ N : ℕ, t / 4 ≤ N ∧ N + w * N + 1 ≤ t ∧
     t - N + w * N ∈ Set.Icc (w * t) (4 * (w * t)) ∧ t - 3 * (w * t) ≤ (1 + w) * N + 1 := by
-  have pt := pos_of_mul_pos_right (one_pos.trans_le big) pw.le
   have a := Nat.floor_le (show 0 ≤ t - 2 * (w * t) by nlinarith); have b := Nat.lt_floor_add_one (t - 2 * (w * t))
   generalize ⌊t - 2 * (w * t)⌋₊ = N at a b
   have x : 0 ≤ w * N := by positivity

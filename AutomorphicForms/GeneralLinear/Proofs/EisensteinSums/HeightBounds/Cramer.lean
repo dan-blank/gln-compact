@@ -13,15 +13,12 @@ theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnaly
   intro _ hb hc _ _ hht hmin k _ _ _ i l S C₀
   obtain ⟨K1, hK1⟩ : ∃ K1 : ℝ, K1 = (Finset.univ : Finset (Equiv.Perm (Fin l))).card * (((i + l : ℕ) : ℝ) * ((i + l : ℕ) : ℝ) * max 1 C₀) ^ l := ⟨_, rfl⟩
   obtain ⟨c3, hc3⟩ : ∃ c3 : ℝ, c3 = 1 + 2 * ‖(1 : Matrix (Fin (i + l)) (Fin (i + l)) (EE k))‖ + 2 * (i + l : ℕ) := ⟨_, rfl⟩
-  have ChainPolynomialAlgebra : 0 ≤ K1 := by rw [hK1]; positivity
   have c3p : 0 ≤ c3 := by rw [hc3]; positivity
   obtain ⟨dd, hdd⟩ : ∃ dd : ℕ, dd = ∑ w : InfinitePlace k, w.mult := ⟨_, rfl⟩
   refine ⟨c3 * K1 ^ dd, l * dd + l, fun ξ σ g D hD hx he => ?_⟩
   obtain ⟨a, ha⟩ : ∃ a : (Ad k)ˣ, a = GeneralLinearGroup.det D.d := ⟨_, rfl⟩
   obtain ⟨μ, hμ⟩ : ∃ μ : ℝ, μ = mu (fun m => (m : ℝ)) i l (max 1 C₀) (hh g) := ⟨_, rfl⟩
-  have hg1 : 1 ≤ hh g := ((hht k _).one g).1
   have hμ2 : μ = K1 * hh g ^ l := by rw [hμ, mu_eq, hK1]
-  have μp : 0 ≤ μ := by rw [hμ2]; positivity
   have hr := real_loc hmin S C₀ D ξ σ g hD hx he
   have hf := fin_loc hb hc hmin S C₀ D ξ σ g hD hx he
   rw [← ha] at hr hf

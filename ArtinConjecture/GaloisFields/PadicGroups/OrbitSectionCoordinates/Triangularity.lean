@@ -49,9 +49,7 @@ theorem agreeAtLevelZero_of_matchedSourceCoordinate_eq (hag : ∀ t, lv n r j t 
       rw [← ArtinGaloisProofs.QuadraticExtensionCoordinates.re_im Q (P.2.2.2.2 p), e1, e2, ArtinGaloisProofs.QuadraticExtensionCoordinates.re_im]
     exact key (e12 o (.inr (.inr (.inr (.inr (.inl p)))))) (e12 o (.inr (.inr (.inr (.inr (.inr p))))))
       (by simp only [e12]; split_ifs <;> rfl) (by simp only [e12]; split_ifs <;> rfl) (indexMatching_right_inv o _) (indexMatching_right_inv o _)
-  · have hp2 := p.2
-    have hab : p.1.1.val < p.1.2.val := hp2.1
-    have e1 := hag (e12 o (.inr (.inr (.inl p)))) (by
+  · have e1 := hag (e12 o (.inr (.inr (.inl p)))) (by
       simp only [e12, lv]; rw [if_pos (by omega), if_pos hp])
     simp only [MatchedSourceCoordinate, indexMatchingEquiv, Equiv.coe_fn_mk, indexMatching_right_inv, negatedCoordinateEquiv_symm_inr, baseFieldCoordEquiv_symm_inr_inl] at e1
     exact e1
@@ -79,7 +77,6 @@ theorem newSectionLowerRight_apply (p : TYk n r j) (P : (Fin L → Q.y.K) × Q.S
     NewSectionLowerRight Q h j L x P p.1.1 p.1.2 = P.2.2.2.1 (fK o p) := by
   obtain ⟨_, _, _, _, _⟩ := id o
   have hp := p.2
-  have hab : p.1.1.val < p.1.2.val := hp.1
   rw [Yp_apply_eq_Yt_sub_sum o.1, Finset.sum_eq_zero (fun t _ => by rw [Hm_eq_zero_of_le_row o.1 x P _ t (by omega), zero_mul]), sub_zero,
     Yt_apply_eq_Yb_sub_mul_Sx o, Yb_eq_zero_below_diagonal o.1 P p.1.1 (a0 o) (by simp only [a0, Fin.lt_def]; omega), zero_mul, sub_zero,
     Yb_apply_in_box P _ _ hp.1 (by omega)]
@@ -131,7 +128,6 @@ theorem matchedSourceCoordinate_sub_coordinateMap_eq (i : I2 n r j) (hag : ∀ t
               simp only [lv]; rw [if_neg h1]; simp only [t] at hst hne; omega)]
   ·
     have hp := p.2
-    have hab : p.1.1.val < p.1.2.val := hp.1
     rw [Om_apply_eq_im_sub_im_sub_sum, Om_apply_eq_im_sub_im_sub_sum, Cm_D Q h o P p, Cm_D Q h o P' p]
     by_cases hb : p.1.2.val + r < j
     · have z : ∀ P : (Fin L → Q.y.K) × Q.SectionCoordinates n r (j - 1), im Q (ProductLowerRightBlock Q h j L P p.1.1 (a0 o) * RowMulUpperRightBlock Q h x P p.1.2) = 0 ∧

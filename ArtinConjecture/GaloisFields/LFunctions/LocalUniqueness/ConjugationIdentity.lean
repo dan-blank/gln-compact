@@ -59,7 +59,7 @@ theorem yU1_topRight_entry (hrn : r + r < n) (P : Q.x.G r) (bM : QL.InertMiddleC
   have ha : (⟨a.val, by omega⟩ : Fin n) ≠ j := fun (e : (⟨a.val, by omega⟩ : Fin n) = j) => hj (by rw [← e]; exact a.isLt)
   have hc' : (⟨a.val, by omega⟩ : Fin n) < j ∧ ¬ j.val < r ∧ ¬ n - r ≤ a.val :=
     ⟨Fin.lt_def.2 (show a.val < j.val by omega), hj, by have := a.isLt; omega⟩
-  have hm' : ¬ (r ≤ a.val ∧ j.val < n - r) := by have := a.isLt; omega
+  have hm' : ¬ (r ≤ a.val ∧ j.val < n - r) := by omega
   rw [if_neg ha, dif_pos hc', dif_neg hm']
 
 theorem conj_id (hrn : r + r < n) (P : Q.x.G r) (bM : QL.InertMiddleCoordinates n r → Q.x.K) (bF : QL.OffBlockIndex n r → Q.x.K) :

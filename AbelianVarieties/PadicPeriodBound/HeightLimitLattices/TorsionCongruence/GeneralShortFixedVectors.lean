@@ -74,7 +74,6 @@ theorem coreGen_of (hS : OneLevelDataStatement) (hL : LimitInequalityStatement) 
       mul_nonneg (by positivity) (Real.log_nonneg (by linarith))
     have q3 : 0 ≤ 5 * (n + 1 : ℝ) * Real.log (2 * t) :=
       mul_nonneg (by positivity) (Real.log_nonneg (by linarith))
-    have Λu : Λ ≤ 2 * (e₁ * t) := by linarith
     have Λ0 : 0 ≤ Λ := le_trans (by positivity) bl
     have IΛ : I * Λ ≤ 2 * I * e₁ * t := by nlinarith
     have IΛδ : I * Λ ≤ δ * t := IΛ.trans (mul_le_mul_of_nonneg_right eδ (by linarith))

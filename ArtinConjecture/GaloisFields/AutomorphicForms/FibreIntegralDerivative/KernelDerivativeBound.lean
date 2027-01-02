@@ -57,7 +57,6 @@ theorem norm_fderiv_kernelForm_le (s : ℂ) (b c : X.δ) {x x' : X.H} (hx : x �
     X.H →L[ℝ] Fin (Fintype.card X.ι) → X.ι → ℂ) with hΦ'd
   have hRC : C4 ≤ R := le_add_of_nonneg_left hB3
   have hRB : B3 ≤ R := le_add_of_nonneg_right hC4
-  have hR0 : 0 ≤ R := by positivity
   have hΦx : ∀ r, ‖Φ x' r‖ ≤ R * ‖q r‖ := fun r =>
     (pi_norm_le_iff_of_nonneg (by positivity)).2 fun j =>
       (h3 _ _ _ _).trans (mul_le_mul_of_nonneg_right hRB (norm_nonneg _))

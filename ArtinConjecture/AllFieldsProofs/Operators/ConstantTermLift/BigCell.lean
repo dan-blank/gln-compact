@@ -116,9 +116,6 @@ theorem bigFn_rad_levi {B : Type} [AddCommGroup B] (f : GL (Fin a) K × GL (Fin 
   have hu1 := isUnits_det_units l.1
   unfold bigFn
   rw [hA, hB, hC, hD, mul_nonsing_inv_cancel_right _ _ hu2]
-  have h0 : ((l.2 : SquareMatrix₁₃ b K))⁻¹ * (0 : Matrix (Fin b) (Fin a) K) ∈ radInt K b a := by
-    rw [Matrix.mul_zero]
-    exact (radSub K b a).zero_mem
   have h0' : (0 : Matrix (Fin b) (Fin a) K) ∈ radInt K b a := (radSub K b a).zero_mem
   simp only [hu2, true_and, Matrix.mul_zero, sub_zero]
   unfold fL

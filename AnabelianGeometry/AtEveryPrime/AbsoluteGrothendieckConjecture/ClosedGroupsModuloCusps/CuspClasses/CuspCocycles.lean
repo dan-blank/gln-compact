@@ -14,7 +14,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X}
 
 theorem two_le_prime_cuspClasses_atEveryPrime (X : CtxAtEveryPrime p) : 2 ≤ p := by
-  have h2 : 2 ≤ p := X.hyp.1.1
   have h3 := (Fact.out : p.Prime).two_le
   omega
 

@@ -18,8 +18,6 @@ abbrev IntegratedMeanBoundAt (W : TowerWithFamilies B) (c : Consts) (i : W.Fam) 
 
 theorem pow_bd {W₀ R Z : ℝ} (hW : 1 ≤ W₀) (hR : 1 ≤ R) (hZ : 0 ≤ Z) {m M q : ℕ} (hm : m ≤ M) :
     R * (R * (W₀ * R ^ q * Z) ^ (2 * m)) ≤ W₀ ^ (2 * M) * R ^ (2 + 2 * M * q) * Z ^ (2 * m) := by
-  have h0 : 0 ≤ R := zero_le_one.trans hR
-  have hW0 : 0 ≤ W₀ := zero_le_one.trans hW
   calc _ = W₀ ^ (2 * m) * R ^ (2 + q * (2 * m)) * Z ^ (2 * m) := by
         rw [mul_pow, mul_pow, ← pow_mul, pow_add]; ring
     _ ≤ _ := by

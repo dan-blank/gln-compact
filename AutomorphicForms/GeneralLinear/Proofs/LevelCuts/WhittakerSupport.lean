@@ -46,7 +46,6 @@ theorem locDet (B : St_base) (u : Pl k) (μ d : ℝ) (h0 : 0 < μ) (hd : μ * d 
     have r2 : ‖(rt (tp t) a).val‖ = ‖(tp t a).val‖ / ‖(tp t ⟨a.val + 1, h⟩).val‖ := by
       unfold rt; rw [dif_pos h, Units.val_mul, norm_mul, Units.val_inv_eq_inv_val, norm_inv]; rfl
     have r3 : ‖(rt (tp t) a).val‖ ≤ (μ ^ 2)⁻¹ := by
-      have r4 : 0 ≤ ‖(rt (tp t) a).val‖ := norm_nonneg _
       rw [le_inv_comm₀ (norm_pos_iff.2 (rt (tp t) a).ne_zero) (pow_pos h0 2), le_inv_comm₀ (pow_pos h0 2) (norm_pos_iff.2 (rt (tp t) a).ne_zero)]
       rw [← one_div, le_div_iff₀ (pow_pos h0 2)]
       nlinarith
@@ -85,7 +84,6 @@ theorem main : NumberFieldPlaces.St_q1 → ConverseTheoremPreliminaries.St_base 
     have h2 : ‖pv v (D₀⁻¹).val‖ ≤ 1 := hD₀.2.1 v
     have h3 : ‖pv v D₀.val‖ * ‖pv v (D₀⁻¹).val‖ = 1 := by
       rw [← norm_mul, ← map_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one, map_one, norm_one]
-    have h4 : 0 ≤ ‖pv v M.val‖ := norm_nonneg _
     have h5 : 0 ≤ ‖pv v D₀.val‖ := norm_nonneg _
     nlinarith
   have loc : ∀ u ∈ S, Real.log ‖pv u (GeneralLinearGroup.det h).val‖ ≤ -(m * (m + 1)) * Real.log ‖pv u M.val‖ := by

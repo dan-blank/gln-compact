@@ -284,7 +284,6 @@ theorem productIntegralRepresentation_insert {ι Z : Type} [MeasurableSpace Z] [
       have b0 : 0 ≤ ‖κ₂ p.2‖ * D₂ p.2 ^ σ' := by have := q₂.1; positivity
       have n0 : 0 ≤ ‖κ₁ p.1 * κ₂ p.2‖ * (D₁ p.1 * D₂ p.2) ^ σ' * (H₁ p.1 * H₂ p.2) ^ (-max ρ₁ ρ₂) := by
         have := mul_pos q₁.1 q₂.1
-        have := mul_nonneg n₁ n₂
         positivity
       rw [Real.norm_of_nonneg n0, norm_mul, Real.mul_rpow q₁.1.le q₂.1.le, Real.mul_rpow n₁ n₂]
       calc _ = (‖κ₁ p.1‖ * D₁ p.1 ^ σ') * (‖κ₂ p.2‖ * D₂ p.2 ^ σ') * (H₁ p.1 ^ (-max ρ₁ ρ₂) * H₂ p.2 ^ (-max ρ₁ ρ₂)) := by ring
@@ -705,7 +704,6 @@ theorem ab_le (t : Gc m) {a b : ℝ} {s δ : ℂ} (ha : a ≤ s.re) (hb : s.re �
   refine ENNReal.ofReal_le_ofReal ?_
   rw [ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands.ab_norm, ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands.ab_norm, ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands.ab_norm]
   have hX : 0 < ‖dt t‖ := norm_pos_iff.2 (ArchimedeanWhittakerTheory.SchwartzFiniteDifferences.glDet_ne_zero₃ t)
-  have hd : (0 : ℝ) ≤ dk ℂ := by positivity
   simp only [Complex.sub_re, Complex.ofReal_re]
   have p1 := Real.rpow_nonneg hX.le (dk ℂ * (a - δ.re))
   have p2 := Real.rpow_nonneg hX.le (dk ℂ * (b - δ.re))

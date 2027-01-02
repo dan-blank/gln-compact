@@ -884,7 +884,6 @@ theorem h_rec (α β : ℂ) (k : ℕ) : (sym α β (k + 2)).sum =
     (α + β) * (sym α β (k + 1)).sum - α * β * (sym α β k).sum := by
   have h1 := h_left α β (k + 1)
   have h2 := h_left α β k
-  have h3 := h_right α β k
   have : β ^ (k + 1 + 1) = β * β ^ (k + 1) := pow_succ' _ _
   rw [h1, this]
   linear_combination (-β) * h2

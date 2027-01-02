@@ -357,9 +357,7 @@ theorem dom_unit {m : ℕ} (w : (Fin m → ℕ) → Rg)
   have he' : Antitone e' := by
     intro a b hab
     have h1 := he hab
-    have ha := hpos a
     have hb := hpos b
-    have : (a : ℕ) ≤ b := hab
     simp only [he'd, T.initialIndicator]
     split_ifs <;> omega
   have hlt : ∑ a, e' a < n := by

@@ -64,7 +64,6 @@ theorem main (hq : ArtinGalois.PW.UniformLocalLanglandsBridge) (hHT : ArtinGaloi
   obtain ⟨cH, hcH⟩ := hCH (ε / 2) (by positivity)
   obtain ⟨K₀, hK₀⟩ := hq' (2 * A + 1) (ε / 2) (by positivity) Tw n gc D
   refine ⟨max K₀ 0 * max cH 0, fun π π' hπ hπ' z hz => ?_⟩
-  have hR : c.R = 2 * A + 1 := rfl
   have hϑ : c.ϑ = 1 / (((2 * A + 1 : ℕ) : ℝ) ^ 2 + 1) := rfl
   have hϑ2 : c.ϑ ≤ 1 / 2 := by
     rw [hϑ]; apply one_div_le_one_div_of_le (by norm_num)
@@ -111,7 +110,6 @@ theorem main (hq : ArtinGalois.PW.UniformLocalLanglandsBridge) (hHT : ArtinGaloi
   have hK0 : 0 ≤ max K₀ 0 := le_max_right _ _
   have hc0 : 0 ≤ max cH 0 := le_max_right _ _
   have hYp : 0 ≤ Y ^ (ε / 2) := Real.rpow_nonneg (by linarith) _
-  have hYp2 : 0 ≤ Y ^ (CH * m + ε / 2) := Real.rpow_nonneg (by linarith) _
   calc ‖Q z‖ * ‖E (1 + z)‖ * ‖(if π = π' then (z + 1)⁻¹ else 1 : ℂ)‖
       ≤ (max K₀ 0 * Y ^ (ε / 2)) * (max cH 0 * ‖1 + z‖ ^ ArtinGalois.AutomorphicAnalyticInputs.δ π.out.1 π'.out.1 * Y ^ (CH * m + ε / 2)) *
         ‖(if π = π' then (z + 1)⁻¹ else 1 : ℂ)‖ :=

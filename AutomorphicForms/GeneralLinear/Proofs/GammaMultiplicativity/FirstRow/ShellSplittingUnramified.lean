@@ -33,7 +33,6 @@ theorem main : AdelicAnalysis.St_bas → FirstRowRamifiedCharacter → FirstRowI
     rw [hn, zpow_neg_one] at hlt hp
     have hq0 : 0 < q v := inv_pos.1 hp
     exact (inv_lt_one₀ hq0).1 hlt
-  have hq0 : 0 < q v := by linarith
   have hl : Real.log (q v) ≠ 0 := (Real.log_pos hq1).ne'
   have hmul : ∀ x y : (v.adicCompletion k)ˣ, chU v [z] 0 (x * y) = chU v [z] 0 x * chU v [z] 0 y := fun x y => by
     have h1 : ‖x.val‖ ≠ 0 := norm_ne_zero_iff.2 x.ne_zero

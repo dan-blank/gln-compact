@@ -110,9 +110,6 @@ variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algeb
 variable {n r : ℕ}
 
 theorem tri_empty {j0 : ℕ} (hj : j0 + r ≤ n) : IsEmpty (Tri (j0 + r - n + 1)) := ⟨fun p => by
-  have h1 := p.2
-  have h2 := p.1.2.2
-  rw [Fin.lt_def] at h1
   omega⟩
 
 theorem pU_eq_one_of_add_le {j0 : ℕ} (hj : j0 + r ≤ n) (U : Tri (j0 + r - n + 1) → Q.y.K) : Q.unipotentQuotientRepresentative U = 1 := by

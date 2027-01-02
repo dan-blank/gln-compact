@@ -84,7 +84,6 @@ theorem eventually_points {L} (tubed : IsFibreComponentAtlas A τ V W π f) (fix
     ∀ᶠ h in 𝓝 1, ∀ᶠ j in atTop, ∀ {Y} {U : Ultrafilter Y} {ρ σ} (B : Twin (big F Z H) U ρ σ) {l}, (∀ k, Carries (A k) ρ σ h ∧ Carries (A k) σ ρ h⁻¹) → Turns L ρ σ h →
       (F.z * g.1) ∘ σ = (F.z * g.1) ∘ ρ → IsInner A τ V W D b g l (U.map ρ) → IsInner A τ V W D b g l (U.map σ) →
         B.Close (ζ j + ∑ k, poly g (G j k)) (ζ j + ∑ k, poly g (G j k)) ε := by
-  have pb := norm_pos_iff.2 ne
   obtain ⟨δ, pδ, small⟩ := ((Continuous.tendsto' (f := fun δ => max (4 * δ + 4 * δ) (R * (big F Z H).K * (2 * δ * (4 * rate F ^ (m + 1) + 3) + 4 * δ * rate F ^ (m + 1)) +
     2 * (4 * δ + (δ + δ) * (R * linearApproxConst m F)))) (by fun_prop) 0 0 (by simp)).eventually_le_const pε).exists_gt
   choose! S decay using fun k c root => (parts k c root).decay δ pδ

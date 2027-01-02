@@ -39,7 +39,6 @@ theorem x_bound {Bs : Base} (W : TowerWithFamilies Bs) (i : W.Fam) (p : Bs.P) (g
   calc ‖W.tracePowerAtPrime i p g - mu p‖ ≤ ‖W.tracePowerAtPrime i p g‖ + ‖mu p‖ := norm_sub_le _ _
     _ ≤ W.N + 1 := add_le_add htr hmu
     _ ≤ (W.N + 1) * Real.sqrt (deg p) := by
-        have : (0 : ℝ) ≤ W.N + 1 := by positivity
         nlinarith
 
 theorem isFiniteMeasure_and_measureReal_univ_le_one {Bs : Base} (W : TowerWithFamilies Bs) : IsFiniteMeasure W.μK ∧ W.μK.real Set.univ ≤ 1 := by

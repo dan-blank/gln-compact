@@ -103,7 +103,7 @@ theorem trilinearTheta_antisymm_of_eq_zero {Θ : W0 R 4 → W0 R 4 → ℂ_[p]} 
       have h0 : ∑ w, s w * SenFallingFactorialFour p Θ (SenFallingFactorialFour p Θ y) w = 0 := Finset.sum_eq_zero fun w _ => by
         by_cases hw : w.1.length = 4
         · rw [h4 w hw, zero_mul]
-        · rw [h24 _ (wordOrder_mono (by norm_num) (hQ3 y)) w (by have := w.2; omega), mul_zero]
+        · rw [h24 _ (wordOrder_mono (by norm_num) (hQ3 y)) w (by omega), mul_zero]
       rw [hq, mul_eq_zero] at h0
       rcases h0 with h0 | h0
       · rw [hq, h0, zero_mul]

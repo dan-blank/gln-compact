@@ -105,7 +105,6 @@ theorem eventually_deficit (ht : t₁ < t) (hδ : 0 < δ) : ∀ᶠ n in l, ∀ p
   have hp := h.trans h1
   have big (H : (t - t₁) / 2 ≤ r - p) : |k n - m n * (1 - t)| + √(m n) ≤ m n * δ * (r - p) := b.trans (by rw [mul_assoc]; gcongr)
   have z : 0 ≤ m n * max (1 - p - t) 0 := by positivity
-  have d := sub_nonneg.2 h
   constructor
   · obtain H | H := le_total ((t - t₁) / 2) (r - p)
     · have : deficit p (m n) (k n) ≤ m n * max (1 - p - t) 0 + |k n - m n * (1 - t)| + √(m n) := binMean_le_sqrt h0 hp fun j => by

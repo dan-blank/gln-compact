@@ -44,7 +44,6 @@ theorem root_bd {r : ℕ} (s : Fin r → ℂ) (u : Fin r → ℝ) (hu : ∀ k, 0
       _ ≤ _ := Finset.sum_le_sum fun i _ => by
           rw [norm_mul, norm_pow, norm_neg]
           exact mul_le_mul_of_nonneg_right (he _ (by omega)) (by positivity)
-  have h2 : 2 * R ^ r ≤ ∏ k, (R + u k) := by rw [← hu0]; linarith
   have h3 : ∏ k, (R + u k) = R ^ r * ∏ k, (1 + u k / R) := by
     have : R ^ r = ∏ _k : Fin r, R := by simp
     rw [this, ← Finset.prod_mul_distrib]

@@ -728,7 +728,6 @@ theorem entry_bound {R : M2} {c : ℝ} (hc : 0 < c)
   have hN : ∀ i, ‖R i j‖ ^ 2 ≤ ∑ i, ‖R i j‖ ^ 2 := fun i =>
     Finset.single_le_sum (f := fun i => ‖R i j‖ ^ 2) (fun _ _ => by positivity) (Finset.mem_univ i)
   have hre : (R j j).re ≤ ‖R j j‖ := Complex.re_le_norm _
-  have hp0 := norm_nonneg (R j j)
   have h2c : 0 < 2 / c := by positivity
   have hcc : c * (2 / c) = 2 := by field_simp
   have hS : c * ∑ i, ‖R i j‖ ^ 2 ≤ 2 * ‖R j j‖ := by linarith
@@ -736,7 +735,6 @@ theorem entry_bound {R : M2} {c : ℝ} (hc : 0 < c)
     by_contra hcon
     push Not at hcon
     have h1 : c * ‖R j j‖ ^ 2 ≤ 2 * ‖R j j‖ := by nlinarith [hN j]
-    have h3 : 2 < c * ‖R j j‖ := by nlinarith
     nlinarith
   have hfin : ‖R i j‖ ^ 2 ≤ (2 / c) ^ 2 := by
     have h1 : c * ∑ i, ‖R i j‖ ^ 2 ≤ c * (2 / c * (2 / c)) := by
@@ -849,8 +847,6 @@ def placeComparisonConst (c C : ℝ) : ℝ :=
   (IwahoriModel.Rank.r.factorial : ℝ) * (1 + 2 * IwahoriModel.Rank.r * (|C| / 2 + 1 + c / 2) / c) ^ IwahoriModel.Rank.r
 
 theorem placeComparisonConst_pos (c C : ℝ) (hc : 0 < c) : 0 < placeComparisonConst c C := by
-  have h0 : 0 < (IwahoriModel.Rank.r.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos _
-  have h1 : 0 ≤ 2 * (IwahoriModel.Rank.r : ℝ) * (|C| / 2 + 1 + c / 2) / c := by positivity
   unfold placeComparisonConst
   positivity
 

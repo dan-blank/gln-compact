@@ -15,8 +15,6 @@ variable {K : Type} [Field K] [Fintype K]
 theorem card_eq (A B : K × K → Prop) (u r₀ v t₀ : K) (hu : u ≠ 0)
     (h : ∀ x y, A (x, y) ↔ B (u ^ 2 * x + r₀, u ^ 3 * y + v * x + t₀)) :
     (univ.filter A).card = (univ.filter B).card := by
-  have hu2 : u ^ 2 ≠ 0 := pow_ne_zero _ hu
-  have hu3 : u ^ 3 ≠ 0 := pow_ne_zero _ hu
   refine Finset.card_bij' (fun p _ => (u ^ 2 * p.1 + r₀, u ^ 3 * p.2 + v * p.1 + t₀))
     (fun q _ => ((q.1 - r₀) / u ^ 2, (q.2 - t₀ - v * ((q.1 - r₀) / u ^ 2)) / u ^ 3)) ?_ ?_ ?_ ?_
   · intro p hp

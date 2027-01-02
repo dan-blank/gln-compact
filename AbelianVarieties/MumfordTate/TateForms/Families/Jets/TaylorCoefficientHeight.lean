@@ -244,7 +244,6 @@ theorem reg_ht [Fact l.Prime] (h : Std Φ K l) (he : ee (1 / (16 * l)) ∈ K) (X
   have hvy : ∀ i, IsSmallAlgebraicInteger B ((m : ℂ) * Φ.y z i) := fun i => hv (some (some i))
   refine ⟨(2 * B) * (2 * n + s₀ + C₀ + 2 * δ + Cb * (s₀ + 1) * (n + 2)), fun W => ?_⟩
   set L := Nat.log 2 (W + 2) with hL
-  have hL1 : 1 ≤ L := Nat.log_pos (by norm_num) (by omega)
   obtain ⟨S, hSd⟩ : ∃ S, S = s₀ + s₀ * W * L := ⟨_, rfl⟩
   obtain ⟨q, hqd⟩ : ∃ q, q = Cb * (S + 1) := ⟨_, rfl⟩
   refine ⟨W.factorial ^ n * m ^ (S + C₀ + q + δ),

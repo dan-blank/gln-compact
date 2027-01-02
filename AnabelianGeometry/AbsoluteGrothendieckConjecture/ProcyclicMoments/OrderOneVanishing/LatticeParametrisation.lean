@@ -34,7 +34,6 @@ theorem lineLatticeParametrization_holds : LineLatticeParametrization p := by
   obtain ⟨ui, hui⟩ : ∃ ui : ℤ_[p], ui = ((U⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) := ⟨_, rfl⟩
   have hu : ui * v i0 = 1 := by rw [hui, ← hU]; exact Units.inv_mul U
   have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.out.pos
-  have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast hp.out.one_lt.le
   set P := yP v i0 n with hPdef
   set R := yR v i0 n ui with hRdef
   have hRx : ∀ (u : ℤ_[p]) (w : Lat p (Fin h)) (i : Fin h), i ≠ i0 →

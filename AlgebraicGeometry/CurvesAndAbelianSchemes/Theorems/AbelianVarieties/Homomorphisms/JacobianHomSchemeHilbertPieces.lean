@@ -587,10 +587,6 @@ theorem solution
             (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s φ hφ).2]) ≫ Φ = φ := by
   classical
 
-  have ptcongr : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
-      (φ φ' : pullback f s ⟶ Y) (hφ : φ ≫ g = pullback.snd f s ≫ s) (hφ' : φ' ≫ g = pullback.snd f s ≫ s),
-      φ = φ' → pt S' s φ hφ = pt S' s φ' hφ' := by
-    rintro S' _ s φ φ' hφ hφ' rfl; rfl
 
   have hres : ∀ {W W' : Scheme.{u}} (t : W ⟶ Spec (CommRingCat.of S)) (t' : W' ⟶ Spec (CommRingCat.of S)) (d : W' ⟶ W)
       (h : t' ≫ 𝟙 _ = d ≫ t) (a : pullback f t ⟶ Y), a ≫ g = pullback.snd f t ≫ t →

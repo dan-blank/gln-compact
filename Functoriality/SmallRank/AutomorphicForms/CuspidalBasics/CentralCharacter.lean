@@ -124,7 +124,6 @@ theorem central_eig (hD : IsFundamentalDomain Γ D μ) (h : CuspRep Γ 𝒩 μ D
     have c0 : (1 + ‖c‖ₑ) ≠ ⊤ := by simp
     obtain ⟨φ', a, b⟩ := ha (ε / (1 + ‖c‖ₑ)) (ENNReal.div_pos (by simpa using hε.ne') c0)
     have d := h.1.1 (σ.sub_mem m a.1)
-    have r' := h.1.1 (h.1.2.1 z _ (σ.sub_mem m a.1))
     have : rt z φ - c • φ = rt z (φ - φ') - c • (φ - φ') := by
       rw [show rt z (φ - φ') = rt z φ - rt z φ' from rfl, a.2, smul_sub]; abel
     rw [this, zero_add]

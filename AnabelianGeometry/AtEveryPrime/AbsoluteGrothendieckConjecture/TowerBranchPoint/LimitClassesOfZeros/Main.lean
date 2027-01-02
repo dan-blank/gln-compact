@@ -13,7 +13,6 @@ variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
 theorem two_le_prime_atEveryPrime (X : CtxAtEveryPrime p) : 2 ≤ p := by
-  have h1 := (Fact.out : p.Prime).two_le
   have h2 : 2 ≤ p := X.hyp.1.1
   omega
 

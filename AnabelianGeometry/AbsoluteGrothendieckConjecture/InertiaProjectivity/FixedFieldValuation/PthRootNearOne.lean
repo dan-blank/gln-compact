@@ -89,7 +89,6 @@ theorem pth_root_near_one : RootStatement₂ p := by
   by_contra hne
   have hk0 : k ≠ 0 := by
     rintro rfl; apply hne; rw [hgβ, pow_zero, one_mul]
-  have hzne : ζ - 1 ≠ 0 := norm_pos_iff.1 hz0
   have hgt : (σ : padicAbsGaloisGroup p) ((β - 1) / (ζ - 1)) - (β - 1) / (ζ - 1) =
       β * ((ζ ^ k - 1) / (ζ - 1)) := by
     rw [map_div₀, map_sub, map_sub, map_one, hgζ, hgβ, div_sub_div_same, ← mul_div_assoc]

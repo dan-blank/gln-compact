@@ -18,7 +18,6 @@ private theorem near_smul {p : ℕ} [Fact p.Prime] {M : FiniteLengthSystem.{0} (
   rcases eq_or_ne t 0 with rfl | ht
   · rw [HCone.zero_smul, HCone.zero_smul]
     exact Near.refl _ (by simp)
-  have tpos : (0 : ℝ) < t := by positivity
   refine ⟨fun a => ?_, fun a => ?_⟩ <;> rw [Fil.smul_step ht, Fil.smul_step ht]
   · convert h.1 (a / t) using 2
     field_simp

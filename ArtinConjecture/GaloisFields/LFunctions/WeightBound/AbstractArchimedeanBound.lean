@@ -34,7 +34,6 @@ theorem Qp_le_pow_of_card_le (P : InfinitePlace k → Multiset (ℤ × ℂ)) (s 
         have h4 : ‖c.2 - (c.1 : ℂ) / 2‖ ≤ 3 * Y := by
           calc _ ≤ ‖c.2‖ + ‖(c.1 : ℂ) / 2‖ := norm_sub_le _ _
             _ ≤ 3 * Y := by rw [h1]; linarith [hk w c hc]
-        have h5 : 0 ≤ ‖c.2 + (c.1 : ℂ) / 2‖ := norm_nonneg _
         have h6 : 0 ≤ ‖c.2 - (c.1 : ℂ) / 2‖ := norm_nonneg _
         nlinarith
     _ = (9 * (1 + Y) ^ 2) ^ (R * Fintype.card (InfinitePlace k)) := by
@@ -46,7 +45,6 @@ theorem rpow_neg_two_mul_le_mul_rpow (Y X : ℝ) (L n₀ N : ℕ) (t : ℝ) (ht0
     (hX : X ≤ 9 ^ n₀ * (1 + Y) ^ (2 * n₀ + 2)) :
     ((1 + Y) / (4 * L + 4)) ^ (-(2 * t)) ≤
       (4 * L + 4) ^ N * 9 ^ (n₀ * N) * X ^ (-(1 / ((n₀ : ℝ) + 1) * t)) := by
-  have hY1 : (1 : ℝ) ≤ 1 + Y := by linarith
   have hD : (1 : ℝ) ≤ 4 * L + 4 := by have : (0 : ℝ) ≤ L := Nat.cast_nonneg L; linarith
   have hn : (0 : ℝ) < (n₀ : ℝ) + 1 := by positivity
   set κ : ℝ := 1 / ((n₀ : ℝ) + 1) with hκ
@@ -57,7 +55,6 @@ theorem rpow_neg_two_mul_le_mul_rpow (Y X : ℝ) (L n₀ N : ℕ) (t : ℝ) (ht0
   have e2 : ((4 : ℝ) * L + 4) ^ (2 * t) ≤ (4 * L + 4) ^ N := by
     calc ((4 : ℝ) * L + 4) ^ (2 * t) ≤ (4 * L + 4) ^ (N : ℝ) := Real.rpow_le_rpow_of_exponent_le hD htN
       _ = _ := Real.rpow_natCast _ _
-  have hB : (0 : ℝ) < 9 ^ n₀ * (1 + Y) ^ (2 * n₀ + 2) := by positivity
   have h3 := Real.rpow_le_rpow_of_nonpos (by linarith : (0 : ℝ) < X) hX (by nlinarith : -(κ * t) ≤ 0)
   rw [Real.mul_rpow (by positivity) (by positivity)] at h3
   have e4 : (((1 + Y) ^ (2 * n₀ + 2) : ℝ)) ^ (-(κ * t)) = (1 + Y) ^ (-(2 * t)) := by
@@ -79,7 +76,6 @@ theorem rpow_neg_two_mul_le_mul_rpow (Y X : ℝ) (L n₀ N : ℕ) (t : ℝ) (ht0
           nlinarith
       _ = _ := Real.rpow_natCast _ _
   have hXp : 0 ≤ X ^ (-(κ * t)) := by positivity
-  have hYp : 0 ≤ (1 + Y) ^ (-(2 * t)) := by positivity
   rw [e1]
   calc (1 + Y) ^ (-(2 * t)) * (4 * L + 4) ^ (2 * t) ≤ ((9 : ℝ) ^ (n₀ * N) * X ^ (-(κ * t))) * (4 * L + 4) ^ N := by
         apply mul_le_mul (h3'.trans (mul_le_mul_of_nonneg_right e6 hXp)) e2 (by positivity) (by positivity)

@@ -118,7 +118,6 @@ theorem indep (r : H →+ (Fin N → ℤ_[l])) (hr : ∀ u, (∀ i, (l : ℤ_[l]
   push Not at hne
   obtain ⟨i0, hi0⟩ := hne
   have hg0 : g ≠ 0 := fun h => hi0 (by rw [h]; rfl)
-  let M' := M.map (Int.castRingHom ℤ_[l])
   have hG' : (G.map (Int.castRingHom ℤ_[l])).det = 0 := by
     apply Matrix.exists_vecMul_eq_zero_iff.1
     refine ⟨g, hg0, ?_⟩

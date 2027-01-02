@@ -30,7 +30,6 @@ theorem matchedResidueImplication_holds : MatchedResidueImplication := by
     unfold th; rw [div_le_one (by positivity)]; nlinarith [sq_nonneg (R : ℝ)]
   have hs : ∀ j, max M₁ M₃ ≤ (s j).re := fun j => by
     have := (abs_le.1 (hbox j)).1
-    have h0 : 0 < th R := by unfold th; positivity
     linarith
   have he' : ∀ a, π' (e a) = π a := by
     have h := he

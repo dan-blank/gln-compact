@@ -37,7 +37,6 @@ theorem eig_zero {A : Type} [CommRing A] [IsDomain A] [CharZero A] {R : ℕ}
           have h1 := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
           have : p.2 < k + 2 := by
             rcases p with ⟨a, b⟩
-            have h1' : a + b = k + 2 := h1
             have hne' : ¬ (a = 0 ∧ b = k + 2) := fun h => hne (by rw [h.1, h.2])
             show b < k + 2
             omega

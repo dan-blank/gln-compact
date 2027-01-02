@@ -30,8 +30,6 @@ lemma dif_value (hW : St_bessel κ) (hc : Expands κ f c) (hp : ∀ n : ℕ, c (
   have b := congrArg conj (value hW hc hp hy)
   simp only [map_mul, map_add, map_one, hδ, map_zpow₀, conj_ofReal] at b
   have r : √(1 / (Q * y)) * (√Q * y) = √y := by
-    have := Real.sqrt_pos.2 hQ
-    have := Real.sqrt_pos.2 hy
     rw [one_div, Real.sqrt_inv, Real.sqrt_mul hQ.le]; field_simp; exact (Real.sq_sqrt hy.le).symm
   have r' : (√(1 / (Q * y)) : ℂ) ^ κ.k * (√Q * (y * I) : ℂ) ^ κ.k = I ^ κ.k * (√y : ℂ) ^ κ.k := by
     rw [← mul_zpow, ← mul_zpow, ← r]; congr 1; push_cast; ring

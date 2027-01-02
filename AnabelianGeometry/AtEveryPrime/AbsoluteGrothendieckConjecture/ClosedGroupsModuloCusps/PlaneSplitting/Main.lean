@@ -61,7 +61,6 @@ theorem nondegeneratePlaneFamiliesExist_of_atEveryPrime (hDa : Dat_Cut_atEveryPr
   · convert hi.comp (Sum.elim Subtype.val (Fin.natAdd (M.d + 1))) (Subtype.val_injective.sumElim
       (Fin.natAdd_injective _ _) fun k l hh => by
         have := congrArg Fin.val ((hu k).symm.trans hh)
-        have := (u k).2
         simp only [Fin.val_castAdd, Fin.val_natAdd] at *
         omega) using 1
     funext k

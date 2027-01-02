@@ -48,7 +48,6 @@ theorem iwahoriAverage_torus_translate {g : Sp n (Fv F v)} (h : Bd (Pg 1 (wtL (-
   rw [← ej_apply_translate hs I_cpt this (π (T v μ) z), ← pi_mul, ← pi_mul, inv_mul_cancel_right]
 theorem wt_neg (i) : wtL (-μ) i = -wtL μ i := by cases i <;> simp [wtL]
 theorem Dom.kn (h : Dom μ) : IsIntegralUnipotentInvariant π (ej hs I_cpt ∘ₗ π (T v μ)) := fun u hu hI z => iwahoriAverage_torus_translate hs (bd_of fun i j => by
-  have N := npos (n := n)
   rcases lt_trichotomy (pp i) (pp j) with l | l | l
   · exact .inl (by rw [mem_unipotentRadicalSp.1 hu i j (indexPosition_le_iff_borelWeight_le.1 l.le), one_apply_ne (eq_iff_indexPosition_eq.not.2 l.ne)])
   · exact .inr ⟨0, by simpa using (mem_I.1 hI).1 i j, by simp [eq_iff_indexPosition_eq.2 l]⟩
@@ -63,8 +62,7 @@ theorem low_bd {P : SymplecticIndex₂ n → ℤ} {l : Sp n (Fv F v)} (hl : l �
 theorem Dom.low (h : Dom μ) {y : V} (hy : y ∈ fx π (IwahoriSubgroupSp v n)) {L : V →ₗ[ℂ] X} (hL : IsIntegralUnipotentInvariant π L) :
     L (ej hs I_cpt (π (T v μ) y)) = L (π (T v μ) y) := hL.low hs fun l a b => translate_fixed_of_conj_mem_iwahori hy ((mon_t μ).bd
   (low_bd a b fun i j e => .inr (by
-    have := h i j e; have := indexPosition_bounds i; have := indexPosition_bounds j; have N := npos (n := n)
-    simp only [Pg, Equiv.Perm.one_apply]; nlinarith)))
+    have := h i j e; have := indexPosition_bounds i; have := indexPosition_bounds j; simp only [Pg, Equiv.Perm.one_apply]; nlinarith)))
 theorem monomial_rootReflectionElement (h : a ≠ b) : Mon (Sw h (1 : Fv F v)) (τ h) fun _ => 0 := by simpa [ϖ_zero] using mon_S (v := v) h 0
 def rf (h : a ≠ b) (μ : Fin n → ℤ) : Fin n → ℤ := fun i => wtL μ (τ h (.inl i))
 theorem weight_rootReflection (h : a ≠ b) (i) : wtL (rf h μ) i = wtL μ (τ h i) := by

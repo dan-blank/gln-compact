@@ -18,7 +18,7 @@ theorem cor_control : ST.cor_control (p := p) := by
   · by_cases hj : j.val + 1 < C.N
     · rw [hmid u j hj]
       exact mul_ne_zero (FrobeniusRootSize.roots_ne (hr u) _) (zpow_ne_zero _ FrobeniusRootSize.p_ne)
-    · obtain rfl : j = Fin.last _ := Fin.ext (by have := j.isLt; simp only [Fin.val_last, ArtinAllFields.EF.Const.N] at *; omega)
+    · obtain rfl : j = Fin.last _ := Fin.ext (by simp only [Fin.val_last, ArtinAllFields.EF.Const.N] at *; omega)
       rw [hlast u]
       exact mul_ne_zero (FrobeniusRootSize.roots_ne (hr u) _) (zpow_ne_zero _ FrobeniusRootSize.p_ne)
   · rw [FrobeniusRootSize.size_eq C 𝒦 w₁ _ (β u 0) (hlast u), hβ₀ u]

@@ -123,7 +123,6 @@ theorem step (C : Ctx J ν τ) (A : Act J ν L) {ℓ : ℕ} {n m n' : GL ι (Fv 
       n₁ ∈ PrincipalCongruenceSubgroupGL v ι (ℓ + 1) ∧ n₁' ∈ PrincipalCongruenceSubgroupGL v ι (ℓ + 1) ∧
       L y * (n * dgI τ * m * n') * y = n₁ * dgI τ * m₁ * n₁' := by
   set c := dgI τ
-  obtain ⟨hnJ, hnr⟩ := Subgroup.mem_inf.1 hn
   obtain ⟨hmJ, hml⟩ := Subgroup.mem_inf.1 hm
   obtain ⟨hn'J, hn'r⟩ := Subgroup.mem_inf.1 hn'
   obtain ⟨hy1, hy1l⟩ := A.memN ℓ _ (inv_mem hn) (inv_mem hnl)
@@ -142,8 +141,6 @@ theorem step (C : Ctx J ν τ) (A : Act J ν L) {ℓ : ℕ} {n m n' : GL ι (Fv 
   have hmn₂ : m * n₂ * m⁻¹ ∈ J ⊓ unipotentRadicalGL ν (Fv F v) := Subgroup.mem_inf.2
     ⟨mul_mem (mul_mem hmJ (Subgroup.mem_inf.1 hn₂).1) (inv_mem hmJ), par_norm hml.1 (Subgroup.mem_inf.1 hn₂).2⟩
   have hn₃J : c * (m * n₂ * m⁻¹) * c⁻¹ ∈ J := C.conN _ hmn₂
-  have hn₃ : c * (m * n₂ * m⁻¹) * c⁻¹ ∈ J ⊓ unipotentRadicalGL ν (Fv F v) :=
-    Subgroup.mem_inf.2 ⟨hn₃J, conj_rad τ (Subgroup.mem_inf.1 hmn₂).2⟩
   have hn₃l : c * (m * n₂ * m⁻¹) * c⁻¹ ∈ PrincipalCongruenceSubgroupGL v ι (ℓ + 1) :=
     conj_mem_principalCongruence_succ τ C.ctr (Subgroup.mem_inf.1 hmn₂).2 (principalCongruenceSubgroupGL_conj (C.le hmJ) hn₂l) (C.le hn₃J)
   set n₃ := c * (m * n₂ * m⁻¹) * c⁻¹

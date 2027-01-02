@@ -98,7 +98,6 @@ lemma a_k (st : Step 2 K K') {p : G} (hp : p ∈ Gal K) (ha : p ∈ Gal (kp K'))
 
 theorem two_sub (st : Step 2 K K') {g h : G} (hg : g ∈ Gal (kp K)) (hh : h ∈ Gal (kp K))
     (ng : g ∉ Gal (kp K')) (nh : h ∉ Gal (kp K')) : g * h ∈ Gal (kp K') := by
-  have aK := fun {p} (a : p ∈ Gal K) b => a_k st (p := p) a b
   obtain ⟨fK, fK', -, hle, ⟨ξ, hξ, h1, -⟩, -⟩ := st
   have cm := fK.1
   have cm' := fK'.1

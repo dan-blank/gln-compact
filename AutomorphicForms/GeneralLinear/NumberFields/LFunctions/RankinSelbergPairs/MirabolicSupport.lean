@@ -94,8 +94,7 @@ theorem first (hs : L.Scale c e) (hH : IsHowe (L.ψ.mulShift c) e H) {g : GLv v 
     exact hH.right _ _ (Kl_weyl _ hk)
   · rw [flip_mul]
     exact (hH.right _ _ (Kl_weyl _ hk)).trans (by rw [E, mul_zero])
-  · have a2 := a.2
-    have b2 := b.2
+  · have b2 := b.2
     have t : (turn n.zero_le a).val = 0 := by rw [turn_val]; simp; omega
     have : g⁻¹.val (turn n.zero_le b) (turn n.zero_le a) = (g⁻¹ * g).val (turn n.zero_le b) (turn n.zero_le a) := by
       simp only [Units.val_mul, mul_apply, hg _ _ t]; simp

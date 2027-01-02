@@ -20,7 +20,6 @@ theorem disc_divisor_class_mem_span (hM2 : M2) (X : DiscExpansionDatum M k τ r)
     (hs : ∀ R ∈ E.support, ∃ j, M.PlaceReducesTo₂ R (X.w j))
     (hd : ∀ j, (E.sum fun R n => if M.PlaceReducesTo₂ R (X.w j) then n else 0) = 0) :
     (QuotientAddGroup.mk E : Pic Ω F) ∈ AddSubgroup.closure {x | ∃ j z, ‖b.j z‖ < 1 ∧ x = df (Q j z) (Q j 0)} := by
-  have h00 : ‖b.j (0 : Ω)‖ < 1 := by simp
   have hj : ∀ R, ∃ j, (R ∈ E.support → M.PlaceReducesTo₂ R (X.w j)) := fun R => by
     by_cases h : R ∈ E.support
     · obtain ⟨j, hj⟩ := hs R h; exact ⟨j, fun _ => hj⟩
@@ -70,7 +69,6 @@ theorem discPointDifferenceSpan_isAwayFromConstantTerms : M2 → TwoPointFunctio
   intro hM2 hF l _ Ω κ F _ _ _ _ b M k τ hA hG
   obtain ⟨k0, h0⟩ := hF l Ω κ F b M k τ hA hG
   refine ⟨k0, fun k' hk r X Q hQ D fn hD P P' w hw hP hP' => ?_⟩
-  have h00 : ‖b.j (0 : Ω)‖ < 1 := by simp
   by_cases hj : ∃ j, X.w j = w
   · obtain ⟨j, rfl⟩ := hj
     obtain ⟨c, hc, rfl⟩ := DiscParameterValuation.ovr X Q hQ j P hP

@@ -239,8 +239,7 @@ theorem D_monomial (hD : isLogDerivations S D) (l : Fin S.g) (I : Fin S.g → �
       · simp only [Nat.add_sub_cancel, pow_succ]
         push_cast
         ring
-    · have h1 : (l ∈ insert a s) ↔ l ∈ s := by simp [hla]
-      simp only [hla, if_false, mul_zero, zero_mul, add_zero]
+    · simp only [hla, if_false, mul_zero, zero_mul, add_zero]
       by_cases hls : l ∈ s
       · simp only [hls, if_true, Finset.mem_insert, true_or, or_true]; ring
       · simp only [hls, if_false, Finset.mem_insert, hla, false_or]; ring

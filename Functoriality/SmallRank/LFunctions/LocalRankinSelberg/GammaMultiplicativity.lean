@@ -42,7 +42,6 @@ theorem Alg.step {I : Type} [Fintype I] {π : O} {τ : I → O} (a : G π) (b : 
   exact mul_right_cancel₀ (H π a).1 ((k ρ z p hz l).trans (by rw [e]))
 theorem Alg.pa' {x y ρ} (a : G x) (b : Pd x y) (c : G ρ) (l : sz y ≤ sz ρ) : g ρ y = g ρ x * g ρ u := by
   have := A.pg _ _ a b
-  have p := A.pos x a
   simpa using (A.step H (τ := ![x, u]) this.1 (by simp [Fin.forall_fin_two, a, A.Gu, A.su, this.2])
     (fun ρ c l => by simpa using A.pa x y ρ a b c l)).2 ρ c l
 theorem Alg.h_eq {τ} (t : G τ) : h τ = g τ u := by

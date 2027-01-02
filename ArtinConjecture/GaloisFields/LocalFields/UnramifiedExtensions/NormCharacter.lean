@@ -62,7 +62,6 @@ theorem main : ArtinGalois.EllipticWhittakerLocal.NormCharSt := by
   have hπ := unif_map hu hϖ hϖ'
   obtain ⟨m, rfl⟩ : ∃ m, e = m + 1 := ⟨e - 1, by omega⟩
   simp only [Nat.add_sub_cancel] at hinv ⊢
-  have hm : 1 ≤ m := by omega
   have hπ1 : ‖j.f ϖ‖ < 1 := by rw [hπ, unif_norm hϖ']; exact inv_lt_one_of_one_lt₀ (q1 y)
   set P : y.K := j.f ϖ ^ m with hPdef
   have hP : ‖P‖ < 1 := by rw [hPdef, norm_pow]; exact pow_lt_one₀ (norm_nonneg _) hπ1 (by omega)

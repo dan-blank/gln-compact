@@ -359,8 +359,6 @@ theorem pullback_sieve_eq (Z : Over Y) (f : Z ⟶ Over.mk (𝟙 Y)) :
   constructor
   · rintro ⟨Z'', g, h, ⟨Y₃, m, f', ⟨i⟩, rfl⟩, fac⟩
 
-    have hm : m.left ≫ pullback.snd q Z.hom = Z''.hom := Over.w m
-    have hh : h.left ≫ (Z''.hom ≫ Z.hom) = W.hom := Over.w h
     have hk : k.left = h.left ≫ m.left ≫ pullback.snd q Z.hom := by
       have := congr_arg CommaMorphism.left fac
       simpa using this
@@ -439,8 +437,6 @@ theorem isSeparatedFor_pullback_cover {ι : Type u} (W : ι → Y.Opens) (hW : �
   refine isSeparatedFor_of_le ?_ h2.isSeparatedFor
   have hf : f.left = Z.hom := by simpa using Over.w f
   rintro W' k ⟨Z'', g, h, ⟨Y₃, m, f', ⟨i⟩, rfl⟩, fac⟩
-  have hm : m.left ≫ (Z.hom ⁻¹ᵁ (W i)).ι = Z''.hom := Over.w m
-  have hh : h.left ≫ (Z''.hom ≫ Z.hom) = W'.hom := Over.w h
   have hk : k.left = h.left ≫ m.left ≫ (Z.hom ⁻¹ᵁ (W i)).ι := by
     have := congr_arg CommaMorphism.left fac
     simpa using this

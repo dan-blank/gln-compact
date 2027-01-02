@@ -487,17 +487,12 @@ theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_strip_res_sub_eq_sum_of_
   have hKB' : ∀ {a b : ℕ} (σ : 𝒱.Idx a) (t : 𝒲.Idx b),
       (K σ).inter t ≤ 𝒲.inter t ⊓ p₁ ⁻¹ᵁ U' ⊓ p₂ ⁻¹ᵁ 𝒱.inter σ :=
     fun σ t => by rw [hKi, inf_assoc]
-  have hB'K : ∀ {a b : ℕ} (σ : 𝒱.Idx a) (t : 𝒲.Idx b),
-      𝒲.inter t ⊓ p₁ ⁻¹ᵁ U' ⊓ p₂ ⁻¹ᵁ 𝒱.inter σ ≤ (K σ).inter t :=
-    fun σ t => by rw [hKi, inf_assoc]
   have hB'B : ∀ {a b : ℕ} (σ : 𝒱.Idx a) (t : 𝒲.Idx b),
       𝒲.inter t ⊓ p₁ ⁻¹ᵁ U' ⊓ p₂ ⁻¹ᵁ 𝒱.inter σ ≤ 𝒲.inter t ⊓ p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ 𝒱.inter σ :=
     fun σ t => inf_le_inf_right _ (inf_le_inf_left _ ((Opens.map p₁.base).monotone hle))
   have hKB : ∀ {a b : ℕ} (σ : 𝒱.Idx a) (t : 𝒲.Idx b),
       (K σ).inter t ≤ 𝒲.inter t ⊓ p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ 𝒱.inter σ :=
     fun σ t => (hKB' σ t).trans (hB'B σ t)
-  have hKW : ∀ {a b : ℕ} (σ : 𝒱.Idx a) (t : 𝒲.Idx b), (K σ).inter t ≤ 𝒲.inter t :=
-    fun σ t => (hKB' σ t).trans (inf_le_left.trans inf_le_left)
 
   have step1 : ∀ i : 𝒱.Idx 0, ∃ gi : Γ(P, p₁ ⁻¹ᵁ U' ⊓ p₂ ⁻¹ᵁ 𝒱.inter i),
       (K i).aug (p₁ ≫ fX) gi = fun t => AlgebraicGeometry.ProjSpace.restrictFun (hKB i t) (γ i t) - AlgebraicGeometry.ProjSpace.restrictFun (hKB' i t) (γ' i t) := by
@@ -629,8 +624,6 @@ theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_app_strip_eq_sum_of_box_
   obtain ⟨b, hb⟩ := hcY
   have hpre2 : ∀ W : Y.Opens, iY ⁻¹ᵁ (p₂ ⁻¹ᵁ W) = W := fun W => by
     rw [← Scheme.Hom.comp_preimage, hiY₂]; rfl
-  have hpre1 : iY ⁻¹ᵁ (p₁ ⁻¹ᵁ U) = ⊤ := by
-    rw [← Scheme.Hom.comp_preimage, hiY₁, Scheme.Hom.comp_preimage, hU₀]; rfl
 
   have L1 : ∀ {n : ℕ} (s : 𝒲.Idx n),
       iY ⁻¹ᵁ (p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ (𝒲.comap iY).inter s) ≤ (𝒲.comap iY).inter s := fun s =>

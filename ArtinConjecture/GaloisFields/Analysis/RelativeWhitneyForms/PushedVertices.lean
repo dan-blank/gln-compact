@@ -161,7 +161,6 @@ theorem push_sh {ε t : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (ht : 0 ≤ t) {x y 
       Complex.re_ofReal_mul]
     have hs' : 0 < (1 + ε) * s := by positivity
     have hd : IsUnit (hm (x σ)).det := (isUnit_iff_isUnit_det _).1 (hx σ).isUnit
-    have hdy : IsUnit (hm (y σ)).det := (isUnit_iff_isUnit_det _).1 (hy σ).isUnit
     have t1 := trace_mul_nonneg (hx σ).inv.posSemidef (h σ).2
     rw [Matrix.mul_sub, Matrix.mul_smul, nonsing_inv_mul _ hd, trace_sub, trace_smul, trace_one, smul_eq_mul,
       Complex.sub_re, Complex.re_ofReal_mul] at t1
@@ -185,9 +184,7 @@ theorem deeperPointsInDirection_scaleFreeLength {ε t : ℝ} (hε : 0 < ε) (hε
   set α := s * (1 - ε) * (1 + t) with hα'
   set β := s * (1 + ε) * (1 + t * ((N - 1) / N)) with hβ'
   have hα : 0 < α := by
-    have : 0 < 1 - ε := by linarith
     positivity
-  have hw : 0 ≤ ((N : ℝ) - 1) / N := div_nonneg (by linarith) hN.le
   have hβ : 0 < β := by positivity
   have hv : X.columnLength p v ≤ α⁻¹ * X.columnLength x v := by
     unfold Setup.columnLength

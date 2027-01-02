@@ -142,7 +142,6 @@ theorem artinSchreierIndexApprox_holds_atEveryPrime (TP : PreTiltData p Cb) : ar
     intro g hg; rw [hyp517, smul_iterateFrobeniusEquiv_symm, hxf g hg]
   set β := TP.sharp x1 with hβdef
   have hβp : β ^ p = TP.sharp x := by rw [hβdef, ← map_pow, hx1p]
-  have hβ0 : β ≠ 0 := by intro h; apply hsx0; rw [← hβp, h, zero_pow hp.out.ne_zero]
   have hβf : ∀ g ∈ H, g • β = β := fun g hg => sharp_fix TP hx1f g hg
   obtain ⟨α', hα'f, hσα', hα'p, hbn⟩ : ∃ α' : ℂ_[p], isFixedBySubgroup p H' α' ∧ σ • α' = ξ * α' ∧ (∀ g ∈ H, g • α' ^ p = α' ^ p) ∧ ‖α' ^ p - 1‖ ≤ Λ * (L / p) := by
     have z1 : isFixedBySubgroup p H (a / TP.sharp x - 1) := fun g hg => by rw [smul_sub, smul_div₀', haf g hg, sharp_fix TP hxf g hg, smul_one]
@@ -255,7 +254,6 @@ theorem artinSchreierIndexApprox_holds_atEveryPrime (TP : PreTiltData p Cb) : ar
     calc ‖s0‖ * (p : ℝ)⁻¹ ≤ B * Λ * (p : ℝ)⁻¹ := by gcongr
       _ = B / p * Λ := by ring
   set A := W0 ^ p - W0 with hAdef
-  have hTTp : T ≤ T ^ p := le_self_pow₀ hT1 hp.out.ne_zero
   have hW0p : ‖W0 ^ p‖ ≤ Λ := by
     rw [norm_pow]; exact (pow_le_pow_left₀ (norm_nonneg _) hW0n p).trans hTp
   have hAn : ‖A‖ ≤ Λ := by
@@ -518,7 +516,6 @@ theorem artinSchreierIndexApprox_holds_atEveryPrime (TP : PreTiltData p Cb) : ar
     by_cases hy0 : y = 0
     · refine ⟨0, fun g _ => smul_zero g, ?_⟩
       rw [preTiltData_sharp_zero, hy0, sub_zero, norm_zero, mul_zero]
-    have hyn : 0 < ‖y‖ := norm_pos_iff.2 hy0
     set vv : ℕ → ℂ_[p] := fun j => (σ ^ j) • y with hvvdef
     have hvvn : ∀ j < p, ‖vv j‖ ≤ ‖y‖ := fun j _ => by rw [hvvdef]; simp only; rw [norm_baseGaloisGroup_smul_eq]
     obtain ⟨hPc, hPd, hPe⟩ := lagrange_interpolate_coeff_bound_degree_eval t vv hX1.le (norm_nonneg _) htn htd hvvn
@@ -610,17 +607,14 @@ theorem artinSchreierIndexApprox_holds_atEveryPrime (TP : PreTiltData p Cb) : ar
           ∑ m ∈ Finset.range p, (TP.sharp (xs m * Wn ^ m) - Pol.coeff m * wn ^ m) := by
         rw [Finset.sum_sub_distrib, ← hyP]; ring
       have hfin : B / p * M ≤ (Real.sqrt p)⁻¹ * ‖y‖ := by
-        have hs0 : 0 < Real.sqrt p := Real.sqrt_pos.2 hp0R
         have hBX : B * X ^ (2 * p) ≤ Real.sqrt p := by
           have h1 : B * X ^ (2 * p) ≤ X ^ (2 * p + 1) := by
             rw [pow_succ, mul_comm]; exact mul_le_mul_of_nonneg_left hkX (by positivity)
           refine h1.trans (Real.le_sqrt_of_sq_le ?_)
           rw [← pow_mul]
           have := hXN ((2 * p + 1) * 2) (by
-            have h2 : p ≤ p ^ 2 := Nat.le_self_pow (by norm_num) p
             omega)
           exact (this.trans_le hpR).le
-        have hsq : Real.sqrt p * Real.sqrt p = p := Real.mul_self_sqrt hp0R.le
         rw [hMdef]
         calc B / p * (‖y‖ * X ^ (2 * p)) = (B * X ^ (2 * p)) / p * ‖y‖ := by ring
           _ ≤ Real.sqrt p / p * ‖y‖ := by gcongr

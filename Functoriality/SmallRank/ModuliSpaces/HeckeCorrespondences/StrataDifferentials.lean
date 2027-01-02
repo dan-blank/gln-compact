@@ -277,7 +277,6 @@ theorem det_ne_zero_of_independent {W : Submodule κ N} (hW : Module.finrank κ 
     simp only [dt, map_add, map_smul, smul_eq_mul]; ring
   rw [e]
   refine mul_ne_zero (fun z => ?_) h
-  have z' : α₁ * β₂ = α₂ * β₁ := sub_eq_zero.1 z
   have h1 := hi β₂ (-β₁) (by
     have : β₂ • (α₁ • p + β₁ • q) + (-β₁) • (α₂ • p + β₂ • q) = (α₁ * β₂ - α₂ * β₁) • p := by module
     rw [this, z, zero_smul])

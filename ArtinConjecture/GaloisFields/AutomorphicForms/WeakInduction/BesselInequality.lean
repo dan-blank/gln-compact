@@ -98,7 +98,6 @@ theorem bessel {r : ℕ → Dat F} {w : Dat F} {M : ℝ} (hM : 0 < M) (hr : ∀ 
     push_cast at this ⊢
     rw [this, hti]
     have hn := hnorm i
-    have hn0 := nq_nonneg₂ (hr i)
     rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) hM]
     have hA : 0 ≤ ‖c i‖ ^ 2 := sq_nonneg _
     have : ‖c i‖ ^ 2 * nq (r i) * M ≤ ‖c i‖ ^ 2 * M * M := by

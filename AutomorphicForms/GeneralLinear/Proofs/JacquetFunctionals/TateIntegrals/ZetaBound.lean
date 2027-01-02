@@ -71,8 +71,6 @@ theorem main : ArchimedeanWhittakerIntegrals.St_f1 → ArchimedeanWhittakerInteg
   set K : ℕ := dd 𝕜 * m with hK
   set V : ℝ := μ.real (Metric.closedBall (0 : 𝕜) 2)
   set I0 : ℝ := ∫ t : 𝕜, gg t ∂μ
-  have hV : 0 ≤ V := measureReal_nonneg
-  have hI0 : 0 ≤ I0 := integral_nonneg zetaMajorant_nonneg
   refine ⟨K, |C3| * ((2 ^ K + 2 ^ K * (K + 1) * V) * I0), fun ψ χ B hψ h2 hB hR1 hR2 => ?_⟩
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0 (Nat.zero_le _) 0)
   have hmd : ∀ t : 𝕜, md t ^ m = ‖t‖ ^ K := fun t => by unfold md; rw [← pow_mul]

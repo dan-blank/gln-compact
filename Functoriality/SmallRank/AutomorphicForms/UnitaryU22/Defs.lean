@@ -779,8 +779,6 @@ theorem alg_herm (v v' : UnitaryLift.EvenUnitaryIndex 2 → E) : algebraMap E (A
 
 theorem loc_herm (a b : UnitaryLift.EvenUnitaryIndex 2 → AutomorphicRepresentationsGL.FiniteAdeles₄ E) (u : Pl E) :
     ‖AutomorphicRepresentationsGL.ev u (splitHermitianForm₂ a b)‖ ≤ finitePlaceMaxNorm (UnitaryLift.cP u) (fun i => AutomorphicRepresentationsGL.ev (UnitaryLift.cP u) (a i)) * finitePlaceMaxNorm u (fun i => AutomorphicRepresentationsGL.ev u (b i)) := by
-  have hC : 0 ≤ finitePlaceMaxNorm (UnitaryLift.cP u) (fun i => AutomorphicRepresentationsGL.ev (UnitaryLift.cP u) (a i)) * finitePlaceMaxNorm u (fun i => AutomorphicRepresentationsGL.ev u (b i)) :=
-    mul_nonneg (finitePlaceMaxNorm_nonneg _ _) (finitePlaceMaxNorm_nonneg _ _)
   have t : ∀ i j, ‖AutomorphicRepresentationsGL.ev u (star (a i) * b j)‖ ≤
       finitePlaceMaxNorm (UnitaryLift.cP u) (fun i => AutomorphicRepresentationsGL.ev (UnitaryLift.cP u) (a i)) * finitePlaceMaxNorm u (fun i => AutomorphicRepresentationsGL.ev u (b i)) := fun i j => by
     rw [map_mul, norm_mul, norm_star]
@@ -821,11 +819,9 @@ theorem splitHermitianForm_eq_zero_of_height_lt_one (Q : MajorantSpace E) (g : U
   have e := fin_of_ne hx
   have hF := finprod_norm_splitHermitianForm_le g hv hv' hx
   have hR := arch_U Q v v'
-  have hF0 : 0 ≤ ∏ᶠ u : Pl E, ‖algebraMap E (Fv E u) (splitHermitianForm₂ v v')‖ := finprod_nonneg fun u => norm_nonneg _
   have hR0 : 0 ≤ ∏ w : AutomorphicRepresentationsGL.CP E, ‖AutomorphicRepresentationsGL.coE w (splitHermitianForm₂ v v')‖ ^ 2 := by positivity
   have a0 : 0 ≤ archHeightUnitary Q v * finiteLatticeHeight g.1 v :=
     mul_nonneg (archHeightUnitary_pos Q hv).le (finiteLatticeHeight_nonneg _ _)
-  have b0 : 0 ≤ archHeightUnitary Q v' := (archHeightUnitary_pos Q hv').le
   have key : 1 ≤ (archHeightUnitary Q v * finiteLatticeHeight g.1 v) * (archHeightUnitary Q v' * finiteLatticeHeight g.1 v') := by
     rw [← e]
     calc _ ≤ (finiteLatticeHeight g.1 v * finiteLatticeHeight g.1 v') * (archHeightUnitary Q v * archHeightUnitary Q v') :=

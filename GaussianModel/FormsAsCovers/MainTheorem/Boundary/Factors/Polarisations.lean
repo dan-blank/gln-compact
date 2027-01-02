@@ -192,7 +192,7 @@ theorem HasLineBounds.exists_deep (h : HasLineBounds w) (wall : HasWall C) (lift
     refine Eq.subst (motive := fun t => Deep X l (H := fun _ => H) t (fun _ => T) (·.2) a') (funext fun x => ?_) (deep_smul k tendsto_id (exp (L / 9) / ⌈exp (L / 9)⌉₊)
       ((mul_le_of_le_one_left a0 ((abs_of_nonneg (by positivity)).trans_le (div_le_one_of_le₀ (Nat.le_ceil _) (Nat.cast_nonneg _)))).trans le))
     simp only [τ, Pi.smul_apply, FactorListData.test, smul_smul, V, len, id]
-    exact congrArg₂ (· • ·) (by have := Nat.ceil_pos.2 (exp_pos (L / 9)); field_simp; ring) rfl
+    exact congrArg₂ (· • ·) (by field_simp; ring) rfl
   refine ⟨same (deep (pow_nonneg s0 e) fun S a b c d e => (both S a b c d e).1) (by positivity) (by grw [large, range.2, ← pow_mul, ← pow_succ']), fun Z Z0 dom =>
     same (deep_small big (by positivity) Z0 ⟨dom.1, dom.2⟩ c0 ((more.add c₀).congr (by simp)) (eventually_beyond.2 ((eventually_gt_atTop 0).mono fun N p h k => ?_))
       (deep (exp_pos _).le fun S a b c d e => (both S a b c d e).2)) (by positivity) ?_⟩

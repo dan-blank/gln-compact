@@ -52,8 +52,6 @@ include a a' c
 theorem perp_add : ip n (y ⊞₂ y') = ip n y + ip n y' := le_antisymm (by linarith) (coneInner_box_superadditive _ _ _)
 theorem inner_orthogonalSum_eq : ip y' (y ⊞₂ n) = ip y' y := by rw [cone_inner_add_swap (perp_add a a' c), coneInner_comm y' n, a', add_zero]
 theorem flat3 : (y ⊞₂ n) ⊞₂ y' = (y ⊞₂ y') ⊞₂ n := by
-  have p := inner_orthogonalSum_eq a a' c
-  have q := perp_add a a' c
   have e₁ := coneInner_box_superadditive ((y ⊞₂ n) ⊞₂ y') (y ⊞₂ y') n
   have e₂ := coneInner_box_superadditive ((y ⊞₂ n) ⊞₂ y') y y'
   have e₃ := coneInner_box_superadditive y (y ⊞₂ n) y'

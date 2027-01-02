@@ -42,7 +42,7 @@ theorem blockUnipotent_mem_iwahoriCarrier (Bs : AdeleComponentProperties k) (C :
     rw [Matrix.sub_apply, sub_eq_add_neg]
     exact (((Bs.nrm v _).2.2 _).2).trans (max_le (o1 a c) (by rw [norm_neg]; exact blk_le x h a c))
   · show ‖(1 + blk x : Matrix (Fin n) (Fin n) _) a c‖ < 1
-    have hn : ¬ (a.val < i ∧ i ≤ c.val) := fun hh => by have : c.val < a.val := hca; omega
+    have hn : ¬ (a.val < i ∧ i ≤ c.val) := fun hh => by omega
     rw [Matrix.add_apply, Matrix.one_apply_ne hca.ne']
     simp [blk, hn]
 

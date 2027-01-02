@@ -283,7 +283,6 @@ theorem coeffBound (m : ℝ) (hm : 0 ≤ m) (s : Multiset F) (hs : ∀ y ∈ s, 
       rw [h1]
       have a1 := ih' n
       have a2 := ih' (n + 1)
-      have hq := norm_nonneg (Q.coeff 0)
       have b1 : ‖Q.coeff n‖ * m ^ (n + 1) ≤ ‖y‖ * ‖Q.coeff 0‖ := by
         calc ‖Q.coeff n‖ * m ^ (n + 1) = (‖Q.coeff n‖ * m ^ n) * m := by ring
           _ ≤ ‖Q.coeff 0‖ * m := by gcongr
@@ -489,7 +488,6 @@ theorem asStep (A : AnnulusRings p F) (y : A.B1) : ∃ (x : A.B) (y' : A.B1),
   have hr := rpos A
   have hyp : 0 < ‖y‖ := norm_pos_iff.mpr hy
   set q : ℝ := (A.ρ ^ p) ^ A.e with hq
-  have hq0 : 0 < q := pow_pos hr _
   have hq1 : q ≤ 1 := pow_le_one₀ hr.le (rle A)
   obtain ⟨z, hz⟩ := A.dense1 y (q * ‖y‖) (by positivity)
   have hzle : ‖y - A.a1 (teichmullerDigitSum A.tm A.π z)‖ ≤ ‖y‖ := hz.le.trans (by nlinarith)
@@ -644,7 +642,6 @@ variable {p : ℕ} [Fact p.Prime] {F : Type} [NontriviallyNormedField F]
 theorem picStep (A : AnnulusRings p F) (hI : A.HasIndexTheory) (hAS : T.AnnulusArtinSchreier p F) (z : A.B1) :
     ∃ (x : A.B) (z' : A.B1), ‖z‖ < 1 → ‖A.a1 x‖ ≤ ‖z‖ ∧ ‖A.a2 x‖ ^ p ≤ ‖z‖ ∧ ‖z'‖ ≤ ‖z‖ ^ 2 ∧
       (1 + z') * A.a1 (1 - x) = (1 + z) * A.fa (1 - x) := by
-  have hp0 : 0 < p := (Fact.out : p.Prime).pos
   by_cases hz : ‖z‖ < 1
   swap
   · exact ⟨0, 0, fun h => absurd h hz⟩
@@ -854,8 +851,6 @@ theorem lead (s1 : A.Side A.a1 (A.ρ ^ p)) (u : A.B1) (hu : IsUnit u) :
   set k : ℤ := A.lo A.a1 (A.ρ ^ p) u with hk
   have hk1 : A.lo1 u = k := rfl
   set a : F := x k with ha
-  have hr := rpos A
-  have hrk := zpow_pos hr k
   have ha0 : a ≠ 0 := by
     intro h
     rw [h, norm_zero, zero_mul] at hlo

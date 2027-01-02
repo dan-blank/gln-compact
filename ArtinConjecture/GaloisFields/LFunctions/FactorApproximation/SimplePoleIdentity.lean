@@ -25,7 +25,6 @@ lemma half_good (hA : W.Ax c) (M : Set B.Form) (ξ : KindPoint B) (hξ : OnC W c
   have h5 : W.𝓛 i ^ (-5 : ℝ) ≤ W.ι i := by
     simpa [TowerWithFamilies.ι, one_div, Real.rpow_neg_one] using Real.rpow_le_rpow_of_exponent_le hL (show (-5 : ℝ) ≤ -1 by norm_num)
   have hι : 0 < W.ι i := by unfold TowerWithFamilies.ι; positivity
-  have h0 : 0 ≤ W.𝓛 i ^ (-4 : ℝ) := by positivity
   have hm : Good W c i (kindPointMembers ξ) := by
     obtain ⟨κ, s⟩ := ξ
     obtain ⟨hκ, t, ht, he⟩ := hξ

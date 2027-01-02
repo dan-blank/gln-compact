@@ -61,8 +61,7 @@ theorem exists_decompletion_matrix_near_one (hp3 : 3 ≤ p) (hT23 : cyclotomicTa
     rw [hc]
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith
-  have he0 : 0 ≤ e1 := by rw [he1]; have : (0 : ℝ) < p - 1 := by linarith
-                          positivity
+  have he0 : 0 ≤ e1 := by rw [he1]; positivity
   have he2 : e1 ≤ 1 / 2 := by
     rw [he1]; apply one_div_le_one_div_of_le (by norm_num); linarith
   have hC2ge : 1 ≤ C2 := Real.one_le_rpow hp1.le hc0

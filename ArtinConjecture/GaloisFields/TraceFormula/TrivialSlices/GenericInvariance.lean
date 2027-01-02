@@ -12,7 +12,6 @@ variable {k : Fld} [NumberField k] [IsCMField k] (g : GlobalChoices k)
 theorem scalar_mul_comm_adelicGL {N : ℕ} (z : (RamanujanSelberg.Ad k)ˣ) (x : RamanujanSelberg.G k N) : RamanujanSelberg.blockScalarDiagonal N z * x = x * RamanujanSelberg.blockScalarDiagonal N z := by
   apply Units.ext
   ext a b
-  have h1 : ∀ w : RamanujanSelberg.Pl k, True := fun _ => trivial
   show ((RamanujanSelberg.blockScalarDiagonal N z : RamanujanSelberg.G k N).val * x.val) a b = (x.val * (RamanujanSelberg.blockScalarDiagonal N z : RamanujanSelberg.G k N).val) a b
   have hd : (RamanujanSelberg.blockScalarDiagonal N z : RamanujanSelberg.G k N).val = Matrix.diagonal fun _ => (z : RamanujanSelberg.Ad k) := by
     show Matrix.diagonal _ = _
@@ -68,7 +67,6 @@ theorem fac_gen_ne (hC : ConjStd) (S : Sys T Tw n gc g κ O) (E₀ : Finset (pla
   · obtain ⟨f, -, -, hP, -, -⟩ := hD
     obtain ⟨ω, E, hTest, -⟩ := hP.2.2.1 v hsp
     have hch := hTest.2.2
-    have hw : (g.Qs v hsp).w = v.1 := (g.hs v hsp).1
     have key : ∀ X : RamanujanSelberg.G k (2 * n + 1), fac g D v (RamanujanSelberg.blockScalarDiagonal (2 * n + 1) z * X) =
         (ω (Units.mk0 (pw (g.Qs v hsp).w z.val) (pw_units_val_ne_zero _ z)) : ℂ) * fac g D v X := by
       intro X

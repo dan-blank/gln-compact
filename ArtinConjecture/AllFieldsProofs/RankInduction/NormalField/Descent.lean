@@ -188,8 +188,6 @@ theorem descent (U : Uniserial 𝔩) (γ : ∀ v : DistinguishedWildPrimes D, De
     · rw [h]; exact hw
   · have ea' : -Ideal.Quotient.mk (ordinaryBlockComponent O D) (e x) = Ideal.Quotient.mk _ a := ea
     rw [neg_eq_iff_eq_neg, ← map_neg, Ideal.Quotient.eq, sub_neg_eq_add] at ea'
-    have jβ : algebraMap R (FractionRing R) (j (β v g)) ≠ 0 := by
-      rw [Ne, map_eq_zero_iff _ (IsFractionRing.injective R (FractionRing R)), ← RingHom.mem_ker, hj]; exact hβ v g
     have h1 := he x
     rw [ex] at h1
     have h2 : κ * algebraMap R (FractionRing R) (j (e x * β v g)) = κ * algebraMap R (FractionRing R) (j (c * α v g)) := by

@@ -28,7 +28,6 @@ theorem chain_zero {a b C K : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (hC : 0 < C)
   set t : ℝ := 1 + L / a with ht
   have hLa : 0 ≤ L / a := div_nonneg hL0 ha.le
   have ht1 : 1 ≤ t := by linarith
-  have ht0 : 0 < t := by linarith
   have h1 := h t ht1
   have e1 : (K / t) ^ 2 * ((K / t) ^ 2 * (C * t * b)) = C⁻¹ * t⁻¹ * (L / t ^ 2) := by
     rw [hL]; field_simp
@@ -366,8 +365,6 @@ theorem blk_B (p : RankFourIndex → ℂ) (hp : ((z u)ᴴ * Sfm ℂ) *ᵥ p = 0)
     have := re_form_frame_mulVec_nonpos (z u) hz ((gN (z u))⁻¹ *ᵥ (((z u)ᴴ * Sfm ℂ) *ᵥ m))
     change (hS a a).re ≤ 0 at this
     linarith
-  have hβ : 0 ≤ (hS b b).re := by
-    rw [← majorantNormSq_of_orthogonal (z u) hz b hb]; exact majorantNormSq_nonneg₂ _ (majorantPosDef_holds₂ _ hz) b
   have hγ : 0 ≤ (hS q q).re := by
     rw [← majorantNormSq_of_orthogonal (z u) hz q hq]; exact majorantNormSq_nonneg₂ _ (majorantPosDef_holds₂ _ hz) q
   have hπ : 0 ≤ (hS p p).re := by
@@ -377,7 +374,6 @@ theorem blk_B (p : RankFourIndex → ℂ) (hp : ((z u)ᴴ * Sfm ℂ) *ᵥ p = 0)
   set β := (hS b b).re
   set γ := (hS q q).re
   set K := 4 * (u.im - c) ^ 2
-  have hK : 0 ≤ K := by positivity
   have h1 : α ^ 2 ≤ β * γ := hre.trans hcs
   have h2 : (1 + K) * α ^ 2 ≤ α * γ := by
     calc (1 + K) * α ^ 2 ≤ (1 + K) * (β * γ) := mul_le_mul_of_nonneg_left h1 (by positivity)
@@ -707,7 +703,6 @@ lemma posSemidef_of_forall_posDef_add_smul (A B : Matrix (Fin 2) (Fin 2) ℂ) (h
   have hb0 : b ≠ 0 := hb.ne
   have e : a / (-b) * b = -a := by
     field_simp
-  have h'' : 0 < a + a / (-b) * b := h'
   linarith
 
 theorem peterssonFactor_le_act_unipotent {γ : GL RankFourIndex F} (hγ : IsUni γ) (hM : IsMon (γ.val - 1)) {P : Frame₃ F} (hP : IsNeg P)
@@ -949,7 +944,6 @@ theorem growth_of_epstein_summable (h2 : EpsteinOrbitSummability₂ F) : Eisenst
   have hp0 := (BoundaryValueTerms.peterssonFactor_pos₄ hneg).le
   have hS0 := sum_nonneg Γ L k (actF g.val (standardFrame₂ ζ))
   have hb := hB g hg ζ hζ
-  have hC' := hC0 g hg
   change seriesAbsSum₂ Γ L k Z ^ 2 * petF Z ^ k ≤ _
   rw [hs1, Real.rpow_natCast]
   have hsum : B g ^ 2 * C g ^ k ≤ ∑ g ∈ G₀, B g ^ 2 * C g ^ k :=
@@ -1044,7 +1038,6 @@ theorem small_bound {Λ : Submodule (𝓞 F) (RankFourIndex → F)} (hfg : Λ.FG
   have hD1 : 1 ≤ D := one_le_pow₀ (by norm_num)
   refine ⟨D ^ k * Cm * (D * K) ^ n, N * n, by positivity, fun u hc h1 hre E ε s hS => ?_⟩
   set y := u.im with hy
-  have hy0 : 0 < y := by linarith
   set X := actF a (complexFrameAction₂ (unipotentAtPlaces E s) (Zf u)) with hX
   have hXn : IsNeg X := Ctx.neg_act ha hS.neg_unip
   have hyN : 1 ≤ y ^ N := one_le_pow₀ h1

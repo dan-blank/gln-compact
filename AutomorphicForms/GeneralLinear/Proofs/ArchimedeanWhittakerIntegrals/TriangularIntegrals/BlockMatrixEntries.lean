@@ -45,8 +45,7 @@ lemma cj_val_apply (t : 𝕜) (ht : t ≠ 0) (z : Fin r → 𝕜) (a b : Fin n) 
   rw [ArchimedeanWhittakerIntegrals.cj, gm_val]
   · simp only [cjF, zN, Fin.ext_iff]
   · refine unit_low _ (fun a b hab => ?_) (fun a => ?_)
-    · have : a.val < b.val := hab
-      rw [if_neg (by omega), if_neg hab.ne]
+    · rw [if_neg (by omega), if_neg hab.ne]
     · by_cases h : a.val = 0
       · rw [if_pos h, if_pos h]; exact ht
       · rw [if_neg h, if_pos rfl]; exact one_ne_zero
@@ -56,7 +55,6 @@ def ujF (j : ℕ) (t : 𝕜) (Y : ℕ → 𝕜) (a b : ℕ) : 𝕜 := if a = 0 t
 lemma uj_val_eq_ujF (t : 𝕜) (ht : t ≠ 0) (y : Fin (n - 2 - r) → 𝕜) (a b : Fin n) : (uj r t y : GL (Fin n) 𝕜).val a b = ujF r t (zN y) a.val b.val := by
   rw [uj, gm_val]
   · simp only [ujF, zN, Fin.ext_iff]
-    have := b.isLt
     split_ifs <;> first | rfl | omega
   · refine isUnit_of_upperTriangular _ (fun a b hab => ?_) (fun a => ?_)
     · have : b.val < a.val := hab

@@ -25,7 +25,6 @@ theorem often_of (hT : ArtinGalois.AutomorphicAnalyticInputs.Tree) {k' L K : Fld
   obtain ⟨cm, hcm, hmass⟩ := hm (ε / 2) hε2
   have hQ : 1 < DeepPlaceNormProduct Tw := one_lt_Qd Tw
   have hlQ : 0 < Real.log (DeepPlaceNormProduct Tw) := Real.log_pos hQ
-  have hC' : (0 : ℝ) < max C 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
   have hK : 0 < δ * cm / max C 1 := by positivity
   refine ⟨max (x₀ * Real.log (DeepPlaceNormProduct Tw)) (max 0 (2 / ε * (-Real.log (δ * cm / max C 1)))), fun x hx' => ?_⟩
   have hxa : x₀ * Real.log (DeepPlaceNormProduct Tw) ≤ x := le_of_max_le_left hx'

@@ -235,7 +235,6 @@ theorem nonzeroCount_le {n : ℕ} (l : Fin n → ℤ) : nonzeroLevelCount l ≤ 
 
 theorem level_eq_zero_of_refinedLevel_eq_neg_one {n : ℕ} {l e : Fin n → ℤ} (h0 : ∀ i, l i ≠ 0 → e i = 0)
     (he : ∀ i, -1 ≤ e i ∧ e i ≤ 1) (i : Fin n) (h : refinedLevel l e i = -1) : l i = 0 := by
-  have := he i
   unfold refinedLevel at h
   by_contra hl
   have := h0 i hl
@@ -926,7 +925,6 @@ theorem exists_mulVec_eq_of_map_level_eq {k : Type} [Field k] {n : ℕ} {l e : F
 
 theorem level_eq_zero_of_refinedLevel_mem_Icc {n : ℕ} {l e : Fin n → ℤ} (h0 : ∀ i, l i ≠ 0 → e i = 0) (he : ∀ i, -1 ≤ e i ∧ e i ≤ 1)
     (j : Fin n) (hj : -1 ≤ refinedLevel l e j ∧ refinedLevel l e j ≤ 1) : l j = 0 := by
-  have := he j
   have h2 : refinedLevel l e j = 2 * l j + e j := rfl
   by_contra hne
   have := h0 j hne
@@ -957,7 +955,7 @@ theorem restr_refinedLevel_one_eq_zero {k : Type} [Field k] {n : ℕ} {l e : Fin
   obtain ⟨u, hu, hPu⟩ := exists_mulVec_eq_of_map_level_eq hmB _ hperp
   rw [p_inj P _ _ hPu] at hu
   exact eq_zero_of_mem_disjoint_levels (refinedLevel l e) (R1 := fun a => a = -1 ∨ a = 0) (R2 := (· = 1))
-    (fun a h1 h2 => by rcases h1 with h1 | h1 <;> (have h2' : a = 1 := h2; omega)) _ hu
+    (fun a h1 h2 => by rcases h1 with h1 | h1 <;> (omega)) _ hu
     (restr_mem _ _ _ (fun j hj => hj) v)
 
 end LevelZeroColumns
@@ -1049,7 +1047,7 @@ theorem restr_refinedLevel_zero_eq_zero {k : Type} [Field k] {n : ℕ} {l e : Fi
   obtain ⟨u, hu, hPu⟩ := exists_mulVec_eq_of_map_level_eq hmV _ hx
   rw [p_inj P _ _ hPu] at hu
   exact eq_zero_of_mem_disjoint_levels (refinedLevel l e) (R1 := (· = -1)) (R2 := (· = 0))
-    (fun a h1 h2 => by have h1' : a = -1 := h1; have h2' : a = 0 := h2; omega) _ hu
+    (fun a h1 h2 => by omega) _ hu
     (restr_mem _ _ _ (fun j hj => hj) v)
 
 theorem vDet_holds : RefinedGradedFormNondegenerate := by

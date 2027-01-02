@@ -87,7 +87,6 @@ theorem truncatedSeriesPolynomial_of_moving_presentation (h : S.GeneratorAndPrim
   intro K _ _ p _ io I _ z d B hz
   obtain ⟨θ, ϖ, f, Cm, d₀, hd₀, -, -, -, hϖ0, hϖ, hint, hFθ, hdiv, -⟩ := h K p io
   have hp : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  have hp0 : (0 : ℝ) < p := by linarith
   let ι := algebraMap (𝓞 K) K
   let gK : Option I → K := fun γ => γ.elim (ι θ) z
   choose Q hQ0 hQ1 using fun γ => exists_int_polynomial_simple_root (gK γ)

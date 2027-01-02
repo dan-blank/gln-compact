@@ -718,7 +718,6 @@ theorem core (i : ℕ) {B ε : ℝ} (B0 : 0 ≤ B) (ε0 : 0 < ε) : ∃ δ > 0, 
   obtain ⟨c₀, hc₀⟩ : ∃ c₀ : ℝ, c₀ = ‖RightMulCLM (1 : A)‖ + 1 := ⟨_, rfl⟩
   have c₀0 : 0 < c₀ := by rw [hc₀]; positivity
   obtain ⟨c₁, hc₁⟩ : ∃ c₁ : ℝ, c₁ = ‖Ring.inverse (1 : A)‖ + 1 := ⟨_, rfl⟩
-  have c₁0 : 0 < c₁ := by rw [hc₁]; positivity
   have ev1 : ∀ᶠ z in 𝓝 (1 : A), IsUnit z ∧ ‖Ring.inverse z‖ ≤ c₁ := by
     have : ContinuousAt (Ring.inverse : A → A) 1 := by
       simpa using NormedRing.inverse_continuousAt (1 : Aˣ)
@@ -726,7 +725,6 @@ theorem core (i : ℕ) {B ε : ℝ} (B0 : 0 ≤ B) (ε0 : 0 < ε) : ∃ δ > 0, 
     exact ⟨a, b.le⟩
   obtain ⟨r, r0, hr⟩ := Metric.eventually_nhds_iff_ball.1 ev1
   obtain ⟨Cb, hCb⟩ : ∃ Cb : ℝ, Cb = B * c₁ ^ (i + 1) := ⟨_, rfl⟩
-  have Cb0 : 0 ≤ Cb := by rw [hCb]; positivity
   have mv : ∀ (f : A → ℂ), ContDiffOn ℝ ∞ f {M | IsUnit M} →
       (∀ z : Aˣ, ‖iteratedFDeriv ℝ (i + 1) f z‖ ≤ B * ‖((z⁻¹ : Aˣ) : A)‖ ^ (i + 1)) → ∀ X, X ∈ Metric.ball (1 : A) r →
       ‖iteratedFDeriv ℝ i f X - iteratedFDeriv ℝ i f 1‖ ≤ Cb * ‖X - 1‖ := fun f hf hb X hX => by

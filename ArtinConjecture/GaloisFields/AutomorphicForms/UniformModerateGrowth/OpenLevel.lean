@@ -65,7 +65,6 @@ theorem smoothOfGoodTransport_of (hL : ArtinGalois.AutomorphicHeckeAnalysis.Leve
           (‖(((e.symm (LocalHarmonicAnalysis.FlathNumberField.tG t) : RamanujanSelberg.G k r) : Matrix (Fin r) (Fin r) (RamanujanSelberg.Ad k)) i j).1 w‖ +
             ‖((((e.symm (LocalHarmonicAnalysis.FlathNumberField.tG t))⁻¹ : RamanujanSelberg.G k r) : Matrix (Fin r) (Fin r) (RamanujanSelberg.Ad k)) i j).1 w‖) := by positivity
       linarith
-    have hh0 : 0 ≤ h := hS.2.1
     have hpow : htI (e.symm (LocalHarmonicAnalysis.FlathNumberField.tG t)) ^ A ≤ max 1 (Kt ^ A) * Real.exp (max A 0 * h) := by
       rcases le_or_gt 0 A with hA0 | hA0
       · have hb := htI_T e he t h hS

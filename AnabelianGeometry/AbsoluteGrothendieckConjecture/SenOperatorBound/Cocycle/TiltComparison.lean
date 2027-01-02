@@ -11,7 +11,6 @@ theorem co_rho_pow (p : ℕ) [Fact p.Prime] (hp3 : 3 ≤ p) (n : ℕ) :
   have hp0 : 0 < (p : ℝ) := by linarith
   rw [← Real.rpow_natCast, ← Real.rpow_mul hp0.le, ← Real.rpow_neg_one]
   apply Real.rpow_le_rpow_of_exponent_le hp.le
-  have hpn : 0 < (p : ℝ) ^ n := by positivity
   have key : -(1 : ℝ) / ((p : ℝ) ^ (n + 1) * ((p : ℝ) - 1)) * ((p ^ n : ℕ) : ℝ) =
       -(1 / ((p : ℝ) * ((p : ℝ) - 1))) := by
     push_cast

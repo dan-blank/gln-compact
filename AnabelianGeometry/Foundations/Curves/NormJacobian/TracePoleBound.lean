@@ -39,7 +39,6 @@ theorem pole_bound_of_trace_residue (hF : IsFunField k F) (Y0 : F) (hdX : Kaehle
   by_contra hlt
   push Not at hlt
   obtain ⟨j, hj⟩ : ∃ j : ℕ, (j : ℤ) = -Dx W - 1 := ⟨(-Dx W - 1).toNat, by omega⟩
-  have hj1 : 1 ≤ j := by omega
   set h' := Y0 ^ j * x
   have hXle : ∀ V : HPlace k F, V.1.valuation Y0 < 1 → V.1.valuation (Y0 ^ j) ≤ 1 := fun V hV => by
     rw [map_pow]; exact pow_le_one₀ zero_le hV.le

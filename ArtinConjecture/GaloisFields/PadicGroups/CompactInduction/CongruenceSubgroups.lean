@@ -90,7 +90,6 @@ theorem unif_nonunit {ϖ : x.Kˣ} (hϖ : RamanujanSelberg.Unif x.v ϖ) (hi : (ϖ
 theorem exists_inKm_residue_eq_zero_of_mem_congruence {ϖ : x.Kˣ} (hϖ : RamanujanSelberg.Unif x.v ϖ) {e : ℕ} (he : 1 ≤ e) {g : x.G n}
     (hg : g ∈ SymplecticTransfer.PrincipalCongruenceSubgroupGL x.v (Fin n) e) :
     ∃ X : IntegralLocalMatrix x n, InCongruenceSubgroup₂ ϖ (e - 1) X g ∧ X.map (IsLocalRing.residue _) = 0 := by
-  have hq := SymplecticTransfer.inv_residueCard_pos₂ x.v
   have hn : ‖(ϖ : x.K)‖ ≤ 1 := by rw [norm_unif hϖ]; exact (SymplecticTransfer.inv_residueCard_lt_one₂ x.v).le
   have hi : (ϖ : x.K) ∈ x.v.adicCompletionIntegers x.F := (SymplecticTransfer.mem_int_iff _).2 hn
   have hY : ∀ i j, ((ϖ : x.K) ^ e)⁻¹ * (g.val - 1) i j ∈ x.v.adicCompletionIntegers x.F := fun i j => by

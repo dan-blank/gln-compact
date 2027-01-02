@@ -60,7 +60,6 @@ theorem load_le {g J : ℕ} (hu : 300 ≤ u) (hJ0 : 0 < J) (hJ : (J : ℝ) ≤ 2
     {τ : Fin 1 → Counts g k} (hτ : τ ∈ kept g k 1 (k * g ^ 2 / 100 + 1) (k * g ^ 2 / 100 + 1))
     (x : Site g → ℝ) (hx : ∀ s, x s ≤ (2 * u * k + 2 * u * (k - (τ 0 s 0 : ℕ)) + 3 * k) * Real.log 2 +
       3 * k * Real.log J) : ∑ s, x s ≤ 208 / 100 * u * (k * g ^ 2) * Real.log 2 := by
-  have l2 : 0 < Real.log 2 := Real.log_pos one_lt_two
   have hu' : (300 : ℝ) ≤ u := by exact_mod_cast hu
   simp only [kept, mem_filter, mem_univ, true_and, Fin.sum_univ_three, univ_unique, sum_singleton,
     Fin.default_eq_zero] at hτ
@@ -74,7 +73,6 @@ theorem load_le {g J : ℕ} (hu : 300 ≤ u) (hJ0 : 0 < J) (hJ : (J : ℝ) ≤ 2
     have : 100 * (∑ s, (τ 0 s 1 : ℕ) + ∑ s, (τ 0 s 2 : ℕ)) ≤ 2 * (k * g ^ 2) := by omega
     simp only [e, sum_add_distrib]
     exact_mod_cast this
-  have hN : (0 : ℝ) ≤ k * g ^ 2 := by positivity
   calc ∑ s, x s ≤ ∑ s, (((2 * u * k + 3 * k + 3 / 100 * u * k) * Real.log 2) +
         2 * u * Real.log 2 * ((k : ℝ) - (τ 0 s 0 : ℕ))) := by
         refine sum_le_sum fun s _ => (hx s).trans ?_

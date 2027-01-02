@@ -60,8 +60,6 @@ theorem generatorOf (relation : GenericRelationOf) (derivative : GenericDerivati
   classical
   have hG := hstep.1
   have hB : ∀ i, G^[i + 1] g = G (G^[i] g) := fun i => Function.iterate_succ_apply' G i g
-  have hgrow : ∀ i {u v : ℕ}, u ≤ G^[i] g → v ≤ G^[i] g → u * v + u + v + 1 ≤ G^[i + 1] g :=
-    fun i _ _ hu hv => (hB i).symm ▸ grow hG hu hv
   have hmono : ∀ {i j : ℕ}, i ≤ j → G^[i] g ≤ G^[j] g := fun h => iterate_mono hG g h
   set S := ∑ k, ht (c k) with hS
   have hS0 : 0 ≤ S := Finset.sum_nonneg fun k _ => ht_nonneg (c k)

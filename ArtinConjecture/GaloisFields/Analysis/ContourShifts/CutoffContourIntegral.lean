@@ -112,7 +112,6 @@ theorem hat_diff {f : ℝ → ℂ} (hf : Continuous f) (hc : HasCompactSupport f
     by_cases hx : f ν = 0
     · simp [hx]
     · have hxR : |ν| ≤ R := by simpa using hR (subset_tsupport f hx)
-      have hR0 : 0 ≤ R := (abs_nonneg _).trans hxR
       simp only [norm_mul, Complex.norm_exp, Complex.re_mul_ofReal, Complex.norm_real, Real.norm_eq_abs]
       have hw' : ‖w‖ ≤ ‖z‖ + 1 := by
         have := norm_le_norm_add_norm_sub' w z

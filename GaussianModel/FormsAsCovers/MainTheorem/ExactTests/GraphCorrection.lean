@@ -49,7 +49,6 @@ theorem exists_shift {Φ} {Δ : ι → ℂ → _} (py : 0 < y₀) (expands : ∀
   obtain ⟨S, pS, multiple⟩ := exists_multiple s pt built
   obtain ⟨B', pB', eB⟩ : ∃ B' > 0, B' = |a| + S + (54 * C + 1) * rate F ^ (m + 1) := ⟨_, by positivity, rfl⟩
   refine ⟨B * R + c * (54 * C) + B', by positivity, fun b ne => ?_⟩
-  have pb := norm_pos_iff.2 ne
   have sub {p} (on : 0 < sector A b V p) := have m := Set.mem_of_indicator_ne_zero on.ne'; And.intro m (on.trans_eq (Set.indicator_of_mem m _))
   choose θ single eq using fun k => exists_joined (Δ := Δ k) (s := roots b) (fun c m => parts k (S := sector A b V) (((h.slender k).inside (h.fit k) py).imp fun _ => .imp fun _ i =>
     ⟨i.1, i.2.1, fun x m => i.2.2 x ⟨m.1, closure_mono (fun _ => .imp fun _ => .imp_left fun on => (sub on).2) m.2⟩⟩) c (by rintro rfl; simpa [ne] using (mem_roots.1 m).symm))

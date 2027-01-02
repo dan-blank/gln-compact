@@ -884,7 +884,6 @@ theorem refineDec (B : Basic) {L L' : Fld} (hL : IsFiniteOverRat L) (hL' : IsFin
     intro i
     by_contra h0
     have hd := ((B.bn p (d i) L' (σ i) hL' (SummandTraceInjectivity.rep_mono (hσ i).2.1 hle)).2.2.2.2 _ (e i) (τ i) (hτs i)).2.1
-    have : s i = 0 := by omega
     have h1 := (hσ i).1
     have : IsEmpty (Fin (s i)) := ⟨fun x => by have := x.2; omega⟩
     simp at hd

@@ -20,7 +20,6 @@ theorem norm_character_eq_exp_log_modulus (e : CharacterEntry) (t : 𝕜ˣ) : �
 theorem kap_inv (e : CharacterEntry) {v : 𝕜} (h0 : v ≠ 0) {t : ℝ} (ht : 1 ≤ t) (hv : ‖v‖ ^ 2 * t = 1) (m : ℕ) :
     ‖(ch e (Units.mk0 v h0) * mp v (-(m : ℂ) / 2))⁻¹‖ ≤ t ^ ((dd 𝕜 : ℝ) / 2 * e.2.re) := by
   have t0 : 0 < t := by linarith
-  have v0 : 0 < ‖v‖ := norm_pos_iff.2 h0
   have l1 : Real.log (md v) = -((dd 𝕜 : ℝ) / 2) * Real.log t := by
     have := congrArg Real.log hv
     rw [Real.log_mul (by positivity) t0.ne', Real.log_pow, Real.log_one] at this

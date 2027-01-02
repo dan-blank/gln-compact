@@ -41,8 +41,7 @@ theorem eventually_areEven (inside : IsInside (b - a)) (R : ℕ) (pos : 0 < ε) 
   rintro κ ⟨first, second, steps⟩ big₁ big₂ j fibre s late v ⟨v0, wall⟩ p p1 E small zero
   obtain ⟨⟨θ, θ'⟩, dE, θ0 : 0 ≤ θ, θ1 : 0 ≤ θ'⟩ : ∃ θ, degrees E = θ ∧ 0 ≤ θ := ⟨_, rfl, degrees_nonneg E⟩
   rw [dE] at small
-  have s0 : 0 ≤ s := late.trans' (by positivity); have p0 : 0 ≤ p - 1 := sub_nonneg.2 p1
-  have up {c} (x y : ℝ) (a : 0 ≤ x) (k : 0 ≤ y) (e : c = b + o + 𝐭 (v, x, y)) : c ∈ Q.good := e ▸ Q.up good (slant.isConvex ⟨v0, a, k⟩)
+  have s0 : 0 ≤ s := late.trans' (by positivity); have up {c} (x y : ℝ) (a : 0 ≤ x) (k : 0 ≤ y) (e : c = b + o + 𝐭 (v, x, y)) : c ∈ Q.good := e ▸ Q.up good (slant.isConvex ⟨v0, a, k⟩)
   have mem {t} (t0 : 0 ≤ t) : κ * l' ≤ s + t ∧ v ∈ Set.Icc 0 (R * (s + t)) := ⟨by linarith, v0, wall.trans (by gcongr; linarith)⟩
   refine ⟨fun _ => rfl, fun {u x} ⟨(a : 0 ≤ u.1), (b : 0 ≤ u.2)⟩ m => ?_, ⟨θ' * l' * (r₁ - r₂) * l, fun u u0 => ?_⟩, fun u u0 => ?_, fun u ⟨(x : 0 ≤ u.1), (y : 0 ≤ u.2)⟩ => ?_⟩
   · obtain ⟨E, rfl⟩ : ∃ E, α.form E = x := m.elim (⟨E, ·.symm⟩) fun ⟨n, e⟩ => ⟨n • j, (AddChar.map_nsmul_eq_pow ..).trans e⟩

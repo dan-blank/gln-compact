@@ -57,7 +57,6 @@ theorem referenceLevelBoundOfUnimodular_of : SliceColumnBound → HaarConjInvari
   set Tv := Tw.T i.1 with hTv
   set X := max 1 (t.Q * Tv ^ (-(r * (2 * n + 1 - r) : ℝ))) with hXd
   have hParameterPos : 0 < Tv := lt_of_lt_of_le one_pos hT1
-  have hX0 : 0 ≤ X ^ c₂ := Real.rpow_nonneg (le_trans zero_le_one (le_max_left _ _)) _
   set d := Module.finrank ℚ k
   have hpow : Tv ^ (d * r) ≤ Tv ^ (((d * R : ℕ) : ℝ)) := by
     rw [Real.rpow_natCast]; exact pow_le_pow_right₀ hT1 (Nat.mul_le_mul_left _ hrR)

@@ -79,15 +79,11 @@ theorem integrand_le_prod_forest_factor (hv : d.Valid) (hR : d.Rest) (β : Set (
     rw [Finset.prod_mul_distrib, Finset.prod_ite, Finset.prod_ite]
     simp only [Finset.filter_filter, RS, RL, NR, e, hrt]
   rw [hF, hlegs]
-  have hq0 : 0 ≤ ∏ a ∈ RS, q a (ξ a) := Finset.prod_nonneg fun a _ => (hq _ _).1
   have hp0 : 0 ≤ ∏ a ∈ NR, p (e a).1 (e a).2 (ξ (e a).1) (ξ (e a).2) := Finset.prod_nonneg fun a _ => (hp _ _ _ _).1
   have hz0 : 0 ≤ ∏ a ∈ RL, 2 * ChosenHalfLegSquare d u v (d.comp a) (β (d.comp a)) (ξ a) :=
     Finset.prod_nonneg fun a _ => mul_nonneg zero_le_two (zero_le_Zr _ _ _)
   have hw0 : 0 ≤ ∏ a, w (ξ a) := Finset.prod_nonneg fun a _ => hw _
   have hqa : 0 ≤ ∏ a, q a (ξ a) := Finset.prod_nonneg fun a _ => (hq _ _).1
-  have hB0 : 0 ≤ B := zero_le_one.trans hB
-  have hpr0 : 0 ≤ ∏ x, ∏ y, if x < y then p x y (ξ x) (ξ y) else 1 :=
-    Finset.prod_nonneg fun x _ => Finset.prod_nonneg fun y _ => by split_ifs; exacts [(hp _ _ _ _).1, zero_le_one]
   calc (∏ x, ∏ y, if x < y then p x y (ξ x) (ξ y) else 1) * (∏ a, q a (ξ a)) *
         (∏ a ∈ RL, 2 * ChosenHalfLegSquare d u v (d.comp a) (β (d.comp a)) (ξ a)) * ∏ a, w (ξ a)
       ≤ ((∏ a ∈ NR, p (e a).1 (e a).2 (ξ (e a).1) (ξ (e a).2)) * B ^ (m * m)) * ((∏ a ∈ RS, q a (ξ a)) * B ^ m) *

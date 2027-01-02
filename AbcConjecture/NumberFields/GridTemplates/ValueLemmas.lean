@@ -78,7 +78,6 @@ theorem s2 {a L Q Q' R J e : ℝ} (hQ : 0 ≤ Q) (ha : a ≤ J / Q' + L) (hQ' : 
   have h3 : L ≤ R / 12 := by nlinarith
   have h4 := mul_le_mul_of_nonneg_left h3 hQ
   have h5 := mul_le_mul_of_nonneg_left ha hQ
-  have h6 : Q * R ≤ J := by nlinarith
   nlinarith
 
 end TemplateValuesAdmissible

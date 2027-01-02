@@ -404,7 +404,6 @@ lemma fg_bdd {E : Type} [AddCommGroup E] [Module F E] (f : E →ₗ[F] K) {M : S
   induction hz using Submodule.span_induction with
   | mem x hx =>
     have := Finset.single_le_sum (f := fun g => ‖f g‖) (fun _ _ => norm_nonneg _) (Finset.mem_coe.1 hx)
-    have h2 : ‖f x‖ ≤ ∑ g ∈ s, ‖f g‖ := this
     linarith
   | zero => rw [map_zero, norm_zero]; exact hpos.le
   | add x y _ _ hx hy =>
@@ -538,7 +537,6 @@ lemma exists_norm_bound_of_fg [IsUltrametricDist F] {E : Type} [AddCommGroup E] 
   induction hz using Submodule.span_induction with
   | mem x hx =>
     have := Finset.single_le_sum (f := fun g => ‖f g‖) (fun _ _ => norm_nonneg _) (Finset.mem_coe.1 hx)
-    have h2 : ‖f x‖ ≤ ∑ g ∈ s, ‖f g‖ := this
     linarith
   | zero => rw [map_zero, norm_zero]; exact hpos.le
   | add x y _ _ hx hy =>
@@ -1058,7 +1056,6 @@ lemma spectralNorm_of_mem_OAu [ProperSpace F] {u : Aˣ} (hu : u ∈ OAu (F := F)
     have h2 := int_spec ht.2
     have h3 := key t
     have h4 := spectralNorm_nonneg (K := F) (t : A)
-    have h5 := spectralNorm_nonneg (K := F) ((t⁻¹ : Aˣ) : A)
     nlinarith
   | one => exact spectralNorm_one
   | mul x y _ _ hx hy => rw [Units.val_mul, spectralNorm_map_mul, hx, hy, one_mul]
@@ -1155,7 +1152,6 @@ theorem exists_norm_eq_of_spectralNorm [ProperSpace F] (hl : LF F q ϖ) (h : IsU
         have := lsub (lmul hb h1) (lmul h2 h3)
         rwa [← e, norm_mul, hD, one_mul] at this
       have hx1 : ‖x‖ < 1 := by
-        have e : ((b' ^ 2 + 4 * a') * x) = (2 * a') * (2 * x + b' * y) + b' * (b' * x - 2 * a' * y) := by ring
         have := lsub (lmul (nmul h2 ha.le) h1) (lmul (by simpa using hb : ‖-b'‖ ≤ 1) h3)
         rw [show 2 * a' * (2 * x + b' * y) - -b' * (b' * x - 2 * a' * y) = (b' ^ 2 + 4 * a') * x by ring,
           norm_mul, hD, one_mul] at this
@@ -1176,7 +1172,6 @@ theorem exists_norm_eq_of_spectralNorm [ProperSpace F] (hl : LF F q ϖ) (h : IsU
       have e2 : y ^ 2 - b' * x / a' * y - (x ^ 2 - u) / a' = -(x * x + b' * x * y - a' * y * y - u) / a' := by
         field_simp; ring
       rw [e1, e2, norm_div, norm_div, ha, div_one, div_one, norm_neg, norm_neg] at h5
-      have h6 : 1 ≤ ‖b' * x - 2 * a' * y‖ := not_lt.1 h3
       nlinarith
   · have hn : ∀ r : A, r ^ 2 ≠ (a' * y ^ 2 + u) + (-(b' * y)) * r := by
       intro r e
@@ -1186,7 +1181,6 @@ theorem exists_norm_eq_of_spectralNorm [ProperSpace F] (hl : LF F q ϖ) (h : IsU
     have e1 : 2 * x - -(b' * y) = 2 * x + b' * y := by ring
     have e2 : x ^ 2 - -(b' * y) * x - (a' * y ^ 2 + u) = x * x + b' * x * y - a' * y * y - u := by ring
     rw [e1, e2] at h5
-    have h6 : 1 ≤ ‖2 * x + b' * y‖ := not_lt.1 h1
     nlinarith
 
 end arith
@@ -1252,7 +1246,6 @@ lemma spectralNorm_eq_one_of_integral_unit {u v : K} (hu : IsIntegral (oF F) u) 
   have h3 := spectralNorm_map_mul (F := F) u v
   rw [huv, spectralNorm_one] at h3
   have h4 := spectralNorm_nonneg (K := F) u
-  have h5 := spectralNorm_nonneg (K := F) v
   nlinarith [mul_nonneg h4 (sub_nonneg.2 h2)]
 
 lemma fac_z {t : K} (ht0 : t ≠ 0) (hU : IsAlgebraUniformizer F t) {x : K} (hx : x ≠ 0) :

@@ -327,7 +327,6 @@ theorem split_of_loc [Rank] {L : Fld} [NumberField L] [IsCMField L] (hr : 0 < Ra
 
 theorem exU_anti {V : Type} {m : ℕ} (v₀ : V) (a : IxU m) (v : V) : Antitone (exU v₀ a v) := by
   intro i j hij
-  have h : i.val ≤ j.val := hij
   cases a with
   | inl _ => simp only [exU]; omega
   | inr k =>
@@ -336,12 +335,10 @@ theorem exU_anti {V : Type} {m : ℕ} (v₀ : V) (a : IxU m) (v : V) : Antitone 
 
 theorem exU_st {V : Type} {m : ℕ} (v₀ : V) (v : V) : StrictAnti (exU (m := m) v₀ (.inl ()) v) := by
   intro i j hij
-  have h : i.val < j.val := hij
   simp only [exU]; omega
 
 theorem leviExponent_antitone {V : Type} {m : ℕ} (b : IxG V m) (v : V × Bool) : Antitone (exG b v) := by
   intro i j hij
-  have h : i.val ≤ j.val := hij
   rcases b with _ | x | x
   · simp only [exG]; split_ifs <;> omega
   · simp only [exG]

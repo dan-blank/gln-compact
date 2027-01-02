@@ -21,7 +21,6 @@ theorem solution
     exact Ideal.sum_mem _ fun k _ => Ideal.subset_span ⟨k, rfl⟩
   let 𝒰 : (Spec (CommRingCat.of S)).OpenCover :=
     (Scheme.affineOpenCoverOfSpanRangeEqTop (R := CommRingCat.of S) ε hs).openCover
-  have h𝒰f : ∀ k : Fin m, 𝒰.f k = Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away (ε k)))) := fun _ => rfl
 
   have hrange : ∀ (k : Fin m) (p : ↥(Spec (CommRingCat.of (Localization.Away (ε k))))),
       ε k ∉ ((Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away (ε k))))).base p).asIdeal := by

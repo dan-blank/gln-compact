@@ -35,7 +35,7 @@ theorem SU_pow_apply_eq_zero (E : ∀ i j : Fin N, i < j → R) (m : ℕ) :
     refine Finset.sum_eq_zero fun l _ => ?_
     by_cases hl : l.val < i.val + m
     · rw [ih i l hl, zero_mul]
-    · have : ¬ l < j := by intro h'; have : l.val < j.val := h'; omega
+    · have : ¬ l < j := by intro h'; omega
       simp only [SU, of_apply, dif_neg this, mul_zero]
 
 theorem SU_pow_dim_eq_zero (E : ∀ i j : Fin N, i < j → R) : SU E ^ N = 0 := by
@@ -75,7 +75,7 @@ theorem NS_apply_superdiagonal (E : ∀ i j : Fin N, i < j → R) (i j : Fin N) 
     by_cases h0 : m = 0
     · subst h0; rw [pow_zero, one_apply_ne]; intro e; subst e; omega
     · exact SU_pow_apply_eq_zero _ m i j (by omega)
-  · intro h1; exfalso; exact h1 (Finset.mem_range.mpr (by have := j.2; omega))
+  · intro h1; exfalso; exact h1 (Finset.mem_range.mpr (by omega))
 
 def IsUpperUnitriangular (M : Matrix (Fin N) (Fin N) R) : Prop := (∀ i j : Fin N, j < i → M i j = 0) ∧ ∀ i, M i i = 1
 
@@ -122,7 +122,7 @@ theorem mul_super {A B : Matrix (Fin N) (Fin N) R} (hA : IsUpperUnitriangular A)
     rcases lt_or_gt_of_ne hi with h1 | h1
     · rw [hA.1 i l h1, zero_mul]
     · have : j < l := by
-        rw [Fin.lt_def]; have : i.val < l.val := h1; have : l.val ≠ j.val := fun e => hj (Fin.ext e); omega
+        rw [Fin.lt_def]; have : l.val ≠ j.val := fun e => hj (Fin.ext e); omega
       rw [hB.1 l j this, mul_zero]
 
 theorem det_unitriangularOfEntries (E : ∀ i j : Fin N, i < j → R) : (UnitriangularOfEntries₂ E).det = 1 := by

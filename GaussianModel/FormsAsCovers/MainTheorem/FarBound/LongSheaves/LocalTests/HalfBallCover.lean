@@ -135,8 +135,7 @@ theorem IsPolar.exists_ball (h : IsPolar K c V ψ M) : ∃ C : ℕ, 0 < C ∧ �
     (by grw [min_le_left, ← one_le_pow₀ (n := 3) Λ1]; simp)).1.trans (by grw [min_le_right]; exact le_of_eq (by field_simp))⟩
   have above : (c p).z ≤ V p := by linarith [deeper q, mul_nonneg l0 z.le]
   have sum : (c p).z + (c p).mirror.z ≤ 3 * V p := by linarith
-  have := depth_nonneg (c p); have top := inner p q; have pos := pos_of_mul_pos_right (one_pos.trans_le top) (zero_le_one.trans E1)
-  have : depth (c p) ≤ E * (8 * V p + M * (3 * V p)) := by
+  have := depth_nonneg (c p); have top := inner p q; have : depth (c p) ≤ E * (8 * V p + M * (3 * V p)) := by
     grw [← sum, ← (h.labels z z').choose_spec.2.2, mul_left_comm, ← top, mul_one]
   have V0 := z.trans_le above
   grw [Function.comp_apply, pole lab (by linarith [(sunk near le_rfl).2.1.1]), le_abs_self B, this, sum, ← t₁]; linarith

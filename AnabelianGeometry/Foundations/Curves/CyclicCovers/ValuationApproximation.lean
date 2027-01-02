@@ -29,7 +29,6 @@ theorem exists_valuation_pow_sub_le_succ_newton {F : Type} [Field F] (V : Valuat
   have hγ1 : V.valuation γ = 1 := by
     have : γ = d + (γ - d) := by ring
     rw [this, Valuation.map_add_eq_of_lt_left _ (by rw [hd]; exact hγd), hd]
-  have hγ0 : γ ≠ 0 := fun h => by rw [h, Valuation.map_zero] at hγ1; exact zero_ne_one hγ1
   set P := γ ^ n - u with hP
   set Dn : F := (n : F) * γ ^ (n - 1) with hDn
   have hDv : V.valuation Dn = 1 := by rw [hDn, map_mul, map_pow, hγ1, hnv, one_pow, one_mul]

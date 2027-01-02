@@ -102,8 +102,6 @@ theorem fixedPlaceTwoSidedBound_of_twists (hS : SeparationProperty₂) (hC : Exi
       (((PlacesFixedByIterate (constantAutPow s (b * c)) (2 * m)).ncard : ℕ) : ℤ) _ _ (by exact_mod_cast hsumL) hloL hhiL
     rw [Nf_kpow_eq_Nf_mul] at hA hB'
     push_cast at hA hB' ⊢
-    have hr0 : (0 : ℤ) ≤ r := by positivity
-    have hc1' : (1 : ℤ) ≤ cG := by exact_mod_cast hcG1
     rw [abs_le]
     constructor <;> nlinarith
   refine ⟨b * c * (2 * (g' ^ 2 + 3 * g' + 2)), Nat.one_le_iff_ne_zero.2

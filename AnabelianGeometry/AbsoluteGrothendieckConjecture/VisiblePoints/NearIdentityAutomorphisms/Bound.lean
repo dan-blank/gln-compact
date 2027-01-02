@@ -55,7 +55,6 @@ theorem norm_lift_sub_le_div_norm (S : gaussFieldSetting p CC) (ψ : S.FF0 →+*
   have hl0 : l ≠ 0 := by
     intro h; rw [h, norm_zero, norm_eq_zero] at hn; exact hf (by simpa using hn)
   let l' : S.FF := ⟨l, mem_FF_of_mem_FF0 S _ (C'_le_FF0 S hl)⟩
-  have hl' : l' ≠ 0 := fun h => hl0 (congrArg Subtype.val h)
   have hk := key (f / l') (by
     rw [Subfield.coe_div, norm_div, hn]; exact (div_self (norm_ne_zero_iff.2 hl0)).le)
   rw [map_div₀, hC l' hl, Subfield.coe_div, Subfield.coe_div, ← sub_div, norm_div,

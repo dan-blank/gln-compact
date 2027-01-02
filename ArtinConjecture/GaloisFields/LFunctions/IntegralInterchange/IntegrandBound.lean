@@ -24,7 +24,6 @@ theorem integrand_norm_bound (Dt : Dat W c i legs A₀ L M₀ Λ Mb Cl nmax) {K�
   have hR := reg_continuousOn (i := i) Dt.mean Dt.pb Dt.a3 V
   have hι := X.ι0
   have hL := X.L1
-  have hL0 : (0 : ℝ) ≤ L := zero_le_one.trans hL
   have hnm : ∀ p : B.P, (nm p : ℂ) ≠ 0 := fun p => Nat.cast_ne_zero.2 (X.nm0 p).1
   have hb : ∀ p : B.P, nm (bar p) = nm p := fun p => (X.nm0 p).2
   have hm : (entries L').length ≤ nmax := (entries_le hr).trans hn

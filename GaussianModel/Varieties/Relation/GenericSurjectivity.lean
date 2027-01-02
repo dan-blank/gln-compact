@@ -89,7 +89,6 @@ theorem mid_le (k) (pos : 0 < ε) : ∀ᶠ δ in 𝓝[>] 0, ∀ B, ∀ᶠ i in �
   have two := (abs_le.1 (near _ (y.le h.b) (y.stable _))).1
   have three := imp.killed m (fun _ _ x => comm _ (commute_spare · x) ..) h.b h.le
   rw [rdim_killed_eq_rdim_cross flat₂ fun _ _ => rfl, rdim_killed_eq_rdim_cross flat (A := A.base _) fun _ _ => rfl, div_le_iff₀ (Nat.cast_pos.2 A.pos)] at three
-  have pos := A.N.cast_nonneg (α := ℝ)
   simp only [Fintype.card_prod, Fintype.card_fin, Fintype.card_unit, Nat.cast_mul, Nat.cast_one] at one two
   refine le_of_mul_le_mul_left ?_ np
   linear_combination one + (A.N : ℝ) * two + three + (N * A.N : ℝ) * base T size y + (N * A.N * h.L : ℝ) * imp.excess a l +

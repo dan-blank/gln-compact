@@ -36,7 +36,6 @@ theorem transport_multiplicity_eq₂ (hEx : GenusZeroDataExist p) (hFun : FunAux
     rw [e, norm_zero] at this
     exact norm_le_zero_iff.mp (nonpos_of_mul_nonpos_right this hc0))
   have hn := norm_io_chi_eq_one t
-  have hn0 : z1.G.io (chi p t.y.σ) ≠ 0 := fun e => by rw [e, norm_zero] at hn; exact zero_ne_one hn
   have hpsh := onS_pshC (io := z.G.io) (t.γ : z.G.CC →+* z1.G.CC) _ t.y.σ t.y.q t.mapEmbeddingEqSmul (beta_q_eq_chi_mul_gamma t) j hj hth1
   let k : padicIntMvPowerSeries p M1.h →+* PowerSeries z1.G.CC := j.comp (MvPowerSeries.map (rankOneBaseCp p).ι)
   have hk : ∀ f, Hol z1.β (k f) := fun f => by

@@ -175,7 +175,6 @@ theorem minLevel_ne_zero_and_le (_hGeom : MonomialGeomInputs.{u}) (T : MarkedTri
       Finset.image (genIndexBack T Y k' q g) J', C, hcand⟩
   have hspec := minLevel_spec T.ideal T.mult T.boundary hex
   refine ⟨?_, hspec.2.2 _ hone _ _ hcand⟩
-  have h1 := hspec.1
   omega
 
 theorem maxOrder_le_of_minLevel_eq (hGeom : MonomialGeomInputs.{u}) (T : MarkedTriple.{u})
@@ -558,7 +557,6 @@ theorem comap_centerIdeal_eq_top (hGeom : MonomialGeomInputs.{u}) (T : MarkedTri
   have hle : minLevel (T.pullbackGen Y k' q g).ideal (T.pullbackGen Y k' q g).mult
       (T.pullbackGen Y k' q g).boundary ≤ minLevel T.ideal T.mult T.boundary :=
     hspec.2.2 _ hone _ _ hcand'
-  have hgeone := hspec.1
   rcases hkey with hzero | hlt
   · omega
   rw [key_lt_iff_lex] at hlt

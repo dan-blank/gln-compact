@@ -13,13 +13,11 @@ theorem removeNth_succ_cycleRange {β : Type} {d : ℕ} (v : Fin (d + 1) → β)
   · rw [Function.update_of_ne h.ne, Fin.removeNth_apply]
     congr 1; apply Fin.ext
     have hv := Fin.coe_cycleRange_of_lt h
-    have hk := Fin.lt_def.1 h
     rw [Fin.succAbove]
     split_ifs with h2 <;> simp only [Fin.coe_castSucc, Fin.val_succ, Fin.lt_def] at h2 ⊢ <;> omega
   · subst h; rw [Function.update_self, Fin.removeNth_apply, Fin.cycleRange_self]; simp
   · rw [Function.update_of_ne h.ne', Fin.removeNth_apply, Fin.cycleRange_of_gt h]
     congr 1; apply Fin.ext
-    have hk := Fin.lt_def.1 h
     rw [Fin.succAbove]
     split_ifs with h2 <;> simp only [Fin.coe_castSucc, Fin.val_succ, Fin.lt_def] at h2 ⊢ <;> omega
 

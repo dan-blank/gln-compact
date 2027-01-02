@@ -11,7 +11,6 @@ def dyadicGeometricBound (ε : ℝ) : ℝ := 2 * (1 - (2 : ℝ) ^ (-ε))⁻¹
 theorem dyadicGeometricBound_pos (ε : ℝ) (hε : 0 < ε) : 0 < dyadicGeometricBound ε := by
   unfold dyadicGeometricBound
   have : (2 : ℝ) ^ (-ε) < 1 := Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)
-  have : 0 < 1 - (2 : ℝ) ^ (-ε) := by linarith
   positivity
 
 section one

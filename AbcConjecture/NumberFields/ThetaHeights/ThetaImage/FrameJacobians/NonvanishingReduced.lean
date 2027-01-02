@@ -300,7 +300,6 @@ private theorem combo_polyFactor (s t : Option (SiegelIndex g)) :
         by_cases h1 : i' = i <;> by_cases h2 : j' = i <;>
           simp [h1, h2] <;> order
       · simp only [h, ite_false]
-        have hlt : i < j := lt_of_le_of_ne hij h
         by_cases h1 : i' = i <;> by_cases h2 : j' = j <;> by_cases h3 : i' = j <;>
           by_cases h4 : j' = i <;> simp [h1, h2, h3, h4, h, Ne.symm h] <;>
           order
@@ -331,7 +330,6 @@ theorem frameJacobianNonvanishingReduced_holds : FrameJacobianNonvanishingReduce
   intro g c hc
   classical
   set a := Real.pi * c ^ 2 / 2 with ha_def
-  have ha : 0 < a := by positivity
   set K := ∑' m : Fin g → ℤ, sqSum m ^ 1 * Real.exp (-(a * sqSum m)) with hK
   have hK0 : 0 ≤ K := tsum_nonneg fun m => by have := sqSum_nonneg m; positivity
   set D := (2 * g + 3) * (2 * Real.exp a / a ^ 2) * K with hD
@@ -342,7 +340,6 @@ theorem frameJacobianNonvanishingReduced_holds : FrameJacobianNonvanishingReduce
   have hMr : (M₁ : ℝ) ≤ M := by exact_mod_cast hM
   have hgc : 0 ≤ 4 * (g : ℝ) / c ^ 2 := by positivity
   have hND : 0 ≤ 4 * ((N : ℝ) + 1) * D := by positivity
-  have hM1 : (1 : ℝ) ≤ M := by linarith
   have hM0 : 0 < M := by exact_mod_cast (show (0 : ℝ) < M by linarith)
   have hMc : 4 * (g : ℝ) ≤ M * c ^ 2 := by
     have : 4 * (g : ℝ) / c ^ 2 ≤ M := by linarith

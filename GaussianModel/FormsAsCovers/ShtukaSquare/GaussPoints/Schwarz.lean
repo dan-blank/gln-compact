@@ -124,7 +124,6 @@ theorem IsPencil.sum_le {Z : Qbar → L.Sub ι} (h : IsPencil W q D N δ Z) (q0 
   obtain ⟨D0, N1, d0, d1, deep, room⟩ := f
   obtain ⟨B, few, co, key⟩ := h.schwarz q0 D0 N1 d0 d1
   have N2 : N ≤ δ * (N / δ ^ 4) := by field_simp; exact pow_le_one₀ d0.le (by linarith)
-  have N0 : 0 < N / δ ^ 4 := by positivity
   rw [mul_div_assoc] at room
   obtain ⟨k, lo, hi⟩ : ∃ k : ℕ, 3 * (N / δ ^ 4) ≤ #S * k ∧ #S * k ≤ 3 * (N / δ ^ 4) + #S := ⟨⌈3 * (N / δ ^ 4) / #S⌉₊, (div_le_iff₀' (by positivity)).1 (Nat.le_ceil _), by
     grw [Nat.ceil_lt_add_one (by positivity)]; exact le_of_eq (by field_simp)⟩

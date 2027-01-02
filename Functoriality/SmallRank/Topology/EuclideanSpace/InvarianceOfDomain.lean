@@ -100,7 +100,6 @@ theorem in_out_bound (g : E → E) (C : ℝ) (hC : 0 ≤ C)
     (hL : ∀ x y, ‖x‖ ≤ 1 → ‖y‖ ≤ 1 → ‖g x - g y‖ ≤ C * ‖x - y‖)
     (h0 : ∀ x, ‖x‖ = 1 → g x = 0) (x y : E) (hx : ‖x‖ ≤ 1) (hy : 1 < ‖y‖) :
     ‖g x‖ ≤ 2 * C * ‖x - y‖ := by
-  have hyp : 0 < ‖y‖ := by linarith
   let z : E := ‖y‖⁻¹ • y
   have hz : ‖z‖ = 1 := by
     simp only [z, norm_smul, norm_inv, norm_norm]
@@ -240,7 +239,6 @@ theorem integral_small (g : E → E) (D : E → E →L[ℝ] E) (C t : ℝ) (hC :
         rw [norm_smul, norm_smul, h1 x hx, Real.norm_of_nonneg (sub_nonneg.2 ht1.le),
           Real.norm_of_nonneg ht0.le]
       _ < 1 := by
-        have : 0 < 1 - t := sub_pos.2 ht1
         nlinarith
   have hsurj : ∀ y, ‖y‖ < 1 → ∃ x, ‖x‖ < 1 ∧ F x = y := by
     intro y hy
@@ -465,9 +463,6 @@ theorem brouwer_ball (H : E → E) (hc : Continuous H) (hm : ∀ x, ‖x‖ ≤ 
   have h5 : ‖(δ / 2) • x‖ < δ := by
     rw [norm_smul, Real.norm_of_nonneg (by positivity)]
     nlinarith [norm_nonneg x]
-  have h6 : ‖x‖ < 1 := by
-    have := hlt x hx
-    rwa [hpx] at this
   have h7 : ‖(δ / 2) • x‖ ≤ δ / 2 := by
     rw [norm_smul, Real.norm_of_nonneg (by positivity)]
     nlinarith [norm_nonneg x]

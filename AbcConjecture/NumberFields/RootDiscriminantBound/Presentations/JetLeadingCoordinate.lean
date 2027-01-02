@@ -71,7 +71,6 @@ private lemma coeff_shift_prod {R : Type} [CommRing R] {r : ℕ} (i₁ i₂ : Fi
       refine sum_congr rfl fun k _ => ?_
       rw [coeff_C_mul, coeff_X_pow]
     · rfl
-  have hform : ∀ k, b + Finsupp.single i₁ k = Finsupp.single i₁ k + b := fun k => add_comm _ _
   refine ⟨fun hνμ => ?_, fun hνμ hE => ?_⟩
   · rw [hcoeff, hνμ, ite_eq_left (by rw [hμ]; exact le_add_self)]
     have hsub : μ - b = Finsupp.single i₁ a := by

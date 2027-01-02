@@ -29,7 +29,6 @@ theorem glue (hB : St_base) (k : Type) [Field k] [NumberField k] [IsTotallyReal 
   obtain ⟨hF1, hF2⟩ := hF y t o hy hko ht hT
   have hR1 := hBR y t o hy ho ht
   set R := rR + rF with hRdef
-  have hK1 : 0 ≤ max (IdeleDenominatorConstant M R) 1 := le_max_of_le_right zero_le_one
   have hrhs : 0 ≤ ∏ i : Fin n with i.val + 1 < n, gz N M (rt t i).val * Real.exp (-(R : ℝ) * ln (rt t i)) :=
     Finset.prod_nonneg fun i _ => mul_nonneg (GeneralLinearForms.Proofs₂.IntegrabilityTorusMajorant.decayWeight_nonneg₃ _ _ _) (Real.exp_pos _).le
   rw [norm_mul]

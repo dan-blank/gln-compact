@@ -151,7 +151,6 @@ theorem IsLowFiltrationFor.add (h : IsLowFiltrationFor G H R x) {c : ℝ} (w : (
   ⟨(Set.encard_le_encard (by rintro _ ⟨a, rfl⟩; exact ⟨_, rfl⟩)).trans h.1, w, fun _ => h.2.2 _⟩
 theorem norm (hm : mass L = 1) (h : ∀ c, G H (x.step c)) (t : G H ⊤) (b : G H ⊥) {r : ℝ≥0} (l : 3 ≤ r) :
     ∃ y, IsLowFiltrationFor G H (r ^ 3) y ∧ y.Within (r + 1) ∧ dist y (x.clip r) ≤ (r : ℝ)⁻¹ ∧ IsLowFiltrationFor G H (r ^ 3) (y.addConst (-y.mean)) := by
-  have l : (3 : ℝ) ≤ r := l
   have δ : (0 : ℝ) < (r : ℝ)⁻¹ := by positivity
   have w := filtration_within_mono (within_round₂ (x.within_clip_self r) δ) (add_le_add le_rfl (inv_le_one_of_one_le₀ (by linarith)))
   have u : 3 * (r : ℝ) ^ 2 ≤ r ^ 3 := by nlinarith

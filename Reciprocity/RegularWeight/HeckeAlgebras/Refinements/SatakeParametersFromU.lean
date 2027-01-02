@@ -481,7 +481,7 @@ theorem wDet_le {w : Fin m → ℤ} (hw : Antitone w) (i : Fin m) : ChangeOfWeig
   have hm : 0 < m := lt_of_le_of_lt (Nat.zero_le _) i.isLt
   unfold ChangeOfWeight.MinorMonomialLattice.wDet
   rw [dif_pos hm]
-  exact hw (Fin.mk_le_mk.2 (by have := i.rev.isLt; omega))
+  exact hw (Fin.mk_le_mk.2 (by omega))
 
 theorem uniformizer_exponent_split (t : F) (ht : t ≠ 0) {w : Fin m → ℤ} (hw : Antitone w) (k : ℕ) (hk : k ≤ m) :
     t ^ (PeriodModule.partialWeightSum (fun a : Fin m => w a.rev) k) = (t ^ ChangeOfWeight.MinorMonomialLattice.wDet w) ^ k *
@@ -691,7 +691,6 @@ namespace UEigenvalueFormula
 
 theorem ind_anti (m k : ℕ) : Antitone (fun j : Fin m => if j.val < k then 1 else 0 : Fin m → ℕ) := by
   intro a b hab
-  have := Fin.le_def.1 hab
   dsimp only
   split_ifs <;> omega
 

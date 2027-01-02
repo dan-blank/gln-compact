@@ -88,7 +88,6 @@ theorem dist_label {t : ℝ≥0} (ht : t ≤ 1) (s) :
   have rise := inner_cut_le_add_defect c f₀ (Φ.H (vecAt s)) ((box_comm _ _).trans X.opp)
   have def₀ := (fib_vecAt Φ s).1
   have hη : 0 ≤ η := (abs_nonneg _).trans Φ.mean
-  have ht' : (t : ℝ) ≤ 1 := ht
   rw [degen_smul, degen_fil_eq c h₀, coneInner_smul_right, coneInner_smul_right] at box
   rw [defect] at rise def₀
   refine Real.le_sqrt_of_sq_le ?_

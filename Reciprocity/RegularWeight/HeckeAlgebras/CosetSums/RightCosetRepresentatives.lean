@@ -142,7 +142,6 @@ theorem card_invs_mul_adjacentTransposition_lt {σ : Equiv.Perm (Fin N)} (j : �
     have e1 := congrArg (fun x => ((x.1 : Fin N) : ℕ)) e
     have e2 := congrArg (fun x => ((x.2 : Fin N) : ℕ)) e
     simp only [adjacentTransposition_val] at e1 e2
-    have := Fin.lt_def.1 hp.1
     split_ifs at e1 e2 <;> omega
   · intro p _ q _ e
     simp only [Prod.mk.injEq] at e
@@ -262,7 +261,6 @@ theorem iwahori_factorisation_of_not_mem_iwahori {j0 j1 : Fin a} (hj : j1.val = 
       rw [Equiv.swap_apply_left, hc, zero_mul, sub_zero]
       exact hp'.2 _ _ (by simp only [simpleTranspositionBlocks]; split_ifs <;> omega)
     · rw [Equiv.swap_apply_of_ne_of_ne hi0 hi1, hcv0 i hi0, zero_mul, sub_zero]
-      have a0 : i.val ≠ j0.val := fun h => hi0 (Fin.ext h)
       have a1 : i.val ≠ j1.val := fun h => hi1 (Fin.ext h)
       exact hp'.2 _ _ (by simp only [simpleTranspositionBlocks]; split_ifs <;> omega)
 
@@ -290,7 +288,6 @@ theorem prm_conj_uL (σ : Equiv.Perm (Fin a)) (cv : Fin a → Fv v) (j1 : Fin a)
 theorem ascProd {j0 j1 : Fin a} (hj : j1.val = j0.val + 1) {σ : Equiv.Perm (Fin a)} (hσ : σ j0 < σ j1)
     {g : Gv v a} (hg : g ∈ IwahoriSubgroup₃ v a) : ∃ b ∈ IwahoriSubgroup₃ v a, ∃ b' ∈ IwahoriSubgroup₃ v a,
       permutationElement₂ v σ * g * permutationElement₂ v (Equiv.swap j0 j1) = b * permutationElement₂ v (σ * Equiv.swap j0 j1) * b' := by
-  have j01 : j0 ≠ j1 := fun h => by rw [h] at hj; omega
   set s := permutationElement₂ v (Equiv.swap j0 j1) with hs
   have hpP : g * s ∈ TameTaylorWilesSystems.Par v (simpleTranspositionBlocks j0) := (TameTaylorWilesSystems.Par v (simpleTranspositionBlocks j0)).mul_mem (iwahori_le_parahoric_simpleTransposition j0 hg) (swap_mem hj)
   have hpn : g * s ∉ IwahoriSubgroup₃ v a := fun h => permutationElement_swap_notMem_iwahori hj (by

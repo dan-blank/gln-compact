@@ -78,13 +78,11 @@ theorem anti_uniq (N : ℕ) (w u : Fin N → ℤ) (hw : Antitone w) (hu : Antito
   have sF : StrictMono F := by
     intro i k hik
     have h1 := hw hik.le
-    have h2 : (i.val : ℕ) < k.val := hik
     simp only [F]
     omega
   have sG : StrictMono G := by
     intro i k hik
     have h1 := hu hik.le
-    have h2 : (i.val : ℕ) < k.val := hik
     simp only [G]
     omega
   have hr : Set.range F = Set.range G := by

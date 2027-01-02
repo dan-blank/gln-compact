@@ -170,7 +170,7 @@ theorem slope_property_holds : Slp := by
   have hc : ∀ τ, OvT ι τ w → ‖uniformiserImage ι τ w‖ = ‖uniformiserImage ι τ1 w‖ := fun τ h => ceq τ h
   refine WeightGapRealEstimate.sepNe _ _ c0 cl1 Q0 Q1 N ν hν g hg i j (1 + (j : ℤ) - i)
     ((∑ τ with OvT ι τ w, a τ j.rev) - ∑ τ with OvT ι τ w, a τ i.rev)
-    (by have := i.isLt; have := j.isLt; omega) (by have := i.isLt; have := j.isLt; omega) ⟨?_, ?_, ?_⟩ ?_
+    (by have := i.isLt; omega) (by have := j.isLt; omega) ⟨?_, ?_, ?_⟩ ?_
   · intro hl
     rw [← Finset.sum_sub_distrib]
     have m0 : τ₀ ∈ Finset.univ.filter (fun τ => OvT ι τ w) := Finset.mem_filter.2 ⟨Finset.mem_univ _, h0⟩
@@ -195,8 +195,6 @@ theorem slope_property_holds : Slp := by
     exact ⟨sub_self _, by ring⟩
   · rw [← hn i, ← hn j, norm_normalisedRefinement ι w _ c0.ne' hc, norm_normalisedRefinement ι w _ c0.ne' hc, ratio ι w α i j hij,
       zpow_sub₀ c0.ne']
-    have := zpow_pos c0 (∑ τ with OvT ι τ w, a τ j.rev)
-    have := zpow_pos c0 (∑ τ with OvT ι τ w, a τ i.rev)
     field_simp
 
 end NonPolarizableAndCovers.SlopeNormRatio
@@ -433,7 +431,7 @@ theorem largeGapsForceSphericity_holds : LargeGapsForceSphericity := by
   refine ⟨g, fun a α ha hgap hn i j hij => ?_⟩
   refine WeightGapRealEstimate.sepNe _ _ c0 cl1 Q0 Q1 N ν hν g hg i j (1 + (j : ℤ) - i)
     ((∑ τ with OvT ι τ w, a τ j.rev) - ∑ τ with OvT ι τ w, a τ i.rev)
-    (by have := i.isLt; have := j.isLt; omega) (by have := i.isLt; have := j.isLt; omega) ⟨?_, ?_, ?_⟩ ?_
+    (by have := i.isLt; omega) (by have := j.isLt; omega) ⟨?_, ?_, ?_⟩ ?_
   · intro hl
     rw [← Finset.sum_sub_distrib]
     exact hgap j.rev i.rev (Fin.rev_lt_rev.2 hl)
@@ -447,8 +445,6 @@ theorem largeGapsForceSphericity_holds : LargeGapsForceSphericity := by
     exact ⟨sub_self _, by ring⟩
   · rw [← hn i, ← hn j, SlopeNormRatio.norm_normalisedRefinement ι w _ c0.ne' hc, SlopeNormRatio.norm_normalisedRefinement ι w _ c0.ne' hc,
       SlopeNormRatio.ratio ι w α i j hij, zpow_sub₀ c0.ne']
-    have := zpow_pos c0 (∑ τ with OvT ι τ w, a τ j.rev)
-    have := zpow_pos c0 (∑ τ with OvT ι τ w, a τ i.rev)
     field_simp
 
 end NonPolarizableAndCovers.SphericityFromGaps

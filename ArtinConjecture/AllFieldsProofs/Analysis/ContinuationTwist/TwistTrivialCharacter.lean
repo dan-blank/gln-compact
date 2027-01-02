@@ -50,7 +50,6 @@ theorem character_eq_one_of_norm_eq_one {χ₀ : Chars 𝒯.G C} {k : ℤ} {ρ :
     rw [show ArtinSoluble.P.padicLogarithm n = 0 from l0, map_zero] at a
     obtain ⟨m, hm, hm1⟩ := isOfFinOrder_iff_pow_eq_one.1 ((ArtinSoluble.P.padicLogarithm_eq_zero_iff ((norm_algebraMap' _ n).trans one)).1 a)
     exact isOfFinOrder_iff_pow_eq_one.2 ⟨m, hm, (algebraMap ℚ_[p] _).injective ((map_pow _ n m).trans (hm1.trans (map_one _).symm))⟩
-  have n0 : n ≠ 0 := fun h => by simp [h] at one
   have onek : ‖n ^ k‖ = 1 := by rw [norm_zpow, one, one_zpow]
   have ck : (χ₀ (𝒯.S.π u) : C) = algebraMap ℂ_[p] C (algebraMap ℚ_[p] ℂ_[p] (n ^ k)) := by
     rw [ca u hu, ClassicalWeights.algHom_const_eq_norm_zpow, map_zpow₀, e]

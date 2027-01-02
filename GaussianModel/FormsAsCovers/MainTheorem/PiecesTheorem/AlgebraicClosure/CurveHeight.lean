@@ -115,7 +115,6 @@ theorem pad_le_good (h : Height C.k ⊤) (even : ∀ {x η}, 0 < x → 0 < η �
     filter_upwards [C.frames.off x count, even x0 η0, (C.frames.tendstoCostBot₂ x0 le_rfl).eventually_const_le (sub_lt_self x η0),
       t.eventually_all.2 fun Y _ => eventually_imp_distrib_left.2 (flat Y)] with P a b c d using fine P ⟨trivial, a, b, c, fun Y m _ => d Y m⟩
   intro Y l
-  have ρ := sub_pos.2 l
   obtain ⟨D, big, huge, few⟩ := ((eventually_gt_atTop x).and <| ((tendsto_id.const_mul_atTop (div_pos η0 four_pos)).eventually_ge_atTop x).and
     ((tendsto_id.const_mul_atTop two_pos).eventually (C.eventually_tilt Y (η := η * (1 - rk Y) / 8) (by positivity)))).exists
   have D0 := x0.trans big

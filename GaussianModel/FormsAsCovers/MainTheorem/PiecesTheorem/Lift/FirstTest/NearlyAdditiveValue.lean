@@ -79,8 +79,7 @@ theorem exists_carry (r : ℕ) [NeZero r] (wide : r ≤ w) (one : 1 ≤ C) : ∃
   · exact ⟨1, one_pos, 0, 1, le_rfl, 1, one_pos, by intros; exact .inl (zero ..)⟩
   obtain ⟨C₁, z₁, inverse⟩ := exists_inverse r c n e
   obtain ⟨J, l₁, l₂⟩ := ((eventually_ge_atTop (r + n * c + e)).and (tendsto_natCast_atTop_atTop.eventually_ge_atTop (N * L))).exists
-  have := cost_twist_constant_pos r 1; have := cost_twist_constant_pos r L; have cJ := cost_twist_constant_pos r J; have := cost_twist_constant_pos r (w + J + J); have C0 := one_pos.trans_le one
-  obtain ⟨γ, g₁, g₂, g₃⟩ := ((eventually_ge_atTop (1 : ℝ)).and ((eventually_ge_atTop (2 * (cost r 1 * C₀ * cost r L) + 1)).and (eventually_ge_atTop (cost r 1 * (C₀ * C₀))))).exists
+  have := cost_twist_constant_pos r 1; have := cost_twist_constant_pos r L; have cJ := cost_twist_constant_pos r J; have := cost_twist_constant_pos r (w + J + J); obtain ⟨γ, g₁, g₂, g₃⟩ := ((eventually_ge_atTop (1 : ℝ)).and ((eventually_ge_atTop (2 * (cost r 1 * C₀ * cost r L) + 1)).and (eventually_ge_atTop (cost r 1 * (C₀ * C₀))))).exists
   let next (x : ℝ) := C * (C * (cost r J * ((1 + cost r (w + J + J)) * (γ * x))))
   obtain ⟨x, x0, eq⟩ : ∃ x > 0, next (next (cost r J)) = x := ⟨_, by positivity, rfl⟩
   obtain ⟨D, d₁, d₂, d₃⟩ := ((eventually_ge_atTop (1 : ℝ)).and ((eventually_ge_atTop C₁).and (eventually_ge_atTop ((r + 1) * ((2 * c * C) ^ n * (cost r J * x) + 1))))).exists

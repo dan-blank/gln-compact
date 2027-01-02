@@ -425,9 +425,7 @@ theorem grp (h : IsIntegralRepCongruentOne H R) (ra : IsRam e a) {P : Matrix ι 
   swap
   · exact ⟨CongruenceKernelSubgroup₂ h m0, fun g hg => hg.1, isOpen_Hk h m0, fun g hg hi => trivial_case h hV hD hg hi⟩
   exfalso
-  have hp := (Fact.out : p.Prime)
   set e0 := e (CongruenceKernelSubgroup₂ h m0) with he0
-  have hE0 : 0 < e0 := ra.pos _ (isOpen_Hk h m0)
   set N := 2 * p * e0 + 1 with hN
   set k := m0 + N + 2 with hk
   set T := k + p + N with hT

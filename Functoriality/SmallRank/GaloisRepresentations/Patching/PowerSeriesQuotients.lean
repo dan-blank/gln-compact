@@ -830,7 +830,6 @@ theorem isIntegral_of_isNilpotent_image (fd : FiniteDimensional ℚ_[l] E) (hCI 
   have c1 := (C.suppL2 hCI hCF l E T Rv g R f x h d φ ψ Jf Ix e fd hcop hM hh hJf
     (fun P => (hLD P).boxF) fun P => ⟨(hLD P).kdF, (hLD P).tf, (hLD P).geometricallyIrreducible₂ (hne P)⟩).1
   set Q := (nilradical A.R).comap (z : R.R →+* A.R)
-  have hQr : Q.IsRadical := (Ideal.radical_isRadical ⊥).comap _
   have hQ : loI f Ix ≤ Q := ca1.loI_le_iff_le_comap.2 fun P i hi => (mem_nilradical.2 (hnil P i hi) :)
   have h1 : RingHom.ker ψ ≤ Q.radical := c1.trans (Ideal.radical_mono hQ)
   have hsp : Ideal.span (Set.range fun i => φ (MvPowerSeries.X i)) ≤ Q :=

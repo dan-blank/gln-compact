@@ -32,7 +32,6 @@ theorem card_homog_le {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {
   have haa : a ≤ a ^ 2 := by rw [sq]; exact Nat.le_mul_of_pos_left a ha
   have hak2 : a ^ 2 ≤ k ^ 2 := Nat.pow_le_pow_left hak 2
   have hsφ : s * Fintype.card φ ≤ a ^ 2 := by rw [sq]; exact Nat.mul_le_mul hs hφ
-  have hk8 : 1 ≤ k ^ 8 := Nat.one_le_pow _ _ hk
   simp only [kH, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Fintype.card_unit]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> nlinarith
 

@@ -181,8 +181,6 @@ lemma approx2 {k : Fld} [NumberField k] (v : HeightOneSpectrum (𝓞 k)) {r : �
     rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
   have hn := Valued.locally_const (x := algebraMap k K p) (by rw [hp']; exact WithZero.exp_ne_zero)
   have hu : algebraMap k K u = (z : K) ^ r * e := congrArg Units.val h
-  have hu0 : algebraMap k K u ≠ 0 := by
-    rw [hu]; exact mul_ne_zero (pow_ne_zero _ z.ne_zero) e.ne_zero
   have hc : Continuous fun w : K => w ^ r / algebraMap k K u - (e : K)⁻¹ + algebraMap k K p := by
     fun_prop
   have hz : (fun w : K => w ^ r / algebraMap k K u - (e : K)⁻¹ + algebraMap k K p) z = algebraMap k K p := by

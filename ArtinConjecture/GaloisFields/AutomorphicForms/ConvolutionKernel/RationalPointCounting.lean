@@ -52,7 +52,6 @@ theorem cnt_bd [IsTotallyComplex k] {Ω K : Set (RamanujanSelberg.G k r)} (hΩ :
   obtain ⟨c, p, c0, h⟩ := LocalHarmonicAnalysis.FlathNumberField.card_rational_points_le_pow (LocalHarmonicAnalysis.FlathNumberField.adK χ) (ι := Fin r) hKf
   refine ⟨c * (B1 * B3 * B2 + 1) ^ p, 2 * p, by positivity, fun a ha b hb g hg => ?_⟩
   have H1 : 1 ≤ htI g := one_le_ht g
-  have H0 : 0 ≤ htI g := zero_le_one.trans H1
   have T1 : 1 ≤ (B1 * B3 * B2 + 1) * htI g ^ 2 :=
     one_le_mul_of_one_le_of_one_le (by nlinarith [mul_nonneg (mul_nonneg B10 B30) B20]) (one_le_pow₀ H1)
   have hmem : ∀ γ ∈ {γ : GL (Fin r) k | ιQ γ ∈ ConjugatedQuotientSet (a * g * b) K},
@@ -75,7 +74,6 @@ theorem cnt_bd [IsTotallyComplex k] {Ω K : Set (RamanujanSelberg.G k r)} (hΩ :
       have hC := hB3 c' hc' w
       have hGi := (mx_le_htI_and_mx_inv_le_htI w g).2
       have hAi := hB2 a⁻¹ ⟨a, ha, rfl⟩ w
-      have n1 := entrySize_nonneg w a
       have n2 := entrySize_nonneg w g
       have n3 := entrySize_nonneg w c'
       have n4 := entrySize_nonneg w g⁻¹

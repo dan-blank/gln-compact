@@ -108,7 +108,6 @@ private lemma trace_mul_eq_zero_of_localMin {g : ℕ} (𝔥 : Lie g) (τ₁ : Pt
       rw [mul_add, Matrix.mul_smul]
     have htr : (toR t * Jε).trace = (toR t * cx τ₁).trace + ε * G ε := by
       rw [hk, Matrix.trace_add, Matrix.trace_smul, smul_eq_mul]
-    have hm' : -(toR t * cx τ₁).trace ≤ -(toR t * Jε).trace := hm
     linarith
   have hL := eq_zero_of_mul_nonpos_of_tendsto hG hkey
   have hanti : cx τ₁ * Y + Y * cx τ₁ = 0 := by

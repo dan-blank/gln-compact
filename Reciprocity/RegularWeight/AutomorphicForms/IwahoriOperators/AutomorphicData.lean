@@ -38,18 +38,12 @@ theorem autExW_asm (hU : AutomorphyLifting.E.UnitaryFormsExistEveryRank) (hA : A
   have hsph : ∀ P : Ideal Zb, P.IsMaximal → PolarisedDeformation.GreenbergWilesCohomology.Out (PolarisedDeformation.kp L') T P → PolarisedDeformation.Sph π P := fun P hP ho =>
     (hR.off P hP ((hOut P hP).1 ho)).1
   obtain ⟨hP0m, hyp242, hP0l, -⟩ := hR.iwahoriPlaces P₀ hP0
-  have hnout0 : ¬ PolarisedDeformation.GreenbergWilesCohomology.Out (PolarisedDeformation.kp L') T P₀ := fun ho => hyp242 ((hOut P₀ hP0m).1 ho)
   obtain ⟨Pd, hPdm, hPdoff, hPdU, hPdl⟩ := hR.deep
   have hdeep : ∃ P : Ideal Zb, P.IsMaximal ∧ ¬ PolarisedDeformation.GreenbergWilesCohomology.Out (PolarisedDeformation.kp L') T P ∧ (l : Zb) ∉ P ∧ P ∉ U₀ :=
     ⟨Pd, hPdm, fun ho => hPdoff ((hOut Pd hPdm).1 ho), hPdl, hPdU⟩
   have hU0 : ∀ P ∈ U₀, P.IsMaximal ∧ ¬ PolarisedDeformation.GreenbergWilesCohomology.Out (PolarisedDeformation.kp L') T P ∧ (l : Zb) ∉ P ∧ PolarisedDeformation.HasIwahoriFixedVector π P := fun P hP => by
     obtain ⟨hPm, hPoff, hPl, hPi⟩ := hR.iwahoriPlaces P hP
     exact ⟨hPm, fun ho => hPoff ((hOut P hPm).1 ho), hPl, hPi⟩
-  have hiwy : TameTaylorWilesSystems.Iso (π.loc w).π (TameTaylorWilesSystems.IwahoriSubgroup₃ w m) 1 ≠ ⊥ := by
-    obtain ⟨y, hy, y0, -⟩ := hIw
-    intro hb
-    rw [hb] at hy
-    exact y0 ((Submodule.mem_bot _).1 hy)
   let m₁ : TameTaylorWilesSystems.Pl L' → ℕ := fun w₀ =>
     if hg : TameTaylorWilesSystems.Gd (PolarisedDeformation.kp L') ∅ w₀ then Classical.choose (FramedDeformation.NeatCongruenceLevelShrinking.exists_congruenceLevel_stabiliser_trivial 𝒢 w₀ hg) else 0
   obtain ⟨Q, J, hQuotientSolutionExists, hadm, hopen, ⟨w₀, hw₀Q, hw₀l, m₀, hm₀, hJ₀, hJ₁'⟩, hJl, hfix, hsphQ, hwQ, hJw, hJU, hcov⟩ :=

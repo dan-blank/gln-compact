@@ -540,7 +540,6 @@ theorem frS_comp_eq_u_comp {V G Γ G' : SmallScheme₂} {p : G ⟶ V} {jΓ : Γ 
   have hs : (frS eG ψ a a' h2).comp ψ (a ≫ jΓ) 0 h2 = (DerivedArrowOver.u a).comp eG (a ≫ jΓ) 0 := by
     have := (hbc.c₁.bij a' (a ≫ jΓ) h2 0 0 (by simp) (done Λ (Sp Ω))).2 ((DerivedArrowOver.u a).comp eG (a ≫ jΓ) 0)
     exact Classical.epsilon_spec (p := fun r : DerivedArrowOver a' 0 (done Λ (Sp Ω)) J' => r.comp ψ (a ≫ jΓ) 0 h2 = (DerivedArrowOver.u a).comp eG (a ≫ jΓ) 0) this
-  have e1 : a' ≫ g' ≫ p = a ≫ jΓ ≫ p := by rw [← Category.assoc, h2, Category.assoc]
   rw [DerivedArrowOver.comp_assoc (frS eG ψ a a' h2) φ' χ (ef := 𝟙 _) (fg := g' ≫ p) (efg := a ≫ jΓ ≫ p) (a := 0) (b := 0) (c := 0)
     h1 hbc.sq.w.symm (by rw [Category.id_comp, hx]) (by simp) (by simp) (by simp), hbc.w,
     ← DerivedArrowOver.comp_assoc (frS eG ψ a a' h2) ψ φ (ef := a ≫ jΓ) (fg := g' ≫ p) (efg := a ≫ jΓ ≫ p) (a := 0) (b := 0) (c := 0)
@@ -1159,7 +1158,6 @@ theorem isTr_id (E : SmallScheme₂) : IsTr (DerivedArrowOver.id (done Λ E)) (D
   obtain ⟨t⟩ := hT
   have hag : ∀ j, a j ≫ g' = g := fun j => by
     rw [← Category.comp_id (a j ≫ g'), Category.assoc, hb.sq.w, ← Category.assoc, ha j, Category.id_comp]
-  have hsame : ∀ j j', a j = a j' := fun j j' => hb.sq.hom_ext (by rw [hag, hag]) (by rw [ha, ha])
   let s : T ⟶ X' := hb.sq.lift g (𝟙 T) (by simp)
   have hsa : ∀ j, a j = s := fun j => hb.sq.hom_ext (by rw [hag, hb.sq.lift_fst]) (by rw [ha, hb.sq.lift_snd])
   obtain ⟨j₀, -, huniq⟩ := hu (s t)

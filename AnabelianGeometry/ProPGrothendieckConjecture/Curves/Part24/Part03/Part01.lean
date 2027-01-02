@@ -45,7 +45,6 @@ theorem norm_taylor_remainder_projection_le_one (pn : ¬ p ∣ 𝓃) (ba : Ba K 
   have l0 : 0 ≤ μ / p ^ b := by positivity
   have l1 : μ / p ^ b ≤ μ := div_le_self μ0.le (by linarith)
   have e0 : e ≠ 0 := norm_pos_iff.1 (ne ▸ Real.rpow_pos_of_pos p0 _)
-  have w0 : w ≠ 0 := norm_pos_iff.1 (vw ▸ Real.rpow_pos_of_pos p0 _)
   have z1 : ∀ {x : Qb p}, ‖x‖ = 1 → x ≠ 0 := fun h d => by simp [d] at h
   have iK : ∀ x ∈ K, x ∈ F₁.toSubring := fun x hx => F₁.algebraMap_mem ⟨x, hx⟩
   have uη : ‖ω + w‖ = 1 := ω1 ▸ c2_eq (by simpa [ω1] using hw.2)

@@ -111,7 +111,6 @@ theorem mul (h : Frac K ε N M) (k : Frac K ε' N' M') (n : Sep N N') (m : Sep M
     (by simp only [sep_union, sep_union', n.symm, m.symm, a₃.symm, a₂, u.1.symm, u.2.symm, v.1.symm, v.2.symm, and_self])
   simp only [sep_union'] at u' v'
   obtain ⟨w, wy, wz, sum⟩ := exists_ideal_sup K y z
-  have first := d.mul_right (C := N' * {τ}) (.symm (.mul (by simp only [sep_union', n.symm, a₃.symm, u.1.symm, v.1.symm, and_self]) (by simpa only [sep_union'])))
   have second := d'.mul_right (C := g • M) (by simp only [sep_union, a₃.symm, m.symm, u'.1.1.2, v'.1.1.2, and_self])
   have first' := d.mul_right (C := N') (by simp only [sep_union, n, a₃, u.1, v.1, and_self])
   refine ⟨g, τ * σ, w, copy_mul g M M' ▸ (a₁.mul a₂).symm.mul (a₃.mul a₄).symm, by linarith, d'.unit.mul d.unit, ?_, fun s i => ?_⟩

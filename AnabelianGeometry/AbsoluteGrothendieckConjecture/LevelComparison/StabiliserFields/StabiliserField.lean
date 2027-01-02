@@ -63,7 +63,6 @@ theorem fd_E1 (hI : fd_In p) (hp : p ≠ 2) {F : Type} [Group F] [TopologicalSpa
     exact c.pos
   have hUn : (V.subgroupOf St).Normal := ⟨fun a ha g => Subgroup.mem_subgroupOf.2 (conj_mem_of_mem_normaliser₂ (hSV g.2) (Subgroup.mem_subgroupOf.1 ha))⟩
   let φ : V →* V.subgroupOf St := (Subgroup.inclusion hVS).codRestrict _ fun v => v.2
-  have hφs : Function.Surjective φ := fun u => ⟨⟨u.1, u.2⟩, rfl⟩
   have hφc : Continuous φ := (continuous_subtype_val.subtype_mk _).subtype_mk _
   obtain ⟨M, _, _, _, _, _, j, hFix, hch, hle, heq⟩ := fd_B p hI hp hLin (K := K.subgroupOf St) hK hU hUn j1
     (fun z => Iff.trans ⟨fun h u => h (φ u), fun h u => h ⟨u.1, u.2⟩⟩ (hF1 z)) O O1 hm hinj

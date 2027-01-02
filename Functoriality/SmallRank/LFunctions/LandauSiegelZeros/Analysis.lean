@@ -153,7 +153,6 @@ theorem ld (g : ℂ → ℂ) (hg : Differentiable ℂ g) (hn : ∀ s : ℂ, 1 < 
     (deriv g σ / g σ).re ≤ 3 / (σ - 1) := by
   have hF : AntitoneOn (fun x : ℝ => ‖g x‖ ^ 2 / (x - 1) ^ 6) (Ioi 1) := by
     intro x hx y hy hxy
-    have hx' : (0 : ℝ) < x - 1 := sub_pos.2 hx
     have hy' : (0 : ℝ) < y - 1 := sub_pos.2 hy
     have h := hA hx hy hxy
     have h0 : 0 ≤ ‖g y‖ / (y - 1) ^ 3 := by positivity
@@ -174,7 +173,6 @@ theorem ld (g : ℂ → ℂ) (hg : Differentiable ℂ g) (hn : ∀ s : ℂ, 1 < 
   have hI1 : I * (σ - 1) ≤ 3 * ‖g σ‖ ^ 2 := by
     have hd : (0 : ℝ) < ((σ - 1) ^ 6) ^ 2 := by positivity
     rw [div_le_iff₀ hd, zero_mul, sub_nonpos] at hW
-    have h5 : (0 : ℝ) < (σ - 1) ^ 5 := by positivity
     have : (I * (σ - 1)) * (2 * (σ - 1) ^ 5) ≤ (3 * ‖g σ‖ ^ 2) * (2 * (σ - 1) ^ 5) := by
       nlinarith
     exact le_of_mul_le_mul_right this (by positivity)

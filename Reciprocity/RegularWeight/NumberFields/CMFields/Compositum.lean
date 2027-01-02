@@ -354,7 +354,6 @@ theorem stateAfterBlocks_succ (hY : RankTwoBlockExtension) (hK : AvoidFieldsAndW
     refine hUd t0 _ ?_
     intro he
     have h1 := congrArg Fin.val he
-    have h2 := t.isLt
     simp [t0] at h1
     omega
   obtain ⟨L', hL', hML', σ', Yn, πn, πY', hT, _hFd', _hFdM', hD, hR', hσ', hloc', hBo, hBn, hS'⟩ :=
@@ -395,7 +394,7 @@ theorem stateAfterBlocks_succ (hY : RankTwoBlockExtension) (hK : AvoidFieldsAndW
       simp only [f, dif_pos ht, Option.elim]
       rw [e]
       exact hBo ⟨t.val, ht⟩
-    · have e : Fin.castLE hs' t = t0 := Fin.ext (by have := t.isLt; simp [t0]; omega)
+    · have e : Fin.castLE hs' t = t0 := Fin.ext (by simp [t0]; omega)
       simp only [f, dif_neg ht, Option.elim]
       rw [e]
       exact hBn

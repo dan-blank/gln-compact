@@ -168,7 +168,6 @@ theorem two_fundamentalCoweight_eq_sub {i : ℕ} (hi : i ≤ n) (x : Fin n) : (U
     μ3 n i 1 1 (ixE n (.inl (.inl x))) - μ3 n i 1 1 (ixE n (.inl (.inr x))) := by
   have h1 : ((ixE n (.inl (.inl x)) : Fin (2 * n + 1)) : ℕ) = x := rfl
   have h2 : ((ixE n (.inl (.inr x)) : Fin (2 * n + 1)) : ℕ) = 2 * n - x := rfl
-  have := x.2
   simp only [Pi.add_apply, UnitaryLift.omV, Pi.single_eq_same, om, μ3, h1, h2]
   split_ifs <;> omega
 theorem exists_doubleCoset_eigenvector_norm_eq (hU : UnitaryLift.Unr E) (hv : ¬ Split v) (σ : Rp (LocalOddUnitary n v)) (ha : Admis σ.π) {lam : ℂ} (ω : LocalCocharacter n v)
@@ -285,8 +284,7 @@ theorem c4 (hv : ¬ Split v) {i : ℕ} (hi : i ≤ n) (ρ : Rp (GLv (Fin (2 * n 
   have hc := cnt_GL (v := (chosenPlaceAbove₂ v).1) (μ3_anti hi 1 1) hj
   have hc' : ((dc (SymplecticTransfer.PrincipalCongruenceSubgroupGL (chosenPlaceAbove₂ v).1 (Fin (2 * n + 1)) j) (SymplecticTransfer.tμ _ _ (μ3 n i 1 1))).ncard : ℂ) * (SymplecticTransfer.δnh (chosenPlaceAbove₂ v).1 (μ3 n i 1 1) : ℂ) ^ 2 = 1 := by
     exact_mod_cast hc
-  have h0 : ((dc (SymplecticTransfer.PrincipalCongruenceSubgroupGL (chosenPlaceAbove₂ v).1 (Fin (2 * n + 1)) j) (SymplecticTransfer.tμ _ _ (μ3 n i 1 1))).ncard : ℂ) ≠ 0 := left_ne_zero_of_mul_eq_one hc'
-  rw [cocharElement_eq_torusElement] at fin hc' h0 he ⊢
+  rw [cocharElement_eq_torusElement] at fin hc' he ⊢
   have := jacquet_eigenvalue_of_hecke_eigenvector ρ hs hj (μ3 n i 1 1) y0 c0 hy' fin (by rw [HL_eq_finsum_cosets]; exact he)
   rwa [div_eq_mul_inv, inv_eq_of_mul_eq_one_right hc'] at this
 end JacquetHeckeEigenvector

@@ -16,7 +16,6 @@ theorem picard_frobenius_of_hypotheses (hE2 : E2) (hE3 : E3) (hX1 : X1) (hIz : H
   have := hacκ
   have := action_eq_on_level
   have ha : IsLegendreParameter a := hS.1
-  have hb : IsLegendreParameter (algebraMap κ K a) := PadicSections.G.LtL_T0_A.admissible_parameter_algebraMap ha
   obtain ⟨s0, hs0, hFo0⟩ := exists_restrict_automorphism hXt s hFo
   choose u0 hu0 using fun i => ConstantExtensionPoints.exists_eq_image_of_hasCoordsIn_range (algebraMap F L) (hc a) (u i) (hDb.2.1 i).1
   choose u0' hu0' using fun i => ConstantExtensionPoints.exists_eq_image_of_hasCoordsIn_range (algebraMap F L) (hc a) (u' i) (hDb.2.1 i).2.1

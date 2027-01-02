@@ -184,11 +184,8 @@ theorem majorant (hstd : Std ι E ιE) [Nonempty (GaussianIndexRankOne (Φ E ιE
   have ex : ∀ l : Kˣ, ∃ j, ∀ i, squaredAbsValues ΦK l i ≤ squaredAbsValues ΦK l j := fun l => Finite.exists_max _
   choose j0 hj0 using ex
   let e : (K →+* ℂ) → ℤ := fun σ => if σ ∈ ΦK then k σ else -k σ
-  have e0 : ∀ σ, 0 ≤ e σ := fun σ => by
-    simp only [e]; split_ifs with h <;> [linarith [(hk σ).1 h]; linarith [(hk σ).2 h]]
   let A : ℤ := ∑ σ, e σ
   let d : ℝ := Fintype.card (GaussianIndexRankOne ΦK)
-  have d0 : 0 < d := by simp only [d]; exact_mod_cast Fintype.card_pos
   let L := mixedEmbedding.integerLattice K
   let kS : ℤ := ∑ j : GaussianIndexRankOne ΦK, k j.1.1
   refine ⟨max 0 (((Module.finrank ℤ L : ℝ) + |(A : ℝ)| + 2 * |(kS : ℝ)| + 1) / (2 * d)), fun s hs => ⟨j0, ?_⟩⟩

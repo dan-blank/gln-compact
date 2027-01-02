@@ -101,7 +101,6 @@ theorem tailBound_holds : TailIntegrandsIntegrable := by
     have h1 := norm_gaussian_mul_prod_le_gaussianMajorant x π B hB1 t
     have h2 := heps_inv t
     have h3 := hCAb t
-    have hC0 : 0 ≤ CA := (norm_nonneg _).trans h3
     calc ‖g0 x (line B t) * ∏ a, ∏ b, (if a ≠ b ∧ π a = π b then line B t a - line B t b else 1)‖ *
           ‖(∏ a, eps Tw i (π a) (line B t a))⁻¹‖ * ‖Apm 1 (bd T Tw n gc π (line B t))‖
         ≤ (∏ a, (GaussianMajorantConstant cc.1 B (x a) * Real.exp (-(1 / 2) * t a ^ 2))) * ((∏ a, Ke a) * W.X i ^ (((r + 1 : ℕ) : ℝ) * B)) * CA := by
@@ -202,7 +201,6 @@ theorem tailBound_holds : TailIntegrandsIntegrable := by
       (fun t => ⟨σ, hσ0, hregv _ (hlinev t)⟩)
   have hGb : ∀ t : Fin cc.1 → ℝ, ‖G1 (s, Fin.append (-s) (line B t))‖ ≤ K₄ := fun t =>
     hG1b σ _ hσ0 (by linarith) (hregv _ (hlinev t))
-  have hK₄0 : 0 ≤ K₄ := (norm_nonneg _).trans (hGb 0)
   have hDG : ∀ t : Fin cc.1 → ℝ, ‖D (bdW W π (line B t)) J * G1 (s, Fin.append (-s) (line B t))‖ ≤
       Real.exp (∑' p, uP p) * K₄ := fun t =>
     (norm_mul_le _ _).trans (mul_le_mul (hDline t) (hGb t) (norm_nonneg _) (Real.exp_nonneg _))

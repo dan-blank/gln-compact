@@ -11,7 +11,6 @@ variable {W : HeightedPlaceSystem} {ℓ : ℕ} [hℓ : Fact ℓ.Prime] {ι : Typ
 
 theorem unit_pos {s : ℝ} (h : 0 < s) : 0 < unit ℓ ι n s := by
   have := hℓ.out.pos
-  have : 0 < Fintype.card (Tors ℓ ι n) := Fintype.card_pos
   unfold unit; positivity
 
 theorem sum_cls (hn : n ≠ 0) (s : ℝ) (f : (ι → ZMod ℓ) → ℝ) : s * ∑ a : Tors ℓ ι n, f (cls a) = unit ℓ ι n s * ∑ c, f c := by

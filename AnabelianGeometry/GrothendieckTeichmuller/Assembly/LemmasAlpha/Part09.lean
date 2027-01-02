@@ -80,7 +80,6 @@ theorem t3 (l : BaseFacts) (ev : EVf) (rad : DiscComplementGroup) (arc2 : ArcsWi
     rw [hR, eval_map]
     exact ins _ (mul_ne_zero ρn (unitCirclePoint_ne_zero₂ _)) (by rw [nρ]; linarith) _ (fun h => z.2.1.2 ⟨⟨0, S0⟩, h.symm⟩)
       z.2.2.1 fun k hk => z.2.2.2 ⟨k, Or.inl hk⟩⟩, by
-    have := R.continuous
     have c2 : Continuous fun z : unitInterval × W => (z.2.1.1 : ℂ) :=
       continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)
     exact Continuous.subtype_mk (Continuous.prodMk (by fun_prop)

@@ -1124,8 +1124,7 @@ theorem le_triangular_neg_toNat (k : ℕ) : k ≤ ((-(k : ℤ)) * (-(k : ℤ) - 
   have h2 : 2 * (k : ℤ) ≤ (-(k : ℤ)) * (-(k : ℤ) - 1) := by
     rcases Nat.eq_zero_or_pos k with hk | hk
     · subst hk; simp
-    · have : (1 : ℤ) ≤ k := by exact_mod_cast hk
-      nlinarith
+    · nlinarith
   have key : (k : ℤ) ≤ (-(k : ℤ)) * (-(k : ℤ) - 1) / 2 := by
     generalize (-(k : ℤ)) * (-(k : ℤ) - 1) = X at h h2
     omega
@@ -1174,7 +1173,6 @@ theorem ne_small (q : ℂ_[p]ˣ) (hq : ‖(q : ℂ_[p])‖ < 1) (u : ℂ_[p]ˣ)
   have e : tF (q : ℂ_[p]) u 0 = 1 := by simp [tF, co]
   rw [e] at hb
   norm_num at hb
-  have := le_max_left ‖(u : ℂ_[p])‖ (‖(q : ℂ_[p])‖ / ‖(u : ℂ_[p])‖)
   have := le_max_right ‖(u : ℂ_[p])‖ (‖(q : ℂ_[p])‖ / ‖(u : ℂ_[p])‖)
   rcases hb with hb | hb <;> linarith
 
@@ -2335,7 +2333,6 @@ theorem norm_thetaMoment_sub_sub_linear_le (k : ℕ) (x y : ℂ_[p]) (hx : ‖x�
   have hsy := summable_trm_of_norm_lt_one k y (by linarith)
   have key := (hsx.hasSum.sub hsy.hasSum).sub (hasSum_lin k x y)
   rw [thetaMoment_eq, thetaMoment_eq, ← key.tsum_eq]
-  have hM0 : 0 ≤ max ‖x‖ ‖y‖ := le_max_of_le_left (norm_nonneg _)
   refine IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg (by positivity) fun n => ?_
   have hfe : trm k x n - trm k y n - lin k x y n = ((n : ℂ_[p]) - 1 / 2) ^ k * (-1) ^ n *
       (x ^ triangularExponent n - y ^ triangularExponent n - (if triangularExponent n = 1 then x - y else 0)) := by

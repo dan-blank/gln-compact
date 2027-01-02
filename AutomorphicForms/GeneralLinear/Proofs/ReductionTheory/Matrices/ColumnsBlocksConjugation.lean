@@ -36,7 +36,7 @@ theorem zc (h1 : UnipotentSubgroupClosure) (l : ℕ) (y : GL (Fin n) R) (hy : Is
         · rw [hy.2 a c hcl (fun e => ha (e ▸ hcl)), zero_mul]
         · rfl
     · rw [mul_assoc, ← col_add, neg_add_cancel, col_zero, mul_one]
-  · refine ⟨0, y, ⟨hy.1, fun a b _ hne => hy.2 a b (by have := b.2; omega) hne⟩, ?_⟩
+  · refine ⟨0, y, ⟨hy.1, fun a b _ hne => hy.2 a b (by omega) hne⟩, ?_⟩
     rw [col_zero, mul_one]
 
 theorem mirabolicChain_iff_exists_mul_blockEmbedding (h1 : UnipotentSubgroupClosure) (p : ℕ) (h : p ≤ n) (g : GL (Fin n) R) :

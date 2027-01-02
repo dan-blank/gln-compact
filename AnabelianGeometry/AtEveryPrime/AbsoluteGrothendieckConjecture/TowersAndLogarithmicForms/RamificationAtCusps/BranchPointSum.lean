@@ -68,7 +68,6 @@ theorem sum_inertiaExponent_eq_index_mul_atEveryPrime (hC : Cus_Cut_atEveryPrime
     (hB : Reps (placesConjugateUnder₂AtEveryPrime T V) (fun O => gnAtEveryPrime T V O ≠ 1) B) : ∃ la : ℤ_[p],
       (∀ c t, ∑ O ∈ B.filter (IsBranchPlaceOverCusp₂AtEveryPrime T V c t), hhAtEveryPrime T V O = (V.relIndex (Cyc (t * X.x c * t⁻¹)) : ℤ_[p]) * la) ∧
       ∀ c, ∑ O ∈ B.filter (fun O => cuAtEveryPrime T O = c), hhAtEveryPrime T V O = (V.index : ℤ_[p]) * la := by
-  have hp : p.Prime := Fact.out
   haveI : Finite (X.F ⧸ V) := V.quotient_finite_of_isOpen hV
   haveI : V.FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
   obtain ⟨N, c, t, h1, h2⟩ := (hC X A V hV).2

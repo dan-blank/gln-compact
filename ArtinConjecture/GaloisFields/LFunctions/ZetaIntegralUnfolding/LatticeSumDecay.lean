@@ -30,11 +30,9 @@ lemma one_add_pow_mul_inv_pow_le (k e : ℕ) (hke : k ≤ e) (y : ℝ) (hy : 0 �
     (1 + y) ^ k * y⁻¹ ^ e ≤ 2 ^ k * (y⁻¹ ^ e + y⁻¹ ^ (e - k)) := by
   rcases le_total y 1 with h | h
   · have h1 : (1 + y) ^ k ≤ 2 ^ k := pow_le_pow_left₀ (by linarith) (by linarith) k
-    have h2 : 0 ≤ y⁻¹ ^ (e - k) := by positivity
     have h3 : 0 ≤ (2:ℝ) ^ k * y⁻¹ ^ (e - k) := by positivity
     nlinarith [mul_le_mul_of_nonneg_right h1 (by positivity : (0:ℝ) ≤ y⁻¹ ^ e)]
-  · have hy0 : 0 < y := by linarith
-    have h1 : (1 + y) ^ k ≤ 2 ^ k * y ^ k := by
+  · have h1 : (1 + y) ^ k ≤ 2 ^ k * y ^ k := by
       rw [← mul_pow]; exact pow_le_pow_left₀ (by linarith) (by linarith) k
     have h3 : y ^ k * y⁻¹ ^ e = y⁻¹ ^ (e - k) := by
       rw [show e = (e - k) + k by omega, pow_add, inv_pow y k]
@@ -83,7 +81,6 @@ lemma main_lat (α : Frac J) (hα : Good α) {CH : Set (J → J → ℂ)} (hCH :
   obtain ⟨BH0, hBH0⟩ := hc.exists_bound_of_continuousOn continuous_id.continuousOn
   set BH := max BH0 0 with hBHdef
   have hBH : ∀ H ∈ CH, ‖H‖ ≤ BH := fun H hH => (hBH0 H hH).trans (le_max_left _ _)
-  have hBH' : 0 ≤ BH := le_max_right _ _
   set KK := ∑ i, K i with hKK
   set dd := ∑ i, d i with hdd
   have hKK0 : 0 ≤ KK := Finset.sum_nonneg fun i _ => hK i

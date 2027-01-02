@@ -102,7 +102,6 @@ private theorem size_transform (hAct : SymplecticActionSiegel) (hI : ImagDetTran
   have hh0 : h ≠ 0 := by
     rintro rfl
     exact hd (by rw [← hh]; ring)
-  have hn : 0 < ‖h‖ := norm_pos_iff.mpr hh0
   have hnd : ‖(symplecticDenominator γ τ).det‖ = ‖h‖ ^ 2 := by rw [← hh, norm_pow]
   have hY : 0 ≤ (τ.map Complex.im).det := hτ.2.det_pos.le
   have hpow : ((‖h‖ ^ 2) ^ 2) ^ ((k : ℝ) / 4) = ‖h‖ ^ k := by

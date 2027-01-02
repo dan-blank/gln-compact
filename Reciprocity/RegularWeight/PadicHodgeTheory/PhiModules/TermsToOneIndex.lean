@@ -254,14 +254,12 @@ theorem uval_lt_uval_of_lt (hp : 2 ≤ p) {e f : ℤ} (h : e < f) : primeRpowDiv
   unfold primeRpowDivSucc
   apply Real.rpow_lt_rpow_of_exponent_lt (one_lt_p hp)
   have : (e : ℝ) < f := by exact_mod_cast h
-  have h1 : (0 : ℝ) < (m : ℝ) + 1 := by positivity
   gcongr
 
 theorem window (hp : 2 ≤ p) (m : ℕ) {lo hi : ℝ} (hlo : 0 < lo) : ∃ N N' : ℕ, ∀ e : ℤ,
     lo ≤ primeRpowDivSucc p m e → primeRpowDivSucc p m e ≤ hi → -(N : ℤ) ≤ e ∧ e ≤ N' := by
   obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (1 / lo) (one_lt_p hp)
   obtain ⟨n', hn'⟩ := pow_unbounded_of_one_lt hi (one_lt_p hp)
-  have hp0 : (0 : ℝ) < p := by linarith [one_lt_p hp]
   have u0 : primeRpowDivSucc p m 0 = 1 := by simp [primeRpowDivSucc]
   refine ⟨(m + 1) * n, (m + 1) * n', fun e h1 h2 => ⟨?_, ?_⟩⟩
   · by_contra hc
@@ -356,7 +354,6 @@ theorem monotoneOn_hfun_Icc (hm : 0 < m) : MonotoneOn (hfun m) (Set.Icc 0 1) := 
     exact h5
 
 theorem zero_lt_kapp (hm : 0 < m) : 0 < amGmConstant m := by
-  have hm0 : (0 : ℝ) < m := by exact_mod_cast hm
   unfold amGmConstant
   positivity
 
@@ -380,7 +377,6 @@ theorem value_eq (hm : 0 < m) {A χ t : ℝ} (hA : 0 < A) (hχ : 0 < χ) :
     A * (t * (m * A / (((m : ℝ) + 1) * χ))) ^ m -
         χ * (t * (m * A / (((m : ℝ) + 1) * χ))) ^ (m + 1) =
       amGmConstant m * A ^ (m + 1) * hfun m t / χ ^ m := by
-  have hm0 : (0 : ℝ) < m := by exact_mod_cast hm
   unfold amGmConstant hfun
   rw [mul_pow, div_pow, mul_pow, mul_pow, mul_pow, div_pow, mul_pow, mul_pow]
   field_simp
@@ -718,7 +714,6 @@ theorem root_between (c : ℤ → F) (N N' : ℕ) {χa χm χb Ma Mb Mm : ℝ} (
     (hlt : Mm ^ 2 < Ma * Mb) : ∃ x : F, ∑ e ∈ Finset.Icc (-(N : ℤ)) N', c e * frob p e x = 0 ∧
       Real.exp (-χb) ≤ ‖x‖ ∧ ‖x‖ ≤ Real.exp (-χa) := by
   have hp0 : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
-  have hq : (0 : ℝ) < (p : ℝ) ^ N := by positivity
   obtain ⟨ea, hea, hea'⟩ := ha
   obtain ⟨eb, heb, heb'⟩ := hb
   by_contra hno
@@ -809,7 +804,6 @@ theorem cterm_out (hm : 0 < m) (hA0 : 0 < A0)
   have hu := zero_lt_uval (m := m) (AdditivePolynomialRoot.p_two p) e
   refine (cterm_up hb χ e).trans (Real.exp_le_exp.2 ?_)
   set u := primeRpowDivSucc p m e
-  have hum : 0 < u ^ m := by positivity
   have hs : u ^ (m + 1) = u ^ m * u := pow_succ _ _
   rcases he with he | he
   · have h1 : u ≤ 1 := le_trans he.le (min_le_left _ _)
@@ -977,7 +971,6 @@ variable {m : ℕ} {c : ℤ → F} {A0 A1 : ℝ} {s : ℤ}
 theorem exp_gap {m : ℕ} (hm : 0 < m) {c1 c2 R0 χa χb : ℝ} (hc2 : 0 < c2) (hχa : 0 < χa)
     (hχb : 0 < χb) (h2 : 2 ≤ R0) (h3 : 2 * c1 / c2 ≤ R0) :
     Real.exp (c1 / (R0 * χa) ^ m) ^ 2 < Real.exp (c2 / χa ^ m) * Real.exp (c2 / χb ^ m) := by
-  have hR0 : 0 < R0 := by linarith
   rw [← Real.exp_nat_mul, ← Real.exp_add, Real.exp_lt_exp]
   have h4 : R0 ≤ R0 ^ m := le_pow_self hm (by linarith)
   have h5 : 2 * c1 ≤ c2 * R0 ^ m := by
@@ -1019,7 +1012,6 @@ theorem start_aux (h2 : 2 ≤ p) (hm : 0 < m) (hA1 : 0 < A1) (hA : A1 ≤ A0)
   have hR2 : 2 ≤ R0 := le_max_left _ _
   set R : ℝ := 2 * R0 * χa with hR
   have hR1 : 1 ≤ R := by nlinarith
-  have hRp : 0 < R := by linarith
   have hbp : 0 < η * c2 / R ^ m := by positivity
   obtain ⟨N, N', -, hlow, hout⟩ := window_all (p := p) hm hA1 hA hb hc hbp hR1 0
   have hmR : R0 * χa ≤ (2 * R0 - 1) * χa := by

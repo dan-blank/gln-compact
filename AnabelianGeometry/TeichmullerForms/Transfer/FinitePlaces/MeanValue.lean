@@ -72,7 +72,6 @@ theorem MeanValue.eventually_residue_le (hv : IsAbove v ℓ) {z : Point W} {R : 
   simp only [h8, map_mul, map_pow, map_div₀, Nat.div_one, div_pow] at h9
   refine le_trans ?_ (pow_le_pow_left₀ (v.nonneg _) hXR _)
   generalize v (z X) = A at h9 h₁
-  have hA : 0 < A := one_pos.trans_le h₁
   refine le_of_eq_of_le ?_ ((mul_le_mul_of_nonneg_right h9
     (show 0 ≤ (A ^ 2) ^ d / A ^ (n + m) by positivity)).trans_eq ?_) <;> field_simp <;> ring
 

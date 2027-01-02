@@ -33,7 +33,6 @@ def DetExpTraceWeight (s : ℂ) (c : ℝ) (x' : X.H) : ℝ := X.detProduct₂ x'
 theorem rho_ge (x' : X.H) : 1 ≤ rho X x' := le_add_of_nonneg_right (norm_nonneg _)
 theorem sz_pos (x' : X.H) : 0 < X.sz x' := by
   unfold Setup.sz
-  have : 0 ≤ ∑ σ, ∑ i, ∑ j, ‖(hm (x' σ))⁻¹ i j‖ := by positivity
   positivity
 theorem Wk_nonneg (s : ℂ) (c : ℝ) {x' : X.H} (hx' : x' ∈ X.cone) : 0 ≤ DetExpTraceWeight X s c x' :=
   mul_nonneg (Real.rpow_nonneg (ArtinGaloisProofs.z6quo.coneDeterminant_pos_of_mem X hx').le _) (Real.exp_pos _).le

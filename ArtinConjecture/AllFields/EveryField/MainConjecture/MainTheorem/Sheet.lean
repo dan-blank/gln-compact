@@ -33,7 +33,7 @@ theorem exists_faces {𝔶 : Ideal (𝒰 W D.K n)} (y : RankInduction₂.IsBase 
     ∀ Z, (𝔮 Z).IsPrime ∧ Cond.locus {} 𝔶 S ≤ 𝔮 Z ∧ 𝔮 Z ≤ 𝔰 ∧ (p : 𝒰 W D.K n) ∉ 𝔮 Z ∧ ∀ j, (uS W D.K n).t j ∈ 𝔮 Z ↔ j.1 ∈ Z := by
   filter_upwards [y.isSeedAt (n + 1), high_le y.eventually_isUnobstructed, high_le far_isLevel, Filter.mem_inf_of_right (Filter.mem_principal_self _)] with S sd U lev lg
   replace U : IsUnobstructed₃ 𝔶 S := U
-  have a Z : Cond.At { zero := Z } 𝔶 := U.at_of_std (b := n + 1) ⟨fun v i l => (if_neg fun h => by have := h.2.1; omega).symm, nofun⟩
+  have a Z : Cond.At { zero := Z } 𝔶 := U.at_of_std (b := n + 1) ⟨fun v i l => (if_neg fun h => by omega).symm, nofun⟩
   have b : Cond.At (.diag { blk D (n + 1) with zero := .univ, modp := True }) 𝔶 := U.at_of_std (b := n + 1) ⟨fun _ _ _ => rfl, nofun⟩
   have le Z := locus_mono (zero_ideal _ _ (by exact Set.subset_univ Z)) le_rfl U U (a Z).1 b
   have mono : Monotone fun Z => Cond.locus { zero := Z } 𝔶 S := fun Z Z' l => locus_mono (zero_ideal _ _ l) le_rfl U U (a Z).1 (a Z')

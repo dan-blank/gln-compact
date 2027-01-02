@@ -26,9 +26,7 @@ theorem moderateGrowth_mem_weighted_space : ModerateGrowthMemWeightedSpace := by
   obtain ⟨M, hM⟩ := exists_nat_ge (|c.re| * e)
   refine ⟨N + M + 1, fun φ hφ hinv descentField1 ⟨C, hC⟩ => ?_⟩
   set B : ℝ := (|C| + 1) * Real.exp (|c.re| * |C1|) with hBdef
-  have hB0 : 0 < B := by positivity
   refine ⟨B, hφ, fun g => ?_⟩
-  have hE : 0 < Real.exp (c.re * LogAbsDet g) := Real.exp_pos _
   have key : ∀ p : GL (Fin n) K × ℝ, ‖φ g‖ ≤ B * Real.exp (c.re * LogAbsDet g) * Hgt (aSc p.2 * rationalToAdelicGL₄ K _ p.1 * g) ^ (N + M + 1) := by
     rintro ⟨γ, τ⟩
     show ‖φ g‖ ≤ B * Real.exp (c.re * LogAbsDet g) * Hgt (aSc τ * rationalToAdelicGL₄ K _ γ * g) ^ (N + M + 1)

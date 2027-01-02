@@ -129,8 +129,7 @@ theorem between_cycles (h : σ.Turns σ ((twists 𝔸 R).obj 𝔸.h).obj (π / 6
   induction n with
   | zero => exact k.mono
   | succ n ih =>
-    have := two_le_pi; have := n.cast_nonneg (α := ℝ)
-    refine ih ⟨t.above₁ m.above.mono (h.above k.above), σ.below_iff.2 fun Y a => ?_⟩
+    have := two_le_pi; refine ih ⟨t.above₁ m.above.mono (h.above k.above), σ.below_iff.2 fun Y a => ?_⟩
     exact FinPart.perp_iff.2 ((Perp.map_iff (𝔸.twist R 𝔸.h)).1 (FinPart.perp_iff.1 ((t.below₃ (θ := π / 6 + n) k.below m.below.mono).perp (h.above a))))
 
 def linearOn (φ : Fin (r + 1) → Matrix p q ℤ) (a b : G) (I : 𝔸.Mod R) : (⨁ fun _ : p => ((twists 𝔸 R).obj a).obj I) ⟶ ⨁ fun _ : q => ((twists 𝔸 R).obj b).obj I :=

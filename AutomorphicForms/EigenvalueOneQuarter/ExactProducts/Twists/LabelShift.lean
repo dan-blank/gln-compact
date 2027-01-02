@@ -167,7 +167,6 @@ theorem sub_le_sub_smul (hf : IsConvexDegree f) {v : Matrix ρ κ O} (hv : v.mul
     {J : (κ → PartitionProfile × ℝ) → ℝ} (hom : ∀ c > (0 : ℝ≥0), ∀ p, J (c • p) = c * J p)
     (le : ∀ p, f v p ≤ J p) {c : ℝ≥0} (hc : 1 ≤ c) (p) :
     J p - f v p ≤ J (c • p) - f v (c • p) := by
-  have hc' : (1 : ℝ) ≤ c := hc
   have near (s : ℝ) (hs : s ∈ Set.Ioo (0 : ℝ) 1) :
       f v (c • p) ≤ f v p + (c - 1) * J p + s * (J p - f v p) := by
     have pos : 0 < (c - 1 + s) / s := div_pos (by linarith [hs.1]) hs.1

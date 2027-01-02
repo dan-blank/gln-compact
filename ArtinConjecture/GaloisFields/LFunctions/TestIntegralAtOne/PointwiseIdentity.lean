@@ -165,7 +165,6 @@ theorem pointwise (D : LocalCorrespondence.Ms x) {V : Set (Matrix (Fin (m + 1)) 
     rw [← h1, ← hP 1 (UpperLeftBlockUnit hn p') ⟨p', by rw [hp]; exact hpV, by rw [hp]; exact hrow, rfl⟩, one_mul]
   rw [hdet, hd1, Complex.ofReal_one, Complex.one_cpow, inv_one, mul_one, mul_one, hMb, apply_embed_unitriangular_mul hW hn huu,
     Good.left hW' huu, hWA, hWp, inv_chi, map_mul, Complex.conj_conj, mul_one]
-  have h2 := chi_conj D.ψ (su u.val)
   field_simp [(map_ne_zero _).2 hW1]
 
 end ArtinGaloisProofs.a5x_one

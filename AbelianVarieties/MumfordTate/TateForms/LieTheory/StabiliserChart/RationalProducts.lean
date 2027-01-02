@@ -89,7 +89,6 @@ theorem exists_den_rationalCurve_eval_le_pow (P : Matrix (Fin n) (Fin n) ℚ[X])
       rw [habsN]
       have h3 : (m : ℝ) ^ K * D * |((q.eval ((l : ℚ) / m) : ℚ) : ℝ)| * ((m : ℝ) ^ K * D)
           ≤ 2 * ((m : ℝ) ^ K * (m : ℝ) ^ D) ^ 2 := by
-        have := mul_le_mul_of_nonneg_left hq1 hs0R
         nlinarith [mul_le_mul hsR hsR hs0R (by positivity : (0 : ℝ) ≤ (m : ℝ) ^ K * (m : ℝ) ^ D)]
       have h4 : 2 * ((m : ℝ) ^ K * (m : ℝ) ^ D) ^ 2 ≤ (m : ℝ) ^ (2 * K + 1 + 2 * D) := by
         have : (m : ℝ) ^ (2 * K + 1 + 2 * D) = m * ((m : ℝ) ^ K * (m : ℝ) ^ D) ^ 2 := by ring

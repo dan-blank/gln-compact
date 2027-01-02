@@ -46,8 +46,6 @@ theorem even_divisor_of_weilDifferential_sq_eq_zero (hb : FunctionFieldBasicFact
   rw [Int.not_even_iff_odd] at hodd
   obtain ⟨j, hj⟩ := hodd
   obtain ⟨t, ht⟩ := hb.1 V
-  have ht0 : t ≠ 0 := by
-    intro h; exact Voc_unif_ne_zero V ht (by rw [h, map_zero])
   obtain ⟨he1, -, heq⟩ := repartitionSpace_add_place k F hb W V t ht
   have hn : ω ∉ WeilDifferentialsOfDivisor (W + Finsupp.single V 1) := by
     rw [hW]; intro hle; have := hle V; simp at this

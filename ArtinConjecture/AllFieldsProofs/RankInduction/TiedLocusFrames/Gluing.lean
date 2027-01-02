@@ -115,7 +115,7 @@ def idx (k : ℕ) : Fin (k + 1) ⊕ Fin (k + 1) ≃ Fin (k + k + 1 + 1) := finSu
 @[simp] theorem idx_inr (i : Fin (k + 1)) : (idx k (.inr i)).1 = k + 1 + i.1 := rfl
 
 def gV (a : Fin k → T) (m : T) (b : Fin k → T) (j : Fin (k + k + 1)) : T :=
-  if h : j.1 < k then a ⟨j.1, h⟩ else if h' : j.1 = k then m else b ⟨j.1 - (k + 1), by have := j.2; omega⟩
+  if h : j.1 < k then a ⟨j.1, h⟩ else if h' : j.1 = k then m else b ⟨j.1 - (k + 1), by omega⟩
 def gD (a b : Fin (k + 1) → T) (i : Fin (k + k + 1 + 1)) : T := Sum.elim a b ((idx k).symm i)
 def gM (A B : Mat k T) : Mat (k + k + 1) T := Matrix.reindex (idx k) (idx k) (Matrix.fromBlocks A 0 0 B)
 

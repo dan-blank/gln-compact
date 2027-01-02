@@ -74,8 +74,6 @@ theorem fixA (K : AdelicBasicFacts) (hJ : 0 < J) (u : Pl k) (ψ : G k (J + 1) �
   have n1 : ‖(t : u.adicCompletion k)‖ = 1 := by
     have := (((K.bas k).nrm u t.val).2.1 0).mp (by simpa using ht)
     simpa using this
-  have n2 : ‖((t⁻¹ : (u.adicCompletion k)ˣ) : u.adicCompletion k)‖ = 1 := by
-    rw [Units.val_inv_eq_inv_val, norm_inv, n1, inv_one]
   refine h _ (((K.cmp k (J + 1)).ko u _).mpr fun a b => ⟨?_, ?_⟩) (fun a b ha hb => ?_) g
   · show ‖(diagonal fun a : Fin (J + 1) => if a.val < 1 then (t : u.adicCompletion k) else 1) a b‖ ≤ 1
     rw [diagonal_apply]; split_ifs <;> simp [n1]

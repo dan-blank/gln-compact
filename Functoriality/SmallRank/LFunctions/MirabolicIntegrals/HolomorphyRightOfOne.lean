@@ -52,10 +52,9 @@ theorem fin_int [NeZero n] {μ : Measure (G K n)} [μ.IsHaarMeasure] {DP : Set (
   obtain ⟨hD, hc⟩ := hc D₁ (hD₁ μ₁)
   have fin := (LocalHarmonicAnalysis.reductionTheoryStatement_numberField K n μ₁ D₁ inferInstance (hD₁ μ₁)).1
   have n0 := archimedeanDimension_pos (K := K) (ι := Fin n)
-  have pε : 0 < nd K (Fin n) * (σ - 1) / 2 := by have := sub_pos.2 hσ; positivity
+  have pε : 0 < nd K (Fin n) * (σ - 1) / 2 := by positivity
   set ε := nd K (Fin n) * (σ - 1) / 2 with hε
   obtain ⟨k0, hk0⟩ := exists_nat_ge (nd K (Fin n) * σ + ε + (nd K (Fin n) + ε))
-  have q : 0 < nd K (Fin n) * σ := by positivity
   have := EqualRankIntegral.unfoldL hD hc fin hP (measurable_mF k0) (fun γ g => by simp only [mF, CMBaseChange.m1, dd_ratG_mul, dd'_rat]) (s := (σ : ℂ))
     (fun τ g => by simp only [mF, CMBaseChange.m1, dd_scA_aI_mul, dd'_a]) (Φ := fun x => ((wt M k0 x : ℝ) : ℂ))
     (Complex.measurable_ofReal.comp (wt_cont M k0).measurable) M0 (bd_wt M k0) (by linarith) ((exp_abs_int pε).const_mul _)

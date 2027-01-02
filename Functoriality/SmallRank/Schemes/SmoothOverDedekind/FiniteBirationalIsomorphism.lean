@@ -642,7 +642,7 @@ theorem exists_constants_of_primes_dvd {M : ℕ} (hM : 0 < M) (h : ∀ y ∈ D.�
   have he : ((M ^ 2 * c.den : ℕ) : ℚ) * c = M ^ 2 * (c.num.natAbs : ℕ) := by
     rw [Nat.cast_natAbs, abs_of_pos (Rat.num_pos.2 hc0), ← Rat.mul_den_eq_num]; push_cast; ring
   obtain ⟨t, ht⟩ := den_dvd (fun y hy => (h y hy).1) (⟨uc, hc⟩ : D.Sim δ c)
-  refine ⟨M ^ 2 * c.den * (M * (j.n * j.m * M)), by have := c.den_pos; have := j.hm; have := j.hn; positivity,
+  refine ⟨M ^ 2 * c.den * (M * (j.n * j.m * M)), by have := j.hm; have := j.hn; positivity,
     fun p hp hd => hp.dvd_of_dvd_pow (n := 6) (hd.trans ⟨t * (j.n * j.m) ^ 5, ?_⟩),
     fun L hd => ⟨⟨M, M, M ^ 2 * c.den, c.num.natAbs, c, hM, fun y hy => (h y hy).2, fun y hy => (h y hy).1,
       ⟨uc, hc⟩, hc0, hc₂, he, (Dvd.intro _ rfl).trans hd, (Dvd.intro_left _ rfl).trans hd⟩⟩⟩

@@ -112,7 +112,7 @@ theorem laurentEntire : LaurentEntire := by
       rw [ofReal_div, ← mul_assoc, mul_div_cancel₀ _ this]
       push_cast; rw [exp_two_pi_mul_I, mul_one]
     rw [he]; simp only [this]
-  exact ⟨hd, hp, per_bdd hd.continuous (by have := Real.pi_pos; positivity) hp⟩
+  exact ⟨hd, hp, per_bdd hd.continuous (by positivity) hp⟩
 
 end LocalFactorsTheory
 end

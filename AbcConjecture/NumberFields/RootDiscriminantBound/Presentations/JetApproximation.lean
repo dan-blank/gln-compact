@@ -329,7 +329,6 @@ private lemma jetNorm_shift_error_le (m : ℕ) (s : Fin r → 𝓞 F) (ℓ Λ : 
       _ = Real.exp (3 * m * r + 3 * m * (ℓ * r)) := by rw [← Real.exp_add]; push_cast; ring_nf
       _ ≤ Real.exp (3 * m * r + 3 * m * Λ) := by
           gcongr
-  have hΛ : 0 ≤ Λ := le_trans (Nat.cast_nonneg r) hr
   calc ∑ ν ∈ R.support, house (R.coeff ν) * ∏ i, jetNorm ℓ (C ((s i : 𝓞 F) : F) + X i) ^ ν i
       ≤ ∑ _ν ∈ R.support, 1 / 2 * (2 * Real.exp ℓ) ^ (r * (3 * m)) := Finset.sum_le_sum hterm
     _ = R.support.card * (1 / 2 * (2 * Real.exp ℓ) ^ (r * (3 * m))) := by
@@ -504,7 +503,6 @@ theorem nearSectionOf : NearSectionOf := by
           _ ≤ 3 * m * Λ := by gcongr
       have hK := section_constant_le (F := F) (r := r) m hm
       have hE0 := Real.exp_pos (ℓ * ν.degree)
-      have hH0 := house_nonneg (Ψ.coeff ν)
       calc |((round (Algebra.trace ℚ F (Ψ.coeff ν)) : ℤ) : ℝ)| * Real.exp (ℓ * ν.degree)
           ≤ (finrank ℚ F * house (Ψ.coeff ν) + 1 / 2) * Real.exp (ℓ * ν.degree) :=
             mul_le_mul_of_nonneg_right (by linarith) hE0.le

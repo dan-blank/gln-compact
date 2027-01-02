@@ -71,7 +71,6 @@ theorem leviNorm_le_parabolicNorm (f : GA (r + r') E → ℂ) (g : GA (r + r') E
 
 theorem nP_lt_top (hf : IsParabolicAutomorphicFunction f) : nP f < ⊤ := by
   obtain ⟨C, hC⟩ := hf.1.2
-  have h0 : 0 ≤ C := (norm_nonneg _).trans (hC 1)
   have hm : MemLp ((boundedDeterminantSet₂ r E 1 ×ˢ boundedDeterminantSet₂ r' E 1).indicator fun _ : Levi r r' E => C) 2 ((vol r E).prod (vol r' E)) := by
     refine memLp_indicator_const _ (isClosed_boundedDeterminantSet₂.measurableSet.prod isClosed_boundedDeterminantSet₂.measurableSet) _ (Or.inr ?_)
     rw [Measure.prod_prod]; exact (ENNReal.mul_lt_top (vol_slab_lt_top 1) (vol_slab_lt_top 1)).ne

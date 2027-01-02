@@ -12,7 +12,6 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.PadicPer
 theorem quotient_derivation_lower_bound : quotientDerivationLowerBound := by
   intro p _ Cp _ _ _ _ _ G _ _ _ _ S hW L Y C0 hC0 γ δ hδ hγ
   have hp : (1 : ℝ) < (p : ℝ) := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  have hp0 : (0 : ℝ) < (p : ℝ) := by linarith
   obtain ⟨M, hM⟩ : ∃ M : ℕ, C0 * ((p : ℝ) ^ M)⁻¹ < δ := by
     rcases le_or_gt C0 0 with h | h
     · refine ⟨0, ?_⟩; simp only [pow_zero, inv_one, mul_one]; linarith
@@ -21,7 +20,6 @@ theorem quotient_derivation_lower_bound : quotientDerivationLowerBound := by
       rw [← inv_pow]
       calc C0 * ((p : ℝ)⁻¹) ^ M < C0 * (δ / C0) := mul_lt_mul_of_pos_left hM h
         _ = δ := by field_simp
-  have hPM : 0 < (p : ℝ) ^ (S.h * M) := pow_pos hp0 _
   refine ⟨δ / (2 * (p : ℝ) ^ (S.h * M)), by positivity, L.n0 + M, ?_⟩
   intro n hn F hF d hd hd0
   by_cases hF0 : F = 0

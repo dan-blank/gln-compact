@@ -65,7 +65,6 @@ theorem span_gam (h : IsBase A 𝔶) {S : D.K.Lev} (hs : sols O n S ≤ 𝔶) :
   haveI := charP_kap h
   set X := xRep h hs
   set W := Submodule.span (Kap 𝔶) (Set.range (X.comp (gam D).subtype)) with hW
-  have hone : (1 : MatrixVectorAlgebra n (Kap 𝔶)) ∈ W := Submodule.subset_span ⟨1, map_one _⟩
   have hm : W * W ≤ W := by
     rw [hW, Submodule.span_mul_span]
     refine Submodule.span_mono ?_

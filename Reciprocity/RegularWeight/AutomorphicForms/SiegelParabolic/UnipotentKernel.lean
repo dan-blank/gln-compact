@@ -554,9 +554,6 @@ theorem core (hG : GlobC) (hL : T1L) (Pk₁ : CochainPackage 𝒬t J (siegel L) 
     (hi : ∀ n X v, Pk₂.i n X (τD n X v) = τE n X (Pk₁.i n X v)) (n : ℕ) (X : ModuleCat.{0} A) (hX : Finite X)
     (hηX : ∀ a (v : X), η a • v = 0) (hη₂X : ∀ a (v : X), η₂ a • v = 0) (v : ((Pk₁.𝒟.F n).obj X).V) (g : GLa L Rank.r) :
     HEq (Pk₂.g n X (τD n X v) g) (Pk₁.g n X v (b (siegelSectionPoint sA _ g))) := by
-  have hg₁ : Classicality.HeckeValueSums.Good 𝒬t J := good 𝒬t J (by omega) hκ
-  have hκ₂ : ∀ n, Λ₂.κ n = 0 ∨ (l : A) ^ n ∈ J ^ Λ₂.κ n := by rw [hd.κ]; exact hκ
-  have hg₂ : Classicality.HeckeValueSums.Good 𝒬₂ J := good 𝒬₂ J hr hκ₂
   obtain ⟨C, hC⟩ := IntegralDuality.MinimalWeylRepresentative.exists_isMinimalLeviCosetReps Rank.r
   obtain ⟨x₀, hy0, hg1⟩ := IntegralDuality.CosetRepresentativeAction.g_rep Pk₁ n X hX hηX v
   obtain ⟨z₀, hz₀⟩ : ∃ z, z = b (siegelSectionPoint sA (hU l S Jt) g) := ⟨_, rfl⟩
@@ -977,7 +974,6 @@ theorem core (hUnr : UnitaryLift.Unr L) (hsh : ∃ S₀ : Finset (Pl L), (S₀ :
   have : NeZero l := ⟨(Fact.out : l.Prime).ne_zero⟩
   have : Finite a.X := a.fin
   have hfin : Finite (ModuleCat.of A a.X) := a.fin
-  have hη' : ∀ i (v : ModuleCat.of A a.X), η i • v = 0 := hη
   have hlX := IntegralDuality.PrimePowerQuotientFinite.red_l (X := a.X) (J ^ Λ.κ n) l hl
   have hKCl' := mem_KC_iff (S := S) 𝒢 P hA
   have hW : Finite (IntegralDuality.PrimePowerQuotientFinite.wRep l hlX ((IntegralDuality.LevelPartAtL.functorInducedAction (moduleReductionFunctor (J ^ Λ.κ n)) a).comp (jKOf (S := S) 𝒢 P hA))).V :=

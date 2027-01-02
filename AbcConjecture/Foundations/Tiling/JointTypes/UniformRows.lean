@@ -82,7 +82,6 @@ theorem exists_deficit [Nonempty ρ] (C : LiouvilleClass) (hs : s.Valid (Local I
   classical
   obtain ⟨K, hK⟩ := tilePart_deficit C hs
   set D := |K₀| + ∑ i, |s.β i| + 1 with hD
-  have hD0 : 0 ≤ D := by positivity
   refine ⟨1 + K * (D + 1), fun j L hj hL hlow => ?_⟩
   have hL0 : 0 < L := by linarith
   obtain ⟨n, τ, ht, hlog⟩ := exists_isTop (toIntegralFunctional C.F.toPFun (tilePlace E j L)) hs hj hL0 K

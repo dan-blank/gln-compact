@@ -145,7 +145,6 @@ open AdelicSymplecticBasics (Pl Fv)
 def eM (n m : ℕ) : Fin n → ℤ := fun i => if (i : ℕ) = 0 then m else 0
 theorem eM_anti (n m : ℕ) : Antitone (eM n m) := by
   intro i j hij
-  have : (i : ℕ) ≤ j := hij
   simp only [eM]; split_ifs <;> omega
 theorem schur_eM {n : ℕ} (hn : 2 ≤ n) (m : ℕ) (y : Fin n → ℂ) : schur (eM n m) y = hc y m := by
   have hl : lastZ (eM n m) = 0 := by
@@ -574,7 +573,6 @@ theorem iAs_near {y : Ov v → Fin n → ℂ} (h : ∀ w i, ‖y w i‖ ≤ resi
     simp only [sub_eq_add_neg] at this ⊢
     refine this.trans ?_
     have q0 : (1 : ℝ) ≤ 2 ^ (n * n) := one_le_pow₀ (by norm_num)
-    have q0' : (1 : ℝ) ≤ 2 ^ n := one_le_pow₀ (by norm_num)
     have A0 : 1 + (2 : ℝ) ^ (n * n) * ε ≤ 2 * 2 ^ (n * n) := by nlinarith
     have A1 : (2 : ℝ) ^ n * ε * (1 + 2 ^ (n * n) * ε) ≤ 2 ^ n * ε * (2 * 2 ^ (n * n)) :=
       mul_le_mul_of_nonneg_left A0 (by positivity)

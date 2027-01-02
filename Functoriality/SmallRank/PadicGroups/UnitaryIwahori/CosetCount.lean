@@ -149,7 +149,6 @@ theorem torusCharacter_unitaryEigenvalues (hs : ¬ Split v) (z : Fin n → ℂˣ
   have e2 : UnitaryLift.uEig z (ixE n (.inl (.inr i))) = (z i : ℂ)⁻¹ := by simp [UnitaryLift.uEig, UnitaryLift.symplecticEigenvalues]
   have p1 : ((ixE n (.inl (.inl i)) : Fin _) : ℕ) = i := rfl
   have p2 : ((ixE n (.inl (.inr i)) : Fin _) : ℕ) = 2 * n - i := rfl
-  have hi := i.2
   have w2 : (n : ℤ) - ((2 * n - (i : ℕ) : ℕ) : ℤ) = -((n : ℤ) - i) := by omega
   have hz : (z i : ℂ) ≠ 0 := (z i).ne_zero
   rw [e1, e2, p1, p2, w2, hμ]
@@ -261,11 +260,10 @@ theorem torusCharacter_mul_and_exists_coordinate (hs : ¬ Split v) (hn : 1 ≤ n
     exact ⟨mul_mem_Λ hs hn h h', comm_diag a1 b1, fun α hα => torusCharacter_mul (diagonalValuation_mul hs a1 b1) hα q_ne⟩
   · let f₀ : Fin (2 * n + 1) → ℤ := fun i => -2 * (i : ℕ)
     refine ⟨dT f₀, diagonalTorus_mem_of_strictAnti hs fun a b l => ?_, fun i => ?_⟩
-    · have := Fin.lt_def.1 l; simp only [f₀]; omega
+    · simp only [f₀]; omega
     let f : Fin (2 * n + 1) → ℤ := fun j => f₀ j + if j = i then 1 else 0
     refine ⟨dT f, diagonalTorus_mem_of_strictAnti hs fun a b l => ?_, ((UnitaryLift.residueCardAbove v : ℝ) : ℂ) ^ ((n : ℤ) - (i : ℕ)), zpow_ne_zero _ q_ne, fun α hα => ?_⟩
-    · have := Fin.lt_def.1 l
-      simp only [f, f₀]; split_ifs <;> omega
+    · simp only [f, f₀]; split_ifs <;> omega
     · simp only [chT, vl_dT_of_not_split hs, f]
       have ne : ∀ j, α j * ((UnitaryLift.residueCardAbove v : ℝ) : ℂ) ^ ((n : ℤ) - (j : ℕ)) ≠ 0 := fun j =>
         mul_ne_zero (hα j) (zpow_ne_zero _ q_ne)
@@ -307,7 +305,7 @@ theorem exists_isDiag_inv_mul_lowerUnipotent {l : LocalOddUnitary n v} (h1 : l �
   · rw [mz, z2 i j e, map_zero]
   · have r := SymplecticTransfer.mem_unipotentRadicalGL.1 (Subgroup.mem_subgroupOf.1 z3) a b (by
       show -UnitaryLift.UnitaryCasselmanShalika₂.pp a ≤ -UnitaryLift.UnitaryCasselmanShalika₂.pp b
-      rw [UnitaryLift.UnitaryCasselmanShalika₂.Pg.pp_eq_sub_ixE, UnitaryLift.UnitaryCasselmanShalika₂.Pg.pp_eq_sub_ixE]; have := Fin.le_def.1 l'; omega)
+      rw [UnitaryLift.UnitaryCasselmanShalika₂.Pg.pp_eq_sub_ixE, UnitaryLift.UnitaryCasselmanShalika₂.Pg.pp_eq_sub_ixE]; omega)
     have e2 : mat (UnitaryLift.UnitaryCasselmanShalika₂.T.LocalOddUnitaryEquivAtPlace hs hc (z'⁻¹ * l)) a b = evO (chosenPlaceAbove₂ v) (mat (z'⁻¹ * l) a b) := by
       rw [UnitaryLift.UnitaryCasselmanShalika₂.T.matrix_nonsplitUnitaryEquiv]; rfl
     rw [← e2, map_mul, map_inv, e']
@@ -436,7 +434,6 @@ theorem Dp_fg (hs : ¬ Split v) (g : ℕ) : IsDominantDiagonal₃ g (nG (dT (v :
   rw [inv_pow, ← zpow_natCast, ← _root_.zpow_neg, ← zpow_add₀ q0]
   refine zpow_le_zpow_right₀ q_gt.le ?_
   have i1 := Fin.lt_def.1 l
-  have i2 := Fin.lt_def.1 l2
   simp only [fg] at h1 h2 ⊢
   nlinarith
 theorem cong_ex (hs : ¬ Split v) {S : Set (LocalOddUnitary n v)} (hS : S ∈ 𝓝 (1 : LocalOddUnitary n v)) :

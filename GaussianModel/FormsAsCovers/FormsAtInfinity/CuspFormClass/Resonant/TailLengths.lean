@@ -173,8 +173,7 @@ theorem eventually_isSharpPolarisation [Grand.Limit.Divisors P] [NeZero n] {L : 
   subst eq
   rw [show Norm.translate γ.1 (rightAt g x) = rightAt (g * γ) x by change rightAt γ _ = _; simp [Polar.rightAt_eq, Polar.move_move]]
   generalize g * γ = δ at g₁ g₂ le
-  have := pos δ; have := s.pos; have L2 := s.two; have l0 : 0 < l := by linarith
-  replace words := words j δ l x l1 nat
+  have := pos δ; have := s.pos; have L2 := s.two; replace words := words j δ l x l1 nat
   rw [right_apply, ← detAt_right g, ← yAt_right g] at words
   replace words := words.mono le_rfl (show _ ≤ C * (ht δ * (t ^ e * (θ ^ j / l ^ ρ))) by grw [s.small])
   have weighs : Weighs l x d _ _ := ⟨words.mono le_rfl (le_mul_of_one_le_left (by positivity) l1), words.mono (fun _ => And.left) le_rfl⟩

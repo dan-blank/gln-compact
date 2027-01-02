@@ -150,7 +150,6 @@ theorem Ctx.decay (P : Ctx ψ m) (hσ : IsCusp m σ) (hα : α ∈ UnitaryTestFu
   refine le_of_tendsto (h.lim ci ac as wc w0 hw h1 h2 g).norm (Eventually.of_forall fun k => ?_)
   have cc := ci.1 (h1 k)
   have a : Aut (φ k) := ⟨cc.1, cc.2.1⟩
-  have n0 := (ENNReal.toReal_nonneg (a := eLpNorm (φ k) 2 (m.μ.restrict m.D)))
   refine (hC (φ k) _ (by positivity) a (hl2 _ a cc.2.2.1) cc.2.2.2 g t ht).trans ?_
   refine mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le
   exact mul_le_mul (le_abs_self _) (mul_le_mul_of_nonneg_left (h.nrm ci (h1 k) (hb k)) C20)

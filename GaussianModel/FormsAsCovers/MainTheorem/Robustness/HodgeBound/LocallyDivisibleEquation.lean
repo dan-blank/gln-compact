@@ -71,7 +71,6 @@ theorem sum_ranks_le_of {m : NNReal} (J : Finset ℤ) (M : 𝔸.Mod R)
       have a : (4 * (j / 4 : ℤ) : ℝ) ≤ j := mod_cast (by omega)
       have b : (j : ℝ) ≤ 4 * (j / 4 : ℤ) + 3 := mod_cast (by omega)
       rw [abs_le]; constructor <;> nlinarith [pi_pos]
-  have z : 0 ≤ ∑ k ∈ range (factors r), ∑ n ∈ range (reach r + 1), (m : ℝ) := sum_nonneg fun _ _ => sum_nonneg fun _ _ => m.coe_nonneg
   rw [← ENNReal.ofReal_le_ofReal_iff (by positivity), ENNReal.ofReal_sum_of_nonneg fun _ _ => rankAt_nonneg .., ENNReal.ofReal_mul (by positivity),
     ENNReal.ofReal_natCast, ENNReal.ofReal_sum_of_nonneg fun _ _ => sum_nonneg fun _ _ => m.coe_nonneg]
   refine (sum_le_sum fun j _ => each j).trans ?_

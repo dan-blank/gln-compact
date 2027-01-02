@@ -52,7 +52,6 @@ theorem exists_adjacent_positions_of_monotone_enumeration (Φ : C.Frm) {A B₁ :
   have hq1 : (q : ℕ) = (p : ℕ) + 1 := by
     by_contra hne
     have hlt : (p : ℕ) + 1 < q := by
-      have := Fin.lt_def.1 hpq
       omega
     let r : Fin (n + 2) := ⟨(p : ℕ) + 1, by omega⟩
     have h1 : Φ.lex (e₂ p).1 (e₂ r).1 := m₂ p r (Fin.lt_def.2 (by simp [r]))

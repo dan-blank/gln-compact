@@ -21,7 +21,6 @@ lemma addCyclotomicSummand_level (X : GalRep K n) {C C' c ν ν' : ℝ} {N : ℕ
   have hlog1 : 1 ≤ Real.log N := by
     rw [Real.le_log_iff_exp_le hNpos]
     have := Real.exp_one_lt_d9
-    have h3 : (2.7182818286 : ℝ) ≤ 3 := by norm_num
     linarith
   have hlog0 : 0 ≤ Real.log N := by linarith
   have hC'0 : 0 ≤ C' := by linarith

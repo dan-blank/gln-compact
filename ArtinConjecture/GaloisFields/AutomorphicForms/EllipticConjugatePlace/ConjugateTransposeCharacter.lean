@@ -40,8 +40,6 @@ theorem residueCard_eq : SymplecticTransfer.qv w' = SymplecticTransfer.qv w := b
     rw [← SymplecticTransfer.norm_lt_one_iff, cl_symm_norm cl hI, SymplecticTransfer.norm_unif]; exact inv_lt_one_of_one_lt₀ (SymplecticTransfer.one_lt_residueCard₇ w)
   rw [cl_norm cl hI, SymplecticTransfer.norm_unif] at a1
   rw [cl_symm_norm cl hI, SymplecticTransfer.norm_unif] at a2
-  have h1 := SymplecticTransfer.residueCard_pos₃ w
-  have h2 := SymplecticTransfer.residueCard_pos₃ w'
   exact inv_inj.1 (le_antisymm a1 a2)
 
 theorem unif_symm {ϖ : (w.adicCompletion K)ˣ} (hϖ : RamanujanSelberg.Unif w ϖ) :

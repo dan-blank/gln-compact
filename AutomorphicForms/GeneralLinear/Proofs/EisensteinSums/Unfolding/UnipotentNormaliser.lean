@@ -172,7 +172,7 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysi
     induction t with
     | zero =>
       intro j a hj hz
-      have : a = 1 := (((hm (Ad k) i).z0 a).2.2.2.1).1 ⟨hz.1, fun r s _ hne => hz.2 r s (by have := s.2; omega) hne⟩
+      have : a = 1 := (((hm (Ad k) i).z0 a).2.2.2.1).1 ⟨hz.1, fun r s _ hne => hz.2 r s (by omega) hne⟩
       rw [this, cornerBlockEmbed_one]; exact sh_one
     | succ t ih =>
       intro j a hj hz
@@ -186,7 +186,7 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysi
     induction t with
     | zero =>
       intro j d hj hz
-      have : d = 1 := (((hm (Ad k) l).z0 d).2.2.2.1).1 ⟨hz.1, fun r s _ hne => hz.2 r s (by have := s.2; omega) hne⟩
+      have : d = 1 := (((hm (Ad k) l).z0 d).2.2.2.1).1 ⟨hz.1, fun r s _ hne => hz.2 r s (by omega) hne⟩
       rw [this, map_one]; exact sh_one
     | succ t ih =>
       intro j d hj hz

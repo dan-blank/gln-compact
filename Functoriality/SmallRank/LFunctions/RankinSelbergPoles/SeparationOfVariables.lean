@@ -508,8 +508,7 @@ theorem eps_eq (m : ℕ) : eps m = eG ℂ m := RootExchange₂.toGL_eq' rfl
 theorem aT_val {N : ℕ} (h : 1 ≤ N) (t : ℂˣ) (i j : Fin N) (e : i ≠ j) : (aT h t).val i j = 0 := by
   rw [aT, LocalHarmonicAnalysis.MirabolicRankinSelberg.emb_val, LocalHarmonicAnalysis.MirabolicRankinSelberg.upperLeftEmbedMatrix_apply]
   split_ifs with c
-  · have := c.1; have := c.2
-    exact absurd (Fin.ext (by omega)) e
+  · exact absurd (Fin.ext (by omega)) e
   · simp [one_apply, e]
 theorem epsP : AlternatingSignMatrixProperties := fun m => by
   rw [eps_eq]
@@ -563,7 +562,6 @@ theorem aT_cont {N : ℕ} (h : 1 ≤ N) : Continuous (aT h) := by
   have c : Continuous fun g : Matrix (Fin 1) (Fin 1) ℂ => LocalHarmonicAnalysis.MirabolicRankinSelberg.upperLeftEmbedMatrix N g := by unfold LocalHarmonicAnalysis.MirabolicRankinSelberg.upperLeftEmbedMatrix; fun_prop
   exact gl_emb.continuous_iff.2 (c.comp (Units.continuous_val.comp sc_cont))
 theorem aT_nrm {N : ℕ} (h : 1 ≤ N) (t : ℂˣ) : ‖(aT h t).val‖ ≤ 1 + ‖t.val‖ := by
-  have h0 := norm_nonneg t.val
   have e : (aT h t).val = diagonal fun i => (aT h t).val i i := Matrix.ext fun i j => by
     by_cases c : i = j
     · subst c; simp
@@ -586,7 +584,6 @@ theorem DD_aT_formula (v : CP K) (h : 1 ≤ n) (t : ℂˣ) : DD (K := K) v (aT h
   rw [ai] at x2
   set a := ‖t.val‖
   have hi : a * a⁻¹ = 1 := mul_inv_cancel₀ a0.ne'
-  have i0 : 0 < a⁻¹ := inv_pos.2 a0
   have s1 : (1 + ‖(aT h t)⁻¹.val‖) * (1 + ‖(aT h t).val‖) ≤ (2 + a⁻¹) * (2 + a) :=
     mul_le_mul (by linarith) (by linarith) (by positivity) (by positivity)
   refine s1.trans ?_
@@ -622,7 +619,6 @@ theorem cuspidalTorusAveraging₂ : CuspidalTorusAveraging := fun K _ _ _ n h π
   rw [norm_mul, norm_norm, norm_pow, Real.norm_of_nonneg (by linarith)]
   have b := DD_aT_formula (K := K) v h t
   rw [l1] at b
-  have i0 : 0 < (LC t)⁻¹ := inv_pos.2 l0
   have m : DD (K := K) v (aT h t) ≤ 16 * max (LC t) (LC t)⁻¹ := by
     have := le_max_left (LC t) (LC t)⁻¹
     have := le_max_right (LC t) (LC t)⁻¹
@@ -867,7 +863,6 @@ theorem divide {L : ℝ} {H g : ℂ → ℂ} {x : ℂ} (k : ℕ) (hx : x ∈ U (
     rcases le_or_gt |s.im| T with h3 | h3
     · have := hM s ⟨⟨h1, h2⟩, abs_le.1 h3⟩
       have hm := le_abs_self M
-      have : ‖G s‖ ≤ |M| := by linarith
       nlinarith [abs_nonneg M]
     · have him : 1 ≤ |(s - x).im| := by
         have := abs_add_le (s - x).im x.im
@@ -1429,7 +1424,7 @@ theorem firstTorus_conj_unipotentOfCoordinates (t : ℂˣ) (y : AboveDiagonalInd
   ext a b
   rw [diagonal_mul, mul_diagonal]
   by_cases hab : a < b
-  · have hb : b.val ≠ 0 := by have := Fin.lt_def.1 hab; omega
+  · have hb : b.val ≠ 0 := by omega
     simp only [sU, hab, dif_pos, hb, if_false, mul_one, cT]
     by_cases ha : a.val = 0 <;> simp [ha]
   · simp [sU, hab]

@@ -116,7 +116,6 @@ theorem pompeiu_zero (h : Bump A a) : ∫ t, t⁻¹ * wirtingerDeriv₂ I a t = 
     have w (t : ℂ) : wirtingerDeriv₂ I (k ε) t = 2 * ε ^ 2 / (ε ^ 2 + t * conj t) ^ 2 := by
       have j := conjCLE.hasFDerivAt (x := t)
       have : fderiv ℝ (k ε) t = _ := (j.mul ((hasDerivAt_inv (z t)).comp_hasFDerivAt t (((hasFDerivAt_id t).mul j).const_add _))).fderiv
-      have z := z t
       simp [wirtingerDeriv₂, this]; field_simp; ring_nf; simp; ring
     rw [h.parts s, neg_inj, ← smul_right_inj (inv_pos.2 (pow_pos p 2)).ne']
     refine Eq.trans (by simp) ((Measure.integral_comp_smul volume (fun t => wirtingerDeriv₂ I (k ε) t * a t) ε).symm.trans ?_)

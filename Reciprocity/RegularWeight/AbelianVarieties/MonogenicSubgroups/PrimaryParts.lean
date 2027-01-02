@@ -645,7 +645,6 @@ theorem mono_le (K : LocalIsogenyCalculus) (hF : FrCalc) (hG : KernelsOnGeometri
     (fun a h => ⟨(hδ a h).choose_spec.choose⟩) hδ
   obtain ⟨-, h0', hr', -⟩ := hC _ _ L g Ω 𝒪 T E w hl v t X' c' C' δ' hv ht
     (fun a h => ⟨(hδ' a h).choose_spec.choose⟩) hδ'
-  have hj := hU.le
   have low : ∀ a, a ≤ j → v (algebraMap T 𝒪 (δ a)) ≤ v (algebraMap T 𝒪 (δ' a)) := by
     intro a
     induction a with

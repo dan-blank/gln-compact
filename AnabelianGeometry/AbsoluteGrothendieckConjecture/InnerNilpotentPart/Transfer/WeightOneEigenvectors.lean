@@ -68,7 +68,6 @@ theorem orthogonalWeightOneEigenvectors_of_traceFromLevel (hBAS : BasicPropertie
   set y := ‖((M.relIndex V0 : ℕ) : ℂ_[p])‖
   have hy : 0 ≤ y := norm_nonneg _
   have hP0 : 0 ≤ P := by linarith
-  have hC00 : 0 ≤ C0 := by linarith
   have b1 : y * P ^ 6 ≤ 1 := (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hP1 (by norm_num)) hy).trans hn1
   have b2 : y * P ^ 4 ≤ 1 := (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hP1 (by norm_num)) hy).trans hn1
   have c1 : 0 ≤ C0 ^ 3 * C' * C := by positivity

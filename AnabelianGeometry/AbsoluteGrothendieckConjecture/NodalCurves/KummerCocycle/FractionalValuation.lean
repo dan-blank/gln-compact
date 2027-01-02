@@ -70,7 +70,6 @@ theorem exists_valuation_pow_eq_uniformiser (hP : ProP p F) (π : GaM M →* F) 
     rwa [map_pow] at this
   have hma : m < a := by
     by_contra hle
-    have hle := not_lt.mp hle
     apply hγN
     have : p ^ m = p ^ a * p ^ (m - a) := by rw [← pow_add]; congr 1; omega
     rw [this, pow_mul]

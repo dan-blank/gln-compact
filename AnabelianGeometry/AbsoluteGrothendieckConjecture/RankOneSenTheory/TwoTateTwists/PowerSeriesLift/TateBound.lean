@@ -13,8 +13,6 @@ variable {p : ℕ} [hp : Fact p.Prime]
 theorem padicInertia_smul_inv (σ : padicInertiaSubgroup p) (o : ℂ_[p]) : σ • o⁻¹ = (σ • o)⁻¹ := by
   by_cases h : o = 0
   · subst h; simp [AbsoluteGrothendieck.SenDataFromTilt.KummerCocycleData.padicInertiaSubgroup_smul_zero]
-  have h1 : σ • o ≠ 0 := by
-    intro h2; apply h; rw [← norm_eq_zero, ← AbsoluteGrothendieck.MultivariableSenOperator.TA.norm_inertia_smul σ o, h2, norm_zero]
   have h3 : σ • o⁻¹ * σ • o = 1 := by
     rw [← AbsoluteGrothendieck.MultivariableSenOperator.TA.inertia_smul_mul₂, inv_mul_cancel₀ h, AbsoluteGrothendieck.SenDataFromTilt.KummerCocycleData.padicInertiaSubgroup_smul_one]
   exact eq_inv_of_mul_eq_one_left h3
@@ -38,7 +36,6 @@ theorem tate_bound_cyclotomic_twist_of_ne_zero (hp3 : 3 ≤ p) {w : ℤ} (hw : w
       have := hε 1 U.one_mem (by unfold isOneModPow; simp [inertiaCyclotomicCharVal])
       have hε0 : 0 ≤ ε := (norm_nonneg _).trans this
       exact mul_nonneg (Real.rpow_nonneg (by positivity) _) hε0
-    have hon : 0 < ‖o‖ := norm_pos_iff.mpr ho
     have key := hcT ν o⁻¹ (ε / ‖o‖ ^ 2) (fun σ hσ hχ => ?_)
     · rw [norm_inv] at key
       have : ‖o‖ = ‖o‖ ^ 2 * ‖o‖⁻¹ := by field_simp

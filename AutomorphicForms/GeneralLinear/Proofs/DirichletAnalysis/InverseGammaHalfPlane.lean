@@ -22,7 +22,6 @@ theorem gam_norm (w : ℂ) : ‖Gamma w‖ = π ^ w.re * ‖Gammaℝ (2 * w)‖ 
   have hG : Gammaℝ (2 * w) = ((π : ℂ) ^ w)⁻¹ * Gamma w := by
     simp only [Gammaℝ]
     rw [show -(2 * w) / 2 = -w by ring, show 2 * w / 2 = w by ring, cpow_neg]
-  have hp : 0 < π ^ w.re := Real.rpow_pos_of_pos Real.pi_pos _
   rw [hG, norm_mul, norm_inv, norm_cpow_eq_rpow_re_of_pos Real.pi_pos]
   field_simp
 
@@ -42,13 +41,11 @@ theorem left (C0 : ℝ) (h : ∀ s : ℂ, 1 ≤ s.re → ‖Gammaℝ s‖ ≤ Re
     have e : Gamma w = π / sin (π * z) / Gamma z := by rw [← hrefl]; field_simp
     rw [e]; field_simp
   have hz0 := abs_re_le_norm z
-  have hA : 0 ≤ max C0 0 := le_max_right _ _
   have hx : 0 ≤ ‖z‖ := norm_nonneg z
   have b1 : ‖Gammaℝ (2 * w)‖ ≤ Real.exp (max C0 0 * (9 * (1 + ‖z‖) ^ 2)) := by
     have hre : (2 * w).re = 2 - 2 * z.re := by simp [hwdef]; ring
     refine (h _ (by rw [hre]; linarith)).trans (Real.exp_le_exp.mpr ?_)
     rw [hre]
-    have q0 : 0 ≤ (1 + (2 - 2 * z.re)) := by linarith
     have q1 : (1 + (2 - 2 * z.re)) ^ 2 ≤ 9 * (1 + ‖z‖) ^ 2 := by
       have : 1 + (2 - 2 * z.re) ≤ 3 * (1 + ‖z‖) := by linarith [neg_abs_le z.re]
       nlinarith
@@ -60,7 +57,6 @@ theorem left (C0 : ℝ) (h : ∀ s : ℂ, 1 ≤ s.re → ‖Gammaℝ s‖ ≤ Re
     refine Real.exp_le_exp.mpr ?_
     have l1 : Real.log π ≤ 3 := by
       have := Real.log_le_sub_one_of_pos Real.pi_pos; linarith [Real.pi_lt_four]
-    have l0 : 0 ≤ w.re := by rw [hwre]; linarith
     have l2 : w.re ≤ 1 + ‖z‖ := by rw [hwre]; linarith [neg_abs_le z.re]
     nlinarith [Real.log_nonneg (by linarith [Real.pi_gt_three] : (1:ℝ) ≤ π)]
   have b3 : ‖sin (π * z)‖ ≤ Real.exp (π * ‖z‖) := by
@@ -78,7 +74,6 @@ theorem left (C0 : ℝ) (h : ∀ s : ℂ, 1 ≤ s.re → ‖Gammaℝ s‖ ≤ Re
     _ ≤ _ := by
         refine Real.exp_le_exp.mpr ?_
         have u1 : 1 + ‖z‖ ≤ (1 + ‖z‖) ^ 2 := by nlinarith
-        have u2 : ‖z‖ ≤ (1 + ‖z‖) ^ 2 := by nlinarith
         nlinarith [Real.pi_pos]
 
 end GeneralLinearForms.Proofs₂.InverseGammaBound₂

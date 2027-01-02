@@ -17,8 +17,6 @@ theorem avg_proj {W Q : Type} [AddCommGroup W] [Module ℂ W] [Group Q] [Finite 
   have h2 : ∀ v ∈ V, P0 v = v := fun v hv => by
     have := Submodule.projectionOnto_apply_left hV' (⟨v, hv⟩ : V)
     exact congrArg Subtype.val this
-  have hA : ∀ (q : Q) (x : W), A q⁻¹ (A q x) = x := fun q x => by
-    rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
   have hA' : ∀ (q : Q) (x : W), A q (A q⁻¹ x) = x := fun q x => by
     rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
   let c : ℂ := (Fintype.card Q : ℂ)⁻¹

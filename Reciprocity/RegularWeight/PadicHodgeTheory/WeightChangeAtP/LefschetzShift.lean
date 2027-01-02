@@ -1121,22 +1121,6 @@ theorem flag_perm (lam : Fin n → K) (hlam : Function.Injective lam) (M : Matri
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, h0, mul_zero, add_zero, Pi.single_eq_same] at this
     rw [hzero _ u hu x h2] at this
     exact zero_ne_one this
-  have huniq : ∀ (k : Fin n) x y, Pi.single x (1 : K) ∈ V (k.val + 1) → Pi.single x (1 : K) ∉ V k.val →
-      Pi.single y (1 : K) ∈ V (k.val + 1) → Pi.single y (1 : K) ∉ V k.val → x = y := by
-    intro k x y hx1 hx2 hy1 hy2
-    by_contra hxy
-    obtain ⟨u, hu, a, ha, e⟩ := hdec k x hx1 hx2
-    obtain ⟨u', hu', a', ha', e'⟩ := hdec k y hy1 hy2
-    have hw : a' • u - a • u' ∈ V k.val := Submodule.sub_mem _ (Submodule.smul_mem _ _ hu) (Submodule.smul_mem _ _ hu')
-    apply hx2
-    refine hpr _ _ hw x ?_
-    have e1 := congrFun e x
-    have e2 := congrFun e' x
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.single_eq_same] at e1
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.single_eq_of_ne hxy] at e2
-    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-    have : a' * u x - a * u' x = a' := by linear_combination a' * e1 - a * e2
-    rw [this]; exact ha'
   choose s0 hs0 hs0' using hnew
   have hinj : Function.Injective s0 := by
     suffices h : ∀ i j : Fin n, i < j → s0 i ≠ s0 j by
@@ -2035,7 +2019,6 @@ theorem res_case (ψ : Γ p → ℂ_[p]) (Cm : Γ p → Matrix (Fin m) (Fin m) �
   set c := eC g₀ ^ ((e₂ : ℤ) - e₁) * ψ g₀ with hc
   have hc0 : c ≠ 0 := mul_ne_zero (zpow_ne_zero _ (cyclotomicCharacter_padicComplex_ne_zero g₀)) hψ0
   obtain ⟨N, hN3, hN⟩ := exists_N c hc0
-  obtain ⟨ht, hT, hgap⟩ := norm_prime_pow_zpow_neg_and_gap (p := p) w hw N hN3
   set z : ℂ_[p] := (p : ℂ_[p]) ^ N
   have hz : z ≠ 0 := pow_ne_zero _ (by rw [← norm_ne_zero_iff, SemistableCompatibility.PadicNormRootCount.norm_prime_padicComplex₁₆]; have := p_pos (p := p); positivity)
   set f := substScaleLeftMul (eC g₀) (R g₀) (genericResultantPolynomial ℂ_[p] m e₁ e₂)

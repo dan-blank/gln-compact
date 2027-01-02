@@ -31,7 +31,6 @@ private lemma X_pow_mem {ι : Type} {K : Type} [Field K] (v : Var fun _ : ι => 
   rw [Finset.mem_singleton] at hs'
   subst hs'
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-  have hp : (0 : ℝ) < (p : ℝ) := Nat.cast_pos.2 (Fact.out : p.Prime).pos
   change (Finsupp.weight fun w : Var (fun _ : ι => m + 1) => (1 : ι → ℝ) w.1.1 * dv p w)
     (Finsupp.single v a) ≤ _
   erw [Finsupp.weight_apply, Finsupp.sum_single_index (by simp)]
@@ -318,7 +317,7 @@ theorem tensorSectionOf_holds : TensorSectionOf := by
         Fin.val_castAdd, Fin.val_natAdd] at h
     · have hij : i ≠ j := fun hij => by subst hij; exact lt_irrefl _ h
       simp [M, hij]
-    · exact absurd h (by have := i.isLt; omega)
+    · exact absurd h (by omega)
     · simp [M]
     · simp [M, hcj0 j i (by rw [Fin.lt_def]; omega)]
   have htri := triangular_sum hTri (T.map (algebraMap Ω Ω')) I M

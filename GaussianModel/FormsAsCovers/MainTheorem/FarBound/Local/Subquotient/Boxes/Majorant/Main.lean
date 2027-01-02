@@ -103,7 +103,6 @@ theorem eventually_bounds (two : fdeg n = 2) (K : Complexify (base n) 1) : ∀�
   obtain ⟨D, D0, act⟩ := Test.gauge_act_le (E := ℝ) g⁻¹ o
   have a := (g⁻¹ • Chain.origin (base n)).gauge_nonneg o; have b := (g⁻¹ • (Chain.origin (base n)).mirror).gauge_nonneg o
   refine ⟨_, add_nonneg (add_nonneg D0.le a) (mul_nonneg A0.le b), fun c m m0 h f => ?_⟩
-  have := f.gauge_nonneg o
   grw [Chain.smul_G, abs_sub, abs_sub, abs_mul, abs_mul, h _, h _, h _, act, ← Test.mirror_apply_zero, ← norm_eq_abs, ← norm_eq_abs, f.norm_le_gauge o, f.mirror.norm_le_gauge 0, mirror,
     f.gauge_mono big]
   exact le_of_eq (by ring)

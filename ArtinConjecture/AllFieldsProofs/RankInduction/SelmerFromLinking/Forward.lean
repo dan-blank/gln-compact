@@ -45,9 +45,6 @@ theorem selmer_fwd (h : IsBase A 𝔶) [𝔶.IsPrime] (C : Cut n) (X : Finset D.
     h₀ (Ideal.mem_sup_left (Ideal.mem_sup_right (Ideal.subset_span e)))
   have ht𝔶 : ∀ j, (uS O D.K n).t j ∈ 𝔶 := fun j => hcore _ (Cond.Eqn.zero j (Set.mem_univ _))
   have hw𝔶 : (uS O D.K n).w ∈ 𝔶 := hcore _ Cond.Eqn.w
-  have hker : ∀ r, toKap 𝔶 r = 0 → r ∈ 𝔶 := fun r e => by
-    rw [ArtinAllFieldsProofs.BlockJoinCoordinates.toKap_eq] at e
-    exact Ideal.Quotient.eq_zero_iff_mem.1 ((IsFractionRing.injective B₀ (Kap 𝔶)) (e.trans (map_zero _).symm))
   have hP0n : ∀ j, (xk 𝔶).t j = 0 := fun j => by
     show toKap 𝔶 ((uS O D.K n).t j) = 0
     rw [ArtinAllFieldsProofs.BlockJoinCoordinates.toKap_eq, Ideal.Quotient.eq_zero_iff_mem.2 (ht𝔶 j), map_zero]

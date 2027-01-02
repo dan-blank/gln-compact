@@ -105,7 +105,6 @@ theorem Presents.exists_conj {X Y : L.Sub (Unit ⊕ Unit)} {a : Auto L} (h : Pre
     grw [cost_complexity_le_add_dist _ ((b⁻¹ • Q).comap .fst ⊓ part n V'), cost_subadditive_inf _ (part n V'), cost_complexity_comap_le, cost_sizeBound_eq_zero_of_neutral (Auto.smul_mem (Auto.inv_mem nb) nQ), zero_add]
     gcongr; grw [part, part, ← inf_assoc, ← comap_inf, dist_inf_inf, dist_comap_le, dist_self, dist_comm, dist_of_le inf_le_left, excess_eq_rank_sub_rank_inf₂, add_zero]
   have zQ : 0 < rk Q := by linarith
-  have := mul_nonneg δ₀ zQ.le
   refine ⟨τ, le_of_mul_le_mul_left ?_ zQ, le_of_mul_le_mul_left ?_ zQ⟩
   · linarith [cost_sizeBound_part_mul_mul_le_two_mul (Auto.inv_mem nu) (Auto.inv_mem nb) nQ n, mul_le_mul_of_nonneg_left half s₀, mul_nonneg s₀ zQ.le]
   · have t := t oT (f oR).1

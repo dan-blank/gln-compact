@@ -143,17 +143,12 @@ theorem power_size_le_add_six_mul {a t s M L n k : ℕ} (hL : 1 ≤ L) (ha : a �
   have h1 : a * (L + 2) ≤ M * (L + 2) := Nat.mul_le_mul_right _ ha
   have h2 : a * k ≤ M * (n * (L + 1)) := Nat.mul_le_mul ha hk2
   have h5 : M * 1 ≤ M * L := Nat.mul_le_mul_left _ hL
-  have h3 : M * (L + 2) ≤ 3 * (M * L) := by nlinarith
-  have h4 : M * (n * (L + 1)) ≤ 2 * (n * (M * L)) := by
-    have := mul_mul_succ_le_two_mul_mul_mul (n := n) (M := M) hL; nlinarith
   nlinarith
 
 theorem product_size_le_six_mul {c s M L n k kA S : ℕ} (hS : S ≤ c * (s + 6 * (n + 1) * (M * L)))
     (hkA : kA ≤ 2 * (n * (M * L))) (hk : k ≤ 2 * (n * (M * L))) :
     s + kA + S + k ≤ 6 * (c + 1) * (n + 1) * (s + M * L) := by
   have := Nat.zero_le (c * n * s)
-  have := Nat.zero_le (c * n * (M * L))
-  have := Nat.zero_le (c * (M * L))
   have := Nat.zero_le (n * s)
   have := Nat.zero_le (c * s)
   nlinarith

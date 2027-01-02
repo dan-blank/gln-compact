@@ -13,7 +13,6 @@ theorem root_monic (hT : IsTiltOf O sh θ) (hl : ‖(l : K)‖ = (l : ℝ)⁻¹)
   set M := ∑ i ∈ Finset.range (p.natDegree + 1), ‖sh (p.coeff i)‖ + 1 with hMdef
   have hs0 : 0 ≤ ∑ i ∈ Finset.range (p.natDegree + 1), ‖sh (p.coeff i)‖ :=
     Finset.sum_nonneg fun i _ => norm_nonneg _
-  have hM1 : 1 ≤ M := by linarith
   have hMi : ∀ i, ‖sh (p.coeff i)‖ ≤ M := fun i => by
     by_cases hi : i ≤ p.natDegree
     · have := Finset.single_le_sum (f := fun j => ‖sh (p.coeff j)‖) (fun j _ => norm_nonneg _)

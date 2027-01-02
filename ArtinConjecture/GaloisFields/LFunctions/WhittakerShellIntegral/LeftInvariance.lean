@@ -152,17 +152,15 @@ theorem dec3 (r r' : Fin m → x.K) : uR (n := m + 1) r * uR (n := m + 1) r' = u
 
 def wv (v : UnipotentIndex (m + 1) → x.K) : UnipotentIndex (m + 1) → x.K := fun p =>
   if h : p.1.2.val + 1 = m + 1 then 0 else
-    v ⟨(⟨p.1.1.val + 1, by have := p.1.1.isLt; have := Fin.lt_def.1 p.2; omega⟩,
-      ⟨p.1.2.val + 1, by have := p.1.2.isLt; omega⟩), by
-        rw [Fin.lt_def]; have := Fin.lt_def.1 p.2; simp only; omega⟩
+    v ⟨(⟨p.1.1.val + 1, by omega⟩,
+      ⟨p.1.2.val + 1, by omega⟩), by
+        rw [Fin.lt_def]; simp only; omega⟩
 
 theorem wv_eq_zero_of_last_column (v : UnipotentIndex (m + 1) → x.K) (p : UnipotentIndex (m + 1)) (h : p.1.2.val + 1 = m + 1) : wv v p = 0 := by
   unfold wv; exact dif_pos h
 
 theorem sh_wv_eq_vE (v : UnipotentIndex (m + 1) → x.K) : ArtinGaloisProofs.UnipotentIntegralSwap.sh (wv v) = vE v := by
   funext p
-  have h12 := Fin.lt_def.1 p.2
-  have h2 := p.1.2.isLt
   simp only [ArtinGaloisProofs.UnipotentIntegralSwap.sh, wv, vE]
   split_ifs with h1 h3
   · exfalso; simp at h3; omega

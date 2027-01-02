@@ -72,7 +72,7 @@ theorem Rounds.cut (k : Rounds W M X η) (q : IsQuot y M M') (l : ∀ c ∈ W', 
     have h₂ := rank_sylvester (f ⟨c, b⟩) (p.app c); have h₃ := rank_sylvester (M.act (c - y.g) c y.x) (f ⟨c, b⟩)
     have h₄ := near ⟨_, a⟩; have h₅ := near ⟨_, b⟩; have h₆ := reg _ a; have h₇ := reg _ b
     have h₈ := (congrArg rank e).trans_le (rank_comp_le_right ..); have h₉ := (rank_epi_comp (q.app c) g).symm.trans (congrArg rank eq)
-    have := rank_le_src (f ⟨c, b⟩); have := rank_le_tgt (f ⟨c, b⟩); have := rank_le_src (f ⟨_, a⟩); have := rank_le_tgt (f ⟨_, a⟩); have := rank_le_tgt g
+    have := rank_le_tgt (f ⟨c, b⟩); have := rank_le_src (f ⟨_, a⟩); have := rank_le_tgt (f ⟨_, a⟩); have := rank_le_tgt g
     have := Frame.irreg_nonneg (Finer.cut y X) c
     refine ⟨g, eq, ?_, ?_⟩ <;> simp only [isoError_eq, irreg, row_cut] at * <;> linarith [(cut c).2]
   choose g eq near using key

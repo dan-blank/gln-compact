@@ -660,11 +660,7 @@ theorem mid_jump {l : ℕ} (hl : l ≠ 0) (hd : DegOne u l) {τ : Ixh → Fin 3}
         by_cases hci : c.val < i
         · have : ¬ (b.val < i ∧ i ≤ c.val) := fun h => by omega
           simp [cutMatrix, this]
-        · have hci' : i < c.val := by
-            rcases Nat.lt_or_ge i c.val with h | h
-            · exact h
-            · exact absurd (Fin.ext (by simp [hbi]; omega)) hc
-          have : m c = 0 := by simp [hm, show ¬ c.val < i by omega]
+        · have : m c = 0 := by simp [hm, show ¬ c.val < i by omega]
           simp [hc, this]
       · intro h; exact absurd (Finset.mem_univ _) h
     rw [hs]; ring

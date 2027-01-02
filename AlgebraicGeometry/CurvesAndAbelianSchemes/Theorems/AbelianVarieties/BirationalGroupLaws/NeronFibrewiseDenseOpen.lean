@@ -1132,7 +1132,6 @@ theorem main {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFini
       Dense ((Subtype.val : {q : ↑(pullback f f) // (pullback.fst f f).base q = a} → ↑(pullback f f)) ⁻¹'
         (Z : Set ↑(pullback f f))) := by
   classical
-  have _hξs := hξ
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : IsLocallyNoetherian (pullback f f) := LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f f ≫ f)
   have : CompactSpace ↑(pullback f f) := QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f ≫ f)

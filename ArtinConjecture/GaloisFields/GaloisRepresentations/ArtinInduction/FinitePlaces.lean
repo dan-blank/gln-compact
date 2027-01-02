@@ -65,7 +65,6 @@ theorem fin_tr (hInd : ArtinGalois.InducedFamilyCharacter.IndTr) (hA' : ArtinGal
     (w : (lf v).W) (g : AbsGaloisRat) (hg : RegularReciprocity.St.IsWeilGroupImage i w g) :
     (θ.fin v).tr w = ∑ t ∈ T, if t⁻¹ * g * t ∈ Gal K then (ρ (t⁻¹ * g * t)).val.trace else 0 := by
   letI := ArtinGalois.Top.alg h
-  have hgF : g ∈ Gal F := img_gal hi hg
   obtain ⟨h1, h2⟩ := hInd F K v
   obtain ⟨T', hT1, hT2⟩ := h2 A' θ w hI
   rw [hT1, ← Finset.sum_filter]

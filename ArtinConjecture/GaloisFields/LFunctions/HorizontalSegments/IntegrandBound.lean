@@ -77,7 +77,6 @@ lemma norm_horizontal_integrand_le {Q : ℝ} (g : Gd W c i Q) {β' : B.Form} {z 
   have Z : ‖Φ (((Finset.univ.sort).map fun a => (kindOf W c i π mt a, y a)).flatMap kindPointMembers)‖ ≤ b := by
     obtain ⟨st, rk⟩ := configuration_mem_strip_and_rank_le g hD t ht s hs1 hs2
     exact hΦ.2.1 _ st rk
-  have hb : 0 ≤ b := (norm_nonneg _).trans Z
   have hX0 : 0 ≤ Co ^ (Fintype.card (Fr mt) * Fintype.card (Fr mt)) *
       ∏ a ∈ Finset.univ.erase q, MovedPairFactorBound Q β' z (kindOf W c i π mt a) (s - xs W i S mt (ArtinGalois.ContourResidueClaims.ext q t) a) :=
     mul_nonneg (by positivity) (Finset.prod_nonneg fun a _ => hFa a)

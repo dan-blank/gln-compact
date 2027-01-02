@@ -99,7 +99,6 @@ theorem vp (z : SizeConditions (c := c) m m' h H) {x : c.S.X (c.SideAuxiliaryTyp
   obtain ⟨I, -, -, -, p, o, -⟩ := ς.ok
   filter_upwards [L, p, o, z, I.bd, IsSmallAgainst.pow c.τ_top one_lt_two (card c.V * 3 * 2 ^ (2 * k) + 1), c.Q_top.eventually_gt_atTop 0, (c.sc_top (i := 0) (by omega)).eventually_ge_atTop 2]
     with j L p o z g e Q Q' b l ⟨x, x'⟩ a
-  have k0 : 0 < c.τ j ^ 2 := lt_of_lt_of_le (by positivity) e
   obtain ⟨α, rfl⟩ := a.ex
   refine branchRep_eq_zero_of_jetRep fun t E => nil_ker _ (t := 3 * pw v (2 * k - 1 - b) j) (y := fun u => auxiliaryJetCoordinate (c := c) K (m j / 2) u ^ pw v b j) (fun u => ?_) ?_ ?_
   · have : 2 ≤ m j := le_trans (by simpa [Rc.sc] using Q') z.1

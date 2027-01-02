@@ -15,8 +15,7 @@ theorem ord_spec (V : Place k F) {t f : F} (ht : IsUnif V t) (hf : f ≠ 0) :
     rcases le_total (V.1.valuation f) 1 with h | h
     · obtain ⟨e, he⟩ := exists_valuation_eq_uniformizer_pow₃ V ht hf h
       exact ⟨e, t, ht, by rw [he, zpow_natCast]⟩
-    · have h0 : V.1.valuation f ≠ 0 := by simpa using hf
-      obtain ⟨e, he⟩ := exists_valuation_eq_uniformizer_pow₃ V ht (inv_ne_zero hf) (by rw [map_inv₀]; exact inv_le_one_of_one_le₀ h)
+    · obtain ⟨e, he⟩ := exists_valuation_eq_uniformizer_pow₃ V ht (inv_ne_zero hf) (by rw [map_inv₀]; exact inv_le_one_of_one_le₀ h)
       refine ⟨-e, t, ht, ?_⟩
       rw [zpow_neg, zpow_natCast, ← he, map_inv₀, inv_inv]
   unfold ord

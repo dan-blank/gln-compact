@@ -487,7 +487,6 @@ theorem globalHalfStatement_holds : T.GlobalHalfStatement := by
   have Dpos : 0 < D := by rw [hD]; exact Nat.mul_pos (Nat.factorial_pos n) (Finset.prod_pos fun _ _ => Nat.succ_pos _)
   obtain ⟨d₂, hd⟩ : ∃ d₂, d₂ = 2 * (2 * D) * n ^ 2 := ⟨_, rfl⟩
   obtain ⟨c, hc⟩ : ∃ c, c = 2 * n * D * (2 * (2 * D) * n) := ⟨_, rfl⟩
-  have npos : 0 < n := by omega
   have dpos : 0 < d₂ := by rw [hd]; positivity
   have cpos : 0 < c := by rw [hc]; positivity
   let eZ : Fin D ≃ ∀ t, Fin (expo d t + 1) := (Fintype.equivFinOfCardEq ((card_all hn d).trans hD.symm)).symm

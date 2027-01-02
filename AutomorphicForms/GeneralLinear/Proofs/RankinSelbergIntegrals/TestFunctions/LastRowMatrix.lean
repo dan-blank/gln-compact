@@ -34,8 +34,6 @@ theorem Am_det {R : Type} [CommRing R] (hm0 : 0 < m) (y : Fin m → R) : (LastRo
     have hi : i ≠ ⟨m - 1, by omega⟩ := by
       intro h
       have e1 : i.val = m - 1 := congrArg Fin.val h
-      have e2 : i.val < j.val := hij'
-      have e3 := j.2
       omega
     simp [LastRowReplacedIdentity, hi, ne_of_lt hij']
 

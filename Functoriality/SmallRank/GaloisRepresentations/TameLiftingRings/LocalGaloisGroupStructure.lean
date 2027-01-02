@@ -1492,7 +1492,6 @@ lemma join {y1 y2 : PolarisedDeformation.Pt R} (s1 : StdAt z (BlockScalarDiagona
   obtain ⟨G1, G1', v1, v1', W1, a1, a2, a3, a4, a5, a6, a7, a8, ⟨f1, f1l, f1W⟩, a10, a11⟩ := s1
   obtain ⟨G2, G2', v2, v2', W2, b1, b2, b3, b4, b5, b6, b7, b8, ⟨f2, f2l, f2W⟩, b10, b11⟩ := s2
   have a3' : G1' * G1 = 1 := mul_eq_one_comm.1 a3
-  have b3' : G2' * G2 = 1 := mul_eq_one_comm.1 b3
   set X := G1' * G2
   set X' := G2' * G1
   have XX : X * X' = 1 := by

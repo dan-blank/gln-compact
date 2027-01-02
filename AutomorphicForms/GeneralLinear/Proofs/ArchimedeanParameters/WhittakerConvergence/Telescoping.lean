@@ -16,7 +16,7 @@ theorem le_prod_of_telescoping (r : ℕ) (a ρ : Fin r → ℝ) (hρ : ∀ i, 0 
       have : univ.filter (j ≤ ·) = {j} := by
         ext i; simp only [mem_filter, mem_univ, true_and, mem_singleton]
         constructor
-        · intro h; apply Fin.ext; have : j.val ≤ i.val := h; omega
+        · intro h; apply Fin.ext; omega
         · rintro rfl; exact le_rfl
       rw [this, prod_singleton]; linarith
     | succ k ih =>

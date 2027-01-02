@@ -36,7 +36,6 @@ theorem algebraicIndependent_y_closedGaussVariableField (S : W4Base p Cp G) :
   have h1 := le_ciSup hbdd I
   rw [← hm] at h1
   have h2 : ‖P.coeff I‖ = 0 := by
-    have := mul_nonneg (norm_nonneg (P.coeff I)) (hρ I).le
     nlinarith [hρ I, norm_nonneg (P.coeff I)]
   rw [norm_eq_zero, hP, CompatibilityTheory.MvPolynomial.coeff_map] at h2
   rw [CompatibilityTheory.MvPolynomial.coeff_zero]

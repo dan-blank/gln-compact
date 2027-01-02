@@ -212,7 +212,6 @@ theorem norm_cutoffWeight_le_one (Y : ℝ) (m : ℕ+) : ‖tailCutoffWeight Y m�
 
 theorem lt_of_wY_ne_zero {Y : ℝ} (hY : 0 < Y) {m : ℕ+} (h : tailCutoffWeight Y m ≠ 0) : Y < (m : ℕ) := by
   by_contra hc
-  have hm : (0 : ℝ) < (m : ℕ) := by exact_mod_cast m.pos
   have : Real.log ((m : ℕ) / Y) ≤ 0 :=
     Real.log_nonpos (by positivity) ((div_le_one hY).2 (not_lt.1 hc))
   exact h (by simp [tailCutoffWeight, η₀, Real.smoothTransition.one_of_one_le (show (1 : ℝ) ≤ 1 - Real.log ((m : ℕ) / Y) by linarith)])

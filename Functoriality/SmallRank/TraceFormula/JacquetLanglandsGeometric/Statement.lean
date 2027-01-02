@@ -261,7 +261,6 @@ theorem haar_mult {E : Type} [AddGroup E] [TopologicalSpace E] [MeasurableSpace 
     (m : Measure E) [m.IsAddHaarMeasure] : (m.map Multiplicative.ofAdd).IsHaarMeasure := by
   let h : E ≃ₜ Multiplicative E := ⟨Multiplicative.ofAdd, continuous_ofAdd, continuous_toAdd⟩
   have hm : Measurable (Multiplicative.ofAdd : E → Multiplicative E) := h.continuous.measurable
-  have hd : Measurable (Multiplicative.toAdd : Multiplicative E → E) := h.symm.continuous.measurable
   refine { toIsFiniteMeasureOnCompacts := ⟨fun K hK => ?_⟩, toIsMulLeftInvariant := ⟨fun g => ?_⟩,
            toIsOpenPosMeasure := h.continuous.isOpenPosMeasure_map h.surjective }
   · show (m.map h.toMeasurableEquiv) K < ⊤

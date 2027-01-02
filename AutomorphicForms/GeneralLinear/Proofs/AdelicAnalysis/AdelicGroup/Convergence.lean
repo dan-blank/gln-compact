@@ -30,7 +30,6 @@ theorem inv_le (g : GL (Fin n) (EE k)) {δ : ℝ} (h : ‖g.val - 1‖ ≤ δ) (
     rw [e, norm_neg]; exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left h (norm_nonneg _))
   have h2 : ‖g.inv‖ ≤ ‖g.inv - 1‖ + ‖(1 : Matrix (Fin n) (Fin n) (EE k))‖ := by
     have := norm_add_le (g.inv - 1) 1; rwa [sub_add_cancel] at this
-  have := norm_nonneg (1 : Matrix (Fin n) (Fin n) (EE k))
   nlinarith [mul_le_mul_of_nonneg_right h2 h0, norm_nonneg (g.inv - 1)]
 
 theorem norm_natCast_le_one₃ (v : Pl k) (m : ℕ) : ‖(m : v.adicCompletion k)‖ ≤ 1 :=

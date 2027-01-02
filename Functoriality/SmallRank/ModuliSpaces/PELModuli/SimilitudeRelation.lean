@@ -229,8 +229,6 @@ theorem simConst_holds₂ : HeckeRelationCalculus.SimConst := by
   intro k _ _ D Ω _ _ _ s δ p p' m c c' φ q hm hc hc' hL hη hsim hq
   have cc := clCalc_of_bcEx bcEx_holds Ω D.g D.g p.X p.X
   have hc0 : (0 : ℚ) < c := by exact_mod_cast hc
-  have hc'0 : (0 : ℚ) < c' := by exact_mod_cast hc'
-  have hm0 : (0 : ℚ) < m := by exact_mod_cast hm
   have hR : 0 < (m : ℚ) ^ 2 / q * c' := by positivity
   have step : ∀ w : D.V, (((m : ℚ) ^ 2 / q * c') • w ∈ D.Λ ↔ c • w ∈ D.Λ) := fun w => by
     have a1 := cc.2.2.2.2.2.2.1 _ _ (invertible_tensorPower (invertible_pullback (Hom.m φ) p'.inv) c') (invertible_tensorPower p.inv c) hL Ω (p.μ.η w)

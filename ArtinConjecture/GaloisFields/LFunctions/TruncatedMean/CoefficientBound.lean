@@ -45,10 +45,6 @@ theorem sh_le {a : B.P → ℂ} {Kd e₀ : ℝ} (p : B.P) (hnm : 1 ≤ nm p) (ha
   unfold sh
   rw [norm_mul, norm_natCast_cpow_of_pos (by omega), neg_re]
   have hKd : 0 ≤ Kd * (nm p : ℝ) ^ (-e₀) := (norm_nonneg _).trans ha
-  have hK : 0 ≤ Kd := by
-    by_contra h
-    have : Kd * (nm p : ℝ) ^ (-e₀) < 0 := mul_neg_of_neg_of_pos (not_le.1 h) (Real.rpow_pos_of_pos hpos _)
-    linarith
   calc ‖a p‖ * (nm p : ℝ) ^ (-u.re) ≤ Kd * (nm p : ℝ) ^ (-e₀) * (nm p : ℝ) ^ (-e₁) :=
         mul_le_mul ha (Real.rpow_le_rpow_of_exponent_le h1 (by linarith)) (by positivity) hKd
     _ = Kd * (nm p : ℝ) ^ (-(e₀ + e₁)) := by

@@ -76,7 +76,7 @@ theorem cl_core [IsDomain R] [Finite S] (j1 : J * J ≤ J) (j2 : 1 ⊔ J = ⊤) 
       · simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, mul_assoc, o, (Commute.self_pow (y z) (k + 1)).left_comm]
       simp only [mul_add, mul_sub, smul_mul_assoc, mul_smul_comm, mul_one]; module
   obtain ⟨q, q0, n, u, u1, o, i⟩ := this (c - 2) (by omega)
-  exact ⟨u, u1, sub_eq_zero.1 (e.ext_elem fun w => ((h _ (Nat.succ_ne_zero _) _).1 (tf _ (Nat.succ_ne_zero _) q q0 _ (cm _ q n u o i).2) w (by have := w.2.1; omega)).trans (by simp))⟩
+  exact ⟨u, u1, sub_eq_zero.1 (e.ext_elem fun w => ((h _ (Nat.succ_ne_zero _) _).1 (tf _ (Nat.succ_ne_zero _) q q0 _ (cm _ q n u o i).2) w (by omega)).trans (by simp))⟩
 end
 theorem cl_holds : ConjugateOfRationallyConjugate := by
   intro p _ Q _ _ _ _ _ _ g x _ _ sf A _ _ c ι _ ⟨⟨_, _, a3⟩, un, i, e, he⟩ X Y l m n hl ul n1 o

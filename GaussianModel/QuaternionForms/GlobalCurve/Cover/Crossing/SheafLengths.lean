@@ -42,7 +42,7 @@ theorem hiddenLength_eq_zero {U : Λ.Sub κ} (s : sat F = ⊤) (t : sat G = ⊤)
     simp only [mem_pow, I, mem_inter, Lin.Sub.mem_comap] at m
     convert sum_mem (t := .univ) fun k _ => m k k
     ext; simp
-  have z := Places.hiddenLength_sup_pow (I := I) (F := F.left κ) (by have := d'.symm; unfold I; apart)
+  have z := Places.hiddenLength_sup_pow (I := I) (F := F.left κ) (by unfold I; apart)
   rw [corank_eq_zero_of_sat_eq_top i, corank_eq_zero_of_sat_eq_top (F := F.left κ) (by simp [s]), show I.pow (ι × κ) = (I.pow κ).right ι by ext; simp] at z
   have m := hiddenLength_anti (mixed_mono (F := F) l) (by simp [sat_mixed s])
   have k := hiddenDegree_sup_add_inf (pure_sheaf_right b d).symm

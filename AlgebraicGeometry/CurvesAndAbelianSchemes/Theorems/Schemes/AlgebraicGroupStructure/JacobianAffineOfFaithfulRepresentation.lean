@@ -545,8 +545,6 @@ theorem exists_ne_zero_flat_of_isAffine [IsAffine X] [IsAffine S] [IsIntegral S]
       rw [← Scheme.toSpecΓ_preimage_basicOpen]; rfl
     rw [e2, Set.image_preimage_eq]
     exact X.toSpecΓ.surjective
-  let e := IsOpenImmersion.isoOfRangeEq ((X.basicOpen (φ b)).ι ≫ X.toSpecΓ)
-    (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, ⊤) L))) hrange
   have h3 : Flat ((X.basicOpen (φ b)).ι ≫ f ≫ S.toSpecΓ) := by
     rw [Scheme.toSpecΓ_naturality, ← Category.assoc,
       ← IsOpenImmersion.isoOfRangeEq_hom_fac _ _ hrange, Category.assoc]

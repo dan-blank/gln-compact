@@ -51,7 +51,6 @@ theorem exists_small_signed_sum_pigeonhole {ι : Type} [Fintype ι] {r : ℕ} (v
       rw [hc, Int.toNat_of_nonneg (by omega)]; push_cast; ring
     have hNle : (N : ℝ) ≤ 2 * r * M / δ := Int.floor_le _
     have : 2 * r * M / δ = 4 * r * M / η := by rw [hδ]; field_simp; ring
-    have h4 : 0 ≤ 4 * r * M / η := by positivity
     push_cast at hc'
     linarith
   have hcard : (Fintype.piFinset fun _ : ι => t ×ˢ t).card <

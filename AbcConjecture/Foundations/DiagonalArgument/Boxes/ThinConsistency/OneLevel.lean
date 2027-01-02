@@ -77,7 +77,6 @@ lemma level (H : BatchInductiveStep x c c₂ C) (H' : Thick x C C') (E : BoxEnv 
   obtain ⟨w, w1, w2, w3, w4, w5⟩ := exists_payload (C := C) (r := r) E.2.2.2.1 (hκ1.trans κk) (hκ2.trans κk)
   have L0 : 0 < passes C μ := Nat.succ_pos _
   generalize passes C μ = L at *
-  have w₀0 : 0 < w₀ := by omega
   have Tβ : T ≤ x ^ l * w₀ := hT₀.trans (Nat.le_mul_of_pos_left _ (by positivity))
   obtain ⟨β, hβ⟩ : ∃ β, β = x ^ l * w₀ := ⟨_, rfl⟩
   rw [← hβ] at hΛ hκ3 Tβ

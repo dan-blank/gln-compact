@@ -59,7 +59,6 @@ theorem summable_residueChar_rpow_neg {s : ℝ} (hs : 1 < s) : Summable fun w : 
         rw [Finset.sum_congr rfl fun w hw => by rw [(Finset.mem_filter.1 hw).2], Finset.sum_const, nsmul_eq_mul]
     _ ≤ ∑ n ∈ F.image placeResidueChar₂, (Module.finrank ℚ E : ℝ) * (n : ℝ) ^ (-s) :=
         Finset.sum_le_sum fun n _ => by
-          have : (0 : ℝ) ≤ (n : ℝ) ^ (-s) := by positivity
           gcongr; exact_mod_cast card_fib n F
     _ ≤ _ := by
         rw [← Finset.mul_sum]

@@ -55,7 +55,6 @@ def modRing (H : Subgroup (Γ p)) (K : IntermediateField ℚ_[p] (PadicAlgCl p))
   mul_mem' := fun {a b} ha hb => ⟨fun n => ⟨K.mul_mem (ha.1 n).1 (hb.1 n).1, by
       rw [Pi.mul_apply, norm_mul]; exact mul_le_one₀ (ha.1 n).2 (norm_nonneg _) (hb.1 n).2⟩,
     fun n m ε h => by
-      have ε0 : 0 ≤ ε := (norm_nonneg _).trans (h 1 H.one_mem)
       rw [show (a * b) n - (a * b) m = (a n - a m) * b n + a m * (b n - b m) by simp only [Pi.mul_apply]; ring]
       refine norm_add_le ?_ ?_
       · rw [norm_mul]; exact (mul_le_of_le_one_right (norm_nonneg _) (hb.1 n).2).trans (ha.2 n m ε h)

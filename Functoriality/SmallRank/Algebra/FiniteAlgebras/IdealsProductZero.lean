@@ -38,7 +38,6 @@ theorem exists_algHoms_prod_eq_zero (R : Type) [CommRing R] [Algebra ℂ R] [Fin
     intro i
     rw [Ideal.jacobson, Ideal.mem_sInf]
     rintro I ⟨-, hI⟩
-    have : (⟨I, hI.isPrime⟩ : PrimeSpectrum R) = ⟨I, hI.isPrime⟩ := rfl
     exact Ideal.mem_of_dvd _ (Finset.dvd_prod_of_mem _ (Finset.mem_univ (⟨I, hI⟩ : MaximalSpectrum R)))
       (hf _ _ (hx (⟨I, hI⟩, i)))
   have h1 := Ideal.prod_mem_prod (s := (Finset.univ : Finset (Fin e))) (I := fun _ => Ideal.jacobson (⊥ : Ideal R))
@@ -1343,7 +1342,6 @@ theorem lt_mul (a b : Eˣ) : lt (a * b) = lt a + lt b := by
   rw [Real.log_mul (ci0 i a) (ci0 i b)]
   ring
 theorem lt_norm (i : AutomorphicRepresentationsGL.CP E) (t : Eˣ) : lt t i = Real.log ‖AutomorphicRepresentationsGL.coE i t.val‖ := by
-  have n0 : ‖AutomorphicRepresentationsGL.coE i t.val‖ ≠ 0 := norm_ne_zero_iff.2 ((map_ne_zero _).2 t.ne_zero)
   rw [lt, Complex.normSq_eq_norm_sq, Real.log_pow]
   push_cast
   ring

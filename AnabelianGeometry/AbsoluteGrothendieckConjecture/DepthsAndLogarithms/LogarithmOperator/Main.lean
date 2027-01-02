@@ -33,7 +33,6 @@ theorem lo_lim_close (hM : LM_Cut p) (hI : FormalLogarithmIntegrality p) (μ : M
     (hμ : 2 ≤ μ.order) (n : ℕ) :
     ((n + 2 : ℕ) : ℕ∞) ≤ (lo_lim p hM hI μ - lo_seq p hM hI μ n).order := by
   refine le_order fun d hd => ?_
-  have hd' : d.degree < n + 2 := by exact_mod_cast hd
   rw [map_sub, sub_eq_zero]
   show coeff d (lo_seq p hM hI μ d.degree) = coeff d (lo_seq p hM hI μ n)
   rcases le_total d.degree n with hle | hle

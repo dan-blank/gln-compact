@@ -12,7 +12,6 @@ lemma exists_env_of_large_T (h : W.Ax c) : ∃ T₀, ∀ i, T₀ ≤ W.T i → E
   obtain ⟨T₁, hb⟩ := h.a4.b43 c.C₁ 1 one_pos
   refine ⟨max (max T₁ 30) (Real.exp (max 2 (100 / c.y))), fun i hT => ?_⟩
   simp only [max_le_iff] at hT
-  have hT0 : 0 < W.T i := by linarith [h.T1 i]
   have hL : max 2 (100 / c.y) ≤ W.𝓛 i := by
     rw [TowerWithFamilies.𝓛, ← Real.log_exp (max 2 (100 / c.y))]
     exact Real.log_le_log (Real.exp_pos _) hT.2
@@ -55,7 +54,6 @@ lemma norm_DL_le_rpow_coupleDenominatorExponent (h : W.Ax c) : ∃ K, 1 ≤ K �
   refine ⟨max K 1, le_max_right _ _, fun i he π π' hp hp' z h1 h2 h3 h4 => ?_⟩
   have hT := he.hT
   have hC := h.A1.2.2.1
-  have hC1 := h.A1.2.1
   have hH := H_one (i := i) h
   have h1T : 1 ≤ W.T i := by linarith
   have hz : ‖z‖ ≤ 21 * W.H c i := (Complex.norm_le_abs_re_add_abs_im z).trans (by linarith)
@@ -116,7 +114,7 @@ lemma couple_low (h : W.Ax c) (hsym : A6.Symm) : ∃ T₀, ∀ i, T₀ ≤ W.T i
   obtain ⟨-, hp, hp', h0, hzr, hzi⟩ := hc
   have hL : 1 ≤ W.𝓛 i := by linarith [he.hL]
   have hT0 : 0 < W.T i := by linarith [he.hT]
-  have hy := y_pos (c := c); have hty := y_eq (c := c); have hth := theta_le (c := c)
+  have hty := y_eq (c := c); have hth := theta_le (c := c)
   have hiy := he.hy; have h5 := he.h5; have h53 := he.h53
   have hH : W.H c i ≤ W.T i ^ (c.C₁ + 1) ∧ 7 * W.H c i ≤ W.T i ^ (c.C₁ + 1) := by
     rw [Real.rpow_add hT0, Real.rpow_one]

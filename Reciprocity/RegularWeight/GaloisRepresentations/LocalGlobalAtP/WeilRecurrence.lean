@@ -688,7 +688,6 @@ theorem frob_ae {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K] (D : Deep) {�
   have rc := hν.rc.2 P hP hl ⟨_, m⟩
   have fr := D.frob (tw χ₀ w) P hP _ rfl (tw_loc D χ₀ w _ hs).1 ⟨_, m⟩ dg
   have tv := (tw_loc D χ₀ w _ hs).2 s hsat
-  have q : SymplecticTransfer.qv (AutomorphicRepresentationsGL.ptk K P hP).v = (DworkFamily.St.qN K P : ℝ) := D.maximalIdealProperty P hP
   apply ι.injective
   rw [ι.apply_symm_apply]
   refine (rc.trans (congrArg (fun x => ((x : ℂˣ) : ℂ)) fr)).trans (tv.trans ?_)

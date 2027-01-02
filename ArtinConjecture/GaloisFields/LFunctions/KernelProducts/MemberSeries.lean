@@ -76,7 +76,6 @@ theorem norm_le_const_mul_exp_linear (hM : ArtinGalois.MeanValueSeriesProperties
           refine mul_le_mul (le_abs_self K) ?_ (by positivity) (abs_nonneg _)
           rw [hY, ← Real.exp_mul]
           exact Real.exp_le_exp.2 (by linarith)
-  have hb0 : 0 ≤ b := by positivity
   have e : b ^ h = |K| ^ h * Real.exp (2 * h * (j + 2 * h)) := by
     rw [hbd, mul_pow, ← Real.exp_nat_mul]; ring_nf
   have hf : (1 : ℝ) ≤ h.factorial := by exact_mod_cast h.factorial_pos

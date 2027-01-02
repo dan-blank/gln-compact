@@ -30,7 +30,6 @@ theorem apply_mul_blockUnipotent_of_iwahoriEquivariant (B : AdeleComponentProper
     rw [Matrix.add_apply, one_apply_eq, blk_not _ (by omega)]
     simp
   · show ‖(1 + blk δ) a e‖ ≤ ‖t‖
-    have hae' : e.val < a.val := hae
     rw [Matrix.add_apply, one_apply_ne (ne_of_gt hae), blk_not _ (by omega)]
     simp
 

@@ -22,7 +22,6 @@ theorem exists_dom (tame : u ∈ S.F.Tame) : ∃ A, ∀ᶠ x : Scale P in S.late
   let ⟨R, _, d⟩ := tame; ⟨_, S.theories (Near.Arch.eventually_dom (d.mono (lt_add_one R).le) (by positivity))⟩
 
 theorem beyond_eq {l : ℕ} {p} (le : E p ≤ max (S.W p) 0) (deep : 0 < S.deep (l + 1) p) : beyond S E l p = E p := by
-  have : 0 ≤ S.F.z p := S.F.nonneg p
   refine min_eq_left (le.trans (max_le ?_ ?_)) <;> dsimp at deep ⊢
   · grw [← le_max_left]; push_cast at deep; nlinarith [l.cast_nonneg (α := ℝ)]
   · positivity

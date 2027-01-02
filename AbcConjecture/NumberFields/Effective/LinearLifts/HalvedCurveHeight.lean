@@ -20,7 +20,6 @@ theorem card_le {t l : ℝ} (ht : 10 ^ 6 ≤ t) (hl : t ^ 20 ≤ l) : ((halves t
   have hc : (halves t : ℝ) < t ^ 7 + 1 := Nat.ceil_lt_add_one (by positivity)
   have a : t ≤ t ^ 13 := le_self_pow₀ h1 (by norm_num)
   have b : 1 ≤ t ^ 7 := one_le_pow₀ h1
-  have e : t ^ 20 = t ^ 7 * t ^ 13 := by ring
   push_cast
   nlinarith
 
@@ -60,7 +59,6 @@ theorem height_le_pow {T c l J D₁ D₂ : ℝ} (hT0 : 0 ≤ T) (hT : T ≤ l) (
     _ ≤ J ^ 4 := by
         have e1 := mul_le_mul_of_nonneg_right hJ (show 0 ≤ J * J ^ 2 by positivity)
         have e2 : J ≤ J * J ^ 2 := le_mul_of_one_le_right (by linarith) (one_le_pow₀ (by linarith))
-        have e3 : J ^ 4 = J * (J * J ^ 2) := by ring
         linarith
 
 theorem fibre_height_le {D S L F T c l D₁ D₂ σ : ℝ} (hD : D ≤ S + L * F + l ^ 15)
@@ -86,7 +84,6 @@ theorem halvedCurveOf : HalvedCurveOf := by
   have hJ7 : s.lam ^ 7 ≤ s.J :=
     (pow_le_pow_right₀ (by linarith) (by have := K.beta_lower_bound; omega)).trans hbe
   have hl7 : s.lam ≤ s.lam ^ 7 := le_self_pow₀ (by linarith) (by norm_num)
-  have hJ : 10 ^ 6 ≤ s.J := by linarith
   have hk : ((halves (tt s) + 2 : ℕ) : ℝ) ≤ s.lam := card_le ht hl
   have hk' : (halves (tt s) : ℝ) + 2 ≤ s.lam := by exact_mod_cast hk
   have hT0 : (total (tt s) : ℝ) = 2 + (halves (tt s) : ℝ) / 2 := coe_total _

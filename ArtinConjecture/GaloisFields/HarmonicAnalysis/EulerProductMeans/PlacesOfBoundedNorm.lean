@@ -22,7 +22,6 @@ theorem finite_setOf_norm_le (hAx : B.toPlaces.HasBoundedNormMultiplicity) (t : 
   refine ((Finset.range (⌊t⌋₊ + 1)).finite_toSet.biUnion fun m _ => (hM m).1).subset fun p hp => ?_
   simp only [Set.mem_iUnion, Set.mem_setOf_eq, Finset.coe_range, Set.mem_Iio]
   refine ⟨nm p, ?_, rfl⟩
-  have h0 : (0 : ℝ) ≤ t := le_trans (Nat.cast_nonneg _) hp
   have := Nat.le_floor (show ((nm p : ℕ) : ℝ) ≤ t from hp)
   omega
 

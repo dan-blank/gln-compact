@@ -83,7 +83,6 @@ lemma exists_pderiv_bound (hL : Lin io β) (hG : Gen β r) (hN : IsMultiplicativ
   have hr : ∀ i, 0 ≤ r i := fun i => (hG i).1.le
   obtain ⟨C0, hC⟩ := hN.2.2
   set S := ∑ l, ‖β i (Pi.single l 1)‖ with hS
-  have hS0 : 0 ≤ S := sum_nonneg fun _ _ => norm_nonneg _
   have hri := (hG i).1
   refine ⟨(S + (r i)⁻¹) * max C0 0, by positivity, fun f hf => ?_⟩
   have hν := (hN.1 f hf).1

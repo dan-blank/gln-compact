@@ -186,14 +186,14 @@ theorem recoverY_eqY (X : Fin (j - r) × Fin r → Q.y.K) (yd : TYd n r j → Q.
       constructor
       · intro d hd
         exact (rowRecoveryStep_translated_eq Q y hjr h hrj h2 X yd yk z _ d.1.2
-          (fun d' hd' => ih.1 d' (by have := Fin.lt_def.1 hd'; omega))
-          (fun e' he' => ih.2 e' (by have := Fin.lt_def.1 he'; omega))).1 d rfl
+          (fun d' hd' => ih.1 d' (by omega))
+          (fun e' he' => ih.2 e' (by omega))).1 d rfl
       · intro e he
         exact (rowRecoveryStep_translated_eq Q y hjr h hrj h2 X yd yk z _ e.1.2
-          (fun d' hd' => ih.1 d' (by have := Fin.lt_def.1 hd'; omega))
-          (fun e' he' => ih.2 e' (by have := Fin.lt_def.1 he'; omega))).2 e rfl
+          (fun d' hd' => ih.1 d' (by omega))
+          (fun e' he' => ih.2 e' (by omega))).2 e rfl
   have H' := H n
-  refine Prod.ext (funext fun d => H'.1 d (by have := d.1.2.isLt; omega)) (funext fun e => H'.2 e (by have := e.1.2.isLt; omega))
+  refine Prod.ext (funext fun d => H'.1 d (by omega)) (funext fun e => H'.2 e (by omega))
 
 theorem orbitMapLeftInverse_translated_eq (X : Fin (j - r) × Fin r → Q.y.K) (yd : TYd n r j → Q.y.K) (yk : TYk n r j → Q.x.K)
     (z : Fin r × Fin (n - j - 1) → Q.x.K) : orbitMapLeftInverse Q h hrj h2 hjn (TbY Q y h X yd yk z) = (X, (yd, (yk, z))) := by

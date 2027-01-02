@@ -70,15 +70,7 @@ theorem oneStep (hP : ArtinGalois.AutomorphicHeckeAnalysis.PoincareMeasurableAdd
   · set Φ := f - Z.P h with hΦ
     have hΦl : ∀ (γ : RationalGeneralLinear k r) g, Φ (γ.1 * g) = Φ g := fun γ g => by
       simp only [hΦ, Pi.sub_apply, hfl, P_left]
-    have hmΦ : AEStronglyMeasurable Φ (Z.μ.restrict Z.D) := hfc.aestronglyMeasurable.sub hm0.restrict
-    have hRe : (fun g => Φ (g * x)) = (fun g => f (g * x)) - Z.P (fun y => h (y * x)) := by
-      rw [P_right]; rfl
-    have hmR : AEStronglyMeasurable (fun g => Φ (g * x)) (Z.μ.restrict Z.D) := by
-      rw [hRe]; exact (hfc.comp (continuous_id.mul continuous_const)).aestronglyMeasurable.sub hm1.restrict
     set A : RamanujanSelberg.G k r → ℂ := fun g => (t : ℂ)⁻¹ * (f (g * x) - f g) - G g with hA
-    have hmA : AEStronglyMeasurable (-A) (Z.μ.restrict Z.D) :=
-      ((continuous_const.mul ((hfc.comp (continuous_id.mul continuous_const)).sub hfc)).sub hGc).neg.aestronglyMeasurable
-    have ht' : (t : ℂ) ≠ 0 := by exact_mod_cast ht.ne'
     have hsplit : G - Z.P ((t : ℂ)⁻¹ • ((fun y => h (y * x)) + -h)) =
         -A + (t : ℂ)⁻¹ • ((fun g => Φ (g * x)) - Φ) := by
       rw [hPh']; funext g; simp only [hA, hΦ, Pi.sub_apply, Pi.add_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul]

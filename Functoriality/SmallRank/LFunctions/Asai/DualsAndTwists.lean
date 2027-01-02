@@ -140,7 +140,6 @@ theorem dual_cusp_form_properties : Dua := by
   have E : BaseChangeAndInduction.LocalExponentBounds := AutomorphicTensorProduct.TensorProductFromCohomology.exponent_finite_place_holds
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rintro ⟨⟨n, π⟩, hn, u⟩
-    have hn' : 0 < n := hn
     refine ⟨⟨⟨n, π.dual⟩, hn, RankinSelbergTheory.EqualRankIntegral.dual_unit u⟩, rfl, fun v => ⟨⟨fun s => ?_, fun s => (BaseChangeAndInduction.UnitarityOfLifts.sat_dual G E π hn u v s).1⟩,
       fun s => (BaseChangeAndInduction.UnitarityOfLifts.sat_dual G E π hn u v s).2⟩, fun τ => inf_dual π τ⟩
     have := (BaseChangeAndInduction.UnitarityOfLifts.sat_dual G E π.dual hn (RankinSelbergTheory.EqualRankIntegral.dual_unit u) v s).1

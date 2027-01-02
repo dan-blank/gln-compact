@@ -72,9 +72,6 @@ theorem exists_isGenericPoint_image_of_isClosedEmbedding {X W : Type*} [Topologi
     {C : Set X} (hC : C ∈ irreducibleComponents X) {η : X} (hη : IsGenericPoint η C) :
     ∃ Z ∈ F, IsGenericPoint (f η) Z := by
   have hη' : closure ({η} : Set X) = C := hη
-  have hηC : η ∈ C := by
-    rw [← hη']
-    exact subset_closure (Set.mem_singleton_iff.mpr rfl)
   have hmem : f η ∈ ⋃₀ F := by
     rw [hun]
     exact ⟨η, rfl⟩

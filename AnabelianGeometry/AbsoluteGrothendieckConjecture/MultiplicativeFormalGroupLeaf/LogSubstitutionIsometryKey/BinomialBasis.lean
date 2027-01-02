@@ -22,7 +22,7 @@ theorem one_add_X_pow_eq_sum_choose_smul (q : ℕ) (i : Fin q) :
   rw [add_comm, add_pow, Fin.sum_univ_eq_sum_range
     (fun j => ((i : ℕ).choose j : K) • (X 0 : MvPowerSeries (Fin 1) K) ^ j)]
   have hsub : Finset.range ((i : ℕ) + 1) ⊆ Finset.range q := by
-    intro x hx; simp only [Finset.mem_range] at hx ⊢; have := i.2; omega
+    intro x hx; simp only [Finset.mem_range] at hx ⊢; omega
   rw [← Finset.sum_subset hsub]
   · refine Finset.sum_congr rfl fun j _ => ?_
     rw [one_pow, mul_one, Nat.cast_smul_eq_nsmul, nsmul_eq_mul, mul_comm]
@@ -177,7 +177,7 @@ theorem binomialBasisSum_bound {p : ℕ} (hp : p.Prime) (hp3 : 3 ≤ p) (hpK : �
       · exact h
       · exact absurd h (not_le.2 hBlt)
     have hpow : levelRadius p n ^ (p ^ (n + 1) - 1) ≤ levelRadius p n ^ (i0 : ℕ) :=
-      pow_le_pow_of_le_one hr0.le hr1.le (by have := i0.2; omega)
+      pow_le_pow_of_le_one hr0.le hr1.le (by omega)
     calc levelRadius p n ^ (p ^ (n + 1) - 1) * M ≤ levelRadius p n ^ (i0 : ℕ) * M :=
           mul_le_mul_of_nonneg_right hpow hM0
       _ ≤ polyradiusGaussNorm (fun _ : Fin 1 => (1 : ℝ)) (binomialBasisChange π _ f i0) := by rw [hsplit]; exact hAB

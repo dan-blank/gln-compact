@@ -371,7 +371,6 @@ theorem avoids_ne (hV : 𝔠.Valid n) (f1 : F.F1) (v : WildPrime F) {i k : Fin (
   have tie (g) (j : Fin (n + 1)) : f ((uL O F n).δ v g j) = f ((uL O F n).δ v g (rep 𝔠 v j)) := by
     by_cases c : v ∈ 𝔠.tie ∧ n / 2 < j.1
     · obtain ⟨⟨m, hm⟩, -, -⟩ := hV.tie v c.1
-      have := j.2
       let x : Fin (n / 2 + 1) := ⟨j.1 - (n / 2 + 1), by omega⟩
       have hj : (sh (n / 2 + 1) x : Fin (n + 1)) = j := Fin.ext (by
         simp only [sh, x, Fin.val_ofNat]; rw [Nat.mod_eq_of_lt] <;> omega)

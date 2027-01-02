@@ -107,7 +107,6 @@ variable {K E : Type} [OpField K] [Algebra ℚ K] [AddCommGroup E] [Module ℚ E
 
 theorem top_mem_null {z} (m : z ∈ Sign.degree E d) (zero : X.numbers.num z = 0) : z ∈ X.alg.null := by
   let _ : Module ℚ X.Amb := .compHom _ (algebraMap ℚ X.Lim)
-  have rat (q : ℚ) (ξ : X.Amb) : algebraMap ℚ X.Lim q • ξ = q • ξ := rfl
   refine ParametrisedFamilies.Solves.top (k := Scalars) (𝒜 := X.alg) (𝔤 := Rk) (Γ := X.Γ) ⟨⟨X.scalar_mem, fun a x l => X.Γ_mono l (a _ _ x), X.exact_Γ⟩,
     ⟨X.scalar_mem, fun a b l => X.𝒜_mono l (X.mul_mem a b), X.exact_alg⟩, X.counts_Γ,
     ⟨fun n => (n : ℝ)⁻¹ • X.H, fun n => by simpa using X.polytope.ratCast_smul (q := (n : ℚ)⁻¹) (by positivity), fun ι _ g D Q z a m => ?_⟩,

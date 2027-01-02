@@ -46,7 +46,6 @@ theorem tightLevelOf : TightLevelOf := by
   have m40 := hK.hundred_mul_geomScale_le (i := 9) (j := 40) (by norm_num)
   have m49 := hK.hundred_mul_geomScale_le (i := 9) (j := 49) (by norm_num)
   have m9 := hK.hundred_mul_geomScale_le (i := 8) (j := 9) (by norm_num)
-  have p4 := hK.geomScale_pos 4
   have p10 := hK.geomScale_pos 10
   have p40 := hK.geomScale_pos 40
   have t1 : K.er 10 * K.J * nrm r.ctr ≤ K.er 9 * (K.lam * K.J) := by
@@ -62,9 +61,6 @@ theorem tightLevelOf : TightLevelOf := by
   have t4 : K.er 49 * (K.lam * K.J) + K.er 40 * (K.lam * K.J) ≤ K.er 9 * (K.lam * K.J) := by
     nlinarith
   have t5 : 4 * (K.er 9 * (K.lam * K.J)) ≤ K.er 8 * (K.lam * K.J) := by nlinarith
-  have hyp370 : -A.TwistedHeight a.q a.Λ r + A.TwistedHeight a.q a.Λ x ≤ K.er 8 * (K.lam * K.J) := by
-    have hD' : A.TwistedHeight a.q a.Λ x ≤ 2 * (K.er 9 * (K.lam * K.J)) := by linarith
-    linarith
   refine ⟨c, ?_, ?_, ?_⟩
   · have h1 : (⌊b⌋ : ℝ) + 1 ≤ (c : ℝ) := by exact_mod_cast Int.add_one_le_iff.2 hc1
     linarith [Int.lt_floor_add_one b]

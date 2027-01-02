@@ -53,7 +53,6 @@ theorem bounds {e : ℕ} (he : 2 ≤ e) {ϖ : x.Kˣ} (hϖ : RamanujanSelberg.Uni
   have hii1 : i < i1 := by rw [Fin.lt_def]; show i.val < i.val + 1; omega
   set r : x.K := (t i : x.K) / (t i1 : x.K)
   have hq := one_lt_q (x := x)
-  have hqpos := q_pos (x := x)
   have hϖn := norm_unif' hϖ
   have hϖ0 : (ϖ : x.K) ≠ 0 := ϖ.ne_zero
   have hsingle : ∀ (j0 l0 : Fin n) (y : OO x), j0 < l0 →

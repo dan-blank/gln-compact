@@ -45,7 +45,7 @@ def pointAt (Tw : Tower2 k) (n : ℕ) (i : Fam Tw) (t : Tw.Dat) (v : (places k).
     if h : ∃ l : Fin n → ℂ, satAt Tw t v.1 = {1} + ∑ j, {l j, (l j)⁻¹} then
       mkG n _ (Matrix.diagonal fun a => if h0 : a.val = 0 then 1 else
         if hb : a.val ≤ n then h.choose ⟨a.val - 1, by omega⟩ else
-          (h.choose ⟨2 * n - a.val, by have := a.isLt; omega⟩)⁻¹)
+          (h.choose ⟨2 * n - a.val, by omega⟩)⁻¹)
     else 1
 
 def DDc (B : Base) (S : Finset B.V) (π π' : B.Form) (z : ℂ) : ℂ :=

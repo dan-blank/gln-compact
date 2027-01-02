@@ -65,7 +65,6 @@ lemma S_bound (d : Dg m r n) (hv : d.Valid) (a : Fin m) (hinactive : d.IsInactiv
   · have := env.auxConst_nonneg; have := env.hKa; have := env.smallConst_nonneg; have := env.hKg; have := env.hKb; have := env.hKw
     have : 0 ≤ W.X i := by linarith [env.hX]
     simp only [norm_zero]
-    have : 0 ≤ volume.real (Set.univ.pi (fun b => Icc (loK W c i (κ b)) (hiK W c i (κ b)))) := measureReal_nonneg
     positivity
 
 lemma S_meas (d : Dg m r n) (xv : Fin m → ℝ) (hxv : ∀ b, 0 ≤ xv b ∧ xv b ≤ c.y) :

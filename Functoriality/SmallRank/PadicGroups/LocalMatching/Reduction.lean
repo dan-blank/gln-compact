@@ -127,7 +127,6 @@ theorem slope {w : AdelicSymplecticBasics.Pl E} (hw : AutomorphyLiftingStatement
   let σ := (s0 n).σ
   have hσ : ∀ a, σ (σ a) = a := (s0 n).inv
   have hix : ∀ a, ((ixE n (σ a) : ℕ)) = 2 * n - ixE n a := ixE_sigma n
-  have hb : ∀ a, ((ixE n a : ℕ)) < 2 * n + 1 := fun a => (ixE n a).2
   have hM : ∀ a b, ixE n a ≤ ixE n b → m a ≤ m b := fun a b h => by
     rcases hK with hK | hK
     · rcases h.lt_or_eq with h | h
@@ -159,7 +158,7 @@ theorem slope {w : AdelicSymplecticBasics.Pl E} (hw : AutomorphyLiftingStatement
   let ν : OddUnitaryIndex n → ℤ := fun a => m (σ a) - m a
   have h6 : ∀ a b, ixE n a ≤ ixE n b → ν b ≤ ν a := fun a b h => by
     have h1 := hM a b h
-    have h2 := hM (σ b) (σ a) (by rw [Fin.le_def, hix, hix]; have := hb a; have := hb b; rw [Fin.le_def] at h; omega)
+    have h2 := hM (σ b) (σ a) (by rw [Fin.le_def, hix, hix]; rw [Fin.le_def] at h; omega)
     simp only [ν]; omega
   have h2 : ∀ a b, ν b < ν a → m a < m b := fun a b h => by
     by_contra hc; push_neg at hc
@@ -170,12 +169,11 @@ theorem slope {w : AdelicSymplecticBasics.Pl E} (hw : AutomorphyLiftingStatement
     · exact absurd (h6 b a h') (not_le.2 h)
   have h3 : ∀ a b, ν a = ν b → m a = m b := fun a b h => by
     rcases le_total (ixE n a) (ixE n b) with h' | h'
-    · have := h6 a b h'
-      have e1 := hM a b h'
-      have e2 := hM (σ b) (σ a) (by rw [Fin.le_def, hix, hix]; have := hb a; have := hb b; rw [Fin.le_def] at h'; omega)
+    · have e1 := hM a b h'
+      have e2 := hM (σ b) (σ a) (by rw [Fin.le_def, hix, hix]; rw [Fin.le_def] at h'; omega)
       simp only [ν] at h; omega
     · have e1 := hM b a h'
-      have e2 := hM (σ a) (σ b) (by rw [Fin.le_def, hix, hix]; have := hb a; have := hb b; rw [Fin.le_def] at h'; omega)
+      have e2 := hM (σ a) (σ b) (by rw [Fin.le_def, hix, hix]; rw [Fin.le_def] at h'; omega)
       simp only [ν] at h; omega
   have hνσ : ∀ a, ν (σ a) = -ν a := fun a => by simp only [ν, hσ]; ring
   have ns : ∀ a, ‖(τ a * (star (τ (σ a)))⁻¹).val‖ = SymplecticTransfer.qv w ^ (-ν a) := fun a => by

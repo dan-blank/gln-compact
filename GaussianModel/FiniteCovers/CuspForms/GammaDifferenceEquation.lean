@@ -183,7 +183,6 @@ theorem Steps.eq_gamma {α μ} (h : Steps f P) (c : Completion α μ) {D : Nat.P
     | empty => simp
     | cons _ _ ih => simpa using! Differentiable.mul (by fun_prop) ih
   have n' p : E p 0 ≠ 0 := by simp [E]
-  have η : c.η ≠ 0 := norm_ne_zero_iff.1 (c.norm_η ▸ one_ne_zero)
   have Ξ : Steps c.Ξ 1 := .of_const ⟨c.entire, 0, fun z => by simpa using c.riemann _ z⟩ monic_one one_ne_zero fun s => by
     rw [c.equation s, c.equation (s - 2), mirror, mirror, eval_one]; ring
   have pole (τ : ℝ) : (fun s : ℂ => (s - τ * I) * (s - τ * I - 1)) ∈ ratios :=

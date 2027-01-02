@@ -306,7 +306,6 @@ theorem std_conj (ho : Odd (Fintype.card ι)) {ψ ψ' : A ≃ₐ[k] Matrix ι ι
     have h0 : Nonempty ι := Fintype.card_pos_iff.1 (by omega)
     exact (smul_left_injective k one_ne_zero this).symm
   obtain ⟨c, hc⟩ : ∃ c : k, star c * c * a = 1 := ⟨a ^ m / y.1.det, by
-    have : star y.1.det ≠ 0 := by simpa using hd0
     rw [star_div₀, star_pow, hs, div_mul_div_comm, hd]; field_simp; ring⟩
   have e1 : (c • y.1)ᴴ * (c • y.1) = 1 := by
     rw [conjTranspose_smul, smul_mul_smul_comm, ha, smul_smul, hc, one_smul]

@@ -57,7 +57,6 @@ theorem zetaIntegral_eq_twoCharacterSums_integral {f β : ℂ → ℂ} {l l' : �
     Zk (fun x => f x * β x) (chC l' (r' * I)) (s + 1 / 2) = BaseChangeAndInduction.Pc.TT (l + l') (s + ((r + r' : ℝ) : ℂ) * I) f := by
   refine integral_congr_ae ?_
   filter_upwards [ae0 (𝕜 := ℂ)] with x hx
-  have p : (‖x‖ : ℂ) ≠ 0 := by simpa using hx
   have e : (‖x‖ : ℂ) ^ ((dk ℂ : ℂ) * (s + 1 / 2 - 1 / 2) - dk ℂ) = chC 0 (s - 1) x := by
     simp only [chC, zpow_zero, one_mul, dk, Complex.finrank_real_complex]
     congr 1; push_cast; ring

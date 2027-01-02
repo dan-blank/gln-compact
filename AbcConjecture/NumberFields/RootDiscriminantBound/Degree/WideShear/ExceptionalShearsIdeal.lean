@@ -126,7 +126,6 @@ theorem exists_forall_two_mul_volume_shearBadSet_lt {I : FractionalIdeal (𝓞 F
     ENNReal.toReal_ofNat] at hreal
   rw [← hVR_def] at hreal
   set mR := m.toReal with hmR_def
-  have hmR : 0 ≤ mR := ENNReal.toReal_nonneg
   have hεR : ε * ρ * R = ρ ^ 2 := by rw [hR_def]; field_simp
   have hP : (36 : ℝ) ^ d * (ρ ^ d) ^ 2 = |(discr F : ℝ)| * N ^ 2 := by
     have : (6 * ρ) ^ d = K := hρK
@@ -146,7 +145,6 @@ theorem exists_forall_two_mul_volume_shearBadSet_lt {I : FractionalIdeal (𝓞 F
   have hkey' : mR * VR * 36 ^ d ≤ 2 * (c : ℝ) ^ 2 * |(discr F : ℝ)| :=
     le_of_mul_le_mul_right hkey (by positivity)
   have hfinal : 2 * mR < VR := by
-    have h36pos : (0 : ℝ) < 36 ^ d := by positivity
     have : 2 * mR * VR * 36 ^ d < VR * VR * 36 ^ d := by
       rw [← hVRsq] at hkey'
       have hV2 : 0 < VR ^ 2 := by positivity

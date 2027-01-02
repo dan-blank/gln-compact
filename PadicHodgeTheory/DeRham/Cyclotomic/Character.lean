@@ -90,7 +90,6 @@ end ChiAux
 open ChiAux
 
 theorem smul_eps (g : PadicAbsoluteGaloisGroup₃ p) (n : ℕ) : g • (eps p).1 n = (eps p).1 n ^ (chi p g : ℤ_[p]).appr n := by
-  have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   have (i : ℕ) : HasEnoughRootsOfUnity (PadicAlgCl p) (p ^ i) :=
     ⟨⟨_, (eps_prim i).map_of_injective (f := (integralClosure ℤ_[p] (PadicAlgCl p)).val)
       Subtype.val_injective⟩, rootsOfUnity.isCyclic _ _⟩
@@ -119,7 +118,6 @@ theorem continuous_cyclotomicCharSubOne : Continuous (cyclotomicCharSubOne : Pad
   exact (h3.comp h2).sub continuous_const
 theorem exists_exponent (y : Perfection (PadicAlgClIntegers₃ p) p) (h : y.1 0 = 1) :
     ∃ κ : ℤ_[p], ∀ n, y.1 n = (eps p).1 n ^ κ.appr n := by
-  have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   have h1 (n : ℕ) : y.1 n ^ p ^ n = 1 := by
     induction n with
     | zero => simpa using h

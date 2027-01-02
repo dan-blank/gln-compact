@@ -85,7 +85,6 @@ theorem cont [MeasurableSpace 𝕜] [BorelSpace 𝕜] (μ : Measure 𝕜) (P : G
         rw [Units.val_mul, modulus_mul_distrib, Real.mul_rpow pa.le pd.le] at hb
         simp only [norm_mul, norm_div, Complex.norm_real, Real.norm_of_nonneg (Real.rpow_nonneg pa.le _), Real.norm_of_nonneg (Real.rpow_nonneg pd.le _)]
         rw [Real.rpow_neg pa.le]
-        have pp := Real.rpow_pos_of_pos pa τ
         calc ‖P hx.unit‖ * ‖κ (a * δ hx.unit)‖ / ‖(md (of x).det : ℂ) ^ n‖ * (md a.val ^ τ)⁻¹
             ≤ ‖P hx.unit‖ * (C * (md a.val ^ τ * md (δ hx.unit).val ^ τ)) / ‖(md (of x).det : ℂ) ^ n‖ * (md a.val ^ τ)⁻¹ := by gcongr
           _ = C * (‖P hx.unit‖ * md (δ hx.unit).val ^ τ / ‖(md (of x).det : ℂ) ^ n‖) := by field_simp

@@ -96,7 +96,6 @@ theorem exists_far (N : ℕ) : ∃ δ : ℝ, 0 < δ ∧ ∀ w : Multiset (PadicA
     intro s t hst
     exact mem_nhdsWithin_of_mem_nhds (gt_mem_nhds (norm_pos_iff.2 (sub_ne_zero.2 fun h => hst (Fin.ext (Nat.cast_injective h)))))
   obtain ⟨ε, hsep, hε⟩ := (hev.and self_mem_nhdsWithin).exists
-  have hε : 0 < ε := hε
   refine ⟨ε / 2, by positivity, fun w hw => ?_⟩
   by_contra hcon
   push Not at hcon

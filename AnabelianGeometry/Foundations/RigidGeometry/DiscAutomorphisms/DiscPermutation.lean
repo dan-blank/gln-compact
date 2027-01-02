@@ -15,8 +15,6 @@ theorem preservesIntegralConstants_of_OnK_one {s : ConstantPreservingAut₃ Ω F
 
 theorem placeValue_unique {P : HPlace Ω F} {a : F} {c1 c2 : Ω} (h1 : Val P a c1) (h2 : Val P a c2) : c1 = c2 := by
   by_contra hne
-  have hd : algebraMap Ω F (c1 - c2) ≠ 0 := by
-    rw [map_ne_zero]; exact sub_ne_zero.2 hne
   have hv : P.1.valuation (algebraMap Ω F (c1 - c2)) < 1 := by
     have e : algebraMap Ω F (c1 - c2) = (a - algebraMap Ω F c2) - (a - algebraMap Ω F c1) := by
       rw [map_sub]; ring

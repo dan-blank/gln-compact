@@ -79,7 +79,6 @@ theorem rr_env (hI : IsNormProperties p) (hP : FractionFieldNormCompletion) (B :
   have hr : ∀ i, 0 ≤ r i := fun i => (hG i).1.le
   obtain ⟨-, hg, hb, hz, ht, -⟩ := hI G.CC G.io m B.h B.β r ν (beta_isLinear B) hG hN
   let R : Subring (PS m G.CC) := characterSumSubring₂ hr (beta_map_add B) ⊤
-  have hR : ∀ f, f ∈ R ↔ f ∈ CharacterSumFunctions B.β Set.univ r := fun f => Iff.rfl
   have hle : ∀ a u K, HasGaussNormLe r u K → ν (br B.β a * u) ≤ K := fun a u K h =>
     hN.2.1 _ _ (Le_nonneg hr h) (DLe_bracket_mul (Set.mem_univ _) h)
   have hact : ∀ (σ : Y.Γ), ∀ f ∈ R, Y.act B.wt σ f ∈ R ∧ ν (Y.act B.wt σ f) = ν f := fun σ f hf =>

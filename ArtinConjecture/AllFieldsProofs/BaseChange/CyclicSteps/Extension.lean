@@ -241,7 +241,6 @@ theorem exists_aux_of (S : F.Lev) (η : F.Prime → 𝔾 p → ZMod p)
       map_one' := by simp
       map_mul' := fun a b => by simp only [map_mul, toAdd_mul, Prod.fst_add, Prod.snd_add, ← ofAdd_add]; congr 1; ring
       continuous_toFun := by
-        have := co.continuous
         fun_prop }
   obtain ⟨ηu, -, -, hηu⟩ := exists_class fu
   have xuZ : (fun g : F.G => ηu g) ∈ Z1 (trivialModPRep F) u.place.D := mem_Z1_of_padic_lift _ fu hηu

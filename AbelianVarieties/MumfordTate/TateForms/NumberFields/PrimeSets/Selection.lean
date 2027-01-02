@@ -16,7 +16,6 @@ theorem eventually_exists_mem_forall_le_inv_succ (U : Filter ℕ) (P : ℕ → T
   filter_upwards [h1, hQ ((k + 1) * (∑ i ∈ Finset.range (k + 1), |C i|) + 1)] with j hj ⟨Q', hQ'Q, hQ'w⟩
   by_contra hcon
   push_neg at hcon
-  have hk : (0 : ℝ) < k + 1 := by positivity
   have hH0 : 0 < H j := lt_of_lt_of_le one_pos (hH j)
   have hlow : ∀ v ∈ Q', w j v * (1 / ((k : ℝ) + 1)) ≤ w j v * ∑ i ∈ Finset.range (k + 1), f i j v := by
     intro v hv

@@ -538,7 +538,6 @@ theorem pow_e (H : Hy b s p c S w) (x : Ad k ⊗[k] B) : ∃ m : ℕ, (algebraMa
     have hc : ((m : Ad k) s) = (m : Ew k s) := map_natCast (ev s) m
     rw [hc, inv_mul_cancel₀ hm0]
   have h1 : ∀ a : ℕ, ab c ^ a * singleTerm₂ s (1 : Ew k s) = w ^ a * (p : Ad k) ^ a * singleTerm₂ s 1 := fun a => by
-    have hee : singleTerm₂ s (1 : Ew k s) * singleTerm₂ s 1 = singleTerm₂ s 1 := e_idem s
     induction a with
     | zero => simp
     | succ a ih => linear_combination ab c * ih + w ^ a * (p : Ad k) ^ a * H.ce

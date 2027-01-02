@@ -648,7 +648,6 @@ theorem phiBd : PhiBd (F := F) := by
   have hp := norm_blk_mul Z hZ
   have hpet := peterssonFactor_pos₃ Z hZ
   have hcpos : 0 < |c| := abs_pos.2 hc0
-  have hr : 0 < ρ ^ g := pow_pos hρ g
   rw [pow_mul'] at hK
   set d := ‖∏ v, (blockAt (Z v)).det‖
   set b := ‖∏ v, (Z v).toRows₂.det‖

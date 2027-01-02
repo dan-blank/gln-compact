@@ -192,7 +192,6 @@ theorem b1_of (st : ST) (sm : H.InertiaFieldSmooth) (lt : LocalTowerFormsPass) :
   have sb : (B₁ : Set l.T.KK) ⊆ B' := fun a m => hB ▸ Finset.mem_union_right _ (Finset.mem_union_left _ m)
   have cj (j) (o : j < n) := conj_mem_smallGroup_of_conj_mem (T := R) (N := N₁) (B := B₁) (B' := B') (φ ^ j) fun θ m => by
     obtain ⟨-, -, -, -, x1, δ, x2⟩ := nm j
-    have m2 := (_root_.mem_fixingSubgroup_iff _).1 m.2
     obtain ⟨σ, ⟨z1, z2, z3⟩, e⟩ := (o5 _).1 (x1 θ (lf θ ⟨m.1, fixingSubgroup_antitone _ _ (Set.union_subset_union_left _ (Set.union_subset_union_right _ sb)) m.2⟩).1)
     have x3 : ∀ a ∈ G ∪ B₁, (φ ^ j * θ * (φ ^ j)⁻¹) a = a := fun a k => (congrArg (φ ^ j) (CurveTowers.T.B.apply_eq_of_mem_inertialCentralizer m (hB ▸ Finset.mem_union_right _ (Finset.mem_union_right _
       (Finset.mem_biUnion.2 ⟨j, Finset.mem_range.2 o, Finset.mem_image_of_mem _ k⟩)) : _ ∈ B'))).trans ((φ ^ j).apply_symm_apply a)

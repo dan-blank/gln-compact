@@ -1859,7 +1859,6 @@ theorem subG {T : Type} [CommRing T] {n N : ℕ} (m : ℕ) (G : Fin (N + 1) → 
         (fun h => lt_irrefl k.modNat.val (Finset.mem_filter.1 h).2), mul_comm (d _ _), partialDiagonal_mul]
       rfl
     have hk := Nat.div_add_mod k.val (m + 1)
-    have hk' := Nat.mod_lt k.val m.succ_pos
     simp only [Fin.val_succ, Fin.val_castSucc]
     rw [Matrix.mul_assoc, ← Matrix.mul_assoc (D _ _), e0]
     split_ifs with e

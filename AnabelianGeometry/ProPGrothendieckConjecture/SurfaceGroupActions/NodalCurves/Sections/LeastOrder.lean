@@ -62,7 +62,6 @@ theorem exists_section_ordw_eq_leastSectionOrderAt (hF : FlowExistence) (hG : Du
     push Not at h3
     refine ⟨f, hf, h3.1, ?_⟩
     have := h4.resolve_left h3.1
-    have := h3.2
     omega
   · have hm : leastSectionOrderAt X w = 0 := if_neg hb
     rw [hm]

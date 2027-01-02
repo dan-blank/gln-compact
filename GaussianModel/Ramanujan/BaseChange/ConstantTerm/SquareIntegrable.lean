@@ -129,7 +129,6 @@ theorem exists_residues (B : ℝ) : ∃ (R : Type) (_ : Fintype R) (r : R → Lo
   exact not_le.1 this
 
 theorem measurable_pair (m : Measurable φ) : Measurable fun q : GA (a + b) E × Levi a b E => res (const fun x => φ (x * q.1)) q.2 := by
-  have := measurable_const' m
   simp only [res, const_translate]; fun_prop
 
 def radicalMulLeviInv (t : (Loc u)ˣ) (x : Fin a × Fin b → LocalIntegers₂ u) : GA (a + b) E := matrixAt u (whole (radical x) * (levi (.scalar _ t, 1))⁻¹)

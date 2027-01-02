@@ -76,8 +76,7 @@ def Carried (Λ : Labels N F) (α : Ideles.Place F → Multiset ℂ) : Prop := �
 
 theorem still_iff {H : Subgroup Z} {d} {ρ : Unitary H d} : Still ρ ↔ ∀ t (x : H), x.1 = Z.real t → ∀ z ∈ (ρ x).1.charpoly.roots, z = 1 := by
   refine forall₃_congr fun t x _ => ⟨fun h z m => ?_, fun h => eq_one_of_trace ?_⟩
-  · have := isRoot_of_mem_roots m
-    simp_all [Matrix.charpoly_one, sub_eq_zero]
+  · simp_all [Matrix.charpoly_one, sub_eq_zero]
   · rw [Matrix.trace_eq_sum_roots_charpoly, Multiset.eq_replicate_card.2 h]
     simp [IsAlgClosed.card_roots_eq_natDegree]
 

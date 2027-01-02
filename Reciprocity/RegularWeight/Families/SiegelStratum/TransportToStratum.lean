@@ -77,7 +77,6 @@ section
 variable {V Emb : Type} {m : ℕ} (pl : Emb → V) (o : V → Bool) (β : Emb × Bool → Fin m → ℤ) (sh : ℤ) (e : Emb)
 theorem unitaryWeight_position (b : Bool) (i : Fin m) : wtU pl o β sh e (cellBlockPosition m (o (pl e)) b i) =
     β (e, b) i + if o (pl e) then (if b then -sh else sh) else 0 := by
-  have hi := i.2
   cases h : o (pl e) <;> cases b <;> simp [wtU, cellBlockPosition, posB, h, sub_eq_add_neg]
 end
 theorem generalLinearWeight_unitaryWeight {p : ℕ} [Fact p.Prime] {O E : Type} [CommRing O] [Field E] [Algebra O E] [Algebra ℚ_[p] E] (L : LocalDataAtPrime p O E) {m : ℕ}

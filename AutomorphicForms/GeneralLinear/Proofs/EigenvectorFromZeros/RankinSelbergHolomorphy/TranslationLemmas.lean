@@ -87,8 +87,6 @@ theorem translation_aux_identity [AdeleTopologyProperties k] (K : AdelicBasicFac
       simp only [Set.indicator_apply, m, hZ1 y hh hy]) η
   have e1 : ∀ hh, A2 (hh * η) * co (-c) 0 (fun y => φ (y * η⁻¹)) (hh * η) * exp ((s - 1 / 2) * lnd (hh * η)) = G1 (hh * η) := fun hh => by
     rw [← hG]
-  have e2 : ∀ hh, A2 hh * co (-c) 0 (fun y => φ (y * η⁻¹)) hh * exp ((s - 1 / 2) * lnd hh) = G1 hh := fun hh => by
-    rw [← hG]
   simp only [e1]
   rw [← integral_indicator hD, ← integral_indicator hD, ← htr]
   congr 1

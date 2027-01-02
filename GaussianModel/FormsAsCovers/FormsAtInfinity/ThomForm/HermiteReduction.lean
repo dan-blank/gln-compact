@@ -91,8 +91,7 @@ theorem exists_cosets (n) {N : ℕ} (z : N ≠ 0) : ∃ S : Set (Matrix (Fin n) 
     have := (Zsqrtd.norm_eq_one_iff' (by simp) a).2 u
     rw [Zsqrtd.norm_def] at this; constructor <;> nlinarith [sq_nonneg a.re, sq_nonneg a.im]
   have d : ρ.1.det = δ.det := by
-    have p := b u; have q := b ρ.2; have := e.1
-    simp only [sq_le_one_iff_abs_le_one, abs_le] at p q; ext <;> omega
+    have p := b u; have q := b ρ.2; simp only [sq_le_one_iff_abs_le_one, abs_le] at p q; ext <;> omega
   choose A a using fun i j => (Zsqrtd.intCast_dvd N (δ i j - ρ.1 i j)).2 (e.2 i j)
   have k : δ * (1 + N • -(δ⁻¹ * of A)) = ρ := by
     rw [mul_add, mul_smul_comm, mul_neg, mul_nonsing_inv_cancel_left _ _ u, mul_one]

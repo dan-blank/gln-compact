@@ -75,7 +75,6 @@ end
 
 theorem exists_sqrt_prime_and_galois_neg (p : ℕ) [hp : Fact p.Prime] : ∃ (r : Qb p) (σ : padicAbsGaloisGroup p), r ≠ 0 ∧ r ^ 2 = algebraMap _ _ (p : ℚ_[p]) ∧ σ r = -r := by
   obtain ⟨r, hr⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap ℚ_[p] (Qb p) p) two_pos
-  have h0 : (p : ℚ_[p]) ≠ 0 := by exact_mod_cast hp.out.ne_zero
   have : IsGalois ℚ_[p] (Qb p) := {}
   have : ¬ ∀ σ : padicAbsGaloisGroup p, σ r = r := fun h => by
     obtain ⟨x, rfl⟩ := (InfiniteGalois.mem_range_algebraMap_iff_fixed r).2 h

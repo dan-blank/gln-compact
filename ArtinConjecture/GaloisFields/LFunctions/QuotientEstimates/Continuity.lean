@@ -75,7 +75,6 @@ theorem ArtinGalois.AutomorphicHeckeAnalysis.QuotientContinuityMean.qCont_holds 
       have hreg : (s : ℂ) ∈ {u : ℂ | -1 / (((ArtinGalois.PW.base T).rank ρ : ℝ) ^ 2 + 1) < u.re} := by
         show -1 / (((ArtinGalois.PW.base T).rank ρ : ℝ) ^ 2 + 1) < s.re
         rw [hs, neg_div]
-        have : 0 < 1 / (((ArtinGalois.PW.base T).rank ρ : ℝ) ^ 2 + 1) := by positivity
         linarith
       exact (h2.choose_spec.1 _ hreg).continuousAt
     show ContinuousAt (fun s => eps Tw i ρ s * gam Tw ρ s * (AsC (W0 T Tw n gc) 1 (ArtinGalois.PW.conjugateDualForm ρ) (-s) / (-s)) *

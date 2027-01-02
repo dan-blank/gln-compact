@@ -85,10 +85,7 @@ theorem shortN (Pr : Finset ℕ) (hP : ∀ p ∈ Pr, p.Prime) {J : Type} (s : Fi
       · rw [abs_neg, abs_one]; omega
     have hcard : (s.card : ℤ) ≤ (p₀ : ℤ) - 1 := by have := hlt p₀ hp₀; omega
     have hQ' : Q = ((p₀ : ℤ) - 1) * ∏ p ∈ Pr.erase p₀, ((p : ℤ) - 1) := (mul_prod_erase Pr _ hp₀).symm
-    have hnn : 0 ≤ ∏ p ∈ Pr.erase p₀, ((p : ℤ) - 1) :=
-      prod_nonneg fun p hp => by have := (hP p (mem_of_mem_erase hp)).two_le; omega
     have h1 := neg_abs_le (c j)
-    have h2 : (0 : ℤ) ≤ s.card := by positivity
     nlinarith [mul_le_mul hcard habs (abs_nonneg _) (by have := (hP p₀ hp₀).two_le; omega)]
   have hsum : (s.card : ℤ) * ∑ j ∈ s, c j ≥ Q := by
     rw [← add_sum_erase s c hj₀, mul_add, mul_sum, hj]

@@ -61,19 +61,13 @@ lemma right_in (j : ℤ) (hj : |(j : ℝ)| ≤ C.R) :
     · refine (Pap_le _ _ _).trans (mul_le_mul C.hp3 ?_ (finsetNorm_nonneg _ _) C.p3_nonneg)
       refine (finsetNorm_mul_le _ _ _ _ C.hqb fun t ht => (hin.1 t ht).1).trans ?_
       rw [C.nv_sub_comm₂]
-  have hM := C.zero_le_Mx Z hZ hxa
-  have hΔ := C.Δ_nonneg Z hZ hxa
   have hp := C.p3_nonneg
-  have hW := Wt_pos C.n C.L j
   unfold Γ
   have e1 : C.p3 * (C.qh * nv C.II v) ≤ C.p3 * C.qh * (PolynomialGrowthWeight C.n C.L j * (C.Mx Z + C.τ)) := by
     rw [← mul_assoc]; exact mul_le_mul_of_nonneg_left hv (mul_nonneg hp C.hqh)
   have e2 : C.sb * nv C.II v ≤ C.sb * (PolynomialGrowthWeight C.n C.L j * (C.Mx Z + C.τ)) := mul_le_mul_of_nonneg_left hv C.hsb
   have e3 : C.p3 * (C.qb * nv C.II (fun s => Pap C.II C.P v s - v s)) ≤ C.p3 * C.qb * (PolynomialGrowthWeight C.n C.L j * C.Δ Z) := by
     rw [← mul_assoc]; exact mul_le_mul_of_nonneg_left hδ (mul_nonneg hp C.hqb)
-  have : C.sb * (PolynomialGrowthWeight C.n C.L j * (C.Mx Z + C.τ)) + C.p3 * C.qb * (PolynomialGrowthWeight C.n C.L j * C.Δ Z) +
-      C.p3 * C.qh * (PolynomialGrowthWeight C.n C.L j * (C.Mx Z + C.τ)) =
-      PolynomialGrowthWeight C.n C.L j * ((C.sb + C.p3 * C.qh) * (C.Mx Z + C.τ) + C.p3 * C.qb * C.Δ Z) := by ring
   linarith
 
 lemma Γ_nonneg : 0 ≤ C.Γ Z := by

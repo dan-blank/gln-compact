@@ -120,8 +120,6 @@ theorem ellOfBeta_mul (hl : ∀ k k' : K, πl k = πl k' → lamK k = lamK k') (
 theorem lv_yfun_sub_eq_ellOfBeta_sub (hn : (n : Λ) = 0) [NeZero n] (lv : V →ₗ[Λ] Λ)
     (hlv : ∀ k : K, lv (x k) = -((Multiplicative.toAdd (lamK k)).val : Λ))
     (g g' : Pa) : lv (cocycleAtBetaInverse K πl x g - cocycleAtBetaInverse K πl x g') = ((ellOfBeta K πl lamK g - ellOfBeta K πl lamK g').val : Λ) := by
-  have hc : ∀ z : ZMod n, ((z.val : ℕ) : Λ) = ZMod.cast z := fun z => by
-    rw [ZMod.cast_eq_val]
   have hring : ∀ a b : ZMod n, ((a - b).val : Λ) = (a.val : Λ) - (b.val : Λ) := by
     intro a b
     have h1 : ((a - b).val : ℤ) ≡ (a.val : ℤ) - b.val [ZMOD n] := by

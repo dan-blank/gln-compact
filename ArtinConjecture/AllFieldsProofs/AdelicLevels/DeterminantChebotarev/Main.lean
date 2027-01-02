@@ -89,7 +89,6 @@ theorem deg_one (k : Fld) [NumberField k] {P : Ideal Zb} (hP : P.IsMaximal) {φ 
   haveI : (P.under (𝓞 k)).IsPrime := inferInstance
   have hq1 : 1 < q := by
     rw [hq, Nat.card_eq_fintype_card]; exact Fintype.one_lt_card
-  have hφ0 : φ ∈ IntermediateField.fixingSubgroup (⊥ : Fld) := by simp
   have hsurj : Function.Surjective f := by
     intro z
     by_contra hz

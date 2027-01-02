@@ -171,8 +171,6 @@ theorem norm_pw_lev_sq_le_of_norm_le_one {T : Multiset ℂ} {R : ℝ} (hR : 0 < 
     rw [← h6, h5]
     exact (norm_sub_le _ _).trans (by linarith)
   have h7 : 0 ≤ R ^ j * ‖pw (lev T R) j‖ := by positivity
-  have h8 : (0 : ℝ) ≤ ‖pw T j‖ := norm_nonneg _
-  have h9 : (0 : ℝ) ≤ T.card := by positivity
   nlinarith [sq_nonneg (‖pw T j‖ - (T.card : ℝ)), mul_self_le_mul_self h7 h4]
 theorem multisetDefect_nonneg (V : Multiset ℂ) : 0 ≤ dd V := by unfold dd; positivity
 theorem dd_add_le_two_mul_add (s t : Multiset ℂ) : dd (s + t) ≤ 2 * dd s + 2 * dd t := by

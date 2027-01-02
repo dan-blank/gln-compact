@@ -301,7 +301,6 @@ theorem conjSubgroupAction_locally_fixes_atEveryPrime (z : T.KK) : ∃ (N : Subg
   refine ⟨N', U', hN', hU', fun e' h1 h2 => ?_⟩
   rw [conjSubgroupAction_apply_atEveryPrime]
   have he : (((conjSubgroupEquivAtEveryPrime T f).symm e' : T.E) : CrossedProductGroupAtEveryPrime A) = f⁻¹ * e' * f := conjSubgroupEquiv_symm_atEveryPrime T f e'
-  have he' : (e' : CrossedProductGroupAtEveryPrime A) = f * ((conjSubgroupEquivAtEveryPrime T f).symm e' : CrossedProductGroupAtEveryPrime A) * f⁻¹ := by rw [he]; group
   refine hz _ ?_ ?_
   · have h3 := crossedProduct_conj_left₂_atEveryPrime A f⁻¹ (e' : CrossedProductGroupAtEveryPrime A)
     have h4 := hW1 (e' : CrossedProductGroupAtEveryPrime A).right h2.2

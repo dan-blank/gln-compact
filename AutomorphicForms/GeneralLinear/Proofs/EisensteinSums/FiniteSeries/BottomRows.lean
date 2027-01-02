@@ -41,12 +41,12 @@ theorem blockDiag_one_one : (bl 1 1 : GL (Fin (i + l)) R) = 1 := by
   simp
 theorem xm0 : xm (0 : Blk (i + l) l → R) = 0 := by ext r s; simp [xm]
 theorem exists_apply_eq_xm (ξ : Blk (i + l) l → R) (p : Blk (i + l) l) : ∃ r s, ξ p = xm ξ r s := by
-  refine ⟨⟨p.1.1.val, p.2.1⟩, ⟨p.1.2.val - l, by have := p.1.2.isLt; have := p.2.2; omega⟩, ?_⟩
+  refine ⟨⟨p.1.1.val, p.2.1⟩, ⟨p.1.2.val - l, by omega⟩, ?_⟩
   show ξ p = ξ _
   congr 1
   apply Subtype.ext; apply Prod.ext <;> apply Fin.ext
   · simp [val_eC_inl]
-  · have := p.2.2; simp [val_eC_inr]; omega
+  · simp [val_eC_inr]; omega
 theorem bottom (u : Blk (i + l) i → R) (a : GL (Fin i) R) (d : GL (Fin l) R) (κ : GL (Fin (i + l)) R) (ξ : Blk (i + l) l → R)
     (h : uni u * bl a d * wb i l * uni (0 : Blk (i + l) l → R) * κ = wb i l * uni ξ) :
     fromCols 1 (xm ξ) = d.val * (of fun r c => κ.val (eC i l (Sum.inl r)) (eC i l c) : Matrix (Fin l) (Fin l ⊕ Fin i) R) := by

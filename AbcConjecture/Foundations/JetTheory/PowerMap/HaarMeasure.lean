@@ -93,7 +93,6 @@ theorem denseRange_sqrt_two (h3 : 3 ≤ p) : DenseRange fun n : ℤ => n • toC
   intro n hn h
   obtain ⟨k, hk⟩ := (AddCircle.coe_eq_zero_iff _).1 ((AddCircle.coe_nsmul ..).trans h)
   have logp : 0 < Real.log p := Fact.out
-  have log2 : 0 < Real.log 2 := Real.log_pos one_lt_two
   rw [Real.log_sqrt zero_le_two, zsmul_eq_mul, nsmul_eq_mul] at hk
   obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le (a := k) (by
     have : (0 : ℝ) ≤ k * Real.log p := hk ▸ by positivity

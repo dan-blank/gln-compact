@@ -97,7 +97,6 @@ theorem stage2 (hy : Hy) {m m' k : ℕ} (pm : PrimeRankParameters m m' k) {K₀ 
   have m0' : 0 < m' := pm.pm'.pos
   have k0' : 0 < k := pm.pk.pos
   have mlt := pm.lt
-  have m2 := pm.pm.two_le
   have N0 : 0 < m * m' * k := by positivity
   obtain ⟨C, hC⟩ := big_l (K := E₁) m m' k N0 dg.1
   obtain ⟨l, hl, Cl, lr⟩ := exists_large_prime_split_completely E₁ inferInstance C
@@ -371,8 +370,6 @@ theorem main (hy : Hy) : M.Main := by
   have m0 : 0 < m := pm.pm.pos
   have m0' : 0 < m' := pm.pm'.pos
   have k0' : 0 < k := pm.pk.pos
-  have mlt := pm.lt
-  have m2 := pm.pm.two_le
   have N0 : 0 < m * m' * k := by positivity
   have dm := dg.1.max
   obtain ⟨C₀, hC₀⟩ := big_l (K := K) m m' k N0 dg.1
@@ -730,7 +727,6 @@ theorem stage2 (hy : TransferHypotheses₃) {m k : ℕ} (pk : Pk m k) {K₀ E₁
   have fdE : Fd E₁ := fa.rg.fd
   have m0 : 0 < m := pk.pm.pos
   have k0' : 0 < k := pk.pk.pos
-  have m2 := pk.pm.two_le
   have leEF := ov.2.1
   have N0 : 0 < m * 1 * k := by positivity
   obtain ⟨C, hC⟩ := big_l (K := E₁) m 1 k N0 dg.1
@@ -903,7 +899,6 @@ theorem main (hy : TransferHypotheses₃) : PolarisedDeformation.B.Main := by
   have fdK : Fd K := fτ.rg.fd
   have m0 : 0 < m := pk.pm.pos
   have k0' : 0 < k := pk.pk.pos
-  have m2 := pk.pm.two_le
   have N0 : 0 < m * 1 * k := by positivity
   have dm := dg.1.max
   have leKF := ov.2.1

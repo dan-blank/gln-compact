@@ -112,7 +112,6 @@ theorem exists_kirillov_vector_valued (hc : Continuous ψ) (hψ : ψ ≠ 1) (P :
   have mq : ∀ p ∈ Mirabolic₂ n v, HasUnitriangularRows (n - 1) p := fun p hp a b k _ => by
     have := congrFun (show _ = _ from hp) b
     have e : eA n (Fv F v) = Pi.single a 1 := funext fun i => by
-      have := i.2; have := a.2
       simp only [eA, Pi.single_apply, Fin.ext_iff]; congr 1; ext; omega
     simpa [e, one_apply, Pi.single_apply, eq_comm] using this
   let H := J ⊓ Mirabolic₂ n v

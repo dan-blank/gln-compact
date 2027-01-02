@@ -52,7 +52,6 @@ theorem entireApproximationStrip_of_shift : Shift_Cut → Par_Cut → EntireAppr
   have hx1 : s < c := hs
   have hx2 : c < t := by linarith
   have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC c (by simpa [OpenVerticalStrip] using And.intro hx1 hx2))
-  have hη : 0 < min (c - s) (t - c') := lt_min (by linarith) (by linarith)
   obtain ⟨L, hL⟩ : ∃ L : ℝ, L = (C + C) / min (c - s) (t - c') := ⟨_, rfl⟩
   have hL0 : 0 ≤ L := by rw [hL]; positivity
   obtain ⟨k, hk⟩ : ∃ k : ℝ, k = 2 * L / ε + 1 := ⟨_, rfl⟩

@@ -40,7 +40,6 @@ theorem exists_diagonal_conj_of_trace_eq {a b : H → Matrix (Fin 2) (Fin 2) K} 
     rw [ma, mb, mul_apply, mul_apply, Fin.sum_univ_two, Fin.sum_univ_two, (d x).1, (d y).1] at e
     exact add_left_cancel e
   have q := o g₂ g₂
-  have hQ : b g₂ 0 1 ≠ 0 := fun e => mul_ne_zero h01 h10 (by rw [q, e, zero_mul])
   have hS : b g₂ 1 0 ≠ 0 := fun e => mul_ne_zero h01 h10 (by rw [q, e, mul_zero])
   have hδ : a g₂ 1 0 / b g₂ 1 0 ≠ 0 := div_ne_zero h10 hS
   refine ⟨GeneralLinearGroup.mkOfDetNeZero !![a g₂ 1 0 / b g₂ 1 0, 0; 0, 1] (by simpa [det_fin_two_of] using hδ),

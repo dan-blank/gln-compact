@@ -76,6 +76,5 @@ theorem exists_basis_norm_le_one_repr {F L : Type} [Field F] [Field L] [Algebra 
       · subst hi; simp
       · simp [Function.update_of_ne hi]
     simp only [f, hupeq, ← key, map_mul, norm_mul] at hup
-    have hpos := hinj _ hdet
     nlinarith [norm_nonneg (σ (algebraMap F L ((Module.Basis.mk hli hsp.ge).coord a x)))]
 end MumfordTateTateForms.LU

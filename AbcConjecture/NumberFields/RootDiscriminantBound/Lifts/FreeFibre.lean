@@ -102,7 +102,6 @@ theorem liftSpreadOf : LiftSpreadOf := by
   have ek := un.weight.1
   have ek' : ∑ v : Fin (K + 2), share v = (k : ℝ≥0) := NNReal.eq (by rw [NNReal.coe_sum, sum_share, NNReal.coe_natCast, ek])
   have obj : A.Obj L.ρ L.top y := ⟨fin, lab, hD.trans (below D c room.ht (by linarith))⟩
-  have T0 := h0.trans hT
   have kT : (L.U : ℝ) ^ 32 * L.top ≤ k * ((L.U : ℝ) ^ 32 * L.top) := le_mul_of_one_le_left (by linarith) (by linarith)
   have low : ∀ {R : ℕ} {X : ℝ} {x : A.M.F}, A.Obj (R * L.ρ) X x → R ≤ K + 2 → X ≤ k * ((L.U : ℝ) ^ 32 * L.top) → L.S.Low x :=
     fun h hR hX => ⟨h.1, h.2.1.mono ((Nat.mul_le_mul_right _ hR).trans rg), h.2.2.trans (hX.trans Dm)⟩

@@ -13,7 +13,6 @@ theorem exists_eq_uniformizer_sub_teichmuller_mul (te : O →* D.A) (θ : R →+
     (a : D.A) (ha : θ a = 0) : ∃ s : D.A, a = (PeriodRingUniformizer D - te t) * s := by
   have hv := norm_uniformizer_pos_and_lt_one D
   set ξ := PeriodRingUniformizer D - te t with hξ
-  have hξR : ((ξ : D.A) : R) = D.al ϖ - te t := by rw [hξ, AddSubgroupClass.coe_sub]; rfl
   have step : ∀ z : {a : D.A // θ (a : R) = 0}, ∃ p : D.A × {a : D.A // θ (a : R) = 0},
       z.1 = -ξ * p.1 + PeriodRingUniformizer D * p.2.1 := by
     intro z

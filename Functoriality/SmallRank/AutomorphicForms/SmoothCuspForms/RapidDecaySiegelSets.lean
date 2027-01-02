@@ -163,7 +163,6 @@ theorem cuspidal_norm_le_on_normOne (hm : 0 < m) (U : Subgroup (GF K m)) (hU : I
         linarith
       have ex : Real.exp (-Sg) ^ j = X ^ N := by
         rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]; congr 1; push_cast [j]; ring
-      have hC := hCb0 b
       have h3 : ‖Aop b (Nb b) g0‖ ^ j ≤ (Cb b * Real.exp (2 * |c|)) ^ j * X ^ N := by
         rw [← ex, ← mul_pow]
         refine pow_le_pow_left₀ (norm_nonneg _) (h2.trans (le_of_eq ?_)) j

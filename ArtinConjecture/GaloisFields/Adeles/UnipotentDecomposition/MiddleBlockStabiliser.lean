@@ -65,7 +65,6 @@ theorem middleNilpotent_nilp {a : Matrix (Fin N) (Fin N) k} (ha : IsMiddleStrict
   refine Matrix.ext fun i j => ?_
   by_contra h
   have := aux N i j (by simpa using h)
-  have := j.isLt
   omega
 
 theorem st_one_add {s : Matrix (Fin N) (Fin N) k} (hs : IsMiddleStrictUpper N r s) : IsInUnipotentStabiliser (cmComplexConjugation k) N r (1 + s) := by
@@ -92,8 +91,6 @@ theorem of_st {w : Matrix (Fin N) (Fin N) k} (hw : IsInUnipotentStabiliser (cmCo
     · subst hij; simp [hd] at h
     · rw [Matrix.sub_apply, one_apply_ne hij, sub_zero] at h
       have h1 : ¬ j < i := fun h' => h (hl i j h')
-      have h2 : ¬ j.val < r := fun h' => h (hc i j hij h')
-      have h3 : ¬ N - r ≤ i.val := fun h' => h (hr i j hij h')
       have h4 : ¬ (i.val < r ∨ N - r ≤ j.val) := fun h' => h (hp i j hij h')
       have h5 : i < j := lt_of_le_of_ne (not_lt.mp h1) hij
       refine ⟨by omega, h5, by omega⟩

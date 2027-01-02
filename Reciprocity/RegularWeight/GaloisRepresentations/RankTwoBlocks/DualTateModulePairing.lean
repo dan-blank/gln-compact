@@ -274,7 +274,6 @@ theorem rat_contra (q : ℕ) (hq : 2 ≤ q) (k a : ℤ) (h : ((q : ℚ) ^ k) ^ 2
     (hb : a ^ 2 ≤ 4 * (q : ℤ)) : False := by
   have q0 : (0 : ℚ) < q := by exact_mod_cast (by omega : 0 < q)
   set x : ℚ := (q : ℚ) ^ k with hx
-  have x0 : 0 < x := zpow_pos q0 k
   have hb' : (a : ℚ) ^ 2 ≤ 4 * q := by exact_mod_cast hb
   have sq0 : (x ^ 2 - q) ^ 2 ≤ 0 := by
     have e : (x ^ 2 - q) ^ 2 = x ^ 2 * ((a : ℚ) ^ 2 - 4 * q) := by
@@ -432,9 +431,6 @@ theorem eUz (h2 : (2 : F) ≠ 0) (ha : a ≠ 0) {X : Matrix (Fin 2) (Fin 2) F} (
   have h1 := dA W htr hA hB (dA W htr hA hB hX)
   have e : (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) F) = (-2 * a * (a * X 1 0))⁻¹ •
       !![a * (0 : F), -2 * a * (a * X 1 0) - a ^ 2 * 0; 0, -(a * 0)] := by
-    have : -2 * a * (a * X 1 0) ≠ 0 := by
-      have : (-2 : F) ≠ 0 := neg_ne_zero.mpr h2
-      exact mul_ne_zero (mul_ne_zero this ha) (mul_ne_zero ha hz)
     ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp
   rw [e]; apply W.smul_mem; simpa using h1
 
@@ -443,9 +439,6 @@ theorem eUx (h2 : (2 : F) ≠ 0) (ha : a ≠ 0) {X : Matrix (Fin 2) (Fin 2) F} (
   have h1 := dA W htr hA hB hX
   have e : (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) F) = (-2 * a * X 0 0)⁻¹ •
       !![a * X 1 0, -2 * a * X 0 0 - a ^ 2 * X 1 0; 0, -(a * X 1 0)] := by
-    have : -2 * a * X 0 0 ≠ 0 := by
-      have : (-2 : F) ≠ 0 := neg_ne_zero.mpr h2
-      exact mul_ne_zero (mul_ne_zero this ha) hx
     ext i j; fin_cases i <;> fin_cases j <;> simp [hz] <;> field_simp
   rw [e]; exact W.smul_mem _ h1
 
@@ -454,8 +447,6 @@ theorem eLy (h2 : (2 : F) ≠ 0) (hb : b ≠ 0) {X : Matrix (Fin 2) (Fin 2) F} (
   have h1 := dB W htr hA hB (dB W htr hA hB hX)
   have e : (!![0, 0; 1, 0] : Matrix (Fin 2) (Fin 2) F) = (2 * b * (-(b * X 0 1)))⁻¹ •
       !![-(b * (0 : F)), 0; 2 * b * (-(b * X 0 1)) - b ^ 2 * 0, b * 0] := by
-    have : 2 * b * (-(b * X 0 1)) ≠ 0 :=
-      mul_ne_zero (mul_ne_zero h2 hb) (neg_ne_zero.mpr (mul_ne_zero hb hy))
     ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp
   rw [e]; apply W.smul_mem; simpa using h1
 

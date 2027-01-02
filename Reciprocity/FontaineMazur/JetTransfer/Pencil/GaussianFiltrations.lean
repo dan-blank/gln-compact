@@ -53,7 +53,6 @@ theorem abs_val_step_le (h : x.IsGaussian) (pos : 0 < ‖x‖) (s : ℝ) :
 
 theorem integral_tail {v : ℝ≥0} (ne : v ≠ 0) (s : ℝ) :
     ∫ t, (Set.Ici s).indicator 1 t * t ∂gaussianReal 0 v = v * gaussianPDFReal 0 v s := by
-  have pos : (0 : ℝ) < v := by positivity
   have deriv (t) : HasDerivAt (fun t => -v * gaussianPDFReal 0 v t) (gaussianPDFReal 0 v t * t) t :=
     (((((((hasDerivAt_id' t).sub_const 0).fun_pow 2).fun_neg.div_const (2 * v : ℝ)).exp).const_mul _).const_mul _).congr_deriv
       (by rw [gaussianPDFReal]; field_simp; simp)

@@ -34,7 +34,6 @@ theorem grayson_rational_mul_eq_map (hG : AutomorphicCohomology.GraysonHeightPro
     {W : Submodule E (Fin (n + 1) → E)} (h0 : W ≠ ⊥) (h1 : W ≠ ⊤) :
     gray (deg (gE η m * y)) W = gray (deg y) (W.map (lq η).toLinearMap) := by
   have e : gE η m * y = AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ η * (sc2 E m * y) := by rw [sc2_eq, mul_assoc]
-  have r := rk_lq η W
   have a0 : W.map (lq η).toLinearMap ≠ ⊥ := fun h => h0 ((map_eq_bot_iff (Submodule.orderIsoMapComap (lq η))).1 h)
   have a1 : W.map (lq η).toLinearMap ≠ ⊤ := fun h => h1 ((map_eq_top_iff (Submodule.orderIsoMapComap (lq η))).1 h)
   rw [e, gray_deg_ratG_mul d1, gray_deg_sc2_mul hG d1 d2 y m _ a0 a1]

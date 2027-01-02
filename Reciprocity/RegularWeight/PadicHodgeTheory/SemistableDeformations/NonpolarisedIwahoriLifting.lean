@@ -937,7 +937,6 @@ theorem point (hE : T.NilpotentExpLaws p) (hI : T.PeriodInvariants₂ p) (hW : T
     congr 1
     exact hE.expIntertwine _ n n _ _ u.val (CoefficientMapCompatibility.nil_smul _ f3) (CoefficientMapCompatibility.nil_smul _ (isNilpotent_map_intCast nJ))
       (by rw [Matrix.smul_mul, Matrix.mul_smul, u2])
-  have Jf : Jb.map (fB _) = Jb := Matrix.ext fun i j => by simp [hJb]
   have uJ : u⁻¹.val * N = Jb * u⁻¹.val := by
     calc u⁻¹.val * N = u⁻¹.val * (N * u.val) * u⁻¹.val := by
           rw [Matrix.mul_assoc, Matrix.mul_assoc, Units.mul_inv, Matrix.mul_one]

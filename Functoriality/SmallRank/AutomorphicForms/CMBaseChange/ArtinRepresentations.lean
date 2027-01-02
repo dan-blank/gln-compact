@@ -41,7 +41,6 @@ theorem exists_eq_add_singleton_of_innerProduct (X Y : Isob k) (a b : ℕ) (h : 
       fun c _ => by push_cast; ring
     rw [Finset.sum_congr rfl z, Finset.sum_sub_distrib, Finset.sum_sub_distrib, Finset.sum_add_distrib]
     simp only [← Nat.cast_sum, ← e1, ← e2, ← e3, ← e4]
-    have h' : (ipI X X : ℤ) + ipI Y Y + a = ipI X Y + ipI Y X + b := by exact_mod_cast h
     linarith
   obtain ⟨c, -, q, r⟩ := exists_sq_eq_one_of_sum_sq_eq_one S _ sum1
   have off : ∀ d, d ≠ c → X.count d = Y.count d := fun d ne => by

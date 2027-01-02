@@ -515,8 +515,7 @@ theorem cmp [Mono i] [Mono j] {F : MvPolynomial (Fin (M + 1)) Qb} (h : Hyp M F i
   have hz : ∀ (B : Type) [CommRing B] (φ : Qb →+* B) (a : Fin (M + 1) → B), eval₂Hom φ a F = 0 →
       eval₂Hom (φ.comp (RingEquiv.refl Qb).toRingHom) (fun k => φ (((1 : Qbˣ) : Qb)) * a ((1 : Equiv.Perm (Fin (M + 1))) k)) F = 0 := by
     intro B _ φ a e
-    have : φ.comp (RingEquiv.refl Qb).toRingHom = φ := RingHom.ext fun _ => rfl
-    simpa [this] using e
+    simpa using e
   obtain ⟨α, a1, a2⟩ := DworkGenericSpecialisation.smap (RingEquiv.refl Qb).toRingHom h' h (fun _ => 1) 1 hz
   obtain ⟨β, b1, b2⟩ := DworkGenericSpecialisation.smap (RingEquiv.refl Qb).toRingHom h h' (fun _ => 1) 1 hz
   obtain ⟨c1, c2⟩ := DworkGenericSpecialisation.iso_of (i := j) (i' := i) (RingEquiv.refl Qb) a1 b1 a2 b2 (by simp) (by simp) (by simp)

@@ -80,7 +80,6 @@ theorem et_fin (H : IsProPSurfaceGroup p a b) (n : ℕ) (v : Q →* Multiplicati
     rw [Nat.card_congr (quintupleCoordinates _)]; simp only [Nat.card_prod, Nat.card_zmod, pow_add])
   let σ : Multiplicative (ZMod (p ^ n) × ZMod (p ^ n) × ZMod (p ^ n) × ZMod (p ^ n)) → etH (ZMod (p ^ n)) :=
     fun u => ⟨u.toAdd.1, u.toAdd.2.1, u.toAdd.2.2.1, u.toAdd.2.2.2, 0⟩
-  have hσ : ∀ u, etP (σ u) = u := fun _ => rfl
   obtain ⟨t, ⟨ht, ha, hb⟩, -⟩ := H.2.2 _ hP (fun i => σ (v (a i))) (fun i => σ (v (b i))) ((et_rel _ _).2 h0)
   have e : etP.comp t = v := et_uniq H (hP.of_surjective etP fun u => ⟨σ u, rfl⟩) _ _ (ht.comp etP) hv
     (funext fun i => congrArg etP (congrFun ha i)) (funext fun i => congrArg etP (congrFun hb i))

@@ -114,8 +114,7 @@ theorem hasLogarithmicTests_of_adelic_action (L : Lin) [Sited L] [Complete L] [I
     rw [root hβ.le (by simp only [sq, η]; push_cast; field_simp), root (by positivity) (by simp only [div_pow, sq, η]; push_cast; field_simp)]
     linarith
   refine ⟨_, Φ, ?_, fun ω h ω' h' ne => ?_⟩
-  · have := log_natCast_nonneg (Nat.card Φ.U)
-    push_cast
+  · push_cast
     grw [← hk, mul_assoc]; gcongr
     exacts [le_abs_self D, by linarith [one_le_pow₀ (n := 4) (Nat.one_le_cast (α := ℝ).2 hN)]]
   obtain ⟨v, i, far⟩ := apart ω h ω' h' ne

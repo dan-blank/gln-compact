@@ -46,14 +46,6 @@ private theorem exponent_le (g : ℕ) :
   have hu : g + 1 ≤ (g + 1) ^ 5 := by
     calc g + 1 = (g + 1) ^ 1 := (pow_one _).symm
       _ ≤ (g + 1) ^ 5 := Nat.pow_le_pow_right (by omega) (by norm_num)
-  have hone : 1 ≤ (g + 1) ^ 4 := Nat.one_le_pow _ _ (by omega)
-  have hprod : (3 * (g + 1) + 3) * (2 * (20000 * (g + 1) ^ 4) + 5) ≤ 6 * 40005 * (g + 1) ^ 5 := by
-    calc (3 * (g + 1) + 3) * (2 * (20000 * (g + 1) ^ 4) + 5) ≤ (6 * (g + 1)) * (40005 * (g + 1) ^ 4) :=
-          Nat.mul_le_mul (by omega) (by omega)
-      _ = 6 * 40005 * (g + 1) ^ 5 := by ring
-  have norms_le_uniformBound : 9 ^ 9 * (3 * (g + 1) + 3) * (2 * (20000 * (g + 1) ^ 4) + 5) ≤
-      9 ^ 9 * (6 * 40005 * (g + 1) ^ 5) := by
-    rw [mul_assoc]; exact Nat.mul_le_mul_left _ hprod
   linarith
 
 theorem towerNumbers : TowerNumbers := by

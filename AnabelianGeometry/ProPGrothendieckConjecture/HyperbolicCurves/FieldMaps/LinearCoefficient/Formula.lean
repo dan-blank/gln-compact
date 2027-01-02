@@ -35,7 +35,6 @@ theorem y1_ex {u : ℂ_[p]} (hu : ‖u‖ ≤ 1) : ∃ e g, HasSeriesValuesNearZ
 theorem y1_sq {f : ℂ_[p]⟦X⟧} {g} (H : HasSeriesValuesNearZero f g) {c : ℝ} (b : ∀ z : ℂ_[p], ‖z‖ < (p : ℝ)⁻¹ → ‖g z‖ ≤ ‖z‖ * (‖z‖ * c)) (c0 : 0 ≤ c) : coeff 1 f = 0 := by
   obtain ⟨⟨M, m⟩, e⟩ := H
   by_contra n
-  have := norm_pos_iff.2 n
   have := rw_p1 (p := p)
   obtain ⟨r, r0, r1⟩ := NormedField.exists_norm_lt ℂ_[p] (r := min (p : ℝ)⁻¹ (‖coeff 1 f‖ / (c + 1))) (by positivity)
   rw [lt_min_iff, lt_div_iff₀ (by positivity)] at r1

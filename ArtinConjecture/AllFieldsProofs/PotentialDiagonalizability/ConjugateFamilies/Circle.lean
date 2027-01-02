@@ -185,7 +185,6 @@ theorem carrierA_bdd (c : PadicAlgCl p) (hc : c ≠ 0) (hc1 : ‖c‖ ≤ 1) {f 
   obtain ⟨q, N, h⟩ := hf 1 one_pos
   refine ⟨1 + G1 q / ‖c‖ ^ N, by
     have := gaussNorm_nonneg (vK p) q zero_le_one
-    have : 0 < ‖c‖ ^ N := pow_pos (norm_pos_iff.2 hc) N
     positivity, fun x => ?_⟩
   calc ‖f x‖ = ‖(f x - lf c q N x) + lf c q N x‖ := by rw [sub_add_cancel]
     _ ≤ ‖f x - lf c q N x‖ + ‖lf c q N x‖ := norm_add_le _ _
@@ -342,7 +341,6 @@ theorem zero_of_outer (c : PadicAlgCl p) (hc : c ≠ 0) (hc1 : ‖c‖ ≤ 1) {f
     _ ≤ ε := max_le (hq _) hv
 
 theorem alg_domain (c : PadicAlgCl p) (hc : c ≠ 0) (hc1 : ‖c‖ ≤ 1) : IsDomain (alg c hc hc1) := by
-  have one₀ : (false, (⟨1, norm_one⟩ : {u : PadicAlgCl p // ‖u‖ = 1})) = (false, ⟨1, norm_one⟩) := rfl
   have hne : Nontrivial (alg c hc hc1) := ⟨⟨0, 1, fun h => by
     have := congrArg (fun f : alg c hc hc1 => (f : Cir p → ℂ_[p]) (false, ⟨1, norm_one⟩)) h
     simp at this⟩⟩

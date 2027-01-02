@@ -138,10 +138,6 @@ theorem isUnit_sub_const_of_factorization (C : PolarGapLaurentChart D S K) (T : 
     rw [hUdef]
   set Mi := ScaledDiscMonomial C.toLr (fun j => -s j) m' with hMidef
   have hMM : ScaledDiscMonomial C.toLr s m * Mi = 1 := scaledDiscMonomial_mul_inv C.toLr s m m' hm1 hm'1 hmm
-  have hMiT : Mi ∈ CoeffSubringSeries C T hT := fun j n => by
-    rw [hMidef, coeff_scaledDiscMonomial C.toLr _ m' hm'1]; simp only; split_ifs
-    · exact hm'T j
-    · exact T.zero_mem
   have hr : C.of R = C.of Q * (1 - t) := by
     rw [hRQN, htdef]; linear_combination (-(C.of N)) * hqy
   have hprod : (X - C.c x0) * (Mi * (z * yq)) = 1 := by

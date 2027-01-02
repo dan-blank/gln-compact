@@ -355,14 +355,12 @@ theorem kl (hI : IwasawaMeasureFormula) (Φ : SchwartzMatrixSpace 𝕜 n (n + 1)
   have : (μG 𝕜 (n + 1)).IsMulLeftInvariant := SchwartzFiniteDifferences.μG_left
   obtain ⟨A, δ, A0, δ0, M, hM2, h⟩ := kernel_pointwise_bound Φ hη h1 h2 h3
   set If := ∫ s : ℝ, exp (-δ * |s|)
-  have If0 : 0 ≤ If := integral_nonneg fun s => (exp_pos _).le
   have I0 := GaugeIntegrability₃.I0_nn (𝕜 := 𝕜) M
   refine ⟨c.toReal * (A * GaugeIntegrability₃.I0 𝕜 M ^ Fintype.card (NP (n + 1)) * If ^ (n + 1)), by positivity, fun t => ?_⟩
   obtain ⟨b, k₀, h0, hb, rfl⟩ := AutomorphicRepresentationsGL.BadulescuRenardClassification.iwasawa_decomposition₂ t
   have gp := gauge_pos₂ p q' (b * k₀)
   have np := normDet_pos₂ (b * k₀)
   set g := nd (b * k₀) * gb p q' (b * k₀)
-  have g0 : 0 ≤ g := by positivity
   set H : G 𝕜 (n + 1) → ℝ≥0∞ := fun x => ENNReal.ofReal (Kx Φ p q ν η (b * k₀) x) with hH
   have Hm : Measurable H := ((continuous_kernelMajorant Φ p q ν η).comp (Continuous.prodMk_right _)).measurable.ennreal_ofReal
   rw [← lintegral_mul_left_eq_self H (em k₀)⁻¹, hc (fun x => H ((em k₀)⁻¹ * x)) (Hm.comp (continuous_const.mul continuous_id).measurable)]

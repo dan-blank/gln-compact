@@ -28,7 +28,6 @@ theorem exists_root_add (q : ℕ) (hq : 2 ≤ q) (m : ℕ) (a : Fin (m + 1) → 
     refine lt_of_le_of_lt (degree_C_mul_X_pow_le _ _) ?_
     have h2 : q ^ (i : ℕ) - 1 < N := hlt (i : ℕ) (m + 1) (by have := i.2; omega)
     exact Nat.cast_lt.2 h2
-  have hmon : (X ^ N - T).Monic := monic_X_pow_sub hdeg
   have hd : (X ^ N - T).degree ≠ 0 := by
     rw [degree_sub_eq_left_of_degree_lt (by rwa [degree_X_pow]), degree_X_pow]
     exact_mod_cast hN0.ne'
@@ -158,7 +157,7 @@ theorem functional_of_simple {Q : Type} [AddCommGroup Q] [Module κ Q] [Module.F
       rw [gs, hl, hσ, ← pow_mul, ← pow_succ]
       rcases Nat.lt_or_ge ((i : ℕ) + 1) (k + 1) with h | h
       · exact hl ⟨(i : ℕ) + 1, h⟩
-      · have hi : (i : ℕ) = k := by have := i.2; omega
+      · have hi : (i : ℕ) = k := by omega
         rw [hi, ← ha, map_sum, hx]
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [map_smul, hl, smul_eq_mul]
@@ -641,7 +640,6 @@ theorem superspecial_of_degree_one_isogeny (nil : NilCalc) {w : W} {X Y : Abelia
   have hqF := isLinearWithQuasiInverse_frobenius L K hl τ₀
   have hqV := isLinearWithQuasiInverse_verschiebung L K hl τ₁
   have a2 : L.DividesAtPlace₂ w h₁ τ₁.F := (dividesAt_twist_iff L K hl w hm (map_F L K hl τ₁ τ₀)).2 (a_part L K hl hn hq hd τ₀)
-  have b2 : L.DividesAtPlace₂ w hp₀ τ₀.V := (dividesAt_twist_iff L K hl w hp (map_V L K hl τ₀ τ₁)).1 (b_part L K hl hN hn hq hd τ₁)
   have hR₁ : L.HasHeightFourDimensionTwo X₁ := (rk_iff L K hl τ₁.F (isLinearWithQuasiInverse_frobenius L K hl τ₁)).2 hR
   have dF := (hR w).2 X₀ τ₀
   have d2 : L.HasDegreeAtPlace w (Hom.comp h₁ τ₁.V) 3 := degreeAt_comp_field L K w hqV hq₁ (degreeAt_twist_verschiebung L K hl w hR₁ τ₁) hd₁
@@ -1249,7 +1247,6 @@ theorem lines_of_calculus (K : LocalIsogenyCalculus₂) (nc : NilCalc) : Lines :
       rw [e0, Submodule.span_zero_singleton] at hℓ
       exact tan_ne L hl K d nu hd one_pos hℓ.symm
     have hq' := hΦ s s' y.Y Y'' τY f₀ f'' hm hp0
-    have hF := isLinearWithQuasiInverse_frobenius L K hl τ
     have hFY := isLinearWithQuasiInverse_frobenius L K hl τY
     have hsq := sq_F L K hl hm
     have hq'' := (degreeAt_twist₂ L K (L.c w) τ τY hm hq hd).1

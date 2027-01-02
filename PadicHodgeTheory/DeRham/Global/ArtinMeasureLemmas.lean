@@ -46,13 +46,11 @@ theorem dvd_sub_pow {R : Type*} [CommRing R] {p m : ℕ} (hp : p.Prime) {x y : R
 
 theorem exp_log_sub {q p : ℕ} (hq : 0 < q) (l : ℝ) {a : ℝ} (pos : 0 < a) :
     exp (log (exp l * a) - (l + p * log q)) = a / q ^ p := by
-  have : (0 : ℝ) < q := Nat.cast_pos.2 hq
   rw [Real.exp_sub, Real.exp_log (by positivity), Real.exp_add, ← Real.log_pow, Real.exp_log (by positivity)]
   field_simp
 
 theorem source_le {q p m : ℕ} (hq : 0 < q) (l : ℝ) :
     exp (log (exp l * (q ^ p * (q : ℝ)⁻¹ ^ m)) - (l + p * log q)) ≤ 1 / (q ^ m : ℕ) := by
-  have : (0 : ℝ) < q := Nat.cast_pos.2 hq
   rw [exp_log_sub hq l (by positivity)]
   apply le_of_eq
   push_cast
@@ -84,7 +82,6 @@ theorem loss_bound {q n k C : ℕ} (hq : 0 < q) (hk : 1 ≤ k) (big : (k : ℝ) 
   linarith
 
 theorem loss_value {q k : ℕ} (hk : 1 ≤ k) : 2 * (k : ℝ)⁻¹ * log (q ^ k : ℕ) ≤ 2 * log q := by
-  have : (0 : ℝ) < k := Nat.cast_pos.2 hk
   apply le_of_eq
   push_cast [Real.log_pow]
   field_simp
@@ -101,7 +98,6 @@ theorem mass_le {q n k : ℕ} (hq : 0 < q) : (q : ℝ)⁻¹ ^ n ≤ q ^ (n + 2 *
   exact (pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ ‹_›)).trans (one_le_pow₀ ‹_›)
 
 theorem index_mul_le {q n i : ℕ} (hq : 0 < q) (le : i ≤ q ^ n) : i * (q : ℝ)⁻¹ ^ n ≤ 1 := by
-  have : (0 : ℝ) < q := Nat.cast_pos.2 hq
   rw [inv_pow, ← div_eq_mul_inv]
   exact div_le_one_of_le₀ (by exact_mod_cast le) (by positivity)
 
@@ -117,7 +113,6 @@ theorem eventually_bound (q : ℕ) : ∀ᶠ k : ℕ in atTop,
     (2 ^ 20 * ((Fintype.card Unit + Fintype.card (Fin 2)) * k * q + 1) : ℝ) ≤ k ^ 2 := by
   filter_upwards [tendsto_natCast_atTop_atTop.eventually_ge_atTop (1 : ℝ), tendsto_natCast_atTop_atTop.eventually_ge_atTop
     (2 ^ 20 * ((Fintype.card Unit + Fintype.card (Fin 2)) * q + 1) : ℝ)] with k one large
-  have : (0 : ℝ) ≤ k := by positivity
   linear_combination (k : ℝ) * large + 2 ^ 20 * one
 
 open NumberField in

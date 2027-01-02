@@ -43,7 +43,6 @@ theorem hasWeightedBound_trSer (b a : ChangeOfWeight.PositiveRoot m → R) {z : 
   · refine hasWeightedBound_C_mul _ (hasWeightedBound_unitriangularOfCoords hz ?_)
     unfold ChangeOfWeight.PositiveRoot.ht
     rw [not_lt] at hk
-    have : (k : ℕ) ≥ q.1.1 := hk
     omega
 
 variable [IsAdicComplete (Ideal.span {ϖ}) R]
@@ -101,8 +100,6 @@ theorem hasWeightedBound_of_mem_span {ϖ ϖ₀ : O} (h : ϖ ∈ Ideal.span {ϖ�
 
 theorem ht_pos (q : ChangeOfWeight.PositiveRoot m) : 0 < ChangeOfWeight.PositiveRoot.ht q := by
   unfold ChangeOfWeight.PositiveRoot.ht
-  have := q.2
-  have : (q.1.1 : ℕ) < q.1.2 := this
   omega
 
 theorem uS_apply {R : Type} [CommRing R] [Algebra O R] (ϖ : O) (s : ℕ) (y : ChangeOfWeight.PositiveRoot m → R) (i j : Fin m) :

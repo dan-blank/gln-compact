@@ -38,7 +38,7 @@ theorem shiftMatrix_mul_shiftMatrixInverse {n : ℕ} (hn : 2 ≤ n) (θ : x.K) (
       have : ¬ (b.val = a.val + 1) := fun h => hb (Fin.ext h)
       simp [GmE, ha, this]
     · simp
-  · have han : a.val = n - 1 := by have := a.isLt; omega
+  · have han : a.val = n - 1 := by omega
     simp only [GmE, ShiftMatrixInverse, of_apply, ha, if_false]
     by_cases hc : c.val + 1 < n
     · have hac : a ≠ c := fun e => by rw [← e] at hc; exact ha hc
@@ -52,7 +52,7 @@ theorem shiftMatrix_mul_shiftMatrixInverse {n : ℕ} (hn : 2 ≤ n) (θ : x.K) (
         simp [h1, h2]
       · simp
       · simp
-    · have hac : a = c := Fin.ext (by have := c.isLt; omega)
+    · have hac : a = c := Fin.ext (by omega)
       subst hac
       simp only [hc, dif_neg, not_false_eq_true, if_true]
       rw [Finset.sum_eq_single (⟨0, by omega⟩ : Fin n)]
@@ -83,8 +83,8 @@ theorem cm_GmE {n : ℕ} (hn : 2 ≤ n) (θ : x.K) (ρ : Fin (n - 1) → x.K) :
     · simp
   · have ha1 : 1 ≤ a.val := Nat.one_le_iff_ne_zero.2 ha
     rw [Finset.sum_eq_single (⟨a.val - 1, by omega⟩ : Fin n)]
-    · have h1 : ¬ (a.val - 1 + 1 = n) := by have := a.isLt; omega
-      have h2 : a.val - 1 + 1 < n := by have := a.isLt; omega
+    · have h1 : ¬ (a.val - 1 + 1 = n) := by omega
+      have h2 : a.val - 1 + 1 < n := by omega
       have h3 : a.val = a.val - 1 + 1 := by omega
       simp only [cm, GmE, of_apply, h1, h2, if_false, if_true, ← h3, one_mul, ha]
       simp only [uR, of_apply]

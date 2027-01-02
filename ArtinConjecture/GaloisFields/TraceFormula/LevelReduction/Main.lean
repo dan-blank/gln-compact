@@ -26,8 +26,6 @@ theorem main {G : Glob F k} (hI : SplitOrbitalIntegrable (F := F) (k := k)) (Q :
         ((‖(2 : Q.x.K) * Q.dv‖ ^ (((0 : ℤ) : ℝ) + (r + n - j : ℕ) / 2) : ℝ) : ℂ) *
       ∫ q, MixedIntegrand Q n r j Φ g₁.val g₂.val (extendByZeroColumn Q h U) q *
         SL Q n r j η g₁.val g₂.val U (lastRow Q q.1) (firstColumn Q q.2.2.1.2) (firstColumn Q q.2.2.2.2) ∂MixedParameterMeasure Q n r j := by
-  have H' := H
-  obtain ⟨h2r, hrj, hjn, hl⟩ := H'
   have : Q.D.dx.IsAddHaarMeasure := Q.D.haar
   have : Q.splitQuotientMeasure.IsAddHaarMeasure := splitQuotientMeasure_haar' Q
   have : SFinite (MixedParameterMeasure Q n r j) := by unfold MixedParameterMeasure; infer_instance

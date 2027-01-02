@@ -66,7 +66,7 @@ structure TorusHeightSetup (m : ℕ) (X y o : GL (Fin n) 𝕜) (x τ : Fin n →
 variable {m : ℕ} {X y o : GL (Fin n) 𝕜} {x τ : Fin n → 𝕜ˣ} {ρ : ℝ}
 
 theorem TorusHeightSetup.low (S : TorusHeightSetup m X y o x τ ρ) (a b : Fin n) (h : a < b) : X.val a b = 0 :=
-  S.zz a b h.ne (by have : a.val < b.val := h; omega)
+  S.zz a b h.ne (by omega)
 
 theorem TorusHeightSetup.P1 (hB : ArchimedeanWhittakerIntegrals.BlockLowerTriangularMinors) (S : TorusHeightSetup m X y o x τ ρ) :
     ∏ l ∈ Finset.univ.filter (fun l : Fin n => 1 ≤ l.val), ‖(τ l).val‖ = ∏ l ∈ Finset.univ.filter (fun l : Fin n => 1 ≤ l.val), ‖(x l).val‖ := by

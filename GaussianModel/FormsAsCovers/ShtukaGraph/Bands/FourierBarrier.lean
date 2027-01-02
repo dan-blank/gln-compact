@@ -42,7 +42,6 @@ theorem small_of_double (F : 𝓢(V, ℝ)) (z : ∀ v, F (ι v) = 0) (z' : ∀ v
   obtain ⟨v, a, b⟩ := exists_near x
   set r := ‖x - ι v‖ with e
   set M := (1 + d) ^ k * Schwartz.size (k + 2) F / (1 + ‖x‖) ^ k
-  have M0 : 0 ≤ M := by positivity
   have m : ι v ∈ segment ℝ (ι v) x := left_mem_segment ..
   have n (y) (h : y ∈ segment ℝ (ι v) x) : ‖y - ι v‖ + ‖x - y‖ = r := by simpa [dist_eq_norm'] using dist_add_dist_of_mem_segment h
   have two (y) (h : y ∈ segment ℝ (ι v) x) : ‖fderiv ℝ (fderiv ℝ F) y‖ ≤ M := by

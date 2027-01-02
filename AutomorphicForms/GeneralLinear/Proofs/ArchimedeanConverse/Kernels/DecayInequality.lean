@@ -52,7 +52,6 @@ lemma arith {N : ℕ} {a P CN I0 S σ γ b D m : ℝ} (ha : 0 ≤ a) (hP : 0 ≤
     _ ≤ P * |CN| * (2 + m ^ 2 * D ^ 2 / γ) ^ N :=
         mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (mul_nonneg hS0 hb0.le) hSb N) (mul_nonneg hP (abs_nonneg _))
     _ ≤ _ := by
-        have hq : 0 ≤ m ^ 2 * D ^ 2 / γ := by positivity
         have : 0 ≤ (2 + m ^ 2 * D ^ 2 / γ) ^ N := by positivity
         exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (by linarith) hP) this
 

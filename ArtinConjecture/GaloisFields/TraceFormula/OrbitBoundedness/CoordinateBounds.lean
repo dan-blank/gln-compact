@@ -87,7 +87,7 @@ theorem core (h2r : 2 * r < n) (h1r : 1 ≤ r) (hrj : r ≤ j) (hjn : j < n)
       rw [U1_top Q hrj _ _ _ _ _ (⟨c.val, by have := c.isLt; omega⟩ : Fin n) ⟨c'.val, by have := c'.isLt; omega⟩ c.isLt,
         dif_pos c'.isLt]
   have hU : ∀ t, Bd s (fun x => x.1 t) := fun t =>
-    (hMb ⟨t.1.1.val, by have := t.1.1.isLt; omega⟩ ⟨t.1.2.val, by have := t.1.2.isLt; omega⟩).congr
+    (hMb ⟨t.1.1.val, by omega⟩ ⟨t.1.2.val, by omega⟩).congr
       fun x _ => (emb_U Q (by omega) x.1 t).symm
   have hz1 : ∀ t, Bd s (fun x => x.2.2.2.1.2 t) := fun t =>
     (hU1 ⟨t.1.val, by have := t.1.isLt; omega⟩ ⟨j + 1 + t.2.val, by have := t.2.isLt; omega⟩).congr fun x _ => by

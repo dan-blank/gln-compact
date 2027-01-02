@@ -34,13 +34,10 @@ theorem gramSchmidt_pow_le_prod {d : ℕ} (b : Fin d → E) (hb : LinearIndepend
       √((j : ℕ) - i + 1 : ℕ) ^ ((j : ℕ) - i + 1) * ∏ k ∈ Finset.Icc i j, ‖gramSchmidt ℝ b k‖ := by
   classical
   set m := (j : ℕ) - i + 1 with hm
-  have hij' : (i : ℕ) ≤ j := hij
-  have hjd : (j : ℕ) < d := j.2
   let s : Fin m → Fin d := fun k => ⟨i + k, by have := k.2; omega⟩
   have hsv : ∀ k, (s k : ℕ) = i + k := fun _ => rfl
   have hs : StrictMono s := fun a b h => by
     rw [Fin.lt_def, hsv, hsv]
-    have : (a : ℕ) < b := h
     omega
   set K := span ℝ (b '' Set.Iio i) with hK
   have : FiniteDimensional ℝ K := FiniteDimensional.span_of_finite ℝ ((Set.finite_Iio i).image b)
@@ -72,9 +69,8 @@ theorem gramSchmidt_pow_le_prod {d : ℕ} (b : Fin d → E) (hb : LinearIndepend
         · rw [starProjection_orthogonal_val, starProjection_eq_self_iff (K := K).2 (subset_span (Set.mem_image_of_mem b hli)), sub_self]
           exact zero_mem _
         · have hl' : (l : ℕ) < s k := hl
-          have hli' : (i : ℕ) ≤ l := not_lt.1 (fun h => hli (Fin.lt_def.2 h))
           rw [hsv] at hl'
-          refine subset_span ⟨⟨l - i, by have := k.2; omega⟩, ?_, ?_⟩
+          refine subset_span ⟨⟨l - i, by omega⟩, ?_, ?_⟩
           · show (l : ℕ) - i < k
             omega
           · show Kᗮ.starProjection (b (s _)) = _

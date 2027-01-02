@@ -234,7 +234,6 @@ theorem frac {W U : Y.Opens} (hW : IsAffineOpen W) (φ : Γ(Y, U)) {y : ComplexP
   have := hW.isLocalization_basicOpen g
   obtain ⟨⟨b, ⟨_, n, rfl⟩⟩, hb⟩ := IsLocalization.surj (Submonoid.powers g) (Y.presheaf.map (homOfLE hle).op φ)
   refine ⟨g, b, n, (in_iff y _).2 hg2, hle, fun z hz => ?_⟩
-  have hzW : In z W := hz.mono (Y.basicOpen_le g)
   have h3 := congrArg (fun q => ev _ q z) hb
   have e : ∀ q : Γ(Y, W), algebraMap Γ(Y, W) Γ(Y, Y.basicOpen g) q =
       Y.presheaf.map (homOfLE (Y.basicOpen_le g)).op q := fun _ => rfl

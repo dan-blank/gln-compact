@@ -44,7 +44,6 @@ theorem poly_le_exp (A : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ x : ℝ, 0 ≤ x → 
   have hAA : (1 + x) ^ A ≤ (1 + x) ^ A' := Real.rpow_le_rpow_of_exponent_le hx1 (le_max_left _ _)
   have hE : 1 ≤ Real.exp (x ^ (3 / 2 : ℝ) / 128) := Real.one_le_exp (by positivity)
   have hPE : Real.exp (x ^ (3 / 2 : ℝ) / 128) ≤ (P + 1) * Real.exp (x ^ (3 / 2 : ℝ) / 128) := by
-    have := Real.exp_pos (x ^ (3 / 2 : ℝ) / 128)
     nlinarith
   refine hAA.trans ?_
   by_cases hxs : x ≤ 256 * A'

@@ -189,7 +189,7 @@ theorem sepNorm [Φ.InvertsTwo] (hT : Φ.T.Nonempty) (hR : RelAll Φ K) (hl : l 
       hK₁.le.trans (pow_le_pow_right₀ (by norm_num) (Nat.le_mul_of_pos_right K₁ (Nat.pos_of_ne_zero hν)))
     have h2 : ((l ^ ν : ℕ) : ℝ) ^ 3 ≤ 2 ^ (3 * K₂ * ν) := by
       calc ((l ^ ν : ℕ) : ℝ) ^ 3 = ((l : ℝ) ^ ν) ^ 3 := by rw [Nat.cast_pow]
-        _ ≤ (((2 : ℝ) ^ K₂) ^ ν) ^ 3 := by have := hK₂.le; gcongr
+        _ ≤ (((2 : ℝ) ^ K₂) ^ ν) ^ 3 := by gcongr
         _ = 2 ^ (3 * K₂ * ν) := by rw [← pow_mul, ← pow_mul]; congr 1; ring
     calc C₁ * ((l ^ ν : ℕ) : ℝ) ^ 3 ≤ 2 ^ (K₁ * ν) * 2 ^ (3 * K₂ * ν) :=
           mul_le_mul h1 h2 (by positivity) (by positivity)

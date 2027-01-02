@@ -14,7 +14,6 @@ lemma herm_csmul (M : Matrix J J ℂ) (u : ℂ) (l : J → ℂ) :
   ring
 
 lemma rot_pres (u : ℂ) (hu : ‖u‖ = 1) : MeasurePreserving (fun l : J → ℂ => u • l) := by
-  have u0 : u ≠ 0 := by rintro rfl; simp at hu
   let f : (J → ℂ) →ₗ[ℝ] (J → ℂ) := (u • LinearMap.id : (J → ℂ) →ₗ[ℂ] (J → ℂ)).restrictScalars ℝ
   have hdet : LinearMap.det f = 1 := by
     simp only [f, LinearMap.det_restrictScalars, LinearMap.det_smul, LinearMap.det_id, mul_one,

@@ -23,7 +23,7 @@ theorem irred {x : LocalCorrespondence.LF} {n : ℕ} (σ : LocalCorrespondence.I
 
 theorem supercuspidal_toRepresentation {x : LocalCorrespondence.LF} {n : ℕ} (σ : LocalCorrespondence.Irr x n) (h : σ.SC) : AutomorphicRepresentationsGL.SCusp (toSmoothRepresentation σ) := by
   intro c ⟨b, hb⟩ y
-  have hi := h (c.val + 1) (by omega) (by have := b.2; have : c.val < b.val := hb; omega)
+  have hi := h (c.val + 1) (by omega) (by omega)
   have hy : y ∈ (⊤ : Submodule ℂ σ.V) := Submodule.mem_top
   rw [← hi] at hy
   refine Submodule.span_mono ?_ hy

@@ -231,7 +231,6 @@ theorem majorant {ψ : ℂ⟦X⟧} {c₀ : ℂ[X]} {d : ℕ} {e : ℕ → ℂ[X]
   refine ⟨ρ, K + 1, fun n => ?_⟩
   have h1 : ‖PowerSeries.coeff n ψ‖ * x ^ n ≤ ρ :=
     (norm_coeff_mul_pow_le_partialNorm hx0.le (Nat.lt_succ_self n) ψ).trans (key (n + 1))
-  have hxn : 0 < x ^ n := pow_pos hx0 n
   have h2 : x ^ n * (K + 1) ^ n = 1 := by
     rw [← mul_pow, hx, one_div, inv_mul_cancel₀ (by positivity), one_pow]
   calc ‖PowerSeries.coeff n ψ‖ = ‖PowerSeries.coeff n ψ‖ * x ^ n * (K + 1) ^ n := by

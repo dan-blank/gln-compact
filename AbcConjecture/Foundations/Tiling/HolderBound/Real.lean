@@ -35,12 +35,10 @@ theorem of_steps {𝔲 h : ℝ → ℝ} (h𝔲 : Continuous 𝔲) (hh : Continuo
     h 1 - h 0 ≤ 𝔲 1 - 𝔲 0 := by
   have mesh : ∀ n : ℕ, h (1 - 1 / (n + 1)) - h 0 ≤ 𝔲 1 - 𝔲 (1 / (n + 1)) := by
     intro n
-    have hn : (0 : ℝ) < n + 1 := by positivity
     have hη : (0 : ℝ) < 1 / (n + 1) := by positivity
     have one : (n + 1 : ℝ) * (1 / (n + 1)) = 1 := by field_simp
     have := telescope (𝔲 := 𝔲) (h := h) (η := 1 / (n + 1)) (n := n) fun k hk => by
       have hk' : (k + 1 : ℝ) ≤ n := by exact_mod_cast hk
-      have k0 : (0 : ℝ) ≤ k := by positivity
       have := step (1 / (n + 1)) ((k + 1) * (1 / (n + 1))) hη (by nlinarith) (by nlinarith)
       convert this using 3 <;> ring
     rwa [one, show (n : ℝ) * (1 / (n + 1)) = 1 - 1 / (n + 1) by linarith] at this

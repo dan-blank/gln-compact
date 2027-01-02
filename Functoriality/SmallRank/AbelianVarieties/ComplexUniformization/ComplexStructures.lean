@@ -181,8 +181,6 @@ theorem cayley_skew_of_preserves_form {H P : Matrix n n ℂ} (h : (1 + H).det �
   have hu : IsUnit (1 + H).det := isUnit_iff_ne_zero.2 h
   set A := 1 + H with hA
   have i1 : A * A⁻¹ = 1 := mul_nonsing_inv _ hu
-  have i2 : A⁻¹ * A = 1 := nonsing_inv_mul _ hu
-  have j1 : Aᴴ * (A⁻¹)ᴴ = 1 := by rw [← conjTranspose_mul, i2, conjTranspose_one]
   have key : (1 - Hᴴ) * P * A + Aᴴ * P * (1 - H) = 0 := by
     rw [hA]; simp only [conjTranspose_add, conjTranspose_one, add_mul, mul_add, sub_mul, mul_sub, one_mul, mul_one]
     rw [hP]; abel
@@ -370,7 +368,6 @@ theorem real_app [Algebra.IsCentral k B] [CharZero B] (hd : Module.finrank k B =
   set R := ψ ((β⁻¹ : Bˣ) : B) with hR
   have PR : P * R = 1 := by rw [hP, hR, ← map_mul, Units.mul_inv, map_one]
   have RP : R * P = 1 := by rw [hP, hR, ← map_mul, Units.inv_mul, map_one]
-  have Ph : Pᴴ = P := by rw [hP, ← hstar, hs]
   have Rh : Rᴴ = R := by
     rw [hR, ← hstar, Units.val_inv_eq_inv_val, star_inv₀, hs]
   have ct : ∀ M : Matrix (Fin N) (Fin N) ℂ, (Mᵀ)ᴴ = (Mᴴ)ᵀ := fun M => by ext i j; simp [conjTranspose_apply]
@@ -489,8 +486,6 @@ theorem hermitianForm_mulVec_invariant (h : P.IsHermitian) (hv : bf P v v ≠ 0)
     bf P (S0 P v *ᵥ x) (S0 P v *ᵥ y) = bf P x y := by
   have h1 : ∀ z : n → ℂ, S0 P v *ᵥ z = I • ((2 : ℂ) • (OrthogonalLineProjection P v *ᵥ z) - z) := fun z => by
     simp [S0, smul_mulVec, sub_mulVec]
-  have e : ∀ a b : n → ℂ, bf P (a - b) y = bf P a y - bf P b y := fun a b => by
-    rw [sub_eq_add_neg, sesqForm_add_left₂, ← neg_one_smul ℂ b, sesqForm_smul_left₂]; simp; ring
   have e' : ∀ (a b c : n → ℂ), bf P c (a - b) = bf P c a - bf P c b := fun a b c => by
     rw [sub_eq_add_neg, sesqForm_add_right₂, ← neg_one_smul ℂ b, sesqForm_smul_right₂]; simp; ring
   have e'' : ∀ a b c : n → ℂ, bf P (a - b) c = bf P a c - bf P b c := fun a b c => by
@@ -499,7 +494,6 @@ theorem hermitianForm_mulVec_invariant (h : P.IsHermitian) (hv : bf P v v ≠ 0)
     sesqForm_lineProjection_selfAdjoint h hv]
   have h2 : OrthogonalLineProjection P v *ᵥ (OrthogonalLineProjection P v *ᵥ y) = OrthogonalLineProjection P v *ᵥ y := by rw [mulVec_mulVec, projection_mul_self₃ hv]
   rw [h2, sesqForm_lineProjection_selfAdjoint h hv]
-  have : conj I * I = 1 := by simp
   simp only [conj_I, map_ofNat]
   ring_nf
   simp

@@ -44,7 +44,6 @@ theorem fd_B (hI : fd_In p) (hp : p ≠ 2) {G : Type} [Group G] [TopologicalSpac
   have hmc : Continuous mk := QuotientGroup.continuous_mk
   have h1 : ∀ f : G, mk f = 1 ↔ f ∈ af.ker := fun f => QuotientGroup.eq_one_iff f
   let ab : G ⧸ af.ker →* RingAut KK := QuotientGroup.kerLift af
-  have hab : ∀ f : G, ab (mk f) = af f := fun _ => rfl
   have hLb : Lin (Qb p) ab := ⟨fun f c => by obtain ⟨f, rfl⟩ := hs f; exact hLin.1 f c, fun z =>
     (QuotientGroup.isQuotientMap_mk af.ker).isOpen_preimage.1 (hLin.2 z)⟩
   let qU : U →* U.map mk := mk.subgroupMap U

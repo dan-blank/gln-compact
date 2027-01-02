@@ -13,9 +13,8 @@ variable {S : Type} [NormedField S] [IsUltrametricDist S]
 theorem mem_nearOriginSubgroup_of_one_lt_norm₂ {t : S} (ht : ‖t‖ ≤ 1) {ρ : ℝ} (hρ : 0 ≤ ρ) {q : Pt t} {x y : S} (h : HasAffineCoordinates₂ q x y)
     (hx : 1 < ‖x‖) (hr : 1 ≤ ρ ^ 2 * ‖x‖) : q ∈ NearOriginSubgroup t ρ := by
   have hy3 := norm_sq_eq_norm_cube_on_legendre ht (legendre_equation_of_coords₂ h) hx
-  have hx0 : 0 < ‖x‖ := lt_trans zero_lt_one hx
   have hsq : ‖x‖ ^ 2 ≤ (ρ * ‖y‖) ^ 2 := by
-    rw [mul_pow, hy3]; nlinarith [pow_pos hx0 2]
+    rw [mul_pow, hy3]; nlinarith
   have hd : ‖x‖ ≤ ρ * ‖y‖ :=
     (pow_le_pow_iff_left₀ (norm_nonneg _) (mul_nonneg hρ (norm_nonneg _)) two_ne_zero).1 hsq
   exact mem_nearOriginSubgroup_of_one_lt_norm h hx hd

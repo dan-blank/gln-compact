@@ -24,7 +24,6 @@ theorem pow_mul_mem_riemannRochSpace_poleDivisor₂ {f : F} (hf : Transcendental
       (Finset.mem_univ j)
   have ha : (a : ℕ) ≤ m := Nat.lt_succ_iff.1 a.2
   have ha' : ((a : ℕ) : ℤ) ≤ m := by exact_mod_cast ha
-  have ha0 : (0 : ℤ) ≤ ((a : ℕ) : ℤ) := by positivity
   have h5 : ((a : ℕ) : ℤ) * ord V f ≥ -(((a : ℕ) : ℤ) * poleDivisor₇ k f V) := by nlinarith
   have h6 : ((a : ℕ) : ℤ) * poleDivisor₇ k f V ≤ m * poleDivisor₇ k f V := mul_le_mul_of_nonneg_right ha' h2
   linarith
@@ -51,8 +50,6 @@ theorem card_mul_le_dim_riemann_key {f : F} (hf : Transcendental k f) {ι : Type
   have h1 := hw'.fintype_card_le_finrank
   rw [Fintype.card_prod, Fintype.card_fin] at h1
   rw [riemannRochDim_eq_finrank]
-  have h2 : (((m + 1) * Fintype.card ι : ℕ) : ℤ) ≤ (Module.finrank k (RiemannRochSubmodule₅ D) : ℤ) := by exact_mod_cast h1
-  push_cast at h2
   linarith
 
 theorem sum_poleDivisor_nonneg₂ {ι : Type} [Fintype ι] (u : ι → F) : (0 : Dv k F) ≤ ∑ i, poleDivisor₇ k (u i) :=

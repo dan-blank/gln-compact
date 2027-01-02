@@ -157,7 +157,6 @@ theorem dete_mul_adet_eq_exp {z : E X} (hz : z.2 ∈ openStdSimplexCoords _) : X
   have h1 : ρ0 X hq σ a z.2 ^ (Fintype.card X.Φ * N) * (X.detProduct₂ (X.pt (ArtinGalois.CupProductOnCone.reindexedSimplexVertices X hq σ) z.2) * Setup.adet a) = 1 := by
     rw [ρ0, ← Real.rpow_mul_natCast hA.le]
     have : -(1 / (kk X : ℝ)) * ((Fintype.card X.Φ * N : ℕ) : ℝ) = -1 := by
-      have hk' : ((Fintype.card X.Φ * N : ℕ) : ℝ) ≠ 0 := by exact_mod_cast (radialConstant_pos X hq).ne'
       rw [neg_mul, one_div, show ((Fintype.card X.Φ * N : ℕ) : ℝ) = (kk X : ℝ) from rfl, inv_mul_cancel₀]
       exact_mod_cast (radialConstant_pos X hq).ne'
     rw [show ((Fintype.card X.Φ * N : ℕ) : ℝ) = (kk X : ℝ) from rfl] at this

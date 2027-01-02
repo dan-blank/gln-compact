@@ -163,7 +163,6 @@ theorem minkowski_exists_bounded_nonzero_vector : ∃ R : ℝ, 0 < R ∧ ∀ A :
   let idx := b1.indexEquiv (realBasis g)
   let bG : Module.Basis (Fin g × Fin 2) ℝ (Fin g → ℂ) := b1.reindex idx
   set c₀ := |(realBasis g).det bG| with hc₀
-  have hc₀0 : 0 ≤ c₀ := abs_nonneg _
   set R : ℝ := max 1 (c₀ / κ + 1) with hR
   have hR1 : 1 ≤ R := le_max_left _ _
   have hR0 : 0 < R := by linarith
@@ -471,7 +470,6 @@ theorem phiBd : PhiBd (F := F) := by
   have hp := norm_blk_mul Z hZ
   have hpet := peterssonFactor_pos₅ Z hZ
   have hcpos : 0 < |c| := abs_pos.2 hc0
-  have hr : 0 < ρ ^ g := pow_pos hρ g
   rw [pow_mul'] at hK
   set d := ‖∏ v, (blockAt (Z v)).det‖
   set b := ‖∏ v, (Z v).toRows₂.det‖

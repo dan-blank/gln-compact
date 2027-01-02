@@ -23,7 +23,6 @@ theorem decompletion_numerical_bounds_atEveryPrime (hp3 : 2 ≤ p) (m : ℕ) (hm
           Real.rpow_le_rpow_of_exponent_le hp1.le (by linarith)
       _ = 1 / p ^ 2 := by rw [Real.rpow_neg hp0.le, Real.rpow_two, one_div]
       _ ≤ 1 / 4 := one_div_le_one_div_of_le (by norm_num) (by nlinarith)
-  have hc0 : 0 ≤ c := div_nonneg (by positivity) (by linarith)
   have hc6 : c ≤ 1 / 4 := by
     rw [hc, div_le_iff₀ (by linarith)]
     nlinarith
@@ -33,7 +32,6 @@ theorem decompletion_numerical_bounds_atEveryPrime (hp3 : 2 ≤ p) (m : ℕ) (hm
     rw [← Real.rpow_intCast]; norm_num
   have e1 : ∀ x : ℝ, ((p : ℝ) ^ x) ^ 2 = (p : ℝ) ^ (2 * x) := fun x => by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hp0.le]; ring_nf
-  have hpos : ∀ x : ℝ, 0 < (p : ℝ) ^ x := fun x => Real.rpow_pos_of_pos hp0 x
   rw [hC, hz, e1]
   refine ⟨?_, ?_, ?_, by positivity⟩
   · rw [← Real.rpow_add hp0, ← Real.rpow_add hp0, ← Real.rpow_add hp0, ← Real.rpow_add hp0]

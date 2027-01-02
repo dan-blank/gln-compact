@@ -46,7 +46,6 @@ theorem eventually_norm_box_sq_le {ι β a} (h : R.IsRealVector W ι β a) (t e 
     obtain ⟨k, hk⟩ := QuotientGroup.mk_out_eq_mul L.coarse g
     rw [hk, ← h.coarse_mul _ (L.normal.conj_mem k k.2 g) g, inv_mul_cancel_right]
   have hω : Tendsto (fun s => w * B.modulus (‖B.radix ^ t‖ * s)) (𝓝 0) (𝓝 0) :=
-    have := B.continuous_modulus
     Continuous.tendsto' (by fun_prop) 0 0 (by simp [B.modulus_zero])
   obtain ⟨m, _, θ, Λ₀, y₀, hθ, walk⟩ := exists_walk (W := W) (J := (Γ ⧸ L.coarse) × 𝒮) (A := w * √(t * B.unit))
     (r := exp (|β| * 1) * (|β| * (K * A) + K * A)) (n := 2 * K + 3) (by positivity) (by positivity) (by positivity)

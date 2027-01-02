@@ -351,7 +351,6 @@ theorem quotOfSize_symbol {γ ι : Type} {s N : ℕ} (c : γ → F) (x : ι → 
     · rw [Finset.card_range]
       nlinarith
     · have := Finset.mem_range.1 hi
-      have : i ≤ N := by omega
       nlinarith
   · exact bounded_mono (by nlinarith) (bounded_rename hdl _)
   · rw [hren]

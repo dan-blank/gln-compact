@@ -48,7 +48,6 @@ theorem ac_root_le {L : Type} [NormedField L] [IsUltrametricDist L] (d : ℕ) (c
           mul_le_mul (hc i) (pow_le_pow_right₀ h.le hi') (by positivity) zero_le_one
       _ = _ := one_mul _
   rw [norm_pow] at h1
-  have h3 : ‖y‖ ^ d ≤ ‖y‖ ^ (d - 1) := h1 ▸ h2
   have h4 := pow_lt_pow_right₀ h (Nat.sub_lt (Nat.pos_of_ne_zero hd) one_pos)
   linarith
 

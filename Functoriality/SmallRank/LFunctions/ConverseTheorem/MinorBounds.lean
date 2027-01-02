@@ -8,7 +8,7 @@ section prod
 variable {M : Type} [CommMonoid M] {m : ℕ}
 def PP (f : Fin m → M) (k : ℕ) : M := ∏ i : {i : Fin m // k ≤ i.1}, f i.1
 theorem tailProd_eq_one_of_le (f : Fin m → M) {k : ℕ} (h : m ≤ k) : PP f k = 1 := by
-  haveI : IsEmpty {i : Fin m // k ≤ i.1} := ⟨fun i => by have := i.1.2; have := i.2; omega⟩
+  haveI : IsEmpty {i : Fin m // k ≤ i.1} := ⟨fun i => by omega⟩
   exact Finset.prod_of_isEmpty _
 theorem tailProd_eq_mul_succ (f : Fin m → M) {k : ℕ} (h : k < m) : PP f k = f ⟨k, h⟩ * PP f (k + 1) := by
   classical
@@ -81,7 +81,7 @@ theorem rh_le_factorial_mul_pow (a : Matrix (Fin m) (Fin m) R) {B : ℝ} (hB : 1
 theorem rh_eq_one_of_last_row {n : ℕ} {a : Matrix (Fin (n + 1)) (Fin (n + 1)) R}
     (h : ∀ j, a (Fin.last n) j = (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) R) (Fin.last n) j) : rh a n = 1 := by
   have hl : ∀ i : {i : Fin (n + 1) // n ≤ i.1}, i = ⟨Fin.last n, le_refl _⟩ := fun i =>
-    Subtype.ext (Fin.ext (by have := i.1.2; have := i.2; simp; omega))
+    Subtype.ext (Fin.ext (by simp; omega))
   haveI : Unique {i : Fin (n + 1) // n ≤ i.1} := ⟨⟨⟨Fin.last n, le_refl _⟩⟩, hl⟩
   have e : ∀ s, lowerRowsMinor a n s = (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) R) (Fin.last n) (s ⟨Fin.last n, le_refl _⟩) := fun s => by
     rw [lowerRowsMinor, det_unique, ← h]
@@ -119,7 +119,6 @@ theorem arch_cmp {G A A' b κ κ' : Matrix (Fin m) (Fin m) R} {B : ℝ} (hm : 1 
     refine a.trans ?_
     exact mul_le_mul (mul_le_mul_of_nonneg_right (pw _ m1) (minorSup_nonneg _ _)) (pw _ hB) (by positivity) (mul_nonneg (by positivity) (minorSup_nonneg _ _))
   rw [tri] at u3 u4
-  have b0 : (0 : ℝ) < B ^ m := by positivity
   have m0 : (0 : ℝ) < (m : ℝ) ^ m := pow_pos (by linarith) _
   have sq : (m : ℝ) ^ (2 * m) = (m : ℝ) ^ m * (m : ℝ) ^ m := by rw [two_mul, pow_add]
   constructor
@@ -219,7 +218,6 @@ theorem low_one {ν : ι → ℝ} {d : ι → ℕ} {Y c : ℝ} (hY : 1 ≤ Y) (h
     (νY : ∀ w, ν w ≤ Y) (c0 : 0 < c) (c1 : c ≤ 1) (hc : c ≤ ∏ w, ν w ^ d w) (w) :
     c / Y ^ (2 * Fintype.card ι) ≤ ν w := by
   classical
-  have Y0 : 0 < Y := by linarith
   have fac : ∀ w, ν w ^ d w ≤ Y ^ 2 := fun w => (pow_le_pow_left₀ (ν0 w).le (νY w) _).trans (pow_le_pow_right₀ hY (hd w).2)
   have e := Finset.mul_prod_erase Finset.univ (fun w => ν w ^ d w) (Finset.mem_univ w)
   have p : ∏ x ∈ Finset.univ.erase w, ν x ^ d x ≤ (Y ^ 2) ^ Fintype.card ι := by
@@ -252,10 +250,8 @@ theorem heart (d : ι → ℕ) (hd : ∀ w, 1 ≤ d w ∧ d w ≤ 2) {τ : ι �
   obtain ⟨Y, hYd⟩ : ∃ Y, Y = (RootRatioProduct τ * β) ^ e0 n := ⟨_, rfl⟩
   rw [← hYd]
   have hY : 1 ≤ Y := hYd ▸ one_le_pow₀ (one_le_mul_of_one_le_of_one_le q1 hβ)
-  have Y0 : 0 < Y := by linarith
   have ρY : ∀ k w, ρ k w ≤ Y := fun k w => hYd ▸ rho_le τ0 hβ H1 H2 k w
   have F0 : ∀ k, 0 < PP φ k := PP_pos_of_forall_pos φ0
-  have P0 : ∀ w k, 0 < PP (τ w) k := fun w => PP_pos_of_forall_pos (τ0 w)
   have Nn : ∀ k, 0 ≤ ∏ w, ν k w ^ d w := fun k => Finset.prod_nonneg fun w _ => pow_nonneg (N0 k w).le _
   have c2 : ∀ k, cE ^ 2 ≤ ∏ w, ν k w ^ d w := fun k => by
     have a := mul_le_mul_of_nonneg_left (F2 k) c0.le
@@ -369,8 +365,6 @@ theorem final {Q β cE Wn C : ℝ} {r A e2 : ℕ} (hQ : 1 ≤ Q) (hβ : 1 ≤ β
   obtain ⟨e, he⟩ : ∃ e, e = A * n * (r + 1) := ⟨_, rfl⟩
   rw [← he] at h ⊢
   have β0 : 0 < β := by linarith
-  have Q0 : 0 < Q := by linarith
-  have Qb : 1 ≤ Q * β := one_le_mul_of_one_le_of_one_le hQ hβ
   have e1e : e1 n r A = (4 + e0 n * (2 + 4 * r)) * e := by rw [e1, he]; ring
   rw [div_pow] at h
   obtain ⟨T, hT⟩ : ∃ T, T = (cE ^ 4) ^ e := ⟨_, rfl⟩

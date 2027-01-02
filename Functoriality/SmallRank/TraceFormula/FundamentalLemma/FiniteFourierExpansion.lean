@@ -1072,7 +1072,6 @@ theorem pr_mul_eq_Xp_add_smul (hc : lam c ≠ 0) (X y : A) : pr hc (X * y) = Pro
   ext
   simp only [Submodule.coe_add, Submodule.coe_smul, coe_kernelProjection, coe_Xp_eq_mul_sub_smul, mul_sub, map_sub, mul_smul_comm, mul_one,
     map_smul, smul_eq_mul]
-  have hl : (lam c)⁻¹ * lam c = 1 := inv_mul_cancel₀ hc
   simp only [div_eq_mul_inv]
   module
 

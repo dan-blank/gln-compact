@@ -54,7 +54,6 @@ theorem trInvN : TrInvN := by
   have hlM : (0 : ℝ) < ‖(l : Ql l)‖ ^ M := pow_pos (norm_pos_iff.2 LocalLiftingRing.l_ne) M
   obtain ⟨N₂, hN₂f, hN₂⟩ := hOk.lift.cont _ hlM
   have hLf : FiniteDimensional ℚ D.L := hOk.cm.fd
-  have hLF : Gal D.L ≤ Gal D.F := IntermediateField.fixingSubgroup_antitone hOk.cm.le
   refine ⟨D.L ⊔ N₁ ⊔ N₂, inferInstance, fun h hF hN => ?_⟩
   rw [show Gal (D.L ⊔ N₁ ⊔ N₂) = Gal D.L ⊓ Gal N₁ ⊓ Gal N₂ by
     simp only [Gal, IntermediateField.fixingSubgroup_sup]] at hN
@@ -1093,8 +1092,8 @@ theorem key_u (E : Cf l) (I : Type) {q : ℕ} (q₀ : ℕ) (i : Fin q) (lam : TH
     simp only [uPrev, h0, dif_pos, map_one, mul_one, pow_zero, one_mul] at h1 ⊢
     simpa using h1
   · obtain ⟨k, hk⟩ : ∃ k, s.val = k + 1 := ⟨s.val - 1, by omega⟩
-    have hq' : (q₀ : Ql l) ≠ 0 := hq.resolve_right (by have := s.2; omega)
-    let s' : Fin m := ⟨k, by have := s.2; omega⟩
+    have hq' : (q₀ : Ql l) ≠ 0 := hq.resolve_right (by omega)
+    let s' : Fin m := ⟨k, by omega⟩
     have h1 := hU s
     have h2 : (q₀ : Ql l) ^ (k * (k + 1) / 2) * lam (uI (i, s')) = ∏ t ∈ Finset.univ.filter (· ≤ s'), c t := hU s'
     rw [filt_succ (s' := s') hk, Finset.prod_insert (by simp [s', Fin.le_def, hk])] at h1

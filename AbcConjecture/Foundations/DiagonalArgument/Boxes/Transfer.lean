@@ -76,7 +76,6 @@ private lemma node_size {L : Type} [Fintype L] {x k τ a C w s : ℕ} (hL : card
     rw [Fintype.card_prod]; gcongr <;> simp <;> omega
   have b4 : k + 1 + card (Transfer.NodeLeg (τ + 1 + 1) L) + 1 ≤ 2 * ((x + 1) * w) := by
     simp; ring_nf; omega
-  have b5 : 1 ≤ (x + 1) * w := Nat.mul_pos x.succ_pos (by omega)
   have b6 := Nat.mul_le_mul_left (50 * a) b4
   have b7 := Nat.mul_le_mul_right ((x + 1) * w) a1
   have b8 := Nat.mul_le_mul_right s (by omega : 1000 ≤ C)

@@ -34,7 +34,6 @@ theorem val_mono (hP : P.IsMaximal) (h : IsValuationRingOf O P) {g : G} (hg : g 
 
 theorem not_sq (k : Type) [Field k] [NumberField k] (q : Ideal (𝓞 k)) [q.IsPrime] [Algebra.IsUnramifiedAt ℤ q]
     {l : ℕ} (hl : l.Prime) (lq : (l : 𝓞 k) ∈ q) : (l : 𝓞 k) ∉ q ^ 2 := fun c => by
-  have l0 : ((l : ℤ)) ≠ 0 := by exact_mod_cast hl.ne_zero
   have e1 : q.ramificationIdx ℤ = 1 := Ideal.ramificationIdx_eq_one q ℤ
   have ml : (Ideal.span {(l : ℤ)}).IsMaximal :=
     PrincipalIdealRing.isMaximal_of_irreducible (Nat.prime_iff_prime_int.1 hl).irreducible

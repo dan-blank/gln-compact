@@ -59,7 +59,6 @@ theorem exists_branch_ringHom_of_root (h : Std Φ K l) (X : Tow Φ K N) {δ : �
   have hbb : bd Φ * (bd Φ)⁻¹ = 1 := funext fun τ => mul_inv_cancel₀ (bd_ne h.fam τ)
   have hqinv : yS q * bdi = 1 := Subtype.ext (by rw [Subring.coe_mul, hyq]; exact hbb)
   have hqu : IsUnit (yS q) := IsUnit.of_mul_eq_one bdi hqinv
-  have hq0 : yS q ≠ 0 := hqu.ne_zero
   let Loc := Localization.Away q
   let l0 : Loc →+* TowerCoordinateSubring X := IsLocalization.Away.lift q hqu
   have hl0 : ∀ P, l0 (algebraMap _ Loc P) = yS P := IsLocalization.Away.lift_eq q hqu

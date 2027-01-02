@@ -90,7 +90,6 @@ theorem t_succ_pow (n : ℕ) : t p (n + 1) ^ p = t p n := by
   congr 1
   have := one_lt_p (p := p)
   have h1 : (p : ℝ) - 1 ≠ 0 := by linarith
-  have h2 : (p : ℝ) ≠ 0 := by linarith
   field_simp
   ring
 

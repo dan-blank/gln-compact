@@ -69,8 +69,6 @@ theorem abs_gen {B : Base} (hax : B.toPlaces.HasBoundedNormMultiplicity) (a : B.
   have hb2 : ∀ p, ‖sh a u p * sh a u (bar p)‖ ≤ K' ^ 2 * ((nm p : ℕ) : ℝ) ^ (-(1 + θ)) := by
     intro p
     have hn1 : (1 : ℝ) ≤ (nm p : ℝ) := by exact_mod_cast placeNorm_pos₃ hax p
-    have hq : ((nm p : ℕ) : ℝ) ^ (-(1 + θ)) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hn1 (by linarith)
-    have h0 : 0 ≤ ((nm p : ℕ) : ℝ) ^ (-(1 + θ)) := by positivity
     have hn1' : (1 : ℝ) ≤ (nm (bar p) : ℝ) := by exact_mod_cast placeNorm_pos₃ hax (bar p)
     have hq' : ((nm (bar p) : ℕ) : ℝ) ^ (-(1 + θ)) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hn1' (by linarith)
     have hbb : ‖sh a u (bar p)‖ ≤ K' * 1 := (hb (bar p)).trans (mul_le_mul_of_nonneg_left hq' hK'0)

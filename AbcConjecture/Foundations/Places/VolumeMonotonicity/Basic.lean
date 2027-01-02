@@ -101,7 +101,6 @@ theorem sumLogRowSupport_le (g : Matrix ι ι ℤ) : sumLogRowSupport g ≤ mg (
 
 theorem log_supNorm_matrixNumer_le {g : Matrix κ ι ℚ} (hg : NormLe g 1) :
     Real.log (supNorm (matrixNumer g)) ≤ Real.log (matrixDenom g) := by
-  have hd := matrixDenom_pos g
   have le : supNorm (matrixNumer g) ≤ matrixDenom g := Finset.sup_le fun p _ => by
     have e : ((matrixNumer g p.1 p.2 : ℤ) : ℚ) = matrixDenom g * g p.1 p.2 := congrFun (congrFun (castMatrix_matrixNumer g) p.1) p.2
     have h : |g p.1 p.2| ≤ 1 := by exact_mod_cast hg p.1 p.2

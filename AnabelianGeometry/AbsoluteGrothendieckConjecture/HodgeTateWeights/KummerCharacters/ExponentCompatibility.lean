@@ -47,7 +47,6 @@ theorem rootChainKummerExponent_conj (hε : ∀ k, IsPrimitiveRoot (ε k) (p ^ k
   rw [hi, map_mul, map_pow, hwε, rootChainKummerExponent_spec ε r hε hr h0 w hw k, map_mul, map_mul, map_pow, map_pow, hψε,
     ← primitiveRoot_pow_val_mul ε hε k c i, ← primitiveRoot_pow_val_mul ε hε k c (rootChainKummerExponent (p := p) ε r w k)]
   have h4 : ψ (r k) = ε k ^ (-(c * i)).val * r k := by
-    have hne : ε k ^ (c * i).val ≠ 0 := pow_ne_zero _ ((hε k).ne_zero (pow_ne_zero _ (Fact.out : p.Prime).ne_zero))
     have e5 : ε k ^ (-(c * i)).val * ε k ^ (c * i).val = 1 := by
       rw [← primitiveRoot_pow_val_add₃ ε hε, neg_add_cancel, ZMod.val_zero, pow_zero]
     calc ψ (r k) = ε k ^ (-(c * i)).val * ε k ^ (c * i).val * ψ (r k) := by rw [e5, one_mul]

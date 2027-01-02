@@ -50,7 +50,6 @@ theorem w_exp_sub_lin (lam : Fin S.g → Cp) (hlam : ∀ j, S.rad j * ‖lam j�
   have hom : 0 < expConvergenceRadius p := componentDecomposition_lemma1
   set Y := S.rad i0 * ‖lam i0‖ with hY
   have hY0 : 0 ≤ Y := mul_nonneg (aedeca_rad_pos S i0).le (norm_nonneg _)
-  have hY1 : Y ≤ 1 := (hlam i0).le.trans padicExpRadius_le_one
   have hB : 0 ≤ Y ^ 2 / expConvergenceRadius p := div_nonneg (sq_nonneg _) hom.le
   have hr0 : ∀ j, 0 ≤ S.rad j * ‖lam j‖ := fun j =>
     mul_nonneg (aedeca_rad_pos S j).le (norm_nonneg _)
@@ -194,7 +193,6 @@ theorem w_lin_approx (t : padicRationalSpace p S.h) (ε : ℝ) (hε : 0 < ε) :
     rw [hw]; exact mul_le_mul_of_nonneg_left (hle i0) hq0
   have hY0 : 0 ≤ S.rad i0 * ‖S.lin (p ^ k • t) i0‖ :=
     mul_nonneg (aedeca_rad_pos S i0).le (norm_nonneg _)
-  have hqpos : 0 < (p : ℝ)⁻¹ ^ k := pow_pos (inv_pos.mpr hp0) k
   calc ((p : ℝ)⁻¹ ^ k)⁻¹ * S.gauss (S.expLin (S.lin (p ^ k • t)) - 1 -
         linearFormSeries S (S.lin (p ^ k • t)))
       ≤ ((p : ℝ)⁻¹ ^ k)⁻¹ * ((S.rad i0 * ‖S.lin (p ^ k • t) i0‖) ^ 2 / expConvergenceRadius p) :=

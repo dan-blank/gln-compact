@@ -106,7 +106,6 @@ theorem Generates.exists_seeds (g : T.Generates L h) {t : ℚ} (pos : 0 < t) (p 
   obtain ⟨c, z, span⟩ := g.span
   wlog small : t ≤ c / 2 generalizing t
   · exact (this (half_pos z) le_rfl).imp fun _ => .imp fun _ => .imp_right fun h n l => h n (by linarith)
-  have D := dim_nonneg (M := M) (a := h)
   obtain ⟨η, k, lt⟩ := exists_pos_mul_lt (show 0 < ε * t ^ 2 by positivity) (4 * (2 * dim M h + 3))
   obtain ⟨u, m, sub⟩ := (mem_nhdsGT_iff_exists_mem_Ioc_Ioo_subset (show (0 : ℝ) < t from mod_cast pos)).1 (g.thin η k)
   obtain ⟨s, l⟩ := exists_rat_btwn m.1

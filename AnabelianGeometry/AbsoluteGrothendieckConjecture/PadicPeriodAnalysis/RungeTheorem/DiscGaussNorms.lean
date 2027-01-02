@@ -204,7 +204,6 @@ theorem exists_separating_polynomial_discGaussNorm (i₀ : ι) : ∃ Q : K[X], �
                   (discGaussNorm_nonneg₃ hμ _ _) (pow_nonneg hq0 n)
             _ ≤ _ := le_max_right _ _
       · intro k hk hks hkm
-        have hka : k ≠ a := fun h => hks (h ▸ Finset.mem_insert_self a s)
         have hks' : k ∉ s := fun h => hks (Finset.mem_insert_of_mem h)
         rw [discGaussNorm_mul₂ hμ, discGaussNorm_pow hμ]
         have hQk : discGaussNorm (γ k) μ Q ≤ 1 :=

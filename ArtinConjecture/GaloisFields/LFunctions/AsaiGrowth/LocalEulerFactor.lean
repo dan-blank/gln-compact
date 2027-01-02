@@ -152,7 +152,6 @@ theorem local_inert (w : (places k).V) (hs : ¬ (places k).split w) (t : Ramanuj
   set r : ℂ := ((Real.sqrt N : ℝ) : ℂ) with hr
   have hr0 : r ≠ 0 := by
     rw [hr]; exact_mod_cast (Real.sqrt_pos.2 (by exact_mod_cast hN)).ne'
-  have hr2 : r ^ 2 = (N : ℂ) := by rw [hr, sqrt_sq_c _ (by positivity)]; norm_cast
   set Z : ℂ := (N : ℂ) ^ (-u) with hZ
   set Y : ℂ := r⁻¹ * Z with hY
   set A := t w.1

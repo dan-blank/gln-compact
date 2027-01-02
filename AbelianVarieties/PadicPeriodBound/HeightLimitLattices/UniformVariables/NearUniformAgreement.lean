@@ -35,7 +35,6 @@ theorem couple [Nonempty Ω] {f : Ω → Γ} {ε : ℝ} (hd : card Γ ∣ card �
   refine ⟨fun ω => (g ω).1.1, (unif_equiv (g.trans (Equiv.subtypeUnivEquiv mem_univ))).compP (unif_fst k), le_trans ?_ h⟩
   have c0 : (0 : ℝ) < card Ω := by exact_mod_cast Fintype.card_pos
   have hk' : (card Ω : ℝ) = card Γ * k := by exact_mod_cast hk
-  have k0' : (0 : ℝ) < k := by exact_mod_cast k0
   have g0 : (card Γ : ℝ) ≠ 0 := fun e => by simp [e] at hk'
   have sub : (univ.filter fun ω => f ω ≠ (g ω).1.1) ⊆ univ.biUnion fun a => (univ.filter fun ω => f ω = a) \ s a := by
     intro ω hω

@@ -181,7 +181,6 @@ theorem per_single_ne {g : ℕ} (i j : Fin g) : (Pi.single i (1 : ℝ) + Pi.sing
 theorem per_K {m : ℕ} (hm : 0 < m) (e : ℝ) (he : e = Real.exp (-2 * Real.pi * 1 / m)) :
     0 < 1 - e ∧ 1 ≤ (1 + e) / (1 - e) ∧ (1 + e) / (1 - e) ≤ 4 * m := by
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
-  have hm0 : (0 : ℝ) < m := by linarith
   set a : ℝ := 2 * Real.pi / m with ha
   have ha0 : 0 < a := by positivity
   have hea : e = Real.exp (-a) := by rw [he, ha]; congr 1; ring
@@ -201,8 +200,7 @@ theorem per_K {m : ℕ} (hm : 0 < m) (e : ℝ) (he : e = Real.exp (-2 * Real.pi 
   · rw [div_le_iff₀ (by linarith)]
     by_cases hsmall : e ≤ 1 / 2
     · nlinarith
-    · have h3 : e * m + 2 * Real.pi * e ≤ m := by nlinarith [hea2, hma, hm0]
-      push_neg at hsmall
+    · push_neg at hsmall
       nlinarith
 
 

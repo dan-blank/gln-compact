@@ -21,8 +21,6 @@ theorem convergesOnDisc_mul (hr : 0 ≤ r) {f g : PowerSeries CC} (hf : Conv r f
     (hA ⟨n, rfl⟩).trans (by linarith [le_max_left A 0])
   have hB' : ∀ n, ‖PowerSeries.coeff n g‖ * r ^ n ≤ max B 0 + 1 := fun n =>
     (hB ⟨n, rfl⟩).trans (by linarith [le_max_left B 0])
-  have hAp : 0 < max A 0 + 1 := by linarith [le_max_right A 0]
-  have hBp : 0 < max B 0 + 1 := by linarith [le_max_right B 0]
   unfold Conv
   rw [Metric.tendsto_atTop]
   intro ε hε

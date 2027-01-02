@@ -211,7 +211,6 @@ theorem basePoint_deRham_and_weights (h𝒦 : Big C 𝒦) (hE : UnramifiedQuadra
   · exact h𝒦.2 g hg
   · exact ArtinAllFieldsProofs.BaseRepresentationDeRham.Soft.deRhamType_character_prod C hK0 A.chi A.unr w₀ i δ
   · intro a c hac
-    have hd := (hcmp δ σ hc).1 hB
     have hc0 : c ≠ 0 := (lt_of_le_of_lt (Fin.zero_le a) hac).ne'
     show hodge C w₀ δ a < hodge C w₀ δ c
     unfold hodge

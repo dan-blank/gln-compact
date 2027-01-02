@@ -40,9 +40,7 @@ theorem exists_add_one_pow_sub_one_eq_mul_one_add (hp3 : 3 ≤ p) {J : Type} [No
     (hZ : ‖Z‖ ≤ (p : ℝ)⁻¹) :
     ∃ e : nullColMatrix ℂ_[p] J, ‖e‖ ≤ (p : ℝ)⁻¹ ∧
       (Z + 1) ^ p - 1 = (p : nullColMatrix ℂ_[p] J) * Z * (1 + e) := by
-  have hp0 : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  have hp2 : 2 ≤ p := (Fact.out : p.Prime).two_le
   have hZ1 : ‖Z‖ ≤ 1 := hZ.trans (inv_le_one_of_one_le₀ hp1.le)
   set S : nullColMatrix ℂ_[p] J := ∑ m ∈ Finset.range (p - 1),
     Z ^ (m + 1) * ((p.choose (m + 2) : ℕ) : nullColMatrix ℂ_[p] J) with hS

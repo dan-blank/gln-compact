@@ -29,16 +29,13 @@ lemma prod_pairs {α : Type*} [Fintype α] [LinearOrder α] (q : α) (F : α →
         simp [hab, hb, h2 b hab]
       · by_cases hb : b = q
         · subst hb
-          have : ¬ b < a := not_lt.2 hab.le
-          simp [ha, hab, h3 a hab, this]
+          simp [ha, hab, h3 a hab]
         · simp [hab, ha, hb, h1 a b hab ha hb]
     · rw [if_neg hab]
       have : ¬ (a = q ∧ q < b) := fun h => hab (h.1 ▸ h.2)
       have h' : ¬ (b = q ∧ a < q) := fun h => hab (h.1 ▸ h.2)
       simp [hab, this, h']
   have hH1 : ∀ a b, 0 ≤ H1 a b := fun a b => by simp only [H1]; split_ifs <;> linarith
-  have hH2 : ∀ a b, 0 ≤ H2 a b := fun a b => by simp only [H2]; split_ifs <;> simp [hFq]
-  have hH3 : ∀ a b, 0 ≤ H3 a b := fun a b => by simp only [H3]; split_ifs <;> simp [hFq]
   calc ‖∏ a, ∏ b, (if a < b then F a b else 1)‖ = ∏ a, ∏ b, ‖(if a < b then F a b else 1)‖ := by
         simp only [norm_prod]
     _ ≤ ∏ a, ∏ b, (H1 a b * H2 a b * H3 a b) :=

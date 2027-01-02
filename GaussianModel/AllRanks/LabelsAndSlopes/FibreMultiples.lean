@@ -108,7 +108,6 @@ theorem z_mul_total_far (hD : U.Supports D) {W : AtomicBall n N → ℝ} {R : �
 variable (U) in
 theorem exists_adapted (k : ℤ) : ∃ j, U.Adapted j ∧ ∀ Δ, Δ ≤ 103 / 100 * U.density ∧ U.density ≤ 103 / 100 * Δ → stepAt k Δ = stepAt j Δ := by
   obtain ⟨a, b⟩ := U.index_spec
-  have := U.density_pos
   have mono {i j : ℤ} (h : i ≤ j) : (11 / 10 : ℝ) ^ i ≤ (11 / 10) ^ j := zpow_le_zpow_right₀ (by norm_num) h
   obtain l | l := lt_or_ge k U.index
   · have zero {k} (l : k < U.index) {Δ} (h : U.density ≤ 103 / 100 * Δ) : stepAt k Δ = 0 := Tube.stepAt_eq_zero <| by

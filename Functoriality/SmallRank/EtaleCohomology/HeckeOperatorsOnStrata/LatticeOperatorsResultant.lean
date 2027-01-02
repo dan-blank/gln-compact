@@ -714,7 +714,6 @@ theorem trace_equiv {W₁ W₂ : Submodule E V} (h12 : W₁ ≤ W₂) {Λ Λ' : 
     (W₁.mkQ.restrictScalars O).submoduleMap _
   let f' : ↥(Λ' ⊓ W₂.restrictScalars O) →ₗ[O] nnImg W₁ W₂ Λ :=
     e.symm.toLinearMap ∘ₗ (W₁.mkQ.restrictScalars O).submoduleMap _
-  have hv : ∀ x, ((W₁.mkQ.restrictScalars O).submoduleMap (Λ' ⊓ W₂.restrictScalars O) x : V ⧸ W₁) = W₁.mkQ x := fun _ => rfl
   have hsur : ∀ L : Submodule O V, Function.Surjective
       ((W₁.mkQ.restrictScalars O).submoduleMap L) := by
     rintro L ⟨_, x, hx, rfl⟩

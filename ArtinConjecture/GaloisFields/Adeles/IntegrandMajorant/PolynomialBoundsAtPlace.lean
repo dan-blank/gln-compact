@@ -37,7 +37,6 @@ theorem place_le (N : ℕ) : ∃ C : ℝ, ∃ e : ℕ, 1 ≤ C ∧ ∀ (r : ℕ)
     exact h1.trans (mul_le_mul_of_nonneg_right (by linarith) hB)
   have ev : ∀ Y : ℝ, 1 ≤ Y → 0 ≤ H.eval Y ∧ 0 ≤ B₁.eval Y ∧ 1 ≤ F.eval Y ∧ 0 ≤ U.eval Y ∧ 0 ≤ B₄.eval Y := by
     intro Y hY
-    have : 0 ≤ Y := by linarith
     have hF : 1 ≤ F.eval Y := by
       simp only [F, B₁, H, P, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X,
         Polynomial.eval_pow, Polynomial.eval_ofNat]

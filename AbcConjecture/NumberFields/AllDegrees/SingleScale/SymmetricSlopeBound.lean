@@ -30,7 +30,6 @@ private theorem norm_centre_box_smul_le {A : Host} (g : GG) (y : A.M.F) :
 private theorem two_sqrt_div (δ : ℝ) (j : ℕ) :
     2 * (√2 * δ) / √2 ^ j = 2 * (2 * δ / √2 ^ (j + 1)) := by
   have hs : √2 * √2 = 2 := Real.mul_self_sqrt (by norm_num)
-  have hs0 : √2 ≠ 0 := by positivity
   have hq : √2 ^ j ≠ 0 := by positivity
   have e : 2 * δ / (√2 ^ j * √2) = √2 * δ / √2 ^ j := by
     rw [div_eq_div_iff (by positivity) hq]

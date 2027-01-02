@@ -65,7 +65,6 @@ theorem kill (D : LocalCorrespondence.Ms x) (σ : LocalCorrespondence.Irr x n) {
   refine Submodule.span_induction (p := fun w _ => ∃ m : ℕ, ∀ ν : Fin n → ℤ, ν ⟨i.val + 1, hi⟩ + m ≤ ν i →
     Λ (σ.π (uniformizerPowerDiagonal₂ D ν) w) = 0) ?_ ?_ ?_ ?_ hw
   · rintro _ ⟨u, hu, ξ, rfl⟩
-    have hR := mem_unipotentRadicalGL.1 hu
     let j : Fin n := ⟨i.val + 1, hi⟩
     obtain ⟨k, hk⟩ := LocalHarmonicAnalysis.WeilRepresentationPresentation.exists_le_residueCard_zpow (v := x.v) ‖u.val i j‖
     refine ⟨(k - c0).toNat, fun ν hν => ?_⟩

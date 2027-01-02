@@ -174,7 +174,6 @@ theorem small (h2 : (2 : K) ≠ 0) (a b : Module.End K M) (m n : K) (hm : m ≠ 
   have h1W : (1 : Module.End K M) ∈ W := (Subalgebra.centralizer K _).one_mem
   have hne : (⟨1, h1W⟩ : W) ≠ 0 := by
     intro h; have := congrArg Subtype.val h; simp at this
-  have hq : 0 < finrank K W := Module.finrank_pos_iff_exists_ne_zero.mpr ⟨_, hne⟩
   have hd : finrank K M = 2 := by
     interval_cases h : finrank K M <;> omega
   have hq1 : finrank K W = 1 := by rw [hd] at hc; omega

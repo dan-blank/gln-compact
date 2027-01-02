@@ -59,7 +59,7 @@ theorem cone2 {N I I' : Type} (E : Finset N) {n : ℕ} (s : Finset I) (c : I →
     have := h (fun u => if x : u ∈ E then a ⟨u, x⟩ else fun i => - (i.1 : ℤ)) fun u => by
       by_cases x : u ∈ E
       · simpa [x] using ha ⟨u, x⟩
-      · simp only [x, dite_false]; intro i j y; have : i.1 < j.1 := y; simp only; omega
+      · simp only [x, dite_false]; intro i j y; simp only; omega
     simp only [← Finset.prod_coe_sort E, Finset.coe_mem, dite_true, Subtype.coe_eta] at this
     simp only [Finset.sum_disjSum, Sum.elim_inl, Sum.elim_inr, neg_mul, Finset.sum_neg_distrib]
     rw [this, add_neg_cancel]

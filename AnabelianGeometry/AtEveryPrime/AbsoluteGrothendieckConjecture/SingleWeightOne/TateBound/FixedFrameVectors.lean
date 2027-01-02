@@ -36,7 +36,6 @@ theorem projected_frame_fixed_by_level_subgroup_atEveryPrime (hp3 : 2 ≤ p) (hK
     hFF', hF'F, hF'n⟩ := hF
   have hY1 := hY2.trans AbsoluteGrothendieck.Q2.inv_prime_sq_le_inv_prime
   refine ⟨d, g, i0, F', hgb, hgc, ?_, hFm, hF'm, hFF', hF'F, hF'n⟩
-  have hp0 : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   set c := sharpRadiusElement p TD vb ν with hcdef
   set V := untiltCocycleMatrix p TD a (fun _ => (1 : Matrix (Fin 1) (Fin 1) (padicIntMvPowerSeries p h))) vb ν with hVdef
   have hK : ∀ x b, ‖scaledAugmentationCoeff (p := p) (h := h) ν c x b‖ ≤ (p : ℝ) ^ h := scaledAugmentationCoeff_le hKB hc0 hc

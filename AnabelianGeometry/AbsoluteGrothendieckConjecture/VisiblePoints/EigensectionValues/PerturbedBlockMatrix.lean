@@ -12,7 +12,6 @@ theorem block_column_near_span_perturbed {ι : Type} [Fintype ι] [DecidableEq �
   set A : ℝ := ∑ r', ∑ k, ‖Y r' k‖ with hA
   have hA0 : 0 ≤ A := by positivity
   set n : ℝ := (Fintype.card ι : ℝ) with hn
-  have hn0 : 0 ≤ n := by positivity
   have ht : Tendsto (fun κ : ℝ => n * κ) (𝓝 0) (𝓝 (n * 0)) := (continuous_const.mul continuous_id).tendsto 0
   have ht2 : Tendsto (fun κ : ℝ => A * (2 * (n * κ))) (𝓝 0) (𝓝 (A * (2 * (n * 0)))) :=
     (ht.const_mul 2).const_mul A

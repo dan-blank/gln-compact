@@ -495,7 +495,6 @@ theorem char_aux (hl : l.Prime) (hY : ∀ y : Y, l • y = 0) (h : SatisfiesHigm
     show o g • e x = e x
     rw [← map_smul, hx g hg]
   let eL : L →ₗ[ℤ] L := e.toAddMonoidHom.toIntLinearMap.restrict hL
-  have heL : ∀ x, (eL x : F) = e x := fun _ => rfl
   let sL : L →+ Fix H Y :=
     { toFun := fun x => ⟨s x, fun g hg => by rw [← map_smul, x.2 g hg]⟩
       map_zero' := Subtype.ext (map_zero s)

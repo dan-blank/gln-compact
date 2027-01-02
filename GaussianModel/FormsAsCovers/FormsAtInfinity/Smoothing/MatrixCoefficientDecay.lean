@@ -145,8 +145,7 @@ lemma bd_tiny : Bd fun a : Datum k H => (a.l : ℂ) • star (a.b 1) ᵥ* gm a.x
   have f := a.nat.far; simp only [← beta_apply] at f
   have b : ‖beta a.x‖ ≤ C + ‖c a‖ := e a ▸ norm_add_le_of_le r ((pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun j => by
     simpa using mul_le_of_le_one_right (norm_nonneg (c a)) (a.adapted.le 1 j))
-  have := (norm_nonneg _).trans r; have := (norm_nonneg _).trans p
-  change 0 < a.l at l; change _ ≤ a.l * B at q
+  have := (norm_nonneg _).trans r; change 0 < a.l at l; change _ ≤ a.l * B at q
   rw [norm_one, mul_one]; refine le_of_mul_le_mul_left ?_ l
   calc _ = a.l ^ 2 * ‖(star (a.b 1) ᵥ* gm a.x) i‖ := by simp [abs_of_pos l]; ring
     _ ≤ H * (1 + (C + ‖c a‖)) * ‖(star (a.b 1) ᵥ* gm a.x) i‖ := by gcongr; exact f.trans (by gcongr)

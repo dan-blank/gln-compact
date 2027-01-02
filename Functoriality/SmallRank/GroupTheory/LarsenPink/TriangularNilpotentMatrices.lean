@@ -571,7 +571,6 @@ theorem trans (F : Fld φ) {δ : k} (hδ : φ δ = -δ) (δ0 : δ ≠ 0) {i j l 
     simp [ij, ij.symm]; linear_combination β1
   have wc : hf φ w c = w i + φ β * w j := by simp only [c, hf_add_r, hf_smul_r, hf_single]
   set s := w i + φ β * w j
-  have ps : φ s ≠ 0 := (map_ne_zero φ).2 β3
   obtain ⟨α, α1, α2⟩ : ∃ α, φ α = -α ∧ (w i - α * s) * φ (w i - α * s) ≠ 1 := by
     obtain ⟨t, t1, t2, t3⟩ := F.big
     by_contra h

@@ -148,7 +148,6 @@ theorem window (z : 0 < ε) : ∃ C ≥ 0, ∃ N k : ℕ, ∀ ψ : Hecke F, ψ.P
   have q := isPrimitive (primitive_raise x p)
   have := one_le_archSize ψ x
   have := one_le_archSize ψ 0
-  have := partialMean_nonneg (a := a) (ψ := ψ) Z
   calc _ = ∫ t : ℝ in 0..1, ‖h.Λ (raise ψ x) (1 / 2 + t * I)‖ ^ 2 := by
         nth_rw 1 [← add_zero x, ← intervalIntegral.integral_comp_add_left]
         congr with t; rw [Λ_raise h p x (by simp)]; push_cast; ring_nf

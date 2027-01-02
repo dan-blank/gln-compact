@@ -322,7 +322,7 @@ theorem xi_eq {α : FlagIndex n → ℂ} (h : Sym α) : (residueCardAbove v : �
   rw [cw, ← Finset.prod_subset (Finset.subset_univ {r.1, r.q}) fun a _ ha => by
     simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at ha
     simp [dl, ha], Finset.prod_pair r.pq.ne, if_pos (p_mid r)]
-  have := r.2; have q := qC (v := v); have := r.q_val
+  have q := qC (v := v); have := r.q_val
   simp only [Fin.lt_def, mid, dl, r.pq.ne, r.pq.ne', if_true, if_false, sub_zero, zero_sub, zpow_one, be]
   by_cases c : (r.1 : ℕ) + 1 = n
   · rw [if_pos c] at this
@@ -372,7 +372,7 @@ theorem RR_add_eq_zpow_mul {ξ : ℂ} (x : ξ ≠ 0) {e : ℤ} (he : (r.1 : ℕ)
 def cF (v : V E) (α : FlagIndex n → ℂ) (i j : FlagIndex n) : ℂ :=
   if j = i.rev then (1 - α i / residueCardAbove v) * (1 + mj v 0 * α i / residueCardAbove v) else 1 - α i * α j.rev / residueCardAbove v
 theorem q_ne (c : ¬ (r.1 : ℕ) + 1 = n) : r.q ≠ r.1.rev := by
-  have := r.q_val; have := r.1.val_rev; have := r.2; simp only [Ne, Fin.ext_iff]; split_ifs at *; omega
+  have := r.q_val; have := r.1.val_rev; simp only [Ne, Fin.ext_iff]; split_ifs at *; omega
 variable {I : Subgroup (LocalOddUnitary n v)} (hI : IsIwahoriSubgroup₂ I)
 include hI in
 theorem cjI {x : LocalOddUnitary n v} (hx : x ∈ XX v r 0) {τ} (hτ : CommutesWithReversal τ) (H : x ∈ XX v r (-1) ∨ τ r.1 < τ r.q) :

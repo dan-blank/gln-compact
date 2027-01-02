@@ -154,7 +154,6 @@ theorem tree {Ξ : Type} [MeasurableSpace Ξ] (m : Measure Ξ) [SigmaFinite m] (
       if h : (par a.castSucc : ℕ) < n + 1 then ⟨par a.castSucc, h⟩ else 0
     have hlt : ∀ a : Fin (n + 2), a ≠ 0 → (par a : ℕ) < n + 1 := fun a ha => by
       have h1 : (par a : ℕ) < (a : ℕ) := hp a ha
-      have h2 := a.isLt
       omega
     have epar : ∀ a : Fin (n + 1), a ≠ 0 → par a.castSucc = (par' a).castSucc := fun a ha => by
       have h1 := hlt a.castSucc (by simpa using ha)

@@ -59,8 +59,6 @@ theorem window {aa' n₀ h : ℕ} {j : ℤ} {ρ Z A a lX lT e₄ N : ℝ} {m es 
     simp at this; linarith
   have hhj : (h : ℝ) * j = 40 * (aa' + 1) * ((n₀ + 1) * j) := by rw [hh]; ring
   have haa : (0 : ℝ) ≤ aa' := Nat.cast_nonneg _
-  have hlT0 : 0 ≤ lT := le_trans (by positivity) hlT
-  have hN1 : 1 ≤ N := by linarith
   have hlX1 : lT ≤ lX := by rw [hlX]; nlinarith
   constructor
   · nlinarith

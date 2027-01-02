@@ -101,8 +101,6 @@ theorem Spanning.reduce (h : Spanning m X H Λ) (q : (Fin n → ℤ) ⧸ Λ) : �
   refine least (z - (if 0 ≤ z i then 1 else -1 : ℤ) • (Pi.single i L + e)) (QuotientAddGroup.eq.2 (by simpa only [neg_sub, sub_add_cancel] using Λ.zsmul_mem b _)) ?_
   have c (j) : |(z - (if 0 ≤ z i then 1 else -1 : ℤ) • (Pi.single i L + e) : Fin n → ℤ) j| ≤ |z j| - (if j = i then L else 0) + |e j| := by
     simp only [Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.single_apply, smul_eq_mul]
-    have := le.trans_lt l
-    have := (sum_nonneg fun j _ => abs_nonneg (e j)).trans_lt d
     clear least; split_ifs <;> grind
   change _ < _; zify; grw [sum_le_sum fun j _ => c j]; simp [sum_add_distrib]; omega
 
@@ -176,7 +174,6 @@ theorem exists_best_bump [NeZero k] : ∃ A ≥ (1 : ℝ), ∀ X ≥ 1, ∀ {K :
   have lq := neg_pos.2 (log_neg q q')
   have two : (2 : ℝ) ≤ p := mod_cast prime.two_le
   set B := (if p ≤ A * X ^ n then -log (v p) else 0) * A with eB
-  have pB : 0 ≤ B := by positivity
   let g (c) := 𝔼 u ∈ walks n m X, log (max (v (α (bump X H i u))) c)
   have step {c c'} (z : 0 < c) (l : v p * c ≤ c') {d} (pd : p ≤ d) (dv : d ∣ ((openBall ultra z).comap α).index) : g c ≤ g c' + B / d := by
     have : g c ≤ g c' + -log (v p) * 𝔼 u ∈ walks n m X, if bump X H i u ∈ (openBall ultra z).comap α then 1 else 0 := by

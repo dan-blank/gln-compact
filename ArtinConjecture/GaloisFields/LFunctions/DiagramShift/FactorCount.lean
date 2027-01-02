@@ -14,7 +14,6 @@ lemma arith (c0 p1 pf y2 b1 b2 b3 b4 b5 b6 b7 E Z : ℝ) (m r n s Nf : ℕ)
     (hN : s + m + m * m + m + r + n + m + 1 + 2 * m ≤ Nf) :
     c0 * (p1 ^ s * (pf * (y2 * (((b1 ^ m) ^ m * b2 ^ m * b3 ^ r * b4 ^ n) * (b5 ^ m * E) * b6) * b7 ^ (2 * m)))) ≤
       Z ^ Nf * E := by
-  have hZ0 : 0 ≤ Z := by linarith
   calc c0 * (p1 ^ s * (pf * (y2 * (((b1 ^ m) ^ m * b2 ^ m * b3 ^ r * b4 ^ n) * (b5 ^ m * E) * b6) * b7 ^ (2 * m))))
       ≤ 1 * (Z ^ s * (Z ^ m * (1 * (((Z ^ m) ^ m * Z ^ m * Z ^ r * Z ^ n) * (Z ^ m * E) * Z) * Z ^ (2 * m)))) := by
         gcongr

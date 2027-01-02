@@ -154,7 +154,6 @@ theorem core : SubLat p := by
         _ = _ := by rw [hXY]; simp
     exact smul_right_injective _ (padicInt_p_pow_ne_zero₃ p k) e
   obtain ⟨v, hv⟩ : IsUnit ((p : BmaxPlusWithCoefficients p ℤ_[p]) ^ k) := (isUnit_p_bmaxPlusWithCoefficients (A := ℤ_[p])).pow k
-  have ha : aB (p := p) ℤ_[p] ((p : ℤ_[p]) ^ k) = (p : BmaxPlusWithCoefficients p ℤ_[p]) ^ k := by simp
   refine ⟨Y.map (aB ℤ_[p]) * P, ((↑v⁻¹ : BmaxPlusWithCoefficients p ℤ_[p])) • (Q * X.map (aB ℤ_[p])), fun g hg => ?_, ?_⟩
   · rw [Matrix.map_mul, map_g, ← Matrix.mul_assoc, ← Matrix.map_mul, hY g hg, Matrix.map_mul,
       Matrix.mul_assoc, hP g hg]

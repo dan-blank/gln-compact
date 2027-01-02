@@ -39,7 +39,6 @@ theorem norm_Linv_bounds {U : WD x n} {Φ : x.W} {θ : ℝ} (hG : Gd Φ θ U) (s
     have hμ := norm_frobenius_eigenvalue_ker_monodromy_le hG (fun e => ha.2 (Subtype.ext e)) hN e2
     rw [norm_div, ← ofReal_natCast, norm_cpow_eq_rpow_re_of_pos hq, div_le_iff₀ (Real.rpow_pos_of_pos hq _),
       ← Real.rpow_add hq, neg_re, ← sub_eq_add_neg] at hμ
-    have h1 : ‖1 - z‖ ≤ y := hμ.trans hy
     have h2 := norm_sub_norm_le (1 : ℂ) z
     have h3 := norm_sub_norm_le z 1
     rw [norm_one, norm_sub_rev] at h3
@@ -63,7 +62,6 @@ theorem norm_Linv_bounds {U : WD x n} {Φ : x.W} {θ : ℝ} (hG : Gd Φ θ U) (s
       push_cast
       rw [show ((m.card : ℝ) + 1) * K = K + m.card * K by ring, neg_add, Real.exp_add, Real.exp_add]
       exact ⟨mul_le_mul z1 i1 (Real.exp_nonneg _) (norm_nonneg _), mul_le_mul z2 i2 (norm_nonneg _) (Real.exp_nonneg _)⟩
-  have hK1 : 0 ≤ K := hy0.trans hK0
   obtain ⟨k1, k2⟩ := key _ hroot
   exact ⟨le_trans (Real.exp_le_exp.2 (by nlinarith)) k1, k2.trans (Real.exp_le_exp.2 (by nlinarith))⟩
 

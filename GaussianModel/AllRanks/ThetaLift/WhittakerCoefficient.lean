@@ -100,7 +100,6 @@ theorem IsSmall.exists_lift_ne (c : IsSmall f) (cont : Continuous f) (u : ∀ᶠ
   have cont : Continuous J := continuous_detPos.rexp.mul (((Complex.continuous_re.comp a.continuous).comp (continuous_pi fun p => Units.continuous_val.matrix_elem p.1 p.2)).mul
     ((Complex.continuous_re.comp b.continuous).comp (Units.continuous_coe_inv.matrix_mulVec continuous_const)))
   obtain ⟨int, null⟩ := c.whittaker_of_lift B z cont pos (χ := fun x => psi (rat (Pi.single 0 1) ⬝ᵥ (x 0 ∘ Fin.succ))) (by fun_prop) (k.comp' continuous_upper) fun y h => by
-    have fixed : (upper y)⁻¹.1 *ᵥ Pi.single 0 1 = Pi.single 0 1 := funext fun i => by simp [← upper_unipotentInv, upper_apply, Pi.single_apply]
     convert (B.1.rapid.left (ε (upper y))⁻¹).hasSum_mode (fun v X z => by rw [act, e, reg _ (by rw [det_mul, z, mul_zero])]; simp) (Pi.single 0 1) h using 1
     · funext γ; generalize global γ * h = x
       simp only [act, e, transform_const_mul, t, J, _root_.mul_inv_rev, Units.val_mul, ← mulVec_mulVec, ← upper_unipotentInv, rat_single]

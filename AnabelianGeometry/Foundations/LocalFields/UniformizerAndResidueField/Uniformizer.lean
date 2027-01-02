@@ -68,8 +68,7 @@ theorem unif (k : FinitePadicSubfield l) : ∃ ϖ : k.1, 0 < ‖(ϖ : ℂ_[l])�
       rwa [inv_inv] at this
     linarith
   refine ⟨-j, ?_⟩
-  have : ‖a‖ * ‖y‖ ^ j = 1 := hnb ▸ hbeq
   rw [zpow_neg]
   field_simp
-  linarith [this]
+  linarith
 end PadicSections.G.LocalFieldUniformizer

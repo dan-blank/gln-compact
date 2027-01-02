@@ -37,7 +37,7 @@ theorem main (D : LocalCorrespondence.Ms (LocalCorrespondence.lf w)) (hN : 0 < N
         have hab0 : τ a * (τ b)⁻¹ ≠ 0 := mul_ne_zero (hτ0 _) (inv_ne_zero (hτ0 _))
         exact le_antisymm (norm_le_of hab0 g1 h2) (norm_le_of hc h1 g2)
     · obtain ⟨a, ha, -⟩ := RankinSelbergTheory.ex_unr (v := w) D.cont D.ne
-      exact ⟨1, _, one_ne_zero, ha, fun h => absurd h hN1, fun a b hab => absurd hab (by have := b.2; omega)⟩
+      exact ⟨1, _, one_ne_zero, ha, fun h => absurd h hN1, fun a b hab => absurd hab (by omega)⟩
   have hτn : ∀ (m : ℕ) (hm : m < N), ‖τ ⟨m, hm⟩‖ = ‖τ a0‖ * ‖c0⁻¹‖ ^ m := by
     intro m
     induction m with
@@ -46,7 +46,6 @@ theorem main (D : LocalCorrespondence.Ms (LocalCorrespondence.lf w)) (hN : 0 < N
       intro hm
       have h := hnorm ⟨m, by omega⟩ ⟨m + 1, hm⟩ rfl
       have hm0 : ‖τ ⟨m + 1, hm⟩‖ ≠ 0 := norm_ne_zero_iff.2 (hτ0 _)
-      have hc0' : ‖c0‖ ≠ 0 := norm_ne_zero_iff.2 hc0
       rw [norm_mul, norm_inv] at h
       rw [pow_succ, ← mul_assoc, ← ih (by omega), norm_inv, ← h]
       field_simp

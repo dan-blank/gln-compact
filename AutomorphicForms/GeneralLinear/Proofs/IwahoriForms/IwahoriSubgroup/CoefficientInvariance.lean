@@ -22,7 +22,6 @@ theorem block_one_apply_eq_zero_of_le {R : Type} [CommRing R] (b : Blk n 1 → R
   simp only [blk, of_apply]
   rw [dif_neg]
   rintro ⟨h1, h2⟩
-  have := Fin.le_def.1 h
   omega
 
 theorem uni_Uni {R : Type} [CommRing R] (b : Blk n 1 → R) : Uni (uni b : GL (Fin n) R) := by

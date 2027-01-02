@@ -119,7 +119,7 @@ theorem exists_plain [Algebra ℚ R] (am : IsAmple A 𝔸'.h) : ∃ σ : Stabili
 variable (r) in
 irreducible_def localCostSliceConstant : ℝ := 8 * (scale r).C ^ 3 * (1 + slope r)
 
-theorem localCostSliceConstant_pos : 0 < localCostSliceConstant r := by have := (scale r).one_le_C; have := slope_pos r; have := cost_twist_constant_pos r 1; rw [localCostSliceConstant_def]; positivity
+theorem localCostSliceConstant_pos : 0 < localCostSliceConstant r := by have := (scale r).one_le_C; have := slope_pos r; rw [localCostSliceConstant_def]; positivity
 
 namespace IsPlain
 variable (f : IsPlain 𝔸' A σ)
@@ -157,7 +157,7 @@ include p l d
 theorem loss_le (b : σ.Between (θ + 5 / 8 - π / 2) (θ + π) X) {m : ℝ} (k : ∀ φ ∈ ({θ, θ + 1 / 2} : Set ℝ), ((scale r).lines R).rk φ (gap 𝔸' g z X) ≤ m) :
     loss 𝔸'.h g z X ≤ localCostSliceConstant r * (2 * m + δ * size 𝔸'.h X) := by
   have e := d.of_le f.ample.nef l
-  have one := (scale r).one_le_C; have := slope_pos r; have := cost_twist_constant_pos r 1; have := size_nonneg 𝔸'.h X
+  have one := (scale r).one_le_C; have := slope_pos r; have := size_nonneg 𝔸'.h X
   have m0 : 0 ≤ m := (Stability.rk_nonneg ..).trans (k θ (by simp))
   rw [one_smul] at e
   have pr φ : |((scale r).lines R).proj φ (gap 𝔸' g z X)| ≤ (scale r).C ^ 2 * slope r * (δ * size 𝔸'.h X) := by

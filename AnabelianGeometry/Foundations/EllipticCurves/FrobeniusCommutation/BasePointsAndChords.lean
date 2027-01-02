@@ -44,8 +44,6 @@ theorem hasPowerCoefficients_inv {l r : ℕ} [Fact l.Prime] {O K : Type} [Normed
     · have := ((C.rg (C.co b)).1 ⟨_, rfl⟩).2 j
       simpa [zero_pow hq.ne'] using this.pow (l ^ m)
   have hT0 : HasPowerCoefficients C (l ^ m) δ b b'' := fun j i => by rw [hb'']; simp [hδ0]
-  have hn'' : ‖b''‖ ≤ 1 := (C.nr _ 1 zero_le_one).2 fun j i => by
-    rw [hb'', norm_pow]; exact pow_le_one₀ (norm_nonneg _) (bd b hb j i)
   have hab1 : ‖a' * b'' - 1‖ ≤ δ := by
     have hT := hasPowerCoefficients_mul C m hl ha hb ha' h hT0
     rw [hab] at hT

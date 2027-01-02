@@ -515,7 +515,6 @@ theorem adj_shift {x y : L} (hxy : x * y = 1) {z : L} (hz : z ∈ Algebra.adjoin
 
 theorem exists_pow_mul_mem_Bc_singleton {x y : L} (hxy : x * y = 1) {z : L} (hz : z ∈ AdjoinIntegralClosure₂ R {x, y}) :
     ∃ N : ℕ, ∀ n ≥ N, x ^ n * z ∈ AdjoinIntegralClosure₂ R {x} := by
-  have hx : x ∈ Algebra.adjoin R {x} := Algebra.subset_adjoin rfl
   obtain ⟨p, h1, h2, h3⟩ := (isInt_iff _ z).1 hz
   have : ∀ᶠ n : ℕ in Filter.atTop, ∀ i ∈ Finset.range p.natDegree,
       x ^ n * p.coeff i ∈ Algebra.adjoin R {x} :=

@@ -45,7 +45,6 @@ theorem traceAnticoncentration_of_haarSmall (hH : HaarSmallW) : TraceAnticoncent
   set c' := δ / 2 with hc'd
   have hc' : 0 < c' := by positivity
   set R₀ := ∑ p ∈ s, ‖b p‖ * (Real.sqrt (deg p) * (W.N + 1) + 1) with hR₀
-  have hR₀0 : 0 ≤ R₀ := Finset.sum_nonneg fun p _ => by positivity
   have hFb : ∀ i g, ‖∑ p ∈ s, b p * W.tracePowerAtPrime i p g‖ ≤ R₀ := fun i g =>
     (norm_sum_le _ _).trans (Finset.sum_le_sum fun p _ => by
       rw [norm_mul]; exact mul_le_mul_of_nonneg_left (norm_trp_le_sqrt_deg_mul hW i p g) (norm_nonneg _))
@@ -186,7 +185,6 @@ theorem traceAnticoncentration_of_haarSmall (hH : HaarSmallW) : TraceAnticoncent
             rw [integral_add hind (integrable_const _), integral_indicator_const _ hset]; simp
         _ ≤ 2 * (η / 3) := by linarith
     have hX0 : 0 ≤ W.X i := by unfold TowerWithFamilies.X; exact pow_nonneg (by linarith) _
-    have hKX : 0 ≤ K * W.X i ^ (-c.y / 2) := mul_nonneg hK.le (Real.rpow_nonneg hX0 _)
     calc ∑ τ, (if ‖∑ p ∈ s, b p * W.tracePowerAtPrime i p (W.ev i τ).2 - z‖ ≤ c' then W.mass i τ else 0)
         ≤ ∑ τ, W.mass i τ * q.eval (‖Fz (W.ev i τ).2‖ ^ 2) := hsum1
       _ = (W.E i F).re := by rw [hEv, Complex.ofReal_re]

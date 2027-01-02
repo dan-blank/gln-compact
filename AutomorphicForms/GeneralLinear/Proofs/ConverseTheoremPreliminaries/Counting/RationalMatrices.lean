@@ -97,7 +97,6 @@ theorem main : St_base → St_cnt := by
     have h2 : (M : ℝ) ≤ A0 * (Real.exp B * R0) + 1 :=
       (Nat.ceil_lt_add_one (mul_nonneg hA0 (mul_nonneg (Real.exp_pos B).le hR0n))).le
     have h3 : 1 ≤ Real.exp B := Real.one_le_exp hB0
-    have h4 : 0 ≤ A0 * R0 := mul_nonneg hA0 hR0n
     calc (S0.card : ℝ) ≤ 2 * M + 1 := by exact_mod_cast h1
       _ ≤ 2 * (A0 * (Real.exp B * R0) + 1) + 1 := by linarith
       _ ≤ (2 * A0 * R0 + 3) * Real.exp B := by nlinarith

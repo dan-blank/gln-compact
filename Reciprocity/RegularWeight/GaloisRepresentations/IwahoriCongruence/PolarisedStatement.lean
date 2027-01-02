@@ -75,7 +75,6 @@ open scoped Classical
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriEigenvalueOfEigenvector
 theorem omg_antitone (N k : ℕ) : Antitone (NonPolarizableAndCovers.fundamentalCoweight N k) := fun i j hij => by
-  have := Fin.le_iff_val_le_val.1 hij
   simp only [NonPolarizableAndCovers.fundamentalCoweight]; split_ifs <;> omega
 theorem hasIwahoriEigenvector_of_eig (E : CharactersWithLocalConditions.Fld) [NumberField E] (w : Pl E) (N : ℕ) (ρ : Rp (GLv (Fin N) w)) (g : ρ.Good)
     (y : ρ.Y) (hy : y ∈ UnitaryBaseChange.fx ρ (AutomorphicRepresentationsGL.Iw w N)) (y0 : y ≠ 0) (c : ℕ → ℂ)

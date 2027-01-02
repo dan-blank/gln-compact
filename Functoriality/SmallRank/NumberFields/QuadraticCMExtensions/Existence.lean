@@ -238,10 +238,8 @@ def sgn (k : Fld) {r : Qb} (h0 : r ≠ 0) (hsq : ∀ g ∈ Gal k, g r = r ∨ g 
     have e : ((g * h : Gal k) : G) r = (g : G) ((h : G) r) := rfl
     rcases hsq _ h.2 with a | a <;> rcases hsq _ g.2 with b | b
     · simp [e, a, b]
-    · have hb : (g : G) r ≠ r := by rw [b]; exact hne
-      simp [e, a, b, hne]
-    · have hb : (h : G) r ≠ r := by rw [a]; exact hne
-      simp [e, a, b, hne]
+    · simp [e, a, b, hne]
+    · simp [e, a, b, hne]
     · simp only [e, a, b, map_neg, neg_neg, if_true, if_neg hne]
       rfl
 

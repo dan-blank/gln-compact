@@ -171,7 +171,6 @@ theorem setup_onGrid (J : Jets V S b θ Γ T) (dimS : S.dim = 1) (dim : W.dim = 
   weight_le x hx := by
     refine (spread.sum_le hx (le_add_of_nonneg_right (by positivity))
       fun p hp => mem_between_exp.1 ((carries_onGrid pos sub m x).marked_subset hp)).trans ?_
-    have : θ ≤ 1 := by nlinarith
     nlinarith
   mean_le x hx := by
     have := le_of_abs_le <| abs_mean_eta_onGrid_sub_le V dim hb spread good pos sub hx (m := m) (M := 1)

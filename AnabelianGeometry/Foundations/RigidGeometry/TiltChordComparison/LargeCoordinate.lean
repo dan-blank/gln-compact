@@ -107,7 +107,6 @@ theorem one_lt_norm_x_of_mem_nearOriginSubgroup₂ (hD : ∀ δ < (1 : ℝ), ∀
   have e := legendre_equation_of_coords₂ hC
   have hprod : ‖x‖ * ‖x - 1‖ * ‖x - la‖ < 1 := by
     rw [← norm_mul, ← norm_mul, ← e, norm_pow]
-    have hy1 : ‖y‖ < 1 := lt_of_le_of_lt hy hδ'
     nlinarith [norm_nonneg y]
   have hx1 : ‖x - 1‖ ≤ 1 := by rw [sub_eq_add_neg]; exact ultrametric_norm_add_le_of_le₁₂ hx (by rw [norm_neg, norm_one])
   obtain ⟨e₀, he₀, hxe⟩ : ∃ e₀ : S₀, (e₀ = 0 ∨ e₀ = 1 ∨ e₀ = la) ∧ ‖x - e₀‖ < 1 := by

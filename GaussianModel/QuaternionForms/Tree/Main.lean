@@ -11,7 +11,6 @@ variable {F F' D D' : Type} [VField F] [VComplete F] [VField F'] [VComplete F'] 
 theorem Disc.plain_of_profinite (Δ : Disc S) [TotallyDisconnectedSpace (inertia D)] : Δ.Plain := by
   obtain ⟨Z, h, -⟩ := Δ.exists_obeys
   refine h.plain_iff.2 (by_contra fun n => ?_)
-  have l : Z.H ≤ .center S3 := (le_center h.image_inertia n).elim (·.trans_le bot_le) le_of_eq
   let Y := Z.comap (inertia D).subtype continuous_subtype_val
   have t (q) : ∃ σ, (σ, q) ∈ Y.graph := let ⟨σ, m, e⟩ := Z.mem_image.1 (h.image_inertia.ge (Subgroup.mem_top q)); ⟨⟨σ, m⟩, e⟩
   obtain ⟨q, n⟩ : ∃ q, q ∉ Z.H := by simpa [Subgroup.eq_top_iff'] using n

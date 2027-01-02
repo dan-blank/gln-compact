@@ -76,7 +76,6 @@ theorem ArtinGalois.AutomorphicHeckeAnalysis.Sv.sliceSum_convergence_holds : Art
   obtain ⟨κc, hGroupFrobeniusPointCount⟩ := hCnt1 M₀ hM₀c
   obtain ⟨κt, hCont2⟩ := hCont1 M₀ hM₀t
   refine ⟨max (max κs κd) (max κc κt), fun κ hκ l Φa hΦa M hM1 hM2 Φf B Lv y hB1 hdep hS r hr => ?_⟩
-  have hP0 : 0 ≤ P := add_nonneg (abs_nonneg _) (mul_nonneg (abs_nonneg _) hOθ0)
   have hM0 : (0 : ℝ) ≤ M := by linarith [abs_nonneg O₃]
   obtain ⟨Cs, hSup3⟩ := hSup2 κ (le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hκ) l Φa hΦa M hM1 hM2
   obtain ⟨Cd, hDec3⟩ := hDec2 κ (le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hκ) l Φa hΦa M hM1 hM2 0

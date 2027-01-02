@@ -75,11 +75,6 @@ theorem existsGaussCoordinateScaledDiscs_holds (hM0 : M0) : ExistsGaussCoordinat
     refine lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt hpV ?_)
     rw [map_mul]
     exact lt_of_le_of_lt (mul_le_of_le_one_left' hr0V) hqV
-  have htρ : t - algebraMap Ω F ρ ≠ 0 := by
-    intro h
-    apply ht
-    have : t = algebraMap Ω F ρ := sub_eq_zero.1 h
-    rw [this]; exact isAlgebraic_algebraMap _
   set t' := t2 + algebraMap Ω F ρ / (t - algebraMap Ω F ρ) with ht'
   have hT1 : algebraMap Ω F ρ / (t - algebraMap Ω F ρ) = (T + algebraMap Ω F (-1))⁻¹ := by
     have e : T + algebraMap Ω F (-1) = (t - algebraMap Ω F ρ) / algebraMap Ω F ρ := by

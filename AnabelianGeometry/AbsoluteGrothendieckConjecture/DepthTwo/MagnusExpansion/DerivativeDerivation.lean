@@ -284,8 +284,6 @@ theorem concatStructureConst_w1 (x y : nonemptyWordLe h 2 → ℂ_[p]) (i : Fin 
   rw [concatStructureConst, if_neg, Int.cast_zero, zero_mul]
   intro e
   have hl := congrArg List.length e
-  have hu := u.2.1
-  have hv := v.2.1
   simp [wordOfLetter] at hl
   omega
 

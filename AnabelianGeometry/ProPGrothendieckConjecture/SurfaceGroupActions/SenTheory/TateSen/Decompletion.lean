@@ -30,7 +30,6 @@ private theorem exists_decompletion_single [CompleteSpace E] (iso : ∀ (s : G) 
     obtain ⟨yX, aX, hy, ha, sa, he⟩ := hz
     have eX : er (y, a) ∈ X := sub_mem (add_mem (sub_mem (sub_mem (add_mem wX (st _ yX)) yX) aX) (mul_mem wX (st _ yX))) (mul_mem yX aX)
     obtain ⟨a', aX', y', yX', sa', e, ha', hy'⟩ := h.1 _ eX _ he
-    have t0 : 0 ≤ δ * q ^ k := by positivity
     have t1 : c * (δ * q ^ k) ≤ c * δ := mul_le_mul_of_nonneg_left (mul_le_of_le_one_right d0 (pow_le_one₀ q0 q1.le)) (by linarith)
     have aa : ‖a + a'‖ ≤ c * δ := norm_add_le_of_le₃ ha (le_trans ha' t1)
     have t2 : c * δ * (c * (δ * q ^ k)) = δ * q ^ (k + 1) := by rw [pow_succ, hq]; ring

@@ -41,7 +41,6 @@ lemma slot_mod {σ i u} {s : ℕ → ℕ} (hi : i < 2 ^ P.h) (hu : u < 2 ^ P.h ^
   ext j
   have hh := P.h_ge
   have hV := P.V_le'
-  have h1 : 1 ≤ 2 ^ P.h := Nat.one_le_two_pow
   have h2 : 1 ≤ 2 ^ P.h ^ 4 := Nat.one_le_two_pow
   refine Nat.mod_eq_of_lt (lt_of_le_of_lt (b := 64 * (2 ^ P.h * 2 ^ P.h ^ 4)) ?_ ?_)
   · unfold slot; split_ifs with h

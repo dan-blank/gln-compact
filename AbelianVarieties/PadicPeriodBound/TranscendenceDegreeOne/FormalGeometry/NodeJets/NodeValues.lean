@@ -135,8 +135,6 @@ theorem node_values_holds : NodeJetsExist := fun K₀ n g l _ Φ K F le fd ze z 
     rw [neg_mul, mul_assoc, mul_assoc, sy, symplecticMatrix_mul_self, neg_neg]
   let A : ℕ := 2 + card (Fin (g + g) × Fin (g + g))
   let N := A * N₀ ^ (C + 1)
-  have A0 : A ≠ 0 := by positivity
-  have z1 : N ≠ 0 := by positivity
   have d0 : N₀ ∣ N ^ 2 := (dvd_pow_self _ (by omega)).trans ((dvd_mul_left _ _).trans (dvd_pow_self _ two_ne_zero))
   have AN : ∀ M, A ≤ N ^ lb M := fun M => Nat.le_of_dvd (by positivity) ((dvd_mul_right _ _).trans (dvd_pow_self _ (Nat.ne_of_gt (lb_pos M))))
   have H : ∀ M a a', Hur M (N ^ lb M) 1 (Cx.toC (J a a')) := fun M a a' => hurwitz_of_coeff fun β b => by

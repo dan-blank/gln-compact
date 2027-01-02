@@ -62,7 +62,6 @@ lemma arithmeticGeometricMean_key_card_le {ι : Type} [Fintype ι] [Nonempty ι]
   have hge : 1 ≤ ((∏ i, p i / y i) * ((∏ i, y i) * A)) ^ (1 / n) := by
     rw [key]; exact Real.one_le_rpow h1 (by positivity)
   rw [Real.mul_rpow (Finset.prod_nonneg fun i _ => hu i) (mul_nonneg hY hA)] at hge
-  have hM : 0 ≤ ((∏ i, y i) * A) ^ (1 / n) := Real.rpow_nonneg (mul_nonneg hY hA) _
   calc n = n * 1 := (mul_one n).symm
     _ ≤ n * ((∏ i, p i / y i) ^ (1 / n) * ((∏ i, y i) * A) ^ (1 / n)) := by gcongr
     _ = (n * (∏ i, p i / y i) ^ (1 / n)) * ((∏ i, y i) * A) ^ (1 / n) := by ring

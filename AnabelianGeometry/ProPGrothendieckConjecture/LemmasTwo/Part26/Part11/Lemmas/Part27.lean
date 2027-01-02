@@ -68,7 +68,6 @@ theorem exists_val_sub_algebraMap_lt_one_of_orthonormal [Algebra k κ] [IsScalar
   let _ : Algebra R0 R1 := (Subfield.inclusion le).toAlgebra
   have : CharP R0 p := R0.subtype.charP R0.subtype.injective p
   have : CharP R1 p := R1.subtype.charP R1.subtype.injective p
-  have sd : ∀ (r : R0) (y : R1), (r • y : R1).1 = r.1 * y.1 := fun r y => rfl
   choose b' hb' using fun j => S.ex (vb j)
   let B : Fin n → R1 := fun j => ⟨b' j, (h1 _).2 ⟨_, (b j).2, hb' j⟩⟩
   have key : ∀ (G : Fin n → L) (g : Fin n → R0), (∀ i, ((G i).1, (g i).1) ∈ Γ) → ((∑ i, G i • β i : E).1, (∑ i, g i • B i ^ p : R1).1) ∈ Γ := fun G g m => by

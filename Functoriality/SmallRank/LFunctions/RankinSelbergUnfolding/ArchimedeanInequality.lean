@@ -95,10 +95,6 @@ theorem norm_le_simpleRootProduct (τ : Fin n → IdeleGroup₃ F) (i : Fin n) :
       have hi : i < n := by omega
       rw [Finset.prod_eq_prod_Ico_succ_bot hi]
       have p := ih (i + 1) (by omega)
-      have f0 : 0 ≤ f (i + 1) := by
-        simp only [hf]; split_ifs
-        · exact norm_nonneg _
-        · exact zero_le_one
       have st : f i ≤ g i * f (i + 1) := by
         simp only [hf, hg, dif_pos hi]
         by_cases h : i + 1 < n
@@ -211,7 +207,6 @@ theorem arch (R M : ℕ) {σ : ℝ} (hσ : ((dK F * R + M : ℕ) : ℝ) ≤ σ) 
     nlinarith [mul_le_mul P1 A1 zero_le_one P0.le]
   have ht1 := ht_pos (dA τ).1
   have yn : 0 ≤ ∏ i, max (rr (τ i)) (rr (τ i))⁻¹ := Finset.prod_nonneg fun i _ => zero_le_one.trans (one_le_max_inv (r0 i))
-  have xs : 0 ≤ x ^ σ := Real.rpow_nonneg x0.le _
   have At : 0 < A ^ t₀ := by positivity
   refine le_of_mul_le_mul_right ?_ At
   calc _ = (∏ i, max (rr (τ i)) (rr (τ i))⁻¹) ^ R * (x ^ σ * A ^ t₀) * ht (dA τ).1 ^ M := by ring
@@ -288,7 +283,6 @@ theorem Ex_low (l : Measure (ArchUnipotent F n)) [l.IsHaarMeasure] (M : ℕ) : �
   have := RankinSelbergTheory.L1.archimedeanUnipotent_haar_isMulRightInvariant (K := F) (n := n) l
   obtain ⟨C, hC⟩ := (_root_.RankinSelbergTheory.ArchimedeanIwasawa.isCompact_archimedeanMaximalCompact (K := F) (n := n)).inv.image ht_cont |>.bddAbove
   set C' := max C 1
-  have C1 : 1 ≤ C' := le_max_right _ _
   obtain ⟨s, s1, so, sf⟩ := l.exists_isOpen_measure_lt_top (1 : ArchUnipotent F n)
   set S : Set (ArchUnipotent F n) := s ∩ {u | ht u.1 < ht (1 : ArchimedeanGL₃ F n) + 1}
   have So : IsOpen S := so.inter (isOpen_lt (ht_cont.comp continuous_subtype_val) continuous_const)
@@ -356,7 +350,6 @@ open LocalHarmonicAnalysis.StrongMultiplicityOne₂ (IsArchimedeanUnitriangular)
 variable {F : Type} [Field F] [NumberField F] {n m : ℕ}
 theorem max_mul_inv_le_mul {x y : ℝ} (x0 : 0 < x) (y0 : 0 < y) : max (x * y) (x * y)⁻¹ ≤ max x x⁻¹ * max y y⁻¹ := by
   have a := one_le_max_inv x0
-  have b := one_le_max_inv y0
   refine max_le ?_ ?_
   · exact mul_le_mul (le_max_left _ _) (le_max_left _ _) y0.le (by linarith)
   · rw [mul_inv]; exact mul_le_mul (le_max_right _ _) (le_max_right _ _) (by positivity) (by linarith)
@@ -373,8 +366,6 @@ theorem real_bd {w Y Yr Yf x y hm CW CM Bb c₂ P t : ℝ} {N R : ℕ} (r : ℕ)
   have e1 : (CM * Y ^ (2 * n)) ^ r = CM ^ r * Y ^ R := by rw [mul_pow, ← pow_mul, hR]
   have e2 : Y ^ R ≤ Yr ^ R * Yf ^ R := by
     rw [← mul_pow]; exact pow_le_pow_left₀ (by linarith) hY R
-  have p : 0 ≤ Bb * CM ^ r * c₂ := by positivity
-  have q : 0 ≤ Yf ^ R * y := by positivity
   have k : w * (Yr ^ R * x) ≤ t * CW * hm⁻¹ := by
     have a : (Yr ^ R * x) ≤ t * P ^ N * hm⁻¹ := by rwa [le_mul_inv_iff₀ hm0]
     calc w * (Yr ^ R * x) ≤ w * (t * P ^ N * hm⁻¹) := by gcongr

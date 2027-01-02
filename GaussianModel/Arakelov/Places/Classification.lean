@@ -152,8 +152,7 @@ theorem exists_agree (ne : periods v ≠ ⊥) (same : periods v' = periods v) : 
   obtain ⟨_, _, _, κ, A, -⟩ := k.arithmetic
   obtain ⟨o, b, -, h⟩ := exists_below k ne; obtain ⟨o', b', -, h'⟩ := exists_below k (same ▸ ne); obtain ⟨s, e⟩ := exists_spot ne
   obtain ⟨σ, rfl⟩ := A.conjugate ((h' s).2 (same.trans e)) ((h s).2 e)
-  obtain ⟨y, p⟩ := exists_point ne; obtain ⟨y', p'⟩ := exists_point (same ▸ ne)
-  obtain ⟨g, eq⟩ := galExt.action.conjugate ((point v').after (flow (Flow.line.pos σ)).toSitedFieldEmbedding) ((point v').comp y) fun _ _ X m => by
+  obtain ⟨y, p⟩ := exists_point ne; obtain ⟨g, eq⟩ := galExt.action.conjugate ((point v').after (flow (Flow.line.pos σ)).toSitedFieldEmbedding) ((point v').comp y) fun _ _ X m => by
     obtain ⟨C, n, u, w⟩ := b.agree k b' (galExt.fixed_action.le m)
     exact (congrArg (val v' ·) (val_inj (p X).1 n ((p X).2.trans u))).trans (w.symm.trans (congrArg (val v' ·) (cover_act σ (galExt.fixed_action.le m))))
   refine ⟨(.ofAdd (Flow.line.pos σ), g⁻¹), fun _ _ X m => ?_⟩

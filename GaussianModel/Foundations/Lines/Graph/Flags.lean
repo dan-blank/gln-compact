@@ -16,7 +16,6 @@ theorem le_of_steps {f : ℝ → ℝ} (C : ℝ) (l : a ≤ b) (h : ∀ᶠ δ in 
   rcases l.eq_or_lt with rfl | l
   · rfl
   have z : Tendsto (fun n : ℕ => (b - a) / n) atTop (𝓝 0) := tendsto_const_div_atTop_nhds_zero_nat _
-  have p := sub_pos.2 l
   have z' : Tendsto (fun n : ℕ => (b - a) / n) atTop (𝓝[>] 0) :=
     tendsto_nhdsWithin_iff.2 ⟨z, (eventually_gt_atTop 0).mono fun n _ => mem_Ioi.2 (by positivity)⟩
   rw [← sub_nonpos, ← mul_zero (C * (b - a))]

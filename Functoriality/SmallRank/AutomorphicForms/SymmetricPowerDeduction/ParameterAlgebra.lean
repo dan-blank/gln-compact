@@ -88,7 +88,6 @@ theorem dim_tensorParameter (φ ψ : l.Par) : parameterDim (tenP φ ψ) = parame
     induction ψ using Multiset.induction_on with
     | empty => simp
     | cons b ψ ih' =>
-      have := H.dimTensor a.1 b.1
       simp only [tenP, parameterDim, Multiset.singleton_bind, Multiset.map_singleton, Multiset.sum_singleton,
         Multiset.map_bind, Multiset.map_map, Function.comp_def, Multiset.sum_bind, H.dimTensor]
       rw [Multiset.sum_map_mul_left]

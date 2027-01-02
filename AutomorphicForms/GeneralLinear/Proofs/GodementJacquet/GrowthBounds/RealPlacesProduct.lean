@@ -37,8 +37,6 @@ theorem step_i [IsTotallyReal k] (hb : AdeleComponentProperties k) (β M : (Ad k
   have h1 := real_le β R N
   have h2 := fin_le hb β M hI R
   have hP : 0 < ∏ τ : k →+* ℂ, ‖grA τ β.val‖ := Finset.prod_pos fun τ _ => norm_adeleRealComponent_pos β τ
-  have hF : 0 < ∏ᶠ v : Pl k, ‖pv v β.val‖ := GeneralLinearForms.Proofs₂.IdeleLogNorm.fp_pos hb β
-  have hK := zero_le_KM M R
   have hgz : gz N M β.val = ((1 + ‖pinf β.val‖) ^ N)⁻¹ := by unfold gz; rw [if_pos hI]
   rw [hgz, neg_mul, Real.exp_neg, Real.exp_nat_mul, exp_ideleLogNorm_eq_prod hb]
   calc (∏ τ : k →+* ℂ, mx ‖grA τ β.val‖ ^ R * ((1 + ‖grA τ β.val‖) ^ (N + 2 * R))⁻¹) * ∏ᶠ v : Pl k, mx ‖pv v β.val‖ ^ R

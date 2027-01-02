@@ -158,7 +158,6 @@ theorem solution
   have hψ : ψ = smulHom (OO Y) lam := unit_end_eq_smulHom ψ
   have hψ' : ψ' = smulHom (OO Y) kap := unit_end_eq_smulHom ψ'
   have hψψ' : ψ ≫ ψ' = 𝟙 _ := by simp [ψ, ψ']
-  have hψ'ψ : ψ' ≫ ψ = 𝟙 _ := by simp [ψ, ψ']
 
   have hkl : kap * lam = 1 := by
     have h := hψψ'
@@ -166,7 +165,6 @@ theorem solution
     have h' := congrArg (fun (φ : OO Y ⟶ OO Y) => cu ⊤ (Scheme.Modules.Hom.app φ ⊤ (gl (X := Y) (1 : Glob Y)))) h
     change res (kap * lam) (op ⊤) * (1 : Glob Y) = 1 at h'
     rwa [res_top, mul_one] at h'
-  have hlk : lam * kap = 1 := by rw [mul_comm_ringPresheaf]; exact hkl
 
   let lam' : Glob A := lg (f.appTop (gl lam))
   let kap' : Glob A := lg (f.appTop (gl kap))

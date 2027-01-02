@@ -19,8 +19,7 @@ theorem emb_admissible (u : a ∈ K) (γ y : K.erase a → Fin M) {r : ℕ} (h :
       · have := (y i).2; have := (γ i).2
         simp only [e1, Pi.smul_apply, Pi.sub_apply, Pi.single_apply, smul_eq_mul, abs_le]; split_ifs <;> omega
       · rw [nsmul_eq_mul, Finset.card_univ, Fintype.card_coe]; gcongr; exact card_finset_fin_le _
-    have h : ((n * M + 1 : ℕ) : ℤ) ≤ r := by exact_mod_cast h
-    simp only [e1, Pi.sub_apply, Pi.single_apply, abs_le] at *; push_cast at h; split_ifs <;> omega
+    simp only [e1, Pi.sub_apply, Pi.single_apply, abs_le] at *; split_ifs <;> omega
   · simp only [emb, Pi.sub_apply, Finset.sum_apply, Finset.sum_sub_distrib]
     rw [Finset.sum_comm]; simp [e1, ← Finset.mul_sum]
 theorem emb_up (u : a ∈ K) (γ : K.erase a → Fin (M + 1)) (x) (ψ : WeightLattice n → ℝ) : ψ (emb γ (cs x)) + ∑ i, ψ (emb γ (up x i)) = ∑ i ∈ K, ψ (emb γ (cs x) - e1 a + e1 i) := by

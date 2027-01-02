@@ -71,7 +71,6 @@ theorem loc_series (A B : Multiset ℂ) {q : ℝ} (hq : 1 < q) : ∃ R : ℝ, 0 
   set D := (A ×ˢ B).map fun p => p.1 * star p.2
   set N : ℝ := (D.map fun γ => ‖γ‖).sum
   have hq0 : 0 < q := one_pos.trans hq
-  have hqc : (q : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hq0.ne'
   have ev := (tendsto_rpow_atTop_of_base_gt_one q hq).eventually_gt_atTop N
   obtain ⟨R0, hR0⟩ := Filter.eventually_atTop.1 ev
   refine ⟨max R0 0, le_max_right _ _, fun w hw => ?_⟩
@@ -106,8 +105,6 @@ theorem loc_series (A B : Multiset ℂ) {q : ℝ} (hq : 1 < q) : ∃ R : ℝ, 0 
   apply Multiset.map_congr rfl
   intro γ _
   have hm : (m + 1 : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
-  have hu0 : u ≠ 0 := by
-    simp only [u]; intro h; exact hqc ((Complex.cpow_eq_zero_iff _ _).1 h).1
   field_simp
   ring
 

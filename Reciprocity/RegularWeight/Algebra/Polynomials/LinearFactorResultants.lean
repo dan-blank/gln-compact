@@ -32,8 +32,7 @@ lemma res_lin (S : Multiset K) (g : K[X]) (n : ℕ) (hg : g.natDegree ≤ n) :
     resultant (lin S) g (Multiset.card S) n = (S.map fun a => g.eval a).prod := by
   induction S using Multiset.induction_on with
   | empty =>
-    have h := resultant_C_zero_left g (1 : K) n
-    simp [lin] at h ⊢
+    simp [lin]
   | cons a S ih =>
     have h2 : Multiset.card (a ::ₘ S) = (X - C a).natDegree + (lin S).natDegree := by
       rw [lin_natDegree, natDegree_X_sub_C, Multiset.card_cons, add_comm]

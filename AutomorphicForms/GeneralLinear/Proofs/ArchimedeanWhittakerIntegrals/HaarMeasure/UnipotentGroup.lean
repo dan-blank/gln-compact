@@ -10,12 +10,8 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunct
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}
 
 theorem rk1 (p : UnipotentEntryIndex n) (k : Fin n) (h : p.1.1 < k ∧ k < p.1.2) : rk (⟨(p.1.1, k), h.1⟩ : UnipotentEntryIndex n) < rk p := by
-  have h1 : p.1.1.val < k.val := h.1
-  have h2 : k.val < p.1.2.val := h.2
   unfold rk; simp only; omega
 theorem rk2 (p : UnipotentEntryIndex n) (k : Fin n) (h : p.1.1 < k ∧ k < p.1.2) : rk (⟨(k, p.1.2), h.2⟩ : UnipotentEntryIndex n) < rk p := by
-  have h1 : p.1.1.val < k.val := h.1
-  have h2 : k.val < p.1.2.val := h.2
   unfold rk; simp only; omega
 
 theorem unipotent_inv_entry_recursion (u : UnipotentEntryIndex n → 𝕜) (p : UnipotentEntryIndex n) :

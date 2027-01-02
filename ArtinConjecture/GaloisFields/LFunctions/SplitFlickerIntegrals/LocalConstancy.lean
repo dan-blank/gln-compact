@@ -51,7 +51,7 @@ theorem isUnit_lowerRightUnitriangular (u : QL.Tri (n - r) → Q.x.K) : IsUnit (
   have ht : (Q.lrU n r u).BlockTriangular id := fun i j (h : j < i) => by
     have h1 : i ≠ j := h.ne'
     have h2 : ¬(r ≤ i.val ∧ r ≤ j.val ∧ i.val < j.val) := fun c => by
-      have := Fin.lt_def.1 h; omega
+      omega
     simp only [QS.lrU, Matrix.of_apply, if_neg h1, dif_neg h2]
   rw [Matrix.det_of_upperTriangular ht]
   simp [QS.lrU]

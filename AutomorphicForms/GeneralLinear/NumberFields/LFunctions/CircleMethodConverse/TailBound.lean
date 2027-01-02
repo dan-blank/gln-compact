@@ -76,7 +76,6 @@ theorem norm_roof_le_one (j : ℝ) (N : ℕ) (g : GA r E) : ‖weightWindowSum j
     (h (detPos g - j - N + 1)).2]
 
 theorem continuous_weightWindowSum (j : ℝ) (N : ℕ) : Continuous (weightWindowSum j N : GA r E → ℂ) := by
-  have := continuous_detPos (n := r) (E := E)
   unfold weightWindowSum clamp
   fun_prop
 

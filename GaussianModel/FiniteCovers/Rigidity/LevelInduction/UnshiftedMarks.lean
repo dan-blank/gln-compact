@@ -75,7 +75,6 @@ theorem pair_top : ∀ᶠ C in atTop, ∀ d, IsGauge d → ∀ A, ∃ ε, Tiny �
   obtain ⟨V, _, row⟩ := Ladder.exists_row_le M A
   have := base_pos (ℓ := ℓ)
   set E := 6 * M.D * ℓ + (2 * M.D * V + ℓ) with hE
-  have pw : 0 ≤ perturbationRadius c E := wobble_nonneg c (by positivity)
   filter_upwards [eventually_all.2 null, M.level_pairing c T g A (B + 1 + K'), tiny_size ℓ four ((B + 1 + A + A) * 3), eventually_cast_ge 1,
     eventually_cast_ge (2 + M.D * ((8 * A + 4) * perturbationRadius c E + 2))] with n null law size one large ι N W μ F t ξ far
   have := F.digits

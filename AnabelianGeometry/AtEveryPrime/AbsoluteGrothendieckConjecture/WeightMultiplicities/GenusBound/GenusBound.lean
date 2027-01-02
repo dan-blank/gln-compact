@@ -15,7 +15,6 @@ theorem genusBoundedByWeights_of_rankBound_atEveryPrime (hKZ : OrderOneMatrixRan
     special_lift_exists p H0 F ρ g a b hG.2.1 hG.2.2.1 hSurf hG.2.2.2.2.1 hH2
   have hg2 : 2 ≤ g := hSurf.1
   have hp3 : 2 ≤ p := by
-    have := (Fact.out : p.Prime).two_le
     have := hG.1
     omega
   have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast (Fact.out : p.Prime).one_lt.le

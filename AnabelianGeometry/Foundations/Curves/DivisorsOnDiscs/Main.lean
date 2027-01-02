@@ -336,8 +336,6 @@ theorem OnA_of (hND : PadicSections.G.LocalCurveModels.NoDefect₂) (hM2 : Padic
         RiemannRochSpaceDimensionCount.deg_sum (hbF i).2.2.2.2.2.1, hScard]
     have hσle : ∑ W ∈ Ei i, σ ⟨i, W⟩ ≤ ∑ W ∈ Ei i, |σ ⟨i, W⟩| :=
       Finset.sum_le_sum (fun W _ => le_abs_self _)
-    have hσle' : ∑ W ∈ Ei i, σ ⟨i, W⟩ ≤ ∑ W ∈ Ei i, ((σ ⟨i, W⟩).natAbs : ℤ) :=
-      Finset.sum_le_sum (fun W _ => Int.le_natAbs)
     have h2 := PadicSections.K.riemann_roch_large_degree κ (M.Fb i) (M.rd i).1 _ hgi (Db i - ∑ W ∈ Ei i, Finsupp.single W 1)
       (by rw [hdeg, hNn]; push_cast; rw [Int.toNat_of_nonneg (hg'nn i)]; linarith)
     rw [h2, hdeg, Int.toNat_of_nonneg (hg'nn i)]
@@ -361,15 +359,6 @@ theorem OnA_of (hND : PadicSections.G.LocalCurveModels.NoDefect₂) (hM2 : Padic
     rw [Finset.sum_congr rfl (fun i _ => hRR i)]
     simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
       Fintype.card_fin, nsmul_eq_mul, mul_one]
-  have hcE : ((Fintype.card {w : M.SpecialFibrePlace | ¬ M.Gd w} : ℕ) : ℤ) = ∑ i, ((Ei i).card : ℤ) := by
-    rw [hcardE]; push_cast; rfl
-  have hcntZ : (t : ℤ) + Fintype.card (Quotient st) + M.n =
-      Fintype.card {w : M.SpecialFibrePlace | ¬ M.Gd w} + 1 := by exact_mod_cast hcnt
-  have hdimZ : (Module.finrank κ (TwistedGluedSpace M Db τ hSm Z) : ℤ) ≤
-      ∑ i, (Module.finrank κ (LSp (Db i - ∑ W ∈ Ei i, Finsupp.single W 1)) : ℤ) +
-        Nat.card {q // q ∉ Z} := by exact_mod_cast hdim
-  have hmRZ : (Module.finrank Ω (LSp D) : ℤ) ≤ Module.finrank κ (TwistedGluedSpace M Db τ hSm Z) := by
-    exact_mod_cast hmR
   rw [hdegD] at hlow
   have hZe : Z = ∅ := by
     by_contra hne
@@ -377,7 +366,6 @@ theorem OnA_of (hND : PadicSections.G.LocalCurveModels.NoDefect₂) (hM2 : Padic
     have hlt : Nat.card {q // q ∉ Z} < Fintype.card (Quotient st) := by
       rw [Nat.card_eq_fintype_card]
       exact Fintype.card_subtype_lt (p := fun q => q ∉ Z) (x := q0) (by simpa using hq0)
-    have hltZ : (Nat.card {q // q ∉ Z} : ℤ) + 1 ≤ Fintype.card (Quotient st) := by exact_mod_cast hlt
     linarith
   have hnz : ∀ e1 : {w : M.SpecialFibrePlace | ¬ M.Gd w}, ∃ μ, ℓ e1 μ ≠ 0 :=
     fun e1 => ⟨μq (Quotient.mk st e1), hall e1 (by rw [hZe]; exact Set.notMem_empty _)⟩

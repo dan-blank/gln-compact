@@ -935,7 +935,6 @@ theorem exists_conj_tendsto_uniformly (ϖ : F) (h0 : ϖ ≠ 0) (h1 : ‖ϖ‖ < 
     filter_upwards [step (e / 2) (by positivity)] with j hj
     rw [Real.dist_eq, sub_zero, abs_of_nonneg (hδ0 j)]
     have := csInf_le (hAb j) (show e / 2 ∈ A j from ⟨by positivity, hj⟩)
-    have h3 : δ j ≤ e / 2 := this
     linarith
   let ε' : ℕ → ℝ := fun j => δ j + 1 / ((j : ℝ) + 1)
   have hg : ∀ j, Good sq rq (ε' j) j := by

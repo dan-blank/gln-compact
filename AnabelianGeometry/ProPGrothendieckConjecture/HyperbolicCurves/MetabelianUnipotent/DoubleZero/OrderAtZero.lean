@@ -83,7 +83,6 @@ theorem lower_bound_near_zero_of_order (rc : IsUnramifiedContinuousRep X t B J (
     rw [show x - algebraMap _ _ g * u ^ e = (x / u ^ e - X.c g) * u ^ e by rw [sub_mul, div_mul_cancel₀ _ u0]; rfl, map_mul, map_pow, pow_succ']
     exact mul_le_mul_left (valuation_le_parameter_of_unramified (kummerCocyclesFixedFields_of_hypothesis padicSimpson_w0) (lp_cg padicSimpson_w0) hp rc ft m (sub_mem (div_mem (show x ∈ fixedFieldOfSubgroup le from o) uL) ((fixedFieldOfSubgroup le).algebraMap_mem g)) (valuation_sub_placeValue_lt_one m.1 q1)) _)
   have ρ0 := norm_pos_iff.2 sh.1
-  have g0 := norm_pos_iff.2 q2
   obtain ⟨r, r0, r1⟩ := NormedField.exists_norm_lt (Qb p) (r := min ‖ρ‖ (‖g‖ / 2 * ‖ρ‖ ^ (e + 1) / (|K| + 1))) (by positivity)
   rw [lt_min_iff, lt_div_iff₀ (by positivity)] at r1
   refine ⟨r, ‖g‖ / 2, by positivity, r1.1.le, (padicSimpson_areEdgeRepresentatives p X hp).2.2 t B J V ρ b sh V sh.2.1 r (norm_pos_iff.1 r0) r1.1.le, fun W w => ?_⟩

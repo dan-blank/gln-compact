@@ -466,7 +466,6 @@ theorem productHeckeOp_piecewiseOne_mul_sub_mem_nrmS {g g' : ∀ i, G i} (hg : �
     have hB : piecewiseOne S (g * g') i = 1 := piecewiseOne_apply_of_notMem hi (g * g')
     have fb' := D.fix b' x hx
     have fbb := D.fix b _ fb'
-    have fB := D.fix (piecewiseOne S (g * g')) x hx
     rw [piecewiseOne_insert hi, piecewiseOne_insert hi, piecewiseOne_insert hi]
     rw [(mulF (g' i) hb' x hx).1, (mulF (g i) hb _ (D.fix _ _ fb')).1,
       ← (mulF (g' i) hb _ fb').2, (mulF (g' i) hb _ fb').1, (mulF ((g * g') i) hB x hx).1]

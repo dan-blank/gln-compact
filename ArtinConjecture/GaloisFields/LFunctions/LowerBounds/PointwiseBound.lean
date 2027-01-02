@@ -101,13 +101,10 @@ theorem pointwise (f : ℂ → ℂ) (L Eb ε θ B₀ U : ℝ) (z : ℂ) (m : ℝ
     have h2 : 8 * (Real.log (2 * U / (R * l)) + 1) * (3 / L ^ 3) / R =
         24 * (Real.log (2 * U / (R * l)) + 1) / L := by
       rw [hRdef]; field_simp; ring
-    have h3 : Real.log (2 * U / (R * l)) ≤ B₀ + 5 * Real.log L + ε / 2 * L := by
-      rw [hq, hlogl, hlogR]; linarith
     rw [h2] at h1
     refine h1.trans ?_
     apply div_le_div_of_nonneg_right _ hL.le
     linarith
-  have hs0 : 0 ≤ s := by rw [hsdef]; positivity
   set S := 24 * (B₀ + 5 * Real.log L + ε / 2 * L + 1) / L with hSdef
   have hlog4 : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
   have hlowf : Real.exp (-(ε * L)) ≤ l * Real.exp (-s) := by

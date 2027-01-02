@@ -666,7 +666,6 @@ theorem idem_gen {O : Type} [Ring O] [Module.Free ℤ O] [Module.Finite ℤ O] (
     exact_mod_cast congrArg (fun z : ℤ => (z : Subring.center O)) hαβ
   have hpj : (p : Subring.center O) ^ j = (p : Subring.center O) ^ (j - a) * (p : Subring.center O) ^ a := by
     rw [← pow_add]; congr 1; omega
-  have hN : ((p ^ a : ℕ) : O) = (((p : Subring.center O) ^ a : Subring.center O) : O) := by push_cast; rfl
   have hn' : ((p ^ a * m : ℕ) : O) = ((p : Subring.center O) ^ a * (m : Subring.center O) : Subring.center O) := by
     push_cast; rfl
   have hcc : ((c₁ : Subring.center O) : O) = 1 - (x : O) ^ K := by rw [hc₁]; push_cast; rfl

@@ -58,7 +58,6 @@ theorem gap {Em : Type} [Fintype Em] {N : ℕ} (β η : Em → Fin N → ℤ) (P
   have h1 : η e i + 1 ≤ η e j := hη e he hij
   have h2 : 2 * Bd + c ≤ (l : ℤ) ^ k := by
     have := natCast_le_pow_of_two_le l hl k
-    have : ((2 * Bd + c).toNat : ℤ) ≤ k := by exact_mod_cast hk
     linarith [Int.self_le_toNat (2 * Bd + c)]
   have h3 := abs_le.1 (hb e i)
   have h4 := abs_le.1 (hb e j)
@@ -259,7 +258,6 @@ theorem cls_of (hR : TowerBoundStatements.PowerSeriesEvalAtPrimePow) (hBd : Towe
     rw [hev]; push_cast; rw [← pow_succ']; congr 1; omega
   have hGB'' : CompleteLocalCoefficient (PowerSeries (OE E)) (algebraMap (OE E) (PowerSeries (OE E)) F.ϖ) := by rw [hAC]; exact hgood
   have hanti : ∀ w, StrictAnti (exU F.v₀ (Sum.inl () : IxU Rank.r) w) := fun w a b hab => by
-    have : a.val < b.val := hab
     show (2 * (Rank.r : ℤ) - 1 - (b.val : ℤ)) < 2 * Rank.r - 1 - a.val
     omega
   have hgap' : ∀ e, F.Lc.pl e = F.v₀ → ∀ i j : Fin (2 * Rank.r), i < j →

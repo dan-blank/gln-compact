@@ -87,7 +87,7 @@ theorem tendsto_rampedStairFunction (a : ℝ) : Tendsto (fun n => rampedStairFun
   refine tendsto_finsetSum s fun g _ => tendsto_const_nhds.congr' ?_
   split_ifs with h
   · refine .of_forall fun n => ?_
-    have : (0 : ℝ) ≤ n * (a - g) := by have := sub_nonneg.2 h; positivity
+    have : (0 : ℝ) ≤ n * (a - g) := by positivity
     simp only
     rw [min_eq_left (by linarith), max_eq_right zero_le_one, mul_one]
   · have neg : a - g < 0 := by linarith

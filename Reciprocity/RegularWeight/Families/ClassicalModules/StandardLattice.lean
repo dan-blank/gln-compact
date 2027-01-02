@@ -325,8 +325,7 @@ theorem exFn_torusElementClass_zero (hA : DominantTorusInImage Dc) (hT : HasDomi
 theorem exFn_apply_zero (hA : DominantTorusInImage Dc) (hT : HasDominantTorusRepresentatives Dc) (t : LB.IwahoriDoubleCoset₃) (v' : LC.V) : exFn Dc hA hT t v' 0 = 0 := by
   unfold exFn
   split_ifs with h1 h2 h3
-  · have := h1.choose_spec.choose_spec.1
-    simp only [Fin.val_zero] at h2
+  · simp only [Fin.val_zero] at h2
     omega
   · rfl
   · rfl

@@ -46,7 +46,6 @@ theorem curveError_nonneg_and_le (n k t J lam L kap card s P : ℝ) (hn : 0 ≤ 
     0 ≤ t⁻¹ ^ 2 * (n * kap) + 2 * n * k * (2 + 2 * n + n * s) * (card + 1) ^ 2 * lam ^ 2 / P ∧
     t⁻¹ ^ 2 * (n * kap) + 2 * n * k * (2 + 2 * n + n * s) * (card + 1) ^ 2 * lam ^ 2 / P ≤ n * lam ^ 2 / (2 * t ^ 2) := by
   have t0 : 0 < t := by linarith
-  have J0 : 0 < J := by linarith
   have P0 : 0 < P := lt_of_lt_of_le (by positivity) hP
   have η0 : 0 ≤ t⁻¹ ^ 2 := by positivity
   have η1 : t⁻¹ ^ 2 ≤ 1 / 400 := by

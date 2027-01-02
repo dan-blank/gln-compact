@@ -125,8 +125,7 @@ theorem trp_bar_eq_conj₂ (i : W.Fam) (p : B.P) (g : W.K) : W.tracePowerAtPrime
   · have hb : (bar p).1.2.1 = !p.1.2.1 := by unfold bar pl at *; simp [hs]
     rw [if_pos hs, if_pos hs, hb]
     cases p.1.2.1 <;> simp
-  · have hb : bar p = p := by unfold bar pl at *; simp [hs]
-    rw [if_neg hs, if_neg hs]
+  · rw [if_neg hs, if_neg hs]
     have hm := (g (pl p)).2
     have hm' : ((g (pl p)).val.val)ᵀ * ArtinGalois.AW.DegenerateAlternatingMatrix W.n * (g (pl p)).val.val = ArtinGalois.AW.DegenerateAlternatingMatrix W.n ∧
         (g (pl p)).val.val *ᵥ Pi.single 0 1 = Pi.single 0 1 := by

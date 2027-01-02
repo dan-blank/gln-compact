@@ -58,7 +58,7 @@ theorem layer_zero (ι : WittVector p κ →+* WittVector p κ') {I : Ideal _} (
     (by simpa [l, Function.comp_def, e] using s1.regular ι irr hφ ne m1) fin'
   rw [eI] at same
   refine ⟨d' + d, N, a, b, c, t, fun i ne => (H i).elim (·.2) fun ⟨le, e, _⟩ => e.subsingleton_congr.2 (z _ (by omega)), ?_, tr⟩
-  exact ((H _).resolve_left fun h => by have := h.1; omega).2.coregular same (map_surj hφ.surjective) (by rwa [Nat.add_sub_cancel])
+  exact ((H _).resolve_left fun h => by omega).2.coregular same (map_surj hφ.surjective) (by rwa [Nat.add_sub_cancel])
 end IwasawaLayers
 
 open IwasawaLayers MvPolynomial in

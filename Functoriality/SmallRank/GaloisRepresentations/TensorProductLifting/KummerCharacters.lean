@@ -361,7 +361,6 @@ theorem field1 (hFl : PolarisedDeformation.K.Fl) {l : ℕ} (lp : l.Prime) (fd : 
       · exact .inl (.inl (.inr (smul_mem_typePlaces fd h hg)))
       · exact .inl (.inr (smul_mem_typePlaces fd h hg))
       · exact .inr ⟨smul_max g h, nat_mem_smul.2 h'⟩, by simp only [hNf, zinv P g hg, nat_mem_smul]⟩)
-  have le1 := le_of_fieldTower₃ t1
   have : FiniteDimensional ℚ K₁ := fd1.1.fd
   have nf1 : NumberField K₁ := nf K₁
   have nZ : ∀ P ∈ D, P ∉ Z := by
@@ -553,7 +552,6 @@ theorem box_mono {n h h' : ℕ} {K : Fld} {P : Ideal Zb} {R : Rep n (Ol l)} (b :
   obtain ⟨c, M, a, d, f⟩ := b
   refine ⟨c, M, a, d, fun j hj x hx => ⟨(f j hj x hx).1, ?_⟩⟩
   have := (f j hj x hx).2
-  have : (h : ℤ) ≤ h' := by exact_mod_cast le
   omega
 
 end mt2
@@ -1140,7 +1138,6 @@ theorem fieldB (hFl : PolarisedDeformation.K.Fl) {l : ℕ} (lp : l.Prime) (fd : 
       · exact .inl (.inl (.inr (smul_mem_typePlaces fd h hg)))
       · exact .inl (.inr (smul_mem_typePlaces fd h hg))
       · exact .inr ⟨smul_max g h, nat_mem_smul.2 h'⟩, by simp only [hNf, zinv P g hg, nat_mem_smul]⟩)
-  have le1 := le_of_fieldTower₃ t1
   have : FiniteDimensional ℚ K₁ := fd1.1.fd
   have nf1 : NumberField K₁ := nf K₁
   have nZ : ∀ P ∈ D, P ∉ Z := by

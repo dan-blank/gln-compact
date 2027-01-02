@@ -17,7 +17,6 @@ theorem abelConverse_conclusion_of_abelConverseData {X : Ctx p} {M : Mod X} (z :
   obtain ⟨-, h, hh, φ, hφc, hφκ, hφθ, hφD, HH', _, _, _, _, ψ, hψ, D'', hD'', Y, _, u, Mm, hyp, hg1, hg2,
     hpost⟩ := abAB_whole_thm K hdisc M.d HH D' XX (fun i => ((z.m i : ℕ) : K)) E yv ρ (Fin N) x hdat
   obtain ⟨hκ, hθ, -, hD⟩ := hEmb
-  have hyp0 := hyp
   obtain ⟨hD1, hinj, hu0, hune, hMne, -, -, -, -, -, hθu⟩ := id hyp
   set j' : HH' →+* z.G.CC := jH.comp ψ.symm.toRingHom with hj'
   have hj'ψ : ∀ b, j' (ψ b) = jH b := fun b => by simp [j']

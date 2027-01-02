@@ -63,7 +63,7 @@ theorem key (el : ElementaryMatricesGenerateUnipotent) (hN : ∀ u, Uni (nN u : 
       · subst hqb
         rw [nN_ge hN _ le_rfl]
         simp [ShearMap₂, ShearTerm]
-      · exfalso; have := Fin.lt_def.1 hab; have := Fin.lt_def.1 hqb; omega
+      · exfalso; omega
     · rw [nN_ge hN _ hab, nN_ge hN _ hab, nN_ge hN _ (le_of_lt (lt_of_le_of_lt hab hpq)), if_neg (ne_of_gt (lt_of_le_of_lt hab hpq))]
       simp
   · rw [single_mul_apply_of_ne _ _ _ _ _ (by exact ha), add_zero]
@@ -91,7 +91,7 @@ theorem sup_Sh (hN : ∀ u, Uni (nN u : GL (Fin n) 𝕜) ∧ cN (nN u) = u) (i0 
   split_ifs with h
   · have : ShearTerm i0 x i = 0 := by
       unfold ShearTerm; rw [dif_neg]; rintro ⟨h1, h2⟩
-      have := Fin.lt_def.1 h2; rw [h1] at h; omega
+      rw [h1] at h; omega
     simp [ShearMap₂, this]
   · rfl
 

@@ -82,7 +82,6 @@ theorem Setup.nonzero (E : Setup S W fr u₀) (h : IsPt S χ₀) (fin : IsOfFinO
   have aT := fun i => at_of lev.toAt ((ch.pow i).mono hT kT) kT
   obtain ⟨l, ne⟩ := not_forall.1 (mt PolyFn.ext ((prod_ne_zero_iff (s := gens χ)).2 fun i hi => (sp.prime (χ ^ i) ⟨i, hi, rfl⟩).ne_zero))
   replace lz := (Rep.prod _ fun i => rep_gm H.germs (aT i)).lead lz l
-  replace lx := (Rep.prod _ fun i => rep_gm (isGerms_xiGerms W H.odd H.good) (aT i)).lead lx l
   rw [map_zero] at ne
   rw [map_mul, AlgHom.commutes] at lz
   choose ψ hψ fψ eψ using fun i => exists_up (aT i).toIsCh

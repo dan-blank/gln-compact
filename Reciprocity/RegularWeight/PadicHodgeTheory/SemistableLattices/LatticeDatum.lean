@@ -469,9 +469,7 @@ def hodgeExponents (m G k : ℕ) (i : Fin m) : ℕ := exps m G k i + (if k / 2 +
 theorem ex_eq {k : ℕ} (hb : k / 2 + 1 < m) (i j : Fin m) (hi : i.val = k / 2) (hj : j.val = k / 2 + 1) :
     exps m G k i = exps m G k j := by
   unfold exps
-  have e : ¬ (i.val = k / 2 + 1) := by omega
-  have e' : ¬ (j.val = k / 2) := by omega
-  simp only [hb, true_and, e, e', if_false, if_true, hj, hi]
+  simp only [hb, true_and, if_false, if_true, hj, hi]
   split_ifs <;> rfl
 
 theorem tblk_eq_mul_mul (a b u v v' X : T) (hv : v * v' = 1) (h : a * b + u * v = X) :
@@ -529,7 +527,6 @@ open Matrix SemistableCompatibility.BlockFrobeniusMatrix
 variable {T : Type} [CommRing T] {m G : ℕ}
 
 theorem exists_perm_lamk_eq (k : ℕ) : ∃ π : Equiv.Perm (Fin m), ∀ i, hodgeExponents m G k i = (π i).val * G := by
-  have hi : ∀ i : Fin m, i.val * G ≤ (m - 1) * G := fun i => Nat.mul_le_mul_right _ (by omega)
   have hr : ∀ i : Fin m, (m - 1 - i.val) * G = (m - 1) * G - i.val * G := fun i => Nat.sub_mul _ _ _
   by_cases hk : k % 2 = 0
   · by_cases hb : k / 2 + 1 < m

@@ -115,7 +115,6 @@ theorem exists_approx_coboundary_of_components (hc : isCharacterComponents S ε 
   have hpos : (0 : ℝ) < p := by exact_mod_cast hp.pos
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hc
   set L := rootTowerLevelSubfield S r (m0 + k)
-  have hεL : ε k ∈ rootTowerLevel S r (m0 + k) := mem_rootTowerLevel_of_mem_FF₂ S h _ (eps_mem_FF S h k)
   let tb : (Fin S.g → Fin (p ^ k)) → CC := fun b =>
     if hb : ∃ j, b j ≠ 0 then (ε k ^ ((b hb.choose : Fin (p ^ k)) : ℕ) - 1)⁻¹ * comp b (c hb.choose)
     else 0
@@ -137,20 +136,6 @@ theorem exists_approx_coboundary_of_components (hc : isCharacterComponents S ε 
       have hzb := inv_le_norm_rootOfUnity_sub_one S.norm_p hzp hz1
       rw [norm_mul, norm_inv]
       have hcb := (h1 b _ (hcL j)).2
-      have hq : ‖comp b (c j)‖ * ‖ε k ^ ((b j : Fin (p ^ k)) : ℕ) - 1‖ ≤ ‖S.de‖⁻¹ * T := by
-        have : ‖comp b (c j)‖ ≤ ‖S.de‖⁻¹ * T :=
-          le_trans hcb (mul_le_mul_of_nonneg_left (hcT j) (by positivity))
-        have hle1 : ‖ε k ^ ((b j : Fin (p ^ k)) : ℕ) - 1‖ ≤ 1 := by
-          have hn : ‖ε k ^ ((b j : Fin (p ^ k)) : ℕ)‖ = 1 := by
-            have : ‖ε k ^ ((b j : Fin (p ^ k)) : ℕ)‖ ^ (p ^ k) = 1 := by
-              rw [← norm_pow, hzp, norm_one]
-            exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) (pow_ne_zero _ hp.ne_zero)).1 this
-          calc _ ≤ max ‖ε k ^ ((b j : Fin (p ^ k)) : ℕ)‖ ‖(1 : CC)‖ := by
-                rw [sub_eq_add_neg, ← norm_neg (1 : CC)]
-                exact IsUltrametricDist.norm_add_le_max _ _
-            _ = 1 := by rw [hn, norm_one, max_self]
-        nlinarith [norm_nonneg (comp b (c j))]
-      have := le_mul_of_mul_le_of_inv_le hpos hzb (norm_nonneg _) hq
       have hz0 : 0 < ‖ε k ^ ((b j : Fin (p ^ k)) : ℕ) - 1‖ := lt_of_lt_of_le (by positivity) hzb
       rw [mul_comm]
       calc ‖comp b (c j)‖ * ‖ε k ^ ((b j : Fin (p ^ k)) : ℕ) - 1‖⁻¹

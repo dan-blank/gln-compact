@@ -30,7 +30,6 @@ theorem unif (K : AdelicBasicFacts) (X : Dat k m) (hB : X.Bas) (hD : X.Dec) (C0 
     exact le_trans (Finset.sum_nonneg fun _ _ => norm_nonneg _) h2
   have hq2 : 2 ≤ q X.v := (K.q1 k).1 X.v
   obtain ⟨N, hN⟩ := exists_nat_ge (2 * (‖X.α‖⁻¹ * C0))
-  have hA : 0 ≤ ‖X.α‖⁻¹ * C0 := by positivity
   have hw : (N : ℝ) ≤ q X.v ^ (ν + N) := by
     have h1 : ((ν + N : ℕ) : ℝ) ≤ 2 ^ (ν + N) := by exact_mod_cast (Nat.lt_two_pow_self).le
     have h2 : (2 : ℝ) ^ (ν + N) ≤ q X.v ^ (ν + N) := pow_le_pow_left₀ (by norm_num) hq2 _

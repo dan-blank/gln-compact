@@ -120,7 +120,6 @@ theorem exists_norm_inv_le (e : ℚ) {ε : ℝ} (hε : 0 < ε) :
   have h2 (m : ℤ) : ‖(m : K)⁻¹‖ ≤ (m.natAbs : ℝ) ^ a := by
     obtain ⟨m, rfl | rfl⟩ := m.eq_nat_or_neg <;> simpa using ha m
   have h3 : (k * e.den + e.num).natAbs ≤ (e.den + e.num.natAbs) * (n + 1) := by
-    have : k.natAbs ≤ n := by grind
     refine (Int.natAbs_add_le _ _).trans ?_
     rw [Int.natAbs_mul, Int.natAbs_natCast]; nlinarith [Nat.zero_le (e.num.natAbs * n), e.den_pos]
   rw [h1, norm_mul]

@@ -114,7 +114,6 @@ theorem actionShiftNormBound_thm : actionShiftNormBound := by
       neg_mem' := fun {w} hw => by
         have := idempotentBundleSections_C_smul_mem (-1 : C') hw
         simpa using this }
-  have hSmem : ∀ u : S, (u : Fin B.n → MvPowerSeries (Fin g) C') ∈ idempotentBundleSections (B.e r) r := fun u => u.2
   let T : AddMonoid.End S :=
     { toFun := fun w => ⟨shiftedConnection B x w, hshS w w.2⟩
       map_zero' := by ext1; simp [shiftedConnection]
@@ -209,7 +208,6 @@ theorem actionShiftNormBound_thm : actionShiftNormBound := by
   obtain ⟨Kσ, hKσ⟩ := B.ρ_bdd r hr σ
   obtain ⟨Ki, hKi⟩ := B.ρ_bdd r hr σ⁻¹
   set K1 := |Kσ| * |K0| * |Ki| with hK1
-  have hK10 : 0 ≤ K1 := by positivity
   have hvn : ∀ u : S, 0 ≤ vectorGaussNorm r (u : Fin B.n → MvPowerSeries (Fin g) C') := fun u => vectorGaussNorm_nonneg₃ _
   have habs : ∀ (K : ℝ) (a : ℝ), 0 ≤ a → K * a ≤ |K| * a := fun K a ha =>
     mul_le_mul_of_nonneg_right (le_abs_self K) ha

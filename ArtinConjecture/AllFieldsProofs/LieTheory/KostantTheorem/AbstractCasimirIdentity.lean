@@ -106,11 +106,6 @@ theorem ident (A : Fin (a + b) → Fin (a + b) → R) (e i : Fin a → Fin b →
           (A (Fin.natAdd a y) (Fin.natAdd a y) + CliffordPartSecondLevi e i y y))) := by
   set u : Fin a → Fin (a + b) := Fin.castAdd b with hu
   set v : Fin b → Fin (a + b) := Fin.natAdd a with hv
-  have huv : ∀ x y, u x ≠ v y := by
-    intro x y h
-    have := congrArg Fin.val h
-    simp [hu, hv] at this
-    omega
   have hu1 : ∀ x x', u x = u x' ↔ x = x' := by intro x x'; simp [hu]
   have hv1 : ∀ y y', v y = v y' ↔ y = y' := by intro y y'; simp [hv]
   have hPQ : ∀ x y x' y', A (u x) (v y) * A (v y') (u x') - A (v y') (u x') * A (u x) (v y) =

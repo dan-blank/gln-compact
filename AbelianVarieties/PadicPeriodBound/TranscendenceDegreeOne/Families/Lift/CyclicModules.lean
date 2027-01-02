@@ -41,7 +41,7 @@ theorem shift_eq_cut_add_cyclic_sub {v d} (l : d ≤ e v) (y x) : auxiliaryTrans
     have : Finsupp.single v d u + x.2 u = y.2 u := DFunLike.congr_fun h u
     exact (Nat.mod_eq_of_lt (y.2 u).2).symm.trans (congrArg (· % e u) (this.symm.trans (add_comm _ _)))), by
       have : Finsupp.single v d v + x.2 v = y.2 v := DFunLike.congr_fun h v
-      have := (y.2 v).2; simp at *; omega⟩, fun ⟨h, l⟩ => Finsupp.ext fun u => by
+      simp at *; omega⟩, fun ⟨h, l⟩ => Finsupp.ext fun u => by
     change Finsupp.single v d u + (x.2 u : ℕ) = y.2 u
     rw [h, add_comm]
     refine (Nat.mod_eq_of_lt ?_).symm
@@ -52,7 +52,7 @@ theorem shift_eq_cut_add_cyclic_sub {v d} (l : d ≤ e v) (y x) : auxiliaryTrans
   simp only [auxiliaryTransform, Matrix.sub_apply, kroneckerMap_apply, J_apply, monomial_mul, coeff_monomial, q, mx, one_apply, Prod.ext_iff]
   by_cases o : x.2 v + d < e v
   · rw [Nat.div_eq_of_lt o]; split_ifs <;> simp_all
-  · rw [Nat.div_eq_of_lt_le (k := 1) (by omega) (by have := (x.2 v).2; omega)]; split_ifs <;> simp_all
+  · rw [Nat.div_eq_of_lt_le (k := 1) (by omega) (by omega)]; split_ifs <;> simp_all
 end
 variable {b : Base} {R G : ℕ → Type} [∀ j, CommRing (R j)] [∀ j, Group (G j)] {S : UltrafilterModuleSystem b R G} {ι κ μ ν β : ExponentialSizeIndexSets b}
   {V : Type} [Fintype V] [DecidableEq V] {e a q : BoxSides b V} {u : S.X (ι.mul e.ix)} {c : Bool}

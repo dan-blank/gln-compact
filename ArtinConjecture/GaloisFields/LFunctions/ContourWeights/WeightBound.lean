@@ -68,7 +68,6 @@ lemma num_le (g : Gd W c i Q) (hM : Choice W c i M) {ξ ξ₁ : KindPoint B} (h 
     ‖ContinuedListDirichletProduct W (hmL ξ) (hmL ξ₁) 0‖ ≤ Q ^ 4 ∧ ‖ContinuedListDirichletProduct W (kindPointMembers ξ) (kindPointMembers ξ₁) 0‖ ≤ Q ^ 4 := by
   have := g.ba
   have := g.e0
-  have := g.a1
   refine ⟨norm_listPairProduct_le_pow_four g _ _ (by simpa [hmL] using length_members_le_two₂ ξ) (by simpa [hmL] using length_members_le_two₂ ξ₁) ?_,
     norm_listPairProduct_le_pow_four g _ _ (length_members_le_two₂ ξ) (length_members_le_two₂ ξ₁) ?_⟩
   · simp only [hmL, List.forall_mem_map]
@@ -146,7 +145,6 @@ lemma norm_inv_pairL_double_single_le (g : Gd W c i Q) (hM : Choice W c i M) {p 
     ‖(W.DL p ρ (dv W i t - sv W i M ρ t₁))⁻¹‖ * ‖(W.DL p' ρ (dv W i t - w - sv W i M ρ t₁))⁻¹‖ ≤ Q ^ 4 ∧
     ‖(W.DL ρ p (sv W i M ρ t₁ - dv W i t))⁻¹‖ * ‖(W.DL ρ p' (sv W i M ρ t₁ - (dv W i t - w)))⁻¹‖ ≤ Q ^ 4 := by
   obtain ⟨hp, hp', ne, hm', hm, hz, hz', hn, he, up, up', fp, fp'⟩ := couple_facts g hM hk
-  have := g.e0
   have := g.eb
   have := g.bq
   have := g.ba
@@ -216,7 +214,6 @@ lemma norm_inv_pairL_double_double_le (g : Gd W c i Q) (hM : Choice W c i M) {p 
     (‖(W.DL p' q (dv W i t - w - dv W i t₁))⁻¹‖ * ‖(W.DL p' q' (dv W i t - w - (dv W i t₁ - v)))⁻¹‖) ≤ Q ^ 4 := by
   obtain ⟨hp, hp', ne, hm', hm, hz, hz', hn, he, up, up', fp, fp'⟩ := couple_facts g hM hk
   obtain ⟨hq, hq', neq, hmq', hmq, hzq, hzq', hnq, heq, uq, uq', -, -⟩ := couple_facts g hM hk₁
-  have := g.e0
   have := g.eb
   have := g.bq
   have := g.ba
@@ -308,7 +305,6 @@ lemma deriv_low (g : Gd W c i Q) {p p' : B.Form} {w : ℂ} (hc : Couple W c i p 
   have := g.ba
   have := g.a1
   have := g.big
-  have := g.e0
   have hl := g.low1 _ _ hp hp' w hz z (by rw [abs_le]; constructor <;> linarith)
     (by rw [abs_le]; constructor <;> linarith)
   rw [min_eq_right (by linarith)] at hl

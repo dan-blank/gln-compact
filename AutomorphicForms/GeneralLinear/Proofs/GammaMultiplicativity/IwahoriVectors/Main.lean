@@ -37,7 +37,7 @@ theorem integral_unipotent_mem_iwahori (Bs : AdeleComponentProperties k) (C : Ad
     · rw [Matrix.one_apply_ne (fun e => by subst e; omega), zero_sub, norm_neg]; exact hx _
     · rw [sub_zero, Matrix.one_apply]; split_ifs <;> simp
   · show Valued.v ((1 + blk fun p => (x p).val) a b) < 1
-    rw [Matrix.add_apply, blk, Matrix.of_apply, dif_neg (fun h => by have : b.val < a.val := hab; omega), Matrix.one_apply_ne hab.ne']
+    rw [Matrix.add_apply, blk, Matrix.of_apply, dif_neg (fun h => by omega), Matrix.one_apply_ne hab.ne']
     simp
 
 theorem opn (hf1 : ConverseTheoremPreliminaries.St_f1) (Bs : AdeleComponentProperties k) {ψ : G k n → ℂ} (hψ : IsIwahoriFixed v ψ) : IsOpen {x | ∀ g, ψ (g * finitePlaceEmbedding v x) = ψ g} := by

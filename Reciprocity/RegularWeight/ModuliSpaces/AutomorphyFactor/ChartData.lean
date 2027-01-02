@@ -1248,7 +1248,6 @@ theorem omegaR_ent (hc : LevelDoubleCosetDecomposition) (hd : DegOne u l) {k : L
   have hx := tau_val x
   have hy := tau_val y
   have h0 := l_ne hd
-  have hl1 : Valued.v (l : DefiniteUnitaryGroup.Ew E u) < 1 := by rw [hd.2, ← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
   set a := (transpositionProduct (2 * Rank.r - 1))⁻¹ x
   set b := (transpositionProduct (2 * Rank.r - 1))⁻¹ y
   by_cases x0 : x.val = 0 <;> by_cases y0 : y.val = 0

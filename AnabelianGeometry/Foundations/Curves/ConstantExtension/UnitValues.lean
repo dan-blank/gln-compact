@@ -159,7 +159,6 @@ theorem v_comm (σ τ : Om ≃ₐ[K] Om) :
       (HDiv.push (act (σ * τ)) E - E - conDiv cP (Tl (T (σ * τ)) : HDiv k K)) := by abel
   rw [hD] at hA
   have huA := C.unit_mul (C.unit_mul (C.vunit σ) (C.unit_act (C.vunit τ) σ)) (C.vunit (τ * σ))
-  have huB := C.unit_mul (C.unit_mul (C.vunit τ) (C.unit_act (C.vunit σ) τ)) (C.vunit (σ * τ))
   have h0 : ∀ a b : Om ≃ₐ[K] Om, v a * (act a).σ (v b) * v (b * a) ≠ 0 := fun a b =>
     mul_ne_zero (mul_ne_zero (C.hv a).1 ((act a).σ.map_ne_zero_iff.2 (C.hv b).1)) (C.hv _).1
   have e := C.ev_eq (h0 σ τ) (h0 τ σ) hA hB huA

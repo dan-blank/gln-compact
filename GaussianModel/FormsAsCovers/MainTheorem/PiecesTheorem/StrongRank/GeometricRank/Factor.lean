@@ -107,8 +107,7 @@ theorem bounds (c0 : 0 < c) (sloped : ExactTestTheory.IsSloped C.classes.far.Z c
       (by rw [one_mul, add_mul, inv_mul_cancel₀ (by positivity)]; exact le_add_of_nonneg_left (by positivity))))
     (fun m => ⟨Set.finite_singleton _, fine ample.nef m⟩) (linear.deep fun m => ⟨am.add (cZ.const_mul (N0 m)), fine am.nef m⟩) edge
   have more (m) : IsConvex (q m - (u + (N m / w) • Z)).1 :=
-    have := N0 m; have gap := sub_nonneg.2 w1
-    ((above m).add ((((cF.const_mul (c := 2 * w + (w - 1)) (by positivity)).add ((convex_fst ((cf.add cs).add major.1)).const_mul w0.le)).add ((convex_ends.const_mul (sub_nonneg.2 wide)).add
+    have := N0 m; ((above m).add ((((cF.const_mul (c := 2 * w + (w - 1)) (by positivity)).add ((convex_fst ((cf.add cs).add major.1)).const_mul w0.le)).add ((convex_ends.const_mul (sub_nonneg.2 wide)).add
       (((cR.add (convex_fst major.1)).const_mul (sub_nonneg.2 (less.le.trans (le_mul_of_one_le_left ν0.le w1)))).add
         ((roofs i).1.const_mul (sub_nonneg.2 (v₁.trans (le_mul_of_one_le_left μ0.le w1))))))).const_mul this)).congr fun y => by
       dsimp; rw [eZ, eu, rounds_mid, show (spot C s y).1 = Summit.Exact.place C.k (-s) y.1 from rfl]; field_simp; ring

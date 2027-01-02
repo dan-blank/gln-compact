@@ -46,7 +46,6 @@ theorem volume_class {W : Submodule ℝ (Ten ℝ J (g + g))} {b : Fin d → Mat 
   have hδB : δ * (4 * (B + 1)) ≤ 1 := by
     have h := hδ₀.trans (min_le_right _ _)
     rwa [le_div_iff₀ (by linarith : (0 : ℝ) < 4 * (B + 1))] at h
-  have hBδ : B * δ ≤ 1 / 4 := by nlinarith
   have hδq : δ ≤ 1 / 4 := by nlinarith
   have hXmem : ∀ y : Fin d → ℝ, (∑ i, y i • b i) ∈ stabL W := fun y => by
     rw [← hW]
@@ -226,7 +225,6 @@ theorem volume_class {W : Submodule ℝ (Ten ℝ J (g + g))} {b : Fin d → Mat 
       linarith
     rw [hkey]
     have a4 := nm_add ((eb b y)⁻¹ * (k⁻¹ * (Qm - 1) * k) * eb b y') ((eb b y)⁻¹ * eb b y' - 1)
-    have a5 : N1 * (K * η) * N1 = η * (N1 ^ 2 * K) := by ring
     have a6 := mul_nonneg hC0 hδ.le
     linarith
   have hsame : ∀ y y', β y = β y' → IsUnit (β y').det →

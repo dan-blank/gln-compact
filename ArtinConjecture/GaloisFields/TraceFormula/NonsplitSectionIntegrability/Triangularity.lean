@@ -16,8 +16,8 @@ theorem sX_eJ_mul_apply_of_add_le (h2 : 2 * r < n) (hjr : j + r ≤ n) (A : Matr
   rw [Matrix.mul_apply]
   by_cases h : n - r ≤ i.val
   · rw [dif_pos h]
-    have hne : i ≠ ⟨i.val - (n - r), by have := i.isLt; omega⟩ := by simp only [ne_eq, Fin.ext_iff]; omega
-    rw [Fintype.sum_eq_add i ⟨i.val - (n - r), by have := i.isLt; omega⟩ hne (fun x hx => by
+    have hne : i ≠ ⟨i.val - (n - r), by omega⟩ := by simp only [ne_eq, Fin.ext_iff]; omega
+    rw [Fintype.sum_eq_add i ⟨i.val - (n - r), by omega⟩ hne (fun x hx => by
       rw [sX_eJ_apply_of_add_le Q h2 hjr, if_neg (fun e => hx.1 e.symm),
         if_neg (fun e => hx.2 (Fin.ext (by show x.val = i.val - (n - r); omega))), zero_mul])]
     rw [sX_eJ_apply_of_add_le Q h2 hjr, sX_eJ_apply_of_add_le Q h2 hjr, if_pos rfl, if_neg hne,

@@ -257,7 +257,6 @@ theorem blk_map {q N : ℕ} (B : Finset (Fin N)) (w : NormFunctor.WQ q N) (hw : 
   have h : (if b then B else Bᶜ).map (w i).toEmbedding = (if b then B else Bᶜ) := by
     refine Finset.eq_of_subset_of_card_le (fun y hy => ?_) (by rw [Finset.card_map])
     obtain ⟨a, ha, rfl⟩ := Finset.mem_map.1 hy
-    have := hw i a
     cases b <;> simp_all [NormFunctor.WQ]
     all_goals first | exact (hw i a).2 ha | exact fun h => ha ((hw i a).1 h)
   conv_rhs => rw [← h]

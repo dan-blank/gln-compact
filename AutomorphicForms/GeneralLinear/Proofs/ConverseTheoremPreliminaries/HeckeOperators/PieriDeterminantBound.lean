@@ -28,7 +28,6 @@ theorem M_zero_of (U : (Matrix (Fin n) (Fin n) ℂ)ˣ) (l : Fin n → ℤ) (hl :
   set k := (I.filter (fun j => p < j)).min' hS with hk
   have hkI : k ∈ I := (Finset.mem_filter.mp hkS).1
   have hpk : p < k := (Finset.mem_filter.mp hkS).2
-  have hpk' := Fin.lt_def.mp hpk
   set j : Fin n := ⟨k.val - 1, by omega⟩ with hj
   have hjv : j.val + 1 = k.val := by simp only [hj]; omega
   have hjk : j < k := by rw [Fin.lt_def]; omega

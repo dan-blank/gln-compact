@@ -49,11 +49,6 @@ theorem points_near_cusp_key_atEveryPrime (h0' : InAtEveryPrime p) (hn2 : 2 ≤ 
   have hνy : ν ∈ Cyc y := hy ▸ ⟨hνI, hMU (hle hνV)⟩
   have hy' : y ∈ M'.V := (hV _).mpr hyM
   obtain ⟨a, ha⟩ := (hpow X _ ν).1.mp hνy
-  have ha0 : GaussFieldAbelConverse.zc p a ≠ 0 := fun h1 => by
-    have h4 : a = 0 := by
-      have h5 : ((a : ℤ_[p]) : ℚ_[p]) = 0 := (algebraMap ℚ_[p] ℂ_[p]).injective (h1.trans (map_zero _).symm)
-      exact Subtype.ext h5
-    exact hν1 ((hpow X _ ν).2.1 (h4 ▸ ha))
   have hpw : ∀ w ∈ WeightOneHomomorphismsAtEveryPrime A M'.V, w ν = GaussFieldAbelConverse.zc p a * w y := fun w hw => by
     simpa using (hpow X _ ν).2.2 a M'.V w ha hVo hw.1 hw.2.1 1 (by simpa using hy') hνV
   have hold : ∀ j ∈ Set.range s.ι, form (z'.c j) (M'.ab ν) = 0 := by

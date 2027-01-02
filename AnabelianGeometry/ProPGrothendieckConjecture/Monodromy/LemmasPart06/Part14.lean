@@ -21,7 +21,6 @@ theorem tr_z {M : Matrix I I R} (b0 : β ≠ 0) (e : M ^ (N + 2) = (β ^ (N + 1)
   rw [e] at h1 h2
   obtain ⟨⟨i, a, ea, na⟩, j, b, rfl, nb⟩ := And.intro (fm _ a0) (fm _ b0)
   have p0 := pr.ne_zero
-  have := right_ne_zero_of_mul b0
   simp only [trace_smul, ea, smul_eq_mul, D.leibniz, D.leibniz_pow, hc, dπ, nsmul_eq_mul, Nat.add_sub_cancel] at h1 h2
   push_cast at h1 h2
   refine (pr.2.2 a b ⟨ν * (b * D a - D b * a), mul_left_cancel₀ (a := (π ^ j * b) ^ (N + 1) * c * ((π ^ j * b) ^ N * c * π ^ i * π ^ j * μ)) (by simp [*]) ?_⟩).elim na nb

@@ -72,7 +72,6 @@ theorem mean_bd (n : ℕ) {l : ℝ} (hl : 1 ≤ l) {g : W.K → ℂ} (hg : g ∈
   have hN : 0 ≤ W.integralLpNorm 2 g := by
     unfold TowerWithFamilies.integralLpNorm
     exact Real.rpow_nonneg (integral_nonneg fun _ => by positivity) _
-  have hl' : 0 ≤ l ^ (3 * W.ι i / 2) := by positivity
   refine h.trans ?_
   calc K * W.integralLpNorm 2 g * l ^ (3 * W.ι i / 2) * Real.exp (nsq (sh (Θ + sh (W.J cf) u) (3 * W.ι i / 2 : ℝ)) / 2)
       ≤ |K| * W.integralLpNorm 2 g * l ^ (3 * W.ι i / 2) * Real.exp (nsq (sh (Θ + sh (W.J cf) u) (3 * W.ι i / 2 : ℝ)) / 2) := by

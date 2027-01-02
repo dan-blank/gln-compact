@@ -27,7 +27,6 @@ theorem flag_stabiliser_pw_and_vertex_decomposition_atEveryPrime (hp : 2 ≤ p) 
       fun h => (as_E1 e).2 fun b => by have := hT e b; rwa [h] at this⟩
   have hop := as_E1_open hH.2.1 (fun v => (hS.1 v).1) _ hT
   have hcl : IsClosed (E1 G : Set E) := Subgroup.isClosed_of_isOpen _ hop
-  have hker : π.ker ≤ E1 G := fun e he => as_E1_sat (e := 1) (by rw [he, map_one]) (one_mem _)
   have hmax := NodalSurfaceGroup.flag_generator_maximal_procyclic hS hG.2.1
   have hA : ∀ (b : GraphFlag k 0), ∀ e ∈ E1 G, ∃ a : E, π a = π e ∧ a ∈ St G b ∧ a ∈ VertexStabiliser₂ G (G.vx b) := by
     intro b e he

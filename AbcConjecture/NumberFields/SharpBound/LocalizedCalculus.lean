@@ -142,8 +142,7 @@ theorem large_of_eq_pow [Size] {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fint
       (Nat.mul_le_mul_right _ (by norm_num)).trans (hX4.trans (up (by omega)))
     exact_mod_cast h3
   · exact lt_of_lt_of_le (by omega) (hg1.trans (up (by omega)))
-  · have hkR : (1 : ℝ) ≤ k := by exact_mod_cast hk
-    have hlog := log_largeGrid_le (n := n) hk hs hι
+  · have hlog := log_largeGrid_le (n := n) hk hs hι
     have heq : eC k / k * (Size.sz k : ℝ) = (Size.sz k : ℝ) / (12 * (k : ℝ) ^ 3) := by unfold eC; field_simp
     have h₁ : (k + 1) * (2 * k + 2) ^ (n * a + 4) ≤ (2 * k + 2) ^ (n * a + 4 + 1) := by
       rw [pow_succ' _ (n * a + 4)]

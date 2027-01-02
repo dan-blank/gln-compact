@@ -244,12 +244,6 @@ theorem line_no_common_root (hs : AlgebraicIndependent k s) (xk : Fin (n + 1) �
     (hpg : ¬ MvPolynomial.map k.subtype pk ∣ MvPolynomial.map k.subtype gk)
     (hpx : MvPolynomial.eval (fun i => (xk i : ℂ)) (MvPolynomial.map k.subtype pk) ≠ 0)
     (z : ℂ) (hz : z ≠ 0) (hp : evU xk s z pk = 0) (hg : evU xk s z gk = 0) : False := by
-  have hPz0 : (psiL k s xk pk).map (iotaAE k s) ≠ 0 := by
-    intro h0
-    have h2 : psiL k s xk pk = 0 := (Polynomial.map_eq_zero_iff (iotaAE_injective k s)).mp h0
-    have h1 := eval_psiL (s := s) xk pk 0
-    rw [evU_eq, ptL_zero, h2, Polynomial.map_zero, eval_zero] at h1
-    exact hpx h1.symm
   have hPzE : aeval z ((psiL k s xk pk).map (iotaAE k s)) = 0 := by
     rw [aeval_map_iota, eval_psiL]; exact hp
   have hGzE : aeval z ((psiL k s xk gk).map (iotaAE k s)) = 0 := by

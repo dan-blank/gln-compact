@@ -69,7 +69,6 @@ theorem kill_up {J : Finset (Fin (r + 1))} {j k : Fin (r + 1)} (hk : k ∈ J) {m
   · have hik : i ≠ k := fun e => hi (e ▸ hk)
     have e : (m • ek k j - m₀ • tv k (insert j J)) i = m * ek k j i - m₀ * tv k (insert j J) i := by simp
     have e2 : ek k j i = if i = j then 1 else 0 := by simp [ek, Pi.single_apply, hik]
-    have hm' : (m₀ : ℤ) ≤ m := by exact_mod_cast hm
     rw [e, e2, exponent_vector_apply_of_ne _ hik]
     simp only [Finset.mem_insert, hi, or_false]
     by_cases hij : i = j

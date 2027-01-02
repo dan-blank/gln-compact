@@ -67,7 +67,6 @@ theorem norm_le_of_mem_adjoinOverSubfield (U : PadicCoeffField p) {ϖ β : Qp p}
   · have ha : ‖(q.coeff i : Qp p)‖ ≤ 1 := by
       by_contra hlt
       push_neg at hlt
-      have ha0 : (q.coeff i : Qp p) ≠ 0 := fun h => by rw [h, norm_zero] at hlt; linarith
       have hinv : ‖(((q.coeff i)⁻¹ : U) : Qp p)‖ < 1 := by
         rw [IntermediateField.coe_inv, norm_inv]; exact inv_lt_one_of_one_lt₀ hlt
       have h5 := hϖ.2.2.2 _ ((q.coeff i)⁻¹).2 hinv

@@ -28,7 +28,6 @@ theorem norm_add_pow_sq_sub_sub_le (x y : ℂ_[l]) (hx : ‖x‖ ≤ 1) (hy : �
   rw [hq', Finset.sum_range_succ, Finset.sum_range_succ']
   simp only [Nat.choose_self, Nat.cast_one, mul_one, Nat.sub_self, pow_zero, Nat.choose_zero_right,
     Nat.sub_zero, one_mul, zero_add]
-  have e : ∀ a b c : ℂ_[l], a + b + c - b - c = a := fun a b c => by ring
   rw [show ∀ a b c : ℂ_[l], a + c + b - b - c = a from fun a b c => by ring]
   apply IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity)
   intro i hi

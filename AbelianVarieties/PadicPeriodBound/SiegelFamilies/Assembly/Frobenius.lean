@@ -80,7 +80,6 @@ theorem frobJoin : FrobJoin := by
   have hz := (h i).1.1
   have q0 : (q : ℂ_[q]) ≠ 0 := Nat.cast_ne_zero.2 hq.out.ne_zero
   have q1 : (1 : ℝ) < q := by exact_mod_cast hq.out.one_lt
-  have d0 : ev δ ≠ 0 := fun a => by simp [show _ = _ from a, ev] at u
   obtain ⟨a1, a2, -⟩ := mul_adj q0 (m1.trans (Nat.cast_smul_eq_nsmul _ _ _).symm)
   have iT : MatrixRadiusCondition 1 T := fun s t => (H s t).1
   have iE : MatrixRadiusCondition ((q : ℝ) ^ (m + 2))⁻¹ ((ev δ)⁻¹ • (adj φ).map ev - adj T) := by

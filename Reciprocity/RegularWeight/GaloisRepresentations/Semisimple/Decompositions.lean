@@ -122,9 +122,6 @@ lemma trace_eq_sum_summands {g : AbsGaloisRat} (hg : g ∈ Gal k) : trc ρ g = �
     rw [hs, Matrix.one_mulVec]
     simp only [← Matrix.mulVec_mulVec, Rm, Im, toMatrix_proj_comp_mulVec, im_mv, ← map_sum, Finset.univ_sum_single,
       LinearEquiv.symm_apply_apply]
-  have h2 : ∀ i, Rm i * Im i = 1 := fun i => matrix_ext_mulVec₂ fun w => by
-    simp only [← Matrix.mulVec_mulVec, Rm, Im, toMatrix_proj_comp_mulVec, im_mv, LinearEquiv.apply_symm_apply, Pi.single_eq_same,
-      Matrix.one_mulVec]
   have h3 : ∀ i, Rm i * (ρ g).val * Im i = (σ i g).val := fun i => matrix_ext_mulVec₂ fun w => by
     simp only [← Matrix.mulVec_mulVec, Rm, Im, toMatrix_proj_comp_mulVec, im_mv, he g hg, LinearEquiv.apply_symm_apply,
       Pi.single_eq_same]

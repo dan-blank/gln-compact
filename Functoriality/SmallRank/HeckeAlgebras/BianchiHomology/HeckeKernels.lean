@@ -434,7 +434,6 @@ theorem cosetEvalFunctional_hecke {a : (Level.triv Λ K).Act T} (hT : Transp a a
     (hF : ∀ τ σ, (F.hom (MonoidAlgebra.single τ (1 : Λ))).coeff σ = hk (ι := ι) a t σ τ) (f : Fn a' Λ)
     (m : CosetPermutationRep₃ Λ ι K) : cosetEvalFunctional (ι := ι) a' (t • f) m = cosetEvalFunctional (ι := ι) a' f (F.hom m) := by
   have : cosetEvalFunctional (ι := ι) a' (t • f) = cosetEvalFunctional (ι := ι) a' f ∘ₗ F.hom.toLinearMap := lin_ext fun τ => by
-    obtain ⟨x, hx⟩ : ∃ x, τ = cs ι K x := ⟨rep τ, (cs_rep τ).symm⟩
     have h1 : (F.hom (MonoidAlgebra.single τ (1 : Λ))).coeff =
         Finsupp.mapDomain (fun h => cs ι K (rep τ * h)) (a'.op t).coeff := by
       refine Finsupp.ext fun σ => ?_

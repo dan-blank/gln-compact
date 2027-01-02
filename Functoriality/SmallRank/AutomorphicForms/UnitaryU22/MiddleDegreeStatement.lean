@@ -226,13 +226,9 @@ theorem finite_free_coefficientRing (q N m : ℕ) : Module.Finite (LocalLiftingR
 
 theorem isLocalRing_coefficientRing (q N m : ℕ) (hm : 0 < m) : IsLocalRing (ArithmeticGroupCohomology.Aco E q N m) := by
   set f := phi (PolarisedDeformation.DiamondGroupRing E q N) (l ^ m) with hf
-  have hl : (Fact.out : l.Prime).one_lt.le = (Fact.out : l.Prime).one_lt.le := rfl
   have hfin := (finite_free_coefficientRing (E := E) q N m).1
-  have hres0 : (l : kl l) = 0 := by
-    have := (LocalLiftingRing.residue_eq_zero_iff_norm_lt_one₃ (E := E) (o := (l : LocalLiftingRing.OE E))).2 LocalLiftingRing.norm_natCast_coefficientRing_lt_one
-    simpa using this
   let ψ : ArithmeticGroupCohomology.Aco E q N m →+* kl l := AdjoinRoot.lift ((LocalLiftingRing.rs E).comp (PolarisedDeformation.aug E q N : PolarisedDeformation.DiamondGroupRing E q N →+* LocalLiftingRing.OE E)) 1 (by
-    simp [hf, phi, Polynomial.eval₂_finsetSum, hres0, hm.ne'])
+    simp [hf, phi, Polynomial.eval₂_finsetSum, hm.ne'])
   have : Nontrivial (ArithmeticGroupCohomology.Aco E q N m) := ψ.domain_nontrivial
   have hmax : ∀ M : Ideal (ArithmeticGroupCohomology.Aco E q N m), M.IsMaximal → M.comap (algebraMap (LocalLiftingRing.OE E) _) = maximalIdeal _ := fun M hM =>
     IsLocalRing.eq_maximalIdeal (CompatibilityTheory.Ideal.isMaximal_comap_of_isIntegral_of_isMaximal M)

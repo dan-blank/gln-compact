@@ -561,7 +561,6 @@ theorem isogReg_of (hF : FamIsog) : IsogReg := by
   simp only [Category.assoc] at q₁ q₂
   obtain ⟨Φ, hΦ, FΦ⟩ := F _ hV.fromSpec s u₁ u₂ hs' q₁ q₂
   obtain ⟨Dφ, N, hD, hN'⟩ := mat_ex hΦ d₁ d₂ F₁ F₂
-  have hmk : (m : c.k) ≠ 0 := Nat.cast_ne_zero.2 hm.ne'
   refine ⟨N.det * s ((m : c.k)⁻¹ ^ c.D.N), fun p h => ?_⟩
   have hσ := ev_spec (T.pt K' p).1 hV h
   have sv : (ev (T.pt K' p).1 _ h).comp s = algebraMap c.k Qb := SpecialisationMapLemmas.eq_of_specMap_eq₃ (by

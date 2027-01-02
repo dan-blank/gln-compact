@@ -58,7 +58,6 @@ lemma integrand_hypotheses_at_family (hAx : W.Ax c) (hApi : MeanValueSeriesPrope
   have hfinS := ((hmono B.toPlaces hAx.pl).2.1 (W.X i ^ c.A)).1
   have hKm0 : 0 ≤ Km := (norm_nonneg _).trans (hmB 0 fun p => by
     simp only [Pi.zero_apply, norm_zero]
-    have : 0 ≤ max K₀ 0 + 2 * K₄ * P₀ := by positivity
     positivity)
   refine integrand_hypotheses_of_bounds hAx hApi hdiff ⟨hfinS.toFinset, fun p hp => ?_⟩ ?_ hx0 he.hi ?_ ?_ ?_ ?_ hmB ?_ ?_ hKm0
   · simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq, not_le] at hp

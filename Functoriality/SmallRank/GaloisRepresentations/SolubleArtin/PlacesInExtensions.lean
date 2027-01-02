@@ -39,8 +39,8 @@ theorem pow_fix {Γ X : Type} [Group Γ] [MulAction Γ X] [Finite X] (g : Γ) (x
   have key : ∀ i j : Fin (Fintype.card X + 1), i < j → (g ^ (i : ℕ)) • x = (g ^ (j : ℕ)) • x →
       ∃ f, 0 < f ∧ f ≤ Nat.card X ∧ (g ^ f) • x = x := fun i j l e => by
     refine ⟨j - i, Nat.sub_pos_of_lt l, ?_, ?_⟩
-    · rw [Nat.card_eq_fintype_card]; have := j.2; omega
-    · have h : (g ^ (j : ℕ)) = g ^ (i : ℕ) * g ^ ((j : ℕ) - i) := by rw [← pow_add]; congr 1; have : (i : ℕ) < j := l; omega
+    · rw [Nat.card_eq_fintype_card]; omega
+    · have h : (g ^ (j : ℕ)) = g ^ (i : ℕ) * g ^ ((j : ℕ) - i) := by rw [← pow_add]; congr 1; omega
       rw [h, mul_smul] at e
       exact (smul_left_cancel _ e).symm
   rcases lt_or_gt_of_ne ne with l | l

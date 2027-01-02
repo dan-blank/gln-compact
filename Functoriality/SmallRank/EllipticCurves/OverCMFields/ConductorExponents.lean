@@ -36,7 +36,6 @@ theorem fin_par (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExi
   obtain ⟨hE, -, hD, -⟩ := (hA K π w0.2.2).1 P hP
   have hq : 1 < x.q := (Wl.phi x).2.2.1
   have Q0 : (0 : ℝ) < x.q := by exact_mod_cast (by omega : 0 < x.q)
-  have r0 : ((√(x.q : ℝ) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 Q0).ne'
   have rq : ((√(x.q : ℝ) : ℝ) : ℂ) ^ 2 = (x.q : ℂ) := by
     exact_mod_cast Real.sq_sqrt Q0.le
   have fr : ∀ φ, IsFrob K P φ → φ ∈ x.W ∧ deg x.k x.P φ = 1 ∧ ∃ a : ℂ, a ≠ 0 ∧

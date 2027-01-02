@@ -690,7 +690,6 @@ theorem up_fin (c : ℕ) (h : ∀ᶠ n in (U : Filter ℕ), Finite (X n) ∧ Nat
     exact hn2 k l hne' hkl
   have := Nat.card_le_card_of_injective _ hinj
   simp only [Nat.card_eq_fintype_card, Fintype.card_fin] at this
-  have := hn1.2
   omega
 
 theorem up_kill (r : ∀ n, H n) (h : ∀ᶠ n in (U : Filter ℕ), ∀ v : X n, r n • v = 0) (z : UPr U H X) :

@@ -451,7 +451,6 @@ theorem augmentation_cotangent_le_line {T : Type} [CommRing T] [IsLocalRing T] [
   haveI : Module.Finite (T ⧸ maximalIdeal T) (I' ⧸ K') := Module.Finite.of_restrictScalars_finite T _ _
   haveI : Module.Free (T ⧸ maximalIdeal T) (I' ⧸ K') := Module.Free.of_divisionRing _ _
   set σ0 : (T ⧸ maximalIdeal T) →+* κ := Ideal.Quotient.lift _ (algebraMap T κ) (fun a ha => (hκ a).2 ha)
-  have hσ : ∀ a : T, σ0 (Ideal.Quotient.mk _ a) = algebraMap T κ a := fun a => rfl
   have key : ∀ lam : (I' ⧸ K') →ₗ[T] (T ⧸ maximalIdeal T), ∃ f : B →ₐ[T] DualNumber κ,
       (∀ b, (f b).fst = algebraMap T κ (ε b)) ∧ ∀ b, (f b).snd = σ0 (lam (Submodule.Quotient.mk ⟨_, hE b⟩)) := by
     intro lam

@@ -38,7 +38,6 @@ theorem prod_mult_le (h : 0 < ε) : ∃ C > 0, ∀ 𝔫 : Ideal (𝓞 F), 𝔫 �
   let T := primes F (Real.exp (1 / ε))
   have b (v : Place F) (k : ℕ) : k + 1 ≤ (if v ∈ T then A else 1) * ((pnorm v : ℝ) ^ k) ^ ε := by
     have z := k.cast_nonneg (α := ℝ)
-    have p : 0 ≤ if v ∈ T then A else 1 := by positivity
     grw [Real.rpow_def_of_pos (pow_pos (pnorm_pos v) k), Real.log_pow, ← Real.add_one_le_exp]
     split_ifs with m
     · grw [← two_le_pnorm v]; dsimp at a; nlinarith

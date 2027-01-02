@@ -61,7 +61,7 @@ theorem Ends.tri (z : Ends c k t) {j} (h : j ∈ ends c k) (y) : Tri j (toMat t 
 theorem Tri.split {M : Mat n R} (T : Tri (c + k) M) (h : c + k ≤ n) {m} (hm : m ≤ k + 1) :
     tl (c + m) M = tl m (sm c k M) * tl (c + k + 1) M := by
   let e : {i : Fin (k + 1) // m ≤ i.1} ⊕ {i : Fin (n + 1) // c + k + 1 ≤ i.1} → {i : Fin (n + 1) // c + m ≤ i.1} :=
-    Sum.elim (fun i => ⟨sh c i.1, by have := i.2; rw [sh_val h]; omega⟩) fun i => ⟨i, by have := i.2; omega⟩
+    Sum.elim (fun i => ⟨sh c i.1, by rw [sh_val h]; omega⟩) fun i => ⟨i, by omega⟩
   have b : Function.Bijective e := by
     constructor
     · rintro (⟨a, _⟩ | ⟨a, _⟩) (⟨b, _⟩ | ⟨b, _⟩) <;> simp [e, Fin.ext_iff, sh_val h] <;> omega

@@ -106,28 +106,20 @@ private lemma siegelQuadForm_entries_le {c c₁ : ℝ} (hc : 0 < c) (hc₁ : 0 <
   have hd0 : ∀ i, 0 < d i := fun i => hc.trans_le (hd i)
   have hvd : ∀ i, 1 ≤ c⁻¹ * d i := fun i => by
     rw [inv_mul_eq_div, le_div_iff₀ hc, one_mul]; exact hd i
-  have hu := inv_pos.2 hc₁
-  have hv := inv_pos.2 hc
   rcases p with i | i <;> rcases q with j | j <;>
     simp only [fromBlocks_apply₁₁, fromBlocks_apply₁₂, fromBlocks_apply₂₁, fromBlocks_apply₂₂,
       Sum.elim_inl, Sum.elim_inr, Matrix.neg_apply, Matrix.add_apply, abs_neg]
   · exact inv_mul_le_of_le_mul hR0 (inv_pos.2 (hd0 i)).le (hWrow i j) (le_weightBound hc hc₁).2.1
   · refine inv_mul_le_of_le_mul hR0 (inv_pos.2 (hd0 i)).le ((hWx i j).trans ?_) hR2
     have h : 0 ≤ (g : ℝ) * c₁⁻¹ * (d i)⁻¹ := by have := hd0 i; positivity
-    have h' : (g : ℝ) * (c₁⁻¹ * (d i)⁻¹ * (1 / 2)) = 1 / 2 * (g * c₁⁻¹ * (d i)⁻¹) := by ring
     linarith
   · refine inv_mul_le_of_le_mul hR0 (hd0 i).le ((hxW i j).trans ?_) hR3
     have h : 0 ≤ (g : ℝ) * c₁⁻¹ * c⁻¹ := by positivity
     have h1 := mul_le_mul_of_nonneg_left (hvd i) h
-    have h' : (g : ℝ) * (1 / 2 * (c₁⁻¹ * c⁻¹)) = 1 / 2 * (g * c₁⁻¹ * c⁻¹) := by ring
-    have h'' : (g : ℝ) * c₁⁻¹ * c⁻¹ * (c⁻¹ * d i) = g * c₁⁻¹ * c⁻¹ ^ 2 * d i := by ring
     linarith
   · refine inv_mul_le_of_le_mul hR0 (hd0 i).le ((abs_add_le _ _).trans ?_) hR4
     have h : 0 ≤ (g : ℝ) ^ 2 * c₁⁻¹ * c⁻¹ := by positivity
     have h1 := mul_le_mul_of_nonneg_left (hvd i) h
-    have h' : (g : ℝ) * (g * (1 / 2 * (c₁⁻¹ * c⁻¹)) * (1 / 2)) = 1 / 4 * (g ^ 2 * c₁⁻¹ * c⁻¹) := by ring
-    have h'' : (g : ℝ) ^ 2 * c₁⁻¹ * c⁻¹ * (c⁻¹ * d i) = g ^ 2 * c₁⁻¹ * c⁻¹ ^ 2 * d i := by ring
-    have h3 : (c⁻¹ + g ^ 2 * c₁⁻¹ * c⁻¹ ^ 2) * d i = c⁻¹ * d i + g ^ 2 * c₁⁻¹ * c⁻¹ ^ 2 * d i := by ring
     linarith [hyrow i j, hxWx i j]
 
 private lemma nil_entries {c c₁ : ℝ} (hc : 0 < c) (hc₁ : 0 < c₁) {x y W : Matrix (Fin g) (Fin g) ℝ}
@@ -138,21 +130,13 @@ private lemma nil_entries {c c₁ : ℝ} (hc : 0 < c) (hc₁ : 0 < c₁) {x y W 
   obtain ⟨-, hWuni, -, hxW, hWx, hxWx⟩ := entry_bounds hc hc₁ hx hd hyent hWent
   have key : ∀ X, X ≤ weightBound g c c₁ → (weightBound g c c₁)⁻¹ * X ≤ 1 := fun X h => by
     rw [inv_mul_le_iff₀ hR0, mul_one]; exact h
-  have hu := inv_pos.2 hc₁
-  have hv := inv_pos.2 hc
-  have h0 : 0 ≤ (g : ℝ) * c₁⁻¹ * c⁻¹ := by positivity
   rcases p with i | i <;> rcases q with j | j <;>
     simp only [fromBlocks_apply₁₁, fromBlocks_apply₁₂, fromBlocks_apply₂₁, fromBlocks_apply₂₂,
       Matrix.neg_apply, abs_neg]
-  · have h : (g : ℝ) * (1 / 2 * (c₁⁻¹ * c⁻¹)) = 1 / 2 * (g * c₁⁻¹ * c⁻¹) := by ring
-    exact key _ ((hxW i j).trans (by linarith))
-  · have h1 : 0 ≤ (g : ℝ) ^ 2 * c₁⁻¹ * c⁻¹ := by positivity
-    have h : (g : ℝ) * (g * (1 / 2 * (c₁⁻¹ * c⁻¹)) * (1 / 2)) = 1 / 4 * (g ^ 2 * c₁⁻¹ * c⁻¹) := by ring
-    exact key _ ((hxWx i j).trans (by linarith))
+  · exact key _ ((hxW i j).trans (by linarith))
+  · exact key _ ((hxWx i j).trans (by linarith))
   · exact key _ ((hWuni i j).trans hR5)
-  · have hd0 : 0 < d i := hc.trans_le (hd i)
-    have h1 := mul_le_mul_of_nonneg_left (inv_anti₀ hc (hd i)) (by positivity : (0 : ℝ) ≤ g * c₁⁻¹)
-    have h : (g : ℝ) * (c₁⁻¹ * (d i)⁻¹ * (1 / 2)) = 1 / 2 * (g * c₁⁻¹ * (d i)⁻¹) := by ring
+  · have h1 := mul_le_mul_of_nonneg_left (inv_anti₀ hc (hd i)) (by positivity : (0 : ℝ) ≤ g * c₁⁻¹)
     exact key _ ((hWx i j).trans (by linarith))
 
 private lemma siegelQuadForm_lower_bound {c c₁ : ℝ} (hc : 0 < c) (hc₁ : 0 < c₁) {x y W : Matrix (Fin g) (Fin g) ℝ}
@@ -181,7 +165,6 @@ private lemma siegelQuadForm_lower_bound {c c₁ : ℝ} (hc : 0 < c) (hc₁ : 0 
     rw [← hSb, Finset.mul_sum]
     refine Finset.sum_le_sum fun k _ => ?_
     have h := mul_le_mul_of_nonneg_right (hvd k) (sq_nonneg (b k))
-    have h' : c⁻¹ * d k * b k ^ 2 = c⁻¹ * (d k * b k ^ 2) := by ring
     linarith
   have hxb : ∀ i, (x *ᵥ b) i ^ 2 ≤ g / 4 * (c⁻¹ * Sb) := fun i => by
     have hx2 : ∑ k, x i k ^ 2 ≤ g / 4 := by
@@ -202,9 +185,6 @@ private lemma siegelQuadForm_lower_bound {c c₁ : ℝ} (hc : 0 < c) (hc₁ : 0 
             have h2 : (d i)⁻¹ * (x *ᵥ b) i ^ 2 ≤ c⁻¹ * (g / 4 * (c⁻¹ * Sb)) :=
               mul_le_mul (hdv i) (hxb i) (sq_nonneg _) hv0.le
             have h3 := mul_le_mul_of_nonneg_left h1 hdi.le
-            have h4 : (d i)⁻¹ * (2 * e i ^ 2 + 2 * (x *ᵥ b) i ^ 2) =
-                2 * ((d i)⁻¹ * e i ^ 2) + 2 * ((d i)⁻¹ * (x *ᵥ b) i ^ 2) := by ring
-            have h5 : c⁻¹ * (g / 4 * (c⁻¹ * Sb)) = 1 / 2 * (g * c⁻¹ ^ 2 / 2 * Sb) := by ring
             linarith
       _ = 2 * Se + g * (g * c⁻¹ ^ 2 / 2 * Sb) := by
           rw [Finset.sum_add_distrib, ← Finset.mul_sum, hSe, Finset.sum_const, Finset.card_univ,

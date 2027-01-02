@@ -36,7 +36,6 @@ theorem secondDifference_add_left {Q : M → Ωˣ} (hQ : IsQuadraticUnitsFunctio
   have n2 := (Q a).ne_zero
   have n3 := (Q a').ne_zero
   have n4 := (Q b).ne_zero
-  have n5 := (Q 0).ne_zero
   rw [Units.val_mul]
   have : ((bt Q (a + a') b : Ωˣ) : Ω) * (Q (a + a') * Q b * (Q a * Q b) * (Q a' * Q b)) =
       ((bt Q a b : Ωˣ) : Ω) * (bt Q a' b : Ωˣ) * (Q (a + a') * Q b * (Q a * Q b) * (Q a' * Q b)) := by

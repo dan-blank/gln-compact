@@ -139,14 +139,12 @@ theorem o_of_cuts (h1 : TensorMassWeightBound p) (h1b : TensorMassCellBound p) (
   rw [← Real.rpow_natCast]
   by_contra hlt
   push Not at hlt
-  have hN : 0 < ‖μ f‖ := lt_trans (Real.rpow_pos_of_pos hp0 _) hlt
   have hδ : 0 < Real.logb p ‖μ f‖ - ((2 * j : ℕ) : ℝ) := by
     have := Real.logb_lt_logb hp1 (Real.rpow_pos_of_pos hp0 _) hlt
     rw [Real.logb_rpow hp0 hp1.ne'] at this
     linarith
   set δ := Real.logb p ‖μ f‖ - ((2 * j : ℕ) : ℝ) with hδdef
   set c₀ := Real.logb p (max C 1) + Fintype.card ι / ((p : ℝ) - 1) with hc₀
-  have hc₀0 : 0 ≤ c₀ := by rw [hc₀]; linarith
   obtain ⟨e, he⟩ := exists_nat_gt (max (n₁ : ℝ) 3 + 2 * ((j : ℝ) + c₀) / δ + 1)
   have hm1 : (n₁ : ℝ) ≤ max (n₁ : ℝ) 3 := le_max_left _ _
   have hm2 : (3 : ℝ) ≤ max (n₁ : ℝ) 3 := le_max_right _ _

@@ -391,7 +391,6 @@ variable {l : ℕ} [Fact l.Prime] {E : Cf l} {q a : ℕ} {z : OE E}
 
 theorem char_pow {T : Type} [Ring T] (hl : (l : T) = 0) {N : T} (hN : N ^ a = 0) (ha : a < l)
     (hq : q ≡ 1 [MOD l]) : (1 + N) ^ q = 1 + N := by
-  have hp : (Fact.out : l.Prime) = (Fact.out : l.Prime) := rfl
   have h1 : (1 + N) ^ l = 1 := by
     rw [(Commute.one_left N).add_pow_prime_eq Fact.out, hl, zero_mul, zero_mul, zero_mul, add_zero, one_pow,
       show N ^ l = 0 by rw [← Nat.sub_add_cancel ha.le, pow_add, hN, mul_zero], add_zero]
@@ -1142,7 +1141,6 @@ theorem sum_le_ps (g : Fin s → ℕ) (hg : Antitone g) (K : Finset (Fin s)) : �
       intro h
       have h1 := ih (by omega)
       have h2 : e ⟨n, by omega⟩ < e ⟨n + 1, h⟩ := e.strictMono (Fin.mk_lt_mk.2 (Nat.lt_succ_self n))
-      have : (e ⟨n, by omega⟩ : ℕ) < e ⟨n + 1, h⟩ := h2
       omega
   have hcard : K.card ≤ s := by simpa using K.card_le_univ
   rw [h1, ps]
@@ -1384,7 +1382,6 @@ theorem key_ht {F S L A₀ K : Type} [Field F] [CommRing S] [Field L] [Algebra F
   let ψ' : (A₀ ⧸ RingHom.ker ψ) →+* T := (RingHom.kerLift ψ).codRestrict T (fun x => by
     obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective x
     exact hψ p)
-  have hψ' : ∀ p, ((ψ' (Ideal.Quotient.mk _ p) : T) : S) = ψ p := fun p => rfl
   let κT : T →ₐ[F] K := κ.comp T.val
   have hd := ht_fib (F := F) ψ' (κT : T →+* K) (ker_max κT) (fun b => by
     obtain ⟨e, p, he, h⟩ := hB b.1 b.2

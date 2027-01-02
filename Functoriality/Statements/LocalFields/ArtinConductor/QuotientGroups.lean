@@ -553,8 +553,6 @@ theorem phi_bij {I A A' : Subgroup G} (hA : A' ≤ A) : Function.Bijective (phiM
           ((t : I) : G)⁻¹ * ((s : (I ⊓ A : Subgroup G)) : G) := by
       rw [hs]
       rfl
-    have e3 : (((phiMul I A A' (QuotientGroup.mk q.out, QuotientGroup.mk (⟨_, htJ⟩ : (I ⊓ A : Subgroup G))⁻¹)).out : I) : G) =
-        _ := rfl
     simp only [phiMul, Subgroup.coe_mul, Subgroup.coe_inv, e1, e2]
     convert A'.inv_mem hs' using 1
     group

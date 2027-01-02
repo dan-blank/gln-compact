@@ -40,7 +40,6 @@ theorem bridge_iff_forall_flow_eq_zero (η : Y.H) : Y.Br η ↔ ∀ a : Y.H → 
     obtain ⟨φ, hφ⟩ := exists_potential_of_orthogonal_flows Y (Pi.single η (1 : K)) fun a ha => by simpa [Pi.single_apply] using h a ha
     refine ⟨{v | φ v = φ (Y.s η)}, fun θ => ⟨fun ⟨h1, h2⟩ => ?_, ?_⟩⟩
     · by_contra hn
-      have h0 := hφ η
       simp only [Set.mem_ofPred_eq] at h1 h2
       by_cases h3 : Y.ι θ = η
       · exact h2 (by rw [h3])

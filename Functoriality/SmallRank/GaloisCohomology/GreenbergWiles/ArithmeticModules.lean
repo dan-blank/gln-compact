@@ -807,7 +807,6 @@ theorem transfer_involution_eq_one {k L : Fld} {C : Type} [CommGroup C] (hn : �
     change (fun x => c • x)^[2] q.out = q.out
     simp [← mul_smul, hc]
   have hm2 : Function.minimalPeriod (fun x => c • x) q.out ∣ 2 := hp.minimalPeriod_dvd
-  have hm0 : 0 < Function.minimalPeriod (fun x => c • x) q.out := hp.minimalPeriod_pos two_pos
   rcases (Nat.dvd_prime Nat.prime_two).1 hm2 with e | e
   · exfalso
     have hf : Function.IsFixedPt (fun x => c • x) q.out := Function.minimalPeriod_eq_one_iff_isFixedPt.1 e

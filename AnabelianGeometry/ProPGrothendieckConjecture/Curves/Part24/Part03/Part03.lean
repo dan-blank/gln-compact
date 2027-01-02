@@ -165,7 +165,6 @@ theorem cl_of (r1 : R1) (r2 : R2) (ca : T.R.NonPowerTermRamifies) (np : NP) : Cu
   have h5 := Ve_mul (cl_inv vp) (Ve_mul h3 vD)
   rw [derivative_C_mul, eval_mul, eval_C, mul_assoc, inv_mul_cancel_left₀ (cl_ne vp)] at h5
   have o2 := cl_ne vD
-  have o3 : ω + w ≠ 0 := cl_ne (cl_near (hasValuationEq_zero_of_padicElementCondition mq.1 mq.2.1) (by rw [add_sub_cancel_left]; exact vw.le) l0)
   obtain ⟨σ, s1, s2, s3⟩ := exists_aut_moving_artinSchreier_root (c := c') ca ba zp.1 tz df.1 le (by rw [f1, f2]) (fun z m => ⟨cl_R mo τ z m, chapter18_lemma4 pr (by omega) le (by rw [f1, f2]) (cl_w tw) fζ e DF o2 z m, cl_w tw z⟩) pr fζ nd
     ((Nat.pow_lt_pow_succ hp.out.one_lt).trans cd) (sub_mem (eval_mem_subsemiring_of_coeff_mem aF (F wR')) (eval_mem_subsemiring_of_coeff_mem aF (F wR))) (by rw [map_mul, e, map_eval_eq_eval_map_of_map_eq_self (by rw [← derivative_map, cl_mp fun m => cl_K τ (ap m).1]), tw, mul_left_comm]) n0 (by linarith)
     (cl_sub (cl_ev va w1) (cl_ev va w0)) (fun j k kc => cl_tail (c := c' + 1) pr nd fζ e tw (fun m => cl_K τ (ap m).1) (fun m => cl_w tw _ (cB m).1) va (fun m => cl_0.2 (cB m).2) w0 w1 vD.le (by positivity) q (by linarith)

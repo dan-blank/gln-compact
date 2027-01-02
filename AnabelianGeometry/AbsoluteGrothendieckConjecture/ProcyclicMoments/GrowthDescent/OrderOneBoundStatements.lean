@@ -49,7 +49,6 @@ theorem ordOn_latticePushforward_of_hasGrowthOrderAt {Q : Dist p F} {i : ℕ} (W
     (fun y : K0 => {x | (y : F)⁻¹ * x ∈ NN p (n0 y) W})
     (fun y => (hNNo _).preimage (continuous_const.mul continuous_id)) hcov
   set Cs : ℝ := ∑ y ∈ t, max (C0 y) 0 with hCs
-  have hCs0 : 0 ≤ Cs := Finset.sum_nonneg fun y _ => le_max_right _ _
   have hJi : ∀ j, IsHom p W (fun x => J x j) := fun j =>
     ⟨(continuous_apply j).comp_continuousOn hJ, fun x hx y hy => by
       show J (x * y) j = J x j + J y j

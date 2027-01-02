@@ -13,7 +13,6 @@ theorem CurveBoxReadingData.lb_fin (i : CurveBoxReadingData d) {j} (x : W.L.T (�
     (h : card (i.ϱ.Ω.ι j) * (lg (m.e x) / (d.n j * d.δ) - η * card (ι.ι j)) ≤ lg (valueOnModule (i.ϱ.ψ j) (i.D.r j _ (m.e x)))) : val x - val (i.ev ι j x) ≤ η := by
   rw [m.val_e, UltrafilterModuleSystem.val_e, i.e_ev, sub_le_comm]
   refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left h (inv_pos.2 ((ι.mul i.ϱ.Ω).pos j)).le)
-  have := ι.pos j; have := i.ϱ.Ω.pos j
   simp only [card_prod, Fintype.card_fin, Nat.cast_mul]; field_simp
 theorem one_le_H {H : ℕ → ℝ} (h : Bud b H) (j) : 1 ≤ H j := (b.ge j).trans (GK.H_le h j).1
 theorem CurveBoxChainData.bm (c : Crv d.f d.δ) (t : Tendsto d.H b.U atTop) (n : ∀ j, d.H j ^ 2 ≤ d.n j) (s : PM (fun _ => 𝓞 K) Bool κ ι) (ϱ : Rdg W) (l : ϱ.Low d.H s) :

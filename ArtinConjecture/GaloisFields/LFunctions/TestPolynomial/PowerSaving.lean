@@ -20,8 +20,6 @@ theorem final_bound (r : ℕ) (s : ℝ) (hs : 1 ≤ s) (N : ℝ) (X Y : ℝ) (hX
     ← Real.rpow_mul hs0.le, ← Real.rpow_mul hs0.le]
   set A := (3 : ℝ) ^ O * s ^ (N * (r + 11 / 5) * O) with hAdef
   set B := (3 : ℝ) ^ M * s ^ ((N * (r + 6 / 5) - b) * M) with hBdef
-  have hA : 0 ≤ A := by positivity
-  have hB : 0 ≤ B := by positivity
   calc Cs * A * B * nr ≤ |Cs| * A * B * nr := by
         have h := le_abs_self Cs
         have : 0 ≤ A * B * nr := by positivity

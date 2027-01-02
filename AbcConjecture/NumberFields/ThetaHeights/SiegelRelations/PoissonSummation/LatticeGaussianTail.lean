@@ -19,7 +19,6 @@ private lemma summable_onePlusAbs_pow_mul_exp_neg_sq (d : ℕ) :
     rw [Int.cast_abs, e]
   refine Summable.of_nonneg_of_le (fun n => by positivity) (fun n => ?_)
     (((key 0).add (key d)).mul_left (2 ^ d))
-  have hx : 0 ≤ |(n : ℝ)| := abs_nonneg _
   have hbound : (1 + |(n : ℝ)|) ^ d ≤ 2 ^ d * (|(n : ℝ)| ^ 0 + |(n : ℝ)| ^ d) := by
     rcases le_total |(n : ℝ)| 1 with h | h
     · calc (1 + |(n : ℝ)|) ^ d ≤ 2 ^ d := by
@@ -93,9 +92,7 @@ public theorem latticeGaussianTail_holds : LatticeGaussianTail := by
   set W : (Fin g → ℤ) → ℝ := fun k =>
     (1 + ∑ i, |(k i : ℝ)|) ^ d * exp (-∑ i, (k i : ℝ) ^ 2) with hW
   have hWs : Summable W := summable_weight g d
-  have hW0 : ∀ k, 0 ≤ W k := fun k => by positivity
   refine ⟨exp 1 * ∑' k, W k, fun t A ht hA => ?_⟩
-  have hA0 : 0 ≤ A := by linarith
   set F : (Fin g → ℤ) → ℝ := fun k =>
     (A * (1 + ∑ i, |(k i : ℝ)|)) ^ d * exp (-t * ∑ i, (k i : ℝ) ^ 2) with hF
   have hF0 : ∀ k, 0 ≤ F k := fun k => by positivity
@@ -113,8 +110,7 @@ public theorem latticeGaussianTail_holds : LatticeGaussianTail := by
   have hG : ∀ k, (if k = 0 then 0 else F k) ≤ A ^ d * exp (-t) * exp 1 * W k := by
     intro k
     split_ifs with hk
-    · have := hW0 k
-      positivity
+    · positivity
     · have h1 := one_le_sum_sq_of_ne_zero hk
       simp only [hF, hW, mul_pow]
       have he : exp (-t * ∑ i, (k i : ℝ) ^ 2) ≤

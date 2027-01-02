@@ -945,7 +945,6 @@ def chi {T : Fld} {y : Qb} (y0 : y ≠ 0) (hT : ∀ g ∈ CharactersWithLocalCon
   map_mul' g h := by
     have ne : -y ≠ y := fun e => y0 (self_eq_neg.1 e.symm)
     have c : ∀ (a b : G), (a * b) y = a (b y) := fun a b => rfl
-    have neg : ∀ (a : G), a y = y ∨ a y = -y → a (-y) = -(a y) := fun a _ => map_neg a y
     rcases hT g g.2 with a | a <;> rcases hT h h.2 with b | b <;>
       simp only [Subgroup.coe_mul, c, b, a, map_neg, neg_neg, ne, if_true, if_false, mul_one, one_mul, mul_neg, neg_mul,
         ↓reduceIte]
@@ -1307,7 +1306,6 @@ theorem twist_data {k Tf : Fld} [NumberField k] [NumberField Tf] (kT : k ≤ Tf)
   obtain ⟨C, A, B, hC⟩ := short_ex W
   let i : k →+* Tf := AutomorphicRepresentationsGL.incl kT
   let dT : Tf := ⟨y ^ 2, y2⟩
-  have iq : ∀ z : k, ((i z : Tf) : Qb) = (z : Qb) := fun _ => rfl
   let W' : WeierstrassCurve Tf := TotallyRealModularity.tw (i A) (i B) dT
   let a : Qb := (A : Qb)
   let b : Qb := (B : Qb)

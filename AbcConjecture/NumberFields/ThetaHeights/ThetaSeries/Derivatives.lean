@@ -150,7 +150,6 @@ theorem hasDerivAt_thetaMoment_line (s : Multiset (Fin g)) {τ : Matrix (Fin g) 
       (fun n => by positivity) fun n => ?_
     have hx := hc fun j => (n j : ℝ) + a j
     set x := ‖2 * Real.pi * I * ((fun j => (((n j : ℝ) + a j : ℝ) : ℂ)) ⬝ᵥ v)‖
-    have hx0 : 0 ≤ x := norm_nonneg _
     have hS : 0 ≤ Real.pi * δ / 2 * ∑ j, ((n j : ℝ) + a j) ^ 2 := by positivity
     have h1 : x * Real.exp ((‖t‖ + 1) * x) ≤ Real.exp (Real.pi * δ / 2 * ∑ j, ((n j : ℝ) + a j) ^ 2 +
         (‖t‖ + 1 + 1) * (2 * Real.pi * ‖v‖) * ∑ j, |(n j : ℝ) + a j|) := by
@@ -211,7 +210,6 @@ theorem hasDerivAt_thetaMoment_siegelDirection (s : Multiset (Fin g)) {τ : Matr
       Multiset.prod_nonneg fun x hx => by
         obtain ⟨j, -, rfl⟩ := Multiset.mem_map.1 hx
         exact abs_nonneg _
-    have hA : 0 ≤ |(n p.1.1 : ℝ) + a p.1.1| * |(n p.1.2 : ℝ) + a p.1.2| := by positivity
     calc _ = 2 * Real.pi * ((|(n p.1.1 : ℝ) + a p.1.1| * (|(n p.1.2 : ℝ) + a p.1.2| *
             (s.map fun j => |(n j : ℝ) + a j|).prod)) * ‖thetaTerm τ z fun j => (n j : ℝ) + a j‖ *
             Real.exp (δ / 4 * (2 * Real.pi * (|(n p.1.1 : ℝ) + a p.1.1| * |(n p.1.2 : ℝ) + a p.1.2|)))) := by

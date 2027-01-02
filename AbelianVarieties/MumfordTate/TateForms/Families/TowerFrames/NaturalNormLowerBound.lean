@@ -62,7 +62,6 @@ theorem norm_coeff_mul_C_mul_X_sub_C_le {F : Type} [NormedField F] (q : F[X]) (B
       ‖a'‖ * ‖(q * X).coeff n‖ + ‖a'‖ * ‖b'‖ * ‖q.coeff n‖ := by
     refine (norm_sub_le _ _).trans (le_of_eq ?_)
     rw [norm_mul, norm_mul, norm_mul]
-  have e4 : a * B + a * b * B = B * (a * (1 + b)) := by ring
   linarith
 
 theorem norm_coeff_prod_C_mul_X_sub_C_le {F : Type} [NormedField F] (a b : ℕ → F) (A Bd : ℝ) (s : Finset ℕ) :
@@ -159,7 +158,6 @@ theorem ncard_small_polynomial_values_lt {F : Type} [NormedField F] (hF : NatLow
           rw [hMdef]
           exact pow_le_pow_right₀ (by linarith [(Nat.cast_nonneg T : (0 : ℝ) ≤ T)]) (by omega)
       _ = c := by
-          have : (d * (T + 1) ^ (2 * d) : ℝ) ≠ 0 := hD.ne'
           field_simp
   linarith
 
@@ -222,7 +220,6 @@ theorem unitLow {F : Type} [NormedField F] (hF : NatLow F) {N : ℕ} (hN : N ≠
   have h3 : (1 : ℝ) ≤ (N : ℝ) ^ 3 * ‖1 - η‖ := by
     have := mul_le_mul_of_nonneg_left (hlow.trans hbound) hNpos.le
     rw [mul_inv_cancel₀ hNpos.ne'] at this
-    have e : (N : ℝ) * ((N : ℝ) * ((N : ℝ) * ‖1 - η‖)) = (N : ℝ) ^ 3 * ‖1 - η‖ := by ring
     linarith
   have hN3 : (0 : ℝ) < (N : ℝ) ^ 3 := by positivity
   calc ((N : ℝ) ^ 3)⁻¹ = ((N : ℝ) ^ 3)⁻¹ * 1 := (mul_one _).symm

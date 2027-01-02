@@ -1232,7 +1232,6 @@ theorem rapid_mul {Q : ℂ → ℂ} {A ς : ℝ} (hA : 0 < A) (hς : 0 ≤ ς) (
     Rapid (fun s => (A : ℂ) ^ s * Q s) 0 ς := by
   intro N
   obtain ⟨KQ, hKQ⟩ := hR N
-  have k0 : 0 ≤ KQ := le_trans (by positivity) (hKQ 0 (by simp) (by simpa using hς))
   refine ⟨(1 + A ^ ς) * KQ, fun s h1 h2 => ?_⟩
   have hb : ‖(A : ℂ) ^ s‖ ≤ 1 + A ^ ς := by
     rw [Complex.norm_cpow_eq_rpow_re_of_pos hA]

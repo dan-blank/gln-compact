@@ -490,7 +490,7 @@ theorem row_mul {γ : GL (Fin n) A} (h : γ ∈ rowGrp n c A) (δ : GL (Fin n) A
   refine Finset.sum_congr rfl fun i _ => ?_
   split_ifs with h3
   · rfl
-  · rw [Rows.zero h (not_lt.1 h3) (by have := j.2; omega), mul_zero]
+  · rw [Rows.zero h (not_lt.1 h3) (by omega), mul_zero]
 theorem row_one (hbc : (c : ℕ) = b + 1) {γ : GL (Fin n) A} (h : γ ∈ rowGrp n c A) :
     row b c γ = row b c 1 ↔ γ ∈ rowGrp n b A := by
   refine ⟨fun e i j hi hj => ?_, fun e => funext fun i => ?_⟩
@@ -524,8 +524,7 @@ theorem row_surj {F : Type} [Field F] (hbc : (c : ℕ) = b + 1) {ξ : IndexBelow
     exact mul_ne_zero (by rcases Int.units_eq_one_or (Equiv.Perm.sign (Equiv.swap i.1 b)) with h | h <;> simp [h])
       (by simp only [x, dif_pos i.2]; exact hi)
   refine ⟨GeneralLinearGroup.mkOfDetNeZero M d, fun p q hp hq => ?_, funext fun j => ?_⟩
-  · have := i.2
-    have h1 : p ≠ i.1 := fun e => by rw [e] at hp; omega
+  · have h1 : p ≠ i.1 := fun e => by rw [e] at hp; omega
     have h2 : p ≠ b := fun e => by rw [e] at hp; omega
     show M p q = _
     simp [M, Equiv.swap_apply_of_ne_of_ne h1 h2, updateRow_ne h1, one_apply, eq_comm]

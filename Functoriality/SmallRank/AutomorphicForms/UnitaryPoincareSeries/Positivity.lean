@@ -776,9 +776,6 @@ theorem avg_step (hPl : PlaceDecomposition ψ n) {wv : ℝ → ∀ v : V E, Loca
   have := m.q.1
   haveI hνR : m.ν.IsMulRightInvariant := (hM.2.2.2.2 (unitaryDatumG E n).wt (unitaryDatumG E n).neg (fun i j h => h)).2 m.ν m.q.1
   haveI : m.ν.IsInvInvariant := haar_inv_of_right m.ν
-  have Wc : Continuous (Wφ ψ m φ) := UnitaryConverseTheorem.UnipotentIntegralDecay.AdelicUnitaryBasics.W_cont φc hCφ
-  have WN : ∀ u ∈ OddUnitaryBorelRadical n (AdeleRingProduct E), ∀ g, Wφ ψ m φ (u * g) = (ψ.χ (UnitaryLift.whittakerArgument u))⁻¹ * Wφ ψ m φ g :=
-    fun u hu g => UnitaryConverseTheorem.UnipotentIntegralDecay.AdelicUnitaryBasics.W_left φΓ hu g
   have wφi : IntegrableOn (fun g => t.wI wv h g * φ g) DN m.μ := by
     refine ⟨(wIc.mul φc).aestronglyMeasurable, ?_⟩
     rw [hasFiniteIntegral_iff_enorm]

@@ -99,7 +99,6 @@ theorem solution
     rcases (Nat.dvd_prime hNp).1 hdvd with h1 | h1
     · exact (CharP.ringChar_ne_one (R := k)) h1
     · omega
-  have hN0 : 0 < N := hNp.pos
   obtain ⟨e₁⟩ := AlgebraicGeometry.Polarisation.nonempty_pullback_schemeNsmul_iso_tensorPow_sq_of_isSymmetric_monoidalV2 k f L hc hA 𝓜 h𝓜 hsym N
   obtain ⟨e₀⟩ := AlgebraicGeometry.Scheme.Modules.nonempty_pullback_tensorPow_iso_monoidalV2 (L.schemeNsmul N) 𝓜 n
 

@@ -52,7 +52,6 @@ theorem conj (N : ℕ) (hN : 0 < N) (hlN : ¬ l ∣ N) (θ : ℂ_[l]) (hθ : θ 
     exact (mul_eq_zero.mp e).resolve_left hne
   have hθn : ‖θ‖ = 1 := FrobeniusLiftReduction.norm_root hN hθ
   set tθ : ClosedUnitBallSubring₁₄ l := ⟨θ, hθn.le⟩
-  have htl : ‖θ ^ l‖ ≤ 1 := by rw [norm_pow, hθn, one_pow]
   letI : Algebra (ZMod l) (PadicComplexUnitBall₃.UnitBallResidueField l) := (ZMod.castHom (dvd_refl l) (PadicComplexUnitBall₃.UnitBallResidueField l)).toAlgebra
   set c := Ideal.Quotient.mk (OpenUnitBallIdeal₅ l) tθ
   have hc0 : c ≠ 0 := by

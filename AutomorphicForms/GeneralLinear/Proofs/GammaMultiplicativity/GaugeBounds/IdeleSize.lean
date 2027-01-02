@@ -45,9 +45,7 @@ def sz (v : Pl k) (a : (Ad k)ˣ) : ℝ := max 1 (max ‖pv v a.val‖ ‖pv v (a
 
 theorem sz_ae (hb : AdeleComponentProperties k) (a : (Ad k)ˣ) : ∀ᶠ v in cofinite, sz v a = 1 := by
   filter_upwards [unit_ae hb a] with v h
-  have h2 := norm_mul_inv a v
-  rw [h, one_mul] at h2
-  simp [sz, h, h2]
+  simp [sz, h]
 
 theorem one_le_sz (v : Pl k) (a : (Ad k)ˣ) : 1 ≤ sz v a := le_max_left _ _
 

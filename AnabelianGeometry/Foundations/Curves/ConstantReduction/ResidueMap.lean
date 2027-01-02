@@ -102,7 +102,6 @@ theorem isUnit_iff_gaussResidueHom_ne_zero (f : GaussValuationSubringOfReduction
       intro h0; apply h
       rw [show f = 0 from Subtype.ext h0, map_zero]
     have hinv : (f : F)⁻¹ ∈ GaussValuationSubringOfReduction hO hP := ⟨n, x, hx, by
-      have hx0 : (x : F) ≠ 0 := fun h0 => hx (by rw [show x = 0 from Subtype.ext h0, map_zero])
       rw [← he]; field_simp⟩
     exact isUnit_iff_exists_inv.2 ⟨⟨_, hinv⟩, Subtype.ext (mul_inv_cancel₀ hf0)⟩
 

@@ -9,8 +9,7 @@ def lamN {n : ℕ} (μ : Dom n) (i : Fin n) : ℕ := (μ.1 i + (n - 1 - i)).toNa
 theorem shiftedWeight_cast {n : ℕ} (μ : Dom n) (i : Fin n) : (lamN μ i : ℤ) = μ.1 i + (n - 1 - i) :=
   Int.toNat_of_nonneg (by have := μ.nonneg i; have := i.2; omega)
 theorem strictAnti_shiftedWeight {n : ℕ} (μ : Dom n) : StrictAnti (lamN μ) := fun i j h => by
-  have := shiftedWeight_cast μ i; have := shiftedWeight_cast μ j; have := μ.2.1 h.le; have : (i : ℕ) < j := h
-  omega
+  have := shiftedWeight_cast μ i; have := shiftedWeight_cast μ j; have := μ.2.1 h.le; omega
 def eD {n : ℕ} (p : Dom n × Equiv.Perm (Fin n)) : Fin n → ℕ := fun k => lamN p.1 (p.2 k)
 theorem eD_injective {n : ℕ} : Function.Injective (eD (n := n)) := by
   rintro ⟨μ, σ⟩ ⟨ν, τ⟩ h

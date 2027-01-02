@@ -239,7 +239,7 @@ theorem exists_local (H : LadderSegmentFamilies 𝔜 I) (hV : IsLocal V (ordinar
       have := glue_step H hV m0 hm hvert hβ C h1 h2 IH
       rwa [hc, zero_add] at this
     · have hbN : 2 * D.b + 1 ≤ b := by
-        have hb0 : 0 < b := by have := hs.le; omega
+        have hb0 : 0 < b := by omega
         exact Nat.le_of_dvd hb0 hs.block
       let C : Cut n := ⟨n - (2 * D.b + 1), 2 * D.b, false, by omega⟩
       have hc : C.c = 2 * D.b + 1 := rfl

@@ -93,7 +93,6 @@ theorem near_wfib_pow_torus_inv_smul (D : ℕ) (t : (Kb p)ˣ) :
   · rw [map_one, inv_one, map_one, one_smul, Units.val_one, one_pow, fix]
     exact Near.refl y (by positivity)
   have hΛ : (p : ℝ≥0) ^ D ≠ 0 := by positivity
-  have pos : (0 : ℝ) < p ^ D := by positivity
   have up : ∀ a : ℝ, a * p ^ D / ((p : ℝ≥0) ^ D : ℝ≥0) = a := fun a => by push_cast; field_simp
   have down : ∀ a : ℝ, a - 3 / (p : ℝ) ^ D ≤ (a * p ^ D - 2) / ((p : ℝ≥0) ^ D : ℝ≥0) := fun a => by
     rw [sub_div, up]

@@ -157,7 +157,7 @@ theorem block_lower_right_structure (Y : Matrix (Fin t ⊕ Fin r) (Fin t ⊕ Fin
   · rw [hY', splitUnipotentSection_apply_of_gt]; rw [val_threeBlockEquiv_inr_inl, val_threeBlockEquiv_inr_inr]; omega
   · have ht : (Y.submatrix Sum.inr Sum.inr).BlockTriangular id := fun i j (hij : j < i) => by
       simp only [submatrix_apply]
-      rw [hY', splitUnipotentSection_apply_of_gt]; rw [val_threeBlockEquiv_inr_inr, val_threeBlockEquiv_inr_inr]; have : j.val < i.val := hij; omega
+      rw [hY', splitUnipotentSection_apply_of_gt]; rw [val_threeBlockEquiv_inr_inr, val_threeBlockEquiv_inr_inr]; omega
     rw [det_of_isUpperTriangular ht]
     exact Finset.prod_eq_one fun i _ => by simp only [submatrix_apply]; rw [hY', splitUnipotentSection_apply_self]
   · rw [hY']
@@ -201,7 +201,7 @@ theorem sX_apply_inl_inr (i : Fin r) (j : Fin t ⊕ Fin r) :
 
 theorem sX_apply_inr_inr (i j : Fin t ⊕ Fin r) :
     Q.sX n r (Q.eRS n r) (eq3 h (Sum.inr i)) (eq3 h (Sum.inr j)) = if i = j then 1 else 0 := by
-  have := E_lt h i; have := E_lt h j
+  have := E_lt h j
   have e : eq3 h (Sum.inr i) = eq3 h (Sum.inr j) ↔ i = j := by simp
   simp only [QS.sX, Matrix.of_apply]
   by_cases hij : i = j

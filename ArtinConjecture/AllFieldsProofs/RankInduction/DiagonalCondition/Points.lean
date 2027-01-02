@@ -39,7 +39,6 @@ theorem sh_inj (hn : Odd n) (c : ℕ) (hc : c ≤ n / 2 + 1) {i k : Fin (n / 2 +
 theorem wgt_rep_eq_some (hV : 𝔠.Valid n) {v : WildPrime F} {i : Fin (n + 1)} {h : ℤ} (e : 𝔠.wt v i = some h) : representativeWeight 𝔠 n v (rep 𝔠 v i) = some h := by
   by_cases c : v ∈ 𝔠.tie ∧ n / 2 < i.1
   · obtain ⟨⟨m, hm⟩, -, one⟩ := hV.tie v c.1
-    have := i.2
     have q : n / 2 + 1 + (i.1 - (n / 2 + 1)) = i.1 := by omega
     rcases one (i.1 - (n / 2 + 1)) (by omega) with z | z
     · simp [rep, c, representativeWeight, z, q, e]

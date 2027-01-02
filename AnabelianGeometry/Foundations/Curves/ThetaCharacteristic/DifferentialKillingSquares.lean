@@ -93,7 +93,6 @@ theorem exists_smul_weilDifferential_sq_eq_zero [IsAlgClosed k] [CharP k 2] [Per
       simpa [φ, cartierDualFunctional_apply] using h
     exact (map_eq_zero_iff _ PerfectSqrtCharTwo.injective).1 h'
   have hle := finrank_le_of_semilinear_ker_eq_zero φ hs hi
-  have : (Module.finrank k (LSp B0) : ℤ) ≤ Module.finrank k (WeilDifferentialsOfDivisor (-P)) := by exact_mod_cast hle
   linarith
 
 end PadicSections.G

@@ -49,7 +49,6 @@ theorem piece_pos {θ η u : ℝ} {p : ℕ} {d : Λ} (hθ : 0 < θ) (hη : 0 < �
 theorem BoundOn.upperLE (h : V.BoundOn F q C ε cost) (m : MeasurableSet C) (nhds : C ∈ 𝓝 g) :
     UpperLE (V.pieces F q g) (fun x => cost x.1 x.depth / size x.depth) ε := by
   intro c lt
-  have gap := sub_pos.2 lt
   rw [eventually_pieces]
   filter_upwards [nhdsWithin_le_nhds (eventually_closedBall_subset nhds)] with ρ sub η pos
   filter_upwards [h ((c - ε) * η) (by positivity)] with i h

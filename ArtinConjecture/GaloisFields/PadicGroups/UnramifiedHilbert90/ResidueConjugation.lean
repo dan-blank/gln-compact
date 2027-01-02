@@ -102,7 +102,6 @@ theorem exists_theta : ∃ θ : Q.x.K, ‖θ‖ ≤ 1 ∧ ‖θ - Q.σ θ‖ = 1
   have hcv' : (Rv.card : ℝ) = (Ideal.absNorm Q.v.asIdeal : ℝ) := by rw [hcv]; rfl
   have hle' : (Rw.card : ℝ) ≤ Rv.card := by exact_mod_cast hle
   rw [hcw', hcv'] at hle'
-  have h2' : (2 : ℝ) ≤ (Ideal.absNorm Q.v.asIdeal : ℝ) := h2
   nlinarith
 
 end ArtinGaloisProofs.IntegralLangHilbertNinety

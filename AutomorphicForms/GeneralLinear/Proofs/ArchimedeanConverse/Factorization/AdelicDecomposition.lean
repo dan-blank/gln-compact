@@ -28,7 +28,7 @@ theorem loc (hm : St_mat) {R : Type} [CommRing R] {x : GL (Fin (m + 1)) R} (h : 
   set z : Rˣ := ⟨_, _, zl h, (mul_comm _ _).trans (zl h)⟩ with hz
   have hq : IsUnipotentFromRow m ((blockScalarDiagonal (m + 1) z)⁻¹ * x) := by
     intro a b ha hb
-    have ea : a = Fin.last m := Fin.ext (by have := a.2; simp only [Fin.val_last]; omega)
+    have ea : a = Fin.last m := Fin.ext (by simp only [Fin.val_last]; omega)
     subst ea
     show ((diagonal fun a : Fin (m + 1) => if a.val < m + 1 then (z⁻¹ : Rˣ).val else 1) * x.val) (Fin.last m) b = _
     rw [Matrix.diagonal_mul, if_pos (by simp)]

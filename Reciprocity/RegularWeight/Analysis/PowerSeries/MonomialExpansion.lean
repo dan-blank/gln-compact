@@ -254,14 +254,13 @@ theorem Decay.rate {c' : ℕ} (hcc : c ≤ c') {o : ℤ} {f : MvPowerSeries ι A
   · rw [h0, pow_zero]; exact one_dvd _
   · refine h l r ?_
     have h1 : ((c' : ℤ) - c) * (1 - r) ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos (by have : (c : ℤ) ≤ c' := (by exact_mod_cast hcc); linarith)
-        (by have : (1 : ℤ) ≤ r := (by exact_mod_cast h0); linarith)
+      mul_nonpos_of_nonneg_of_nonpos (by linarith)
+        (by linarith)
     nlinarith
 
 theorem Decay.dvdAll {o : ℤ} {f : MvPowerSeries ι A} (h : Decay ϖ w c o f) {m : ℕ} (hm : o + c * m ≤ c - 1)
     (l : ι →₀ ℕ) : ϖ ^ m ∣ MvPowerSeries.coeff l f :=
-  h l m (by have : (0 : ℤ) ≤ weightedDegree w l := by positivity
-            linarith)
+  h l m (by linarith)
 
 theorem Decay.map {A' : Type} [CommRing A'] (φ : A →+* A') {o : ℤ} {f : MvPowerSeries ι A} (h : Decay ϖ w c o f) :
     Decay (φ ϖ) w c o (MvPowerSeries.map φ f) := fun l r hr => by
@@ -278,8 +277,6 @@ theorem Decay.isRes [Finite ι] (hw : ∀ i, 0 < w i) {o : ℤ} {f : MvPowerSeri
   rw [Ideal.span_singleton_pow]
   refine Ideal.mem_span_singleton.2 (h l k ?_)
   have := Int.self_le_toNat (o + c * k)
-  have h2 : ((o + c * k).toNat : ℤ) < weightedDegree w l := by exact_mod_cast hlt
-  have : (0 : ℤ) ≤ c := by positivity
   linarith
 end
 
@@ -728,14 +725,12 @@ theorem powOne [Finite (IsLocalRing.ResidueField O)] (hw : ∀ i, 0 < w i) (hc :
     · subst hl; rw [if_pos rfl, MvPowerSeries.coeff_zero_eq_constantCoeff_apply, sub_self]; exact dvd_zero _
     · rw [if_neg hl, sub_zero]
       have h1 : 1 ≤ weightedDegree w l := by
-        obtain ⟨i, hi⟩ := Finsupp.ne_iff.1 hl
         have := degLe hw l
         have : 0 < l.degree := by
           rcases Nat.eq_zero_or_pos l.degree with h | h
           · exact absurd ((Finsupp.degree_eq_zero_iff _).1 h) hl
           · exact h
         omega
-      have h2 : (1 : ℤ) ≤ weightedDegree w l := by exact_mod_cast h1
       have := hU.1 l 1 (by push_cast; linarith)
       simpa using this
   have hres : ϖ ∣ v0 ^ q - 1 := by

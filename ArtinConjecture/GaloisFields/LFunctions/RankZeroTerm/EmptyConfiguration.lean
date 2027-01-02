@@ -13,7 +13,6 @@ lemma one_add_abs_rpow_neg_two_le_two_mul_weight (t : ℝ) : (1 + |t|) ^ (-2 : �
   have h0 : 0 < 1 + |t| := by positivity
   rw [Real.rpow_neg h0.le, Real.rpow_two]
   have h1 : 1 + t ^ 2 ≤ 2 * (1 + |t|) ^ 2 := by nlinarith [sq_abs t, abs_nonneg t]
-  have hp : 0 < 1 + t ^ 2 := by positivity
   unfold w1
   calc ((1 + |t|) ^ 2)⁻¹ ≤ ((1 + t ^ 2) / 2)⁻¹ := inv_anti₀ (by positivity) (by linarith)
     _ = 2 * (1 + t ^ 2)⁻¹ := by field_simp

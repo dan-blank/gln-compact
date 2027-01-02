@@ -91,8 +91,6 @@ lemma norm_jointIntegrand_le {W κ : GL (Fin n) 𝕜 → ℂ} {γ : 𝕜 × (Fin
   have hY : 0 < Y := by positivity
   have hT : 0 < T := by positivity
   have hme : 0 ≤ me := Real.rpow_nonneg (by unfold md; positivity) e
-  have hmx : 0 ≤ mx := le_max_of_le_left (norm_nonneg _)
-  have hkk : 0 ≤ kk := norm_nonneg _
   have s1 : A ≤ |C| * b ^ M * mx ^ M * Y⁻¹ := by
     rw [← div_eq_mul_inv, le_div_iff₀ hY]
     calc A * Y ≤ C * (b * mx) ^ M := hB'

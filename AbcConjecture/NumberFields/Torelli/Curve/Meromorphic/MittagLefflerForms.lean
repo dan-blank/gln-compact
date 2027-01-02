@@ -178,10 +178,6 @@ private theorem mittagLefflerForm {S : Surf} {g : ℕ} {a : S.C → ℂ} (h : S.
   have hrn := LinearMap.finrank_range_add_finrank_ker Ψ
   have heq : LinearMap.range Ψ = LinearMap.ker φ := by
     refine Submodule.eq_of_le_of_finrank_le hrange ?_
-    have h1 : (Module.finrank ℂ (LinearMap.ker φ) : ℤ) + 1 = T.card * N := by exact_mod_cast hkerφ
-    have h2 : (Module.finrank ℂ (LinearMap.range Ψ) : ℤ) + Module.finrank ℂ (LinearMap.ker Ψ) =
-        Module.finrank ℂ (Φ.V.L (K + D)) := by exact_mod_cast hrn
-    have h3 : (Module.finrank ℂ (LinearMap.ker Ψ) : ℤ) ≤ g := by exact_mod_cast hker
     have h4 : (Module.finrank ℂ (LinearMap.ker φ) : ℤ) ≤ Module.finrank ℂ (LinearMap.range Ψ) := by
       linarith
     exact_mod_cast h4

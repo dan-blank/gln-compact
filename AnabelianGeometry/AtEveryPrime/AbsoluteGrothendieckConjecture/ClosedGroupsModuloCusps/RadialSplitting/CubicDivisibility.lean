@@ -40,7 +40,6 @@ theorem e1_cube_atEveryPrime (hS : Stab_Cut_atEveryPrime p) (H : IsCuspSplitting
     simp only [hu, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, map_neg, ← c3, ← c2]
     ring
   have hC := fun c => hol_C₂ (β := β) hc.zero c
-  have O := holomorphicSubring hc
   have uh : ∀ i, Hol β (u i) := fun i => by
     rw [eu]
     exact (holomorphicSubring hc).add_mem ((holomorphicSubring hc).add_mem (h3 i) ((holomorphicSubring hc).mul_mem (hC _) (h2 i)))

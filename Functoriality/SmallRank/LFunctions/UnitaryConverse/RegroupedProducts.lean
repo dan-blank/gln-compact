@@ -66,7 +66,6 @@ theorem exp_of_poly {f : ℂ → ℂ} (h : RankinSelbergTheory.Poly f) (a b : �
     ∃ C c : ℝ, ∀ s : ℂ, a ≤ s.re → s.re ≤ b → ‖f s‖ ≤ C * Real.exp (c * |s.im|) := by
   obtain ⟨C, N, hC⟩ := h a b
   refine ⟨|C|, N, fun s h1 h2 => (hC s h1 h2).trans ?_⟩
-  have h0 : (0 : ℝ) ≤ (1 + |s.im|) ^ N := by positivity
   have h3 : (1 + |s.im|) ^ N ≤ Real.exp (N * |s.im|) := by
     rw [mul_comm, Real.exp_mul, Real.rpow_natCast]
     exact pow_le_pow_left₀ (by positivity) (by linarith [Real.add_one_le_exp |s.im|]) _

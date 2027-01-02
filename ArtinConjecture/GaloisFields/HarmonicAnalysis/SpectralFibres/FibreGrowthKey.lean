@@ -85,11 +85,9 @@ theorem grow_one [IsTotallyComplex k] (Z : Fix k r) (Sg : Finset (RamanujanSelbe
   set Cp := max Cv 0 with hCp
   have hA₁0 : 0 ≤ A₁ := le_max_right _ _
   have hCm0 : 0 ≤ Cm := le_max_right _ _
-  have hBp0 : 0 ≤ Bp := le_max_right _ _
   have hCp0 : 0 ≤ Cp := le_max_right _ _
   set S : ℕ → Set (RamanujanSelberg.G k r) := fun j => Ω * {g | IsArchimedeanElement g ∧ htI g ≤ (2 : ℝ) ^ j} * Ω with hS
   set K0 : ℝ := Cm * ‖U‖ * M₀ * Cp with hK0
-  have hK00 : 0 ≤ K0 := by positivity
   set W : ℕ → ℝ := fun j => K0 * ((2 : ℝ) ^ j) ^ (A₁ + Bp) with hW
   have hW0 : ∀ j, 0 ≤ W j := fun j => by positivity
   set I : ℕ → (Dat k × ℂ) → ℝ≥0∞ := fun j p => ∫⁻ x in S j, ‖E p x‖ₑ ∂Z.μ with hI
@@ -166,7 +164,7 @@ theorem grow_one [IsTotallyComplex k] (Z : Fix k r) (Sg : Finset (RamanujanSelbe
   set Cf := (Fp p).toReal with hCf
   have hCf0 : 0 ≤ Cf := ENNReal.toReal_nonneg
   have hwpos : ∀ j, 0 < (1 / 2 : ℝ) ^ j / (1 + W j) := fun j => by
-    have := hW0 j; positivity
+    positivity
   have hIj : ∀ j, I j p ≠ ∞ ∧ (I j p).toReal ≤ Cf * ((1 + W j) * 2 ^ j) := by
     intro j
     have hle : I j p * w j ≤ Fp p := ENNReal.le_tsum (f := fun j => I j p * w j) j
@@ -203,7 +201,7 @@ theorem grow_one [IsTotallyComplex k] (Z : Fix k r) (Sg : Finset (RamanujanSelbe
         refine mul_le_mul_of_nonneg_left ?_ hCf0
         rw [Real.rpow_add_one (by positivity)]
         simp only [hW]
-        nlinarith [mul_le_mul_of_nonneg_left hX hK00]
+        nlinarith
     _ ≤ Cf * ((1 + K0) * (2 * htI g) ^ (A₁ + Bp + 1)) := by
         gcongr
     _ = Cf * (1 + K0) * (2 : ℝ) ^ (A₁ + Bp + 1) * htI g ^ (A₁ + Bp + 1) := by

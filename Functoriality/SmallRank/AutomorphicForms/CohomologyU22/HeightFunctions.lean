@@ -143,7 +143,6 @@ theorem u1 (h : Ok D) {W W' : SubspaceOfFourSpace E} (r : finrank E W = 2) (r' :
   by_contra ne
   have P := AntidiagonalForm.finrank_antidiagonalPerp_add_finrank (W ⊔ W')
   rw [perp_sup, q, q', fr4] at P
-  have s := sup_inf_fr W W'
   have d := h.dual (W ⊔ W')
   rw [perp_sup, q, q'] at d
   have c := h.sub W W'
@@ -394,14 +393,12 @@ theorem isD (a : AdelicUnitaryGroupTwoTwo E) (τ : UnitaryLift.EvenUnitaryIndex 
     rw [X_f, h]
     by_cases e : i = j
     · subst e; simp [eA]
-    · have : ix i ≠ ix j := fun q => e (ix.injective q)
-      simp [e]
+    · simp [e]
   · ext i j
     rw [X_w, h]
     by_cases e : i = j
     · subst e; simp [eC_eA_eq_exp₃]
-    · have : ix i ≠ ix j := fun q => e (ix.injective q)
-      simp [e]
+    · simp [e]
 end TorusDirectionDiagonal
 end LocallySymmetricDeRham
 end
@@ -1049,7 +1046,6 @@ theorem deg_st (h1 : DegreeInvariance) (x z : AdelicUnitaryGroupTwoTwo E) {U : S
   rw [← map_mul, mul_inv_cancel_right] at b
   rw [← map_mul] at a
   have k2 : (finrank E U : ℝ) ≤ 2 := by rw [hU]; exact_mod_cast hk
-  have k0 : (0 : ℝ) ≤ finrank E U := by positivity
   have e1 : (finrank E U : ℝ) * lip (UnitaryToAdelicGL4 z) ≤ 2 * lip (UnitaryToAdelicGL4 z) := mul_le_mul_of_nonneg_right k2 p
   have e2 : (finrank E U : ℝ) * lip (UnitaryToAdelicGL4 z⁻¹) ≤ 2 * lip (UnitaryToAdelicGL4 z⁻¹) := mul_le_mul_of_nonneg_right k2 q
   unfold DegreeChangeBound₂
@@ -1086,12 +1082,9 @@ theorem lipschitz_exists_abs_height_mul_sub_le (h1 : DegreeInvariance) (h2 : Deg
     |bH j (x * z) - bH j x| ≤ C * (1 + Real.log (UnitaryWhittaker.ht z.1) + Real.log (UnitaryWhittaker.ht z.1⁻¹)) := by
   refine ⟨12 * C0 E, fun j x z => ?_⟩
   have a := lipschitz_abs_Ft_mul_sub_le h1 h2 hd j x z
-  have L0 := degreeChangeBound_nonneg₂ h1 z
   have b := degreeChangeBound_le_log_height₂ z
-  have c := C0_pos (E := E)
   have d := one_div_two_mul_le_one₂ (E := E)
   have k := zero_lt_dC (E := E)
-  have l1 := log_ht (E := E) z.1
   have l2 := log_ht (E := E) z.1⁻¹
   unfold bH
   rw [← mul_sub, abs_mul, abs_of_pos (show 0 < 1 / (2 * (dC E : ℝ)) by positivity)]
@@ -1223,7 +1216,6 @@ theorem gw {p a : AdelicUnitaryGroupTwoTwo E} {τ : Fin 4 → ℝ} (h1 : DegreeI
       · rw [add_comm])
 theorem dv {d z B : ℝ} (d1 : 1 ≤ d) (B0 : 0 ≤ B) (h : d * z ≤ B) : z ≤ B := by
   by_contra c
-  have c' := not_le.1 c
   nlinarith
 theorem num {d T B c s r : ℝ} (d1 : 1 ≤ d) (B0 : 0 ≤ B) (c0 : 0 ≤ c) (k1 : r - s ≤ c) (k2 : -2 * r ≤ c)
     (A : -B + d * s ≤ d * T ∨ 2 * (-B + d * s) - (B + d * (s + r + 4 * c)) ≤ d * T)
@@ -1340,7 +1332,6 @@ theorem sieg (h1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) (hd : De
   have ly : Real.log (UnitaryWhittaker.ht (ω * a).1) ≤ Real.log R + (Real.log 5 + ‖t‖) := by
     have := Real.log_le_log (by linarith [UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht (ω * a).1]) hy
     rwa [Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by positivity), Real.log_exp] at this
-  have ly0 := log_ht (E := E) (ω * a).1
   have X : ∀ L : SubspaceOfFourSpace E, (finrank E L = 1 ∨ finrank E L = 2) → deg (UnitaryToAdelicGL4 (γ * (ω * a))) L ≤
       M + 2 * C0 E * (1 + (Real.log R + (Real.log 5 + ‖t‖))) := fun L hL => by
     rw [trans h1 hg]
@@ -1366,7 +1357,6 @@ theorem cpt (h1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) (hd : Deg
   obtain ⟨K, hK⟩ : ∃ K, K = 2 * (|T| + 4 * |c| + 3 * B) + 2 * |c| := ⟨_, rfl⟩
   have cn := abs_nonneg c
   have tn := abs_nonneg T
-  have K0 : 0 ≤ K := by rw [hK]; positivity
   obtain ⟨R3, hR3⟩ : ∃ R3, R3 = R * (1 + 4 * Real.exp K) * Rk := ⟨_, rfl⟩
   refine ⟨_, isCompact_height_le₂ R3, fun x hx => ?_⟩
   obtain ⟨γ, hγ, t, ω, hω, a, k, hk, e, ha, hc⟩ := hS x
@@ -1694,7 +1684,6 @@ theorem dec_core (hSg : UnitaryWhittaker.StSieg (UnitaryWhittaker.unitaryDatumH 
   refine Exists.elim hSg fun Ω k2 => Exists.elim k2 fun c k3 => ?_
   refine Exists.elim ((hDc (u.g.μ.map u.eH) hr).2.1 _ (fd_tr u) K2 k1.1) fun C2 k4 => Exists.elim k4 fun r k5 => ?_
   refine Exists.elim (k1.2 Ω c r 1 k3.1) fun C k6 => Exists.elim (hb.sieg Ω c k3.1) fun C' k7 => ?_
-  have p1 : 0 < max C' 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
   exact ⟨|C| * C2 * Real.exp 1, 1 / max C' 1, by positivity, fun φ hφ z => pt_bd u α k3.2 k5.1 k5.2 k6 k7 φ hφ z⟩
 theorem decA (hSg : UnitaryWhittaker.StSieg (UnitaryWhittaker.unitaryDatumH E 2)) (hDc : UnitaryWhittaker.StDec (UnitaryWhittaker.unitaryDatumH E 2))
     {b : Fin 2 → AdelicUnitaryGroupTwoTwo E → ℝ} (hb : StandardHeights (E := E) b) (C0 : Cusps u.S (latticeImage u.g) u.Kf 2) (hC0 : ∀ j x, C0.b j x = b j (hh u x)) :

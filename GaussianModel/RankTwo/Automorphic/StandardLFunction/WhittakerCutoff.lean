@@ -95,7 +95,6 @@ theorem exists_small (m : IsVector f S φ) {A : ℝ} (p : 0 ≤ A) : ∃ n, ∃ 
   obtain ⟨C, c, n, le⟩ := m.decay_arch (Set.toFinite {1, weylGL}).isCompact p
   refine ⟨2 * n, C * 2 ^ (2 * n), by positivity, fun y x => ?_⟩
   have u (x : mixedSpace F) : ‖(upperRightHom x).1‖ ≤ 2 * (1 + ‖x‖) := by
-    have : ‖(1 : mixedSpace F)‖ ≤ 1 := norm_le_iff_normAtPlace.2 (by simp)
     grw [norm_mat_le]; simp; linarith [norm_nonneg x]
   have : stretch (archGL (upperRightHom x)) ^ n ≤ 2 ^ (2 * n) * (1 + ‖x‖) ^ (2 * n) := by
     grw [stretch, map_inv, arch_archGL, ← AddChar.map_neg_eq_inv, u, u, norm_neg, ← sq, ← pow_mul, mul_pow]

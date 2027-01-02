@@ -102,7 +102,6 @@ theorem intInv : IntInv := by
   rw [abs_of_pos (ArtinGaloisProofs.z6quo.cc_pos g), Complex.ofReal_mul,
     Complex.mul_cpow_ofReal_nonneg hn.le hdp.le, Complex.cpow_neg, Complex.cpow_natCast, ArtinGaloisProofs.z6quo.cc,
     Complex.real_smul]
-  have hn' : ((((|Algebra.norm ℚ g.val.det| : ℚ) : ℝ)) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hn.ne'
   have hn2 : ((|((Algebra.norm ℚ g.val.det : ℚ) : ℝ)| : ℝ) : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.2 (abs_ne_zero.2 (Rat.cast_ne_zero.2 (Algebra.norm_ne_zero_iff.2 (ArtinGaloisProofs.z6quo.det_ne g))))
   push_cast

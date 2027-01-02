@@ -158,7 +158,6 @@ theorem I2 (w : G 𝕜 n) : ∫⁻ Y : AboveDiagonalIndex₃ n → 𝕜, hh (yc 
   exact I1 (unitriangularOf_unipotent _)
 theorem I3 (w : G 𝕜 n) : ∫⁻ Y : AboveDiagonalIndex₃ n → 𝕜, hh (yc (SymplecticTransfer.starGL (uG Y) * w)) = 1 := by
   have e (Y : AboveDiagonalIndex₃ n → 𝕜) : hh (yc (SymplecticTransfer.starGL (uG Y) * w)) = hh (cU (uG Y * SymplecticTransfer.starGL (uG (yc w)))) := by
-    have hv : SymplecticTransfer.UniT (uG Y * SymplecticTransfer.starGL (uG (yc w))) := (unitriangularOf_unipotent Y).mul (unitriangularOf_unipotent _).star
     rw [unipotentCoord_unitriangular_mul (unitriangularOf_unipotent Y).star, ← hh_th_eq_hh, involution_unitriangularCoord ((unitriangularOf_unipotent Y).star.mul (unitriangularOf_unipotent _))]
     rw [SymplecticTransfer.starGL_mul, SymplecticTransfer.starGL_starGL]
   simp only [e]

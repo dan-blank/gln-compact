@@ -382,7 +382,6 @@ lemma perPrime (p : ℕ) (hp : p.Prime) : ∃ ν, (∀ g, X.act g ν = ν) ∧ (
   rw [← hm] at hχm
   have hmain : N ^ (a * i) ∈ X.S P := by
     have e : N ^ (a * i) = ((N * (χ ^ i)⁻¹) ^ (a * i) * (χ ^ m) ^ (-b)) * χ := by
-      have e1 : (a * i) * i = 1 - b * m := by linear_combination hab
       have e2 : N ^ (a * i) = (N * (χ ^ i)⁻¹) ^ (a * i) * (χ ^ i) ^ (a * i) := by
         rw [← mul_zpow, inv_mul_cancel_right]
       rw [e2, mul_assoc]
@@ -1632,7 +1631,6 @@ theorem trans_aux (hB : Bas) (hG : CyclicQuotientStepsExist) (hF : Free) (hC : C
     (fun h hh => hIχ h (hle hh)) (fun h hh => hIχ' h (hle hh)) _ hb1 _ hb1'
   have hee : D.cl (subgroupIndicator₂ ⊥) * D.cl (subgroupIndicator₂ ⊥) = D.cl (subgroupIndicator₂ ⊥) := cl_indicator_mul_of_le D le_rfl
   have he : D.cl (subgroupIndicator₂ ⊥) * D.cl (subgroupIndicator₂ H₁) = D.cl (subgroupIndicator₂ ⊥) := cl_indicator_mul_of_le D bot_le
-  have h11 : D.cl (subgroupIndicator₂ H₁) * D.cl (subgroupIndicator₂ H₁) = D.cl (subgroupIndicator₂ H₁) := cl_indicator_mul_of_le D le_rfl
   have hzz := (D.chr H₁ z₁ hz₁.1 hz₁.2).2
   have hZ := D.supp H₁ z₁ hz₁.1
   have f2' : D.cl (subgroupIndicator₂ ⊥) * z₁ * χ' = χ := f2
@@ -1700,7 +1698,6 @@ theorem trans (hB : Bas) (hG : CyclicQuotientStepsExist) (hF : Free) (hC : Cyc) 
 theorem tors (hB : Bas) (hG : CyclicQuotientStepsExist) (hF : Free) (hC : Cyc) : Tors := by
   intro Γ _ _ A _ _ D H hs a ha b hb b' hb'
   have d9 := (hB Γ ⊥ A D).2.2.2.2.2.2.2.2 ⊥
-  have c9 := (hB Γ ⊥ A D).2.2.2.2.2.2.2.2 H
   have sa := D.supp ⊥ a ha
   have hI : D.Inv H (D.cl (subgroupIndicator₂ ⊥)) := fun h _ => TwistTransitivity.act_ind D (TwistTransitivity.conj_bot h)
   obtain ⟨z, hz, e1, e2⟩ := TwistTransitivity.trans_aux hB hG hF hC D _ H rfl hs a ha _ d9.1 _ d9.1 hI hI b

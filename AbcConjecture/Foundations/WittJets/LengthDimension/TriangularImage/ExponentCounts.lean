@@ -76,7 +76,6 @@ theorem count_low (dep : ι → ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ S : BlockAct
       V' ≤ volume.real (Spx (WittPolynomials.Var dep) S.P.N) ∧ (1 - C * S.P.ε) * volume.real (Spx (WittPolynomials.Var dep) S.P.N) ≤ V' := by
   obtain ⟨C, hC, lip⟩ := vol_lip (WittPolynomials.Var dep)
   set b : ℝ := ((Fintype.card (WittPolynomials.Var dep) : ℕ) : ℝ)
-  have hb0 : 0 ≤ b := Nat.cast_nonneg _
   refine ⟨C * (8 * b), by positivity, fun S => ?_⟩
   set s := 4 * b * S.P.Δ with hs
   have hN := S.N_pos

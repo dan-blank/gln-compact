@@ -18,8 +18,7 @@ theorem continuous_colour (o : IsOpen (U : Set GalQ)) (g) : Continuous (colour �
 
 theorem norm_mean_colour (o : IsOpen (U : Set GalQ)) (g) (σ : URep Z) :
     (‖σ.mean (colour γ U g ·)‖ ^ 2 : ℝ) = (∫ x, colour γ U g x ∂haar Z : ℝ) * ∫ x, colour γ U 1 x * σ.char x ∂haar Z := by
-  have := continuous_colour (γ := γ) o g; have := σ.continuous
-  have e : σ.mean (colour γ U g ·) = matrixIntegral₂ (haar Z) fun x => (colour γ U g x : ℂ) • σ.hom x := rfl
+  have := continuous_colour (γ := γ) o g; have e : σ.mean (colour γ U g ·) = matrixIntegral₂ (haar Z) fun x => (colour γ U g x : ℂ) • σ.hom x := rfl
   have e' : (σ.mean (colour γ U g ·))ᴴ = matrixIntegral₂ (haar Z) fun x => (colour γ U g x : ℂ) • σ.hom x.1⁻¹ := by
     ext; simp [URep.mean_apply, matrixIntegral_apply, ← integral_conj, URep.inv_apply]
   rw [← trace_star_mul, e', matrixIntegral_mul (integrable_entries (by fun_prop)), trace_matrixIntegral (integrable_entries (by fun_prop)), ← integral_complex_ofReal,

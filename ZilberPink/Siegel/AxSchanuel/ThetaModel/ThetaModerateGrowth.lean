@@ -45,7 +45,6 @@ private lemma summable_one_div_one_add_sq_sub (a : ℝ) :
 
 private lemma exp_neg_pi_mul_sq_div_mul_le (t X : ℝ) (hX : 1 ≤ X) :
     Real.exp (-(Real.pi * t ^ 2 / X)) * (1 + t ^ 2) ^ 2 ≤ 2 * X ^ 2 := by
-  have hX0 : 0 < X := by linarith
   set w := t ^ 2 / X with hw
   have hw0 : 0 ≤ w := by positivity
   have hπ : w ≤ Real.pi * t ^ 2 / X := by
@@ -76,7 +75,6 @@ private lemma abs_mul_exp_neg_pi_mul_sq_div_le (t X : ℝ) (hX : 1 ≤ X) :
     |t| * Real.exp (-(Real.pi * t ^ 2 / X)) ≤ 2 * X ^ 2 * (1 / (1 + t ^ 2)) := by
   have h := exp_neg_pi_mul_sq_div_mul_le t X hX
   have h1 : |t| ≤ 1 + t ^ 2 := by nlinarith [sq_abs t, abs_nonneg t]
-  have he := Real.exp_pos (-(Real.pi * t ^ 2 / X))
   rw [mul_one_div, le_div_iff₀ (by positivity)]
   calc |t| * Real.exp (-(Real.pi * t ^ 2 / X)) * (1 + t ^ 2)
       ≤ (1 + t ^ 2) * Real.exp (-(Real.pi * t ^ 2 / X)) * (1 + t ^ 2) := by gcongr

@@ -60,10 +60,6 @@ theorem eq_zero_of_sum_exp_mul_eq_zero (hL : extendsPadicNorm CC p) {r : Fin (m 
     intro a ha b hb i h
     have h1 : expConvergenceRadius p < l * r i * ‖y a i - y b i‖ := by
       refine hl a ha b hb i ?_
-      have h2 : 0 < r i * ‖y a i - y b i‖ := by
-        by_contra h3
-        rw [mul_assoc] at h
-        nlinarith
       rw [mul_assoc] at h
       nlinarith
     by_contra h2

@@ -67,7 +67,6 @@ theorem ArtinAllFieldsProofs.Z.X.headFormValue_holds : ArtinAllFieldsProofs.Z.X.
     · simp [pr1, hβ0 a]
     · intro γ hγ s
       have hγU := mem_of_gen hu hγ
-      have hm := (hsplit p ι E ιE hstd K S hS U hU a (hA1 a ha) χ k hcont hcrit)
       have hi := (hinv p ι E ιE hstd K S hS U hU a (hA1 a ha) χ k hcont hcrit).2 γ hγU
       have := hβinv a 1 (gl1 γ) (fun w => by simpa using component_one_mem_integralGLOne U hU w)
         (fun w => by simpa using hU.2 _ hγU w) (pr1 s) (α a)

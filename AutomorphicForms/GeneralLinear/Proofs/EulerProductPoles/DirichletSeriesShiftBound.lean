@@ -90,7 +90,6 @@ theorem key {ι κ : Type} (Q : ι → ℝ) (hQ : ∀ p, 1 < Q p) (hP : GeneralL
     push_cast
     ring
   have hre : (r : ℝ) = -(K : ℝ) := by exact_mod_cast hr2
-  have : (0 : ℝ) ≤ r := r.2
   have hK2 : (1 : ℝ) ≤ K := by exact_mod_cast hK1
   linarith
 

@@ -309,7 +309,6 @@ theorem sum_small {m G i : ℕ} (hG : 0 < G) (w : Fin m → ℕ)
         have h2 := hf k
         rw [e, hj] at h2
         have := hGi h2
-        have := k.2
         omega
       have hfi : Function.Injective f := fun a b h => by
         have := hf a; rw [h, hf b] at this; exact Fin.ext (hGi this).symm

@@ -106,7 +106,6 @@ theorem exists_kappa {E : Type} [Field E] [IsAlgClosed E] {K : Type} [NormedFiel
   have he := Finset.mul_prod_erase T (fun t => ‖j κ - j (a t)‖) ht
   have hq : ∏ x ∈ T.erase t, ‖j κ - j (a x)‖ ≤ 1 :=
     Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun x hx => hf1 x (Finset.mem_of_mem_erase hx))
-  have hq0 : 0 ≤ ∏ x ∈ T.erase t, ‖j κ - j (a x)‖ := Finset.prod_nonneg (fun _ _ => norm_nonneg _)
   have : ∏ t ∈ T, ‖j κ - j (a t)‖ < 1 := by
     rw [← he]
     calc ‖j κ - j (a t)‖ * ∏ x ∈ T.erase t, ‖j κ - j (a x)‖ ≤ ‖j κ - j (a t)‖ * 1 :=

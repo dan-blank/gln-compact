@@ -107,8 +107,7 @@ theorem kos_of [NeZero n] {S : Set (Pl K)} {δ : Fin (n + 1) → (Af K)ˣ →* R
     have hj : j = i + ((deg K * n : ℕ) + J.card) := by omega
     rw [hE, val_phi hδ le cl e' hk V J hj x, hBf]
     exact core i j hj _
-  · have hend := FrameConstruction.hom_end modp.ok false
-    have hcapE : ∀ a : Fin r, IsHom (-(1 : ℤ)) (cB (some a.succ)) := fun a => by
+  · have hcapE : ∀ a : Fin r, IsHom (-(1 : ℤ)) (cB (some a.succ)) := fun a => by
       simpa [ArtinAllFields.CyclicPatchedModules.capDeg] using modp.hom_edgeCap hcB (some a.succ)
     have hcap₁H : ∀ a : Fin r, IsHom (-(1 : ℤ)) (cap₁ a) := fun a => by
       simpa using (RankOneChains.isRed X (modp.quo a.succ).src.1 fun x => ((modp.quo a.succ).chr x).symm).isHom_of_isIteratedBockstein cyc (hcap₁ a)

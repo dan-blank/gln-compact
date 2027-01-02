@@ -134,7 +134,6 @@ theorem exists_limitBundleFiltration_ht_le (exact : 𝒞.HasFullContact 2⁻¹) 
       (∀ (o : S.Cone) b, (∀ s : 𝓞 F, b ≤ ⟪𝒞.fibre s, o⟫) → b - κ * S.ht o ≤ ⟪ζ, .const o⟫) ∧
       ζ.MeetsConditions (𝒞.IsInfoCondition h 𝒱 τ) (𝒞.degree + 1 / S.V ^ 6) := by
   let N := S.V ^ 7
-  have N_eq : N = (S.V : ℝ) ^ 7 := Nat.cast_pow ..
   have m_le : ((N ^ 3 : ℕ) + 8 : ℝ) ≤ 2 * S.V ^ 21 := by
     push_cast [N]
     exact S.scales.le_monomial

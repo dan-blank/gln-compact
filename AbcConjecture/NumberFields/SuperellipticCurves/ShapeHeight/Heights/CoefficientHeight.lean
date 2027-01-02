@@ -25,7 +25,6 @@ theorem abv_coeff_prod_le (v : AbsoluteValue K ℝ) {c : ℝ} (hc : 1 ≤ c)
     set B := c ^ M * ∏ j : Fin M, max (v (e j.castSucc)) 1
     have hB : ∀ k, v (p.coeff k) ≤ B := ih (fun j => e j.castSucc)
     have hB0 : 0 ≤ B := by
-      have : 0 ≤ c := by linarith
       positivity
     have ha : 1 ≤ max (v a) 1 := le_max_right _ _
     have hshift : v ((p * X).coeff i) ≤ B := by

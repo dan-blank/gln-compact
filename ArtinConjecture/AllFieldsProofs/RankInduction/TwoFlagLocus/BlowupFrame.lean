@@ -16,7 +16,7 @@ theorem shiftE_apply (i l : Fin (k + k + 1 + 1)) : shiftE (R := R) k i l = if l.
 theorem shiftE_tri : shiftE (R := R) k ∈ tri (k + k + 1) R true := by
   intro i l h
   simp only [Out, if_true] at h
-  rw [shiftE_apply, if_neg (by have := Fin.lt_def.1 h; omega)]
+  rw [shiftE_apply, if_neg (by omega)]
 
 theorem shiftE_diag (i : Fin (k + k + 1 + 1)) : shiftE (R := R) k i i = 0 := by
   rw [shiftE_apply, if_neg (by omega)]
@@ -27,13 +27,13 @@ theorem shiftE_sq : shiftE (R := R) k * shiftE k = 0 := by
   refine Finset.sum_eq_zero fun m _ => ?_
   rw [shiftE_apply, shiftE_apply]
   split_ifs with a b
-  · exfalso; have := l.2; omega
+  · exfalso; omega
   all_goals simp
 
 theorem shiftEt_tri : (shiftE (R := R) k).transpose ∈ tri (k + k + 1) R false := by
   intro i l h
   simp only [Out, Bool.false_eq_true, if_false] at h
-  rw [Matrix.transpose_apply, shiftE_apply, if_neg (by have := Fin.lt_def.1 h; omega)]
+  rw [Matrix.transpose_apply, shiftE_apply, if_neg (by omega)]
 
 end Shift
 

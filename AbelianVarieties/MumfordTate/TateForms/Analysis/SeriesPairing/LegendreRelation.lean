@@ -81,7 +81,6 @@ theorem fin_castAdd_ne_natAdd₂ (r s : Fin g) : Fin.castAdd g r ≠ Fin.natAdd 
   intro e
   have := congrArg Fin.val e
   simp only [Fin.coe_castAdd, Fin.coe_natAdd] at this
-  have := r.isLt
   omega
 
 theorem J_mul_J_eq_neg_one : J * J = -1 := by

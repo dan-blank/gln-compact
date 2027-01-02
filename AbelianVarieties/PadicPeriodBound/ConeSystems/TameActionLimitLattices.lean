@@ -14,8 +14,6 @@ theorem to_tr (l : Cmp ι κ) {f c} (h : (sc fit ι).NormalizedTendsto f c) : (s
   have := Tendsto.mul h l.symm
   rw [mul_one] at this
   refine this.congr fun j => ?_
-  have := cpos ι j
-  have : (0 : ℝ) < card (S.P j) := Nat.cast_pos.2 card_pos
   simp only [card_prod]; push_cast; field_simp
 abbrev ambientElement (fit : S.Fit) (l : Cmp ι κ) : (sc fit ι).Amb :=
   { k := fun j => κ.ι j × S.P j × Bool, bdd := ⟨2, l.le.mono fun j a => by

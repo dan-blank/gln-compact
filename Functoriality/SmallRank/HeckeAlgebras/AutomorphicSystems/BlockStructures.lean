@@ -20,7 +20,6 @@ theorem exists_blocks {s a : ℕ} (n : Fin s → ℕ) (hpos : ∀ j, 0 < n j) (h
       c.monotone_sizeUpTo (Nat.succ_le_of_lt (Fin.lt_def.1 h1))
     have h3 := c.sizeUpTo_index_le i
     have h4 : (i' : ℕ) < c.sizeUpTo ((c.index i' : ℕ) + 1) := by simpa using c.lt_sizeUpTo_index_succ i'
-    have h5 : (i : ℕ) ≤ i' := h
     omega
   have exists_place_above₆ : ∀ j : Fin c.length, (Finset.univ.filter fun i => c.index i = j).card = c.blocksFun j := fun j => by
     have : (Finset.univ.filter fun i => c.index i = j) = Finset.univ.map (c.embedding j).toEmbedding := by

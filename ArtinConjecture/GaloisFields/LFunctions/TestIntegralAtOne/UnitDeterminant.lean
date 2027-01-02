@@ -120,7 +120,7 @@ theorem gauge (D : LocalCorrespondence.Ms x) {W : x.G (m + 1) → ℂ} (hW : Goo
     refine UU_of_UT_val fun r s hrs => ?_
     show (1 + Matrix.single i j (-c0) : Matrix (Fin m) (Fin m) x.K) r s = _
     rw [Matrix.add_apply, Matrix.single_apply_of_ne _ _ _ _ _ (fun h => by
-      obtain ⟨rfl, rfl⟩ := h; have : j.val ≤ i.val := hrs; omega), add_zero]
+      obtain ⟨rfl, rfl⟩ := h; omega), add_zero]
   have hsu : su u'.val = -c0 := by
     unfold su
     rw [Finset.sum_eq_single i, Finset.sum_eq_single j]
@@ -167,7 +167,6 @@ theorem neg_mul_le_sum_modulus_exponent {c : ℕ} {a : Fin m → ℤ} (h : ∀ i
     rw [Fin.revPerm_apply, hr]; ring
   have hb : ∀ i : Fin m, -((m * m * c : ℕ) : ℤ) ≤ ((m : ℤ) - 1 - 2 * i) * (a i - a i.rev) := fun i => by
     have hi := i.isLt
-    have hc : (0 : ℤ) ≤ c := by positivity
     rcases le_total i.val i.rev.val with hle | hle
     · have := hd (i.rev.val - i.val) i i.rev (by omega)
       rw [Nat.cast_mul, Nat.cast_sub hle, hr] at this

@@ -272,7 +272,6 @@ theorem f3_main (hS0a : S0a) (hS0b : S0b) (hS0c : S0c) (hS0d : S0d) (hS2 : S2) (
     obtain ⟨c₀, hc₀⟩ := heig (w₁ - y) hw₀
     haveI : FiniteDimensional L (EgS L (Submodule.span L (T.Sec L (e ^ 2 * l ^ (2 * m)) ((e ^ 2 * l ^ (2 * m)) • β))) (fun x => trL L (e ^ 2 * l ^ (2 * m)) (lift x)) (((W.addSubgroupOf (T.TorsionPreimageSubgroup (l ^ (2 * m)))).map
       (QuotientAddGroup.mk' (T.Λ.addSubgroupOf (T.TorsionPreimageSubgroup (l ^ (2 * m)))))).map φ) α) := Submodule.finiteDimensional_of_le (fun u hu => hu.1)
-    have h0Λ : y - y ∈ T.Λ := by rw [sub_self]; exact T.Λ.zero_mem
     have hbst : ∀ u ∈ (EgS L (Submodule.span L (T.Sec L (e ^ 2 * l ^ (2 * m)) ((e ^ 2 * l ^ (2 * m)) • β))) (fun x => trL L (e ^ 2 * l ^ (2 * m)) (lift x)) (((W.addSubgroupOf (T.TorsionPreimageSubgroup (l ^ (2 * m)))).map
       (QuotientAddGroup.mk' (T.Λ.addSubgroupOf (T.TorsionPreimageSubgroup (l ^ (2 * m)))))).map φ) α), trL L (e ^ 2 * l ^ (2 * m)) (b₂ + y) u ∈ (EgS L (Submodule.span L (T.Sec L (e ^ 2 * l ^ (2 * m)) ((e ^ 2 * l ^ (2 * m)) • β))) (fun x => trL L (e ^ 2 * l ^ (2 * m)) (lift x)) (((W.addSubgroupOf (T.TorsionPreimageSubgroup (l ^ (2 * m)))).map
       (QuotientAddGroup.mk' (T.Λ.addSubgroupOf (T.TorsionPreimageSubgroup (l ^ (2 * m)))))).map φ) α) := fun u hu =>

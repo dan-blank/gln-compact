@@ -44,7 +44,6 @@ theorem IdealCutAux.finite_case
     ∃ I : Ideal A, ∀ (A' : Type u) [CommRing A'] (φ : A →+* A'), P A' φ ↔ Ideal.map φ I = ⊥ := by
   classical
 
-  let L : ∀ i : Fin N, Type u := fun i => Localization.Away (r i)
   let lam : ∀ i : Fin N, A →+* Localization.Away (r i) := fun i => algebraMap A (Localization.Away (r i))
 
   let I : Ideal A := ⨅ i, (K i).comap (lam i)
@@ -638,7 +637,6 @@ theorem solution
         simp only [RingHom.id_apply]
         rw [Algebra.smul_def, Algebra.smul_def, MvPolynomial.algebraMap_eq, map_mul, map_C,
           IsScalarTower.algebraMap_apply B A (MvPolynomial (Fin (n + 1)) A), MvPolynomial.algebraMap_eq, hφ] }
-  have hψ : ∀ p, ψ p = MvPolynomial.map φ p := fun _ => rfl
   set Md := homogeneousSubmodule (Fin (n + 1)) B d with hMd
   set K : Submodule B ↥Md := Submodule.comap Md.subtype (P.I.restrictScalars B) with hKdef
   have hKmem : ∀ G : ↥Md, G ∈ K ↔ (G : MvPolynomial (Fin (n + 1)) B) ∈ P.I := fun G => by

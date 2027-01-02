@@ -151,7 +151,6 @@ private lemma pivot_one {Q : Matrix A A R → Prop}
   have hjm : j ∈ insert k s := Finset.mem_insert_of_mem hj
   apply of_transvection_mul hT hmul hjk ((1 - g j k) * Ring.inverse (g k k))
   set g₁ := Matrix.transvection j k ((1 - g j k) * Ring.inverse (g k k)) * g with hg₁
-  have h₁k : g₁ k k = g k k := Matrix.transvection_mul_apply_of_ne _ _ _ _ (Ne.symm hjk) _ _
   have h₁j : g₁ j k = 1 := by
     rw [hg₁, Matrix.transvection_mul_apply_same, mul_assoc, Ring.inverse_mul_cancel _ hu, mul_one,
       add_sub_cancel]
@@ -177,9 +176,6 @@ private lemma unit_pivot {Q : Matrix A A R → Prop}
     exact one_ne_zero h1
   by_cases hkk : φ (g k k) = 0
   · have hik : i ≠ k := fun h => hi (h ▸ hkk)
-    have hmem : i ∈ insert k s := by
-      by_contra hn
-      exact hi (by rw [hg i hn k, Matrix.one_apply_ne hik, map_zero])
     apply of_transvection_mul hT hmul (Ne.symm hik) 1
     refine H _ (rowsOff_transvection_mul hg (Finset.mem_insert_self k s) _ _)
       (by rw [det_transvection_mul (Ne.symm hik), hd]) (hφ _ ?_)

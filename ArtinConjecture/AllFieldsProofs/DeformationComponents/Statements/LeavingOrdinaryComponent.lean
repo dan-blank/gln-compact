@@ -214,8 +214,6 @@ theorem pole_E {M : ℕ} {h : Fin (M + 2) → ℤ} {χ : Γ p → (Qp p)ˣ} {u :
   classical
   have hl : (0 : Fin (M + 2)) < Fin.last (M + 1) := Fin.last_pos
   have gap := S.gap _ _ hl
-  have hk : 0 < kOf h := by simp only [kOf]; omega
-  have hroots : ∀ x : Qp p, x ^ (p ^ 2 - 1) = 1 → x ∈ K0 p := fun x hx => IntermediateField.subset_adjoin _ _ hx
   have pos : 0 < p ^ 2 - 1 := Nat.sub_pos_of_lt (Nat.one_lt_pow two_ne_zero (Fact.out : p.Prime).one_lt)
   have : FiniteDimensional ℚ_[p] (K0 p) := by
     have : Finite {x : PadicAlgCl p | x ^ (p ^ 2 - 1) = 1} :=
@@ -239,7 +237,7 @@ theorem pole_E {M : ℕ} {h : Fin (M + 2) → ℤ} {χ : Γ p → (Qp p)ˣ} {u :
   obtain ⟨b, c, Ω, P, hb, hc, nb⟩ := ArtinAllFieldsProofs.CharacterPoleDescent.pole_class (K0 p) rfl s₁ stab χ (u (Fin.last (M + 1))) (u 0)
     S.chi.crys S.chi.val (by simpa using S.chi.ht 1) (by simpa [hs₁] using S.chi.ht s₁) S.chi.root
     (S.unr _).rep (S.unr _).inert (S.unr _).val (S.unr 0).rep (S.unr 0).inert (S.unr 0).val
-    (2 * kOf h) (h (Fin.last (M + 1))) (h 0) wt (by omega) (by simp only [kOf] at hwt hk; omega)
+    (2 * kOf h) (h (Fin.last (M + 1))) (h 0) wt (by omega) (by simp only [kOf] at hwt; omega)
   rw [← he] at P nb
   exact ⟨b, c, Ω, ea ▸ P, Submodule.span_mono (fun _ hz => by obtain ⟨a, ha, y, e⟩ := hz; exact ⟨a, y, ha, e⟩) hb, hc, nb⟩
 
@@ -1097,7 +1095,6 @@ theorem twist_roots {M : ℕ} {h : Fin (M + 2) → ℤ} {χ : Γ p → (Qp p)ˣ}
     ∀ o, ∃ (r : Fin (M + 2) → Qp p) (A : Matrix (Fin (M + 2)) (Fin (M + 2)) (Qp p)),
       (∀ j, EichlerShimuraIwahori.HasFrobeniusMatrix (H0 p) (dgL fun _ : Fin 1 => psi h χ u (wAt w φ o) j) 2 (Matrix.scalar (Fin 1) (r j))) ∧
       EichlerShimuraIwahori.HasFrobeniusMatrix (H0 p) (V o) 2 A ∧ A.charpoly = ∏ j, (X - C (r j)) := by
-  have hH : H0 p = (ArtinAllFieldsProofs.BlockFrobeniusNormalForm.UnramifiedQuadraticCyclotomicField p).fixingSubgroup := rfl
   obtain ⟨gF, hgF, hdF⟩ : ∃ g ∈ H0 p, Deg g 0 2 := ArtinAllFieldsProofs.BlockFrobeniusNormalForm.exists_frob
   have rd : EichlerShimuraIwahori.ResidueFieldDegreeDivides (H0 p) 2 := ArtinAllFieldsProofs.BlockFrobeniusNormalForm.residueDegree_unramifiedQuadraticCyclotomicField
   have hconj : ∀ g ∈ H0 p, s₁⁻¹ * g * s₁ ∈ H0 p := fun g hg => ArtinAllFieldsProofs.BlockFrobeniusNormalForm.conj_mem s₁ hg

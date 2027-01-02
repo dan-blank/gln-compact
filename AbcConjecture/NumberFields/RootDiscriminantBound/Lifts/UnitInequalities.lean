@@ -31,7 +31,6 @@ private theorem sqrt_entropy_le {u N x t q : ℝ} (hu : 100 ≤ u) (hN : 1 ≤ N
     (hq0 : 0 ≤ q) (hq : q ≤ 300 * Real.exp (-10 * t)) :
     √(Real.binEntropy q + q * (x * (11 * t))) ≤ 1 / (40 * u ^ 6 * N * x) := by
   have ht0 : 0 ≤ t := le_trans (by positivity) hut
-  have hu0 : 0 < u := by linarith
   have he : Real.exp (-10 * t) ≤ 1 / 1000 := by
     rw [show -10 * t = -(10 * t) by ring, Real.exp_neg, one_div]
     have h1 := Real.add_one_le_exp (10 * t)
@@ -83,7 +82,6 @@ private theorem sqrt_entropy_le {u N x t q : ℝ} (hu : 100 ≤ u) (hN : 1 ≤ N
       _ ≤ Real.exp (5 * t) := by
           rw [← Real.exp_nat_mul, ← Real.exp_add]
           exact Real.exp_le_exp.2 (by push_cast; linarith)
-  have hcpos : 0 < 40 * u ^ 6 * N * x := by positivity
   refine Real.sqrt_le_iff.2 ⟨by positivity, hY.trans ?_⟩
   rw [div_pow, one_pow, le_div_iff₀ (by positivity)]
   calc 18 * t ^ 2 * Real.exp (-5 * t) * (40 * u ^ 6 * N * x) ^ 2
@@ -98,7 +96,6 @@ private theorem exists_aux_primes {d J t : ℝ} {U : ℕ} (hd : d ≤ Real.exp t
   set e := Real.exp t with he
   have he1 : 1 ≤ e := Real.one_le_exp (by linarith)
   have he0 : 0 ≤ e := by linarith
-  have hte : 1 + t ≤ e := by linarith [Real.add_one_le_exp t]
   have hyp394 : (361 : ℝ) ^ 2 ≤ e := by
     have : (361 : ℝ) ^ 2 ≤ t ^ 6 / 720 := by
       have := pow_le_pow_left₀ (by norm_num) ht 6
@@ -252,7 +249,6 @@ theorem liftUnitsOf : LiftUnitsOf := by
     exact_mod_cast this
   · change (U : ℝ) ^ 60 * (S.c₀ * (S.Rm : ℝ) ^ 3) ≤ V * J
     rw [ec]
-    have h60 := huk 60 le_rfl
     refine le_trans ?_ hJV
     calc (U : ℝ) ^ 60 * (2000 * (S.Rm : ℝ) ^ 3) = ((U : ℝ) ^ 60 * 2000) * (S.Rm : ℝ) ^ 3 := by ring
       _ ≤ (t * t) * (w ^ 5) ^ 3 := by gcongr
@@ -279,7 +275,6 @@ theorem liftUnitsOf : LiftUnitsOf := by
       _ ≤ w ^ 110 := pow_le_pow_right₀ hw1 (by norm_num)
   · change (U : ℝ) ^ 15 * (V * J) ^ 2 ≤ J ^ (11 / 2 : ℝ)
     rw [obj64, ← e20]
-    have h15 := hvmul 1 15 (by norm_num) (by norm_num) (by norm_num)
     have hV2 : (V : ℝ) ^ 2 ≤ (U : ℝ) * V := by rw [sq]; gcongr
     calc (U : ℝ) ^ 15 * (V * w ^ 20) ^ 2 = (U : ℝ) ^ 15 * V ^ 2 * (w ^ 20) ^ 2 := by ring
       _ ≤ (U : ℝ) ^ 15 * (U * V) * (w ^ 20) ^ 2 := by gcongr
@@ -328,7 +323,6 @@ theorem liftUnitsOf : LiftUnitsOf := by
       linarith [huk 2 (by norm_num)]
     have hs := sqrt_entropy_le hu hN1 hNe hn1 hnu (huk 20 (by norm_num)) h2u hxt hq0 hq
     rw [← hN.lP, ← elP] at hs
-    have hc0 : (0 : ℝ) < 40 * (U : ℝ) ^ 6 * ((2 ^ (U + 2) : ℕ) : ℝ) * n := by positivity
     unfold Window.fano
     calc (U : ℝ) * ((2 ^ (U + 2) : ℕ) : ℝ) *
           (4 * ((S.lam : ℝ) * n) * √(Real.binEntropy q + q * (n * S.lP)))

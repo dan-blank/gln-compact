@@ -38,8 +38,6 @@ lemma term_eq (a : ArtinGalois.Pair.Dat K) (z : ℂ) (x : RamanujanSelberg.Pl K 
   have hneg : Complex.exp (((n * Lq : ℝ) : ℂ) * -z) = (Complex.exp (((n * Lq : ℝ) : ℂ) * z))⁻¹ := by
     rw [← Complex.exp_neg]; congr 1; ring
   rw [hsplit, hneg]
-  have hE1 := Complex.exp_ne_zero ((n * Lq : ℝ) : ℂ)
-  have hE2 := Complex.exp_ne_zero (((n * Lq : ℝ) : ℂ) * z)
   have hn0 : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (by rw [hn]; omega)
   have hNe : ((PrimePowerNorm x : ℕ) : ℂ) = Complex.exp ((n : ℂ) * (Lq : ℂ)) := by
     rw [hNx, hqn]; push_cast; ring_nf

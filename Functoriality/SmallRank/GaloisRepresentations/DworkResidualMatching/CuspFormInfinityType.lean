@@ -10,7 +10,6 @@ namespace DworkFamily
 theorem T.range_rev (n : ℕ) : (Multiset.range n).map (fun k => n - 1 - k) = Multiset.range n := by
   refine (Multiset.Nodup.ext ?_ (Multiset.nodup_range n)).2 fun x => ?_
   · refine Multiset.Nodup.map_on (fun a ha b hb h => ?_) (Multiset.nodup_range n)
-    have h' : n - 1 - a = n - 1 - b := h
     simp only [Multiset.mem_range] at ha hb
     omega
   · simp only [Multiset.mem_map, Multiset.mem_range]

@@ -116,8 +116,6 @@ theorem absPrim (hcomp : ∀ (a : G → ℂ) (h : Integrable a μ), Continuous a
   have xmC : ∀ m, xm m ∈ w.RelativeLieCochains (σ.sub (hZ m)) := fun m => lift_P w (hZ m) hx
   let X : ∀ m, Finset ι × δ → SmoothVectors₄ S (σ.sub (hZ m)) := fun m p => ⟨xm m p, (hspec m).1 _ (xmC m) p⟩
   have XC : ∀ m, X m ∈ SmoothInvariantCochains (σ.sub (hZ m)) w := xmC
-  have Xc : ∀ m p, (((X m p).1 : Z m) : σ.E) = (Z m).starProjection (x p) := fun m p => rfl
-  have Xn : ∀ m p, ‖X m p‖ = ‖(Z m).starProjection (x p)‖ := fun m p => rfl
   have ddX : ∀ m, dd (σ.sub (hZ m)) w (X m) = 0 := fun m => funext fun p => Subtype.ext (by
     refine op_zero (S := S) μ fun a ha hac => ?_
     rw [← weakDifferential_eq_op_differential w μ ha hac (X m) p]

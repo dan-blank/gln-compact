@@ -112,7 +112,6 @@ theorem log_len (μ : B.P →₀ ℕ) :
   · simp
   · intro p _
     have := two_le_placeNorm₂ hM hB p
-    have : (0 : ℝ) < nm p := by exact_mod_cast (by omega : 0 < nm p)
     positivity
 
 theorem Spn.zero {G : U → ℂ} {x : ℝ}

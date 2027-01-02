@@ -125,7 +125,6 @@ theorem S.eigAt_of (hO : S.PlaceKernelOperatorBounded) (hSQ : S.SpectralGelfandK
   obtain ⟨lam, hAE, hlam⟩ := hInf w.1 hw1 hw2 hw3 (fun i h k hk => ⟨_, hw6 i h k hk, (hZ i h k).trans (by
     have a1 := hM i h k
     have a2 : ε * (8 * M) ≤ ρI := (le_div_iff₀ (by positivity)).1 hεM
-    have a3 := norm_nonneg (cW (UnitaryBaseChange.Wt.generalLinearCoefficientSystem (l.hw i)) h false k)
     nlinarith)⟩)
   refine ⟨w.1, lam, w.2, hw1, hw2, hw3, hAE, hlam, hw4, fun p => ?_⟩
   rw [hw5 p, norm_sub_rev]

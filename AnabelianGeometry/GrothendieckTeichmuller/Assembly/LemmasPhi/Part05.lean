@@ -17,7 +17,6 @@ theorem f2_ball {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1) (s : ℝ) : (r : ℂ) * 
   simpa [norm_unitCirclePoint_eq_one₂, abs_of_nonneg h0] using h1
 theorem f2_null {J : Type} (b : ℂ → J → ℂ) (hb : Continuous b) (hi : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, Function.Injective (b z))
     {g} (H : Cv (fun s => b (unitCirclePoint₂ s)) g) : g = 1 := by
-  have := continuous_unitCirclePoint
   obtain ⟨c, g', w, hc, H', -, rfl⟩ := f2_sq (fun r s => b ((1 - r : ℝ) * unitCirclePoint₂ s)) (by fun_prop)
     (fun r s => hi _ (f2_ball (by linarith [r.2.2]) (by linarith [r.2.1]) _)) (fun r => by rw [circle_param_zero₂, circle_param_one₂]) (g := g) (by simpa using H)
     ⟨_, hi _ (f2_ball (r := 1 - 0) (by norm_num) (by norm_num) 0)⟩ rfl
@@ -26,7 +25,6 @@ theorem f2_arc (hB : Base) {I : Type} [Finite I] (u : I) (b : ℂ → I → ℂ)
     (hi : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, Function.Injective (b z) ∧ ∀ i ≠ u, b z u + z * v ≠ b z i)
     {g} (H : Cv (fun s => DoubledPoint u (b (unitCirclePoint₂ s)) (unitCirclePoint₂ s * v)) g) (a : PlaneConfiguration (Option I)) (ha : a.1 = DoubledPoint u (b 1) v) :
     IsClusterTwist {none, some u} (mk a) g := by
-  have := continuous_unitCirclePoint
   obtain ⟨η, e0, e1, e2⟩ := exists_uniform_scale_lt_norm_sub (u := u) (v := fun _ => v) (isCompact_closedBall (0 : ℂ) 1) hb.continuousOn continuousOn_const
     fun z hz => (hi z hz).1
   have e0' : (η : ℂ) ≠ 0 := by exact_mod_cast e0.ne'

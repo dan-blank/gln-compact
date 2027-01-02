@@ -89,7 +89,6 @@ theorem tendsto_log {J : ℕ → ℝ} {J₀ : ℝ} (hm : 0 < m) (hJ : Tendsto J 
     simpa using ((tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ)).mul hJ).div_const m
   have scaled : Tendsto (fun L : ℕ => L * (1 / (L : ℝ) * J L / m)) atTop (𝓝 (J₀ / m)) := by
     refine (hJ.div_const m).congr' ((eventually_gt_atTop 0).mono fun L hL => ?_)
-    have : (0 : ℝ) < L := Nat.cast_pos.2 hL
     field_simp
   have lim := (Real.tendsto_nat_mul_log_one_add_of_tendsto scaled).const_mul m
   rw [mul_div_cancel₀ _ hm.ne'] at lim
@@ -111,7 +110,6 @@ theorem tendsto_of_value {V : ℝ → ℝ} (hf : Measurable f) (h₀ : ∀ β, 0
       (integral_weight_neg ha m).2, add_sub_cancel]
   refine (tendsto_log hm₀ (tendsto_excess hf h₀ hm (by simpa using (hV 1 one_pos).1) low)).congr'
     ((eventually_gt_atTop 0).mono fun L hL => ?_)
-  have : (0 : ℝ) < L := Nat.cast_pos.2 hL
   beta_reduce
   rw [value _ (by positivity)]
 end real

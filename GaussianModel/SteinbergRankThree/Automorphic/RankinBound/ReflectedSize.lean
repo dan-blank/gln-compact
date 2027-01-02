@@ -250,7 +250,6 @@ theorem abs_norm_slab_sub_mirror_le (B) (e : 0 < η) : ∀ᶠ L in atTop, ∀ ψ
     grw [show x' - u * y' = x' - x - u * (y' - y) + (x - u * y) by ring, norm_add_le, norm_sub_le (x' - x), norm_mul, one, one_mul, a, b, c]
   have := major_nonneg A W L ψ t
   have z := (abs_nonneg _).trans b
-  have := log_natCast_nonneg 𝔡.absNorm
   grw [tri (w.block_le A m.1 l _ t).2 (major_mirror A ▸ w.mirror.block_le A m.1 l _ t).2 (f ▸ h ψ m t b), abs_of_nonneg (by positivity),
     log_le_self (by simp), (mem_ideals.1 d).2, ← add_one_le_exp, ← add_mul, ← add_mul, mul_div_right_comm]
   gcongr

@@ -9,7 +9,7 @@ section ct
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 
 def eBlk (i : ℕ) : RamanujanSelberg.Blk n i ≃ E n i (n - 1) where
-  toFun q := ⟨q.1, q.2.1, q.2.2, by have := q.1.2.isLt; omega⟩
+  toFun q := ⟨q.1, q.2.1, q.2.2, by omega⟩
   invFun p := ⟨p.1, p.2.1, p.2.2.1⟩
   left_inv _ := rfl
   right_inv _ := rfl
@@ -20,7 +20,7 @@ theorem uE_comp_eBlk_symm (i : ℕ) (x : RamanujanSelberg.Blk n i → RamanujanS
   simp only [Matrix.add_apply, bE, RamanujanSelberg.blk, Matrix.of_apply]
   congr 1
   by_cases h : a.val < i ∧ i ≤ b.val
-  · rw [dif_pos ⟨h.1, h.2, by have := b.isLt; omega⟩, dif_pos h]; rfl
+  · rw [dif_pos ⟨h.1, h.2, by omega⟩, dif_pos h]; rfl
   · rw [dif_neg (fun h' => h ⟨h'.1, h'.2.1⟩), dif_neg h]
 
 theorem ct0 (hI : AdelicQuotientIntegralBasics) (hC : CuspConditionAsIntegral) (φ : RamanujanSelberg.G K n → ℂ) (hφ : RamanujanSelberg.IsCuspForm φ) (i : ℕ) (hi : 0 < i)

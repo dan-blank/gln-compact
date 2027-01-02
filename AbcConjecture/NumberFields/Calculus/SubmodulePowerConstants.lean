@@ -54,7 +54,6 @@ variable {k s : ℕ} (hk : 1 ≤ k)
 include hk
 
 theorem qC_pos : 0 < qC k := by
-  have : (0 : ℝ) < k := Nat.cast_pos.2 hk
   unfold qC; positivity
 
 theorem ratio : 0 < eC k / (k : ℝ) ^ 2 ∧ eC k / (k : ℝ) ^ 2 ≤ 1 / 12 := by

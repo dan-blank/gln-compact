@@ -26,7 +26,6 @@ def RemainderCoefficientConstant (B : Base) (n₀ : ℕ) (Kd Nw : ℝ) : ℝ :=
 
 theorem zero_lt_Kfin (B : Base) (n₀ : ℕ) (Kd Nw : ℝ) : 0 < RemainderCoefficientConstant B n₀ Kd Nw := by
   unfold RemainderCoefficientConstant
-  have : 0 < (Fintype.card (Equiv.Perm (Fin (hh B n₀))) : ℝ) := by exact_mod_cast Fintype.card_pos
   positivity
 
 end pt

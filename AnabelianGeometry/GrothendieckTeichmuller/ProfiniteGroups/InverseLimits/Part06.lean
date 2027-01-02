@@ -144,7 +144,6 @@ theorem rankOrderedLabelCondition_of_base (hB : Base) : RankOrderedLabelConditio
       · refine profinitePathMap_forget_eq_one_of_range j _ (fun l => by_contra fun hl => ?_) hz1
         obtain ⟨k, rfl⟩ := hu
         have h1 := hj k _ hl
-        have h2 := l.2
         simp only [Function.Embedding.coe_subtype] at h1
         omega
       obtain ⟨v, hv, hn⟩ := hA u hu

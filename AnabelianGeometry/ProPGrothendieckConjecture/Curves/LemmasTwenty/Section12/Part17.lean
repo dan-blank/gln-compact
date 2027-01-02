@@ -18,7 +18,6 @@ theorem d5_num {σ ρ x y π : ℝ} {M d i K A : ℕ} (σ0 : 0 < σ) (σ1 : σ <
   have mo {a c : ℕ} (h : a ≤ c) : σ ^ c ≤ σ ^ a := pow_le_pow_of_le_one σ0.le σ1.le h
   have a : σ ≤ ρ := h.trans (pow_le_of_le_one ρ0 ρ1 (NeZero.ne _))
   have r0 := σ0.trans_le a
-  have b (n) := pow_le_pow_left₀ σ0.le a n
   have K1 : K ≤ K * p ^ A := Nat.le_mul_of_pos_right _ (pow_pos hp.out.pos A)
   have p1 := hp.out.one_lt
   obtain ⟨h1, h2⟩ := max_le_iff.1 hx

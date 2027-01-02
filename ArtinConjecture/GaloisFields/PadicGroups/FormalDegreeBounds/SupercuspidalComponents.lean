@@ -99,7 +99,6 @@ theorem centralCharacter_dual_inv {x : LocalCorrespondence.LF} {n : ℕ} {σ₁ 
     apply hB0
     have hk : LinearMap.ker B.flip = ⊤ := congrArg Subrepresentation.toSubmodule hR
     ext a b
-    have := LinearMap.congr_fun (LinearMap.ker_eq_top.1 hk ▸ (rfl : B.flip b = B.flip b)) a
     have hb : b ∈ LinearMap.ker B.flip := hk ▸ Submodule.mem_top
     rw [LinearMap.mem_ker] at hb
     have := LinearMap.congr_fun hb a

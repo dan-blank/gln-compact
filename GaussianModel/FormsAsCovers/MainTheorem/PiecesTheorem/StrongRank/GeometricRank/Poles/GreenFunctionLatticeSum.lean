@@ -18,9 +18,9 @@ theorem mem_mirror (z : c.z = 0) (A : c.Atomic s) (p : x ∈ perp (c.fwd.stab s)
   have k (ξ) (m : ξ ∈ c.fwd.stab s) : Test.mirror (Test.translate x φ - φ) ξ = 0 := by
     have e : Test.toComplex (Test.translate x φ) = Test.translate x (Test.toComplex φ) := rfl
     rw [map_sub, Test.sub_apply, Test.mirror_apply, Test.mirror_apply, e, Test.transform_translate, Test.modulate_apply]
-    have := p ξ m; have back := p _ (neg_mem m)
+    have back := p _ (neg_mem m)
     rw [dotProduct_neg] at back
-    simp [dotProduct_comm ξ, this, back]
+    simp [dotProduct_comm ξ, back]
   rw [← upto_add_mirror _ (-s), mirror_mirror, neg_neg, left_eq_add, c.upto_of_zero (k 0 (zero_mem _))]
   have := ae_early z (A.time_mem 1)
   rw [A.radius_time 1, A.group_time 1] at this

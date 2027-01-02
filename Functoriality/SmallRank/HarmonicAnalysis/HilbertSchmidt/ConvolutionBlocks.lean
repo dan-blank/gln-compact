@@ -147,7 +147,6 @@ theorem hs_left (T : PiLp 2 (fun _ : P => (LC (∅ : Set (Subgroup H)) hD).E) �
     HilbertSchmidtNormSqLe ((cwL P M).comp T) ((∑ p, ∑ q, (eLpNorm (f p q) 2 μ).toReal ^ 2) * ∫ x in D, F x * ConjugateCount Γ U x ∂μ) := by
   intro s e he
   set Cp : P → ℝ := fun p => ∑ q, (eLpNorm (f p q) 2 μ).toReal ^ 2 with hCp
-  have Cp0 : ∀ p, 0 ≤ Cp p := fun p => Finset.sum_nonneg fun q _ => by positivity
   have hn : ∀ j ∈ s, ‖e j‖ ^ 2 = 1 := fun j hj => by
     have := he j hj j hj
     rw [if_pos rfl] at this

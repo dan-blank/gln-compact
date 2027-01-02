@@ -98,10 +98,10 @@ theorem bound_x (ρ : ℝ) (hρ : 0 ≤ ρ) : ∃ ε₀ R₁ : ℝ, 0 < ε₀ �
     nth_rewrite 1 [r]
     refine (norm_add_le _ _).trans (add_le_add ((Matrix.linfty_opNorm_mul _ _).trans (mul_le_mul_of_nonneg_left n1 (norm_nonneg _))) n2)
   have n4 : ‖xm x‖ ≤ 2 * ((c₁ + 1) * ρ + 1) := by linarith
-  have hp : x p = xm x ⟨p.1.1.val, p.2.1⟩ ⟨p.1.2.val - l, by have := p.1.2.2; have := p.2.2; omega⟩ := by
+  have hp : x p = xm x ⟨p.1.1.val, p.2.1⟩ ⟨p.1.2.val - l, by omega⟩ := by
     simp only [xm, of_apply]
     congr 1; apply Subtype.ext; apply Prod.ext <;> apply Fin.ext <;> simp [val_eC_inl, val_eC_inr]
-    have := p.2.2; omega
+    omega
   rw [hp]
   refine le_trans ?_ ((row_le (xm x) ⟨p.1.1.val, p.2.1⟩).trans n4)
   exact Finset.single_le_sum (f := fun s => ‖xm x ⟨p.1.1.val, p.2.1⟩ s‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ _)

@@ -116,7 +116,6 @@ theorem norm_gaussian_mul_differenceProduct_le (x : Fin m → ℂ) (π : Fin m �
   set C := (2 * (κ + 1)) ^ (2 * N) * Real.exp (∑ a, (κ ^ 2 + ‖x a‖ * κ))
   refine ⟨C * ∏ a, Aa a, mul_nonneg (by positivity) (Finset.prod_nonneg fun a _ => hAa0 a), fun u hu => ?_⟩
   set P := ∏ c, (1 + |(u c).im|) with hP
-  have hP1 := P_ge_one u
   have hg : ‖∏ a, ∏ b, (if a ≤ b then u a + u b else 1)‖ ≤ (2 * (κ + 1) * P) ^ N := by
     have := prod_pair_le u hκ hu (fun a b => a ≤ b) 1 (by simp)
     simpa only [one_mul] using this

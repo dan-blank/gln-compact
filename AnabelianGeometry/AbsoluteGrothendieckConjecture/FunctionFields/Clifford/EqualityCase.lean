@@ -14,11 +14,9 @@ theorem cl_step (D : Dv k F)
   classical
   have hdK := deg_canonical_eq_two_genus_sub_two (k := k) (F := F)
   have hgK := cl_gen (k := k) (F := F)
-  have hi0 := hi
   rw [cl_i] at hi
   have hrr := riemann_roch₂ D
   rw [cl_i] at hrr
-  have hd0 := cl_deg_nonneg hl
   have hdK' := cl_deg_nonneg hi
   rw [deg_sub] at hdK'
   by_cases h0 : deg D = 0
@@ -139,7 +137,7 @@ theorem cliffordEqualityCase_holds : CliffordEqualityCase k F := by
   | zero =>
     intro D hd hl hi he
     refine cl_step D (fun D' hlt hl' _ _ => ?_) hl hi he
-    have := cl_deg_nonneg hl'; push_cast at hd; omega
+    push_cast at hd; omega
   | succ n ih =>
     intro D hd hl hi he
     exact cl_step D (fun D' hlt hl' hi' he' => ih D' (by push_cast at hd ⊢; omega) hl' hi' he') hl hi he

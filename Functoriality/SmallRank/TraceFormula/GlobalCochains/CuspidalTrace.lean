@@ -189,15 +189,6 @@ theorem lefschetz_trace_eq_casimir_part (μ : Measure G) [μ.IsHaarMeasure] [μ.
       (if c = w.cas then LinearMap.trace ℂ _ ((w.sθ M.toLinearMap).restrict hM') else 0) := by
   have : FiniteDimensional ℂ ((SmoothInvariantCochains π w).map val) := Submodule.finiteDimensional_of_le (Submodule.map_comap_le _ _)
   have lift : ∀ X ∈ w.RelativeLieCochains π, ∃ x ∈ SmoothInvariantCochains π w, val x = X := fun X hX => by rwa [← Co_eq w μ] at hX
-  have en : ∀ x ∈ SmoothInvariantCochains π w, ∑ p, ‖ds π w x p‖ ^ 2 + ∑ p, ‖dd π w x p‖ ^ 2 = (w.cas - c) * ∑ p, ‖x p‖ ^ 2 := fun x hx => by
-    have := congrArg (ip x) (kuga w hc hx)
-    rw [map_add, ip_dd_eq_ip_ds, ip_conj_symm₂ (ds π w (dd π w x)) x, ← ip_dd_eq_ip_ds w (dd π w x), ← ip_conj_symm₂] at this
-    simp only [map_smul, ip_self_eq_sum_norm_sq, smul_eq_mul] at this
-    exact_mod_cast this
-  have z0 : c = w.cas → ∀ x ∈ SmoothInvariantCochains π w, dd π w x = 0 ∧ ds π w x = 0 := fun e x hx => by
-    have := en x hx
-    rw [e, sub_self, zero_mul, add_eq_zero_iff_of_nonneg (by positivity) (by positivity)] at this
-    exact ⟨eq_zero_of_ip_self_eq_zero (by rw [ip_self_eq_sum_norm_sq, this.2]; rfl), eq_zero_of_ip_self_eq_zero (by rw [ip_self_eq_sum_norm_sq, this.1]; rfl)⟩
   have hN : ∀ x, (w.sθ M.toLinearMap * T) x ∈ w.RelativeLieCochains π := fun x => sθ_mem w hM _ (hmem x)
   refine ⟨sθ_mem w hM, ?_⟩
   convert finiteRankTrace_partialTrace _ _ hN (M ∘L π.op μ h).toLinearMap hop using 1

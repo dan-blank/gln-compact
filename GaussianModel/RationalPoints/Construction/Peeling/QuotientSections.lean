@@ -68,7 +68,6 @@ theorem finite_pole {r} (y : V.Moderate x P Y r) (y' : V.Moderate x P Y' r) (φ)
 theorem fin_pole {r} (y : V.Moderate x P Y r) (y' : V.Moderate x P Y' r) (z : 0 ≤ b.order) (o : b.Off V Y Y') (n : d.fits.wide.New F w)
     (o₁ : On F.sitesᶜ Y) (o₂ : On F.sitesᶜ Y') (o₃ : On F.sitesᶜ b.B) (i φ) :
     n.vars.Fin (Function.update (P.v i) F φ) (F.Γ (b.sheaf (V.ev D Y) (V.ev D Y')) ⊓ (F.T w).pow ι) := by
-  obtain ⟨S, M⟩ := d.moving h o
   have := d.finite_pole h y y' (fun _ => φ) b z ((Fibres.single_off b).2 o) w n <| .of_forall fun _ => by
     have := d.fits.on_ev (moving_of_subsheaf (sh_of_fin h.left)) n.disjoint.subset_compl_right o₁
     have := d.fits.on_ev (moving_of_subsheaf (sh_of_fin h.right)) n.disjoint.subset_compl_right o₂

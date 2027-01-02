@@ -21,7 +21,6 @@ theorem mul_size_le (h : W.plain.Def g I) (e) (p : 0 < ε) (t) :
   obtain ⟨g, δ, J, N, rfl, δ0, k, spans, le, near, -, τ, ⟨-, τ1⟩, -, gen⟩ := h.exists_module (Family.isFine_plain W) rfl {e + Dir.fast.by (ε + t)} pos
   obtain ⟨q, i, j, small, rfl, rfl⟩ : ∃ (q : ℚ≥0) (i j : ℕ), ((d + 1 : ℝ) ^ 2 + 1) * q ≤ δ .fast ∧ i * q = ε ∧ j * q = t := by
     obtain ⟨m, z, l⟩ := Point.Pos.exists_part δ0 (fun _ => ε / (t / ε).den) ((d + 1) ^ 2 + 1)
-    have := (t / ε).den_pos
     exact ⟨_, m * (t / ε).den, m * (t / ε).num, (l .fast).trans (one_mul _).le, by simp; field_simp, by simp [← NNRat.mul_den_eq_num]; field_simp⟩
   have key : i * N.size (g + δ + (e + Dir.fast.by (i * q + j * q))) ≤ (i + j : ℕ) * N.size (g + δ + (e + Dir.fast.by (i * q))) := by
     refine le_of_tendsto_of_tendsto' ((Sub.tendsto_size ..).const_mul _) ((Sub.tendsto_size ..).const_mul _) fun n => ?_

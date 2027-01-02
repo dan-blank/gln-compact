@@ -42,7 +42,6 @@ theorem cuspForm_decay_on_siegelSet {Om S : Set (GL (Fin m) (AdeleRingProduct K)
     exact (RankinSelbergTheory.A1.RightDerivativesBounded.norm hB g0).trans (le_mul_of_one_le_left hB0 K01)
   · set b' : Fin m := ⟨b.val + 1, hb⟩
     set X := Real.exp (-Sg)
-    have X0 : 0 ≤ X := (Real.exp_pos _).le
     have h1 := bd_g0 hφ hs hU' le_rfl hB b ⟨b', Fin.lt_def.2 (Nat.lt_succ_self _)⟩ (hNb0 b) g0
       (fun y hy' => hNb b g0.2 hf y hy')
     have h2 := hCb b g0 u hu t _ hy (Sg - 2 * |c|) eg0 fun x z hx hz => by
@@ -50,7 +49,6 @@ theorem cuspForm_decay_on_siegelSet {Om S : Set (GL (Fin m) (AdeleRingProduct K)
       have a2 := ht b' z (Fin.lt_def.1 hz)
       have := le_abs_self c
       linarith
-    have hC := hCb0 b
     have h3 : ‖Aop b (Nb b) g0‖ ^ j ≤ (Cb b * Real.exp (2 * |c|)) ^ j * X ^ j := by
       rw [← mul_pow]
       refine pow_le_pow_left₀ (norm_nonneg _) (h2.trans (le_of_eq ?_)) j
@@ -110,7 +108,6 @@ theorem exists_bound_moderate_mul_smoothCusp (hm : 0 < m) {φ ψ : Fa K m} (hφ 
   obtain ⟨U, hU, hF⟩ := hψ.lev
   obtain ⟨K0, K00, hK⟩ := cuspForm_decay_on_siegelSet hOm hUT hS c U hU ((m - 1) * N)
   obtain ⟨B, hB⟩ := hψ.bd ((m - 1) * N)
-  have hB0 : 0 ≤ B := RankinSelbergTheory.A1.RightDerivativesBounded.nn hB
   refine ⟨C * Real.exp (r / m + |c|) ^ N * (K0 * B), fun x hx y hy g => ?_⟩
   set a : G K m := scA (aI (tG g))
   have ha : ∀ x, a * x = x * a := fun x => adelicScalar_comm _ x

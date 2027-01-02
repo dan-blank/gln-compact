@@ -35,11 +35,9 @@ theorem pairFactor_ca_mem (t : OtherUnmatchedIndex bb → ℝ) (ht : t ∈ Box' 
   have hτj := abs_le.1 (tau_bd h.E t ht j)
   have hτa := abs_le.1 (tau_bd h.E t ht a.1)
   have hzi := abs_le.1 (z_im h)
-  have hz := z_re h
   have hu2 := abs_le.1 him
   have hι := ι_pos h.E
   have := h.E.dl0; have := h.E.dl2; have := h.E.L2ϑ; have := h.E.small; have := h.E.L5; have := h.E.H0
-  have hϑ := theta_pos' c
   set s0 := P W i S bb t a.1 - z with hyp482
   have hsZeroIm : s0.im = τ bb t a.1 - z.im := by simp [hyp482, P_im]
   have hshiftRe : (0 + u.2 - s0).re = u.2.re - s0.re := by simp
@@ -92,9 +90,7 @@ theorem continuousAt_pairRegularPart (t : OtherUnmatchedIndex bb → ℝ) :
   have hP := P_re_bd (bb := bb) h.E S t a.1
   have hz := z_re h
   have hι := ι_pos h.E
-  have := h.E.dl0; have := h.E.small; have := h.E.L5
-  have hϑ := theta_pos' c
-  have ra := (h.pool a.1).1
+  have := h.E.small; have ra := (h.pool a.1).1
   have rb := (h.pool bb.1).1
   have hsa : B.rank (B.star (π a.1)) ≤ c.R := (h.ax.a4.star _).2.1.le.trans ra
   have hsb : B.rank (B.star (π bb.1)) ≤ c.R := (h.ax.a4.star _).2.1.le.trans rb

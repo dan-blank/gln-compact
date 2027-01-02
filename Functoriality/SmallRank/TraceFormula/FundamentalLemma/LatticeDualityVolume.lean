@@ -219,7 +219,6 @@ theorem comp_le (h : IsSymmNondegenerate B) {M N L : Submodule (oF F) V} (hM : L
     (hl : N ≤ M) {Φ : V → ℂ} (hp : Per M Φ) (hs : ∀ x ∉ L, Φ x = 0) :
     (vol (bf B) M : ℂ) * LatticeQuotientSum M Φ = vol (bf B) N * LatticeQuotientSum N Φ := by
   rw [latticeQuotientSum_of_le hM hN hL hl hp hs, vol_le h hM hN hl]
-  have : (ix M N : ℂ) ≠ 0 := by exact_mod_cast (latticeIndex_pos₂ hM hN).ne'
   push_cast; ring
 
 theorem latticeIntegral_eq_of_lattice (h : IsSymmNondegenerate B) {M : Submodule (oF F) V} (hM : Lat (F := F) M) {Φ : V → ℂ} (hS : IsSchwartzBruhat₄ (F := F) Φ) (hp : Per M Φ) :

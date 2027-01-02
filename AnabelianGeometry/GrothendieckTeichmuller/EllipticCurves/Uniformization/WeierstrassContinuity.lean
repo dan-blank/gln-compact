@@ -66,7 +66,6 @@ private theorem continuous_eisensteinSeries_r : Continuous EisensteinSeries.r :=
   unfold EisensteinSeries.r EisensteinSeries.r1
   refine continuous_im.min (Continuous.sqrt (Continuous.div (by fun_prop) (by fun_prop) ?_))
   intro z
-  have := z.im_pos
   positivity
 
 private theorem exists_summable_bound_weierstrassSummand (x₀ : ℍ × V) : ∃ (S : Set (Fin 2 → ℤ)) (b : (Fin 2 → ℤ) → ℝ),

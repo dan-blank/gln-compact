@@ -16,7 +16,6 @@ theorem archimedean_weight_power_inequality (c Xv Q Lv B L' CS Ca Cam OS OSp Op 
   have hP1 : 1 ≤ P := by nlinarith
   have hP0 : 0 < P := by linarith
   have hX0 : 0 < Xv := by linarith
-  have hXO : 1 ≤ Xv ^ Op := Real.one_le_rpow hX hOp
   have hPb : P ≤ Cy * Xv ^ Op * max 1 Q := by rw [hP]; nlinarith
   have hPOS : 0 < P ^ OS := Real.rpow_pos_of_pos hP0 _
   have hCS : 0 < CS := by
@@ -24,8 +23,6 @@ theorem archimedean_weight_power_inequality (c Xv Q Lv B L' CS Ca Cam OS OSp Op 
     push_neg at h
     have : CS * P ^ OS ≤ 0 := mul_nonpos_of_nonpos_of_nonneg h hPOS.le
     linarith
-  have hQM : 0 ≤ Q ^ (-M) := Real.rpow_nonneg hQ.le _
-  have hB'' : 0 ≤ CS * B * P ^ OS * Q ^ (-M) := by positivity
   have e1 : P ^ OS ≤ P ^ OSp := Real.rpow_le_rpow_of_exponent_le hP1 hOS
   have hCS1 : CS ≤ max CS 1 := le_max_left _ _
   have hCSp : 0 < max CS 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
@@ -44,12 +41,6 @@ theorem archimedean_weight_power_inequality (c Xv Q Lv B L' CS Ca Cam OS OSp Op 
       _ = _ := by
         rw [Real.mul_rpow (by positivity) (by linarith), Real.mul_rpow (by linarith) (by positivity),
           ← Real.rpow_mul hX0.le]
-  have pL : 0 ≤ L' ^ Ca := Real.rpow_nonneg (by linarith) _
-  have pL2 : 0 ≤ L' ^ Cam := Real.rpow_nonneg (by linarith) _
-  have pCa : 0 ≤ max c 0 := le_max_right _ _
-  have pCSc : 0 ≤ max CS 1 ^ Cam := Real.rpow_nonneg hCSp.le _
-  have pPc : 0 ≤ P ^ (OSp * Cam) := Real.rpow_nonneg hP0.le _
-  have pPs : 0 ≤ P ^ OSp := Real.rpow_nonneg hP0.le _
   have eP : P ^ (OSp * Cam) * P ^ OSp = P ^ γ := by rw [← Real.rpow_add hP0, hγ]; ring_nf
   have eCS : max CS 1 ^ Cam * max CS 1 = max CS 1 ^ (Cam + 1) := by
     rw [Real.rpow_add hCSp, Real.rpow_one]
@@ -102,13 +93,6 @@ theorem alg_arch (c Xv Q Lv B L' CS Ca Cam OS OSp Op Cy M Tv e : ℝ) (hX : 1 �
     Real.rpow_le_rpow_of_exponent_le hX (by linarith)
   have a2 : max 1 Q ^ (OSp * (Cam + 1)) ≤ max 1 Q ^ (Op * (1 + OSp * (Cam + 1)) + OSp * (Cam + 1)) :=
     Real.rpow_le_rpow_of_exponent_le (le_max_left _ _) (by linarith)
-  have hCSp : 0 < max CS 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
-  have hc0 : 0 ≤ max c 0 := le_max_right _ _
-  have q1 : 0 ≤ max CS 1 ^ (Cam + 1) := Real.rpow_nonneg hCSp.le _
-  have q2 : 0 ≤ Cy ^ (1 + OSp * (Cam + 1)) := Real.rpow_nonneg (by linarith) _
-  have q3 : 0 ≤ Xv ^ (Op * (1 + OSp * (Cam + 1))) := Real.rpow_nonneg (by linarith) _
-  have q4 : 0 ≤ max 1 Q ^ (OSp * (Cam + 1)) := Real.rpow_nonneg (by linarith [le_max_left 1 Q]) _
-  have q5 : 0 ≤ Q ^ (-M) := Real.rpow_nonneg hQ.le _
   refine hb.trans ?_
   calc max c 0 * max CS 1 ^ (Cam + 1) * Cy ^ (1 + OSp * (Cam + 1)) * Xv ^ (Op * (1 + OSp * (Cam + 1))) *
         max 1 Q ^ (OSp * (Cam + 1)) * Q ^ (-M)
@@ -135,10 +119,8 @@ theorem pt_alg (Cp a s K : ℝ) (m : ℕ) {n : ℕ} (v : Fin n → ℝ) (hv : �
   have e4 : Cp ^ (s + 1) ≤ max Cp 1 ^ (s + 1) := Real.rpow_le_rpow hCp.le (le_max_left _ _) (by linarith)
   have e5 : Cp ^ (m + 1) ≤ max Cp 1 ^ (m + 1) := pow_le_pow_left₀ hCp.le (le_max_left _ _) _
   have p1 : 0 ≤ Cp ^ (s + 1) := Real.rpow_nonneg hCp.le _
-  have p2 : 0 ≤ a ^ K := Real.rpow_nonneg (by linarith) _
   have p3 : 0 ≤ (n : ℝ) ^ m * ∑ i, v i ^ (m + 1) :=
     mul_nonneg (pow_nonneg (Nat.cast_nonneg _) _) (Finset.sum_nonneg fun i _ => pow_nonneg (hv i) _)
-  have p4 : 0 ≤ max Cp 1 ^ (s + 1) := Real.rpow_nonneg (by linarith [le_max_right Cp 1]) _
   calc Cp ^ (s + 1) * a ^ K ≤ Cp ^ (s + 1) * (Cp ^ (m + 1) * ((n : ℝ) ^ m * ∑ i, v i ^ (m + 1))) := by
         refine mul_le_mul_of_nonneg_left ?_ p1
         calc a ^ K ≤ (Cp * ∑ i, v i) ^ (m + 1) := e1.trans e2

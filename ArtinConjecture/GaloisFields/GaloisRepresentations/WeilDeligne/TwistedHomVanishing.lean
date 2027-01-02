@@ -48,7 +48,6 @@ theorem twisted_hom_eq_bot_of_bounded (Φ : x.W) (hΦ : deg Φ = -1) (V : WD x n
       (Finset.single_le_sum (f := fun a => ∑ b, ‖M a b‖) (fun _ _ => by positivity) (Finset.mem_univ a))
   set C' := max C 0
   set L := ((n : ℝ) * C') * K * ((n : ℝ) * C')
-  have hL : 0 ≤ L := by positivity
   have key : ∀ (w : x.W) a b, ‖M a b‖ ≤ ‖nrm (t : ℂ) w‖ * L := by
     intro w a b
     have e : M = nrm (t : ℂ) w • (V.ρ w⁻¹ * M * V.ρ w) := by
@@ -60,12 +59,10 @@ theorem twisted_hom_eq_bot_of_bounded (Φ : x.W) (hΦ : deg Φ = -1) (V : WD x n
     refine (norm_triple_mul_apply_le _ _ _ K hK a b).trans ?_
     have h1 : ∑ j, ‖V.ρ w⁻¹ a j‖ ≤ n * C' := sum_le_card_mul_bound C' _ fun j => (hC _ a j).trans (le_max_left _ _)
     have h2 : ∑ l, ‖V.ρ w l b‖ ≤ n * C' := sum_le_card_mul_bound C' _ fun l => (hC _ l b).trans (le_max_left _ _)
-    have hK0 : 0 ≤ K := by positivity
     calc (∑ j, ‖V.ρ w⁻¹ a j‖) * K * (∑ l, ‖V.ρ w l b‖) ≤ (n * C') * K * (n * C') := by gcongr
       _ = L := rfl
   ext a b
   by_contra hne
-  have hpos : 0 < ‖M a b‖ := norm_pos_iff.2 hne
   obtain ⟨w, hw⟩ := small_nrm Φ hΦ t ht (‖M a b‖ / (L + 1)) (by positivity)
   have := key w a b
   have h3 : ‖nrm (t : ℂ) w‖ * (L + 1) < ‖M a b‖ := by rwa [lt_div_iff₀ (by positivity)] at hw

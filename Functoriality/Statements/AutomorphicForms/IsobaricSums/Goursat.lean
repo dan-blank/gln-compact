@@ -428,8 +428,6 @@ theorem data_gen (hBN : BrauerNesbitt₂) {B : Subalgebra ℂ (Module.End ℂ S)
         · rw [Submodule.coe_smul, hcs, hx, Prod.smul_fst]
         · rw [Submodule.coe_smul, algebraMap_smul, Submodule.coe_smul, hy, Prod.smul_snd]
         · rw [map_smul, map_smul, hxy] }
-  have memΓ : ∀ q, q ∈ Γe ↔ ∃ (x : N₁) (y : Y'), ((x : Mm) : S) = q.1 ∧ ((y : Mp) : S) = q.2 ∧ cl x = p y :=
-    fun _ => Iff.rfl
   refine ⟨Γe, ?_, ?_, ?_, ?_, ?_⟩
   · rintro b hb q ⟨x, y, hx, hy, hxy⟩
     obtain ⟨r, hr1, hr2⟩ := hrb b hb
@@ -470,7 +468,6 @@ theorem data (hBN : BrauerNesbitt₂) {B : Subalgebra ℂ (Module.End ℂ S)} {E
       (∀ x, (x, (0 : S)) ∈ Γe → x ∈ V₀) ∧ (∀ x ∈ V₀, (E x, (0 : S)) ∈ Γe) ∧ (∃ y, (f, y) ∈ Γe) ∧
       ∀ q ∈ Γe, q.1 ∈ V₁ ∧ q.2 ∈ Mp := by
   have hirr' := hirr
-  obtain ⟨hI0, hI1, hlt, hmax⟩ := hirr
   haveI := hd.fd
   haveI := hd.fd'
   let R := pairAlg B E Mm Mp hd

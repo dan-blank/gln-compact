@@ -49,7 +49,6 @@ theorem norm_fderiv_kernelForm_snd_le (hx : x ∈ X.cone) (hx' : x' ∈ X.cone) 
     · rw [norm_smul]; exact mul_le_mul k1 (k5 b c') (norm_nonneg _) hA0
     · rw [norm_smul]; exact mul_le_mul (k4 b c') k2 (norm_nonneg _) (mul_nonneg hCp hS)
   have hD0 : 0 ≤ ‖(detContinuousAlternating : (X.ι → ℂ) [⋀^Fin (Fintype.card X.ι)]→L[ℝ] ℂ)‖ := norm_nonneg _
-  have hRd0 : 0 ≤ (Cp * (1 + ‖x'‖) + C4) ^ Fintype.card X.ι := by positivity
   refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (add_le_add ?_ ?_) (norm_nonneg _))
     (Finset.prod_nonneg fun _ _ => norm_nonneg _)
   · exact mul_le_mul hkQ (mul_le_mul_of_nonneg_left hRd (by positivity)) (by positivity)

@@ -90,10 +90,9 @@ theorem cls_map {F : Fld} {P : Ideal Zb} {R A Rv : CompleteNoetherianLocalAlgebr
 theorem one_det {A : CompleteNoetherianLocalAlgebra E} {γ : GL (Fin 2) A.R} (h : One A γ) : γ.val.det - 1 ∈ maximalIdeal A.R := by
   have a := h 0 0
   have b := h 0 1
-  have c := h 1 0
   have d := h 1 1
   simp only [Matrix.sub_apply, Matrix.one_apply_eq] at a d
-  simp at b c
+  simp at b
   rw [Matrix.det_fin_two]
   have e : γ.val 0 0 * γ.val 1 1 - γ.val 0 1 * γ.val 1 0 - 1 =
       (γ.val 0 0 - 1) * γ.val 1 1 + (γ.val 1 1 - 1) - γ.val 0 1 * γ.val 1 0 := by ring

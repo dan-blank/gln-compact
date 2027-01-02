@@ -579,7 +579,7 @@ theorem ex_T2 (h : SpectralInputs) (hK : Key) (hU : Up) (hD : Down) (hIL : NonPo
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hSm, hTw, -⟩ := id h
   have wZ : ∀ i, sub (wt L i) ({0} : Finset (Fin (n + 1 + 1))) (0 + 1) = wt l₁ i := fun i => funext fun j => by
     rw [sub_zero]
-    have : j = 0 := Fin.ext (by have h2 := j.2; simp)
+    have : j = 0 := Fin.ext (by simp)
     rw [this, w2]
   have wC : ∀ i, sub (wt L i) ({0} : Finset (Fin (n + 1 + 1)))ᶜ (n + 1) = wt l i := fun i => funext fun j => by
     rw [sub_succ, w1]

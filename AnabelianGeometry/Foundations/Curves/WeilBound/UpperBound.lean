@@ -56,15 +56,11 @@ theorem core {p : ℕ} {g d : ℕ} {s : ConstantPreservingAut₃ k L} (fr : Frob
     have hT := RiemannRochSpaceDimensionCount.upper hg h0 hdeg hunif P (r * n1 + (r + 2 * g))
     have hR := RiemannRochSpaceDimensionCount.lower hg hdeg P (n1 : ℤ)
     have hm := RiemannRochSpaceDimensionCount.lower hg hdeg P ((r + 2 * g : ℕ) : ℤ)
-    have hMz : (Module.finrank k (LSp (Finsupp.single P ((r + 2 * g : ℕ) : ℤ))) : ℤ) ≤ M := by
-      exact_mod_cast hM
     have hTz : (Module.finrank k (LSp (Finsupp.single P ((r * n1 + (r + 2 * g) : ℕ) : ℤ))) : ℤ) ≤
         r * n1 + (r + 2 * g) + 1 := by exact_mod_cast hT
     have hrz : ((g : ℤ) ^ 2 + 3 * g + 1 < r) := by exact_mod_cast hr
-    have hn1z : (r : ℤ) = n1 + 1 := by exact_mod_cast hn1
     push_cast at hm hR
     set a := (Module.finrank k (LSp (Finsupp.single P (n1 : ℤ))) : ℤ) with ha
-    have hpos : (0 : ℤ) ≤ r - g := by nlinarith
     have h5 : ((r : ℤ) + g + 1) * (r - g) ≤ M * a := by
       have : ((r : ℤ) + g + 1) ≤ M := by linarith
       have : (r : ℤ) - g ≤ a := by linarith

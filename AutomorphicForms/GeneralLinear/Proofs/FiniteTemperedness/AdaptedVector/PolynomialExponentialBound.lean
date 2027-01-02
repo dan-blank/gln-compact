@@ -82,7 +82,6 @@ theorem dens {D : ℕ} {d₀ : ℝ → ℂ} {d : Fin D → ℝ → ℂ} (h₀ : 
     simp only [add_sub_assoc]
     exact cs (h i) h₀ _
   rw [← Finset.sum_mul]
-  have pS : 0 ≤ ∑ i, ∫ x, ‖d i x‖ ^ 2 := Finset.sum_nonneg fun i _ => p _
   rcases (p d₀).eq_or_lt with e | e
   · rw [← e, zero_mul]; positivity
   · refine le_of_mul_le_mul_right ?_ e
@@ -90,7 +89,6 @@ theorem dens {D : ℕ} {d₀ : ℝ → ℂ} {d : Fin D → ℝ → ℂ} (h₀ : 
 
 theorem exists_polynomial_le_const_mul_exponential (N : ℕ) {r : ℝ} (hr : 1 < r) : ∃ C : ℝ, 0 ≤ C ∧ ∀ j : ℕ, ((j : ℝ) + 1) ^ N ≤ C * r ^ j := by
   obtain ⟨B, hB⟩ := (tendsto_pow_const_div_const_pow_of_one_lt N hr).bddAbove_range
-  have r0 : 0 < r := by linarith
   refine ⟨|B| * r, by positivity, fun j => ?_⟩
   have := (hB ⟨j + 1, rfl⟩).trans (le_abs_self B)
   beta_reduce at this

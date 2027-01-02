@@ -49,8 +49,6 @@ theorem lin_gauss (M η t : ℝ) : (|M| + |t|) * Real.exp (-t ^ 2 - η * t) ≤ 
       _ = |v| + |η| / 2 := by rw [abs_neg, abs_div, abs_two]
   have h1 := abs_exp_le v
   have h2 : Real.exp (-v ^ 2) ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith [sq_nonneg v])
-  have h3 : 0 < Real.exp (η ^ 2 / 4) := Real.exp_pos _
-  have h4 : 0 ≤ Real.exp (-v ^ 2) := (Real.exp_pos _).le
   calc (|M| + |t|) * (Real.exp (η ^ 2 / 4) * Real.exp (-v ^ 2))
       ≤ (|M| + |η| / 2 + |v|) * (Real.exp (η ^ 2 / 4) * Real.exp (-v ^ 2)) :=
         mul_le_mul_of_nonneg_right (by linarith) (by positivity)
@@ -105,11 +103,6 @@ theorem norm_laplaceTransform_le_exp_neg {g₀ : ℂ → ℂ} {θ K K₂ A₂ Cp
     have h := hline 0
     have : 0 < (1 + |(0 : ℝ)|) ^ A₂ := Real.rpow_pos_of_pos (by norm_num) _
     exact nonneg_of_mul_nonneg_left (le_trans (norm_nonneg _) h) this
-  have hCp0 : 0 ≤ Cp := by
-    have h := hCp 0
-    have : 0 < (1 + |(0 : ℝ)|) ^ |A₂| * Real.exp (-(0 : ℝ) ^ 2) := by positivity
-    have : 0 ≤ Cp * (1 + (0 : ℝ) ^ 2)⁻¹ := le_trans this.le h
-    simpa using this
   rw [InverseLaplaceIntegral, shift hθ hd hg (σ := -3 / 2) (by norm_num) (by linarith) ((y : ℂ) + η * I), norm_mul]
   have n1 : ‖(2 * Real.pi : ℂ)⁻¹‖ = (2 * Real.pi)⁻¹ := by
     rw [norm_inv]; congr 1; simp [abs_of_pos Real.pi_pos]

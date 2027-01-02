@@ -181,7 +181,6 @@ theorem gauEq : RankinSelbergTheory.GenericDualIntegral.WhittakerGaugeEqualRank 
   · set r : ℕ := Module.finrank ℝ (ArchimedeanRowVector K (Fin n)) + 1 with hr
     have hrl : Module.finrank ℝ (ArchimedeanRowVector K (Fin n)) < r := by omega
     set I : ℝ := ∫ y : ArchimedeanRowVector K (Fin n), (1 + ‖y‖) ^ (-(r : ℝ)) ∂μI K (Fin n) with hI
-    have I0 : 0 ≤ I := integral_nonneg fun y => by have := rp y; positivity
     obtain ⟨κ, k0, hκ⟩ := root_all (K := K) (n := n) (isCompact_archimedeanMaximalCompact (K := K) (n := n)).inv true
     obtain ⟨α₀, N₀, hα₀⟩ := k.ab 0
     obtain ⟨αj, Nj, hαj⟩ := k.ab j
@@ -192,7 +191,6 @@ theorem gauEq : RankinSelbergTheory.GenericDualIntegral.WhittakerGaugeEqualRank 
     have c2 : ∀ g : ArchimedeanGL₃ K n, ‖PartialWhittakerCoefficient (χb K true) 1 (AK' φy a) (g, 1)‖ * (1 + ‖inf (lr ((g, 1) : G K n))‖) ^ j ≤ β₂ * αj * I := fun g => by
       rw [RankinSelbergTheory.GenericDualIntegral.partialWhittakerCoefficient_kernel_eq_integral k hn]
       set x := inf (lr ((g, 1) : G K n)) with hx
-      have x0 : 0 < 1 + ‖x‖ := rp x
       refine int_T r hrl (by positivity) fun y => ?_
       have e1 : ‖PartialWhittakerCoefficient (χb K true) 1 (φy y) (g, 1)‖ ≤ β₂ * (1 + ‖y‖) ^ (-((Nj + r : ℕ) : ℝ)) :=
         C2.norm_partialWhittakerCoefficient_le ps fun u => norm_le_of_rightDerivativesBounded_zero (hβ₂ y) _
@@ -221,7 +219,6 @@ theorem gauEq : RankinSelbergTheory.GenericDualIntegral.WhittakerGaugeEqualRank 
             mul_le_mul e1 e2 (norm_nonneg _) (by positivity)
         _ = _ := by rw [← ey]; ring
     have P1 : 0 ≤ β₂ * αj * I := (mul_nonneg (norm_nonneg _) (by positivity)).trans (c2 1)
-    have d0 : 0 < D := one_pos.trans_le D1
     have Dj : 1 ≤ D ^ j := one_le_pow₀ D1
     refine ⟨max (D ^ j * (β₂ * αj * I)) (β₁ * κ ^ j * α₀ * I), fun a' ha ha' kk hk s hs => ?_⟩
     set W := ‖PartialWhittakerCoefficient (χb K true) 1 (AK' φy a) (a' * kk⁻¹, 1)‖ with hW

@@ -37,7 +37,6 @@ theorem grid : ArtinGalois.A9.Grid := by
     have : 1 < |y| := by
       by_contra h1
       exact hy (abs_le.1 (not_lt.1 h1))
-    have hp : 0 ≤ Real.pi * n := by positivity
     nlinarith
   have hgs : ContDiff ℝ ∞ g := hη.comp (contDiff_const.mul contDiff_id)
   let f := hg.toSchwartzMap hgs

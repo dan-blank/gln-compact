@@ -255,7 +255,6 @@ theorem AbelianUniformBounds.P.prj (adj : AbelianUniformBounds.AdjointClosureOfE
   refine ⟨fun γ => fac_act hτ hfac γ, fun hc => ?_⟩
   obtain ⟨N, hN, hP⟩ := core adj num hR h4 hτ hc
   obtain ⟨a, b, hba, ha, hb⟩ := hfac
-  have hb' : -(zc ℝ b * cx τ) = j * zc ℝ b := by rw [← Matrix.mul_neg]; exact hb
   refine ⟨N, hN, (proj_unit _ N).2 (cp_fac a b hba ha hb hP), (proj_unit _ N).2 ?_⟩
   exact cp_fac (j := fromBlocks j 0 0 (-cx τ)) (M := fromBlocks (-cx τ) 0 0 (-cx τ))
     (fromBlocks a 0 0 1) (fromBlocks b 0 0 1) (by simp [fromBlocks_multiply, hba])

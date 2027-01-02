@@ -882,8 +882,6 @@ theorem cSurj (j : ℕ) (w : LocalizedModule (powDivisorSubmonoid M ((qq * π - 
   obtain ⟨u, k, hk⟩ := cMem M x π qq y1 y2 hy1 hy2
   have h1 : (y2 * y1 ^ 2 * ((qq * π - x ^ 2) * (qq * x ^ 2 - π)) * (π * x ^ 2)) • m =
       ((qq * π - x ^ 2) * (qq * x ^ 2 - π)) • m := by
-    have hz : Acts M (x * y1) 1 := fun j v => by rw [hy1, one_smul]
-    have hp : Acts M (π * y2) 1 := fun j v => by rw [hy2, one_smul]
     have e : y2 * y1 ^ 2 * ((qq * π - x ^ 2) * (qq * x ^ 2 - π)) * (π * x ^ 2) =
       ((qq * π - x ^ 2) * (qq * x ^ 2 - π)) * ((π * y2) * (x * y1) ^ 2) := by ring
     rw [e, mul_smul]

@@ -144,7 +144,6 @@ lemma bound {Ω : Set E} (hΩ : OpenCone Ω) (x : E) (hx : x ∈ Ω) :
   have hD := closure_openDualCone_subset Ω hξ
   by_cases h0 : ξ = 0
   · simp [h0]
-  have hn : 0 < ‖ξ‖ := norm_pos_iff.mpr h0
   have hc : ‖(ε / 2 / ‖ξ‖) • ξ‖ = ε / 2 := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity)]
     field_simp

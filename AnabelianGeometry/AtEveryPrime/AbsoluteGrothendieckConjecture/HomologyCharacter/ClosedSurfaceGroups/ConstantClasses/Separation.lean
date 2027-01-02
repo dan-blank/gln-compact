@@ -188,7 +188,6 @@ theorem mem_subgroup_of_form_eq_coboundary_atEveryPrime (hX : BasicObjectsExist�
     rw [e, norm_zero, norm_le_zero_iff, sub_eq_zero] at h
     exact h
   have hp3 : 2 ≤ p := by
-    have h2 := (Fact.out : p.Prime).two_le
     have h3 : 2 ≤ p := X.hyp.1.1
     omega
   have hs : ∀ (σ : padicAbsGaloisGroup p) (s t : ℂ_[p]), σ • (s - t) = σ • s - σ • t := fun σ =>

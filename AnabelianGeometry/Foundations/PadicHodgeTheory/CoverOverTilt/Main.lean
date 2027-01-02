@@ -80,9 +80,6 @@ theorem rationalMapKeepsNearOrigin_holds (hG0 : G0) (hL0 : L0) (hL2 : L2) : Rati
         · exact h
         · exfalso
           have hle := norm_le_one_of_norm_sub_lt_one (hY1 _ _ hcv1 (hfU n1) hne1) hc1
-          have : 1 < ‖((A 0).eval (fx n1) + fy n1 * (Bq 0).eval (fx n1)) /
-              ((A 2).eval (fx n1) + fy n1 * (Bq 2).eval (fx n1))‖ ^ 3 := one_lt_pow₀ hXbig (by norm_num)
-          rw [← hy3] at this
           nlinarith [norm_nonneg (((A 1).eval (fx n1) + fy n1 * (Bq 1).eval (fx n1)) /
               ((A 2).eval (fx n1) + fy n1 * (Bq 2).eval (fx n1)))]
       have e2 := hY0 _ _ hcv1 (hfU n1) hne1

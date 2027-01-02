@@ -49,7 +49,6 @@ theorem main : EntirePolynomialGrowthIsPolynomial := by
           nlinarith
         have e3 : C ≤ 2 * C * (1 + ‖x‖) ^ b * ‖x‖ := by
           have : C * 1 ≤ C * (1 + ‖x‖) ^ b := mul_le_mul_of_nonneg_left h1 hC
-          have h3 : 0 ≤ C * (1 + ‖x‖) ^ b := by positivity
           nlinarith
         have e4 : 0 ≤ K * (1 + ‖x‖) ^ b * ‖x‖ := by positivity
         nlinarith)

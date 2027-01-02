@@ -26,7 +26,6 @@ theorem int_T (μ : Measure K) [SigmaFinite μ] {i l : ℕ} (hbl : BlockMatrixId
   dsimp only
   by_cases h : IsUnit (of a) ∧ IsUnit (of d)
   · rw [hf_unit hbl Φ s a d h.1 h.2]
-    have hta : 0 < ‖(of a).det‖ := norm_pos_iff.2 ((isUnit_iff_isUnit_det _).1 h.1).ne_zero
     have htd : 0 < ‖(of d).det‖ := norm_pos_iff.2 ((isUnit_iff_isUnit_det _).1 h.2).ne_zero
     have hsA := one_le_sz' h.1.unit
     have hsD := one_le_sz' h.2.unit
@@ -40,11 +39,6 @@ theorem int_T (μ : Measure K) [SigmaFinite μ] {i l : ℕ} (hbl : BlockMatrixId
     rw [norm_norm, Real.norm_of_nonneg (by linarith : (0:ℝ) ≤ sz h.1.unit),
       Real.norm_of_nonneg (by linarith : (0:ℝ) ≤ sz h.2.unit), Real.norm_of_nonneg (Real.exp_pos _).le,
       Real.norm_of_nonneg (Real.exp_pos _).le, ← exp_pow _ σ i htd]
-    have e1 := (Real.exp_pos (σ * Real.log ‖(of a).det‖)).le
-    have e2 := (Real.exp_pos (σ * Real.log ‖(of d).det‖)).le
-    have hAa := norm_nonneg (A a)
-    have hDd := norm_nonneg (D d)
-    have hti : 0 ≤ ‖(of d).det‖ ^ i := by positivity
     calc ‖(of d).det‖ ^ i * (‖Φ (bl h.1.unit h.2.unit)‖ * Real.exp (σ * Real.log ‖(of a).det‖) *
           Real.exp (σ * Real.log ‖(of d).det‖)) * (‖A a‖ * ‖D d‖)
         ≤ ‖(of d).det‖ ^ i * ((|B| * (sz h.1.unit ^ r * sz h.2.unit ^ r)) * Real.exp (σ * Real.log ‖(of a).det‖) *

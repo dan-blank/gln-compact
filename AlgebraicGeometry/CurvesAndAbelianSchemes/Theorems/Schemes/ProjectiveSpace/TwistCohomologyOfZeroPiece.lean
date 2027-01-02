@@ -42,7 +42,6 @@ theorem solution
                     den_mem := ⟨d, rfl⟩ })))) := by
   classical
   intro d hd
-  set 𝒜 := MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k with h𝒜
 
   have : Module.Finite k ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k m) := by
     refine Module.Finite.of_injective

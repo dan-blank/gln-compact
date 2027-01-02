@@ -41,7 +41,6 @@ theorem exists_skew_norm_add_mul_le {β : Fv F v} (b1 : ‖β‖ ≤ 1) (hβ : �
     ∃ t, star t = -t ∧ ‖t‖ ≤ ‖B‖ ∧ ‖B + A * t‖ ≤ ‖A * star B + B * star A‖ := by
   have A0 : A ≠ 0 := fun z => by simp [z] at hA
   have A1 : star A ≠ 0 := by simpa using A0
-  have sb : ‖star β‖ ≤ 1 := by rwa [norm_star]
   refine ⟨-(β * (B / A) - star β * (star B / star A)), ?_, ?_, ?_⟩
   · simp only [star_div₀, star_neg, star_sub, star_mul', star_star]; ring
   · rw [norm_neg]

@@ -85,7 +85,6 @@ theorem eventually_near : ∀ᶠ o : ℕ in atTop, ∀ K : ℕ, ∀ᶠ J in atTo
   refine ⟨D, fun {P _ X h A T δ m η Z x} L W c k plain big keeps pδ pη wide ahead => ?_⟩
   have lattice := k.twist ((3 * d : ℝ) • 𝐩 h)
   generalize eq : o + K + 1 = n at *
-  have deg : n • (X.self.all.axes h).h + (3 * d : ℝ) • 𝐩 h = (n + 3 * d : ℝ) • 𝐩 h := by rw [show (X.self.all.axes h).h = 𝐩 h from rfl]; module
   have deg' : n • h.1 + (2 * d : ℝ) • h.1 = (n + 2 * d : ℝ) • h.1 := by module
   constructor
   · obtain ⟨_, _, rounds, -⟩ := L.tends.has (b := C) plain lattice (fun _ => keeps _ _ le_rfl) (k.has.mono (by omega) le_rfl)

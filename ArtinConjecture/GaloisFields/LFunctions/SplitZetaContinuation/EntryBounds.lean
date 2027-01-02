@@ -86,7 +86,6 @@ theorem EB_one_and_EB_inv_one_of_mem_KO {m : ℕ} {g : x.G m} (h : g ∈ Ramanuj
 
 theorem ball_pow (μ : Measure x.K) [μ.IsAddHaarMeasure] (D : LocalCorrespondence.Ms x) : ∃ C B : ℝ, 0 ≤ C ∧ 1 ≤ B ∧
     ∀ l : ℕ, μ.real (Metric.closedBall 0 ((x.q : ℝ) ^ l)) ≤ C * B ^ l := by
-  have hq : (0 : ℝ) < x.q := zero_lt_one.trans (one_lt_q x)
   let m : x.K ≃+ x.K :=
     { toFun := fun a => D.ϖ.val * a
       invFun := fun a => D.ϖ⁻¹.val * a

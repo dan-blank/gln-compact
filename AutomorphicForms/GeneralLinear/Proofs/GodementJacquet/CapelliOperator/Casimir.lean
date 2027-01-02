@@ -150,7 +150,6 @@ theorem main : ConverseTheoremPreliminaries.St_r1 → ColumnDeterminantCoefficie
       rw [map_sum]
       refine Finset.sum_eq_zero fun b hb => ?_
       have := Fin.lt_def.1 (Finset.mem_filter.1 hb).2
-      have := b.2
       omega
     · exact hco 2 h
   refine ⟨by rw [← k1, g1, es1], ?_⟩

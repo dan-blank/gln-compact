@@ -43,7 +43,6 @@ theorem tLe_cross [Nonempty Q] {O : ThresholdClass} (h : ¬ NonTree O) :
   refine TensorLeModOne.of_points (Integral.integral_directSum fun i => by cases i <;> exact integral_pairs _ _ _ _)
     ((IsIntegerRestriction.intRestriction_directSum _ true).res.ne_zero hne) fun F hF => ?_
   have h4 : F.d 0 2 + F.d 1 3 ≤ max (F.d 0 1 + F.d 2 3) (F.d 0 3 + F.d 1 2) := not_lt.1 fun h' => h ⟨F, hF, h'⟩
-  have hlog := Real.log_natCast_nonneg (Fintype.card Q)
   rw [val_pairs F ![true, false, true, false] (by decide)]
   rcases le_max_iff.1 h4 with h4 | h4
   · refine le_trans ?_ (F.val_le_val_directSum _ id true)
@@ -81,8 +80,6 @@ theorem signImage_ring [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B] (
     (fun w : A × A × B × B => ![(w.1, w.2.2.1), (w.1, w.2.2.2), (w.2.1, w.2.2.2), (w.2.1, w.2.2.1)])]
   · simp [contract, Fintype.sum_prod_type, Fin.prod_univ_four, ring, pairs]
   · intro w w' h
-    have h0 := congrFun h 0
-    have h2 := congrFun h 2
     simp_all [Prod.ext_iff]
   · intro z _ hz
     refine ⟨((z 0).1, (z 2).1, (z 0).2, (z 2).2), funext fun v => ?_⟩

@@ -83,7 +83,6 @@ theorem doubleSeriesTerm_summable {h R : ℕ} (a : padicInertiaSubgroup p → Ma
         AbsoluteGrothendieck.SenDataFromTilt.Claim.norm_baseGaloisGroup_smul, pow_sub₀ _ hcpos.ne' hlt]
       have h1 := norm_rankOneBaseCp_iota_le_one (p := p) (twistedSubstEntryCoeff p a U σ i x.1 L x.2)
       have h2 := norm_monomial_le_pow_degree (norm_nonneg c) hz L
-      have h3 : 0 ≤ ‖v x‖ * (‖c‖ ^ x.2.degree)⁻¹ := by positivity
       calc ‖(rankOneBaseCp p).ι (twistedSubstEntryCoeff p a U σ i x.1 L x.2)‖ * ‖∏ k, z k ^ L k‖ *
             (‖v x‖ * (‖c‖ ^ x.2.degree)⁻¹)
           ≤ 1 * ‖c‖ ^ L.degree * (‖v x‖ * (‖c‖ ^ x.2.degree)⁻¹) := by

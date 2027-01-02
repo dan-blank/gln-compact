@@ -58,7 +58,6 @@ theorem coset_int (K : Subgroup G) (hK : IsOpen (K : Set G)) (hKc : IsCompact (K
   have := quot_countable K hK
   have := QuotientGroup.discreteTopology hK
   have p0 : μ K ≠ 0 := (hK.measure_pos μ ⟨1, K.one_mem⟩).ne'
-  have p1 : μ K ≠ ⊤ := hKc.measure_lt_top.ne
   have hl := coset_lint μ K hK (fun g => ‖f g‖ₑ) fun g k hk => by rw [hf g k hk]
   refine ⟨fun hi => ?_, fun hs => ?_, fun hi => ?_⟩
   · have h : ∫⁻ g, ‖f g‖ₑ ∂μ ≠ ⊤ := hi.2.ne
@@ -209,7 +208,6 @@ theorem exists_beta (ν : Measure V) [ν.IsOpenPosMeasure] [IsFiniteMeasureOnCom
     have hS : MeasurableSet ((fun v => P v * a) ⁻¹' T b) :=
       ((To b).preimage (hc.mul continuous_const)).measurableSet
     have hv : ν ((fun v => P v * a) ⁻¹' T b) = Z b := by
-      have hm : MeasurableSet ((fun g => g * b) ⁻¹' T b) := ((To b).preimage (continuous_mul_const b)).measurableSet
       have h' := hr w (((fun g => g * a) ⁻¹' T b).indicator 1)
         (measurable_one.indicator ((To b).preimage (continuous_mul_const a)).measurableSet)
       rw [← lintegral_indicator_one hS]

@@ -46,7 +46,6 @@ theorem solution
   obtain ⟨gA, hg, hhom', hP', ⟨polIso⟩⟩ := hw
   let φj := (hisoU j).some
   let Sj := Localization.Away (r j)
-  let loc := Spec.map (CommRingCat.ofHom (algebraMap S' Sj))
 
   have hrange : Set.range (gA ≫ e.inv).base ⊆ ((v.f ⁻¹ᵁ U j).ι).opensRange := by
     rw [Scheme.Hom.coe_opensRange, Scheme.Opens.range_ι]

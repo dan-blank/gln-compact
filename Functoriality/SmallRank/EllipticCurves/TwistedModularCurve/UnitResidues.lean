@@ -104,7 +104,6 @@ theorem exists_valuation_eq_zpow_of_inertia_fixed (hO : IsValuationRingOf O P) (
       rw [zpow_neg, zpow_natCast]
       exact (le_inv_comm₀ (zero_lt_iff.2 (pow_ne_zero _ L0)) (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hz))).1 hf'⟩
   refine ⟨k, le_antisymm hk (not_lt.1 fun c => ?_)⟩
-  have lk : ((l : Qb) ^ k) ≠ 0 := zpow_ne_zero _ l0
   have vk : v ((l : Qb) ^ k) = L ^ k := map_zpow₀ v _ k
   have hw : v (z / (l : Qb) ^ k) < 1 := by
     rw [map_div₀, vk]
@@ -364,8 +363,6 @@ theorem core (hO : IsValuationRingOf O P) (hP : P.IsMaximal) (hl : (l : Zb) ∈ 
   have L1 := valuation_prime_lt_one_of_Ctr hO hl
   have L0 : O.valuation (l : Qb) ≠ 0 := (Valuation.ne_zero_iff _).2 l0
   set y₂ := y₁ / (l : Qb) ^ m with hy₂
-  have lm : (l : Qb) ^ m ≠ 0 := zpow_ne_zero _ l0
-  have y20 : y₂ ≠ 0 := div_ne_zero y0 lm
   have hy2 : ∀ h ∈ H, h y₂ = zp ζ (b h) * y₂ := fun h hh => by
     rw [hy₂, map_div₀, hy h hh, map_zpow₀, map_natCast, mul_div_assoc]
   have v2 : O.valuation (y₂ ^ l) = 1 := by

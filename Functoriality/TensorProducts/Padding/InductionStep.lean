@@ -346,7 +346,6 @@ theorem step (hI : IwasawaMeasureFormula) (n : ℕ) : ∃ γ : ℝ, 0 ≤ γ ∧
         _ ≤ _ := by
             rw [← mul_assoc, mul_assoc, ← Real.rpow_add (by linarith)]
             exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le p (by linarith)) (by positivity)
-    have nX := normDet_pos₂ (X z.1)
     have := mul_le_mul_of_nonneg_left (mul_le_mul a1 a2 (by positivity) (by positivity)) (show 0 ≤ c * ‖κ z.1‖ by positivity)
     rw [Real.norm_of_nonneg (by have := H1 z; positivity)]
     simp only [hκ, hH, norm_mul, norm_absDet_pow_neg_half, Complex.norm_real, NNReal.norm_eq,

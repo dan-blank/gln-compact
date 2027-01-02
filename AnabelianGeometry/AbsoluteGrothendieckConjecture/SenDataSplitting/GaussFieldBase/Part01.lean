@@ -146,9 +146,6 @@ theorem gaussFieldBase_lemma8 (Q : Polynomial (gaussFieldBaseDef1 G K)) (hm : Q.
     simpa using hc i
   obtain ⟨x0, hx0K, hx0, hx0P⟩ := AbsoluteGrothendieck.SenSplittingMarkedGroup.Base.exists_norm_aeval_lt_one_finiteExt K Q0 hQ0m hQ0d hQ0c
   refine ⟨G.io x0, gaussFieldBase_lemma7 G K x0 hx0K, by rw [G.io_norm]; exact hx0, ?_⟩
-  have hcomp : ((gaussFieldBaseDef1 G K).subtype).comp (e : K →+* gaussFieldBaseDef1 G K) =
-      G.io.comp (algebraMap K ℂ_[p]) := by
-    ext z; rfl
   have key : Polynomial.aeval (G.io x0) Q = G.io (Polynomial.aeval x0 Q0) := by
     rw [Polynomial.aeval_def, Polynomial.aeval_def, Polynomial.hom_eval₂, ← hQ,
       Polynomial.eval₂_map]

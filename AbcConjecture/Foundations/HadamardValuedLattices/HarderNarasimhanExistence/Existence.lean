@@ -129,8 +129,7 @@ theorem nrm_cut_le (hR : 0 < R) {B : ℝ}
     rw [inner_eq_choquet₂]
     refine (choquet_mono (product_ind_bot_left x) hd.bot (hx.finite_round hδ) (fun a ha => pos _ ?_)
       fun a ha => neg _ ?_).trans (hB _ (hx.finite_round hδ) fun a => mem _)
-    · have : 0 < ⌈(a - 0) / δ⌉ := Int.ceil_pos.2 (by rw [sub_zero]; positivity)
-      rw [zero_add]; positivity
+    · rw [zero_add]; positivity
     · have : ⌈(a - 0) / δ⌉ ≤ 0 := Int.ceil_nonpos.2 (by rw [sub_zero]; exact div_nonpos_of_nonpos_of_nonneg ha hδ.le)
       rw [zero_add]; exact mul_nonpos_of_nonneg_of_nonpos hδ.le (by exact_mod_cast this)
   have lim : Tendsto (fun n : ℕ => x.round (1 / (n + 1)) 0 Nat.one_div_pos_of_nat) atTop (𝓝 x) := by

@@ -142,7 +142,6 @@ theorem pushforwardStalkAcyclic_of_closedPoint (hCP : VanishingOfZeroAtClosedPoi
     (key hCP hSH φ t ι h hι hr).acyc (DerivedArrowOver.tr_isCartesianOfDegree _ _ _ _ _) ((DerivedArrowOver.cart_isCartesianOfDegree (zj φ t) K').bdd hK')
   have hE : (DerivedArrowOver.tr K (pt t) (lc t) (evalPoint t) (pt_lc t)).Acyc :=
     (acycMap_sh (gm t) (rho t)).acyc (DerivedArrowOver.tr_isCartesianOfDegree _ _ _ _ _) ((DerivedArrowOver.cart_isCartesianOfDegree (lc t) K).bdd (ha.bdd hK'))
-  have e1 : specStructureMap Y ≫ pt t ≫ lc t = specStructureMap Y ≫ evalPoint t := by rw [pt_lc]
   have key2 : b.comp (DerivedArrowOver.tr K (pt t) (lc t) (evalPoint t) (pt_lc t)) (specStructureMap Y ≫ pt t) n =
       (DerivedArrowOver.tr K' (fibreToGermFibreProduct φ t ι h) (zj φ t) (spc ι) (iz_comp_zj φ t ι h)).comp aG (specStructureMap Y ≫ pt t) n (iz_comp_zp φ t ι h) := by
     apply ((DerivedArrowOver.cart_isCartesianOfDegree (lc t) K).bij (specStructureMap Y ≫ pt t) (specStructureMap Y ≫ evalPoint t) (by rw [Category.assoc, pt_lc]) n n

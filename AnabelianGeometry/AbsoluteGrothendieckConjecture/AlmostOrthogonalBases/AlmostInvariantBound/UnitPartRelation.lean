@@ -214,8 +214,6 @@ theorem norm_twisted_coeff_sub_le {g0 k0 : MvPowerSeries (Fin 1) L}
     rw [this]; ring
   have ha'0 : a' ≠ 0 := pow_ne_zero _ hlam0
   have hb'0 : b' ≠ 0 := pow_ne_zero _ hlam0
-  have hmV0 : m (coeff (0 : Fin 1 →₀ ℕ) V) ≠ 0 := by
-    intro h; apply hV00; rw [← norm_eq_zero, ← hm, h, norm_zero]
   set Vn := coeff (Finsupp.single 0 n) V with hVn
   set Pn := coeff (Finsupp.single 0 n) (V * q) with hPn
   set V0 := coeff (0 : Fin 1 →₀ ℕ) V with hyp318

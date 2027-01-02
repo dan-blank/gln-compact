@@ -28,7 +28,6 @@ theorem sum_superdiagonal_descendingPowerDiagonal_conj (a : R) (ha : a ≠ 0) (u
     rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => ?_
     split_ifs with h
     · rw [descendingPowerDiagonal_conj_apply]
-      have hj := j.isLt
       have e : n - 1 - i.val = (n - 1 - j.val) + 1 := by omega
       rw [e, pow_succ]; field_simp
     · simp

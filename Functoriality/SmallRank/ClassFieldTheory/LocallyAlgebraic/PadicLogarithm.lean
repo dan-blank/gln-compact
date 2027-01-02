@@ -38,7 +38,6 @@ lemma IsAttractingFixedPoint.norm_iterate_le_pow_of_isAttractingFixedPoint (h : 
 omit [CompleteSpace F] in
 lemma IsAttractingFixedPoint.step (h : IsAttractingFixedPoint Φ a) (hz : ‖z‖ < ‖a‖) (n : ℕ) :
     ‖Φ^[n + 1] z / a ^ (n + 1) - Φ^[n] z / a ^ n‖ ≤ ‖z‖ ^ 2 / ‖a‖ * ‖a‖ ^ n := by
-  have a0 := norm_pos_iff.2 h.ne
   have := h.ne
   rw [show Φ^[n + 1] z / a ^ (n + 1) - Φ^[n] z / a ^ n = (Φ (Φ^[n] z) - a * Φ^[n] z) / a ^ (n + 1) by
     rw [Function.iterate_succ_apply']; field_simp; ring, norm_div, norm_pow, div_le_iff₀ (by positivity)]

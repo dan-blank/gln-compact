@@ -156,7 +156,6 @@ theorem exists_level_le (sharp : ∀ j, (𝓕 j).IsSharp) {R} (𝓢 : 𝓚.small
   simp only [map_mul, φ.along_along_inv τ0', 𝓢.ruler (Λ := 32) (by norm_num), Rat.cast_natCast] at up sys
   obtain ⟨P, κ, -, neg, pos, base⟩ := 𝓢.bases (Set.toFinite {𝓚.ruler R, 𝓚.ruler R * (fun _ => 𝓚.prod V) * φ.along τ (𝓚.ruler R)}).countable
   obtain ⟨Z, negZ, under⟩ := 𝓚.exists_under neg
-  have D0 : 0 < (τ : ℝ) ^ 𝓢.D := by positivity
   have lo := eventually_le_hull (c := 7 / 8) (neg.systems.mul w) pos zero_le_one (by rw [(base _ (by simp) w).eq zero_le_one, 𝓢.ruler zero_le_one]; norm_num)
   have hi := eventually_hull_le (Λ := τ ^ 𝓢.D * 32) (c := τ ^ 𝓢.D * 4) (neg.systems.mul sys) pos (by positivity)
     (by grw [(base _ (by simp) sys).eq (by positivity), up]; gcongr; norm_num)

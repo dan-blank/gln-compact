@@ -88,7 +88,6 @@ theorem y_tau_zero {D : Setting p} {A : D.Cls} (S₀ : A.Level) {S : D.K.Lev} (h
   have hφ := frob_isFrob v.1
   have hτI : ((tau v.1 : D.K.G) : 𝔾 p) ∈ v.1.place.I := (Subgroup.mem_inf.1 hτ.1).1
   have hτD : ((tau v.1 : D.K.G) : 𝔾 p) ∈ v.1.place.D := Place.I_le_D _ hτI
-  have hxτ : P.x (tau v.1) = 1 := hx _ hτI
   have hq : (⟨v.1.place, tau v.1, frob v.1⟩ : Marked p).IsDeep D.K.G := ⟨⟨hdeep.1, hτ, hφ⟩, hdeep⟩
   have hyD : y ∈ Z1 (dualTraceZeroAdjointRep p hP.rep) v.1.place.D := Z1_anti le_top hy.1
   have key : ∀ N : M0 n R, evB p n R N (dualTraceZeroAdjointRep p hP.rep (frob v.1) (y (tau v.1))) = 0 := by
@@ -207,7 +206,6 @@ theorem unram_new {D : Setting p} {A : D.Cls} (S₀ : A.Level) {S : D.K.Lev} (hS
   have hxh : P.x (k * g * k⁻¹) = 1 := hx _ hh'
   have hxh' : P.x (k * g * k⁻¹)⁻¹ = 1 := hx _ (inv_mem hh')
   obtain ⟨⟨_, hcoc⟩, _⟩ := hy
-  have h1 := x_one hP.rep
   have hy1 : y 1 = 0 := by
     have := hcoc 1 1 trivial trivial
     rw [one_mul, map_one, Module.End.one_apply] at this

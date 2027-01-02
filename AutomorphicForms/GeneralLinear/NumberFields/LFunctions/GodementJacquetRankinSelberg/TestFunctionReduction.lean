@@ -60,7 +60,6 @@ theorem vanish (H : IsSelfDual μ ψ δ) (B : Basic n μ ψ δ) (T : Tests n μ 
   obtain ⟨x₀, hx⟩ := H.exists_ne
   obtain ⟨c, c0, ci, cs⟩ := relation h h' x₀
   obtain ⟨s, ⟨hs, -⟩, s0⟩ := ((T.uniform Φ hΦ).and self_mem_nhdsWithin).exists
-  have s0 : 0 < s := s0
   let v : Mx n F := fun a b => if a.val + 1 = i.val then c b else 0
   have hu : Unipotent (one + v) := fun a b hb => by
     have : v a b = 0 := by

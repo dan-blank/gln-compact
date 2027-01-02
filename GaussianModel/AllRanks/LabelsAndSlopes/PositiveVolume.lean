@@ -100,7 +100,6 @@ theorem num_eq_zero_near (cl : U.datum.Clean) (hH : IsFiniteMax H) {x : Coord n}
   obtain ⟨ε, hε, ev⟩ := ((eventually_all_finset s).2 fun φ _ => ev φ).exists_gt
   obtain ⟨l, big, prime⟩ := Nat.exists_infinite_primes (s.sup d + 1)
   obtain ⟨J, hJ⟩ := U.box.hasCompactSupport.exists_bound_of_continuous U.box.smooth.continuous
-  have J0 := (norm_nonneg _).trans (hJ 0)
   let e (y : Coord n) (j) : Euc (Fin n) := WithLp.toLp 2 fun i => (N.den : ℝ)⁻¹ * y.g i j
   obtain ⟨r, hr, both⟩ := Metric.eventually_nhds_iff_ball.1 <| ((continuousAt_const.eventually_lt U.box.smooth.continuous.continuousAt (half_lt_self hx)).and
     ((show Continuous e by fun_prop).continuousAt.eventually (Metric.ball_mem_nhds _ (half_pos hε)))).and hV

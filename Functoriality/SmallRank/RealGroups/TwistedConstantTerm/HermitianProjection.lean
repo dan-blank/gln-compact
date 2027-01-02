@@ -482,7 +482,7 @@ theorem tFun : TFun := fun N I hI hn => by
   · intro g hg hm
     show (_ - _) / _ = _
     rw [lg_eq_zero_of_unitary p0 (mul_conjTranspose_eq_one_of_mem_K hg), lg_eq_zero_of_unitary pl (mul_conjTranspose_eq_one_of_mem_K hg)]; simp
-  · refine ⟨(2 * Real.log N.factorial + 2 * N) / ν, div_nonneg (by have := Real.log_natCast_nonneg N.factorial; positivity) hν.le, fun R hR m hm hb => ?_⟩
+  · refine ⟨(2 * Real.log N.factorial + 2 * N) / ν, div_nonneg (by positivity) hν.le, fun R hR m hm hb => ?_⟩
     have h1 : ∀ a b, ‖m.val a b‖ ≤ Real.exp R := fun a b => (hb a b).1
     have h2 : ∀ a b, ‖(m⁻¹).val a b‖ ≤ Real.exp R := fun a b => (hb a b).2
     have a0 := abs_lg_le_of_entries_le_exp p0 (fun X r => norm_T_Ec_apply_le I 0 X r) (Ec_commute_of_inM _ hm) hR h1 h2

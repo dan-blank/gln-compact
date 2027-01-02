@@ -119,7 +119,6 @@ theorem card_pos (π : Equiv.Perm (Fin n)) : (positivePairs (twoRhoArrangement �
     exact Prod.ext (π.injective e1) (π.injective e2)
   · have h : y.1 < y.2 := (Finset.mem_filter.1 hy).2
     refine ⟨(π.symm y.1, π.symm y.2), Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩, by simp⟩
-    have h' : (y.1 : ℕ) < (y.2 : ℕ) := h
     simp only [twoRhoArrangement, Equiv.apply_symm_apply]
     omega
 theorem card_diagonal_part_le (S : Finset (Fin n × Fin n)) : (dgS S).card ≤ n := by
@@ -146,7 +145,6 @@ theorem card_bd (π : Equiv.Perm (Fin n)) (S : Finset (Fin n × Fin n)) (h : ∀
   omega
 def rr (n : ℕ) (i : Fin n) : ℤ := (n : ℤ) - 1 - 2 * ((i : ℕ) : ℤ)
 theorem strictAnti_rr : StrictAnti (rr n) := fun a b h => by
-  have : (a : ℕ) < (b : ℕ) := h
   simp only [rr]; omega
 theorem rr_rev_eq_neg (i : Fin n) : rr n i.rev = - rr n i := by
   have := i.2

@@ -74,7 +74,6 @@ theorem one_le_coverRadius : 1 ≤ DegreeFree.coverRadius F := by
 theorem log_three_coverRadius_le : Real.log (3 * DegreeFree.coverRadius F) ≤ 2 * DegreeFree.fieldError F := by
   have hd : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hL : 0 ≤ DegreeFree.logRootDisc F := logRootDisc_nonneg
-  have hl : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
   have h6 : Real.log 6 ≤ 2 := by
     rw [Real.log_le_iff_le_exp (by norm_num), show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add]
     nlinarith [Real.exp_one_gt_d9]
@@ -88,7 +87,7 @@ theorem log_three_coverRadius_le : Real.log (3 * DegreeFree.coverRadius F) ≤ 2
     push_cast; ring
   rw [e]
   unfold DegreeFree.fieldError
-  nlinarith [mul_nonneg hl hL]
+  nlinarith
 
 theorem natPow_mul_prod_eq {ι : Type} (s : Finset ι) (x : ι → F) {n : ℕ} (hn : n ≠ 0) (y : Option s → 𝓞 F)
     (hy : ∀ o, (y o : F) = n * affineTuple s x o) :

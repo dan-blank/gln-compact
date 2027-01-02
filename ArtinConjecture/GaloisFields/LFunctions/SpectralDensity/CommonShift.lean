@@ -60,8 +60,6 @@ theorem shift_common {m : ℕ} (H : (Fin m → ℂ) → ℂ) (σ M : ℝ) (hσM 
     have key := ArtinGalois.FactorConvergenceClaims.shear_holds m Finset.univ (fun _ => -(R : ℝ)) (fun _ => R) F y (|C| * Real.exp (-c * (R : ℝ) ^ 2))
       (by simp only [y]; linarith) (by positivity) (Finset.univ_nonempty_iff.2 ⟨⟨0, hm⟩⟩)
     simp only at key
-    have e0 : ∀ t : Fin m → ℝ, F (fun a => (t a : ℂ) * I + if a ∈ Finset.univ then ((0 : ℝ) : ℂ) else 0) =
-        H (fun a => σ + t a * I) := fun t => by rw [hP]; congr 1; funext a; push_cast; ring
     have ey : ∀ t : Fin m → ℝ, F (fun a => (t a : ℂ) * I + if a ∈ Finset.univ then ((y : ℝ) : ℂ) else 0) =
         H (fun a => M + t a * I) := fun t => by rw [hP]; congr 1; funext a; simp only [y]; push_cast; ring
     have h1 : ∀ x ∈ ({0, y} : Set ℝ), IntegrableOn
@@ -69,7 +67,6 @@ theorem shift_common {m : ℕ} (H : (Fin m → ℂ) → ℂ) (σ M : ℝ) (hσM 
         (Set.univ.pi fun _ : Fin m => Set.Icc (-(R : ℝ)) R) := by
       intro x hx
       have hx' : x + σ ∈ Icc σ M := by
-        have hy : y = M - σ := rfl
         simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
         rcases hx with h | h <;> rw [h] <;> constructor <;> linarith
       have : (fun t : Fin m → ℝ => F (fun a => (t a : ℂ) * I + if a ∈ Finset.univ then ((x : ℝ) : ℂ) else 0)) =

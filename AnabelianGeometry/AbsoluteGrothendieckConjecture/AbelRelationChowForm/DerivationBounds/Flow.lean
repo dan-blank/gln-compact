@@ -15,7 +15,6 @@ theorem norm_mul_derivation_le_of_iterate_bound {CC : Type} [NontriviallyNormedF
     (hLb : ∀ z ∈ L, ∃ C : ℝ, ∀ n : ℕ, ‖D^[n] z‖ ≤ C * Λ ^ n)
     (t : CC) (hρ : ‖t‖ * Λ * p < 1) (z : CC) (hz : z ∈ L) : ‖t * D z‖ ≤ ‖z‖ := by
   have hpp : p.Prime := Fact.out
-  have hp0 : (0 : ℝ) ≤ p := by exact_mod_cast hpp.pos.le
   obtain ⟨C, hC⟩ := hLb z hz
   by_contra hlt
   push Not at hlt

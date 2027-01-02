@@ -56,13 +56,12 @@ theorem exists_many (hF : Facts g) (hg : 0 < g) {W : Submodule ℚ (Ten ℚ J (g
   have hCtw : Cw ≤ Ct := (le_max_right _ _).trans (le_max_left _ _)
   have hCtK : 1 + K₂ ≤ Ct := le_max_right _ _
   set n2 : ℝ := ((g + g : ℕ) : ℝ) with hn2def
-  have hn2 : 0 ≤ n2 := by positivity
   set η := εv / (n2 * n2 * Cp' + 1) with hηdef
   have hη : 0 < η := by positivity
   have hηε : n2 * n2 * η * Cp' ≤ εv := by
     have e1 : n2 * n2 * η * Cp' = εv * (n2 * n2 * Cp') / (n2 * n2 * Cp' + 1) := by
       rw [hηdef]; field_simp
-    rw [e1, div_le_iff₀ (by positivity)]; nlinarith [mul_nonneg (mul_nonneg hn2 hn2) (by linarith : (0:ℝ) ≤ Cp')]
+    rw [e1, div_le_iff₀ (by positivity)]; nlinarith
   set Kf : ℤ := ⌈Cp' / η⌉ + 1 with hKfdef
   set Fl : Finset (Fin (g + g) → Fin (g + g) → ℤ) :=
     Fintype.piFinset fun _ => Fintype.piFinset fun _ => Finset.Icc (-Kf) Kf with hFldef
@@ -77,7 +76,6 @@ theorem exists_many (hF : Facts g) (hg : 0 < g) {W : Submodule ℚ (Ten ℚ J (g
   have hmCt : ⌈2 * Ct⌉₊ ≤ m := le_trans (by simp [hCdef]) hm
   have hmδ : ⌈1 / δ₂⌉₊ + 1 ≤ m := le_trans (by simp [hCdef]) hm
   have hCq : Cq ≤ C := by simp [hCdef]
-  have hC1 : 1 ≤ C := by simp [hCdef]
   have hCC₁ : 2 * C₁ ≤ C := by simp [hCdef]
   have hm1 : 1 ≤ m := by omega
   have hm1r : (1 : ℝ) ≤ m := by exact_mod_cast hm1
@@ -91,7 +89,6 @@ theorem exists_many (hF : Facts g) (hg : 0 < g) {W : Submodule ℚ (Ten ℚ J (g
     rw [hδdef]
     apply one_div_le_one_div_of_le (by positivity)
     have h1 : (m : ℝ) ≤ (m : ℝ) ^ (4 * C₁ + 1) := le_self_pow₀ hm1r (by omega)
-    have h2 : (0 : ℝ) ≤ (m : ℝ) ^ (4 * C₁ + 1) := by positivity
     nlinarith
   have hδ₂' : δ ≤ δ₂ := by
     refine hδm.trans ?_
@@ -112,8 +109,6 @@ theorem exists_many (hF : Facts g) (hg : 0 < g) {W : Submodule ℚ (Ten ℚ J (g
   have ht2 : 2 ≤ t := by rw [htdef]; linarith
   have htm : t ≤ (m : ℝ) ^ 2 := by
     have h2 := mul_le_mul_of_nonneg_right hmCtr hm0
-    have h3 : Ct ≤ Ct * m := by
-      have := mul_le_mul_of_nonneg_left hm1r (by linarith : (0 : ℝ) ≤ Ct); linarith
     rw [htdef, sq]; linarith
   have hfacts : ∀ y ∈ S, eb b y ∈ stabG (bc ℝ W) ∧ nm (k₀ * eb b y * k₀⁻¹ - 1) ≤ min r 1 ∧
       IsSymplecticMatrix (k * eb b y) ∧ nm (k * eb b y) ≤ 2 ^ m * K₂ := by

@@ -45,7 +45,6 @@ theorem orthonormalBaseExtension_lim (P : L → Prop) (f : L → L) (A : ℝ) (h
     obtain ⟨N, hN⟩ := hc (ε / (A + 1)) (by positivity)
     refine ⟨N, fun m hm n hn => ?_⟩
     rw [dist_eq_norm]
-    have h1 := hdiff (d0 x) (d0 x) (hP x hx) (hP x hx)
     have h2 : ‖d0 x m - d0 x n‖ < ε / (A + 1) := by rw [← dist_eq_norm]; exact hN m hm n hn
     calc ‖f (d0 x m) - f (d0 x n)‖ ≤ A * ‖d0 x m - d0 x n‖ := by
           rw [← hfsub _ _ (hP x hx m) (hP x hx n)]

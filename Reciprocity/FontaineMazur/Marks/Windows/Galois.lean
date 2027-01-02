@@ -139,7 +139,6 @@ theorem exists_windows [IsGalois ℚ F] (A : FiltrationCone F) {N : ℕ} (hN : N
   case gram =>
     intro μ hμ ν lo hi τ
     have hν := hμ.trans_le lo
-    have hi' : (ν : ℝ) ≤ 2 * μ := hi
     have wide := ((isWindowSum_window Nat.prime_two (NNReal.coe_pos.2 hμ) 1 2).hasFullNorm_hom (X := A) (C := .galois)
       (square two)).comp_of_injective (e := fun _ : Unit => τ) fun _ _ _ => rfl
     have both : A.HasFullNorm ((fun _ => rampOn μ) + fun _ => rampOn ν) (vec (sheet .galois τ (boxRep ω ∘ E))) :=

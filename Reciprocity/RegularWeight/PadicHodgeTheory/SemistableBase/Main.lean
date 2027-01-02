@@ -1251,7 +1251,6 @@ theorem tuple_adjoint_no_period_holds (p : ℕ) [Fact p.Prime] : TupleBaseCondit
   · exact SameBlockVanishing.same_blk x hsame l l' hb
   · have h1 : ∀ v, l < v → Y v l' = 0 := fun v hv => ih (v, l') (by
       dsimp only
-      have := Fin.lt_def.1 hv
       omega)
     have h2 : ∀ v, v < l' → Y l v = 0 := fun v hv => ih (l, v) (by
       dsimp only

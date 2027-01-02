@@ -56,7 +56,6 @@ include h
 theorem mem_twoBlockParabolic_iff_exists {g : GG n v} : g ∈ TwoBlockParabolic v n q ↔ ∃ (a : GG p v) (b : GG q v), ∃ x, g = pe n a b x := by
   have z : ∀ g : GG n v, g ∈ TwoBlockParabolic v n q ↔ bk q p 0 q g.val = 0 := fun g => mem_twoBlockParabolic_iff_entries.trans ⟨fun e => Matrix.ext fun a b => by
     rw [matrixBlock_apply (by omega) (by omega)]; exact e _ _ (by simp) (by simp), fun e a b l l' => by
-    have := a.2
     have := congrFun (congrFun e ⟨a - q, by omega⟩) ⟨b, l⟩
     rw [matrixBlock_apply (by omega) (by omega)] at this
     simpa [Nat.add_sub_cancel' l'] using this⟩
@@ -138,7 +137,6 @@ theorem ht_cpt {C : Set (GG n v)} (hC : IsCompact C) (j : ℤ) : ∃ R, ∀ c �
   let ⟨B, hB⟩ := ht_bd h hC
   ⟨j + B, fun c hc y e s t => (ht_low h y s t).trans (residueCard_zpow_mono (by have := hB (om _ n p * uu n 0 p (of y)) c hc; omega))⟩
 def b2 (hp : 0 < p) (hq : 0 < q) : Blocks n := ⟨2, fun a => if a.val < q then 0 else 1, fun a b l => by
-    have : a.val ≤ b.val := l
     dsimp only; split_ifs <;> omega,
   fun i => by
     fin_cases i

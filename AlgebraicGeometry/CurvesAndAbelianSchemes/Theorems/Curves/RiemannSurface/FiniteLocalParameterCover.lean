@@ -168,9 +168,6 @@ theorem sub_algebraMap_mem_iff (v : Place K F) (f : F) (a : K) :
 theorem ord_sub_algebraMap_of_not_mem (v : Place K F) {f : F} (hf : f ∉ v.toValuationSubring)
     (a : K) : v.ord (f - algebraMap K F a) = v.ord f := by
   have hf0 : f ≠ 0 := fun h => hf (h ▸ zero_mem _)
-  have hfa : f - algebraMap K F a ∉ v.toValuationSubring := by
-    rwa [sub_algebraMap_mem_iff]
-  have hfa0 : f - algebraMap K F a ≠ 0 := fun h => hfa (h ▸ zero_mem _)
   have hlt : v.adicValuation (algebraMap K F a) < v.adicValuation f := by
     have h1 : v.adicValuation (algebraMap K F a) ≤ 1 :=
       adicValuation_le_one_of_mem v (v.algebraMap_mem' a)
@@ -214,12 +211,8 @@ theorem exists_mem_and_not_mem {v w : Place K F} (hne : v ≠ w) :
       v.ord_zpow, v.ord_inv, hj, hk]
     ring
 
-  have huinv : u⁻¹ ∈ w.toValuationSubring :=
-    hcon _ (mem_of_ord_nonneg v (inv_ne_zero hu0) (by rw [v.ord_inv, hordu]; simp))
   have huw : u ∈ w.toValuationSubring := by
 
-    have hyj : y ^ j = u * x ^ k := by
-      rw [hu, mul_assoc, ← mul_zpow, inv_mul_cancel₀ hx0, one_zpow, mul_one]
 
     exact hcon _ (mem_of_ord_nonneg v hu0 hordu.ge)
   have hyj_mem : y ^ j ∈ w.toValuationSubring := by

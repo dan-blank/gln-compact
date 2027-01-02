@@ -135,7 +135,6 @@ theorem ExistsSmallCornerTests.hasStrips [Nonempty ι] [f.IsPerfect] (lows : Exi
       polars_first (h.2.mono fun j k => h.1 (Ω := Ω l j) k.2.under k.2.each)))] with H deep lows weighs poles mem bound fixed
   obtain ⟨weight, weighs, heavy⟩ := ((tendsto_natCast_atTop_atTop.comp (tendsto_add_atTop_nat 1)).eventually ((weighs fixed.large).and (eventually_ge_atTop (4 ^ γ : ℝ)))).exists
   dsimp only [Function.comp] at weighs heavy
-  have w0 := one_pos.trans_le weighs.one
   have rest := weighs.round.add ((ρ.b.convex.1.add W.U.2).const_mul zero_le_two)
   obtain ⟨g, eg⟩ : ∃ g : Line.Levels R.along.lines (Short.polarisationWithoutLines R H) H, g.h.1 = (8⁻¹ : ℝ) • H.1 - (8 * (weight + 1 : ℕ) : ℝ)⁻¹ • W.S :=
     ⟨fixed.levels poles ((8⁻¹ : ℝ) • (convex P).polar H - (8 * (weight + 1 : ℕ) : ℝ)⁻¹ • ⟨W.S, Global.mem_deg W.nef.1 (((weight + 1 : ℕ) : ℝ) • (convex P).polar H).2

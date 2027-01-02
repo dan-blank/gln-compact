@@ -476,7 +476,6 @@ theorem fix_inj {ρ : Rp (GLv ι v)} (i : Function.Injective ν) (j : Function.I
   let e := (Fintype.equivFin ι).symm
   obtain ⟨s, a⟩ := anti (μ ∘ e)
   obtain ⟨t, b⟩ := anti (ν ∘ e)
-  have a' := a.strictAnti_of_injective ((j.comp e.injective).comp s.injective)
   have := fix_mono (m0_le a) (fixes_parahoricSubgroup_comp_perm s ((fixes_reindex_parahoricSubgroup_iff e).2 h))
   have := fixes_parahoricSubgroup_comp_perm t.symm (fix_mono (J' := ParahoricSubgroup₂ v ((ν ∘ e) ∘ t)) (parahoricSubgroup_mono fun c d l =>
     b.strictAnti_of_injective ((i.comp e.injective).comp t.injective) (by simpa [m0] using l)) this)

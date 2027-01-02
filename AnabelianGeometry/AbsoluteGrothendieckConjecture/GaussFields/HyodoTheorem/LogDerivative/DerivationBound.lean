@@ -235,7 +235,6 @@ theorem lipschitz_exists_norm_logDerivation_le_mul_on_FF0 : ∃ M, 0 ≤ M ∧ �
     rw [← logDerivation_constant_mul S hD i hcC (mem_FF_of_mem_FF0 S _ hac), hca]
   rw [h2, norm_mul]
   have h3 : ‖D i (a / c)‖ ≤ max M 0 := (hM _ hac h1).trans (le_max_left _ _)
-  have h4 : 0 ≤ max M 0 := le_max_right _ _
   calc ‖c‖ * ‖D i (a / c)‖ ≤ ‖c‖ * max M 0 := by gcongr
     _ ≤ (2 * ‖a‖) * max M 0 := by gcongr
     _ = 2 * max M 0 * ‖a‖ := by ring
@@ -366,7 +365,6 @@ theorem logDerivationNormBoundAt_holds [CompleteSpace CC] [CharZero CC] (S : gau
   have hDw : D i w = l * D i (w / l) := by
     rw [← logDerivation_constant_mul S hD i hl hz, hlw]
   have hb := hbound _ hz hz1
-  have hdepos : 0 < ‖S.de‖ := norm_pos_iff.2 hde0
   rw [norm_mul, norm_pow] at hb
   have h3 : ‖D i (w / l)‖ ≤ (‖S.de‖ ^ 3)⁻¹ := by
     rw [← one_div, le_div_iff₀ (by positivity), mul_comm]; exact hb

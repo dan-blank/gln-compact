@@ -108,7 +108,6 @@ theorem killed_of_good [CA.IsCNL R] {S T : A.Level} {𝔟 J : Ideal R} (hJ : J �
   let X : ℕ → Type := fun N => {d : KillingDataAtLevel (n := n) S T J N // d.Good 𝔟 ρ κ f u e}
   have ne : ∀ N, Nonempty (X N) := fun N => let ⟨d, hd⟩ := ex N; ⟨⟨d, hd⟩⟩
   let φ : ∀ N, R ⧸ lvl J (N + 1) →+* R ⧸ lvl J N := fun N => Ideal.Quotient.factor (lvl_anti J N.le_succ)
-  have φmk : ∀ N (r : R), φ N (Ideal.Quotient.mk _ r) = Ideal.Quotient.mk _ r := fun N r => rfl
   have φB : ∀ N (z : R ⧸ lvl J (N + 1)), z ∈ 𝔟.map (Ideal.Quotient.mk _) → φ N z ∈ 𝔟.map (Ideal.Quotient.mk _) :=
     fun N z hz => by
       obtain ⟨b, hb, rfl⟩ := (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).1 hz

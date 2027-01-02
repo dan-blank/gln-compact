@@ -161,7 +161,6 @@ theorem height_eq [Flat f] [LocallyOfFiniteType f] [LocallyOfFiniteType p] (w : 
     rw [this]
 
   set J : Ideal Γ(pullback f p, U) := pw.asIdeal.map (algebraMap Γ(P, V) Γ(pullback f p, U)) with hJdef
-  have hJφ : J = pw.asIdeal.map φ := rfl
   have hJQ : J ≤ Q.asIdeal := by
     rw [hJdef, Ideal.map_le_iff_le_comap]
     exact le_of_eq (hlies.over.symm ▸ rfl)

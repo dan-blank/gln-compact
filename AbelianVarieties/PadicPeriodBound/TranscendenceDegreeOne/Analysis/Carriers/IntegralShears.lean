@@ -47,7 +47,7 @@ theorem pattern_compl_univ_conj (h : IsBlockMatrix a) (e : a * a' = 1) (p : Pat 
     rw [show a' * b * a - 1 = a' * (b - 1) * a by rw [mul_sub, sub_mul, mul_one, e'], ← mul_assoc, ← mul_assoc, ← (h.inv e _).eq, mul_assoc a', (pattern_compl_univ_iff.1 p).2, mul_zero, zero_mul]⟩
 theorem relationMatrix_mul_self_eq_zero (h : ∀ i i' i'', L i i' → ¬L i' i'') : er c j R L * er c j R L = 0 := by
   ext r r'; exact by_contra fun z => let ⟨_, p, q⟩ := ne_mul z; h _ _ _ (rel_of_entry_ne_zero p) (rel_of_entry_ne_zero q)
-theorem lu₁ : RelationUniquenessCondition (CopyShiftRelation x I) := fun _ _ _ p q => by have := p.2; have := q.2; omega
+theorem lu₁ : RelationUniquenessCondition (CopyShiftRelation x I) := fun _ _ _ p q => by omega
 theorem lu₂ : RelationUniquenessCondition (flip (CopyShiftRelation x I)) := fun _ _ _ p q => p.2.trans q.2.symm
 theorem relationMatrix_mul_four_shears_sub_one_eq_zero (lt : ∀ i ∈ x, i < I) (J2 : 2 * I ≤ c.J j) (h : IsBlockMatrix a) (u : a * a' = 1) {e e' : LevelMatrix₂ c j R} (p : e = er c j R (CopyShiftRelation x I)) (p' : e' = er c j R (flip (CopyShiftRelation x I))) :
     er c j R (Dg' x) * ((1 + a' * e) * (1 + -a * e') * (1 + 1 * e') * (1 + -1 * e) * a - 1) = 0 := by

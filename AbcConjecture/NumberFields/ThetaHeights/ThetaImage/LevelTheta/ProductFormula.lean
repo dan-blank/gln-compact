@@ -112,7 +112,6 @@ private lemma summable_norm_levelThetaTerm {a : ℕ} (ha : 0 < a) {τ : Matrix (
   set R : ℝ := ∑ j, |(z j).im|
   have hzR : ∀ j, |(z j).im| ≤ R := fun j =>
     Finset.single_le_sum (f := fun j => |(z j).im|) (fun j _ => abs_nonneg _) (Finset.mem_univ j)
-  have hR0 : 0 ≤ R := Finset.sum_nonneg fun j _ => abs_nonneg _
   have ha' : (0 : ℝ) < a := by exact_mod_cast ha
   set C : ℝ := 2 * π * a * R
   have hC : 0 ≤ C := by positivity

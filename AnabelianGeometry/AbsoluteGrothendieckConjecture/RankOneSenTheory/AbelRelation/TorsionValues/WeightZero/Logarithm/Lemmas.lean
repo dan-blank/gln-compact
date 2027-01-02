@@ -37,7 +37,6 @@ theorem norm_one_add_pow_prime_sub_le (hp : p ≠ 2) (u : ℂ_[p]) (hu : ‖u‖
   obtain ⟨q, hq⟩ : ∃ q, p = q + 2 := ⟨p - 2, by omega⟩
   have hq1 : 1 ≤ q := by omega
   have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  have hr0 : (0 : ℝ) ≤ (p : ℝ)⁻¹ := by positivity
   have hr1 : (p : ℝ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hp1.le
   have hu1 : ‖u‖ ≤ 1 := hu.trans hr1
   have key := one_add_pow_sub_linear_eq_sum_choose (p := p) u q

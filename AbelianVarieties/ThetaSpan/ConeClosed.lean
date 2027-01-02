@@ -170,8 +170,6 @@ private theorem exists_limit_point {g M : ℕ} {c C δ : ℝ} (hc : 0 < c) (hδ 
   have htr : ∀ n, η < ‖eval (u n) (chiProduct T)‖ → ∑ i, (σ n i i).im ≤ R := fun n hn => by
     set t := ∑ i, (σ n i i).im
     have h1 := (hbd _ (hσ n) (hσc n)).2.2 _ hπT
-    have hC : 0 ≤ C :=
-      (mul_nonneg_iff_of_pos_right (Real.exp_pos _)).mp ((norm_nonneg _).trans h1)
     have h2 : η < K * Real.exp (-(δ * t)) := calc
       η < ‖eval (u n) (chiProduct T)‖ := hn
       _ = ‖μ n‖ ^ T.card * ‖eval (thetaVector M (σ n)) (chiProduct (T.map π.toEmbedding))‖ :=

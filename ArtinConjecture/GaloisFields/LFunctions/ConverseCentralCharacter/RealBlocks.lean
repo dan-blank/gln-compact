@@ -19,7 +19,7 @@ theorem sc_iff (i : Fin m) : UnitaryWhittaker.GammaStripBound.sc (fun j : Fin m 
 theorem st_val (i : Fin m) : ((ArchimedeanWhittakerTheory.R.st (fun j : Fin m => k j) i : Fin m) : ℕ) = ST k i := by
   unfold ArchimedeanWhittakerTheory.R.st ST
   split
-  · next h => have := h.choose_spec.1; rw [if_pos ((sc_iff k i).1 h)]; omega
+  · next h => rw [if_pos ((sc_iff k i).1 h)]; omega
   · next h => rw [if_neg (fun h2 => h ((sc_iff k i).2 h2))]
 
 theorem off_eq (i : Fin m) : ArchimedeanWhittakerTheory.R.off (fun j : Fin m => k j) i = HalfWeightOffset k i := by

@@ -44,7 +44,6 @@ theorem entryNorm_zero : nm (0 : Mat F m) = 0 := by simp [nm]
 
 theorem matrixKeepsSubspace_small_logarithm (V : Submodule F (Fin m → F)) (Z : Mat F m) (hZ : nm Z ≤ 1 / 16)
     (hM : matrixKeepsSubspace V (NormedSpace.exp Z)) : matrixKeepsSubspace V Z := by
-  have hZ0 := matrixNorm_nonneg₅ Z
   have hη : nm (NormedSpace.exp Z - 1) ≤ 1 / 8 := by
     have := entryNorm_exp_sub_one_le (X := Z) (by linarith)
     linarith

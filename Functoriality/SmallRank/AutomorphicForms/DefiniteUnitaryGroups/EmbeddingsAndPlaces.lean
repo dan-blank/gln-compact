@@ -152,7 +152,6 @@ end
 theorem ex_sqrt (d N : ℕ) (d0 : 0 < d) :
     ∃ (l : ℕ) (_ : Fact l.Prime), N < l ∧ ∃ z : ℚ_[l], z ^ 2 = -(d : ℚ_[l]) := by
   set M := (N + 2).factorial
-  have M0 : 0 < M := Nat.factorial_pos _
   obtain ⟨l, hl, h⟩ := Nat.exists_prime_and_dvd (n := d * M ^ 2 + 1) (by
     have : 0 < d * M ^ 2 := by positivity
     omega)

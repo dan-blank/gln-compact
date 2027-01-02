@@ -486,8 +486,6 @@ theorem coboundary_on_cyclotomicSubgroup : ∃ X : Matrix (Fin a) (Fin a) D.k, �
     have h1 : Dm (x * y) = Dm x + x.val * Dm y * x⁻¹.val := by
       simp only [Dm]
       rw [hcoc x hx y hy, Units.val_mul, mul_inv_rev, Units.val_mul]
-      have hxx : x⁻¹.val * x.val = 1 := x.inv_mul
-      have hxx' : x.val * x⁻¹.val = 1 := x.mul_inv
       simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc]
       abel
     rw [h1, hDm y hy, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, x.mul_inv]

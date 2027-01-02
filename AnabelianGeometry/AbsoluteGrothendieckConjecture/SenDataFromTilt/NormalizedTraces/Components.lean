@@ -11,8 +11,6 @@ variable {p : ℕ} [hp : Fact p.Prime]
 theorem norm_rootOfUnity_sub_one_inv_le {l : ℕ} {lam : ℂ_[p]} (hl : lam ^ p ^ l = 1) (h1 : lam ≠ 1) :
     ‖lam - 1‖⁻¹ ≤ pRpowInvSubOne p := by
   have hp1 : (1 : ℝ) < p := one_lt_cast_prime_real
-  have hpos : 0 < orderOf lam := orderOf_pos_iff.2 (isOfFinOrder_iff_pow_eq_one.2
-    ⟨p ^ l, pow_pos hp.out.pos l, hl⟩)
   obtain ⟨i, hil, hi⟩ := (Nat.dvd_prime_pow hp.out).1 (orderOf_dvd_of_pow_eq_one hl)
   have hprim : IsPrimitiveRoot lam (p ^ i) := by rw [← hi]; exact IsPrimitiveRoot.orderOf lam
   have hi1 : 1 ≤ i := by

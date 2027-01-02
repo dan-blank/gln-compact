@@ -77,7 +77,6 @@ theorem trans [IsGalois M K] (W₁ W₂ : ValuationSubring K)
       smul_add := fun g a b => Subtype.ext (map_add g _ _)
       smul_one := fun g => Subtype.ext (map_one g)
       smul_mul := fun g a b => Subtype.ext (map_mul g _ _) }
-  have hsm : ∀ (g : K ≃ₐ[M] K) (b : B), ((g • b : B) : K) = g b := fun g b => rfl
   have : SMulCommClass (K ≃ₐ[M] K) S B := ⟨fun g s b => by
     apply Subtype.ext
     change g ((s : K) * b) = (s : K) * g b

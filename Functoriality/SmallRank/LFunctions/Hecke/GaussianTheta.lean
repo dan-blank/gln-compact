@@ -647,7 +647,6 @@ lemma thetaWeightedIntegral_isBigO_rpow (h : Good Φ) (H : Wt V β) (p) (r : ℝ
     (.of_forall fun h => hC (Real.log x, h))).trans ?_
   rw [integral_const_mul, integral_const_mul, mul_comm (Real.exp _), ← mul_assoc, Real.norm_of_nonneg (by positivity),
     Real.rpow_def_of_pos (by linarith), mul_comm _ r]
-  have : 0 ≤ ∫ h, |β h| := integral_nonneg fun _ => abs_nonneg _
   have := Real.log_nonneg hx
   gcongr; linarith [le_max_right 2 (-r)]
 lemma int_abs {δ : ℝ} (hδ : 0 < δ) : Integrable fun τ : ℝ => Real.exp (-δ * |τ|) := by

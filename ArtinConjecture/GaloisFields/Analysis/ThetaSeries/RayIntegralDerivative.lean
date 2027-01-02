@@ -80,7 +80,6 @@ theorem w_bound {K S : ℝ} (hK : 0 ≤ K) (hS : 0 ≤ S) {r : ℝ} (hr : 0 < r)
       rw [← div_eq_mul_inv, inv_le_comm₀ (by positivity) (by positivity), inv_div,
         div_le_iff₀ (by norm_num : (0:ℝ) < 2)]
       nlinarith
-    have hrn : 0 < r ^ n := by positivity
     calc K * (1 + (1 + r) * S) ^ n * (r ^ (n + 2))⁻¹ ≤ K * (r ^ n * (1 + 2 * S) ^ n) * (r ^ (n + 2))⁻¹ := by
           gcongr
       _ = K * (1 + 2 * S) ^ n * (r ^ 2)⁻¹ := by
@@ -104,8 +103,6 @@ theorem Fr_bound {α : Frac J} {C : Set (J → J → ℂ)} {K : ℝ} (hK : 0 ≤
       have := (norm_le_pi_norm y.2 i).trans ((norm_snd_le y).trans hyS)
       nlinarith
   refine (hKb _ hy _ r hr).trans ((le_trans ?_ (w_bound hK hS hr _)))
-  have hw : 0 ≤ (if r ≤ 1 then r ^ (Fintype.card J + 2) else (r ^ (Fintype.card J + 2))⁻¹) := by
-    split_ifs <;> positivity
   gcongr
 
 theorem Lr_cont (j0 : J) (z : ThetaParameterSpace J) : Continuous (fun r : ℝ => RayScalingMap j0 r z) := by

@@ -175,8 +175,6 @@ private lemma blocks_mul_col (X Y Yi : Matrix (Fin g) (Fin g) ℂ) (s : ℂ) (hs
     (h : Yi * Y = 1) :
     fromBlocks (X * Yi) (-(Y + X * Yi * X)) Yi (-(Yi * X)) * fromRows (X + s • Y) 1 =
       s • fromRows (X + s • Y) 1 := by
-  have h' : ∀ Z : Matrix (Fin g) (Fin g) ℂ, Yi * (Y * Z) = Z := fun Z => by
-    rw [← mul_assoc, h, one_mul]
   refine (fromBlocks_mul_fromRows _ _ _ _ _ _).trans ?_
   rw [smul_fromRows']
   refine (fromRows_ext_iff _ _ _ _).2 ⟨?_, ?_⟩ <;>

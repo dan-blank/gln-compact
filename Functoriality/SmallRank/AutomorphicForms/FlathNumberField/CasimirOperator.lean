@@ -444,9 +444,6 @@ theorem kFinite_submodule_eq_top_of_invariant (Q : Submodule ℂ (KFiniteVectorS
     ∃ x ∈ sp σ w.1, y = c x}
   have : FiniteDimensional ℂ L := Submodule.finiteDimensional_of_le (S₂ := W) (Submodule.span_le.2 (by
     rintro _ ⟨c, hc, x, hx, rfl⟩; exact hW c hc x hx))
-  have LK : ∀ k ∈ UnitaryMaximalCompact 𝕜 (Fin n), ∀ x ∈ L, σ.ρ k x ∈ L := fun k hk =>
-    (Submodule.span_le (p := L.comap (rL σ k).toLinearMap)).2 (by
-      rintro _ ⟨c, hc, x, hx, rfl⟩; exact Submodule.subset_span ⟨c, hc, _, kSpan_invariant σ _ k hk x hx, (hc k hk x).symm⟩)
   have Lc : ∀ B : σ.E →L[ℂ] σ.E, (∀ k ∈ UnitaryMaximalCompact 𝕜 (Fin n), ∀ x, B (σ.ρ k x) = σ.ρ k (B x)) → ∀ y ∈ L, B y ∈ L := fun B hB =>
     (Submodule.span_le (p := L.comap B.toLinearMap)).2 (by
       rintro _ ⟨c, hc, x, hx, rfl⟩

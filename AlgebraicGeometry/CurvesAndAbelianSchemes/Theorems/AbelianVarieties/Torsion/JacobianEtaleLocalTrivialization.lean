@@ -295,7 +295,6 @@ theorem mulL_surjective (hℓ : 0 < ℓ)
     (hm1 : Nat.card (torsionBy ℤ M ((ℓ ^ (m + 1) : ℕ) : ℤ)) = (ℓ ^ (m + 1)) ^ r) :
     Surjective (mulL (M := M) ℓ m) := by
   set f := mulL (M := M) ℓ m with hf
-  have hℓ0 : ℓ ≠ 0 := hℓ.ne'
   have hfin1 : Finite (torsionBy ℤ M ((ℓ ^ (m + 1) : ℕ) : ℤ)) :=
     Nat.finite_of_card_ne_zero (by rw [hm1]; positivity)
   have hfin0 : Finite (torsionBy ℤ M ((ℓ ^ m : ℕ) : ℤ)) :=
@@ -940,7 +939,6 @@ theorem solution
   classical
   have : NeZero n := ⟨hn.ne'⟩
   let : Algebra S k := sk.toAlgebra
-  have hsk : algebraMap S k = sk := rfl
 
   let t : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of S) := Spec.map (CommRingCat.ofHom sk)
   let A' : Scheme.{0} := pullback f t

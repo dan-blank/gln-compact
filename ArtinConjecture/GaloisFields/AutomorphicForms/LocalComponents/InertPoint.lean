@@ -7,7 +7,7 @@ namespace ArtinGaloisProofs.UnramifiedWhittakerComponent
 def dd (n : ℕ) (l : Fin n → ℂ) (a : Fin (2 * n + 1)) : ℂ :=
   if h0 : a.val = 0 then 1 else
     if hb : a.val ≤ n then l ⟨a.val - 1, by omega⟩ else
-      (l ⟨2 * n - a.val, by have := a.isLt; omega⟩)⁻¹
+      (l ⟨2 * n - a.val, by omega⟩)⁻¹
 
 theorem norm_inertDiagonalEntry {n : ℕ} {l : Fin n → ℂ} (hl : ∀ j, ‖l j‖ = 1) (a : Fin (2 * n + 1)) : ‖dd n l a‖ = 1 := by
   unfold dd
@@ -28,8 +28,6 @@ theorem diagonal_inertDiagonalEntry_mem_unitaryGroup {n : ℕ} {l : Fin n → �
 theorem inertDiagonalEntry_pair_mul_eq_one {n : ℕ} {l : Fin n → ℂ} (hl : ∀ j, ‖l j‖ = 1) (a b : Fin (2 * n + 1))
     (h : a.val + b.val = 2 * n + 1) : dd n l a * dd n l b = 1 := by
   have hne : ∀ j, l j ≠ 0 := fun j e => by simpa [e] using hl j
-  have ha := a.isLt
-  have hb := b.isLt
   unfold dd
   by_cases hA : a.val ≤ n
   · have e : (⟨2 * n - b.val, by omega⟩ : Fin n) = ⟨a.val - 1, by omega⟩ := Fin.ext (by simp; omega)

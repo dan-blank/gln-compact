@@ -102,7 +102,6 @@ theorem cont_root [CompactSpace T] (F : C(T, ℂ)[X]) (t : T) (a₀ : ℂ)
   set M : ℝ := ‖a₀‖ + 1 with hM
   have hl : 0 < ‖lam‖ := norm_pos_iff.2 h₁
   have hM1 : 1 ≤ M := by rw [hM]; linarith [norm_nonneg a₀]
-  have hMN : 0 < M ^ N := pow_pos (by linarith) N
   obtain ⟨δ, hδ, hδ'⟩ := Metric.continuousAt_iff.1 ((derivative p).continuous.continuousAt (x := a₀))
     (‖lam‖ / 4) (by positivity)
   set ρ : ℝ := min (δ / 2) 1 with hρdef

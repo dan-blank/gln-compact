@@ -40,8 +40,6 @@ end
 theorem detAct_holds : DetAct := by
   intro K _ _ N X g
   rw [det_congruenceActionLinearMap, inf_part, InfinitePlace.prod_eq_abs_norm]
-  have e : (((Algebra.norm ℚ g.val.det : ℚ) ^ 2 : ℚ) : ℂ) = (((Algebra.norm ℚ g.val.det : ℚ) : ℝ) : ℂ) ^ 2 := by
-    push_cast; rfl
   rw [show (((Algebra.norm ℚ g.val.det : ℚ) : ℂ) ^ 2) = (((Algebra.norm ℚ g.val.det : ℚ) : ℝ) : ℂ) ^ 2 by
     push_cast; rfl, cpow_eq]
   push_cast

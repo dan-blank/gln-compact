@@ -73,7 +73,6 @@ theorem moderateGrowth_translate_bound [NeZero n] {f : GL (Fin n) (AdeleRingProd
     rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at s1
     have := abs_le.1 hr
     have r0 := le_abs_self r
-    have := abs_nonneg r
     rw [abs_le]
     constructor <;> nlinarith [ht j]
   have hz : IsArchimedeanOfSize (aT t : GL (Fin n) (AdeleRingProduct K)) (|r| + n * T) := ⟨aT_F _, by positivity, aT_norm bd, by
@@ -113,7 +112,6 @@ theorem moderateGrowth_mul_cuspForm_bounded (hn : 1 ≤ n) {f : RankinSelbergThe
   refine ⟨|C' * B| * |C|, fun y b hb => ?_⟩
   have := h y _ ⟨b, hb, rfl⟩
   rw [show jH K n y * jG b = jG (y.1 * b) from (map_mul jG _ _).symm, tG_jG_eq_self] at this
-  have m0 : 0 ≤ min 1 (RankinSelbergTheory.dd' y.1) := (lt_min one_pos (RankinSelbergTheory.dd'_pos _)).le
   have m1 : 0 < min 1 (min (RankinSelbergTheory.dd y.1) (RankinSelbergTheory.dd' y.1)) := lt_min one_pos (lt_min (RankinSelbergTheory.normalizedMinimalVector_pos _) (RankinSelbergTheory.dd'_pos _))
   have d1 := ((hd φ B hφ hU hB y.1).trans (mul_le_mul_of_nonneg_right (le_abs_self _) (pow_pos m1 N).le)).trans
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ m1.le (min_le_min_left 1 (min_le_right _ _)) N) (abs_nonneg _))

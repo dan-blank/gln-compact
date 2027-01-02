@@ -115,7 +115,6 @@ theorem holomorphyImplication_holds : HolomorphyImplication := by
     have : 0 < K₁⁻¹ * Tw.X i.1 ^ (-(((base T).rank (π' b) : ℝ) * z.re)) :=
       mul_pos (inv_pos.2 hK₁) (Real.rpow_pos_of_pos hX _)
     linarith
-  have hth : 0 < th R := by unfold th; positivity
   have hth1 : th R ≤ 1 := by
     unfold th; rw [div_le_one (by positivity)]; nlinarith [sq_nonneg (R : ℝ)]
   refine ⟨fun s _ => Finset.prod_ne_zero_iff.2 fun b _ => (hE b).2 _,

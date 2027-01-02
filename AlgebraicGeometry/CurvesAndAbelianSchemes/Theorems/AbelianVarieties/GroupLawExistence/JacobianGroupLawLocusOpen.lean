@@ -329,7 +329,6 @@ theorem isConnected_preimage_of_geomPoint {R T k : Type u} [CommRing R] [CommRin
   let e := pullbackLeftPullbackSndIso f ι g₀
   have hsurj : Function.Surjective e.inv.base := fun y =>
     ⟨e.hom.base y, by
-      have := congr_arg (fun h : pullback (pullback.snd f ι) g₀ ⟶ _ => h.base y) e.hom_inv_id
       simp⟩
   have hrange : Set.range (pullback.fst (pullback.snd f ι) g₀).base
       = (e.inv ≫ pullback.fst (pullback.snd f ι) g₀).base '' Set.univ := by

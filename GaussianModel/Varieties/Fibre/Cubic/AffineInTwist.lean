@@ -20,7 +20,7 @@ theorem IsTest.tw_of_tame (T : IsTest ν L) (h : E.Tame y b (L + Fintype.card σ
     constructor <;> linarith [t.dim i, r.1, r.2]
   have dk (i) (l : b - L ≤ i ∧ i ≤ b + L) := (Fam.defect_le (b := i) fun j _ => (null j (by omega)).1).trans (mul_zero _).le
   have dc (i) (l : b - L ≤ i ∧ i ≤ b + L) := (Fam.defect_le (b := i) fun j _ => (null j (by omega)).2).trans (mul_zero _).le
-  have di (i l) := (t.defect_le i).trans (add_nonpos (by simpa using h.defect_le i (by have : b - L ≤ i ∧ i ≤ b + L := l; omega)) (dc i l))
+  have di (i l) := (t.defect_le i).trans (add_nonpos (by simpa using h.defect_le i (by omega)) (dc i l))
   have p := T.additive_tw s b fun i l => ⟨dk i l, di i l⟩
   have q := T.additive_tw t b fun i l => ⟨di i l, dc i l⟩
   have u := T.bounded_tw b fun i _ => (null i (by omega)).1

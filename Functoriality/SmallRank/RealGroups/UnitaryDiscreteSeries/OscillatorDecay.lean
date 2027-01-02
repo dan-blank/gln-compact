@@ -221,7 +221,6 @@ theorem em_nrm (he : ∀ p, mat (em p) = Q * (mat p.1 ⊗ₖ mat p.2) * Qᴴ) :
     rw [kroneckerMap_apply, norm_mul]
     have x := le_n1 (mat p.1) a.1 b.1
     have y := le_n1 (mat p.2) a.2 b.2
-    have := n1_nonneg (mat p.1); have := n1_nonneg (mat p.2)
     refine mul_le_mul ?_ ?_ (norm_nonneg _) (nrm_pos _).le
     · rw [nrm_eq]; linarith
     · rw [nrm_eq]; linarith
@@ -253,14 +252,12 @@ theorem F_le' {r r0 c : ℝ} (h : r0 ≤ r) (r00 : 0 ≤ r0) (c1 : 1 ≤ c)
     _ ≤ _ := by
       have := Real.rpow_le_rpow_of_exponent_le a h
       have := Real.rpow_le_rpow_of_exponent_le b h
-      have : 0 ≤ c ^ r0 := Real.rpow_nonneg (by linarith) _
       gcongr
 theorem co_le' (hS : IsHermitianInvolution S) (O : OscillatorRepresentation κ) (q1 : Q * Qᴴ = 1) (q2 : Qᴴ * Q = 1) (he : ∀ p, mat (em p) = Q * (mat p.1 ⊗ₖ mat p.2) * Qᴴ)
     {c r r1 : ℝ} (hr : r1 ≤ r) (r10 : 0 ≤ r1) (c1 : 1 ≤ c) (hc : ∀ p, nrm (em p) ≤ c * (nrm p.1 * nrm p.2)) {f f' : PolynomialGaussianSpace κ}
     (co : ∃ C, ∀ g1 g2, ‖⟪O.ρ g1 (O.j f'), O.ρ g2 (O.j f)⟫_ℂ‖ ≤ C * nrm g1 ^ r1 * hgt g2 ^ (-1 / 2 : ℝ)) :
     ∃ C, ∀ p, ‖⟪O.j f', O.ρ (em p) (O.j f)⟫_ℂ‖ ≤ C * nrm p.1 ^ r * hgt p.2 ^ (-(Fintype.card ι : ℝ) / 2) := by
   obtain ⟨C, hC⟩ := co
-  have C0 : 0 ≤ |C| := abs_nonneg _
   set K := (c * (cS S * nrm (1 : UC S'))) ^ r1 with hK
   have cs := one_le_cS (S := S)
   have n1 := one_le_nrm (1 : UC S')

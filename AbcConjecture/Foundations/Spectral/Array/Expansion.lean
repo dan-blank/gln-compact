@@ -56,7 +56,6 @@ end Numbers
 theorem exists_round (θ : ℝ) (A : ℕ) :
     ∃ m t : ℤ, 0 ≤ (t : ℝ) / 2 ^ A ∧ (t : ℝ) / 2 ^ A ≤ 1 ∧ |θ - m - t / 2 ^ A| ≤ 1 / 2 ^ A := by
   have hp : (0 : ℝ) < 2 ^ A := by positivity
-  have h0 := Int.fract_nonneg θ
   have h1 := Int.fract_lt_one θ
   have h2 := Int.floor_le (Int.fract θ * 2 ^ A)
   have h3 := Int.lt_floor_add_one (Int.fract θ * 2 ^ A)
@@ -166,7 +165,6 @@ theorem Split.nonneg (h : Split L e b) : 0 ≤ e := (sum_nonneg fun _ _ => abs_n
 
 theorem abs_value_le (h : Split L e b) {A' : ℕ} {ω : Word g k j} (hω : A' ≤ num ω 1)
     (x : End g → Fin j → Fin k → Q) : |(value L ω x : ℝ)| ≤ e ^ A' * b ^ (j * k * g ^ 2 - A') := by
-  have he := Split.nonneg h
   have hb := h.one_le
   obtain ⟨S, hS, rfl⟩ := exists_subset_card_eq hω
   have hnorm : ∀ p, ∑ z, |(L (flat ω p) z : ℝ)| ≤ if p ∈ S then e else b := by

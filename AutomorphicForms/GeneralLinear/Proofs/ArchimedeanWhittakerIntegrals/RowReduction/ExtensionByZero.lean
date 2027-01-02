@@ -48,9 +48,6 @@ theorem continuous_extendByZero_of_norm_le (F : GL (Fin n) 𝕜 → ℂ) (hF : C
 
 theorem mul_mul_mul_pow_le_of_three_bounds {w p T L A B S C0 C1 K2 : ℝ} {M N : ℕ} (hw : 0 ≤ w) (hp : 0 ≤ p) (hT : 0 ≤ T) (hL : 1 ≤ L) (hA : 1 ≤ A) (hB : 1 ≤ B) (hS : 0 < S)
     (h0 : w * L ^ N ≤ C0 * (A * S * B) ^ M) (h1 : p * B ^ M ≤ C1) (h2 : T * S ^ M ≤ K2) : w * T * p * L ^ N ≤ C0 * C1 * K2 * A ^ M := by
-  have pA : 0 < A := by linarith
-  have pB : 0 < B := by linarith
-  have pL : 0 < L := by linarith
   have q1 : 0 < (A * S * B) ^ M := by positivity
   have c0 : 0 ≤ C0 := by
     by_contra h

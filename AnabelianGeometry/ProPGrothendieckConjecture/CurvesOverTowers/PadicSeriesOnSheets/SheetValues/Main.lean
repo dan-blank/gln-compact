@@ -19,7 +19,6 @@ theorem faithfulClassesNearZero_holds : FaithfulClassesNearZero := by
     ⟨ne_zero_pow n (h ▸ neg_ne_zero.2 pz), (pow_le_one_iff_of_nonneg (norm_nonneg _) n).1 (by rw [← norm_pow, h, norm_neg, padicComplex_norm_prime₄]; exact q.le)⟩
   by_cases c1 : dv d.φ d.z 1 = 0
   · exact .of_forall fun m U e₁ d₁ ρ π s _ _ _ _ _ _ h k => absurd k.symm (by simp [c1, pz, (π0 h).1])
-  have c2 := norm_pos_iff.2 c1
   filter_upwards [(tendsto_pow_atTop_nhds_zero_of_lt_one q0.le q).eventually_le_const (show 0 < (p : ℝ)⁻¹ * (‖dv d.φ d.z 1‖ * ‖d.ρ‖ ^ 2) ^ 3 by positivity)] with m hm U e₁ d₁ ρ π s sJ le ke ⟨ok₁, _, _, nc₁, al⟩ ⟨s', j', a, e1, sub, zz⟩ es hπ k
   obtain ⟨-, -, -, -, n1, z1, -⟩ := ok₁ η zs
   have ρ0 : ρ ≠ 0 := fun o => by simp [o, pz, (π0 hπ).1] at k

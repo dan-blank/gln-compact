@@ -75,9 +75,7 @@ theorem pCut_of (hB : QBad) (hM : QMean) (hC : QCont) (hF : QFin) : PCut := by
     exact this
   choose! K1 hK1 using hK
   set B₀ := Real.exp (c.y ^ 2) with hB₀
-  have hB1 : 1 ≤ B₀ := Real.one_le_exp (by positivity)
   set SK : ℝ := ∑ r ∈ Finset.Icc 1 (2 * A + 1), |K1 r| with hSK
-  have hSK0 : 0 ≤ SK := Finset.sum_nonneg fun _ _ => abs_nonneg _
   set s : ℝ := C' + ((2 * n + 1 : ℕ) : ℝ) * (3 * A) with hs
   obtain ⟨T₁, hT₁⟩ := eventually_atTop.1
     ((tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero s (1 / 2) (by norm_num)).eventually (Iic_mem_nhds one_pos))
@@ -123,7 +121,6 @@ theorem pCut_of (hB : QBad) (hM : QMean) (hC : QCont) (hF : QFin) : PCut := by
     rw [tsum_configurations_eq_sum (ArtinGalois.PW.base T) r P ((W0 T Tw n gc).Pool c i) hP]
   rw [hre, show ∀ a b d : ℂ, a + b - (a + d) = b - d from fun a b d => by ring, ← Finset.sum_sub_distrib]
   set E := Real.exp (-(H ^ 2 / 2)) with hEdef
-  have hE0 : 0 ≤ E := (Real.exp_pos _).le
   set δ : ℝ := ((2 * A + 1 : ℕ) : ℝ) * B₀ ^ (2 * A + 1) * (B₀ * Real.sqrt 2 * E) with hδ
   have hδ0 : 0 ≤ δ := by positivity
   have hper : ∀ r ∈ Finset.Icc 1 (2 * A + 1),
@@ -152,8 +149,6 @@ theorem pCut_of (hB : QBad) (hM : QMean) (hC : QCont) (hF : QFin) : PCut := by
         have : 0 ≤ c.y := by simp [Consts.y, Consts.ϑ]; positivity
         have : (0 : ℝ) ≤ r := by positivity
         nlinarith)
-      have hx0 : 0 ≤ X ^ (-(r * c.y)) := Real.rpow_nonneg hX0.le _
-      have hT0 : 0 ≤ Tt ^ C' := Real.rpow_nonneg (by linarith) _
       calc K1 r * Tt ^ C' * X ^ (-(r * c.y)) ≤ |K1 r| * Tt ^ C' * X ^ (-(r * c.y)) := by
             gcongr; exact le_abs_self _
         _ ≤ |K1 r| * Tt ^ C' * 1 := by gcongr
@@ -191,7 +186,6 @@ theorem pCut_of (hB : QBad) (hM : QMean) (hC : QCont) (hF : QFin) : PCut := by
         _ ≤ Tt ^ C₀ := Real.rpow_le_rpow_of_exponent_le hTt1 hC₀
     have h1 : Tt * Tt ≤ H * H := mul_le_mul hHT' hHT' (by linarith) (by linarith)
     have h2 : Tt ≤ Tt * Tt := le_mul_of_one_le_right (by linarith) hTt1
-    have h3 : H ^ 2 = H * H := sq H
     linarith
   have hTs : Tt ^ s * Real.exp (-(1 / 2) * Tt) ≤ 1 := hT₁ Tt hT1
   have hXs : Tt ^ C' * X ^ (3 * A : ℝ) = Tt ^ s := by
@@ -214,11 +208,6 @@ theorem pCut_of (hB : QBad) (hM : QMean) (hC : QCont) (hF : QFin) : PCut := by
   rw [e1, e2, key2]
   have hc1 : 0 ≤ |KM| * (W0 T Tw n gc).integralLpNorm 2 f * (((2 * A + 1 : ℕ) : ℝ) * B₀ ^ (2 * A + 1) *
       (B₀ * Real.sqrt 2)) * SK := by positivity
-  have hlast : K₂ * X ^ (-(A : ℝ)) * (W0 T Tw n gc).integralLpNorm 2 f -
-      ((|KM| * (W0 T Tw n gc).integralLpNorm 2 f * (((2 * A + 1 : ℕ) : ℝ) * B₀ ^ (2 * A + 1) * (B₀ * Real.sqrt 2)) * SK) *
-        X ^ (-(A : ℝ)) + (((2 * A + 1 : ℕ) : ℝ) * |KM| * (W0 T Tw n gc).integralLpNorm 2 f *
-      (1 + B₀ ^ (2 * A + 1)) * |KB|) * X ^ (-(A : ℝ))) = X ^ (-(A : ℝ)) * (W0 T Tw n gc).integralLpNorm 2 f := by
-    rw [hK₂]; ring
   have := mul_le_mul_of_nonneg_left key1 hc1
   have h0 := mul_nonneg hXA0 hnrm0
   linarith

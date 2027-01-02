@@ -32,11 +32,6 @@ theorem sum_map_mul_add_le_of_abs_sub_le {α : Type} (pl : List α) (c a b a' b'
 theorem transferAdd : TransferAdd := by
   intro α pl c a b a' b' γ R R' e δ hδ hc hR hab hmain
   have hs := sum_map_mul_add_le_of_abs_sub_le pl c a b a' b' δ hc hab
-  have hS0 : 0 ≤ (pl.map c).sum := by
-    apply List.sum_nonneg
-    intro x hx
-    obtain ⟨f, hf, rfl⟩ := List.mem_map.mp hx
-    exact hc f hf
   have hD : ((pl.map c).sum - γ) * (R' - R) ≤ |(pl.map c).sum - γ| * δ := by
     calc ((pl.map c).sum - γ) * (R' - R) ≤ |((pl.map c).sum - γ) * (R' - R)| := le_abs_self _
       _ = |(pl.map c).sum - γ| * |R' - R| := abs_mul _ _

@@ -335,7 +335,6 @@ lemma unit_contra {M : Type} [Field M] [NumberField M] (a : ℚ_[l] →+* ℂ) (
   have := Fintype.ofFinite (M →+* ℚ_[l])
   obtain ⟨u, hu⟩ := NumberField.Units.dirichletUnitTheorem.exists_unit M
     (InfinitePlace.mk (a.comp τ₀))
-  have hu0 : ((u : 𝓞 M) : M) ≠ 0 := by simp
   have hlt : ∀ τ : M →+* ℚ_[l], k τ ≠ 0 → ‖a (τ ((u : 𝓞 M) : M))‖ < 1 := fun τ hk => by
     have hne : InfinitePlace.mk (a.comp τ) ≠ InfinitePlace.mk (a.comp τ₀) := fun c => by
       have e : a.comp τ = a.comp τ₀ := by

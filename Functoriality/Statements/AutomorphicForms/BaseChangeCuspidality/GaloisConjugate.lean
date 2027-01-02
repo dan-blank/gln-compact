@@ -373,7 +373,6 @@ theorem mem_basis_iff_inner_self_eq_one {x : R} (hx : x ∈ B.Pos) : x ∈ B.C �
   · simp at h
   · rw [selfExp B ha] at h
     have h1 := based_ip_nonneg B ha ht
-    have h2 := nonneg' B ht ht
     have : t = 0 := eq_zero_of_inner_self_nonpos B ht (by omega)
     simpa [this] using ha
 

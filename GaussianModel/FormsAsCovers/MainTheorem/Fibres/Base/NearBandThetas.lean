@@ -150,8 +150,7 @@ theorem squeezes {s D Q} (h : ∀ δ > 0, ∀ σ, |Y.pos σ| ≤ 1 → ∀ 𝔭,
 theorem hasNodes (e : Early r θ) : Near.HasNodes G θ := by
   obtain ⟨M, M0, top⟩ := exists_mild e.2
   replace top (y) : |θ y| ≤ M := (top y).trans (mul_le_of_le_one_right M0.le (exp_le_one_iff.2 (by clear * -; grind)))
-  have d := Link.field_degree_pos (n := n); have := apart_pos (n := n)
-  obtain ⟨C, x, y⟩ := ((eventually_gt_atTop (apart n * M * exp (1 - r))).and (eventually_ge_atTop (fdeg n * exp 1 * exp 1 * M))).exists
+  have d := Link.field_degree_pos (n := n); obtain ⟨C, x, y⟩ := ((eventually_gt_atTop (apart n * M * exp (1 - r))).and (eventually_ge_atTop (fdeg n * exp 1 * exp 1 * M))).exists
   refine ⟨2 * C, fun ε pos => ?_⟩
   filter_upwards [eventually_ge_atTop (3 - r), (eventually_cofinite.1 (G.weight_part M0 (ε := ε / 2 / (fdeg n * exp 1)) (by positivity))).eventually_all.2
     fun v _ => eventually_gt_atTop (step v.1 + 1)] with L far few s

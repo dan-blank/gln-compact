@@ -29,7 +29,6 @@ theorem mass_aux (k : ℕ) :
         BdI Km M P₀ nla nlo * (((c.R : ℝ) + 1) * KM * Lk) ^ k *
           Xp ^ (-(((c.R + 1) - rkG pre : ℕ) : ℝ) * σ) := by
   have hBd := BdI_nonneg H
-  have hX0 : 0 < Xp := by linarith
   induction k with
   | zero =>
     intro pre hpre hlen
@@ -90,8 +89,6 @@ theorem mass_aux (k : ℕ) :
     have h3 : ‖(2 * Real.pi : ℂ)⁻¹‖ = (2 * Real.pi)⁻¹ := by
       rw [norm_inv]; norm_cast; rw [Real.norm_eq_abs, abs_of_pos Real.two_pi_pos]
     rw [h3]
-    have hp := Real.pi_pos
-    have hXq : 0 ≤ Xp ^ (-(q : ℝ) * σ) := by positivity
     calc (2 * Real.pi)⁻¹ * ‖_‖ ≤ (2 * Real.pi)⁻¹ * (Lk * Real.pi * ((c.R + 1) * (KM * B₀ * Xp ^ (-(q : ℝ) * σ)))) := by
           gcongr
       _ = B₀ * (((c.R : ℝ) + 1) * KM * Lk) * Xp ^ (-(q : ℝ) * σ) / 2 := by field_simp

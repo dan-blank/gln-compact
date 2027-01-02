@@ -241,7 +241,6 @@ theorem chi_val (q : ℚ_[p]ˣ) : (((uPart q)⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) * (q 
   have h2 : ((((uPart q)⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p]) * ((uPart q : ℤ_[p]) : ℚ_[p]) = 1 := by
     rw [← PadicInt.coe_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one, PadicInt.coe_one]
   rw [h1] at h2
-  have hq : (q : ℚ_[p]) ≠ 0 := q.ne_zero
   calc _ = ((((uPart q)⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p]) * (q * (p : ℚ_[p]) ^ (-(q : ℚ_[p]).valuation)) *
         (p : ℚ_[p]) ^ (q : ℚ_[p]).valuation := by
           rw [mul_assoc, mul_assoc, ← zpow_add₀ hp, neg_add_cancel, zpow_zero, mul_one]
@@ -290,7 +289,6 @@ theorem norm_unit {v : L.V} {x : (L.K v)ˣ} (hx : (x : L.K v) ∈ L.Ov v) (hx' :
   have h3 : ‖Algebra.norm ℚ_[p] (x : L.K v)‖ * ‖Algebra.norm ℚ_[p] ((x⁻¹ : (L.K v)ˣ) : L.K v)‖ = 1 := by
     rw [← norm_mul, ← map_mul, Units.mul_inv, map_one, norm_one]
   have h4 := norm_nonneg (Algebra.norm ℚ_[p] (x : L.K v))
-  have h5 := norm_nonneg (Algebra.norm ℚ_[p] ((x⁻¹ : (L.K v)ˣ) : L.K v))
   nlinarith
 end
 end PhiModuleTheory.CellCoordinateIntegrality

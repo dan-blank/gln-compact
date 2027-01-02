@@ -51,7 +51,6 @@ def uW (z : ℂˣ) : WD x 1 where
          map_mul' := fun a b => by simp [map_mul, smul_smul, mul_comm] }
   N := 0
   smooth := by
-    have hd : ∀ a b : x.W, LocalCorrespondence.LF.deg (a * b) = LocalCorrespondence.LF.deg a + LocalCorrespondence.LF.deg b := fun _ _ => rfl
     refine isOpen_iff_forall_mem_open.2 fun w hw => ⟨{u | LocalCorrespondence.LF.deg u = LocalCorrespondence.LF.deg w}, fun u hu => ?_,
       (isOpen_discrete {d : Multiplicative ℤ | d.toAdd = LocalCorrespondence.LF.deg w}).preimage
         (continuous_snd.comp continuous_subtype_val), rfl⟩

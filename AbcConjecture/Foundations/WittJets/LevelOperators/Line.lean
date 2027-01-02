@@ -82,7 +82,6 @@ private theorem exists_formalWord (n : ℕ) {f : (ZMod (p ^ (m + 1)))[X]} (hf : 
       exact add_mem (Ideal.mul_mem_mul X_sub_one_mem (sub u hu)) (Ideal.mul_mem_mul p_mem (sub u' hu'))
 
 private theorem formalWord_line : X.IsFineForWeight Nat.cast (sp (eA (p ^ m) - eA 0)) := by
-  have hq : p ^ m ≠ 0 := pow_ne_zero _ (Fact.out : p.Prime).ne_zero
   have h0 : (polynomialEquivNames p m).symm (eA 0) = 1 := by rw [← polynomialEquivNames_X_pow, LinearEquiv.symm_apply_apply, pow_zero]
   have h1 : (polynomialEquivNames p m).symm (eA (p ^ m)) = Polynomial.X ^ p ^ m := by
     rw [← polynomialEquivNames_X_pow, LinearEquiv.symm_apply_apply]

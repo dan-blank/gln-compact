@@ -78,7 +78,6 @@ theorem layers_bot (top bot : B → σ) (hinj : Function.Injective (Sum.elim top
     rintro ⟨β', j⟩ _
     rw [ite_eq_right]
     rintro ⟨_, hj⟩
-    have := j.isLt
     omega
 
 theorem layers_off (top bot : B → σ) (a : σ × Fin n → ℝ≥0) (r : σ) (hr : ∀ β, r ≠ top β ∧ r ≠ bot β)
@@ -100,10 +99,6 @@ theorem gap_le {x y : Fin n → ℝ≥0} (hI : Interlace x y) (i : Fin n) :
   have r2 : ((lev x ((i : ℕ) + 1) - lev y ((i : ℕ) + 1) : ℝ≥0) : ℝ) = lev x ((i : ℕ) + 1) - lev y ((i : ℕ) + 1) :=
     NNReal.coe_sub h1'
   have r3 : ((lev y i - lev x ((i : ℕ) + 1) : ℝ≥0) : ℝ) = lev y i - lev x ((i : ℕ) + 1) := NNReal.coe_sub h3
-  have hx' : (lev x i : ℝ) = x i + lev x ((i : ℕ) + 1) := by rw [hx, NNReal.coe_add]
-  have hy' : (lev y i : ℝ) = y i + lev y ((i : ℕ) + 1) := by rw [hy, NNReal.coe_add]
-  have h3' : (lev x ((i : ℕ) + 1) : ℝ) ≤ lev y i := NNReal.coe_le_coe.mpr h3
-  have h1'' : (lev y ((i : ℕ) + 1) : ℝ) ≤ lev x ((i : ℕ) + 1) := NNReal.coe_le_coe.mpr h1'
   have l1 : lev x i - lev y i ≤ x i := by
     rw [← NNReal.coe_le_coe, r1]; linarith
   have l3 : lev x ((i : ℕ) + 1) - lev y ((i : ℕ) + 1) ≤ y i := by

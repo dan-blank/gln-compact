@@ -44,7 +44,6 @@ theorem rad_zero {z : ℂ} (h : ‖z‖ ≤ R) (h' : ∀ i, r i ≤ ‖z - a i�
 theorem rad_norm {v : ℂ} {t s : ℝ} (hv : 0 < ‖v‖) (ht : 0 ≤ t) (h0 : 0 ≤ s) (h1 : s ≤ 1) :
     ‖v + s • (t / ‖v‖ - 1) • v‖ = (1 - s) * ‖v‖ + s * t := by
   have e : v + s • (t / ‖v‖ - 1) • v = ((1 - s) + s * (t / ‖v‖)) • v := by module
-  have : 0 ≤ 1 - s := by linarith
   rw [e, norm_smul, Real.norm_of_nonneg (by positivity)]
   field_simp
 

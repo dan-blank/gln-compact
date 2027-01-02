@@ -81,8 +81,6 @@ theorem bdl_K_bar_of_mass_lt_one (p : 0 ≤ h) (l : mass (bar h a b U) < 1) : Bd
 theorem K_split (p : 0 ≤ h) (l : a ≤ m) (l' : m ≤ b) (s : mass (bar h a b U) < 1) :
     C.K 1 (bar h a b U) = C.K 1 (bar h a m U) ⊓ C.K 1 (bar h m b U) := by
   have e := mass_split (U := U) p l l'
-  have k := mass_nonneg (isOpen_bar (a := a) (b := m) (U := U) p).profile
-  have k' := mass_nonneg (isOpen_bar (a := m) (b := b) (U := U) p).profile
   refine eq_of_le_of_rk_le (le_inf (C.K_anti (isOpen_bar p) (isOpen_bar p) (by simpa) (bar_mono p le_rfl le_rfl l' subset_rfl))
     (C.K_anti (isOpen_bar p) (isOpen_bar p) (by simpa) (bar_mono p le_rfl l le_rfl subset_rfl))) ?_
   have t := (mass_add (isOpen_bar p).profile (isOpen_bar p).profile).trans e

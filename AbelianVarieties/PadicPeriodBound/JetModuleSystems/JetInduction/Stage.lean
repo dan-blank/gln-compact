@@ -113,7 +113,6 @@ theorem stage (Tl : BasicLawsStatement) (Z : JetSumStatement) (k : HeightReducti
   refine ⟨y', I', _, e₃ ▸ lo₅, m0, ((L₂.add L₃).add (L2.const (ε := 4 + σ) (by linarith))).mono (by linarith) fun q =>
     ⟨by have := σ0.1; positivity, le_rfl⟩, fun q F uF pF => ?_⟩
   have lq := (hq q).2.2
-  have t0 := (Real.log_natCast_nonneg _).trans lq
   obtain ⟨n₁, n₂, -, n₃⟩ := (Z' q).nrm_le (fun _ : Unit => j) (fun _ => F) (ui (unif_equiv uF (Equiv.funUnique Unit _).symm))
   have r0 : (0 : ℝ) < r := lt_of_lt_of_le three_pos (show (3 : ℝ) ≤ r from r3)
   have c₁ : dist (z1 _ a T j F) ((z1 _ a T j F).clip r) ≤ 1 := (n₃ r r0).trans ((div_le_one r0).2 (le_trans (by

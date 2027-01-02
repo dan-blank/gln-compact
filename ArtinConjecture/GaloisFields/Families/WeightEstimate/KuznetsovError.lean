@@ -22,7 +22,6 @@ lemma J_boundsS (ax : W.Ax c) (σ : ℝ) (hσ0 : 0 < σ) (hσy : σ ≤ c.y) (hn
   simp only [max_le_iff] at hi
   obtain ⟨⟨hT, hT1⟩, hTy⟩ := hi
   have hy : 0 < σ := hσ0
-  have hy0 := y_pos c
   have hθy : c.y = c.ϑ / 20 := rfl
   have hlog : 1 / σ + 1 ≤ W.𝓛 i := (Real.le_log_iff_exp_le (by linarith)).2 hTy
   have hlow : W.𝓛 i ^ (-10 : ℝ) ≤ σ := by
@@ -198,11 +197,9 @@ theorem kuznetsov_mean_estimate : ArtinGaloisProofs.TraceWeightEstimate.Kuznetso
     have hWN : (W.N : ℝ) = ((2 * W.n + 1 : ℕ) : ℝ) := rfl
     nlinarith
   have hA : W.X i ^ (-(c.A : ℝ)) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hX (by
-    have : (0 : ℝ) ≤ c.A := by positivity
     linarith)
   have hlθ : 1 ≤ l ^ θ := Real.one_le_rpow hl1 hθ.le
   have hl2 : l ^ (2 * σ) ≤ l ^ θ := Real.rpow_le_rpow_of_exponent_le hl1 (by linarith)
-  have hE0' : W.E₀ i F = ∫ g, f g ∂W.μK := hE₀
   calc ‖W.E i (fun z => f z.2) - ∫ g, f g ∂W.μK‖ = ‖(W.E i F - W.nu c i σ Φ) + W.nu c i σ Ψ‖ := by
         rw [hsplit, hΦ0]; congr 1; ring
     _ ≤ Kk * W.X i ^ (-(c.A : ℝ)) * W.nrm i 2 F + Km * W.T i ^ C' * W.X i ^ (-σ) * b :=

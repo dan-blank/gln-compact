@@ -16,7 +16,6 @@ theorem cleanPairModule_holds_atEveryPrime : CleanPairModule₂AtEveryPrime p :=
     ⟨le_rfl, hb, fun k => k.elim0, fun y hy hy' => absurd hy hy'⟩
   obtain ⟨D, U, hF, hG⟩ := X.good V V hV R 0 b Fin.elim0 hBas (d + 1 + e) act ab hP hP.2.1
   have hp3 : 2 ≤ p := by
-    have h2 := (Fact.out : p.Prime).two_le
     have hne : 2 ≤ p := X.hyp.1.1
     omega
   obtain ⟨H1, T0, n1, c', hSen⟩ := O.galoisDataGivesSenOperator_powerSeries_atEveryPrime p hp3 d e act c up hHT R act.G U hG

@@ -277,7 +277,6 @@ theorem three_core (hA : v A < 1) (hB : v B < 1) {x₁ x₂ x₃ s n : K}
   set S : Γ := max 1 (v s) with hS
   have S1 : 1 ≤ S := le_max_left _ _
   have Ss : v s ≤ S := le_max_right _ _
-  have S0 : S ≠ 0 := (zero_lt_one.trans_le S1).ne'
   have hA0 : ∀ c : Γ, c ≠ 0 → v A * c < c := fun c hc => mul_lt_self hA hc
   have hB0 : ∀ c : Γ, c ≠ 0 → v B * c < c := fun c hc => mul_lt_self hB hc
   have hn : S ≤ v n := by
@@ -413,7 +412,6 @@ theorem cc_add (hA : v A < 1) (hB : v B < 1) {P Q : Pt (Cv A B)} (hP : E0 v P) (
     simp only [Affine.negY, Cv, one_mul, sub_zero] at hy
     subst hy
     have : cc (Point.some x₁ (-y₂ - x₁) h₁) * cc (Point.some x₁ y₂ h₂) = 1 := by
-      have n1 : -y₂ - x₁ + x₁ ≠ 0 := by simpa using a₂
       simp only [cc]
       field_simp
       ring
@@ -461,7 +459,6 @@ theorem cc_add (hA : v A < 1) (hB : v B < 1) {P Q : Pt (Cv A B)} (hP : E0 v P) (
   rw [L1, ← hL2, L3] at key
   obtain ⟨c₀, -⟩ := e0_val hA hB E3 hR.2
   obtain ⟨l0, m0⟩ := e0_ne hA hB E3 hR.2
-  have q0 : -l - x₃ ≠ 0 := fun h => m0 (by linear_combination -h)
   have e : (-l - x₃ + x₃) / (-l - x₃) - (y₁ + x₁) / y₁ * ((y₂ + x₂) / y₂) =
       -((y₁ + x₁) * (y₂ + x₂) * (l + x₃) - y₁ * y₂ * l) / (y₁ * y₂ * (l + x₃)) := by
     have q1 : l + x₃ ≠ 0 := m0
@@ -503,7 +500,6 @@ theorem cc_ker (hA : v A < 1) (hB : v B < 1) {P : Pt (Cv A B)} (hP : E0 v P) : v
   have E : E1 v (Point.some x y h : Pt (Cv A B)) ↔ 1 < v x :=
     ⟨fun c => c.resolve_left (by simp) , .inr⟩
   rw [E]
-  have x0 : v x ≠ 0 := (map_ne_zero v).2 z
   constructor
   · intro c
     refine lt_of_le_of_ne vx fun q => ?_
@@ -713,7 +709,6 @@ theorem v_mono (hP : P.IsMaximal) (hO : IsValuationRingOf O P) {g : G} (hg : g �
   rcases eq_or_ne w 0 with rfl | w0
   · have : u = 0 := by simpa using h
     simp [this]
-  have w1 : O.valuation w ≠ 0 := (map_ne_zero _).2 w0
   have m : u / w ∈ O := (O.valuation_le_one_iff _).1 (by
     rw [map_div₀]; exact div_le_one_of_le₀ h zero_le)
   have c : IsValuationRingOf O (g • P) := by rw [show g • P = P from hg]; exact hO
@@ -804,7 +799,6 @@ theorem disc (k : Fld) [FiniteDimensional ℚ k] (hP : P.IsMaximal) (hO : IsValu
   let zN : IntermediateField.adjoin k {z} := ⟨z, IntermediateField.mem_adjoin_simple_self k z⟩
   let πN : IntermediateField.adjoin k {z} := algebraMap k _ π
   have zN0 : zN ≠ 0 := fun h => z0 (congrArg Subtype.val h)
-  have πN0 : πN ≠ 0 := by simpa [πN] using π0
   obtain ⟨c, hc⟩ : ∃ c : ℤ, (pv (IntermediateField.adjoin k {z}) P).valuation _ zN = WithZero.exp c :=
     ⟨_, (WithZero.exp_log ((map_ne_zero _).2 zN0)).symm⟩
   have h1 : (pv (IntermediateField.adjoin k {z}) P).valuation _ (zN * πN ^ c) = 1 := by

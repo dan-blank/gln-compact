@@ -93,7 +93,6 @@ theorem inVol_of (hn : 1 ≤ n) (h : SymplecticReductionTheory (F := F) S0 n) (m
     simp only at this
     linarith
   have k3 : ∀ x y, wtB n y < wtB n x → -(2 * c) ≤ lam τ x - lam τ y := by
-    have : (n : ℝ) * |Real.log t| ≤ 2 * c := by nlinarith
     rintro (x | x) (y | y) h <;> simp only [wtB, lam, Sum.elim_inl, Sum.elim_inr] at h ⊢
     · linarith [k1 x y (Fin.le_def.2 (by omega))]
     · linarith [k2 x, k2 y]

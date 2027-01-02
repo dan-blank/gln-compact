@@ -219,8 +219,7 @@ theorem frequently_re_eq_half : ∃ᶠ z in 𝓝[≠] (1 / 2 : ℂ), z.re = 1 / 
     · have a : Tendsto (fun n : ℕ => (1 / ((n : ℝ) + 1) : ℝ)) atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
       have b := ((Complex.continuous_ofReal.tendsto 0).comp a).mul_const I
       simpa using b.const_add (1 / 2 : ℂ)
-    · have p : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
-      intro e
+    · intro e
       have e' : (1 / 2 : ℂ) + ((1 / ((n : ℝ) + 1) : ℝ) : ℂ) * I = 1 / 2 := e
       have := congrArg Complex.im e'
       simp at this

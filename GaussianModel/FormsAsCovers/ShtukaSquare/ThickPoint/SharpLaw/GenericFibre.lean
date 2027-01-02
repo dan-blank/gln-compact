@@ -133,7 +133,6 @@ theorem exists_strong (p : 0 < η) (q : 0 < c) : ∃ δ > 0, ∀ (ι : Type) [Fi
     (eventually_sep (g • W)).and (eventually_sep fun _ => .image b .univ)).exists
   obtain ⟨e, eq, strong, holds⟩ := exists_equation sq (a := a) (b := b) (A := (g • W) j.n * j.P) (fun i => sub ⟨i, rfl⟩) one
     (fun s m i => (ap'.1 j.n).mul sep'.symm s m _ (by simp)) (mul_pos v0 κ0) C1 full many (by rwa [mul_right_comm, ← mul_assoc])
-  have one := Finset.one_subset.1 (o j.n)
   refine ⟨e, eq.ge (one_mul (1 : 𝔽) ▸ Finset.mul_mem_mul (Finset.one_subset.1 (Volume.one_le_copy o g _)) o'), ?_, strong, fun z θ θ' θ0 l => ?_⟩
   · rw [eq, Finset.coe_mul]
     exact tiny_mul ⟨_, _, (rep j.n).copy (g j.n), Finset.one_subset.1 (Volume.one_le_copy o g _), subset_rfl, small⟩ base sep

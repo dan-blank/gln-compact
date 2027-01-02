@@ -11,7 +11,6 @@ open AbcNumberFields.LiftsT (LiftLevelAtScale tt eta er slope)
 private theorem inv_pow_six_le_unitErr {t : ℝ} (ht : 1 ≤ t) : t⁻¹ ^ 6 ≤ unitErr t := by
   have h₀ : 0 < t := by linarith
   have hs : √t ≤ t := Real.sqrt_le_iff.2 ⟨h₀.le, by nlinarith⟩
-  have hs₀ : 0 < √t := Real.sqrt_pos.2 h₀
   rw [unitErr, pow_succ, div_eq_mul_inv]
   gcongr
 
@@ -38,7 +37,6 @@ theorem doublingOf : DoublingOf := by
   obtain ⟨ht, htl, hlJ⟩ := ev AbcNumberFields.LiftsT.ev_pos
   have ht8 := ev (AbcNumberFields.LiftsT.ev_t 16 (AbcNumberFields.LiftsT.T_num (by norm_num)))
   have h21 : s.lam ^ 21 ≤ s.J := ok.pow_lam (AbcNumberFields.LiftsT.lv (by intro _ _; omega))
-  have hJ : 16 ≤ s.J := ht8.trans (htl.trans hlJ)
   obtain ⟨hQ, -, hlog⟩ := log_floor_exp_half_bounds (show 0 ≤ z by linarith)
   have m₁ : (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
   have m₀ : (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
@@ -50,7 +48,6 @@ theorem doublingOf : DoublingOf := by
   obtain ⟨sL, hg, hE'⟩ := hvars z 0 1 hz fun h => zero_ne_one (congrArg Prod.snd h)
   have hkl : (k : ℝ) ≤ s.lam := by
     have := Nat.ceil_lt_add_one (show 0 ≤ tt s ^ 7 by positivity)
-    have h7 : (1 : ℝ) ≤ tt s ^ 7 := one_le_pow₀ (by linarith)
     simp only [hk, halves, Nat.cast_add, Nat.cast_ofNat]
     linarith
   choose g hg using fun v : Fin k => hg (node k v) (by
@@ -82,8 +79,7 @@ theorem doublingOf : DoublingOf := by
     have := pow_add_pow_le (show 2 ≤ s.lam by linarith) 21 (30 * 4 + 77)
     norm_num at this ⊢
     linarith
-  · have h₄ : 2 * s.lam ≤ s.J := by simpa using hJl
-    have h₅ : s.lam * s.J ≤ s.J ^ 2 / 2 := by nlinarith
+  · have h₅ : s.lam * s.J ≤ s.J ^ 2 / 2 := by nlinarith
     have h₆ : s.J ≤ s.J ^ 2 / 2 := by nlinarith
     linarith
   · have : er s 5 = (tt s)⁻¹ ^ 5 := rfl

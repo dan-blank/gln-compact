@@ -70,7 +70,6 @@ theorem exists_ore (ha : 0 ≤ v a) (hb : 0 ≤ v b) (q : 0 < ε) : ∃ k y s t 
   have p := P.out
   obtain ⟨w, hw, l⟩ := Valued.LengthLaw.exists_len_le b η (mul_pos q p)
   obtain ⟨u, e⟩ := isUnit_of_len (l.trans_lt ENNReal.ofReal_lt_top).ne
-  have iu : 0 ≤ v (u : E) := e ▸ int_add hb (le_trans (by exact_mod_cast p.le) hw)
   obtain ⟨k, -, ik, iy, lk⟩ := exists_fraction_right (u⁻¹ * a : E)
   obtain ⟨d, row⟩ := exists_isRow 1 (u⁻¹ * a : E)
   obtain ⟨ud, id, -, ld⟩ := row.of_one

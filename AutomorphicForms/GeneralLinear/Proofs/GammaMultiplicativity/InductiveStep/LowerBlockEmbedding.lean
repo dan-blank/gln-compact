@@ -78,7 +78,7 @@ theorem lo_uni (h : i + (l + 1) = n) (x : Blk (l + 1) 1 → R) : Uni (lo h (uni 
     rw [lo_val]
     split_ifs with h1 h2 h2
     · subst h2; simp [uni, blk]
-    · have : ¬ (a.val - i < 1 ∧ 1 ≤ b.val - i) := by have := Fin.le_def.1 hab; omega
+    · have : ¬ (a.val - i < 1 ∧ 1 ≤ b.val - i) := by omega
       have h3 : ¬ (a.val - i = b.val - i) := by intro h4; apply h2; apply Fin.ext; omega
       rw [uni_val, dif_neg this, Matrix.one_apply_ne (by simpa [Fin.ext_iff] using h3), add_zero]
     · rfl

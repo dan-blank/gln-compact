@@ -46,7 +46,6 @@ theorem chr_eq_eval (h : IsLocPt b S P) {v : F.Prime} (hvS : v ∈ S.primes) (hv
   set c := (P.mat (frob v)).charpoly with hcdef
   set r : B := (δ (S.emb i (S.loc v.place (frob v)))).1 with hr
   let ev : A[X] →+* B := eval₂RingHom j r
-  have hcm : c.Monic := Matrix.charpoly_monic _
   have hc0 : ev c = 0 := by
     show c.eval₂ j r = 0
     rw [← eval_map, hcdef, ← Matrix.charpoly_map, ← GPt.mat_map, hc.roots v hvS hv, eval_prod]

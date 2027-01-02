@@ -93,8 +93,6 @@ theorem finrank_riemannRochSpace_add_single_le₃ {g : ℤ} (hg : IsGenus K FK g
     rw [e]
     have := finrank_riemannRochSpace_add_single_le_add_deg hg ht hfin (D + Finsupp.single R (b : ℤ))
     push_cast
-    have : (Module.finrank K (LSp ((D + Finsupp.single R (b : ℤ)) + Finsupp.single R 1)) : ℤ) ≤
-        Module.finrank K (LSp (D + Finsupp.single R (b : ℤ))) + R.deg := by exact_mod_cast this
     nlinarith
 
 end Bound

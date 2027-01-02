@@ -298,7 +298,6 @@ theorem numeric_facts (m r : ℕ) (ℓ β A : ℝ) (hm : 1 ≤ m) (hr : 1 ≤ r)
   have hm' : (1 : ℝ) ≤ m := by exact_mod_cast hm
   have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
   have hmr : (r : ℝ) ≤ m * r := by nlinarith
-  have h12 : 12 ≤ 3 * (m : ℝ) * (r + 3) := by nlinarith
   have hexp12 : Real.exp (-12) ≤ 1 / 13 := by
     rw [Real.exp_neg, inv_eq_one_div]
     exact one_div_le_one_div_of_le (by norm_num) (by linarith [Real.add_one_le_exp (12 : ℝ)])

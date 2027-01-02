@@ -24,7 +24,6 @@ theorem partialAsaiContinuation_split (S Sg : Finset B.V) (hS : S ⊆ Sg) (c : �
     ArtinGalois.AutomorphicHeckeAnalysis.MassGlobalUnfolding.PartialAsaiContinuation B S c π 0 =
       ArtinGalois.AutomorphicHeckeAnalysis.MassGlobalUnfolding.PartialAsaiContinuation B Sg c π 0 * ∏ v ∈ Sg \ S, Apm c (ArtinGalois.AutomorphicHeckeAnalysis.AsaiEulerFactorisation.fib B v (B.dat π)) := by
   have hθ : 0 < 1 / ((B.rank π : ℝ) ^ 2 + 1) := by positivity
-  have hθ1 := th_le_one (B.rank π)
   have hU : {u : ℂ | -1 / ((B.rank π : ℝ) ^ 2 + 1) < u.re} = {u : ℂ | -(1 / ((B.rank π : ℝ) ^ 2 + 1)) < u.re} := by
     ext u; simp only [Set.mem_setOf_eq, neg_div]
   have hUo : IsOpen {u : ℂ | -1 / ((B.rank π : ℝ) ^ 2 + 1) < u.re} := isOpen_lt continuous_const Complex.continuous_re

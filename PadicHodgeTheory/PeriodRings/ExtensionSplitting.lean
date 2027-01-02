@@ -180,7 +180,6 @@ theorem normAt_teichmuller_pow_sub_one {η : PreTilt R p} (hη : IsPrimitiveRoot
   have hP0 : 0 < P := one_pos.trans_le hP.1
   have hlt {a b : ℝ} : a < b → ‖(p : C)‖₊ ^ b < ‖(p : C)‖₊ ^ a :=
     NNReal.rpow_lt_rpow_of_exponent_gt h0 h1
-  have hl : (0 : ℝ) < p ^ l := by positivity
   have e : nv P (tz η (n + l + 1) 1 - 1) =
       ‖(p : C)‖₊ ^ (P * (p / (p - 1)) / p ^ (n + l + 1) : ℝ) := by
     obtain ⟨c, hc⟩ := exists_eq_teichmuller_add (teichmuller p (rt (n + l + 1) η) - 1)

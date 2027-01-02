@@ -56,7 +56,6 @@ theorem carry (l : δ ≤ 1) (m : 1 / 4 ≤ mass B.ψ) (f : P.Fin X.β) {A : L.S
   replace d := mul_le_mul_of_nonneg_left (abs_le.1 d).1 X.corank_K_pos.le
   have v : (P.E X.β + comass X.β * mass B.ψ * (1 - r)) / B.w ≤ P.E X.β + Real.exp ξ * cork X.K * mass B.ψ * (1 - r + 2 * δ) := by
     rw [div_le_iff₀ X.w_pos]
-    have := B.pos
     linarith [mul_le_mul_of_nonneg_left (h.comass_le' p l) (mul_nonneg B.pos.le (sub_nonneg.2 r1)), mul_le_mul_of_nonneg_left w1 E0,
       mul_nonneg u0.le (by positivity : 0 ≤ mass B.ψ * r * δ * B.w)]
   obtain ⟨H, eH⟩ : ∃ H, (ht A + (ht B.K + ht N.1 + P.E X.β)) / (Real.exp ξ * cork X.K) = H := ⟨_, rfl⟩

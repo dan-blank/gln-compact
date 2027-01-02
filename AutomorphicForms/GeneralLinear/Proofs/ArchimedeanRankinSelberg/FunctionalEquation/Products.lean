@@ -142,8 +142,6 @@ theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → Arc
         rw [mul_pow, mul_pow, ← pow_mul, ← pow_mul C, ← pow_mul C, mul_assoc]
       rw [h4] at h3
       have h5 := hB y C hC hy
-      have hC0 : 0 ≤ C := by linarith
-      have hq : 0 ≤ B * C ^ r := mul_nonneg hB0 (pow_nonneg hC0 _)
       have hq2 : 0 ≤ ‖ch x (δ g)‖ * md (dt y).val ^ x.2.re := mul_nonneg (norm_nonneg _) (Real.rpow_nonneg (modulus_unit_pos _).le _)
       calc ‖w (g * j y)‖ * (‖ch x (δ g)‖ * md (dt y).val ^ x.2.re) ≤ (B * C ^ r) * (‖ch x (δ g)‖ * (((n.factorial : ℝ) ^ dd 𝕜) ^ ⌈|x.2.re|⌉₊ * C ^ (n * (dd 𝕜 * ⌈|x.2.re|⌉₊)))) := by
             gcongr

@@ -165,8 +165,7 @@ theorem cmp [Mono i] [Mono j] {F : MvPolynomial (Fin (M + 1)) Qb} (h : Hyp M F i
   have hz : ∀ (B : Type) [CommRing B] (φ : Qb →+* B) (a : Fin (M + 1) → B), eval₂Hom φ a F = 0 →
       eval₂Hom (φ.comp (RingEquiv.refl Qb).toRingHom) (fun k => φ (((1 : Qbˣ) : Qb)) * a ((1 : Equiv.Perm (Fin (M + 1))) k)) F = 0 := by
     intro B _ φ a e
-    have : φ.comp (RingEquiv.refl Qb).toRingHom = φ := RingHom.ext fun _ => rfl
-    simpa [this] using e
+    simpa using e
   obtain ⟨α, a1, a2⟩ := DworkGenericFibre.smap (RingEquiv.refl Qb).toRingHom h' h (fun _ => 1) 1 hz
   obtain ⟨β, b1, b2⟩ := DworkGenericFibre.smap (RingEquiv.refl Qb).toRingHom h h' (fun _ => 1) 1 hz
   obtain ⟨c1, c2⟩ := DworkGenericFibre.iso_of (i := j) (i' := i) (RingEquiv.refl Qb) a1 b1 a2 b2 (by simp) (by simp) (by simp)
@@ -473,7 +472,6 @@ theorem sum_A (hP : DworkFamily.IsDworkParameterAnyRank (M + 1) n u) :
     · rintro ⟨i, h, rfl⟩
       exact ⟨Finset.mem_univ _, i, Finset.mem_range.1 h, rfl⟩
   rw [← Finset.sum_filter, hf, Finset.sum_image (pow_inj hP)]
-  have hn : 1 < n := hP.np.one_lt
   have e1 : (u : ZMod (M + 1)) ^ n = 1 := by rw [← hP.ord]; exact pow_orderOf_eq_one _
   have g := geom_sum_mul (u : ZMod (M + 1)) n
   rw [e1, sub_self] at g

@@ -529,13 +529,10 @@ theorem posDef_mkDetOne {a : ℝ} (ha : 0 < a) (b : ℂ) : (mkDetOne a b).PosDef
 
 theorem mkDetOne_eq {A : ComplexMatrixTwo} (h : A.PosDef) (hd : A.det = 1) : mkDetOne (A 0 0).re (A 0 1) = A := by
   have h0 := h.diag_pos (i := 0)
-  have h1 := h.diag_pos (i := 1)
   have e0 := (Complex.pos_iff.1 h0)
-  have e1 := (Complex.pos_iff.1 h1).2
   have e := congrFun (congrFun h.isHermitian 1) 0
   simp only [conjTranspose_apply] at e
   have c0 : A 0 0 = ((A 0 0).re : ℂ) := Complex.ext (by simp) (by simp [← e0.2])
-  have c1 : A 1 1 = ((A 1 1).re : ℂ) := Complex.ext (by simp) (by simp [← e1])
   have hn : (Complex.normSq (A 0 1) : ℂ) = A 0 1 * A 1 0 := by
     rw [← Complex.mul_conj, ← e]; rfl
   have hdet : A 0 0 * A 1 1 - A 0 1 * A 1 0 = 1 := by rw [← det_fin_two, hd]
@@ -684,7 +681,6 @@ theorem posDef_diagBlk {A D : ComplexMatrixTwo} (hA : A.PosDef) (hD : D.PosDef) 
       · exact add_pos (hA.dotProduct_mulVec_pos h1) (hD.dotProduct_mulVec_pos h2)
 
 theorem posDef_mkBlk {A X : ComplexMatrixTwo} (hA : A.PosDef) : (mkBlk A X).PosDef := by
-  have hu : IsUnit A.det := (isUnit_iff_isUnit_det _).1 hA.isUnit
   have hD := posDef_diagBlk hA hA.inv
   have hL : Function.Injective (fromBlocks 1 X 0 1 : ComplexMatrixFour).mulVec :=
     mulVec_injective_of_isUnit ((isUnit_iff_isUnit_det _).2 (by simp))
@@ -1223,8 +1219,6 @@ theorem t_box {t : UnitaryLift.EvenUnitaryIndex 2 → ℝ} {c T0 : ℝ} (h0 : t 
   have b2 := neg_abs_le T0
   have b3 := le_abs_self c
   have b4 := neg_abs_le c
-  have b5 := abs_nonneg T0
-  have b6 := abs_nonneg c
   have key : ∀ j : Fin 2, |t (Sum.inl j)| ≤ |T0| + 2 * |c| := by
     intro j
     fin_cases j
@@ -1247,7 +1241,6 @@ theorem t_bound {ε P F B Hf t : ℝ} {n : ℕ} (hε : 0 < ε) (hn : 0 < n) (hP0
     rw [show -2 * t = -(2 * t) by ring, Real.exp_neg, one_div]
     exact inv_anti₀ ht this
   have hB0 : 0 ≤ B := hP0.trans hPB
-  have hH0 : 0 ≤ Hf := hF0.trans hFH
   have e3 : P * Real.exp (-2 * t) ^ n * F ≤ B * (1 / t) * Hf :=
     mul_le_mul (mul_le_mul hPB (e1.trans e2) (pow_nonneg (Real.exp_pos _).le _) hB0) hFH hF0
       (mul_nonneg hB0 (by positivity))

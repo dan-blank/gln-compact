@@ -107,7 +107,7 @@ include comm mem inj c0 once
 
 theorem of_diagonal (dg : ρ g = diagonal c) : span K (ρ '' N) = ⊤ := by
   have top := of_rank_one big L <| single_mem (U := (Algebra.adjoin K (ρ '' L)).toSubmodule) (c := fun i _ => c i) (y := fun i j => if i = j then 1 else 0) (a := a) (b := a)
-    (fun k => Algebra.subset_adjoin ⟨_, pow_mem mem k, by ext; simp [dg, diagonal_pow, diagonal_apply]⟩) (by simp) fun i j n e => by have := inj e; grind
+    (fun k => Algebra.subset_adjoin ⟨_, pow_mem mem k, by ext; simp [dg, diagonal_pow, diagonal_apply]⟩) (by simp) fun i j n e => by grind
   obtain ⟨h, m, ne⟩ : ∃ h ∈ L, ρ h a b ≠ 0 := by
     by_contra! z
     exact one_ne_zero ((span_le (p := LinearMap.ker (entryLinearMap K K a b))).2 (Set.image_subset_iff.2 z) ((adjoin_eq L).le (top.ge (x := of fun _ _ => 1) trivial)))

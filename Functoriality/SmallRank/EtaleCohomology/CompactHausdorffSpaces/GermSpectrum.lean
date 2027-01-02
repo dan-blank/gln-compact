@@ -88,18 +88,16 @@ theorem gm_surj [CHaus T] (t : T) : Function.Surjective (algebraMap C(T, ℂ) (g
   obtain ⟨a, s, rfl⟩ := IsLocalization.exists_mk'_eq (RingHom.ker (ev0 t)).primeCompl x
   have hs : (s : C(T, ℂ)) t ≠ 0 := fun h => s.2 (by simpa [RingHom.mem_ker] using h)
   set ε : ℝ := ‖(s : C(T, ℂ)) t‖ ^ 2 / 2 with hε
-  have hε0 : 0 < ε := by have := norm_pos_iff.2 hs; positivity
+  have hε0 : 0 < ε := by positivity
   let u : C(T, ℂ) := ⟨fun y => star ((s : C(T, ℂ)) y) * (((max (‖(s : C(T, ℂ)) y‖ ^ 2) ε)⁻¹ : ℝ) : ℂ), by
     refine (continuous_star.comp (s : C(T, ℂ)).continuous).mul (Complex.continuous_ofReal.comp ?_)
     refine Continuous.inv₀ (by fun_prop) fun y => (lt_of_lt_of_le hε0 (le_max_right _ _)).ne'⟩
   have hev : ∀ᶠ y in 𝓝 t, ((s : C(T, ℂ)) * u - 1) y = 0 := by
     have hc : Continuous fun y => ‖(s : C(T, ℂ)) y‖ ^ 2 := by fun_prop
     have hlt : ε < ‖(s : C(T, ℂ)) t‖ ^ 2 := by
-      have := norm_pos_iff.2 hs
-      rw [hε]; nlinarith [pow_pos this 2]
+      rw [hε]; nlinarith
     filter_upwards [hc.continuousAt.eventually (lt_mem_nhds hlt)] with y hy
     have hy0 : ‖(s : C(T, ℂ)) y‖ ^ 2 ≠ 0 := (hε0.trans hy).ne'
-    have hne : (s : C(T, ℂ)) y ≠ 0 := fun h => hy0 (by simp [h])
     simp only [ContinuousMap.sub_apply, ContinuousMap.mul_apply, ContinuousMap.one_apply, u,
       ContinuousMap.coe_mk]
     rw [max_eq_left hy.le, ← mul_assoc, Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
@@ -387,15 +385,14 @@ theorem germ_eq_zero_of_eventually_eq_zero (t : T) (b : FiniteLevelFunctions π 
 theorem inv_near {Q : Type} [TopologicalSpace Q] (h : C(Q, ℂ)) (r : Q) (hr : h r ≠ 0) :
     ∃ u : C(Q, ℂ), ∀ᶠ y in 𝓝 r, (h * u) y = 1 := by
   set ε : ℝ := ‖h r‖ ^ 2 / 2 with hε
-  have hε0 : 0 < ε := by have := norm_pos_iff.2 hr; positivity
+  have hε0 : 0 < ε := by positivity
   let u : C(Q, ℂ) := ⟨fun y => star (h y) * (((max (‖h y‖ ^ 2) ε)⁻¹ : ℝ) : ℂ), by
     refine (continuous_star.comp h.continuous).mul (Complex.continuous_ofReal.comp ?_)
     refine Continuous.inv₀ (by fun_prop) fun y => (lt_of_lt_of_le hε0 (le_max_right _ _)).ne'⟩
   refine ⟨u, ?_⟩
   have hc : Continuous fun y => ‖h y‖ ^ 2 := by fun_prop
   have hlt : ε < ‖h r‖ ^ 2 := by
-    have := norm_pos_iff.2 hr
-    rw [hε]; nlinarith [pow_pos this 2]
+    rw [hε]; nlinarith
   filter_upwards [hc.continuousAt.eventually (lt_mem_nhds hlt)] with y hy
   have hy0 : ‖h y‖ ^ 2 ≠ 0 := (hε0.trans hy).ne'
   simp only [ContinuousMap.mul_apply, u, ContinuousMap.coe_mk]

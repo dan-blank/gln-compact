@@ -19,7 +19,6 @@ theorem lift_constantTerm_bound (t X Y J c L : ℝ) (t1 : 1 ≤ t) (hX : 4 * t ^
   have a2 : 4 * c * t ^ 29 * X * X ≤ X * X * J / 2 := by
     have h2 : 4 * c * t ^ 29 ≤ J / 2 := by
       have : c * t ^ 29 ≤ t ^ 2 * t ^ 29 := mul_le_mul_of_nonneg_right hc (by positivity)
-      have e : t ^ 2 * t ^ 29 = t ^ 31 := by ring
       linarith
     nlinarith [mul_le_mul_of_nonneg_right h2 (mul_nonneg X0 X0)]
   have a3 : X * X ≤ L ^ 2 := by rw [sq]; exact mul_le_mul hL hL X0 (X0.trans hL)
@@ -30,7 +29,6 @@ theorem lift_constantTerm_bound (t X Y J c L : ℝ) (t1 : 1 ≤ t) (hX : 4 * t ^
 
 theorem lift_error_bound (t L : ℝ) (k : ℕ) (t20 : 20 ≤ t) (hk : 15 ≤ k) (hL : t ^ k * t ^ 5 ≤ L) :
     2 * t ^ 2 * (3 + 2 * t ^ k) ≤ L * (4 / t ^ 3 + 1 / t ^ 5) := by
-  have tp : 0 < t := by linarith
   have q : 0 ≤ 4 / t ^ 3 + 1 / t ^ 5 := by positivity
   have e : t ^ k * t ^ 5 * (4 / t ^ 3 + 1 / t ^ 5) = 4 * t ^ 2 * t ^ k + t ^ k := by
     field_simp

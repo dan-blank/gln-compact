@@ -1259,7 +1259,6 @@ theorem cuspFormFibres_holds (hF : FormalFibres) (hB : Bas) (hi : Inst) (hm : Mo
     calc D.u * b = D.u * (D.cl (subgroupIndicator₂ N) * b) := by rw [← mul_assoc, D.u_cl, ind_one, one_smul]
       _ = D.u * a := by rw [sN, ← mul_assoc, D.u_cl, extendChar_apply_one, one_smul]
       _ = (π'.rk : ℂ) • D.u := by rw [e4]; exact TraceFunctionCharacters.rk_u m hA hU hFF' π' ra
-  have eπ₀ : π₀.rk = π'.rk := (TraceFunctionCharacters.rk_iff m hA hU hFK π₀ π'.rk rb).1 (by rw [← e4]; exact ub)
   refine ⟨fun n θ flθ irrθ scθ => ?_, fun π S uπ uS h => ?_⟩
   · obtain ⟨ρ, rfl⟩ := key n θ scθ
     have irρ := (irr_comp qH sH ρ).1 irrθ

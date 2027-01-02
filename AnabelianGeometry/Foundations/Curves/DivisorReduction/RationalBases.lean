@@ -43,7 +43,6 @@ theorem exists_reduction_mem_of_isUnitDenominatorQuotient (H : IsReductionSettin
   have hrb0 : rd b ≠ 0 := by
     intro h; apply hbv; rw [h, C.placeValue_zero hF hΩ y]
   obtain ⟨v, hv⟩ := isUnit_of_reduction_ne_zero_of_isReductionSetting H hrb0
-  have hbF0 : (b : C.F) ≠ 0 := fun h => hrb0 (by rw [show b = 0 from Subtype.ext h, map_zero])
   let cu : u := a * ((v⁻¹ : uˣ) : u)
   have h5 : ((v⁻¹ : uˣ) : u) * b = 1 := by rw [← hv]; exact v.inv_mul
   have hcoe : (cu : C.F) = a * (b : C.F)⁻¹ := by

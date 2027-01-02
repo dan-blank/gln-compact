@@ -185,7 +185,6 @@ theorem exists_sinks : ∃ (J : Type) (_ : Fintype J) (a : J → F), ∀ (𝓩 :
   induction i generalizing r N' with
   | zero => exact (Sinks.close same (R.hasMult (by positivity) fills) (below.sub (by simpa using fills.above)).le).trans (.of (δ := 0) (by simp)) (by rw [add_zero]; positivity)
   | succ i ih =>
-  have r0 : (0 : ℚ) < r := mod_cast z
   obtain ⟨W, -, w, -⟩ := R.fills (t := 4 * r) (by positivity)
   obtain ⟨l, len, pair, off⟩ := exists_copies (τ, U, s, a) (fun x : (n : ℕ) × W n => x.2.1) (16 * r)
   have powers (i : S) (l : List 𝔖) : 𝓜.Mono (l.length • i.1) (l.map (· • U i)).prod := by

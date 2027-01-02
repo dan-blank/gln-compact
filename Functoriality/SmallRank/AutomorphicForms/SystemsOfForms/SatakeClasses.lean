@@ -352,7 +352,6 @@ theorem res_ind (hW : WsA) (hS : SyA) (D : CycExt K K' d t τ μ) (dp : d.Prime)
       rw [sum_cyc D dp, orb, weilSystem_sum hW, Finset.sum_apply, Finset.sum_apply]
       refine Finset.sum_congr rfl fun j _ => ?_
       obtain ⟨u, hu⟩ := QuotientGroup.mk_out_eq_mul ((Gal K').subgroupOf (Gal K)) ((⟨t, D.mem⟩ ^ j : Gal K)⁻¹)
-      have hu' : (Subgroup.mem_subgroupOf.1 u.2 : ((u : Gal K) : G) ∈ Gal K') = Subgroup.mem_subgroupOf.1 u.2 := rfl
       have um : (((u : Gal K) : G))⁻¹ ∈ Gal K' := inv_mem (Subgroup.mem_subgroupOf.1 u.2)
       have e := isb.2.2 _ um ((t ^ j) • P) (t ^ j * g * (t ^ j)⁻¹)
       have c := (hW K' b b).2.2.2.2.2.2 (t ^ j) (τ ^ j) (res_pow D j) P g

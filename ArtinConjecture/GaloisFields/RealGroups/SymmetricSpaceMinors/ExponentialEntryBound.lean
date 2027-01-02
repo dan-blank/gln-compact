@@ -155,7 +155,7 @@ theorem main (l : Fin N → ℤ) (κ : ℕ) (hN : 0 < N) (hκ : 1 ≤ κ)
         rcases (norm_nonneg (NormedSpace.exp ((-t) • cY Y)).det).lt_or_eq with h | h
         · exact h
         · rw [← h, mul_zero] at hn; exact absurd hn zero_ne_one
-      rw [inv_le_iff_one_le_mul₀' (by have := one_le_K (N := N) B hB1; linarith)]
+      rw [inv_le_iff_one_le_mul₀' (by linarith)]
       calc (1:ℝ) = ‖(NormedSpace.exp (t • cY Y)).det‖ * ‖(NormedSpace.exp ((-t) • cY Y)).det‖ :=
             hn.symm
         _ ≤ ‖(NormedSpace.exp (t • cY Y)).det‖ * ((N.factorial : ℝ) * B ^ N) :=
@@ -213,7 +213,6 @@ theorem main (l : Fin N → ℤ) (κ : ℕ) (hN : 0 < N) (hκ : 1 ≤ κ)
         rw [← map_conj_oC_mul_exp_sq_mul_conjTranspose, ← hhH Y u o hY hu]
       rw [hpb, map_apply, Complex.norm_conj]
       exact entry_le p (hP o).1 (hP o).2.1 (hP o).2.2 i k
-    have hD1 := one_le_D p (hP o).1 (hP o).2.1 (hP o).2.2
     have hR : ‖MinorPowerFactor l (orthogonalToComplexMatrix₂ o * g)‖ ≤ ((N:ℝ) ^ 6) ^ (κ:ℝ) * Mg ^ (-(κ:ℝ)) := by
       refine (hRf1 o).trans ?_
       have hx : 0 < Mg / (N:ℝ) ^ 6 := div_pos hMg_pos hN6

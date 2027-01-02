@@ -735,7 +735,7 @@ def biBasic (U : P.affineOpens) : Set Γ(P, U.1) :=
   {f | ∃ (s : (stdCoverPullback ι).Idx 0) (g : Γ(P, (stdCoverPullback ι).inter s)), P.basicOpen f = P.basicOpen g}
 
 def vtx (j : (stdCoverPullback ι).ι) : (stdCoverPullback ι).Idx 0 :=
-  ⟨fun _ => j, fun a b hab => absurd (Fin.lt_def.mp hab) (by have := a.2; have := b.2; omega)⟩
+  ⟨fun _ => j, fun a b hab => absurd (Fin.lt_def.mp hab) (by omega)⟩
 
 theorem coverOpen_le_inter_vertex (j : (stdCoverPullback ι).ι) :
     (stdCoverPullback ι).U j ≤ (stdCoverPullback ι).inter (vtx ι j) :=

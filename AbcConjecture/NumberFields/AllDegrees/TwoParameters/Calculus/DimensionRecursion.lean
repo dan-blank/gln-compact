@@ -281,7 +281,6 @@ end RecStage
 open RecStage in
 theorem recStage : RecStage := by
   intro h1 hloc hspan ι κ _ _ n s k hι hκ hn hnk hL p _ z ρ pl x N dp dq hρ hp hN hN3 hdp hgap hR
-  have hsk := hL.le
   have hk : 1 ≤ k := by omega
   have he := recursionConst_pos₂ hk
   have hc1 : 0 < cC k s 1 := cC_pos hk one_ne_zero
@@ -319,7 +318,6 @@ theorem recStage : RecStage := by
       exact (hSY i).le
     | succ j ih =>
       intro hj
-      have hi := i.2
       have hjs : j < s := by omega
       have hji : (⟨j, hjs⟩ : Fin s) ≤ i := show j ≤ (i : ℕ) by omega
       rw [prefixMeetWord]

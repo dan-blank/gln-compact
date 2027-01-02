@@ -47,7 +47,6 @@ set_option maxHeartbeats 800000 in
 theorem len_times [NeZero k] : ∃ m : ℝ≥0, ∀ {J g 𝔞 𝔟 t} {ε : ℝ≥0} {A B}, Rows A → Rows B → g ∈ (sections X.Lim).sec 0 → 𝔞 ∪ 𝔟 ⊆ (sections X.Lim).all → (𝔞 ∪ 𝔟).Finite →
     A ⊆ B ∪ Row.times k J g '' 𝔞 → Row.times k J g '' 𝔟 ⊆ B → X.geometry.G (idealInDegree X.geometry.toSpace 𝔞 t) (idealInDegree X.geometry.toSpace 𝔟 t) ≤ ε →
       (Formal.mk 0 A B).len M G t ≤ m * ε := by
-  have pv := X.tower.v_pos
   obtain ⟨m, e⟩ : ∃ m : ℝ≥0, m = .ofReal X.tower.v⁻¹ * G (⊤ : Submodule Λ (Unit → M.W)) ⊥ := ⟨_, ENNReal.coe_toNNReal (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (gauge_ne_top fin _ _))⟩
   refine ⟨m, fun {J g 𝔞 𝔟 t ε A B} a b mg sub few x y small => ?_⟩
   obtain ⟨μ, len, mg, sub⟩ := ((a.len fin b 0 t).and (scaledLengthModels_ring ((Graded.eventually_mem mg).and (Graded.eventually_subset sub few.countable)))).exists

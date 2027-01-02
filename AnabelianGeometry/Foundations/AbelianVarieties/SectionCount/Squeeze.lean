@@ -21,7 +21,6 @@ theorem up : PUp := by
 
 theorem le_of_pow (a b C : ℕ) (hb : 1 ≤ b) (h : ∀ j : ℕ, 1 ≤ j → a ^ j ≤ C * b ^ j) : a ≤ b := by
   by_contra hab'
-  have hab : b < a := not_le.mp hab'
   have hb' : (0 : ℝ) < b := by exact_mod_cast hb
   set x : ℝ := (a : ℝ) / b - 1 with hx
   have hx0 : (1 : ℝ) / b ≤ x := by

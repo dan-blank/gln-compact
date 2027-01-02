@@ -39,7 +39,6 @@ theorem abs_truncatedSeriesOperator_sub_action_le (sm : InertiaFieldSmooth) (dp 
   obtain ⟨T, hT⟩ := su (ofAdd 1)
   have q (d) : (τ (ι d)).toAdd = p ^ j * (f d).toAdd := by
     rw [show τ (ι d) = f d ^ p ^ j from (DFunLike.congr_fun e d).symm, toAdd_pow, nsmul_eq_mul, Nat.cast_pow]
-  have p0 : (p : X.T.KK) ≠ 0 := w.pos_iff.1 (val_prime_pos_and_lt_one g.1).1
   nth_rw 2 [← map_add_atTop_eq_nat j]
   rw [eventually_map]
   refine (val_descPochhammer_sum_sub_action_le h dp f T cf hT).mono fun k b => ?_

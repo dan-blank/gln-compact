@@ -1583,7 +1583,6 @@ theorem log_nonneg {X : Z0} (h : 1 ≤ X) : 0 ≤ WithZero.log X := by
 
 theorem two_le_log {L : Type} [Field L] (v : Valuation L Z0) (W : WeierstrassCurve L) (hI : IsIntegralUnitDiscriminant v W)
     {x y : L} (he : W.toAffine.Equation x y) (hx : 1 < v x) : 2 ≤ WithZero.log (v x) := by
-  have hX0 : v x ≠ 0 := (zero_lt_one.trans hx).ne'
   rw [equation_iff] at he
   have key : y * (y + (W.a₁ * x + W.a₃)) = x ^ 3 + (W.a₂ * x ^ 2 + W.a₄ * x + W.a₆) := by
     linear_combination he

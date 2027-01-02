@@ -140,7 +140,6 @@ theorem htLaws₀ (dg : Degree A) (F : FormLaws) (T : TauLaws dg) : ∃ C, HtLaw
     rw [Fintype.card_sum] at a2
     have m1 := mu_mono (Nat.le_add_right (card ι) (card κ))
     have m2 := mu_mono (Nat.le_add_left (card κ) (card ι))
-    have m3 := mu_nonneg (card ι + card κ)
     simp only [Arith.subDirectSum] at a1 a2 ev
     rw [abs_le]
     constructor <;> linarith

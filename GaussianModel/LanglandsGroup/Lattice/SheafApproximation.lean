@@ -41,7 +41,6 @@ theorem Near.len_sup_le (h : Near V δ F) (p : 0 ≤ V) (n : Neutral X) (G : L.S
   have r : Nat.card ι - δ ≤ rk (sat (G ⊔ (sheaf X ⊔ F))) := h.le_rk.trans (rk_mono (sat.mono (by order)))
   have r' : rk X - δ ≤ rk (sat (sheaf X ⊓ F)) := by
     rw [Hom.map_inf, sat_sheaf n.1]; linarith [rk_sup_add_inf X (sat F), rk_le_card (X ⊔ sat F), h.le_rk]
-  have m : height ((ideal V).pow ι) = Nat.card ι * ddeg V := by rw [height_pow, height_ideal p]
   simp only [len]
   linarith [height_sup_add_inf (G ⊔ (sheaf X ⊔ F)) ((ideal V).pow ι), (mul_le_mul_of_nonneg_right r d).trans (le_height_inf p _),
     (mul_le_mul_of_nonneg_right r' d).trans (le_height_inf p _), height_sup_add_inf (sheaf X) F, height_sup_add_inf (sheaf X) ((ideal V).pow ι),

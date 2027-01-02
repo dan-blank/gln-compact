@@ -318,11 +318,9 @@ theorem exists_periodic_polynomial_in_theta_quotients (h : Φ.Fam l) (hK : K₀ 
         refine (MvPolynomial.totalDegree_add _ _).trans (max_le ?_ ?_)
         · refine (MvPolynomial.totalDegree_mul _ _).trans ?_
           have := totalDegree_X_le_one₂ (A := RegK Φ K) (Sum.inr k : Φ.ι ⊕ Fin g)
-          have := ih.1
           simp only [List.length_cons]
           omega
         · refine (totalDegree_mkDerivation_le_add_one (R k) (hRdeg k) _).trans ?_
-          have := ih.1
           simp only [List.length_cons]
           omega
       · have hc : Continuous (Φ.Ψ Φ.o x τ) :=

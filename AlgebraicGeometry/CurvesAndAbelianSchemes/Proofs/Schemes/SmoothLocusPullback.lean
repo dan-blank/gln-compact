@@ -112,7 +112,6 @@ theorem isSmoothAt_comap_of_isSmoothAt_baseChange
   have hP' : P' ∈ Algebra.smoothLocus A' (A' ⊗[A] B) := h
   rw [Algebra.smoothLocus_eq_compl_support_inter] at hP'
   obtain ⟨hH', hΩ'⟩ := hP'
-  have halg : (algebraMap B (A' ⊗[A] B)) = (Algebra.TensorProduct.includeRight : B →ₐ[A] A' ⊗[A] B).toRingHom := rfl
   suffices hP : P'.comap (algebraMap B (A' ⊗[A] B)) ∈ Algebra.smoothLocus A B by
     exact hP
   rw [Algebra.smoothLocus_eq_compl_support_inter]

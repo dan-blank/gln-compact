@@ -101,7 +101,6 @@ theorem integ_norm [IsTopologicalGroup G] [CompactSpace G] (hf : Continuous f)
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hε (base_lt (p := p))
   have a := (norm_add_le (integ θ f - s N) (s N)).trans (add_le_add (flip' (w N _ (hL N))) (Q_norm hr _ _))
   rw [sub_add_cancel] at a
-  have b : eps p N < ε := hN
   linarith
 
 end ArtinAllFieldsLemmas.KatzMeasurePullback

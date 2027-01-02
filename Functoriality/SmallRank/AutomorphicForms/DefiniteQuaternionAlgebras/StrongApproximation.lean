@@ -363,7 +363,6 @@ theorem glob_cyc (hA : Alg) [IsTotallyReal F] (Q : Quat F) (d : Q.D) (t : F) (ht
       rw [← norm_mul, ← map_mul, ← map_mul, mul_inv_cancel₀ h4]; simp
     rw [e]
     have n1 := norm_nonneg (ev p (algebraMap F (FiniteAdeles₄ F) (t ^ 2 - 4)))
-    have n2 := norm_nonneg (ev p (algebraMap F (FiniteAdeles₄ F) (t ^ 2 - 4)⁻¹))
     nlinarith
   obtain ⟨g, hg⟩ := (SimpleTraceFormula.soft F 2).glue b ae
   refine ⟨g, Matrix.ext fun i j => AutomorphicRepresentationsGL.ext_ev fun p => ?_⟩

@@ -15,7 +15,6 @@ lemma final_numerical_estimate (S bε p3 qh sb qb ρ cE d τ e' Z s w : ℝ) (hw
         p3 * qb * (ρ * (S * (cE * (S * (bε * S * (bε * (Z + τ) + τ) + τ) + e' + τ))) + d + τ) + τ) + p3 * e' +
       s * S * (ρ * (S * (cE * (S * (bε * S * (bε * (Z + τ) + τ) + τ) + e' + τ))) + d + τ)) :
     s * w ^ 10 ≤ 180 := by
-  have hw0 : 0 < w := by linarith
   have hw1 : 1 ≤ w := by linarith
   set A := S * (bε * S * (bε * (Z + τ) + τ) + τ) + e' + τ with hAdef
   have hτ : τ ≤ 1 / w ^ 200 := by rw [le_div_iff₀ (by positivity)]; exact h5
@@ -78,8 +77,6 @@ lemma final_numerical_estimate (S bε p3 qh sb qb ρ cE d τ e' Z s w : ℝ) (hw
     have k6 : w * (v * (5 * w ^ 23 * v)) ≤ 5 * w ^ 24 * v := by
       have : w * (v * (5 * w ^ 23 * v)) = 5 * w ^ 24 * v * v := by ring
       rw [this]; exact mul_le_of_le_one_right (by positivity) hv1
-    have k7 : w * (v * (w ^ 23 * Z + 5 * w ^ 23 * v)) = w ^ 24 * v * Z + w * (v * (5 * w ^ 23 * v)) := by ring
-    have k8 : w ^ 24 * v * (Z + 7) = w ^ 24 * v * Z + 7 * (w ^ 24 * v) := by ring
     linarith
   have hΔ0 : 0 ≤ Δ := by rw [hΔ]; positivity
   set Γ := (sb + p3 * qh) * A + p3 * qb * Δ with hΓ
@@ -92,8 +89,6 @@ lemma final_numerical_estimate (S bε p3 qh sb qb ρ cE d τ e' Z s w : ℝ) (hw
       have : v * (5 * w ^ 23 * v) = 5 * w ^ 23 * v * v := by ring
       rw [this]; exact mul_le_of_le_one_right (by positivity) hv1
     have k7 : v ≤ w ^ 23 * v := le_mul_of_one_le_left hv0.le (one_le_pow₀ hw1)
-    have k8 : v * (w ^ 23 * Z + 5 * w ^ 23 * v) = w ^ 23 * v * Z + v * (5 * w ^ 23 * v) := by ring
-    have k9 : w ^ 23 * v * (Z + 7) = w ^ 23 * v * Z + 7 * (w ^ 23 * v) := by ring
     linarith
   have hR1 : S * (Γ + τ) + p3 * e' ≤ 2 * (1 / w ^ 37) * (Z + 5 * v) + w ^ 54 * v * (Z + 7) + 2 * (w ^ 30 * v) := by
     have e1 : S * (Γ + τ) + p3 * e' = (sb + p3 * qh) * (S * A) + S * p3 * (qb * Δ) + S * τ + p3 * e' := by
@@ -108,7 +103,6 @@ lemma final_numerical_estimate (S bε p3 qh sb qb ρ cE d τ e' Z s w : ℝ) (hw
         _ = w ^ 31 := by ring
     have k2 : S * p3 * (qb * Δ) ≤ w ^ 31 * (w ^ 23 * v * (Z + 7)) :=
       mul_le_mul hSp hqΔ (mul_nonneg hqb hΔ0) (by positivity)
-    have k2' : w ^ 31 * (w ^ 23 * v * (Z + 7)) = w ^ 54 * v * (Z + 7) := by ring
     have k3 : S * τ ≤ w ^ 30 * v := by
       calc S * τ ≤ w * v := mul_le_mul hS (hτ.trans (le_of_eq hv.symm)) hτ0 (by positivity)
         _ ≤ w ^ 30 * v := mul_le_mul_of_nonneg_right (by simpa using pow_le_pow_right₀ hw1 (by norm_num : 1 ≤ 30)) hv0.le
@@ -138,8 +132,7 @@ lemma final_numerical_estimate (S bε p3 qh sb qb ρ cE d τ e' Z s w : ℝ) (hw
   have hZl : 1 / (2 * w) ≤ Z := by
     have k1 : S * (Z + τ) ≤ w * (Z + v) := mul_le_mul hS (by linarith [hτ.trans (le_of_eq hv.symm)]) (by positivity) (by positivity)
     rw [div_le_iff₀ (by positivity)]
-    have e2 : w * (Z + v) = w * Z + w * v := by ring
-    linarith only [hZ, k1, hwv1, e2]
+    linarith only [hZ, k1, hwv1]
   have hZpos : 0 < Z := lt_of_lt_of_le (by positivity) hZl
   have hc : w ^ 24 * v * (Z + 7) ≤ Z / 2 := by
     rw [pw 24 (by norm_num)]
@@ -153,8 +146,7 @@ lemma final_numerical_estimate (S bε p3 qh sb qb ρ cE d τ e' Z s w : ℝ) (hw
     hmain.trans (by have := mul_le_mul_of_nonneg_left hΔb hs0; rw [← mul_assoc] at this; linarith)
   have hsZ : s * Z ≤ 2 * (S * (Γ + τ) + p3 * e') := by
     have := mul_le_mul_of_nonneg_left hc hs0
-    have e4 : s * (Z / 2) = s * Z / 2 := by ring
-    linarith only [hmain', this, e4]
+    linarith only [hmain', this]
   have b1 : w ^ 10 * (2 * (1 / w ^ 37) * Z) ≤ 2 * Z := by
     have : w ^ 10 * (1 / w ^ 37) = 1 / w ^ 27 := by field_simp
     have h27 : 1 / w ^ 27 ≤ 1 := (small 27 (by norm_num)).trans (by norm_num)
@@ -189,8 +181,7 @@ lemma final_numerical_estimate (S bε p3 qh sb qb ρ cE d τ e' Z s w : ℝ) (hw
     rw [e] at this
     linarith only [this, b1, b2, b3, b4, b5]
   have h12 : s * w ^ 10 * Z ≤ 12 * Z := by
-    have e6 : s * w ^ 10 * Z = w ^ 10 * (s * Z) := by ring
-    linarith only [hfin, e6]
+    linarith only [hfin]
   have := le_of_mul_le_mul_right h12 hZpos
   linarith only [this]
 

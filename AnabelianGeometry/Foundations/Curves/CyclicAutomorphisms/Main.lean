@@ -15,7 +15,6 @@ theorem MC_of (hMP : ArtinSchreierPicard.CyclotomicMinimalPolynomial) : SourceDa
   obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
   set N := l ^ (m' + 1) with hNdef
   have hN : 0 < N := pow_pos hlpos _
-  have hξ0 : ξ ≠ 0 := hξ.ne_zero hN.ne'
   have hξinv : ξ ^ (N - 1) = ξ⁻¹ := by
     apply eq_inv_of_mul_eq_one_left; rw [← pow_succ, Nat.sub_add_cancel hN, hξ.pow_eq_one]
   obtain ⟨t, ht, hζt, hτt⟩ := exists_transcendental_fixed hAc hz hζ hτ

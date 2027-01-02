@@ -23,7 +23,6 @@ theorem excessLE_add : ∃ p₀ : ℕ, ∀ (a b : ℝ → ℝ) (C s t t' q q' : 
   obtain ⟨c, hc, bound⟩ := (nat.eventually (ha.add hb).eventually).exists
   have hε' : 0 < ε / 6 := by positivity
   set W := ∑ p ∈ S, Real.log p with hW
-  have W₀ : 0 ≤ W := sum_nonneg fun p _ => Real.log_natCast_nonneg p
   obtain ⟨τ, hτ, small₁⟩ := ((eventually_gt_atTop 0).and
     ((nat.const_div_atTop ((deg a + deg b) * W * (2 * c * s) ^ 2 / 2)).eventually_le_const hε')).exists
   have grow : Tendsto (fun L : ℕ => Real.exp (L / 4)) atTop atTop :=

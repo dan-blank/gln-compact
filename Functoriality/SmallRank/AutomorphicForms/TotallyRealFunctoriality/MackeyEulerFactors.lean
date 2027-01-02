@@ -54,7 +54,6 @@ theorem nth_pow (α : ℂ) (hα : α ≠ 0) {m f : ℕ} (m0 : 0 < m) (f0 : 0 < f
     obtain ⟨c, hc⟩ : a ∣ k := by simpa [Int.dvd_neg, Int.natCast_dvd_natCast] using hd
     subst hc
     have a0' : (a : ℤ) ≠ 0 := by exact_mod_cast a0.ne'
-    have g0' : (g : ℤ) ≠ 0 := by exact_mod_cast g0.ne'
     have q1 : -(-((f * (a * c) : ℕ) : ℤ) / (m : ℤ)) = ((b * c : ℕ) : ℤ) := by
       have : -((f * (a * c) : ℕ) : ℤ) = (m : ℤ) * (-((b * c : ℕ) : ℤ)) := by
         rw [ha, hb]; push_cast; ring

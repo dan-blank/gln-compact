@@ -135,7 +135,6 @@ theorem poly_mul {f g : ℂ → ℂ} (hf : RankinSelbergTheory.Poly f) (hg : Ran
   obtain ⟨C, N, h⟩ := hf a b
   obtain ⟨C', N', h'⟩ := hg a b
   refine ⟨|C| * |C'|, N + N', fun s h1 h2 => ?_⟩
-  have p0 : 0 ≤ (1 + |s.im|) := by positivity
   have e1 : ‖f s‖ ≤ |C| * (1 + |s.im|) ^ N := (h s h1 h2).trans (mul_le_mul_of_nonneg_right (le_abs_self C) (by positivity))
   have e2 : ‖g s‖ ≤ |C'| * (1 + |s.im|) ^ N' :=
     (h' s h1 h2).trans (mul_le_mul_of_nonneg_right (le_abs_self C') (by positivity))

@@ -137,7 +137,6 @@ theorem gSizeP : GSizeP := by
           have h2 := Nat.le_ceil CS
           have : (av i μ hμ v : ℝ) ≤ (⌈CS⌉₊ : ℝ) := by linarith
           exact_mod_cast this
-      have hD1v := hD1 v
       calc (((places k).q v : ℕ) : ℝ) ^ av i μ hμ v * (((places k).q v : ℕ) : ℝ)
           ≤ D1 v * (((places k).q v : ℕ) : ℝ) ^ ⌈CS⌉₊ * (((places k).q v : ℕ) : ℝ) :=
             mul_le_mul_of_nonneg_right hqa (by linarith)
@@ -298,7 +297,6 @@ theorem gSizeP : GSizeP := by
   have BY : ∀ r, r ≤ 2 * n + 1 → (∀ v ∈ F, 0 ≤ yv i μ hμ v r) →
       ∏ v ∈ F, yv i μ hμ v r ≤ C * (ArtinGalois.AW.Places.len μ : ℝ) * Tw.T e ^ (-(r * (2 * n + 1 - r) : ℝ)) := by
     intro r hr hy0
-    have hTx : 0 ≤ Tw.T e ^ (-(r * (2 * n + 1 - r) : ℝ)) := Real.rpow_nonneg (by linarith) _
     calc ∏ v ∈ F, yv i μ hμ v r ≤ ∏ v ∈ F, (κ v * D2 r v * (lenAt μ v : ℝ)) :=
           Finset.prod_le_prod₀ hy0 (pY r)
       _ = (∏ v ∈ F, κ v) * (∏ v ∈ F, D2 r v) * (∏ v ∈ F, (lenAt μ v : ℝ)) := by

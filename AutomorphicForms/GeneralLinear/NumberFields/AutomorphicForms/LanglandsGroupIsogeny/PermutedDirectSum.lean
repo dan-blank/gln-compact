@@ -51,9 +51,6 @@ theorem exists_two {U₀ U : Subgroup G} (l : U₀ ≤ U) (n : ∀ g ∈ U, Norm
   obtain ⟨u, hu, a, e⟩ := exists_cyclic l n Nat.prime_two three_ne_zero d
   obtain ⟨v, hv, b, f⟩ := exists_cyclic l n Nat.prime_three two_ne_zero d
   refine ⟨fun t => cond t u v, fun t => cond t a (-b), by rintro (_ | _) <;> assumption, ?_⟩
-  have e' : (3 : ℤ) = _ := congrArg Nat.cast e
-  have f' : (2 : ℤ) = _ := congrArg Nat.cast f
-  push_cast at e' f'
   simp only [Fintype.sum_bool, cond]
   linarith
 end

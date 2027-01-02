@@ -95,7 +95,6 @@ theorem choose_sz (s0 : 0 < s) (s1 : s < 1) {N k : ℕ} (hk : k ∈ Finset.Ioo 0
   have h3 := sz_mono s0 (norm_nonneg _) (mono_le N k hx) (Real.rpow_lt_one (norm_nonneg _) hy t0)
   rw [sz_rpow s0 (norm_nonneg _) hy t0, le_div_iff₀' (by positivity)] at h3
   have := sz_nonneg (s := s) (norm_nonneg _) (mono_lt hk hx hy)
-  have := sub_pos.2 s1
   calc _ = ‖((p ^ N).choose k : ℂ_[p])‖ ^ (1 - s) * (‖((p ^ N).choose k : ℂ_[p])‖ ^ s * sz s ‖mono N k x y‖) := by
         rw [← mul_assoc, ← Real.rpow_add' (norm_nonneg _) (by simp)]; simp
     _ ≤ _ := mul_le_mul (by gcongr) (le_trans (by gcongr) h3) (by positivity) (by positivity)

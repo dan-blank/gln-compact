@@ -17,7 +17,6 @@ theorem exp_mul_gaussian_mul_pow_lt_half {C₁ c₂ C₂ A₁ Q L : ℝ} {k m : 
     (norms_le_uniformBound : (((m : ℝ) + 1) * (C₁ + k) * A₁ + C₂ + 1) / c₂ < Q) :
     Real.exp (C₁ * Q ^ 3 * L) * (C₂ * Real.exp L ^ k * Real.exp (-c₂ * (Q ^ 3) ^ 2)) *
       (Real.exp (C₁ * Q ^ 3 * L) * Real.exp L ^ k) ^ m < 1 / 2 := by
-  have hQ0 : 0 < Q := by linarith
   have hA : 0 ≤ A₁ := by
     by_contra h; push_neg at h; nlinarith
   have eL : Real.exp L ^ k = Real.exp (k * L) := (Real.exp_nat_mul L k).symm
@@ -63,7 +62,6 @@ theorem exp_pow_mul_exp_neg_pow_mul_lt_half {C₁ A₁ Q L : ℝ} {k m E a : ℕ
     (norms_le_uniformBound : 5 * (k : ℝ) * A₁ + k * A₁ + m * (C₁ + k) * A₁ + 2 ≤ Q) :
     Real.exp L ^ E * Real.exp (-Q ^ a) * Real.exp L ^ k *
       (Real.exp (C₁ * Q ^ 3 * L) * Real.exp L ^ k) ^ m < 1 / 2 := by
-  have hQ0 : 0 < Q := by linarith
   have hA : 0 ≤ A₁ := by
     by_contra h; push_neg at h; nlinarith
   have eE : Real.exp L ^ E = Real.exp (E * L) := (Real.exp_nat_mul L E).symm
@@ -94,7 +92,6 @@ theorem exp_pow_mul_exp_neg_pow_mul_lt_half {C₁ A₁ Q L : ℝ} {k m E a : ℕ
     mul_le_mul_of_nonneg_left (by nlinarith) (by positivity)
   have h5 : (5 * (k : ℝ) * A₁ + k * A₁ + m * (C₁ + k) * A₁ + 2) * Q ^ 4 ≤ Q * Q ^ 4 :=
     mul_le_mul_of_nonneg_right norms_le_uniformBound (by positivity)
-  have h6 : Q * Q ^ 4 = Q ^ 5 := by ring
   have hX : (E : ℝ) * L + -Q ^ a + k * L + m * (C₁ * Q ^ 3 * L + k * L) ≤ -2 := by nlinarith
   calc Real.exp ((E : ℝ) * L + -Q ^ a + k * L + m * (C₁ * Q ^ 3 * L + k * L))
       ≤ Real.exp (-2) := Real.exp_le_exp.2 hX

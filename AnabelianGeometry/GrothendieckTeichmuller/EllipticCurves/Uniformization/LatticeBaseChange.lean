@@ -123,7 +123,6 @@ theorem det_eq_one_of_base_change (τ τ' : ℍ) (μ : ℂ) (hμ : μ ≠ 0) (a 
     linear_combination (c * τ.re + d) * him - (c * τ.im) * hre
   have h7 : (0 : ℝ) ≤ (a * d - b * c : ℤ) := by
     have p := τ.im_pos
-    have p' := τ'.im_pos
     have : 0 ≤ τ.im * (a * d - b * c : ℤ) := by rw [← h6]; positivity
     exact nonneg_of_mul_nonneg_right this p
   exact Int.eq_one_of_mul_eq_one_right (by exact_mod_cast h7) hd

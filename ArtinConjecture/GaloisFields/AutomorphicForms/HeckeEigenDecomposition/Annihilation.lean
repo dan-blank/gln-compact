@@ -89,8 +89,7 @@ theorem cuspFormHeckeDecomposition_of (hK : HeckeSystemsFiniteOrthogonal) : Cusp
     · have hop := heckeOperator_sub (heckeOperator_comp (heckeOperator_rightTranslation_of_mem_KO hw hx) (hQ _ hρ)) (hQ _ hρ)
       have h1 := congrFun (hkill _ _ hop fun s _ => by simp) g
       simpa [sub_eq_zero] using h1
-    · let c : (RamanujanSelberg.Pl k → Multiset ℂ) → ℂ := fun s => √(RamanujanSelberg.q w) ^ (i * (N - i)) * (s w).esymm i
-      have hop := heckeOperator_sub (heckeOperator_comp (heckeOperator_of_uniformizer hw hϖ hi) (hQ _ hρ))
+    · have hop := heckeOperator_sub (heckeOperator_comp (heckeOperator_of_uniformizer hw hϖ hi) (hQ _ hρ))
         (heckeOperator_smul₂ (√(RamanujanSelberg.q w) ^ (i * (N - i)) * ((e j).1 ⟨w, hw⟩).esymm i) (hQ _ hρ))
       have h1 := congrFun (hkill _ _ hop fun s hs => by
         rw [Pi.sub_apply, Pi.mul_apply, Pi.smul_apply, smul_eq_mul, hq _ hρ s hs]

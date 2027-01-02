@@ -371,7 +371,6 @@ theorem hasDerivAt_along_line {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ
 
 theorem IsPeriodMatrix.eq_zero_of_fderiv_holThetaVector (h : IsPeriodMatrix Ω) {z t : n → ℂ} {c : ℂ}
     (k : fderiv ℂ (holomorphicCoordinate 2 Ω) z t = c • holomorphicCoordinate 2 Ω z) : t = 0 := by
-  obtain ⟨P, hP⟩ := h.exists_continuousLinearEquiv_periodMap
   have an := analyticOnNhd_theta_series h
   have dθ : Differentiable ℂ (riemannTheta Ω) := differentiableOn_univ.1 an.differentiableOn
   have dv : Differentiable ℂ (holomorphicCoordinate 2 Ω) := differentiableOn_univ.1

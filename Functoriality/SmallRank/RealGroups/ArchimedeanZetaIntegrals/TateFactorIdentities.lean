@@ -50,16 +50,12 @@ theorem complexTateFactor_neg_natCast (k : ℕ) (u s : ℂ) (h : ∀ t : ℤ, 2 
     have : s + u = t + (k : ℂ) / 2 := by rw [← e, ha]; ring
     rw [this]; push_cast; ring)
   have an' : ∀ t : ℤ, a + k ≠ t := fun t e => an (t - k) (by push_cast; rw [← e]; ring)
-  have ar : ∀ t : ℤ, 1 - a ≠ t := fun t e => an (1 - t) (by push_cast; rw [← e]; ring)
-  have ar' : ∀ t : ℤ, 1 - (a + k) ≠ t := fun t e => an' (1 - t) (by push_cast; rw [← e]; ring)
   have r1 := gammaComplex_mul_gammaComplex_one_sub a
   have r2 := gammaComplex_mul_gammaComplex_one_sub (a + k)
   rw [show (Real.pi : ℂ) * (a + k) = Real.pi * a + k * Real.pi by ring, Complex.sin_antiperiodic.add_nat_mul_eq k] at r2
   have s0 := sin_ne an
   have n1 := gammaComplex_ne_zero_of_ne_intCast an
   have n2 := gammaComplex_ne_zero_of_ne_intCast an'
-  have n3 := gammaComplex_ne_zero_of_ne_intCast ar
-  have n4 := gammaComplex_ne_zero_of_ne_intCast ar'
   have i0 : I ^ (-(k : ℤ)) * (-1) ^ k = I ^ k := by
     have e : (-1 : ℂ) ^ k = I ^ k * I ^ k := by rw [← mul_pow]; simp
     have n : I ^ k ≠ 0 := pow_ne_zero _ I_ne_zero
@@ -379,7 +375,6 @@ theorem bp_odd_index_eq_sub_half_natAbs (l : RP K → Fin m → ℤ) (z : RP K �
   ring
 theorem blockData_blockWeight (l : RP K → Fin m → ℤ) : IsDiscreteSeriesBlockData (kB hm l) := fun w i hi => by
   have e := even_index_of_kv_pos hm hi
-  have := i.2
   refine ⟨⟨i.val + 1, by omega⟩, rfl, ?_⟩
   simp [kB, kv]
   omega

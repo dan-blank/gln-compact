@@ -368,7 +368,6 @@ include hU hL hF hG
 theorem coord_zero {u v : F} (h : (u : K) + (v : K) * ω = 0) : u = 0 ∧ v = 0 := by
   have hgt : 1 < ‖ϖ'⁻¹‖ := by
     rw [norm_inv]; exact (one_lt_inv₀ (norm_pos_iff.2 hL.ne)).2 hL.lt
-  have hp := hL.ne
   have key : ∀ c : F, ‖c * u‖ ≤ 1 ∧ ‖c * v‖ ≤ 1 := fun c => by
     refine nk hU hL hF hG _ _ ?_
     have : (((c * u : F)) : K) + ((c * v : F) : K) * ω = (c : K) * ((u : K) + (v : K) * ω) := by push_cast; ring
@@ -989,7 +988,6 @@ theorem chi_sylvesterImageLattice (h : LF F q ϖ) (P Q : F[X]) {d e : ℕ} (hP :
     rw [h0, norm_zero] at hm
     exact (zpow_ne_zero m (npos h).ne') hm.symm
   let g := (sy P Q hP hQ).equivOfDetNeZero hr
-  have hgc : ∀ y, g y = sy P Q hP hQ y := fun y => rfl
   let E := (degreeLT.basis F (d + e)).equiv (b1 F d e) (Equiv.refl _)
   have hE : ∀ y, E y ∈ box h (b1 F d e) 0 ↔ y ∈ box h (degreeLT.basis F (d + e)) 0 := by
     intro y

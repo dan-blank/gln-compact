@@ -63,8 +63,7 @@ omit [Nonempty ι] in
 theorem thin_of_ge (r : measureRootMeanSquare (gap y z) ≤ u) (h : ∀ b ≥ u, b ^ 4 * tail (gap y z) b ≤ u ^ 5) : Thin (gap y z) u := fun b p => by
   rcases le_total u b with o | o
   · exact h b o
-  have := measureRootMeanSquare_nonneg (gap y z); have := p.le.trans o
-  calc _ = b ^ 3 * (b * tail (gap y z) b) := by ring
+  have := measureRootMeanSquare_nonneg (gap y z); calc _ = b ^ 3 * (b * tail (gap y z) b) := by ring
     _ ≤ u ^ 3 * u ^ 2 := by grw [tail_le_rootMeanSquare y z p.le, r, o]
     _ = _ := by ring
 

@@ -86,8 +86,7 @@ theorem rows_val (le : m ≤ n) (h : GLv v m) (x) : H (up le h * rows le x) = {x
   by_cases hx : ‖x‖ ≤ ‖e.val‖
   · rw [Set.indicator_of_mem (by exact hx), hH.right _ _ (rows_Kl le hs.1 hx), sup_lower fun i j a => ?_]
     · simp
-    · have := Fin.lt_def.1 a
-      simp only [rows, of_apply, block, Units.val_one, one_apply, Fin.ext_iff]
+    · simp only [rows, of_apply, block, Units.val_one, one_apply, Fin.ext_iff]
       split_ifs <;> first | rfl | omega
   · rw [Set.indicator_of_notMem (by exact hx)]
     by_contra h0

@@ -490,7 +490,6 @@ theorem divisionAlgebraDatumExists_of_properties (hD : PELDatumProperty) (hV : D
   have om : Odd m := Nat.not_even_iff_odd.1 fun e => by
     obtain ⟨u, hu, pu⟩ := m1 2 Nat.prime_two e.two_dvd
     exact UnitarySimilitudeShimura.AdelicSimilitudeGroup.split_ne (two u (by simpa using pu)) hu
-  have mk : (m : k) ≠ 0 := by exact_mod_cast m0.ne'
   have cs : (((m : 𝓞 k) * ω : 𝓞 k) : k) = m * (ω : k) := by simp
   have fac : (m : 𝓞 k) * ω - (((m * t : ℤ) : 𝓞 k) - m * ω) = m * (ω - (t - ω)) := by push_cast; ring
   obtain ⟨D, b, e, sat, hΛ⟩ := hD k E₀ B N C φ₀ ξ χ Λ (m * ω) (m * t) (m * m * n) H co sd

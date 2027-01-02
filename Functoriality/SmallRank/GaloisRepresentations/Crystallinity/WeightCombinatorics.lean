@@ -40,7 +40,6 @@ theorem sub_anti {n : ℕ} {b : Fin (n + 1 + 1) → ℤ} (h : Antitone b) (t : F
     Antitone (sub b {t}ᶜ (n + 1)) := fun x y hxy => by
   rw [sub_c, sub_c]
   have h1 := h ((Fin.strictMono_succAbove t).monotone hxy)
-  have h2 : (x : ℕ) ≤ y := hxy
   have h3 := sa_val t x
   have h4 := sa_val t y
   split_ifs at h3 h4 <;> push_cast <;> omega
@@ -51,13 +50,6 @@ theorem gap {n M : ℕ} (a : Fin (n + 1) → ℤ) (ha : Antitone a) (h0 : 0 ≤ 
   let h : Fin (n + 1) → ℤ := fun j => a j + n - j.1
   have hs : StrictAnti h := fun x y hxy => by
     have := ha hxy.le
-    have e : x.1 < y.1 := hxy
-    simp only [h]
-    omega
-  have hb : ∀ j, 0 ≤ h j ∧ h j ≤ M := fun j => by
-    have a1 := ha (Fin.le_last j)
-    have a2 := ha (Fin.zero_le j)
-    have := j.2
     simp only [h]
     omega
   obtain ⟨g, hg⟩ : ∃ g ∈ Finset.Icc (0 : ℤ) M, g ∉ Finset.univ.image h := by
@@ -114,7 +106,6 @@ theorem fill {n M : ℕ} (a : Fin (n + 1) → ℤ) (ha : Antitone a) (h0 : 0 ≤
       · have s1 := sa_val tt i
         have s2 := sa_val tt j
         have ij : i < j := (Fin.strictMono_succAbove tt).lt_iff_lt.1 hxy
-        have ij' : i.1 < j.1 := ij
         have := ha ij.le
         rw [bs, bs]
         split_ifs at s1 s2 <;> omega
@@ -138,10 +129,6 @@ theorem fill {n M : ℕ} (a : Fin (n + 1) → ℤ) (ha : Antitone a) (h0 : 0 ≤
       have hi' := i.2
       have iv : i.1 = n := by split_ifs at s1 <;> omega
       have ie : i = Fin.last n := Fin.ext iv
-      have c : ¬ i.1 < tt.1 := by
-        intro c
-        rw [if_pos c] at s1
-        omega
       rw [e, bs, ← e, ie]
       simp only [Fin.val_last]
       push_cast
@@ -196,7 +183,6 @@ theorem ex_pos {C : Type} [Fintype C] {n M : ℕ} (k₀ : ℕ) (hk : 1 ≤ k₀)
   let prog : Fin (n + 1 + 1) → ℤ := fun j => 0 - ((k₀ : ℤ) - 1) * (j : ℕ)
   have hp : Antitone prog := fun x y h => by
     have : ((x : ℕ) : ℤ) ≤ (y : ℕ) := by exact_mod_cast h
-    have k : (0 : ℤ) ≤ (k₀ : ℤ) - 1 := by omega
     simp only [prog]
     nlinarith
   let f : C → Fin (n + 1 + 1) → ℤ := fun i => if i = i₀ ∨ i = i₁ then prog else if i ∈ I then B i else 0

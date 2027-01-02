@@ -76,7 +76,7 @@ theorem two_const {F : ℂ → ℂ} (hF : Differentiable ℂ F) {a M ε κ : ℝ
         have hε := hsm z h1 him
         rw [h1]
         have hs : 0 ≤ Real.sinh (π * (3 + a) / 4) := by
-          rw [Real.sinh_nonneg_iff]; have := Real.pi_pos; positivity
+          rw [Real.sinh_nonneg_iff]; positivity
         have hcos : Real.cos (π * z.im / 4) ≤ 1 := Real.cos_le_one _
         have : Real.exp (κ * (Real.sinh (π * (3 + a) / 4) * Real.cos (π * z.im / 4))) ≤
             Real.exp (κ * Real.sinh (π * (3 + a) / 4)) := by

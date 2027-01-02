@@ -110,7 +110,6 @@ theorem families [NeZero N] (h : Moderate F n N d k H K s S U (A ∪ B)) (M : Mo
     Families ε ((k - j - 1 : ℝ) / k) (k : ℝ)⁻¹ S U A B (range M.gate) (markFam F (M.restrict .fst) d k j) (markFam F (M.restrict .fst) d k (j + 1))
       (testFam F M d k s) := by
   have d0 := h.pos
-  have two := h.two
   have k0 := l.pos
   have T : (0 : ℝ) < wordLen d k := pos_of_mul_pos_right (by linarith) e.le
   have ratio {i} (l : i ≤ k) {x : ℝ} {c} (h : |x - i * logb 2 d| ≤ c) : |x / wordLen d k - i / k| ≤ (c + 1) / wordLen d k := by

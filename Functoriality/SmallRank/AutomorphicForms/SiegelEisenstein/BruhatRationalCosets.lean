@@ -190,7 +190,6 @@ theorem logHeightMul_levelThetaFixedPoints (hs : SiegelHeightProperties E n) {f 
 theorem norm_logHeightMul_le (hs : SiegelHeightProperties E n) {w : AdelicUnitaryNN E n → ℂ} {B : ℝ} (hw : ∀ x, ‖w x‖ ≤ B * Real.exp ((n : ℝ) / 2 * Real.log (hH x)))
     {b : ℝ → ℂ} {C x₁ : ℝ} (hb : ∀ t, ‖b t‖ ≤ C * Real.exp (x₁ * t)) :
     ∀ x, ‖logHeightMul b w x‖ ≤ C * B * hH x ^ (x₁ + (n : ℝ) / 2) := fun x => by
-  have B0 : 0 ≤ B := nonneg_of_mul_nonneg_left ((norm_nonneg _).trans (hw 1)) (Real.exp_pos _)
   rw [logHeightMul, norm_mul, Real.rpow_def_of_pos (siegelHeight_pos₂ hs x)]
   refine (mul_le_mul (hb _) (hw x) (norm_nonneg _) ((norm_nonneg _).trans (hb _))).trans (le_of_eq ?_)
   rw [mul_mul_mul_comm, ← Real.exp_add]; ring_nf
@@ -444,8 +443,6 @@ theorem eisenstein_unfolding (hs : SiegelHeightProperties E n) (hh1 : ∀ g, 1 �
   have A0 : 0 ≤ A := nonneg_of_mul_nonneg_left ((norm_nonneg _).trans (hA 1)) (Real.rpow_pos_of_pos (siegelHeight_pos₂ hs _) _)
   have B0 : 0 ≤ B := nonneg_of_mul_nonneg_left ((tsum_nonneg fun q => Real.rpow_nonneg (siegelHeight_pos₂ hs _).le _).trans
     (hB 1).2) (Real.rpow_pos_of_pos (lt_of_lt_of_le one_pos (hh1 _)) _)
-  have B0' : 0 ≤ B' := nonneg_of_mul_nonneg_left ((norm_nonneg _).trans (hB' 1))
-    (Real.rpow_pos_of_pos (lt_of_lt_of_le one_pos (nrmH_ge hh1 _)) _)
   set Ψ : AdelicUnitaryNN E n → ℂ := fun g => logHeightMul b w g * starRingEnd ℂ (c g)
   have cΨ : Continuous Ψ := (continuous_logHeightMul hs hw hb).mul (Complex.continuous_conj.comp hc)
   have hN : ∀ u ∈ SiegelUnipotentRadical n (AdeleRingProduct E), u ∈ ΓH E n → ∀ g, Ψ (u * g) = Ψ g := fun u hu hΓ g => by

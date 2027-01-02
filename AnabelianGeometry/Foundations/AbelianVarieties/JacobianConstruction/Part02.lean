@@ -72,8 +72,6 @@ theorem s4 : S4 := by
     rw [map_add]
     congr 1
   rw [ϑ_eq, ϑ_eq, smul_val, ← hadd, hQe _ (deg_thetaCharacteristic_add_underlyingDivisor h X)]
-  have hu : σ ((Additive.toMul (D.η X) : Ωˣ) : Ω) ≠ 0 := by
-    rw [map_ne_zero]; exact Units.ne_zero _
   simp only [Q1, Q2, Units.val_mul, Units.val_inv_eq_inv_val, Units.coe_map, map_mul]
   field_simp
   rfl

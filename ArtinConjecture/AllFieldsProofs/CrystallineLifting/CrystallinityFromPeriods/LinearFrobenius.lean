@@ -52,9 +52,6 @@ theorem r_inv {N : ℕ} (H : Subgroup (Γ p)) (m : ℕ) (ρ : Γ p → GL (Fin N
     exact (mul_eq_left.1 this.symm)
   have h2 : (ρ g).val * (ρ g⁻¹).val = 1 := by
     rw [← Units.val_mul, ← hρ.2.1 g hg g⁻¹ (inv_mem hg), mul_inv_cancel, h1, Units.val_one]
-  have hp : ((p : Qp p) ^ k)⁻¹ * ((p : Qp p) ^ k₂)⁻¹ ≠ 0 := mul_ne_zero (inv_ne_zero (pow_ne_zero _
-    (by exact_mod_cast (Fact.out : p.Prime).ne_zero))) (inv_ne_zero (pow_ne_zero _
-    (by exact_mod_cast (Fact.out : p.Prime).ne_zero)))
   have h3 : (r * r₂).map (fun x => (x : Qp p)) = ((p : Qp p) ^ (k + k₂)) • (1 : Matrix (Fin N) (Fin N) (Qp p)) := by
     rw [hr, hr₂, Matrix.smul_mul, Matrix.mul_smul, smul_smul] at h2
     have e : (r * r₂).map (fun x => (x : Qp p)) = r.map (fun x => (x : Qp p)) * r₂.map (fun x => (x : Qp p)) :=

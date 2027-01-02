@@ -447,7 +447,6 @@ theorem chainM : ChainOf M (fun X => ∃ a, X = P a) := by
 theorem chainQ (a₀ : Fin n) (h0 : (a₀ : ℕ) = 0) :
     ChainOf (stableQuotientFiltered M (nSub ε' 1) (nSub_stable hS 1)) (fun X => ∃ a, a ≠ a₀ ∧ X = P a) := by
   classical
-  have hn : 1 ≤ n := by have := a₀.2; omega
   refine ⟨n - 1, fun j => stableQuotientFiltered M (nSub ε' (j + 1)) (nSub_stable hS (j + 1)),
     fun j => if h : j + 1 < n then P ⟨j + 1, h⟩ else M, rfl, ?_, fun j hj => ?_, fun j hj => Or.inr ?_⟩
   · exact quo_subsing M _ _ fun x J hJ => mem_blockSubmodule_top x J (by omega)

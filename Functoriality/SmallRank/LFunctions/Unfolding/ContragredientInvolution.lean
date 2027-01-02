@@ -24,8 +24,6 @@ theorem inv_mp (μ : Measure H) [μ.IsHaarMeasure] (h : ∀ x, θ (θ x) = x) : 
     have := (ENNReal.mul_left_inj h0 hK.measure_lt_top.ne).1 ((one_mul _).trans e3)
     exact_mod_cast this.symm
   have e5 : c = 1 := by
-    have : (c : ℝ) * c = 1 := by exact_mod_cast e4
-    have h2 := c.2
     ext; show (c : ℝ) = 1; nlinarith
   exact ⟨hm, by rw [e, e5, one_smul]⟩
 theorem lint_θ (hD : IsFundamentalDomain Γ D μ) (h : ∀ x, θ (θ x) = x) (hΓ : ∀ x ∈ Γ, θ x ∈ Γ)

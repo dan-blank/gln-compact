@@ -79,9 +79,8 @@ theorem f2f {Ω : Set E} {𝒜 : Set (Finset E)} (hF : SetFan Ω 𝒜) (hΩ : Op
   have htt : t = t' := funext fun j => by rw [t_eq t j, t_eq t' j, htl]
   intro i
   refine ⟨congrFun htt i, fun hi => ?_⟩
-  have hi' : t' i ≠ 0 := htt ▸ hi
   have hc : 0 < tl t i := lt_of_lt_of_le (lt_of_le_of_ne (ht i) (Ne.symm hi))
-    (by have := tl_nonneg_of_nonneg ht; simpa [tl] using Finset.single_le_sum (fun j _ => ht j) (Finset.mem_Ici.2 (le_refl i)))
+    (by simpa [tl] using Finset.single_le_sum (fun j _ => ht j) (Finset.mem_Ici.2 (le_refl i)))
   rw [psum_eq u hu.inj, psum_eq u' hu'.inj, ← filter_Iic ht hi, image_filter hu,
     image_filter hu', ← hadef, hlev _ hc, ha'def, htl]
 

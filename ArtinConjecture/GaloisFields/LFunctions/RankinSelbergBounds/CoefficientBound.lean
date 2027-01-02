@@ -63,11 +63,9 @@ theorem ArtinGalois.PW.continuationOfExponentData_holds : ArtinGalois.PW.Continu
     refine (continuedRankinSelberg_holomorphic_and_eq T Tw n gc Dt π π' g hg).1.mono fun z hz => ?_
     have hz' : -c.ϑ ≤ z.re := hz
     show -2 / ((max ((base T).rank π) ((base T).rank π') : ℝ) ^ 2 + 1) < z.re
-    have hr : (max ((base T).rank π) ((base T).rank π') : ℝ) ≤ c.R := by exact_mod_cast max_le hπ hπ'
     have h2 : c.ϑ < 2 / ((max ((base T).rank π) ((base T).rank π') : ℝ) ^ 2 + 1) := by
       have := rank_le_theta c (max ((base T).rank π) ((base T).rank π')) (max_le hπ hπ')
       push_cast at this
-      have hp : (0 : ℝ) < 1 / ((max ((base T).rank π) ((base T).rank π') : ℝ) ^ 2 + 1) := by positivity
       linarith [show 2 / ((max ((base T).rank π) ((base T).rank π') : ℝ) ^ 2 + 1) =
         2 * (1 / ((max ((base T).rank π) ((base T).rank π') : ℝ) ^ 2 + 1)) by ring]
     rw [neg_div]

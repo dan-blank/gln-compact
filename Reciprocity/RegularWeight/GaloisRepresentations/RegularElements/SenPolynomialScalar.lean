@@ -140,8 +140,7 @@ theorem expectedWeights_injective {n : ℕ} (b : Fin (n + 1) → ℤ) (hb : Anti
   refine StrictAnti.injective fun i j hij => ?_
   unfold NonPolarizableAndCovers.exW
   have h0 := hb hij.le
-  have h1 : n - j.val < n - i.val := by have := j.isLt; omega
-  have h2 : ((n - j.val : ℕ) : ℤ) < ((n - i.val : ℕ) : ℤ) := by exact_mod_cast h1
+  have h1 : n - j.val < n - i.val := by omega
   linarith
 
 theorem scal_mat {p N : ℕ} [Fact p.Prime] (M : Matrix (Fin N) (Fin N) (Ql p)) (c : Ql p)

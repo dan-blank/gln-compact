@@ -23,7 +23,6 @@ theorem sh_inj (hm : 0 < m) : Function.Injective (sh hm) := by
   intro a b h
   have h1 := congrArg Fin.val h
   rw [sh_val, sh_val] at h1
-  have := a.2; have := b.2
   apply Fin.ext
   split_ifs at h1 <;> omega
 
@@ -36,7 +35,7 @@ theorem cc_ne {δ ϖ : K} (hδ : δ ≠ 0) (hϖ : ϖ ≠ 0) (i : ℕ) : cc m δ 
 
 theorem cyclicMatrix_apply (δ ϖ : K) (a b : Fin m) : MM m δ ϖ a b =
     if a.val + 1 = b.val then δ else if a.val + 1 = m ∧ b.val = 0 then ϖ * δ / δ ^ m else 0 := by
-  have := a.2; have := b.2
+  have := b.2
   unfold MM cc
   rw [mod_succ a.2]
   split_ifs <;> first | rfl | omega

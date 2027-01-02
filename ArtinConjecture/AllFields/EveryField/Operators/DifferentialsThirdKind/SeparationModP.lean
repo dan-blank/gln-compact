@@ -70,7 +70,6 @@ theorem exists_series (E : Q.IsEis s Ω μ) (R : Ser.IsRing (Q.emb s) Λ) (h3 : 
   have cc := bl ▸ Tr.isCc_ball (p := p) n 0
   rw [Kron.j_smul, res.jet (Ser.conv ⟨_, le⟩), mul_zero, ← Tr.pair_eq, ← eμ, ← bl, E.val φ good.thetaAdmissible_of_good _ (cc.1.desc _ _ Q.ι.injective)
     ((hasCompactSupport_comp_left (map_eq_zero Q.ι)).1 cc.2), Quad.val1, Deuring₂.eisensteinKronecker_zero_eq_tsum _ sum.summable, sum.tsum_eq]
-  have : (p : ℂ_[p]) ≠ 0 := mod_cast p0
   simp [Quad.per, pow_mul]; field_simp
 
 theorem const_of_jets {f g : ℂ_[p]⟦X⟧} (hf : f ∈ IntegralSeries₂ ℂ_[p]) (hg : g ∈ IntegralSeries₂ ℂ_[p]) (h : ∀ r, jet 𝔈 s f (r + 2) 0 = jet 𝔈 s g (r + 2) 0) : ∃ e, f = g + C e := by

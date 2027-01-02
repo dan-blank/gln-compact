@@ -333,13 +333,11 @@ theorem mem_I_iff {k : GLw w 2} (hk : k ∈ KOs w 2) : (eta w)⁻¹ * k * eta w 
 
 theorem valuation_uniformizer_eq_exp_neg_one : Valued.v (un w) = WithZero.exp (-1 : ℤ) := by
   have q1 : (1 : ℝ) < SymplecticTransfer.qv w := SymplecticTransfer.one_lt_residueCard₇ w
-  have q0 : (0 : ℝ) < SymplecticTransfer.qv w := SymplecticTransfer.residueCard_pos₃ w
   have n1 : ‖un w‖ < 1 := by rw [norm_uniformizer_eq_inv_qv]; exact inv_lt_one_of_one_lt₀ q1
   have v1 : Valued.v (CC.pw w).val < 1 := by
     rw [CC.valuation_uniformizer₃, ← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
   have p1 : ‖(CC.pw w).val‖ < 1 := Valued.toNormedField.norm_lt_one_iff.2 v1
   have p2 : ‖(CC.pw w).val‖ ≤ ‖un w‖ := by rw [norm_uniformizer_eq_inv_qv]; exact (SymplecticTransfer.norm_lt_one_iff _).1 p1
-  have n0 : ‖un w‖ ≠ 0 := norm_ne_zero_iff.2 uniformizer_ne_zero₁₃
   have p3 : Valued.v ((CC.pw w).val / un w) ≤ 1 := (LocalHeckeLift.nv' _).1 (by
     rw [norm_div]; exact div_le_one_of_le₀ p2 (norm_nonneg _))
   have hv : Valued.v (un w) ≠ 0 := by simp [uniformizer_ne_zero₁₃]

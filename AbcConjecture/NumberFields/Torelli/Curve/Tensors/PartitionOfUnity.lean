@@ -19,7 +19,6 @@ theorem exists_bump {K O : Set S.C} (hK : IsClosed K) (hO : IsOpen O) (h : K ⊆
   obtain ⟨t, ht⟩ := hK.isCompact.elim_nhds_subcover (fun P => interior {Q | β P Q = 1})
     (fun P hP => interior_mem_nhds.2 (hβ1 P hP))
   set σ : S.C → ℝ := fun Q => ∑ P ∈ t, β P Q
-  have hσ0 : ∀ Q, 0 ≤ σ Q := fun Q => Finset.sum_nonneg fun P hP => (hβi P (ht.1 P hP) Q).1
   refine ⟨fun Q => Real.smoothTransition (σ Q), fun R => ?_, fun Q => ⟨Real.smoothTransition.nonneg _,
     Real.smoothTransition.le_one _⟩, ?_, ?_⟩
   · exact smoothAt_ofReal_comp Real.smoothTransition.contDiff

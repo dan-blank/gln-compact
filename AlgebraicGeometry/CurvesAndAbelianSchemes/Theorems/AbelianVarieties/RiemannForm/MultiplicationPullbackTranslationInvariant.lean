@@ -161,7 +161,6 @@ theorem solution
         Scheme.Modules.dual 𝓛).tensorPow n ≅ 𝟙_ A.Modules) := by
   classical
   set y := RelativeGroupLaw.AlgPoints.toPoint Q with hydef
-  let pt : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of k) := 𝟙 _
   let y' : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f := toUnitPt f y
   let D := Scheme.Modules.dual 𝓛
   let N : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f → A.Modules := fun z =>

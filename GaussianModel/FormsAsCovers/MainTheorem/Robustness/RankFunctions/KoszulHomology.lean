@@ -189,7 +189,7 @@ theorem fault_change (𝔸 𝔸' : Axes (F.deg H) d) [Transport.Same (F.axes H) 
     rintro _ ⟨v, z, rfl⟩
     exact Hodge.times_mem_of_span z (Transport.mem_span (𝔸' := 𝔸') (A := F.rich H) (e ▸ c) (by rw [e, sub_self]; exact zero_mem _) m))).trans_le zero_le
   obtain q₁ | q₁ := lt_or_ge q (d + 2); swap
-  · have : IsEmpty (Hodge.Idx d q) := ⟨fun T => by have := T.1.card_le_univ; have := T.2; simp only [Fintype.card_fin] at *; omega⟩
+  · have : IsEmpty (Hodge.Idx d q) := ⟨fun T => by have := T.1.card_le_univ; simp only [Fintype.card_fin] at *; omega⟩
     exact (Gauge.eq_zero _ (Subsingleton.elim ..).le).trans_le zero_le
   grw [e, add_assoc a, ← add_smul, ← l (k + j) (by grw [x, n, Hodge.steps]; omega), fault_eq_sum R 𝔸 (ample_ray g c _) c]
   exact single_le_sum (f := fun p : ℕ => Hodge.homol 𝔸 (coinduced R) p (a + (k + j) • 𝔸.h + p • 𝔸.h)) (fun _ _ => zero_le) (mem_range.2 q₁)

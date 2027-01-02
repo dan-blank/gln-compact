@@ -192,7 +192,6 @@ theorem frob_le {y z : A} {M : ℝ} (hy : ‖y‖ ≤ M) (hz : ‖z‖ ≤ M) : 
 
 theorem err_sub_le {y z : A} {M : ℝ} (one : 1 ≤ M) (hy : ‖y‖ ≤ M) (hz : ‖z‖ ≤ M) :
     ‖wp p y - (y ^ p - y) - (wp p z - (z ^ p - z))‖ ≤ ‖piC p‖ * (M ^ (p - 1) * ‖y - z‖) := by
-  have h0 : 0 ≤ M := zero_le_one.trans one
   rw [wp_sub_eq, wp_sub_eq, ← Finset.sum_sub_distrib]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity) fun k hk => ?_
   have hk' := Finset.mem_range.1 hk
@@ -227,7 +226,6 @@ theorem norm_wp_add {y z : A} {M : ℝ} (one : 1 ≤ M) (hy : ‖y‖ ≤ M) (hz
   refine add_le (sub_le (sub_le (norm_wp_sub_pow one (add_le hy hz)) (norm_wp_sub_pow one hy)) (norm_wp_sub_pow one hz)) ?_
   exact (frob_le hy hz).trans (mul_le_mul_of_nonneg_right le_norm_padicPi (pow_nonneg (zero_le_one.trans one) _))
 theorem norm_wp_sub_wp {y z : A} {M : ℝ} (one : 1 ≤ M) (hy : ‖y‖ ≤ M) (hz : ‖z‖ ≤ M) : ‖wp p y - wp p z‖ ≤ M ^ (p - 1) * ‖y - z‖ := by
-  have h0 : 0 ≤ M := zero_le_one.trans one
   have e : wp p y - wp p z = wp p y - (y ^ p - y) - (wp p z - (z ^ p - z)) + (y ^ p - z ^ p) - (y - z) := by ring
   rw [e]
   refine sub_le (add_le ((err_sub_le one hy hz).trans ?_) (pow_p_sub_le hy hz)) ?_
@@ -348,7 +346,6 @@ theorem norm_sub_one_le {v : A} {η : ℝ} (le : ‖piC p‖ ≤ η) (one : η �
   exact le_of_mul_le_mul_left h1 (inv_pos.2 h0)
 theorem exists_wp_eq {f : A} {M : ℝ} (mem : f ∈ 𝒞.S) (one : 1 ≤ M) (lt : ‖piC p‖ * M < 1) (h : ‖f‖ ≤ M ^ p) :
     ∃ z ∈ 𝒞.S, wp p z = f ∧ ‖z‖ ≤ M := by
-  have h0 : 0 ≤ M := zero_le_one.trans one
   obtain ⟨v, hv⟩ := 𝒞.root (1 + piC p ^ p • f)
   have vm : v ∈ 𝒞.S := by
     refine 𝒞.root_mem_S (hv ▸ 𝒞.S.add_mem 𝒞.S.one_mem (𝒞.S.smul_mem mem _)) ?_

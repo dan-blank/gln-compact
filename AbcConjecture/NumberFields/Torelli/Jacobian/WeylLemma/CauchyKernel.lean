@@ -91,7 +91,6 @@ theorem dzBar_integral_cauchyKernel_mul {ψ : ℂ → ℂ} (h : ContDiff ℝ ∞
     have hπ : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
     simp only [Φ, PlaneK]
     have h0' : w - u ≠ 0 := sub_ne_zero.2 (Ne.symm hu)
-    have h0 : u - w ≠ 0 := sub_ne_zero.2 hu
     field_simp
     ring
   have hpole := integral_dzBar_pole hΦc (hc.mul_right) hΦi hres

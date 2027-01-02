@@ -96,8 +96,7 @@ theorem entriesInBox_mems_and_Shp (hW : W.Ax c) (hL : 0 < W.𝓛 i) (hι1 : W.ι
       rcases ha with rfl | rfl
       · refine ⟨hp, ?_, by simpa using ht.1⟩
         simp only [add_zero, add_re, ofReal_re, mul_re, ofReal_im, I_re, I_im, mul_zero, mul_one, sub_self]
-        rw [abs_of_nonneg hι.le]; have : 0 ≤ W.ι i ^ 4 := by positivity
-        linarith
+        rw [abs_of_nonneg hι.le]; linarith
       · refine ⟨hp', ?_, by simpa using ht.2⟩
         simp only [add_zero, sub_re, add_re, ofReal_re, mul_re, ofReal_im, I_re, I_im, mul_zero, mul_one, sub_self]
         rw [abs_of_nonneg (by linarith)]

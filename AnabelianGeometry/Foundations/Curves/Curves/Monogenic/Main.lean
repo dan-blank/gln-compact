@@ -114,7 +114,6 @@ theorem monogenic_lemma_at_zeros (hB : CurveBasicProperties.{0}) (hE : LaurentEx
     have h2 : ((∑ V ∈ Z, (Dx V).toNat : ℕ) : ℤ) = ∑ V ∈ Z, Dx V := by
       push_cast
       exact Finset.sum_congr rfl fun V hV => Int.toNat_of_nonneg (hpos V hV).le
-    have h3 : ((∑ V ∈ Z, (Dx V).toNat : ℕ) : ℤ) ≤ p.natDegree := by exact_mod_cast h1
     omega
   have hdesc := fun a hg => isRatFuncRegularAtZero_coeff_descent (k := k) hx0 Z (fun V hV => (hZ V).1 hV) hθreg n hinj a hg
   have hcoord : ∀ a : ℕ → F, (∀ j, a j ∈ K) →

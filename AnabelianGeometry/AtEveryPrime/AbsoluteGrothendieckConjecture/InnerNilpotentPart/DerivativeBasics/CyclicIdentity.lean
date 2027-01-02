@@ -59,7 +59,6 @@ theorem senOperatorCyclicRelation_of_prime_atEveryPrime (p : ℕ) [Fact p.Prime]
     simp only [Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     linear_combination e v z
   have h0 := ew_le_homSubmodule 0 hφ
-  have h1 := ew_le_homSubmodule 0 hψ
   have h2 := ew_le_homSubmodule 1 hκ
   have e1 : ∀ u v, f1 (u * v) = f1 u + f1 v + X φ u * X ψ v := fun u v => by
     have := b1.2.2 ⟨u, trivial⟩ ⟨v, trivial⟩

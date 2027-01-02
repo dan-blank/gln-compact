@@ -14,7 +14,6 @@ theorem lattice_description_matrices_agree_atEveryPrime (p : ℕ) [Fact p.Prime]
     (hC : ClassesOfPointAtEveryPrime p) : th_Psi_atEveryPrime p := by
   intro X M M' z π hle hπ Ψ hΨ
   have hp : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le
     have h2 : 2 ≤ p := X.hyp.1.1
     omega
   obtain ⟨act, c, up, U, hP, hFx, hB, hc, -⟩ := (((hEx.2.2.2 X).2.2 M).2.2.2.2 z).2

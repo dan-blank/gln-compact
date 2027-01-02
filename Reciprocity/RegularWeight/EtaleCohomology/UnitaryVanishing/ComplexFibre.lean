@@ -1212,7 +1212,6 @@ theorem cofEx : CofEx := by
   have hM := finite_mexp_ne_zero ha hJ
   obtain ⟨P, hP, hPn⟩ := exists_small hM.toFinset (fun w => (SymplecticTransfer.qv w)⁻¹ ^ congruenceLevelExponent₂ a J w)
     fun w => pow_pos (SymplecticTransfer.inv_residueCard_pos₂ w) _
-  have hN : 0 < m * P * (4 * Rank.r + 10) := by positivity
   have hsm : ∀ w, ‖((m * P * (4 * Rank.r + 10) : ℕ) : Fv F w)‖ ≤ (SymplecticTransfer.qv w)⁻¹ ^ congruenceLevelExponent₂ a J w := fun w => by
     by_cases hw : w ∈ hM.toFinset
     · rw [Nat.cast_mul, Nat.cast_mul, norm_mul, norm_mul]

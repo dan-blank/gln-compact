@@ -543,7 +543,6 @@ theorem exists_char_ne (h : LF F q ϖ) (hb : Good β) (hψ : HasUnitConductor₂
   obtain ⟨x, hx, hψx⟩ := hψ.2
   set z := β m y
   have hz0 : z ≠ 0 := by intro e; rw [e] at h1; simp at h1; linarith
-  have hzp : 0 < ‖z‖ := norm_pos_iff.2 hz0
   have h2 : ‖z⁻¹‖ ≤ ‖ϖ‖ := h.disc _ (by rw [norm_inv]; exact inv_lt_one_of_one_lt₀ h1)
   have hp : 0 < ‖ϖ‖ := norm_pos_iff.2 h.ne
   have h3 : ‖x / z‖ ≤ 1 := by
@@ -643,7 +642,6 @@ theorem ratio_mul (h : LF F q ϖ) {M N P : Submodule (oF F) V} (hM : Lat M) (hN 
     exact_mod_cast t1.trans t2.symm
   have c3 : ((n ⊓ p).relIndex (m ⊓ p) : ℝ) * m.relIndex p = n.relIndex p := by exact_mod_cast t3
   have r0 : ((n ⊓ p).relIndex (m ⊓ p) : ℝ) ≠ 0 := by exact_mod_cast i0
-  have r1 : (n.relIndex p : ℝ) ≠ 0 := by exact_mod_cast p1.ne'
   have r2 : (m.relIndex p : ℝ) ≠ 0 := by exact_mod_cast p2.ne'
   rw [← c3, div_mul_eq_mul_div, c1]
   field_simp

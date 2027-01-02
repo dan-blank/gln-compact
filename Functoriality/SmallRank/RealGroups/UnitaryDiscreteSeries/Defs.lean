@@ -534,7 +534,6 @@ theorem Hp_I : InHermitianUpperHalfSpace (Complex.I • (1 : Matrix κ κ ℂ)) 
   unfold InHermitianUpperHalfSpace; convert Matrix.PosDef.one (n := κ) (R := ℂ) using 1
   rw [conjTranspose_smul, conjTranspose_one, ← sub_smul, smul_smul]
   have : (2 * Complex.I)⁻¹ * (Complex.I - star Complex.I) = 1 := by
-    have := Complex.I_ne_zero
     rw [inv_mul_eq_one₀ (by simpa)]; simp; ring
   rw [this, one_smul]
 theorem Hp_det {Z : Matrix κ κ ℂ} (h : InHermitianUpperHalfSpace Z) : IsUnit Z.det := by
@@ -898,7 +897,6 @@ theorem W_G (s : ℂ) (k) (Z : Matrix κ κ ℂ) (h : InHermitianUpperHalfSpace 
   ring
 theorem a_G (k) (Z : Matrix κ κ ℂ) (h : InHermitianUpperHalfSpace Z) : a (.inr k) (G Z h) = -∑ i, Z i k • a (.inl i) (G Z h) := by
   ext x
-  have := piI
   simp only [a, Sum.elim_inl, Sum.elim_inr, LinearMap.smul_apply, Submodule.coe_smul, Pi.smul_apply, W_G,
     Submodule.coe_neg, Pi.neg_apply, sum_val, X_val, smul_eq_mul]
   simp only [← mul_assoc, ← Finset.sum_mul, mul_comm (Z _ k) (x _)]
@@ -1126,7 +1124,6 @@ theorem near {Z : κ → κ → ℂ} (hZ : InHermitianUpperHalfSpace Z) : ∃ c 
     ‖gam W x‖ ≤ Real.exp (-(c * ‖x‖ ^ 2)) := by
   obtain ⟨c, hc, H⟩ := Hp_lower hZ
   set K : ℝ := (Fintype.card κ : ℝ) ^ 2
-  have hK : 0 ≤ K := by positivity
   refine ⟨Real.pi * (c / 2), by positivity, c / 2 / (K + 1), by positivity, fun W hW x => ?_⟩
   rw [norm_gam, Real.exp_le_exp, neg_le_neg_iff, mul_assoc]
   refine mul_le_mul_of_nonneg_left ?_ Real.pi_pos.le

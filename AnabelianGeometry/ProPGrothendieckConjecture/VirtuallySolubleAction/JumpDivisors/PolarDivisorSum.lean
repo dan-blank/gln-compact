@@ -172,7 +172,6 @@ theorem sup_eq_iff_not_mem_polar_divisors (ks : SaturatedFamilies₂) : IR.Foral
     obtain ⟨r, rfl⟩ := mem_span_singleton.1 (t.le ⟨k2.le _ (annihilatorFamily_anti (sP.ge.trans (i1_sat fun _ _ _ => mem_sup_right)) _ m), annihilatorFamily_anti (sM.ge.trans (i1_sat fun _ _ _ => mem_sup_left)) _ m⟩)
     obtain ⟨c1, c2⟩ := mem_Zc_iff_continuous_cocycle.1 (f3 ψ c)
     refine ⟨fun y => -r * φ y ψ, continuous_const.mul c1, fun s t => ?_⟩
-    have := show ω' s * ψ s = 1 from DFunLike.congr_fun o' s
     simp only [c2, Pi.smul_apply, smul_eq_mul]
     ring
   have m1 : ∀ Φ : ContinuousCharacterPoint p U, finrank ℂ_[p] (M Φ.1) ≤ finrank ℂ_[p] (M Γ.1) := fun Φ => by rw [w4 Φ, w4 Γ]; exact mx W Φ

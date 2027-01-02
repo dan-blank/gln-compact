@@ -28,7 +28,7 @@ theorem mirabolicChain_inv {p : ℕ} {g : GL (Fin n) R} (hg : IsUnipotentFromRow
       (g⁻¹ : GL (Fin n) R).val a b = if a = b then 1 else 0 := by
     intro m
     induction m with
-    | zero => intro a _ hm; have := a.2; omega
+    | zero => intro a _ hm; omega
     | succ m ih =>
       intro a ha hm b hb
       have e : (g.val * (g⁻¹ : GL (Fin n) R).val) a b = (1 : Matrix (Fin n) (Fin n) R) a b := by
@@ -38,8 +38,7 @@ theorem mirabolicChain_inv {p : ℕ} {g : GL (Fin n) R} (hg : IsUnipotentFromRow
       · intro c _ hca
         rcases lt_or_gt_of_ne hca with hc | hc
         · rw [hg a c ha hc.le, if_neg (Ne.symm hca), zero_mul]
-        · have hc' : a.val < c.val := hc
-          have hbc : c ≠ b := fun e => by rw [← e] at hb; exact absurd hc (not_lt.2 hb)
+        · have hbc : c ≠ b := fun e => by rw [← e] at hb; exact absurd hc (not_lt.2 hb)
           rw [ih c (by omega) (by omega) b (le_trans hb hc.le), if_neg hbc, mul_zero]
       · intro h; exact absurd (Finset.mem_univ _) h
   intro a b ha hb

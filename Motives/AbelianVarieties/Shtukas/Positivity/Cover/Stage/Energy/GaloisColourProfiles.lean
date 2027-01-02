@@ -28,7 +28,6 @@ theorem one_of_key {y z : Z Λ.G} (hy : a ≤ y.t) (hz : a ≤ z.t) (e : S.key a
 theorem count {T : Set Γ} (f : T.Finite) (o : ∀ z ∈ U, z.t ∈ Icc a b) (m : ∀ z ∈ U, Λ.κ z.g ∈ T) (ab : a ≤ b) :
     (S.key a '' U).Finite ∧ (S.key a '' U).ncard ≤ (4 * (b - a) / r + 1) * (A * T.ncard) := by
   have := S.pos
-  have := sub_nonneg.2 ab
   have sub : S.key a '' U ⊆ Iic ⌊4 * (b - a) / r⌋₊ ×ˢ univ ×ˢ T :=
     image_subset_iff.2 fun z h => ⟨Nat.floor_le_floor (by gcongr; exact (o z h).2), trivial, m z h⟩
   have fin := (finite_Iic ⌊4 * (b - a) / r⌋₊).prod ((finite_univ (α := S.ι)).prod f)

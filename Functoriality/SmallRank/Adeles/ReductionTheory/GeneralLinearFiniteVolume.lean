@@ -23,7 +23,6 @@ theorem chain (c : ℝ) : ∃ c', ∀ t : ι → ℝ, (∀ i j, i ⋖ j → -c �
     nlinarith [h i j hij, le_abs_self c, abs_nonneg c]
   have h1 := this hab
   have : (r b : ℝ) ≤ Fintype.card ι := by exact_mod_cast Finset.card_le_univ _
-  have : (0 : ℝ) ≤ r a := by positivity
   dsimp only at h1
   nlinarith [abs_nonneg c]
 theorem LA_det_aT (t : ι → ℝ) : LA (aT t : GL ι (AA F S0)).val.det = Fintype.card (InfinitePlace F) * ∑ i, t i := by

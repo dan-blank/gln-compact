@@ -703,7 +703,6 @@ theorem sub_single_mem_comp {A D : Finset (Fin (n + 1) →₀ ℕ)}
         refine ⟨by rw [Finsupp.tsub_apply, Finsupp.tsub_apply]; simp [Ne.symm hic]; omega, ?_⟩
         have := hAD _ hxA i (by rw [mv_apply_i]; omega)
         rwa [mv_sub_single_i' hic u x hx1 hl] at this
-    have : u i < u i + u l := by omega
     omega
   · have e1 : (u - Finsupp.single l 1 : Fin (n + 1) →₀ ℕ) i = u i := by simp [hli]
     rw [e1]

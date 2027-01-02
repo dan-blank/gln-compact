@@ -124,7 +124,6 @@ theorem monom_inv_le_small {I : Type} [Fintype I] {B : I → Vec.Mat K N} {δ : 
       (psi E (a.val.det * b.val.det) * adj m (a.val * (Vec.latPt B k)⁻¹ * b.val)) * psi (fun σ => -E σ) (Vec.latPt B k).det := fun k => by
     obtain ⟨x, hx⟩ : IsUnit (Vec.latPt B k) := (Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 fun e => by
       have := det_near k; rw [e, zero_sub, norm_neg, norm_one] at this; exact absurd this δ1.not_ge)
-    have d0' : x.val.det ≠ 0 := (Matrix.GeneralLinearGroup.det x).ne_zero
     rw [← hx, show ext0 (fun x => monom m D (a * x⁻¹ * b)) x.val = monom m D (a * x⁻¹ * b) from Units.val_injective.extend_apply _ _ x, monom_eq, Units.val_mul, Units.val_mul, Matrix.coe_units_inv, Matrix.det_mul, Matrix.det_mul, Matrix.det_nonsing_inv, Ring.inverse_eq_inv', ← hE, psi_mul, psi_mul, psi_mul, psi_inv]
     ring
   have f_bd : ∀ l, Bd (I := I) δ l 1 fun k => ext0 (fun x => monom m D (a * x⁻¹ * b)) (Vec.latPt B k) := fun l =>

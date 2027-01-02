@@ -90,7 +90,6 @@ lemma prod_norm_inl_mul_prod_norm_inr (W : X.ι ⊕ Fin X.q → X.H × X.H) (τ 
 
 lemma absorb {r : ℝ} (hr : 0 < r) (M n q : ℕ) :
     (max 1 r) ^ n * (max 1 r⁻¹) ^ q * (min r r⁻¹) ^ (M + n + q) ≤ (min r r⁻¹) ^ M := by
-  have hm0 : 0 ≤ min r r⁻¹ := le_min hr.le (inv_nonneg.2 hr.le)
   have h1 : max 1 r * min r r⁻¹ ≤ 1 := by
     rcases le_total r 1 with h | h
     · rw [max_eq_left h]

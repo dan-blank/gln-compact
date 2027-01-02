@@ -17,7 +17,6 @@ theorem hom_dε (μ : Iwasawa K S.LevelClassGroup) {η : F.G → ℤ_[p]} (h : �
     S.int (S.int ((Pt.univ K S.LevelClassGroup).taylor μ) F.dε) η = S.int μ fun t => F.dε t * η t := by
   obtain ⟨a, ea⟩ : S.IsFn F.dε := isFn_dε
   obtain ⟨c, hc⟩ := isFn_of_mem h
-  have val (g) : (c : S.LevelClassGroup → ℤ_[p]) g = η (S.out g) := by rw [hc, Function.comp_apply, toCl_out]
   have add (g g') : (c : S.LevelClassGroup → ℤ_[p]) (g * g') = c g + c g' := by
     have := h.1 (S.out g) (S.out g')
     rw [hc, Function.comp_apply, Function.comp_apply, Function.comp_apply, map_mul, toCl_out, toCl_out] at this

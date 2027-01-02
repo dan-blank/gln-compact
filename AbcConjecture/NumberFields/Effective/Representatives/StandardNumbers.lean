@@ -10,7 +10,6 @@ theorem sum_exp_le {n : ℕ} {σ : Type} [Fintype σ] (J t lP : ℝ) (z : σ →
     (hz : ∀ α, t ^ 2 ≤ z α) (hcard : (Fintype.card σ : ℝ) ≤ J) :
     ∑ α, 2 * Real.exp (n * lP - z α) ≤ J⁻¹ := by
   have hJ0 : 0 < J := by linarith
-  have hlogJ : 0 ≤ Real.log J := Real.log_nonneg (by linarith)
   have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   have ht0 : 0 ≤ t := by linarith
   have h3 : 3 * Real.log J = Real.log (J ^ 3) := by rw [Real.log_pow]; norm_num
@@ -157,7 +156,6 @@ theorem numExistsK (hW : SetupLemmas) (hR : RepresentativeLaws) : NumExistsK := 
     have e1 : t ^ 7 * (t ^ (b + 8) + 2) = t ^ (b + 15) + 2 * t ^ 7 := by ring
     have e2 : t ^ (b + 16) = t * t ^ (b + 15) := by ring
     have h7 : t ^ 7 ≤ t ^ (b + 15) := pow_le_pow_right₀ ht1 (by omega)
-    have hpos : 0 ≤ t ^ (b + 15) := by positivity
     nlinarith
   have h4 : (t ^ (b + 16)) ^ 4 ≤ J := by
     calc (t ^ (b + 16)) ^ 4 = t ^ (4 * b + 64) := by ring
@@ -215,15 +213,12 @@ theorem numExistsK (hW : SetupLemmas) (hR : RepresentativeLaws) : NumExistsK := 
     have e : L ^ 2 * J / t ^ 13 = L ^ 2 / t ^ 14 * t * J := by field_simp <;> ring
     rw [e]
     have h9 : t ^ 9 ≤ t ^ 26 := pow_le_pow_right₀ ht1 (by norm_num)
-    have hX0 : 0 ≤ L ^ 2 / t ^ 14 := by positivity
     have : 2 * t ^ 9 ≤ L ^ 2 / t ^ 14 * (t - 1) := by
       have hA : t ^ 26 * 19 ≤ t ^ 26 * (t - 1) := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
       have hB' := mul_le_mul_of_nonneg_right hX (by linarith : (0 : ℝ) ≤ t - 1)
       have : (0 : ℝ) ≤ t ^ 9 := by positivity
       linarith
     have hJm := mul_le_mul_of_nonneg_right this hJ0.le
-    have e2 : L ^ 2 / t ^ 14 * (t - 1) * J = L ^ 2 / t ^ 14 * t * J - L ^ 2 / t ^ 14 * J := by ring
-    have e3 : 2 * t ^ 9 * J = 2 * t ^ 9 * J := rfl
     linarith
   have hhtK : htK S z a ≤ (1 + 3 / √t) * M + L ^ 2 * J / t ^ 13 := by
     rw [hsplit]; linarith
@@ -305,8 +300,6 @@ theorem numExistsK (hW : SetupLemmas) (hR : RepresentativeLaws) : NumExistsK := 
       have h2 : 5 * t ^ 7 ≤ L / t ^ 4 := by
         rw [le_div_iff₀ (by positivity)]
         have : t ^ 12 ≤ t ^ b := pow_le_pow_right₀ ht1 (by omega)
-        have e : 5 * t ^ 7 * t ^ 4 = 5 * t ^ 11 := by ring
-        have e2 : t ^ 12 = t * t ^ 11 := by ring
         have : 0 ≤ t ^ 11 := by positivity
         have := mul_le_mul_of_nonneg_right ht20 this
         linarith

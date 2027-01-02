@@ -32,7 +32,6 @@ theorem core (M : ℂ → ℂ) (hM : Differentiable ℂ M) (s₁ : ℂ) (h1 : M 
       0 < ‖M z‖ ∧ -loss C |Real.log ‖M s₁‖| ‖s₁‖ η ρ₀ (‖s - s₁‖ + 2) ≤ Real.log ‖M z‖ := by
   set R := ‖s - s₁‖ + 2 with hRd
   have hR2 : 2 ≤ R := by rw [hRd]; linarith [norm_nonneg (s - s₁)]
-  have hR0 : 0 < R := by linarith
   set L₁ := |Real.log ‖M s₁‖| with hL₁
   obtain ⟨S, d, g, hSb, hg, hg0, hfac, hdS, hd1⟩ := factor_ball M hM s₁ h1 s₁ (4 * R) (by linarith)
   set D : ℕ := ∑ a ∈ S, d a with hDd
@@ -129,7 +128,6 @@ theorem core (M : ℂ → ℂ) (hM : Differentiable ℂ M) (s₁ : ℂ) (h1 : M 
     fun w hw => (hg w hw).harmonicAt_log_norm (hg0 w hw)
   obtain ⟨F, hF, hFre⟩ := hharm.exists_analyticOnNhd_ball_re_eq
   set Mb := max 1 (Real.log Bg) with hMbd
-  have hBg0 : 0 < Bg := by rw [hBg]; positivity
   have hRe : ∀ w ∈ ball s₁ (3 / 2 * R), (F w).re ≤ Mb := by
     intro w hw
     have hw4 : w ∈ ball s₁ (4 * R) := ball_subset_ball (by linarith) hw
@@ -253,8 +251,6 @@ theorem five_quarter (K c : ℝ) (hK : 0 ≤ K) (hc : 0 ≤ c) :
     have h2 : (2 * x) ^ (5 / 4 : ℝ) ≤ 3 * x ^ (5 / 4 : ℝ) := by
       rw [Real.mul_rpow (by norm_num) hxpos.le]
       gcongr
-      have : (2 : ℝ) ^ (5 / 4 : ℝ) ≤ 2 ^ (2 : ℝ) := Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
-      have h4 : (2 : ℝ) ^ (2 : ℝ) = 4 := by norm_num
       linarith [show (2 : ℝ) ^ (5 / 4 : ℝ) ≤ 3 by
         have := Real.rpow_le_rpow_of_exponent_le (show (1 : ℝ) ≤ 2 by norm_num) (show (5 / 4 : ℝ) ≤ 3 / 2 by norm_num)
         have h5 : (2 : ℝ) ^ (3 / 2 : ℝ) = 2 * Real.sqrt 2 := by
@@ -268,7 +264,6 @@ theorem five_quarter (K c : ℝ) (hK : 0 ≤ K) (hc : 0 ≤ c) :
         rwa [← Real.rpow_mul (by positivity), show (4 : ℝ) * (1 / 4) = 1 by norm_num, Real.rpow_one] at this
       have e : x ^ (3 / 2 : ℝ) = x ^ (5 / 4 : ℝ) * x ^ (1 / 4 : ℝ) := by
         rw [← Real.rpow_add hxpos]; norm_num
-      have hp : 0 ≤ x ^ (5 / 4 : ℝ) := by positivity
       calc x ^ (5 / 4 : ℝ) = ε * (x ^ (5 / 4 : ℝ) * (1 / ε)) := by field_simp
         _ ≤ ε * (x ^ (5 / 4 : ℝ) * x ^ (1 / 4 : ℝ)) := by gcongr
         _ = ε * x ^ (3 / 2 : ℝ) := by rw [e]
@@ -281,7 +276,6 @@ theorem five_quarter (K c : ℝ) (hK : 0 ≤ K) (hc : 0 ≤ c) :
         _ ≤ (1 / 128) * x ^ (3 / 2 : ℝ) := by gcongr
         _ = x ^ (3 / 2 : ℝ) / 128 := by ring
     have hK' : 0 ≤ K * (X₀ + c + 1) ^ (5 / 4 : ℝ) := by
-      have : 0 ≤ X₀ := le_trans (by linarith) (le_max_left _ _)
       positivity
     linarith
 

@@ -113,7 +113,6 @@ theorem exists_frames {n : ℕ} (M : Set (Matrix (Fin n) (Fin n) ℂ)) (hM : ∀
     ∃ (a b : ℕ) (U : Matrix (Fin n) (Fin a) ℂ) (W : Matrix (Fin n) (Fin b) ℂ), 0 < a ∧ 0 < b ∧ Uᴴ * U = 1 ∧ Wᴴ * W = 1 ∧ U * Uᴴ + W * Wᴴ = 1 ∧
       ∀ X ∈ M, U * (Uᴴ * (X * U)) = X * U ∧ W * (Wᴴ * (X * W)) = X * W := by
   let V' : Submodule ℂ (EuclideanSpace ℂ (Fin n)) := V.comap (WithLp.linearEquiv 2 ℂ (Fin n → ℂ)).toLinearMap
-  have hm : ∀ x, x ∈ V' ↔ x.ofLp ∈ V := fun x => Iff.rfl
   obtain ⟨U, u1, u2, u3, u4⟩ := exists_frame V'
   obtain ⟨W, w1, w2, w3, w4⟩ := exists_frame V'ᗮ
   rw [Submodule.orthogonal_orthogonal] at w4

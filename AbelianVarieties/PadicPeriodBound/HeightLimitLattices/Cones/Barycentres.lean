@@ -98,7 +98,6 @@ theorem folner_ord {n : ℕ} (e : (Fin n → ℤ) → LengthPreservingMonotoneMa
   have cl : ∀ a, (s a p).clip A = s a p := fun a => (Fil.mapVal_clip_comm _ _ _ A p).symm.trans (congrArg (s a) hp)
   let V := Fin n → Fin (m + 1)
   let up : V → Fin n → ℤ := fun v j => (v j : ℕ)
-  have cpos : (0 : ℝ) < Fintype.card V := by exact_mod_cast Fintype.card_pos
   let w : V → ℝ := fun _ => 1 / Fintype.card V
   have w0 : ∀ v ∈ (univ : Finset V), 0 ≤ w v := fun _ _ => by positivity
   have w1 : ∑ v, w v = 1 := by

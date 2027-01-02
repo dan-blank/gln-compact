@@ -33,7 +33,6 @@ theorem k_add_eq_subst_isogenyIterate (j : ℕ) : ∀ m, L.n0 ≤ m → ∀ x �
 theorem isogenyComponentsUnique_thm : isogenyComponentsUnique S L Y := by
   intro hW j hκ hmem hsum κ0
   set n0 := L.n0
-  have hρ := Y.rho_mem n0
   have hT : S.T ⊆ (S.lat n0 : Set (padicRationalSpace p S.h)) := L.n0_T
   have hrep : ∀ κ, latticeModPowRep S.h j κ ∈ S.lat 0 := fun κ => natCast_vector_mem_lat_zero (S := S) _
   have hjt : ∀ κ, Y.jt n0 (hκ κ) ∈ S.A n0 ⊤ := fun κ => Y.levelRestriction_mem₂ n0 le_rfl _ (hmem κ)

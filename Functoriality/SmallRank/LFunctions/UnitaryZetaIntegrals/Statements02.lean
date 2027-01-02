@@ -264,7 +264,6 @@ theorem whittakerBound_mono_of_le {b0 C C' : ℝ} {c c' : ℤ} {D D' : ℕ} {W :
   have p := prod_deltanh_mul_rpow_pos b0 μ
   have o : (1 : ℝ) ≤ 1 + ∑ w, ∑ i, |(μ w i : ℝ)| := le_add_of_nonneg_right (by positivity)
   have := pow_le_pow_right₀ o h3
-  have := pow_pos (zero_lt_one.trans_le o) D
   calc C * (∏ w, δnh w.1 (μ w) * qv w.1 ^ (b0 * ∑ i, |(μ w i : ℝ)|)) * (1 + ∑ w, ∑ i, |(μ w i : ℝ)|) ^ D
       ≤ C' * (∏ w, δnh w.1 (μ w) * qv w.1 ^ (b0 * ∑ i, |(μ w i : ℝ)|)) * (1 + ∑ w, ∑ i, |(μ w i : ℝ)|) ^ D := by
         gcongr
@@ -1173,7 +1172,6 @@ theorem tw_sec (api : FlatFamilyAndSectionProperties ψ 𝔉 Λ) {z : ZZ 𝔉} {
   refine ⟨fun x => ?_, fun a b x => ?_, smooth_iff_exists_open_subgroup.2 ⟨stab φ, h.2.2, fun j hj => by
     rw [← twist_rightTranslate₂, mem_stab.1 hj]⟩⟩
   · obtain ⟨F, hF, e⟩ := fl.surj z _ (h.1 x)
-    have := fl.line F hF z ((-t : ℝ) : ℂ)
     have e2 : boolSignComplex true * ((-t : ℝ) : ℂ) = t := by simp [boolSignComplex]
     have : tw t φ x = F fun j => z j + ((-t : ℝ) : ℂ) := by
       funext g; rw [fl.line F hF z _ g, e2, e]; rfl

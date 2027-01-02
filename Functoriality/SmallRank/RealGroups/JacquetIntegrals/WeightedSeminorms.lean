@@ -22,8 +22,7 @@ theorem ht_mul (a b : ArchimedeanGL₃ K m) : ht (a * b) ≤ ht a * ht b := by
 theorem ht_cont : Continuous (ht : ArchimedeanGL₃ K m → ℝ) :=
   (continuous_const.add isEmbedding_rI.continuous.norm).add (isEmbedding_rI.continuous.comp continuous_inv).norm
 theorem div_ht {B D : ℝ} (B0 : 0 ≤ B) (g x : ArchimedeanGL₃ K m) (h : ht x ≤ D) (r : ℕ) : B / ht (g * x) ^ r ≤ B * D ^ r / ht g ^ r := by
-  have a := ht_pos g; have b := ht_pos (g * x); have c := ht_pos x
-  have : ht g ≤ D * ht (g * x) := by
+  have a := ht_pos g; have b := ht_pos (g * x); have : ht g ≤ D * ht (g * x) := by
     have := ht_mul (g * x) x⁻¹
     rw [mul_inv_cancel_right, ht_inv, mul_comm] at this
     exact this.trans (by gcongr)
@@ -224,7 +223,7 @@ theorem w_int (H : HtInt) (hp : IsPolynomiallyBounded w) : ∃ r : ℕ, ∀ z, C
   obtain ⟨C, s, e⟩ := hp
   refine ⟨r + s, fun z hc => (hr.const_mul (|C| * ht z ^ s)).mono' (((ht_cont.pow _).inv₀ fun x => (pow_pos (ht_pos x) _).ne').mul
     (hc.comp (continuous_const.mul continuous_id)).norm).aestronglyMeasurable (.of_forall fun x => ?_)⟩
-  have := ht_pos x; have := ht_pos z; have := ht_pos (z * x)
+  have := ht_pos x; have := ht_pos (z * x)
   rw [Real.norm_of_nonneg (by positivity)]
   calc _ ≤ (ht x ^ (r + s))⁻¹ * (|C| * (ht z * ht x) ^ s) := by
         gcongr

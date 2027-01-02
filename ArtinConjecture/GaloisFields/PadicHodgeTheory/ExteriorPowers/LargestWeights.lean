@@ -21,7 +21,6 @@ theorem filter_stepWeights (b κ i : ℕ) (hκ : 0 < κ) (hi : i ≤ 2 * b + 1) 
       exact ⟨(b - j).toNat, by omega, by omega⟩
     · rintro ⟨k, hk, rfl⟩
       omega
-  have hκ' : (0 : ℤ) < κ := by exact_mod_cast hκ
   rw [ArtinGalois.Data.stepWeights, Multiset.filter_map]
   have : (Finset.Icc (-(b : ℤ)) b).val.filter ((fun x => (κ : ℤ) * ((b : ℤ) - i) < x) ∘ fun j => j * κ) =
       ((Finset.Icc (-(b : ℤ)) b).filter (fun j => (b : ℤ) - i < j)).val := by
@@ -51,7 +50,6 @@ theorem top_sum {α : Type} [Fintype α] [DecidableEq α] (a : α → ℤ) (b κ
   have hsum : ∑ l ∈ T, a l = ∑ k ∈ range i, ((b : ℤ) - k) * κ := (congrArg Multiset.sum hF).symm
   have hmem : ∀ l, ∃ j : ℤ, -(b : ℤ) ≤ j ∧ j ≤ b ∧ a l = j * κ := fun l =>
     exists_eq_mul_of_mem_stepWeights (ha ▸ Multiset.mem_map_of_mem a (Finset.mem_univ_val l))
-  have hκ' : (0 : ℤ) < κ := by exact_mod_cast hκ
   have lo : ∀ l ∈ T, (κ : ℤ) * ((b : ℤ) - i) + κ ≤ a l := fun l hl => by
     have h := (Finset.mem_filter.1 hl).2
     obtain ⟨j, -, -, e⟩ := hmem l
@@ -85,7 +83,6 @@ theorem top_sum {α : Type} [Fintype α] [DecidableEq α] (a : α → ℤ) (b κ
       Finset.card_nsmul_le_sum _ _ _ fun l hl => lo l (Finset.mem_sdiff.1 hl).1
     rw [nsmul_eq_mul] at b1 b2
     rw [d] at b1
-    have hd0 : (0 : ℤ) ≤ (T \ I).card := by positivity
     refine ⟨by nlinarith, fun e => ?_⟩
     have : (T \ I).card = 0 := by
       by_contra h0

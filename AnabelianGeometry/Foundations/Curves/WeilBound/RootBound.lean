@@ -9,7 +9,6 @@ theorem root_bound_of_power_sum_bound : RootBoundOfPowerSumBound := by
   intro Q hQ zs a ha C h z hz
   set R := Real.sqrt Q with hR
   have hRpos : 0 < R := Real.sqrt_pos.mpr hQ
-  have hRc : ((R : ℂ)) ≠ 0 := by exact_mod_cast hRpos.ne'
   set ws := zs.map (fun z => z ^ a * ((R : ℂ) ^ a)⁻¹) with hws
   have hsum : ∀ j : ℕ, (ws.map (· ^ j)).sum = (zs.map (· ^ (a * j))).sum * ((R : ℂ) ^ (a * j))⁻¹ := by
     intro j

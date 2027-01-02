@@ -82,8 +82,6 @@ theorem exists_forall_multiplicity_le (m : Ideal (𝓞 K)) (hm : m ≠ ⊥) :
 
 theorem prod_absNorm_pow_multiplicity_le (n : ℕ) (hn : 0 < n) (S : Finset (NonzeroPrime K)) :
     ∏ v ∈ S, Ideal.absNorm v.asIdeal ^ multiplicity v.asIdeal (Ideal.span {(n : 𝓞 K)}) ≤ n ^ Module.finrank ℚ K := by
-  have h0 : Ideal.span {(n : 𝓞 K)} ≠ 0 := by
-    rw [Ne, Ideal.zero_eq_bot, Ideal.span_singleton_eq_bot]; exact Nat.cast_ne_zero.2 hn.ne'
   have hdvd : ∏ v ∈ S, v.asIdeal ^ multiplicity v.asIdeal (Ideal.span {(n : 𝓞 K)}) ∣
       Ideal.span {(n : 𝓞 K)} :=
     Finset.prod_dvd_of_coprime (fun v _ w _ hvw => IsCoprime.pow (Ideal.isCoprime_iff_sup_eq.2

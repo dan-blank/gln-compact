@@ -127,7 +127,7 @@ theorem eventually_theta {ψ θ : ℝ → ℝ} (near : ∀ σ, ψ σ ≠ 0 → |
   have compact := isCompact_Icc (a := -(1 / 5 : ℝ)) (b := 1 / 5)
   obtain ⟨⟨b, b0, low⟩, B, high⟩ := And.intro (compact.exists_forall_le' cont.continuousOn fun σ _ => pos σ) (compact.exists_bound_of_continuousOn cont.continuousOn)
   filter_upwards [eventually_ge_atTop 1, eventually_ge_atTop (2 * A), eventually_ge_atTop (8 * B / a), eventually_ge_atTop (1 / b)] with C C1 large x y σ D φ τ V on D0 φ0 first second
-  have m := abs_le.1 (near σ (a0.trans_le on).ne'); have C0 := zero_le_one.trans C1; have ψ1 : ψ σ ≤ 1 := one σ
+  have m := abs_le.1 (near σ (a0.trans_le on).ne'); have ψ1 : ψ σ ≤ 1 := one σ
   rw [div_le_iff₀ ‹_›] at x y
   have e0 := (abs_nonneg _).trans first; have more := le_mul_of_one_le_left e0 C1
   replace large := mul_le_mul_of_nonneg_right large φ0

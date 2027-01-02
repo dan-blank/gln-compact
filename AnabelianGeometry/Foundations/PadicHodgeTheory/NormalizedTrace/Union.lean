@@ -63,7 +63,6 @@ theorem cyclotomicTowerUnion₂_props (N : ℕ) (hN : ν ≤ N) :
       ∃ j, u ∈ PadicCyclotomicLayer l (N + j) ∧ v ∈ PadicCyclotomicLayer l (N + j) := by
     rintro u v ⟨a, ha⟩ ⟨b, hb⟩
     exact ⟨max a b, cyclotomicLayer_mono (by omega) ha, cyclotomicLayer_mono (by omega) hb⟩
-  have hN0 : PadicCyclotomicLayer l N ≤ PadicCyclotomicLayer l (N + 0) := le_of_eq (by simp)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rintro u ⟨j, hj⟩; rw [(RE hj).1]; exact (RI j).1 u hj
   · intro u hu v hv c hc'

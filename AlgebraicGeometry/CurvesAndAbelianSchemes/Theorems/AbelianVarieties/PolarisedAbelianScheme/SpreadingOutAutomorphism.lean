@@ -691,7 +691,6 @@ theorem stage_autoHom
     AlgebraicGeometry.exists_fg_subalgebra_forall_pullback_fst_comp_eq_of_locallyOfFiniteType (A₀ := ↥T₁) (A := A)
       (fun _ : Fin 3 => pullback.fst f₁ f₁ ≫ f₁) (fun _ => f₁) a b ha hb hab ∅
 
-  let ι₂ := Spec.map (CommRingCat.ofHom (algebraMap ↥T₁ ↥T₂))
   have hhom : IsHom (bcHom (Spec.map (CommRingCat.ofHom (algebraMap ↥T₁ ↥T₂))) L₁ Φσ) :=
     isHom_bcHom_of_fst_comp_eq _ Φσ (hT 0)
   have h1 : compE (bcHom (Spec.map (CommRingCat.ofHom (algebraMap ↥T₁ ↥T₂))) L₁ Φσ)

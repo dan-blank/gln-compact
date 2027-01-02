@@ -77,7 +77,7 @@ theorem s_sep : St_sep := by
           field_simp
         simpa only [e] using this
       have f2 : {n : ℕ | h (s + c * n) ≠ 0}.Finite := by
-        have hpos : 0 < 2 * Real.pi / Real.log p := by have := Real.pi_pos; positivity
+        have hpos : 0 < 2 * Real.pi / Real.log p := by positivity
         refine (Set.finite_le_nat ⌈(B - s.im) / (2 * Real.pi / Real.log p)⌉₊).subset fun n hn => ?_
         have h5 := (abs_le.1 (hB _ hn)).2
         have h6 : s + c * n = s + ((2 * Real.pi / Real.log p * n : ℝ) : ℂ) * I := by

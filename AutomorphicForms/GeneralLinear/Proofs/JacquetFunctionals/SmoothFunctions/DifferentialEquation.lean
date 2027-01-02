@@ -147,7 +147,6 @@ theorem sup_mul (y : GL (Fin n) 𝕜) (hy : Uni y) (a b : Fin n) (z : 𝕜) (hab
           by_cases hi : i = a
           · subst hi; rw [hy i i le_rfl, if_pos rfl, one_mul, if_pos ⟨rfl, rfl, hc.2⟩]
           · have hai : a ≤ i := by
-              have h1 : a.val < j.val := hab
               exact Fin.le_def.mpr (by omega)
             rw [hy i a hai, if_neg hi, zero_mul, if_neg (fun h => hi h.1)]
         · rw [if_neg hj, if_neg (fun h => hj h.2.1)]

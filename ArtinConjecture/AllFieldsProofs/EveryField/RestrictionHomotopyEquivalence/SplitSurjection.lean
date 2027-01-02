@@ -41,7 +41,6 @@ theorem exists_inv (hK : IsDifferentialGraded R K) (hY : IsDifferentialGraded R 
     have : hK.part n (P x) = P x := inj e
     exact this ▸ hK.part_mem n _
   let D : Y →ₗ[R] Y := hY.dLin
-  have hD : ∀ x, D x = d x := fun _ => rfl
   let g : Y' →ₗ[R] Y := c • s - i ∘ₗ h ∘ₗ P ∘ₗ D ∘ₗ s
   have hg : ∀ y, g y = c • s y - i (h (P (d (s y)))) := fun y => rfl
   have key : ∀ x, g (r x) - c • x = d (-i (h (P x))) + -i (h (P (d x))) := fun x => by

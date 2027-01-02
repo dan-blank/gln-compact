@@ -78,7 +78,7 @@ theorem agree_same {z : Sh.Datum (n + 1) Λ' S} {φ : Λ' →+* Λ} (h : y.Same 
     have : S.part {v | Wild v.1} (S.loc v.1.place g) = S.loc v.1.place g := S.ext_proj fun u => by
       rw [S.proj_part, S.loc_place]; split_ifs with m
       · rfl
-      · rw [S.proj_incl_of_ne]; have := v.2; simp only [Set.mem_setOf_eq] at m; grind
+      · rw [S.proj_incl_of_ne]; simp only [Set.mem_setOf_eq] at m; grind
     rw [← this, h.δ]; rfl
   have η (v i) : y.η v i = φ (z.η v i) := congrFun₂ h.η v i
   have s (v i) : y.s v i = φ (z.s v i) := congrFun₂ h.s v i

@@ -33,7 +33,6 @@ theorem exists_seed_unit (H : Pa.Imports) {k : ℕ} {z : List (S.LevelClassGroup
     exact ⟨m, by rw [ex, ← Ideal.map_pow, Ideal.zero_eq_bot, Ideal.map_eq_bot_iff_le_ker]; exact hm⟩
   set Z := Pa.on (.id (S.Tor (n + 2))) (fun _ => true) z'
   have cZ : OperatorCalculus.Cuts x Z j := H.cuts hS (fun _ => true) hz' nil' (fun a ha => not_not.1 ha)
-  have eT : Pa.toEnds.T (fun _ => true) x = OperatorCalculus.ideal x Z j := rfl
   obtain ⟨L, hL⟩ := OperatorCalculus.Lift.exists_const ℕ ((Pa.ch (.id (S.Tor (n + 2)))).Y (S.ends (fun _ => true) (n + 2)))
   have cL : OperatorCalculus.Cuts y (OperatorCalculus.seq fun _ : ℕ => Z) j := by have := L.cuts (x := y) cZ; rwa [hL] at this
   have iL : OperatorCalculus.ideal y (OperatorCalculus.seq fun _ : ℕ => Z) j = OperatorCalculus.ideal x Z j := by have := cZ.ideal_lift (x := y) L; rwa [hL] at this

@@ -199,7 +199,6 @@ private theorem unmarked_load {p} {Δ : ℝ} (r : R.In (Neutral ·)) (u : ∀ i 
       √(2 * ε * (pair (T.mixed W m t z) R - T.weigh W z fun i ζ => pair (m i ζ) R)) / ε * ‖T.mixed W m t z‖ +
         ε * (exp (Z.pos z - t) / W.price) / Δ / 2 * ‖R‖ ^ 2 := by
   have q := W.price_pos
-  have w := Integers.weight_pos p
   have := Integers.log_prime_pos p; have := Integers.prime_pos p
   let κ := {ζ | Z.pos ζ + Z.pos z = log p}.indicator fun _ => W.price
   have k : Confined κ := ⟨(BddReal.const _).indicator (measurableSet_eq_fun (by fun_prop) (by fun_prop)), |log p - Z.pos z|,

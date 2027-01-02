@@ -47,8 +47,7 @@ theorem integrable_sliced (h : Bump φ) (v) (ne : P ≠ 0) : Integrable (sliced 
   rw [sliced, add_mul, div_one]; split_ifs with l
   · refine le_add_of_le_of_nonneg ((a _ _).trans_eq ?_) (by positivity)
     simp [norm_smul, abs_of_nonpos l]; ring
-  · have l := not_le.1 l; have := norm_pos_iff.2 ne
-    rw [sub_zero]; refine le_add_of_nonneg_of_le (by positivity) ((b _ _ (smul_ne_zero (exp_pos _).ne' ne)).trans ?_)
+  · have l := not_le.1 l; rw [sub_zero]; refine le_add_of_nonneg_of_le (by positivity) ((b _ _ (smul_ne_zero (exp_pos _).ne' ne)).trans ?_)
     rw [norm_smul, Real.norm_eq_abs, abs_exp, abs_of_pos l, exp_neg, ← div_eq_mul_inv, div_div, mul_pow, mul_comm]
     gcongr; exact le_self_pow₀ (one_le_exp l.le) two_ne_zero
 
@@ -112,7 +111,6 @@ theorem exists_pow_eight (p : Vec n) (R : ℝ) : ∃ A ≥ 1, ∀ q, ‖q‖ ≤
 
 theorem jet_blur_exp_smul (h : Regular p 8 φ) (hp : p ≠ 0) (hR : 0 < R) : ∃ C ≥ 0, ∀ τ ≥ 0, ∀ v {Y : Type} (u : Y → Vec n × Vec n), (∀ y, ‖(u y).2‖ ∈ Icc R⁻¹ R) →
     Jet (fun y => u y - (v, p)) (fun y => blur φ (u y).1 (exp τ • (u y).2)) (C * exp (-τ)) := by
-  have hp := norm_pos_iff.2 hp
   obtain ⟨k, k0, k1, k2⟩ : ∃ k, 0 < k ∧ k ≤ 1 ∧ k ≤ ‖p‖ / 2 := ⟨_, by positivity, min_le_left 1 (‖p‖ / 2), min_le_right _ _⟩
   obtain ⟨C, c, a⟩ := abs_blur_exp_smul_le h hR
   obtain ⟨C', c', a'⟩ := abs_blur_exp_smul_le h (inv_pos.2 k0)
@@ -166,7 +164,6 @@ theorem loss_le (x : ℝ) : |loss x| ≤ 20400 * |x| ∧ ‖fderiv ℝ loss x‖
   have d2 : HasDerivAt (deriv loss) (992 * π * (x ^ 30 * exp (-π * x ^ 32)) - 1024 * π ^ 2 * (x ^ 62 * exp (-π * x ^ 32))) x := by
     rw [funext fun x => (d1 x).deriv]; exact (((hasDerivAt_pow 31 x).mul (d0 x)).const_mul _).congr_deriv (by push_cast; ring)
   have b0 (x : ℝ) {k : ℕ} (l : k ≤ 64) : |x ^ k * exp (-π * x ^ 32)| ≤ 1 := by
-    have z : 0 ≤ x ^ 32 := by positivity
     rw [abs_mul, abs_exp, neg_mul, exp_neg, mul_inv_le_iff₀ (exp_pos _), one_mul, abs_pow]
     obtain h | h := le_total |x| 1
     · exact (pow_le_one₀ (abs_nonneg _) h).trans (one_le_exp (by positivity))

@@ -63,7 +63,6 @@ theorem val_summand_le {D : P → Type} [∀ p, Fintype (D p)] {U : (∀ p, D p)
   · have : kr (unitOn (A := Fin 0) univ) U = 0 := funext fun z => (z (Classical.arbitrary P)).1.elim0
     rw [this, F.zero]
     have := Real.log_nonneg hΛ
-    have := Real.log_nonneg one_le_two
     have := sum_nonneg fun j (_ : j ∈ univ) => hm j
     positivity
   have hlog : Real.log N ≤ Real.log 2 + (L * Real.log Λ - (∑ j, b j * m j) / G) := by

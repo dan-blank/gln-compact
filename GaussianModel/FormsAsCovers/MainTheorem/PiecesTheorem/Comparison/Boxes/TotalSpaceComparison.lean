@@ -9,8 +9,7 @@ noncomputable section
 open GaussianFoundations GaussianFoundations.Places Lin.Sub Grand FormsAsCovers.Powers FormsAsCovers.Graph.Base in
 theorem FormsAsCovers.Near.Diagonal.scale_mul_log (L : Lin) [World L] [Arith L] : scale L * Real.log 2 = 1 := by
   obtain ⟨E, h⟩ := hasDivisor (L := L) one_pos
-  have s := scale_pos (L := L); have l := Real.log_pos one_lt_two
-  have tilt {Λ} (p : 0 ≤ Λ) := (FormsAsCovers.Powers.Cover.isRay_two L).tilt (scale L) p
+  have s := scale_pos (L := L); have tilt {Λ} (p : 0 ≤ Λ) := (FormsAsCovers.Powers.Cover.isRay_two L).tilt (scale L) p
   simp only [FormsAsCovers.Powers.Cover.two, InvertibleMatrixClass.tilt_matrixClass, abs_of_pos s] at tilt
   rw [one_mul, one_smul] at h
   generalize numPow (matrices L) 2 (scale L) = a at h tilt

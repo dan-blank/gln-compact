@@ -120,7 +120,6 @@ theorem blockDiagonalSmoothOverBlocks_of_le (h : b + 2 * D.b ≤ n) : BlockDiago
     have : IsLocalHom (gL O D n b) := (Ser.isLocalHom_iff _).2 fun a => by rw [gL_X h]; exact Rep.block_mem D univLocal_coord_mem_maximalIdeal h a
     exact (IsUnit.of_map (gL O D n b) x (IsUnit.of_map mk _ ha)).map mkA⟩
   have hS : Shape b Zt P ((ρ₁ : Ext.SquareZeroExtensionRing (1 : 𝕃 O D.K n ⧸ 𝔭) hl →+* (𝕃 O D.K n ⧸ K)).comp c₁) Bk := by
-    have X (a) : (uB O D).co a = Ser.X O a := by rw [uB, Rep.blk_co_of]
     have eB : (uB O D).map (gL O D n b) = (uL O D.K n).block D b := Blk.map_hom (Rep.block_mem D univLocal_coord_mem_maximalIdeal h)
     have z {r : 𝕃 O D.K n} (hr : r ∈ K) : mk r = 0 := Ideal.Quotient.eq_zero_iff_mem.2 hr
     refine ⟨?_, fun v g i => ?_, fun v g i k => ?_, fun v g i k ne o => ?_, fun v g i o => ?_, fun v g j hg o => ?_, fun j hj => ?_⟩

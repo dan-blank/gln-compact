@@ -481,7 +481,6 @@ theorem carry_iff (m N' e t y : ℕ) (hN : m + 1 = e * N') (hN' : 0 < N') (a : Z
       Nat.mul_mod_mul_left]
   rw [h1]
   unfold qd
-  have hx := ZMod.val_lt ((t : ZMod (m + 1)) * a)
   set x := ((t : ZMod (m + 1)) * a).val
   have hd := Nat.div_add_mod x N'
   have hmod := Nat.mod_lt x hN'
@@ -525,7 +524,6 @@ theorem carryFormula_holds : CarryFormula := by
     rw [ZMod.natCast_eq_zero_iff, hN] at h5
     have h6 := Nat.le_of_dvd (by have := he.pos; omega) h5
     have h7 : e * 2 ≤ e * N' := Nat.mul_le_mul_left e (by omega)
-    have := he.pos
     omega
   unfold DeRhamReciprocity.MonodromyResidualImage.TwistingGaloisCharacter.phi UnitWeightedCarryCount
   rw [← Finset.sum_add_distrib]

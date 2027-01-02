@@ -782,22 +782,15 @@ theorem caseOne (hI : AnnulusIndexTheory p F) (hO : PhiModuleDegreeTheorem p F) 
   rcases lt_or_eq_of_le hν with hlt | rfl
   · have hg : 0 ≤ A.phiModuleDegree 𝒞 := by
       by_contra hneg
-      have h1 : A.phiModuleDegree 𝒞 ≤ -1 := by omega
-      have h2 : (ν : ℤ) < k := by exact_mod_cast hlt
-      have h3 : (0 : ℤ) < k := by exact_mod_cast hk
       nlinarith
     obtain ⟨y, hy0, hy⟩ := hU ν (by omega) A 𝒞 (by omega) h𝒞 hg
     obtain ⟨W, hW0, hW⟩ := homoOfSect hy hy0
     obtain ⟨z, hz0, hz⟩ := sectOfHomo (homoComp hW hJ) (mulNe hJJ hδ hW0)
     exact exists_section_of_sub_section hs hz hz0
   · have hd := hOA.dle ν 𝒞 𝒦 J h𝒞 h𝒦 hJ (detNe hJJ hδ)
-    have hν1 : (0 : ℤ) < ν := by exact_mod_cast hk
     have hg : A.phiModuleDegree 𝒞 = -1 := by
-      have h1 := hd.1
-      rw [hdeg] at h1
       have h2 : -1 ≤ A.phiModuleDegree 𝒞 := by
         by_contra hneg
-        have h3 : A.phiModuleDegree 𝒞 ≤ -2 := by omega
         nlinarith
       omega
     have hJu : IsUnit J.det := hd.2 (by rw [hg, hdeg])

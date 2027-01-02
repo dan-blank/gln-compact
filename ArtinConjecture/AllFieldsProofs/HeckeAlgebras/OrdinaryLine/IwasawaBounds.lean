@@ -197,10 +197,7 @@ theorem iwasawa_decomposition_bounds {G r H : ℕ} (hG : 1 ≤ G) (hH : G * N + 
     have h2 := hf0 b
     have h3 := hfN a
     simp only [Pi.add_apply, ap]
-    have : ((H * (a : ℕ) + H : ℕ) : ℤ) ≤ ((H * (b : ℕ) : ℕ) : ℤ) := by exact_mod_cast h1
-    push_cast at this h3
-    have : ((G * N + r : ℕ) : ℤ) ≤ H := by exact_mod_cast hH
-    push_cast at this
+    push_cast at h3
     omega
   have hj : (tμ N w (ap H))⁻¹ * u * tμ N w (ap H) ∈ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w N r := by
     have h' := norm_tμ_conj (v := w) (-ap H) u
@@ -224,11 +221,9 @@ theorem iwasawa_decomposition_bounds {G r H : ℕ} (hG : 1 ≤ G) (hH : G * N + 
         refine zpow_le_zpow_right₀ (one_lt_residueCard₇ w).le ?_
         have h3 : H * (a : ℕ) + H ≤ H * (b : ℕ) :=
           (Nat.mul_succ H a).symm.le.trans (Nat.mul_le_mul_left H hab)
-        have : ((H * (a : ℕ) + H : ℕ) : ℤ) ≤ ((H * (b : ℕ) : ℕ) : ℤ) := by exact_mod_cast h3
         have h5 := hfN a
-        have h6 : ((G * N + r : ℕ) : ℤ) ≤ H := by exact_mod_cast hH
         simp only [Pi.neg_apply, ap]
-        push_cast at this h5 h6
+        push_cast at h5
         omega
   have hmin : ∀ i (hi : i ≤ N),
       ‖((k0.val * (tμ N w (ap G)).val * k.val).submatrix (Fin.castLE hi) (Fin.castLE hi)).det‖ =

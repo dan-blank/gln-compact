@@ -26,7 +26,6 @@ theorem ind (K B0 : ℝ) (hK : 0 ≤ K) (hB0 : 1 ≤ B0)
       have a1 : (2 : ℝ) ^ n ≤ 2 ^ (n + 1) := pow_le_pow_right₀ (by norm_num) (Nat.le_succ n)
       have a3 : K * (1 + ‖z‖ + n) ^ 2 ≤ K * (1 + ‖z‖ + ((n + 1 : ℕ) : ℝ)) ^ 2 := by
         apply mul_le_mul_of_nonneg_left _ hK; push_cast; nlinarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
-      have hB : 0 ≤ B0 := by linarith
       calc _ ≤ 2 ^ (n + 1) * B0 * Real.exp (K * (1 + ‖z‖ + n) ^ 2) := by gcongr
         _ ≤ _ := mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr a3) (by positivity)
     by_cases h1 : z.re ≤ n + 1 / 2
@@ -55,7 +54,6 @@ theorem ind (K B0 : ℝ) (hK : 0 ≤ K) (hB0 : 1 ≤ B0)
         _ ≤ 2 * (2 ^ n * B0 * Real.exp (K * (1 + ‖z‖ + ((n + 1 : ℕ) : ℝ)) ^ 2)) := by
           have a3 : K * (1 + ‖z - 1‖ + n) ^ 2 ≤ K * (1 + ‖z‖ + ((n + 1 : ℕ) : ℝ)) ^ 2 := by
             apply mul_le_mul_of_nonneg_left _ hK; push_cast; nlinarith [norm_nonneg (z - 1), (Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
-          have hB : 0 ≤ B0 := by linarith
           exact mul_le_mul_of_nonneg_left
             (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr a3) (by positivity)) (by norm_num)
         _ = _ := by ring

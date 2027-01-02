@@ -129,7 +129,6 @@ theorem diag_of {p : ℕ} [Fact p.Prime] {O E' : Type} [CommRing O] [Field E'] [
 
 theorem torusExponent_strictAnti {V : Type} {m : ℕ} (v : V × Bool) : StrictAnti (exG (.inl () : IxG V m) v) := by
   intro i j hij
-  have : i.val < j.val := hij
   simp only [exG]
   split_ifs <;> omega
 

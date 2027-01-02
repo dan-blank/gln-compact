@@ -114,8 +114,7 @@ theorem exists_quadratic (ne : s ≠ ℓ) : ∃ ρ : Qbar, ρ ≠ 0 ∧ (∀ σ 
     refine ⟨A.adm.mul (adm _), ?_⟩
     rw [num_mul A.adm (adm _)]
     refine (r_mul o (r_num (e := 12) o A fun z m => ?_) p (by norm_num)).trans (by simp)
-    have p : 0 ≤ (spot s).1 z := spot_nonneg s z; have p' : 0 ≤ (spot none).1 z := spot_nonneg _ z
-    have l : (spot none).1 z ≤ (spot s).1 z := by rw [spot_apply m]; split <;> simp [p]
+    have p : 0 ≤ (spot s).1 z := spot_nonneg s z; have l : (spot none).1 z ≤ (spot s).1 z := by rw [spot_apply m]; split <;> simp [p]
     change _ * (spot s).1 z + _ * (spot none).1 z + _ * (matrices.size _).1 z + _ * (matrices.size _).1 z ≤ _
     grw [l, (size z m).1, (size z m).2.1, Real.log_le_sub_one_of_pos two_pos]; push_cast; nlinarith
   rw [sum] at p q n'; rw [inv_div] at p

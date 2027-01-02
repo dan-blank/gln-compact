@@ -65,7 +65,6 @@ theorem Sieg.exists_reg {Ω : Mat ℂ g} (h : Sieg Ω) : ∃ H, 1 ≤ H ∧ Reg 
     refine ⟨max 1 (g / m), le_max_left _ _, fun v => ?_⟩
     by_cases hv : v = 0
     · subst hv; simp
-    have hn : 0 < ‖v‖ := norm_pos_iff.mpr hv
     have h1 : m ≤ (‖v‖⁻¹ • v) ⬝ᵥ A *ᵥ (‖v‖⁻¹ • v) := isMinOn_iff.mp hmin _ (hmemS v hv)
     rw [hhom, inv_pow] at h1
     have hq : m * ‖v‖ ^ 2 ≤ v ⬝ᵥ A *ᵥ v := by
@@ -262,10 +261,8 @@ theorem norm_thetaSeries_period_le (hg : 0 < g) : ∃ (A : ℝ) (a : ℕ), 1 ≤
   have h2 := sq_le_sq_mul_pow_six hC hX0 h6
   have h3 : C * nm s ^ 2 ≤ C ^ 3 * nm s ^ 6 := by
     have := mul_le_mul_of_nonneg_left h2 (by linarith : (0 : ℝ) ≤ C)
-    have e : C * (C ^ 2 * nm s ^ 6) = C ^ 3 * nm s ^ 6 := by ring
     linarith
   have hH : C * nm s ^ 2 + 1 ≤ (C ^ 3 + C ^ 2) * nm s ^ 6 := by
-    have e : (C ^ 3 + C ^ 2) * nm s ^ 6 = C ^ 3 * nm s ^ 6 + C ^ 2 * nm s ^ 6 := by ring
     linarith
   have hreg := reg_mono_of_le hH0 (by linarith : C * nm s ^ 2 ≤ C * nm s ^ 2 + 1) hR
   have hb2 := hv (C * nm s ^ 2 + 1) (per (cx s)) x (by linarith) hreg

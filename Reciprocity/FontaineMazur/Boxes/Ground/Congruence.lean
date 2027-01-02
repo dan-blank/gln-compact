@@ -143,7 +143,6 @@ theorem eventually_abs_sum_window_sub_le {a : ℕ → ℝ} {δ : ℝ} (h : HasDe
   obtain ⟨B, -, lower⟩ := h.le_sum
   obtain ⟨n, hn⟩ := exists_nat_ge (max A B)
   filter_upwards [Filter.eventually_ge_atTop ((n + 1) * 20)] with C hC L w X two large hw
-  have pos : 0 < L := by linarith
   have hX : 0 < X := large.trans_lt' (by positivity)
   have le : X ≤ exp w * X := le_mul_of_one_le_left hX.le (one_le_exp hw)
   have small {D} (hD : D ≤ max A B) : D * X ^ (-(1 / 20) : ℝ) ≤ L⁻¹ := by

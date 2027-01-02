@@ -189,7 +189,6 @@ theorem card_sq {F : Type} [Field F] [Finite F] (σ : F →+* F) (hσ : ∀ x, �
     ∃ q : ℕ, Nat.card F = q ^ 2 := by
   let F₀ := {x : F // σ x = x}
   have d0 : σ a - a ≠ 0 := sub_ne_zero.2 ha
-  have d1 : a - σ a ≠ 0 := sub_ne_zero.2 ha.symm
   let f : F₀ × F₀ → F := fun p => p.1.1 + p.2.1 * a
   have bij : Function.Bijective f := by
     constructor

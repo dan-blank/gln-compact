@@ -144,8 +144,6 @@ theorem solution
   obtain ⟨epow⟩ := hpow
   have : IsProper f := hA.proper
   have : IsIntegral A := hA.isIntegral_of_field
-  have hk1 : Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (Spec (CommRingCat.of k)) := specMap_algebraMap_self
-  let pt1 : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of k) := 𝟙 _
   let ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f := L.one (𝟙 _)
 
   let W : Scheme.{0} := pullback f (𝟙 (Spec (CommRingCat.of k)))

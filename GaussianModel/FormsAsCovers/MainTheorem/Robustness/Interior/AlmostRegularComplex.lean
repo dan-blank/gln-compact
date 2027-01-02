@@ -18,7 +18,7 @@ theorem rank_near {C : Type*} [Category C] [Abelian C] [SemiLength C] {U V W : C
   have s := rank_frobenius f (𝟙 _) g
   rw [Category.id_comp, Category.comp_id, rank_of_mono (𝟙 _)] at s
   simp only [abs_le, isoError_eq]
-  have := rank_comp_le_left f g; have := rank_comp_le_right f g; have := rank_le_src f; have := rank_le_tgt f; have := rank_le_src g; have := rank_le_tgt g
+  have := rank_comp_le_left f g; have := rank_comp_le_right f g; have := rank_le_src f; have := rank_le_tgt g
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
 
 variable {P : Type} [Divisors P] {d : ℕ} {X : Summit.Model P d}

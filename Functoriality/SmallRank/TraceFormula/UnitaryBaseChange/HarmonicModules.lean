@@ -686,7 +686,6 @@ theorem trans {a : G → ℂ} (ha : Integrable a g.μG) (hc : Continuous a) (hs 
         hy (Set.mem_mul.2 ⟨x, hxW, x⁻¹ * y, h, mul_inv_cancel_left x y⟩)
       simp [a1, a2]
   · rw [integral_indicator_const _ hC.isClosed.measurableSet, smul_eq_mul]
-    have h0 := measureReal_nonneg (μ := g.μG) (s := C)
     have : g.μG.real C * δ ≤ ε := by
       rw [mul_div_assoc', div_le_iff₀ (by positivity)]; nlinarith
     calc g.μG.real C * (δ * ‖v‖) = (g.μG.real C * δ) * ‖v‖ := by ring

@@ -63,7 +63,6 @@ end setting
 theorem componentMapOfInputsAt_thm [CompleteSpace CC] (S : gaussFieldSetting p CC) : ComponentMapOfInputsAt S := by
   classical
   intro hI hD hE ε r κ h
-  have hp := (Fact.out : p.Prime)
   obtain ⟨s, hs⟩ := (kummerDualGeneratorsOfIndexBoundAt_thm S).2 ε r κ h (hI ε r κ h).1 (hI ε r κ h).2
   have hs' : isKummerDualGenerators S κ (Nat.log p S.F.natDegree) s := hs
   have hr : isGaussVariableRootSystem S r := fun i => (h.2 i).1
@@ -72,7 +71,6 @@ theorem componentMapOfInputsAt_thm [CompleteSpace CC] (S : gaussFieldSetting p C
   set Tk : ℕ → Subfield CC := fun k =>
     (Subfield.closure ((S.FF : Set CC) ∪ Set.range (fun i => r i (m0 + k)))).topologicalClosure
     with hTk
-  have hDT : ∀ k, D k = (Tk k : Set CC) := fun k => rfl
   have hDmono : ∀ k k', k ≤ k' → D k ⊆ D k' := by
     intro k k' hkk'
     induction k', hkk' using Nat.le_induction with

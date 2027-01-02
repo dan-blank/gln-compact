@@ -35,7 +35,6 @@ theorem q_ratio (hC0 : C0) {p h : ℕ} (hp : p.Prime) (hU : IsUniversalDomain p 
   have e1 := hD' hQ Y' (Y - Y') A1
   have e2 := hD' hQ A2 (Y - Y') A1
   have r1 : Y' + (Y - Y') = Y := by abel
-  have r2 : Y' + (Y - Y') + A1 = Y + A1 := by abel
   rw [r1] at e1
   have z1 : T.ϑ (Y + A1) ≠ 0 := h1 Y (by simp)
   have z2 : T.ϑ (Y' + A1) ≠ 0 := h1 Y' (by simp)

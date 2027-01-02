@@ -17,7 +17,6 @@ def lastColumnsSplit (n r : ℕ) (h : 2 * r < n) : QL.UpperTriangularTailIndex n
     | .inr q => ⟨(⟨n - 2 * r + q.1.1.val, by omega⟩, ⟨n - 2 * r + q.1.2.val, by omega⟩),
         Fin.mk_lt_mk.2 (by have := Fin.lt_def.1 q.2; omega), by (try simp only); omega⟩
   left_inv p := by
-    have h2 := p.2.2
     by_cases hp : p.1.1.val < n - 2 * r
     · simp only [hp, ↓reduceDIte]; apply Subtype.ext; apply Prod.ext <;> apply Fin.ext <;> simp <;> omega
     · simp only [hp, ↓reduceDIte]; apply Subtype.ext; apply Prod.ext <;> apply Fin.ext <;> simp <;> omega
@@ -41,9 +40,6 @@ def outerIndexSplit (n r : ℕ) (h : 2 * r < n) : QL.OffBlockIndex n r ≃ (Fin 
     | .inr q => ⟨(⟨r + q.1.val, by omega⟩, ⟨n - r + q.2.val, by omega⟩), Fin.mk_lt_mk.2 (by omega),
         by (try simp only); omega, by (try simp only); omega, by (try simp only); omega⟩
   left_inv q := by
-    have h1 := Fin.lt_def.1 q.2.1
-    have h2 := q.2.2.1
-    have h3 := q.2.2.2.1
     have h4 := q.2.2.2.2
     by_cases hi : q.1.1.val < r
     · by_cases hj : q.1.2.val = r
@@ -59,12 +55,11 @@ def outerIndexSplit (n r : ℕ) (h : 2 * r < n) : QL.OffBlockIndex n r ≃ (Fin 
       simp only [this, ↓reduceDIte]; congr 1; apply Prod.ext <;> apply Fin.ext <;> simp
 
 def middleIndexEquiv (n r : ℕ) : QL.InertMiddleCoordinates n r ≃ QL.TA n r where
-  toFun q := ⟨(⟨q.1.1.val - r, by have := q.2.2.1; have := q.1.1.isLt; omega⟩, ⟨q.1.2.val - r, by have := q.2.2.2; omega⟩),
-    Fin.mk_lt_mk.2 (by have := Fin.lt_def.1 q.2.1; have := q.2.2.1; omega), by (try simp only); have := q.2.2.2; omega⟩
-  invFun p := ⟨(⟨r + p.1.1.val, by have := p.1.1.isLt; omega⟩, ⟨r + p.1.2.val, by have := p.1.2.isLt; omega⟩),
-    Fin.mk_lt_mk.2 (by have := Fin.lt_def.1 p.2.1; omega), by (try simp only); omega, by (try simp only); have := p.2.2; omega⟩
+  toFun q := ⟨(⟨q.1.1.val - r, by omega⟩, ⟨q.1.2.val - r, by omega⟩),
+    Fin.mk_lt_mk.2 (by omega), by (try simp only); omega⟩
+  invFun p := ⟨(⟨r + p.1.1.val, by omega⟩, ⟨r + p.1.2.val, by omega⟩),
+    Fin.mk_lt_mk.2 (by omega), by (try simp only); omega, by (try simp only); omega⟩
   left_inv q := by
-    have := q.2.2.1
     apply Subtype.ext; apply Prod.ext <;> apply Fin.ext <;> simp <;> omega
   right_inv p := by
     apply Subtype.ext; apply Prod.ext <;> apply Fin.ext <;> simp

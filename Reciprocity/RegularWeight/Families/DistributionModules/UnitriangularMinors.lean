@@ -24,8 +24,6 @@ theorem card_rows {j k : Fin m} (h : j < k) : (insert j (Ioi k)).card = (minorSi
 theorem minor_insert_Ioi_eq_entry {U : Matrix (Fin m) (Fin m) R} (hU : IsUni U) {j k : Fin m} (h : j < k)
     (hc : (insert j (Ioi k)).card = (minorSizeIndex k : ℕ) + 1) :
     lastColumnsMinor (minorSizeIndex k).isLt ⟨insert j (Ioi k), hc⟩ U = U j k := by
-  have hk : (k : ℕ) < m := k.isLt
-  have hjk : (j : ℕ) < k := h
   let g : Fin ((minorSizeIndex k : ℕ) + 1) → Fin m := fun a =>
     if (a : ℕ) = 0 then j else ⟨k + a, by have := a.isLt; simp only [minorSizeIndex] at this; omega⟩
   have g0 : g ⟨0, by omega⟩ = j := by simp only [g]; rfl

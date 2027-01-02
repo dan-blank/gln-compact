@@ -375,8 +375,7 @@ theorem core_of (hN : T.NewtonLemmaIntegral) : T.Core := by
       rw [norm_sub_rev]; exact (hmc i j).trans (norm_prime_pow_le_of_le (by rw [← hP]; omega))
     rw [e3]
     exact norm_add_le_of_le_ultrametric (norm_add_le_of_le_ultrametric b1 b2) (hs.trans (norm_prime_pow_le_of_le (by omega)))
-  · obtain ⟨t0, h0⟩ := hO 1 H.one_mem
-    have hv := FramedDeformation.MixedLiftValidity.one_valid τ D.h D.γ D.γ' (FramedDeformation.DefiniteSystemTruncation.mkT E' k) (X 1) (hX 1)
+  · have hv := FramedDeformation.MixedLiftValidity.one_valid τ D.h D.γ D.γ' (FramedDeformation.DefiniteSystemTruncation.mkT E' k) (X 1) (hX 1)
     obtain ⟨ty, oy, gy⟩ := lift_go hEE' D hN hE' τ hcl hn0 1 H.one_mem _ hv
     have h1 : oy = 1 := FramedDeformation.LiftMultiplicativity.one_eq _ ty _ c gy.2.2.2.2.1 (FramedDeformation.MixedLiftValidity.wordCoordValues_one _) oy
       gy.2.2.2.2.2.2.2.1
@@ -1004,7 +1003,6 @@ theorem adj_fac (hm : 0 < m) (M : Matrix (Fin m) (Fin m) (OE E)) (t : Fin m → 
   have norms_le_uniformBound : ‖(l : Ql l)‖ ^ a ≤ ‖A p0 q0‖ := hP.trans (htr ▸ htrle)
   have hA0 : A p0 q0 ≠ 0 := fun h0 => by
     rw [h0, norm_zero] at norms_le_uniformBound; exact absurd norms_le_uniformBound (not_le.2 (norm_ell_pow_pos a))
-  have hAn : 0 < ‖A p0 q0‖ := norm_pos_iff.2 hA0
   refine ⟨fun p => (Matrix.scalar (Fin m) (t i0) - M).adjugate p q0, fun q => A p0 q / A p0 q0,
     ?_, fun q => ?_, ⟨q0, ?_⟩, ⟨p0, ?_⟩⟩
   · have hx : ∀ p, inc E ((Matrix.scalar (Fin m) (t i0) - M).adjugate p q0) = A p q0 := fun p => by

@@ -13,7 +13,6 @@ theorem low_line {B : Base} (W : TowerWithFamilies B) (π π' : B.Form) (Lg ε :
     (hn2 : ∀ x : ℝ, 1 / Lg ^ 10 ≤ x → nsq (sh (W.dat π') (x : ℂ)) ≤ ε / 4 * Lg) (y : ℝ) :
     1 / Lg ^ 3 * Real.exp (-(ε / 4 * Lg)) ≤ ‖W.DD π π' (((2 / Lg ^ 3 : ℝ) : ℂ) + (y : ℂ) * I)‖ := by
   set u : ℂ := ((2 / Lg ^ 3 : ℝ) : ℂ) + (y : ℂ) * I with hudef
-  have hLpos : 0 < Lg := by linarith
   have hL1 : 1 ≤ Lg := by linarith
   have hure : u.re = 2 / Lg ^ 3 := by
     rw [hudef]

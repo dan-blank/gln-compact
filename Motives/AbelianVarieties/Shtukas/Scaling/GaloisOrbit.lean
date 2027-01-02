@@ -60,7 +60,6 @@ theorem exists_colours (T : K.Staged W Ω A x) {v : AlgebraicPrime} (good : K.Go
   have := sum_congr rfl const
   rw [sum_comm] at this
   simp only [turn, sum_const, card_range, nsmul_eq_mul] at this
-  have := ne.card_pos
   rw [expect_eq_sum_div_card, div_eq_div_iff (by positivity) (by positivity)]
   linarith
 
@@ -85,7 +84,6 @@ theorem exists_pairing [HeightAverageLaws] (sub : A₀ ⊆ A) (f : Fine A T.cost
   have col := exists_colours T (hp.symm ▸ good) n0 hn
   obtain ⟨d0, d1⟩ : 0 < localDegree T.r (.base p) ∧ localDegree T.r (.base p) ≤ 1 := by
     obtain ⟨c, ne, -, e, -⟩ := col 1
-    have := ne.card_pos
     exact e ▸ ⟨by positivity, div_le_one_of_le₀ (mod_cast card_le_univ c) (by positivity)⟩
   obtain ⟨V, h0, near⟩ := k.exists_chain T.S sub f logs out (hp.symm ▸ mem) z f' hp d0 d1
   obtain ⟨V', h0', near'⟩ := k'.exists_chain T.S sub f logs out (hp.symm ▸ mem) z' f' hp d0 d1

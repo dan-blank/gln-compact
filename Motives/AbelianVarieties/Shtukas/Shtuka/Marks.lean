@@ -149,7 +149,6 @@ theorem State.rk_mark (h : φ.State y) (hn : I.Modulus n) (hz : ∀ᶠ i in I.�
     φ.rk (fun i => GalRep.mark W (z i) (y i)) (fun _ => .id _) = φ.rk y fun _ => .id _ := by
   have a := h.mark hn hz
   obtain ⟨r, hr⟩ := Filter.skolem.1 (hz.mono fun i h => markHom_split (R := R) (M := M) h (n i))
-  have m := h.mark_mor (f := r) hn hz h (h.self.of_eq (hr.mono fun i e => AddMonoidHom.ext fun x => (e x).symm))
   apply le_antisymm
   · have z0 := state_zero (φ := φ) (Shtuka.sample_res (R := R) (M := O ⊗[R] M) hn)
     have b := h.oplus z0

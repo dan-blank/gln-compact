@@ -124,7 +124,6 @@ theorem mat_net {n : ℕ} (hC : AdelicGLComponentProperties k n) (hq : 1 < q v) 
     · exact one_mem _
   · have hT : (T.card : ℝ) = ((P.card : ℝ) ^ n) ^ n := by
       simp [T, Fintype.card_piFinset, Finset.prod_const]
-    have hm0' : 0 ≤ ‖m‖ := norm_nonneg _
     calc ((T.image ρ).card : ℝ) * ‖m‖ ^ (n * n) ≤ T.card * ‖m‖ ^ (n * n) :=
           mul_le_mul_of_nonneg_right (Nat.cast_le.2 Finset.card_image_le) (by positivity)
       _ = ((P.card : ℝ) * ‖m‖) ^ (n * n) := by rw [hT, mul_pow, pow_mul, pow_mul]

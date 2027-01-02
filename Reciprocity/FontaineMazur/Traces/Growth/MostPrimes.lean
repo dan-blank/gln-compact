@@ -56,7 +56,6 @@ theorem areRanks (hu : 0 ≤ u) (l : ℕ) :
         (G.chain S (x + l * log q) u i) (G.chain S (x + l * log q) 0 j) where
   nonneg := by linarith [S.s_nonneg]
   anti x i i' j j' _ _ _ _ _ := by
-    have := x.coe_nonneg
     linarith [S.small, Points.rel_mono_left (G.isBox_chain S size x u i) (G.isBox_chain S size x u i')
       (G.isBox_chain S size x 0 j) (G.below_chain S size x u u i i'),
       Points.rel_anti_right (G.isBox_chain S size x u i) (G.isBox_chain S size x 0 j)

@@ -101,7 +101,6 @@ private theorem node_bound {K : Ctx A n} (hN : K.Nums) {len G lu r : ℝ}
   have hzX : K.zX ≤ K.J / (K.Q : ℝ) ^ 60 := by linarith [hN.zs.2.1, hN.zs.2.2.1]
   have e : K.Q * K.lam * (K.J / (K.Q : ℝ) ^ 60) = K.er 59 * K.J := by
     rw [Ctx.Nums.geomScale_eq_div_pow]
-    have := (hN.pow_pos' 59).ne'
     field_simp
   have h₁ : G * lu * r ≤ G * K.zX := by
     have := mul_le_mul_of_nonneg_left hlu hG0
@@ -156,7 +155,6 @@ private theorem ends_bound {K : Ctx A n} (hN : K.Nums)
   have hw' : (1 : ℝ) / (K.Q : ℝ) ^ 60 ≤ 1 / (K.Q : ℝ) ^ 4 / 100 := by
     have := hN.mul_div_le (x := 1) zero_le_one (i := 4) (j := 60) (by norm_num)
     linarith
-  have hq4 := (hN.pow_pos' 4).ne'
   have hl0 := hN.lam_pos.ne'
   have hr₁' : 2 * (2 * K.er 4) / K.lam = 4 * (1 / (K.Q : ℝ) ^ 4) := by
     rw [Ctx.Nums.geomScale_eq_div_pow]
@@ -168,7 +166,6 @@ private theorem ends_bound {K : Ctx A n} (hN : K.Nums)
     ring
   rw [hr₁'] at dA
   rw [hr₂'] at dB
-  have hw0 : (0 : ℝ) ≤ 1 / (K.Q : ℝ) ^ 4 := by positivity
   have hsum : r₁ + r₂ ≤ 30 * (1 / (K.Q : ℝ) ^ 4) := by linarith
   have hQJ : 0 ≤ K.Q * K.lam * (3 * K.J) := by
     have := hN.Q_pos
@@ -177,7 +174,6 @@ private theorem ends_bound {K : Ctx A n} (hN : K.Nums)
   have h₂ := mul_le_mul hG hsum (add_nonneg hr₁ hr₂) hQJ
   have e : K.Q * K.lam * (3 * K.J) * (30 * (1 / (K.Q : ℝ) ^ 4)) = 90 * K.er 3 * K.J := by
     rw [Ctx.Nums.geomScale_eq_div_pow]
-    have := (hN.pow_pos' 3).ne'
     field_simp
     ring
   have hfin : 90 * K.er 3 * K.J + 5 * K.er 5 * K.J ≤ 3 * K.er 2 * K.J := by
@@ -448,7 +444,6 @@ theorem congruenceOf : CongruenceOf := by
       rw [ecast]
       field_simp
     rw [e, abs_le]
-    have hb : (b - g) * K.sig = b * K.sig - g * K.sig := by ring
     have h4 := hN.one_le_geomScale (i := 4) (by norm_num)
     constructor <;> linarith [hdev.1, hdev.2, hw₁.1, hw₁.2, hw₂.1, hw₂.2, hce.2.1]
   have ts₁ := trackStep a hN shape K.k 2 z s 0 (C.fib 0) c (V.lev s 0 b) (2 * K.er 4) hkpos hwok

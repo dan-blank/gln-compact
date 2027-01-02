@@ -185,7 +185,6 @@ theorem ReindexUntwist.reTw : ReindexTwistNonvanishing.ReTw := by
     fun b => Subtype.ext ((hφ' _).trans (by rw [h4, α.apply_symm_apply]))
   obtain ⟨hd, hv⟩ := DiagonalOccurrence.diag_of locIw_holds ptsId_holds hO LA N _ rfl _ _ 𝔞 hp (tA (.inl ())) (fun _ k => (N : ℤ) - 1 - k.val)
     ((h4 _).trans (s_eq I.pv α htor _ hs _ _ (fwd_t0 I.pv)).symm) fun v i j h => by
-      have : i.val < j.val := h
       dsimp only; omega
   obtain ⟨ζ, h, u₀, k1, k2, k3, k4⟩ := core 𝒳 fd hO hI P PA φ χ 𝔞 M₀ a (.inl ()) u ζ₀ ls D ((hFin D).1 hF) rfl hK hIw
     (fun b => (h4 b).symm ▸ hsT b) hφ (fun δ h => hχ δ (hK ▸ h)) (by rw [e4]; exact hls) hla (hχ0 a) hd hv hM hcon hu hn

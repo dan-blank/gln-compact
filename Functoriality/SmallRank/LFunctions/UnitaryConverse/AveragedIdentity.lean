@@ -31,8 +31,6 @@ theorem sum_snd (X : Type) [Fintype X] {ι : Type} {μ : ι → ℝ} (hμ : Summ
     Summable fun p : X × ι => μ p.2 := by
   simpa using (Summable.of_finite (f := fun _ : X => (1 : ℝ))).mul_of_nonneg hμ (fun _ => zero_le_one) h0
 theorem EE_pos_of_one_le {e ς b0 b3 C3 Λ : ℝ} {N T : ℕ} (hΛ : 1 ≤ Λ) (hN : N ≠ 0) (hT : 1 ≤ T) : 0 < MonomialBoundFactor e ς b0 b3 C3 Λ N T := by
-  have : 0 < T := hT
-  have : 0 < N := Nat.pos_of_ne_zero hN
   unfold MonomialBoundFactor; positivity
 def averagingPhase (S : Finset (Pl K)) (χ : AddChar (AdeleRingProduct K) ℂ) (r : Fin n → K) (T : ℕ) {N : ℕ} (k : ResidueVectorReps K n N) : ℂ :=
   chA S χ ((fun i => -(2 * (r i / T))) ⬝ᵥ fun i => (cX k i : K))
@@ -311,7 +309,6 @@ theorem Hy.l56 (hσ : 4 * bb (ee K n) b0 b3 C3 + C3 + 2 ≤ σ) (g) : ∃ C : �
   have Λ0 : 0 ≤ Λ := le_max_of_le_right (nA_vector_nonneg _)
   set b := bb (ee K n) b0 b3 C3 with hb
   set Q := Λ ^ (ee K n * (σ + C3) + (σ + C3) + b3) * ((𝒟.lev * e : ℝ) * l ^ 2) ^ b with hQ
-  have Q0 : 0 ≤ Q := by positivity
   refine ⟨max (∑' a, μ a) (CA * Q + CB * Q * ∑' γ : 𝒟.Rp, ht γ.1 ^ (-C1)), fun u hu => ?_, fun u hu => ?_⟩
   · rw [H.c_eq]
     refine (tsum_of_norm_bounded (h1.hasSum.mul_left _) (h2 g u hu hg hΛ)).trans ?_
@@ -397,7 +394,6 @@ theorem Hy.cdata {N : ℕ} (hl : 𝒟.lev ∣ N) (hN : N ≠ 0) {z : K} (q : �
   · exact ⟨m, 0, m1, m2, fun j => by simp, fun x hx hk => (h ⟨x, hx, hk⟩).elim⟩
   obtain ⟨x, hx, hk⟩ := h
   obtain ⟨Cv, C', -, -, hF⟩ := 𝒟.fB.bd
-  have z0 : z ≠ 0 := right_ne_zero_of_mul (hz ▸ Nat.cast_ne_zero.2 hN)
   refine ⟨m, _, m1, m2, fun j => mem_sIntegers_iff.2 fun v hv => ?_, fun _ _ _ => rfl⟩
   obtain ⟨y, y1, y2⟩ := ((hF N hl hN γ x hx hk).1 ⟨v, hv⟩).1
   have a := cell_f v y y1 y2 m (B := 1) (fun p => by
@@ -430,7 +426,6 @@ theorem Hy.cells (CS : ℝ) (i₀ : ℕ) : ∃ C, Cells S n 𝒟.χ (SemilocalUn
   set b := bb (ee K n) b0 b3 C3 with hb
   set Q := ((𝒟.lev * e : ℝ) * l ^ 2) ^ b with hQ
   set M := ee K n * (σ + C3) + (σ + C3) + b3 with hM
-  have Q0 : 0 ≤ Q := by positivity
   have ς0 := add_nonneg H.hσ H.h3
   have c1 : 0 ≤ CA * Q := by positivity
   have c2 : 0 ≤ CB * Q * ∑' γ : 𝒟.Rp, ht γ.1 ^ (-C1) := by positivity
@@ -879,7 +874,6 @@ theorem B_bd (hn : 1 ≤ n) {b0 C C' : ℝ} {D : ℕ}
   have hP0 : 0 ≤ ∏ w : Ov v, SymplecticTransfer.δnh w.1 (μ w) * SymplecticTransfer.qv w.1 ^ (b0 * ∑ i, |(μ w i : ℝ)|) :=
     Finset.prod_nonneg fun w _ => mul_nonneg (Finset.prod_nonneg fun _ _ => Real.rpow_nonneg (SymplecticTransfer.residueCard_pos₃ _).le _)
       (Real.rpow_nonneg (SymplecticTransfer.residueCard_pos₃ _).le _)
-  have hM0 : 0 ≤ M := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _
   rw [← Real.rpow_mul q0.le]
   calc C * _ * (1 + M) ^ D = (C * (1 + M) ^ D) * (∏ w : Ov v, SymplecticTransfer.δnh w.1 (μ w) * SymplecticTransfer.qv w.1 ^ (b0 * ∑ i, |(μ w i : ℝ)|)) := by ring
     _ ≤ (|C| * (1 + M) ^ D) * UnitaryLift.residueCardAbove v ^ ((((n : ℝ) - 1) / 2 + b0) * M) :=

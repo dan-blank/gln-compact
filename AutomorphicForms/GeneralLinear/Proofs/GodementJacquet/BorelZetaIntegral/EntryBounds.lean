@@ -11,14 +11,6 @@ section
 variable {K : Type} [NormedField K]
 
 theorem bn_sz_mul_mul_left {n : ℕ} (g x : GL (Fin n) K) (C : ℝ) (hC : 0 ≤ C) (hx : HasEntriesBoundedBy C x) : HasEntriesBoundedBy (GodementJacquet.sz g * C) (g * x) := by
-  have hs : ∀ a b, ‖g.val a b‖ ≤ GodementJacquet.sz g ∧ ‖g.inv a b‖ ≤ GodementJacquet.sz g := by
-    intro a b
-    have h1 : ‖g.val a b‖ + ‖g.inv a b‖ ≤ ∑ a, ∑ b, (‖g.val a b‖ + ‖g.inv a b‖) := by
-      have := Finset.single_le_sum (f := fun b => ‖g.val a b‖ + ‖g.inv a b‖) (fun _ _ => by positivity) (Finset.mem_univ b)
-      exact this.trans (Finset.single_le_sum (f := fun a => ∑ b, (‖g.val a b‖ + ‖g.inv a b‖))
-        (fun _ _ => Finset.sum_nonneg fun _ _ => by positivity) (Finset.mem_univ a))
-    unfold GodementJacquet.sz
-    constructor <;> linarith [norm_nonneg (g.val a b), norm_nonneg (g.inv a b)]
   have hrow : ∀ a, ∑ d, ‖g.val a d‖ ≤ GodementJacquet.sz g := fun a => by
     unfold GodementJacquet.sz
     have h1 : ∑ d, ‖g.val a d‖ ≤ ∑ d, (‖g.val a d‖ + ‖g.inv a d‖) := Finset.sum_le_sum fun d _ => by simp

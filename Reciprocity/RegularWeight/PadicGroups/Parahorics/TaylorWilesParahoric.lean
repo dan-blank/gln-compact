@@ -146,7 +146,6 @@ theorem mulQ {g h : GL (Fin (m + m)) (Fv F w)} (hg : InParQ w m M g) (hh : InPar
     rw [key, Units.val_mul]; rfl
 theorem inParahoric_inv {g : GL (Fin (m + m)) (Fv F w)} (hg : InParQ w m M g) : InParQ w m M g⁻¹ := by
   obtain ⟨gK, gL, A, hA, eA⟩ := hg
-  have gi := (valuation_entries_le_one_of_mem_integralGL gK).1
   have gi' := (valuation_entries_le_one_of_mem_integralGL gK).2
   have hAi := (valuation_entries_le_one_of_mem_integralGL (iwahoriPowerSubgroup_le₃ M hA)).2
   have hZ : (g⁻¹).val * g.val = 1 := by rw [← Units.val_mul, inv_mul_cancel, Units.val_one]

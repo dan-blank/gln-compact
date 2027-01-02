@@ -270,7 +270,6 @@ theorem inclusion_of_moving (h : S.GeneratorAndPrimePowerElement) : S.CentresMov
                 _ ≤ G ^ 4 := Nat.pow_le_pow_right hG1 (by norm_num)
             omega
           exact Nat.mul_le_mul_right _ this
-        have hpp : (0 : ℝ) < (p : ℝ) ^ L := hpL
         have key : ((p : ℝ) ^ L)⁻¹ ^ s * ‖io (Q.coeff β)‖ ≤ ((p : ℝ)⁻¹) ^ (c₁ * (r + 1)) := by
           refine (mul_le_mul_of_nonneg_left hq (by positivity)).trans ?_
           rw [mul_max_of_nonneg _ _ (by positivity)]

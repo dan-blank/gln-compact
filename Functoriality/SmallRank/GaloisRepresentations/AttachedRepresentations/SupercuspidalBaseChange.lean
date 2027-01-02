@@ -328,7 +328,6 @@ theorem range_weight_supercuspidal_of_baseChange (hUp : K.Up) (hLS : BaseChangeA
     (conjSelfDual₂ : IsUnitaryConjSelfDual a) : Rg a ∧ (π'.Wt 0 → a.Wt 0) ∧ ∀ P, IsSupercuspidalAt₂ π' P → IsSupercuspidalAt₂ a P := by
   have tw : FieldTower₃ K K' := Relation.ReflTransGen.single ⟨d, st⟩
   have U := hUp n K K' a π' st.1 tw ua rg'.conjSelfDual₂.1 bc
-  have hn : 0 < n := lt_trans zero_lt_one rg'.one
   refine ⟨⟨rg'.odd, rg'.one, st.1, conjSelfDual₂, ?_, ?_⟩, fun w0 => (PolarisedDeformation.kb.weight_zero_iff_arith_progression_one a).2 ((U.2.2.2.2.2.1 1).2
     ((PolarisedDeformation.kb.weight_zero_iff_arith_progression_one π').1 w0)), fun P => (U.2.2.2.2.2.2 P).2.2.2.2.2.1⟩
   · obtain ⟨wt', hw'⟩ := rg'.ra
@@ -587,7 +586,6 @@ lemma charpoly_conj_eq_of_polarised {K : Fld} {T : Rep n (Ql l)} (hT : IsHom (Ga
   refine charpoly_eq_of_trace_pow_eq₂ ι.toRingHom fun k => ?_
   have hk : g ^ k ∈ Gal K := pow_mem hg k
   have p1 := pol c₀ m0 n0 _ hk
-  have ne : eps l (g ^ k) ^ (2 * e) ≠ 0 := pow_ne_zero _ (AutomorphicRepresentationsGL.eps_ne _)
   have e1 : (T (c₀ * g * c₀⁻¹)).val ^ k = (T (c₀ * g ^ k * c₀⁻¹)).val := by
     rw [← Units.val_pow_eq_pow_val, ← hT.pow ((hsk g).1 hg), conj_pow]
   have e2 : (T g⁻¹).val ^ k = (T (g ^ k)⁻¹).val := by

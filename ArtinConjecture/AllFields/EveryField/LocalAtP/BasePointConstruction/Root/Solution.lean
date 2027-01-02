@@ -89,7 +89,7 @@ theorem root_sol (s : Seeds D) (l : D.IsLevel A.set s.S)
       · rcases hv with hv | hv | hv
         · exact s.triv _ (.inl hv) _ hg
         · exact s.triv _ (.inr hv) _ hg
-        · have := i.2; omega
+        · omega
     simp only [rootChi, z, chr_zero O (constantCoeff_fv_rootSolution (O := O) D a n (RootBound₂ O s h a n) i), map_one]
 
 end ArtinAllFieldsProofs.GrowthAtP

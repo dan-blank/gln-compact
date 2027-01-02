@@ -81,8 +81,7 @@ theorem tinv_wl_eq_wl : transposeInverse₃ (wl n : GL (Fin n) R) = wl n := by
   ext a b
   by_cases h : Fin.rev a = b
   · subst h; simp [transposeInverse₃, wl]
-  · have h' : b ≠ Fin.rev a := fun e => h e.symm
-    simp [transposeInverse₃, wl, one_apply, h]
+  · simp [transposeInverse₃, wl, one_apply, h]
 
 theorem longWeylElement_mul_self : (wl n : GL (Fin n) R) * wl n = 1 := by
   ext a b

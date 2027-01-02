@@ -33,7 +33,6 @@ theorem mul_unip_single (X : Matrix (Fin n) (Fin n) x.K) (p : UnipotentIndex n) 
     rw [unip_single]
     by_cases h1 : l = b
     · subst h1
-      have : ¬ (l = p.1.1 ∧ l = p.1.2) := fun h => hp (h.1.symm.trans h.2)
       by_cases h2 : l = p.1.1
       · simp [h2, hp]
       · simp [h2]
@@ -54,8 +53,7 @@ theorem unip_single_mul (X : Matrix (Fin n) (Fin n) x.K) (p : UnipotentIndex n) 
     by_cases h1 : r = l
     · subst h1
       by_cases h2 : r = p.1.2
-      · have : r ≠ p.1.1 := fun h => hp (h.symm.trans h2)
-        simp [h2, hp, hp.symm]
+      · simp [h2, hp, hp.symm]
       · simp [h2]
     · by_cases h2 : l = p.1.2
       · by_cases h3 : r = p.1.1 <;> simp [h1, h2, h3, hp, hp.symm]
@@ -93,7 +91,7 @@ end ArtinGaloisProofs.UnipotentIntegralEq
 namespace ArtinGaloisProofs.UnipotentIntegralEq
 variable {x : LF} {k : ℕ}
 
-def qq (p : UnipotentIndex (k + 1)) : Fin (k + 1) := ⟨p.1.1.val + 1, by have h := p.2; have := p.1.2.isLt; rw [Fin.lt_def] at h; omega⟩
+def qq (p : UnipotentIndex (k + 1)) : Fin (k + 1) := ⟨p.1.1.val + 1, by omega⟩
 def qj (p : UnipotentIndex (k + 1)) (hp : p.1.2.val < k) : Fin (k + 1) := ⟨p.1.2.val + 1, by omega⟩
 def pp (p : UnipotentIndex (k + 1)) (hp : p.1.2.val < k) : UnipotentIndex (k + 1) :=
   ⟨(qq p, qj p hp), by have h := p.2; rw [Fin.lt_def] at h ⊢; simp [qq, qj]; omega⟩
@@ -102,7 +100,6 @@ theorem cm_mul_last (c : Fin (k + 1) → x.K) (p : UnipotentIndex (k + 1)) (hp :
     cm c * unip (Pi.single p a) = cm (c + Pi.single (qq p) a) := by
   ext r b
   rw [mul_unip_single]
-  have h1 : p.1.1.val < p.1.2.val := p.2
   simp only [cm, of_apply, Pi.add_apply, Pi.single_apply, qq, Fin.ext_iff]
   split_ifs <;> first | (exfalso; omega) | ring1 | (simp; done) | skip
 
@@ -110,7 +107,6 @@ theorem cm_mul_mid (c : Fin (k + 1) → x.K) (p : UnipotentIndex (k + 1)) (hp : 
     cm c * unip (Pi.single p a) = unip (Pi.single (pp p hp) a) * cm (c + Pi.single (qq p) (-(a * c (qj p hp)))) := by
   ext r b
   rw [mul_unip_single, unip_single_mul]
-  have h1 : p.1.1.val < p.1.2.val := p.2
   simp only [cm, of_apply, Pi.add_apply, Pi.single_apply, qq, qj, pp, Fin.ext_iff]
   split_ifs <;> first | (exfalso; omega) | ring1 | (simp; done) | skip
 

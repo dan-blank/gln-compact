@@ -7,7 +7,6 @@ variable {p : ℕ} [Fact p.Prime]
 
 theorem not_pow_p {N : ℕ} (hN : 1 < N) (b : ℚ_[p]) : b ^ N ≠ (p : ℚ_[p]) := by
   intro h
-  have hp : (p : ℚ_[p]) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
   have hv : ((N : ℤ) * b.valuation) = 1 := by
     have h1 := congrArg Padic.valuation h
     rwa [Padic.valuation_pow, Padic.valuation_p] at h1

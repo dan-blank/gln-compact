@@ -22,7 +22,6 @@ theorem partialSum_eq_update_last {n : ℕ} (u w : Fin n → E) (l pen : Fin n) 
   · rw [Function.update_of_ne hi]
     exact psum_eq_of_le i fun j hj => hw j (fun e => hi (Fin.ext (by
       rw [e, Fin.le_iff_val_le_val] at hj
-      have := i.isLt
       omega)))
 
 theorem facet_last [FiniteDimensional ℝ E] {Ω : Set E} {𝒜 : Set (Finset E)} (hF : SetFan Ω 𝒜)
@@ -162,7 +161,6 @@ theorem facet_last [FiniteDimensional ℝ E] {Ω : Set E} {𝒜 : Set (Finset E)
       intro i hi
       refine psum_pt i (hpre i hi) fun i' hi' => hpre i' fun e => ?_
       rw [e] at hi'
-      have := hjl i hi
       omega
     have hv''B : u'' l ∉ B := by
       rw [hmemB]

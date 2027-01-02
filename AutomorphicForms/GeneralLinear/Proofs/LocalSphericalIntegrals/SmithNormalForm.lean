@@ -151,7 +151,6 @@ theorem sorted (n : ℕ) {ϖ : K} (hϖ : ϖ ≠ 0) (hval : ∀ x : K, x ≠ 0 �
   refine ⟨l0 ∘ σ, fun i j hij => by simpa using hs hij, R_trans v hD (R_trans v (R_sub v σ σ _) ?_)⟩
   rw [submatrix_diagonal_equiv]
   have hv : v ϖ ≠ 0 := (Valuation.ne_zero_iff v).2 hϖ
-  have hz : ∀ i, ϖ ^ l0 (σ i) ≠ 0 := fun i => zpow_ne_zero _ hϖ
   have h1 : ∀ i, v (D (σ i) / ϖ ^ l0 (σ i)) = 1 := fun i => by
     rw [map_div₀, map_zpow₀, hl0, div_self (zpow_ne_zero _ hv)]
   refine ⟨1, diagonal fun i => D (σ i) / ϖ ^ l0 (σ i), U_one v, ⟨?_, diagonal fun i => ϖ ^ l0 (σ i) / D (σ i), ?_, ?_⟩, ?_⟩
@@ -168,11 +167,11 @@ theorem sorted (n : ℕ) {ϖ : K} (hϖ : ϖ ≠ 0) (hval : ∀ x : K, x ≠ 0 �
   · rw [diagonal_mul_diagonal, ← diagonal_one]
     congr 1
     ext i
-    field_simp [hz i, hD0 (σ i)]
+    field_simp [ hD0 (σ i)]
   · rw [Matrix.one_mul, diagonal_mul_diagonal]
     congr 1
     ext i
     simp only [Function.comp]
-    field_simp [hz i]
+    field_simp
 
 end GeneralLinearForms.Proofs₂.SphericalCartanDecomposition

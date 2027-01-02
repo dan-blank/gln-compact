@@ -274,7 +274,7 @@ theorem cst_ex (δ : D.G) (j : Lev D) : ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M, M₀
   have hc₂ : 0 < c.num.natAbs := Int.natAbs_pos.2 (Rat.num_ne_zero.2 hc0.ne')
   have he : ((m ^ 2 * c.den : ℕ) : ℚ) * c = m ^ 2 * (c.num.natAbs : ℕ) := by
     rw [Nat.cast_natAbs, abs_of_pos (Rat.num_pos.2 hc0), ← Rat.mul_den_eq_num]; push_cast; ring
-  refine ⟨m ^ 2 * c.den * (n₀ * (j.n * j.m * m)), by have := c.den_pos; have := j.hm; have := j.hn; positivity,
+  refine ⟨m ^ 2 * c.den * (n₀ * (j.n * j.m * m)), by have := j.hm; have := j.hn; positivity,
     fun M hd => ⟨⟨m, n₀, m ^ 2 * c.den, c.num.natAbs, c, hm, h1, h2, ⟨uc, hc⟩, hc0, hc₂, he,
       (Dvd.intro _ rfl).trans hd, (Dvd.intro_left _ rfl).trans hd⟩⟩⟩
 

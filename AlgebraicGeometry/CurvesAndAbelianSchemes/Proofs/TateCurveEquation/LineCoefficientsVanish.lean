@@ -18,8 +18,6 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 private theorem four_mul_defectCoeff_eq_qshift' [CharZero K] {u : K} (hu : 1 < ‖u‖) (M : ℕ) :
     (4 : K) * defectCoeff u M = qShiftAlpha u M + qShiftBeta u M + qShiftGamma M := by
   have hu0 : u ≠ 0 := ne_zero_of_one_lt_norm hu
-  have hu1 : u ≠ 1 := ne_one_of_one_lt_norm hu
-  have hu_norm_pos : (0 : ℝ) < ‖u‖ := lt_trans one_pos hu
 
   have hq₀0 : u⁻¹ * u⁻¹ ≠ 0 := mul_ne_zero (inv_ne_zero hu0) (inv_ne_zero hu0)
   have huinv_lt : ‖u⁻¹‖ < 1 := norm_inv_lt_one_of_one_lt_norm hu
@@ -34,7 +32,6 @@ private theorem four_mul_defectCoeff_eq_qshift' [CharZero K] {u : K} (hu : 1 < �
     have h1 : ‖u⁻¹‖ * ‖u‖ = 1 := by
       rw [norm_inv]
       field_simp
-    have h2 : ‖q‖ ≤ ‖u⁻¹‖ * ‖u⁻¹‖ := by rwa [hq₀norm] at hqle
     nlinarith
 
   have ha : ∀ q : K, q ≠ 0 → ‖q‖ ≤ ‖u⁻¹ * u⁻¹‖ →

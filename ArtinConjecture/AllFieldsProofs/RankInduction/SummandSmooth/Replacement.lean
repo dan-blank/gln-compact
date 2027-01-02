@@ -127,7 +127,6 @@ theorem q_minor (v g) (t : Fin k → R) (j : Fin k) : minor t j (Q.c v g).y = af
 
 theorem after_split (v g) (j : Fin k) :
     after ((glue c k P Q).δ v g) (c + j) = after (Q.δ v g) j * after ((glue c k P Q).δ v g) (c + k) := by
-  have := H.le
   simp only [after]
   rw [← prod_filter_mul_prod_filter_not (univ.filter fun i : Fin (n + 1) => c + j.1 < i.1) (fun i => i.1 ≤ c + k)]
   simp only [filter_filter]
@@ -147,7 +146,6 @@ theorem after_split (v g) (j : Fin k) :
     omega
 
 theorem g_mul (v g h) : (glue c k P Q).c v (g * h) = groupLaw₂ (glue c k P Q).t ((glue c k P Q).c v g) ((glue c k P Q).c v h) := by
-  have hl := H.le
   refine El.ext ?_ (funext fun j => ?_)
   · rw [groupMul_y_eq_algebraMul, triangularAlgebraMul_eq_mul_of_triangular _ (H.g_tri v g) (H.g_tri v h)]
     ext i m

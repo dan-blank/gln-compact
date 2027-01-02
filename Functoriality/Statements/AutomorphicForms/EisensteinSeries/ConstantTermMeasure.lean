@@ -561,7 +561,6 @@ theorem cosetSum_convergence_of_basics : CosetSumConvergenceOfInputs := by
     · exact ⟨0, fun r _ t₀ _ h => absurd h h0⟩
   choose r₁ hr₁ using h1
   refine ⟨Finset.univ.sup r₁, fun r hr t₀ ht₀ => ?_⟩
-  have hnpos : (0 : ℝ) < n := by exact_mod_cast hn
   have hδ : (0 : ℝ) < 1 / (2 * n) := by positivity
   have h2 : ∀ i : Fin n, ∃ T, 0 < i.val → HasLocalParametrix (Sol sec c) (heightWeight₂ c.re r) t₀ (Deep Ω Ck c₀ i.val T) (1 / (2 * n)) := by
     intro i

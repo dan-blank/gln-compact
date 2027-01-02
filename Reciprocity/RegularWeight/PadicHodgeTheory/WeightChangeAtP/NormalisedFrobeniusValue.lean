@@ -328,7 +328,6 @@ theorem nrm_pow (H : Subgroup (Γ l)) (n : ℕ) (hH : IsOpen (H : Set (Γ l))) (
   obtain ⟨k, h1, h2, h3⟩ := PadicHodge.exact_fld hj y.k H' o
   rw [inf_eq_right.2 le] at h3
   let w := ptP k h2 y.P y.max
-  have yw : y.IsLocalExtension w := ⟨h1, rfl⟩
   have xw : x.IsLocalExtension w := ⟨hl.1.trans h1, hl.2⟩
   obtain ⟨e', he'⟩ := exists_emb (y := w) hj
   have hw : localGaloisComap j w.k w.P = H' := h3

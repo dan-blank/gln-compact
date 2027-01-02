@@ -308,7 +308,6 @@ theorem maximalParabolicWeight_le_of_borelWeight_le (j : ℕ) (hj : j ≤ n) (a 
     UnitaryLift.wG (SymplecticTransfer.maximalParabolicWeight n j) a ≤ UnitaryLift.wG (SymplecticTransfer.maximalParabolicWeight n j) b := by
   rw [UnitaryLift.borelWeight_eq_sub_indexEquiv, UnitaryLift.borelWeight_eq_sub_indexEquiv] at h
   rw [UnitaryLift.S0.wG_wtQ_apply j hj, UnitaryLift.S0.wG_wtQ_apply j hj]
-  have : (ixE n b : ℕ) ≤ ixE n a := by omega
   split_ifs <;> omega
 variable {v : V E} (w : Ov v) (hs : Split v)
 def singlePlaceEmbeddingHom : GL (Fin (2 * n + 1)) (Fv E w.1) →* UnitaryLift.AdelicOddUnitary E n :=

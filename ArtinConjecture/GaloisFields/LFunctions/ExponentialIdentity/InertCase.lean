@@ -20,7 +20,6 @@ theorem inert_case (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K 
     ratio T Tw n gc i v π t g u = LocalExponentialFactor v (DualShiftDifference (W0 T Tw n gc) π t u) *
       ArtinGalois.AutomorphicHeckeAnalysis.L6.LocalExponentialFactor₂ (W0 T Tw n gc) i v (DualShiftDifference (W0 T Tw n gc) π t u) g := by
   have hu' := abs_lt.1 hu
-  have hθ : 0 < th R := by linarith [abs_nonneg u.re]
   have hθ1 : 0 < th R + u.re := by linarith
   have hθ2 : 0 < th R + -u.re := by linarith
   have hc : conjOf v.1 = v.1 := of_not_not hs

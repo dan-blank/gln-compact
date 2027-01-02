@@ -155,7 +155,6 @@ theorem gauge_bd (h : r < n) {Ω : Type} {V : Ω → x.G n → ℂ} {W : x.G r �
         push_cast; linarith
       | succ m ih =>
         intro i hi
-        have := i.isLt
         have hp := h1 hne ⟨n - r + m, by omega⟩ ⟨n - r + (m + 1), by omega⟩ (by simp only; omega)
         rw [mu', mu', dif_pos (Nat.le_add_right _ _), dif_pos (Nat.le_add_right _ _)] at hp
         have e : (⟨n - r + (m + 1) - (n - r), by omega⟩ : Fin r) = i := Fin.ext (by simp [hi])

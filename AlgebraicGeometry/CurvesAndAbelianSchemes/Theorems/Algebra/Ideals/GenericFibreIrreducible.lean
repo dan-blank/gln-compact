@@ -950,8 +950,6 @@ theorem main
   let φ : R →+* n.ResidueField := algebraMap R n.ResidueField
   have hφ0 : ∀ x : R, φ x = 0 ↔ x ∈ n := fun x => Ideal.algebraMap_residueField_eq_zero
   let π : C →+* C ⧸ n.map (algebraMap R C) := Ideal.Quotient.mk (n.map (algebraMap R C))
-  let πₐ : C →ₐ[R] C ⧸ n.map (algebraMap R C) := Ideal.Quotient.mkₐ R (n.map (algebraMap R C))
-  have hππ : ∀ c, πₐ c = π c := fun _ => rfl
   have hπsurj : Function.Surjective π := Ideal.Quotient.mk_surjective
 
   have hi₁ : n ≤ RingHom.ker (π.comp (algebraMap R C)) := by

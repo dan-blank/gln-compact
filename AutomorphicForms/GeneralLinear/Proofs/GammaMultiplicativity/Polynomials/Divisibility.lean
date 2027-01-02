@@ -79,9 +79,6 @@ theorem main : St_pdiv := by
     rootMultiplicity_mul (mul_ne_zero (C_ne_zero.mpr hc) (hR 0).1), rootMultiplicity_C, (hR _).2] at h
   have e : ∀ j, (z / β j)⁻¹ = β j * z⁻¹ := fun j => by rw [inv_div, div_eq_mul_inv]
   simp only [e, Finset.sum_sub_distrib]
-  have h' : ((PΓ.rootMultiplicity z⁻¹ : ℤ) + ∑ j, ((P j).rootMultiplicity (β j * z⁻¹) : ℤ)) = (QΓ.rootMultiplicity z⁻¹ : ℤ) + ∑ j, ((Q j).rootMultiplicity (β j * z⁻¹) : ℤ) := by
-    have : PΓ.rootMultiplicity z⁻¹ + ∑ j, (P j).rootMultiplicity (β j * z⁻¹) = QΓ.rootMultiplicity z⁻¹ + ∑ j, (Q j).rootMultiplicity (β j * z⁻¹) := by omega
-    exact_mod_cast this
   linarith
 
 end GeneralLinearForms.Proofs₂.GammaPolynomialDivisibility

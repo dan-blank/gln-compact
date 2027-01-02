@@ -361,9 +361,8 @@ theorem red_zero (v : Over k w) {p : ℕ} [Fact p.Prime] (hp : (p : Zb) ∈ v.P)
     have e1 := RingHom.congr_fun (ChartPointSurjectivity.chartPullbackSections_comp_structure D O sR hsR sB hsB a) t
     have e2 := RingHom.congr_fun (hκ a) (sB t)
     have e3 := RingHom.congr_fun hφ (sR t)
-    have e4 := RingHom.congr_fun (ResidueFrobeniusPower.toQ_comp_toO v) t
     have e5 := RingHom.congr_fun hs t
-    simp only [RingHom.comp_apply] at e1 e2 e3 e4 e5 ⊢
+    simp only [RingHom.comp_apply] at e1 e2 e3 e5 ⊢
     rw [e2, e1, e3, e5])
   have hdlSq' : ∀ a, (isAffineOpen_preimageOpenOverChart D O).fromSpec ≫ D.j a ≫ (D.c a).c₁ ≫ f = spectrumMap₂ (chartPullbackSections D O a).hom ≫ O.h.fromSpec ≫ f :=
     fun a => by simpa using congrArg (· ≫ f) (fromSpec_comp_leg_eq D O a)

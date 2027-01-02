@@ -490,7 +490,6 @@ theorem transfer_aux_eq (hF : H.Fill) (hS : PolarisedDeformation.K.Sim) (hFl : P
     (im1 : CyclotomicImageCondition 1 F ra) (bx : HasTypedTransfer F πb D) :
     ∃ A : Cusp F (Fin m), BXa πa A ∧ (∀ P : Ideal Zb, P.IsMaximal → P ∉ D → P ∉ U → Sph A P) ∧
       ∀ P ∈ D, IsSupercuspidalAt₂ A P ∧ ∃ Y, IsPotentiallyPrincipalSeries A P Y := by
-  have lp : l.Prime := Fact.out
   obtain ⟨fdF, kF, locF⟩ := id ov
   have fK := fa.rg.fd
   have dv := dg.1
@@ -601,7 +600,6 @@ theorem transfer_aux_eq (hF : H.Fill) (hS : PolarisedDeformation.K.Sim) (hFl : P
       obtain ⟨j, -, rfl⟩ := Multiset.mem_map.1 hy
       have j0 : (0 : ℤ) ≤ ((j : ℕ) : ℤ) := by positivity
       have j1 : ((j : ℕ) : ℤ) ≤ (((m ^ 1 * k : ℕ)) : ℤ) - 1 := by
-        have := j.2
         omega
       have s0 : (0 : ℤ) ≤ (s : ℤ) := by positivity
       have q1 := mul_nonneg s0 j0

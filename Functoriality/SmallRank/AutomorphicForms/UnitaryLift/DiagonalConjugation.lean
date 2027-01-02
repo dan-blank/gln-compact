@@ -185,7 +185,7 @@ def transvectionGL (i j : Fin n) (h : i ≠ j) (y : A) : GL (Fin n) A :=
   ⟨transvection i j y, transvection i j (-y),
     by rw [transvection_mul_transvection_same _ _ h]; simp, by rw [transvection_mul_transvection_same _ _ h]; simp⟩
 theorem uniT_transvection {i j : Fin n} (h : (j : ℕ) = i + 1) (y : A) : UniT (transvectionGL i j (by intro e; subst e; omega) y) := fun a b hab => by
-  have : ¬ (i = a ∧ j = b) := by rintro ⟨rfl, rfl⟩; have : (j : ℕ) ≤ i := hab; omega
+  have : ¬ (i = a ∧ j = b) := by rintro ⟨rfl, rfl⟩; omega
   simp [transvectionGL, transvection, single, this]
 theorem supA_transvection {i j : Fin n} (hij : (j : ℕ) = i + 1) (y : A) :
     supA (transvectionGL i j (by intro e; subst e; omega) y).val = y := by

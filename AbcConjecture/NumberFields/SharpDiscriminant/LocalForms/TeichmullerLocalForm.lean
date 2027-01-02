@@ -156,7 +156,6 @@ theorem weightLe_normalizedJetForm (K : Type) [Field K] [CharP K p] {R : Type} [
     simp only [Finsupp.weight_apply, Finsupp.sum, smul_eq_mul, Finset.mul_sum]
     exact Finset.sum_congr rfl fun v _ => by ring
   have h1 : logWeight p (Sum.inl (none, 0) : LogVar s m) = 1 := by simp [logWeight]
-  have hdb' : (Finsupp.weight (normalizedJetDegree p) b : ℤ) ≤ W := Nat.cast_le.2 hdb
   rw [h2, h1]
   push_cast [Nat.cast_sub hdb]
   linarith

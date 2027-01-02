@@ -84,7 +84,6 @@ theorem sums (kit : AutomorphicHypotheses) (gx : InfiniteLFactorGammaRealProduct
     (hL : LocalCorrespondence.IsLocalLanglandsData a ε rec) (σ : k ≃+* K) : IsobaricSumLFunctions K ε rec := by
   intro n r m ρ ψ hr hI
   obtain ⟨π, L, U, hn, hψ, E⟩ := setup kit gx hL σ hr hI
-  have UR : ∀ i, (ρ i).Unitary := fun i => (L i).uni.2 (U i).2
   refine ⟨?_, ?_⟩
   · obtain ⟨o, ou, oten, osat⟩ := (du kit.sch k).2.2.2
     obtain ⟨Ro, Lo⟩ := (AutomorphicRepComparison.cuspidalModelLifting_holds kit a ε rec hL k K σ 1).2 one_pos o

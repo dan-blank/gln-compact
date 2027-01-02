@@ -60,12 +60,8 @@ theorem archimedeanWeight_of_capelli (hCap : ArchCap) (hPoly : ArchPoly) : ArchW
   obtain ⟨Cs, hCs⟩ := S.size
   set Cy := max Cs 1 with hCydef
   have hCy : 1 ≤ Cy := le_max_right _ _
-  have hCy0 : 0 < Cy := by linarith
   set U0 : ℝ := max CS 1 ^ (Cam + 1) * Cy ^ (1 + OSp * (Cam + 1)) * Cy ^ (M / 2) with hU0
   have hU00 : 0 ≤ U0 := by
-    have := Real.rpow_nonneg (show (0 : ℝ) ≤ max CS 1 by linarith [le_max_right CS 1]) (Cam + 1)
-    have := Real.rpow_nonneg hCy0.le (1 + OSp * (Cam + 1))
-    have := Real.rpow_nonneg hCy0.le (M / 2)
     positivity
   set Ar : ℕ → ℝ := fun r => max (Cp r) 1 ^ (η * M + 1) * max (Cp r) 1 ^ (Nn + 1) * ((ls r).length : ℝ) ^ Nn
     with hArdef
@@ -112,11 +108,6 @@ theorem archimedeanWeight_of_capelli (hCap : ArchCap) (hPoly : ArchPoly) : ArchW
   have hQ0 : 0 < t.Q := Q_pos t
   have hV0 : 0 ≤ V := by
     rw [hV]
-    have := Real.rpow_nonneg (show (0 : ℝ) ≤ Tw.X i.1 by linarith) (Op * (1 + OSp * (Cam + 1)) + OSp * (Cam + 1))
-    have := Real.rpow_nonneg (show (0 : ℝ) ≤ max 1 t.Q by linarith [le_max_left 1 t.Q])
-      (Op * (1 + OSp * (Cam + 1)) + OSp * (Cam + 1))
-    have := Real.rpow_nonneg hQ0.le (-(M / 2))
-    have := Real.rpow_nonneg hT0.le (-e * (M / 2))
     positivity
   have hCcr : Cc r ≤ Cam :=
     (le_max_left _ _).trans (single_le_sum_range (fun r => max (Cc r) 0) (fun _ => le_max_right _ _) hrR)

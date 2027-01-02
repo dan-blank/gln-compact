@@ -117,7 +117,6 @@ theorem price_exists_points_riemann_sum_le_integral {F : ℝ → ℝ} (i : Inter
   | zero => simp [top]
   | succ n ih =>
     have := z (t n)
-    have := sub_pos.2 lt
     rw [sum_range_succ, ← intervalIntegral.integral_add_adjacent_intervals (part (n + 1) n) (part n 0)]
     linear_combination ih + h n + (1 - θ) * F (t n) * (m n).2.le
 

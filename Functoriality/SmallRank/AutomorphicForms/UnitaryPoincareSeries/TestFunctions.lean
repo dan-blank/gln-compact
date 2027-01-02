@@ -242,7 +242,6 @@ theorem t36 (hTL : UnitaryConverseTheorem.LocalSectionProperties) : UnitaryWhitt
   have iB : Integrable hB' := by
     obtain ⟨lc, K, hK⟩ := continuous_bounded_tprod_vertical pk.hB (x := -ς) (by simp; linarith)
     obtain ⟨Cγ, cγ, hγb⟩ := hγc.2
-    have hK0 : 0 ≤ K := (norm_nonneg _).trans (hK 0)
     refine (int_line (ς := ς) (x := -ς) (by linarith) hs0 hu j (Or.inr rfl) (hγc.1.mul lc) (C := Cγ * K) (c := cγ)
       fun τ => ?_).congr (ae_of_all _ fun τ => ?_)
     · rw [Pi.mul_apply, norm_mul]

@@ -246,7 +246,6 @@ theorem indep {p u m : ℕ} {w : ℕ → ℕ} (hp : p.Prime) (hu : u.Prime) (hup
     (e : ℕ →₀ ℤ) (k : ℕ) (j : ℤ) (hk : 0 < k)
     (h : ∏ a ∈ e.support, (C * (w a : ℚ) ^ m) ^ (e a * k) = (p : ℚ) ^ j) : e = 0 := by
   have w0 : ∀ a, (w a : ℚ) ≠ 0 := fun a => by exact_mod_cast (hw' a).1.ne_zero
-  have p0 : (p : ℚ) ≠ 0 := by exact_mod_cast hp.ne_zero
   have key : ∀ l, l.Prime → l ≠ p →
       ∑ a ∈ e.support, (e a * k) * (padicValRat l C + m * padicValRat l (w a : ℚ)) = 0 := fun l hl hlp => by
     have := Fact.mk hl

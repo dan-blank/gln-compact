@@ -168,7 +168,6 @@ theorem d6_of : AllLocalLayersSmooth → LocalKummerFormExists → LocalDiscPoin
   have e0 : (0 : ℝ) < E := Nat.cast_pos.2 (Nat.pos_of_ne_zero ba.2.1)
   have m1 : (m' / E : ℝ) < 1 := (div_lt_one e0).2 (Nat.cast_lt.2 (by omega))
   have m0 : (0 : ℝ) ≤ m' / E := by positivity
-  have b1 : (1 : ℝ) < p ^ (j + k) := one_lt_pow₀ p1 UU.1
   have b2 : (1 : ℝ) < p ^ c := one_lt_pow₀ p1 cn
   obtain ⟨π, hπ⟩ := IsAlgClosed.exists_pow_nat_eq (p : ℂ_[p]) (pow_pos hp.pos (j + k))
   have π1 : ‖π‖ = (p : ℝ) ^ (-(1 / p ^ (j + k)) : ℝ) := (pow_left_inj₀ (norm_nonneg _) (by positivity) (pow_ne_zero (j + k) hp.ne_zero)).1 (by

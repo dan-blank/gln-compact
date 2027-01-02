@@ -13,8 +13,7 @@ theorem transposeInv_partialScalar₃ (i : ℕ) (z : Rˣ) : transposeInverse₃ 
   apply Units.ext; ext a b
   by_cases h : a = b
   · subst h; by_cases hi : a.val < i <;> simp [transposeInverse₃, blockScalarDiagonal, hi]
-  · have h' : b ≠ a := fun e => h e.symm
-    simp [transposeInverse₃, blockScalarDiagonal, h]
+  · simp [transposeInverse₃, blockScalarDiagonal, h]
 theorem fullRank_subgroup_condition (γ : GL (Fin n) R) : IsUnipotentFromRow n γ := fun a _ h _ => absurd a.2 (not_lt.2 h)
 theorem continuous_transposeInv₅ [TopologicalSpace R] [IsTopologicalRing R] :
     Continuous (transposeInverse₃ : GL (Fin n) R → GL (Fin n) R) := by

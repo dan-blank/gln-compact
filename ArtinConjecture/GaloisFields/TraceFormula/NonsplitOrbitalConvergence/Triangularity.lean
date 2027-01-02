@@ -63,8 +63,8 @@ theorem D_low : ∀ (d : ℕ) (a : Fin (n - r)), n - r - a.val = d → j - r ≤
   | _ d ih =>
   intro a hd ha c hc
   have e := sum_lowerRightBlock_mul_toBlocks_eq_E2 Q h hrj X yd yk z a c
-  rw [sum_Y Q h X yd yk a _ a le_rfl (fun b hb => ih (n - r - b.val) (by have := Fin.lt_def.1 hb; have := b.isLt; omega) b rfl
-    (by have := Fin.lt_def.1 hb; omega) c (by have := Fin.lt_def.1 hb; omega))] at e
+  rw [sum_Y Q h X yd yk a _ a le_rfl (fun b hb => ih (n - r - b.val) (by omega) b rfl
+    (by omega) c (by omega))] at e
   rw [Finset.Icc_self, Finset.sum_singleton, orbitalSectionLowerRightBlock_apply_self, one_mul, E2_apply, if_neg (by omega), orbitalSectionLowerLeftBlock_apply,
     dif_neg (by omega)] at e
   rw [e]; ring

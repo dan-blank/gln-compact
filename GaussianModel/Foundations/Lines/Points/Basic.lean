@@ -174,7 +174,6 @@ theorem piece_sup_step (h : a ≠ 0) (k) (hs : 0 ≤ s) (c) : (A.tripod k).deg (
 
 theorem rank_piece_step (h : a ≠ 0) (k) (t) (hs : 0 ≤ s) (hc : 0 ≤ c) :
     rank {(r, k)} ((A.tripod k).deg t ⊓ (A.tripod k).x s ⊓ a.step k c) = .ofReal ((A.tripod k).unit * (t - s - c)) := by
-  have := A.unit_pos
   have large {t} (l : s + c ≤ t) :
       rank {(r, k)} ((A.tripod k).deg t ⊓ (A.tripod k).x s ⊓ a.step k c) = .ofReal ((A.tripod k).unit * (t - s - c)) := by
     have e : (A.tripod k).deg t ⊓ (A.tripod k).x s ⊔ a.step k c = ⊤ :=

@@ -233,7 +233,6 @@ theorem norm_of_isUnit (x : AutomorphyLiftingStatement.Ol p) (h : IsUnit x) : �
   have h1 := norm_le_one (u : AutomorphyLiftingStatement.Ol p)
   have h2 := norm_le_one ((u⁻¹ : (AutomorphyLiftingStatement.Ol p)ˣ) : AutomorphyLiftingStatement.Ol p)
   have h3 := norm_nonneg ((u : AutomorphyLiftingStatement.Ol p) : AutomorphyLiftingStatement.Ql p)
-  have h4 := norm_nonneg (((u⁻¹ : (AutomorphyLiftingStatement.Ol p)ˣ) : AutomorphyLiftingStatement.Ol p) : AutomorphyLiftingStatement.Ql p)
   nlinarith
 
 theorem isUnit_of_norm (x : AutomorphyLiftingStatement.Ol p) (h : ‖(x : AutomorphyLiftingStatement.Ql p)‖ = 1) : IsUnit x := by

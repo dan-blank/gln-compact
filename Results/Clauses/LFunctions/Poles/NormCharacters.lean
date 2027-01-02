@@ -40,7 +40,7 @@ theorem parE_one (e : k →+* ℂ) : (Hecke.one k).cusp.parameterAtEmbedding e =
   obtain ⟨a, ha⟩ := Multiset.card_eq_one.1 (ReciprocityAllWeights.GaloisAwayFromEll.card_archimedeanParameter (Hecke.one k).cusp e)
   rw [Hecke.one_dual, ha, Multiset.map_singleton, Multiset.singleton_inj, Prod.ext_iff] at d
   rw [ha]
-  exact congrArg _ (Prod.ext (by have : a.1 = -a.1 := d.1; show a.1 = 0; omega) (by linear_combination d.2 / 2))
+  exact congrArg _ (Prod.ext (by show a.1 = 0; omega) (by linear_combination d.2 / 2))
 theorem inf_power (z : ℂ) (e : k →+* ℂ) : (normPower k z).f.inf e = {z} := by
   refine (ReciprocityAllWeights.GaloisAwayFromEll.inf_twAbs (P := (Hecke.one k).cusp) one_pos z e).trans ?_
   rw [ReciprocityAllWeights.GaloisAwayFromEll.infinitesimalCharacter_eq_of_archimedeanParameter, parE_one]

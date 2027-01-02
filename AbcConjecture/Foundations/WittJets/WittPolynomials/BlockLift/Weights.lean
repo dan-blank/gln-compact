@@ -161,7 +161,6 @@ theorem Tow₂.ld' {β : Var dep} {s : Mon dep} (h : Tow₂ p (Pi.single β.1.1 
       gcongr
       exact (hocc γ h0).2
   · rw [key γ hγ]
-    have : (0 : ℝ) < s γ := Nat.cast_pos.2 (Nat.pos_of_ne_zero hγ)
     gcongr
 
 theorem Tow.le_sum {l : ι} {n : ℕ} {s : Mon dep} (h : Tow p (Pi.single l n) s) (hn : p ^ dep l ≤ n) (D : ℕ) :

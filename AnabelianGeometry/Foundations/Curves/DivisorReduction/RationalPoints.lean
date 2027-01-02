@@ -39,7 +39,6 @@ theorem reduction_place_eq_of_hasRationalBasesOfPoleSpaces (H : IsReductionSetti
       · exact C.mem_place_of_mem_riemannRochSpace_of_apply_eq_zero hF hΩ (hD V hV) (hsp ▸ Submodule.subset_span ⟨i, rfl⟩)
     haveI : FiniteDimensional Ω (B.LSp (0 : C.Dv)) := (hg.1 _).1
     have h1 := Submodule.finrank_mono hle
-    have hc : ((2 * C.g + 1 : ℕ) : ℤ) = 2 * (C.g : ℤ) + 1 := by push_cast; ring
     have hdd : B.HDiv.deg (((2 * C.g + 1 : ℕ) : ℤ) • Finsupp.single P 1 : C.Dv) =
         ((2 * C.g + 1 : ℕ) : ℤ) := by
       rw [Finsupp.smul_single, smul_eq_mul, mul_one, divisor_deg_single_of_isFunField hF]

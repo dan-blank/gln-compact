@@ -69,8 +69,7 @@ theorem law (k) {V} (m : MeasurableSet V) : U.law.real {t | f t k ∈ V} = U.law
 
 theorem exists_integral {r : ℝ} (z : U.law {t | f t 0 = r} = 0) : ∃ A X, (U.map g c.mg).HasIntegral A X ∧ K X ∧
     ∀ ε > 0, ∃ N, ∀ᵐ a ∂(U.map g c.mg).law, A a ∈ ⋃ k ∈ Iio N, Metric.closedBall (U {t | f t k < r}) ε := by
-  have mf := c.mf; have mg := c.mg; have mh := c.mh
-  have mk k : Measurable (f · k) := c.mf.eval
+  have mf := c.mf; have mg := c.mg; have mk k : Measurable (f · k) := c.mf.eval
   let u := U.map g mg; let v := U.map f mf
   have i V V' : Indep (u V) (v V') := On.indep_compl (c.map_right_on V) (c.onf V')
   have e : U.map (fun t => (g t, f t)) = u.prod v i := Label.ext_prod (by simp [u]) (by simp [v])

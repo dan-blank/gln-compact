@@ -36,8 +36,6 @@ theorem normalised_factor_bounds (hΩ : ContDiffOn ℝ ∞ (Ω a) (X.cone ×ˢ X
   have hρ1 : 1 ≤ 1 + ‖x'‖ := le_add_of_nonneg_right (norm_nonneg _)
   have hρ : 0 ≤ 1 + ‖x'‖ := zero_le_one.trans hρ1
   have hS1 : 1 ≤ X.sz x' := one_le_sz' X x'
-  have hS : 0 ≤ X.sz x' := zero_le_one.trans hS1
-  have hD0 : 0 ≤ ‖(detContinuousAlternating : (X.ι → ℂ) [⋀^Fin (Fintype.card X.ι)]→L[ℝ] ℂ)‖ := norm_nonneg _
   have hPK : X.sz x' ^ PK ≤ X.sz x' ^ (2 * PK) := pow_le_pow_right₀ hS1 (by omega)
   have hM : X.sz x' ^ M ≤ X.sz x' ^ (M + 1) := pow_le_pow_right₀ hS1 (by omega)
   have hL0 : (1 + ‖x'‖) ^ LΩ0 ≤ (1 + ‖x'‖) ^ (LΩ0 + LΩ1) := pow_le_pow_right₀ hρ1 (by omega)
@@ -65,10 +63,6 @@ theorem normalised_factor_bounds (hΩ : ContDiffOn ℝ ∞ (Ω a) (X.cone ×ˢ X
       rw [mul_pow]; ring
     have hsq : X.sz x' ^ PK * X.sz x' ^ PK = X.sz x' ^ (2 * PK) := by rw [← pow_add]; ring_nf
     rw [e1, hsq]
-    have hc1 : 0 ≤ Cp ^ 2 * (Fintype.card X.ι * ‖(detContinuousAlternating : (X.ι → ℂ) [⋀^Fin (Fintype.card X.ι)]→L[ℝ] ℂ)‖ *
-          (Cp + C4) ^ Fintype.card X.ι) * w0 * (1 + ‖x'‖) ^ (L + Fintype.card X.ι) := by positivity
-    have hc2 : 0 ≤ ‖(detContinuousAlternating : (X.ι → ℂ) [⋀^Fin (Fintype.card X.ι)]→L[ℝ] ℂ)‖ * (Cp + C4) ^ Fintype.card X.ι * Cp ^ 2 * w0 *
-          (1 + ‖x'‖) ^ (L + Fintype.card X.ι) := by positivity
     calc _ ≤ (Cp ^ 2 * (Fintype.card X.ι * ‖(detContinuousAlternating : (X.ι → ℂ) [⋀^Fin (Fintype.card X.ι)]→L[ℝ] ℂ)‖ *
           (Cp + C4) ^ Fintype.card X.ι) * w0 * (1 + ‖x'‖) ^ (L + Fintype.card X.ι)) * X.sz x' ^ (2 * PK) +
         (‖(detContinuousAlternating : (X.ι → ℂ) [⋀^Fin (Fintype.card X.ι)]→L[ℝ] ℂ)‖ * (Cp + C4) ^ Fintype.card X.ι * Cp ^ 2 * w0 *

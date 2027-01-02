@@ -108,7 +108,6 @@ theorem rise_le {M z : ∀ i, W.Flag (Ω i)} {μ : I → Measure W.Place} {Δ H 
   filter_upwards [markov ε hε, deep, hM, hz, I.eventually_ge c⁻¹, I.eventually_ge (1e6 * B ^ 8 / (ε / C) ^ 2)]
     with i le deep ⟨_, _, sM⟩ ⟨sz, ι, _, q, h, a, e⟩ big big'
   have U := I.U_pos i
-  have u := I.sqrt_pos i
   have near : dist (z i) (y i) ≤ ε / C * √(I.U i) := by
     refine (sq_le_sq₀ dist_nonneg (by positivity)).1 <|
       (AbelianMotives.Flags.dist_clip_sq_le_of_gaussian₂ (e ▸ W.toSystem.displ_zero_chart h a) (by positivity)).trans ?_

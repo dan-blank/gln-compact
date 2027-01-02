@@ -16,7 +16,6 @@ theorem exists_eq_unif_mul_of_valuation_lt_one₂ (V : HPlace k L) {t : L} (ht :
     intro h; apply Voc_unif_ne_zero V ht; rw [h, map_zero]
   refine ⟨m / t, ?_, by field_simp⟩
   rw [← V.1.valuation_le_one_iff, map_div₀]
-  have hv0 : V.1.valuation t ≠ 0 := Voc_unif_ne_zero V ht
   exact div_le_one_of_le₀ (ht.2 m hm) zero_le
 
 theorem mem_of_isUnif_place (V : HPlace k L) {t : L} (ht : IsUnif V t) : t ∈ V.1 :=

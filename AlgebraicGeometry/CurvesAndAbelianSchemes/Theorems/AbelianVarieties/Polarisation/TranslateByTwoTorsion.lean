@@ -78,7 +78,6 @@ theorem solution
   have hN : N ≫ f = f := negMor_over f L
 
   let pt : SchemeHomOver e₁ f → SchemeHomOver f f := fun z => ⟨f ≫ z.1, by rw [Category.assoc, z.2, Category.comp_id]⟩
-  have hT : ∀ z, L.translate z = (L.mul f RelativeGroupLaw.idPoint (pt z)).1 := fun z => rfl
   have hpt_comp : ∀ z, GoodReductionJacobian.schemeHomOverComp f (Category.comp_id f) z = pt z := fun z => Subtype.ext rfl
 
   have hy : y = L.mul e₁ x x := by

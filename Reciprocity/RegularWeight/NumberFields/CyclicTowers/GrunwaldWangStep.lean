@@ -130,7 +130,7 @@ theorem delta_j {K : Fld} [NumberField K] (v : HeightOneSpectrum (𝓞 K)) {a j 
     have : LocalHarmonicAnalysis.Sph.ind (UnitarySimilitudeShimura.HeckePolynomialTransfer.Lj a 0) = 0 := funext fun i => by
       simp only [LocalHarmonicAnalysis.Sph.ind, UnitarySimilitudeShimura.HeckePolynomialTransfer.Lj, Finset.mem_filter, Finset.mem_univ, true_and, Pi.zero_apply]
       split_ifs with h
-      · exact absurd h (by have := i.2; omega)
+      · exact absurd h (by omega)
       · rfl
     rw [this, LocalHarmonicAnalysis.Sph.δnh_zero]; simp
   | succ j ih =>

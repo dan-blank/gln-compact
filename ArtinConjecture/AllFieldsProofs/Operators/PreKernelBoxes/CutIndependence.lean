@@ -111,8 +111,6 @@ theorem ker_dist (t : List (MatrixSiteVertex k K N)) : ArtinAllFields.Kron.IsDis
       testU := by
         rintro (a | a)
         exacts [h.testU a, h'.testU a] }
-  have hWW : ArtinAllFields.Kron.IsTest (dom p 𝔰.j K N) (W ∪ W') :=
-    ⟨hW.compact.union hW'.compact, hW.isOpen.union hW'.isOpen, Set.union_subset hW.sub hW'.sub⟩
   rw [ker_eq τ N t hu, ker_eq τ N t h, ker_eq τ N t h', Fintype.sum_sum_type]
   simp only [Sum.elim_inl, Sum.elim_inr]
 

@@ -118,7 +118,6 @@ theorem planeResidue_laurentForm {F h : ℂ → ℂ} (hF : DifferentiableOn ℂ 
   rw [circleIntegral.integral_add h1 h2, Plane_circle_polar (mem_ball_self hs) hF,
     circleIntegral_eq_zero_of_differentiable_on_off_countable hs.le countable_empty hA.continuousOn
       (fun u hu => (hA u (ball_subset_closedBall hu.1)).differentiableAt)]
-  have : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]
   rw [add_zero]
   field_simp
 

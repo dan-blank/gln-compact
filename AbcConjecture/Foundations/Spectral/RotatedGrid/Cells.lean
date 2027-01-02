@@ -62,7 +62,6 @@ theorem le_slot (hh : 0 < h) {t m : ℤ} (hm : 2 * (m * h) ≤ t) : m ≤ slot h
   Int.le_ediv_of_mul_le (by positivity) (by nlinarith [Int.natCast_nonneg s])
 
 theorem slot_le (hs : s < h) {t m : ℤ} (hm : t ≤ 2 * (m * h)) : slot h s t ≤ m := by
-  have hs' : (s : ℤ) < h := by exact_mod_cast hs
   have hh : (0 : ℤ) < h := by omega
   exact Int.le_of_lt_add_one (Int.ediv_lt_of_lt_mul (by positivity) (by nlinarith))
 

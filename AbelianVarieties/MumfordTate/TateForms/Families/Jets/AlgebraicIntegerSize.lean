@@ -132,7 +132,6 @@ theorem pow_ht [FiniteDimensional ℚ K] (y : Fin n → ℂ) (hy : ∀ i, y i �
     refine IsSmallAlgebraicInteger.mul ?_ (conjugateBound_one_coeff_monomial β e)
     rw [hDp, ← Finset.prod_mul_distrib]
     refine conjugateBound_finset_prod _ fun i _ => ?_
-    have hpi : p i ≤ a i := Nat.lt_succ_iff.1 (Finset.mem_range.1 (Fintype.mem_piFinset.1 hp i))
     have heW : a i - p i ≤ W := le_trans (Nat.sub_le _ _) (ha i)
     have hsplit : (d : ℂ) ^ W = (d : ℂ) ^ (a i - p i) * (d : ℂ) ^ (W - (a i - p i)) := by
       rw [← pow_add, Nat.add_sub_cancel' heW]

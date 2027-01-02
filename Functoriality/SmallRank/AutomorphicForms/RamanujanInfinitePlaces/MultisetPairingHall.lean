@@ -110,7 +110,6 @@ theorem reach (I : In) (t : AutomorphicTensorProduct.T1) (h : Sh) (s : ComplexEx
     (w : CP k) (δ ν : ℝ) (uπ : π.f.Unitary) (d0 : 0 ≤ δ) (bd : ExponentBoundAE {π} δ) {a : ℤ × ℂ} (ma : a ∈ π.f.parC w)
     (ha : a.2.re = -ν) (hl : δ < ν) (j : ℕ) :
     ∃ (u : CF k) (y : ℝ), u.f.Unitary ∧ |y| ≤ j * δ ∧ ∃ c ∈ u.f.parC w, c.2.re + y ≤ -((j + 1) * ν) := by
-  have hν : 0 < ν := d0.trans_lt hl
   induction j with
   | zero => exact ⟨π, 0, uπ, by simp, a, ma, by simp [ha]⟩
   | succ j ih =>

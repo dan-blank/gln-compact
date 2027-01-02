@@ -101,12 +101,10 @@ theorem norm_wn_sub_sub_one_le {u : K} (hu : ‖u - 1‖ ≤ ‖(p : K)‖ ^ 2) 
     refine (norm_wn_succ_sub_le hp0 hp1 hu n).trans ?_
     rw [pow_succ']
     have : ‖(p : K)‖ ^ n ≤ 1 := pow_le_one₀ hc0.le hp1.le
-    have h0 := norm_nonneg (u - 1)
     gcongr
-    nlinarith [mul_nonneg h0 (sub_nonneg.2 this)]
+    nlinarith
 
 theorem cauchySeq_wn {u : K} (hu : ‖u - 1‖ ≤ ‖(p : K)‖ ^ 2) : CauchySeq (wn p u) := by
-  have hc0 : 0 < ‖(p : K)‖ := norm_pos_iff.2 hp0
   refine cauchySeq_of_le_geometric ‖(p : K)‖ (‖(p : K)‖ * ‖u - 1‖) hp1 fun n => ?_
   rw [dist_comm, dist_eq_norm]
   refine (norm_wn_succ_sub_le hp0 hp1 hu n).trans (le_of_eq ?_)
@@ -476,7 +474,6 @@ theorem integersToField_injective₂ : Function.Injective (toE E) := fun _ _ h =
   Subtype.ext (congrArg (fun z : E => (z : Qp p)) h)
 
 theorem clr (x : E) : ∃ (n : ℕ) (a : OE E), toE E a = (p : ℚ_[p]) ^ n • x := by
-  have h2 := norm_nonneg (x : Qp p)
   have h0 : 0 < (‖(x : Qp p)‖ + 1)⁻¹ := by positivity
   obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one h0 (norm_prime_algClosure_lt_one (p := p))
   have e : (((p : ℚ_[p]) ^ n • x : E) : Qp p) = (p : Qp p) ^ n * x := by
@@ -534,7 +531,6 @@ theorem ball_eq : Nonempty (bal (K := E) (‖(p : E)‖ ^ 2) (by positivity) ≃
     rw [nE]
     simp
   have hq : (0 : ℝ) < ‖(p : Qp p)‖ ^ 2 := by
-    have := norm_pos_iff.2 hp0
     positivity
   have hpE : (p : Qp p) ∈ E := natCast_mem E p
   have h1 : ∀ y : bal (K := E) (‖(p : E)‖ ^ 2) (by positivity), ‖(y.1 : Qp p)‖ ≤ ‖(p : Qp p)‖ ^ 2 :=

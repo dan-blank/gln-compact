@@ -18,7 +18,7 @@ theorem det_uR1 (r : Fin (m + 1 - 1) → x.K) : (uR (n := m + 1) r).det = 1 := b
     intro i j hij
     simp only [id] at hij
     have h1 : i ≠ j := ne_of_gt hij
-    have h2 : i.val ≠ 0 := by have := Fin.lt_def.1 hij; omega
+    have h2 : i.val ≠ 0 := by omega
     simp only [uR, of_apply, if_neg h1]
     rw [dif_neg]
     rintro ⟨hp, -⟩

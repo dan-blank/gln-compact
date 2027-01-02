@@ -123,7 +123,6 @@ theorem grade (T : BasicLawsStatement) (k : HeightReductionLaws dg C) (h7 : ∀ 
       refine ((T _ _).gr_lip _ _).1.trans ((dist_triangle _ _ _).trans (add_le_add ?_ (c q)))
       rw [this, ((T _ _).op_iso _ B).1.dist_eq]; exact (T _ _).ds_le _ _ _ (a q)⟩
   have ε0 := hα.1
-  have c0 : (0 : ℝ) < card 𝒬 := Nat.cast_pos.2 card_pos
   obtain ⟨s, s₁, s₂⟩ := pick (f := fun s => ∑ q : 𝒬, dist (A.reduceFiltration q (gr (op (intCastMatrix₂ ℚ t₁) X) s)) (z' q s) ^ 2) (A := (ε + 4) ^ 2 * card 𝒬) (by positivity) P K0
     (fun _ => by positivity) (fun s => (hl s).1) (by
       have := L.2

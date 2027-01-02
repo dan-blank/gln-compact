@@ -108,7 +108,6 @@ theorem ker_toResidueFibreComplex (Y0 : ArtinAllFields.OperatorCalculus.Cx A) (m
   ext x
   rw [LinearMap.mem_ker]
   change ((1 : ResidueField A) ⊗ₜ[A] x : TensorProduct A (ResidueField A) (Y0.X m)) = 0 ↔ _
-  have e := TensorProduct.quotTensorEquivQuotSMul (Y0.X m) (maximalIdeal A)
   have key : TensorProduct.quotTensorEquivQuotSMul (Y0.X m) (maximalIdeal A)
       ((1 : ResidueField A) ⊗ₜ[A] x : TensorProduct A (ResidueField A) (Y0.X m)) = Submodule.Quotient.mk x := by
     have := TensorProduct.quotTensorEquivQuotSMul_mk_tmul (M := Y0.X m) (maximalIdeal A) 1 x

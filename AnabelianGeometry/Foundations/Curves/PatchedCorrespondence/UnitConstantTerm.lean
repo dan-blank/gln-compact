@@ -66,7 +66,6 @@ theorem norm_constCoeff_eq_one_of_unit (u : K) (hu : u ∈ C.B) (hn : ‖u‖ �
   have ha := (norm_coeff_le_norm_laurent C u j 0).trans hn
   have hb := (norm_coeff_le_norm_laurent C v j (0 - 0)).trans hvn
   have hn1 : ‖C.co u j 0‖ * ‖C.co v j (0 - 0)‖ = 1 := by rw [← norm_mul, ← e, norm_one]
-  have h0 : 0 ≤ ‖C.co v j (0 - 0)‖ := norm_nonneg _
   nlinarith [norm_nonneg (C.co u j 0)]
 
 end D

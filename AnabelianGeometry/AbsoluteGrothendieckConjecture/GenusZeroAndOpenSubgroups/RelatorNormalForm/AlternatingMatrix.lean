@@ -69,7 +69,6 @@ theorem nondegenerate_alternating_eq_sum_hyperbolic {K : Type} [Field K] : ∀ (
         rw [hmem, hπ]
         constructor <;> simp [hxy, hyx, h0]
       let P : V →ₗ[K] LinearMap.ker φ := π.codRestrict _ hπm
-      have hP : ∀ v, ((P v : LinearMap.ker φ) : V) = v + om y0 v • x0 - om x0 v • y0 := fun v => rfl
       have key : ∀ v v', om v v' = (- om y0 v) * om x0 v' - om x0 v * (- om y0 v')
           + om (π v) (π v') := by
         intro v v'

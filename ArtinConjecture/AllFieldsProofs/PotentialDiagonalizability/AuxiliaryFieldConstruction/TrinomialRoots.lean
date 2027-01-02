@@ -19,7 +19,6 @@ theorem root_norm_le {N : ℕ} (hN : 0 < N) {α w : PadicAlgCl p} (hα : ‖α�
 theorem exIntN (κ : ℕ) (α : PadicAlgCl p) (hα : ‖α‖ ≤ 1) : ∃ N₀ : ℕ, ∀ N, N₀ ≤ N → ∀ w : PadicAlgCl p,
     w ^ p ^ N = (p : PadicAlgCl p) * w + α →
       ∃ (r : PadicHodge.Ainf p) (d : PadicHodge.BdRPlus p), PadicHodge.G.fD p (w ^ p ^ N) = PadicHodge.aD p r + PadicHodge.G.xiBdRPlus p ^ κ * d := by
-  have hp : p.Prime := Fact.out
   obtain ⟨u, hu⟩ := isUnit_p_bdRPlus (p := p)
   have hs : (p : BdRPlus p) * (u⁻¹ : _ˣ) = 1 := by rw [← hu, Units.mul_inv]
   rcases κ with _ | κ

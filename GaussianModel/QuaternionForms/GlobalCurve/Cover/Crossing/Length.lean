@@ -78,7 +78,7 @@ variable (h : Pair M w B C)
 include h
 
 theorem sup_K : M.K w B ⊔ M.K w C = ⊤ := eq_of_le_of_rk_le le_top <| by
-  have := rk_sup_add_inf (M.K w B) (M.K w C); have := h.mass; have := B.mass_nonneg; have := C.mass_nonneg
+  have := rk_sup_add_inf (M.K w B) (M.K w C); have := h.mass; have := C.mass_nonneg
   simp only [← M.K_sup, M.rk_K, sup_eq h.disjoint, Profile.mass_add, rk_top, Nat.card_fin] at *
   grind
 

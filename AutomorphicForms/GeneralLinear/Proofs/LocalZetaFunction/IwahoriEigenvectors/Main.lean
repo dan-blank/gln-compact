@@ -30,7 +30,7 @@ theorem blockUnipotent_mem_iwahoriSet (Bs : AdeleComponentProperties k) (C : Ade
   · show ‖(1 - blk fun p => (x p).val) a b‖ ≤ 1
     rw [Matrix.sub_apply, sub_eq_add_neg]; exact norm_add_le_of_le_adicCompletion Bs _ _ (h1 a b) (by rw [norm_neg]; exact hb a b)
   · show Valued.v ((1 + blk fun p => (x p).val) a b) < 1
-    have : ¬ (a.val < i ∧ i ≤ b.val) := fun h => by have : b.val < a.val := hab; omega
+    have : ¬ (a.val < i ∧ i ≤ b.val) := fun h => by omega
     rw [Matrix.add_apply, Matrix.one_apply_ne (ne_of_gt hab)]
     simp [blk, this]
 

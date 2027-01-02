@@ -113,7 +113,7 @@ theorem step (X : L.Sub Unit) (n : 0 < r) (l : ℓ ∈ Icc 0 (1 / 4)) (px : 0 �
     c x + (y - u) * (exc (red a (X ⊓ K x)) (red a (K (x + a))) - (a - u) * (ℓ / w)) ≤ c (x + y) + z * (u * (ℓ / w)) := by
   have f := open_strip (Z := Z) px ξ ℓ; have g := open_strip (Z := Z) pu (ξ + r * log p) ℓ
   have := Crossings.log_pos p; have := t.ord_pos
-  have pos {c} (k : u < c) : 0 < (c - u) * exp ξ * log p * P.D.ord p v := by have := sub_pos.2 k; positivity
+  have pos {c} (k : u < c) : 0 < (c - u) * exp ξ * log p * P.D.ord p v := by positivity
   have fit {c} (k : c ≤ x + y + u) : c * ℓ < w := (mul_le_mul_of_nonneg_right k l.1).trans_lt m
   have rank {c ξ} (n : 0 ≤ c) (k : c ≤ x + y + u) := rk_strip P (ξ := ξ) n l.1 (fit k)
   have wide {c} (n : 0 ≤ c) (k : c ≤ y) : mass (strip x ξ ℓ : Z → ℝ) + mass (strip c ξ ℓ ⊔ strip u (ξ + r * log p) ℓ : Z → ℝ) < w := by

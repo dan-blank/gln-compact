@@ -98,7 +98,6 @@ theorem relations (x : 𝒞.IsTame φ H X) : ∃ b ≥ 1, ∀ {α : Type} (s : F
   have big : (1 : ℝ) ≤ (4 ^ 𝒞.e * 2) ^ d := mod_cast (by positivity : 0 < (4 ^ 𝒞.e * 2) ^ d)
   refine ⟨B * (4 ^ 𝒞.e * 2) ^ d, one_le_mul_of_one_le_of_one_le B1 big, fun s t D some mem => ?_⟩
   have D1 : 1 ≤ D := some.elim fun i m => (mem i m).1.trans (mem i m).2
-  have s0 := some.card_pos
   have := some.to_subtype
   obtain ⟨q, hq⟩ : ∃ q : ℕ+, (q : ℝ) = #s ^ 5 := ⟨⟨#s ^ 5, by positivity⟩, by simp⟩
   obtain ⟨w, hw⟩ : ∃ w : ℕ+, (w : ℝ) = #s ^ 5 * ⌈D⌉₊ := ⟨⟨#s ^ 5 * ⌈D⌉₊, by positivity⟩, by simp⟩

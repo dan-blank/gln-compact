@@ -96,7 +96,6 @@ theorem twin (L : List (Set I)) (hL : Lam L) (s : Finset I) (hs : 2 ≤ s.card) 
         exact htA (hBA (Finset.mem_filter.1 this).2)
       · have : w ∈ s.filter (· ∈ B) := by rw [← h]; exact hw
         exact Set.disjoint_left.1 hd hwA (Finset.mem_filter.1 this).2
-  have h2 := hM.2
   obtain ⟨w, hw, hwu⟩ := Finset.exists_mem_ne (by omega : 1 < M.card) u
   obtain ⟨t, ht, htw⟩ := Finset.exists_mem_ne (by omega : 1 < M.card) w
   exact ⟨w, hMs hw, hwu, t, hMs ht, htw, fun A hA => ⟨key w hw t ht A hA, key t ht w hw A hA⟩⟩

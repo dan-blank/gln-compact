@@ -100,7 +100,6 @@ theorem exists_ideal {φ : Type} [Fintype φ] (x : φ → F) : ∃ K : Fractiona
     rw [hKdef, map_mul, FractionalIdeal.absNorm_span_singleton (𝓞 F), FractionalIdeal.coeIdeal_absNorm, h1,
       Algebra.norm_algebraMap, abs_of_nonneg (by positivity)]
   have hKinv : ((FractionalIdeal.absNorm K⁻¹ : ℚ) : ℝ) = (n : ℝ) ^ finrank ℚ F / Ideal.absNorm S := by
-    have hnR : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hn
     rw [map_inv₀, hK]
     push_cast
     rw [mul_inv, inv_pow, inv_inv, div_eq_mul_inv]
@@ -135,7 +134,6 @@ theorem exists_ideal {φ : Type} [Fintype φ] (x : φ → F) : ∃ K : Fractiona
       simp
     simp_rw [hsup, mul_pow]
     rw [Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, InfinitePlace.sum_mult_eq, hKinv]
-    have hSR : (0 : ℝ) < Ideal.absNorm S := by exact_mod_cast hSpos
     have hfin' : ∏ᶠ v : FinitePlace F, ⨆ i, v (y i : F) = (Ideal.absNorm S : ℝ)⁻¹ := by
       exact eq_inv_of_mul_eq_one_right hfin
     rw [hfin']

@@ -84,7 +84,6 @@ theorem le_eps {a : ℝ} {f : ℝ → ℝ} (c : ContinuousAt f 0) (h : ∀ ε > 
 theorem Dom.rk (D : Dom o) (α : FiniteLengthSystem.Act G M) [Nonempty τ] {t : τ → S} (I : Ind o t) {p : σ → κ} {q : σ → τ} (i : Function.Injective fun s => (p s, q s))
     {F : FamilyByValues ι M o} (h : ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (ψ : FiniteRankModule o ν), lg (F.Φ ψ) + lg (ValueSubmodule (rowS κ p fun s => t (q s)) x ψ) ≤ r * card ν) :
     F.Rk (r - lg x / card τ) := fun ν _ _ ψ => by
-  have T : (0 : ℝ) < card τ := Nat.cast_pos.2 card_pos
   have X := sub_length_nonneg x
   refine (le_eps (f := fun ε : ℝ => (r - lg x / card τ / (1 + ε)) * card ν) (by fun_prop (disch := norm_num)) fun ε z => ?_).trans_eq (by simp)
   obtain ⟨n, m, ψ', w, L, a, l, c⟩ := D τ ν t ψ ε I z

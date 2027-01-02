@@ -60,9 +60,6 @@ theorem bridge_val_eq (V : Place k F) {p : k[X]} (hp : p.Monic) (hirr : Irreduci
     rw [← hcoe]; exact Q.valuation_lt_one_iff_mem (K := F) s
   have hw1 : ∀ s : integralClosure k[X] F, s ∉ places_P k V.1 → w (s : F) = 1 := fun s hs =>
     le_antisymm (hwle s) (not_lt.mp fun h => hs ((hwlt s).1 h))
-  have hv1 : ∀ s : integralClosure k[X] F, s ∉ places_P k V.1 → V.1.valuation (s : F) = 1 :=
-    fun s hs => le_antisymm ((V.1.valuation_le_one_iff _).mpr (hO s))
-      (not_lt.mp fun hlt => hs ((places_mem_P V.1 hO s).mpr hlt))
   have heq : ∀ a : F, V.1.valuation a ≤ 1 ↔ w a ≤ 1 := by
     intro a
     rw [V.1.valuation_le_one_iff]

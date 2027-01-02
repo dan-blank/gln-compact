@@ -147,7 +147,6 @@ theorem uniform_primes {D : Setting p} (A : D.Cls) [CA.IsCNL R]
   have hW : ∀ w ∈ W, ∀ φ : D.K.G, Place.IsFrob D.K.G w φ → ArtinAllFieldsProofs.UniformLevel.Good 𝔟 J N a ρ y φ := by
     intro w hw φ hφ
     obtain ⟨v, hv, h, hvh⟩ := hWT w hw
-    have hwS : w ∉ S.1.set := (hWA hw).2
     have hvS : v.place ∉ S.1.set := by
       intro hmem
       exact (Finset.mem_sdiff.1 hv).2 ((Fld.Lev.mem_primes _).2 ((Fld.Lev.mem_set _).1 hmem))

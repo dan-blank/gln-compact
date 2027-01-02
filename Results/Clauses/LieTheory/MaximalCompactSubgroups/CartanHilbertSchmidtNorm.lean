@@ -73,8 +73,6 @@ theorem continuous_G : Continuous (G : GL n ℂ → ℝ) :=
 theorem bound {y : GL n ℂ} {B : ℝ} (h : G y ≤ B) (i j : n) : ‖y.val i j‖ ≤ B + 1 ∧ ‖y⁻¹.val i j‖ ≤ B + 1 := by
   have h1 := sq_le_N y.val i j
   have h2 := sq_le_N (star y⁻¹).val j i
-  have h3 := N_nonneg y.val
-  have h4 := N_nonneg (star y⁻¹).val
   have h5 : ‖(star y⁻¹).val j i‖ = ‖y⁻¹.val i j‖ := norm_star (y⁻¹.val i j)
   rw [h5] at h2
   rw [G] at h

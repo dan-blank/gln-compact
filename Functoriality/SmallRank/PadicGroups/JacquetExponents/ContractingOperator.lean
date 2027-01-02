@@ -303,7 +303,6 @@ theorem jacquetContractingOperatorEigenvalueBound_holds : JacquetContractingOper
   have hQ : (0 : ℝ) < q v := by
     have h := hcard _ _ hb₀
     have h' : 0 < Fintype.card (𝓞 K ⧸ v.asIdeal) := by
-      have := (card_ne hb)
       have : Nonempty (𝓞 K ⧸ v.asIdeal) := ⟨0⟩
       exact Fintype.card_pos
     show (0 : ℝ) < (Ideal.absNorm v.asIdeal : ℝ)

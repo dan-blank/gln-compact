@@ -336,8 +336,6 @@ theorem osgood_analyticOnNhd_of_differentiableOn {E F : Type} [NormedAddCommGrou
     have h2 : (n : ℝ) ^ n / n ! ≤ (Real.exp 1) ^ n := by
       rw [Real.exp_one_pow]
       exact Real.pow_div_factorial_le_exp (x := (n : ℝ)) (hx := Nat.cast_nonneg n) (n := n)
-    have he : 0 < Real.exp 1 := Real.exp_pos 1
-    have hfac : (0 : ℝ) < n ! := by exact_mod_cast Nat.factorial_pos n
     show ‖p n‖ * (r / Real.exp 1) ^ n ≤ M
     calc ‖p n‖ * (r / Real.exp 1) ^ n
         ≤ (n ! : ℝ)⁻¹ * (M * ((n : ℝ) / r) ^ n) * (r / Real.exp 1) ^ n := by gcongr

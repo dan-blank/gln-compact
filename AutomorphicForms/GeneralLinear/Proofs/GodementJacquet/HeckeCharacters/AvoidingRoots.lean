@@ -61,7 +61,6 @@ theorem pick {ι : Type} [Fintype ι] {r : ℕ} (B : Module.Basis (Fin r) ℝ (�
     exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd).1 hinj
   obtain ⟨s0, hs0⟩ := hsurj θ
   choose lam hlam using fun i : Fin r => hsurj (Pi.single i (2 * Real.pi))
-  have hpi : (2 * Real.pi) ≠ 0 := by have := Real.pi_pos; positivity
   have hspan : ∀ s, s = ∑ i, (Φ s i / (2 * Real.pi)) • lam i := by
     intro s
     apply hinj

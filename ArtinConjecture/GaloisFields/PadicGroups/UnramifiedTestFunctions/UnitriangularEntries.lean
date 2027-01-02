@@ -117,9 +117,9 @@ theorem X_loc : ∀ (L : ℕ) (a b : Tri n → Q.y.K) (p : Tri n), len p = L →
     refine Finset.sum_congr rfl fun t ht => ?_
     obtain ⟨h1, h2⟩ := Finset.mem_Ioo.1 ht
     have l1 : len (⟨(p.1.1, t), h1⟩ : Tri n) < len p := by
-      simp only [len]; have := p.2; omega
+      simp only [len]; omega
     have l2 : len (⟨(t, p.1.2), h2⟩ : Tri n) < len p := by
-      simp only [len]; have := p.2; omega
+      simp only [len]; omega
     have e := ih _ (hp ▸ l2) a b ⟨(t, p.1.2), h2⟩ rfl fun q hq => h q (hq.trans l2)
     simp only [P, h _ l2] at e
     rw [deltaUnitriangular_apply, deltaUnitriangular_apply, if_neg h1.ne, if_neg h1.ne, dif_pos h1, dif_pos h1, h _ l1, add_right_cancel e]

@@ -1067,7 +1067,6 @@ theorem slot_eq (i) (x : ∀ i, (𝔤.δ i).V) :
 theorem sz_cusp (sc : 𝔤.IsSupercuspidalFamily₂) (z) : (StandardLeviDatum 𝔤).Cusp (sz 𝔤 z) := (StandardLeviDatum 𝔤).cusp_tw (chz_comp_eE_symm_eq_one 𝔤 z) fun κ _ c => by
   obtain ⟨a, b, r, e⟩ : ∃ a b, (StandardLeviDatum 𝔤).r a b ∧ κ a ≠ κ b := by by_contra! h; exact c h
   let i := 𝔤.β.blk a
-  let κ' : Fin n → ℤ := fun a => if 𝔤.β.blk a = i then κ a else 0
   have := sq_cusp _ (sc i) (fun a => κ a.1) trivial fun c => e (c ⟨a, rfl⟩ ⟨b, ((blk_eq (hb0 𝔤) a b).1 r.2).symm⟩ trivial)
   refine eq_top_iff.2 fun y _ => ?_
   induction y using PiTensorProduct.induction_on with

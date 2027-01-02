@@ -24,8 +24,6 @@ theorem meets_connected_of_two_le {R : Type} [CommRing R] [IsNoetherianRing R] [
   set S2 := fin.toFinset.filter (fun c => ¬ Relation.ReflTransGen (fun u v => Meets u v ∧ v ∈ I0.minimalPrimes) a c) with hS2
   set I := S1.inf id with hI
   set J := S2.inf id with hJ
-  have aS : a ∈ S1 := Finset.mem_filter.2 ⟨fin.mem_toFinset.2 ha, .refl⟩
-  have bS : b ∈ S2 := Finset.mem_filter.2 ⟨fin.mem_toFinset.2 hb, hn⟩
   have IJ : I * J ≤ I0.radical := by
     rw [← Ideal.sInf_minimalPrimes]
     refine le_sInf fun c hc => ?_
@@ -145,7 +143,6 @@ theorem meets_connected {R : Type} [CommRing R] [IsRegularLocalRing R]
       have := Order.add_one_le_of_lt (k G hG)
       rwa [one_add_one_eq_two] at this)
   have := hG.1.1
-  have hx : Set.range x ⊆ (G : Set R) := Ideal.subset_span.trans hG.1.2
   have key : ∀ c ∈ I0.minimalPrimes, Meets c G := by
     intro c hc
     have := hc.1.1

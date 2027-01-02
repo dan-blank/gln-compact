@@ -17,7 +17,6 @@ theorem main : AdelicAnalysis.AllIdeleLogNormProperties → St_Etw → GoodSpace
     simpa using this
   let E : AdelicBoundedContinuous k n := BoundedContinuousFunction.ofNormedAddCommGroup (fun g : G k n => exp (((-u : ℝ) : ℂ) * lnd g * I)) (hcont (-u)) 1 (fun g => by
     rw [← ofReal_mul, norm_exp_ofReal_mul_I])
-  have hEa : ∀ g, E g = exp (((-u : ℝ) : ℂ) * lnd g * I) := fun g => rfl
   let T : AdelicBoundedContinuous k n →ₗ[ℂ] AdelicBoundedContinuous k n := LinearMap.mulRight ℂ E
   have hT : ∀ w g, T w g = w g * exp (((-u : ℝ) : ℂ) * lnd g * I) := fun w g => rfl
   have hTc : Continuous T := continuous_id.mul continuous_const

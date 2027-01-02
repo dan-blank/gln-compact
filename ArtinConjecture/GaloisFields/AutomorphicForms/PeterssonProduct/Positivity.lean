@@ -50,7 +50,6 @@ theorem exists_scal (hN : 0 < N) (c : ℝ) (hc : 0 < c) : ∃ z : (RamanujanSelb
       Real.norm_of_nonneg ht0.le]
   rw [h1, ← pow_mul, ht]
   refine Real.rpow_inv_natCast_pow hc.le ?_
-  have := Fintype.card_pos (α := InfinitePlace k)
   positivity
 
 theorem exists_point (hN : 0 < N) {φ : RamanujanSelberg.G k N → ℂ} (h : RamanujanSelberg.IsCuspForm φ) :

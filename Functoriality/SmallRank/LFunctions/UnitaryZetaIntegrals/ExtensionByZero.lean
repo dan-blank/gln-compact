@@ -1039,9 +1039,7 @@ theorem exists_L (h : IsUnramifiedAdditiveDatum ψ) (hn : 1 ≤ n) {δ : ℝ} (h
   set R : ℝ := ∑ w, ‖y w‖
   have hR : ∀ w, ‖y w‖ ≤ R := fun w =>
     Finset.single_le_sum (f := fun w => ‖y w‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ w)
-  have R0 : 0 ≤ R := (norm_nonneg _).trans (hR (chosenPlaceAbove₂ v))
   have Q := one_lt_placeResidueCard v
-  obtain ⟨L, hL⟩ := exists_nat_gt (R / δ)
   obtain ⟨L', hL'⟩ := pow_unbounded_of_one_lt (R / δ) Q
   refine ⟨L', fun μ w hμ => ?_⟩
   obtain ⟨z, h1, h2⟩ := char_core (hy w) (tU μ ⟨n - 1, by omega⟩)

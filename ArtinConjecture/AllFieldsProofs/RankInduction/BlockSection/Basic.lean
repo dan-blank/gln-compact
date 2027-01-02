@@ -184,7 +184,6 @@ theorem sec_isLoc : IsLoc (sec n b 𝔠 P) := by
 theorem sec_block : (sec n b 𝔠 P).block D b = { P with w := 0 } := by
   have hi (v : DistinguishedWildPrimes D) (a : Fin D.N) : InBlockInterval (2 * D.b) b (sh b a : Fin (n + 1)) ∧ ix (2 * D.b) b (sh b a : Fin (n + 1)) = a := by
     have e := FlaggedLoci.sh_val a h
-    have := a.2
     have hi : InBlockInterval (2 * D.b) b (sh b a : Fin (n + 1)) := ⟨by omega, by omega⟩
     exact ⟨hi, Fin.ext ((indexInInterval_val hi).trans (by omega))⟩
   refine Blk.ext rfl (funext₃ fun v g a => ?_) (funext₂ fun v g => ?_)
@@ -351,7 +350,6 @@ theorem core (U : IsUnobstructed₃ 𝔶 S) (h : b + 2 * D.b ≤ n) (s : 𝔠.St
         exfalso
         have ei := FlaggedLoci.sh_val i h; have ek := FlaggedLoci.sh_val k h
         have hij : b ≤ j.1 ∧ j.1 ≤ b + 2 * D.b := by
-          have := i.2; have := k.2
           cases hu : up v.1.1 <;> simp only [Out, hu, Fin.lt_def, Bool.false_eq_true, if_true, if_false] at o o' <;> omega
         exact hj ⟨⟨j.1 - b, by omega⟩, Fin.ext ((FlaggedLoci.sh_val _ h).trans (by simp only; omega))⟩
       · simp only [bc]

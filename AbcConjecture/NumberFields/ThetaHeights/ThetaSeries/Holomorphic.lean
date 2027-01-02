@@ -293,7 +293,6 @@ private theorem exists_summable_thetaLinear (s : Multiset (Fin g)) (a : Fin g �
       Real.exp ((thetaLinear (fun j => (n j : ℝ) + a j) x).re + r * ‖thetaLinear fun j => (n j : ℝ) + a j‖) := by
   obtain ⟨δ, hδ, hY⟩ := hx.exists_mul_sum_sq_le
   set N : ℝ := (Fintype.card (SiegelIndex g) : ℝ)
-  have hN : 0 ≤ N := Nat.cast_nonneg _
   set r := δ / (4 * (N + 1))
   have hr : 0 < r := by positivity
   have hrN : r * N ≤ δ / 4 := by
@@ -304,7 +303,6 @@ private theorem exists_summable_thetaLinear (s : Multiset (Fin g)) (a : Fin g �
     (fun n => by positivity) fun n => ?_⟩
   set u : Fin g → ℝ := fun j => (n j : ℝ) + a j
   have hL := norm_thetaLinear_le u
-  have hS : 0 ≤ ∑ j, u j ^ 2 := Finset.sum_nonneg fun j _ => sq_nonneg _
   have hre : Real.exp (thetaLinear u x).re = ‖thetaTerm (siegelMatrix x.1) x.2 u‖ := by
     rw [thetaTerm_siegelMatrix, Complex.norm_exp]
   have hexp : r * ‖thetaLinear u‖ ≤ Real.pi * δ / 2 * ∑ j, u j ^ 2 + 2 * Real.pi * r * ∑ j, |u j| := by

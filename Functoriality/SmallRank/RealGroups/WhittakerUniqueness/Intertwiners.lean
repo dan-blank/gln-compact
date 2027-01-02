@@ -637,7 +637,7 @@ theorem step {ε : ℝ} (e0 : 0 < ε) (hP : IsBoundedIntertwiner P) (hP' : IsBou
   rw [(Cc_Ko_and_inner_eq_integral (by fun_prop) hP' X hb).2, (Cc_Ko_and_inner_eq_integral (by fun_prop) hP' X hb).2]
   have c : ∀ y, Continuous fun t => ⟪P' b, E.ρ (L.ex (-X) t) y⟫_ℂ := fun y =>
     continuous_const.inner ((E.cont y).comp (L.ex_cont _))
-  have := c (P f); have := c (P (dd L 0 (-X) f))
+  have := c (P (dd L 0 (-X) f))
   rw [← integral_add (Continuous.integrableOn_Icc (by fun_prop)) (Continuous.integrableOn_Icc (by fun_prop)),
     integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le e0.le,
     intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun t => ((t * ε⁻¹ - 1 : ℝ) : ℂ) * ⟪P' b, E.ρ (L.ex (-X) t) (P f)⟫_ℂ)

@@ -416,8 +416,6 @@ theorem hermitian_splitForm_conjTranspose_eq : (Sfm ℂ)ᴴ = Sfm ℂ := by
   simp [Sfm, Matrix.fromBlocks_conjTranspose]
 
 theorem hermitian_majorantMatrix_conjTranspose₂ (z : Matrix RankFourIndex (Fin 2) ℂ) : (majorantMatrix₂ z)ᴴ = majorantMatrix₂ z := by
-  have hG : (zᴴ * Sfm ℂ * z)ᴴ = zᴴ * Sfm ℂ * z := by
-    simp [Matrix.conjTranspose_mul, hermitian_splitForm_conjTranspose_eq, Matrix.mul_assoc]
   simp [majorantMatrix₂, Matrix.conjTranspose_sub, Matrix.conjTranspose_smul, Matrix.conjTranspose_mul, hermitian_splitForm_conjTranspose_eq,
     Matrix.conjTranspose_nonsing_inv, Matrix.mul_assoc]
 
@@ -478,8 +476,6 @@ theorem frobeniusForm_twiceOffDiagonalPart₂ (X : Matrix RankFourIndex RankFour
     simp only [← Matrix.mul_assoc, hX]
   have rSS : ∀ W : Matrix RankFourIndex RankFourIndex ℂ, S * (S * W) = W := fun W => by
     rw [← Matrix.mul_assoc, splitForm_mul_self₃, Matrix.one_mul]
-  have tSP : S * (P * (S * P)) = 1 := by
-    have := sig_sq z hz; simpa only [Matrix.mul_assoc] using this
   have hPh : Pᴴ = P := hermitian_majorantMatrix_conjTranspose₂ z
   have hSh : Sᴴ = S := hermitian_splitForm_conjTranspose_eq
   have hcyc : trace (S * (Xᴴ * (P * (X * (S * P))))) = trace (S * (P * (S * (Xᴴ * (P * X))))) := by
@@ -1108,7 +1104,7 @@ theorem epsteinOrbitSummability_of_epstein_bound (hE : EpsteinPluckerBound₂ F)
   have hk2 : k / 2 = h := by omega
   rw [hk2]
   refine Summable.of_nonneg_of_le (fun q => ?_) (fun q => ?_) (hS.mul_left ((c ^ h)⁻¹ * K ^ k))
-  · have := hN0p q; have := hg q
+  · have := hg q
     exact inv_nonneg.mpr (pow_nonneg (by nlinarith) h)
   · have h1 := hN0p q
     have h2 : (gdet Z₀ (q.out.1.val * L) ^ h)⁻¹ ≤ ((c * N0 q ^ 2) ^ h)⁻¹ :=

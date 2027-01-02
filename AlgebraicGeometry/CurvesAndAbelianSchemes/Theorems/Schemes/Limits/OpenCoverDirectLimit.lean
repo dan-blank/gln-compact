@@ -96,18 +96,6 @@ theorem solution
     change Algebra.TensorProduct.comm (G i) _ R (εR V hV _) = _
     erw [hε1 V hV s]
     exact Algebra.TensorProduct.comm_tmul _ _ _
-  have γR2 : ∀ (V V' : X.Opens) (hV : IsAffineOpen V) (hV' : IsAffineOpen V') (hle : V' ≤ V)
-      (s : Γ(Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) R))),
-        (Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) R)))) ⁻¹ᵁ V)),
-      Algebra.TensorProduct.map (AlgHom.id (G i) R) (Scheme.TwoAffineOpenCover.restrictAlgHom fX hle) (γR V hV s) =
-        γR V' hV' ((Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) R)))).presheaf.map
-          (homOfLE ((Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) R)))).preimage_mono
-            hle)).op s) := by
-    intro V V' hV hV' hle s
-    change Algebra.TensorProduct.map _ _ (Algebra.TensorProduct.comm (G i) _ R (εR V hV s)) =
-      Algebra.TensorProduct.comm (G i) _ R (εR V' hV' _)
-    rw [← hε2 V V' hV hV' hle s]
-    exact (Algebra.TensorProduct.comm_comp_map_apply _ _ _).symm
 
   obtain ⟨S, hSfin, htop⟩ := (isCompact_iff_finite_and_eq_biUnion_affineOpens (U := (⊤ : X.Opens))).1
     (by simpa using isCompact_univ)

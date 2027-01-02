@@ -40,8 +40,7 @@ theorem base_bd (H cd : ℝ) (s : ℂ) (hH : 1 ≤ H) (hc1 : 1 ≤ cd) (hc : cd 
   have hn : 0 ≤ ‖s‖ := norm_nonneg _
   constructor
   · nlinarith
-  · have : 1 + 2 * ‖s‖ ≤ 9 * H := by linarith
-    nlinarith
+  · nlinarith
 
 theorem q_bd (B p p' U : ℝ) (hB : 1 ≤ B) (hBU : B ≤ U) (hp : p ≤ p') (hp' : 0 ≤ p') : B ^ p ≤ U ^ p' :=
   (Real.rpow_le_rpow_of_exponent_le hB hp).trans (Real.rpow_le_rpow (by linarith) hBU hp')
@@ -94,7 +93,6 @@ theorem pW : PW := by
     simp only [Consts.ϑ, Consts.R, ArtinGalois.AsaiFamilyMasses.th]
   have hy : 2 * (⟨A, C₁, C⟩ : Consts).y = ArtinGalois.AsaiFamilyMasses.th (2 * A + 1) / 10 := by
     simp only [Consts.y]; rw [hth]; ring
-  have hthp : 0 < ArtinGalois.AsaiFamilyMasses.th (2 * A + 1) := by unfold ArtinGalois.AsaiFamilyMasses.th; positivity
   have hb41 := (hA.b41 k k' L K hS T gc hb).2
   refine ⟨?_, ?_, ?_⟩
   · intro i π hr
@@ -113,7 +111,6 @@ theorem pW : PW := by
     obtain ⟨hs0, hs1⟩ := hs
     rw [hy] at hs1
     have hne : s ≠ 0 := fun h => by rw [h] at hs0; simp at hs0
-    have hrk : (0 : ℝ) < 1 / (((ArtinGalois.PW.base T).rank π : ℝ) ^ 2 + 1) := by positivity
     have hthd : ArtinGalois.AsaiFamilyMasses.th (2 * A + 1) = 1 / (((2 * A + 1 : ℕ) : ℝ) ^ 2 + 1) := rfl
     refine AnalyticAt.div_const (AnalyticAt.mul (AnalyticAt.mul (AnalyticAt.mul ((heps i).1.analyticAt s)
       (hg s ?_)) (AnalyticAt.div ((ha2 (-s) ?_).comp analyticAt_id.neg) analyticAt_id.neg ?_))
@@ -201,7 +198,6 @@ theorem pW : PW := by
       have hM0 : 0 ≤ max (Tw.T i.1 ^ (ArtinGalois.PW.base T).rank π) (((ArtinGalois.PW.base T).cond π * (1 + ‖s‖)) ^ κ) ^
           (-(((2 * n + 1 : ℕ) : ℝ) * s.re)) := Real.rpow_nonneg (le_trans (by positivity) (le_max_left _ _)) _
       exact mul_le_mul (le_abs_self K₁) hXp hM0 (abs_nonneg _)
-    have hca := abs_nonneg CA
     have hQb := q_bd _ _ _ _ hB1 hBU (le_refl (ε / (4 * C₁))) he.le
     have hQc := q_bd _ (CA * (2 * s.re) + ε / (4 * C₁)) (2 * |CA| * s.re + ε / (4 * C₁)) _ hB1 hBU
       (by nlinarith [le_abs_self CA]) (by positivity)

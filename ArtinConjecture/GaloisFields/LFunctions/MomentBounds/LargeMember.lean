@@ -118,7 +118,6 @@ theorem member (E : Env W c i e₂ NB R) (h72 : IntegratedMeanBoundAt W c i e₂
       nlinarith [mul_le_mul_of_nonneg_left hjl hι.le,
         mul_le_mul_of_nonneg_right hι1 (by positivity : (0 : ℝ) ≤ 2 * h)]
     have hZ0 : 0 ≤ ZPartSizeBound W i R h j := by unfold ZPartSizeBound; positivity
-    have hCz : 0 ≤ LargeMemberFactorialConstant W.N h := by unfold LargeMemberFactorialConstant; positivity
     have hz : ∀ Z : ℝ, 0 ≤ Z → ∀ d S : ℝ, 0 ≤ d → 0 ≤ S → d ≤ ((2 * aa B + 4) * W.N + 2) * R →
         S ≤ 2 * Real.exp (W.N + 1) * Z →
         R * (C * d * S * ZPartSizeBound W i R h j * (Real.exp e₄ * (Kk * R))) ≤ W₀ * R ^ (h + 3) * Z := by

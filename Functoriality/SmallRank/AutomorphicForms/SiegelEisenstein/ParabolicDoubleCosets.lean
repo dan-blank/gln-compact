@@ -752,20 +752,18 @@ open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanComplet
 section ring
 variable {A : Type} [CommRing A] [StarRing A] {n : ℕ}
 theorem siegelRadical_iff_fromBlocks {M : Matrix (EvenUnitaryIndex n) (EvenUnitaryIndex n) A} : Rad (maximalParabolicWeight n n) M ↔ ∃ b, M = fromBlocks 1 b 0 1 := by
-  have e : ∀ i : Fin n, (if (i : ℕ) < n then (1 : ℤ) else 0) = 1 := fun i => if_pos i.2
-  have e' : ∀ i : Fin n, (if (i : ℕ) < n then (-1 : ℤ) else 0) = -1 := fun i => if_pos i.2
   constructor
   · intro h
     refine ⟨M.toBlocks₁₂, Matrix.ext fun a b => ?_⟩
     rcases a with a | a <;> rcases b with b | b
-    · simpa [one_apply] using h (.inl a) (.inl b) (by simp [maximalParabolicWeight, e])
+    · simpa [one_apply] using h (.inl a) (.inl b) (by simp [maximalParabolicWeight])
     · rfl
-    · simpa using h (.inr a) (.inl b) (by simp [maximalParabolicWeight, e, e'])
-    · simpa [one_apply] using h (.inr a) (.inr b) (by simp [maximalParabolicWeight, e'])
+    · simpa using h (.inr a) (.inl b) (by simp [maximalParabolicWeight])
+    · simpa [one_apply] using h (.inr a) (.inr b) (by simp [maximalParabolicWeight])
   · rintro ⟨b, rfl⟩ a c h
     rcases a with a | a <;> rcases c with c | c
     · simp [one_apply]
-    · simp [maximalParabolicWeight, e, e'] at h
+    · simp [maximalParabolicWeight] at h
     · simp
     · simp [one_apply]
 theorem mem_U {g : EvenUnitaryGroup n A} : g ∈ unitaryUnipotentRadical (EvenFormMatrix n A) (maximalParabolicWeight n n) ↔ ∃ b, UnitaryLift.nH b = g := by

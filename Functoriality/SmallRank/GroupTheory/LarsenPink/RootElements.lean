@@ -165,7 +165,6 @@ theorem finish {l f : ℕ} [Fact l.Prime] [CharP k l] [IsAlgClosed k] (G : IsGen
       have e4 := congrArg Units.val e3
       rw [Units.val_mul _ u, Units.val_mul u, e, mul_add, add_mul, mul_one, one_mul] at e4
       exact add_left_cancel e4
-    have hc' := Subgroup.mem_center_iff.1 hc X
     have e : ProjGenLinGroup.mk (F' (X * γ * X⁻¹)) = ProjGenLinGroup.mk (X * γ * X⁻¹) := by
       refine (ProjGenLinGroup.mk_eq_mk_iff'.2 ⟨_, hc, ?_⟩).symm
       calc _ = X * γ * (X⁻¹ * (γ⁻¹ * X⁻¹ * F' (X * γ * X⁻¹) * X)) := by group
@@ -215,7 +214,6 @@ theorem trace_relations_nilpotent_rank_one (h : IsNilpotentRankLeOne ω) (h' : I
   have t2 := h'.tri ω
   have hc' : (ω' * ω).trace = c := by rw [trace_mul_comm, hc]
   have s2 : ω * ω' * ω' = 0 := by rw [mul_assoc, h'.sq, mul_zero]
-  have s3 : ω' * ω * ω = 0 := by rw [mul_assoc, h.sq, mul_zero]
   rw [hc] at t1
   rw [hc'] at t2
   refine ⟨?_, ?_, ?_⟩ <;>

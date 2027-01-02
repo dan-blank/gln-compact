@@ -244,7 +244,6 @@ theorem _root_.AbcNumberFields.Lifts.word_Q (c : ℕ)
     have lab : ∀ g : Ren, dist (A.reduceFiltration p.1 (g • z)) ((𝒮 p).inc (g • zo p)) = dist (A.reduceFiltration p.1 z) ((𝒮 p).inc (zo p)) :=
       fun g => by rw [reduction_smul, Site.inc_act, _root_.dist_smul]
     simp only [lab, Fin.sum_univ_three] at h₁
-    have h₂ := h₂.trans (add_le_add_left h₁ _)
     rw [reduction_smul, smul_inv_smul]
     exact ⟨by linarith, by linarith [pos (c + 3)], by linarith⟩
 end AbcFoundations.JetTheory

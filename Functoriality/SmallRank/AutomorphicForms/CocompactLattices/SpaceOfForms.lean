@@ -686,7 +686,6 @@ theorem exists_short_vector_off_hyperplane {V ι : Type} [AddCommGroup V] [Modul
     have e1 : ∑ j, y j * n j = s := rfl
     have e2 : ∑ j, n j * n j = 1 := nn
     rw [e1, e2]
-    have := a1
     field_simp
     rw [ha]
     field_simp
@@ -981,8 +980,6 @@ theorem adelicTranslateLattice_dual (A : Arc (E := E) 𝔅 N) : ∃ D : ℕ, 0 <
   obtain ⟨D₁, p₁, h₁⟩ := exists_nsmul_mem_integralAdelicLattice_of_isCompact₂ (E := E) (𝔅 := 𝔅) (Set.finite_range fun i => (1 : AutomorphicRepresentationsGL.FiniteAdeles₄ E) ⊗ₜ[E] f i).isCompact
   obtain ⟨D₂, p₂, h₂⟩ := exists_nsmul_mem_integralAdelicLattice_of_isCompact₂ (E := E) (𝔅 := 𝔅) (isCompact_integralAdelicLattice₂.image continuous_star)
   refine ⟨D₂ * (D₀ * D₁), by positivity, fun u hu y h => ?_⟩
-  have hv : (star u).1 = (u⁻¹).1 := by
-    rw [eq_inv_of_mul_eq_one_left hu]
   let p : FiniteAdelicAlgebra E 𝔅 := (1 : AutomorphicRepresentationsGL.FiniteAdeles₄ E) ⊗ₜ[E] star y
   have s1 : ∀ x ∈ AdelicUnitLattice u, D₀ • lh (p * (1 : AutomorphicRepresentationsGL.FiniteAdeles₄ E) ⊗ₜ[E] x) ∈ DefiniteUnitaryGroup.finiteIntegralAdeles E := fun x hx => by
     rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, lh_one_tmul_eq_algebraMap_tl, ← map_nsmul]

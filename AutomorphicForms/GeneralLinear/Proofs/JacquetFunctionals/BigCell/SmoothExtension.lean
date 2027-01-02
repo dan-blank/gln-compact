@@ -87,14 +87,11 @@ lemma theta_smooth {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (Ψ : (
     set δ := ‖p.2 (Fin.last n) j.succ‖ with hδ
     have hδ0 : 0 < δ := norm_pos_iff.mpr hj
     set R' := max R 0 + 1 with hR'
-    have hR'0 : 0 < R' := by have := le_max_right R 0; linarith
     have hU1 : IsOpen {q : E × Mx (n + 1) 𝕜 | δ / 2 < ‖q.2 (Fin.last n) j.succ‖} := isOpen_lt continuous_const (ent (n + 1) _ _).continuous.norm
     have hU2 : IsOpen {q : E × Mx (n + 1) 𝕜 | ‖q.2 (Fin.last n) 0‖ * R' < δ / 2} := isOpen_lt ((ent (n + 1) _ _).continuous.norm.mul continuous_const) continuous_const
     have hev : (fun p : E × Mx (n + 1) 𝕜 => A₁ (p.2 (Fin.last n) 0) * Ψ ((p.1, LastRowRatio p.2), SchurComplementBlock₂ p.2) * A₂ ((of (SchurComplementBlock₂ p.2)).det)) =ᶠ[𝓝 p] fun _ => 0 := by
       filter_upwards [hU1.mem_nhds (show δ / 2 < ‖p.2 (Fin.last n) j.succ‖ by rw [← hδ]; linarith),
         hU2.mem_nhds (show ‖p.2 (Fin.last n) 0‖ * R' < δ / 2 by rw [hv]; simp; exact hδ0), (open_det E (n + 1)).mem_nhds hp] with q hq1 hq2 hq3
-      have hq1' : δ / 2 < ‖q.2 (Fin.last n) j.succ‖ := hq1
-      have hq2' : ‖q.2 (Fin.last n) 0‖ * R' < δ / 2 := hq2
       by_cases hq : q.2 (Fin.last n) 0 = 0
       · rw [hq, h10]; simp
       · have hn : 0 < ‖q.2 (Fin.last n) 0‖ := norm_pos_iff.mpr hq

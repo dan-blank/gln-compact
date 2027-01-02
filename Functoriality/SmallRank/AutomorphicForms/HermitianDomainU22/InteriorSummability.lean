@@ -178,7 +178,6 @@ theorem reg_one {ζ : ℕ → PlacewiseMatrixTwo F} {z} (hs : IsKlingenStandardS
   have hμ : 0 < -(z w).re := by have := hs.neg w; linarith
   set μ := -(z w).re with hμd
   obtain ⟨C, hC⟩ := hs.bdd
-  have hC0 : 0 ≤ C := le_trans (norm_nonneg _) (hC 0 w).1
   have h1 : ∀ᶠ m in atTop, 3 * μ / 2 < ((-(ζ m w + (ζ m w)ᴴ)) 1 1).re :=
     (MajorantStandardSequence.q1_lim hs w).eventually_const_lt (by linarith)
   have h0 : ∀ᶠ m in atTop, 4 * C ^ 2 / μ + μ < ((-(ζ m w + (ζ m w)ᴴ)) 0 0).re :=
@@ -198,7 +197,6 @@ theorem reg_one {ζ : ℕ → PlacewiseMatrixTwo F} {z} (hs : IsKlingenStandardS
   set u := ‖x 0‖ with hu
   set v := ‖x 1‖ with hv
   have hu0 : 0 ≤ u := norm_nonneg _
-  have hv0 : 0 ≤ v := norm_nonneg _
   have hpos : 0 < u ∨ 0 < v := by
     by_contra hne
     push_neg at hne

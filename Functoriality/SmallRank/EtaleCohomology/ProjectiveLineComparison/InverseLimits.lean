@@ -288,7 +288,6 @@ theorem inv_analytic {φ : ℂ → ℂ} {ρ : ℝ} (han : ∀ c : ℂ, ρ < ‖c
       · simp [hw0]
       have hlarge := hball w hw0 hw
       have hbd := hb w⁻¹ (hRρ'.le.trans hlarge.le)
-      have hwpos : 0 < ‖w‖ := norm_pos_iff.2 hw0
       rw [norm_mul, norm_pow]
       calc ‖w‖ ^ (k + 1) * ‖φ w⁻¹‖ ≤ ‖w‖ ^ (k + 1) * (C * ‖w⁻¹‖ ^ k) := by gcongr
         _ = C * ‖w‖ := by

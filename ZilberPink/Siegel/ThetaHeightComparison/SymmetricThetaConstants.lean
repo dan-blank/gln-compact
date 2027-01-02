@@ -86,7 +86,7 @@ theorem nul_eq_om_mul_thetaConstant (τ : Pt g) (c : LevelCharacteristic g M) : 
     show _ = (((-c (.inr j) : Fin M) : ℕ) : ℂ) / M + _
     rcases val_neg_cases (c (.inr j)) with ⟨h1, h2⟩ | h
     · simp [h1, h2]
-    · have h0 : (c (.inr j) : ℕ) ≠ 0 := fun h0 => by have := (-c (.inr j)).2; omega
+    · have h0 : (c (.inr j) : ℕ) ≠ 0 := fun h0 => by omega
       have h' : (((-c (.inr j) : Fin M) : ℕ) : ℂ) + (c (.inr j) : ℕ) = M := by exact_mod_cast h
       rw [if_neg h0]
       push_cast; field_simp
@@ -102,7 +102,6 @@ theorem quarter_neg (a : Fin M) (h : M ∣ 4 * (a : ℕ)) :
   · simp [h1, h2]
   · obtain ⟨t, ht⟩ := h
     have ht4 : t < 4 := by
-      have := a.2
       by_contra hc
       have : M * 4 ≤ M * t := Nat.mul_le_mul_left _ (by omega)
       omega

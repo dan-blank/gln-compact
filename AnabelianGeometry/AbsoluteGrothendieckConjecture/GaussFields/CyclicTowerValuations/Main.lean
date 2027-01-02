@@ -43,7 +43,6 @@ theorem cyclicTowerRecursiveEstimate_thm : cyclicTowerRecursiveEstimate.{u} := b
   have hF := cyclicTowerFrobeniusEstimate_thm Ω p hp hpΩ γ hiso w
   have hC := hbτ w' hw'E
   set M := max (p : ℝ)⁻¹ (max σ τ)
-  have hwp : 0 ≤ ‖w‖ ^ p := by positivity
   have e : (γ w - w) ^ p = ((γ w - w) ^ p - (γ (w ^ p) - w ^ p)) +
       (γ (w ^ p - w') + (-(w ^ p - w') + (γ w' - w'))) := by rw [map_sub]; ring
   rw [← norm_pow, e]
@@ -136,8 +135,7 @@ theorem cyclicTowerRamificationEstimate_thm : cyclicTowerRamificationEstimate.{u
           (le_max_of_le_left (le_max_right _ _))))
     rcases le_max_iff.mp h3 with h4 | h4
     · exact h4
-    · have hRp : 0 ≤ R ^ p := by positivity
-      have : R ^ p ≤ 0 := by nlinarith
+    · have : R ^ p ≤ 0 := by nlinarith
       exact this.trans (le_max_of_le_left hp0.le)
   set s := max (p : ℝ)⁻¹ (r 2)
   have hs1 : (p : ℝ)⁻¹ ≤ s := le_max_left _ _

@@ -23,7 +23,6 @@ lemma seriesHasseDeriv_term (m : ℕ) {r : ℝ} (hr : 0 < r) (f : MvPowerSeries 
         (t + oneVarExponent m).prod ((fun _ : Fin 1 => r) · ^ ·)) := by
   rw [finOne_prod_pow_eq, finOne_prod_pow_eq, seriesHasseDeriv_coeff, Finsupp.add_apply, oneVarExponent_zero_apply, pow_add]
   have hc : ‖((t 0 + m).choose m : K)‖ ≤ 1 := IsUltrametricDist.norm_natCast_le_one K _
-  have hrm : 0 < r ^ m := pow_pos hr m
   have hrt : 0 ≤ r ^ (t 0) := (pow_pos hr _).le
   calc ‖((t 0 + m).choose m : K) * coeff (t + oneVarExponent m) f‖ * r ^ (t 0)
       ≤ ‖coeff (t + oneVarExponent m) f‖ * r ^ (t 0) := by

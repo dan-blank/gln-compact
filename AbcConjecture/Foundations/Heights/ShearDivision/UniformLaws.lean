@@ -49,7 +49,6 @@ theorem totalVariation_uniformOn_le {A B : Set α} (hA : A.Finite) (hB : B.Finit
     have : (B.ncard : ℝ) ≤ A.ncard + (B \ A).ncard := by exact_mod_cast this
     linarith
   have e₃ : ((B ∩ S).ncard : ℝ) ≤ B.ncard := by exact_mod_cast Set.ncard_le_ncard Set.inter_subset_left hB
-  have hd : 0 ≤ d := le_trans (Nat.cast_nonneg _) h₁
   have e₄ : ((B ∩ S).ncard : ℝ) / A.ncard ≤ (B ∩ S).ncard / B.ncard + d / A.ncard := by
     rw [div_add_div _ _ hb.ne' ha.ne', div_le_div_iff₀ ha (mul_pos hb ha)]
     have h0 : (0 : ℝ) ≤ (B ∩ S).ncard := Nat.cast_nonneg _

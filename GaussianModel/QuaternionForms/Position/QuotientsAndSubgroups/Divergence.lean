@@ -84,7 +84,6 @@ theorem steep_of_finite (l : Scaled.Line D) (i : Injective (pos : D → ℝ)) (n
       have two : ‖(2 : ℍ)‖ = 2 := (norm_coe 2).trans Real.norm_two
       have lo := norm_sub_norm_le 2 (1 - w)
       have hi := norm_sub_le 2 (1 - w)
-      have z := norm_nonneg (1 - w)
       obtain rfl := gap g m <| by
         have f : ‖w'‖ * ‖1 - g.1‖ ≤ ‖1 - w * w‖ + ‖1 - w'‖ := by
           rw [← norm_mul, mul_sub, ← e]; exact le_of_eq_of_le (by simp) (norm_sub_le ..)

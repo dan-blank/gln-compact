@@ -110,7 +110,6 @@ theorem single_mul_eq_ofPowerSeries_expand {p : ℕ} (hp : p ≠ 0) (c : ℤ →
   ext n
   have t := HahnSeries.coeff_single_mul_add (r := (1 : k)) (x := b) (a := n - p) (b := (p : ℤ))
   rw [sub_add_cancel] at t
-  have hr' : (r : ℤ) < p := by exact_mod_cast hr
   rw [t, one_mul, hb, PowerSeries.coeff_coe]
   split_ifs with h1 h2 h2
   · exact hc _ (by omega)
@@ -119,7 +118,6 @@ theorem single_mul_eq_ofPowerSeries_expand {p : ℕ} (hp : p ≠ 0) (c : ℤ →
     have q0 : 0 ≤ q + 1 := by
       by_contra h
       have : (p : ℤ) * q ≤ p * (-2) := mul_le_mul_of_nonneg_left (by omega) (by positivity)
-      have : (0 : ℤ) ≤ N := by positivity
       linarith
     obtain ⟨j, hj⟩ := Int.eq_ofNat_of_zero_le q0
     have e : N = r + p * j := by

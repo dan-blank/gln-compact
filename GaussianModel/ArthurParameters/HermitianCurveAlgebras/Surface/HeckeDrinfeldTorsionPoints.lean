@@ -80,7 +80,6 @@ theorem Chain.exists_finset {Γ : Type} [LinearOrderedCommGroupWithZero Γ] (v :
         rw [← map_mul, ← e, map_mul, frob_apply, map_pow]
         exact (mul_le_of_le_one_right' l).trans (pow_le_of_le_one (by simp) (v.map_add_le l (small inv pole).le) P.ne_zero)
       have unit : IsUnit (t₁ + t') := by
-        obtain ⟨d, hd⟩ : t₁ + t' ∣ P.frob (t₁ + t') := dvd_pow_self _ P.ne_zero
         obtain ⟨d, hd⟩ : (t₁ + t') ^ 2 ∣ P.frob (t₁ + t') := pow_dvd_pow _ P.one_lt
         exact .of_mul_eq_one (d * t₁ * t') (mul_left_cancel₀ (left_ne_zero_of_mul ne) (by rw [hd] at e; linear_combination t' * e + (t₁ + t') * inv))
       exact this.not_gt (lt_mul_left (zero_lt_iff.2 (unit.map v).ne_zero) pole)

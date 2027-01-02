@@ -42,7 +42,6 @@ theorem top_le_span_algebraMap_basis
   classical
   set K := Om⟮algebraMap L F x⟯
   set ψ := RationalFieldBaseChangeMap hc x
-  have hψ : ∀ a, (ψ a : F) = algebraMap L F a := fun _ => rfl
   have hLs : ∀ a : L, algebraMap L F a ∈
       Submodule.span K (Set.range (fun i => algebraMap L F (e i))) := by
     intro a

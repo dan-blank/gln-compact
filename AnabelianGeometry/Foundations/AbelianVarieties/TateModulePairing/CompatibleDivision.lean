@@ -90,8 +90,6 @@ theorem surj (he : ∀ i, l • e i = 0)
         have : (1 : ℤ) ≤ |c| := Int.one_le_abs hc0
         nlinarith [pow_pos (show (0 : ℤ) < l by exact_mod_cast hl) j]
       have h2 : |(((a i : ℕ) : ℤ) - ((b i : ℕ) : ℤ))| < (l : ℤ) ^ j := by
-        have ha' : ((a i : ℕ) : ℤ) < (l : ℤ) ^ j := by exact_mod_cast (a i).2
-        have hb' : ((b i : ℕ) : ℤ) < (l : ℤ) ^ j := by exact_mod_cast (b i).2
         rw [abs_lt]; constructor <;> linarith [((a i : ℕ) : ℤ).le_refl, show (0:ℤ) ≤ ((a i : ℕ) : ℤ) from by positivity, show (0:ℤ) ≤ ((b i : ℕ) : ℤ) from by positivity]
       linarith
     omega

@@ -45,7 +45,6 @@ lemma det_tot : (Matrix.mvPolynomialX (Fin m) (Fin m) k).det.totalDegree ≤ m :
 
 lemma frobenius_fixedPoints_property_of_lt (hp : 4 * m ^ 2 + m < p) : LarsenPinkRootElements.IsGenericSubgroup (LarsenPink.fix (Fr m p k)) := by
   intro R d hd hR h0
-  have hpp : p.Prime := Fact.out
   let f : ZMod p →+* k := ZMod.castHom (dvd_refl p) k
   let S : Finset k := Finset.univ.image f
   have hS : S.card = p := by

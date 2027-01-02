@@ -92,8 +92,6 @@ theorem infinite_reductions_of_degree_one_places (hB : CurveBasicProperties.{0})
     obtain ⟨W, t, ht, hlt⟩ := hnc
     rw [map_inv₀] at hlt
     have hv : W.1.valuation (x - algebraMap (IsLocalRing.ResidueField O) Fb (IsLocalRing.residue O c')) < 1 := by
-      have hne : W.1.valuation (x - algebraMap (IsLocalRing.ResidueField O) Fb (IsLocalRing.residue O c')) ≠ 0 := by
-        rw [Valuation.ne_zero_iff]; exact hx0
       exact (one_lt_inv_iff₀.1 hlt).2
     refine ⟨W, ?_, hv⟩
     by_contra hWS

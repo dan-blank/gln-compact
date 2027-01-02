@@ -21,8 +21,6 @@ theorem _root_.ArtinAllFields.EF.An.IsIsogenyHomotopyEquivUpTo.qIsog_comp {R G :
     fun i j z => (congrArg (fun φ => φ.hom z) (f'.comm i j)).symm
   have cg : ∀ (i j : ℤ) (z : B.X i), (g.f j).hom ((B.d i j).hom z) = (D.d i j).hom ((g.f i).hom z) :=
     fun i j z => (congrArg (fun φ => φ.hom z) (g.comm i j)).symm
-  have dd : ∀ (i j l : ℤ) (z : A.X i), (A.d j l).hom ((A.d i j).hom z) = 0 :=
-    fun i j l z => congrArg (fun φ => φ.hom z) (A.d_comp_d i j l)
   have hc : ∀ {E : RepCochainComplex R G} {φ : E ⟶ E} (s : Homotopy φ (u • 𝟙 E)) (l m n : ℤ), l + 1 = m → m + 1 = n → ∀ z : E.X m,
       (φ.f m).hom z = (s.hom n m).hom ((E.d m n).hom z) + (E.d l m).hom ((s.hom m l).hom z) + (u : R) • z := by
     intro E φ s l m n hl hn z

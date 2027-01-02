@@ -78,7 +78,6 @@ theorem highRank_bound : TestPolynomialHighRankTerms := by
     (1 + ∑' p : (base T).P, ((c.1 : ℕ) : ℝ) * K₀ * ((nm p : ℝ) ^ 2)⁻¹) ^ 2) with hCc
   set c2 := ‖((2 * Real.pi : ℂ) ^ (c.1 : ℕ))⁻¹‖ with hc2
   set Kp := ∏ a, K₂ a with hKp
-  have hI0 : 0 ≤ I1 := integral_nonneg fun t => norm_nonneg _
   have hKp0 : 0 ≤ Kp := Finset.prod_nonneg fun a _ => (hK₂ a).le
   set D0 := c2 * (Cc * (I1 * (Kp * CA))) with hyp120
   have hD0 : 0 ≤ D0 := by positivity
@@ -95,7 +94,6 @@ theorem highRank_bound : TestPolynomialHighRankTerms := by
   obtain ⟨Cs, hCs⟩ := hs.2 M hM1 hM2
   set Q := |Cs| * 3 ^ O * 3 ^ M * D0 with hQ
   have hQ0 : 0 ≤ Q := by positivity
-  have hM0 : M₀ ≤ M := hM1.le
   have key : ∀ i : Fam Tw, ‖∑ r' ∈ Finset.Ioc (r + 1) n,
       G.E i r' (testPolynomial T Tw n gc i c.2.1 x (Ytr T Tw n gc r i))‖ ≤ n * Q * (Tw.T i.1)⁻¹ := by
     intro i

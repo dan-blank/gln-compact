@@ -1038,7 +1038,6 @@ theorem step_ent {y : GL (Fin N) R} (hy : y ∈ RelativeConstantTerm.RelativeUni
       exact c1 (by simp [RelativeConstantTerm.sV, r])
     have d3 : v ⟨(p.1.1, c), d2⟩ ≠ 0 := fun r => c1 (by simp [RelativeConstantTerm.sV, d2, r])
     have d4 := hv _ d3
-    have d5 := p.2.2
     simp only [ht] at d4 hp
     omega
   rw [e, Matrix.add_apply, Matrix.add_apply, h1, h2, add_zero]
@@ -1070,7 +1069,6 @@ theorem cov_k (y : GL (Fin N) (AdeleRingProduct E)) (hy : y ∈ RelativeConstant
   induction k with
   | zero =>
     refine ⟨1, one_mem _, fun p hp => ?_⟩
-    have := p.2.2
     simp only [ht] at hp
     omega
   | succ k ih =>
@@ -1325,16 +1323,12 @@ theorem det_twoSidedMul_left {h : Matrix (Fin N) (Fin N) R} (hn : isBlockUnipote
   refine det_unip _ ht (fun p q e => ?_) fun p q e => ?_
   · show h q.1.1 p.1.1 * (1 : Matrix (Fin N) (Fin N) R) p.1.2 q.1.2 = 0
     by_cases r : p.1.2 = q.1.2
-    · have := p.2.2
-      have := q.2.2
-      simp only [ht, r] at e
+    · simp only [ht, r] at e
       rw [hn.1 _ _ (by omega), zero_mul]
     · rw [one_apply_ne r, mul_zero]
   · show h q.1.1 p.1.1 * (1 : Matrix (Fin N) (Fin N) R) p.1.2 q.1.2 = _
     by_cases r : p.1.2 = q.1.2
-    · have := p.2.2
-      have := q.2.2
-      simp only [ht, r] at e
+    · simp only [ht, r] at e
       rw [hn.2 _ _ (by omega), r, one_apply_eq, mul_one]
       by_cases s : q.1.1 = p.1.1
       · have : p = q := Subtype.ext (Prod.ext s.symm r)
@@ -1347,16 +1341,12 @@ theorem det_twoSidedMul_right {g : Matrix (Fin N) (Fin N) R} (hn : isBlockUnipot
   refine det_unip _ ht (fun p q e => ?_) fun p q e => ?_
   · show (1 : Matrix (Fin N) (Fin N) R) q.1.1 p.1.1 * g p.1.2 q.1.2 = 0
     by_cases r : q.1.1 = p.1.1
-    · have := p.2.2
-      have := q.2.2
-      simp only [ht, r] at e
+    · simp only [ht, r] at e
       rw [hn.1 _ _ (by omega), mul_zero]
     · rw [one_apply_ne r, zero_mul]
   · show (1 : Matrix (Fin N) (Fin N) R) q.1.1 p.1.1 * g p.1.2 q.1.2 = _
     by_cases r : q.1.1 = p.1.1
-    · have := p.2.2
-      have := q.2.2
-      simp only [ht, r] at e
+    · simp only [ht, r] at e
       rw [hn.2 _ _ (by omega), r, one_apply_eq, one_mul]
       by_cases s : p.1.2 = q.1.2
       · have : p = q := Subtype.ext (Prod.ext r.symm s)
@@ -1622,7 +1612,6 @@ theorem modulus_of_mem_leviMaximalCompact {k : AdelicGeneralLinear E N} (hk : k 
   have h3 := bd _ hk
   have h4 := bd _ ((LeviMaximalCompact₃ E I').inv_mem hk)
   have p1 : 0 < dF I I' k := Real.exp_pos _
-  have p2 : 0 < dF I I' k⁻¹ := Real.exp_pos _
   nlinarith [not_lt.1 h3, not_lt.1 h4]
 theorem isMod [MeasurableSpace (AdelicGeneralLinear E N)] [BorelSpace (AdelicGeneralLinear E N)] (ν : Measure (AdelicRelativeUnipotent E N I I')) [ν.IsHaarMeasure] :
     IsMod I I' ν (dF I I') where

@@ -22,7 +22,7 @@ theorem chain {a : Fin m → ℤ} {C : ℕ} (h : ∀ i j : Fin m, i.val + 1 = j.
   | zero => intro i j e; rw [show i = j from Fin.ext (by omega)]; simp
   | succ d ih =>
     intro i j e
-    have hk : i.val + 1 < m := by have := j.2; omega
+    have hk : i.val + 1 < m := by omega
     have h1 := h i ⟨i.val + 1, hk⟩ rfl
     have h2 := ih ⟨i.val + 1, hk⟩ j (by simp; omega)
     push_cast at h1 h2 ⊢
@@ -77,8 +77,7 @@ theorem supp_bd (D : LocalCorrespondence.Ms x) {W : x.G (m + 1) → ℂ} (hG : G
   have hlow : ∀ i, -((N + m * C : ℕ) : ℤ) ≤ a i := fun i => by
     have h5 := hch (l.val - i.val) i l (by simp [l]; omega)
     have hle : (l.val - i.val) * C ≤ m * C := Nat.mul_le_mul_right _ (by simp [l]; omega)
-    have hle' : (((l.val - i.val) * C : ℕ) : ℤ) ≤ ((m * C : ℕ) : ℤ) := by exact_mod_cast hle
-    push_cast at hle' h5 ⊢
+    push_cast at h5 ⊢
     linarith
   have hdet : ‖(mirabolicMatrix (tA D a * k.1).val 0).det‖ = ‖(u.val * p.val).det‖ := by rw [he]
   rw [mirab_eq, det_mirabolicBlock, det_mul, norm_mul, det_P0 P0 hc p hp, mul_one,
@@ -97,7 +96,6 @@ theorem supp_bd (D : LocalCorrespondence.Ms x) {W : x.G (m + 1) → ℂ} (hG : G
     nsmul_eq_mul] at h6
   have h7 : ((m - 1 : ℕ) : ℤ) = (m : ℤ) - 1 := by push_cast [Nat.cast_sub hm]; ring
   rw [h7] at h6
-  have hL0 : (0 : ℤ) ≤ ((N + m * C : ℕ) : ℤ) := by positivity
   nlinarith
 
 end ArtinGaloisProofs.InertMirabolicAverage

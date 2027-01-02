@@ -9,7 +9,6 @@ open Probes.FlagTruncation (trunc)
 variable {L : Lin} [World L] {Z Z' : Flow} {x ξ γ N b : ℝ} {V V' y : L.SubspaceFlag} {F F' Y Y' : Z → L.SubspaceFlag}
 
 theorem pow_gap (l : 10 ^ 5 ≤ x) (a b : ℕ) (k : a < b := by decide) : 0 < (x ^ b)⁻¹ ∧ 10 ^ 5 * (x ^ b)⁻¹ ≤ (x ^ a)⁻¹ := by
-  have p : 0 < x := by linarith
   refine ⟨by positivity, ?_⟩
   grw [← pow_le_pow_right₀ (by linarith) (Nat.add_one_le_of_lt k), l]; apply le_of_eq; field_simp; ring
 
@@ -74,7 +73,6 @@ theorem Follows.coarse (f : B.Follows (x ^ 70)⁻¹ (x ^ 8) (x ^ 61)⁻¹ V F) (
 variable [S.Spreading]
 
 theorem inMean_coarse (l : 10 ^ 5 ≤ x) (f : B.Coarse x V F) (f' : B.Coarse x V' F') : InMean B.ξ (fun z => |pair (F z) (F' z) - pair V V'|) (x ^ 3)⁻¹ := by
-  have : 0 < x := by linarith
   refine ⟨_, integrableOn_stepwise (f.cells.stepwise.map₂ f'.cells.stepwise (|pair · · - pair V V'|)) _, le_rfl, (f.integral_le f').trans ?_⟩
   calc _ = 336 * (x ^ 12)⁻¹ + 2 * (x ^ 4)⁻¹ := by field_simp
     _ ≤ _ := by linarith [pow_gap l 4 12, pow_gap l 3 4]

@@ -15,7 +15,7 @@ theorem gal1At (l1 : L1) (l2 : L2) {g M₁ M₂ : ℕ} (hB : ∀ M, 0 < M → M�
   intro σ τ hτ
   let Lv : ℕ → ℕ := fun n => M ^ 2 * n.factorial
   have hL : ∀ n, 0 < Lv n := fun n => by positivity
-  have hL2 : ∀ n, 0 < 2 * Lv n ^ 2 := fun n => by have := hL n; positivity
+  have hL2 : ∀ n, 0 < 2 * Lv n ^ 2 := fun n => by positivity
   have hML : ∀ n, M ∣ Lv n := fun n => (dvd_pow_self M two_ne_zero).mul_right _
   have hLL : ∀ {a b}, a ≤ b → Lv a ∣ Lv b := fun h => Nat.mul_dvd_mul_left _ (Nat.factorial_dvd_factorial h)
   have hLL2 : ∀ {a b}, a ≤ b → 2 * Lv a ^ 2 ∣ 2 * Lv b ^ 2 := fun h =>

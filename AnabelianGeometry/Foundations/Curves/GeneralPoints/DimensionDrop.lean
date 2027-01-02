@@ -61,8 +61,6 @@ theorem greedy (hF : IsFunField kb F) : ∀ (n : ℕ) (M : HDiv kb F) (T : Finse
         simp only [Finset.mem_insert, not_or] at this
         simpa using this.2
     · rw [Fin.sum_univ_succ, ← sub_sub]
-      have e1 : (Fin.cons Q P : Fin (n + 1) → HPlace kb F) 0 = Q := rfl
-      have e2 : ∀ i : Fin n, (Fin.cons Q P : Fin (n + 1) → HPlace kb F) i.succ = P i := fun _ => rfl
       exact hP0
 
 end GreedyPointDrop

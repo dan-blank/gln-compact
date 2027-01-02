@@ -69,7 +69,6 @@ theorem HasData.mean {α : ℕ → ι → κ → DigitProfile} {m : ℕ → ι �
   induction K, hK using Nat.le_induction with
   | base => simpa using h 0
   | succ K hK ih =>
-    have pos : 0 < K := hK
     refine (ih.combination hΛ (h K) (s := K / (K + 1)) (t := (K + 1)⁻¹) (by field_simp)).mono
       (fun i k => ?_) (fun i => le_of_eq ?_) (le_of_eq ?_)
     · rw [sum_range_succ, smul_add, smul_smul, Nat.cast_succ]

@@ -70,7 +70,7 @@ theorem cs_vals (hCS : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedKirillovNo
     · rw [hs]
     split_ifs with hij
     · rw [hconj]; simp only [of_apply, rat]
-      have hlt : i.val + 1 < m + 1 := by have := j.isLt; omega
+      have hlt : i.val + 1 < m + 1 := by omega
       rw [dif_pos hlt]
       have hj : j = ⟨i.val + 1, hlt⟩ := Fin.ext hij.symm
       subst hj; ring

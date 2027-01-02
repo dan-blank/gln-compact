@@ -105,7 +105,7 @@ theorem exists_unipotent_mul_columnMatrix_eq {u : GL (Fin n) R} (hu : IsUpperUni
     by_cases hab : a.val + 1 = b.val
     · rw [if_pos hab, hwe, if_neg (fun e => by rw [e] at hab; omega)]
       by_cases h : a < j
-      · have hb : b ≤ j := by rw [Fin.le_def]; have := Fin.lt_def.1 h; omega
+      · have hb : b ≤ j := by rw [Fin.le_def]; omega
         rw [dif_pos h, hz b hb, mul_zero, add_zero]
       · rw [dif_neg h, add_zero]
     · rw [if_neg hab]

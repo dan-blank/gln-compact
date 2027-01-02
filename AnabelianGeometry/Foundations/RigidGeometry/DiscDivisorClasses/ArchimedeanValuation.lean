@@ -55,8 +55,6 @@ theorem valuation_part_archimedean (hM1 : M1) (i : Fin M.n) (x y : F) (hx : x �
   obtain ⟨e, he⟩ := (hM1 l Ω κ F b M M.t (Or.inl rfl)).2.1 i x hx0
   obtain ⟨d, hd⟩ := (hM1 l Ω κ F b M M.t (Or.inl rfl)).2.1 i y hy
   rw [map_mul] at he hd
-  have hvx0 : (M.V i).valuation x ≠ 0 := by simpa using hx0
-  have hvy0 : (M.V i).valuation y ≠ 0 := by simpa using hy
   have hve0 : (M.V i).valuation (algebraMap Ω F e) ≠ 0 := fun h => by rw [h, zero_mul] at he; exact zero_ne_one he
   have hvd0 : (M.V i).valuation (algebraMap Ω F d) ≠ 0 := fun h => by rw [h, zero_mul] at hd; exact zero_ne_one hd
   have hex : (M.V i).valuation x = ((M.V i).valuation (algebraMap Ω F e))⁻¹ := eq_inv_of_mul_eq_one_right he
@@ -71,7 +69,6 @@ theorem valuation_part_archimedean (hM1 : M1) (i : Fin M.n) (x y : F) (hx : x �
   obtain ⟨K, hK⟩ := pow_unbounded_of_one_lt ‖b.j d‖ norms_le_uniformBound
   refine ⟨K, fun K' hK' => ?_⟩
   have hle : ‖b.j d‖ ≤ ‖b.j e‖ ^ K' := (hK.le).trans (pow_le_pow_right₀ norms_le_uniformBound.le hK')
-  have he0 : e ≠ 0 := fun h => by rw [h, map_zero, map_zero] at hve0; exact hve0 rfl
   have hq : d * (e ^ K')⁻¹ ∈ b.O := (b.ok.2.2.1 _).2 (by
     rw [map_mul, map_inv₀, map_pow, norm_mul, norm_inv, norm_pow]
     have hp : 0 < ‖b.j e‖ ^ K' := pow_pos (by linarith) _

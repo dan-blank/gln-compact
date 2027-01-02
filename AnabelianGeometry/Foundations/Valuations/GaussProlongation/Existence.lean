@@ -27,7 +27,6 @@ theorem gaussProlongation_exists : M0_Ex := by
   haveI hP : (RingHom.ker g).IsPrime := RingHom.ker_isPrime g
   have hmemP : ∀ p : b.O[X], e p ∈ RingHom.ker g ↔ p.map b.r = 0 := by
     intro p; rw [RingHom.mem_ker]; simp [g]
-  have he : ∀ p, ((e p : φ.range) : F) = φ p := fun p => rfl
   obtain ⟨B, hB⟩ := (LocalSubring.ofPrime φ.range (RingHom.ker g)).exists_le_valuationSubring
   obtain ⟨hle, hloc⟩ := LocalSubring.le_def.1 hB
   have hAS := LocalSubring.le_ofPrime φ.range (RingHom.ker g)

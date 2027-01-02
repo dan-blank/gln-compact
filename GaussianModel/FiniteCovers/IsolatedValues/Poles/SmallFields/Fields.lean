@@ -63,7 +63,6 @@ def null : Ideal F.moderate where
   add_mem' {f g} p q κ := by
     filter_upwards [p (κ + 0 + 1), q (κ + 0 + 1), F.mul_le κ 0, F.two_le 0] with Λ p q l t
     have b := bound_pos κ Λ
-    have l : bound κ Λ * 2 ≤ bound (κ + 0 + 1) Λ := by nlinarith
     refine (mul_le_mul_of_nonneg_left (abs_add_le (f.1 Λ) (g.1 Λ)) b.le).trans_lt ?_
     nlinarith [abs_nonneg (f.1 Λ), abs_nonneg (g.1 Λ)]
   smul_mem' f g q κ := by

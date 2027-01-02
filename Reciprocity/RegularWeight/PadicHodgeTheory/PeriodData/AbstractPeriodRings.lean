@@ -800,9 +800,7 @@ theorem est {Gm : Type} (g0 : Gm) (ϖ : F) (h0 : ϖ ≠ 0) (h1 : ‖ϖ‖ < 1)
   obtain ⟨Cy, hCy0, hCy⟩ := mat_bound Y
   obtain ⟨Cy', hCy0', hCy'⟩ := mat_bound Y'
   set CT : ℝ := (n : ℝ) * ((n : ℝ) * (Cx * 1) * Cx') with hCT
-  have hCT0 : 0 ≤ CT := by positivity
   set Q : ℝ := (n : ℝ) * ((n : ℝ) * Cy' * Cy) with hQ
-  have hQ0 : 0 ≤ Q := by positivity
   set τ : ℝ := η / (Q + 1) with hτ
   have hτ0 : 0 < τ := by positivity
   have hQτ : Q * τ < η := by
@@ -887,7 +885,6 @@ theorem est {Gm : Type} (g0 : Gm) (ϖ : F) (h0 : ϖ ≠ 0) (h1 : ‖ϖ‖ < 1)
       rw [hEn, show d a * eM j T a b * d' b = (d a * d' b) * eM j T a b by ring, e1, one_mul]
       exact hj.le
     · set K := ‖d a * d' b‖ with hK
-      have hK0 : 0 ≤ K := norm_nonneg _
       filter_upwards [h_lt hab (τ / 2 / (K + 1)) (by positivity),
         h_ne hab.ne' (τ / 2) (by positivity)] with j hj hj'
       rw [hEn]

@@ -13,7 +13,7 @@ open GeneralLinearForms.Proofs₂.UnipotentColumn (uni_add)
 
 section
 variable {R : Type} [CommRing R] {i l : ℕ}
-def mu (U : Matrix (Fin i) (Fin l) R) : Blk (i + l) i → R := fun q => U ⟨q.1.1.val, q.2.1⟩ ⟨q.1.2.val - i, by have := q.1.2.2; have := q.2.2; omega⟩
+def mu (U : Matrix (Fin i) (Fin l) R) : Blk (i + l) i → R := fun q => U ⟨q.1.1.val, q.2.1⟩ ⟨q.1.2.val - i, by omega⟩
 theorem um_mu_cancel (U : Matrix (Fin i) (Fin l) R) : um (mu U) = U := by
   ext r s; simp [um, mu]
 theorem blockDiag_mul₄ (a a' : GL (Fin i) R) (d d' : GL (Fin l) R) : bl (a * a') (d * d') = bl a d * bl a' d' := by

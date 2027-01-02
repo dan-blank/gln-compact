@@ -16,7 +16,6 @@ theorem main : GeneralLinearForms.GodementJacquet.St_lin → GeneralLinearForms.
   have hC0 : 0 ≤ C := le_trans (by positivity) (hC 0)
   set B : ℝ := (1 + 2 * n ^ 2) * n.factorial with hB
   set K0 : ℝ := B ^ r * (1 + n.factorial) ^ m with hK0
-  have hB0 : 0 ≤ B := by positivity
   have hK00 : 0 ≤ K0 := by positivity
   have hg : Integrable (fun x : Mx n K => K0 * C * ∏ a, ∏ b, ((1 + ‖x a b‖) ^ N)⁻¹) (muM μ n n) := by
     apply Integrable.const_mul
@@ -30,7 +29,6 @@ theorem main : GeneralLinearForms.GodementJacquet.St_lin → GeneralLinearForms.
     exact Complex.measurable_ofReal.comp (Real.measurable_exp.comp
       (measurable_const.mul (Real.measurable_log.comp cont_det.norm.measurable)))
   refine hg.mono' hmeas (Filter.Eventually.of_forall fun x => ?_)
-  have hprod0 : 0 ≤ ∏ a, ∏ b, ((1 + ‖x a b‖) ^ N)⁻¹ := by positivity
   by_cases hu : IsUnit (of x)
   swap
   · have : ex0 (fun y => ((sz y : ℝ) : ℂ) ^ r) x = 0 := dif_neg hu

@@ -25,7 +25,6 @@ theorem exists_fixed (r : ℕ) {θ β : ℝ} (m : |θ| < π / 2) (mβ : β ∈ I
   generalize 4 * (r + 1) = J at *
   obtain ⟨c, c0, sep⟩ := exists_separate r
   obtain ⟨K₀, k₁, k₂⟩ : ∃ K, ‖charge r (R.poly J 0)‖ + 1 ≤ K ∧ 2 * 16 ^ J / c ≤ K := ⟨_, le_max_left .., le_max_right ..⟩
-  have K0 : 0 < K₀ := lt_of_lt_of_le (by positivity) k₂
   have S0 := speed_nonneg r K₀
   obtain ⟨d, d0, detect⟩ := exists_detect (Complex.reCLM.comp (Complex.exp (θ * .I) • ideal r)) (ideal_nondeg m) one_pos
   obtain ⟨ζ, ζ0, l₀, l₁, l₂, l₃, l₄⟩ := ((small_mul (2 * K₀) (sin_pos_of_pos_of_lt_pi (half_pos β0) (by angles))).and ((eventually_le_nhds one_pos).and

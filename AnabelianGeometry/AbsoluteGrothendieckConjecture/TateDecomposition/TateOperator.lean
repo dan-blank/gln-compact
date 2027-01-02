@@ -161,7 +161,6 @@ theorem t3_local_inj [Fact p.Prime] (h : tateDecompositionHyp p m u S A ζ γ r 
     (he : ((ζ 1 ^ v : Sˣ) : S) * (⇑γ)^[p ^ j] a = a) : a = 0 := by
   obtain ⟨y, -, hy1, -, -, hD⟩ := norm_mul_iterate_gamma_sub_le h hv j
   have hr : 0 < r := h.2.2.2.2.2.2.2.2.2.2.2.2.1
-  have hρ0 : 0 ≤ ρ := h.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hρr : ρ < r := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hK1 : ρ / r < 1 := (div_lt_one hr).mpr hρr
   set l := ((ζ 1 ^ v : Sˣ) : S)
@@ -169,7 +168,7 @@ theorem t3_local_inj [Fact p.Prime] (h : tateDecompositionHyp p m u S A ζ γ r 
     linear_combination y * he - a * hy1
   have hn := (hD a ha).2
   rw [e, norm_neg] at hn
-  have h0 : ‖a‖ = 0 := by nlinarith [norm_nonneg a, div_nonneg hρ0 hr.le]
+  have h0 : ‖a‖ = 0 := by nlinarith [norm_nonneg a]
   exact norm_eq_zero.mp h0
 
 end
@@ -296,7 +295,6 @@ theorem tate_gamma_sub_one_invertible : tateGammaSubOneInvertible := by
           rw [(tateComponents_E_mul h t (tateComponents_mem h y t)).1, E_mul_norm h] at hself
           have hC1 : 1 ≤ C₂ := by
             by_contra hC'
-            have hC'' : C₂ < 1 := not_le.mp hC'
             nlinarith
           nlinarith [norm_nonneg y]
       calc r⁻¹ * ‖tateComponents h y t‖ ≤ r⁻¹ * (C₂ ^ 2 * ‖y‖) :=

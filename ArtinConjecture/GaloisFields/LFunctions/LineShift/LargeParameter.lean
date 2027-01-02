@@ -55,7 +55,6 @@ lemma num_exists (hAx : W.Ax c) : ∃ T₀ : ℝ, ∀ i, T₀ ≤ W.T i → Num 
     rw [div_le_iff₀ hth] at this
     rw [← div_eq_mul_inv, div_le_iff₀ Lp]; linarith
   · rw [e4]
-    have : (2 : ℝ) < W.𝓛 i ^ 4 := by nlinarith
     rw [inv_lt_comm₀ p4 (by norm_num)]; norm_num; linarith
   · unfold TowerWithFamilies.H
     exact Real.one_le_rpow (by linarith [hAx.T1 i]) (by linarith [hAx.A1.2.1])
@@ -95,7 +94,6 @@ lemma exists_partnerZeroData_of_large (hAx : W.Ax c) (hS : ArtinGalois.A6.Symm) 
     rw [Real.rpow_add (by linarith)]
     have : (7 : ℝ) ≤ W.T i ^ (3 : ℝ) := by
       have : (2 : ℝ) ^ (3 : ℝ) ≤ W.T i ^ (3 : ℝ) := Real.rpow_le_rpow (by norm_num) hT (by norm_num)
-      have e : (2 : ℝ) ^ (3 : ℝ) = 8 := by norm_num
       linarith
     have hp : 0 ≤ W.T i ^ c.C₁ := by positivity
     nlinarith

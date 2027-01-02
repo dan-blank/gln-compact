@@ -101,7 +101,6 @@ theorem sBd : BoundedPurityNonvanishing.SBd := by
     have hre : |s.re| ≤ ‖s‖ := Complex.abs_re_le_norm s
     have hp : (0 : ℝ) < n * AutomorphicRepresentationsGL.dK F := mul_pos hnr hd
     rw [hxdef, abs_div, abs_neg, abs_of_pos hp, div_le_iff₀ hp]
-    have : (AutomorphicRepresentationsGL.dK F : ℝ) * (n * A) = A * (n * AutomorphicRepresentationsGL.dK F) := by ring
     linarith
   · obtain ⟨pl⟩ := (inferInstance : Nonempty (InfinitePlace F))
     have md := (UnitaryTraceFormula.TwistInfinitesimalCharacter.mod_one CyclicBaseChange.Top.inn CyclicBaseChange.Top.pInf CyclicBaseChange.Top.exponentDictionary_holds (AutomorphicTensorProduct.cf (P.twAbs (x : ℂ)) hn) hx
@@ -114,7 +113,6 @@ theorem sBd : BoundedPurityNonvanishing.SBd := by
     rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos q0] at h1
     simp only [Complex.neg_re, Complex.ofReal_re] at h1
     rw [Real.rpow_neg q0.le] at h1
-    have qx : 0 < SymplecticTransfer.qv w ^ x := Real.rpow_pos_of_pos q0 x
     field_simp at h1
     exact h1
 
@@ -149,7 +147,6 @@ theorem genericValue_nonzero_of_bound (sb : BoundedPurityNonvanishing.SBd) (br :
     have := MiddleDegreeVanishing.PlacesUpToConjugation.absNorm_eq hp hD' v h
     have := hle v hv
     omega
-  have hll : l * l₂ ≤ C := by rw [hC]; exact Nat.le_add_right _ _
   have hl1 : l ≤ l * l₂ := Nat.le_mul_of_pos_right l hl₂
   have hpl : p ≠ l := by omega
   refine ⟨p, ⟨hp, MiddleDegreeVanishing.PlacesUpToConjugation.splitC hp hD', fun h => ?_, hoff⟩, ?_⟩

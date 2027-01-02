@@ -104,7 +104,6 @@ theorem frameRatio_chartFrame_eq_cocycle (ob : ModuliObjectBaseChange) (hs : IsU
     (v : NaiveModuliObject₂ i Ω) (hv : x ≫ S.c = S.pt s v) (e : v.X.Lie) :
     frR (frAt ob hs om a x h s v hv e) (frAt ob hs om a₁ x h₁ s v hv e) =
       evalAt x _ h₂ (ω.c a a₁ : Γ(S.X, ω.U a ⊓ ω.U a₁)) := by
-  have P := isFr_at ob om a x h s v hv e
   have hI := (isFr_at ob om a x h s v hv e).choose_spec.choose_spec
   have hI₁ := (isFr_at ob om a₁ x h₁ s v hv e).choose_spec.choose_spec
   have hx := ev_spec x (ω.aff a) h

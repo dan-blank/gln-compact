@@ -72,7 +72,6 @@ theorem _root_.ArtinAllFields.CyclicPatchedModules.At.descend_there (hb : s.φ b
     have := IsLocalHom.of_surjective s.ρ s.onto
     rw [← cenX, Ideal.comap_comap, show s.ψ.comp σ.π = s.ρ.comp s.φ from RingHom.ext fun b => (s.comm b).symm, ← Ideal.comap_comap, IsLocalRing.maximalIdeal_comap s.ρ]
   obtain ⟨w, hwG, hwP, -⟩ := goodG.exists_word H.imports goodP a.sec
-  set G := (maximalIdeal a.R).comap a.f
   set P := (maximalIdeal R').comap f'
   obtain ⟨mp, prim'⟩ := seed_primary H.partI s
   have cP := cuts_loc H a f' goodP hwP P rfl

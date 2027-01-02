@@ -20,7 +20,6 @@ theorem z_strip (Q : ℕ) (hQ : 1 < Q) {m : ℕ} (t : Fin m → ℝ) (u : ℂ) (
   rw [Real.exp_lt_one_iff]
   have hL : 0 < Real.log Q := Real.log_pos (by exact_mod_cast hQ)
   have := sr_le x.2.1 u.re
-  have : sr x.2.1 * u.re - ϑ < 0 := by linarith
   nlinarith
 
 theorem norm_boolSign_mul (b : Bool) (z : ℂ) : ‖sg b * z‖ = ‖z‖ := by cases b <;> simp [sg]

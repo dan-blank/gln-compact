@@ -159,7 +159,6 @@ theorem blockDiagonalMatrix_diag_and_support {x₁ x₃ : RamanujanSelberg.G k r
     · refine ⟨lt_of_le_of_ne (le_of_not_gt fun hlt => h ((blockTriangular_and_diag_eq_one_of_unipotent h₃).1 ?_)) hij, Or.inr q⟩
       show (⟨j.val - (N - r), _⟩ : Fin r) < ⟨i.val - (N - r), _⟩
       simp only [Fin.mk_lt_mk]
-      have : j.val < i.val := hlt
       omega
     · exact absurd rfl h
 

@@ -40,7 +40,6 @@ lemma kernelDecay_mul_modulus_div_char (hch : ModulusCharacterKernelRules) (x : 
   refine ⟨max C 0, fun t => ?_⟩
   have mp := md_pos t.ne_zero
   have p1 := Real.rpow_pos_of_pos mp σ
-  have p2 := Real.rpow_pos_of_pos mp x.2.re
   show ‖α t.val * md t.val / ch x t‖ ≤ _
   by_cases ht : t.val ∈ tsupport α
   · have := hC _ ht

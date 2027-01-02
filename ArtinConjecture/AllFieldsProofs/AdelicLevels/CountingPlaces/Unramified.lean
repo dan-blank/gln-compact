@@ -19,7 +19,6 @@ theorem unr {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] (h : Automorp
   have : IsGalois (maximalRealSubfield k) k := inferInstance
   let q : Ideal (𝓞 (maximalRealSubfield k)) := u.asIdeal.under _
   have : u.asIdeal.LiesOver q := ⟨rfl⟩
-  have q0 : q ≠ ⊥ := Ideal.IsIntegral.comap_ne_bot _ u.ne_bot
   have e1 : q.ramificationIdxIn (𝓞 k) = 1 := by
     rw [Ideal.ramificationIdxIn_eq_ramificationIdx q u.asIdeal (Gal(k/(maximalRealSubfield k)))]
     exact Ideal.ramificationIdx_eq_one_of_isUnramifiedAt

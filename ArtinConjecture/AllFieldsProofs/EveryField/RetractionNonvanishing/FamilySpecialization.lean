@@ -85,8 +85,6 @@ theorem spec_field {ρ : MatRep F.G ι Λ⟦X⟧} {T : F.Lev} (c : Conds B F ι 
     (ker : ∀ n P, e n P = 0 ↔ X - C (y n) ∣ P) (ne : xi (PowerSeries.map f) ρ T (c.map C) ≠ 0) :
     ∀ᶠ n in cofinite, xi (f.comp (e n)) ρ T c ≠ 0 := by
   let _ : Algebra Λ A := f.toAlgebra
-  have fa : ∀ r, algebraMap Λ A r = f r := fun _ => rfl
-  have aX : ∀ r, algebraMap Λ Λ⟦X⟧ r = C r := fun r => by simp
   let g₁ : Λ⟦X⟧ →ₐ[Λ] A⟦X⟧ := PowerSeries.mapAlgHom (Algebra.ofId Λ A)
   let f₁ : A →ₐ[Λ] A⟦X⟧ := (Algebra.ofId A A⟦X⟧).restrictScalars Λ
   let ι₁ : A ⊗[Λ] Λ⟦X⟧ →ₐ[Λ] A⟦X⟧ := Algebra.TensorProduct.lift f₁ g₁ fun _ _ => Commute.all _ _

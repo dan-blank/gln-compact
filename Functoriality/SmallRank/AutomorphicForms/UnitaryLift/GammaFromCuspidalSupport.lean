@@ -490,7 +490,6 @@ theorem core (hS : RankinSelbergTheory.Sha) {N n : ℕ} (hN : 0 < N) (hn : 0 < n
     have h2 := hasProd_compl (hasProd_V hc) T fun v hv => Finset.prod_ne_zero_iff.2 fun w _ => inv_ne_zero
       (hXw v w (s + 1 / 2) (by
         simp only [Complex.add_re, Complex.div_ofNat_re, Complex.one_re]
-        have XT0 : 0 ≤ XT := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _
         linarith [hXT' v hv w, abs_nonneg x₀, abs_nonneg x₁])).2
     refine ⟨c * ∏ v ∈ T, (∏ w : Ov v, ((Pd w.1).eval ((SymplecticTransfer.qv w.1 : ℂ) ^ (-(s + 1 / 2))))⁻¹)⁻¹, ?_, ?_⟩
     · convert h2 using 1

@@ -29,7 +29,7 @@ theorem senMatrixOnTranslate_constantCoeff_idempotent_atEveryPrime (hEx : GenusZ
   let z'' : PtAtEveryPrime M' := ⟨c', hwt, hind, G'⟩
   obtain ⟨act, c, up, U, -, -, hB, hc, -⟩ := (((hEx.2.2.2 X).2.2 M').2.2.2.2 z'').2
   have hU1 := hUh X M M' z k' π hV hπ c' ι hwt hind hcι c hc
-  obtain ⟨x, hx⟩ := hU (by have h1 := (Fact.out : p.Prime).two_le; have h2 : 2 ≤ p := X.hyp.1.1; omega) M'.d M'.e M'.R act c up U M'.T hB M.d z.G ι hU1
+  obtain ⟨x, hx⟩ := hU (by have h2 : 2 ≤ p := X.hyp.1.1; omega) M'.d M'.e M'.R act c up U M'.T hB M.d z.G ι hU1
   obtain ⟨w, hw⟩ := hx (addCharBasisValues p ψ) ⟨k, fun i => hψ _⟩
   have hβ : beta p z.G.io z.G.θ (fun j => c (ι j)) = fun a => z.β (π a) := by
     funext a

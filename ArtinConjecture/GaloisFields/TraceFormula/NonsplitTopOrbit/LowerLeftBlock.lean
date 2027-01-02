@@ -72,17 +72,12 @@ variable {n r j : ℕ}
 theorem lt_iff_lt_and_not_corner (hj : j + 1 = n) (p : Fin (n - r) × Fin (n - r)) :
     (p.1 < p.2) ↔ (p.1 < p.2 ∧ ¬ (j - r ≤ p.1.val ∧ n - 2 * r + (j + r - n) ≤ p.2.val)) := by
   refine ⟨fun h => ⟨h, ?_⟩, fun h => h.1⟩
-  have := p.2.isLt
   rw [Fin.lt_def] at h
   omega
 
 def eY (hj : j + 1 = n) : Tri (n - r) ≃ TYd n r j := Equiv.subtypeEquivRight (lt_iff_lt_and_not_corner hj)
 
 theorem isEmpty_cornerIndex (hj : j + 1 = n) : IsEmpty (TYk n r j) := ⟨fun p => by
-  have := p.1.2.isLt
-  have h := p.2.1
-  have := p.2.2.1
-  rw [Fin.lt_def] at h
   omega⟩
 
 theorem uJ_eq_one_add_low_mul_lrU (hj : j + 1 = n) (hr : r ≤ j) (X : Fin (j - r) × Fin r → Q.y.K) (yd : TYd n r j → Q.y.K)
@@ -106,8 +101,7 @@ theorem uJ_eq_one_add_low_mul_lrU (hj : j + 1 = n) (hr : r ≤ j) (X : Fin (j - 
   have hi := i.isLt
   have hc := c.isLt
   by_cases h : i = c
-  · have : i.val = c.val := congrArg Fin.val h
-    rw [if_pos h, if_pos h, dif_neg (by omega), add_zero]
+  · rw [if_pos h, if_pos h, dif_neg (by omega), add_zero]
   rw [if_neg h, if_neg h]
   by_cases h1 : r ≤ i.val ∧ r ≤ c.val ∧ i.val < c.val
   · have h2 : ¬ (j - r ≤ i.val - r ∧ n - 2 * r + (j + r - n) ≤ c.val - r) := by omega
@@ -126,8 +120,6 @@ theorem uJ_eq_one_add_low_mul_lrU (hj : j + 1 = n) (hr : r ≤ j) (X : Fin (j - 
 theorem uJ_apply_eq_lrU_of_lt (hj : j + 1 = n) (hr : r ≤ j) (X : Fin (j - r) × Fin r → Q.y.K) (yd : TYd n r j → Q.y.K)
     (yk : TYk n r j → Q.x.K) (z : Fin r × Fin (n - j - 1) → Q.x.K) (i c : Fin n) (h : i.val < c.val) :
     Q.uJ n r j X yd yk z i c = Q.lrU n r (fun p => yd (eY hj p)) i c := by
-  have hi := i.isLt
-  have hc := c.isLt
   simp only [QL.uJ, QL.lrU, Matrix.of_apply]
   have hne : i ≠ c := fun e => by rw [e] at h; omega
   rw [if_neg hne, if_neg hne]
@@ -170,7 +162,6 @@ theorem matrixCharacter_section_eq_superdiagonal (hj : j + 1 = n) (hr : r ≤ j)
     simp only [Prod.ext_iff, Fin.ext_iff] at h
     exact Subtype.ext (Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega)))
   · rintro ⟨i, c⟩ _ h
-    have hi := i.isLt
     have hc := c.isLt
     have hh : i.val + 1 = c.val := by by_contra hh; exact h (if_neg hh)
     have hne : i ≠ c := fun e => by rw [e] at hh; omega
@@ -188,7 +179,6 @@ theorem matrixCharacter_section_eq_superdiagonal (hj : j + 1 = n) (hr : r ≤ j)
       exact absurd rfl h
   · intro q _ h
     obtain ⟨⟨a, b⟩, hab⟩ := q
-    have hab' : a.val < b.val := hab
     have hh : a.val + 1 = b.val := by by_contra hh; simp [hh] at h
     simp only
     rw [if_pos hh, if_pos (show a.val + r + 1 = b.val + r by omega), uJ_apply_eq_lrU_of_lt Q hj hr X yd yk z _ _ (by simp only; omega)]

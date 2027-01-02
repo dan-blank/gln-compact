@@ -45,13 +45,10 @@ lemma β_decay (hΩs : ∀ a', ContDiffOn ℝ ∞ (Ω a') (X.cone ×ˢ X.cone)) 
   intro C hC hCc a'
   obtain ⟨c0, hc0⟩ := hDec a' C hC hCc (n + 2)
   set P := ∏ i, ‖V2 X v i‖ with hP
-  have hP0 : 0 ≤ P := Finset.prod_nonneg fun _ _ => norm_nonneg _
   set K0 := |cst X| * (cN X : ℝ) * max c0 0 * P with hK0d
-  have hK0 : 0 ≤ K0 := by positivity
   refine ⟨K0, fun x' hx' r hr => ?_⟩
   have hy : r • x' ∈ X.cone := smul_cone' X hr (hC hx')
   set m := min r r⁻¹ with hm
-  have hm0 : 0 ≤ m := le_min hr.le (inv_nonneg.2 hr.le)
   have key2 : ∀ b : ℝ, 0 ≤ b → c0 * m ^ (n + 2) * b ≤ max c0 0 * m ^ (n + 2) * b := fun b hb => by
     gcongr; exact le_max_left _ _
   have hB0 : ‖βL X h v k (Ω a' (x, r • x'))‖ ≤ K0 * m ^ (n + 2) := by

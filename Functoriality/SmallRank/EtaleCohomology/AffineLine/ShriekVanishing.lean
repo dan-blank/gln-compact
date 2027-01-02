@@ -567,7 +567,6 @@ theorem bijective_comp_affineLine_baseChange [IsQuasiCompactSeparated S] [IsQuas
     subst e₃
     have : u₁ = u₂ := (ff' w₁).unique hw₁ hw₂
     rw [this]
-  have hq : n + (m - 2) + 2 = c := by omega
   have key : ∀ e : DerivedArrowOver (𝟙 S) (m - 2) L y.L,
       wφ.comp (γ.comp e (𝟙 S) m (Category.comp_id _) (by omega)) g c (Category.comp_id _) hc =
         γ'.comp (φ.comp e g (n + (m - 2)) (Category.comp_id _) rfl) g c (Category.id_comp _) (by omega) := by
@@ -687,7 +686,6 @@ theorem isPush_projLine_chart_of_prim [IsQuasiCompactSeparated S] (Q : P1 S) {ζ
   obtain ⟨GB⟩ := gam_exists Q hζ 0 hN hcN y
   have hpL : GA.γ.IsPush := (DerivedArrowOver.isPush_iff_isCartesianOfDegree _).2 GA.cart
   have q1 : 𝟙 S ≫ 𝟙 S = 𝟙 S := Category.comp_id _
-  have q2 : (Q.j ≫ Q.p) ≫ 𝟙 S = Q.j ≫ Q.p := Category.comp_id _
   have q3 : 𝟙 Q.A ≫ Q.j ≫ Q.p = Q.j ≫ Q.p := Category.id_comp _
   constructor
   · intro u₁ u₂ e
@@ -1970,7 +1968,6 @@ theorem cohomology_vanishing_on_stratum (hl : (l : κ) ≠ 0) [IsProper f] (hf :
     have : ((derivedEtalePullback Λ w).obj ((derivedEtalePullback Λ i).obj B)).IsGE a := IsCartesianOfDegree.isGE hcw a a (by simp)
     have : ((derivedEtalePullback Λ w).obj ((derivedEtalePullback Λ i).obj B)).IsLE b := IsCartesianOfDegree.isLE hcw b b (by simp)
     have := subsingleton_cohomology_isExt0_of_two_mul_add_lt hl hg w c₀ hc a b (ε := DerivedArrowOver.cartesianArrow w _) ⟨hcw, hK'⟩ n (by
-      have : (s : ℤ) ≤ d := by exact_mod_cast hsd
       omega)
     exact ⟨fun u v => (hpush.acyc n n (by simp)).1 (Subsingleton.elim _ _)⟩
 omit hΛ [IsAlgClosed κ] in
@@ -2063,7 +2060,6 @@ theorem exists_perfOn_norm_of_isChart [IsProper f] (hf : UniversalPushforwardBas
   obtain ⟨ψ, hψ, -⟩ := IsRes.lift (DerivedArrowOver.u (v₀ ≫ c)) hρ hρd (isClosed_zeroSet_family _) (zeroSet_fn_eq_preimage _ _).le
   have cψ : ψ.IsCartesianOfDegree := IsRes.lift_isCartesianOfDegree _ (zeroSet_fn_eq_preimage (v₀ ≫ c) t' ▸ hρ) hρd (DerivedArrowOver.cst_isCartesianOfDegree _) hψ
   have w1 : (v₀ ≫ c) ≫ 𝟙 A ≫ jd = v₀ ≫ j' ≫ q := by rw [hq']; simp
-  have w2 : (v₀ ≫ c) ≫ jd = v₀ ≫ j' ≫ q := by rw [hq']; simp
   have r1 : y₀ ≫ v₀ ≫ j = y ≫ j := by rw [← hy₀, Category.assoc]
   have r2 : (y ≫ c) ≫ 𝟙 A ≫ jd = y ≫ j' ≫ q := by rw [hq']; simp
   rw [r1] at hv'

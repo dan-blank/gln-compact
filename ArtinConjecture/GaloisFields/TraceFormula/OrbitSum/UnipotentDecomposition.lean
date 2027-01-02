@@ -61,7 +61,7 @@ lemma yU_entry_mem_Am (g : GlobalChoices k) {N : ℕ} (u : AdelicUpperUnipotent 
       split_ifs with hl
       · rw [mem_Am, map_mul, (mem_Ap g _).1 (aU g u _).2]
         have := (mem_Am g _).1 (ih (ht (⟨(l, p.1.2), hl.2⟩ : Tri N)) (by
-          rw [← h]; simp only [ht]; have a1 : p.1.1.val < l.val := hl.1; have a2 : l.val < p.1.2.val := hl.2; omega)
+          rw [← h]; simp only [ht]; omega)
           ⟨(l, p.1.2), hl.2⟩ rfl)
         rw [this, mul_neg]
       · exact zero_mem _

@@ -124,7 +124,6 @@ theorem isLocPt_shift [IsCNL R] {P : GPt F n R} (h : IsLocPt b S P) (μ : Fin n 
   have : IsLocalHom (inl' R) := ⟨fun a ha => by simpa [inl'] using ha.map (TrivSqZeroExt.fstHom ℕ R R)⟩
   have h' : IsLocPt b S (P.map (inl' R)) := h.map (inl' R)
   set t' : Fin n → DualNumber R := inl' R ∘ P.t with ht'
-  have hxm (g) : (P.map (inl' R)).x g = (P.x g).map (inl' R) := rfl
   have hp' : IsLocalHom (TrivSqZeroExt.fstHom ℕ R R).toRingHom := ⟨fun a ha => isUnit_iff_isUnit_fst.2 ha⟩
   have hk (v) : IsUni (!up v) ((shiftPt P μ M).k v) := by
     refine ⟨fun i k o => ?_, fun i => ?_⟩

@@ -193,7 +193,6 @@ theorem existsPlaceLabelsWithP_holds : ExistsPlaceLabelsWithP := by
   have fLd : FiniteDimensional ℚ L := fl.fdL.1.fd
   have fKd : FiniteDimensional ℚ K := fK.1.fd
   have LM : L ≤ M := GaloisChainAscent.le_of_tower₇ fl.twr
-  have hn1 : 1 ≤ n := by omega
   have pp : p.Prime := Fact.out
   let H := Gal (kp L)
   let T : Ideal Zb → Multiset ℕ := PlaceTypeOrbits.tyA K L r

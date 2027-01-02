@@ -119,7 +119,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
 theorem two_le_prime_of_closedGroup_atEveryPrime (X : CtxAtEveryPrime p) : 2 ≤ p := by
-  have h2 : 2 ≤ p := X.hyp.1.1
   have h3 := (Fact.out : p.Prime).two_le
   omega
 

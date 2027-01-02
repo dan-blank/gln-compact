@@ -59,7 +59,6 @@ theorem commute_or_dihedral_of_inversion {z w : F} {ξ y β : Ω} {ζ t : Consta
   have tw := zeta_tw hz0 hw0 hξ hζ ht
   obtain ⟨h1, hz, hw⟩ := hζ
   have g1 := ht.1
-  have hi := inv_mul_alg (F := F) hξ
   refine ⟨fun hg => ext_equiv _ hS _ _ (fun c => ?_) (fun x hx => ?_), fun hg => ext_equiv _ hS _ _ (fun c => ?_) (fun x hx => ?_)⟩
   · show t.σ (ζ.σ _) = ζ.σ (t.σ _)
     rw [aut_algebraMap_eq_of_trivial_on_constants h1, fix_c h1]

@@ -620,7 +620,6 @@ theorem tensor_transfer_unipotent_type_aux (cg : CgKer) (un : UnD) (hF : H.Fill)
       FieldTower₃ K L ∧ (∀ P ∈ D, loc K P ≤ Gal L) ∧ π₁.Unitary ∧ π₁'.Unitary ∧ IsWeakBaseChangeOf πa π₁ ∧ IsWeakBaseChangeOf πa' π₁' ∧
       PTa π₁ π₁' A₁ ∧ ∀ P hP, P ∉ D → (P ∉ U → Sph A₁ P) ∧
         ParCl2 (pt L P hP).v (π₁.loc _) (π₁'.loc _) (A₁.loc _) := by
-  have lp : l.Prime := Fact.out
   have fK := fa.rg.fd
   have dv := dg.1
   have two := dg.2.1
@@ -732,7 +731,6 @@ theorem tensor_transfer_unipotent_type_aux (cg : CgKer) (un : UnD) (hF : H.Fill)
       obtain ⟨j, -, rfl⟩ := Multiset.mem_map.1 hy
       have j0 : (0 : ℤ) ≤ ((j : ℕ) : ℤ) := by positivity
       have j1 : ((j : ℕ) : ℤ) ≤ (((m ^ 1 * k : ℕ)) : ℤ) - 1 := by
-        have := j.2
         omega
       have s0 : (0 : ℤ) ≤ (s : ℤ) := by positivity
       have q1 := mul_nonneg s0 j0
@@ -790,7 +788,7 @@ theorem tensorTransferUnipotentType_of_hypotheses (cg : CgKer) (un : UnD) (hF : 
   have hb := mh1.hf2 (pm.pm'.odd_of_ne_two fun z => by have := pm.lt; have := pm.pm.two_le; omega)
   have oc : Odd (m ^ 1 * k) := by simpa using (pm.pm.odd_of_ne_two pm.m2).mul (pm.pk.odd_of_ne_two pm.k2)
   have hc := mh1.hf2 oc
-  have hd := mh1.hf2 (((pm.pm.odd_of_ne_two pm.m2).mul (pm.pm'.odd_of_ne_two fun z => by have := pm.lt; have := pm.pm.two_le; omega)).mul oc)
+  have hd := mh1.hf2 (((pm.pm.odd_of_ne_two pm.m2).mul (pm.pm'.odd_of_ne_two fun z => by omega)).mul oc)
   have c1 : ((m ^ 1 * k : ℕ) : ℤ) = (m : ℤ) * k := by push_cast; ring
   have c2 : ((m * m' * (m ^ 1 * k) : ℕ) : ℤ) = (m : ℤ) * m' * (m * k) := by push_cast; ring
   have c3 : ((m ^ 2 * k : ℕ) : ℤ) = (m : ℤ) ^ 2 * k := by push_cast; ring
@@ -845,8 +843,6 @@ theorem tt_main (hy : mm1.Hy) (hT2 : UnipotentTypeTransfer.TensorTransferUnipote
   have m0 : 0 < m := pm.pm.pos
   have m0' : 0 < m' := pm.pm'.pos
   have k0' : 0 < k := pm.pk.pos
-  have mlt := pm.lt
-  have m2 := pm.pm.two_le
   have N0 : 0 < m * m' * k := by positivity
   have dm := dg.1.max
   obtain ⟨C₀, hC₀⟩ := big_l (K := K) m m' k N0 dg.1

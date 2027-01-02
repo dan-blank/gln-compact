@@ -14,7 +14,6 @@ variable {Cb : Type} [NontriviallyNormedField Cb] [IsUltrametricDist Cb] [Comple
 theorem untiltTransfer_of_two_le_atEveryPrime (hp3 : 2 ≤ p) (TD : CyclotomicTiltData p Cb) : untiltTransferAtEveryPrime p TD := by
   intro I _ H Ub Un _hH hUb hUn hcong H' γ m c' B B' d Q e' ep hH'o hH'H hγ hm hγm _hH'm hBM hB'M
     hBB' _hB'B hB1 _hB'1 hfix hpow _hnorm hReps hcard he hep0 hep1 hdet hpowe n
-  have hp0 := cast_prime_pos_real p
   have hp1 := p_one_lt p
   set N := n + 2 with hN
   set γN := γ ^ (p ^ (n + 2 + c')) with hγN

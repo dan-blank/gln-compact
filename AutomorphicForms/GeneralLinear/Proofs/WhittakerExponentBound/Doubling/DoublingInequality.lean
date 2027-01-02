@@ -29,7 +29,6 @@ theorem ht_q (hq : NumberFieldPlaces.St_q1) (v : Pl k) (x : ℝ) : ht v ((q v ^ 
 theorem main : NumberFieldPlaces.St_q1 → SaturatedPlaceSets.St_sat → SatakeUniqueness.SatakeParametersUnique₂ → WhittakerRays.St_ml1 → WhittakerRays.St_endR → WhittakerExponentBound.SatakeModulusExponentNonneg → WhittakerExponentBound.St_nz → WhittakerExponentBound.IsobaricSumParametersRealized → WhittakerExponentBound.St_dbl := by
   intro hq hsat _ hml1 hendR hbd0 hnz haaY k _ _ _ _ hP hdeg E hE hB v c δ α h2 hb hr
   by_contra hlt
-  have hlt' : E < 2 * (ht v α - δ) := not_le.1 hlt
   have hα : α ≠ 0 := hr.1
   have hfin : {u | ¬ ∃ a, Sat u c.φ a ∧ ∀ z ∈ a, ‖z‖ ≤ q u ^ δ}.Finite := hb
   obtain ⟨S, hSsub, hS0⟩ := hsat k (insert v hfin.toFinset)

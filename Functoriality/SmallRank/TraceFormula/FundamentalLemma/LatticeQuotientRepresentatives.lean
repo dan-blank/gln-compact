@@ -530,7 +530,6 @@ theorem rep_step : ∃ T, Rep (UniformizerPowerLattice ϖ L₀ 0) (UniformizerPo
 
 theorem rep_scale {a b : ℤ} {T : Finset V} (k : ℤ) (hT : Rep (UniformizerPowerLattice ϖ L₀ a) (UniformizerPowerLattice ϖ L₀ b) T) :
     Rep (UniformizerPowerLattice ϖ L₀ (a + k)) (UniformizerPowerLattice ϖ L₀ (b + k)) (T.image (ϖ ^ k • ·)) := by
-  have hne : ϖ ^ k ≠ 0 := zpow_ne_zero _ S.ne
   refine ⟨?_, ?_, ?_⟩
   · intro t ht
     obtain ⟨s, hs, rfl⟩ := Finset.mem_image.1 ht
@@ -696,9 +695,6 @@ theorem vol_eq {N : ℤ} {T Tm : Finset V} {M : Submodule (oF F) V} (h1 : Unifor
     exact Finset.card_pos.2 ⟨t, ht⟩
   rw [vol, latticeIndex_eq_card hTb, latticeIndex_eq_card hTc]
   have hD : (T.card : ℝ) = Tm.card * Tp.card := by exact_mod_cast hdual.symm
-  have hb' : (0 : ℝ) < Tb.card := by exact_mod_cast hb
-  have hc' : (0 : ℝ) < Tc.card := by exact_mod_cast hc
-  have hi' : (0 : ℝ) < Ti.card := by exact_mod_cast hi
   have hm' : (Tm.card : ℝ) = Tb.card * Ti.card := by exact_mod_cast hc1
   have hp' : (Tp.card : ℝ) = Tc.card * Ti.card := by exact_mod_cast hc2
   have h3 : (Tb.card : ℝ) / Tc.card = (Tm.card : ℝ) ^ 2 / T.card := by

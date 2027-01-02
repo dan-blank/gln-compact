@@ -142,7 +142,6 @@ theorem htSubExcess_le_of_farFibre_eq {t : 𝓞 F} {Q a m : ℕ}
   have errors : loss + k ^ 3 * N + Real.log Q * (m * ‖ω‖) ^ 2 / 2 ≤ S.U ^ 38 * S.θ := by
     have c_bounded :=
       S.scales.boundedBy_of_nonneg_of_le (y := c) (mod_cast c_le : _ ≤ (S.U ^ 13 : ℝ))
-    have J_pos := S.J_pos
     have ω_le : m * ‖ω‖ ≤ S.U ^ 2 := (EuclideanCone.norm_smul ..).ge.trans (tame none).1
     simp only [loss, N, k_eq, ← norm_eq 0]
     grw [ω_le, x_le, show ‖z 0‖ ≤ _ from (tame (some 0)).1,

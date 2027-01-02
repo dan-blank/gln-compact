@@ -26,7 +26,6 @@ theorem unip_v2 (v : UnipotentIndex n → x.K) : unip (v2 v) = shU (unip v) := b
       unfold shU
       simp only [of_apply]
       have hji' : j.val < i.val := hji
-      have hij' : i.val ≠ j.val := fun h => hij (Fin.ext h)
       split_ifs
       all_goals first
         | rfl
@@ -74,8 +73,7 @@ theorem cm_T (hn : 1 ≤ n) (v : UnipotentIndex n → x.K) (c : Fin n → x.K) :
         · subst hkp
           rw [if_pos (by simp only [pr]; omega), if_pos rfl, one_mul]
         · rw [if_neg (fun h => hkp (Fin.ext (by simp only [pr]; omega))), if_neg hkp, zero_mul]
-      · have hi0 : i.val = 0 := by push_neg at hi; exact hi
-        rw [if_neg hi, if_neg (by omega), zero_mul]
+      · rw [if_neg hi, if_neg (by omega), zero_mul]
   simp only [e1, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   rw [unip_last hn v j]
   by_cases hj : j = Lf hn

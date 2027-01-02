@@ -122,7 +122,6 @@ theorem sum_fin (m i : ℕ) (hi : i ≤ m) :
   simp [this]
 theorem δ_eq (hs : Split v) (w : Ov v) {i : ℕ} (hi : i ≤ n) :
     δnh w.1 (fun a : Fin (2 * n + 1) => if (a : ℕ) < i then (1 : ℤ) else 0) = δG (omV w n i) := by
-  have q0 := residueCard_pos₃ w.1
   rw [δG, prod_placesOver_of_split hs w]
   have h1 : ∏ j : Fin n, qv (cO w).1 ^ (-((n : ℤ) - j) * omV w n i (cO w) j) = 1 := by simp [fundamentalCoweight_conjugatePlace hs]
   rw [h1, mul_one, δnh]
@@ -157,7 +156,7 @@ theorem oddUnitaryExponentBound_of_iso {E : Type} [Field E] [NumberField E] [IsC
   have h0 := fundamentalCoweight_conjugatePlace hs w (n := n) i
   have J := jac_tr (toGL w) T hT rT iT (fun u hu => rad_to w _ hu) (fun u' hu' => rad_of hs w _ h0 hu') _ lam hj
   rw [toGL_levi_torus w _ h0, mu_eq hs w hi2] at J
-  have b := hE _ lam (fun a b hab => by have := Fin.le_def.1 hab; split_ifs <;> omega) J
+  have b := hE _ lam (fun a b hab => by split_ifs <;> omega) J
   rw [δ_eq hs w hi2, sum_fin _ _ (by omega)] at b
   rwa [mul_comm (i : ℝ)]
 theorem La.famBd_mono {K : Type} [Field K] [NumberField K] {w : Pl K} {N : ℕ} {ρ : Rp (GLv (Fin N) w)} {θ θ' : ℝ}

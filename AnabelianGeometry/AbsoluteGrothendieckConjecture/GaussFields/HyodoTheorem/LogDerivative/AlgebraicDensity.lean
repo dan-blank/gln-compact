@@ -144,11 +144,9 @@ theorem algebraicElementsDense_holds (S : gaussFieldSetting p CC) : algebraicEle
   intro f hf e he
   obtain ⟨P, hPc, rfl⟩ := exists_polynomial_eval_x_of_mem_FF S f hf
   have hde0 : 0 < ‖S.de‖ := norm_pos_iff.2 (de_ne_zero_of_charZero S)
-  have hde1 := gaussFieldSetting_norm_de_le_one S
   have hx1 : ∀ m : ℕ, ∃ x₁ ∈ S.FF, isAlgebraicOverSubfield (gaussRationalFunctionField S) x₁ ∧
       ‖x₁ - S.x‖ ≤ ‖S.de‖ * (1 / ((m : ℝ) + 1)) := by
     intro m
-    have hm : (0 : ℝ) < (m : ℝ) + 2 := by positivity
     obtain ⟨x₁, h1, h2, h3⟩ := exists_algebraic_near_generator S (η := ‖S.de‖ ^ 2 / ((m : ℝ) + 2))
       (by positivity) (div_lt_self (by positivity) (by linarith))
     refine ⟨x₁, h1, h2, h3.trans ?_⟩

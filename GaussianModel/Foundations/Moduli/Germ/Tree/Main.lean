@@ -28,7 +28,6 @@ theorem stable_floor (n : i ≠ j) : Stable N lies x u i j (({i}ᶜ : Finset _).
     fun k m => stable_x h p n (by simpa using m) (side_pos p k).le (side_le p k)
 
 theorem le_floor (n : i ≠ j) (l : side N j ≤ a) : x j a ≤ ({i}ᶜ : Finset _).sup fun k => x k (side N k) :=
-  have := p
   Finset.le_sup_of_le (b := j) (by simpa using n.symm) (h.anti_x j l)
 
 variable (Q : IsQuot lies (fun i => x i (side N i)) q)

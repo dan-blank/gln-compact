@@ -1181,8 +1181,7 @@ theorem exists_isTotallyRealSubfieldData (B : Basic) (p : ℕ) [Fact p.Prime] (F
       intro x hxF
       rw [hx x hxF]
       have h1 := (mem_gal_iff F _).1 hcc' x hxF
-      have h2 := congrArg (fun s : AbsGaloisRat => s x) (hcc c hc).1
-      simp only [AlgEquiv.mul_apply, AlgEquiv.one_apply] at h1 h2
+      simp only [AlgEquiv.mul_apply, AlgEquiv.one_apply] at h1
       have h3 := congrArg (fun s : AbsGaloisRat => s (c' x)) (hcc c hc).1
       simp only [AlgEquiv.mul_apply, AlgEquiv.one_apply] at h3
       have := congrArg c h1

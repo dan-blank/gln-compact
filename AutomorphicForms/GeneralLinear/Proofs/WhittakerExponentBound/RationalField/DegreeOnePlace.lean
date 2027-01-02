@@ -19,8 +19,7 @@ theorem exP {R : Type} [CommRing R] (P : Ideal R) (hP : P.IsPrime) : ∀ N : ℕ
       have hN' : ((N.minFac : R) * (d : R)) ∈ P := by rw [← Nat.cast_mul, ← hd]; exact hN
       rcases hP.mem_or_mem hN' with h | h
       · exact ⟨_, hm, h⟩
-      · have h2 := hm.two_le
-        have hd0 : d ≠ 0 := fun h0 => by rw [h0, mul_zero] at hd; omega
+      · have hd0 : d ≠ 0 := fun h0 => by rw [h0, mul_zero] at hd; omega
         have hd1 : d ≠ 1 := fun h0 => by rw [h0, mul_one] at hd; exact hp (hd ▸ hm)
         have hlt : d < N := by
           calc d = 1 * d := (one_mul d).symm

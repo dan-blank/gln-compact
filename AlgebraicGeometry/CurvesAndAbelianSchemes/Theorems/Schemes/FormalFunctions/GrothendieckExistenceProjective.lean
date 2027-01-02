@@ -1574,8 +1574,6 @@ theorem main
       app_smul := fun U a z => z.inductionOn' fun x => (θ k).app_smul U a x
       naturality := fun {U U'} hle => LinearMap.ext fun z => z.inductionOn' fun x =>
         (θ k).naturality_apply hle x }
-  have θb_mk : ∀ (k : ℕ) (U : P.affineOpens) (x : E.obj U.1),
-      (θb k).app U ((truncπ I E k).app U x) = (θ k).app U x := fun _ _ _ => rfl
   have hθbs : ∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((θb k).app U) := by
     intro k U y
     obtain ⟨x, rfl⟩ := hθs k U y

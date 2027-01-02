@@ -86,9 +86,7 @@ theorem wedgeOperator_cube_of_idempotent {P : Matrix (Fin R) (Fin R) S} (hP : P 
   generalize matrixTensorProduct P 1 = a at *
   generalize matrixTensorProduct 1 P = b at *
   have h4 : ∀ z, a * (a * z) = a * z := fun z => by rw [← mul_assoc, h1]
-  have h5 : ∀ z, b * (b * z) = b * z := fun z => by rw [← mul_assoc, h2]
-  have h6 : ∀ z, b * (a * z) = a * (b * z) := fun z => by rw [← mul_assoc, h3, mul_assoc]
-  simp only [mul_add, add_mul, mul_sub, sub_mul, mul_one, one_mul, mul_assoc, h1, h2, h3, h4, h5, h6]
+  simp only [mul_add, add_mul, mul_sub, sub_mul, mul_one, one_mul, mul_assoc, h1, h2, h3, h4]
   abel
 
 theorem wedge_contraction (c v l : Fin R → S) (j : Fin R) :

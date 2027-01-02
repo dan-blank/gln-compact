@@ -1720,8 +1720,6 @@ theorem solution
   have : IsNoetherianRing R := inferInstance
   have hAfp : Algebra.FinitePresentation R A := Algebra.FinitePresentation.of_finiteType.mp inferInstance
   have hk : Function.Surjective (algebraMap R k) := Ideal.Quotient.mk_surjective
-  have hJ𝔭 : J ≤ 𝔭 := by
-    intro x hx; rw [← h𝔮, Ideal.mem_comap]; rw [Ideal.Quotient.eq_zero_iff_mem.mpr hx]; exact Ideal.zero_mem _
 
   obtain ⟨r, n, yb, zb, hzb, ⟨b₀, hb₀⟩, ⟨b₁, hb₁⟩, hrank⟩ := SmoothLocalPresentation.fibreBasis k hk J 𝔭 𝔮 h𝔮
 

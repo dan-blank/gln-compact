@@ -77,8 +77,7 @@ theorem bk_mul_dg_lk {b : GL (Fin n) ℂ} (hb : b.val.BlockTriangular id) (k : �
   rw [Units.val_mul, Units.val_mul, diagonalGL_val₃, Matrix.mul_diagonal, Matrix.diagonal_mul, bk_val_apply]
   by_cases h : j < i
   · simp [hb h]
-  · have hij : (i : ℕ) ≤ (j : ℕ) := Nat.le_of_not_lt fun h' => h (Fin.lt_def.2 h')
-    simp only [lk]
+  · simp only [lk]
     split_ifs <;> (try simp only [Units.val_one, mul_one, one_mul]) <;> first | (exfalso; omega) | ring
 
 theorem bk_dim_eq_self {b : GL (Fin n) ℂ} (hb : b.val.BlockTriangular id) (z : ℂ) : bk hb n z = b := by

@@ -460,7 +460,6 @@ theorem two_bound (hI : T.AnnulusIndexTheory p F) (hO : T.PhiModuleDegreeTheorem
     (hLG : L * G = 1)
     (hG : A2.Homo (twoBlock (A2.pw (-a2)) y (A2.pw (-kc))) (𝒜.map Z.β1) G) : kc ≤ a2 := by
   by_contra hlt
-  have hlt' : a2 + 1 ≤ kc := by omega
   obtain ⟨A3, ⟨W2⟩⟩ := hE A2 2 two_pos
   obtain ⟨Z3, -, hZ1, -⟩ := hT A A2 A3 m2 2 Z W2
   have hd := phiModuleDegree_block (hI A2) a2 kc y
@@ -863,7 +862,6 @@ theorem exists_hasSum_sub_of_eqv {d : ℕ} (M : ℕ → ℝ) (y y' : ℕ → A.B
       exact Real.continuous_rpow_const (by positivity)
     have := (hc.tendsto 0).comp hpow
     have hpp : (0 : ℝ) < (p : ℝ)⁻¹ := by
-      have : (0 : ℝ) < p := by exact_mod_cast Nat.pos_of_ne_zero hp0
       positivity
     rw [Real.zero_rpow hpp.ne'] at this
     refine this.congr fun n => ?_

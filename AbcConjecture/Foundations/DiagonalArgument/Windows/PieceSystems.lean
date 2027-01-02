@@ -99,7 +99,6 @@ theorem windows {l a a' kb I n₀ k σ₁ J M γ : ℕ} {𝓜 : WordOperationMen
   intro big Wi Tc Tw _ _ _ cL cw N q σ hL hw hcap hN hq hσ hq₀
   have p0 : 0 < 2 ^ (a * I) := by positivity
   have pJ : 2 ^ J = 2 ^ (a * I) * 2 := by rw [hJ, pow_succ]
-  have hJγ := Nat.le_mul_of_pos_right (2 ^ J) hγ
   obtain ⟨cl, hl⟩ := exists_code_embedding_none_eq_zero (A := Λ) (K := Fin J) (by simp; omega)
   have hXγ : γ * card X ≤ a * n₀ := (Nat.mul_le_mul_right _ hG).trans hX
   have hXn : card X ≤ a * n₀ := (Nat.le_mul_of_pos_left _ hγ).trans hXγ

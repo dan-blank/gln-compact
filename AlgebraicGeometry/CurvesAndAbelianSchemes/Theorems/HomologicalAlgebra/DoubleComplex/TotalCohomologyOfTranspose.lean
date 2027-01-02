@@ -42,9 +42,9 @@ theorem main
     rw [smul_smul, ← pow_add, mul_comm q p, ← two_mul, pow_mul, neg_one_sq, one_pow, one_smul]
   let T : ∀ m : ℕ, Tot (transpose D) m ≃ₗ[R] Tot D m := fun m =>
     { toFun := fun c i => ((-1 : ℤ) ^ (i.1.1 * i.1.2)) •
-        (c ⟨(i.1.2, i.1.1), by have := i.2; dsimp only at this ⊢; omega⟩ : D.C i.1.1 i.1.2)
+        (c ⟨(i.1.2, i.1.1), by dsimp only; omega⟩ : D.C i.1.1 i.1.2)
       invFun := fun c i => ((-1 : ℤ) ^ (i.1.1 * i.1.2)) •
-        (c ⟨(i.1.2, i.1.1), by have := i.2; dsimp only at this ⊢; omega⟩ : (transpose D).C i.1.1 i.1.2)
+        (c ⟨(i.1.2, i.1.1), by dsimp only; omega⟩ : (transpose D).C i.1.1 i.1.2)
       map_add' := fun c c' => by
         funext i
         simp only [Pi.add_apply]

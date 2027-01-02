@@ -1265,7 +1265,6 @@ theorem norm_one_of {x y : Ql l} (hx : ‖x‖ = 1) (h : ‖x - y‖ < 1) : ‖y
   exact le_antisymm h1 h2
 
 theorem inv_close {x y : Ql l} (hx : ‖x‖ = 1) (hy : y ≠ 0) : ‖x - y‖ < 1 ↔ ‖x⁻¹ - y⁻¹‖ < 1 := by
-  have hx0 : x ≠ 0 := fun h => by simp [h] at hx
   have key : ∀ {x y : Ql l}, ‖x‖ = 1 → y ≠ 0 → ‖x - y‖ < 1 → ‖x⁻¹ - y⁻¹‖ < 1 := by
     intro x y hx hy h
     have hy1 := norm_one_of hx h

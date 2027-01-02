@@ -173,7 +173,6 @@ theorem exists_fibre : ∃ δ > (0 : ℝ), ∀ ⦃P : Type⦄ [Divisors P] ⦃X 
   have mf := Model.mem_deg_of_dominates (Submodule.smul_mem _ x S.mem) ⟨dom.1, dom.2⟩
   obtain ⟨_, _, G, -⟩ := s.grid
   have f0 := G.first.1
-  have cf : f ∈ (convex P).Convex := by simpa using G.convex_box (t := 0) zero_le_one fun _ => le_rfl
   obtain ⟨e, he⟩ : ∃ e, e = min δ (slight d / 2) := ⟨_, rfl⟩
   have e0 : 0 < e := by rw [he]; positivity
   have room {y z : ℝ} (y0 : 0 ≤ y) (l : y * x ≤ z) : (convex P).Dominates (z • S.B.1) (y • f) := by

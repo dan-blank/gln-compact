@@ -97,7 +97,6 @@ theorem growth {S : Set ℂ} {Y : Type} [TopologicalSpace Y] {p : Y → Base S} 
   have hdiff : DifferentiableOn ℂ (u ∘ s) (ball z r) := hhol _ s hs hsub
   set ρ : ℝ := r / 2 with hρ
   have hρpos : 0 < ρ := by rw [hρ]; linarith
-  have hρ1 : ρ ≤ 1 / 2 := by rw [hρ]; linarith
   have hdiffρ : DifferentiableOn ℂ (u ∘ s) (closedBall z ρ) :=
     hdiff.mono (closedBall_subset_ball (by linarith))
   have hmean := sq_le_avg (u ∘ s) z ρ hρpos hdiffρ

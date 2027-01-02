@@ -415,8 +415,6 @@ theorem stdExtHolds : T.StdExt := by
     PolynomialRepresentationEntries.classicalTranslate_mul lam s Finset.univ hτ hτu g.1 h.1 (fun e' => PolynomialRepresentationEntries.upForm_det htd g e')
       (fun e' => PolynomialRepresentationEntries.upForm_det htd h e')
   let V' := PolynomialRepresentationEntries.extendedMonoidModule I lam s V ε hεs R hR1 hRm hεF
-  have hact : ∀ (g : L.UniformiserPowerDetMonoid) x, ε (V'.act g x) = (ε x).comp (R g.1) := fun g x =>
-    PolynomialRepresentationEntries.dAct_apply I lam s V ε hεs R g.1 x
   have hP : ∀ e', ∃ N : ℕ, L.τ e' L.ϖp ∣ ((p : ℕ) : O) ^ N := fun e' =>
     PolynomialRepresentationEntries.tau_dvd_p ϖ hL.dvr p e he hp _ (hτ e')
   refine ⟨V', LinearEquiv.refl A V.X, fun δ => PolynomialRepresentationEntries.uniformizerNormalizationFactor lam s δ.1, ?_, fun i x => Iff.rfl,

@@ -446,7 +446,6 @@ lemma small (X : ℕ) (hX : 1 ≤ X) :
     have h3 := Real.log_le_log (by positivity) h2
     rw [Real.log_pow] at h3
     have h4 := Real.log_two_gt_d9
-    have h5 : (0 : ℝ) ≤ Nat.log 2 X := by positivity
     nlinarith
   have ht4 : 1 ≤ t ^ 4 := one_le_pow₀ ht1
   have a1 : ((Nat.sqrt X + 1 : ℕ) : ℝ) ≤ 2 * t ^ 4 := by push_cast; linarith
@@ -926,7 +925,6 @@ lemma small (h : Nrm N T) {d : ℕ} (hd : ∀ n X, ((T X).filter fun v => N v = 
     with X h3 hr hX2
   have hX : (2 : ℝ) ≤ X := by exact_mod_cast hX2
   have hX0 : (0 : ℝ) < X := by linarith
-  have hP : 0 < (X : ℝ) ^ δ := Real.rpow_pos_of_pos hX0 _
   have k := key h hd w B δ hB hw hδ.le X (by omega)
   have hxd : (X : ℝ) ^ (1 - δ) = X / (X : ℝ) ^ δ := by
     rw [Real.rpow_sub hX0, Real.rpow_one]
@@ -953,7 +951,6 @@ lemma bound_R (h : Nrm N T) {d : ℕ} (hd : ∀ n X, ((T X).filter fun v => N v 
     with X h3 hX2
   have hX : (2 : ℝ) ≤ X := by exact_mod_cast hX2
   have hX0 : (0 : ℝ) < X := by linarith
-  have hP : 0 < (X : ℝ) ^ (1 / 2 : ℝ) := Real.rpow_pos_of_pos hX0 _
   have k := key h hd (fun _ => 1) 1 (1 / 2) zero_le_one (by simp) hδ.le X (by omega)
   have e : ∑ v ∈ T X, (1 : ℂ) * ((Real.log X - Real.log (N v) : ℝ) : ℂ) =
       (((T X).card * Real.log X - ∑ v ∈ T X, Real.log (N v) : ℝ) : ℂ) := by
@@ -1317,14 +1314,12 @@ lemma sandwich (hd : 0 ≤ d) (hD : ∀ X, 0 ≤ D X) (hx : ∀ X, ∀ v ∈ Q X
     obtain ⟨ε, hε, hs⟩ := small hd (sub_pos.2 ha)
     obtain ⟨g, h, hg, -, hb, h1, -⟩ := H ε hε
     have h3 := mul_le_mul_of_nonneg_left h1 hd
-    have h4 : d * (m - ε) = d * m - d * ε := by ring
     filter_upwards [(tendsto_order.1 hg).1 a (by linarith)] with X hX
     exact hX.trans_le (A_mono hD hx (fun t ht => (hb t ht).1) X)
   · intro a ha
     obtain ⟨ε, hε, hs⟩ := small hd (sub_pos.2 ha)
     obtain ⟨g, h, -, hh, hb, -, h2⟩ := H ε hε
     have h3 := mul_le_mul_of_nonneg_left h2 hd
-    have h4 : d * (m + ε) = d * m + d * ε := by ring
     filter_upwards [(tendsto_order.1 hh).2 a (by linarith)] with X hX
     exact (A_mono hD hx (fun t ht => (hb t ht).2) X).trans_lt hX
 
@@ -1539,8 +1534,7 @@ theorem even_core {T : ℕ → Finset ι} (hT : Tendsto (fun X => (T X).card) at
       have : -y v ∉ Icc α β := fun h => by linarith [h.1, (hy v).1]
       simp [this]
     simpa only [hcard] using hc (by linarith) h1 h2
-  · have hβ : 0 ≤ β := h1
-    have hcard : ∀ X, (((T X ×ˢ (Finset.univ : Finset Bool)).filter
+  · have hcard : ∀ X, (((T X ×ˢ (Finset.univ : Finset Bool)).filter
         fun p => signDoubling y p ∈ Icc (-β) β).card) =
         2 * ((T X).filter fun v => y v ∈ Icc (0 : ℝ) β).card := by
       intro X

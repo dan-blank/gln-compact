@@ -163,7 +163,6 @@ theorem eventually_ray (p : 0 < t) (z : 0 ≤ b) (le : 16 * b + 24 * t ≤ c * t
   refine ⟨_, one_le_mul_of_one_le_of_one_le one (by linarith), W, sub, le_trans (excess_mono (le_of_eq (by ring))
     ((tens_mono le_rfl sub).trans (R.tens_graded.trans (R.graded_mono (mesh_add pos)))) (by simp [Rational.graded]))
     ((R.excess_graded (Λ := |C| * μ) (c := c * (n / 2)) (B := ∅) (by positivity) ((card_mesh (by positivity)).trans ?_)).trans (by grw [← le_abs_self]))⟩
-  have : 0 < c := pos_of_mul_pos_left (by linarith) p.le
   nlinarith [mul_le_mul_of_nonneg_right le m.cast_nonneg]
 
 theorem tendsto_emb_image_sections : Tendsto (emb F R.G '' ·) (A.variety.sections 0) (S.pads.sections 0) := fun _ u =>

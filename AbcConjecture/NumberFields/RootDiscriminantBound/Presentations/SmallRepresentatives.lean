@@ -160,7 +160,6 @@ theorem smallRepresentativesOf : SmallRepresentativesOf := by
   have hkn' : ∀ j, jetNorm ℓ (k j) ≤ 8 * Real.exp ℓ := by
     intro j
     have h1 := mul_le_mul_of_nonneg_right (hha j) ht0
-    have h2 : 3 * Real.exp A * t = 6 * Real.exp ℓ := by rw [mul_assoc, hAt]; ring
     linarith [hkn j]
   have hεn : jetNorm ℓ ε ≤ 3 * r * ρ := by
     rw [hε]
@@ -180,7 +179,6 @@ theorem smallRepresentativesOf : SmallRepresentativesOf := by
   have hun : jetNorm ℓ u ≤ 2 * Real.exp (-A) := by
     rw [hu]
     have hz0 : 0 ≤ jetNorm ℓ ε := jetNorm_nonneg ℓ ε
-    have hz1 : jetNorm ℓ ε ≤ 1 / 2 := by linarith
     have hg : ∑ n ∈ Finset.range m, jetNorm ℓ ε ^ n ≤ 2 := by
       have h := geom_sum_mul (jetNorm ℓ ε) m
       have hs : 0 ≤ ∑ n ∈ Finset.range m, jetNorm ℓ ε ^ n :=

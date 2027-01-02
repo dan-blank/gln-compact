@@ -38,7 +38,6 @@ theorem tau_val (a : Fin (2 * Rank.r)) : ((tau a : Fin (2 * Rank.r)) : ℕ) = 2 
 theorem tau_anti {a b : Fin (2 * Rank.r)} (h : b < a) : tau a < tau b := by
   rw [Fin.lt_def, tau_val, tau_val]
   rw [Fin.lt_def] at h
-  have := a.isLt
   omega
 theorem cmpUU_mem_iwahori_of_conj (u : Pl E) (j : GL (Fin (2 * Rank.r)) (Fv E (UnitaryLift.cP u)) →* IwahoriModel.VH.UUa E) (hj : IwahoriModel.VH.IsLocalUnitaryEmbedding (UnitaryLift.cP u) j)
     (k : GL (Fin (2 * Rank.r)) (Fv E (UnitaryLift.cP u))) (hk : k ∈ AutomorphicRepresentationsGL.Iw (UnitaryLift.cP u) (2 * Rank.r)) :

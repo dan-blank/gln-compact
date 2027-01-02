@@ -188,7 +188,6 @@ theorem fib : Fib := by
     rwa [Ideal.mem_comap, map_sub, AlgHom.commutes] at this
   let mk : Ω.R →+* Ω.R ⧸ P := Ideal.Quotient.mk P
   let π : (Ω.R ⧸ P) →ₐ[OE E] OE E := Ideal.Quotient.liftₐ P y fun _ h => hle h
-  have one : (1 : BlockMatrix₃ m Ω.R).map mk = 1 := Matrix.map_one _ (map_zero _) (map_one _)
   have com : ∀ (R : BlockMatrix₃ m Z.R.R) (Y : BlockMatrix₃ m B'.R), Y.map z' = R.map ξ₀ → R.map ψ = g * Y.map j * g' →
       (R.map ξ₀).map (algebraMap _ (Ω.R ⧸ P)) * g.map mk = g.map mk * (R.map ξ₀).map (algebraMap _ (Ω.R ⧸ P)) := by
     intro R Y h1 h2

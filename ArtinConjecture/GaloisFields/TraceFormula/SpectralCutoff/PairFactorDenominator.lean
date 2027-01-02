@@ -89,7 +89,6 @@ theorem bad_abs {m : ℕ} (v u : Fin m → ℝ) (hu : ∀ a, 1 ≤ u a) (hvu : �
     rw [← Real.rpow_add (hv0 a)]; congr 1; ring
   rw [hsplit]
   have hprod : H ≤ ∏ a, v a := hbad.trans (Finset.prod_le_prod₀ (fun a _ => (hu0 a).le) fun a _ => hvu a)
-  have he0 : 0 ≤ e := by linarith
   have h1 : (∏ a, v a) ^ (-(e / 2)) ≤ H ^ (-(e / 2)) :=
     Real.rpow_le_rpow_of_nonpos hH hprod (by linarith)
   have h2 : ∏ a, v a ^ (-(e / 2)) ≤ ∏ a, u a ^ (-Q₀) := by

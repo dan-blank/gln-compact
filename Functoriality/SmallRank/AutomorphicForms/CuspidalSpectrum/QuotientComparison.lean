@@ -59,7 +59,6 @@ theorem nrm : ∃ k : ℝ≥0∞, k ≠ 0 ∧ k ≠ ⊤ ∧ ∀ φ : GA K (Fin n
     eLpNorm φ 2 (μ.restrict D) = k * eLpNorm (res1 φ) 2 (μ1.restrict D1) := by
   obtain ⟨E, hE, h⟩ := LocalHarmonicAnalysis.exists_fd (Γ1 K (Fin n))
   have f := fd_strip (μ := μ) S hc hE h
-  have ms : MeasurableSet (tG ⁻¹' Ico 0 c : Set (GA K (Fin n))) := AutomorphicRepresentationsGL.continuous_logNormDet.measurable measurableSet_Ico
   have mp : Measurable (pj : GA K (Fin n) → _) := AutomorphicRepresentationsGL.continuous_normOneProj.measurable
   let ν := (μ.restrict (tG ⁻¹' Ico 0 c)).map (pj : GA K (Fin n) → _)
   have ap : ∀ B, MeasurableSet B → ν B = μ (pj ⁻¹' B ∩ tG ⁻¹' Ico 0 c) := fun B hB => by

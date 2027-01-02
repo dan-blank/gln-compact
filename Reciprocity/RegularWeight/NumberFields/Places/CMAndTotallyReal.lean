@@ -262,7 +262,6 @@ theorem bs_of_le {E : Type} [Field E] [NumberField E] [IsCMField E] {N N' : ℕ}
   obtain ⟨⟨u, b⟩, c1, c2⟩ := h
   refine ⟨⟨u, fun w hw => le_trans ?_ (b w hw)⟩, le_trans ?_ c1, c2⟩
   · have : (N' : ℝ) ≤ N := by exact_mod_cast hN
-    have h0 : (0 : ℝ) ≤ N' := by positivity
     nlinarith
   · have := Nat.div_le_div_right (c := 2) hN
     omega
@@ -470,7 +469,6 @@ theorem cm_tail (fu : FrobUp) (qf : UnitaryTraceFormula.QuadraticStepExistence) 
     · simp [h]
   · have h1 : 1 ≤ Module.finrank ℚ K2 := Module.finrank_pos
     have h2 : 2 * M + 8 < 2 ^ (2 * M + 8) := Nat.lt_two_pow_self
-    have h3 : 2 ^ (2 * M + 8) ≤ 2 ^ (2 * M + 8 + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
     calc 2 * M + 8 ≤ 2 ^ (2 * M + 8 + 1) * 1 := by omega
       _ ≤ 2 ^ (2 * M + 8 + 1) * Module.finrank ℚ K2 := Nat.mul_le_mul_left _ h1
       _ ≤ _ := dK

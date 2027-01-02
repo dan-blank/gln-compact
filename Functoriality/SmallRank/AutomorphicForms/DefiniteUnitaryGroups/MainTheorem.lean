@@ -298,7 +298,6 @@ namespace P1
 open IwahoriCharacters IntegralUnitriangular₂ DoubleCosetRepresentatives₅ ParahoricBlocks
 
 theorem anti_first (a j : ℕ) : Antitone fun i : Fin a => if i ∈ firstS a j then (1 : ℤ) else 0 := fun p q h => by
-  have h' : p.val ≤ q.val := h
   simp only [firstS, Finset.mem_filter, Finset.mem_univ, true_and]
   split_ifs <;> omega
 

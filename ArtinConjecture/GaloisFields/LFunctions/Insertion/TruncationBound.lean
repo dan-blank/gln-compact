@@ -87,7 +87,6 @@ theorem cut_le (hM : ArtinGalois.MeanValueSeriesProperties.Mono) (hP : B.toPlace
     (hB : ∀ t : ℝ, ‖P ((σ : ℂ) + t * I)‖ ≤ Bd) :
     ‖cut Φ a Y z‖ ≤ Y ^ σ * (∫ t : ℝ, ‖kk ((σ : ℂ) + t * I)‖) * Bd := by
   rw [cut_eq hM hP hCI Φ a hY hσ z P hEv, norm_mul]
-  have hB0 : 0 ≤ Bd := (norm_nonneg _).trans (hB 0)
   have h2 : ‖(2 * Real.pi : ℂ)⁻¹‖ ≤ 1 := by
     rw [norm_inv, show (2 * Real.pi : ℂ) = ((2 * Real.pi : ℝ) : ℂ) by push_cast; rfl, norm_real,
       Real.norm_of_nonneg (by positivity)]

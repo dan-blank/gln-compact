@@ -80,7 +80,7 @@ theorem blockDiag_unipotent_one_val (h : i' ≤ i) (y : Blk i i' → A) :
   rcases a with a | a <;> rcases b with b | b
   · simp only [fromBlocks_apply₁₁, uni_apply, Matrix.add_apply, blk_apply, nestedBlockEntries, f0, Function.comp_apply,
       finSumFinEquiv_apply_left, Fin.val_castAdd, Matrix.one_apply]
-    split_ifs <;> simp_all [Fin.ext_iff] <;> (have := a.isLt; have := b.isLt; omega)
+    split_ifs <;> simp_all [Fin.ext_iff] <;> (omega)
   · simp only [fromBlocks_apply₁₂, Matrix.add_apply, blk_apply, nestedBlockEntries, f0, Function.comp_apply,
       finSumFinEquiv_apply_left, finSumFinEquiv_apply_right, Fin.val_castAdd, Fin.val_natAdd, Matrix.one_apply]
     split_ifs <;> simp_all [Fin.ext_iff] <;> omega

@@ -34,7 +34,6 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysi
   set c₂ : ℝ := (1 + ‖pinf ((1 : (Ad k)ˣ)).val‖) ^ e * Real.exp (-e' * ln (1 : (Ad k)ˣ)) with hc2
   have c20 : 0 ≤ c₂ := by positivity
   set b₁ : ℝ := 1 + 2 * (((m + 1 : ℕ) : ℝ) * (|C₀| + 1)) with hb1
-  have b10 : 0 ≤ b₁ := by positivity
   refine ⟨M₀, B * (|Ch| * c₂ * (b₁ * hh y)) ^ r, fun u t o hu ho => ?_⟩
   beta_reduce
   have G0 : 0 ≤ ∏ i, gz N M₀ (rt t i).val * Real.exp (-(e' * r : ℝ) * ln (rt t i)) :=

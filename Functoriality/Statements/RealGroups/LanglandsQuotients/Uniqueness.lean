@@ -60,11 +60,9 @@ theorem two_eq {f g : Fin n → ℝ} (af : Antitone f) (ag : Antitone g) {x y : 
     by_contra! h
     obtain ⟨⟨a, ha⟩, b, hb⟩ := h
     rcases le_total a b with l | l
-    · have h1 : f b ≤ f a := af l
-      have h2 : g b ≤ g a := ag l
+    · have h2 : g b ≤ g a := ag l
       rcases hf a with e1 | e1 <;> rcases hf b with e2 | e2 <;> rcases hg a with e3 | e3 <;> rcases hg b with e4 | e4 <;> linarith
     · have h1 : f a ≤ f b := af l
-      have h2 : g a ≤ g b := ag l
       rcases hf a with e1 | e1 <;> rcases hf b with e2 | e2 <;> rcases hg a with e3 | e3 <;> rcases hg b with e4 | e4 <;> linarith
   rcases this with h | h
   · exact funext fun a => (Finset.sum_eq_sum_iff_of_le fun i _ => h i).1 hs a (mem_univ a)
@@ -176,7 +174,6 @@ theorem ex_pair (h : Card β a) {y : Fin n} {c w} (ha : a (β.blk y) = (.inr c, 
     · exact absurd (Subtype.ext l) hz
     · exact absurd ⟨z.1, l, z2⟩ hb
   rw [Fin.lt_def] at l
-  have := y.isLt
   refine ⟨⟨⟨y.val - 1, by omega⟩, y, by simp; omega⟩, ?_, rfl⟩
   show β.blk ⟨y.val - 1, _⟩ = β.blk y
   refine le_antisymm (β.mono (by rw [Fin.le_def]; simp)) (z2 ▸ β.mono (by rw [Fin.le_def]; simp; omega))

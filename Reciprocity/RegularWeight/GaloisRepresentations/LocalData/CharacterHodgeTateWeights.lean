@@ -127,7 +127,6 @@ theorem exists_frobeniusRelationsTrivialUpTo_succ (r : ℕ) (hr : r < n₀) (u :
     (p : Qp p) ^ z.2.2.2.2 / (Q z.1 z.2.1 z.2.2.2.1 * ∏ i ∈ z.2.2.1.support, β i ^ (z.2.2.1 i * z.2.2.2.1))
   obtain ⟨v, hv, hvb⟩ := avoid _ (roots_countable (Set.range Φ) (Set.countable_range Φ))
   refine ⟨v, hv, fun s e e' k j hk he h => ?_⟩
-  have hv0 : v ≠ 0 := by intro h0; rw [h0, norm_zero] at hv; exact zero_ne_one hv
   by_cases ht : e x₀ = 0
   · refine hu s e e' k j hk (fun x hx => ?_) ?_
     · by_cases hx0 : x = x₀

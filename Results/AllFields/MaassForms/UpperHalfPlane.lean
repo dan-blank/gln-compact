@@ -129,7 +129,6 @@ theorem slash_fam (g : GL (Fin 2) ℚ) (γ : SL(2, ℤ)) {r e s : ℚ} (pos : 0 
     linear_combination L p * c' + d' + (γ 1 0 : ℂ) * hw'
   have q : (0 : ℝ) < s / t := div_pos (Rat.cast_pos.2 s0) (Rat.cast_pos.2 pos)
   have pt : L (act (arch g) p) / t = (γ • w : ℍ) := by
-    have := den_ne γ w
     rw [act_eq g p det, num, dn, coe_specialLinearGroup_apply]
     simp only [eq_intCast]
     push_cast
@@ -219,7 +218,6 @@ theorem meanZero_iff {u : ℝ → ℂ} (c : Continuous u) : (MeanZero fun x : Un
     rw [← Fintype.card_eq_one_iff_nonempty_unique, ← Module.finrank_eq_card_chooseBasisIndex, RingOfIntegers.rank, Module.finrank_self]
   let T : (Unit → InfiniteAdeleSpace ℚ) ≃L[ℝ] ℝ :=
     ((LinearEquiv.funUnique Unit ℝ _).trans ((latticeBasis ℚ).equivFun.trans (LinearEquiv.funUnique _ ℝ ℝ))).toContinuousLinearEquiv
-  have hT (x) : T x = (latticeBasis ℚ).repr (x ()) default := rfl
   obtain ⟨n, e⟩ := int_surj (RingOfIntegers.basis ℚ default)
   have hn : ρ (latticeBasis ℚ default) = n := by
     rw [mixedEmbedding.latticeBasis_apply, ρ_rat, integralBasis_apply, e]

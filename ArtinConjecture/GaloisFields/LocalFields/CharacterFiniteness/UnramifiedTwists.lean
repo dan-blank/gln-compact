@@ -12,7 +12,6 @@ theorem finite_restr (x : LocalCorrespondence.LF) (M : ℕ) {ι : Type} (ω : ι
   let J : Subgroup H := ⨅ i, (χ i).ker
   have hJn : J.Normal := Subgroup.normal_iInf_normal fun i => MonoidHom.normal_ker _
   have hcpt : CompactSpace H := isCompact_iff_compactSpace.mp ArtinGaloisProofs.f44.isCompact_integralGL₅
-  have hqpos : (0 : ℝ) < (x.q : ℝ) ^ (-(M : ℤ)) := zpow_pos (by have := q_gt x; linarith) _
   have hJo : IsOpen (J : Set H) := by
     apply Subgroup.isOpen_of_mem_nhds J (g := 1)
     let B : Set H := {k | ‖(k : x.G 1).val 0 0 - 1‖ < (x.q : ℝ) ^ (-(M : ℤ))}

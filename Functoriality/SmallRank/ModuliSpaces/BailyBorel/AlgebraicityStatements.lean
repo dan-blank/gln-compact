@@ -1100,7 +1100,6 @@ theorem arithGap (a P q M c₁ E : ℝ) (r s : ℕ) (ha0 : 0 < a) (haP : a ≤ P
   have hqP : q ≤ P ^ s := hq ▸ pow_le_pow_left₀ ha0.le haP s
   have hcc : c₁ ≤ 3 * c₁ ^ 3 := by
     have : c₁ ≤ c₁ ^ 3 := le_self_pow₀ hc1 (by norm_num)
-    have : 0 ≤ c₁ ^ 3 := by positivity
     linarith
   rcases min_le_iff.1 gap with h | h
   · have hq1 : q ≤ M * E := by
@@ -1203,7 +1202,6 @@ theorem chartGap (ho : OdePathEscapeBound) {Nx g : ℕ} (A : Fin Nx → Fin g �
   have haP : a ≤ P := norm_le_pointWeight σ hfS
   set q := a ^ s with hq
   have hq0 : 0 < q := pow_pos ha0 s
-  have hqP : q ≤ P ^ s := pow_le_pow_left₀ ha0.le haP s
   have hBσ : ∀ y, ‖(Matrix.of fun i k => σ (B i k)).mulVec y‖ ≤ Nx * P * ‖y‖ := fun y =>
     mulVec_norm_le _ P (by linarith) (fun i k => by simp only [Matrix.of_apply]; exact norm_le_pointWeight σ (hBS i k)) y
   have hBA : (Matrix.of fun i k => σ (B i k)) * (Matrix.of fun k j => eval₂ σ.toRingHom 0 (A k j)) =

@@ -36,7 +36,6 @@ theorem term_bound {a₀ : B.P → ℂ} {la lo : List (B.P → ℂ)} {x₀ M₀ 
   have hσ0x1 : |σ₀| ≤ x₁ := by rw [abs_of_pos hσ0]; linarith
   have hσ1x' : |σ₁| ≤ x₁ := by rw [abs_of_pos (by linarith)]; exact hσ1x
   have hBd := BdI_nonneg H₁
-  have hK0 : 0 ≤ Kν := by linarith
   have ea : (W.nu c i σ₀ fun cf => auxAt W c i Y a₁ σ₀ k fun gs => HighRankIntegrand W c i a₀ la lo u (((0 : ℂ), cf) :: gs)) =
       W.nu c i σ₀ fun cf => auxAt W c i Y b₁ σ₀ k fun gs => HighRankIntegrand W c i a₀ la lo u (((0 : ℂ), cf) :: gs) := by
     apply nu_congr

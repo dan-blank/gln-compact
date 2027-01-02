@@ -60,7 +60,6 @@ theorem dth_u_coordinate_eq_zero (hHT : openActionHodgeTateData p d e act c up) 
   rw [u_eq_logCoordinate_natAdd₂ hHT hL, dth_logCoordinate_eq_ite hHT, if_neg]
   intro h
   have := congrArg Fin.val h
-  have := k.2
   simp only [Fin.val_natAdd, Fin.val_castAdd] at *
   omega
 

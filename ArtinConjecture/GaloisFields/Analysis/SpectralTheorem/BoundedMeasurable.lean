@@ -107,7 +107,6 @@ theorem E_transfer0 [TopologicalSpace X] [BorelSpace X] [TopologicalSpace.Pseudo
       _ ≤ max K 0 * ε := mul_le_mul_of_nonneg_left hg1 (le_max_right _ _)
   by_contra hne
   have hp : 0 < ‖E μ L f‖ := norm_pos_iff.2 hne
-  have hM : 0 ≤ max K 0 := le_max_right _ _
   have h4 := key (‖E μ L f‖ / (max K 0 + 1)) (by positivity)
   have h5 : max K 0 * (‖E μ L f‖ / (max K 0 + 1)) < ‖E μ L f‖ := by
     rw [mul_div_assoc', div_lt_iff₀ (by positivity)]; nlinarith

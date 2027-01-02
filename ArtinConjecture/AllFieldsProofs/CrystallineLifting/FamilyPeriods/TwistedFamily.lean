@@ -58,7 +58,6 @@ theorem mem_of_degrees {𝒦 : PField p} [FiniteDimensional ℚ_[p] 𝒦] (D : S
   have hdeg : Blk.deg ((w₀ ^ q)⁻¹ * w) = r := by
     have h1 := Int.mul_ediv_add_emod (Blk.deg w) (resDeg 𝒦 : ℤ)
     have h2 : Blk.deg ((w₀ ^ q)⁻¹ * w) = -(q * (resDeg 𝒦 : ℤ)) + Blk.deg w := by simp [hw₀]
-    have h3 : q * (resDeg 𝒦 : ℤ) + Blk.deg w % resDeg 𝒦 = Blk.deg w := by rw [mul_comm]; exact h1
     rw [h2]
     linarith
   have hlt : r < resDeg 𝒦 := by

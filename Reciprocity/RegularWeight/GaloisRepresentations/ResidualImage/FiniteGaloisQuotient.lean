@@ -601,10 +601,6 @@ lemma conj_acts_on_roots_of_unity_by_neg_one {σ : G} (hc : GreenbergWilesCohomo
   intro z hz
   obtain ⟨m, rfl⟩ : ∃ m, N = m + 1 := ⟨N - 1, by omega⟩
   rw [conj_root hc (by omega) hz, ZMod.val_neg_one]
-  have hz0 : z ≠ 0 := by
-    rintro rfl
-    rw [zero_pow (by omega)] at hz
-    exact zero_ne_one hz
   rw [pow_succ] at hz
   exact (eq_inv_of_mul_eq_one_left hz).symm
 

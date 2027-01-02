@@ -502,10 +502,7 @@ theorem DoublingFrameData.local (h : DoublingFrameData c Φ) : ∃ (s : (Fin g �
   simp only [Db]
   rw [e2]
   generalize R 0 = R0 at *
-  have := h.ne ((2 : ℂ)⁻¹ • x)
   have := right_ne_zero_of_mul b4.2.1
-  have := right_ne_zero_of_mul b4.2.2
-  have := pow_ne_zero_iff (three_ne_zero) |>.1 (left_ne_zero_of_mul b4.2.2)
   simp only [hR]
   field_simp
 

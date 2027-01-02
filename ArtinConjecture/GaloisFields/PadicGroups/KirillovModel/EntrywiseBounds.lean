@@ -47,7 +47,6 @@ theorem bd_inv [Nonempty ι] {s : ι → ι → ℝ} {ε : ℝ} (hs0 : ∀ i j, 
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity) fun l _ => ?_
     rw [norm_mul]
     have h1 := hs0 i l
-    have h2 := hs0 l j
     calc ‖(A - 1) i l‖ * ‖Y l j‖ ≤ (ε * s i l) * (M * s l j) :=
           mul_le_mul (hA i l) (hYle l j) (norm_nonneg _) (by positivity)
       _ = ε * M * (s i l * s l j) := by ring

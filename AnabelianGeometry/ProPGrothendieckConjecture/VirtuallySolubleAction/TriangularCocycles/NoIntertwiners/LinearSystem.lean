@@ -76,7 +76,6 @@ theorem hasNoInvariantMap_linear_system (h : ulH r x J e ψ) (h' : ulH r x J e' 
     (z : ∀ w, μ ⬝ᵥ w = 0 ↔ ∃ c ∈ ContinuousTwistedCocycles χ, c ∘ x = w) : HasNoInvariantMap (Set.range fun k => ⇑(r k)) ψ χ Y ↔ onlyZeroIntertwiner (Sum.elim ![1, of fun _ => Pi.single j 1, of fun _ => μ, 1] fun _ => npQ (χ ∘ x - 1) j)
       (Sum.elim ![P, 1, 1, of fun i _ => ψ (x i) - 1] fun k => (J k).map e * P) (Sum.elim ![1, 0, 0, 0] fun k => npQ (χ ∘ x - 1) j * (J k).map e') fun _ => 1 := by
   have bz := twistedCoboundaries_le_cocycles h'.1
-  have bx : ∀ t : ℂ_[p], (t • (⇑χ - 1)) ∘ x = t • (χ ∘ x - 1) := fun _ => rfl
   have kB : ∀ c ∈ ContinuousTwistedCocycles χ, npQ (χ ∘ x - 1) j *ᵥ (c ∘ x) = 0 ↔ c ∈ TwistedCoboundaries χ := fun c m => by
     rw [mulVec_eq_smul_sub_smul]
     refine ⟨fun o => ?_, fun o => ?_⟩

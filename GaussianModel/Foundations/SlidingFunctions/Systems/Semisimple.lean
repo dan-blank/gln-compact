@@ -92,7 +92,6 @@ theorem tight_map {K' : Type} [Field K'] (ι : K →+* K') : Tight (ι.mapMatrix
 end
 
 theorem nilpotent_of_trace [CharZero K] {A : Matrix n n K} (h : ∀ j, (A ^ (j + 1)).trace = 0) : IsNilpotent A := by
-  have c := IsAlgClosed.card_aroots_eq_natDegree (B := AlgebraicClosure K) (p := A.charpoly)
   have : A.charpoly.aroots (AlgebraicClosure K) = .replicate (Fintype.card n) 0 := Motives.Arithmetic.eq_of_power_sums fun j => by
     rw [← Motives.Arithmetic.trace_pow]; cases j <;> simp [h]
   have e : A.charpoly = .X ^ Fintype.card n := Polynomial.map_injective _ (algebraMap K (AlgebraicClosure K)).injective (by

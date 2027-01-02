@@ -84,7 +84,6 @@ theorem x2_phi_K {p : ℕ} (hp : p.Prime) (hpK : ‖(p : CC)‖ = (p : ℝ)⁻¹
   unfold x2_phi
   refine IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg (norm_nonneg b) fun n => ?_
   have h := x2_ser_bd hp hpK D t b Λ ‖b‖ (fun n => by rw [mul_comm]; exact hb n) n
-  have hp0 : (0 : ℝ) ≤ p := by exact_mod_cast hp.pos.le
   exact h.trans (mul_le_of_le_one_right (norm_nonneg b) (pow_le_one₀ (by positivity) hρ))
 
 end

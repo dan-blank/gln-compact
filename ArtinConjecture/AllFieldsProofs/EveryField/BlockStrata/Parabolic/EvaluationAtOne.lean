@@ -138,7 +138,6 @@ theorem evalOneInverse_mem_indSub (hδ : IsChar p S δ) (le : B.V ⊆ wild p K) 
     (hιs : ∀ g, part S (ι g) = ι g) (hιt : ∀ g, B.IsTri X (ι g) (part B.V g) 1)
     {φ : GA K N → W₀} (hφ : Ind.IsInd (chiAt X B fin S R δ J) φ) (a : GA K N) :
     evalOneInverse X B R ι φ a ∈ indSub {b : GA K M × J × R | part B.V b.1 = b.2.1 ∧ b.2.2 = 1} (Rep.trivial R J W₀) := by
-  have leS : B.V ⊆ S := le.trans hδ.lev.wild
   have eqv {h : GA K N} {g : GA K M} {t : Fin N → (Af K)ˣ} (k : B.IsTri X (part S h) g t) (hg : g ∈ J)
       (hc : part Sᶜ h ∈ cong p K N) (x : GA K N) : φ (x * h) = (X.wt S δ t * (Par.nu R X B g)⁻¹).val • φ x :=
     ind_law hφ k hg hc x

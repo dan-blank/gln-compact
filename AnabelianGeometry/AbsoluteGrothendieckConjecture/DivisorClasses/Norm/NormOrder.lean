@@ -91,7 +91,6 @@ theorem one_le_ord_norm_of_one_le_ord {V : Place k F} {f : F'} (hf : ∀ W : Pla
     omega
   rw [mem_iff_ord, ord_inv] at h3
   rw [h]
-  have : (1 : ℤ) ≤ m := by exact_mod_cast hm
   nlinarith
 
 theorem ps_norm_nat {V : Place k F} {S : Finset (Place k F')} (hS : ∀ W : Place k F', W ∈ S ↔ placeBelowExtension F W = V)

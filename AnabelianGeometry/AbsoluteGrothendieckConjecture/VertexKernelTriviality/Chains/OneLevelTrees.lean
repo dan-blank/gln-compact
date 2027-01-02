@@ -38,8 +38,6 @@ theorem extension_trees_one_level [CompactSpace E] [T2Space E] [TotallyDisconnec
       hu X hX (by rw [inf_eq_left.2 hCX]; exact hlt.ne')
     rcases key V1 a1 l1 with e1 | e1 <;> rcases key V2 a2 l2 with e2 | e2 <;> rcases key W hW hl with e3 | e3 <;>
       first | exact absurd (e1.trans e2.symm) hne | exact Or.inl (e3.trans e1.symm) | exact Or.inr (e3.trans e2.symm)
-  have kinv : ∀ V ∈ ClosedGroupLevels.LevelVertices₂ π x N, ∀ s : π.ker, CentralisesModProPResidual p N V s → CentralisesModProPResidual p N V s⁻¹ := fun V hV s hs =>
-    ((hK V hV).2.1 _).1 (inv_mem (((hK V hV).2.1 s).2 hs))
   refine ⟨eqV, eqE, fun u hu V _ => vertexDegree_conj π x hu V, ?_, two, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     fun V hV => (hK V hV).1, ?_⟩
   · rintro X (hX | hX)

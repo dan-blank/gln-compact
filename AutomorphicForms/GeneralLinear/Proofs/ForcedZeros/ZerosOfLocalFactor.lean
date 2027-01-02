@@ -27,7 +27,6 @@ theorem pts (Q : ℝ) (hQ : 2 ≤ Q) (α : ℂ) (hα : α ≠ 0) (j : ℕ) :
 theorem main : NumberFieldPlaces.St_q1 → RankinSelbergIntegrals.St_herm → RankinSelbergIntegrals.St_G3 → WhittakerRays.RayIndependentOfCharacter → ForcedZeros.ConjugateFormRay → ForcedZeros.St_z2 → WhittakerRays.St_half := by
   intro hq herm hG hrc hcj hz k _ _ _ _ v f α hR
   by_contra hlt
-  have hge : 1 / 2 ≤ ht v α := not_lt.mp hlt
   have hα : α ≠ 0 := hR.1
   obtain ⟨φ, ⟨hc, hsame, -⟩, -⟩ := hR.2
   have hE : ∀ᶠ w in cofinite, ∃ a, Sat w f.φ a := hsame.mono fun w ⟨a, h, _⟩ => ⟨a, h⟩
@@ -74,7 +73,7 @@ theorem main : NumberFieldPlaces.St_q1 → RankinSelbergIntegrals.St_herm → Ra
       have : (2 * Real.pi * j / Real.log (q v) * I : ℂ) = ((2 * Real.pi * j / Real.log (q v) : ℝ) : ℂ) * I := by push_cast; ring
       rw [this]; simp
     rw [e, e] at him
-    have : 0 < 2 * Real.pi * ((1 : ℕ) : ℝ) / Real.log (q v) := by have := Real.pi_pos; positivity
+    have : 0 < 2 * Real.pi * ((1 : ℕ) : ℝ) / Real.log (q v) := by positivity
     rw [← him] at this
     simp at this
   · exact hno ⟨0, fun w _ => by simp [qs]⟩

@@ -27,7 +27,6 @@ theorem C_isAlgClosed : IsAlgClosed S.C :=
 
 theorem norm_one_sub_root (hpC : ‖(p : Cp)‖ = (p : ℝ)⁻¹) {η : Cp} {N : ℕ} (hN : ¬ p ∣ N) (hN0 : 0 < N)
     (hη : η ^ N = 1) (hη1 : η ≠ 1) : ‖1 - η‖ = 1 := by
-  have hp : (p : ℕ).Prime := Fact.out
   have hnη : ‖η‖ = 1 := by
     have : ‖η‖ ^ N = 1 := by rw [← norm_pow, hη, norm_one]
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hN0.ne').mp this

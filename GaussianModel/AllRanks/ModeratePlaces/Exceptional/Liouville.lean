@@ -20,7 +20,7 @@ theorem rk_le_loss {L K : Lin} [Ranked L] [Ranked K] (φ : Spec L K) (σ : L.Map
   have eq : (φ J).map (.pull (Sum.map id .inr)) = φ (e.comp (.tuple ρ)).graph :=
     eq_of_le_of_rk_le (map_le_iff.2 (φ.le_comap fun x m => Lin.Sub.mem_comap.2 <| Lin.Map.mem_graph.2 <| funext fun u => by
       simpa using congrFun (Lin.Map.mem_graph.1 m) (.inr u)))
-      (by rw [rk_map_eq fun x m h => by have := zero m; simp_all [funext_iff]]; simp [J])
+      (by rw [rk_map_eq fun x m h => by simp_all [funext_iff]]; simp [J])
   have le : (φ (e.comp (.tuple ρ)).graph).map .snd ≤ (φ e.graph).comap .inr := by
     rw [← eq, map_le_iff, map_le_iff]; intro x m
     simp only [Lin.Sub.mem_comap]

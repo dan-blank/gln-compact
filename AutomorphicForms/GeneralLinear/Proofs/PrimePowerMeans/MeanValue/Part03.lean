@@ -60,7 +60,6 @@ theorem main : NumberFieldPlaces.St_q1 → PrimePowerMeanLinearCombination → P
         rw [← pow_id (q v) t j hqv]
         have hQ : Qp ((v, j) : PlaceExponentPair F) = q v ^ (j : ℕ) := rfl
         rw [hQ] at h1 ⊢
-        have hp : 0 < q v ^ (j : ℕ) := pow_pos hqv _
         calc (g (v, j) : ℝ) * Real.log (q v) / q v ^ (j : ℕ)
             ≤ (A * (q v ^ (j : ℕ)) ^ t) * Real.log (q v) / q v ^ (j : ℕ) := by gcongr
           _ = A * Real.log (q v) * ((q v ^ (j : ℕ)) ^ t / q v ^ (j : ℕ)) := by ring

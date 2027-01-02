@@ -516,7 +516,6 @@ theorem rx_spec_of_isFontaineLaffaille (hd : Dec P ≤ Gal k) (hj : Ind j P) (hh
     · simp
     · refine Ideal.Quotient.eq.1 ?_
       have e1 := congrArg (fun M : GL (Fin n) (Q (S E n) N) => M.val a b) (rx_L1_of_isFontaineLaffaille hd hj hh F0 hf N γ)
-      have e2 := congrArg (fun M : GL (Fin n) (Q (MatrixPowerSeriesRing E n) N) => M.val a b) (rx_family_of_isFontaineLaffaille hd hj hh F0 hf N γ)
       change Ideal.Quotient.mk _ (u.val a b) = Ideal.Quotient.mk _ (ix (ps (u.val a b)))
       rw [show Ideal.Quotient.mk (maximalIdeal (S E n).R ^ (N + 1)) (ix (ps (u.val a b))) =
         qm ix N (Ideal.Quotient.mk _ (ps (u.val a b))) from rfl]

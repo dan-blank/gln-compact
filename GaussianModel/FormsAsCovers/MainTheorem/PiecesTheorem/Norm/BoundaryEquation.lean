@@ -24,8 +24,7 @@ set_option maxHeartbeats 800000 in
 theorem IsNear.rank_le {g s} (near : IsNear κ h K M X η) (w : IsWindow A h a b N C σ) (le : N < K) (nef : g ∈ A.nef) (small : (2⁻¹ : ℝ) • h - g ∈ A.nef)
     (dead : rank (M.act (a • h) (a • h + g) s) ≤ η) : rank ((coh 0 X).act (a • h) (a • h + g) s) ≤ koszulPassCostBound r K C * η := by
   obtain ⟨Z, u, v, roof⟩ := near.roof
-  have one := w.one_le; have order := w.order; have η0 := (rank_nonneg _).trans dead; have nh := w.ample.nef; have := Real.pi_gt_three
-  have am : IsAmple A (h - g) := Prime.Split.ample_of (w.ample.smul (inv_pos.2 two_pos)) (Prime.Split.nef_of small)
+  have one := w.one_le; have order := w.order; have nh := w.ample.nef; have am : IsAmple A (h - g) := Prime.Split.ample_of (w.ample.smul (inv_pos.2 two_pos)) (Prime.Split.nef_of small)
   have early : rank (((kernel.ι u ≫ v) ≫ cohMap (σ.hiπ (-(1 / 5)) X)).app (a • h + g)) ≤ (r + 1) * η := by
     grw [Prime.Split.coh_earlier (𝔹 := am.axes) fun k l => w.clean (σ.above_hi (-(1 / 5)) X).mono ?_, add_zero, IsAmple.axes_h, show a • h + g + (h - g) = (a + 1) • h by module, rank_le_src,
       ← (roof (a + 1) (mem_Icc.2 (by omega))).2.1, Prime.Split.error_eq, ← len_nonneg ((cokernel u).obj _), add_zero]

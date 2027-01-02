@@ -152,7 +152,7 @@ theorem upper_Wd {T : Matrix (Fin n) (Fin n) (Ew E w)} {d : ℕ} (h : ∀ i j, j
   refine Finset.sum_eq_zero fun j _ => ?_
   by_cases hj : j < i
   · rw [h i j hj, zero_mul]
-  · rw [mem_Wd.1 hx j (by have : i.val ≤ j.val := not_lt.1 hj; omega), mul_zero]
+  · rw [mem_Wd.1 hx j (by omega), mul_zero]
 
 theorem adapted (U : Submodule (Ew E w) (Fin n → Ew E w)) :
     ∃ k ∈ KOs w n, ∀ x, x ∈ U ↔ (k⁻¹).val *ᵥ x ∈ FirstCoordsSubspace (Ew E w) n (Module.finrank (Ew E w) U) := by

@@ -62,7 +62,6 @@ theorem norm_sq_sum_smul_of_orthogonal {E ι : Type} [NormedAddCommGroup E] [Inn
     rw [Finset.sum_insert h, Finset.sum_insert h, norm_add_sq (𝕜 := ℂ), z, ih, norm_smul, ha, one_mul]
     simp
 theorem sq_step {X V Q P C N : ℝ} (h : X ^ 2 * V ≤ C * N) (N0 : 0 ≤ N) (hV : 1 ≤ V * (Q * P)) (Q1 : 1 ≤ Q) (P0 : 0 ≤ P) : X ≤ √(|C| * P) * Q * √N := by
-  have Q0 : 0 ≤ Q := zero_le_one.trans Q1
   refine (le_abs_self _).trans (abs_le_of_sq_le_sq ?_ (by positivity))
   rw [mul_pow, mul_pow, Real.sq_sqrt N0, Real.sq_sqrt (by positivity)]
   calc X ^ 2 ≤ X ^ 2 * (V * (Q * P)) := le_mul_of_one_le_right (sq_nonneg _) hV

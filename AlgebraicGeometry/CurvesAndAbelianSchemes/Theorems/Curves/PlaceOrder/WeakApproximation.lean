@@ -203,7 +203,6 @@ theorem exists_ord_neg_forall_ord_pos (T : Finset (Place K F)) {v : Place K F}
       have hz0 : z ≠ 0 := fun h => by simp [h] at hzv
       have hu0 : u ≠ 0 := fun h => by simp [h] at huv
       set m : ℕ := (s.sup fun w => (1 - w.ord u).toNat) + 1 with hmdef
-      have hm1 : 1 ≤ m := Nat.le_add_left 1 _
       have hmw : ∀ w ∈ s, 1 ≤ (m : ℤ) + w.ord u := by
         intro w hw
         have h1 : (1 - w.ord u).toNat ≤ s.sup fun w => (1 - w.ord u).toNat :=

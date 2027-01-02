@@ -103,7 +103,6 @@ include h
 
 theorem image_le : (S.side j).Z (r.row t b - c.T • g.u) ≤ S.Ker j (r.row t b) := by
   obtain ⟨⟨_, _, ⟨_, _⟩, _, _⟩, ⟨_, _⟩, _⟩ := And.intro h (S.side j).mem
-  have := c.mem.1
   refine ((S.side j).le _).trans ?_
   generalize (S.side j).t = x at *
   exact S.ker_mono j (ample_of (T := x) g.ample (by linarith) (r.pos (t - c.T) (b - c.T) (1 - c.T) (by rw [r.eq]; module)).1 Y') (r.pos (c.T - x) (c.T - x) (c.T - x) (by rw [r.eq]; module))
@@ -146,7 +145,7 @@ theorem defect {f e κ} (x : Cvx (a - c.T • g.u)) (y : Cvx e) (inside : S.Rel 
   obtain ⟨t, l, le⟩ := S.links.moves x m z h
   obtain ⟨v, ⟨s, rfl⟩, ⟨t, rfl⟩, rank⟩ := FormsAsCovers.Sheaf.Growth.exists_both s t
   have sub (s) : (S.ρ (v * s)).range ≤ (S.ρ v).range := map_mul S.ρ .. ▸ LinearMap.range_comp_le_range ..
-  have := vol_pos g.big g.ample; have := c.m0; have := c.K0; have := c.mem.1; have := m.1
+  have := vol_pos g.big g.ample; have := c.m0; have := c.mem.1; have := m.1
   have : 0 ≤ κ := nonneg_of_mul_nonneg_left ((Free.vol_nonneg X y).trans k') ‹_›
   have size {x} (k : x ≤ κ * X.vol g.u) : c.m / X.vol g.u * x ≤ c.m * κ := by grw [k]; exact le_of_eq (by field_simp)
   have share := Bridge.share_le Y'.C Rk S.ρ (A := S.Γ e) ((UltraPower.mk_surjective late).forall.2 fun c => fn_const Y' c ▸ S.free.maps y y (const_mem_sub c e)) v

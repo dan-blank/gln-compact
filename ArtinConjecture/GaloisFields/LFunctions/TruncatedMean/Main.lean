@@ -111,7 +111,6 @@ theorem ArtinGalois.AutomorphicHeckeAnalysis.Pt.xMeanCut_holds : ArtinGalois.Aut
     have h1' : (1 : ℝ) ≤ nm p := by exact_mod_cast hnm p
     have he : (nm p : ℝ) ^ (-(th R + -(th R / 8))) ≤ (nm p : ℝ) ^ (-(⟨R, 1, 1⟩ : Consts).ϑ / 2) :=
       Real.rpow_le_rpow_of_exponent_le h1' (by linarith [consts_theta_le_th R])
-    have hKd0 : 0 ≤ Kd := le_max_right _ _
     rw [Pi.sub_apply]
     calc _ ≤ ‖(∑ j, sh (W.dat ((base T).star (π' j))) (z.2 j)) p‖ + ‖(∑ a, sh (W.dat (π' a)) (z.1 a)) p‖ :=
           norm_sub_le _ _

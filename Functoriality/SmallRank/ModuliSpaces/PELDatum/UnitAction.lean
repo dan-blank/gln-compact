@@ -63,7 +63,6 @@ theorem eP_isIdempotent (p : ℕ) : eP (k := k) p * eP p = eP p :=
     split_ifs <;> simp
 
 theorem primePowerRatioAdele_mul {p : ℕ} (hp : p ≠ 0) (i j : ℕ) : primePowerRatioAdele (k := k) p i j * primePowerRatioAdele p j i = 1 := by
-  have hp' : (p : k) ≠ 0 := by exact_mod_cast hp
   have h1 : algebraMap k (Ad k) ((p : k) ^ i / (p : k) ^ j) * algebraMap k (Ad k) ((p : k) ^ j / (p : k) ^ i) = 1 := by
     rw [← map_mul, div_mul_div_comm, mul_comm, div_self (by positivity), map_one]
   simp only [primePowerRatioAdele]

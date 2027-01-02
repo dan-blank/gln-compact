@@ -17,7 +17,6 @@ theorem Span.exists_balanced {S : Stairs G.toBundle P} (T : Span S) {ν : ℝ �
     ∃ X ≤ T.span, T.Has X ν ∧ ∀ᶠ n in hyperfilter ℕ, val (X n) ≤ (deg ν + ε) * val (T.span n) ∧
       (X n).DegGE (-(((1 - deg ν) * wt ν + ε) * (T.κ n * val (T.span n)))) := by
   have nonneg := hν.nonneg
-  have w0 : 0 ≤ (1 - deg ν) * wt ν := mul_nonneg (by linarith) (wt_nonneg nonneg)
   obtain ⟨l, hl, big⟩ := exists_pos_lt_mul hε ((1 - deg ν) * wt ν + ε)
   obtain ⟨X, le, boxes, height⟩ := T.exists_cut hν pos lt (half_pos hε) hl
   have has : T.Has X ν := .of_forall fun u s hs lt => by

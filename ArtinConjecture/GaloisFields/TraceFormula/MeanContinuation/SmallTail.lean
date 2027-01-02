@@ -22,7 +22,6 @@ theorem small_tail (B : Places) (hAx : B.HasBoundedNormMultiplicity) (K : ℝ) :
       Real.exp (∑' v : B.V, |K| * ((B.q v : ℕ) : ℝ) ^ (-2 - σ)) - 1 ≤ 1 / 2 := by
   have hS := summable_q B hAx 2 (by norm_num)
   set S := ∑' v : B.V, ((B.q v : ℕ) : ℝ) ^ (-(2 : ℝ))
-  have hS0 : 0 ≤ S := tsum_nonneg fun v => by positivity
   have hq2 : ∀ v, (2 : ℝ) ≤ ((B.q v : ℕ) : ℝ) := fun v => by exact_mod_cast hAx.1 v
   refine ⟨8 * |K| * S + 1, by positivity, fun σ hσ => ?_⟩
   have hσ0 : 0 < σ := by have : 0 ≤ 8 * |K| * S := by positivity
@@ -33,7 +32,6 @@ theorem small_tail (B : Places) (hAx : B.HasBoundedNormMultiplicity) (K : ℝ) :
     rw [show (-2 - σ) = -(2 : ℝ) + -σ by ring, Real.rpow_add hq]
     have : ((B.q v : ℕ) : ℝ) ^ (-σ) ≤ (2 : ℝ) ^ (-σ) :=
       Real.rpow_le_rpow_of_nonpos (by norm_num) (hq2 v) (by linarith)
-    have h0 : 0 ≤ ((B.q v : ℕ) : ℝ) ^ (-(2 : ℝ)) := by positivity
     calc |K| * (((B.q v : ℕ) : ℝ) ^ (-(2 : ℝ)) * ((B.q v : ℕ) : ℝ) ^ (-σ))
         = |K| * ((B.q v : ℕ) : ℝ) ^ (-σ) * ((B.q v : ℕ) : ℝ) ^ (-(2 : ℝ)) := by ring
       _ ≤ |K| * (2 : ℝ) ^ (-σ) * ((B.q v : ℕ) : ℝ) ^ (-(2 : ℝ)) := by gcongr

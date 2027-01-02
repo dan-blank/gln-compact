@@ -132,7 +132,6 @@ theorem noCyclotomicPowerLocal_of_exists_elements (io : ∀ (p : ℕ) [Fact p.Pr
   obtain ⟨c, hc, g, hg, Q, hQ, he, h1, h2⟩ := hG hP p M U W e ρ v χ hL ι N hN hMN
   have r1 := sq_rel ι _ _ _ a (hrel c hc g hg)
   rw [h1, h2, he] at r1
-  have hQ0 : 0 < Q := by linarith
   have ha : a = -1 := by
     have e1 : (Q ^ 2) ^ a = (Q ^ 2) ^ (-1 : ℤ) := by
       rw [← r1, zpow_neg_one, sq, mul_inv]
@@ -147,7 +146,6 @@ theorem noCyclotomicPowerLocal_of_exists_elements (io : ∀ (p : ℕ) [Fact p.Pr
     linarith
   · rw [h] at r2
     have e2 : Q' = Q' ^ 2 := by
-      have hq : Q' ≠ 0 := by positivity
       have := congrArg (·⁻¹) r2; simpa using this
     nlinarith
 

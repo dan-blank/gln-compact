@@ -181,7 +181,6 @@ theorem latticeOrderOneBound_holds : LatticeOrderOneBound p := by
   have hνg : ν g = ((p ^ k : ℕ) : ℂ_[p]) * μ f := by
     rw [hνapp, ← map_sum, hsumfun, map_smul, smul_eq_mul]
   rw [hνg, norm_mul, hpk] at hOb
-  have hp' : (0 : ℝ) < (p : ℝ) ^ (-(k : ℤ)) := by positivity
   calc ‖μ f‖ = (p : ℝ) ^ k * ((p : ℝ) ^ (-(k : ℤ)) * ‖μ f‖) := by
         rw [← mul_assoc, zpow_neg, zpow_natCast, mul_inv_cancel₀ (by positivity), one_mul]
     _ ≤ (p : ℝ) ^ k * (p : ℝ) ^ (2 * j) := mul_le_mul_of_nonneg_left hOb (by positivity)

@@ -29,7 +29,6 @@ theorem minkowski_lattice_and_dual {V ι : Type} [AddCommGroup V] [Module ℝ V]
   rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at e'
   have p0 : P.det ≠ 0 := fun a => by simp [a] at e'
   have q0 : Q.det ≠ 0 := fun a => by simp [a] at e'
-  have g0 : (β.toMatrix v).det ≠ 0 := fun a => by simp [a] at e'
   have d0 : Fintype.card ι ≠ 0 := Fintype.card_ne_zero
   obtain ⟨m, h1, h2⟩ := exists_mem_Ico_zpow (abs_pos.2 p0) (one_lt_pow₀ (one_lt_two (α := ℝ)) d0)
   have pw : ∀ m : ℤ, ((2 : ℝ) ^ m) ^ Fintype.card ι = (2 ^ Fintype.card ι) ^ m := fun m => by

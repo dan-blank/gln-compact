@@ -54,7 +54,6 @@ theorem exists_function_one_add_simple_pole (h2 : M2) (hc : ModelConstantsStatem
     rw [hvph, zpow_neg_one]
     exact one_lt_inv_iff₀.2 ⟨zero_lt_iff.2 (valuation_ne_zero_of_isUnif₄ htQ), htQ.1⟩
   set f : F := 1 + ph with hfdef
-  have hfV : ∀ j, f ∈ M.V j := fun j => add_mem (M.V j).one_mem (hphV j)
   have hred : ∀ j, M.red j f = 1 + M.red j ph := fun j => by
     rw [hfdef, gaussModel_red_add₃ M j (M.V j).one_mem (hphV j), gaussModel_red_one₃]
   obtain ⟨s, hs⟩ := PadicSections.G.SUnitFiniteGeneration.unif_ex (M.rd w.1).1 w.2

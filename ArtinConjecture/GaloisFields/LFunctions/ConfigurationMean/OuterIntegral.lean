@@ -85,10 +85,6 @@ theorem outer_integral_bound (hCut : ArtinGalois.LabelledConfigurationBounds.Cut
   rw [Measure.volume_eq_prod, hprod]
   have e1 : ∫ υ, g₁ υ ≤ K₁ * ((1 + ArtinGalois.A9.lX W i / 20 + ((2 * ArtinGalois.HankelTransformContinuation.aa B + 3) * ArtinGalois.A9.lX W i + 1)) *
       Real.exp ((y' + W.ι i - u.re) * (1 + ArtinGalois.A9.lX W i / 20))) := by rw [hg1]; exact hb1
-  have e2 : ∫ α, g₂ α ≤ K₂ / (3 * y' + W.ι i) := hb2
-  have hg1n : 0 ≤ ∫ υ, g₁ υ := integral_nonneg fun υ => by positivity
-  have hg2n : 0 ≤ ∫ α, g₂ α := integral_nonneg fun α => by positivity
-  have hc0 : 0 ≤ ‖((2 * Real.pi : ℂ) ^ (h + 2))⁻¹‖ * R ^ (3 * y' + W.ι i) := by positivity
   calc ‖((2 * Real.pi : ℂ) ^ (h + 2))⁻¹‖ * R ^ (3 * y' + W.ι i) * ((∫ υ, g₁ υ) * ∫ α, g₂ α)
       ≤ ‖((2 * Real.pi : ℂ) ^ (h + 2))⁻¹‖ * R ^ (3 * y' + W.ι i) *
         ((K₁ * ((1 + ArtinGalois.A9.lX W i / 20 + ((2 * ArtinGalois.HankelTransformContinuation.aa B + 3) * ArtinGalois.A9.lX W i + 1)) *

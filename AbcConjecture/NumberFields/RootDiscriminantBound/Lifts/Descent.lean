@@ -45,8 +45,6 @@ private theorem coeff_le {a ℓ k r x z J H T Y f h : ℝ}
       a * Real.exp (ℓ * k) * Real.exp (z + 2 * x) * Real.exp (-(ℓ * k)) := by
     rw [mul_assoc a, mul_assoc a, mul_comm (Real.exp (ℓ * k)), mul_assoc, ← Real.exp_add]
     simp
-  have hT := Real.exp_pos T
-  have hz := Real.exp_pos (z + 2 * x)
   rw [e5, e4]
   gcongr
   calc a * Real.exp (ℓ * k) * Real.exp (z + 2 * x)
@@ -154,7 +152,6 @@ private theorem units_le {A : Host} {n : ℕ} (L : LiftScale A n) (hU : L.Units)
     nlinarith [pow_nonneg (show (0 : ℝ) ≤ L.U by linarith) 15]
   have h4 := mul_le_mul_of_nonneg_right h1 hx0
   have h5 : 0 ≤ (L.U : ℝ) ^ 36 * L.H := mul_nonneg (by positivity) (by linarith [hU.size.2.2.1])
-  have h6 : (1 : ℝ) ≤ (L.U : ℝ) ^ 15 := one_le_pow₀ (by linarith)
   refine ⟨hUlarge, by exact_mod_cast hU.U_ge.2.1, by exact_mod_cast hU.U_ge.2.2, hUx, ?_, ?_⟩
   · nlinarith [hU.size.1]
   · have h7 : (L.U : ℝ) ≤ (L.U : ℝ) ^ 15 := le_self_pow₀ (by linarith) (by norm_num)
@@ -208,10 +205,6 @@ theorem liftDescendOf : LiftDescendOf := by
       L.x ≤ Sum.elim (graded L.J (G.ℓ + 4 * L.x)) (fun _ : C => z) l := by
     rintro (I | b)
     exacts [hzX I, hxz]
-  have hlh1 : lh (1 : A.O) ≤ L.J := by
-    have h1 := (hHouse (1 : A.O) 1).2.2.2.2.2.2.1 1 0 le_rfl (by simp)
-    simp only [Int.cast_one] at h1
-    linarith
   rw [e30]
   intro j
   induction j with
@@ -291,7 +284,6 @@ theorem liftDescendOf : LiftDescendOf := by
             exact_mod_cast (by omega : 10 * (12 * M + 30 * (j * M) + 1) ≤ 3 * L.U)
           push_cast at h2 ⊢
           linarith
-        have hUpos : (0 : ℝ) < L.U := by linarith
         have hl : ((12 * M + 30 * (j * M) + 1 : ℕ) : ℝ) * L.loss ≤
             3 / 10 * ((L.S.lam : ℝ) ^ 2 * L.J) := by
           unfold LiftScale.loss

@@ -43,7 +43,6 @@ theorem lipschitz_restLev (a : ℝ) (k : ℝ≥0) : LipschitzWith 1 (restLev a k
 def rest (a : ℝ) (k : ℝ≥0) (y : Fil L) : Fil L := comp (restLev a k) (lev_rest a k) y
 
 theorem rest_step (c : ℝ) : (rest a k y).step c = if c ≤ a then y.step c else y.step (c + k) := by
-  have := k.coe_nonneg
   split_ifs with h
   · refine FilGeometry.comp_step_of_iff _ _ fun b => ?_
     simp only [restLev, le_min_iff, le_max_iff, h, and_true, or_iff_left_iff_imp]

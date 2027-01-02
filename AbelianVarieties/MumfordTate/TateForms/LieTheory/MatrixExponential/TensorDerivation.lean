@@ -31,7 +31,6 @@ theorem exp_apply_mem_of_invariant {E : Type} [NormedAddCommGroup E] [NormedSpac
     (w : E) (hw : w ∈ W) : NormedSpace.exp A w ∈ W := by
   haveI : CompleteSpace W := FiniteDimensional.complete F W
   let AW : W →L[F] W := LinearMap.toContinuousLinearMap ((A : E →ₗ[F] E).restrict hA)
-  have hAW : ∀ x : W, ((AW x : W) : E) = A x := fun x => rfl
   let u : F → E := fun s => W.subtypeL (NormedSpace.exp (s • AW) ⟨w, hw⟩)
   have hu : ∀ s, HasDerivAt u (A (u s)) s := by
     intro s

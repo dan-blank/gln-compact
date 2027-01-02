@@ -11,7 +11,6 @@ theorem evalPlaceAbove_uniformizerPow (k : ℤ) (w : Ov v) : evO w (uP (v := v) 
 theorem uP_zero : uP (v := v) 0 = 1 := by
   simp only [uP, zpow_zero]; exact map_one _
 theorem μ3_anti {i : ℕ} (hi : i ≤ n) (a a' : ℕ) : Antitone (μ3 n i a a') := fun x y h => by
-  have h' : (x : ℕ) ≤ y := h
   simp only [μ3]
   split_ifs <;> omega
 theorem μ3_rev {i : ℕ} (hi : i ≤ n) {a a' : ℕ} (ha : 1 ≤ a) (ha' : 1 ≤ a') {x y : Fin (2 * n + 1)} {x' y' : Fin (2 * n + 1)}
@@ -62,7 +61,6 @@ theorem δnh_μ3 (hv : ¬ Split v) {i : ℕ} (hi : i ≤ n) :
   let g : Fin n → ℝ := fun a => Q ^ (-((n : ℤ) - ((a : ℕ) : ℤ)) * om n i a)
   have k1 : ∀ a : Fin n, μ3 n i 1 1 (ixE n (.inl (.inl a))) = om n i a := fun a => by
     have ha : ((ixE n (.inl (.inl a)) : Fin (2 * n + 1)) : ℕ) = a := rfl
-    have := a.2
     simp only [μ3, om, ha]
     split_ifs <;> omega
   have k2 : ∀ a : Fin n, μ3 n i 1 1 (ixE n (.inl (.inr a))) = -om n i a := fun a => by

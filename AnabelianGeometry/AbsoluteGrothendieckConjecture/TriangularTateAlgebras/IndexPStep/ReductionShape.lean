@@ -11,8 +11,6 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] {g : ℕ}
 
 theorem st_normυ [CharZero K] {p : ℕ} [Fact p.Prime] {β : K} (hβp : ‖(p : K)‖ ≤ ‖β‖ ^ (p - 1)) :
     ‖(p : K) / β ^ (p - 1)‖ ≤ 1 := by
-  have pp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
-  have h1 : 0 < ‖(p : K)‖ := norm_pos_iff.2 (Nat.cast_ne_zero.2 pp)
   rw [norm_div, norm_pow]
   exact div_le_one_of_le₀ hβp (by positivity)
 

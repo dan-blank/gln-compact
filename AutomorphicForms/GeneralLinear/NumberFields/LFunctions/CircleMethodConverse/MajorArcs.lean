@@ -59,7 +59,6 @@ lemma claim (hh : St_ht E) (hk : St_ker E) (D : Data E n) {a : ℕ → Place E �
     obtain ⟨C₂, h2⟩ := hh.one (n + 1) N N0
     set d := Module.finrank ℚ E
     set I := ∫ b, ‖transform (adelicCutoffFunction D) b‖ * (1 + ‖fun i => arch (b i)‖) ^ (d * A)
-    have I0 : 0 ≤ I := integral_nonneg fun b => by positivity
     refine ⟨C * |C₂| ^ A * C₁ ^ (d * (i * (A + (n + 1)))) * I * (C₁ ^ d * volume.real (cube E 1)) ^ (n + 1), by positivity,
       fun M hM y ⟨c, c0, hc, hy⟩ f hf Δ hΔ h => ?_⟩
     have M1 : M ≤ C₁ * M := le_mul_of_one_le_left (by linarith) C1
@@ -144,7 +143,6 @@ theorem s_major {E : Type} [Field E] [NumberField E] (hh : St_ht E) (hk : St_ker
     push_cast at h2
     refine h2.trans ?_
     have h3 := one_le_heights ξ (n + 1)
-    have cd := continuous_detPos (n := n + 1) (E := E)
     refine (mul_le_mul (ENNReal.ofReal_le_ofReal (q := |C| * hts ξ (n + 1) ^ (θ * σ + |B|)) ?_)
       (eLpNorm_le_mul_eLpNorm_of_ae_le_mul (g := F) (c := Real.exp σ * Real.exp (-σ * x)) (Continuous.aestronglyMeasurable (by fun_prop))
         (.of_forall fun g => ?_) 2) zero_le zero_le).trans_eq ?_

@@ -109,7 +109,6 @@ theorem valuation_le_zpow_iff_coeff_eq_zero₃ {V : HPlace k F} {t : F} {φ : F 
     V.1.valuation f ≤ V.1.valuation t ^ n ↔ ∀ i : ℤ, i < n → (φ f).coeff i = 0 := by
   obtain ⟨ht, hφt, hreg⟩ := hE
   have ht0 : V.1.valuation t ≠ 0 := Voc_unif_ne_zero V ht
-  have ht0' : t ≠ 0 := fun h => ht0 (by rw [h, map_zero])
   have hpos : 0 < V.1.valuation t ^ n := zpow_pos (zero_lt_iff.2 ht0) n
   have e1 : V.1.valuation f ≤ V.1.valuation t ^ n ↔ V.1.valuation (f * t ^ (-n)) ≤ 1 := by
     rw [map_mul, map_zpow₀, zpow_neg, mul_inv_le_iff₀ hpos, one_mul]

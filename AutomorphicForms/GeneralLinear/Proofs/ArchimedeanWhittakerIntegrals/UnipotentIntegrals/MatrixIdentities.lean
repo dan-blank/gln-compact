@@ -10,7 +10,7 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunct
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}
 
 def ww (j : ℕ) (t : 𝕜) (y : Fin (n - 2 - j) → 𝕜) : Fin n → 𝕜 := fun c =>
-  if c.val = 0 then t⁻¹ else if h : j + 2 ≤ c.val then -(y ⟨c.val - (j + 2), by have := c.isLt; omega⟩ / t) else 0
+  if c.val = 0 then t⁻¹ else if h : j + 2 ≤ c.val then -(y ⟨c.val - (j + 2), by omega⟩ / t) else 0
 def SingleRowUnipotent (j : ℕ) (t r : 𝕜) (y : Fin (n - 2 - j) → 𝕜) : Mx n 𝕜 := fun a b =>
   if a = b then 1 else if a.val = j then r * ww j t y (finRotate n b) else 0
 
@@ -64,8 +64,6 @@ theorem singleRowUnipotent_apply_of_le (j : ℕ) (h : j + 3 ≤ n) (t r : 𝕜) 
   by_cases h1 : a = b
   · rw [if_pos h1, if_pos h1]
   · rw [if_neg h1, if_neg h1]
-    have h3 : b.val ≤ a.val := hab
-    have h4 : a.val ≠ b.val := fun h' => h1 (Fin.ext h')
     by_cases h2 : a.val = j
     · rw [if_pos h2, ww0 j t y _ (by rw [rot, if_neg (by omega)]; omega) (by rw [rot, if_neg (by omega)]; omega), mul_zero]
     · rw [if_neg h2]

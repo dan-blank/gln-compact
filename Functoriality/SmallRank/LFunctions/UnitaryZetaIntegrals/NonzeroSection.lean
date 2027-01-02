@@ -93,7 +93,6 @@ theorem exists_finite_II_ne_zero (hΘ : Continuous Θ) (h1 : Θ 1 ≠ 0) : ∃ c
   set M := ∫ q : K.subgroupOf P, ‖Θ q.1‖ ∂normalizedHaar _ univ
   have δ0 : 0 < δ := (c1.norm.pow 2).integral_pos_of_hasCompactSupport_nonneg_nonzero (x := 1) (.of_compactSpace _)
     (fun _ => by positivity) (by simpa using h1)
-  have M0 : 0 ≤ M := integral_nonneg fun _ => norm_nonneg _
   obtain ⟨c, cc, hc, fd⟩ := WhittakerFunctionals.peterWeylDensity_holds K c0 c0.continuous (δ / (M + 1)) (by positivity)
   refine ⟨c, cc, fd, fun z => ?_⟩
   have e : AveragedSectionIntegral Θ c0 1 1 = δ := by

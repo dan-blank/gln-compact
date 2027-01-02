@@ -64,8 +64,7 @@ theorem lattice_pt {ι : Type*} [Fintype ι] {r : ℕ} (B : Module.Basis (Fin r)
   obtain ⟨D, hDpos, hdvd⟩ : ∃ D : ℕ, 0 < D ∧ ∀ j, (q j).den ∣ D :=
     ⟨∏ j, (q j).den, Finset.prod_pos (fun j _ => (q j).den_pos),
       fun j => Finset.dvd_prod_of_mem _ (Finset.mem_univ j)⟩
-  have hD : (0 : ℝ) < D := by exact_mod_cast hDpos
-  have hc : (2 * Real.pi * D) ≠ 0 := by have := Real.pi_pos; positivity
+  have hc : (2 * Real.pi * D) ≠ 0 := by positivity
   refine ⟨fun i => 2 * Real.pi * D * s0 i, fun i => mul_ne_zero hc (hgood.1 i),
     fun i j hij h => hgood.2 i j hij (mul_left_cancel₀ hc h), fun j => ?_⟩
   obtain ⟨m, hm⟩ := hdvd j

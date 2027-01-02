@@ -102,7 +102,6 @@ theorem cc_of_loc {k : DworkFamily.St.Fld} [NumberField k] {N : ℕ} {w : Ramanu
     have h1 := hle z
     have h2 := hle z⁻¹
     have h3 := norm_nonneg (f z)
-    have h4 := norm_nonneg (f z⁻¹)
     nlinarith
 
 end ArtinGaloisProofs.CentralCharacterFromLocal

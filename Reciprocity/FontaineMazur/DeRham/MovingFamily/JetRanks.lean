@@ -73,7 +73,6 @@ theorem step_twoWeights (σ : ℝ) {θ : ℝ≥0} (pos : 0 < θ) (Z : W.Sub) (a 
 
 theorem twoWeights_mem (σ : ℝ) {θ : ℝ≥0} (pos : 0 < θ) (Z : W.Sub) :
     twoWeights σ θ Z ∈ Icc (const (-(σ + θ))) (const (-σ)) := by
-  have : (0 : ℝ) < θ := pos
   constructor <;> intro a <;> simp only [step_twoWeights σ pos, step_const] <;> split_ifs <;> first | simp; done | linarith
 
 theorem pairing_twoWeights {δ : Λ} (hδ : 0 ≤ δ) (σ : ℝ) (θ : ℝ≥0) (Y Z : W.Sub) :
@@ -137,7 +136,6 @@ theorem relVal_slab_le {σ δ ε : ℝ} {θ : ℝ≥0} (Z : Gal(F/ℚ) → W.Sub
     4 * relVal (behind t S L (log b) y ⊓ t.left (S (σ • shell _ w r)))
       (Finset.univ.inf fun κ => t.left (S ((σ + θ) • cell (Ico w (w + r)) κ)) ⊔ t.right (Z κ)) ≤ θ * ε * (2 * r) := by
   classical
-  have θ₀ : (0 : ℝ) < θ := hθ
   have δ₀ : 0 < δ := lt_of_lt_of_le (by positivity) depth
   let u (j : Fin 3) := if j = 0 then w else if j = 1 then log b - 1 else log b - 1 / 2
   let l (j : Fin 3) := if j = 0 then r else 1 / 2

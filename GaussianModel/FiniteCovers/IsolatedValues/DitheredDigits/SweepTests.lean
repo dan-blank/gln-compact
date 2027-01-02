@@ -31,7 +31,6 @@ theorem Blocks.IsRange.le (R : B.IsRange Q Q' r₁ r₂ n' n'') : n' ≤ n'' ∧
 theorem Blocks.IsRange.exists_slide (R : B.IsRange Q Q' r₁ r₂ n' n'') (q : 4 ≤ Q) (h : Along i Q G v) (s : IsSweptSet S θ n'')
     (fine : (θ * G + 1) * Q ^ 11 ≤ 2 ^ n') : ∃ u : ℤ → ℝ, (∀ a, u a ∈ S ∧ |u a| ≤ 2 ^ (n + 2)) ∧ (slide B r₁ r₂ i u v).Accurate (Q ^ 10)⁻¹ := by
   have vi : 0 < v i := by linarith [h.mem.1]
-  have q0 : 0 < Q := by linarith
   have q1 : 1 ≤ Q := by linarith
   have N := B.cast_N_pos
   have mem (a) (m : a ∈ Icc 0 (B.N r₂)) : a / (2 ^ n * v i) ∈ Icc (0 : ℝ) (2 ^ (n'' + 1)) := by

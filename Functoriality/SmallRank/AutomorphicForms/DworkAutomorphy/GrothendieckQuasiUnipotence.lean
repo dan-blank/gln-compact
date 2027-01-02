@@ -219,7 +219,6 @@ lemma sub_one_pow_eq_zero_of_spectrum_eq_one {K : Type} [Field K] [IsAlgClosed K
 theorem unip {T S : GL (Fin a) (Ol l)} {q : ℕ} (hq : 2 ≤ q) (hT : MatrixDivisibleByPow 2 (T.val - 1))
     (e : S * T * S⁻¹ = T ^ q) : (T.val - 1) ^ a = 0 := by
   let gq := Matrix.GeneralLinearGroup.map (n := Fin a) (algebraMap (Ol l) (Ql l))
-  have eT : (gq T).val = T.val.map (algebraMap (Ol l) (Ql l)) := rfl
   have stab : ∀ x ∈ spectrum (Ql l) (gq T).val, x ^ q ∈ spectrum (Ql l) (gq T).val := fun x hx => by
     have := spectrum.pow_mem_pow (gq T).val q hx
     have e' : (gq T).val ^ q = (gq S).val * (gq T).val * ((gq S)⁻¹).val := by

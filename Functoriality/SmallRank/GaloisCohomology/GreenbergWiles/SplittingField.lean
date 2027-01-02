@@ -394,7 +394,6 @@ theorem Coc.lift (h : Adm E a) {x : Gal E.F → M} (hx : Coc E a x) :
   let F0 : Ab (Gal E.K) →* Multiplicative M := QuotientGroup.lift _ χ
     (Subgroup.topologicalClosure_minimal (t := χ.ker) _ (Abelianization.commutator_subset_ker χ)
       (χ.ker.isClosed_of_isOpen ho))
-  have hF0 : ∀ n, F0 (toAb n) = χ n := fun n => rfl
   let f : GroupRingModuleOfAction O.aX →+ GroupRingModule E a h :=
     { toFun := fun z => Multiplicative.toAdd (F0 z.val)
       map_zero' := by rw [GroupRingModuleOfAction.val_zero, map_one]; rfl

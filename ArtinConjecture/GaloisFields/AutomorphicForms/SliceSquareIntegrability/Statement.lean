@@ -136,16 +136,11 @@ theorem sliceL2Bound_of_majorant (hM : SliceDerivativeMajorant) (hC : PoincareL2
   have hQ0 : 0 ≤ t.Q := by
     unfold ValuationSlice.Q
     exact Finset.prod_nonneg fun v _ => zpow_nonneg (by unfold RamanujanSelberg.q; positivity) _
-  have hQM : 0 ≤ t.Q ^ (-M) := Real.rpow_nonneg hQ0 _
-  have hc0 : 0 ≤ CA * B * X ^ O' * t.Q ^ (-M) := by
-    have : 0 ≤ B := by linarith
-    positivity
   have hRO : (R : ℝ) ^ Of r ≤ (R : ℝ) ^ O := Real.rpow_le_rpow_of_exponent_le hR1 (hOr r hr'.2)
   have hRO2 : (R : ℝ) ^ O ≤ (CA * X ^ O') ^ O := Real.rpow_le_rpow (by linarith) hRle hO0
   have hsplit : (CA * X ^ O') ^ O = CA ^ O * X ^ (O' * O) := by
     rw [Real.mul_rpow hCA0.le hXO.le, ← Real.rpow_mul hX0.le]
   have hadd : X ^ (O' + O' * O) = X ^ O' * X ^ (O' * O) := Real.rpow_add hX0 _ _
-  have hRpos : 0 ≤ (R : ℝ) ^ Of r := Real.rpow_nonneg (by linarith) _
   calc Cf r * (CA * B * X ^ O' * t.Q ^ (-M)) * (R : ℝ) ^ Of r
       ≤ |Cf r| * (CA * B * X ^ O' * t.Q ^ (-M)) * (R : ℝ) ^ Of r := by
         gcongr
@@ -219,18 +214,13 @@ theorem sliceDerivativeMajorant_of (hS : SliceSupportBound) (hD : SliceDecayBoun
   have hX1 : 1 ≤ X := by
     have := le_max_left (1 : ℝ) t.Q
     nlinarith
-  have hX0 : 0 < X := by linarith
   have hQ0 : 0 ≤ t.Q := by
     unfold ValuationSlice.Q
     exact Finset.prod_nonneg fun v _ => zpow_nonneg (by unfold RamanujanSelberg.q; positivity) _
-  have hQM : 0 ≤ t.Q ^ (-M) := Real.rpow_nonneg hQ0 _
   have hE1 : X ^ O1 ≤ X ^ (|O1| + |O2|) :=
     Real.rpow_le_rpow_of_exponent_le hX1 ((le_abs_self _).trans (le_add_of_nonneg_right (abs_nonneg _)))
   have hE2 : X ^ O2 ≤ X ^ (|O1| + |O2|) :=
     Real.rpow_le_rpow_of_exponent_le hX1 ((le_abs_self _).trans (le_add_of_nonneg_left (abs_nonneg _)))
-  have hXp1 : 0 ≤ X ^ O1 := Real.rpow_nonneg hX0.le _
-  have hXp2 : 0 ≤ X ^ O2 := Real.rpow_nonneg hX0.le _
-  have hB0 : 0 ≤ B := by linarith
   refine ⟨R, hR0, ?_, fun a => ?_⟩
   · calc (R : ℝ) ≤ C1 * X ^ O1 := hRle
       _ ≤ (|C1| + |C2|) * X ^ (|O1| + |O2|) := by
@@ -295,7 +285,6 @@ theorem sliceThetaMajorantBound_both (h1 : UnipotentStrongApproximation) (h2 : R
     have hR1 : (0 : ℝ) ≤ R := Nat.cast_nonneg _
     set A2 : ℝ := |C2| * (R : ℝ) ^ O2 with hA2
     set A3 : ℝ := |C3| * (R : ℝ) ^ O3 with hA3
-    have hA2n : 0 ≤ A2 := mul_nonneg (abs_nonneg _) (Real.rpow_nonneg hR1 _)
     have hA3n : 0 ≤ A3 := mul_nonneg (abs_nonneg _) (Real.rpow_nonneg hR1 _)
     have hTw : ∀ x, ArtinGaloisProofs.SliceL2Bound.AbsolutePoincareWeightSum K R x ≤ ENNReal.ofReal A2 := fun x =>
       (hC2 R hR x).trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_abs_self _) (Real.rpow_nonneg hR1 _)))

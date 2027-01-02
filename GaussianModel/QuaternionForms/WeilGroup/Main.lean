@@ -103,8 +103,6 @@ theorem Usual.exists_product {p : ℕ} [Fact p.Prime] {Δ : Disc S} {w : G ≃�
       rw [Z.density_of_bot _ _ z, eu, show 1 - 1 * (Z.u σ)⁻¹ = (Z.u σ - 1) * (Z.u σ)⁻¹ by simp [sub_mul], enorm_mul, enorm_inv n, mul_pow, ← ENNReal.inv_pow,
         ← div_eq_mul_inv, ENNReal.inv_div (by simp) (by simp), enorm_sub_rev]
     have i := c'.isOpen_inertia.measurableSet
-    have sp : (spread Δ'.ram (Ioi 1)) (inertia G')ᶜ = 0 := by
-      simp [Δ'.descends_ram.spread_apply i.compl, (prob_compl_eq_zero_iff i).2 (prob_of_subset (Δ'.descends_ram.compact _) (Δ'.ram_le _))]
     have out : Δ'.crossing.restrict (inertia G')ᶜ = ((Z.measure 1 1).restrict (inertia G')ᶜ).restrict {1}ᶜ := by
       rw [Measure.restrict_restrict (by simp), inter_eq_right.2 (by simp)]; exact o.crossing
     congr 2

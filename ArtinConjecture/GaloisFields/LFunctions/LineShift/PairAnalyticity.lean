@@ -71,7 +71,6 @@ lemma e2 (F : Fix W c i M π S mt bb π0 z0) (t : OtherUnmatchedIndex bb → ℝ
     AnalyticAt ℂ (ListPairFactor W (π bb.1) o (kindPointMembers (kindOf W c i π mt x, xs W i S mt (ext bb t) x))) s₀ := by
   have hmp := mem_pos W c i F.hAx F.N F.hM F.hPM F.hP bb t ht x hxb
   have hβ := F.hP bb.1
-  have hne0 : π bb.1 ≠ π0 := fun h => F.Z.cp.1 h.symm
   rcases kind_cases W c i F.hPM x with ⟨hk, hnb⟩ | ⟨b', z, hb', hc, hb'M, hk⟩
   · rw [hk] at hmp ⊢
     have hq := hmp _ (List.mem_singleton_self _)

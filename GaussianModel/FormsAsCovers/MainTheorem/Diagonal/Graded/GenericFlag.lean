@@ -101,7 +101,6 @@ theorem Contacts.HasLayers.exists_flag (layers : C.HasLayers F₀ β) (free : S.
         Rk S.all (S.ideal J.N) ≤ ∑ i ∈ .range n, Rk (W i) (W' i) + 3 * .ofReal ε := by
   classical
   refine (layers t pt ε pos).imp fun D ⟨cv, layers⟩ => ⟨cv, fun J s mem ζ z => ?_⟩
-  have cv₀ := convex_first X pt.le
   obtain ⟨⟨η, pη, layers⟩, k, many⟩ := And.intro (layers J) (ENNReal.exists_inv_nat_lt (ENNReal.half_pos z).ne')
   have pk : k ≠ 0 := by rintro rfl; simp at many
   obtain ⟨θ, pθ, few, tiny⟩ := ((((continuous_const_mul (s.card * k : ℝ)).tendsto' 0 0 (mul_zero _)).eventually_le_const pη).and

@@ -754,7 +754,6 @@ theorem modExOf (hId : T.PtsId) : T.ModEx := by
     intro δ j l r h
     refine ((hGD δ j).rate hC) l r ?_
     rw [degEq]
-    have : (1 : ℤ) ≤ C := by exact_mod_cast hC1
     have h' : ((LocalDataAtPrime.deg j + C * r : ℕ) : ℤ) ≤ ((LocalDataAtPrime.deg l + (C - 1) : ℕ) : ℤ) := by exact_mod_cast h
     push_cast [Nat.cast_sub hC1] at h'
     linarith
@@ -771,9 +770,7 @@ theorem modExOf (hId : T.PtsId) : T.ModEx := by
       have hlt : ¬ LocalDataAtPrime.deg l ≤ LocalDataAtPrime.deg j + C * R := fun h => hl (hS l h)
       have h2 : 2 * (N + 1) * R ≤ C * R := Nat.mul_le_mul_right R hC
       rw [degEq]
-      have h3 : LocalDataAtPrime.deg j + 2 * (N + 1) * R < LocalDataAtPrime.deg l := by omega
-      have h4 : ((LocalDataAtPrime.deg j + 2 * (N + 1) * R : ℕ) : ℤ) < (LocalDataAtPrime.deg l : ℤ) := by exact_mod_cast h3
-      push_cast at h4 ⊢
+      push_cast
       linarith
     rw [hev ev r hr j] at htr
     simpa [hadef, MvPowerSeries.coeff_map] using htr

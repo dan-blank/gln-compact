@@ -20,7 +20,6 @@ theorem exists_blocks (Φ : Finset ℚ) {γ : ℚ} {n : ℕ} (γ0 : 0 < γ) (n0 
   refine ⟨fun a => γ * (Int.fract (a / γ) + ((⌊a / γ⌋ - k) % n : ℤ)), B 0 k ∪ B 1 k, by grw [card_union_le, few], fun a => ?_, fun a m w l => ?_⟩
   · have low := Int.emod_nonneg (⌊a / γ⌋ - k) (b := n) (by omega)
     have high := Int.add_one_le_of_lt (Int.emod_lt_of_pos (⌊a / γ⌋ - k) (b := n) (by omega))
-    have := Int.fract_nonneg (a / γ)
     rw [abs_of_nonneg (by positivity), mul_comm]
     qify at high
     dsimp only; gcongr; linarith [Int.fract_lt_one (a / γ)]

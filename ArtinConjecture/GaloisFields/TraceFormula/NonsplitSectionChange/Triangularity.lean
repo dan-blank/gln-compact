@@ -63,7 +63,6 @@ theorem sub_sectionChangeInCoords_congr (b b' : BaseFieldSectionIndex n r j ⊕ 
       rw [Finset.sum_congr rfl fun s _ => hs s]
       ring
   ·
-    have hpp := p.2
     by_cases hi : p.1.1.val = j - 1 - r
     · have hl : lev n r j (.inr (.inr (.inl (.inl p)))) = 1 + (p.1.2.val - (n - 2 * r)) := by
         simp only [lev]; rw [if_pos (by omega)]
@@ -101,7 +100,6 @@ theorem sub_sectionChangeInCoords_congr (b b' : BaseFieldSectionIndex n r j ⊕ 
               hag _ (by rw [kap_lev hrj hjn s (by omega), hl]; simp [c] at hlt; omega)]
     · rw [(Gm_Khi Q h2r hrj hjn x b p hi).1, (Gm_Khi Q h2r hrj hjn x b' p hi).1]; simp
   ·
-    have hpp := p.2
     by_cases hi : p.1.1.val = j - 1 - r
     · have hl : lev n r j (.inr (.inr (.inl (.inr p)))) = r + 2 := by
         simp only [lev]; rw [if_pos (by omega)]
@@ -120,7 +118,7 @@ theorem sub_sectionChangeInCoords_congr (b b' : BaseFieldSectionIndex n r j ⊕ 
           · rw [qq_eq_coord_sub_im Q h2r hrj hjn x _ _ s (by simp; omega) (by omega),
               qq_eq_coord_sub_im Q h2r hrj hjn x _ _ s (by simp; omega) (by omega),
               kap_X Q hrj hjn b s (by omega), kap_X Q hrj hjn b' s (by omega),
-              hag _ (by rw [kap_lev hrj hjn s (by omega), hl]; have := s.isLt; omega)]
+              hag _ (by rw [kap_lev hrj hjn s (by omega), hl]; omega)]
       rw [Finset.sum_congr rfl fun s _ => hs s]
       ring
     · rw [(Gm_Khi Q h2r hrj hjn x b p hi).2, (Gm_Khi Q h2r hrj hjn x b' p hi).2]; simp

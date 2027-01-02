@@ -41,7 +41,6 @@ theorem Gives.graph_eq (h : Gives c φ φ') : φ'.graph = c.down φ.graph := rel
 
 theorem down_cross_le {X Y B B' : Ω.Sub Unit} (x : On c.newᶜ X) (y : On c.newᶜ Y) (b : On c.newᶜ B) (b' : On c.newᶜ B') :
     c.down (cross (X ⊓ N) Y B B') ≤ cross (c.down X) (c.down Y) (c.down B) (c.down B') := rel_le_iff.2 fun u w h => by
-  have o := c.off_new c.on_top
   let Z : Ω.Sub ((Unit ⊕ Unit) ⊕ Unit) := (X ⊓ N).comap .snd ⊓ B'.comap (.comp .fst .fst - .snd) ⊓ B.comap (.snd - .comp .snd .fst)
   simp only [rel_down, cross, rel_relComp, rel_congruence_iff] at h ⊢
   have this a : ∃ z ∈ N ⊓ c.Q, z ∈ X ∧ coord c a u - z ∈ B' ∧ z - coord c a w ∈ B := by

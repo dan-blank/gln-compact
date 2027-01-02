@@ -105,7 +105,7 @@ theorem dec (Bs : AdeleComponentProperties k) (C : AdelicGLComponentProperties k
       · rw [hrow a ha, Matrix.one_apply_ne ha]
     exact (Matrix.isUnit_iff_isUnit_det _).1 Z.isUnit |>.ne_zero this
   refine ⟨fun p => Z.val p.1.1 p.1.2, Units.mk0 _ hτ, κ, fun p => ?_, hκ, ?_⟩
-  · have : p.1.1 = i0 := Fin.ext (by have := p.2.1; omega)
+  · have : p.1.1 = i0 := Fin.ext (by omega)
     show ‖Z.val p.1.1 p.1.2‖ ≤ 1
     rw [this]; exact hint _
   · rw [← mul_inv_eq_iff_eq_mul, ← hZ]

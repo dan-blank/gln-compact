@@ -156,7 +156,7 @@ theorem nz_holds : GaussNormOnDisc → DiscDomainNormalFormMaximumPrinciple → 
   have A := nz_ex a (k S d).1
   have top : nzGood S W b x.1 ‖x.2‖ := by
     by_contra o
-    have q : 0 < ‖b t‖ / 3 := by have := norm_pos_iff.2 b0; positivity
+    have q : 0 < ‖b t‖ / 3 := by positivity
     obtain ⟨r, hr⟩ := A _ q
     have := mp x N r _ h hr.1 (fun y n => not_lt.1 fun l => o ((nz_top g d A h n).1 (nz_one g d (nz_in' h n) q hr l))) t m.1
     have := norm_sub_norm_le (b t) (ev r t)

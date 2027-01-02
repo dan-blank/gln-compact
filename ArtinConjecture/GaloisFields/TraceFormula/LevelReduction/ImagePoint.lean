@@ -20,8 +20,6 @@ theorem pt_eq (a₁ g₂ : Q.x.G r) (q : MixedParameterSpace Q n r j × RowVecto
          (LowerLevelRowCoords H 0 q.1.2.2.2.1 (sV H (y2F (Q := Q) (fun c => q.1.1 (⟨j - 1 - r, by have := H.2.1; omega⟩, c)) q.2.1 q.2.2)
             q.1.2.2.2.2 + q.2.2 ᵥ* (uniM H q.1.2.2.2.1).val), q.1.2.2.2.2)))),
        (q.2.1 ᵥ* a₁.val, y2F (Q := Q) (fun c => q.1.1 (⟨j - 1 - r, by have := H.2.1; omega⟩, c)) q.2.1 q.2.2 ᵥ* g₂.val)) := by
-  have H' := H
-  obtain ⟨h2r, hrj, hjn, hl⟩ := H'
   obtain ⟨⟨X, yd, ⟨yk₁, Z₁⟩, yk₂, Z₂⟩, y₁, t⟩ := q
   have hξ : (splitE (K := Q.x.K) (levelLastRowSumEquiv H) X).2 = fun c => X (⟨j - 1 - r, by omega⟩, c) := by
     funext c; rw [splitE_apply]; rfl

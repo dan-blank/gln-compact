@@ -90,11 +90,9 @@ theorem core {P : Type} [Fintype P] (f : P → ℝ) (hf : ∀ p, 0 ≤ f p) {t H
     ∑ p, f p ≤ Hh ^ M * (1 + Fintype.card P * ((∑ p, f p ^ 2) / t ^ M)) := by
   set s := ∑ p, f p
   set q := ∑ p, f p ^ 2
-  have q0 : 0 ≤ q := Finset.sum_nonneg fun _ _ => by positivity
   have c1 : s ^ 2 ≤ Fintype.card P * q := by
     have := sq_sum_le_card_mul_sum_sq (s := Finset.univ) (f := f)
     simpa [Finset.card_univ] using this
-  have tp : 0 < t ^ M := by positivity
   have H1 : 1 ≤ Hh ^ M := one_le_pow₀ (t1.trans tH)
   have tH' : t ^ M ≤ Hh ^ M := pow_le_pow_left₀ (by linarith) tH M
   have w0 : 0 ≤ q / t ^ M := by positivity
@@ -190,7 +188,6 @@ theorem bound (hy : S.Hy d l J V μ Q zQ) (rv : S.PointwiseEigenfunctionData d l
       rw [ez] at t1
       have t2 : S.htG d b ≤ Hh := by
         rw [← ht_gam hγ b]
-        have : (1 : ℝ) + ∑ i, TwistedTraceFormula.C.halfPolygonVector TwistedTraceFormula.C.deg2 (N := n + 1) (γ * b) i ≤ c2 * UnitaryConverseTheorem.hI a := t1
         show (1 : ℝ) + ∑ i, TwistedTraceFormula.C.halfPolygonVector TwistedTraceFormula.C.deg2 (N := n + 1) (γ * b) i ≤ _
         nlinarith
       rw [S1_eq, ← ENNReal.ofReal_mul (pow_nonneg H0 M)]

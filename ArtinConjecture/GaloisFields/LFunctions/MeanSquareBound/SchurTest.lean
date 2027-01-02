@@ -19,7 +19,6 @@ lemma im_le (hA : W.Ax c) (hS : A6.Schur) (hM : MeanValueSeriesProperties.Mono) 
         ‖∑ μ ∈ J, (w μ : ℂ) * mono (pl2 W (half (pt W i M κ t)) (half (pt W i M κ₁ t₁))) μ / fact μ‖ ≤
           A₀ + if κ₁ ∈ F then R₀ * rho W κ₁ * (cs.map fun y => f (t₁ - y)).sum else 0) :
     im W c i M (fun ξ => ‖ev g (s • hv W (half ξ))‖ ^ 2) ≤ ENNReal.ofReal (κ₀ * gsq g) := by
-  have hpi := Real.pi_pos
   have hκ₀ : 0 ≤ κ₀ := le_trans (by positivity) hk
   unfold A6.im
   rw [ENNReal.tsum_eq_iSup_sum]

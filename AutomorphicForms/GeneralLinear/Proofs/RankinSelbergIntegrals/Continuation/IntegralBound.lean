@@ -17,7 +17,6 @@ theorem real_ineq (c E l Cv x Cd C1 a b C : ℝ) (hc : 0 ≤ c) (hE0 : 0 ≤ E) 
   have s2 : Real.exp (-x) * Real.exp (x - C1 * (a + b)) = Real.exp (-C1 * b) * Real.exp (-C1 * a) := by
     rw [← Real.exp_add, ← Real.exp_add]; congr 1; ring
   have s3 : Real.exp (-C1 * a) ≤ Real.exp (-C * a) := Real.exp_le_exp.2 (by nlinarith)
-  have p : 0 ≤ c * Cv * C1 * Real.exp (-C1 * b) := by positivity
   have hC0 : 0 ≤ C := h10.trans hC1
   calc _ ≤ c * E * l * Cv * Real.exp (-x) * (C1 * Real.exp (x - C1 * (a + b))) := mul_le_mul_of_nonneg_left s1 (by positivity)
     _ = E * l * (c * Cv * C1) * (Real.exp (-x) * Real.exp (x - C1 * (a + b))) := by ring

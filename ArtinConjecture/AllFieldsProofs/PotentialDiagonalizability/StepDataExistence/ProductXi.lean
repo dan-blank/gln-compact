@@ -57,7 +57,6 @@ theorem ex_tau (B : Base p) {ϖ : OE E} (hE : IsSplittingCoefficientField B E ϖ
 
 theorem tau_eq (B : Base p) {ϖ : OE E} (hE : IsSplittingCoefficientField B E ϖ) {i j : SgK B.𝒦 E}
     (h : thS (σOf i) (componentXiElement B j) = 0) : i = j := by
-  have hKE := le_of_split hE.split
   have hj : jS (σOf i) = jK j := by
     by_contra hne
     rw [componentXiElement, map_add, map_mul, map_sub, map_sub, thetaEmbedding_idempotent, if_neg hne] at h

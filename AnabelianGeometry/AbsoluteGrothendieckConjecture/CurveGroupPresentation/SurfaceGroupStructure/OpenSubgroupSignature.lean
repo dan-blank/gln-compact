@@ -61,8 +61,7 @@ theorem openSubgroupHasType_of_wordNormalForm (hN : QuadraticWordNormalForm) (hB
     simp
   · simp only [Fintype.card_sum, Fintype.card_fin] at a4
     rw [← c1] at a4
-    have a6 := congrArg (Nat.cast : ℕ → ℤ) a4
-    push_cast at a6 ⊢
+    push_cast
     linarith
 
 end

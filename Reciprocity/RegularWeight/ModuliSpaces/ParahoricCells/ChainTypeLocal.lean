@@ -526,7 +526,7 @@ theorem algebraicChart_etale_step (hK : ModuliProblemHypotheses) (hD : DK) (hXE 
     (a : c.ι) (b : ℕ) (hb : b ∈ Jf a) (hb' : b + 1 ∈ Jf a) : AlgebraicChart X a b (b + 1) (c.w a) := by
   have hle := le_top hJ hb'
   rcases Nat.eq_zero_or_pos b with rfl | hpos
-  · exact algebraicChart_etale_bot hK hD hXE hC X hJ a ⟨le_rfl, by have := IwahoriModel.Rank.pos; omega, hb'⟩
+  · exact algebraicChart_etale_bot hK hD hXE hC X hJ a ⟨le_rfl, by omega, hb'⟩
   · have h0 : (a, b) ∈ sJ Jf := ⟨hpos, by omega, hb⟩
     by_cases ht : b + 1 = 2 * Rank.r
     · rw [ht]; exact algebraicChart_etale_top hK hD hXE hC X hJ a b h0
@@ -535,7 +535,7 @@ theorem algebraicChart_multiplicative_step (hK : ModuliProblemHypotheses) (hD : 
     (a : c.ι) (b : ℕ) (hb : b ∈ Jf a) (hb' : b + 1 ∈ Jf a) : AlgebraicChart X a (b + 1) b (c.L.c (c.w a)) := by
   have hle := le_top hJ hb'
   rcases Nat.eq_zero_or_pos b with rfl | hpos
-  · exact algebraicChart_multiplicative_bot hK hD hXE hC X hJ a ⟨le_rfl, by have := IwahoriModel.Rank.pos; omega, hb'⟩
+  · exact algebraicChart_multiplicative_bot hK hD hXE hC X hJ a ⟨le_rfl, by omega, hb'⟩
   · have h0 : (a, b) ∈ sJ Jf := ⟨hpos, by omega, hb⟩
     by_cases ht : b + 1 = 2 * Rank.r
     · rw [ht]; exact algebraicChart_multiplicative_top hK hXE hC X hJ a b h0

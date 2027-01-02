@@ -47,7 +47,6 @@ theorem perp_std {j : ℕ} (hj : j ≤ N) : antidiagonalPerp (standardFlagSubspa
     by_cases h : j ≤ (a : ℕ)
     · rw [hv a h]; simp
     · have : N - j ≤ (a.rev : ℕ) := by
-        have := a.2
         rw [Fin.val_rev]; omega
       rw [hw _ this]; simp
   · have r := AntidiagonalForm.finrank_antidiagonalPerp_add_finrank (standardFlagSubspace E N (N - j))
@@ -109,7 +108,7 @@ theorem onlyParabolicContributes_holds : OnlyParabolicContributes := by
     have hjb' : (b : ℕ) < j := hjb hja.1
     have hba : b ≤ a := by
       show (b : ℕ) ≤ a
-      have := hja.2; omega
+      omega
     have hI : j ∉ I := fun c => ((FundamentalDomainFolding.bk_eq_iff_of_le (I := I) hba).1 e.symm j c hjb') hja.2
     have : j = i ∨ j = N - i := by
       have := hja.1
@@ -278,7 +277,6 @@ theorem van {i : ℕ} (st : Step N I I' i) {h : AdelicGeneralLinear E N → ℂ}
     (hμ : μ ∈ RationalLevi E (N := N) I') (hu : u ∈ AdelicUnipotentRadical₂ E (N := N) I' ⊓ AdelicLevi₂ E I)
     (hne : h ((thJ (n * m))⁻¹ * AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ μ * u * sc2 E k * (n * m)) ≠ 0) :
     lip ((thJ m)⁻¹ * AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ μ * sc2 E k * m) ≤ R ∧ lip ((thJ m)⁻¹ * AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ μ * sc2 E k * m)⁻¹ ≤ R := by
-  have hm' := mem_of_mem_adelicLevi_step st hm
   have hy : (thJ m)⁻¹ * AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ μ * sc2 E k * m ∈ AdelicLevi₂ E (N := N) I' :=
     (AdelicLevi₂ E (N := N) I').mul_mem ((AdelicLevi₂ E (N := N) I').mul_mem ((AdelicLevi₂ E (N := N) I').mul_mem ((AdelicLevi₂ E (N := N) I').inv_mem (adelicInvolution_mem_adelicLevi (sym' st) hm)) (rational_mem_adelicLevi hμ))
       (twoPowScalar_mem k)) hm
@@ -432,7 +430,6 @@ theorem lip_parts (hN : 1 ≤ N) {z : AdelicGeneralLinear E N} {R : ℝ} (hR : 0
     lip z ≤ Fintype.card (AutomorphicRepresentationsGL.CP E) * (2 * (Real.log N + R)) + R := by
   have hN' : (1 : ℝ) ≤ N := by exact_mod_cast hN
   have hN0 : (0 : ℝ) < N := by linarith
-  have hl : 0 ≤ Real.log N := Real.log_nonneg hN'
   unfold lip
   have e1 : (∑ w : AutomorphicRepresentationsGL.RP E, max 0 (Real.log (N * mxE ((z.1.1 w)⁻¹).val))) = 0 :=
     Finset.sum_eq_zero fun w _ => (no_real w).elim
@@ -669,7 +666,6 @@ theorem continuous_max_zero_log {X : Type} [TopologicalSpace X] {f : X → ℝ} 
     Continuous fun x => max 0 (Real.log (f x)) := by
   simp_rw [max_zero_log_eq_log_max_one (h0 _)]
   exact (continuous_const.max hf).log fun x => by
-    have := le_max_left 1 (f x)
     positivity
 theorem lip_cont : Continuous (lip (K := E) (N := N)) := by
   have hN : (0 : ℝ) ≤ N := Nat.cast_nonneg _

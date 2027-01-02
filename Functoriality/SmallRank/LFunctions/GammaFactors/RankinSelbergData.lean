@@ -205,7 +205,7 @@ theorem det_block₂ (hm : m ≤ n) (h : GLv (Fin m) x.v) (y : Fin j → Fin m �
   · exact Finset.prod_eq_one fun a _ => by rw [MirabolicRankinSelberg.lowerUnipotent_val₃, Matrix.add_apply, MirabolicRankinSelberg.lowerBlockMatrix_apply, dif_neg (by omega)]; simp
   · intro a b l
     have l : a < b := l
-    rw [MirabolicRankinSelberg.lowerUnipotent_val₃, Matrix.add_apply, MirabolicRankinSelberg.lowerBlockMatrix_apply, dif_neg (by have := Fin.lt_def.1 l; omega)]; simp [l.ne]
+    rw [MirabolicRankinSelberg.lowerUnipotent_val₃, Matrix.add_apply, MirabolicRankinSelberg.lowerBlockMatrix_apply, dif_neg (by omega)]; simp [l.ne]
 theorem integralModUnipotent_const_mul (c : ℂ) (f : GLv (Fin m) x.v → ℂ) : intN (fun g => c * f g) = c * intN f := by
   simp only [intN, integral_const_mul, ← tsum_mul_left, mul_left_comm c]
 theorem tilde_tc_eq_mul_tc_inv_tilde (χ : Chr x) (W : GLv (Fin n) x.v → ℂ) :

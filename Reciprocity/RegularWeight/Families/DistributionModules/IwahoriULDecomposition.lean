@@ -81,8 +81,6 @@ theorem termUp (ϖ : O) (s : ℕ) {b₀ : Matrix (Fin m) (Fin m) O} (hb : b₀.I
   by_cases hk : k ≤ i
   · have hkj : k < j := lt_of_le_of_lt hk hij
     rw [if_neg hkj.ne, if_pos ⟨hk, hkj⟩]
-    have h1 : (k : ℕ) ≤ i := hk
-    have h2 : (i : ℕ) < j := hij
     have he : s * ((j : ℕ) - k) = s * ((j : ℕ) - i) + s * ((i : ℕ) - k) := by
       rw [← mul_add]; congr 1; omega
     rw [he, pow_add, map_mul]; ring
@@ -104,8 +102,6 @@ theorem termWt (ϖ : O) {s : ℕ} (hs : 1 ≤ s) (b₀ : Matrix (Fin m) (Fin m) 
   rw [iwahoriUpperWitnessTerm]
   split_ifs with h
   · refine keyEst (weightBound_C ϖ PositiveRoot.ht 0 _) (varWt1 ϖ k j) ?_
-    have h1 : (k : ℕ) ≤ i := h.1
-    have h2 : (i : ℕ) ≤ j := hij
     have h3 : (i : ℕ) - k ≤ s * ((i : ℕ) - k) := Nat.le_mul_of_pos_left _ hs
     omega
   · exact weightBound_zero _ _ _
@@ -118,8 +114,7 @@ theorem termCoef (ϖ : O) (s : ℕ) (b₀ : Matrix (Fin m) (Fin m) O) (i k : Fin
     ∀ l, MvPowerSeries.coeff l (iwahoriUpperWitnessTerm ϖ s b₀ i i k) ∈ Ideal.span {ϖ ^ s} := by
   rw [iwahoriUpperWitnessTerm]
   split_ifs with h
-  · have h1 : (k : ℕ) < i := h.2
-    exact coeff_C_mul_mem₂ (powMem (by omega)) _
+  · exact coeff_C_mul_mem₂ (powMem (by omega)) _
   · exact coefZero _
 
 theorem clsInit (ϖ : O) {s : ℕ} (hs : 1 ≤ s) {b₀ : Matrix (Fin m) (Fin m) O} (hb : b₀.IsLowerTriangular)

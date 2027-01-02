@@ -1619,8 +1619,8 @@ theorem exists_gen (n D c : ℕ) : ∃ cc : Fin n → Qp p, (∀ x, ‖cc x - 1�
     obtain ⟨k', hk'⟩ := wQ x' h0'
     rw [he, hk'] at hk
     have e0 := pow_right_injective₀ PrincipalUnitRoots.norm_p_pos₃ norm_p_ne_one hk
-    have hx : x.val + 1 < Q := by have := x.isLt; omega
-    have hx' : x'.val + 1 < Q := by have := x'.isLt; omega
+    have hx : x.val + 1 < Q := by omega
+    have hx' : x'.val + 1 < Q := by omega
     have e1 : (x'.val + 1 + Q * k') % Q = (x.val + 1 + Q * k) % Q := by
       rw [add_comm (x'.val + 1), add_comm (x.val + 1)]; exact congrArg (· % Q) e0
     rw [Nat.add_mul_mod_self_left, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hx, Nat.mod_eq_of_lt hx'] at e1

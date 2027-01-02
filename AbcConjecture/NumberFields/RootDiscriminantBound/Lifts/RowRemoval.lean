@@ -193,8 +193,6 @@ theorem nums {A : Host} {n : ℕ} {L : LiftScale A n} (hL : L.Units) :
       have e2 : (L.U : ℝ) ^ 3 ≤ (L.U : ℝ) ^ 60 := pow_le_pow_right₀ (by linarith) (by norm_num)
       have lam2 : (L.U : ℝ) ≤ L.S.lam := (le_self_pow₀ (by linarith) (by norm_num)).trans lam1
       have e3 : (2 : ℝ) ≤ (L.S.lam : ℝ) ^ 2 := by nlinarith
-      have e4 : 0 ≤ L.S.c₀ * (L.S.Rm : ℝ) ^ 3 := by positivity
-      have e5 : 0 ≤ L.S.mg := by rw [Window.mg]; positivity
       calc L.S.mg * (L.U : ℝ) ^ 3 ≤ 2 * (L.S.c₀ * (L.S.Rm : ℝ) ^ 3) * (L.U : ℝ) ^ 60 :=
             mul_le_mul e1 e2 U3.le (by positivity)
         _ = 2 * ((L.U : ℝ) ^ 60 * (L.S.c₀ * (L.S.Rm : ℝ) ^ 3)) := by ring

@@ -15,7 +15,6 @@ theorem lL2_holds : Z.lL2 := fun L K _ ι d f _ _ _ _ _ D y a _ z ε δ θ n u v
   let β : C(Y, M (Fin 3)) := mk.comp ⟨fun w => ⟨_, inj w⟩, Continuous.subtype_mk (by fun_prop) _⟩
   let vl : C(TubeAboutPowerCurve D ι, FormSurface ι D.SurfaceFormSet) := ⟨Subtype.val, continuous_subtype_val⟩
   have cb : Continuous (Z.fb D ι) := by
-    have := continuous_polynomial_eval2_complex ι D.j0.1.2
     unfold Z.fb; fun_prop
   have key : ∀ (γ : C(unitInterval, TubeAboutPowerCurve D ι)), (∀ s, Z.MemBoxAtRoot d z ε δ (γ s).1.1) →
       ∃ γ' : C(unitInterval, Y), (∀ s, (γ' s).1 = (0, Z.fb D ι (γ s).1.1)) ∧

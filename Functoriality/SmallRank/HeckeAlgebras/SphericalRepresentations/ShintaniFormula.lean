@@ -771,7 +771,6 @@ theorem sum_kk {m : ℕ} (h1 : c < m) (h2 : m ≤ n) : ∑ p, kk c m p = -(c * (
   intro a _
   rcases lt_trichotomy a c with l | rfl | l
   · simp only [l.le, l, true_and, true_or, if_true, mem_Iio, l.ne, if_false, add_zero, ← mem_Ioi, sum_ite_mem]
-    have := c.2
     simp; omega
   · rw [sum_congr rfl (g := fun b : Fin n => if b ∈ univ.filter (fun b : Fin n => m ≤ b) then (-1 : ℤ) else 0) fun b _ => by
       simp only [le_refl, true_and, lt_irrefl, false_or, mem_filter, mem_univ, Fin.lt_def]; split_ifs <;> omega]

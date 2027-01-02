@@ -830,8 +830,7 @@ theorem prod_a (a : Fin (m + 1) → Qp p) (R : Matrix (Fin m) (Fin m) (Qp p)) (h
       · have : l ≠ ⟨k, by omega⟩ := fun e => by rw [e] at h1; exact lt_irrefl _ h1
         simp [h1, this, Nat.lt_succ_of_lt h1]
       · by_cases h2 : l = ⟨k, by omega⟩
-        · have h3 : l.val < k + 1 := by rw [h2]; simp
-          simp [h2]
+        · simp [h2]
         · have : ¬ l.val < k + 1 := fun h => h2 (Fin.ext (by simp only; omega))
           simp [h1, h2, this]
     rw [Finset.prod_congr rfl fun l _ => e l, Finset.prod_mul_distrib, ih (by omega), Finset.prod_ite_eq']

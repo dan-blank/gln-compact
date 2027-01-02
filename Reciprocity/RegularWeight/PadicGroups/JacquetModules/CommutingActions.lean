@@ -216,7 +216,6 @@ theorem blk_one : BlkOne := by
     simp only [pow_add] at e3
     have u0 := he i.val hi.le
     have q1 : q ^ ((i.val + 1) * (a - (i.val + 1))) ≠ 0 := pow_ne_zero _ hq0
-    have q2 : q ^ (i.val * (a - i.val)) ≠ 0 := pow_ne_zero _ hq0
     simp only [τ]
     field_simp
     linear_combination (e (i.val + 1)) * e3
@@ -1091,7 +1090,6 @@ theorem exists_nonneg_entry_bound {ι : Type} [Fintype ι] (f : ι → ι → �
 theorem integralRadicalContraction_holds : IntegralRadicalContraction := by
   intro _ x M ϖ K U hϖ hK hU
   have hlt := nrm_lt hϖ
-  have h0 : 0 ≤ ‖(ϖ : Fv x.k x.v)‖ := norm_nonneg _
   refine ⟨?_, fun n hn => ?_, fun n hn => ?_, le_K M K U hK hU⟩
   · rw [Subgroup.coe_inf]
     exact SymplecticTransfer.integralGLSubgroup_compact.inter_left (closedU U hU)

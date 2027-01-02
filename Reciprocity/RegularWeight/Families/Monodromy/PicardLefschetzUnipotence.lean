@@ -1071,7 +1071,6 @@ theorem exists_tower_primeSwitchData (hQU : T.GrothendieckQuasiUnipotence) (hFl 
   have nL₀ : NumberField L₀ := { to_charZero := inferInstance, to_finiteDimensional := fd₀ }
   have nn := pre.nn
   have ep := nn.ep
-  have lp : l.Prime := Fact.out
   have pp : p.Prime := Fact.out
   have cL₀ : c ∈ L₀ := fL₀.1.le pre.const_mem_plusField
   have rF₀ : IsRep (Gal L₀) (Fl.R c 0) := Fl.rep L₀ c 0 fd₀ pre.k0 cL₀ (zero_mem _) pre.c0

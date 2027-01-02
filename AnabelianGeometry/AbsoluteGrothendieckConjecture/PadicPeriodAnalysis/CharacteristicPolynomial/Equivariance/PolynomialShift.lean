@@ -155,7 +155,6 @@ theorem charpolyShiftCongruence_thm : charpolyShiftCongruence := by
       pow_le_pow_left₀ (by positivity) (by nlinarith [norm_nonneg t]) _
     have e4 : ‖la'‖ ^ k = ‖la'‖ ^ (k - j) * ‖la'‖ ^ j := by rw [← pow_add]; congr 1; omega
     rw [e4]
-    have h3 : 0 ≤ (‖la'‖ * ‖t‖) ^ (k - j) := by positivity
     calc ‖(((m - j).choose (k - j) : ℕ) : K)‖ * (‖la'‖ * ‖t‖) ^ (k - j) * (‖la'‖ ^ j * ‖x‖)
         ≤ 1 * ‖la'‖ ^ (k - j) * (‖la'‖ ^ j * ‖x‖) := by gcongr
       _ = ‖la'‖ ^ (k - j) * ‖la'‖ ^ j * ‖x‖ := by ring

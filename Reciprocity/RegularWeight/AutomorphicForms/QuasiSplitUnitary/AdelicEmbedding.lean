@@ -85,7 +85,6 @@ theorem index_rev_eq_swap (i : Fin NN) : ix i.rev = (ix i).swap := by
     omega
 theorem qk_rev_eq_neg {k : ℕ} (hk : k ≤ Rank.r) (i : Fin NN) : qk k i.rev = -qk k i := by
   have := i.2
-  have r0 := Rank.pos
   simp only [qk, Fin.val_rev, NN] at *
   split_ifs <;> omega
 def UnitaryToGeneralLinear : AdelicUnitaryGroup E →* TwistedTraceFormula.C.AdelicGeneralLinear E NN where
@@ -145,14 +144,12 @@ theorem isD (a : AdelicUnitaryGroup E) (τ : UnitaryLift.EvenUnitaryIndex Rank.r
     rw [X_f, h]
     by_cases e : i = j
     · subst e; simp [eA]
-    · have : ix i ≠ ix j := fun q => e (ix.injective q)
-      simp [e]
+    · simp [e]
   · ext i j
     rw [X_w, h]
     by_cases e : i = j
     · subst e; simp [eC_eA_eq_exp₃]
-    · have : ix i ≠ ix j := fun q => e (ix.injective q)
-      simp [e]
+    · simp [e]
 def eg (g : GL (Fin NN) E) : (Fin NN → E) ≃ₗ[E] (Fin NN → E) :=
   LinearEquiv.ofLinearMap (toLin' g.val) (toLin' (g⁻¹).val) (by rw [← toLin'_mul]; simp) (by rw [← toLin'_mul]; simp)
 theorem linearEquivOfGL_toLinearMap (g : GL (Fin NN) E) : (eg g).toLinearMap = toLin' g.val := rfl
@@ -337,15 +334,10 @@ theorem uniq (h1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) (j : Fin
     · exact WeightedUnfolding.stab_entry s c.1 c.2
     · have c2 : NN - (j.val + 1) ≤ (a : ℕ) ∧ (b : ℕ) < NN - (j.val + 1) := by
         have := j.2
-        have := a.2
-        have := b.2
         simp only [qk, NN] at h ⊢
         split_ifs at h <;> omega
       have q := st b.rev a.rev
       rw [Fin.rev_rev, Fin.rev_rev] at q
-      have := a.2
-      have := b.2
-      have := j.2
       rw [WeightedUnfolding.stab_entry (δ := g⁻¹) s' (by rw [Fin.val_rev]; simp only [NN] at c2 ⊢; omega)
         (by rw [Fin.val_rev]; simp only [NN] at c2 ⊢; omega)] at q
       exact star_eq_zero.1 q.symm
@@ -484,7 +476,6 @@ theorem gB {k : ℕ} (hk : k ≤ Rank.r) {p : AdelicUnitaryGroup E} {a : AdelicG
     simp [mul_comm]
   linarith
 theorem q_lt2 {k : ℕ} (hk : k ≤ Rank.r) {i j : Fin NN} (hi : NN - k ≤ (i : ℕ)) (hj : (j : ℕ) < NN - k) : qk k i < qk k j := by
-  have := Rank.pos
   simp only [qk, NN] at *
   split_ifs <;> omega
 theorem single_ev (φ : E →+* ℂ) (i : Fin NN) : (fun l => φ ((Pi.single i (1 : E) : Fin NN → E) l)) = (Pi.single i (1 : ℂ) : Fin NN → ℂ) := by
@@ -688,7 +679,6 @@ theorem lip_eq (z : AdelicUnitaryGroup E) : lip (UnitaryToGeneralLinear z) = (�
 abbrev C0 (E : CharactersWithLocalConditions.Fld) [NumberField E] : ℝ := 2 * dC E * (LogDimension + 1) + 1
 theorem C0_pos : 0 < C0 E := by
   have := zero_lt_dC (E := E)
-  have := LN_nonneg
   positivity
 theorem ht_i (z : AdelicUnitaryGroup E) : UnitaryWhittaker.ht (z⁻¹).1 = UnitaryWhittaker.ht z.1 := by
   rw [Subgroup.coe_inv]; exact UnitaryWhittaker.LatticeUnimodularity.ht_inv (UnitaryWhittaker.unitaryDatumH E Rank.r) z
@@ -713,7 +703,6 @@ theorem lip_ht (z : AdelicUnitaryGroup E) : lip (UnitaryToGeneralLinear z) ≤ C
   have m1 := mul_nonneg k.le n
   have m2 := mul_nonneg m1 l1
   have m3 := mul_nonneg m1 l2
-  have m4 := mul_nonneg k.le l1
   have m5 := mul_nonneg k.le l2
   nlinarith
 def DegreeChangeBound (z : AdelicUnitaryGroup E) : ℝ := lip (UnitaryToGeneralLinear z) + lip (UnitaryToGeneralLinear z⁻¹)
@@ -736,10 +725,8 @@ theorem deg_st (h1 : DegreeInvariance) (x z : AdelicUnitaryGroup E) (U : Rationa
     have := Submodule.finrank_le U
     rw [finrank_fin_fun] at this
     exact_mod_cast this
-  have k0 : (0 : ℝ) ≤ finrank E U := by positivity
   have e1 : (finrank E U : ℝ) * lip (UnitaryToGeneralLinear z) ≤ (NN : ℕ) * lip (UnitaryToGeneralLinear z) := mul_le_mul_of_nonneg_right k2 p
   have e2 : (finrank E U : ℝ) * lip (UnitaryToGeneralLinear z⁻¹) ≤ (NN : ℕ) * lip (UnitaryToGeneralLinear z⁻¹) := mul_le_mul_of_nonneg_right k2 q
-  have n0 : (0 : ℝ) ≤ (NN : ℕ) := by positivity
   have e3 : ((NN : ℕ) : ℝ) * lip (UnitaryToGeneralLinear z) ≤ (NN : ℕ) * DegreeChangeBound z := by
     unfold DegreeChangeBound; nlinarith
   have e4 : ((NN : ℕ) : ℝ) * lip (UnitaryToGeneralLinear z⁻¹) ≤ (NN : ℕ) * DegreeChangeBound z := by
@@ -758,12 +745,9 @@ theorem lipschitz_exists_abs_unitaryHeight_mul_sub_le (h1 : DegreeInvariance) (h
   refine ⟨8 * (NN : ℕ) * C0 E, fun j x z => ?_⟩
   have a := (graysonHeightProperties_holds E (Fin NN → E) (adelicDegreeFunction h2 (UnitaryToGeneralLinear x)) (adelicDegreeFunction h2 (UnitaryToGeneralLinear (x * z)))).2.2.1 (NN * DegreeChangeBound z)
     (fun U => abs_st h1 x z U) (StandardFlagSubspace₂ E (j.val + 1)) (S_ne_bot (by omega) (le_size_of_le_rank j.2)) (S_ne_top j.2)
-  have L0 := degreeChangeBound_nonneg h1 z
   have b := degreeChangeBound_le_log_height z
-  have c := C0_pos (E := E)
   have d := one_div_two_mul_le_one (E := E)
   have k := zero_lt_dC (E := E)
-  have l1 := log_ht (E := E) z.1
   have l2 := log_ht (E := E) z.1⁻¹
   have n1 := one_le_dimension₂
   unfold bH
@@ -789,7 +773,6 @@ theorem continuous_unitaryHeight (h1 : DegreeInvariance) (h2 : DegreeSupermodula
       obtain ⟨z, rfl⟩ : ∃ z, y = x₀ * z := ⟨x₀⁻¹ * y, by group⟩
       have hz : UnitaryWhittaker.ht z.1 < UnitaryWhittaker.ht (1 : AdelicUnitaryGroup E).1 + 1 := by simpa using hy
       refine (abs_st h1 x₀ z U).trans (mul_le_mul_of_nonneg_left ((degreeChangeBound_le_log_height z).trans ?_) (by positivity))
-      have c := C0_pos (E := E)
       have := Real.log_le_log (by linarith [UnitaryWhittaker.AdelicUnitaryHeight.one_le_ht z.1]) hz.le
       exact mul_le_mul_of_nonneg_left (by linarith) (by positivity))
     (StandardFlagSubspace₂ E (j.val + 1)) (S_ne_bot (by omega) (le_size_of_le_rank j.2)) (S_ne_top j.2)
@@ -892,14 +875,10 @@ theorem a_neg (a : AdelicUnitaryGroup E) (t : UnitaryLift.EvenUnitaryIndex Rank.
   have : Real.exp (t i.swap + t i) = 1 := by exact_mod_cast f
   simpa using this
 theorem wt_lt {i l : Fin NN} (h : i < l) : (UnitaryWhittaker.unitaryDatumH E Rank.r).wt (ix l) < (UnitaryWhittaker.unitaryDatumH E Rank.r).wt (ix i) := by
-  have h' : (i : ℕ) < l := h
   rw [weight_position_eq, weight_position_eq]
   split_ifs <;> omega
 theorem q_anti (k : ℕ) {i j : Fin NN} (h : qk k i < qk k j) : j < i := by
   by_contra c
-  have c' : (i : ℕ) ≤ j := by
-    have : ¬ (j : ℕ) < i := c
-    omega
   simp only [qk] at h
   split_ifs at h <;> omega
 theorem up_inf {ω : AdelicUnitaryGroup E} (h : UnitaryWhittaker.Up (UnitaryWhittaker.unitaryDatumH E Rank.r).wt ω) {k : ℕ} (hk : k ≤ Rank.r) : IsRealComponentInParabolic k ω := by
@@ -1053,7 +1032,6 @@ theorem sieg (h1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) (Ω : Se
     ∃ C : ℝ, ∀ x t, (UnitaryWhittaker.unitaryDatumH E Rank.r).Sieg Ω c x t → ∀ j, ∀ γ ∈ UnitaryWhittaker.ΓU _, bH j (γ * x) ≤ C * (1 + ‖t‖) := by
   obtain ⟨R, R1, hR⟩ := exists_height_bound_of_isCompact hΩ.1
   obtain ⟨M, M0, hM⟩ := deg_up (E := E) h1 h2
-  have c0 := C0_pos (E := E)
   have lR := Real.log_nonneg R1
   have n1 := one_le_dimension₂
   obtain ⟨A5, hA5⟩ : ∃ A5, A5 = Real.log (1 + (NN : ℕ)) := ⟨_, rfl⟩
@@ -1111,11 +1089,9 @@ theorem cpt (h1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) (hs : Uni
   obtain ⟨B, hB⟩ : ∃ B, B = M + Bl + P * (1 + Real.log R) := ⟨_, rfl⟩
   have B0 : 0 ≤ B := by rw [hB]; positivity
   have cn := abs_nonneg c
-  have tn := abs_nonneg T
   obtain ⟨K, hK⟩ : ∃ K, K = |T| + 4 * B + 2 * ((NN : ℕ) * |c|) := ⟨_, rfl⟩
   have K0 : 0 ≤ K := by rw [hK]; positivity
   obtain ⟨K3, hK3⟩ : ∃ K3, K3 = (Rank.r : ℝ) * (K + |c|) := ⟨_, rfl⟩
-  have K30 : 0 ≤ K3 := by rw [hK3]; positivity
   obtain ⟨R3, hR3⟩ : ∃ R3, R3 = R * (1 + (NN : ℕ) * Real.exp K3) * Rk := ⟨_, rfl⟩
   refine ⟨_, isCompact_height_le R3, fun x hx => ?_⟩
   obtain ⟨γ, hγ, t, ω, hω, a, k, hk, e, ha, hc⟩ := hS x
@@ -1130,8 +1106,6 @@ theorem cpt (h1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) (hs : Uni
     have q1 : 1 + Real.log (UnitaryWhittaker.ht ω.1) ≤ 1 + Real.log R := by linarith
     have q2 : (0 : ℝ) ≤ 2 * C0 E := by linarith
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left q1 q2) (by positivity)
-  have l0 := log_ht (E := E) ω.1
-  have c3 : 0 ≤ ((NN : ℕ) : ℝ) * (2 * C0 E * (1 + Real.log (UnitaryWhittaker.ht ω.1))) := by positivity
   have cone : ∀ i l : Fin NN, i < l → (t ∘ ix) l - (t ∘ ix) i ≤ |c| := fun i l h =>
     (hc (ix i) (ix l) (wt_lt h)).trans (le_abs_self c)
   have hrev : ∀ i : Fin NN, (t ∘ ix) i.rev = -(t ∘ ix) i := fun i => by
@@ -1142,7 +1116,6 @@ theorem cpt (h1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) (hs : Uni
     have := tb h1 h2 (T := T) (c := |c|) B0 cn D pk cone (fun j => by
         have := hBl ω j
         rw [hB]
-        have : 0 ≤ P * (1 + Real.log R) := by positivity
         linarith) (fun U => by
         have := hM ω U
         rw [hB]
@@ -1559,7 +1532,6 @@ theorem half (h1 : SpectralInputs) (up : Up) (ke : Key) (hB : IsLargeCMField E (
       · rw [fo w e]; exact hm w ((hT' w).1 (Finset.mem_of_mem_erase hw)).2)
     fk hk hZ hid hbad
   subst ko
-  have i' : ιD := i
   have a' : ∀ w ∈ W.W, w ∉ S₁ → (σD i w).Sph ∧ AutomorphicTensorProduct.sat (σD i w) = lam w := a
   have b' : ∀ w ∈ T.erase v, AutomorphicRepresentationsGL.IsIsomorphicRep (σD i w) (σ j₀ i₀ w) := b
   have aw := allW (σD i) (gσD i) a' b'

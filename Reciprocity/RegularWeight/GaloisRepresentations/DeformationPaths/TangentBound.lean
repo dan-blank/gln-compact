@@ -591,8 +591,7 @@ theorem pow_l_step {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) {M : Matrix ι ι (
     have := entriesNormLe_nsmul (a := ‖(l : Ql l)‖) _ (norm_mul_l d) (pow_nonneg hs0 _) hp i j
     refine this.trans (mul_le_mul (le_max_left _ _) ?_ (pow_nonneg hs0 _) hc0)
     exact pow_le_of_le_one hs0 hs1 (Nat.succ_ne_zero k)
-  · have hk1 : k + 1 = l := by omega
-    have := entriesNormLe_nsmul (a := 1) (l.choose (k + 1)) (IsUltrametricDist.norm_natCast_le_one _ _)
+  · have := entriesNormLe_nsmul (a := 1) (l.choose (k + 1)) (IsUltrametricDist.norm_natCast_le_one _ _)
       (pow_nonneg hs0 _) hp i j
     refine this.trans ?_
     rw [one_mul]

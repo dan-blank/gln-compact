@@ -44,7 +44,7 @@ theorem cc_near_one (D : LocalCorrespondence.Ms x) {n : ℕ} (σ : LocalCorrespo
     simp only [RamanujanSelberg.blockScalarDiagonal, Matrix.diagonal_apply, Matrix.one_apply]
     split_ifs with h1 h2
     · exact hn
-    · exfalso; have := h1 ▸ a'.isLt; omega
+    · exfalso; omega
     · rw [sub_self, norm_zero]; positivity
   have hfix : σ.π (RamanujanSelberg.blockScalarDiagonal n z) a = a := by
     unfold WeilDeligneDictionary.fixed at ha

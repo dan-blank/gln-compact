@@ -72,7 +72,6 @@ structure Fits : Prop where
   factor : ∀ t ∈ X.𝓣, ∀ i, ∃ q, od q ∈ μ.𝓡.sec (t - X.ω + X.w) ∧ (X.lifts t).q i = X.s * q ∧ ∀ n, q ⫫ ev (ev (X.row.p n))
 
 theorem eventually_fits : ∀ᶠ μ in scaledLengthModels M.X, X.Fits μ := by
-  have has {s D} (m : s ∈ Sec D) := scaledLengthModels_ring (X := M.X) (Graded.eventually_mem m)
   refine ((scaledLengthModels_top _).and (.and (eventually_countable_forall.2 fun t => eventually_imp_distrib_left.2 fun p => Graded.eventually_mem ((Slow.powers M mem).mem (t := t) p))
     (.and ?_ ?_) |> scaledLengthModels_ring (p := fun 𝓡 => (∀ t ≥ 0, Slow.powers M mem t ∈ 𝓡.sec t) ∧
       (∀ s ∈ ({X.s, X.s * X.s'} ∪ .range X.row.q) ∪ (.range (Function.uncurry X.eqs.q) ∪ .range (Function.uncurry fun t => (X.lifts t).q) : Set M.X.Lim), ∀ D, s ∈ Sec D → od s ∈ 𝓡.sec D) ∧

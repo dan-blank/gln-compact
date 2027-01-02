@@ -112,7 +112,6 @@ theorem main : NumberFieldPlaces.St_q1 → ConverseTheoremPreliminaries.St_base 
     have h2 : ‖pv v (D₀⁻¹).val‖ ≤ 1 := hD₀.2.1 v
     have h3 : ‖pv v D₀.val‖ * ‖pv v (D₀⁻¹).val‖ = 1 := by
       rw [← norm_mul, ← map_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one, map_one, norm_one]
-    have h4 : 0 ≤ ‖pv v M.val‖ := norm_nonneg _
     have h5 : 0 ≤ ‖pv v D₀.val‖ := norm_nonneg _
     nlinarith
   have key : ∀ l, l < m + 1 → ∃ μ U, UnipotentCutoffData (n := m + 1) 1 S M 0 l μ (M ^ 5 ^ l) U := by

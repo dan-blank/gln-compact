@@ -127,7 +127,6 @@ theorem integer_matrices {σ : GalQ} {f : Matrix (HomologyBasisIndex g) (Homolog
       ((M.theta hg).betti x v).val * intMat ℤ_[ℓ] N.2 = B.val * s' := by
   obtain ⟨U, eq, red⟩ := exists_reduced_at (x := x) (e := e.comp σ) hv he
   obtain ⟨f, rfl⟩ := u
-  have c0 := h.nonneg
   have s0 := zero_le_one.trans ((M.theta hg).one_le_skew x v)
   have r0 : 0 ≤ r := by
     simpa [Pi.norm_single] using (norm_nonneg _).trans (len (Pi.single (.inl ⟨0, hg⟩) 1)).2

@@ -26,8 +26,7 @@ def swp (A : Type) [CommRing A] : GL (Fin 2) A := ⟨!![0, 1; 1, 0], !![0, 1; 1,
 
 theorem swp_conj_entries {A : Type} [CommRing A] (N : GL (Fin 2) A) :
     (swp A * N * (swp A)⁻¹).val 1 0 = N.val 0 1 ∧ (swp A * N * (swp A)⁻¹).val 0 0 = N.val 1 1 := by
-  have : (swp A)⁻¹.val = !![0, 1; 1, 0] := rfl
-  simp [swp, this, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct]
+  simp [swp, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct]
 
 theorem inv_tri {K : Type} [Field K] {s : GL (Fin 2) K} (h : s.val 1 0 = 0) :
     (dH s).val 0 1 = 0 ∧ (dH s).val 1 1 * s.val 1 1 = 1 := by

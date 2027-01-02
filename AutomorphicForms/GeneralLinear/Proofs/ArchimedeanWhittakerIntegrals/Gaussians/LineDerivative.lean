@@ -42,8 +42,6 @@ theorem E_norm (ε : ℝ) (hε : ε * ε = 1) (y : 𝕜) (n : ℕ) (x : 𝕜) :
 
 theorem E_cont (ε : ℝ) (y : 𝕜) (n : ℕ) : Continuous (E ε y n) := by
   unfold E ce Q
-  have h1 : Continuous (RCLike.re : 𝕜 → ℝ) := RCLike.continuous_re
-  have h2 : Continuous (RCLike.im : 𝕜 → ℝ) := RCLike.continuous_im
   fun_prop
 
 theorem der (c cv q A B : ℂ) (n : ℕ) : HasDerivAt (fun t : ℝ => (c + (t : ℂ) * cv) ^ n * cexp (q + (t : ℂ) * A + (t : ℂ) ^ 2 * B))

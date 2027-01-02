@@ -83,7 +83,6 @@ theorem cm_cmp (hFa : FaithfulActionStatement p) (malnormal_quotientKernel : Mal
   have hS'c : S'.card ≤ n1 := by
     have := Finset.card_image_le (s := (Finset.univ : Finset (Fin n1))) (f := fun b => r1 (O1 b))
     rwa [Finset.card_univ, Fintype.card_fin] at this
-  have hcS : (S'.card : ℤ) ≤ n1 := by exact_mod_cast hS'c
   have hnum := hNum F g n α β x U F1 q g1 n1 α1 β1 y h1 h3 hPA hU hUp hMk
   have e1 : (2 * g1 + n1 : ℤ) = U.index * (2 * g - 2 + n) + 2 := by
     have h0 : (2 * g1 + n1 : ℤ) = U.index * ((2 * g + n - 2 : ℕ) : ℤ) + 2 := by exact_mod_cast hnum

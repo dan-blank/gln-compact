@@ -80,7 +80,7 @@ theorem det_up (h : GL (Fin r) R) : GeneralLinearGroup.det (up r.le_succ h) = Ge
   show (1 + inc R (r + 1) r * (h.val - 1) * (inc R (r + 1) r)ᵀ).det = h.val.det
   rw [det_one_add_mul_comm, ← Matrix.mul_assoc, inc_mul r.le_succ, Matrix.one_mul, add_sub_cancel]
 theorem det_uni {i : ℕ} (x : Blk n i → R) : GeneralLinearGroup.det (uni x) = 1 := by
-  have z (a b : Fin n) (h : b ≤ a) : blk x a b = 0 := dite_eq_right fun c => by have := Fin.le_def.1 h; omega
+  have z (a b : Fin n) (h : b ≤ a) : blk x a b = 0 := dite_eq_right fun c => by omega
   refine Units.ext ?_
   show (1 + blk x).det = 1
   rw [det_of_isUpperTriangular fun a b (h : b < a) => by rw [Matrix.add_apply, z a b h.le, one_apply_ne h.ne', add_zero]]

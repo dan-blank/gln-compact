@@ -5,8 +5,6 @@ namespace PadicSections.GrothendieckTeichmullerTheory.ArcsAndPlanesLemmas
 open PadicSections.GrothendieckTeichmullerTheory.X PadicSections.GrothendieckTeichmullerTheory.Y PadicSections.GrothendieckTeichmullerTheory.Y.MeridianAsymptotics
 theorem exists_finite_eventually_eval_add_eval_mul_ne_zero (A B : ℂ[X]) (h : A ≠ 0 ∨ B ≠ 0) : ∃ Z : Set ℂ, Z.Finite ∧ ∀ t ∉ Z,
     ∀ᶠ w : ℂ × ℂ in 𝓝 (t, 0), w.2 ≠ 0 → A.eval w.1 + B.eval w.1 * w.2 ≠ 0 := by
-  have cA := A.continuous
-  have cB := B.continuous
   by_cases hA : A = 0
   · refine ⟨_, finite_setOfPred_isRoot (h.resolve_left (not_not.2 hA)), fun t ht => ?_⟩
     have c : Continuous fun w : ℂ × ℂ => B.eval w.1 := by fun_prop
@@ -90,6 +88,5 @@ theorem exists_circle_family_puncturedDiscsInSurface (g : Option K[X]) : ∃ F :
   cases g with
   | none => exact Continuous.prodMk (by fun_prop) (Continuous.inv₀ (by fun_prop) ne)
   | some g =>
-    have := g.continuous_eval₂ ι
     simp only [tb, Option.elim]; fun_prop
 end PadicSections.GrothendieckTeichmullerTheory.ArcsAndPlanesLemmas

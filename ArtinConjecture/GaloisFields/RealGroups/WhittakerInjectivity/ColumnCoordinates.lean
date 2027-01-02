@@ -22,7 +22,7 @@ def uc (j : ℕ) (d : Fin j → ℝ) : Matrix (Fin N) (Fin N) ℂ := 1 + Imagina
 
 def merge (j : ℕ) (d : Fin j → ℝ) (y : UpperColumnIndex N (j + 1) → ℝ) : UpperColumnIndex N j → ℝ := fun t =>
   if h : t.1.1.2.val = j then d ⟨t.1.1.1.val, by have h2 := t.1.2; rw [Fin.lt_def] at h2; omega⟩
-  else y ⟨t.1, by have := t.2; omega⟩
+  else y ⟨t.1, by omega⟩
 
 theorem UH_apply_eq_ite (j : ℕ) (y : UpperColumnIndex N j → ℝ) (a c : Fin N) : UpperColumnUnipotent j y a c =
     if a = c then 1 else if h : a < c ∧ j ≤ c.val then Complex.I * (y ⟨⟨(a, c), h.1⟩, h.2⟩ : ℂ) else 0 := by
@@ -51,8 +51,7 @@ theorem UH_merge_eq_mul_uc (j : ℕ) (d : Fin j → ℝ) (y : UpperColumnIndex N
     intro hp hq; omega
   · rw [if_neg hac, if_neg hac]
     by_cases hlt : a < c
-    · have hv := Fin.lt_def.1 hlt
-      by_cases hc : c.val = j
+    · by_cases hc : c.val = j
       · simp [hlt, hc]
         intro h; omega
       · by_cases hj : j ≤ c.val

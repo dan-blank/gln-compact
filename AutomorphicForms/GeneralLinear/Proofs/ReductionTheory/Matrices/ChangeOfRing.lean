@@ -49,7 +49,6 @@ theorem inc_l {m : ℕ} (M : Matrix (Fin m) (Fin m) R) (i : Fin n) (d : Fin m) :
     simp only [inc, Matrix.of_apply]
     rw [if_neg, zero_mul]
     intro x
-    have := c.isLt
     omega
 
 theorem inc_r {m : ℕ} (M : Matrix (Fin n) (Fin m) R) (d : Fin n) (j : Fin n) :
@@ -68,7 +67,6 @@ theorem inc_r {m : ℕ} (M : Matrix (Fin n) (Fin m) R) (d : Fin n) (j : Fin n) :
     simp only [inc, Matrix.transpose_apply, Matrix.of_apply]
     rw [if_neg, mul_zero]
     intro x
-    have := c.isLt
     omega
 
 theorem up_ap {m : ℕ} (h : m ≤ n) (a : GL (Fin m) R) (i j : Fin n) : (up h a).val i j =

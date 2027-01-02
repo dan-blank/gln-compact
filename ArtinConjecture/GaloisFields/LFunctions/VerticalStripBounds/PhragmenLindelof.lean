@@ -46,7 +46,6 @@ theorem strip_poly (a b : ℝ) (hab : a < b) (m : ℕ) : ∃ K : ℝ, 0 < K ∧ 
     (∀ z : ℂ, (z.re = a ∨ z.re = b) → ‖G z‖ ≤ A * (1 + ‖z‖) ^ m) →
     ∀ z : ℂ, a ≤ z.re → z.re ≤ b → ‖G z‖ ≤ K * A * (1 + ‖z‖) ^ m := by
   set K0 : ℝ := 2 * (1 + |a| + |b|) with hK0
-  have hK0p : 0 < K0 := by positivity
   refine ⟨K0 ^ m * (1 + |1 - a|) ^ m, by positivity, ?_⟩
   intro G A hG ⟨C, n, hCn⟩ hedge z hza hzb
   set c : ℂ := ((1 - a : ℝ) : ℂ) with hc

@@ -83,7 +83,6 @@ theorem real_bound_le_exp_mul_cube (g p ν D : ℕ) (hp : 1 ≤ p) {Q L : ℝ} (
     Real.exp ((1 + 4 * g ^ 2 * Real.log p + 10 * g * (2 * g * Real.log 4 + 2)) * Q ^ 3 * L) := by
   have hp' : (0 : ℝ) < p := by exact_mod_cast hp
   have hlp : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast hp)
-  have hl4 : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
   have hQe : Q ≤ Real.exp Q := by linarith [Real.add_one_le_exp Q]
   have h4 : (4 : ℝ) ^ (g + g) = Real.exp (((g + g : ℕ) : ℝ) * Real.log 4) := by
     rw [← Real.log_pow, Real.exp_log (by positivity)]
@@ -95,7 +94,6 @@ theorem real_bound_le_exp_mul_cube (g p ν D : ℕ) (hp : 1 ≤ p) {Q L : ℝ} (
     rw [h4, Real.exp_add, Real.exp_add, mul_assoc]
     gcongr
   have hB0 : 0 ≤ (4 : ℝ) ^ (g + g) * (Q * Real.exp L) := by
-    have : (0 : ℝ) ≤ Q := by linarith
     positivity
   have hBk : (((4 : ℝ) ^ (g + g) * (Q * Real.exp L)) ^ (ν * ((g + g) * 5))) ^ D ≤
       Real.exp (((ν * ((g + g) * 5) * D : ℕ) : ℝ) * (((g + g : ℕ) : ℝ) * Real.log 4 + Q + L)) := by

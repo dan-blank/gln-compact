@@ -66,7 +66,6 @@ theorem left_key {I : Type} [Fintype I] [DecidableEq I] (H H' : Subgroup (padicI
     rw [hv] at hT
     refine hT.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with σ hσ
-    have hne := cyclotomicCharCp_sub_one_ne_zero p hσ.2
     have hx0 : cyclotomicCharCp p σ ≠ 0 := by
       simp only [cyclotomicCharCp, ne_eq, map_eq_zero, PadicInt.coe_eq_zero]
       exact Units.ne_zero _

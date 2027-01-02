@@ -106,7 +106,6 @@ theorem no_step {P : ℕ → Points} {β : ∀ i, ℝ → (P i).Pairing} [∀ i 
         ((P i).sum (graph (W i (l i)) (z₃ i - 1)) (graph (W i (l i + (n i + 2 * k i : ℕ) * log ℓ)) (z₂ i - 1))) +
         C * ‖test ℓ (P i) (k i)‖) : False := by
   have l0 := hℓ.out.pos
-  have l0' : (0 : ℝ) < ℓ := Nat.cast_pos.2 l0
   have k0 (i) : (0 : ℝ) < k i := Nat.cast_pos.2 (one i)
   let S : Scale ℕ := .littleO atTop (fun i => (k i : ℝ)) (fun i => (k0 i).le) (tendsto_natCast_atTop_atTop.comp top)
   have : S.Moderate fun i => ZMod (ℓ ^ k i) := ⟨fun i => inferInstance, Scale.bounded_of_le (log ℓ) fun i => by

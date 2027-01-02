@@ -255,7 +255,6 @@ theorem exists_newtonPuiseux_root {k : Type} [Field k] [IsAlgClosed k] [CharZero
     rw [Polynomial.natDegree_le_iff_coeff_eq_zero]
     intro N hN
     rw [hcoeff, if_neg]
-    have : m + 1 < N := by exact_mod_cast hN
     omega
   have hhc_top : h.coeff (m + 1) = 1 := by rw [hcoeff, if_pos (by omega), hbtop]
   have hhm : h.Monic := Polynomial.monic_of_natDegree_le_of_coeff_eq_one (m + 1) hhd_le hhc_top

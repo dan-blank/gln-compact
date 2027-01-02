@@ -48,8 +48,6 @@ theorem inv_I0 {i l a b : ℕ} (ha : a ≤ i) (hb : b ≤ l) :
       (Finset.univ.filter fun x : Fin (i + l) => i - a ≤ x.val ∧ x.val < i) ×ˢ
         (Finset.univ.filter fun x : Fin (i + l) => i ≤ x.val ∧ x.val < i + l - b) := by
     ext ⟨s, t⟩
-    have := s.isLt
-    have := t.isLt
     simp only [I0, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_product, Fin.lt_def]
     omega
   rw [this, Finset.card_product, card_Ico (by omega), card_Ico (by omega)]
@@ -61,13 +59,11 @@ theorem conj_top (hb : ConverseTheoremPreliminaries.St_base) (hq : 1 < q v) {ϖ 
     (hu : Uni u) (huK : u ∈ KO v n) :
     ((u * dI ϖ (top n a) : GL (Fin n) (v.adicCompletion k)) : _ ⧸ KO v n) = ((dI ϖ (top n a) : GL (Fin n) _) : _ ⧸ KO v n) := by
   have hp : ‖ϖ.val‖ = q v ^ (-1 : ℤ) := (((hb.bas k).nrm v ϖ.val).2.1 1).1 hϖ
-  have hq0 : 0 < q v := by linarith
   have h0 : 0 < ‖ϖ.val‖ := by rw [hp]; positivity
   have h1 : ‖ϖ.val‖ ≤ 1 := by
     rw [hp, _root_.zpow_neg, zpow_one]; exact inv_le_one_of_one_le₀ hq.le
   have hl : Antitone fun j : Fin n => (-(if j ∈ top n a then 1 else 0) : ℤ) := by
     intro x y hxy
-    have hxy' : x.val ≤ y.val := hxy
     simp only [top, Finset.mem_filter, Finset.mem_univ, true_and]
     split_ifs <;> first | omega | simp
   have := GeneralLinearForms.Proofs₂.LocalSphericalUniqueness.conj_unipotent_mem_integralGL_of_antitone h0 h1 (hb.cmp k n) (GeneralLinearForms.Proofs₂.ReductionMatrixProperties.main _ n) _ hl u huK hu

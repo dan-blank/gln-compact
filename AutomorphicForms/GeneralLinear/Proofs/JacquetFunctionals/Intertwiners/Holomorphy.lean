@@ -49,7 +49,6 @@ theorem main : St_k2 → St_hint → St_psi → TateZetaBumpEntire → SimpleRoo
       exact ⟨C, fun r => hC r⟩
     have hCρ0 : 0 ≤ Cρ := (abs_nonneg _).trans (hCρ 0)
     set W : ℝ := ((n * (n * 8)) ^ k) ^ n with hW
-    have hW0 : 0 ≤ W := by positivity
     have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB s₀ (Metric.mem_closedBall_self zero_le_one) [] le_rfl 1 (by simp [IsUnitaryGL]))
     unfold rankOneRadialIntegral
     refine hint 𝕜 μ (fun y s => h s (iv p q t y) * (ρ √(‖t‖ ^ 2 + ‖y‖ ^ 2) : ℂ)) (fun y => W * B * Cρ * GeneralLinearForms.Proofs₂.IntertwiningAnnulusIntegral.bb y) s₀ 1 one_pos ((GeneralLinearForms.Proofs₂.IntertwiningAnnulusIntegral.integrable_fibre_majorant μ).const_mul _)

@@ -201,7 +201,6 @@ theorem disc_expansion (g : ℕ) : ∃ (r₀ C : ℝ), 0 < r₀ ∧ ∀ X : Mat 
     rw [← he] at h
     have h2 : e * nm (realRowSpaceMatrix Err) * e ≤ e * ((1 + e) * t ^ 3) * e :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hrho he0) he0
-    have h4 : e * ((1 + e) * t ^ 3) * e = e * e * (1 + e) * t ^ 3 := by ring
     nlinarith [mul_le_mul_of_nonneg_right hee ht3]
   have h1 := norm_sub_quadratic_le_cubic c t hc1 ht0 hct u K P A Z (realRowSpaceMatrix Err) (alternatingConjugation (realRowSpaceMatrix Err))
     (sᵀ * s) huK hnu hnK hnP hA hZ' hnEr hnEb (by rw [← hphiR, hRbQ, hR])

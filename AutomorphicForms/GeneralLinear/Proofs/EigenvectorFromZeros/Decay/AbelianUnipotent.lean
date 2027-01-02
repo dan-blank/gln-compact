@@ -92,7 +92,7 @@ def posB (m i : ℕ) : Pos (m + 1) (Blk m i) where
   nil p q h := by
     have := congrArg Fin.val h
     simp only [Fin.val_castSucc] at this
-    have h1 := p.2.2; have h2 := q.2.1; omega
+    omega
 def posR (m : ℕ) : Pos (m + 1) (Fin m) where
   r _ := Fin.last m
   c b := b.castSucc
@@ -150,7 +150,7 @@ theorem row_eq (x : Fin m → R) : row x = V (posR m) x := by
     have : a.val = m := by rw [h.2]; simp
     simp [this, eq_comm]
   · rw [E_no]
-    · have : ¬ (b.val < m ∧ m ≤ a.val) := fun h' => h ⟨h'.1, Fin.ext (by have := a.2; simp; omega)⟩
+    · have : ¬ (b.val < m ∧ m ≤ a.val) := fun h' => h ⟨h'.1, Fin.ext (by simp; omega)⟩
       rw [dif_neg this]; simp [eq_comm]
     · rintro ⟨j, h1, h2⟩
       exact h ⟨by rw [← h2]; exact j.2, h1.symm⟩

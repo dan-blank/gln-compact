@@ -43,7 +43,6 @@ private theorem nrm_le_of_le_smul {x : (NameSampleSpace → Γ) → W.M.F} {R : 
     simpa [smul_smul, inv_mul_cancel₀ hR.ne'] using h.smul R⁻¹
   have key := LocalCut.nrm_le_of_le (isNormalPoint_smul_reading hx R⁻¹) h' hE
   rw [nrm_smul] at key
-  have hR' : (0 : ℝ) < R := hR
   calc nrm (x E) = R * (((R⁻¹ : ℝ≥0) : ℝ) * nrm (x E)) := by push_cast; field_simp
     _ ≤ _ := by gcongr
 end Order
@@ -134,7 +133,6 @@ private theorem round_numbers {P Θ ε ρ t l J σ e d : ℝ} (ht : 10 ^ 6 ≤ t
   have ht2 : 1 ≤ t ^ 2 := one_le_pow₀ ht1
   have hP0 : 0 ≤ P := by linarith
   have hρ0 : 0 ≤ ρ := by linarith
-  have hΘ0 : 0 ≤ Θ := by linarith
   have htε : t * ε ≤ 1 := by rw [← hσsq]; nlinarith
   have hε1 : ε ≤ 1 := by nlinarith
   have hεσ : ε ≤ σ := (pow_le_pow_iff_left₀ hε.le hσ0 two_ne_zero).1 (by rw [hσsq]; nlinarith)
@@ -195,7 +193,6 @@ private theorem round_numbers {P Θ ε ρ t l J σ e d : ℝ} (ht : 10 ^ 6 ≤ t
     calc l * l ^ 255 = l ^ 256 := by ring
       _ ≤ l ^ 530 := pow_le_pow_right₀ hl1 (by norm_num)
       _ ≤ J := hJ
-  have hρPt0 : 0 ≤ ρ * P * t ^ 2 := by positivity
   have hPt2 : P ≤ P * t ^ 2 := le_mul_of_one_le_right hP0 ht2
   have h18 : 18 * P * t ^ 2 ≤ l := by linarith
   have h20 : 20 * (ρ * P) ≤ l := by linarith

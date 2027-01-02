@@ -369,7 +369,6 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.limit_class_eq_cusp_clas
         z'.G.io (chi p u) * σ (x N) - x N = - betaAtShiftedPointAtEveryPrime s N (M'.ab (e : ArithSemidirectProduct₂AtEveryPrime A).left)) :
     κ0 = ∑ j, z.G.θ j * z.G.io (α j) + z.β (M.ab v) := by
   have hp : 2 ≤ p := by
-    have h1 := (Fact.out : p.Prime).two_le
     have h2 : 2 ≤ p := X.hyp.1.1
     omega
   set x1 := ∑ j, z.G.θ j * z.G.io (α j) + z.β (M.ab v) with hx1

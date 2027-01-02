@@ -53,7 +53,6 @@ theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnaly
   have hq2 := (hq k).1 v
   have hq0 : 0 < q v := by linarith
   have hq1 : 1 < q v := by linarith
-  have hN : (Fintype.card J : ℂ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
   have hMt := hm (v.adicCompletion k) m
   set c := ml v κ C₀ with hcdef
   have hinN : ∀ y x, Uni y → c (y * x) = c x := fun y x hy => by
@@ -80,10 +79,8 @@ theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnaly
       rw [← hlev (κ (σ j₀)) _ h1, mul_inv_cancel]; exact hL.pos.2
     have h3 : r (σ j₀) = 1 := by have := hr (σ j₀); rw [h2] at this; exact_mod_cast this.symm
     have h4 : 1 ≤ ∑ j, r j := by rw [← h3]; exact Finset.single_le_sum (fun j _ => hr0 j) (Finset.mem_univ _)
-    have h5 : (0 : ℝ) < Fintype.card J := Nat.cast_pos.2 Fintype.card_pos
     rw [hr₁]; positivity
   have hr₁c : (r₁ : ℂ) ≠ 0 := by exact_mod_cast hr₁pos.ne'
-  have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 1)
   have hbd : ∀ x, ‖c x‖ ≤ B := fun x => by
     simp only [hcdef, ml]
     rw [norm_mul, norm_inv, Complex.norm_natCast]

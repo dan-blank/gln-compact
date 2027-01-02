@@ -202,5 +202,5 @@ theorem lemmas_lemma1 (sm : H.InertiaFieldSmooth) (pp : T1.G.PP) (tg : InertiaPr
   refine ⟨i + 1, by omega, J, f2, f8 ▸ (div_lt_iff₀ v0).1 (ε1 _ f5.le), f8 ▸ mul_lt_of_lt_one_left v0 (Real.rpow_lt_one_of_one_lt_of_neg one_lt_prime_cast_real₆ (neg_lt_zero.2 f4)), fun b f => ?_⟩
   rw [f8, mul_left_inj' v0.ne', hu] at f
   rw [tower_condition_mul_left_iff, tower_condition_mul_left_iff, ← hν]
-  exact t5 b _ (t' / (M * p ^ u₀ : ℕ)) u' (i' + u₀) (nd hp.out pν pM) (by exact_mod_cast f6) (by rw [eq_rpow_div_of_pow_eq_rpow (norm_nonneg _) (mul_ne_zero (n0 pM) (NeZero.ne _)) f, neg_div]) (by have := n0 pM; rw [← f7, pow_add]; push_cast; field_simp)
+  exact t5 b _ (t' / (M * p ^ u₀ : ℕ)) u' (i' + u₀) (nd hp.out pν pM) (by exact_mod_cast f6) (by rw [eq_rpow_div_of_pow_eq_rpow (norm_nonneg _) (mul_ne_zero (n0 pM) (NeZero.ne _)) f, neg_div]) (by rw [← f7, pow_add]; push_cast; field_simp)
 end ProPGrothendieck.MotivicMarkedExtensions.T1.M

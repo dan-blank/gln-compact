@@ -132,7 +132,6 @@ theorem existsGoodBasis : ExistsGoodBasis := by
   obtain ⟨U, hU, hrow, hcoord⟩ := exists_unitriangular_rows_le b (by positivity) hup hlow
   obtain ⟨ω, hω⟩ := exists_basis_map_eq_unitriangular ψ hinj v b hb hspan U hU
   have hS := loss_le d hd
-  have hK : (0 : ℝ) ≤ (d : ℝ) ^ Nat.clog 2 d := by positivity
   refine ⟨ω, fun j => ?_, fun a i => ?_⟩
   · have h := (house_le_norm _).trans ((le_of_eq (congrArg norm (hω j))).trans (hrow j))
     calc house (algebraMap (𝓞 F) F (ω j)) ≤ d * (d : ℝ) ^ Nat.clog 2 d * (d * Real.exp (logRootDisc F)) := h

@@ -14,7 +14,6 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_dif → AdelicAnalysi
   obtain ⟨n, hpos, φf, hcusp⟩ := f
   simp only at hn
   subst hn
-  have B := hbas k
   obtain ⟨X, hXι, hXc, -⟩ := hdat1 k
   obtain ⟨D, hD⟩ := hdif k
   have co1 := hco1 k 1 X.c

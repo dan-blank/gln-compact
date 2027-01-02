@@ -322,7 +322,6 @@ theorem pow_red [Finite E] (hC : Nat.card E ≤ C) (y : E) : ∃ i, i < C ∧ y 
   have hne' : (a : ℕ) ≠ b := fun h => hne (Fin.ext h)
   have key : ∀ a b : Fin (C + 1), y ^ (a : ℕ) = y ^ (b : ℕ) → (a : ℕ) < b → ∃ i, i < C ∧ y ^ C = y ^ i := by
     intro a b h hlt
-    have hb := b.2
     refine ⟨C - b + a, by omega, ?_⟩
     calc y ^ C = y ^ (C - b) * y ^ (b : ℕ) := by rw [← pow_add]; congr 1; omega
       _ = y ^ (C - b) * y ^ (a : ℕ) := by rw [h]
@@ -353,7 +352,7 @@ theorem x_mul_mono [Finite E] (hC : Nat.card E ≤ C) (k : Fin C) (e : Fin C →
   rw [mono_eq x e k, ← mul_assoc, ← pow_succ']
   by_cases h : (e k : ℕ) + 1 < C
   · exact ⟨Function.update e k ⟨e k + 1, h⟩, by rw [monomial_update]⟩
-  · have h2 : (e k : ℕ) + 1 = C := by have := (e k).2; omega
+  · have h2 : (e k : ℕ) + 1 = C := by omega
     obtain ⟨i, hi, hpow⟩ := pow_red hC (x k)
     refine ⟨Function.update e k ⟨i, hi⟩, ?_⟩
     rw [monomial_update, h2, hpow]
@@ -429,7 +428,6 @@ theorem card_quo [∀ q, Finite (X q)] (C1 : ℕ) (hX : ∀ q, Nat.card (X q) �
   refine Finset.prod_le_prod' fun q _ => ?_
   rw [Nat.card_fun]
   have h1 := hX q
-  have h2 : 1 ≤ Nat.card (X q) := Nat.one_le_iff_ne_zero.2 (Nat.card_ne_zero.2 ⟨inferInstance, inferInstance⟩)
   calc Nat.card (X q) ^ Nat.card (X q)
       ≤ (C1 + 1) ^ Nat.card (X q) := Nat.pow_le_pow_left (by omega) _
     _ ≤ (C1 + 1) ^ (C1 + 1) := Nat.pow_le_pow_right (by omega) (by omega)

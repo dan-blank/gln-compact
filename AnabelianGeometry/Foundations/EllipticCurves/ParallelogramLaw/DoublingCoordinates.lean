@@ -22,7 +22,6 @@ theorem dbl_coords {x y : L} (h : (LegendreAffineCurve (algebraMap K L a)).Nonsi
   refine ⟨_, _, ⟨_, rfl⟩, ?_⟩
   rw [slope_of_Y_ne rfl hneg, LegendreNegation.negY_eq]
   simp only [addX, LegendreAffineCurve]
-  have h2y : y - -y ≠ 0 := by rw [sub_neg_eq_add, ← two_mul]; exact mul_ne_zero h2 hy
   have h4 : 4 * y ^ 2 ≠ 0 := by
     have : (4 : L) = 2 * 2 := by norm_num
     rw [this]; exact mul_ne_zero (mul_ne_zero h2 h2) (pow_ne_zero 2 hy)

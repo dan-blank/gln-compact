@@ -44,8 +44,6 @@ theorem price_mean_mixed_unitLoads_le_two_mul [Values T] [LieValues T] {Z' : Flo
       ∫ z in unitBand Z ξ, d2 (T.mixed (unitLoads Z price') m t' z) (T.mixed (unitLoads Z price) m t z) ≤ 2 * ε := by
   filter_upwards [T.mixed_norm q 1, (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ)).eventually_le_const (pow_pos p 2)] with j norm small m a a' f f' c t t' l k ξ far
   have b := f.bddFlags
-  have := T.bddFlags_mixed (unitLoads Z a) b (measurable_const (a := t)) measurable_id'
-  have := T.bddFlags_mixed (unitLoads Z a') b (measurable_const (a := t')) measurable_id'
   refine mean_le (fun z => ε + (|‖T.mixed (unitLoads Z a) m t z‖ ^ 2 - T.remoteBandCoherence (unitLoads Z a) m| +
     |‖T.mixed (unitLoads Z a') m t' z‖ ^ 2 - T.remoteBandCoherence (unitLoads Z a') m|) / (2 * ε)) (.of_forall fun z => ?_) ?_
   · rw [← sub_le_iff_le_add', le_div_iff₀ (by positivity)]

@@ -420,7 +420,6 @@ theorem uni_core (LO : LFactorLanglandsOrder) (D : Dat x m ρ ψ Λ P Pd c f) {z
   have ev : ∀ s, η s = a * Xs x.v s ^ k := fun s => by rw [e, cpow_neg_mul_eq_residueCardPow_zpow]
   set B := c ^ m * (∏ i, Xs x.v (z i)) ^ f with hB
   have B0 : B ≠ 0 := mul_ne_zero (pow_ne_zero _ D.ne) (zpow_ne_zero _ (Finset.prod_ne_zero_iff.2 fun i _ => residueCardNegPow_ne_zero _))
-  have q0 : Xs x.v (-1) ≠ 0 := residueCardNegPow_ne_zero _
   have X1 : ∀ s, Xs x.v s = Xs x.v 1 * (Xs x.v (1 - s))⁻¹ := fun s => by
     rw [← Xs_neg_eq_inv, ← residueCardPow_add]; congr 1; ring
   have H : ∀ u : ℂ, u ≠ 0 → (a * Xs x.v 1 ^ k * Xs x.v 1 ^ (-((m : ℤ) * f))) * (scaledProduct Pd fun i => (Xs x.v (z i))⁻¹).eval u =

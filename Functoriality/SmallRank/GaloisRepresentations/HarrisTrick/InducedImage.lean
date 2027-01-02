@@ -353,7 +353,6 @@ lemma pol_conj (h : HarrisFields c L M Mt L₂ σ) (hr : IsRep (Gal M) (c1 θ))
     {c' : G} (hc : GreenbergWilesCohomology.Conj c') (j : Fin c) {g : G} (hg : g ∈ Gal Mt) :
     θ ((σ j)⁻¹ * g * σ j) = PolarisedDeformation.hu.te l (-(2 * e : ℕ)) g * (θ ((σ j)⁻¹ * (c' * g * c') * σ j))⁻¹ := by
   have hθ := c1_hom hr
-  have hsq := conj_sq hc
   have ci := conj_inv hc
   set Y := (σ j)⁻¹ * g * σ j
   set r := (σ j)⁻¹ * c' * σ j * c'
@@ -400,7 +399,6 @@ theorem alpha_deRham {K : Fld} (h : HarrisFields c L M Mt L₂ σ) (hK : Fd K) (
       PadicHodge.deRhamWithHodgeTateWeights 1 l L P (c1 fun g => θ ((σ j)⁻¹ * g * σ j)) fun τ => {a j τ}) ∧
       ∀ τ, PadicHodge.Ind τ P → (Finset.univ.val.map fun j => a j τ) = Finset.univ.val.map w := by
   have fL : FiniteDimensional ℚ L := h.fdL.1.fd
-  have hθ := c1_hom hr
   have nP := (hT P hP).1 hl
   simp only [GreenbergWilesCohomology.Out, not_forall, not_not] at nP
   obtain ⟨t, ht, x, hx, rfl⟩ := nP

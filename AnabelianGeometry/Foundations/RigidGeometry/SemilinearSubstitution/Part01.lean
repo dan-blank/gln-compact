@@ -18,7 +18,6 @@ theorem exists_coeffwise_image (hct : IsNormContracting s) {u : K} (hu : ‖u‖
 theorem norm_sub_one_le_max_of_coeff (hρ0 : 0 ≤ ρ) (hN : IsApproximateHom s ρ) (hct : IsNormContracting s) {z e : K} {δ : ℝ} (hz : ‖z‖ ≤ δ) (hδ1 : δ ≤ 1)
     (he : C.co e = fun jj i => s (C.co (1 + z) jj i)) : ‖e - 1‖ ≤ max ρ δ := by
   haveI : IsUltrametricDist ℂ_[l] := C.ul.1
-  have hδ0 : 0 ≤ δ := (norm_nonneg _).trans hz
   refine boundedLaurent_norm_le_of_coeff C.toLr (le_max_of_le_left hρ0) fun jj i => ?_
   have hc : ‖C.co z jj i‖ ≤ δ := (boundedLaurent_norm_coeff_le _ z jj i).trans hz
   rw [map_sub, Pi.sub_apply, Pi.sub_apply, he]

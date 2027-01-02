@@ -20,7 +20,6 @@ theorem sc_blocks {Γ : Type} [Group Γ] {m n : ℕ} (ι : Fin m ↪ Fin n) (σ 
   let q : Fin m ⊕ {j : Fin n // j ∉ Set.range ι} ≃ Fin n :=
     (Equiv.sumCongr (Equiv.ofInjective ι ι.injective) (Equiv.refl _)).trans (Equiv.sumCompl (· ∈ Set.range ι))
   have q1 : ∀ a, q (Sum.inl a) = ι a := fun a => rfl
-  have q2 : ∀ j, q (Sum.inr j) = j.1 := fun j => rfl
   obtain ⟨T, hT⟩ : ∃ T : Γ → Matrix _ _ ℂ_[p], ∀ e, T e = (N1 e).submatrix q q := ⟨_, fun _ => rfl⟩
   have hb : ∀ e, T e = fromBlocks (T e).toBlocks₁₁ 0 (T e).toBlocks₂₁ (T e).toBlocks₂₂ := fun e => by
     ext (i | i) (j | j)

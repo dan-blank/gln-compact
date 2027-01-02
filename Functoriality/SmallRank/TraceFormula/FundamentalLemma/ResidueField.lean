@@ -106,7 +106,6 @@ theorem frac (h : LF F q ϖ) : IsFractionRing (oF F) F := by
   by_cases hz : ‖z‖ ≤ 1
   · exact ⟨⟨z, (mem_integers_iff_norm_le_one₁₈ h).2 hz⟩, 1, by simp; rfl⟩
   · push_neg at hz
-    have hz0 : z ≠ 0 := by intro e; simp [e] at hz; linarith
     refine ⟨1, ⟨z⁻¹, (mem_integers_iff_norm_le_one₁₈ h).2 ?_⟩, ?_⟩
     · simp only [norm_inv]; exact inv_le_one_of_one_le₀ hz.le
     · simp only [map_one, one_div]; exact (inv_inv z).symm
@@ -274,7 +273,6 @@ theorem norm_unit_box (h : LF F q ϖ) {ι : Type} (e : Module.Basis ι F V) (w :
   ext y
   simp only [mem_box, Module.Basis.repr_unitsSMul, Pi.zero_apply, zpow_zero]
   refine forall_congr' fun i => ?_
-  have hw : (w i : F) ≠ 0 := (w i).ne_zero
   rw [Units.smul_def, smul_eq_mul, norm_mul, Units.val_inv_eq_inv_val, norm_inv, hk i, inv_mul_le_iff₀ (zpow_pos (npos h) _)]
   simp
 

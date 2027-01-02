@@ -257,19 +257,17 @@ end gen
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
 theorem exists_eq_emb_evenUnipotent_mul_vectorUnipotent {u : GG n (AdeleRingProduct E)} (hu : u ∈ UQ n n (AdeleRingProduct E)) : ∃ (c : Skew n (AdeleRingProduct E)) (t : Fin n → AdeleRingProduct E), u = emb (UnitaryLift.nH c) * uX t := by
   have hR := mem_unipotentRadical_iff.1 hu
-  have e : ∀ i : Fin n, (if (i : ℕ) < n then (1 : ℤ) else 0) = 1 := fun i => if_pos i.2
-  have e' : ∀ i : Fin n, (if (i : ℕ) < n then (-1 : ℤ) else 0) = -1 := fun i => if_pos i.2
   set M := UnitaryLift.mat u with hM
   have m1 : ∀ i j, M (.inl (.inl i)) (.inl (.inl j)) = (1 : Matrix _ _ (AdeleRingProduct E)) i j := fun i j => by
-    simpa [one_apply] using hR (.inl (.inl i)) (.inl (.inl j)) (by simp [wG, maximalParabolicWeight, e])
+    simpa [one_apply] using hR (.inl (.inl i)) (.inl (.inl j)) (by simp [wG, maximalParabolicWeight])
   have m2 : ∀ i j, M (.inl (.inr i)) (.inl (.inl j)) = 0 := fun i j => by
-    simpa [one_apply] using hR (.inl (.inr i)) (.inl (.inl j)) (by simp [wG, maximalParabolicWeight, e, e'])
+    simpa [one_apply] using hR (.inl (.inr i)) (.inl (.inl j)) (by simp [wG, maximalParabolicWeight])
   have m3 : ∀ i j, M (.inl (.inr i)) (.inl (.inr j)) = (1 : Matrix _ _ (AdeleRingProduct E)) i j := fun i j => by
-    simpa [one_apply] using hR (.inl (.inr i)) (.inl (.inr j)) (by simp [wG, maximalParabolicWeight, e'])
+    simpa [one_apply] using hR (.inl (.inr i)) (.inl (.inr j)) (by simp [wG, maximalParabolicWeight])
   have m4 : ∀ i j, M (.inl (.inr i)) (.inr j) = 0 := fun i j => by
-    simpa [one_apply] using hR (.inl (.inr i)) (.inr j) (by simp [wG, maximalParabolicWeight, e'])
+    simpa [one_apply] using hR (.inl (.inr i)) (.inr j) (by simp [wG, maximalParabolicWeight])
   have m5 : ∀ i j, M (.inr i) (.inl (.inl j)) = 0 := fun i j => by
-    simpa [one_apply] using hR (.inr i) (.inl (.inl j)) (by simp [wG, maximalParabolicWeight, e])
+    simpa [one_apply] using hR (.inr i) (.inl (.inl j)) (by simp [wG, maximalParabolicWeight])
   have m6 : ∀ i j, M (.inr i) (.inr j) = 1 := fun i j => by
     obtain rfl := Subsingleton.elim i j
     simpa [one_apply] using hR (.inr i) (.inr i) (by simp [wG])
@@ -757,7 +755,7 @@ theorem ht_sieg (u : UnitaryBorelDatum S) (hI : HasIwasawaDecomposition₂ u) (h
   have b1 : ht ω.1 ≤ |R1| := (Real.le_norm_self _).trans ((hR1 ω hω).trans (le_abs_self _))
   have b2 : ht k.1 ≤ |R2| := (Real.le_norm_self _).trans ((hR2 k hk).trans (le_abs_self _))
   have b3 := height_diagonal_le_exp_norm (E := E) (a := a.1) ha
-  have p1 := h1 ω.1; have p2 := h1 a.1; have p3 := h1 k.1
+  have p2 := h1 a.1; have p3 := h1 k.1
   have := (hm (ω.1 * a.1) k.1).trans (mul_le_mul_of_nonneg_right (hm ω.1 a.1) (by linarith))
   have e1 : 1 ≤ Real.exp ‖t‖ := Real.one_le_exp (norm_nonneg _)
   calc ht (ω * a * k).1 = ht (ω.1 * a.1 * k.1) := rfl

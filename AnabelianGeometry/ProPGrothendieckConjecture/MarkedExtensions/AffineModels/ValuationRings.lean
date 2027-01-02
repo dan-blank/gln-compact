@@ -14,7 +14,6 @@ theorem exists_smul_lifting_residue_automorphism {A B G k : Type} [CommRing A] [
     ∃ g : G, ∀ b, φ (g • b) = σ (φ b) := by
   have : (RingHom.ker φ).IsPrime := RingHom.ker_isPrime φ
   let e := RingHom.quotientKerEquivOfSurjective hφ
-  have he : ∀ b, e (Ideal.Quotient.mk _ b) = φ b := fun b => rfl
   let τ : (B ⧸ RingHom.ker φ) ≃ₐ[A ⧸ (RingHom.ker φ).under A] B ⧸ RingHom.ker φ :=
     AlgEquiv.ofRingEquiv (f := e.trans (σ.trans e.symm)) (fun a => by
       obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a

@@ -134,7 +134,6 @@ theorem NegData.orth (h : NegData θ M P) (he : Gen I e) (hw : Gen J w) (hw' : G
     obtain ⟨B₁, B₂, s, b₁, b₂⟩ := Blk.exists_split g.is g.unif
     obtain ⟨B₃, B₄, s', b₃, b₄⟩ := Blk.exists_split b₂ ux
     have fw := funOf_fst w (pair w' x)
-    have fw' : FunOf w' (pair w (pair w' x)) := funOf_comp (pair w (pair w' x)) fun y => y.2.1
     have fx : FunOf x (pair w (pair w' x)) := funOf_comp (pair w (pair w' x)) fun y => y.2.2
     have lev : ∀ {J J' : Finset Name} {w w' : NameSampleSpace → Γ}, Gen J w → Gen J' w' → Disjoint I J → Disjoint (I ∪ J) J' →
         negLev W (I ∪ J) e w = FZ W (pair (fun ω => e ω + w ω + w' ω) w') ⊞₂ negCoordinateFiltration W (I ∪ J ∪ J') := by

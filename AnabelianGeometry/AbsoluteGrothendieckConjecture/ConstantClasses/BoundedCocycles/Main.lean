@@ -19,7 +19,6 @@ theorem cc_main : Coc_Cut := by
     fun k hk g hg => cc_step hk c A M ρ hA hM hρ hAx hiso hcb hc0 hcm' (hJ' (k + 1)) g hg
   choose! nx hnx1 hnx2 using step
   have base : ccInv c A M ρ 1 (1 : Matrix (Fin m) (Fin m) (PowerSeries K)) := by
-    have hAM : 1 ≤ A * M := by nlinarith
     refine ⟨Matrix.map_one _ (map_zero _) (map_one _), ?_, ?_, ?_⟩
     · intro i l j
       rw [Matrix.one_apply]

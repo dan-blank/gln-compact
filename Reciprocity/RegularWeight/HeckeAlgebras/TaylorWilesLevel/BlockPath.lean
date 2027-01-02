@@ -101,7 +101,6 @@ theorem M_mem (x : Ql l) (hx : x ≠ 0) (hxE : x ∈ E) (hx1 : ‖x‖ ≤ 1) (A
     IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity) fun k _ => by
       rw [norm_mul, Matrix.sub_apply]
       exact (mul_le_mul (hAB i k) (mem_coefficientRing_iff.1 (hB' k j)).2 (norm_nonneg _) (by positivity)).trans_eq (mul_one _)
-  have hx0 : 0 < ‖x‖ := norm_pos_iff.2 hx
   rw [norm_mul, norm_inv]
   calc ‖x‖⁻¹ * ‖∑ k, (A - B) i k * B' k j‖ ≤ ‖x‖⁻¹ * ‖x‖ ^ 2 := by gcongr
     _ = ‖x‖ := by field_simp

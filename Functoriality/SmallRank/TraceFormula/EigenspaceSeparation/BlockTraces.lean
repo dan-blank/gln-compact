@@ -116,7 +116,6 @@ theorem trace_main (hc : ∀ i j, Commute (T i) (T j)) (θ : ι → ι) (hθ : �
   · have m1 : ∀ y ∈ SimultaneousGenEigenspace T ψ, (I * T x * A) y ∈ SimultaneousGenEigenspace T ψ := fun y hy => hs ▸ mf ψ hy
     have m2 : ∀ y ∈ SimultaneousGenEigenspace T ψ, (I * A) y ∈ SimultaneousGenEigenspace T ψ := fun y hy => hs ▸ (mI ψ (mA ψ hy))
     rw [trOn, trOn, dif_pos m1, dif_pos m2]
-    have hψθ : ψ (θ x) = ψ x := congrFun hs x
     obtain ⟨a, ha⟩ : ∃ a, a = algebraMap ℂ (Module.End ℂ W) (ψ x) := ⟨_, rfl⟩
     have ms : ∀ y, MapsTo (T y - a) (SimultaneousGenEigenspace T ψ) (SimultaneousGenEigenspace T ψ) := fun y v hv => by
       rw [ha]; exact (SimultaneousGenEigenspace T ψ).sub_mem (mT y ψ hv) ((SimultaneousGenEigenspace T ψ).smul_mem _ hv)
@@ -708,7 +707,7 @@ theorem lastCoord_rho_nonneg {n : ℕ} : 0 ≤ lastZ (ρ n) := by
   simp only [lastZ, dotProduct, eA, ρ]
   refine Finset.sum_nonneg fun i _ => ?_
   split_ifs <;> simp <;> omega
-theorem isInDominantCone_rho {n : ℕ} : IsInDominantCone (ρ n) := ⟨fun i j h => by simp only [ρ]; have : (i : ℕ) ≤ j := h; omega, lastCoord_rho_nonneg⟩
+theorem isInDominantCone_rho {n : ℕ} : IsInDominantCone (ρ n) := ⟨fun i j h => by simp only [ρ]; omega, lastCoord_rho_nonneg⟩
 theorem isInDominantCone_add {n : ℕ} {μ ν : Fin n → ℤ} (h : IsInDominantCone μ) (h' : IsInDominantCone ν) : IsInDominantCone (μ + ν) :=
   ⟨h.1.add h'.1, by rw [lastCoord_add]; linarith [h.2, h'.2]⟩
 theorem Cn_nsmul {n : ℕ} (k : ℕ) {μ : Fin n → ℤ} (h : IsInDominantCone μ) : IsInDominantCone (k • μ) :=

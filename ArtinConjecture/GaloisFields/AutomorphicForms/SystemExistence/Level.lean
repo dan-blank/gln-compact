@@ -122,7 +122,6 @@ theorem gLevrP : ProductLevelOnCorner := by
       _ = (∏ v ∈ F.filter P, (((places k).q v : ℕ) : ℝ) ^ i.1) ^ r * K0 := by
           rw [Finset.prod_mul_distrib, ← Finset.prod_filter, Finset.prod_pow]
       _ ≤ (Tw.T i.1) ^ r * K0 := by
-          have hK0 : 0 ≤ K0 := Finset.prod_nonneg (fun v _ => by positivity)
           have hA : ∏ v ∈ F.filter P, (((places k).q v : ℕ) : ℝ) ^ i.1 ≤ Tw.T i.1 := by
             have hsub : F.filter P ⊆ F.filter (fun v => v.1 ∈ Tw.Sd) := by
               intro v hv
@@ -132,7 +131,6 @@ theorem gLevrP : ProductLevelOnCorner := by
               (fun v _ _ => one_le_pow₀ (by exact_mod_cast hq1 v))) (prod_deep_le Tw i.1 F)
           gcongr
       _ ≤ (Tw.T i.1) ^ (Module.finrank ℚ k * r) * K0 := by
-          have hK0 : 0 ≤ K0 := Finset.prod_nonneg (fun v _ => by positivity)
           gcongr
           · exact T_ge_one Tw i.1
           · exact Nat.le_mul_of_pos_left r Module.finrank_pos

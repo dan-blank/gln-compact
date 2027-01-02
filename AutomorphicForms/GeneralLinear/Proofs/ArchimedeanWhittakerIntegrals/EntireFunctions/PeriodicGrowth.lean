@@ -42,7 +42,6 @@ theorem main : St_per := by
   have hC : 0 ≤ C := by
     have := (norm_nonneg _).trans (hb 0)
     simpa using this
-  have hpP : Periodic p ((1 : ℝ) : ℂ) := by intro s; simpa using hper s
   set f : ℂ → ℂ := fun s => p s * Periodic.qParam 1 s with hf
   have hqP : ∀ s, Periodic.qParam 1 (s + 1) = Periodic.qParam 1 s := by
     intro s

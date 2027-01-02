@@ -284,8 +284,6 @@ theorem exists_exp_of_compact_group {G : Type} [CommGroup G] [TopologicalSpace G
     rw [h3, h4] at h2
     rw [← h2, h6, h5]
     rfl)
-  have t4 : Tendsto (fun v => (F v).toMul) (𝓝 0) (𝓝 1) :=
-    (t0.comp t2).congr' (hF.mono fun v h => by simp [h])
   have b1 : ∀ᶠ a in 𝓝 1, F (l (e a)) = Additive.ofMul a := by
     filter_upwards [(t3.comp t1).eventually hF, t1.eventually k1, l1] with a h1 h2 h3
     simpa only [Function.comp, h2, h3] using h1

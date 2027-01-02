@@ -397,7 +397,6 @@ theorem master_of_hasSum_qshift_odd_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B) 
         = specAlpha c w M - specTail c w M := by
   intro M w hw
   have hw0 : w ≠ 0 := ne_zero_of_one_lt_norm hw
-  have hwpos : (0 : ℝ) < ‖w‖ := lt_trans one_pos hw
   have hwne1 : ‖w‖ ≠ 1 := ne_of_gt hw
 
   have hq₀0 : w⁻¹ * w⁻¹ ≠ 0 := mul_ne_zero (inv_ne_zero hw0) (inv_ne_zero hw0)
@@ -413,11 +412,9 @@ theorem master_of_hasSum_qshift_odd_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B) 
     have h1 : ‖w⁻¹‖ * ‖w‖ = 1 := by
       rw [norm_inv]
       field_simp
-    have h2 : ‖q‖ ≤ ‖w⁻¹‖ * ‖w⁻¹‖ := by rwa [hq₀norm] at hqle
     nlinarith
   have hqlt_of : ∀ q : K, q ≠ 0 → ‖q‖ ≤ ‖w⁻¹ * w⁻¹‖ → ‖q‖ < ‖w‖ := by
     intro q hq hqle
-    have h1 : ‖q‖ < 1 := lt_of_le_of_lt hqle hq₀1
     linarith
 
   have ha : ∀ q : K, q ≠ 0 → ‖q‖ ≤ ‖w⁻¹ * w⁻¹‖ →
@@ -433,7 +430,6 @@ theorem master_of_hasSum_qshift_odd_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B) 
         = ∑' N, (specAlpha c w N - specTail c w N) * q ^ N := by
     intro q hq hqle
     have hqw : ‖q‖ * ‖w‖ < 1 := hregion q hq hqle
-    have hq1 : ‖q‖ < 1 := lt_of_le_of_lt hqle hq₀1
     have hqlt : ‖q‖ < ‖w‖ := hqlt_of q hq hqle
     have hqpos : (0 : ℝ) < ‖q‖ := norm_pos_iff.mpr hq
 
@@ -505,7 +501,6 @@ private lemma spec_eq_zero_of_diamond_odd_env (hB : 0 ≤ B)
   have hxinv : ‖x⁻¹‖ < 1 := norm_inv_lt_one_of_one_lt_norm hx
   have hxinv_pos : (0 : ℝ) < ‖x⁻¹‖ := norm_pos_iff.mpr (inv_ne_zero hx0)
   set v : ℕ → K := fun t => x ^ (t + 1) with hv
-  have hv0 : ∀ t, v t ≠ 0 := fun t => pow_ne_zero _ hx0
   have hvnorm : ∀ t, ‖v t‖ = ‖x‖ ^ (t + 1) := fun t => by rw [hv]; exact norm_pow x (t + 1)
   have hvbig : ∀ t, 1 < ‖v t‖ := by
     intro t
@@ -572,7 +567,6 @@ private lemma spec_eq_zero_of_diamond_odd_env (hB : 0 ≤ B)
         intro t
         rw [hv]
         simp only []
-        have hxp : x ^ (t + 1) ≠ 0 := pow_ne_zero _ hx0
         field_simp
         ring
       rcases lt_trichotomy k k₀ with hlt | heq | hgt
@@ -674,7 +668,6 @@ theorem spec_eq_zero_of_master_odd_envelope (hB : 0 ≤ B)
       intro N k hNR h1 h2
       rcases Nat.lt_or_ge N (R + 1) with hN | hN
       · exact ihR N k (by omega) h1 h2
-      have hNeq : N = R + 1 := by omega
       have hdiamond : ∀ w : K, 1 < ‖w‖ →
           ∑ j ∈ Finset.Icc 1 N, c N j * (w ^ j - w⁻¹ ^ j) = -specTail c w N := by
         intro w hw
@@ -1062,7 +1055,6 @@ theorem master_of_hasSum_qshift_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B) (c :
         = specAlpha c w M + specTail c w M + specGamma c M := by
   intro M w hw
   have hw0 : w ≠ 0 := ne_zero_of_one_lt_norm hw
-  have hwpos : (0 : ℝ) < ‖w‖ := lt_trans one_pos hw
   have hwne1 : ‖w‖ ≠ 1 := ne_of_gt hw
 
   have hq₀0 : w⁻¹ * w⁻¹ ≠ 0 := mul_ne_zero (inv_ne_zero hw0) (inv_ne_zero hw0)
@@ -1078,11 +1070,9 @@ theorem master_of_hasSum_qshift_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B) (c :
     have h1 : ‖w⁻¹‖ * ‖w‖ = 1 := by
       rw [norm_inv]
       field_simp
-    have h2 : ‖q‖ ≤ ‖w⁻¹‖ * ‖w⁻¹‖ := by rwa [hq₀norm] at hqle
     nlinarith
   have hqlt_of : ∀ q : K, q ≠ 0 → ‖q‖ ≤ ‖w⁻¹ * w⁻¹‖ → ‖q‖ < ‖w‖ := by
     intro q hq hqle
-    have h1 : ‖q‖ < 1 := lt_of_le_of_lt hqle hq₀1
     linarith
 
   have ha : ∀ q : K, q ≠ 0 → ‖q‖ ≤ ‖w⁻¹ * w⁻¹‖ →
@@ -1098,7 +1088,6 @@ theorem master_of_hasSum_qshift_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B) (c :
         = ∑' N, (specAlpha c w N + specTail c w N + specGamma c N) * q ^ N := by
     intro q hq hqle
     have hqw : ‖q‖ * ‖w‖ < 1 := hregion q hq hqle
-    have hq1 : ‖q‖ < 1 := lt_of_le_of_lt hqle hq₀1
     have hqlt : ‖q‖ < ‖w‖ := hqlt_of q hq hqle
     have hqpos : (0 : ℝ) < ‖q‖ := norm_pos_iff.mpr hq
 
@@ -1180,7 +1169,6 @@ private lemma spec_eq_zero_of_diamond_env_even (hB : 0 ≤ B)
   have hxinv : ‖x⁻¹‖ < 1 := norm_inv_lt_one_of_one_lt_norm hx
   have hxinv_pos : (0 : ℝ) < ‖x⁻¹‖ := norm_pos_iff.mpr (inv_ne_zero hx0)
   set v : ℕ → K := fun t => x ^ (t + 1) with hv
-  have hv0 : ∀ t, v t ≠ 0 := fun t => pow_ne_zero _ hx0
   have hvnorm : ∀ t, ‖v t‖ = ‖x‖ ^ (t + 1) := fun t => by rw [hv]; exact norm_pow x (t + 1)
   have hvbig : ∀ t, 1 < ‖v t‖ := by
     intro t
@@ -1247,7 +1235,6 @@ private lemma spec_eq_zero_of_diamond_env_even (hB : 0 ≤ B)
         intro t
         rw [hv]
         simp only []
-        have hxp : x ^ (t + 1) ≠ 0 := pow_ne_zero _ hx0
         field_simp
         ring
       rcases lt_trichotomy k k₀ with hlt | heq | hgt
@@ -1349,7 +1336,6 @@ theorem spec_eq_zero_of_master_envelope (hB : 0 ≤ B)
       intro N k hNR h1 h2
       rcases Nat.lt_or_ge N (R + 1) with hN | hN
       · exact ihR N k (by omega) h1 h2
-      have hNeq : N = R + 1 := by omega
 
       have hdiamond : ∀ w : K, 1 < ‖w‖ →
           ∑ j ∈ Finset.Icc 1 N, c N j * (w ^ j + w⁻¹ ^ j) = specTail c w N := by

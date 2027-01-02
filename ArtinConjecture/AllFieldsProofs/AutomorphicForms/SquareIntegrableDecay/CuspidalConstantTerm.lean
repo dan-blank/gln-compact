@@ -18,7 +18,6 @@ theorem exists_refl {n : ℕ} (l : UnitaryConverseTheorem.Lev n) (h : 2 ≤ l.β
     fun hj => by
       by_contra hc
       have hm : l.β.blk ⟨Nat.find hex, ha⟩ ≤ l.β.blk j := l.β.mono (Fin.mk_le_of_le_val (not_lt.1 hc))
-      have := Fin.le_def.1 hm
       omega⟩
   refine ⟨Nat.find hex, ?_, ha, fun j j' he => by rw [key, key, he]⟩
   have := (key j₀).2 (by simp [hj₀])

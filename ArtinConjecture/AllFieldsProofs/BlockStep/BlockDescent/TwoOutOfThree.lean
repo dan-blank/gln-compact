@@ -215,7 +215,7 @@ theorem sub_C {V : 𝒞} {n : ℤ} (hn : 1 ≤ n) : Subsingleton ((Y.ConeFunctor
 include h in
 theorem sub_T {V : 𝒞} {n : ℤ} (hn : 1 ≤ n + 1 + Y.g) : Subsingleton ((Y.KoszulTensorFunctor.obj V).X n) := by
   have hE : ∀ (J : Finset (Fin r)) (m : {m : ℤ // m = n + 1 + Y.g + J.card}), Subsingleton ((Y.E.obj V).X m.1) := fun J m =>
-    h.above Y.E (by simp) V m.1 (by rw [m.2]; have := J.card.cast_nonneg (α := ℤ); omega)
+    h.above Y.E (by simp) V m.1 (by rw [m.2]; omega)
   exact ⟨fun x y => funext fun J => funext fun m => (hE J m).elim _ _⟩
 
 theorem G_triv (j : ℕ) (V : 𝒞) {n : ℤ} (hn : 1 ≤ n) (hn' : 1 ≤ n + 1 + Y.g) : Y.G h j V n :=

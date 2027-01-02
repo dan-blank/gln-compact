@@ -304,8 +304,6 @@ theorem supp_conj (ho : Odd n) {ρ ρ' : Rp (GLv (Fin n) x.v)} (g : ρ.Good) {s 
   obtain rfl : n₀ = n := by
     have := (LocalHarmonicAnalysis.LinkedSegments.dm_class_eq_card g₀).symm.trans ((congrArg dm e₀).trans (LocalHarmonicAnalysis.LinkedSegments.dm_class_eq_card g))
     simpa using this
-  obtain ⟨f₀, i₀⟩ := cl_eq.1 e₀
-  have iso : AutomorphicRepresentationsGL.IsIsomorphicRep ρ₀ ρ := AutomorphicRepresentationsGL.ZelevinskyClassification.tr (AutomorphicRepresentationsGL.ZelevinskyClassification.sy (AutomorphicRepresentationsGL.ZelevinskyClassification.reidx_perm_iso f₀ ρ₀)) i₀
   rw [e] at sM
   have mem : ∀ i, cl (π i) ∈ Y.map BaseChangeAndInduction.ch := fun i => by
     rw [sM, ← dl]; exact Multiset.mem_coe.2 (List.mem_ofFn.2 ⟨i, rfl⟩)

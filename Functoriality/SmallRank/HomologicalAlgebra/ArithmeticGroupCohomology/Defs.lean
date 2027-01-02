@@ -583,7 +583,6 @@ theorem cup_d_hs (hp : ∀ γ, pr (ιP γ) = ιM (prq γ)) {q : ℕ} (z : (Fin q
   have h1 : ∀ i, multilinearCupCochain ιP prq pr y φ z (hs (face i x) (b + q)) ((ιP (face i x 0))⁻¹ * g) =
       A (face i x) * B (auxiliaryTransform b (face i x)) := fun i => cup_hs ιP prq pr y φ z (face i x) g
   simp_rw [h1]
-  have e : b + q + 2 = b + q + 1 + 1 := rfl
   refine h3.trans ?_
   refine Eq.trans ?_ (congrArg (fun t => (-1 : Λ) ^ b * t) h2.symm)
   simp only [zh_differential ιP ιM prq pr hp z (auxiliaryTransform b x) g, A, B]

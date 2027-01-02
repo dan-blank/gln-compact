@@ -99,8 +99,7 @@ theorem rank_pow_le (rate : HasRate S e η) (le : η ≤ 1) :
     (log_card_le_of_multiples (e k) _ (by rintro _ ⟨m, rfl⟩ i j; exact ⟨m i j, rfl⟩)).trans ?_
   have : ((k - e k : ℕ) : ℝ) ≤ (1 - η) * k + |e k - η * k| := by
     obtain h | h := le_total k (e k)
-    · have := sub_nonneg.2 le
-      rw [Nat.sub_eq_zero_of_le h, Nat.cast_zero]; positivity
+    · rw [Nat.sub_eq_zero_of_le h, Nat.cast_zero]; positivity
     · rw [Nat.cast_sub h]; linarith [neg_abs_le (e k - η * k)]
   grw [this]; linarith
 

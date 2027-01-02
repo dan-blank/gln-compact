@@ -112,7 +112,6 @@ theorem exists_weightedCorrespondence_of_cover {l : ℕ} (hgc : GcEx Λ l) [Char
   obtain ⟨c, hcR, hch, -⟩ := (hgc O K hl hL).2.1 A' A p
   obtain ⟨G, hGR, hGh, -⟩ := (hgc O K hl hL).1 A A' c (ModelModification.refl Λ A) (ModelModification.refl Λ A')
   have i1 : ∀ y : (ModelModification.refl Λ A).B.Pt, y.map (ModelModification.refl Λ A).a (ModelModification.refl Λ A).ov = y := fun y => PointMapFunctoriality.pt_map_id y
-  have i2 : ∀ y : (ModelModification.refl Λ A').B.Pt, y.map (ModelModification.refl Λ A').a (ModelModification.refl Λ A').ov = y := fun y => PointMapFunctoriality.pt_map_id y
   have hid : ∀ v : (ModelModification.refl Λ A).B.Pt →₀ ℤ,
       Finsupp.mapDomain (fun y : (ModelModification.refl Λ A).B.Pt => y.map (ModelModification.refl Λ A).a (ModelModification.refl Λ A).ov) v = v := by
     intro v

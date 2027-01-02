@@ -22,8 +22,6 @@ theorem dd {Z : Type} (n m : ℕ) (e : n = m + 1) (τ : Fin (n + 1) → Z) (f : 
         -((-1 : ℂ) ^ i.val * (-1 : ℂ) ^ j.val) := by
       rcases Fin.lt_or_le j.castSucc i with h | h
       · rw [Fin.succAbove_of_castSucc_lt _ _ h, Fin.predAbove_of_castSucc_lt _ _ h]
-        have hi : i.val ≠ 0 := by
-          intro h0; have := Fin.lt_def.mp h; simp at this; omega
         rw [Fin.val_castSucc, Fin.val_pred]
         obtain ⟨t, ht⟩ : ∃ t, i.val = t + 1 := ⟨i.val - 1, by omega⟩
         rw [ht, Nat.add_sub_cancel, pow_succ]; ring

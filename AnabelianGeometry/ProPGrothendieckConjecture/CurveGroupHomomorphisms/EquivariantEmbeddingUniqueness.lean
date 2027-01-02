@@ -60,7 +60,6 @@ theorem genus_fixedField_openSubgroup_fullTower (F : InF) (T : BranchedGaloisCov
     (fun c => E.commutes c) h).2 ?_
   rw [h0, e0] at hRH
   simp only [Finset.card_empty, Nat.cast_zero, add_zero] at hRH
-  have he' : (h : ℤ) + D.index = 1 + D.index * g := by exact_mod_cast he
   have : (h : ℤ) = FunctionFieldAdelesRiemannRoch.gen k M' := by linarith
   exact_mod_cast this
 

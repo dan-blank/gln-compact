@@ -29,7 +29,6 @@ theorem tsum_coeff_mul_remainder_eq_zero {h k : ℕ} {f : MvPowerSeries (Fin h) 
       by_cases hm : m = i
       · subst hm; simp [y, hζ1]
       · simp only [y, Function.update_of_ne hm]; exact hz m
-    have hyn : ∀ m, ‖y m‖ ≤ torsionPointRadius p k := fun m => norm_torsion_point_le_rho p (hy m)
     have h0 := hvan y hy
     unfold evalCpPowerSeries at h0
     have ht : (1 + (ζ - 1)) ^ (p ^ k) = 1 := by rw [add_sub_cancel]; exact hζ1

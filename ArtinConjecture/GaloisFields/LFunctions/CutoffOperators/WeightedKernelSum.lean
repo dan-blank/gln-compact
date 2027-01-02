@@ -78,7 +78,6 @@ lemma kap_sum (L : ℕ) : ∃ C, 0 ≤ C ∧ ∀ (n : ℕ), 1 ≤ n → ∀ a₁
   intro n hn a₁ c₁ a₂ c₂ h1 h1' h2 h2' hab
   set D := c₂ / a₂ + c₁ / a₁
   have hD : 0 ≤ D := by
-    have : 0 ≤ c₂ / a₂ - -c₁ / a₁ := by linarith
     have e : c₂ / a₂ - -c₁ / a₁ = D := by simp only [D]; ring
     linarith
   have hnr : (1 : ℝ) ≤ n := by exact_mod_cast hn
@@ -95,16 +94,13 @@ lemma kap_sum (L : ℕ) : ∃ C, 0 ≤ C ∧ ∀ (n : ℕ), 1 ≤ n → ∀ a₁
     have habs : |(m : ℝ) / n| = |(m : ℝ)| / n := by rw [abs_div, Nat.abs_cast]
     rw [habs] at hθ
     set y := 1 + |(m : ℝ)| / n
-    have hy : 0 < y := by positivity
     have hy2 : (1 + |(m : ℝ)|) / n ≤ y := by
       simp only [y]; rw [add_div]
       have : 1 / (n : ℝ) ≤ 1 := by rw [div_le_one (by positivity)]; exact hnr
       linarith
     set h := ‖hat (complexSmoothBump a₁ c₁ a₂ c₂) ((((m : ℝ) / n : ℝ) : ℂ) * I)‖
-    have hh : 0 ≤ h := norm_nonneg _
     have key : h * y ^ L ≤ C₀ * D / y ^ 2 := by
       rw [le_div_iff₀ (by positivity), mul_assoc, ← pow_add]; exact hθ
-    have hm1 : 0 < 1 + |(m : ℝ)| := by positivity
     have hyy : ((1 + |(m : ℝ)|) / n) ^ 2 ≤ y ^ 2 := pow_le_pow_left₀ (by positivity) hy2 2
     have k2 : C₀ * D / y ^ 2 ≤ C₀ * D * n ^ 2 / (1 + |(m : ℝ)|) ^ 2 := by
       rw [div_le_div_iff₀ (by positivity) (by positivity)]
@@ -112,7 +108,6 @@ lemma kap_sum (L : ℕ) : ∃ C, 0 ≤ C ∧ ∀ (n : ℕ), 1 ≤ n → ∀ a₁
         rw [div_pow, div_le_iff₀ (by positivity)] at hyy; linarith
       have hCD : 0 ≤ C₀ * D := mul_nonneg hC₀ hD
       nlinarith
-    have hpi : (1 : ℝ) ≤ 2 * π * n := by nlinarith [Real.pi_gt_three]
     calc h / (2 * π * n) * y ^ L = h * y ^ L / (2 * π * n) := by ring
       _ ≤ C₀ * D * n ^ 2 / (1 + |(m : ℝ)|) ^ 2 / (2 * π * n) :=
           div_le_div_of_nonneg_right (key.trans k2) (by positivity)

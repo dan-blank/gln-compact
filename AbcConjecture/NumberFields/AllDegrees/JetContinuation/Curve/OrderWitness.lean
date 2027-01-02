@@ -150,18 +150,14 @@ theorem layer_split {n : ℕ} {σ : Type} [DecidableEq σ] {X Y : σ} (hXY : X �
       have h3 := lev_eq_add (fun i => a (l, i)) i
       have h4 := (hI i).2.2
       rw [← NNReal.coe_le_coe]
-      have h5 := congrArg NNReal.toReal h3
-      have h6 := NNReal.coe_le_coe.2 h4
-      push_cast at h5 h6 ⊢
+      push_cast
       linarith
     · obtain ⟨rfl, hi⟩ := h2
       have h3 := lev_eq_add (fun i => a (l, i)) i
       have h4 := (hI i).2.2
       rw [hi] at h3 h4
       rw [← NNReal.coe_le_coe]
-      have h5 := congrArg NNReal.toReal h3
-      have h6 := NNReal.coe_le_coe.2 h4
-      push_cast at h5 h6 ⊢
+      push_cast
       linarith
     · simp
   set r : σ × Fin n → ℝ≥0 := fun x => a x - θ * e x with hr
@@ -183,7 +179,6 @@ theorem layer_split {n : ℕ} {σ : Type} [DecidableEq σ] {X Y : σ} (hXY : X �
     rw [he, lev_orderWeight_top hXY] at h1
     rw [he, lev_orderWeight_bot hXY] at h2
     have h3 := NNReal.coe_le_coe.2 (hI m).1
-    have h4 := NNReal.coe_le_coe.2 (hI j).1
     by_cases hm : m + 1 ≤ (j : ℕ)
     · rw [ite_eq_left hm] at h2
       rw [ite_eq_left (by omega : m ≤ (j : ℕ))] at h1
@@ -382,8 +377,6 @@ theorem orderWitness : OrderWitness := by
     have hlip := HarderNarasimhan.CurveFiltration.con_lip c (ptK (N v : ZMod p)) (ξ Z M e) (θ₀ • ξ Z M e)
     have hdist : dist (ξ Z M e) (θ₀ • ξ Z M e) = (1 - θ₀) * nrm (ξ Z M e) := by
       have h1 : (0 : ℝ) ≤ 1 - θ₀ := by
-        have := NNReal.coe_le_coe.2 hθ₁
-        push_cast at this
         linarith
       have h2 : dist (ξ Z M e) (θ₀ • ξ Z M e) ^ 2 = ((1 - θ₀) * nrm (ξ Z M e)) ^ 2 := by
         rw [dist_sq_eq, nrm_smul, coneInner_smul_right, coneInner_self]

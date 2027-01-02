@@ -74,7 +74,6 @@ theorem turn_co_mem (P : Sol D.K n B) (hP : ∀ a, P.co a ∈ maximalIdeal B) {�
   · exact hP (.η v i)
   · rw [← residue_eq_zero_iff]
     show residue B (a.val (groupLaw₂ P.t (P.j v) ⟨turnMat D ζ P.t v, 0⟩)) = 0
-    have ht : (residue B) ∘ P.t = 0 := funext fun j => (residue_eq_zero_iff _).2 (hP (.loc (.t j)))
     have h0 : El.map (residue B) (⟨turnMat D ζ P.t v, 0⟩ : El n B) = 1 := by
       refine El.ext ?_ (funext fun j => by simp)
       simp only [El.map_y]; rw [turnMat_map, (residue_eq_zero_iff _).2 hζ, turnMat_zero]; rfl

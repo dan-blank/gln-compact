@@ -104,7 +104,6 @@ theorem torsion_norm_dd_le_of_bound_on_multiples (h : Bdd (CompatibilityTheory.P
 
 theorem lowest (c : Conv G) (b : ∀ x y, ‖dd 𝔈 s G x y‖ ≤ B) {n j : ℕ} (l : ∀ d < n, ‖coeff d G‖ ≤ B) (j0 : j ≠ 0) (jn : j ≠ n) :
     ‖coeff n G * n.choose j‖ ≤ B := by
-  have B0 := (norm_nonneg _).trans (b 0 0)
   have key (θ : ℂ_[p]) (hθ : ‖θ‖ < 1) : ‖coeff n G * ((1 + θ) ^ n - 1 - θ ^ n)‖ ≤ B := by
     have z (v : ℂ_[p]) : constantCoeff (monomial 1 v) = 0 := by simp [← coeff_zero_eq_constantCoeff_apply, coeff_monomial]
     obtain ⟨h, lh, h1, e⟩ := exists_law 𝔈 s (a := 1) norm_one.le (monomial_le_one_of_norm_le 1 norm_one.le) (monomial_le_one_of_norm_le 1 hθ.le) (by simp [z]) (by simp [z])

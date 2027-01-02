@@ -50,8 +50,7 @@ def Ray.const (a : ℕ → ℝ) : ℝ≥0 := (max (∑ j ∈ Ico 1 M, a j * ρ.l
 theorem numbers_pos : 0 < (numbers d').C := lt_of_lt_of_le (by positivity) (numbers d').big.1
 
 theorem Ray.const_pos [Nonempty κ] (a) (ne : F.act (ρ.row 1) (ρ.row 1) 1 ≠ 0) : 0 < ρ.const κ M z a := Real.toNNReal_pos.2 <| lt_max_of_lt_right <| by
-  have := numbers_pos (d' := d'); have := norm_pos_iff.2 ne
-  rw [limit, Nat.cast_one, Nat.cast_one]; positivity
+  have := numbers_pos (d' := d'); rw [limit, Nat.cast_one, Nat.cast_one]; positivity
 
 set_option maxHeartbeats 1600000 in
 theorem HasPencils.areSimple [Grand.Variety.Serves K Φ] {E : ℝ} (p : HasPencils ι d d' M N E) (E0 : 0 ≤ E) (far : (numbers d').N < M) (late : ∀ᶠ n in atTop, L.Late z n)

@@ -534,7 +534,6 @@ theorem interp {K : ℕ} (hK : 1 ≤ K) (m : ℕ) : ∃ C : ℝ, 0 < C ∧
     obtain ⟨C, hC, ih⟩ := ih
     refine ⟨K ^ (K + 1) * C + (K ^ (K + 1) + 1) * K ^ K, by positivity,
       fun V _ _ G b x h B ε t hG hh hb ht hB hε => ?_⟩
-    have hB0 := (norm_nonneg _).trans (hB 0 (by omega) x (Metric.mem_closedBall_self (by positivity)))
     have hε0 := (norm_nonneg _).trans (hε default)
     have hB' : ∀ y ∈ Metric.closedBall x ((m + 1 : ℕ) * K * h), ∀ i ≤ K,
       ‖iteratedFDeriv ℝ i G y‖ ≤ B := fun y hy i hi => hB i hi y hy
@@ -797,7 +796,6 @@ theorem ceil_sq_mul_div_pow_four_le_and_sq_div_ceil_le {s Y c₂ ch : ℝ} {n₀
     (h : Y ^ (n₀ + 2) ≤ s) :
     (⌈s ^ 2⌉₊ : ℝ) * (ch * Y ^ n₀ / s ^ 4) ≤ 2 * ch / s ∧
       (c₂ * Y) ^ 2 / (⌈s ^ 2⌉₊ : ℝ) ≤ c₂ ^ 2 / s := by
-  have h0 : 0 < s := by linarith
   have h1 : Y ^ n₀ ≤ s := (pow_le_pow_right₀ hY (by omega)).trans h
   have h2 : Y ^ 2 ≤ s := (pow_le_pow_right₀ hY (by omega)).trans h
   have h3 := Nat.le_ceil (s ^ 2)

@@ -10,7 +10,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : R.CtxAtEveryPrime p}
 
 theorem two_le_prime_of_context_atEveryPrime₄ (X : R.CtxAtEveryPrime p) : 2 ≤ p := by
-  have h1 := X.p2
   have h2 := (Fact.out : p.Prime).two_le
   omega
 

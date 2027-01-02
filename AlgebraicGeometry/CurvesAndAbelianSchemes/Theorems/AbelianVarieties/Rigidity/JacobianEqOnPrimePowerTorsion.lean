@@ -592,7 +592,6 @@ theorem natCard_torsion_le {G M : Type*} [CommGroup G] [Group M] (κ : M →* G)
 theorem le_of_forall_pow_le {p c g d : ℕ} (hp : 2 ≤ p)
     (h : ∀ j : ℕ, (p ^ j) ^ (2 * g) ≤ c * (p ^ j) ^ (2 * d)) : g ≤ d := by
   by_contra hgd
-  have hgd : d < g := not_le.mp hgd
 
   have hj : c < p ^ c := lt_of_lt_of_le Nat.lt_two_pow_self (Nat.pow_le_pow_left hp c)
   have hq : 1 ≤ p ^ c := Nat.one_le_pow _ _ (by omega)

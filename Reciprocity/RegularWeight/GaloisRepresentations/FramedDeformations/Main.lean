@@ -278,7 +278,6 @@ theorem ptGLvl_holds : PtGLvl := by
   obtain ⟨ψ, hψ⟩ := exists_algHom_ultralimit W hD.fd (MaximalIdealPowQuotient B (K + 1) hK) S hS φ
   let fc : (B.R ⧸ maximalIdeal B.R ^ (K + 1)) →ₐ[OE E] B.R ⧸ maximalIdeal B.R ^ K :=
     Ideal.Quotient.factorₐ (OE E) (Ideal.pow_le_pow_right (Nat.le_succ K))
-  have hfc : ∀ c : B.R, fc (Ideal.Quotient.mk _ c) = Ideal.Quotient.mk _ c := fun c => rfl
   refine ⟨fc.comp ψ, ?_, ?_, ?_, ?_, ?_⟩
   · intro v
     ext i i'

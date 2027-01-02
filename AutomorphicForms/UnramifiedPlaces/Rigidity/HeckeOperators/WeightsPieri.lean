@@ -57,7 +57,6 @@ lemma Alt.zero {F : WeightFunction₂ r} (hF : Alt F) {ν : Fin r → ℤ} {i j}
 lemma strict_of_anti {l : Fin r → ℤ} (h : Antitone l) : StrictAnti (l + del r) := by
   intro i j hij
   have := h hij.le
-  have h2 : (i : ℕ) < j := hij
   simp only [Pi.add_apply, del]; omega
 lemma anti_of_strict {μ : Fin r → ℤ} (h : StrictAnti μ) : Antitone (μ - del r) := by
   cases r with
@@ -288,7 +287,6 @@ lemma rep_up {n} (j : ℕ) : Rep (hUp (r := n + 1) j) (H 1 j) := by
       have := hl k.rev
       simp only [Pi.add_apply, del, Fin.val_succ, Fin.val_castSucc]; omega
     · intro k' k hk
-      have h1 : k'.val < k.val := hk
       have := k.2
       simp only [Ne, Fin.ext_iff, Fin.val_succ, Fin.val_castSucc, Fin.val_rev]; omega
   · rw [R_neg _ h]
@@ -319,7 +317,6 @@ lemma rep_dn {n} (j : ℕ) : Rep (hDn (r := n + 1) j) (H (-1) j) := by
       have := hl k
       simp only [Pi.add_apply, del, Fin.val_succ, Fin.val_castSucc]; omega
     · intro k' k hk
-      have h1 : k'.val < k.val := hk
       simp only [Ne, Fin.ext_iff, Fin.val_succ, Fin.val_castSucc]; omega
   · rw [R_neg _ h]
     exact Finset.sum_eq_zero fun δ _ => ite_eq_right fun h1 => h (strip_right h1)

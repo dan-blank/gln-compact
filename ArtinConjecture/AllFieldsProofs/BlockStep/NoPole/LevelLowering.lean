@@ -143,14 +143,7 @@ theorem step_down (H : Hyp S ρ χ g Z c μ e) {B T : F.Lev} (le : B ≤ T) {χ'
     rw [← Matrix.map_mul, hba]; exact Matrix.map_one _ (map_zero _) (map_one _)
   set Zs := (Z T).map (algebraMap _ (Localization.AtPrime (RingHom.ker ev)))
   set Zw := (Z (T.add w)).map x'
-  have hjalg : ∀ a, algebraMap _ (Localization.AtPrime (RingHom.ker ev)) (algebraMap O (Iwasawa O (ClassGroupModTorsion T)) a) = jA (algebraMap O k a) := fun a => hjA a
-  have triT := htri T good (Localization.AtPrime (RingHom.ker ev)) jA (algebraMap _ (Localization.AtPrime (RingHom.ker ev))) hjalg
   have triW := htri (T.add w) goodw (Localization.AtPrime (RingHom.ker ev)) jA x' hj'
-  have detT : (β * Zs * α).det = ∏ i, jA (c⁻¹ * ζ i) * algebraMap _ (Localization.AtPrime (RingHom.ker ev)) (μ T) := by
-    rw [Matrix.det_of_isUpperTriangular]
-    · exact Finset.prod_congr rfl fun i _ => by rw [triT i i le_rfl, if_pos rfl]
-    · intro i i' hlt
-      rw [triT i i' (le_of_lt hlt), if_neg (show i' ≠ i from ne_of_lt hlt)]
   have detW : (β * Zw * α).det = ∏ i, jA (c⁻¹ * ζ i) * x' (μ (T.add w)) := by
     rw [Matrix.det_of_isUpperTriangular]
     · exact Finset.prod_congr rfl fun i _ => by rw [triW i i le_rfl, if_pos rfl]

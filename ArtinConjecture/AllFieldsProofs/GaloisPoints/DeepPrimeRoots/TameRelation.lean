@@ -44,10 +44,6 @@ theorem exists_prime_rel {k : Type} [Field k] (hp : (p : k) = 0) (u : Fin (n + 1
         have le : ∀ i, (c i).natAbs * 2 ≤ (a i).natAbs := fun i => by
           rw [hc i, Int.natAbs_mul, Int.natAbs_natCast, mul_comm]; exact Nat.mul_le_mul_right _ h2
         have h1 : (∑ i, (c i).natAbs) * 2 ≤ ∑ i, (a i).natAbs := by rw [Finset.sum_mul]; exact Finset.sum_le_sum fun i _ => le i
-        have h3 : 1 ≤ (c j).natAbs := by
-          have : c j ≠ 0 := hj
-          omega
-        have := Finset.single_le_sum (f := fun i => (c i).natAbs) (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)
         omega
       · have e : (∏ i, u i ^ c i) ^ p = 1 := by
           rw [← Finset.prod_pow, ← hrel]

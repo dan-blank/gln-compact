@@ -60,7 +60,6 @@ variable [Complete L] [Complete L']
 theorem exists_gain_eq (p : (⊤ : SubField L).HasPackings) (c : S.Countable) (d : I ⊓ K = ⊥) (x : X ∈ subs I K S) (z : Z ∈ subs I K S) (σ : SitedFieldEmbedding L L')
     {Y} (y : Y ∈ subs (σ I) (σ K) Sᶜ) : ∃ B ∈ subs I K Sᶜ, rk B = rk Y ∧ gain I X Z B = gain (σ I) (σ X) (σ Z) Y := by
   obtain ⟨T, l, cT, o⟩ := On.exists_countable y.1
-  have l : Disjoint S T := Set.subset_compl_iff_disjoint_left.1 l
   obtain ⟨U, cU, oI, oK⟩ := Site.exists_large ((eventually_on I).and (eventually_on K))
   obtain ⟨W, -, inf, w⟩ := exists_fresh ((c.union cT).union cU)
   obtain ⟨B, oB, h⟩ := exists_dominates p σ o cT inf (by sites)

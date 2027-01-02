@@ -9,7 +9,6 @@ theorem exists_pow_factorization_norm_eq_card_pow {L O : Type} [Field L] [Number
       IsCoprime u q ∧ π * π' = (q : 𝓞 L) ^ n ∧ |Algebra.norm ℚ (π : L)| = (Nat.card (𝓞 L ⧸ RingHom.ker ρ) : ℚ) ^ n := by
   classical
   obtain ⟨hq, ⟨j, hj1, hjd⟩, -⟩ := h
-  have hqO : (q : O) = 0 := by simpa using hq
   have hqI : (q : 𝓞 L) ∈ RingHom.ker ρ := hq
   have hq0 : (q : 𝓞 L) ≠ 0 := Nat.cast_ne_zero.mpr q0
   obtain ⟨t, ht⟩ := hjd (1 - j) (by simp [hj1])
@@ -18,7 +17,7 @@ theorem exists_pow_factorization_norm_eq_card_pow {L O : Type} [Field L] [Number
   have hI0 : I ≠ 0 := fun h0 => hq0 (by rw [h0] at hqI; simpa using hqI)
   have hjI : 1 - j ∈ I := by rw [hmem]; simp [hj1]
   obtain ⟨a, ha⟩ : ∃ a : 𝓞 L, a = q + (1 - j) ^ 2 := ⟨_, rfl⟩
-  have haI : a ∈ I := by rw [hmem, ha]; simp [hqO, hq, hj1]
+  have haI : a ∈ I := by rw [hmem, ha]; simp [ hq, hj1]
   have hS : Ideal.span {a} ⊔ I * I = I := by
     refine le_antisymm (sup_le ((Ideal.span_singleton_le_iff_mem _).mpr haI) Ideal.mul_le_right) ?_
     have hqS : (q : 𝓞 L) ∈ Ideal.span {a} ⊔ I * I := by
@@ -70,7 +69,7 @@ theorem exists_pow_factorization_norm_eq_card_pow {L O : Type} [Field L] [Number
   have hnorm : ((Algebra.norm ℤ π).natAbs : ℤ) = (Nat.card (𝓞 L ⧸ I) : ℤ) ^ n := by
     rw [← Ideal.absNorm_span_singleton, ← hπ, map_pow, Ideal.absNorm_apply, Submodule.cardQuot_apply]
     push_cast; rfl
-  refine ⟨a, q + j ^ 2, 1 + q * (1 - t) ^ 2, π, π', u, n, Fintype.card_pos, by simp [hqO, hq, hj1], ?_, ?_,
+  refine ⟨a, q + j ^ 2, 1 + q * (1 - t) ^ 2, π, π', u, n, Fintype.card_pos, by simp [ hq, hj1], ?_, ?_,
     ⟨1, -(1 - t) ^ 2, by ring⟩, hau, hcop, hπ'.symm, ?_⟩
   · intro x hx
     obtain ⟨w, hw⟩ := hjd x hx

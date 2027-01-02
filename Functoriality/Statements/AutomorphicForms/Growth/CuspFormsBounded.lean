@@ -94,7 +94,6 @@ theorem CuspFormBoundedness.bounded_of_cusp_of_uniformModerateGrowth {φ : Fa K 
       have a2 := ht b' z (Fin.lt_def.1 hz)
       have := le_abs_self c
       linarith
-    have hCb' := hCb0 b
     have hCh' := hCh0 b
     have hder : ∀ s0 ∈ Icc (0 : Fin (rk K m) → ℝ) 1,
         ‖iteratedFDeriv ℝ j (RankinSelbergTheory.lc φ (uB b (inc (RankinSelbergTheory.A2.LL K m (Nb b) s0)) * g0)) 1‖ ≤

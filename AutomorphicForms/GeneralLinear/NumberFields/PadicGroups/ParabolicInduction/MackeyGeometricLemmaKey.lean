@@ -47,7 +47,7 @@ theorem c_mackey (H : Ctx L R a ε par) (J : St_induce v) (T : St_theta par) (D 
   replace hρ i : (ρ i).2.Supercuspidal := hρ _ (Multiset.mem_map_of_mem _ (Finset.mem_univ i))
   replace hn : ∑ i, (ρ i).1 = n := by rwa [Multiset.map_map] at hn
   have hs s i : (tw ρ s i).2.Supercuspidal := (((ρ i).2.twist_twist _ _).supercuspidal (continuous_absHom _)).1 (hρ i)
-  have hc (A : {A : Finset (Fin r) // ∑ i ∈ A, (ρ i).1 = m}) : ∑ i ∈ A.1ᶜ, (ρ i).1 = m' := by have := Finset.sum_add_sum_compl A.1 fun i => (ρ i).1; have := A.2; omega
+  have hc (A : {A : Finset (Fin r) // ∑ i ∈ A, (ρ i).1 = m}) : ∑ i ∈ A.1ᶜ, (ρ i).1 = m' := by have := Finset.sum_add_sum_compl A.1 fun i => (ρ i).1; omega
   choose Q₁ q₁ using fun A : {A : Finset (Fin r) // ∑ i ∈ A, (ρ i).1 = m} => exists_prod J hρ A.1 σ.pos A.2
   choose Q₂ q₂ using fun A => exists_prod J hρ _ σ'.pos (hc A)
   by_contra no

@@ -260,7 +260,6 @@ theorem chart_mkQ {A : Msq n} (U : ColumnBlockMatrix n) (t : ℝ) (hA : A.PosDef
 
 theorem mkQ_chart {Q : Msq (n + 1)} (hQ : Q.PosDef) : mkMat (chartA Q) (chartU Q) (chartT Q) = Q := by
   have hB := topLeftBlock_posDef hQ
-  have hu : IsUnit (blkOf Q).toBlocks₁₁.det := isUnit_iff_ne_zero.2 (det_ne hB)
   have hR := blk_eq (blk_posDef hQ).isHermitian (det_ne hB)
   set s := ((blkOf Q).toBlocks₂₂ - (blkOf Q).toBlocks₂₁ * (blkOf Q).toBlocks₁₁⁻¹ * (blkOf Q).toBlocks₁₂) 0 0 with hs
   have hdet : Q.det = (blkOf Q).toBlocks₁₁.det * s := by
@@ -437,7 +436,6 @@ lemma locInv_self (z₀ q₀ : ℂ) (hq₀ : q₀ ≠ 0) : locInv z₀ q₀ q₀
 
 lemma qParam_locInv {z₀ q₀ q : ℂ} (h0 : Periodic.qParam 1 z₀ = q₀) (hq₀ : q₀ ≠ 0) (hq : q ≠ 0) :
     Periodic.qParam 1 (locInv z₀ q₀ q) = q := by
-  have hpi : (2 * (Real.pi : ℂ) * I) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]
   unfold Periodic.qParam at *
   have e : 2 * (Real.pi : ℂ) * I * locInv z₀ q₀ q / ((1 : ℝ) : ℂ) =
       2 * Real.pi * I * z₀ / ((1 : ℝ) : ℂ) + log (q / q₀) := by

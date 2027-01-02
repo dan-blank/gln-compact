@@ -173,7 +173,6 @@ theorem four_dec {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fi
     [BorelSpace V] {K0 : Set V} (hK : IsCompact K0) (N : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ {F : Type} [NormedAddCommGroup F]
     [NormedSpace ℂ F] [CompleteSpace F] (H : V → F) (a : ℝ), ContDiff ℝ ∞ H → tsupport H ⊆ K0 →
     (∀ j ≤ N, ∀ x ∈ K0, ‖iteratedFDeriv ℝ j H x‖ ≤ a) → 0 ≤ a → ∀ y, ‖𝓕 H y‖ ≤ C * a * (1 + ‖y‖) ^ (-(N : ℝ)) := by
-  have v0 : 0 ≤ volume.real K0 := measureReal_nonneg
   refine ⟨2 ^ N * (2 * (2 ^ N * ((N + 1) * volume.real K0))), by positivity, fun {F} _ _ _ H a h s b a0 y => ?_⟩
   have cs : ∀ j, HasCompactSupport (iteratedFDeriv ℝ j H) := fun j =>
     HasCompactSupport.iteratedFDeriv (𝕜 := ℝ) (f := H) (hK.of_isClosed_subset (isClosed_tsupport _) s) j
@@ -276,7 +275,6 @@ theorem multilinear_norm_le_of_basis_bound {V : Type} [NormedAddCommGroup V] [No
   let b := Module.finBasis ℝ V
   let c : Fin (Module.finrank ℝ V) → V →L[ℝ] ℝ := fun j => LinearMap.toContinuousLinearMap (b.coord j)
   let Cc : ℝ := ∑ j, ‖c j‖
-  have Cc0 : 0 ≤ Cc := Finset.sum_nonneg fun _ _ => norm_nonneg _
   refine ⟨Module.finrank ℝ V, fun τ k => b (τ k), ((Module.finrank ℝ V) ^ i : ℕ) * Cc ^ i, by positivity,
     fun T B hB hT => ?_⟩
   refine ContinuousMultilinearMap.opNorm_le_bound (by positivity) fun m => ?_
