@@ -93,6 +93,19 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | repairs, mod, up and down of RamanujanSelberg are protected, so they clash with nothing above (tr) | 11,377,570 | 850,381 |
 | 2027-01-01 | repairs (an instance for every commutative subgroup is scoped; it made searches above run out of time) | 11,377,570 | 850,381 |
 | 2027-01-01 | repairs (cj written out at its 17 places) | 11,377,570 | 850,381 |
+| 2027-01-02 | repairs, which it does not use; 100 files above it load about 26,500 modules less (CompletionZeros no longer imports EveryPlace.Theorem) | 11,377,570 → 11,377,569 (−0.00001%) | 850,381 |
+| 2027-01-02 | repairs, since a heavier import brings a second default one (inductions over a tensor product name Mathlib's principle) | 11,377,569 | 850,381 |
+| 2027-01-02 | general, so these two cases go (UsesOnly: a sight is never moved by flow or act) | 11,377,569 → 11,377,560 (−0.0001%) | 850,381 |
+| 2027-01-02 | general, so these two cases go (IsLegLineHeight: a sight is never moved by flow or act) | 11,377,560 → 11,377,549 (−0.0001%) | 850,381 |
+| 2027-01-02 | general, so these two cases go (Atlas.Knows: the zero map and sums are never used) | 11,377,549 → 11,377,527 (−0.0002%) | 850,381 |
+| 2027-01-02 | general, so this case goes (Thick: no module is shown thick as an extension) | 11,377,527 → 11,377,515 (−0.0001%) | 850,381 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 11,377,515 → 11,367,065 (−0.1%) | 850,381 |
+| 2027-01-02 | repairs (Three continuity proofs are written as terms: `fun_prop` ran out of time on multiplication in `GLv`) | 11,367,065 | 850,381 |
+| 2027-01-02 | repairs, so they no longer replace the product instance in files that do not open their namespaces (The two Borel instances on matrices over a local field are scoped) | 11,367,065 → 11,367,067 (+0.00002%) | 850,381 |
+| 2027-01-02 | repairs (The lift to a Taylor-Wiles prime passes the weaker residual condition that the shared statement now asks for) | 11,367,067 | 850,381 |
+| 2027-01-02 | repairs, for any countable ring R; the four copies for number fields and the later copy for rings go. The copies for fields made every such search look for a field structure on the adeles (One instance says that `GL n R` is countable) | 11,367,067 → 11,367,058 (−0.0001%) | 850,381 |
+| 2027-01-02 | repairs, so its statements on matrix integrals mean what they meant before (The file on finite extensions opens the scope of the Borel instance on matrices over a local field) | 11,367,058 → 11,367,059 (+0.00001%) | 850,381 |
+| 2027-01-02 | repairs, so that norms on the infinite adeles use the instance from Mathlib again (Six files switch off the `Fintype` instances for real and complex places that newer imports bring in) | 11,367,059 → 11,367,065 (+0.0001%) | 850,381 |
 
 **[AbcConjecture](https://github.com/dan-blank/gln-compact/commits/main/AbcConjecture)**
 
@@ -113,6 +126,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | general, small cases use the general theorem (7 folders) | 443,190 → 442,664 (−0.1%) | 36,316 → 36,303 (−0.04%) |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 442,664 → 441,949 (−0.2%) | 36,303 → 36,281 (−0.1%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 441,949 → 441,939 (−0.002%) | 36,281 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 441,939 → 441,247 (−0.2%) | 36,281 |
 
 **[AbcConjecture/NumberFields](https://github.com/dan-blank/gln-compact/commits/main/AbcConjecture/NumberFields)**
 
@@ -133,6 +147,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | general, small cases use the general theorem (7 folders) | 224,861 → 224,356 (−0.2%) | 12,236 → 12,223 (−0.1%) |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 224,356 → 224,055 (−0.1%) | 12,223 → 12,220 (−0.02%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 224,055 → 224,047 (−0.004%) | 12,220 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 224,047 → 223,506 (−0.2%) | 12,220 |
 
 **[AbcConjecture/NumberFields/SharpDiscriminant/StateDescent](https://github.com/dan-blank/gln-compact/commits/main/AbcConjecture/NumberFields/SharpDiscriminant/StateDescent)**
 
@@ -155,6 +170,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | repairs (13 files of the merge of copied sets (da72c8180)) | 33,201 → 33,453 (+0.8%) | 1,607 → 1,622 (+0.9%) |
 | 2026-12-31 | unused (declarations that nothing uses) | 33,453 → 33,345 (−0.3%) | 1,622 → 1,621 (−0.1%) |
 | 2026-12-31 | clean: 72,038 lines without effect removed | 33,345 → 33,341 (−0.01%) | 1,621 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 33,341 → 33,260 (−0.2%) | 1,621 |
 
 **[AbelianVarieties](https://github.com/dan-blank/gln-compact/commits/main/AbelianVarieties)**
 
@@ -179,6 +195,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | general, small cases use the general theorem (7 folders) | 241,289 → 241,259 (−0.01%) | 17,854 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 241,259 → 238,424 (−1.2%) | 17,854 → 17,739 (−0.6%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 238,424 → 238,412 (−0.01%) | 17,739 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 238,412 → 238,138 (−0.1%) | 17,739 |
 
 **[AbelianVarieties/IsogenyEstimate](https://github.com/dan-blank/gln-compact/commits/main/AbelianVarieties/IsogenyEstimate)**
 
@@ -206,6 +223,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | general, small cases use the general theorem (7 folders) | 18,194 → 18,164 (−0.2%) | 821 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 18,164 → 15,377 (−15.3%) | 821 → 706 (−14.0%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 15,377 → 15,373 (−0.03%) | 706 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 15,373 → 15,366 (−0.05%) | 706 |
 
 **[AlgebraicGeometry](https://github.com/dan-blank/gln-compact/commits/main/AlgebraicGeometry)**
 
@@ -235,6 +253,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | clear fixes, `attribute [-x]` lines without need (AlgebraicGeometry/CurvesAndAbelianSchemes) | 709,464 → 698,647 (−1.5%) | 37,134 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 698,647 → 695,666 (−0.4%) | 37,134 → 36,925 (−0.6%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 695,666 → 695,593 (−0.01%) | 36,925 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 695,593 → 694,871 (−0.1%) | 36,925 |
 
 **[AlgebraicGeometry/CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/commits/main/AlgebraicGeometry/CurvesAndAbelianSchemes)**
 
@@ -263,6 +282,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | clear fixes, `attribute [-x]` lines without need | 575,059 → 564,242 (−1.9%) | 30,175 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 564,242 → 561,261 (−0.5%) | 30,175 → 29,966 (−0.7%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 561,261 → 561,188 (−0.01%) | 29,966 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 561,188 → 560,488 (−0.1%) | 29,966 |
 
 **[AnabelianGeometry](https://github.com/dan-blank/gln-compact/commits/main/AnabelianGeometry)**
 
@@ -297,6 +317,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | clear fixes, `open` lines of namespaces that are gone (6 folders) | 2,136,902 → 2,136,910 (+0.0004%) | 122,793 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 2,136,910 → 2,105,744 (−1.5%) | 122,793 → 120,829 (−1.6%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 2,105,744 → 2,100,936 (−0.2%) | 120,829 → 120,819 (−0.01%) |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 2,100,936 → 2,099,250 (−0.1%) | 120,819 |
 
 **[AnabelianGeometry/AbsoluteGrothendieckConjecture/Splitting](https://github.com/dan-blank/gln-compact/commits/main/AnabelianGeometry/AbsoluteGrothendieckConjecture/Splitting)**
 
@@ -308,6 +329,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | general, marked group levels proved directly by finite p-groups (AnabelianGeometry) | 14,324 → 1,301 (−90.9%) | 861 → 71 (−91.8%) |
 | 2027-01-01 | clear fixes, `open` lines of namespaces that are gone (6 folders) | 1,301 → 1,300 (−0.1%) | 71 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 1,300 → 1,182 (−9.1%) | 71 → 65 (−8.5%) |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 1,182 → 1,181 (−0.1%) | 65 |
 
 **[AnabelianGeometry/Foundations](https://github.com/dan-blank/gln-compact/commits/main/AnabelianGeometry/Foundations)**
 
@@ -331,6 +353,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | clear fixes, `open` lines of namespaces that are gone (6 folders) | 310,838 → 310,834 (−0.001%) | 14,985 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 310,834 → 305,743 (−1.6%) | 14,985 → 14,714 (−1.8%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 305,743 → 305,721 (−0.01%) | 14,714 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 305,721 → 305,175 (−0.2%) | 14,714 |
 
 **[AnabelianGeometry/HilbertianFields](https://github.com/dan-blank/gln-compact/commits/main/AnabelianGeometry/HilbertianFields)**
 
@@ -342,6 +365,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | unused, 2,810 declarations (AnabelianGeometry) | 2,735 → 2,613 (−4.5%) | 164 |
 | 2026-12-31 | unused (declarations that nothing uses) | 2,613 → 2,604 (−0.3%) | 164 |
 | 2026-12-31 | clean: 72,038 lines without effect removed | 2,604 → 2,551 (−2.0%) | 164 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 2,551 → 2,549 (−0.1%) | 164 |
 
 **[ArtinConjecture](https://github.com/dan-blank/gln-compact/commits/main/ArtinConjecture)**
 
@@ -372,6 +396,10 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | clear fixes, `open` lines of namespaces that are gone (6 folders) | 1,778,142 → 1,778,129 (−0.001%) | 133,599 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 1,778,129 → 1,754,455 (−1.3%) | 133,599 → 131,717 (−1.4%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 1,754,455 → 1,754,299 (−0.01%) | 131,717 |
+| 2027-01-02 | general, so this case goes (Thick: no module is shown thick as an extension) | 1,754,299 → 1,754,287 (−0.001%) | 131,717 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 1,754,287 → 1,752,299 (−0.1%) | 131,717 |
+| 2027-01-02 | repairs, so they no longer replace the product instance in files that do not open their namespaces (The two Borel instances on matrices over a local field are scoped) | 1,752,299 → 1,752,295 (−0.0002%) | 131,717 |
+| 2027-01-02 | repairs, for any countable ring R; the four copies for number fields and the later copy for rings go. The copies for fields made every such search look for a field structure on the adeles (One instance says that `GL n R` is countable) | 1,752,295 → 1,752,294 (−0.0001%) | 131,717 |
 
 **[ArtinConjecture/AllFieldsProofs](https://github.com/dan-blank/gln-compact/commits/main/ArtinConjecture/AllFieldsProofs)**
 
@@ -392,6 +420,8 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | general, small cases use the general theorem (7 folders) | 425,229 → 424,455 (−0.2%) | 24,633 → 24,611 (−0.1%) |
 | 2027-01-01 | clear fixes, `open` lines of namespaces that are gone (6 folders) | 424,455 | 24,611 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 424,455 → 423,124 (−0.3%) | 24,611 → 24,570 (−0.2%) |
+| 2027-01-02 | general, so this case goes (Thick: no module is shown thick as an extension) | 423,124 → 423,115 (−0.002%) | 24,570 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 423,115 → 422,670 (−0.1%) | 24,570 |
 
 **[ArtinConjecture/SolubleLayers](https://github.com/dan-blank/gln-compact/commits/main/ArtinConjecture/SolubleLayers)**
 
@@ -415,6 +445,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | clear fixes, `open` lines of namespaces that are gone (6 folders) | 230,804 → 230,801 (−0.001%) | 22,154 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 230,801 → 218,970 (−5.1%) | 22,154 → 21,003 (−5.2%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 218,970 → 218,858 (−0.1%) | 21,003 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 218,858 → 218,843 (−0.01%) | 21,003 |
 
 **[ArtinConjecture/SolubleLayers/ClassicalTheorems/Foundations/ClassFieldTheory](https://github.com/dan-blank/gln-compact/commits/main/ArtinConjecture/SolubleLayers/ClassicalTheorems/Foundations/ClassFieldTheory)**
 
@@ -448,6 +479,68 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 530,348 → 524,851 (−1.0%) | 41,362 → 40,653 (−1.7%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 524,851 → 524,831 (−0.004%) | 40,653 |
 | 2027-01-01 | repairs (cj written out at its 17 places) | 524,831 | 40,653 |
+| 2027-01-02 | repairs, which it does not use; 100 files above it load about 26,500 modules less (CompletionZeros no longer imports EveryPlace.Theorem) | 524,831 → 524,830 (−0.0002%) | 40,653 |
+| 2027-01-02 | repairs, since a heavier import brings a second default one (inductions over a tensor product name Mathlib's principle) | 524,830 | 40,653 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 524,830 → 524,155 (−0.1%) | 40,653 |
+| 2027-01-02 | repairs (Three continuity proofs are written as terms: `fun_prop` ran out of time on multiplication in `GLv`) | 524,155 | 40,653 |
+| 2027-01-02 | repairs, so that norms on the infinite adeles use the instance from Mathlib again (Six files switch off the `Fintype` instances for real and complex places that newer imports bring in) | 524,155 → 524,161 (+0.001%) | 40,653 |
+
+**[AutomorphicForms/GeneralLinear/NumberFields](https://github.com/dan-blank/gln-compact/commits/main/AutomorphicForms/GeneralLinear/NumberFields)**
+
+| Date | Step | Code lines | Theorems |
+|:--|:--|:--|:--|
+| 2026-12-31 | duplicates, 42 statements (copied sets) | 183,283 → 183,228 (−0.03%) | 15,129 → 15,125 (−0.03%) |
+| 2026-12-31 | unused, 932 declarations (AutomorphicForms) | 183,228 → 178,148 (−2.8%) | 15,125 → 14,580 (−3.6%) |
+| 2026-12-31 | unused (declarations that nothing uses) | 178,148 → 166,090 (−6.8%) | 14,580 → 13,784 (−5.5%) |
+| 2026-12-31 | unused, cut at the import lines (what only the part without users needs) | 166,090 → 166,076 (−0.01%) | 13,784 → 13,783 (−0.01%) |
+| 2026-12-31 | imports: the old load order again | 166,076 → 166,187 (+0.1%) | 13,783 |
+| 2026-12-31 | clean: 72,038 lines without effect removed | 166,187 → 166,137 (−0.03%) | 13,783 |
+| 2026-12-31 | library: 13 declarations that Mathlib already has or that only served them | 166,137 → 166,125 (−0.01%) | 13,783 → 13,781 (−0.01%) |
+| 2026-12-31 | clean: 42 files without a declaration removed | 166,125 → 166,112 (−0.01%) | 13,781 |
+| 2026-12-31 | unused (1,448 declarations that nothing uses) | 166,112 → 166,086 (−0.02%) | 13,781 → 13,779 (−0.01%) |
+| 2027-01-01 | general, rank-two forms from the theorems for rank three and up (4 folders) | 166,086 → 166,311 (+0.1%) | 13,779 → 13,799 (+0.1%) |
+| 2027-01-01 | general, half-integral exponents from the Ramanujan clause (2 folders) | 166,311 → 166,235 (−0.05%) | 13,799 → 13,797 (−0.01%) |
+| 2027-01-01 | unused, parts of theorems that no proof reads (7 folders) | 166,235 → 154,721 (−6.9%) | 13,797 → 13,077 (−5.2%) |
+| 2027-01-01 | duplicates, cyclic base change is proved once (AutomorphicForms/GeneralLinear/NumberFields/Statements/Complements) | 154,721 → 154,723 (+0.001%) | 13,077 |
+| 2027-01-01 | unused, files that hold nothing in use (6 folders) | 154,723 → 154,683 (−0.03%) | 13,077 |
+| 2027-01-01 | unused, declarations that nothing needs (13 folders) | 154,683 → 153,411 (−0.8%) | 13,077 → 12,966 (−0.8%) |
+| 2027-01-01 | clear fixes, command lines without effect (11 folders) | 153,411 → 153,397 (−0.01%) | 12,966 |
+| 2027-01-01 | repairs (cj written out at its 17 places) | 153,397 | 12,966 |
+| 2027-01-02 | repairs, which it does not use; 100 files above it load about 26,500 modules less (CompletionZeros no longer imports EveryPlace.Theorem) | 153,397 → 153,396 (−0.001%) | 12,966 |
+| 2027-01-02 | repairs, since a heavier import brings a second default one (inductions over a tensor product name Mathlib's principle) | 153,396 | 12,966 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 153,396 → 153,301 (−0.1%) | 12,966 |
+| 2027-01-02 | repairs (Three continuity proofs are written as terms: `fun_prop` ran out of time on multiplication in `GLv`) | 153,301 | 12,966 |
+| 2027-01-02 | repairs, so that norms on the infinite adeles use the instance from Mathlib again (Six files switch off the `Fintype` instances for real and complex places that newer imports bring in) | 153,301 → 153,307 (+0.004%) | 12,966 |
+
+**[AutomorphicForms/GeneralLinear/NumberFields/LFunctions](https://github.com/dan-blank/gln-compact/commits/main/AutomorphicForms/GeneralLinear/NumberFields/LFunctions)**
+
+| Date | Step | Code lines | Theorems |
+|:--|:--|:--|:--|
+| 2026-12-31 | duplicates, 42 statements (copied sets) | 41,780 → 41,725 (−0.1%) | 3,192 → 3,188 (−0.1%) |
+| 2026-12-31 | unused, 932 declarations (AutomorphicForms) | 41,725 → 41,190 (−1.3%) | 3,188 → 3,140 (−1.5%) |
+| 2026-12-31 | unused (declarations that nothing uses) | 41,190 → 40,889 (−0.7%) | 3,140 → 3,128 (−0.4%) |
+| 2026-12-31 | unused, cut at the import lines (what only the part without users needs) | 40,889 → 40,901 (+0.03%) | 3,128 |
+| 2026-12-31 | imports: the old load order again | 40,901 → 40,904 (+0.01%) | 3,128 |
+| 2026-12-31 | clean: 72,038 lines without effect removed | 40,904 → 40,879 (−0.1%) | 3,128 |
+| 2027-01-01 | general, rank-two forms from the theorems for rank three and up (4 folders) | 40,879 → 40,880 (+0.002%) | 3,128 |
+| 2027-01-01 | unused, parts of theorems that no proof reads (7 folders) | 40,880 → 39,328 (−3.8%) | 3,128 → 3,049 (−2.5%) |
+| 2027-01-01 | unused, files that hold nothing in use (6 folders) | 39,328 → 39,323 (−0.01%) | 3,049 |
+| 2027-01-01 | unused, declarations that nothing needs (13 folders) | 39,323 → 39,084 (−0.6%) | 3,049 → 3,037 (−0.4%) |
+| 2027-01-01 | clear fixes, command lines without effect (11 folders) | 39,084 → 39,083 (−0.003%) | 3,037 |
+| 2027-01-02 | repairs, which it does not use; 100 files above it load about 26,500 modules less (CompletionZeros no longer imports EveryPlace.Theorem) | 39,083 → 39,082 (−0.003%) | 3,037 |
+| 2027-01-02 | repairs, since a heavier import brings a second default one (inductions over a tensor product name Mathlib's principle) | 39,082 | 3,037 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 39,082 → 39,037 (−0.1%) | 3,037 |
+| 2027-01-02 | repairs (Three continuity proofs are written as terms: `fun_prop` ran out of time on multiplication in `GLv`) | 39,037 | 3,037 |
+| 2027-01-02 | repairs, so that norms on the infinite adeles use the instance from Mathlib again (Six files switch off the `Fintype` instances for real and complex places that newer imports bring in) | 39,037 → 39,038 (+0.003%) | 3,037 |
+
+**[AutomorphicForms/GeneralLinear/NumberFields/LFunctions/RiemannHypothesis](https://github.com/dan-blank/gln-compact/commits/main/AutomorphicForms/GeneralLinear/NumberFields/LFunctions/RiemannHypothesis)**
+
+| Date | Step | Code lines | Theorems |
+|:--|:--|:--|:--|
+| 2026-12-31 | unused, 932 declarations (AutomorphicForms) | 683 → 684 (+0.1%) | 58 → 55 (−5.2%) |
+| 2026-12-31 | unused (declarations that nothing uses) | 684 | 55 |
+| 2026-12-31 | imports: the old load order again | 684 → 687 (+0.4%) | 55 |
+| 2027-01-02 | repairs, which it does not use; 100 files above it load about 26,500 modules less (CompletionZeros no longer imports EveryPlace.Theorem) | 687 → 686 (−0.1%) | 55 |
 
 **[AutomorphicForms/GeneralLinear/NumberFields/Statements/Complements](https://github.com/dan-blank/gln-compact/commits/main/AutomorphicForms/GeneralLinear/NumberFields/Statements/Complements)**
 
@@ -477,6 +570,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | unused (727 option lines without need) | 48,239 → 48,235 (−0.01%) | 4,817 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 48,235 → 48,029 (−0.4%) | 4,817 → 4,769 (−1.0%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 48,029 → 48,011 (−0.04%) | 4,769 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 48,011 → 47,997 (−0.03%) | 4,769 |
 
 **[ForMathlib/Compatibility](https://github.com/dan-blank/gln-compact/commits/main/ForMathlib/Compatibility)**
 
@@ -520,6 +614,10 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 1,874,259 → 1,874,062 (−0.01%) | 135,113 |
 | 2027-01-01 | duplicates, the existence of Taylor-Wiles systems is proved once (Functoriality/SmallRank) | 1,874,062 → 1,870,650 (−0.2%) | 135,113 → 134,846 (−0.2%) |
 | 2027-01-01 | repairs, mod, up and down of RamanujanSelberg are protected, so they clash with nothing above (tr) | 1,870,650 | 134,846 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 1,870,650 → 1,868,157 (−0.1%) | 134,846 |
+| 2027-01-02 | repairs, so they no longer replace the product instance in files that do not open their namespaces (The two Borel instances on matrices over a local field are scoped) | 1,868,157 → 1,868,158 (+0.0001%) | 134,846 |
+| 2027-01-02 | repairs (The lift to a Taylor-Wiles prime passes the weaker residual condition that the shared statement now asks for) | 1,868,158 | 134,846 |
+| 2027-01-02 | repairs, for any countable ring R; the four copies for number fields and the later copy for rings go. The copies for fields made every such search look for a field structure on the adeles (One instance says that `GL n R` is countable) | 1,868,158 → 1,868,150 (−0.0004%) | 134,846 |
 
 **[Functoriality/SmallRank](https://github.com/dan-blank/gln-compact/commits/main/Functoriality/SmallRank)**
 
@@ -548,6 +646,23 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 1,739,999 → 1,739,804 (−0.01%) | 125,389 |
 | 2027-01-01 | duplicates, the existence of Taylor-Wiles systems is proved once | 1,739,804 → 1,736,392 (−0.2%) | 125,389 → 125,122 (−0.2%) |
 | 2027-01-01 | repairs, mod, up and down of RamanujanSelberg are protected, so they clash with nothing above (tr) | 1,736,392 | 125,122 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 1,736,392 → 1,734,061 (−0.1%) | 125,122 |
+| 2027-01-02 | repairs, so they no longer replace the product instance in files that do not open their namespaces (The two Borel instances on matrices over a local field are scoped) | 1,734,061 | 125,122 |
+| 2027-01-02 | repairs (The lift to a Taylor-Wiles prime passes the weaker residual condition that the shared statement now asks for) | 1,734,061 | 125,122 |
+| 2027-01-02 | repairs, for any countable ring R; the four copies for number fields and the later copy for rings go. The copies for fields made every such search look for a field structure on the adeles (One instance says that `GL n R` is countable) | 1,734,061 → 1,734,053 (−0.0005%) | 125,122 |
+
+**[Functoriality/SmallRank/GaloisRepresentations/TaylorWilesSystems](https://github.com/dan-blank/gln-compact/commits/main/Functoriality/SmallRank/GaloisRepresentations/TaylorWilesSystems)**
+
+| Date | Step | Code lines | Theorems |
+|:--|:--|:--|:--|
+| 2026-12-31 | unused, 20,356 declarations (Functoriality) | 9,348 → 9,347 (−0.01%) | 659 → 658 (−0.2%) |
+| 2026-12-31 | unused (second names that nothing uses) | 9,347 → 9,262 (−0.9%) | 658 |
+| 2026-12-31 | clean: 72,038 lines without effect removed | 9,262 → 9,130 (−1.4%) | 658 |
+| 2026-12-31 | unused (1,448 declarations that nothing uses) | 9,130 → 9,126 (−0.04%) | 658 → 657 (−0.2%) |
+| 2027-01-01 | unused, declarations that nothing needs (13 folders) | 9,126 → 7,262 (−20.4%) | 657 → 521 (−20.7%) |
+| 2027-01-01 | duplicates, the existence of Taylor-Wiles systems is proved once (Functoriality/SmallRank) | 7,262 → 7,260 (−0.03%) | 521 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 7,260 → 7,248 (−0.2%) | 521 |
+| 2027-01-02 | repairs (The lift to a Taylor-Wiles prime passes the weaker residual condition that the shared statement now asks for) | 7,248 | 521 |
 
 **[GaussianModel](https://github.com/dan-blank/gln-compact/commits/main/GaussianModel)**
 
@@ -574,6 +689,18 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 1,771,148 → 1,737,394 (−1.9%) | 188,372 → 183,891 (−2.4%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 1,737,394 → 1,736,917 (−0.03%) | 183,891 |
 | 2027-01-01 | repairs (two heavy import lines nobody uses go) | 1,736,917 → 1,736,915 (−0.0001%) | 183,891 |
+| 2027-01-02 | general, so these two cases go (UsesOnly: a sight is never moved by flow or act) | 1,736,915 → 1,736,906 (−0.001%) | 183,891 |
+| 2027-01-02 | general, so these two cases go (IsLegLineHeight: a sight is never moved by flow or act) | 1,736,906 → 1,736,895 (−0.001%) | 183,891 |
+| 2027-01-02 | general, so these two cases go (Atlas.Knows: the zero map and sums are never used) | 1,736,895 → 1,736,873 (−0.001%) | 183,891 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 1,736,873 → 1,736,371 (−0.03%) | 183,891 |
+
+**[GaussianModel/AllRanks/Values/Rank](https://github.com/dan-blank/gln-compact/commits/main/GaussianModel/AllRanks/Values/Rank)**
+
+| Date | Step | Code lines | Theorems |
+|:--|:--|:--|:--|
+| 2026-12-31 | unused, 13,645 declarations (GaussianModel) | 460 → 433 (−5.9%) | 35 → 33 (−5.7%) |
+| 2026-12-31 | unused (declarations that nothing uses) | 433 → 396 (−8.5%) | 33 → 28 (−15.2%) |
+| 2027-01-02 | general, so these two cases go (UsesOnly: a sight is never moved by flow or act) | 396 → 387 (−2.3%) | 28 |
 
 **[GaussianModel/FormsAsCovers/MainTheorem](https://github.com/dan-blank/gln-compact/commits/main/GaussianModel/FormsAsCovers/MainTheorem)**
 
@@ -589,6 +716,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | unused, files that hold nothing in use (6 folders) | 409,805 → 409,719 (−0.02%) | 32,242 → 32,237 (−0.02%) |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 409,719 → 407,839 (−0.5%) | 32,237 → 32,027 (−0.7%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 407,839 → 407,781 (−0.01%) | 32,027 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 407,781 → 407,636 (−0.04%) | 32,027 |
 
 **[GaussianModel/FormsAsCovers/Sheaf](https://github.com/dan-blank/gln-compact/commits/main/GaussianModel/FormsAsCovers/Sheaf)**
 
@@ -599,6 +727,13 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | repairs, Lean uses them without a word in the text (three instances without a name are back) | 3,152 → 3,185 (+1.0%) | 283 → 286 (+1.1%) |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 3,185 → 2,224 (−30.2%) | 286 → 183 (−36.0%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 2,224 → 2,209 (−0.7%) | 183 |
+
+**[GaussianModel/FormsAsCovers/ShtukaSquare/Jets](https://github.com/dan-blank/gln-compact/commits/main/GaussianModel/FormsAsCovers/ShtukaSquare/Jets)**
+
+| Date | Step | Code lines | Theorems |
+|:--|:--|:--|:--|
+| 2026-12-31 | unused, 13,645 declarations (GaussianModel) | 701 → 671 (−4.3%) | 51 → 46 (−9.8%) |
+| 2027-01-02 | general, so these two cases go (IsLegLineHeight: a sight is never moved by flow or act) | 671 → 660 (−1.6%) | 46 |
 
 **[Motives](https://github.com/dan-blank/gln-compact/commits/main/Motives)**
 
@@ -615,6 +750,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | unused (727 option lines without need) | 148,786 → 148,783 (−0.002%) | 11,913 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 148,783 → 148,700 (−0.1%) | 11,913 → 11,896 (−0.1%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 148,700 → 148,695 (−0.003%) | 11,896 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 148,695 → 148,632 (−0.04%) | 11,896 |
 
 **[PCurvature](https://github.com/dan-blank/gln-compact/commits/main/PCurvature)**
 
@@ -625,6 +761,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | imports: the old load order again | 59,910 → 59,913 (+0.01%) | 5,833 |
 | 2026-12-31 | clean: 72,038 lines without effect removed | 59,913 → 59,905 (−0.01%) | 5,833 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 59,905 → 59,889 (−0.03%) | 5,833 → 5,827 (−0.1%) |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 59,889 → 59,879 (−0.02%) | 5,827 |
 
 **[PadicHodgeTheory](https://github.com/dan-blank/gln-compact/commits/main/PadicHodgeTheory)**
 
@@ -633,6 +770,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | unused, 41,682 declarations (21 folders) | 31,398 → 30,858 (−1.7%) | 2,499 → 2,461 (−1.5%) |
 | 2026-12-31 | unused, 72 declarations | 30,858 → 30,063 (−2.6%) | 2,461 → 2,397 (−2.6%) |
 | 2026-12-31 | unused (declarations that nothing uses) | 30,063 → 30,012 (−0.2%) | 2,397 → 2,396 (−0.04%) |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 30,012 → 29,986 (−0.1%) | 2,396 |
 
 **[Reciprocity](https://github.com/dan-blank/gln-compact/commits/main/Reciprocity)**
 
@@ -651,6 +789,9 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 1,453,505 → 1,453,331 (−0.01%) | 104,454 → 104,406 (−0.05%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 1,453,331 → 1,453,330 (−0.0001%) | 104,406 |
 | 2027-01-01 | repairs (an instance for every commutative subgroup is scoped; it made searches above run out of time) | 1,453,330 | 104,406 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 1,453,330 → 1,452,170 (−0.1%) | 104,406 |
+| 2027-01-02 | repairs, so they no longer replace the product instance in files that do not open their namespaces (The two Borel instances on matrices over a local field are scoped) | 1,452,170 → 1,452,175 (+0.0003%) | 104,406 |
+| 2027-01-02 | repairs, so its statements on matrix integrals mean what they meant before (The file on finite extensions opens the scope of the Borel instance on matrices over a local field) | 1,452,175 → 1,452,176 (+0.0001%) | 104,406 |
 
 **[Reciprocity/RegularWeight/GaloisCohomology/GreenbergWiles](https://github.com/dan-blank/gln-compact/commits/main/Reciprocity/RegularWeight/GaloisCohomology/GreenbergWiles)**
 
@@ -659,6 +800,16 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | unused, 5,428 declarations (Reciprocity) | 3,128 → 3,127 (−0.03%) | 194 → 193 (−0.5%) |
 | 2026-12-31 | clean: 72,038 lines without effect removed | 3,127 → 3,116 (−0.4%) | 193 |
 | 2027-01-01 | repairs (an instance for every commutative subgroup is scoped; it made searches above run out of time) | 3,116 | 193 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 3,116 → 3,115 (−0.03%) | 193 |
+
+**[Reciprocity/RegularWeight/PadicGroups/LocalLanglands](https://github.com/dan-blank/gln-compact/commits/main/Reciprocity/RegularWeight/PadicGroups/LocalLanglands)**
+
+| Date | Step | Code lines | Theorems |
+|:--|:--|:--|:--|
+| 2026-12-31 | unused, 5,428 declarations (Reciprocity) | 6,696 → 6,694 (−0.03%) | 538 → 536 (−0.4%) |
+| 2026-12-31 | clean: 72,038 lines without effect removed | 6,694 → 6,679 (−0.2%) | 536 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 6,679 → 6,675 (−0.1%) | 536 |
+| 2027-01-02 | repairs, so its statements on matrix integrals mean what they meant before (The file on finite extensions opens the scope of the Borel instance on matrices over a local field) | 6,675 → 6,676 (+0.01%) | 536 |
 
 **[Results](https://github.com/dan-blank/gln-compact/commits/main/Results)**
 
@@ -673,6 +824,8 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | clean: 72,038 lines without effect removed | 165,180 → 163,443 (−1.1%) | 12,597 |
 | 2027-01-01 | general, rank-two forms from the theorems for rank three and up (4 folders) | 163,443 → 163,445 (+0.001%) | 12,597 |
 | 2027-01-01 | repairs, mod, up and down of RamanujanSelberg are protected, so they clash with nothing above (tr) | 163,445 | 12,597 |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 163,445 → 163,423 (−0.01%) | 12,597 |
+| 2027-01-02 | repairs, so they no longer replace the product instance in files that do not open their namespaces (The two Borel instances on matrices over a local field are scoped) | 163,423 | 12,597 |
 
 **[ZilberPink](https://github.com/dan-blank/gln-compact/commits/main/ZilberPink)**
 
@@ -692,5 +845,6 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 85,049 → 84,744 (−0.4%) | 5,229 → 5,184 (−0.9%) |
 | 2027-01-01 | general, small cases use the general theorem (7 folders) | 84,744 → 84,724 (−0.02%) | 5,184 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 84,724 → 84,444 (−0.3%) | 5,184 → 5,171 (−0.3%) |
+| 2027-01-02 | unused (steps of proofs that the finished proof does not read) | 84,444 → 84,321 (−0.1%) | 5,171 |
 
 The `simp only` steps make the text longer on purpose, by 83 lines so far: a call that names its lemmas is more stable when a library changes, and shows what the step rests on.
