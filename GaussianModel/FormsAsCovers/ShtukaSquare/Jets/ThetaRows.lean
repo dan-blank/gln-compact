@@ -136,8 +136,6 @@ variable {L : Lin} [World L] [Arith L]
 inductive IsLegLineHeight : Sight n (Sht (matrices L) n) → Prop
   | second {H : FarHeight (matrices L) n} : IsLine H → IsLegLineHeight H.sight
   | first {H : FarHeight (matrices L) n} (m : Mirror (matrices L) n) : IsLine H → IsLegLineHeight (H.sight.mirror m)
-  | protected flow {s} : IsLegLineHeight s → ∀ ξ, IsLegLineHeight (s.flow ξ)
-  | protected act {s} : IsLegLineHeight s → ∀ g : linearGL n, IsLegLineHeight (s.act g)
 
 variable (S : Stage (matrices L) n) {s : Sight n (Sht (matrices L) n)}
 
@@ -175,14 +173,5 @@ theorem IsLegLineHeight.exists_lens (line : IsLegLineHeight s) : ∃ h, S.sight 
   induction line with
   | second l => exact exists_second S l
   | first m l => exact exists_first S l m
-  | flow _ ξ h =>
-    obtain ⟨h, rfl, A, z, rows⟩ := h
-    have eq (u : Fin n → 𝔸) : shift u = shift ((1 : GL (Fin n) 𝔸).1 *ᵥ u) := by rw [Units.val_one, one_mulVec]
-    exact ⟨h.relabel (S.isSymmetry_flow ξ) (g := 1) eq (.smul ξ.exp) (by simp),
-      congrArg (Sight.mk h.L · _) (SitedFieldEmbedding.ext fun _ _ X => congrArg (h.rationalConstantsEmbedding ·) (S.isOver.flow_emb ξ X)), rows.relabel z _ 1 eq⟩
-  | act _ g h =>
-    obtain ⟨h, rfl, A, z, rows⟩ := h
-    exact ⟨h.relabel (S.isSymmetry_act g.2) (g := g) (fun _ => rfl) (.act g) (by simp),
-      congrArg (Sight.mk h.L · _) (SitedFieldEmbedding.ext fun _ _ X => congrArg (h.rationalConstantsEmbedding ·) (S.isOver.act_emb g.2 X)), rows.relabel z _ g fun _ => rfl⟩
 
 end FormsAsCovers.Blur.Thin
